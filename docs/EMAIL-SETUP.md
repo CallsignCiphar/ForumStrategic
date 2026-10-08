@@ -1,5 +1,7 @@
 # Email: free, reliable, and out of the spam folder
 
+> Tracked in [`docs/STATUS.md`](STATUS.md) as **A1, A3, A5, D3 and H7**. Update those rows when you complete a step. Read [`AGENTS.md`](../AGENTS.md) first.
+
 PSF sends two kinds of email:
 
 | Kind | Examples | Volume (early days) |
@@ -7,7 +9,7 @@ PSF sends two kinds of email:
 | **Service (transactional)** | Confirm your email, password reset, review invitations, editorial decisions, briefing confirmation | Tens per day |
 | **Newsletter (bulk)** | The PSF briefing | Later, once there are subscribers |
 
-It also needs to **receive** mail at `privacy@`, `editor@` and `corrections@forumstrategic.com`. Those addresses appear on the legal pages.
+It also needs to **receive** mail at `privacy@`, `legal@`, `editor@` and `corrections@forumstrategic.com`. Those addresses appear on the legal pages, which promise reply times, so they must reach a person.
 
 **Already built and tested (8 Oct 2026):**
 - Every email is stored in the database first, sent immediately, and retried automatically with backoff if the provider is down. Tested by stopping the mail server mid-send.
@@ -66,6 +68,7 @@ Namecheap → Domain List → Manage → **Advanced DNS → Mail Settings → Em
 | Alias | Forward to |
 |---|---|
 | `privacy@forumstrategic.com` | owner's personal inbox |
+| `legal@forumstrategic.com` | owner's inbox (copyright notices, legal complaints, security reports) |
 | `editor@forumstrategic.com` | owner's / editor's inbox |
 | `corrections@forumstrategic.com` | editor's inbox |
 | `dmarc@forumstrategic.com` | owner's inbox (DMARC reports; a filter keeps them tidy) |

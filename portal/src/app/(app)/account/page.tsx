@@ -5,7 +5,7 @@ import { useState } from "react";
 import { useToast } from "@/components/Toast";
 import { ErrorNote, Loading } from "@/components/kit";
 import { Card, PageHeader } from "@/components/ui";
-import { api, ApiError, fmtDateTime, TOPICS } from "@/lib/api";
+import { api, ApiError, fmtDateTime, TOPICS, SITE_URL } from "@/lib/api";
 import { useApi, useSession } from "@/lib/session";
 
 type Profile = { slug: string; title: string | null; affiliation: string | null; bio: string | null; expertise: string[]; orcid: string | null; isPublic: boolean };
@@ -126,6 +126,14 @@ export default function AccountPage() {
                 ))}
               </ul>
             )}
+          </Card>
+          <Card title="Your data">
+            <p className="small muted" style={{ marginTop: 0 }}>
+              Download a copy of everything we hold about your account (JSON). To correct or delete your data, or close your account,
+              write to <a href="mailto:privacy@forumstrategic.com">privacy@forumstrategic.com</a> from this email address — see the{" "}
+              <a href={`${SITE_URL}/privacy`} target="_blank" rel="noopener">Privacy Policy</a>.
+            </p>
+            <a className="btn btn-ghost" href="/api/v1/me/export" download>Download my data</a>
           </Card>
         </div>
       </div>

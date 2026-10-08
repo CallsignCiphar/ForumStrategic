@@ -27,6 +27,9 @@ export const users = pgTable("users", {
   lockedUntil: ts("locked_until"),
   lastLoginAt: ts("last_login_at"),
   passwordChangedAt: ts("password_changed_at"),
+  /** Clickwrap record: when and which version of the Terms/Privacy Policy the user accepted at sign-up. */
+  termsAcceptedAt: ts("terms_accepted_at"),
+  termsVersion: text("terms_version"),
   createdAt: now("created_at"),
   updatedAt: now("updated_at"),
 });
@@ -136,6 +139,9 @@ export const submissions = pgTable("submissions", {
   editorId: uuid("editor_id").references(() => users.id, { onDelete: "set null" }),
   publishedPostId: uuid("published_post_id"),
   submittedAt: ts("submitted_at"),
+  /** Author's originality/rights/conflicts/AI-use declaration and Contributor Agreement acceptance, recorded at submission. */
+  declarationAcceptedAt: ts("declaration_accepted_at"),
+  declarationVersion: text("declaration_version"),
   createdAt: now("created_at"),
   updatedAt: now("updated_at"),
 }, (t) => [index("submissions_author_idx").on(t.authorId), index("submissions_status_idx").on(t.status)]);
@@ -163,6 +169,8 @@ export const reviewAssignments = pgTable("review_assignments", {
   commentsToAuthor: text("comments_to_author"),
   commentsToEditor: text("comments_to_editor"),
   submittedAt: ts("submitted_at"),
+  /** Reviewer's confidentiality / no-AI-upload / no-conflict declaration, recorded when the review is submitted. */
+  declarationAcceptedAt: ts("declaration_accepted_at"),
   createdAt: now("created_at"),
 }, (t) => [uniqueIndex("review_assignment_uniq").on(t.submissionId, t.reviewerId, t.version), index("review_reviewer_idx").on(t.reviewerId)]);
 
@@ -201,6 +209,8 @@ export const posts = pgTable("posts", {
   imageUrl: text("image_url"),
   publishedAt: ts("published_at"),
   moderationNote: text("moderation_note"),
+  /** Public correction notes, newest last (see the Corrections policy). */
+  corrections: jsonb("corrections").$type<{ at: string; kind: "correction" | "clarification" | "update"; text: string }[]>().notNull().default(sql`'[]'::jsonb`),
   statusChangedBy: uuid("status_changed_by").references(() => users.id, { onDelete: "set null" }),
   statusChangedAt: ts("status_changed_at"),
   createdAt: now("created_at"),

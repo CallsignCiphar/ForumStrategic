@@ -1,5 +1,6 @@
 import { and, asc, desc, eq, inArray, ne } from "drizzle-orm";
 import { db, schema } from "@/db/client";
+import { CONTRIBUTOR_AGREEMENT_VERSION } from "@/lib/legal";
 import { slugify } from "@/lib/content";
 import { bustLive, paragraphsToHtml } from "@/lib/live";
 import { audit } from "./audit";
@@ -85,7 +86,7 @@ async function setStatus(req: Request, s: Sub, actor: AuthUser, status: Sub["sta
 
 async function notifyAuthor(s: Sub, subject: string, text: string) {
   const [a] = await db.select({ email: schema.users.email, name: schema.users.name }).from(schema.users).where(eq(schema.users.id, s.authorId));
-  if (a) await queueEmail(a.email, "submission_update", `${s.code}: ${subject}`, `Hello ${a.name},\n\n${text}\n\nTrack it in your PSF Portal dashboard: ${(process.env.PORTAL_URL || "").replace(/\/$/, "")}/contributor/submissions/${s.id}`);
+  if (a) await queueEmail(a.email, "submission_update", `${s.code}: ${subject}`, `Hello ${a.name},\n\n${text}\n\nTrack it in your PSF Portal dashboard: ${(process.env.PORTAL_URL || "").replace(/\/$/, "")}/submissions/${s.id}`);
 }
 
 const need = (u: AuthUser, p: Parameters<AuthUser["permissions"]["has"]>[0]) => { if (!u.permissions.has(p)) throw forbidden(); };
@@ -97,7 +98,7 @@ export type Action =
   | "approve" | "return_to_editor" | "reject" | "publish";
 
 /** The editorial state machine. Each transition checks permission, current state and preconditions. */
-export async function act(req: Request, u: AuthUser, s: Sub, action: Action, note?: string | null) {
+export async function act(req: Request, u: AuthUser, s: Sub, action: Action, note?: string | null, opts: { declaration?: boolean } = {}) {
   const isAuthor = s.authorId === u.id;
   switch (action) {
     case "submit": {
@@ -106,7 +107,8 @@ export async function act(req: Request, u: AuthUser, s: Sub, action: Action, not
       const [v] = await db.select().from(schema.submissionVersions).where(eq(schema.submissionVersions.submissionId, s.id)).limit(1);
       if (!v || v.body.trim().split(/\s+/).length < 50) throw bad("Add your manuscript (at least 50 words) before submitting.");
       if (s.abstract.trim().length < 50) throw bad("Add an abstract of at least 50 characters before submitting.");
-      const r = await setStatus(req, s, u, "submitted", "submitted", note, true, { submittedAt: new Date() });
+      if (opts.declaration !== true) throw bad("Confirm the author declaration and Contributor Agreement before submitting.");
+      const r = await setStatus(req, s, u, "submitted", "submitted", note, true, { submittedAt: new Date(), declarationAcceptedAt: new Date(), declarationVersion: CONTRIBUTOR_AGREEMENT_VERSION });
       await notifyAuthor(s, "received", "We’ve received your submission. An editor will check it within 7 days.");
       return r;
     }

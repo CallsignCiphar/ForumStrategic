@@ -26,7 +26,8 @@ export async function queueEmail(to: string, kind: string, subject: string, body
     return;
   }
   // Deliver now so verification links arrive in seconds; a failure is retried by flushOutbox().
-  await sendOne(row.id).catch((e) => console.warn(`[mail] ${kind} to ${to} deferred: ${(e as Error).message}`));
+  // Logs carry the outbox id, never the address (Privacy Policy → logs).
+  await sendOne(row.id).catch((e) => console.warn(`[mail] ${kind} ${row.id} deferred: ${(e as Error).message}`));
 }
 
 /** Retry anything due. Called every minute by instrumentation.ts and by `tsx src/db/flush-email.ts`. */

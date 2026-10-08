@@ -1,0 +1,151 @@
+# PSF build status: the master work list
+
+**This is the single source of truth for what is built and what isn't.** Every feature, fix, deployment step and owner decision has a stable ID (A1, B5, F2…), a status, and a "Done when" test. Other documents refer to these IDs.
+
+**How to use it (for people and AI agents):**
+- Pick work from rows marked ❌ or 🟡 (🟡 rows say what remains). Rows marked 👤 are blocked on the owner; don't guess their decision.
+- When you finish something, **update its row in the same commit**: status, the "Where" evidence, and the date in the change log at the bottom. Add new rows with the next free ID in the right section; never reuse or renumber IDs.
+- If your change affects personal data or a public promise, also update `docs/LEGAL-COMPLIANCE.md`.
+- Only mark ✅ once the "Done when" test has actually been run.
+
+**Status legend:**
+- ✅ **Implemented:** works end to end and has been verified.
+- 🟡 **Partial:** some of it exists. The "Remaining" column says what's left.
+- ❌ **Not implemented.**
+- 👤 **Needs the owner:** a decision, an account, money or content only the owner can provide.
+
+Last updated: **8 Oct 2026**.
+
+---
+
+## A. Accounts, sign-in and email
+
+| ID | Item | Status | Where / evidence | Remaining | Done when |
+|---|---|---|---|---|---|
+| A1 | Email delivery (verification, reset, review invites, decisions, briefing confirmation) | 🟡 | Outbox, immediate send, retries, Resend or SMTP, HTML + text: `backend/src/server/mail.ts`. Tested locally with Mailpit | 👤 Resend account, DNS records and `RESEND_API_KEY` in production (`docs/EMAIL-SETUP.md`) | A production sign-up lands in a Gmail inbox with SPF, DKIM and DMARC passing |
+| A2 | Sign-up with age and terms acceptance recorded | ✅ | `portal/src/app/(auth)/signup`, `users.terms_accepted_at` / `terms_version` | — | — |
+| A3 | Email verification | 🟡 | `/verify` + `POST /v1/auth/verify-email` | Depends on A1. Optional: admin "mark verified" button | A new production user verifies by email |
+| A4 | Sign-in, 2FA, sessions, sign-out | ✅ | Portal `/login`, Account page | (2FA enforcement for staff is F5) | — |
+| A5 | Forgot / reset password | 🟡 | Works locally (tested) | Depends on A1 | Reset works in production |
+| A6 | Reader account page on the main site | 🟡 | `/account` redirects to the Portal; header shows "My account" with `COOKIE_DOMAIN` | Light `/account` on www using `/v1/auth/*` and `/v1/me/*` | A reader never needs the Portal |
+| A7 | Return to the original page after sign-in | ❌ | Header links to Portal `/login` | Pass `?next=` with the www URL, and allow it in the Portal's safe-redirect check | After sign-in the reader lands where they were |
+| A8 | Profile and public profile toggle | 🟡 | `/v1/me/profile`, Portal → Account | Public scholar pages don't read it (B3) | Editing a bio changes the public page |
+| A9 | Download my data | ✅ | `GET /v1/me/export`; Portal → Account → Download my data. Tested 8 Oct 2026 | — | — |
+| A10 | Account deletion | 🟡 | Super admin: Portal → Admin → Users → Delete. Removes personal data (`DELETE /v1/admin/users/:id`) | Optional self-service "Delete my account" (password + 2FA) | A user can close their own account |
+
+## B. Content still static (bundled preview content in `frontend/src/mock/*`)
+
+These pages show **fictional preview content** to every visitor. **All of B1–B9 must be connected or hidden before indexing is switched on (H9).**
+
+| ID | Item | Status | Data source today | Remaining | Done when |
+|---|---|---|---|---|---|
+| B1 | PSF Research (`research.forumstrategic.com`): home, library, papers | ❌ | `mock/research.ts` via `lib/research.ts`, `lib/research-load.ts`. Host routing ✅ (`frontend/src/proxy.ts`) | Tables for papers, versions, issues, series and files (including a **licence** field, LEGAL A6). Publishing a research-type submission creates a paper (today it becomes a plain article: `workflow.ts` `publish`). Endpoints `/v1/papers`, `/v1/issues`. Portal issue screens | A paper accepted in the Portal appears in the library with abstract, authors, citation and licence |
+| B2 | Calls for papers | ❌ | `CALLS` in `mock/research.ts` | `calls` table, `/v1/calls`, Portal editor. `?call=` already passes into submissions | An editor opens a call and it shows on research. |
+| B3 | Scholars directory and pages | ❌ | `mock/people.ts` (real profiles 404) | `/v1/people` from `profiles.is_public` with published work | A contributor who goes public appears |
+| B4 | PDF for research papers | ❌ | Button disabled (`research/papers/[slug]`) | Upload or generate a PDF; file storage (👤 I4) | The button downloads the paper |
+| B5 | Trackers | ❌ | `mock/trackers.ts` | `trackers` and `tracker_entries` with **required confidence and sources** (LEGAL D3), Portal timeline editor | An editor adds an entry and it appears |
+| B6 | OSINT reports | ❌ | `mock/osint.ts` | `OSINT report` submission type through review plus a safety-check step; confidence required | A reviewed OSINT report publishes |
+| B7 | Knowledge base | ❌ | `mock/knowledge.ts` | `entities` table + editor | An editor creates an entry |
+| B8 | Editorial board | ❌ | `mock/people.ts` | From roles + public profiles, or a `board_members` table | Lists real, consenting people |
+| B9 | Homepage research and tracker blocks; menu counts | ❌ | `app/page.tsx`, `lib/nav.ts` import mocks | Switch to the B1 and B5 endpoints; counts from the API | No mock imports remain in `app/page.tsx` or `lib/nav.ts` |
+| B10 | Homepage curation | 🟡 | `backend/src/data/homepage.ts` (hard-coded) | `homepage_slots` + Portal screen | An editor changes the lead without a deploy |
+| B11 | Topics management | 🟡 | `backend/src/lib/taxonomy.ts` (code) | Admin screen, only if needed | — |
+| B12 | `/app-preview` marketing page | ❌ | Mock data | Hide in production (noindex or remove) | Not public |
+| B13 | `/concepts/*` design drafts | ❌ | `app/concepts/*` | **Delete before launch** | Route returns 404 |
+| B14 | Policy pages | ✅ | Eight policies in `frontend/src/lib/policies.ts`; claims mapped in `docs/LEGAL-COMPLIANCE.md` | 👤 counsel review (I3) | — |
+| B15 | Contact, Collaborations, Advertising, Publish-with-us pages | ❌ | Placeholders in `frontend/src/lib/pages.ts` | Write them (contact addresses as in `policies.ts` `CONTACT`) | No placeholder text left |
+
+## C. Article archive (≈525 recovered PakStrategic folders → 421 articles)
+
+| ID | Item | Status | Where / evidence | Remaining | Done when |
+|---|---|---|---|---|---|
+| C1 | Packaging, upload and import tooling | ✅ | `deploy/archive/package-archive.sh`, `backend/src/db/import-archive.ts`; tested end to end in a container | — | — |
+| C2 | Archive imported on the live server | ❌ | — | Run `docs/ARCHIVE-IMPORT.md` §2–4 after the first deploy | `/v1/health` reports ~421 full articles |
+| C3 | Headings, lists, galleries, tables, quotes and embeds rendered | ✅ | `backend/src/lib/content.ts`, article page | — | — |
+| C4 | WordPress chrome lines removed | ✅ | Loader filter | — | — |
+| C5 | Archival PDFs served and linked | ✅ | `/media/pdf/<folder>` | — | — |
+| C6 | Bylines ("Admin PSF" or missing → "PSF Desk") | 👤 | `backend/src/lib/site.ts` `bylineDisplay` | Owner decides the byline policy | Approved |
+| C7 | Topic mapping (~200 articles default to National affairs) | 🟡 | `LEGACY_CATEGORY_MAP` in `taxonomy.ts` | Improve the map; editors re-file in the Portal | Fewer than 50 uncategorised |
+| C8 | Featured images (246 missing) | 🟡 | — | Fallback to the first inline image | Cards show images where any exist |
+
+## D. Reader features
+
+| ID | Item | Status | Where / evidence | Remaining | Done when |
+|---|---|---|---|---|---|
+| D1 | Save / reading list synced to account | 🟡 | `useSaved.ts` (localStorage only); API `/v1/me/saved` exists | Use the API when signed in; merge on first sign-in | Saves sync across devices |
+| D2 | Follow trackers and flashpoints | ❌ | `FollowButton.tsx` is a local toggle | `follows` table, endpoints, email alerts (needs A1) | Following persists and triggers alerts |
+| D3 | Newsletter | 🟡 | Double opt-in, signed links, one-click unsubscribe headers, `/newsletter` status page | Composing and sending issues (Portal screen or export to a provider). Also usable for policy-change notices (LEGAL P23) | An editor sends an issue to confirmed subscribers |
+| D4 | Report a problem | ✅ | `ReportButton` → `/v1/reports` → Portal | — | — |
+| D5 | Search | 🟡 | `/v1/search` (simple text match, articles only) | Postgres full-text search across all content types | Ranked results across types |
+| D6 | Comments | 👤 | Deliberately absent | Owner decision | — |
+
+## E. Portal and editorial
+
+| ID | Item | Status | Where / evidence | Remaining | Done when |
+|---|---|---|---|---|---|
+| E1 | Applications → moderator decision | ✅ | Portal `/apply`, Moderation → Applications | — | — |
+| E2 | Submission workflow (desk → peer review → revisions → approval → publish) | ✅ | `backend/src/server/workflow.ts` | — | — |
+| E3 | Author declaration and Contributor Agreement recorded at submit | ✅ | `submissions.declaration_accepted_at`; tested 8 Oct 2026 | — | — |
+| E4 | Reviewer declaration (confidentiality, no AI uploads, no conflicts) | ✅ | `review_assignments.declaration_accepted_at` | — | — |
+| E5 | Publish → live on the site within seconds | ✅ | Revalidation (`REVALIDATE_SECRET`, `FRONTEND_INTERNAL_URL`) | — | — |
+| E6 | Moderation: hide, restore, archive, delete; reports | ✅ | Portal → Moderation | — | — |
+| E7 | Public correction notes | ✅ | Portal → Moderation → Posts → Correction; `/v1/admin/posts/:id/corrections`; article box. Tested 8 Oct 2026 | — | — |
+| E8 | Admin: users, rank-guarded roles, suspend, ban, sessions, audit | ✅ | Portal → Admin | — | — |
+| E9 | Atlas flashpoints | 🟡 | Public globe reads `/v1/atlas/flashpoints`; Portal edits | "New flashpoint" form and related-story picker (the API `POST` exists) | Editors add flashpoints without a developer |
+| E10 | Rich text, images and file uploads | ❌ | Plain paragraphs only | Tiptap/Lexical with sanitised storage; file storage (I4) | An author adds headings, links and images |
+| E11 | Notifications, reminders, deadlines | ❌ | — | Job runner (`instrumentation.ts` pattern) + Portal bell | Overdue reviewers get reminders |
+
+## F. Security hardening
+
+| ID | Item | Status | Where / evidence | Remaining | Done when |
+|---|---|---|---|---|---|
+| F1 | Client IP handling behind a proxy | ✅ | `clientIp()` with `CLIENT_IP_HEADER` / `TRUST_PROXY`, `backend/src/server/http.ts` | — | — |
+| F2 | Content-Security-Policy and HSTS headers | ❌ | Only basic headers in `next.config.ts` | Nonce-based CSP and HSTS on all three apps | securityheaders.com grade A |
+| F3 | Neutral sign-up response (no account enumeration) | ❌ | Sign-up says the email exists | Same response either way; email the existing owner instead | Duplicate sign-up response is indistinguishable |
+| F4 | Lockout abuse protection | ❌ | Lockout after failed attempts | Turnstile/CAPTCHA after N failures; a valid 2FA code bypasses the lock | Attacker can't lock out an editor |
+| F5 | Mandatory 2FA for editor and above | ❌ | Optional today | Block staff pages until 2FA is on | A staff account without 2FA can't use staff tools |
+| F6 | Daily retention / clean-up job | ✅ | `backend/src/server/cleanup.ts` via `instrumentation.ts` | — | — |
+| F7 | Dependency and secret scanning | ❌ | — | Dependabot/Renovate, `pnpm audit` in CI | Alerts on vulnerable packages |
+| F8 | Automated tests and CI | ❌ | No tests | Integration tests (auth, permissions, workflow, declarations, export) + CI (lint, typecheck, build) | CI green on every push |
+| F9 | Written incident response procedure | ❌ | — | `docs/INCIDENT-RESPONSE.md`: who, how to contain, when to notify users and authorities (LEGAL P21) | Document exists and the owner has read it |
+| F10 | Notify authors when their post is hidden or removed | ❌ | Account actions email; post actions don't | Email the author (if any) with the moderation note (LEGAL T3) | Author receives the email |
+
+## G. Legal and compliance
+
+See `docs/LEGAL-COMPLIANCE.md` for every promise and its evidence. Open items from it are tracked here as F9, F10, D3, H5, H6, I3 and I5.
+
+## H. Deployment and operations (`docs/DEPLOYMENT.md`)
+
+| ID | Item | Status | Remaining | Done when |
+|---|---|---|---|---|
+| H1 | Git repository | 🟡 | Local repo on `main` ✅. 👤 Push to a private GitHub repo | Coolify can pull it |
+| H2 | DNS at Namecheap (`@`, www, research, portal, api) | 👤 | `docs/DEPLOYMENT.md` §2 | All resolve to the VPS |
+| H3 | Postgres in Coolify with roles | ❌ | §5 | `psf_app` can connect |
+| H4 | API, Portal and website deployed in order | ❌ | §6 | All health checks green |
+| H5 | Database backups: daily, keep 30, restore tested | ❌ | §5 step 4 (LEGAL P17) | A restore has been tested |
+| H6 | Docker log rotation on the VPS | ❌ | §1 (LEGAL P16) | `/etc/docker/daemon.json` in place |
+| H7 | Email provider live | 👤 | `docs/EMAIL-SETUP.md` (A1) | mail-tester score ≥ 9 |
+| H8 | Archive imported | ❌ | C2 | — |
+| H9 | Indexing switched on | ❌ | Only after B1–B9 or hiding them, B12, B13 and I3 | `ALLOW_INDEXING=true` and sitemaps submitted |
+| H10 | Uptime monitoring | ❌ | §8 | Alerts reach the owner |
+| H11 | Post-deploy checklist run | ❌ | §8 | All boxes ticked |
+
+## I. Owner decisions and inputs
+
+| ID | Item | Status | Unblocks |
+|---|---|---|---|
+| I1 | Main visual theme (2–3 reference sites) | 👤 | Redesign |
+| I2 | Archive byline policy | 👤 | C6 |
+| I3 | Counsel review of the eight policies (liability cap, law and venue, Jammu & Kashmir wording) | 👤 | Launch, H9 |
+| I4 | File storage bucket (R2 / Backblaze / S3) | 👤 | B4, E10, backups |
+| I5 | Confirm the independence statement is true; set up the mailboxes (privacy, legal, corrections, editor) | 👤 | LEGAL D1, P19, T4, C1, E6 |
+| I6 | Real editorial board and reviewers with consent | 👤 | B3, B8 |
+| I7 | Revenue model (memberships, donations, sponsorship) | 👤 | Accounts and paywall design |
+
+---
+
+## Change log
+
+| Date | Change |
+|---|---|
+| 2026-10-08 | Tracker created from the wiring checklist. Done: email system (code), policies rewritten (8 pages), terms, declaration and reviewer records, data export, correction notes, account-deletion clean-up, archive rendering and PDFs, research host, retention job |

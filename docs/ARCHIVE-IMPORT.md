@@ -1,5 +1,7 @@
 # Getting the article archive onto the live server
 
+> Tracked in [`docs/STATUS.md`](STATUS.md) as **C1–C8 and H8**. Update those rows when you complete a step. Read [`AGENTS.md`](../AGENTS.md) first.
+
 This guide covers moving the ~525 recovered PakStrategic articles (text, images, PDFs) from the owner's Mac onto the live site and registering them in the database.
 
 **Do this after the first deployment** (`docs/DEPLOYMENT.md`). Read §1 first: some data problems should be fixed before a public launch.

@@ -22,6 +22,20 @@
       "when": 1791461721286,
       "tag": "0002_email_delivery",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1791462692738,
+      "tag": "0003_legal_records",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1791463207783,
+      "tag": "0004_reviewer_declaration",
+      "breakpoints": true
     }
   ]
 }

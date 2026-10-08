@@ -31,9 +31,14 @@ export const DELETE = api<P>(async (req, { params }) => {
   const actor = await requireUser(req, "users.delete");
   const { user } = await targetUser(actor, z.string().uuid().parse(params.id));
   const [hasSubs] = await db.select({ id: schema.submissions.id }).from(schema.submissions).where(eq(schema.submissions.authorId, user.id)).limit(1);
+  // Personal data with no editorial-record value goes in every case (Privacy Policy → Your choices and rights).
+  await db.delete(schema.savedItems).where(eq(schema.savedItems.userId, user.id));
+  await db.delete(schema.applications).where(eq(schema.applications.userId, user.id));
+  await db.delete(schema.authTokens).where(eq(schema.authTokens.userId, user.id));
+  await db.delete(schema.sessions).where(eq(schema.sessions.userId, user.id));
+  await db.delete(schema.newsletterSubscribers).where(eq(schema.newsletterSubscribers.email, user.email));
   if (hasSubs) {
     await db.update(schema.users).set({ email: `deleted-${user.id}@deleted.invalid`, name: "Deleted user", status: "banned", passwordHash: "!", mfaSecret: null, mfaEnabled: false, statusReason: "Account deleted" }).where(eq(schema.users.id, user.id));
-    await db.update(schema.sessions).set({ revokedAt: new Date() }).where(eq(schema.sessions.userId, user.id));
     await db.delete(schema.profiles).where(eq(schema.profiles.userId, user.id));
   } else {
     const res = await db.delete(schema.users).where(eq(schema.users.id, user.id)).returning({ id: schema.users.id });

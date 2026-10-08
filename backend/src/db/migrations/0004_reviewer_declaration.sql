@@ -1,0 +1,1 @@
+ALTER TABLE "review_assignments" ADD COLUMN "declaration_accepted_at" timestamp with time zone;

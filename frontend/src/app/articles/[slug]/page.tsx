@@ -245,6 +245,22 @@ export default async function ArticlePage({ params }: Props) {
             </div>
           )}
 
+          {!!a.corrections?.length && (
+            <section className="corrections" aria-labelledby="corr-h" id="corrections">
+              <h2 id="corr-h">Corrections and updates</h2>
+              <ol role="list">
+                {a.corrections.map((c, i) => (
+                  <li key={i}>
+                    <span className={`corr-kind k-${c.kind}`}>{c.kind[0].toUpperCase() + c.kind.slice(1)}</span>
+                    <time dateTime={c.at}>{formatDate(c.at)}</time>
+                    <p>{c.text}</p>
+                  </li>
+                ))}
+              </ol>
+              <p className="corr-policy">How we handle errors: <Link href="/corrections">Corrections policy</Link>.</p>
+            </section>
+          )}
+
           <section className="provenance" aria-label="About this article">
             <p>
               <strong>From the archive.</strong> Originally published on PakStrategic on {formatDate(a.publishedAt)} by {a.author.name}. Text,

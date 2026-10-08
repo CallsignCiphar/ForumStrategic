@@ -3,7 +3,7 @@
 import { useParams } from "next/navigation";
 import { useState } from "react";
 import { ActionDialog, ErrorNote, Loading, StatusBadge } from "@/components/kit";
-import { SubmissionForm } from "@/components/SubmissionForm";
+import { Declaration, SubmissionForm } from "@/components/SubmissionForm";
 import { useToast } from "@/components/Toast";
 import { Card, PageHeader } from "@/components/ui";
 import { api, ApiError, fmtDate, STATUS_LABEL } from "@/lib/api";
@@ -18,21 +18,23 @@ export default function SubmissionPage() {
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const [dlg, setDlg] = useState<null | "withdraw">(null);
+  const [declared, setDeclared] = useState(false);
   if (error) return <ErrorNote error={error} />;
   if (!data) return <Loading />;
   const s = data.submission;
   const canEdit = s.status === "draft" || s.status === "revisions_requested";
   const latest = s.versions[0];
-  const act = async (action: string, note?: string) => { await api(`/submissions/${s.id}/actions`, { body: { action, note } }); await reload(); };
+  const act = async (action: string, note?: string, declaration?: boolean) => { await api(`/submissions/${s.id}/actions`, { body: { action, note, declaration } }); await reload(); };
 
   return (
     <>
       <PageHeader eyebrow={s.code} title={s.title} back={{ href: "/submissions", label: "My submissions" }}
         actions={<><StatusBadge status={s.status} />{canEdit && !editing && <button className="btn btn-ghost" onClick={() => setEditing(true)}>{s.status === "draft" ? "Edit draft" : "Revise"}</button>}
-          {s.status === "draft" && <button className="btn btn-primary" onClick={async () => { try { await act("submit"); toast("Submitted", "An editor will check it within 7 days."); } catch (e) { setErr((e as Error).message); } }}>Submit</button>}
+          {s.status === "draft" && <button className="btn btn-primary" disabled={!declared} title={declared ? undefined : "Confirm the declaration below first"} onClick={async () => { try { await act("submit", undefined, true); toast("Submitted", "An editor will check it within 7 days."); } catch (e) { setErr((e as Error).message); } }}>Submit</button>}
           {s.status === "revisions_requested" && <button className="btn btn-primary" onClick={async () => { try { await act("resubmit"); toast("Revision submitted"); } catch (e) { setErr((e as Error).message); } }}>Resubmit</button>}
           {["submitted", "desk_review", "in_review", "revisions_requested", "draft"].includes(s.status) && <button className="btn btn-text" onClick={() => setDlg("withdraw")}>Withdraw</button>}</>} />
       <ErrorNote error={err} />
+      {s.status === "draft" && !editing && <div className="alert alert-info" style={{ marginBottom: 16 }}><Declaration checked={declared} onChange={setDeclared} /></div>}
       {s.status === "revisions_requested" && <p className="alert alert-info" style={{ marginBottom: 16 }}>The editors asked for revisions — see the note in the timeline and the reviews below. Choose “Revise”, save your new version, then “Resubmit”.</p>}
 
       <div className="grid-main">

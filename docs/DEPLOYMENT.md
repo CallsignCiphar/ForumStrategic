@@ -2,6 +2,8 @@
 
 This is a runbook for the person or AI agent doing the deployment. Follow it top to bottom. Every step says what to do and how to check it worked.
 
+> **Agents:** read [`AGENTS.md`](../AGENTS.md) first. Record your progress in the **H rows** of [`docs/STATUS.md`](STATUS.md) (✅ Implemented / 🟡 Partial / ❌ Not implemented / 👤 Needs owner) as each step's check passes. If a step here turns out to be wrong, fix this document too.
+
 - **Domain:** `forumstrategic.com` (registered at **Namecheap**)
 - **Server:** a VPS running **Coolify v4**
 - **Code:** the private Git repository containing this file
@@ -54,6 +56,11 @@ Browser ──────► │ api       (api.: images, search, newsletter) �
 | OS | Ubuntu 22.04 / 24.04 LTS with Coolify v4 installed | |
 
 - **Builds run on the server.** A Next.js build needs about 3 GB RAM. On a 4 GB server, deploy the apps **one at a time**.
+- **Log rotation (required by the Privacy Policy).** Create `/etc/docker/daemon.json` with the content below, then run `systemctl restart docker` (or reboot) **before** deploying. This caps every container's logs, so old entries are overwritten:
+  ```json
+  { "log-driver": "json-file", "log-opts": { "max-size": "10m", "max-file": "3" } }
+  ```
+  Leave Traefik access logs **off** (Coolify's default). If you turn them on for debugging, turn them off again.
 - **Firewall:**
   - Open only `22` (SSH), `80` and `443`.
   - Coolify's dashboard port `8000`: restrict it to your IP, or give Coolify its own domain (optional DNS record in §2) and close 8000.
@@ -172,7 +179,7 @@ Database passwords use `-hex` because they go inside connection URLs.
    ```
 4. **Set up backups.**
    1. Coolify → **S3 Storages** → add a bucket. Backblaze B2, Cloudflare R2, Wasabi and AWS all work.
-   2. Database resource → **Backups** → daily schedule, at least 14 days kept, destination = that bucket.
+   2. Database resource → **Backups** → daily schedule, **keep 30 backups** (the Privacy Policy says backups are kept up to 30 days, then overwritten), destination = that bucket.
    3. Run one backup now, and **test a restore** into a scratch database once.
 
 The connection strings for the API:
@@ -338,7 +345,7 @@ scp dist/psf-archive-*.tar.gz root@<vps>:/tmp/
 
 ## 9. Launch day: let search engines in
 
-Only after the preview content is replaced and the legal pages are written (`docs/WIRING-CHECKLIST.md`):
+Only after the preview content is replaced or hidden and counsel has reviewed the policies (`docs/STATUS.md` H9, I3):
 
 1. Website → `ALLOW_INDEXING=true` → **Redeploy**.
 2. Google Search Console:
@@ -366,8 +373,8 @@ Only after the preview content is replaced and the legal pages are written (`doc
 ## 11. Known limits at deployment time
 
 - **Email needs its provider key.** Until `RESEND_API_KEY` (or `SMTP_URL`) is set, emails are queued but **not sent**. Unverified users can sign in but cannot submit. Setup: `docs/EMAIL-SETUP.md`.
-- **Research, trackers, OSINT, knowledge base and editorial board still use bundled preview content.** Fix this before indexing (wiring checklist B).
-- **Legal pages are written** (`/privacy`, `/cookies`, `/terms`, `/editorial-policy`, `/corrections`). Have a lawyer review them before launch. The governing-law clause names Pakistan generally; add the city if you want.
+- **Research, trackers, OSINT, knowledge base and editorial board still use bundled preview content.** Fix this before indexing (`docs/STATUS.md` B1–B13).
+- **Eight policy pages are live** (`/privacy`, `/cookies`, `/terms`, `/disclaimer`, `/copyright`, `/contributor-agreement`, `/editorial-policy`, `/corrections`). Have Pakistani counsel review them before launch (STATUS I3). Their promises depend on deployment steps here: log rotation (§1) and 30-day backups (§5). See `docs/LEGAL-COMPLIANCE.md`.
 - **Security hardening still pending** (`docs/GAP-ANALYSIS.md`): CSP/HSTS headers, a neutral sign-up response, lockout abuse protection, mandatory staff 2FA, clean-up jobs.
 - **Single instance per app.**
 
@@ -382,4 +389,6 @@ Only after the preview content is replaced and the legal pages are written (`doc
 | `backend/.env.example`, `frontend/.env.example`, `portal/.env.example` | Every variable, explained |
 | `docs/ARCHIVE-IMPORT.md` | Getting the ~525 archive articles onto the live server |
 | `docs/EMAIL-SETUP.md` | Free email sending and receiving, DNS records, anti-spam checklist |
-| `docs/WIRING-CHECKLIST.md` | What is still static or not connected yet |
+| `docs/STATUS.md` | Master work list: what's implemented, partial or missing (update it as you go) |
+| `docs/LEGAL-COMPLIANCE.md` | Every promise in the public policies and what makes it true |
+| `AGENTS.md` | Rules for AI agents working on this repo |

@@ -39,7 +39,7 @@ export default function SignupPage() {
           <input type="password" name="password" autoComplete="new-password" required minLength={10} maxLength={128} value={pw} onChange={(e) => setPw(e.target.value)} aria-describedby="pw-hint" />
           <span id="pw-hint" className="small muted">At least 10 characters. A short phrase is easiest to remember. Strength: {["—", "too short", "okay", "strong"][strength]}</span>
         </label>
-        <label className="check"><input type="checkbox" name="terms" required /> I agree to the <a href={`${SITE_URL}/terms`} target="_blank" rel="noopener">terms</a> and <a href={`${SITE_URL}/privacy`} target="_blank" rel="noopener">privacy policy</a>.</label>
+        <label className="check"><input type="checkbox" name="terms" required /> I am 16 or over, and I agree to the <a href={`${SITE_URL}/terms`} target="_blank" rel="noopener">Terms of Use</a> and <a href={`${SITE_URL}/privacy`} target="_blank" rel="noopener">Privacy Policy</a>.</label>
         <button className="btn btn-primary btn-block" type="submit" disabled={busy}>{busy ? "Creating account…" : "Create account"}</button>
       </form>
       <p className="muted center">Already have an account? <Link href="/login">Sign in</Link></p>

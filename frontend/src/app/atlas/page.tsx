@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { AtlasMap } from "@/components/atlas/AtlasMap";
 import { Breadcrumbs } from "@/components/PageParts";
@@ -28,7 +29,10 @@ export default async function AtlasPage() {
           </div>
         </div>
         <AtlasMap data={data} />
-        <p className="atlas-foot">Locations and zones are approximate. No borders are drawn; disputed territory is shown as disputed.</p>
+        <p className="atlas-foot">
+          Illustrative only: locations and zones are approximate and no borders are drawn. The final status of Jammu and Kashmir is yet to be determined in
+          accordance with the relevant UN Security Council resolutions. Assessments are based on public information — see our <Link href="/disclaimer#maps">Disclaimer</Link>.
+        </p>
       </div>
       <JsonLd data={{
         "@context": "https://schema.org", "@type": "CollectionPage", name: "PSF Atlas", url: siteUrl("/atlas"),

@@ -1,5 +1,7 @@
 # Overnight report
 
+> **Historical report.** For current status see [`docs/STATUS.md`](STATUS.md).
+
 You asked me to finish the frontend and the backend, connect them, and test sign-in, accounts and moderation. You also asked me to add realistic preview content without "demo" labels, build an iPhone app mock and make a marketing video. I made the decisions myself. This page lists what was done, what wasn't, and what needs you.
 
 ## Quick start

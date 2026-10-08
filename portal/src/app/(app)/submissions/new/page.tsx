@@ -28,12 +28,12 @@ function NewSubmission() {
       <Card>
         <SubmissionForm
           initial={{ type, title: "", abstract: "", areaTopic: "defence", areaSub: "land", keywords: [], body: "" }}
-          submitLabel="Submit to the editors" error={err} busy={busy}
+          submitLabel="Submit to the editors" error={err} busy={busy} declaration
           onSave={async (d, intent) => {
             setBusy(true); setErr(null);
             try {
               const { submission } = await api<{ submission: { id: string; code: string } }>("/submissions", { body: { ...d, callSlug: call } });
-              if (intent === "submit") await api(`/submissions/${submission.id}/actions`, { body: { action: "submit" } });
+              if (intent === "submit") await api(`/submissions/${submission.id}/actions`, { body: { action: "submit", declaration: true } });
               flash(intent === "submit" ? "Submitted" : "Draft saved", `${submission.code} — ${intent === "submit" ? "an editor will check it within 7 days." : "keep editing any time."}`);
               router.push(`/submissions/${submission.id}`);
             } catch (e) { setErr((e as ApiError).message); setBusy(false); }

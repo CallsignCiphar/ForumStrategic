@@ -12,6 +12,8 @@ const Input = z.discriminatedUnion("action", [
   z.object({
     action: z.literal("submit"),
     recommendation: z.enum(["accept", "minor_revisions", "major_revisions", "reject"]),
+    /** Confidentiality, no AI uploads, no conflict of interest (Contributor Agreement → Peer review). */
+    declaration: z.literal(true, { message: "Confirm the reviewer declaration before submitting." }),
     commentsToAuthor: z.string().trim().min(100, "Comments to the author should be at least 100 characters.").max(20_000),
     commentsToEditor: z.string().trim().max(5000).optional(),
   }),
@@ -34,7 +36,7 @@ export const POST = api<{ id: string }>(async (req, { params }) => {
     await done("review_declined");
   } else {
     if (a.status !== "accepted") throw bad("Accept the invitation before submitting a review.");
-    await db.update(schema.reviewAssignments).set({ status: "submitted", recommendation: input.recommendation, commentsToAuthor: input.commentsToAuthor, commentsToEditor: input.commentsToEditor ?? null, submittedAt: new Date() }).where(eq(schema.reviewAssignments.id, id));
+    await db.update(schema.reviewAssignments).set({ status: "submitted", recommendation: input.recommendation, commentsToAuthor: input.commentsToAuthor, commentsToEditor: input.commentsToEditor ?? null, submittedAt: new Date(), declarationAcceptedAt: new Date() }).where(eq(schema.reviewAssignments.id, id));
     await done("review_submitted", true);
   }
   await audit(req, u, `review.${input.action}`, { type: "review", id });

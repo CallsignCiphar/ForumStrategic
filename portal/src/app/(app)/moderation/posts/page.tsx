@@ -20,6 +20,7 @@ export default function ContentManager() {
   const { data, error, loading, reload } = useApi<{ posts: Post[]; counts: Record<string, number> }>(`/admin/posts?status=${status}${q ? `&q=${encodeURIComponent(q)}` : ""}`);
   const [dlg, setDlg] = useState<{ post: Post; to: string } | null>(null);
   const [edit, setEdit] = useState<Post | null>(null);
+  const [fix, setFix] = useState<Post | null>(null);
   const isAdmin = can("users.ban");
 
   const set = async (p: Post, to: string, note?: string) => {
@@ -62,6 +63,7 @@ export default function ContentManager() {
                   <td>
                     <div className="actions-inline">
                       {can("posts.edit") && <button className="btn btn-text btn-sm" onClick={() => setEdit(p)}>Edit</button>}
+                      {can("posts.edit") && p.status === "published" && <button className="btn btn-text btn-sm" onClick={() => setFix(p)}>Correction</button>}
                       {can("posts.moderate") && p.status === "published" && <button className="btn btn-warn btn-sm" onClick={() => setDlg({ post: p, to: "under_review" })}>Hide</button>}
                       {can("posts.moderate") && ["under_review", "archived", "draft", "in_review"].includes(p.status) && <button className="btn btn-primary btn-sm" onClick={() => setDlg({ post: p, to: "published" })}>Restore</button>}
                       {can("posts.moderate") && p.status === "published" && <button className="btn btn-text btn-sm" onClick={() => setDlg({ post: p, to: "archived" })}>Archive</button>}
@@ -79,6 +81,7 @@ export default function ContentManager() {
         )}
       </Card>
       {dlg && <ActionDialog {...DIALOG[dlg.to]} needNote={DIALOG[dlg.to].note} onClose={() => setDlg(null)} onConfirm={(n) => set(dlg.post, dlg.to, n)} />}
+      {fix && <AddCorrection post={fix} onClose={() => setFix(null)} onSaved={() => { setFix(null); reload(); toast("Correction published", "A dated note now appears at the end of the article."); }} />}
       {edit && <EditPost post={edit} onClose={() => setEdit(null)} onSaved={() => { setEdit(null); reload(); toast("Saved", "The website updates immediately."); }} />}
     </>
   );
@@ -114,6 +117,34 @@ function EditPost({ post, onClose, onSaved }: { post: Post; onClose: () => void;
             <div className="modal-actions"><button type="button" className="btn btn-ghost" onClick={onClose}>Cancel</button><button className="btn btn-primary" type="submit">Save changes</button></div>
           </form>
         )}
+      </div>
+    </div>
+  );
+}
+
+/** Public, dated correction note (Corrections policy). Append-only: notes can't be edited or removed afterwards. */
+function AddCorrection({ post, onClose, onSaved }: { post: Post; onClose: () => void; onSaved: () => void }) {
+  const [err, setErr] = useState<string | null>(null);
+  return (
+    <div className="modal-back" onClick={(e) => e.target === e.currentTarget && onClose()}>
+      <div className="modal" role="dialog" aria-modal="true" aria-labelledby="ac-h">
+        <h2 id="ac-h">Add a correction note</h2>
+        <p className="small muted">For “{post.title}”. The note is published at the end of the article with today’s date and can’t be edited or removed later. Fix the text itself separately if needed.</p>
+        <form className="form" onSubmit={async (e) => {
+          e.preventDefault();
+          const f = new FormData(e.currentTarget);
+          try { await api(`/admin/posts/${post.id}/corrections`, { body: { kind: f.get("kind"), text: f.get("text") } }); onSaved(); }
+          catch (ex) { setErr((ex as Error).message); }
+        }}>
+          <ErrorNote error={err} />
+          <label>Type<select name="kind" defaultValue="correction">
+            <option value="correction">Correction — a factual error was fixed</option>
+            <option value="clarification">Clarification — wording could mislead</option>
+            <option value="update">Update — new information added</option>
+          </select></label>
+          <label>Public note<textarea name="text" rows={4} minLength={10} maxLength={1500} required placeholder="An earlier version of this article said the exercise took place in 2021. It took place in 2022." /></label>
+          <div className="modal-actions"><button type="button" className="btn btn-ghost" onClick={onClose}>Cancel</button><button className="btn btn-primary" type="submit">Publish note</button></div>
+        </form>
       </div>
     </div>
   );

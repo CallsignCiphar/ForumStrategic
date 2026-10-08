@@ -1,5 +1,7 @@
 # PSF platform — gap analysis
 
+> **Historical snapshot (8 Oct 2026).** The live work list is [`docs/STATUS.md`](STATUS.md); many items below have since been done. Don't update this file. Update STATUS.md instead.
+
 Based on the code as it stands and live checks of the running system on 8 Oct 2026. The checks covered page responses, security headers, search, which pages still read mock files, and repository state.
 
 **Owner key** — **Me:** I can build it now. **You:** needs your decision, an account or money. **Both:** I build it once you decide or provide something.

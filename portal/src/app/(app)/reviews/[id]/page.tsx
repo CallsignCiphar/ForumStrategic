@@ -6,7 +6,7 @@ import { ActionDialog, ErrorNote, Loading, StatusBadge } from "@/components/kit"
 import { Manuscript, type SubView } from "@/components/SubmissionParts";
 import { useToast } from "@/components/Toast";
 import { Card, PageHeader } from "@/components/ui";
-import { api, ApiError, fmtDate } from "@/lib/api";
+import { api, ApiError, fmtDate, SITE_URL } from "@/lib/api";
 import { useApi } from "@/lib/session";
 
 type R = { id: string; status: string; dueAt: string | null; submissionId: string; recommendation: string | null; commentsToAuthor: string | null; commentsToEditor: string | null; submission: { id: string } };
@@ -46,7 +46,7 @@ export default function ReviewWorkspace() {
         <div className="stack">
           {r.status === "accepted" && (
             <Card title="Your review">
-              <form className="form" onSubmit={(e) => { e.preventDefault(); send({ action: "submit", recommendation: rec, commentsToAuthor: toAuthor, commentsToEditor: toEditor || undefined }).then(() => toast("Review submitted", "Thank you — the editor has been notified.")).catch(() => undefined); }}>
+              <form className="form" onSubmit={(e) => { e.preventDefault(); send({ action: "submit", recommendation: rec, commentsToAuthor: toAuthor, commentsToEditor: toEditor || undefined, declaration: true }).then(() => toast("Review submitted", "Thank you — the editor has been notified.")).catch(() => undefined); }}>
                 <fieldset><legend className="field-label">Recommendation</legend>
                   <div className="rec-grid">{RECS.map(([k, l]) => <button key={k} type="button" className={`rec rec-${k.split("_")[0]}`} aria-pressed={rec === k} onClick={() => setRec(k)}>{l}</button>)}</div>
                 </fieldset>
@@ -54,6 +54,10 @@ export default function ReviewWorkspace() {
                   <textarea rows={10} value={toAuthor} onChange={(e) => setToAuthor(e.target.value)} minLength={100} required />
                 </label>
                 <label>Confidential note to the editor (optional)<textarea rows={4} value={toEditor} onChange={(e) => setToEditor(e.target.value)} /></label>
+                <label className="check declaration">
+                  <input type="checkbox" required />
+                  <span>I have kept this manuscript and my review confidential, I have not uploaded either to an AI tool or other third-party service, and I have no conflict of interest with this work (<a href={`${SITE_URL}/contributor-agreement#review`} target="_blank" rel="noopener">reviewer terms</a>).</span>
+                </label>
                 <button className="btn btn-primary" type="submit" disabled={!rec || toAuthor.length < 100}>Submit review</button>
                 {toAuthor.length > 0 && toAuthor.length < 100 && <p className="small muted">{100 - toAuthor.length} more characters needed.</p>}
               </form>

@@ -16,6 +16,11 @@ export const INFO_PAGES: InfoPage[] = [
     willContain: ["A route for reporting factual errors", "How and where corrections are noted on articles", "Expected response times"],
   },
   {
+    slug: "contributor-agreement", title: "Contributor Agreement", group: "publication",
+    summary: "The terms that apply when you submit work to PSF.",
+    willContain: [],
+  },
+  {
     slug: "publish-with-us", title: "Publish with us", group: "publication",
     summary: "Guidance for contributors who want to write for PSF.",
     willContain: ["Accepted subjects and formats", "Citation requirements", "What information editors need from authors", "A working submission route and response expectations"],
@@ -43,6 +48,16 @@ export const INFO_PAGES: InfoPage[] = [
   {
     slug: "cookies", title: "Cookies", group: "legal",
     summary: "The one cookie we use, and why there is no cookie banner.",
+    willContain: [],
+  },
+  {
+    slug: "disclaimer", title: "Disclaimer", group: "legal",
+    summary: "Limits on what PSF's journalism, assessments and maps are.",
+    willContain: [],
+  },
+  {
+    slug: "copyright", title: "Copyright & takedown", group: "legal",
+    summary: "Reporting infringing or unlawful content.",
     willContain: [],
   },
   {

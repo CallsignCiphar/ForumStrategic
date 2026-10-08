@@ -76,7 +76,11 @@ export type ArticleDetail = ArticleSummary & {
   hashtags: string[];
   /** Archival PDF of the original publication, when one was recovered. */
   pdfUrl?: string | null;
+  /** Public correction notes, oldest first (Corrections policy). */
+  corrections?: CorrectionNote[];
 };
+
+export type CorrectionNote = { at: string; kind: "correction" | "clarification" | "update"; text: string };
 
 export type Subtopic = { slug: string; name: string; description: string };
 export type Topic = { slug: string; name: string; description: string; subtopics: Subtopic[] };

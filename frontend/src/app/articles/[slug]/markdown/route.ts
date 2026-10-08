@@ -1,4 +1,5 @@
 import { api } from "@/lib/api";
+import { blockText } from "@/lib/blocks";
 import { articleHref, siteUrl } from "@/lib/site";
 
 export const revalidate = 300;
@@ -16,7 +17,14 @@ export async function GET(_req: Request, ctx: { params: Promise<{ slug: string }
   const body =
     a.status === "full"
       ? a.blocks
-          .map((b) => (b.type === "paragraph" ? b.text : `![${b.image.alt || b.image.caption || ""}](${b.image.url})${b.image.caption ? `\n*${b.image.caption}*` : ""}`))
+          .map((b) => {
+            if (b.type === "heading") return `${"#".repeat(b.level)} ${b.text}`;
+            if (b.type === "quote") return `> ${b.text}`;
+            if (b.type === "image") return `![${b.image.alt || b.image.caption || ""}](${b.image.url})${b.image.caption ? `\n*${b.image.caption}*` : ""}`;
+            if (b.type === "gallery") return b.images.map((g) => `![${g.alt || g.caption || ""}](${g.url})`).join("\n") + (b.caption ? `\n*${b.caption}*` : "");
+            return blockText(b);
+          })
+          .filter(Boolean)
           .join("\n\n")
       : `${a.summary}\n\n_Full text is being restored. Archived original: ${a.provenance.archiveUrl}_`;
   const md = [

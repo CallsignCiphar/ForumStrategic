@@ -97,7 +97,9 @@ export default async function ArticlePage({ params }: Props) {
     ...(sub ? [{ name: sub.name, href: topicHref(a.topic.slug, sub.slug) }] : []),
     { name: a.title, href: articleHref(a.slug) },
   ];
-  const headings = a.blocks.filter((b): b is Extract<Block, { type: "paragraph" }> => isHeading(b)).map((b) => ({ id: slugId(b.text), text: b.text.replace(/:\s*$/, "") }));
+  const headings = a.blocks
+    .filter((b): b is Extract<Block, { type: "paragraph" | "heading" }> => b.type === "heading" ? b.level === 2 : isHeading(b))
+    .map((b) => ({ id: slugId(b.text), text: b.text.replace(/:\s*$/, "") }));
   const firstParagraph = a.blocks.findIndex((b) => b.type === "paragraph" && !isHeading(b));
 
   return (
@@ -170,19 +172,61 @@ export default async function ArticlePage({ params }: Props) {
           {a.status === "full" ? (
             <div className="prose">
               {a.blocks.map((b, i) => {
-                if (b.type === "image") {
-                  return (
-                    <figure key={i}>
-                      <Image src={b.image.url} alt={b.image.alt || ""} width={b.image.width} height={b.image.height} sizes="(max-width: 760px) 100vw, 720px" />
-                      {b.image.caption && <figcaption>{b.image.caption}</figcaption>}
-                    </figure>
-                  );
+                switch (b.type) {
+                  case "image":
+                    return (
+                      <figure key={i}>
+                        <Image src={b.image.url} alt={b.image.alt || ""} width={b.image.width} height={b.image.height} sizes="(max-width: 760px) 100vw, 720px" />
+                        {b.image.caption && <figcaption>{b.image.caption}</figcaption>}
+                      </figure>
+                    );
+                  case "gallery":
+                    return (
+                      <figure key={i} className={`prose-gallery n${Math.min(b.images.length, 4)}`}>
+                        <div>
+                          {b.images.map((g, j) => (
+                            <Image key={j} src={g.url} alt={g.alt || g.caption || ""} width={g.width} height={g.height} sizes="(max-width: 760px) 50vw, 360px" />
+                          ))}
+                        </div>
+                        {b.caption && <figcaption>{b.caption}</figcaption>}
+                      </figure>
+                    );
+                  case "heading": {
+                    const H = `h${b.level}` as "h2" | "h3" | "h4";
+                    return <H key={i} id={b.level === 2 ? slugId(b.text) : undefined}>{b.text}</H>;
+                  }
+                  case "list": {
+                    const L = b.ordered ? "ol" : "ul";
+                    return <L key={i}>{b.items.map((it, j) => <li key={j} dangerouslySetInnerHTML={{ __html: it.html }} />)}</L>;
+                  }
+                  case "quote":
+                    return <blockquote key={i} dangerouslySetInnerHTML={{ __html: b.html }} />;
+                  case "table":
+                    return (
+                      <div key={i} className="prose-table" role="region" aria-label="Table" tabIndex={0}>
+                        <table>
+                          <tbody>
+                            {b.rows.map((r, j) => (
+                              <tr key={j}>{r.map((c, k) => { const C = c.header ? "th" : "td"; return <C key={k} colSpan={c.colspan} rowSpan={c.rowspan}>{c.text}</C>; })}</tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    );
+                  case "embed":
+                    return (
+                      <p key={i} className="prose-embed">
+                        <a href={`https://web.archive.org/web/2024/${b.url}`} rel="noopener nofollow" target="_blank">
+                          {b.kind === "video" ? "▶ Video" : "Linked media"} from the original article{b.title ? `: ${b.title}` : ""} (archived copy)
+                        </a>
+                      </p>
+                    );
+                  case "paragraph":
+                    if (isHeading(b)) return <h2 key={i} id={slugId(b.text)}>{b.text.replace(/:\s*$/, "")}</h2>;
+                    return <p key={i} className={i === firstParagraph ? "lead-para" : undefined} dangerouslySetInnerHTML={{ __html: b.html }} />;
+                  default:
+                    return null;
                 }
-                if (b.type !== "paragraph") return null;
-                if (isHeading(b)) {
-                  return <h2 key={i} id={slugId(b.text)}>{b.text.replace(/:\s*$/, "")}</h2>;
-                }
-                return <p key={i} className={i === firstParagraph ? "lead-para" : undefined} dangerouslySetInnerHTML={{ __html: b.html }} />;
               })}
             </div>
           ) : (
@@ -205,7 +249,8 @@ export default async function ArticlePage({ params }: Props) {
             <p>
               <strong>From the archive.</strong> Originally published on PakStrategic on {formatDate(a.publishedAt)} by {a.author.name}. Text,
               dates and image captions are reproduced as originally published.{" "}
-              <a href={a.provenance.archiveUrl} rel="noopener nofollow" target="_blank">View the archived original</a>.
+              <a href={a.provenance.archiveUrl} rel="noopener nofollow" target="_blank">View the archived original</a>
+              {a.pdfUrl && <> or <a href={a.pdfUrl} target="_blank" rel="noopener">download the archival PDF</a></>}.
             </p>
             <ReportButton slug={a.slug} />
           </section>

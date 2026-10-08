@@ -87,9 +87,15 @@ export const emailOutbox = pgTable("email_outbox", {
   kind: text("kind").notNull(),
   subject: text("subject").notNull(),
   body: text("body").notNull(),
+  headers: jsonb("headers").$type<Record<string, string>>(),
   createdAt: now("created_at"),
   sentAt: ts("sent_at"),
-});
+  // Delivery bookkeeping: retries with backoff; next_attempt_at doubles as a short send lease.
+  attempts: integer("attempts").notNull().default(0),
+  nextAttemptAt: now("next_attempt_at"),
+  lastError: text("last_error"),
+  providerId: text("provider_id"),
+}, (t) => [index("email_outbox_pending_idx").on(t.nextAttemptAt).where(sql`sent_at IS NULL`)]);
 
 /* --------------------------------------------------------------- applications */
 

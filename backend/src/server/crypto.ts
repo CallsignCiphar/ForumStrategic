@@ -1,4 +1,4 @@
-import { createCipheriv, createDecipheriv, createHash, hkdfSync, randomBytes, timingSafeEqual } from "node:crypto";
+import { createCipheriv, createDecipheriv, createHash, createHmac, hkdfSync, randomBytes, timingSafeEqual } from "node:crypto";
 
 const secret = () => {
   const s = process.env.SESSION_SECRET;
@@ -29,3 +29,8 @@ export function decrypt(payload: string) {
   d.setAuthTag(tag);
   return Buffer.concat([d.update(enc), d.final()]).toString("utf8");
 }
+
+const signKey = () => Buffer.from(hkdfSync("sha256", secret(), "psf-salt", "psf-link-signing", 32));
+/** Stateless signature for emailed links (newsletter confirm / unsubscribe). */
+export const signValue = (purpose: string, value: string) =>
+  createHmac("sha256", signKey()).update(`${purpose}:${value}`).digest("base64url").slice(0, 32);

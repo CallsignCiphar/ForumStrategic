@@ -1,4 +1,4 @@
-# Local infrastructure for PSF. Production uses a managed Postgres.
+# Local infrastructure for PSF (development only; production is described in docs/DEPLOYMENT.md).
 services:
   postgres:
     image: postgres:17-alpine
@@ -17,5 +17,13 @@ services:
       test: ["CMD-SHELL", "pg_isready -U psf_owner -d psf"]
       interval: 5s
       retries: 10
+  # Catches every email the API sends in development: inbox at http://localhost:8025
+  # (backend/.env.local: SMTP_URL=smtp://127.0.0.1:1025). Nothing reaches real inboxes.
+  mailpit:
+    image: axllent/mailpit:v1.27
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:1025:1025"
+      - "127.0.0.1:8025:8025"
 volumes:
   psf-pg:

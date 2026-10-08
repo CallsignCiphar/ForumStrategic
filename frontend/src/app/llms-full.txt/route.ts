@@ -1,4 +1,5 @@
 import { api } from "@/lib/api";
+import { blockText } from "@/lib/blocks";
 import { allSummaries, llmsHeader } from "@/lib/llms";
 import { articleHref, siteUrl } from "@/lib/site";
 
@@ -11,7 +12,8 @@ export async function GET() {
   for (const a of full) {
     if (!a) continue;
     const body = a.blocks
-      .map((b) => (b.type === "paragraph" ? b.text : `[Image: ${b.image.caption || b.image.alt || "untitled"}]`))
+      .map((b) => (b.type === "image" ? `[Image: ${b.image.caption || b.image.alt || "untitled"}]` : blockText(b)))
+      .filter(Boolean)
       .join("\n\n");
     parts.push(
       "---",

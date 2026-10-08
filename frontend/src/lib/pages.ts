@@ -1,7 +1,6 @@
 /**
- * Supporting pages linked from the footer. Their final copy needs owner
- * approval, so each renders an honest placeholder describing what it will
- * contain and is excluded from indexing until approved.
+ * Supporting pages linked from the footer. Pages with a written policy in lib/policies.ts
+ * render it; the rest show an honest placeholder and stay out of search until written.
  */
 export type InfoPage = { slug: string; title: string; group: "publication" | "work" | "legal"; summary: string; willContain: string[] };
 
@@ -40,6 +39,11 @@ export const INFO_PAGES: InfoPage[] = [
     slug: "privacy", title: "Privacy", group: "legal",
     summary: "What data the site collects and why.",
     willContain: ["Newsletter data handling with the chosen provider", "Analytics and cookies, if used", "Reader rights and contact route"],
+  },
+  {
+    slug: "cookies", title: "Cookies", group: "legal",
+    summary: "The one cookie we use, and why there is no cookie banner.",
+    willContain: [],
   },
   {
     slug: "terms", title: "Terms of use", group: "legal",

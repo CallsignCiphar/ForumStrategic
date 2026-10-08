@@ -18,11 +18,11 @@ Audited against the code on 8 Oct 2026. Paths are relative to the repository roo
 
 | # | Feature | Status | Where | What's missing | Done when |
 |---|---|---|---|---|---|
-| A1 | **Email delivery** (verification, password reset, review invites, decisions) | ⚪ | `backend/src/server/mail.ts` writes rows to `email_outbox`; nothing sends them | Choose a provider (Resend, Postmark, SES or SMTP). Add a sender worker (cron route or interval) that reads unsent outbox rows, sends them, marks them sent and retries with backoff. Add `MAIL_PROVIDER_KEY` and `MAIL_FROM`. Set up SPF, DKIM and DMARC on the domain | Signing up in production delivers a verification email; the link verifies; "Forgot password" delivers a working link; the outbox has no unsent rows older than 5 minutes |
+| A1 | **Email delivery** (verification, password reset, review invites, decisions, briefing confirmation) | 🟡 | ✅ Built and tested: outbox + immediate send + retries, Resend or any SMTP, HTML + text, double opt-in. **Needs the owner's provider key and DNS records** (`docs/EMAIL-SETUP.md`) | Add `RESEND_API_KEY` and the DNS records | A production sign-up lands in a Gmail inbox with SPF, DKIM and DMARC passing |
 | A2 | Sign-up | ✅ | Portal `/signup` → `POST /v1/auth/signup` | Neutral response (it currently says the email already exists), CAPTCHA (Turnstile) | Signing up with an existing email gives the same message as a new one |
 | A3 | Email verification | 🟡 | `/verify` page + `POST /v1/auth/verify-email` work, but depend on A1 | A1. Optionally an admin "mark as verified" button on Admin → Users → user | A new user can verify without database access |
 | A4 | Sign-in, 2FA, sessions, sign-out | ✅ | Portal `/login`, Account page | Mandatory 2FA for editor and above; lockout bypass with a valid 2FA code | — |
-| A5 | Forgot or reset password | 🟡 | Works, but the email is never sent (A1) | A1 | Reset works end to end in production |
+| A5 | Forgot or reset password | 🟡 | Works and tested locally; production needs A1's provider key | A1 | Reset works end to end in production |
 | A6 | **Account on the public website** | 🟡 | `/account` just redirects to the Portal. The header shows "My account" only when the cookie is shared (`COOKIE_DOMAIN`) | Decide whether readers manage their account on the site (profile, saved items, newsletter, follows) or in the Portal. Recommended: a light `/account` page on the site using the existing `/v1/auth/*` and `/v1/me/*` endpoints | A reader never has to visit the Portal |
 | A7 | Sign-in and sign-up links on the site | ✅ | Header links to `NEXT_PUBLIC_PORTAL_URL/login` | Pass `?next=` back to the page the reader came from | After signing in, the reader returns to where they were |
 | A8 | Profile (name, bio, public profile) | 🟡 | `GET`/`PATCH /v1/me/profile` and the Portal Account page work. Public scholar pages don't read it (see B3) | Connect B3 | Editing a bio changes the public profile page |
@@ -48,17 +48,19 @@ These pages show bundled, **fictional preview content** to every visitor. It is 
 | B12 | Topics and sections | 🟡 | `backend/src/lib/taxonomy.ts` (code) | Admin screen + table, if editors need to change topics without a deploy | Optional |
 | B13 | App preview: `/app-preview` | 🔴 | Mock data plus live articles | Marketing page only. Hide it in production (`noindex`, or remove the route) | Not public, or clearly a product page |
 | B14 | Design concepts: `/concepts/*` | 🔴 | `app/concepts/data.ts` | **Delete before launch** (internal design explorations) | The route returns 404 |
-| B15 | Info and legal pages: `/privacy`, `/terms`, `/editorial-policy`, `/corrections`, `/contact`, etc. | 🔴 | `frontend/src/lib/pages.ts`. `/privacy` says "Copy awaiting editorial approval" | Write the real copy (owner and legal). Optionally make them editable pages in the Portal | Real policy text; the sign-up form links to it |
+| B15 | Legal and policy pages | ✅ | `/privacy`, `/cookies`, `/terms`, `/editorial-policy`, `/corrections` written and designed (`frontend/src/lib/policies.ts`). `/contact`, `/collaborations`, `/advertising`, `/publish-with-us` are still placeholders | Lawyer review; write the remaining four | Counsel has approved the policies |
 
 ## B+. Article archive (≈525 recovered PakStrategic articles)
 
 | # | Feature | Status | Where | Build | Done when |
 |---|---|---|---|---|---|
 | B16 | Archive on the live server | 🟡 | Packaging, upload and import are ready and tested (`docs/ARCHIVE-IMPORT.md`); not yet run in production | Run it after the first deploy | `/v1/health` reports ~421 articles |
-| B17 | **Lists, headings, galleries, embeds and tables in archive articles** | ⚪ | `backend/src/lib/content.ts` renders only paragraphs and single images; ~1,190 blocks are dropped | Extend the `Block` contract and the article renderer | Lists and headings appear on archive article pages |
-| B18 | Page-chrome lines ("Admin PSF … 2 months ago") | ⚪ | 118 archive articles | Strip them in the loader | No stray byline/date paragraph at the top |
-| B19 | Archive PDFs | ⚪ | Stored on the volume, not served | Serve `article.pdf` + "Download PDF" link | Each archive article offers its PDF |
+| B17 | Lists, headings, galleries, embeds and tables in archive articles | ✅ | Rendered (8 Oct 2026) | — | — |
+| B18 | Page-chrome lines ("Admin PSF … 2 months ago") | ✅ | Removed by the loader | — | — |
+| B19 | Archive PDFs | ✅ | Served, and linked from each article | — | — |
 | B20 | Archive bylines and topics | 🟡 | Missing or "Admin PSF" bylines show as **PSF Desk**; ~200 articles default to National affairs | Owner byline decision; review the category → topic map | Bylines approved; topics reviewed |
+
+| B21 | Correction notes on articles | ⚪ | The Corrections policy promises a dated note at the end of a corrected article; editors can't add one yet | `corrections` field on posts + Portal form + display on the article | An editor adds a correction and it shows on the article with its date |
 
 ## C. Reader features that only half work
 
@@ -66,7 +68,7 @@ These pages show bundled, **fictional preview content** to every visitor. It is 
 |---|---|---|---|---|---|
 | C1 | **Save / reading list** | 🟡 | `frontend/src/components/research/useSaved.ts` stores items in **localStorage** (this browser only). The API `GET/POST/DELETE /v1/me/saved` (kinds `paper`, `article`) already exists | When signed in, `useSaved` uses `/api/v1/me/saved` and merges local items on first sign-in; signed-out readers keep localStorage | Saving on a laptop shows up on a phone after signing in |
 | C2 | **Follow** (trackers, flashpoints) | ⚪ | `frontend/src/components/FollowButton.tsx`: a local toggle only, forgotten on reload | `follows` table + `POST/DELETE /v1/me/follows` + alert delivery (email digest first, push later). Needs A1 | Following persists, and an update triggers an email |
-| C3 | Newsletter sign-up | 🟡 | `NewsletterForm` → `POST /v1/newsletter` stores the email in `newsletter_subscribers` | Double opt-in confirmation email (A1); unsubscribe link; sync to the provider if one is used | A subscriber gets a confirmation and can unsubscribe |
+| C3 | Newsletter | 🟡 | ✅ Double opt-in, signed confirm and unsubscribe links, one-click unsubscribe headers, status page `/newsletter`. **Not built:** composing and sending an issue | Portal "Send briefing" screen, or export to a newsletter service | An editor sends an issue to confirmed subscribers |
 | C4 | Report a problem (on articles) | ✅ | `ReportButton` → `POST /v1/reports` → Portal Moderation → Reports | — | — |
 | C5 | Search | ✅ (basic) | `/v1/search`, text matching over articles | Postgres full-text search over articles, papers, trackers and people | — |
 | C6 | Comments | — | Deliberately not built | Owner decision | — |

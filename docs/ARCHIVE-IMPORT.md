@@ -23,7 +23,7 @@ Layout of the volume (the same layout the bundle unpacks into):
 /app/articles/
   posts/<YYYY-MM-DD>__<slug>/article.json   ← full article (blocks, metadata, provenance)
   posts/<YYYY-MM-DD>__<slug>/assets/…        ← recovered images (served at api.…/media/posts/…)
-  posts/<YYYY-MM-DD>__<slug>/article.pdf     ← archival PDF (stored; not yet offered for download)
+  posts/<YYYY-MM-DD>__<slug>/article.pdf     ← archival PDF (served at api.…/media/pdf/<folder>)
   catalog/catalog.json, catalog/images/      ← listing data for articles without recovered full text
 ```
 
@@ -43,11 +43,11 @@ Layout of the volume (the same layout the bundle unpacks into):
 | No author recorded | 95 | Shown as **PSF Desk** | Owner decides the byline policy | Owner |
 | Byline "Admin PSF" | most of the rest | Shown as **PSF Desk** (mapping pending approval) | Owner approves the mapping or gives real names | Owner |
 | No categories, or categories that don't map to a PSF topic | ~200 | They all land in **National affairs** | Review the category → topic map (`backend/src/lib/taxonomy.ts`); editors re-file articles in the Portal | Me + editors |
-| **Block types the reader doesn't render yet:** `image_group` 669, `list` 356, `heading` 144, `embed` 20, `table` 2, `blockquote` 2 | ~1,190 blocks | **Silently dropped from the page.** Lists, headings and galleries are missing | Add these block types to the API contract and the article renderer (planned before import) | Me (code) |
-| Page-chrome text captured as a paragraph ("Admin PSF … 2 months ago") | 118 articles | A stray line at the top of the article | Strip it in the loader or in the recovery data | Me or the recovery agent |
-| PDFs | ~520 | Stored on the volume, **no download button yet** | Serve `article.pdf` via the API plus a "Download PDF" link on article pages | Me (code) |
+| Headings, lists, image galleries, tables, quotes, embeds | ~1,190 blocks | ✅ **Fixed 8 Oct 2026:** all rendered on article pages and included in Markdown and LLM text. Embeds (old video files) link to their archived copy | — | Done |
+| Page-chrome text captured as a paragraph ("Admin PSF … 2 months ago") | 118 articles | ✅ **Fixed:** removed by the loader | — | Done |
+| PDFs | ~520 | ✅ **Fixed:** served at `api.…/media/pdf/<folder>`, with a "download the archival PDF" link on each article | — | Done |
 
-**Minimum before a public launch:** render all block types and remove the page-chrome lines (both code work), and get the owner's byline decision. Everything else can improve after launch.
+**Minimum before a public launch:** the owner's byline decision. The rendering fixes are done; topics and images can improve after launch.
 
 To see the current numbers at any time, run this on the Mac:
 ```bash

@@ -53,13 +53,29 @@ export type ArticleSummary = {
   };
 };
 
+/**
+ * Article body. `html` fields contain sanitised inline markup only (links, emphasis); `text` is plain.
+ * Clients that don't know a block type should skip it.
+ */
 export type Block =
   | { type: "paragraph"; html: string; text: string }
-  | { type: "image"; image: Image };
+  | { type: "heading"; level: 2 | 3 | 4; text: string }
+  | { type: "list"; ordered: boolean; items: { html: string; text: string }[] }
+  | { type: "quote"; html: string; text: string }
+  | { type: "image"; image: Image }
+  | { type: "gallery"; images: Image[]; caption?: string }
+  | { type: "table"; rows: TableCell[][] }
+  | { type: "embed"; kind: string; url: string; title: string };
+
+export type TableCell = { text: string; header: boolean; colspan?: number; rowspan?: number };
+
+
 
 export type ArticleDetail = ArticleSummary & {
   blocks: Block[];
   hashtags: string[];
+  /** Archival PDF of the original publication, when one was recovered. */
+  pdfUrl?: string | null;
 };
 
 export type Subtopic = { slug: string; name: string; description: string };

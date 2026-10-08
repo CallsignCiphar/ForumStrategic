@@ -81,7 +81,7 @@ Namecheap → **Domain List** → `forumstrategic.com` → **Manage** → **Adva
    | A Record *(optional)* | `coolify` | `203.0.113.10` | Automatic, if Coolify's dashboard gets its own domain |
    | AAAA Record *(optional)* | same hosts | VPS IPv6 | Automatic, only if the VPS has IPv6 **and** Coolify listens on it |
 
-4. **Leave any MX/TXT email records alone.** Email DNS (SPF, DKIM, DMARC) is added later, when an email provider is chosen.
+4. **Email records** (sending via Resend, receiving via Namecheap forwarding, plus SPF, DKIM and DMARC) are listed step by step in **`docs/EMAIL-SETUP.md`**. Add them in the same Advanced DNS screen.
 5. **Check propagation** before deploying. Certificates can only be issued once DNS resolves. Each command should print the VPS IP:
    ```bash
    for h in forumstrategic.com www.forumstrategic.com research.forumstrategic.com portal.forumstrategic.com api.forumstrategic.com; do echo "$h $(dig +short $h A)"; done
@@ -221,7 +221,10 @@ The volume keeps the article archive across redeploys. On first start Docker fil
 | `FRONTEND_INTERNAL_URL` | `https://www.forumstrategic.com` | Where cache-refresh calls go |
 | `ARTICLES_DIR` | `/app/articles` | The volume (image default) |
 | `CLIENT_IP_HEADER` | *(empty)* | `cf-connecting-ip` **only** behind Cloudflare's proxy |
-| `NEWSLETTER_ENDPOINT`, `NEWSLETTER_API_KEY` | *(empty)* | Optional |
+| `RESEND_API_KEY` | from Resend | Turns on email. See `docs/EMAIL-SETUP.md`. Without it nothing is sent |
+| `MAIL_FROM` | `Pakistan Strategic Forum <noreply@forumstrategic.com>` | |
+| `MAIL_REPLY_TO` | `editor@forumstrategic.com` | |
+| `NEWSLETTER_ENDPOINT`, `NEWSLETTER_API_KEY` | *(empty)* | Leave empty: PSF runs its own double opt-in list |
 
 **Deploy, then check:**
 - `curl https://api.forumstrategic.com/v1/health` → `{"ok":true,…}`
@@ -362,12 +365,9 @@ Only after the preview content is replaced and the legal pages are written (`doc
 
 ## 11. Known limits at deployment time
 
-- **No email provider yet.**
-  - Verification and password-reset emails are queued in `email_outbox` and **not sent**.
-  - Unverified users can sign in but cannot submit.
-  - Wiring checklist A1.
+- **Email needs its provider key.** Until `RESEND_API_KEY` (or `SMTP_URL`) is set, emails are queued but **not sent**. Unverified users can sign in but cannot submit. Setup: `docs/EMAIL-SETUP.md`.
 - **Research, trackers, OSINT, knowledge base and editorial board still use bundled preview content.** Fix this before indexing (wiring checklist B).
-- **Legal pages** (`/privacy`, `/terms`) are placeholders.
+- **Legal pages are written** (`/privacy`, `/cookies`, `/terms`, `/editorial-policy`, `/corrections`). Have a lawyer review them before launch. The governing-law clause names Pakistan generally; add the city if you want.
 - **Security hardening still pending** (`docs/GAP-ANALYSIS.md`): CSP/HSTS headers, a neutral sign-up response, lockout abuse protection, mandatory staff 2FA, clean-up jobs.
 - **Single instance per app.**
 
@@ -381,4 +381,5 @@ Only after the preview content is replaced and the legal pages are written (`doc
 | `backend/src/db/import-archive.ts` | Registers archive articles in the database |
 | `backend/.env.example`, `frontend/.env.example`, `portal/.env.example` | Every variable, explained |
 | `docs/ARCHIVE-IMPORT.md` | Getting the ~525 archive articles onto the live server |
+| `docs/EMAIL-SETUP.md` | Free email sending and receiving, DNS records, anti-spam checklist |
 | `docs/WIRING-CHECKLIST.md` | What is still static or not connected yet |

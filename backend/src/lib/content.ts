@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { ArticleDetail, ArticleSummary, AuthorRef, Block, Format, Image } from "@psf/contracts";
+import { blockText } from "./blocks";
 import { getSubtopic, getTopic, LEGACY_CATEGORY_MAP } from "./taxonomy";
 import { apiUrl, archiveUrlFor, bylineDisplay } from "./site";
 
@@ -106,11 +107,24 @@ type MigratedPost = {
   archive_url?: string;
   featured_asset_id?: string;
   assets: { id: string; local_path: string; width: number; height: number; alt?: string; caption?: string; status?: string }[];
-  blocks: ({ type: "paragraph"; html: string; text: string } | { type: "image"; asset_id: string; caption?: string; alt?: string })[];
+  blocks: RawBlock[];
   body_text?: string;
   word_count_whitespace?: number;
   schema_word_count?: number;
 };
+
+/** Block shapes written by the recovery scraper (only the fields we read). */
+type RawBlock = {
+  type: string; html?: string; text?: string; level?: number | null;
+  asset_id?: string; asset_ids?: string[]; caption?: string; alt?: string;
+  ordered?: boolean; items?: string[]; text_items?: string[];
+  rows?: { text: string; header?: boolean; colspan?: number; rowspan?: number }[][];
+  media_type?: string; url?: string; title?: string;
+};
+
+/** WordPress theme chrome captured as a paragraph, e.g. "Admin PSF … 2 months ago". */
+const CHROME = /\b\d+\s+(second|minute|hour|day|week|month|year)s?\s+ago\b/i;
+const strip = (h: string) => h.replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").trim();
 
 function mediaUrl(folder: string, localPath: string) {
   return apiUrl(`/media/posts/${encodeURIComponent(folder)}/${encodeURIComponent(localPath.replace(/^assets\//, ""))}`);
@@ -127,16 +141,51 @@ function mapLegacy(cats: { name: string }[] = []) {
 
 function fromMigrated(folder: string, p: MigratedPost, listing?: Internal): Internal {
   const assets = new Map(p.assets.filter((a) => a.status !== "missing").map((a) => [a.id, a]));
+  const img = (id: string, caption = "", alt = ""): Image | null => {
+    const a = assets.get(id);
+    return a ? { url: mediaUrl(folder, a.local_path), width: a.width, height: a.height, alt: alt || a.alt || caption || a.caption || "", caption: caption || a.caption || "" } : null;
+  };
   const blocks: Block[] = [];
   for (const b of p.blocks) {
-    if (b.type === "paragraph") {
-      blocks.push({ type: "paragraph", html: b.html, text: b.text });
-      continue;
+    const text = (b.text ?? "").trim();
+    switch (b.type) {
+      case "paragraph":
+        if (!text || (text.length < 120 && CHROME.test(text))) break;
+        blocks.push({ type: "paragraph", html: b.html ?? "", text });
+        break;
+      case "heading":
+        // The first heading often repeats the article title, which the page already shows.
+        if (!text || text.toLowerCase() === p.title.trim().toLowerCase()) break;
+        blocks.push({ type: "heading", level: Math.min(4, Math.max(2, (b.level ?? 2) + (b.level === 1 ? 1 : 0))) as 2 | 3 | 4, text });
+        break;
+      case "list": {
+        const items = (b.items ?? []).map((h, i) => ({ html: h.replace(/^\s*<li[^>]*>|<\/li>\s*$/gi, ""), text: b.text_items?.[i] ?? strip(h) })).filter((it) => it.text);
+        if (items.length) blocks.push({ type: "list", ordered: !!b.ordered, items });
+        break;
+      }
+      case "blockquote":
+        if (text) blocks.push({ type: "quote", html: b.html ?? text, text });
+        break;
+      case "image": {
+        const i = b.asset_id ? img(b.asset_id, b.caption, b.alt) : null;
+        if (i) blocks.push({ type: "image", image: i });
+        break;
+      }
+      case "image_group": {
+        const images = (b.asset_ids ?? []).map((id) => img(id, "", b.alt)).filter((x): x is Image => !!x);
+        if (images.length === 1) blocks.push({ type: "image", image: { ...images[0], caption: b.caption || images[0].caption } });
+        else if (images.length > 1) blocks.push({ type: "gallery", images, caption: b.caption || undefined });
+        break;
+      }
+      case "table":
+        if (b.rows?.length) blocks.push({ type: "table", rows: b.rows.map((r) => r.map((c) => ({ text: c.text.trim(), header: !!c.header, ...(c.colspan && c.colspan > 1 ? { colspan: c.colspan } : {}), ...(c.rowspan && c.rowspan > 1 ? { rowspan: c.rowspan } : {}) }))) });
+        break;
+      case "embed": {
+        const url = (b.url || (/^https?:\/\//.test(text) ? text : "")).trim();
+        if (url) blocks.push({ type: "embed", kind: b.media_type || "link", url, title: b.title || "" });
+        break;
+      }
     }
-    const a = assets.get(b.asset_id);
-    if (!a) continue;
-    const caption = b.caption || a.caption || "";
-    blocks.push({ type: "image", image: { url: mediaUrl(folder, a.local_path), width: a.width, height: a.height, alt: b.alt || a.alt || caption, caption } });
   }
   const featured = p.featured_asset_id ? assets.get(p.featured_asset_id) : undefined;
   const image: Image | null = featured
@@ -161,7 +210,8 @@ function fromMigrated(folder: string, p: MigratedPost, listing?: Internal): Inte
     provenance: { legacyUrl: p.source_url, archiveUrl: p.archive_url || archiveUrlFor(p.slug), source: "pakstrategic-archive" },
     blocks,
     hashtags: p.body_hashtags ?? [],
-    bodyText: p.body_text ?? blocks.map((b) => (b.type === "paragraph" ? b.text : "")).join("\n\n"),
+    pdfUrl: fs.existsSync(path.join(POSTS_DIR, folder, "article.pdf")) ? apiUrl(`/media/pdf/${encodeURIComponent(folder)}`) : null,
+    bodyText: p.body_text ?? blocks.map(blockText).join("\n\n"),
   };
 }
 

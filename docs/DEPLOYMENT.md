@@ -15,23 +15,23 @@ The repository was tested on 8 Oct 2026:
 | Service | Folder | Port | Public domain (example) | Dockerfile |
 |---|---|---|---|---|
 | **PostgreSQL 17** | — | 5432 | none (internal only) | Coolify database resource |
-| **API** | `backend/` (Next.js route handlers) | 4000 | `api.example.org` | `deploy/backend.Dockerfile` |
-| **Website** | `frontend/` (Next.js) | 3001 | `www.example.org` (+ apex redirect) | `deploy/frontend.Dockerfile` |
-| **Studio** (accounts, submissions, review, moderation, admin) | `studio/` (Next.js) | 3002 | `studio.example.org` | `deploy/studio.Dockerfile` |
+| **API** | `backend/` (Next.js route handlers) | 4000 | `api.forumstrategic.com` | `deploy/backend.Dockerfile` |
+| **Website** | `frontend/` (Next.js) | 3001 | `www.forumstrategic.com` (+ apex redirect) | `deploy/frontend.Dockerfile` |
+| **Studio** (accounts, submissions, review, moderation, admin) | `studio/` (Next.js) | 3002 | `studio.forumstrategic.com` | `deploy/studio.Dockerfile` |
 
-Replace `example.org` with the real domain everywhere below.
+The production domain is **forumstrategic.com**. The canonical site is `https://www.forumstrategic.com`; the bare domain redirects to it.
 
 How the pieces talk to each other:
 
 ```
-Browser ──► www.example.org (website) ──/api/v1/* proxy──► API ──► Postgres
-        ──► studio.example.org (Studio) ─/api/v1/* proxy──► API
-        ──► api.example.org (images, search box, newsletter, future mobile app)
+Browser ──► www.forumstrategic.com (website) ──/api/v1/* proxy──► API ──► Postgres
+        ──► studio.forumstrategic.com (Studio) ─/api/v1/* proxy──► API
+        ──► api.forumstrategic.com (images, search box, newsletter, future mobile app)
 API ──POST /api/revalidate (Bearer secret)──► website   (refreshes pages after publish/moderation)
 ```
 
 - The site and Studio talk to the API through their own `/api/v1/*` proxy, so the login cookie is first-party.
-- With `COOKIE_DOMAIN=.example.org`, one login works on both `www.` and `studio.`.
+- With `COOKIE_DOMAIN=.forumstrategic.com`, one login works on both `www.` and `studio.`.
 
 **Key facts:**
 - It is a **pnpm 10 monorepo** on Node 22. Every Docker build uses the **repository root** as its context.
@@ -51,7 +51,17 @@ API ──POST /api/revalidate (Bearer secret)──► website   (refreshes pag
    git push -u origin main
    ```
 2. **Connect Coolify to the repo.** In Coolify, add a **GitHub App** source (Sources → GitHub App) with access to the private repo.
-3. **Point DNS at the Coolify server.** Create A/AAAA records for `www`, `studio` and `api` (and the apex `@`). Coolify/Traefik issues Let's Encrypt certificates automatically.
+3. **Point DNS at the Coolify server.** At the registrar or DNS host for forumstrategic.com, create these records (TTL 300 while testing):
+
+   | Type | Name | Value |
+   |---|---|---|
+   | A | `@` | VPS IPv4 |
+   | A | `www` | VPS IPv4 |
+   | A | `api` | VPS IPv4 |
+   | A | `studio` | VPS IPv4 |
+   | AAAA (optional) | same four names | VPS IPv6 |
+
+   If the DNS is on Cloudflare, start with the proxy **off** (grey cloud) so Let's Encrypt can issue certificates. If you turn the proxy on later, set `CLIENT_IP_HEADER=cf-connecting-ip` on the API and SSL mode "Full (strict)". Coolify/Traefik issues the certificates automatically once the records resolve.
 4. **Size the server.** Next.js builds need about **3–4 GB RAM** each. Use at least 4 GB RAM plus swap, or build one app at a time.
 
 ---
@@ -106,7 +116,7 @@ DATABASE_OWNER_URL=postgres://psf_owner:<owner-password>@<uuid>:5432/psf
 - Base directory: `/`.
 - Dockerfile location: `/deploy/backend.Dockerfile`.
 - Ports exposes: `4000`.
-- Domain: `https://api.example.org`.
+- Domain: `https://api.forumstrategic.com`.
 - Health check: path `/v1/health`, port 4000. The image also has its own `HEALTHCHECK`.
 
 **Environment variables** (runtime; none are build variables):
@@ -117,25 +127,25 @@ DATABASE_OWNER_URL=postgres://psf_owner:<owner-password>@<uuid>:5432/psf
 | `DATABASE_OWNER_URL` | `postgres://psf_owner:…@<db-uuid>:5432/psf` | Used only for migrations |
 | `RUN_MIGRATIONS` | `true` | Applies pending migrations on start; a failure stops the container |
 | `SESSION_SECRET` | from step 2 | Derives the 2FA encryption key. **Never rotate casually** |
-| `SITE_URL` | `https://www.example.org` | |
-| `STUDIO_URL` | `https://studio.example.org` | Used in email links |
-| `API_PUBLIC_URL` | `https://api.example.org` | Absolute image URLs |
-| `APP_ORIGINS` | `https://www.example.org,https://studio.example.org` | CSRF allow-list. **Must match exactly** (scheme, no trailing slash) |
-| `CORS_ORIGINS` | `https://www.example.org` | The website's search box and newsletter form call the API cross-origin |
-| `COOKIE_DOMAIN` | `.example.org` | One login across `www.` and `studio.`. Leave empty to keep them separate |
+| `SITE_URL` | `https://www.forumstrategic.com` | |
+| `STUDIO_URL` | `https://studio.forumstrategic.com` | Used in email links |
+| `API_PUBLIC_URL` | `https://api.forumstrategic.com` | Absolute image URLs |
+| `APP_ORIGINS` | `https://www.forumstrategic.com,https://studio.forumstrategic.com` | CSRF allow-list. **Must match exactly** (scheme, no trailing slash) |
+| `CORS_ORIGINS` | `https://www.forumstrategic.com` | The website's search box and newsletter form call the API cross-origin |
+| `COOKIE_DOMAIN` | `.forumstrategic.com` | One login across `www.` and `studio.`. Leave empty to keep them separate |
 | `REVALIDATE_SECRET` | from step 2 | Same as the website's |
-| `FRONTEND_INTERNAL_URL` | `https://www.example.org` | Where the API sends cache-refresh calls. The public URL is simplest |
+| `FRONTEND_INTERNAL_URL` | `https://www.forumstrategic.com` | Where the API sends cache-refresh calls. The public URL is simplest |
 | `ARTICLES_DIR` | `/app/articles` | Already the image default |
 | `CLIENT_IP_HEADER` | *(empty)* | Set to `cf-connecting-ip` **only** if Cloudflare proxies the domain |
 | `NEWSLETTER_ENDPOINT`, `NEWSLETTER_API_KEY` | *(empty)* | Optional. Subscribers are stored in the DB regardless |
 
 **Deploy, then check:**
-- `curl https://api.example.org/v1/health` returns `{"ok":true,"articles":…}`.
+- `curl https://api.forumstrategic.com/v1/health` returns `{"ok":true,"articles":…}`.
 - The logs show `✓ migrations applied`.
 
 **Create the first super admin.** This is the **only** way to create one: the UI can grant at most moderator. In the API resource's **Terminal**, run:
 ```bash
-cd /app/backend && ./node_modules/.bin/tsx src/db/create-admin.ts you@example.org "Your Name"
+cd /app/backend && ./node_modules/.bin/tsx src/db/create-admin.ts you@forumstrategic.com "Your Name"
 ```
 - It prints a **one-time password**. Sign in at the Studio, change the password, and turn on 2FA under Account.
 - Run the same command with an existing email to promote that account instead.
@@ -150,16 +160,16 @@ cd /app/backend && ./node_modules/.bin/tsx src/db/create-admin.ts you@example.or
 - Same repository and branch.
 - Build pack: **Dockerfile**, base directory `/`, Dockerfile location `/deploy/studio.Dockerfile`.
 - Ports exposes: `3002`.
-- Domain: `https://studio.example.org`.
+- Domain: `https://studio.forumstrategic.com`.
 - Health check path: `/login`.
 
 | Variable | Build variable? | Value |
 |---|---|---|
-| `API_URL` | ✅ and runtime | `https://api.example.org`. An internal URL like `http://<api-container>:4000` also works at runtime |
-| `NEXT_PUBLIC_SITE_URL` | ✅ | `https://www.example.org` |
+| `API_URL` | ✅ and runtime | `https://api.forumstrategic.com`. An internal URL like `http://<api-container>:4000` also works at runtime |
+| `NEXT_PUBLIC_SITE_URL` | ✅ | `https://www.forumstrategic.com` |
 
 **Check:**
-- `https://studio.example.org/login` loads.
+- `https://studio.forumstrategic.com/login` loads.
 - Sign in with the super admin. The dashboard shows the Admin section.
 - The response headers include `X-Robots-Tag: noindex` and `X-Frame-Options: DENY`.
 
@@ -172,14 +182,14 @@ Deploy this **after** the API is healthy, because the build reads from it.
 **Create the resource:**
 - Build pack: **Dockerfile**, base directory `/`, Dockerfile location `/deploy/frontend.Dockerfile`.
 - Ports exposes: `3001`.
-- Domains: `https://www.example.org`, plus the apex `https://example.org`. Make the apex **redirect to www** (Coolify → Domains → redirect setting).
+- Domains: `https://www.forumstrategic.com`, plus the apex `https://forumstrategic.com`. Make the apex **redirect to www** (Coolify → Domains → redirect setting).
 
 | Variable | Build variable? | Value |
 |---|---|---|
-| `API_URL` | ✅ and runtime | `https://api.example.org`. It **must** be reachable from the build container, so use the public URL |
-| `NEXT_PUBLIC_API_URL` | ✅ | `https://api.example.org` |
-| `NEXT_PUBLIC_STUDIO_URL` | ✅ | `https://studio.example.org` |
-| `SITE_URL` | ✅ and runtime | `https://www.example.org` |
+| `API_URL` | ✅ and runtime | `https://api.forumstrategic.com`. It **must** be reachable from the build container, so use the public URL |
+| `NEXT_PUBLIC_API_URL` | ✅ | `https://api.forumstrategic.com` |
+| `NEXT_PUBLIC_STUDIO_URL` | ✅ | `https://studio.forumstrategic.com` |
+| `SITE_URL` | ✅ and runtime | `https://www.forumstrategic.com` |
 | `ALLOW_INDEXING` | ✅ and runtime | `false` until launch day (see §8) |
 | `REVALIDATE_SECRET` | runtime only | Same as the API's |
 
@@ -195,8 +205,8 @@ Deploy this **after** the API is healthy, because the build reads from it.
 
 Run every item and record the results.
 
-- [ ] `https://api.example.org/v1/health` → 200.
-- [ ] `https://www.example.org` loads; article pages load; images display (images are served by `api.`).
+- [ ] `https://api.forumstrategic.com/v1/health` → 200.
+- [ ] `https://www.forumstrategic.com` loads; article pages load; images display (images are served by `api.`).
 - [ ] The search box on the site returns results. If not, check `CORS_ORIGINS` and `NEXT_PUBLIC_API_URL`.
 - [ ] Studio: sign in as the super admin, change the password, enable 2FA, sign out, then sign in again with a code.
 - [ ] With `COOKIE_DOMAIN` set: after signing in on the Studio, the site header shows **"My account"**.
@@ -209,8 +219,8 @@ Run every item and record the results.
   5. A different editor approves → publish.
   6. The article appears on the site within seconds (revalidation works).
 - [ ] Moderation: hide that post → the site returns 404 for it; restore it → it is back.
-- [ ] Security headers: `curl -sI https://www.example.org` shows `X-Frame-Options` and `Referrer-Policy`; the `__Secure-psf_session` / `__Host-psf_session` cookie is `HttpOnly; Secure; SameSite=Lax`.
-- [ ] CSRF: `curl -X POST https://studio.example.org/api/v1/auth/login -H 'Origin: https://evil.test' -H 'content-type: application/json' -d '{}'` → **403**.
+- [ ] Security headers: `curl -sI https://www.forumstrategic.com` shows `X-Frame-Options` and `Referrer-Policy`; the `__Secure-psf_session` / `__Host-psf_session` cookie is `HttpOnly; Secure; SameSite=Lax`.
+- [ ] CSRF: `curl -X POST https://studio.forumstrategic.com/api/v1/auth/login -H 'Origin: https://evil.test' -H 'content-type: application/json' -d '{}'` → **403**.
 - [ ] Postgres is **not** reachable from the internet: `nc -vz <server-ip> 5432` fails.
 - [ ] A backup ran and a restore was tested.
 - [ ] Uptime monitoring on `/v1/health` and the homepage (Coolify notifications, UptimeRobot or similar).
@@ -222,7 +232,7 @@ Run every item and record the results.
 Do this only when the real domain is final, the legal pages are written and the preview content is removed (see `docs/WIRING-CHECKLIST.md`).
 
 1. Website → `ALLOW_INDEXING=true` (build variable) → **redeploy**.
-2. Submit `https://www.example.org/sitemap.xml` to Google Search Console and Bing Webmaster Tools.
+2. Submit `https://www.forumstrategic.com/sitemap.xml` to Google Search Console and Bing Webmaster Tools.
 3. Check that `/robots.txt`, `/llms.txt` and an article's `.md` twin load.
 
 ---

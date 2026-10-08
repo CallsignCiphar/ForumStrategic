@@ -25,7 +25,7 @@ PSF Research is where Pakistan Strategic Forum publishes peer-reviewed work. It 
 5. **Make the route to publishing visible.**
    - Open calls for papers show deadlines.
    - Author guidelines spell out the exact process: desk check → double-blind review → revise → final editorial approval → publish with a DOI.
-   - Every route ends at the Studio.
+   - Every route ends at the Portal.
 6. **Give people faces.** A scholars directory and profiles list publications, review activity, expertise and ORCID. The editorial board is one click away.
 
 ## Information architecture
@@ -44,7 +44,7 @@ PSF Research is where Pakistan Strategic Forum publishes peer-reviewed work. It 
 /research/scholars/[slug]  Scholar profile — bio, ORCID, expertise, papers, review record
 /research/saved            My library — saved papers, export citations (BibTeX/RIS)
 /osint, /knowledge, /editorial-board   Kept; linked from the hub
-Studio (separate app)      Submit, track, revise, review — every "Submit" CTA lands here
+Portal (separate app)      Submit, track, revise, review — every "Submit" CTA lands here
 ```
 
 ## Navigation
@@ -64,7 +64,7 @@ The featured slot shows the current issue.
 | `Paper` | type, series, issue, area/subarea, title, abstract, key findings, keywords, sections (rich text), figures, references (with optional PSF-article link), authors (ordered, with affiliation at time of publication), review (type, reviewer count), dates (received, revised, accepted, published), DOI, licence, funding, conflicts, data availability, versions[] (date, note), corrections[], PDF file, metrics (views, downloads, citations) |
 | `Issue` | volume, number, date, cover, editor's note, papers[] |
 | `Call` | title, theme, scope, guest editors, deadlines (abstract, full paper), status, article types accepted |
-| `Scholar` | profile linked to a Studio account: name, title, affiliation, ORCID, expertise[], bio, roles (author, reviewer, board) — public only with consent |
+| `Scholar` | profile linked to a Portal account: name, title, affiliation, ORCID, expertise[], bio, roles (author, reviewer, board) — public only with consent |
 
 ## SEO and AI indexing
 

@@ -6,7 +6,7 @@ import { I } from "./Icons";
 type Toast = { id: number; title: string; text?: string };
 const Ctx = createContext<(title: string, text?: string) => void>(() => {});
 
-const KEY = "psf-studio-flash";
+const KEY = "psf-portal-flash";
 
 /** Show a toast now, or after the next navigation with `flash`. */
 export function flash(title: string, text?: string) {

@@ -208,7 +208,7 @@ export function archiveArticles(): Internal[] {
 }
 
 /**
- * Public articles = archive files + database editorial state (moderation, edits) + Studio posts.
+ * Public articles = archive files + database editorial state (moderation, edits) + Portal posts.
  * Routes call `await ensureLive()` first; these helpers then read the merged snapshot synchronously.
  */
 let live: Internal[] | null = null;

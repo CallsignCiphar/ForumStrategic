@@ -7,7 +7,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { NewsletterForm } from "@/components/NewsletterForm";
 import { api, PUBLIC_API } from "@/lib/api";
 import { loadAtlas } from "@/lib/atlas";
-import { articleMap, STUDIO_URL } from "@/lib/demo";
+import { articleMap, PORTAL_URL } from "@/lib/demo";
 import { formatDate, formatShortDate } from "@/lib/format";
 import { graph, homeSchema } from "@/lib/schema";
 import { articleHref, topicHref } from "@/lib/site";
@@ -209,7 +209,7 @@ export default async function HomePage() {
             <div className="cover-cta" data-reveal-item>
               <strong>Publish your research with PSF</strong>
               <p>Double-blind peer review, a citable DOI and readers who matter.</p>
-              <a href={`${STUDIO_URL}/apply`} className="btn btn-primary">Apply to contribute</a>
+              <a href={`${PORTAL_URL}/apply`} className="btn btn-primary">Apply to contribute</a>
               <Link href="/write" className="see-all">How it works <ArrowRight size={14} /></Link>
             </div>
           </div>

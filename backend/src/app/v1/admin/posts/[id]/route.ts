@@ -31,7 +31,7 @@ const Patch = z.object({
   tags: z.array(z.string().trim().min(1).max(40)).max(12).optional(),
 });
 
-/** Editors correct metadata (archive and Studio posts). Every change is audited with before/after. */
+/** Editors correct metadata (archive and Portal posts). Every change is audited with before/after. */
 export const PATCH = api<P>(async (req, { params }) => {
   const u = await requireUser(req, "posts.edit");
   const p = await load(params.id);
@@ -45,7 +45,7 @@ export const PATCH = api<P>(async (req, { params }) => {
   return ok({ post: after });
 });
 
-/** Permanent delete — super admin only, Studio posts only (archive posts stay as a 'deleted' record so the scraper can’t resurrect them). */
+/** Permanent delete — super admin only, Portal posts only (archive posts stay as a 'deleted' record so the scraper can’t resurrect them). */
 export const DELETE = api<P>(async (req, { params }) => {
   const u = await requireUser(req, "posts.purge");
   const p = await load(params.id);

@@ -176,12 +176,12 @@ export const postStatusEnum = pgEnum("post_status", ["draft", "in_review", "publ
 /**
  * Editorial state for every public post. Archive posts keep their body in the
  * articles/ folder (written by the scraper) — the row holds state and overrides.
- * Studio posts keep their body here.
+ * Portal posts keep their body here.
  */
 export const posts = pgTable("posts", {
   id: uuid("id").primaryKey().defaultRandom(),
   slug: text("slug").notNull().unique(),
-  source: text("source").notNull(), // 'archive' | 'studio'
+  source: text("source").notNull(), // 'archive' | 'studio' ('studio' = written in the Portal; stored value kept from before the rename)
   status: postStatusEnum("status").notNull().default("draft"),
   title: text("title").notNull(),
   summary: text("summary").notNull().default(""),

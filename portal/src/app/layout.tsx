@@ -8,7 +8,7 @@ const serif = Source_Serif_4({ subsets: ["latin"], variable: "--font-serif", dis
 const sans = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
 
 export const metadata: Metadata = {
-  title: { default: "PSF Studio", template: "%s · PSF Studio" },
+  title: { default: "PSF Portal", template: "%s · PSF Portal" },
   description: "The workspace for Pakistan Strategic Forum contributors, reviewers and editors.",
   robots: { index: false, follow: false },
 };

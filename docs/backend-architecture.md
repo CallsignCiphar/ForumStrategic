@@ -9,7 +9,7 @@
 | Not chosen: MongoDB | — | Relations, transactions and constraints would have to be rebuilt by hand. That is a bad trade for a moderated workflow where integrity matters. |
 | Later additions | Redis (rate limits, cache) and S3-compatible object storage (uploads, PDFs) | Not needed at current scale. The code isolates both so they can be swapped in. |
 | ORM / migrations | **Drizzle ORM** + SQL migrations | Typed queries, readable SQL and no heavy runtime. |
-| API | The existing **Next.js backend app** (`/v1/*`) | One API for the website, the Studio and a future mobile app. |
+| API | The existing **Next.js backend app** (`/v1/*`) | One API for the website, the Portal and a future mobile app. |
 | Auth | Own implementation, no third-party auth service (details below) | Keeps user data in-house and the security model visible. |
 
 ### Why PSF's data is relational
@@ -20,7 +20,7 @@ Users have roles. Submissions have versions, reviewers and decisions. Posts have
 
 ```
  Browser ──► frontend (3001) ──/api/* rewrite──►┐
- Browser ──► studio   (3002) ──/api/* rewrite──►├──► backend API (4000) ──► PostgreSQL (5433)
+ Browser ──► portal   (3002) ──/api/* rewrite──►├──► backend API (4000) ──► PostgreSQL (5433)
  Mobile app (later) ──────── Bearer token ─────►┘
 ```
 

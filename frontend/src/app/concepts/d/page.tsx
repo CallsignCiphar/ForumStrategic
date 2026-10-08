@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { articleHref } from "@/lib/site";
-import { STUDIO_URL } from "@/lib/demo";
+import { PORTAL_URL } from "@/lib/demo";
 import { BEYOND, dotsPath, LABELS, MAP_H, MAP_W, mapDots, PLACES, project } from "@/lib/strategic-map";
 import { fmt, loadConcept } from "../data";
 import { Switcher } from "../Switcher";
@@ -42,7 +42,7 @@ export default async function ConceptD() {
           ))}
         </nav>
         <div className="cd-act">
-          <a href={`${STUDIO_URL}/login`}>Sign in</a>
+          <a href={`${PORTAL_URL}/login`}>Sign in</a>
           <Link href="/#newsletter" className="cd-sub">Subscribe</Link>
         </div>
       </header>

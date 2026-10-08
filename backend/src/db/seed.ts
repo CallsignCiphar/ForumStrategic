@@ -3,7 +3,7 @@
  *  - imports the Atlas flashpoints
  *  - creates accounts for every role with random passwords, written to
  *    backend/dev-accounts.local.md (git-ignored, owner-only permissions)
- *  - creates submissions in every workflow stage, reviews, published Studio
+ *  - creates submissions in every workflow stage, reviews, published Portal
  *    articles, applications and moderation reports
  * People and institutions are invented. Never run against production.
  */
@@ -211,7 +211,7 @@ async function main() {
   const rejected = await make({ author: "contributor7", status: "rejected", title: "A new world order is coming", type: "Opinion", topic: "geopolitics", sub: "middle-east", text: "middle-east", abstract: "An opinion piece on shifting global power.", keywords: ["Geopolitics"], days: 25, editor: "editor2" });
   await ev(rejected.id, "editor2", "desk_rejected", 22, "Thank you for writing to us. The piece makes broad claims without evidence or a clear link to Pakistan’s interests. We’d welcome a revised pitch focused on one region and one question.");
 
-  // Published Studio articles (appear on the website)
+  // Published Portal articles (appear on the website)
   const published: { s: S; slug: string; format: string; summary: string }[] = [
     { slug: "cyber-resilience-starts-with-the-basics", format: "Analysis", summary: "Most damaging cyber incidents against public institutions begin with basic weaknesses. A five-point baseline would prevent most of them.",
       s: { author: "contributor5", status: "published", title: "Cyber resilience starts with the basics", type: "Analysis", topic: "defence", sub: "cyber", text: "cyber", abstract: "", keywords: ["Cyber security", "Public sector"], days: 12, editor: "editor3" } },

@@ -21,7 +21,7 @@ export type NavGroup = {
   match?: string[];
 };
 
-const STUDIO = (process.env.NEXT_PUBLIC_STUDIO_URL || "http://localhost:3002").replace(/\/+$/, "");
+const PORTAL = (process.env.NEXT_PUBLIC_PORTAL_URL || "http://localhost:3002").replace(/\/+$/, "");
 const isCurrent = (pathname: string, href: string) => pathname === href || pathname.startsWith(href + "/");
 const inGroup = (pathname: string, g: NavGroup) => (g.match ? g.match.some((m) => isCurrent(pathname, m)) : isCurrent(pathname, g.href));
 const OPEN_DELAY = 110;
@@ -160,8 +160,8 @@ export function Header({ nav }: { nav: NavGroup[]; editionLabel?: string }) {
             <SearchIcon size={19} />
           </button>
           {me ? (
-            <a href={`${STUDIO}/dashboard`} className="hdr-signin hdr-me" title="Your PSF workspace"><span className="hdr-avatar" aria-hidden="true">{me.name.replace(/^(Dr\.|Prof\.)\s+/, "").split(/\s+/).map((w) => w[0]).slice(0, 2).join("")}</span>My account</a>
-          ) : <a href={`${STUDIO}/login`} className="hdr-signin">Sign in</a>}
+            <a href={`${PORTAL}/dashboard`} className="hdr-signin hdr-me" title="Your PSF workspace"><span className="hdr-avatar" aria-hidden="true">{me.name.replace(/^(Dr\.|Prof\.)\s+/, "").split(/\s+/).map((w) => w[0]).slice(0, 2).join("")}</span>My account</a>
+          ) : <a href={`${PORTAL}/login`} className="hdr-signin">Sign in</a>}
           <Link href="/#newsletter" className="btn btn-primary btn-sm hdr-sub">Subscribe</Link>
           <button ref={toggleRef} type="button" className="icon-btn hdr-toggle" aria-expanded={mobile} aria-controls="mobile-menu" onClick={() => setMobile((v) => !v)}>
             {mobile ? <CloseIcon /> : <MenuIcon />}
@@ -257,7 +257,7 @@ export function Header({ nav }: { nav: NavGroup[]; editionLabel?: string }) {
           <div className="mnav-foot">
             <Link href="/about">About</Link>
             <Link href="/write">Write for PSF</Link>
-            <a href={`${STUDIO}/login`}>Sign in</a>
+            <a href={`${PORTAL}/login`}>Sign in</a>
           </div>
           <Link href="/#newsletter" className="btn btn-primary mnav-sub-btn" onClick={() => setMobile(false)}>Subscribe</Link>
         </nav>

@@ -1,4 +1,4 @@
-# PSF studio (studio/). Build context: repository root.
+# PSF portal (portal/). Build context: repository root.
 # NEXT_PUBLIC_* values are baked into the browser bundle at build time.
 FROM node:22-slim AS base
 ENV NEXT_TELEMETRY_DISABLED=1
@@ -10,21 +10,21 @@ COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY backend/package.json backend/
 COPY backend/contracts/package.json backend/contracts/
 COPY frontend/package.json frontend/
-COPY studio/package.json studio/
-RUN pnpm install --frozen-lockfile --filter "@psf/studio..."
+COPY portal/package.json portal/
+RUN pnpm install --frozen-lockfile --filter "@psf/portal..."
 COPY backend/contracts backend/contracts
-COPY studio studio
+COPY portal portal
 ARG API_URL
 ARG NEXT_PUBLIC_SITE_URL
 ENV API_URL=$API_URL NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL
-RUN pnpm --filter @psf/studio build
+RUN pnpm --filter @psf/portal build
 
 FROM node:22-slim AS run
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=3002
 WORKDIR /app
 COPY --from=build --chown=node:node /app /app
 USER node
-WORKDIR /app/studio
+WORKDIR /app/portal
 EXPOSE 3002
 HEALTHCHECK --interval=30s --timeout=5s --start-period=40s --retries=3 \
   CMD node -e "fetch('http://127.0.0.1:'+(process.env.PORT||3002)+'/').then(r=>process.exit(r.status<500?0:1)).catch(()=>process.exit(1))"

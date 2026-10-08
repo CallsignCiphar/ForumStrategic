@@ -6,7 +6,7 @@ Three clearly separated parts:
 | --- | --- | --- |
 | `frontend/` | Next.js website (UI, SEO, structured data). Talks to the backend only through its API. | http://localhost:3001 |
 | `backend/` | Next.js API (`/v1/...`) + PostgreSQL. Accounts, roles, submissions, peer review, moderation, audit log, Atlas flashpoints; merges the scraped archive with editorial state. A future mobile app uses the same API. Typed contract in `backend/contracts/`. | http://localhost:4000 |
-| `studio/` | PSF Studio — sign-in, accounts and the whole editorial workflow on real data. Private, never indexed. | http://localhost:3002 |
+| `portal/` | PSF Portal — sign-in, accounts and the whole editorial workflow on real data. Private, never indexed. | http://localhost:3002 |
 | `videos/psf-launch/` | The launch film (HyperFrames project) and its render. | — |
 | `docs/` | `DEPLOYMENT.md` (Coolify runbook), `WIRING-CHECKLIST.md` (what is still static), `GAP-ANALYSIS.md`, `backend-architecture.md`, `research-hub-plan.md`, `OVERNIGHT-REPORT.md`. | — |
 | `deploy/` | Dockerfiles for the three apps and the production database roles script. | — |
@@ -22,7 +22,7 @@ pnpm --dir backend db:seed             # preview data + accounts → backend/dev
 pnpm dev
 ```
 
-Then open http://localhost:3001 (website), http://localhost:3002 (Studio), http://localhost:3001/app-preview (iPhone app).
+Then open http://localhost:3001 (website), http://localhost:3002 (Portal), http://localhost:3001/app-preview (iPhone app).
 `pnpm --dir backend db:reset` wipes data (keeps schema); `pnpm --dir backend db:create-admin you@example.com "Name"` creates a super admin.
 
 ## Articles folder
@@ -79,6 +79,6 @@ Public site: `/trackers`, `/trackers/{slug}`, `/research`, `/research/{slug}`, `
 `/knowledge/{slug}`, `/editorial-board`, `/write`, `/account`. Trackers and knowledge pages are built only from real archive
 articles; research papers, people and the OSINT sample are labelled **Demo**. Mock data lives in `frontend/src/mock`.
 
-PSF Studio: `/login` (pick a demo persona), `/apply`, `/contributor` (dashboard, submissions, editor, submission detail
+PSF Portal: `/login` (pick a demo persona), `/apply`, `/contributor` (dashboard, submissions, editor, submission detail
 with reviews and version diff, publications, profile), `/reviewer` (invitations, review workspace), `/editor` (pipeline,
 desk check and reviewer assignment, tracker composer), `/admin` (final approval, users and roles).

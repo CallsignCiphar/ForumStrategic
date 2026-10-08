@@ -85,7 +85,7 @@ async function setStatus(req: Request, s: Sub, actor: AuthUser, status: Sub["sta
 
 async function notifyAuthor(s: Sub, subject: string, text: string) {
   const [a] = await db.select({ email: schema.users.email, name: schema.users.name }).from(schema.users).where(eq(schema.users.id, s.authorId));
-  if (a) await queueEmail(a.email, "submission_update", `${s.code}: ${subject}`, `Hello ${a.name},\n\n${text}\n\nTrack it in your PSF Studio dashboard: ${(process.env.STUDIO_URL || "").replace(/\/$/, "")}/contributor/submissions/${s.id}`);
+  if (a) await queueEmail(a.email, "submission_update", `${s.code}: ${subject}`, `Hello ${a.name},\n\n${text}\n\nTrack it in your PSF Portal dashboard: ${(process.env.PORTAL_URL || "").replace(/\/$/, "")}/contributor/submissions/${s.id}`);
 }
 
 const need = (u: AuthUser, p: Parameters<AuthUser["permissions"]["has"]>[0]) => { if (!u.permissions.has(p)) throw forbidden(); };

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { STUDIO_URL } from "@/lib/demo";
+import { PORTAL_URL } from "@/lib/demo";
 import { formatDate } from "@/lib/format";
 import { person } from "@/mock/people";
 import { CALLS } from "@/mock/research";
@@ -43,7 +43,7 @@ export default function CallsPage() {
                   <div><dt>Guest editors</dt><dd>{c.guestEditors.map((g, i) => <span key={g}>{i > 0 && ", "}<Link href={`/research/scholars/${g}`}>{person(g).name}</Link></span>)}</dd></div>
                 </dl>
                 <div className="call-cta">
-                  <a href={`${STUDIO_URL}/submissions/new?call=${c.slug}`} className="btn btn-primary">Submit an abstract</a>
+                  <a href={`${PORTAL_URL}/submissions/new?call=${c.slug}`} className="btn btn-primary">Submit an abstract</a>
                   <Link href="/research/guidelines">Read the author guidelines →</Link>
                 </div>
               </div>

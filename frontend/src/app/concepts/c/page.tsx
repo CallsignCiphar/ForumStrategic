@@ -3,7 +3,7 @@ import { Space_Grotesk } from "next/font/google";
 import Image from "next/image";
 import Link from "next/link";
 import { articleHref, topicHref } from "@/lib/site";
-import { STUDIO_URL } from "@/lib/demo";
+import { PORTAL_URL } from "@/lib/demo";
 import { fmt, loadConcept } from "../data";
 import { Switcher } from "../Switcher";
 import "../concepts.css";
@@ -34,7 +34,7 @@ export default async function ConceptC() {
             ))}
           </nav>
           <div className="cc-act">
-            <a href={`${STUDIO_URL}/login`}>Sign in</a>
+            <a href={`${PORTAL_URL}/login`}>Sign in</a>
             <Link href="/#newsletter" className="cc-pill dark">Subscribe</Link>
           </div>
         </div>
@@ -128,7 +128,7 @@ export default async function ConceptC() {
                 <span className="cc-paper-ok">✓ Peer-reviewed</span>
               </Link>
             ))}
-            <a href={`${STUDIO_URL}/apply`} className="cc-paper cta">
+            <a href={`${PORTAL_URL}/apply`} className="cc-paper cta">
               <strong>Your research here.</strong>
               <span>Apply to publish with PSF ↗</span>
             </a>

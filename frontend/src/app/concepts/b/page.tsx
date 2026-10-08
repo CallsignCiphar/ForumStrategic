@@ -3,7 +3,7 @@ import { IBM_Plex_Mono } from "next/font/google";
 import Image from "next/image";
 import Link from "next/link";
 import { articleHref, topicHref } from "@/lib/site";
-import { STUDIO_URL } from "@/lib/demo";
+import { PORTAL_URL } from "@/lib/demo";
 import { fmt, loadConcept } from "../data";
 import { Switcher } from "../Switcher";
 import "../concepts.css";
@@ -38,7 +38,7 @@ export default async function ConceptB() {
           </nav>
           <div className="cb-act">
             <span className="cb-live"><i /> {trackers.length} LIVE</span>
-            <a href={`${STUDIO_URL}/login`}>Sign in</a>
+            <a href={`${PORTAL_URL}/login`}>Sign in</a>
             <Link href="/#newsletter" className="cb-sub">Subscribe</Link>
           </div>
         </div>
@@ -145,7 +145,7 @@ export default async function ConceptB() {
                 </li>
               ))}
             </ul>
-            <a href={`${STUDIO_URL}/apply`} className="cb-btn ghost">Submit research →</a>
+            <a href={`${PORTAL_URL}/apply`} className="cb-btn ghost">Submit research →</a>
           </section>
         </div>
 

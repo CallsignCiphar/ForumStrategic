@@ -27,7 +27,7 @@ export default function BoardPage() {
         <section className="process" data-reveal>
           <h2 className="entity-h">How review works</h2>
           <ol className="process-steps" role="list">
-            {[["Submit", "Authors submit through PSF Studio with sources and a declaration of interests."], ["Desk check", "An editor checks scope, originality and basic quality within a week."], ["Peer review", "Two reviewers assess the work double-blind and recommend a decision."], ["Revise", "Authors respond point by point; reviewers check the revision."], ["Final check", "Editors copyedit, fact-check and run a sensitivity review."], ["Publish", "The paper is published with its review dates and a citable DOI."]].map(([h, t], i) => (
+            {[["Submit", "Authors submit through PSF Portal with sources and a declaration of interests."], ["Desk check", "An editor checks scope, originality and basic quality within a week."], ["Peer review", "Two reviewers assess the work double-blind and recommend a decision."], ["Revise", "Authors respond point by point; reviewers check the revision."], ["Final check", "Editors copyedit, fact-check and run a sensitivity review."], ["Publish", "The paper is published with its review dates and a citable DOI."]].map(([h, t], i) => (
               <li key={h} data-reveal-item><span>{String(i + 1).padStart(2, "0")}</span><strong>{h}</strong><p>{t}</p></li>
             ))}
           </ol>

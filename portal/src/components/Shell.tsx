@@ -68,10 +68,10 @@ export function Shell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="shell" data-nav-open={nav}>
-      <aside className="sidebar" aria-label="Studio navigation">
+      <aside className="sidebar" aria-label="Portal navigation">
         <Link href="/dashboard" className="side-brand">
           <span className="side-seal"><Image src="/psf-emblem-64.png" alt="" width={64} height={64} /></span>
-          <span><strong>PSF Studio</strong><span>{ROLE_LABEL[role]} workspace</span></span>
+          <span><strong>PSF Portal</strong><span>{ROLE_LABEL[role]} workspace</span></span>
         </Link>
         <nav>
           {groups.map((g) => (

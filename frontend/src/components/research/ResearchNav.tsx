@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useSaved } from "./useSaved";
 
-const STUDIO = (process.env.NEXT_PUBLIC_STUDIO_URL || "http://localhost:3002").replace(/\/+$/, "");
+const PORTAL = (process.env.NEXT_PUBLIC_PORTAL_URL || "http://localhost:3002").replace(/\/+$/, "");
 const LINKS = [
   { href: "/research", label: "Overview", exact: true },
   { href: "/research/library", label: "Library" },
@@ -32,7 +32,7 @@ export function ResearchNav() {
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4V3Z" /></svg>
             My library{saved.length > 0 && <em>{saved.length}</em>}
           </Link>
-          <a href={`${STUDIO}/submissions/new`} className="btn btn-gold btn-sm">Submit a paper</a>
+          <a href={`${PORTAL}/submissions/new`} className="btn btn-gold btn-sm">Submit a paper</a>
         </div>
       </div>
     </div>

@@ -5,7 +5,7 @@ import { api } from "@/server/route";
 import { requireUser } from "@/server/session";
 import { syncArchive } from "@/server/archive-sync";
 
-/** Content manager list: every post (archive + Studio) with its moderation state. */
+/** Content manager list: every post (archive + Portal) with its moderation state. */
 export const GET = api(async (req) => {
   await requireUser(req, "posts.edit");
   await syncArchive();

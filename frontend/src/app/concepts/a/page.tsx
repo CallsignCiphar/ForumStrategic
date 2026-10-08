@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { articleHref, topicHref } from "@/lib/site";
-import { STUDIO_URL } from "@/lib/demo";
+import { PORTAL_URL } from "@/lib/demo";
 import { fmt, loadConcept } from "../data";
 import { Switcher } from "../Switcher";
 import "../concepts.css";
@@ -25,7 +25,7 @@ export default async function ConceptA() {
         <div className="ca-wrap ca-strip-in">
           <span>{today}</span>
           <span className="ca-strip-mid">Defence · Geopolitics · National Security</span>
-          <span className="ca-strip-r"><Link href="/search">Search</Link><a href={`${STUDIO_URL}/login`}>Sign in</a><Link href="/#newsletter" className="ca-sub">Subscribe</Link></span>
+          <span className="ca-strip-r"><Link href="/search">Search</Link><a href={`${PORTAL_URL}/login`}>Sign in</a><Link href="/#newsletter" className="ca-sub">Subscribe</Link></span>
         </div>
       </div>
 

@@ -53,7 +53,7 @@ export default function ContentManager() {
                 <tr key={p.id}>
                   <td>
                     {p.status === "published" ? <a className="row-title" href={`${SITE_URL}/articles/${p.slug}`} target="_blank" rel="noopener">{p.title} <I.External size={12} /></a> : <span className="row-title">{p.title}</span>}
-                    <br /><span className="small muted">{p.byline} · {p.format} · {p.source === "archive" ? "Archive" : "Studio"}</span>
+                    <br /><span className="small muted">{p.byline} · {p.format} · {p.source === "archive" ? "Archive" : "Portal"}</span>
                     {p.moderationNote && p.status !== "published" && <><br /><span className="small" style={{ color: "var(--amber)" }}>Note: {p.moderationNote}</span></>}
                   </td>
                   <td className="small">{p.topic}{p.subtopic ? ` · ${p.subtopic}` : ""}</td>

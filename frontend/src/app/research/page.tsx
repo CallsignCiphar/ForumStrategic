@@ -5,7 +5,7 @@ import { ArrowRight } from "@/components/Icons";
 import { NavIcon } from "@/components/NavIcon";
 import { CiteButton } from "@/components/research/CiteButton";
 import { SaveButton } from "@/components/research/SaveButton";
-import { STUDIO_URL } from "@/lib/demo";
+import { PORTAL_URL } from "@/lib/demo";
 import { formatDate } from "@/lib/format";
 import { formatCount } from "@/lib/research";
 import { loadResearch } from "@/lib/research-load";
@@ -180,13 +180,13 @@ export default async function ResearchHub() {
             <span className="rh-path-n">01</span>
             <h3>Publish with PSF</h3>
             <p>Send a paper or policy brief. A named editor checks it within a week, then two experts review it blind. You see every stage in your dashboard.</p>
-            <div><a href={`${STUDIO_URL}/submissions/new`} className="btn btn-primary btn-sm">Submit a paper</a><Link href="/research/guidelines">Author guidelines →</Link></div>
+            <div><a href={`${PORTAL_URL}/submissions/new`} className="btn btn-primary btn-sm">Submit a paper</a><Link href="/research/guidelines">Author guidelines →</Link></div>
           </div>
           <div className="rh-path">
             <span className="rh-path-n">02</span>
             <h3>Review for PSF</h3>
             <p>Academics and practitioners review in their own field, a few papers a year. Reviews are credited on your public profile.</p>
-            <div><a href={`${STUDIO_URL}/apply`} className="btn btn-outline btn-sm">Join the reviewer pool</a><Link href="/editorial-board">Editorial board →</Link></div>
+            <div><a href={`${PORTAL_URL}/apply`} className="btn btn-outline btn-sm">Join the reviewer pool</a><Link href="/editorial-board">Editorial board →</Link></div>
           </div>
           <div className="rh-path">
             <span className="rh-path-n">03</span>

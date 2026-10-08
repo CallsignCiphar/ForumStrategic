@@ -4,7 +4,7 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   async rewrites() {
     const api = (process.env.API_URL || "http://localhost:4000").replace(/\/+$/, "");
-    // Same-origin proxy to the backend: the session cookie is first-party to the Studio.
+    // Same-origin proxy to the backend: the session cookie is first-party to the Portal.
     return [{ source: "/api/v1/:path*", destination: `${api}/v1/:path*` }];
   },
   async headers() {

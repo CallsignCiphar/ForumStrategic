@@ -4,7 +4,7 @@ import { useState } from "react";
 
 const REASONS = [["inaccurate", "Something is inaccurate"], ["misleading", "Misleading or out of context"], ["copyright", "Copyright"], ["security", "Security-sensitive information"], ["harassment", "Harassment or abuse"], ["other", "Something else"]] as const;
 
-/** Readers flag problems; reports land in the Studio moderation queue. */
+/** Readers flag problems; reports land in the Portal moderation queue. */
 export function ReportButton({ slug }: { slug: string }) {
   const [open, setOpen] = useState(false);
   const [state, setState] = useState<"idle" | "sending" | "done" | string>("idle");

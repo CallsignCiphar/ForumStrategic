@@ -7,7 +7,7 @@ import { isStaff, type Permission, permissionsFor, type Role } from "./permissio
 const PROD = process.env.NODE_ENV === "production";
 /**
  * Production default: __Host- prefix (Secure, no Domain, Path=/), so each app host keeps its own login.
- * COOKIE_DOMAIN (e.g. ".forumstrategic.com") shares one login between the site and the Studio subdomains;
+ * COOKIE_DOMAIN (e.g. ".forumstrategic.com") shares one login between the site and the Portal subdomains;
  * the __Secure- prefix still forces HTTPS.
  */
 const COOKIE_DOMAIN = process.env.COOKIE_DOMAIN?.trim() || "";

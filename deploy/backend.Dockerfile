@@ -9,7 +9,7 @@ COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY backend/package.json backend/
 COPY backend/contracts/package.json backend/contracts/
 COPY frontend/package.json frontend/
-COPY studio/package.json studio/
+COPY portal/package.json portal/
 RUN pnpm install --frozen-lockfile --filter "@psf/backend..."
 COPY backend backend
 # The dev-only seed script (never run in production) imports the shared preview flashpoints; it must still typecheck.

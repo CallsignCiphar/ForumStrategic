@@ -34,7 +34,7 @@ const toStory = (a: ArticleSummary): AtlasStory => ({
 
 type DbFlash = { id: string; name: string; short: string; status: FlashStatus; region: Flashpoint["region"]; parties: string; lon: number; lat: number; radiusLon: number; radiusLat: number; summary: string; milestones: { date: string; text: string }[]; whyItMatters: string; storySlugs: string[]; trackerSlug: string | null };
 
-/** Flashpoints as maintained by editors in the Studio; falls back to the bundled set if the API is unreachable. */
+/** Flashpoints as maintained by editors in the Portal; falls back to the bundled set if the API is unreachable. */
 export async function liveFlashpoints(): Promise<Flashpoint[]> {
   try {
     const res = await fetch(`${(process.env.API_URL || "http://localhost:4000").replace(/\/+$/, "")}/v1/atlas/flashpoints`, { next: { revalidate: 120, tags: ["atlas"] } });

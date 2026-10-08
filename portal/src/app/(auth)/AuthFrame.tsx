@@ -9,7 +9,7 @@ export function AuthFrame({ children }: { children: React.ReactNode }) {
       <section className="auth-brand">
         <a href={SITE_URL} className="auth-logo">
           <span className="side-seal big"><Image src="/psf-emblem-300.png" alt="" width={300} height={300} priority /></span>
-          <span><strong>Pakistan Strategic Forum</strong><span>PSF Studio</span></span>
+          <span><strong>Pakistan Strategic Forum</strong><span>PSF Portal</span></span>
         </a>
         <div className="auth-quote">
           <p className="eyebrow gold">One account</p>

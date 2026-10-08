@@ -37,15 +37,15 @@ export async function consumeToken(token: string, kind: "verify_email" | "reset_
   return row?.userId ?? null;
 }
 
-const STUDIO = () => (process.env.STUDIO_URL || "http://localhost:3002").replace(/\/$/, "");
+const PORTAL = () => (process.env.PORTAL_URL || "http://localhost:3002").replace(/\/$/, "");
 
 export async function sendVerification(userId: string, email: string, name: string) {
   const token = await issueToken(userId, "verify_email", 48 * 3_600_000);
   await queueEmail(email, "verify_email", "Confirm your Pakistan Strategic Forum account",
-    `Hello ${name},\n\nConfirm your email address to finish setting up your account:\n${STUDIO()}/verify?token=${token}\n\nThis link expires in 48 hours. If you didn’t create an account, ignore this email.`);
+    `Hello ${name},\n\nConfirm your email address to finish setting up your account:\n${PORTAL()}/verify?token=${token}\n\nThis link expires in 48 hours. If you didn’t create an account, ignore this email.`);
 }
 export async function sendReset(userId: string, email: string) {
   const token = await issueToken(userId, "reset_password", 3_600_000);
   await queueEmail(email, "reset_password", "Reset your Pakistan Strategic Forum password",
-    `Someone asked to reset the password for this account.\n\nReset it here (valid for 1 hour):\n${STUDIO()}/reset?token=${token}\n\nIf this wasn’t you, you can ignore this email — your password won’t change.`);
+    `Someone asked to reset the password for this account.\n\nReset it here (valid for 1 hour):\n${PORTAL()}/reset?token=${token}\n\nIf this wasn’t you, you can ignore this email — your password won’t change.`);
 }

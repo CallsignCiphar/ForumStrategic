@@ -11,9 +11,9 @@ Based on the code as it stands and live checks of the running system on 8 Oct 20
 | # | Gap | Evidence | Risk | Fix | Owner |
 |---|---|---|---|---|---|
 | 1 | **No version control** | The project folder is not a git repository | One bad command or a disk failure loses everything; nothing can be reviewed or rolled back | Put the project under git, push to a private GitHub repo, protect the main branch | Both (you pick the host) |
-| 2 | **Invented preview content is mixed in with real archive articles, unlabelled** | Seed people, papers, 3 Studio articles and institutions; the "Demo" labels were removed as you asked | Credibility and legal risk if it goes public — readers can't tell real from fictional | Add a `preview` flag on seeded rows, hide them automatically in production, and keep a one-command purge | Me |
+| 2 | **Invented preview content is mixed in with real archive articles, unlabelled** | Seed people, papers, 3 Portal articles and institutions; the "Demo" labels were removed as you asked | Credibility and legal risk if it goes public — readers can't tell real from fictional | Add a `preview` flag on seeded rows, hide them automatically in production, and keep a one-command purge | Me |
 | 3 | **Research section isn't connected to the workflow** | `/research/*` pages read `mock/research.ts`. A published research submission becomes a *plain article*, not a paper | The flagship academic feature is static: no real papers, issues, calls, DOIs or PDFs | Add database tables for papers, issues, calls, files and citations. Publishing a peer-reviewed submission creates a paper. Scholars come from opt-in public profiles | Me |
-| 4 | **Trackers, OSINT, knowledge base and editorial board are static** | 14 page files still import `@/mock/*` | A core masterplan goal is "timelines updated as news progresses", and editors can't do it | Add a tracker/timeline editor (entries, confidence levels, sources), an OSINT report editor and an entity editor in the Studio | Me |
+| 4 | **Trackers, OSINT, knowledge base and editorial board are static** | 14 page files still import `@/mock/*` | A core masterplan goal is "timelines updated as news progresses", and editors can't do it | Add a tracker/timeline editor (entries, confidence levels, sources), an OSINT report editor and an entity editor in the Portal | Me |
 | 5 | **No email delivery** | Messages pile up in the `email_outbox` table | In production, verification, password reset, review invitations and decisions silently go nowhere | Connect Resend, SES or SMTP; add a worker that sends with retries; set up SPF, DKIM and DMARC on the domain | Both |
 | 6 | **Legal pages are placeholders** | `/privacy` says "Copy awaiting editorial approval". The sign-up form links to it | You are collecting emails and accounts with no privacy notice. Pakistan's PECA 2016 applies, plus GDPR and UK GDPR for European readers | Privacy policy, terms, cookie notice, editorial and corrections policy, AI-use policy | You (I can draft) |
 | 7 | **No tests and no CI** | No test files and no CI pipeline | Every change risks breaking sign-in, permissions or the workflow without anyone noticing | Integration tests for auth, permissions and the full workflow; a CI pipeline that runs lint, typecheck, tests and the build | Me |
@@ -24,7 +24,7 @@ Based on the code as it stands and live checks of the running system on 8 Oct 20
 | Gap | Detail | Fix |
 |---|---|---|
 | **IP spoofing defeats IP rate limits** | `clientIp()` trusts `X-Forwarded-For` directly (`backend/src/server/http.ts:49`). Per-account limits and lockout still protect accounts. | **Partly done:** `CLIENT_IP_HEADER` and `TRUST_PROXY` settings added. Behind Coolify's Traefik (which overwrites the header) this is safe as long as the API is never reachable directly |
-| **No Content-Security-Policy or HSTS** | The website sends only Referrer-Policy, X-Frame-Options and Permissions-Policy. The Studio sends only X-Frame-Options and Referrer-Policy | Strict CSP (nonce-based) and HSTS on all three apps |
+| **No Content-Security-Policy or HSTS** | The website sends only Referrer-Policy, X-Frame-Options and Permissions-Policy. The Portal sends only X-Frame-Options and Referrer-Policy | Strict CSP (nonce-based) and HSTS on all three apps |
 | **Account enumeration** | Sign-up answers "An account with this email already exists" | Return the same response either way and email the existing owner instead |
 | **Lockout can be abused** | Anyone can lock an editor out by typing wrong passwords on purpose | Add a CAPTCHA or proof-of-work after a few failures; email the owner; let a valid 2FA code bypass the lock |
 | **2FA is optional for staff** | Admins and moderators can work without it | Require 2FA for editor and above; block staff pages until it's turned on |
@@ -38,7 +38,7 @@ Based on the code as it stands and live checks of the running system on 8 Oct 20
 ### Editor CMS (today editors can only edit a post's details and moderate it)
 - No way to write a standalone news piece or explainer outside the submission workflow.
 - **Plain-text paragraphs only.** No headings, links, lists, images, tables, footnotes or embeds. A proper editor is needed (Tiptap or Lexical) that stores structured, sanitised content.
-- **No image upload,** so Studio articles have no featured image. Their cards look empty next to archive articles.
+- **No image upload,** so Portal articles have no featured image. Their cards look empty next to archive articles.
 - No editing of a published article's body, no revision history, no public correction notices, no scheduled publishing, no control over URL slugs.
 - Homepage curation is hard-coded in `backend/src/data/homepage.ts` and needs an editor screen.
 - Topics and sections are hard-coded in `taxonomy.ts` and need an admin screen.
@@ -47,7 +47,7 @@ Based on the code as it stands and live checks of the running system on 8 Oct 20
 - No file upload (Word or PDF) or figures; manuscripts are pasted text only.
 - No background jobs, so no reminders for overdue reviews, no automatic escalation and no deadline tracking.
 - No conflict-of-interest declaration, no reviewer matching by expertise, no limit on reviewer workload.
-- **No in-app notifications or messages** between editor and author (the notification bell was removed when the Studio went live).
+- **No in-app notifications or messages** between editor and author (the notification bell was removed when the Portal went live).
 - The review form has no structured scoring (originality, method, clarity) and no editor-only rating of review quality.
 - Missing stages: plagiarism or AI check, copy-edit and proof, author approval of the proof.
 - Publishing doesn't yet create a DOI, a PDF or Google Scholar tags for the paper (see Critical #3).
@@ -56,7 +56,7 @@ Based on the code as it stands and live checks of the running system on 8 Oct 20
 - **"Save" only stores in the browser.** The account endpoint `/v1/me/saved` exists but isn't wired up.
 - Following trackers or flashpoints is decorative: no alerts are sent.
 - Newsletter double opt-in isn't working (depends on email).
-- Account management for readers happens in the "Studio workspace", which feels wrong for a reader. A light account page on the site itself would fit better.
+- Account management for readers happens in the "Portal workspace", which feels wrong for a reader. A light account page on the site itself would fit better.
 - Comments and discussion: deliberately absent. Decide whether you want them; they'd need moderation.
 
 ### Atlas
@@ -132,6 +132,6 @@ Based on the code as it stands and live checks of the running system on 8 Oct 20
 | **0 — Safety net** | git and a private repo; security fixes (proxy trust, CSP/HSTS, enumeration, lockout, staff 2FA, clean-up jobs); preview-content flag; test suite and CI | Me | 1–2 days |
 | **1 — Real CMS** | Rich editor with uploads; research papers, issues and calls in the database; tracker, OSINT and flashpoint editors; homepage and taxonomy screens | Me | 4–6 days |
 | **2 — Go live (staging)** | Email provider, domain, hosting, managed Postgres, storage, Sentry, analytics, legal pages | Both | 1–2 days once accounts exist |
-| **3 — Readers and alerts** | Synced library, follow-and-alert (email, then push), notifications in the Studio, background jobs, better search | Me | 3–4 days |
+| **3 — Readers and alerts** | Synced library, follow-and-alert (email, then push), notifications in the Portal, background jobs, better search | Me | 3–4 days |
 | **4 — Reach** | Urdu edition, Google News, Scholar and DOI, film voice-over and vertical cut, social automation | Both | ongoing |
 | **5 — Native app** | Expo app on the same API with push notifications | Me | 1–2 weeks |

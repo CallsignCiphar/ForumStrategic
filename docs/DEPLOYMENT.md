@@ -6,7 +6,7 @@ The repository was tested on 8 Oct 2026:
 - all three Docker images built and ran locally
 - migrations ran on a fresh Postgres 17
 - the database roles script, the admin CLI and the append-only audit log were checked
-- login through the Studio proxy set the shared cookie
+- login through the Portal proxy set the shared cookie
 
 ---
 
@@ -17,7 +17,7 @@ The repository was tested on 8 Oct 2026:
 | **PostgreSQL 17** | — | 5432 | none (internal only) | Coolify database resource |
 | **API** | `backend/` (Next.js route handlers) | 4000 | `api.forumstrategic.com` | `deploy/backend.Dockerfile` |
 | **Website** | `frontend/` (Next.js) | 3001 | `www.forumstrategic.com` (+ apex redirect) | `deploy/frontend.Dockerfile` |
-| **Studio** (accounts, submissions, review, moderation, admin) | `studio/` (Next.js) | 3002 | `studio.forumstrategic.com` | `deploy/studio.Dockerfile` |
+| **Portal** (accounts, submissions, review, moderation, admin) | `portal/` (Next.js) | 3002 | `portal.forumstrategic.com` | `deploy/portal.Dockerfile` |
 
 The production domain is **forumstrategic.com**. The canonical site is `https://www.forumstrategic.com`; the bare domain redirects to it.
 
@@ -25,18 +25,18 @@ How the pieces talk to each other:
 
 ```
 Browser ──► www.forumstrategic.com (website) ──/api/v1/* proxy──► API ──► Postgres
-        ──► studio.forumstrategic.com (Studio) ─/api/v1/* proxy──► API
+        ──► portal.forumstrategic.com (Portal) ─/api/v1/* proxy──► API
         ──► api.forumstrategic.com (images, search box, newsletter, future mobile app)
 API ──POST /api/revalidate (Bearer secret)──► website   (refreshes pages after publish/moderation)
 ```
 
-- The site and Studio talk to the API through their own `/api/v1/*` proxy, so the login cookie is first-party.
-- With `COOKIE_DOMAIN=.forumstrategic.com`, one login works on both `www.` and `studio.`.
+- The site and Portal talk to the API through their own `/api/v1/*` proxy, so the login cookie is first-party.
+- With `COOKIE_DOMAIN=.forumstrategic.com`, one login works on both `www.` and `portal.`.
 
 **Key facts:**
 - It is a **pnpm 10 monorepo** on Node 22. Every Docker build uses the **repository root** as its context.
 - **Article archive:** the website's article archive is the `articles/` folder (scraper output). It is **baked into the API image**. To update it, commit it and redeploy the API. `articles/scraped_articles/` (raw scrape, 280 MB) is excluded by `.dockerignore`.
-- **The website build needs the API live.** It pre-renders pages from the API while building, so **deploy order matters: Postgres → API → Studio and website.**
+- **The website build needs the API live.** It pre-renders pages from the API while building, so **deploy order matters: Postgres → API → Portal and website.**
 - **`NEXT_PUBLIC_*` variables are baked in at build time.** In Coolify, tick **"Is Build Variable?"** for them. Changing one means a rebuild, not a restart.
 - **Run one container per app.** Do not scale the API or website horizontally yet: page caches and rate limits are per process.
 
@@ -58,7 +58,7 @@ API ──POST /api/revalidate (Bearer secret)──► website   (refreshes pag
    | A | `@` | VPS IPv4 |
    | A | `www` | VPS IPv4 |
    | A | `api` | VPS IPv4 |
-   | A | `studio` | VPS IPv4 |
+   | A | `portal` | VPS IPv4 |
    | AAAA (optional) | same four names | VPS IPv6 |
 
    If the DNS is on Cloudflare, start with the proxy **off** (grey cloud) so Let's Encrypt can issue certificates. If you turn the proxy on later, set `CLIENT_IP_HEADER=cf-connecting-ip` on the API and SSL mode "Full (strict)". Coolify/Traefik issues the certificates automatically once the records resolve.
@@ -128,11 +128,11 @@ DATABASE_OWNER_URL=postgres://psf_owner:<owner-password>@<uuid>:5432/psf
 | `RUN_MIGRATIONS` | `true` | Applies pending migrations on start; a failure stops the container |
 | `SESSION_SECRET` | from step 2 | Derives the 2FA encryption key. **Never rotate casually** |
 | `SITE_URL` | `https://www.forumstrategic.com` | |
-| `STUDIO_URL` | `https://studio.forumstrategic.com` | Used in email links |
+| `PORTAL_URL` | `https://portal.forumstrategic.com` | Used in email links |
 | `API_PUBLIC_URL` | `https://api.forumstrategic.com` | Absolute image URLs |
-| `APP_ORIGINS` | `https://www.forumstrategic.com,https://studio.forumstrategic.com` | CSRF allow-list. **Must match exactly** (scheme, no trailing slash) |
+| `APP_ORIGINS` | `https://www.forumstrategic.com,https://portal.forumstrategic.com` | CSRF allow-list. **Must match exactly** (scheme, no trailing slash) |
 | `CORS_ORIGINS` | `https://www.forumstrategic.com` | The website's search box and newsletter form call the API cross-origin |
-| `COOKIE_DOMAIN` | `.forumstrategic.com` | One login across `www.` and `studio.`. Leave empty to keep them separate |
+| `COOKIE_DOMAIN` | `.forumstrategic.com` | One login across `www.` and `portal.`. Leave empty to keep them separate |
 | `REVALIDATE_SECRET` | from step 2 | Same as the website's |
 | `FRONTEND_INTERNAL_URL` | `https://www.forumstrategic.com` | Where the API sends cache-refresh calls. The public URL is simplest |
 | `ARTICLES_DIR` | `/app/articles` | Already the image default |
@@ -147,20 +147,20 @@ DATABASE_OWNER_URL=postgres://psf_owner:<owner-password>@<uuid>:5432/psf
 ```bash
 cd /app/backend && ./node_modules/.bin/tsx src/db/create-admin.ts you@forumstrategic.com "Your Name"
 ```
-- It prints a **one-time password**. Sign in at the Studio, change the password, and turn on 2FA under Account.
+- It prints a **one-time password**. Sign in at the Portal, change the password, and turn on 2FA under Account.
 - Run the same command with an existing email to promote that account instead.
 
 **⚠ Never run `db:seed` or `db:reset` in production.** The seed refuses to run when `NODE_ENV=production`. It creates the fictional preview content and test accounts used locally.
 
 ---
 
-## 5. Studio (`studio`)
+## 5. Portal (`portal`)
 
 **Create the resource:**
 - Same repository and branch.
-- Build pack: **Dockerfile**, base directory `/`, Dockerfile location `/deploy/studio.Dockerfile`.
+- Build pack: **Dockerfile**, base directory `/`, Dockerfile location `/deploy/portal.Dockerfile`.
 - Ports exposes: `3002`.
-- Domain: `https://studio.forumstrategic.com`.
+- Domain: `https://portal.forumstrategic.com`.
 - Health check path: `/login`.
 
 | Variable | Build variable? | Value |
@@ -169,7 +169,7 @@ cd /app/backend && ./node_modules/.bin/tsx src/db/create-admin.ts you@forumstrat
 | `NEXT_PUBLIC_SITE_URL` | ✅ | `https://www.forumstrategic.com` |
 
 **Check:**
-- `https://studio.forumstrategic.com/login` loads.
+- `https://portal.forumstrategic.com/login` loads.
 - Sign in with the super admin. The dashboard shows the Admin section.
 - The response headers include `X-Robots-Tag: noindex` and `X-Frame-Options: DENY`.
 
@@ -188,7 +188,7 @@ Deploy this **after** the API is healthy, because the build reads from it.
 |---|---|---|
 | `API_URL` | ✅ and runtime | `https://api.forumstrategic.com`. It **must** be reachable from the build container, so use the public URL |
 | `NEXT_PUBLIC_API_URL` | ✅ | `https://api.forumstrategic.com` |
-| `NEXT_PUBLIC_STUDIO_URL` | ✅ | `https://studio.forumstrategic.com` |
+| `NEXT_PUBLIC_PORTAL_URL` | ✅ | `https://portal.forumstrategic.com` |
 | `SITE_URL` | ✅ and runtime | `https://www.forumstrategic.com` |
 | `ALLOW_INDEXING` | ✅ and runtime | `false` until launch day (see §8) |
 | `REVALIDATE_SECRET` | runtime only | Same as the API's |
@@ -208,9 +208,9 @@ Run every item and record the results.
 - [ ] `https://api.forumstrategic.com/v1/health` → 200.
 - [ ] `https://www.forumstrategic.com` loads; article pages load; images display (images are served by `api.`).
 - [ ] The search box on the site returns results. If not, check `CORS_ORIGINS` and `NEXT_PUBLIC_API_URL`.
-- [ ] Studio: sign in as the super admin, change the password, enable 2FA, sign out, then sign in again with a code.
-- [ ] With `COOKIE_DOMAIN` set: after signing in on the Studio, the site header shows **"My account"**.
-- [ ] Sign up a new reader account in the Studio. ⚠ It cannot verify its email until email is connected (see the wiring checklist, item A1).
+- [ ] Portal: sign in as the super admin, change the password, enable 2FA, sign out, then sign in again with a code.
+- [ ] With `COOKIE_DOMAIN` set: after signing in on the Portal, the site header shows **"My account"**.
+- [ ] Sign up a new reader account in the Portal. ⚠ It cannot verify its email until email is connected (see the wiring checklist, item A1).
 - [ ] Workflow end to end:
   1. Grant a test user the contributor role (Admin → Users).
   2. Submit.
@@ -220,7 +220,7 @@ Run every item and record the results.
   6. The article appears on the site within seconds (revalidation works).
 - [ ] Moderation: hide that post → the site returns 404 for it; restore it → it is back.
 - [ ] Security headers: `curl -sI https://www.forumstrategic.com` shows `X-Frame-Options` and `Referrer-Policy`; the `__Secure-psf_session` / `__Host-psf_session` cookie is `HttpOnly; Secure; SameSite=Lax`.
-- [ ] CSRF: `curl -X POST https://studio.forumstrategic.com/api/v1/auth/login -H 'Origin: https://evil.test' -H 'content-type: application/json' -d '{}'` → **403**.
+- [ ] CSRF: `curl -X POST https://portal.forumstrategic.com/api/v1/auth/login -H 'Origin: https://evil.test' -H 'content-type: application/json' -d '{}'` → **403**.
 - [ ] Postgres is **not** reachable from the internet: `nc -vz <server-ip> 5432` fails.
 - [ ] A backup ran and a restore was tested.
 - [ ] Uptime monitoring on `/v1/health` and the homepage (Coolify notifications, UptimeRobot or similar).
@@ -244,8 +244,8 @@ Do this only when the real domain is final, the legal pages are written and the 
 | Deploy a change | Push to `main` → Coolify redeploys (enable auto-deploy, or press Deploy). Deploy the API first if the database schema changed |
 | Schema change | Locally: edit `backend/src/db/schema.ts` → `pnpm --filter @psf/backend db:generate` → commit the new file in `backend/src/db/migrations/`. Production applies it on start (`RUN_MIGRATIONS=true`) |
 | New archive articles | Commit the updated `articles/` → redeploy the API (and the website, for new static pages) |
-| Promote staff | Studio → Admin → Users (admins can grant up to moderator; super admin only via the CLI in §4) |
-| Logs | Coolify → resource → Logs. Audit trail: Studio → Admin → Audit log |
+| Promote staff | Portal → Admin → Users (admins can grant up to moderator; super admin only via the CLI in §4) |
+| Logs | Coolify → resource → Logs. Audit trail: Portal → Admin → Audit log |
 | Rotate `REVALIDATE_SECRET` | Change it on the API **and** the website, then redeploy both |
 | Rotate DB passwords | `ALTER ROLE psf_app PASSWORD '…'` → update `DATABASE_URL` → restart the API |
 
@@ -265,15 +265,15 @@ These don't block deployment, but read them before inviting real users:
 - **Legal pages** (`/privacy`, `/terms`) are placeholders.
 - **Security hardening still pending** (`docs/GAP-ANALYSIS.md`): CSP/HSTS headers, a neutral sign-up response, lockout abuse protection, mandatory staff 2FA, clean-up jobs.
 - **Single instance only** (in-process caches).
-- **Static pages after an archive update:** the website pre-renders article pages at build time. A newly added *archive* article appears after the API redeploys and the page cache expires (≤5 min) or the website rebuilds. Studio-published articles appear immediately.
+- **Static pages after an archive update:** the website pre-renders article pages at build time. A newly added *archive* article appears after the API redeploys and the page cache expires (≤5 min) or the website rebuilds. Portal-published articles appear immediately.
 
 ## Files referenced
 
 | Path | Purpose |
 |---|---|
-| `deploy/backend.Dockerfile`, `deploy/frontend.Dockerfile`, `deploy/studio.Dockerfile` | Images (build context = repo root) |
+| `deploy/backend.Dockerfile`, `deploy/frontend.Dockerfile`, `deploy/portal.Dockerfile` | Images (build context = repo root) |
 | `.dockerignore` | Keeps secrets, caches, videos and the raw scrape out of builds |
 | `deploy/postgres-roles.sql` | One-time database roles, database and extensions |
-| `backend/.env.example`, `frontend/.env.example`, `studio/.env.example` | Every variable, with an explanation |
+| `backend/.env.example`, `frontend/.env.example`, `portal/.env.example` | Every variable, with an explanation |
 | `backend/src/db/migrations/` | SQL migrations applied on API start |
 | `docs/WIRING-CHECKLIST.md` | What is still static or not yet connected |

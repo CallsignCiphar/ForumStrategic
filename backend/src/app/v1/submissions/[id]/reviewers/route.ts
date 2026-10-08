@@ -35,7 +35,7 @@ export const POST = api<{ id: string }>(async (req, { params }) => {
     .returning();
   await db.insert(schema.submissionEvents).values({ submissionId: s.id, actorId: u.id, kind: "reviewer_invited", visibleToAuthor: false });
   await queueEmail(r.u.email, "review_invite", `Review invitation: ${s.title}`,
-    `Hello ${r.u.name},\n\nThe PSF editors would value your review of a ${s.type.toLowerCase()} in your area of expertise.\nPlease reply by ${dueAt.toDateString()}.\n\nAccept or decline in the Studio: ${(process.env.STUDIO_URL || "").replace(/\/$/, "")}/reviewer`);
+    `Hello ${r.u.name},\n\nThe PSF editors would value your review of a ${s.type.toLowerCase()} in your area of expertise.\nPlease reply by ${dueAt.toDateString()}.\n\nAccept or decline in the Portal: ${(process.env.PORTAL_URL || "").replace(/\/$/, "")}/reviewer`);
   await audit(req, u, "submission.reviewer_invited", { type: "submission", id: s.id }, undefined, { reviewerId });
   return ok({ assignment: row }, { status: 201 });
 });

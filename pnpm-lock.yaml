@@ -109,7 +109,7 @@ importers:
         specifier: ^5
         version: 5.9.3
 
-  studio:
+  portal:
     dependencies:
       next:
         specifier: 16.4.0

@@ -10,16 +10,16 @@ COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY backend/package.json backend/
 COPY backend/contracts/package.json backend/contracts/
 COPY frontend/package.json frontend/
-COPY studio/package.json studio/
+COPY portal/package.json portal/
 RUN pnpm install --frozen-lockfile --filter "@psf/frontend..."
 COPY backend/contracts backend/contracts
 COPY frontend frontend
 ARG API_URL
 ARG SITE_URL
 ARG NEXT_PUBLIC_API_URL
-ARG NEXT_PUBLIC_STUDIO_URL
+ARG NEXT_PUBLIC_PORTAL_URL
 ARG ALLOW_INDEXING=false
-ENV API_URL=$API_URL SITE_URL=$SITE_URL NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL NEXT_PUBLIC_STUDIO_URL=$NEXT_PUBLIC_STUDIO_URL ALLOW_INDEXING=$ALLOW_INDEXING
+ENV API_URL=$API_URL SITE_URL=$SITE_URL NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL NEXT_PUBLIC_PORTAL_URL=$NEXT_PUBLIC_PORTAL_URL ALLOW_INDEXING=$ALLOW_INDEXING
 RUN pnpm --filter @psf/frontend build
 
 FROM node:22-slim AS run

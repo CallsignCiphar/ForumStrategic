@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { STUDIO_URL } from "@/lib/demo";
+import { PORTAL_URL } from "@/lib/demo";
 
 export const metadata: Metadata = {
   title: "Author guidelines",
@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 };
 
 const STAGES = [
-  { t: "Submit", d: "Upload your manuscript in the PSF Studio. Choose the article type and research area, and suggest reviewers if you wish.", who: "You", time: "Day 0" },
+  { t: "Submit", d: "Upload your manuscript in the PSF Portal. Choose the article type and research area, and suggest reviewers if you wish.", who: "You", time: "Day 0" },
   { t: "Editorial check", d: "A named editor checks scope, originality and anonymisation. Out-of-scope papers are returned with reasons — never silence.", who: "Editor", time: "Within 7 days" },
   { t: "Double-blind review", d: "Two or more subject experts — professors, senior fellows, practitioners — review without knowing who you are.", who: "Reviewers", time: "3–5 weeks" },
   { t: "Revise & resubmit", d: "You receive the reviews in one place, respond point by point, and resubmit. Every version is kept.", who: "You", time: "You set the pace" },
@@ -28,7 +28,7 @@ const FAQ = [
   ["Is there a fee?", "No. PSF Research charges no submission or publication fees, and papers are free to read."],
   ["Can I use AI tools?", "You may use AI tools for language editing. You must disclose any other use, and you remain responsible for every claim and citation. AI cannot be listed as an author."],
   ["Can I publish elsewhere first?", "Papers must be original and not under review elsewhere. Preprints on personal or institutional pages are fine — tell us in your cover note."],
-  ["How do I track my submission?", "Your Studio dashboard shows each stage, reviewer comments and decisions in real time."],
+  ["How do I track my submission?", "Your Portal dashboard shows each stage, reviewer comments and decisions in real time."],
 ];
 
 export default function GuidelinesPage() {
@@ -39,7 +39,7 @@ export default function GuidelinesPage() {
         <h1 id="g-h">From draft to DOI, <em>step by step.</em></h1>
         <p>A transparent process, named editors, and decisions you can follow at every stage.</p>
         <div className="rs-head-cta">
-          <a href={`${STUDIO_URL}/submissions/new`} className="btn btn-primary">Submit a paper</a>
+          <a href={`${PORTAL_URL}/submissions/new`} className="btn btn-primary">Submit a paper</a>
           <Link href="/research/calls" className="btn btn-outline">See open calls</Link>
         </div>
       </header>

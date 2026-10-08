@@ -3,11 +3,12 @@
   "private": true,
   "packageManager": "pnpm@10.33.0",
   "scripts": {
-    "dev": "pnpm --parallel --filter @psf/backend --filter @psf/frontend --filter @psf/portal dev",
+    "dev": "pnpm --parallel --filter @psf/backend --filter @psf/frontend --filter @psf/portal --filter @psf/cms dev",
     "dev:backend": "pnpm --filter @psf/backend dev",
     "dev:frontend": "pnpm --filter @psf/frontend dev",
-    "build": "pnpm --filter @psf/backend build && pnpm --filter @psf/frontend build && pnpm --filter @psf/portal build",
+    "build": "pnpm --filter @psf/backend build && pnpm --filter @psf/frontend build && pnpm --filter @psf/portal build && pnpm --filter @psf/cms build",
     "typecheck": "pnpm -r typecheck",
-    "dev:portal": "pnpm --filter @psf/portal dev"
+    "dev:portal": "pnpm --filter @psf/portal dev",
+    "dev:cms": "pnpm --filter @psf/cms dev"
   }
 }

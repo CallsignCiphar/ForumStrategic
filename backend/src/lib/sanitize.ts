@@ -1,6 +1,6 @@
 import { resolveLegacyLink } from "./content";
 
-const ALLOWED = new Set(["a", "strong", "b", "em", "i", "u", "br", "sup", "sub", "code"]);
+const ALLOWED = new Set(["a", "strong", "b", "em", "i", "u", "s", "br", "sup", "sub", "code"]);
 
 /**
  * Allow-list sanitiser for migrated paragraph HTML. Keeps inline emphasis and

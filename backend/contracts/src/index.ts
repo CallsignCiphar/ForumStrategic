@@ -65,7 +65,8 @@ export type Block =
   | { type: "image"; image: Image }
   | { type: "gallery"; images: Image[]; caption?: string }
   | { type: "table"; rows: TableCell[][] }
-  | { type: "embed"; kind: string; url: string; title: string };
+  | { type: "embed"; kind: string; url: string; title: string }
+  | { type: "divider" };
 
 export type TableCell = { text: string; header: boolean; colspan?: number; rowspan?: number };
 
@@ -78,6 +79,8 @@ export type ArticleDetail = ArticleSummary & {
   pdfUrl?: string | null;
   /** Public correction notes, oldest first (Corrections policy). */
   corrections?: CorrectionNote[];
+  /** Search/social overrides set in the CMS. */
+  seo?: { title?: string | null; description?: string | null };
 };
 
 export type CorrectionNote = { at: string; kind: "correction" | "clarification" | "update"; text: string };

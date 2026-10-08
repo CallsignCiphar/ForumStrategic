@@ -92,7 +92,7 @@ These pages show **fictional preview content** to every visitor. **All of B1–B
 | E7 | Public correction notes | ✅ | Portal → Moderation → Posts → Correction; `/v1/admin/posts/:id/corrections`; article box. Tested 8 Oct 2026 | — | — |
 | E8 | Admin: users, rank-guarded roles, suspend, ban, sessions, audit | ✅ | Portal → Admin | — | — |
 | E9 | Atlas flashpoints | 🟡 | Public globe reads `/v1/atlas/flashpoints`; Portal edits | "New flashpoint" form and related-story picker (the API `POST` exists) | Editors add flashpoints without a developer |
-| E10 | Rich text, images and file uploads | ❌ | Plain paragraphs only | Tiptap/Lexical with sanitised storage; file storage (I4) | An author adds headings, links and images |
+| E10 | Rich text for **contributor submissions** (Portal) | ❌ | Submissions are still plain paragraphs (staff articles have rich text: J3) | Reuse the CMS editor and `lib/richtext.ts` in the Portal submission form | An author adds headings, links and images to a submission |
 | E11 | Notifications, reminders, deadlines | ❌ | — | Job runner (`instrumentation.ts` pattern) + Portal bell | Overdue reviewers get reminders |
 
 ## F. Security hardening
@@ -114,14 +114,40 @@ These pages show **fictional preview content** to every visitor. **All of B1–B
 
 See `docs/LEGAL-COMPLIANCE.md` for every promise and its evidence. Open items from it are tracked here as F9, F10, D3, H5, H6, I3 and I5.
 
+## J. CMS (`cms/`, plan in `docs/CMS-PLAN.md`)
+
+| ID | Item | Status | Where / evidence | Remaining | Done when |
+|---|---|---|---|---|---|
+| J1 | CMS app, login, staff-only gate (`cms.access`) | ✅ | `cms/`, port 3003; permissions in `backend/src/server/permissions.ts` | — | — |
+| J2 | Article list with status, source and search filters | ✅ | `cms/src/app/(app)/articles`, `GET /v1/cms/posts` | Pagination controls in the UI | — |
+| J3 | Rich editor (headings, marks, links, lists, quotes, dividers, tables, library images) | ✅ | `cms/src/components/editor/RichEditor.tsx`; server allow-list `backend/src/lib/richtext.ts` (tested: iframe and `javascript:` rejected) | — | — |
+| J4 | Autosave with version check (no silent overwrites) | ✅ | `PATCH /v1/cms/posts/:id` → 409 on a stale version (tested) | Presence and edit locks (J20) | — |
+| J5 | Draft/live separation (autosave never changes the public page) | ✅ | `posts.live` snapshot; tested 8 Oct 2026 | — | — |
+| J6 | Publish checks (headline, summary ≥ 40, section, body, alt text) | ✅ | `publishProblems()` in `backend/src/server/cms.ts` | — | — |
+| J7 | Publish, schedule, unpublish | ✅ | `/publish`, `/unpublish`; one-minute scheduler in `instrumentation.ts` | — | — |
+| J8 | Revisions and restore | ✅ | `post_revisions`; on publish, restore, and every 10 minutes | Visual diff between revisions | — |
+| J9 | Media library (upload, metadata, alt/caption/credit, delete-if-unused, picker) | ✅ | `backend/src/server/media.ts` (EXIF/GPS stripped, SVG refused, tested); `cms/src/app/(app)/media` | Image focal point and crops | — |
+| J10 | SEO title and description, featured image, web address | ✅ | Editor sidebar; site metadata uses the SEO fields | Social-card image override | — |
+| J11 | Archive articles: metadata, image, SEO and corrections editable; body read-only (Editorial Policy) | ✅ | `bodyEditable` flag | — | — |
+| J12 | Deployment (Dockerfile, env, DNS, media volume) | 🟡 | `deploy/cms.Dockerfile`, DEPLOYMENT §6.3 | Not yet deployed (H4) | CMS live at `cms.` |
+| J13 | Research workspace (papers, issues, calls, scholars, PDFs, licence/DOI) | ❌ | — | CMS-PLAN phase 2 (replaces B1–B4) | Research site reads only the API |
+| J14 | Trackers editor (timeline, confidence, sources) | ❌ | — | Phase 3 (replaces B5) | — |
+| J15 | OSINT and knowledge base | ❌ | — | Phase 3 (B6, B7) | — |
+| J16 | Atlas in the CMS (create flashpoints, link stories) | ❌ | Portal edits only (E9) | Phase 3 | — |
+| J17 | Homepage curation | ❌ | — | Phase 4 (B10) | — |
+| J18 | Topics and menu management | ❌ | — | Phase 4 (B9, B11) | — |
+| J19 | Newsletter composer and sender | ❌ | — | Phase 5 (D3) | — |
+| J20 | Edit locks, presence, comments on drafts, assignments | ❌ | — | Phase 6 | — |
+| J21 | Edit the body of pipeline-published (Portal) articles in the CMS | ❌ | Body is read-only (`body_html`) | Convert `body_html` to an editor document on first edit | — |
+
 ## H. Deployment and operations (`docs/DEPLOYMENT.md`)
 
 | ID | Item | Status | Remaining | Done when |
 |---|---|---|---|---|
 | H1 | Git repository | 🟡 | Local repo on `main` ✅. 👤 Push to a private GitHub repo | Coolify can pull it |
-| H2 | DNS at Namecheap (`@`, www, research, portal, api) | 👤 | `docs/DEPLOYMENT.md` §2 | All resolve to the VPS |
+| H2 | DNS at Namecheap (`@`, www, research, portal, api, cms) | ✅ | Verified 8 Oct 2026: all six A records resolve to `103.73.102.158` on both Namecheap authoritative nameservers, Cloudflare `1.1.1.1` and Google `8.8.8.8`. Evidence: `docs/dns-verification-2026-10-08.json`; deployment settings in `docs/DEPLOYMENT.md` §2 | All resolve to the VPS (passed) |
 | H3 | Postgres in Coolify with roles | ❌ | §5 | `psf_app` can connect |
-| H4 | API, Portal and website deployed in order | ❌ | §6 | All health checks green |
+| H4 | API, Portal, CMS and website deployed in order (API volumes `psf-articles` and `psf-media`) | ❌ | §6 | All health checks green |
 | H5 | Database backups: daily, keep 30, restore tested | ❌ | §5 step 4 (LEGAL P17) | A restore has been tested |
 | H6 | Docker log rotation on the VPS | ❌ | §1 (LEGAL P16) | `/etc/docker/daemon.json` in place |
 | H7 | Email provider live | 👤 | `docs/EMAIL-SETUP.md` (A1) | mail-tester score ≥ 9 |
@@ -148,4 +174,6 @@ See `docs/LEGAL-COMPLIANCE.md` for every promise and its evidence. Open items fr
 
 | Date | Change |
 |---|---|
+| 2026-10-08 | CMS phase 1 built (J1–J11): separate `cms/` app, rich editor, media library, draft/live snapshots, scheduling, revisions, SEO |
 | 2026-10-08 | Tracker created from the wiring checklist. Done: email system (code), policies rewritten (8 pages), terms, declaration and reviewer records, data export, correction notes, account-deletion clean-up, archive rendering and PDFs, research host, retention job |
+| 2026-10-08 | DNS preparation completed (H2): Namecheap parking disabled; all six A records at `103.73.102.158` verified on both authoritative nameservers and Cloudflare/Google public DNS. Evidence: `docs/dns-verification-2026-10-08.json`. No email provider is configured; its verification records remain pending. |

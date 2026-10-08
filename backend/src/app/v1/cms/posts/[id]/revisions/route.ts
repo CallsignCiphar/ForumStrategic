@@ -1,0 +1,15 @@
+import { desc, eq } from "drizzle-orm";
+import { z } from "zod";
+import { db, schema } from "@/db/client";
+import { ok } from "@/server/http";
+import { api } from "@/server/route";
+import { requireUser } from "@/server/session";
+
+export const GET = api<{ id: string }>(async (req, { params }) => {
+  await requireUser(req, "cms.access");
+  const r = schema.postRevisions;
+  const rows = await db.select({ id: r.id, version: r.version, reason: r.reason, title: r.title, createdAt: r.createdAt, by: schema.users.name })
+    .from(r).leftJoin(schema.users, eq(schema.users.id, r.createdBy))
+    .where(eq(r.postId, z.string().uuid().parse(params.id))).orderBy(desc(r.createdAt)).limit(100);
+  return ok({ revisions: rows });
+});

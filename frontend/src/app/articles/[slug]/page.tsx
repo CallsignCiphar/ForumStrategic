@@ -40,16 +40,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const a = await load(slug);
   if (!a) return { title: "Article not found" };
   const url = articleHref(a.slug);
+  const title = a.seo?.title || a.title;
+  const description = a.seo?.description || a.summary;
   return {
-    title: a.title,
-    description: a.summary,
+    title,
+    description,
     alternates: { canonical: url, types: { "text/markdown": `${url}.md` } },
     authors: [{ name: a.author.name, url: siteUrl(authorHref(a.author.slug)) }],
     openGraph: {
       type: "article",
       url: siteUrl(url),
-      title: a.title,
-      description: a.summary,
+      title,
+      description,
       siteName: site.name,
       publishedTime: a.publishedAt,
       modifiedTime: a.modifiedAt,
@@ -57,7 +59,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       section: a.topic.name,
       tags: [a.topic.subtopic?.name, ...a.tags].filter(Boolean) as string[],
     },
-    twitter: { card: "summary_large_image", title: a.title, description: a.summary },
+    twitter: { card: "summary_large_image", title, description },
     // Pages whose full text is still being restored are useful to readers but too thin to index.
     robots: indexingAllowed() && a.status === "full" ? { index: true, follow: true } : { index: false, follow: true },
   };
@@ -221,6 +223,8 @@ export default async function ArticlePage({ params }: Props) {
                         </a>
                       </p>
                     );
+                  case "divider":
+                    return <hr key={i} />;
                   case "paragraph":
                     if (isHeading(b)) return <h2 key={i} id={slugId(b.text)}>{b.text.replace(/:\s*$/, "")}</h2>;
                     return <p key={i} className={i === firstParagraph ? "lead-para" : undefined} dangerouslySetInnerHTML={{ __html: b.html }} />;

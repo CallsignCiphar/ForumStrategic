@@ -35,11 +35,11 @@ export function errorResponse(e: unknown) {
 }
 
 /** Parse a JSON body (max 200 KB) against a schema. */
-export async function body<T>(req: Request, schema: ZodType<T>): Promise<T> {
+export async function body<T>(req: Request, schema: ZodType<T>, maxBytes = 200_000): Promise<T> {
   const len = Number(req.headers.get("content-length") || 0);
-  if (len > 200_000) throw new HttpError(413, "too_large", "Request is too large.");
+  if (len > maxBytes) throw new HttpError(413, "too_large", "Request is too large.");
   const text = await req.text();
-  if (text.length > 200_000) throw new HttpError(413, "too_large", "Request is too large.");
+  if (text.length > maxBytes) throw new HttpError(413, "too_large", "Request is too large.");
   let data: unknown;
   try { data = text ? JSON.parse(text) : {}; } catch { throw bad("Invalid JSON."); }
   return schema.parse(data);

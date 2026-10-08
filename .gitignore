@@ -20,3 +20,6 @@ articles/scraped_articles/
 
 # Packaged archive bundles
 dist/
+
+# CMS uploads in development (production: Coolify volume)
+media/

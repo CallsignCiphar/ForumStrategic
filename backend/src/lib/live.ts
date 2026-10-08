@@ -3,6 +3,10 @@ import { db, schema } from "@/db/client";
 import { archiveArticles, type Internal, setLive } from "./content";
 import { getSubtopic, getTopic } from "./taxonomy";
 import { archiveUrlFor } from "./site";
+import { blockText } from "./blocks";
+import { docMediaIds, docToBlocks, docWordCount, type RichNode } from "./richtext";
+import { mediaLookup } from "@/server/media";
+import type { LiveSnapshot } from "@/db/schema";
 
 let at = 0;
 let pending: Promise<void> | null = null;
@@ -22,25 +26,38 @@ async function rebuild() {
   try {
     const rows = await db.select().from(schema.posts);
     const bySlug = new Map(rows.map((r) => [r.slug, r]));
+    // What readers see: the publish snapshot for CMS-managed posts, otherwise the row itself (pre-CMS behaviour).
+    const view = (r: (typeof rows)[number]): LiveSnapshot => r.live ?? { title: r.title, summary: r.summary, format: r.format, topic: r.topic, subtopic: r.subtopic, tags: r.tags, byline: r.byline, doc: null, featuredMediaId: r.featuredMediaId, seoTitle: r.seoTitle, seoDescription: r.seoDescription };
+    const published = rows.filter((r) => r.status === "published");
+    const media = await mediaLookup(published.flatMap((r) => { const v = view(r); return [...docMediaIds(v.doc as RichNode), ...(v.featuredMediaId ? [v.featuredMediaId] : [])]; }));
+    const seo = (v: LiveSnapshot) => (v.seoTitle || v.seoDescription ? { title: v.seoTitle, description: v.seoDescription } : undefined);
     const out: Internal[] = [];
     for (const a of files) {
       const r = bySlug.get(a.slug);
       if (!r) { out.push(a); continue; } // not yet imported: archive posts are public by default
       if (r.status !== "published") continue;
-      out.push({ ...a, title: r.title, summary: r.summary, format: r.format as Internal["format"], topic: topicRef(r.topic, r.subtopic), tags: r.tags, corrections: r.corrections });
-    }
-    for (const r of rows) {
-      if (r.source !== "studio" || r.status !== "published" || !r.bodyHtml) continue;
-      const paras = [...r.bodyHtml.matchAll(/<p>([\s\S]*?)<\/p>/g)].map((m) => m[1]);
-      const blocks: Block[] = paras.map((html) => ({ type: "paragraph", html, text: html.replace(/<[^>]+>/g, "") }));
-      const words = blocks.reduce((n, b) => n + (b.type === "paragraph" ? b.text.split(/\s+/).length : 0), 0);
-      const published = (r.publishedAt ?? r.createdAt).toISOString();
+      const v = view(r);
       out.push({
-        slug: r.slug, title: r.title, summary: r.summary, format: r.format as Internal["format"], topic: topicRef(r.topic, r.subtopic), tags: r.tags,
-        author: { slug: (r.byline ?? "psf-desk").toLowerCase().replace(/[^a-z0-9]+/g, "-"), name: r.byline ?? "PSF Desk", kind: "person" },
+        ...a, title: v.title, summary: v.summary, format: v.format as Internal["format"], topic: topicRef(v.topic, v.subtopic), tags: v.tags,
+        image: (v.featuredMediaId && media(v.featuredMediaId)) || a.image, seo: seo(v), corrections: r.corrections,
+      });
+    }
+    for (const r of published) {
+      if (r.source !== "studio") continue;
+      const v = view(r);
+      let blocks: Block[];
+      if (v.doc) blocks = docToBlocks(v.doc as RichNode, media);
+      else if (r.bodyHtml) blocks = [...r.bodyHtml.matchAll(/<p>([\s\S]*?)<\/p>/g)].map((m) => ({ type: "paragraph" as const, html: m[1], text: m[1].replace(/<[^>]+>/g, "") }));
+      else continue;
+      const words = v.doc ? docWordCount(v.doc as RichNode) : blocks.reduce((n, b) => n + (b.type === "paragraph" ? b.text.split(/\s+/).length : 0), 0);
+      const published = (r.publishedAt ?? r.createdAt).toISOString();
+      const byline = v.byline ?? r.byline ?? "PSF Desk";
+      out.push({
+        slug: r.slug, title: v.title, summary: v.summary, format: v.format as Internal["format"], topic: topicRef(v.topic, v.subtopic), tags: v.tags,
+        author: { slug: byline.toLowerCase().replace(/[^a-z0-9]+/g, "-"), name: byline, kind: "person" },
         publishedAt: published, modifiedAt: r.updatedAt.toISOString(), readingMinutes: Math.max(1, Math.round(words / 230)), wordCount: words,
-        image: null, status: "full", provenance: { legacyUrl: "", archiveUrl: archiveUrlFor(r.slug), source: "psf" } as Internal["provenance"],
-        blocks, hashtags: [], corrections: r.corrections, bodyText: blocks.map((b) => (b.type === "paragraph" ? b.text : "")).join("\n\n"),
+        image: v.featuredMediaId ? media(v.featuredMediaId) : null, status: "full", provenance: { legacyUrl: "", archiveUrl: archiveUrlFor(r.slug), source: "psf" } as Internal["provenance"],
+        blocks, hashtags: [], corrections: r.corrections, seo: seo(v), bodyText: blocks.map(blockText).join("\n\n"),
       });
     }
     out.sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));

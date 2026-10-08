@@ -12,6 +12,7 @@ export type Permission =
   | "pipeline.view" | "pipeline.desk" | "pipeline.assign" | "pipeline.recommend"
   | "pipeline.approve" | "pipeline.publish"
   | "posts.edit" | "posts.moderate" | "posts.delete" | "posts.purge"
+  | "cms.access" | "posts.create" | "posts.publish" | "media.manage"
   | "reports.handle"
   | "applications.review"
   | "atlas.edit"
@@ -23,8 +24,10 @@ const GRANTS: Record<Role, Permission[]> = {
   reader: READER,
   contributor: [...READER, "submission.create", "submission.own"],
   reviewer: [...READER, "review.perform"],
-  editor: [...READER, "submission.create", "submission.own", "pipeline.view", "pipeline.desk", "pipeline.assign", "pipeline.recommend", "posts.edit", "atlas.edit", "stats.view", "users.view"],
-  moderator: [...READER, "pipeline.view", "pipeline.approve", "pipeline.publish", "posts.edit", "posts.moderate", "posts.delete", "reports.handle", "applications.review", "users.view", "users.suspend", "users.sessions", "stats.view", "audit.view"],
+  editor: [...READER, "submission.create", "submission.own", "pipeline.view", "pipeline.desk", "pipeline.assign", "pipeline.recommend", "posts.edit", "atlas.edit", "stats.view", "users.view",
+    "cms.access", "posts.create", "posts.publish", "media.manage"],
+  moderator: [...READER, "pipeline.view", "pipeline.approve", "pipeline.publish", "posts.edit", "posts.moderate", "posts.delete", "reports.handle",
+    "cms.access", "posts.create", "posts.publish", "media.manage", "applications.review", "users.view", "users.suspend", "users.sessions", "stats.view", "audit.view"],
   admin: [], // filled below
   super_admin: [],
 };

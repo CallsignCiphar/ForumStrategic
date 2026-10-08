@@ -5,6 +5,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { initials, SITE_URL, useApiStats } from "@/lib/shell-data";
+
+const CMS_URL = (process.env.NEXT_PUBLIC_CMS_URL || "http://localhost:3003").replace(/\/+$/, "");
 import { useSession } from "@/lib/session";
 import { I } from "./Icons";
 import { Avatar } from "./ui";
@@ -46,6 +48,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
       { href: "/editor", label: "Pipeline", icon: <I.Columns />, perm: "pipeline.view", badge: stats?.submitted },
       { href: "/approvals", label: "Final approval", icon: <I.Send />, perm: "pipeline.approve", badge: stats?.awaiting },
       { href: "/atlas", label: "Atlas flashpoints", icon: <I.Globe size={18} />, perm: "atlas.edit" },
+      { href: CMS_URL, label: "Open the CMS", icon: <I.Pen />, perm: "cms.access" },
     ] },
     { section: "Moderation", items: [
       { href: "/moderation/posts", label: "Content", icon: <I.Book />, perm: "posts.edit", badge: stats?.hidden },
@@ -80,9 +83,13 @@ export function Shell({ children }: { children: React.ReactNode }) {
               <ul role="list">
                 {g.items.map((it) => (
                   <li key={it.href}>
-                    <Link href={it.href} className="side-link" aria-current={best === it.href ? "page" : undefined}>
-                      {it.icon}<span>{it.label}</span>{!!it.badge && <em>{it.badge}</em>}
-                    </Link>
+                    {it.href.startsWith("http") ? (
+                      <a href={it.href} className="side-link" target="_blank" rel="noopener">{it.icon}<span>{it.label}</span><I.External size={13} /></a>
+                    ) : (
+                      <Link href={it.href} className="side-link" aria-current={best === it.href ? "page" : undefined}>
+                        {it.icon}<span>{it.label}</span>{!!it.badge && <em>{it.badge}</em>}
+                      </Link>
+                    )}
                   </li>
                 ))}
               </ul>

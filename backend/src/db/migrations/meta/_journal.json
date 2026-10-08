@@ -36,6 +36,20 @@
       "when": 1791463207783,
       "tag": "0004_reviewer_declaration",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1791466365621,
+      "tag": "0005_cms_foundation",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1791466482225,
+      "tag": "0006_post_live_snapshot",
+      "breakpoints": true
     }
   ]
 }

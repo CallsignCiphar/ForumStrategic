@@ -38,7 +38,9 @@ export const PATCH = api<P>(async (req, { params }) => {
   const patch = await body(req, Patch);
   if (patch.topic && !getTopic(patch.topic)) throw bad("Unknown topic.", "topic");
   if (patch.title) patch.title = sanitizeInline(patch.title).replace(/<[^>]+>/g, "");
-  const [after] = await db.update(schema.posts).set({ ...patch, updatedAt: new Date() }).where(eq(schema.posts.id, p.id)).returning();
+  // CMS-managed posts show their publish snapshot; keep it in step with these immediate metadata fixes.
+  const live = p.live ? { ...p.live, ...patch } : undefined;
+  const [after] = await db.update(schema.posts).set({ ...patch, ...(live ? { live } : {}), version: p.version + 1, updatedAt: new Date() }).where(eq(schema.posts.id, p.id)).returning();
   await audit(req, u, "post.edited", { type: "post", id: p.slug }, pickKeys(p, Object.keys(patch)), patch);
   bustLive();
   await revalidateSite();

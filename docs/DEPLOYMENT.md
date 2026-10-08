@@ -24,7 +24,8 @@ What was tested before handover (8 Oct 2026):
 | `https://www.forumstrategic.com` | Public website: news, analysis, Atlas, trackers, research showcase | **website** (`frontend/`) |
 | `https://forumstrategic.com` | Redirects to `www.` (the app does this itself) | **website** |
 | `https://research.forumstrategic.com` | **PSF Research**: the journal site (papers, library, calls, author guidelines, scholars) | **website** (same app, different host; see §6) |
-| `https://portal.forumstrategic.com` | **PSF Portal**: sign-up and sign-in for everyone; submissions, peer review, editing, moderation, admin | **portal** (`portal/`) |
+| `https://portal.forumstrategic.com` | **PSF Portal**: sign-up and sign-in for everyone; submissions, peer review, moderation, admin | **portal** (`portal/`) |
+| `https://cms.forumstrategic.com` | **PSF CMS**: staff write, edit and publish articles; media library (see `docs/CMS-PLAN.md`) | **cms** (`cms/`) |
 | `https://api.forumstrategic.com` | The API: data for all sites, article images, future mobile app | **api** (`backend/`) |
 | *(no address)* | **PostgreSQL 17** database, only reachable inside the server | **postgres** (Coolify database) |
 
@@ -42,7 +43,7 @@ Browser ──────► │ api       (api.: images, search, newsletter) �
 - **The repo is a pnpm 10 monorepo on Node 22.** Every Docker build uses the **repository root** as its context.
 - **One login everywhere.** With `COOKIE_DOMAIN=.forumstrategic.com`, signing in on the Portal also signs you in on `www.` and `research.`.
 - **`NEXT_PUBLIC_*` variables are compiled in at build time.** In Coolify, tick **"Is Build Variable?"** for them. Changing one needs a **redeploy (rebuild)**, not just a restart.
-- **The website build reads from the live API.** **Deploy order:** ① Postgres → ② API → ③ Portal → ④ website.
+- **The website build reads from the live API.** **Deploy order:** ① Postgres → ② API → ③ Portal and CMS → ④ website.
 - **Run one container per app.** Don't scale horizontally yet: caches and rate limits are per process.
 
 ---
@@ -76,22 +77,23 @@ Namecheap → **Domain List** → `forumstrategic.com` → **Manage** → **Adva
 2. **Delete Namecheap's default parking records** under *Host Records*. They break the site:
    - `CNAME  www  → parkingpage.namecheap.com`
    - `URL Redirect Record  @  → http://www.forumstrategic.com/`
-3. **Add these records.** Replace `203.0.113.10` with the VPS's public IPv4.
+3. **Add these records.** The current VPS public IPv4 is `103.73.102.158`. Use the address below.
 
    | Type | Host | Value | TTL |
    |---|---|---|---|
-   | A Record | `@` | `203.0.113.10` | Automatic |
-   | A Record | `www` | `203.0.113.10` | Automatic |
-   | A Record | `research` | `203.0.113.10` | Automatic |
-   | A Record | `portal` | `203.0.113.10` | Automatic |
-   | A Record | `api` | `203.0.113.10` | Automatic |
-   | A Record *(optional)* | `coolify` | `203.0.113.10` | Automatic, if Coolify's dashboard gets its own domain |
+   | A Record | `@` | `103.73.102.158` | Automatic |
+   | A Record | `www` | `103.73.102.158` | Automatic |
+   | A Record | `research` | `103.73.102.158` | Automatic |
+   | A Record | `portal` | `103.73.102.158` | Automatic |
+   | A Record | `api` | `103.73.102.158` | Automatic |
+   | A Record | `cms` | `103.73.102.158` | Automatic |
+   | A Record *(optional)* | `coolify` | `103.73.102.158` | Automatic, if Coolify's dashboard gets its own domain |
    | AAAA Record *(optional)* | same hosts | VPS IPv6 | Automatic, only if the VPS has IPv6 **and** Coolify listens on it |
 
 4. **Email records** (sending via Resend, receiving via Namecheap forwarding, plus SPF, DKIM and DMARC) are listed step by step in **`docs/EMAIL-SETUP.md`**. Add them in the same Advanced DNS screen.
 5. **Check propagation** before deploying. Certificates can only be issued once DNS resolves. Each command should print the VPS IP:
    ```bash
-   for h in forumstrategic.com www.forumstrategic.com research.forumstrategic.com portal.forumstrategic.com api.forumstrategic.com; do echo "$h $(dig +short $h A)"; done
+   for h in forumstrategic.com www.forumstrategic.com research.forumstrategic.com portal.forumstrategic.com cms.forumstrategic.com api.forumstrategic.com; do echo "$h $(dig +short $h A)"; done
    ```
    You can also use https://dnschecker.org.
 
@@ -102,6 +104,17 @@ Namecheap → **Domain List** → `forumstrategic.com` → **Manage** → **Adva
   3. Then you may turn it on with SSL mode **Full (strict)**, and set `CLIENT_IP_HEADER=cf-connecting-ip` on the API.
 
 ---
+
+### DNS preparation record — 8 October 2026
+
+- Namecheap BasicDNS retained (`dns1.registrar-servers.com`, `dns2.registrar-servers.com`).
+- Saved six A records (`@`, `www`, `research`, `portal`, `api`, `cms`) at `103.73.102.158`, each with Automatic TTL.
+- Verified at **18:48 PKT on 8 October 2026**: all six hostnames return `103.73.102.158` from both Namecheap authoritative nameservers and public resolvers `1.1.1.1` and `8.8.8.8`. Detailed answers: [`dns-verification-2026-10-08.json`](dns-verification-2026-10-08.json).
+- Replaced the `www` parking CNAME with an A record. Namecheap disabled its parking page and removed the default bare-domain URL redirect as part of that change.
+- `cms.forumstrategic.com` is included because the newer `docs/CMS-PLAN.md` specifies a separate staff CMS application. Its build and deployment are still in progress; DNS alone does not deploy it.
+- Existing Namecheap email-forwarding MX records and the root SPF TXT record were retained. The owner confirmed that no email provider is configured yet, so no provider-specific DKIM, sending MX/SPF, or DMARC-report destination was invented. Finish `docs/EMAIL-SETUP.md` when the provider's exact verification values are available.
+- Optional `coolify` and IPv6 records were not added: they are not required for the application endpoints.
+- Coolify domain routing, HTTPS certificates, database creation, archive/media volumes and app deployment are pending. Do not treat DNS readiness as successful deployment.
 
 ## 3. Code access
 
@@ -210,7 +223,9 @@ For each app: **+ New → Private Repository (with GitHub App)** → choose the 
 | Health check (Healthcheck tab) | path `/v1/health`, port `4000` |
 | **Persistent Storage** | **+ Add → Volume Mount**: name `psf-articles`, destination **`/app/articles`** |
 
-The volume keeps the article archive across redeploys. On first start Docker fills it with the starter archive from the image. The full archive is imported later (`docs/ARCHIVE-IMPORT.md`).
+Add a **second volume**: name `psf-media`, destination **`/app/media`**. It holds images uploaded in the CMS. **Back it up** together with the archive volume (`docs/ARCHIVE-IMPORT.md` §6); Coolify's database backups don't include volumes.
+
+The first volume keeps the article archive across redeploys. On first start Docker fills it with the starter archive from the image. The full archive is imported later (`docs/ARCHIVE-IMPORT.md`).
 
 | Variable | Value | Notes |
 |---|---|---|
@@ -222,7 +237,8 @@ The volume keeps the article archive across redeploys. On first start Docker fil
 | `SITE_URL` | `https://www.forumstrategic.com` | |
 | `PORTAL_URL` | `https://portal.forumstrategic.com` | Links in emails |
 | `API_PUBLIC_URL` | `https://api.forumstrategic.com` | Absolute image URLs |
-| `APP_ORIGINS` | `https://www.forumstrategic.com,https://research.forumstrategic.com,https://portal.forumstrategic.com` | CSRF allow-list. Exact match: no trailing slash |
+| `APP_ORIGINS` | `https://www.forumstrategic.com,https://research.forumstrategic.com,https://portal.forumstrategic.com,https://cms.forumstrategic.com` | CSRF allow-list. Exact match: no trailing slash |
+| `MEDIA_DIR` | `/app/media` | CMS uploads (the `psf-media` volume; image default) |
 | `CORS_ORIGINS` | `https://www.forumstrategic.com,https://research.forumstrategic.com` | Search box and newsletter call the API directly |
 | `COOKIE_DOMAIN` | `.forumstrategic.com` | One login across all subdomains |
 | `FRONTEND_INTERNAL_URL` | `https://www.forumstrategic.com` | Where cache-refresh calls go |
@@ -263,7 +279,30 @@ cd /app/backend && ./node_modules/.bin/tsx src/db/create-admin.ts admin@forumstr
 - Sign in as the super admin.
 - Response headers include `X-Robots-Tag: noindex`.
 
-### 6.3 Website (`www.`, bare domain **and** `research.`)
+### 6.3 CMS
+
+| Setting | Value |
+|---|---|
+| Dockerfile Location | `/deploy/cms.Dockerfile` |
+| Ports Exposes | `3003` |
+| Domains | `https://cms.forumstrategic.com` |
+| Health check | path `/login`, port `3003` |
+
+| Variable | Build? | Value |
+|---|---|---|
+| `API_URL` | ✅ build + runtime | `https://api.forumstrategic.com` |
+| `NEXT_PUBLIC_SITE_URL` | ✅ build | `https://www.forumstrategic.com` |
+| `NEXT_PUBLIC_PORTAL_URL` | ✅ build | `https://portal.forumstrategic.com` |
+
+On the **Portal**, also add `NEXT_PUBLIC_CMS_URL=https://cms.forumstrategic.com` (build variable) so staff get an "Open the CMS" link.
+
+**Check:**
+- Sign in at `https://cms.forumstrategic.com/login` with a staff account. A reader account sees "No CMS access".
+- Create a draft, upload an image (check it shows), publish, and confirm the article appears on `www.`.
+
+**Optional hardening:** in Coolify you can restrict the CMS domain to office or VPN IP addresses (Traefik IP allow-list middleware). The API enforces staff permissions either way.
+
+### 6.4 Website (`www.`, bare domain **and** `research.`)
 
 **Deploy only after the API is healthy.** The build pre-renders pages from it.
 
@@ -382,7 +421,7 @@ Only after the preview content is replaced or hidden and counsel has reviewed th
 
 | Path | Purpose |
 |---|---|
-| `deploy/backend.Dockerfile`, `deploy/frontend.Dockerfile`, `deploy/portal.Dockerfile` | Images (build context = repo root) |
+| `deploy/backend.Dockerfile`, `deploy/frontend.Dockerfile`, `deploy/portal.Dockerfile`, `deploy/cms.Dockerfile` | Images (build context = repo root) |
 | `deploy/postgres-roles.sql` | Database users, database and extensions (same SQL as §5) |
 | `deploy/archive/package-archive.sh` | Builds the archive bundle on the owner's Mac |
 | `backend/src/db/import-archive.ts` | Registers archive articles in the database |

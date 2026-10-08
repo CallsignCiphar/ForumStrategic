@@ -186,12 +186,17 @@ export const submissionEvents = pgTable("submission_events", {
 
 /* ---------------------------------------------------------------------- posts */
 
-export const postStatusEnum = pgEnum("post_status", ["draft", "in_review", "published", "under_review", "archived", "deleted"]);
+export const postStatusEnum = pgEnum("post_status", ["draft", "in_review", "published", "under_review", "archived", "deleted", "scheduled"]);
 /**
  * Editorial state for every public post. Archive posts keep their body in the
  * articles/ folder (written by the scraper) — the row holds state and overrides.
  * Portal posts keep their body here.
  */
+export type LiveSnapshot = {
+  title: string; summary: string; format: string; topic: string; subtopic: string | null; tags: string[];
+  byline: string | null; doc: unknown; featuredMediaId: string | null; seoTitle: string | null; seoDescription: string | null;
+};
+
 export const posts = pgTable("posts", {
   id: uuid("id").primaryKey().defaultRandom(),
   slug: text("slug").notNull().unique(),
@@ -204,6 +209,21 @@ export const posts = pgTable("posts", {
   subtopic: text("subtopic"),
   tags: text("tags").array().notNull().default(sql`'{}'::text[]`),
   bodyHtml: text("body_html"),
+  /** Rich body from the CMS editor (Tiptap JSON, validated by lib/richtext.ts). Takes precedence over body_html. */
+  doc: jsonb("doc"),
+  seoTitle: text("seo_title"),
+  seoDescription: text("seo_description"),
+  featuredMediaId: uuid("featured_media_id"),
+  scheduledAt: ts("scheduled_at"),
+  /**
+   * What readers see for CMS-managed posts: a snapshot of the working fields taken on publish.
+   * The CMS edits the working columns (title, summary, doc, …); autosave never changes the live page.
+   */
+  live: jsonb("live").$type<LiveSnapshot>(),
+  /** Optimistic concurrency: every CMS save must send the version it started from. */
+  version: integer("version").notNull().default(1),
+  createdBy: uuid("created_by").references(() => users.id, { onDelete: "set null" }),
+  updatedBy: uuid("updated_by").references(() => users.id, { onDelete: "set null" }),
   authorId: uuid("author_id").references(() => users.id, { onDelete: "set null" }),
   byline: text("byline"),
   imageUrl: text("image_url"),
@@ -216,6 +236,35 @@ export const posts = pgTable("posts", {
   createdAt: now("created_at"),
   updatedAt: now("updated_at"),
 }, (t) => [index("posts_status_idx").on(t.status)]);
+
+export const postRevisions = pgTable("post_revisions", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  postId: uuid("post_id").notNull().references(() => posts.id, { onDelete: "cascade" }),
+  version: integer("version").notNull(),
+  reason: text("reason").notNull(), // autosave | publish | restore | manual
+  title: text("title").notNull(),
+  summary: text("summary").notNull().default(""),
+  doc: jsonb("doc"),
+  createdBy: uuid("created_by").references(() => users.id, { onDelete: "set null" }),
+  createdAt: now("created_at"),
+}, (t) => [index("post_revisions_post_idx").on(t.postId, t.createdAt)]);
+
+/** Uploaded images. Files live in MEDIA_DIR; metadata (EXIF/GPS) is stripped on upload. */
+export const media = pgTable("media", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  storageKey: text("storage_key").notNull().unique(),
+  originalName: text("original_name").notNull(),
+  mime: text("mime").notNull(),
+  bytes: integer("bytes").notNull(),
+  width: integer("width").notNull(),
+  height: integer("height").notNull(),
+  sha256: text("sha256").notNull(),
+  alt: text("alt").notNull().default(""),
+  caption: text("caption").notNull().default(""),
+  credit: text("credit").notNull().default(""),
+  uploadedBy: uuid("uploaded_by").references(() => users.id, { onDelete: "set null" }),
+  createdAt: now("created_at"),
+}, (t) => [index("media_sha_idx").on(t.sha256)]);
 
 /* ----------------------------------------------------------------- moderation */
 

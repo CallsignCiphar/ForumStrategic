@@ -22,7 +22,7 @@ Last audited: **8 Oct 2026**, against commit history up to that date.
 
 | ID | Promise | Status | What makes it true / what's missing |
 |---|---|---|---|
-| P1 | No advertising, analytics trackers or third-party cookies; nothing sold | ✅ | No third-party scripts anywhere. Fonts are self-hosted via `next/font`; images come from our own API. Check with `grep -rn "<script" frontend/src portal/src` before adding anything external |
+| P1 | No advertising, analytics trackers or third-party cookies; nothing sold. Fonts, images and scripts served from our own domains | ✅ | No third-party scripts anywhere. Fonts are self-hosted via `next/font`; images come from our own API. Check with `grep -rn "<script" frontend/src portal/src` before adding anything external |
 | P2 | Passwords stored only as Argon2id hashes | ✅ | `backend/src/server/password.ts` |
 | P3 | Age 16+ confirmation and acceptance of Terms/Privacy recorded with date and version | ✅ | Sign-up checkbox in `portal/src/app/(auth)/signup/page.tsx`; `users.terms_accepted_at` and `terms_version` set in `backend/src/app/v1/auth/signup/route.ts`; version in `backend/src/lib/legal.ts` |
 | P4 | Profiles private unless the user makes them public | ✅ | `profiles.is_public` defaults to false; toggle on Portal → Account |
@@ -46,12 +46,14 @@ Last audited: **8 Oct 2026**, against commit history up to that date.
 | P22 | International transfers use appropriate safeguards (e.g. standard contractual clauses) | 👤 | When signing up for the email and backup providers, accept their data processing agreement (DPA) |
 | P23 | Material policy changes emailed to account holders in advance | 👤 | There is no in-app bulk email. Export account emails (super admin, SQL) and send through the email provider. A Portal tool would help (STATUS D3) |
 
+| P24 | (Supporting P1) CMS uploads: images re-encoded with all EXIF/GPS metadata stripped; served from `api.`; no third-party embeds in articles | ✅ | `backend/src/server/media.ts`, `backend/src/lib/richtext.ts` allow-list (no iframe or embed nodes). Adding embeds needs click-to-load consent and a Cookie Policy update |
+
 ## Cookie Policy (`/cookies`)
 
 | ID | Promise | Status | Evidence |
 |---|---|---|---|
 | K1 | Only one cookie, set only on sign-in: `__Secure-psf_session` (with `COOKIE_DOMAIN`) or `__Host-psf_session`; HttpOnly, Secure, SameSite=Lax; 30 days / 7 idle for readers, 12 h / 1 h for staff; removed on sign-out | ✅ | `backend/src/server/session.ts` |
-| K2 | Browser storage only `psf:saved-papers` (localStorage) and `psf-portal-flash` (sessionStorage) | ✅ | `grep -rn "localStorage\|sessionStorage" frontend/src portal/src`. **Any new key must be added to the policy** |
+| K2 | Browser storage only `psf:saved-papers` (localStorage) and `psf-portal-flash` / `psf-cms-flash` (sessionStorage) | ✅ | `grep -rn "localStorage\|sessionStorage" frontend/src portal/src`. **Any new key must be added to the policy** |
 | K3 | No third-party cookies or pixels | ✅ | As P1 |
 
 ## Terms of Use (`/terms`)

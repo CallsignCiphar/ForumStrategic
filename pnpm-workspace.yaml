@@ -2,4 +2,5 @@ packages:
   - "frontend"
   - "backend"
   - "portal"
+  - "cms"
   - "backend/contracts"

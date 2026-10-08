@@ -1,0 +1,444 @@
+{
+  "domain": "forumstrategic.com",
+  "vps_ipv4": "103.73.102.158",
+  "checked_at_utc": "2026-10-08T13:48:53.286762+00:00",
+  "records_saved_in_namecheap": [
+    {
+      "type": "A",
+      "host": "@",
+      "value": "103.73.102.158",
+      "ttl": "Automatic"
+    },
+    {
+      "type": "A",
+      "host": "www",
+      "value": "103.73.102.158",
+      "ttl": "Automatic"
+    },
+    {
+      "type": "A",
+      "host": "research",
+      "value": "103.73.102.158",
+      "ttl": "Automatic"
+    },
+    {
+      "type": "A",
+      "host": "portal",
+      "value": "103.73.102.158",
+      "ttl": "Automatic"
+    },
+    {
+      "type": "A",
+      "host": "api",
+      "value": "103.73.102.158",
+      "ttl": "Automatic"
+    },
+    {
+      "type": "A",
+      "host": "cms",
+      "value": "103.73.102.158",
+      "ttl": "Automatic"
+    }
+  ],
+  "checks": [
+    {
+      "host": "forumstrategic.com",
+      "server": "dns1.registrar-servers.com",
+      "type": "A",
+      "answer": [
+        "forumstrategic.com.\t1799\tIN\tA\t103.73.102.158"
+      ],
+      "addresses": [
+        "103.73.102.158"
+      ],
+      "status": "NOERROR",
+      "flags": "qr aa",
+      "error": ""
+    },
+    {
+      "host": "forumstrategic.com",
+      "server": "dns2.registrar-servers.com",
+      "type": "A",
+      "answer": [
+        "forumstrategic.com.\t1799\tIN\tA\t103.73.102.158"
+      ],
+      "addresses": [
+        "103.73.102.158"
+      ],
+      "status": "NOERROR",
+      "flags": "qr aa",
+      "error": ""
+    },
+    {
+      "host": "forumstrategic.com",
+      "server": "1.1.1.1",
+      "type": "A",
+      "answer": [
+        "forumstrategic.com.\t1799\tIN\tA\t103.73.102.158"
+      ],
+      "addresses": [
+        "103.73.102.158"
+      ],
+      "status": "NOERROR",
+      "flags": "qr rd ra",
+      "error": ""
+    },
+    {
+      "host": "forumstrategic.com",
+      "server": "8.8.8.8",
+      "type": "A",
+      "answer": [
+        "forumstrategic.com.\t1799\tIN\tA\t103.73.102.158"
+      ],
+      "addresses": [
+        "103.73.102.158"
+      ],
+      "status": "NOERROR",
+      "flags": "qr rd ra",
+      "error": ""
+    },
+    {
+      "host": "www.forumstrategic.com",
+      "server": "dns1.registrar-servers.com",
+      "type": "A",
+      "answer": [
+        "www.forumstrategic.com.\t1799\tIN\tA\t103.73.102.158"
+      ],
+      "addresses": [
+        "103.73.102.158"
+      ],
+      "status": "NOERROR",
+      "flags": "qr aa",
+      "error": ""
+    },
+    {
+      "host": "www.forumstrategic.com",
+      "server": "dns2.registrar-servers.com",
+      "type": "A",
+      "answer": [
+        "www.forumstrategic.com.\t1799\tIN\tA\t103.73.102.158"
+      ],
+      "addresses": [
+        "103.73.102.158"
+      ],
+      "status": "NOERROR",
+      "flags": "qr aa",
+      "error": ""
+    },
+    {
+      "host": "www.forumstrategic.com",
+      "server": "1.1.1.1",
+      "type": "A",
+      "answer": [
+        "www.forumstrategic.com.\t1799\tIN\tA\t103.73.102.158"
+      ],
+      "addresses": [
+        "103.73.102.158"
+      ],
+      "status": "NOERROR",
+      "flags": "qr rd ra",
+      "error": ""
+    },
+    {
+      "host": "www.forumstrategic.com",
+      "server": "8.8.8.8",
+      "type": "A",
+      "answer": [
+        "www.forumstrategic.com.\t1799\tIN\tA\t103.73.102.158"
+      ],
+      "addresses": [
+        "103.73.102.158"
+      ],
+      "status": "NOERROR",
+      "flags": "qr rd ra",
+      "error": ""
+    },
+    {
+      "host": "research.forumstrategic.com",
+      "server": "dns1.registrar-servers.com",
+      "type": "A",
+      "answer": [
+        "research.forumstrategic.com. 1799 IN\tA\t103.73.102.158"
+      ],
+      "addresses": [
+        "103.73.102.158"
+      ],
+      "status": "NOERROR",
+      "flags": "qr aa",
+      "error": ""
+    },
+    {
+      "host": "research.forumstrategic.com",
+      "server": "dns2.registrar-servers.com",
+      "type": "A",
+      "answer": [
+        "research.forumstrategic.com. 1799 IN\tA\t103.73.102.158"
+      ],
+      "addresses": [
+        "103.73.102.158"
+      ],
+      "status": "NOERROR",
+      "flags": "qr aa",
+      "error": ""
+    },
+    {
+      "host": "research.forumstrategic.com",
+      "server": "1.1.1.1",
+      "type": "A",
+      "answer": [
+        "research.forumstrategic.com. 1799 IN\tA\t103.73.102.158"
+      ],
+      "addresses": [
+        "103.73.102.158"
+      ],
+      "status": "NOERROR",
+      "flags": "qr rd ra",
+      "error": ""
+    },
+    {
+      "host": "research.forumstrategic.com",
+      "server": "8.8.8.8",
+      "type": "A",
+      "answer": [
+        "research.forumstrategic.com. 1799 IN\tA\t103.73.102.158"
+      ],
+      "addresses": [
+        "103.73.102.158"
+      ],
+      "status": "NOERROR",
+      "flags": "qr rd ra",
+      "error": ""
+    },
+    {
+      "host": "portal.forumstrategic.com",
+      "server": "dns1.registrar-servers.com",
+      "type": "A",
+      "answer": [
+        "portal.forumstrategic.com. 1799\tIN\tA\t103.73.102.158"
+      ],
+      "addresses": [
+        "103.73.102.158"
+      ],
+      "status": "NOERROR",
+      "flags": "qr aa",
+      "error": ""
+    },
+    {
+      "host": "portal.forumstrategic.com",
+      "server": "dns2.registrar-servers.com",
+      "type": "A",
+      "answer": [
+        "portal.forumstrategic.com. 1799\tIN\tA\t103.73.102.158"
+      ],
+      "addresses": [
+        "103.73.102.158"
+      ],
+      "status": "NOERROR",
+      "flags": "qr aa",
+      "error": ""
+    },
+    {
+      "host": "portal.forumstrategic.com",
+      "server": "1.1.1.1",
+      "type": "A",
+      "answer": [
+        "portal.forumstrategic.com. 1799\tIN\tA\t103.73.102.158"
+      ],
+      "addresses": [
+        "103.73.102.158"
+      ],
+      "status": "NOERROR",
+      "flags": "qr rd ra",
+      "error": ""
+    },
+    {
+      "host": "portal.forumstrategic.com",
+      "server": "8.8.8.8",
+      "type": "A",
+      "answer": [
+        "portal.forumstrategic.com. 1799\tIN\tA\t103.73.102.158"
+      ],
+      "addresses": [
+        "103.73.102.158"
+      ],
+      "status": "NOERROR",
+      "flags": "qr rd ra",
+      "error": ""
+    },
+    {
+      "host": "api.forumstrategic.com",
+      "server": "dns1.registrar-servers.com",
+      "type": "A",
+      "answer": [
+        "api.forumstrategic.com.\t1799\tIN\tA\t103.73.102.158"
+      ],
+      "addresses": [
+        "103.73.102.158"
+      ],
+      "status": "NOERROR",
+      "flags": "qr aa",
+      "error": ""
+    },
+    {
+      "host": "api.forumstrategic.com",
+      "server": "dns2.registrar-servers.com",
+      "type": "A",
+      "answer": [
+        "api.forumstrategic.com.\t1799\tIN\tA\t103.73.102.158"
+      ],
+      "addresses": [
+        "103.73.102.158"
+      ],
+      "status": "NOERROR",
+      "flags": "qr aa",
+      "error": ""
+    },
+    {
+      "host": "api.forumstrategic.com",
+      "server": "1.1.1.1",
+      "type": "A",
+      "answer": [
+        "api.forumstrategic.com.\t1799\tIN\tA\t103.73.102.158"
+      ],
+      "addresses": [
+        "103.73.102.158"
+      ],
+      "status": "NOERROR",
+      "flags": "qr rd ra",
+      "error": ""
+    },
+    {
+      "host": "api.forumstrategic.com",
+      "server": "8.8.8.8",
+      "type": "A",
+      "answer": [
+        "api.forumstrategic.com.\t1799\tIN\tA\t103.73.102.158"
+      ],
+      "addresses": [
+        "103.73.102.158"
+      ],
+      "status": "NOERROR",
+      "flags": "qr rd ra",
+      "error": ""
+    },
+    {
+      "host": "cms.forumstrategic.com",
+      "server": "dns1.registrar-servers.com",
+      "type": "A",
+      "answer": [
+        "cms.forumstrategic.com.\t1799\tIN\tA\t103.73.102.158"
+      ],
+      "addresses": [
+        "103.73.102.158"
+      ],
+      "status": "NOERROR",
+      "flags": "qr aa",
+      "error": ""
+    },
+    {
+      "host": "cms.forumstrategic.com",
+      "server": "dns2.registrar-servers.com",
+      "type": "A",
+      "answer": [
+        "cms.forumstrategic.com.\t1799\tIN\tA\t103.73.102.158"
+      ],
+      "addresses": [
+        "103.73.102.158"
+      ],
+      "status": "NOERROR",
+      "flags": "qr aa",
+      "error": ""
+    },
+    {
+      "host": "cms.forumstrategic.com",
+      "server": "1.1.1.1",
+      "type": "A",
+      "answer": [
+        "cms.forumstrategic.com.\t1799\tIN\tA\t103.73.102.158"
+      ],
+      "addresses": [
+        "103.73.102.158"
+      ],
+      "status": "NOERROR",
+      "flags": "qr rd ra",
+      "error": ""
+    },
+    {
+      "host": "cms.forumstrategic.com",
+      "server": "8.8.8.8",
+      "type": "A",
+      "answer": [
+        "cms.forumstrategic.com.\t1799\tIN\tA\t103.73.102.158"
+      ],
+      "addresses": [
+        "103.73.102.158"
+      ],
+      "status": "NOERROR",
+      "flags": "qr rd ra",
+      "error": ""
+    },
+    {
+      "host": "forumstrategic.com",
+      "server": "dns1.registrar-servers.com",
+      "type": "NS",
+      "answer": [
+        "forumstrategic.com.\t1800\tIN\tNS\tdns1.registrar-servers.com.",
+        "forumstrategic.com.\t1800\tIN\tNS\tdns2.registrar-servers.com."
+      ],
+      "addresses": [],
+      "status": "NOERROR",
+      "flags": "qr aa",
+      "error": ""
+    },
+    {
+      "host": "forumstrategic.com",
+      "server": "dns1.registrar-servers.com",
+      "type": "MX",
+      "answer": [
+        "forumstrategic.com.\t1800\tIN\tMX\t10 eforward1.registrar-servers.com.",
+        "forumstrategic.com.\t1800\tIN\tMX\t10 eforward2.registrar-servers.com.",
+        "forumstrategic.com.\t1800\tIN\tMX\t10 eforward3.registrar-servers.com.",
+        "forumstrategic.com.\t1800\tIN\tMX\t15 eforward4.registrar-servers.com.",
+        "forumstrategic.com.\t1800\tIN\tMX\t20 eforward5.registrar-servers.com."
+      ],
+      "addresses": [],
+      "status": "NOERROR",
+      "flags": "qr aa",
+      "error": ""
+    },
+    {
+      "host": "forumstrategic.com",
+      "server": "dns1.registrar-servers.com",
+      "type": "TXT",
+      "answer": [
+        "forumstrategic.com.\t1800\tIN\tTXT\t\"v=spf1 include:spf.efwd.registrar-servers.com ~all\""
+      ],
+      "addresses": [],
+      "status": "NOERROR",
+      "flags": "qr aa",
+      "error": ""
+    },
+    {
+      "host": "forumstrategic.com",
+      "server": "dns1.registrar-servers.com",
+      "type": "CAA",
+      "answer": [],
+      "addresses": [],
+      "status": "NOERROR",
+      "flags": "qr aa",
+      "error": ""
+    },
+    {
+      "host": "forumstrategic.com",
+      "server": "dns1.registrar-servers.com",
+      "type": "AAAA",
+      "answer": [],
+      "addresses": [],
+      "status": "NOERROR",
+      "flags": "qr aa",
+      "error": ""
+    }
+  ],
+  "all_authoritative_verified": true,
+  "all_public_resolvers_verified": true
+}

@@ -185,7 +185,7 @@ const cookies: Policy = {
   slug: "cookies",
   title: "Cookie Policy",
   kicker: "Legal",
-  summary: "The one cookie and two browser-storage items PSF uses, and why there is no cookie banner.",
+  summary: "The one cookie and the few browser-storage items PSF uses, and why there is no cookie banner.",
   effective: EFFECTIVE,
   updated: EFFECTIVE,
   inShort: [
@@ -218,7 +218,7 @@ const cookies: Policy = {
             head: ["Name", "Where", "Purpose"],
             rows: [
               ["psf:saved-papers", "Your browser's local storage", "Remembers research papers you save to “My library” on this device. It never leaves your browser."],
-              ["psf-portal-flash", "Session storage, in the Portal", "Shows a one-time confirmation (for example “Draft saved”) after a page change, then is cleared."],
+              ["psf-portal-flash / psf-cms-flash", "Session storage, in the Portal and the staff CMS", "Shows a one-time confirmation (for example “Draft saved”) after a page change, then is cleared."],
             ],
           },
         },

@@ -11,6 +11,7 @@ COPY backend/package.json backend/
 COPY backend/contracts/package.json backend/contracts/
 COPY frontend/package.json frontend/
 COPY portal/package.json portal/
+COPY cms/package.json cms/
 RUN pnpm install --frozen-lockfile --filter "@psf/frontend..."
 COPY backend/contracts backend/contracts
 COPY frontend frontend

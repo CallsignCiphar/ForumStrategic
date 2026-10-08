@@ -44,18 +44,12 @@ API ──POST /api/revalidate (Bearer secret)──► website   (refreshes pag
 
 ## 1. Prerequisites (owner)
 
-1. **Put the code in git.** The project folder is **not a git repository yet**, and Coolify deploys from git. Before pushing, check that `git status` does **not** list any of these: `.env`, `.env.local`, `*.local.md`, `backend/dev-accounts.local.md`. `.gitignore` already excludes them.
+1. **Push the code to a private GitHub repository.** The project is already a git repository (branch `main`, initial commit made). Secrets (`.env`, `.env*.local`, `*.local.md`), video renders and the raw scrape (`articles/scraped_articles/`) are git-ignored on purpose.
    ```bash
    cd ~/dev_work/ForumStrategic
-   git init -b main
-   git add .
-   git status            # check: no .env / .local files listed
-   git commit -m "Initial import"
-   git remote add origin git@github.com:<org>/psf.git   # PRIVATE repository
+   git remote add origin git@github.com:<org>/psf.git   # create it as PRIVATE first
    git push -u origin main
    ```
-   - `videos/` (~130 MB of renders) is large. Consider adding `videos/psf-launch/renders/` to `.gitignore` or using Git LFS.
-   - `articles/scraped_articles/` (~280 MB) is also large. Decide whether it belongs in this repo.
 2. **Connect Coolify to the repo.** In Coolify, add a **GitHub App** source (Sources → GitHub App) with access to the private repo.
 3. **Point DNS at the Coolify server.** Create A/AAAA records for `www`, `studio` and `api` (and the apex `@`). Coolify/Traefik issues Let's Encrypt certificates automatically.
 4. **Size the server.** Next.js builds need about **3–4 GB RAM** each. Use at least 4 GB RAM plus swap, or build one app at a time.

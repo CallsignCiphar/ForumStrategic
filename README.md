@@ -8,7 +8,7 @@ Three clearly separated parts:
 | `backend/` | Next.js API (`/v1/...`) + PostgreSQL. Accounts, roles, submissions, peer review, moderation, audit log, Atlas flashpoints; merges the scraped archive with editorial state. A future mobile app uses the same API. Typed contract in `backend/contracts/`. | http://localhost:4000 |
 | `portal/` | PSF Portal — sign-in, accounts and the whole editorial workflow on real data. Private, never indexed. | http://localhost:3002 |
 | `videos/psf-launch/` | The launch film (HyperFrames project) and its render. | — |
-| `docs/` | `DEPLOYMENT.md` (Coolify runbook), `WIRING-CHECKLIST.md` (what is still static), `GAP-ANALYSIS.md`, `backend-architecture.md`, `research-hub-plan.md`, `OVERNIGHT-REPORT.md`. | — |
+| `docs/` | `DEPLOYMENT.md` (Coolify runbook), `ARCHIVE-IMPORT.md` (archive to live server), `WIRING-CHECKLIST.md` (what is still static), `GAP-ANALYSIS.md`, `backend-architecture.md`, `research-hub-plan.md`, `OVERNIGHT-REPORT.md`. | — |
 | `deploy/` | Dockerfiles for the three apps and the production database roles script. | — |
 | `articles/` | Article data only, no code. The scraper writes here. | — |
 

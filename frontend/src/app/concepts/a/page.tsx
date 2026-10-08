@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { articleHref, topicHref } from "@/lib/site";
+import { articleHref, researchHref, topicHref } from "@/lib/site";
 import { PORTAL_URL } from "@/lib/demo";
 import { fmt, loadConcept } from "../data";
 import { Switcher } from "../Switcher";
@@ -129,10 +129,10 @@ export default async function ConceptA() {
         </section>
 
         <section className="ca-research">
-          <header className="ca-sec-head"><h2>PSF Research</h2><Link href="/research">The research library →</Link></header>
+          <header className="ca-sec-head"><h2>PSF Research</h2><Link href={researchHref("/")}>The research library →</Link></header>
           <div className="ca-journals">
             {papers.map((p, i) => (
-              <Link key={p.slug} href={`/research/${p.slug}`} className="ca-journal">
+              <Link key={p.slug} href={researchHref(`/papers/${p.slug}`)} className="ca-journal">
                 <span className="ca-j-top">PSF Research · Vol. 1 · No. {i + 1}</span>
                 <span className="ca-j-rule" />
                 <span className="ca-j-type">{p.type}</span>

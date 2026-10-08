@@ -23,3 +23,17 @@ export function indexingAllowed(): boolean {
 export const articleHref = (slug: string) => `/articles/${slug}`;
 export const topicHref = (topic: string, sub?: string) => (sub ? `/topics/${topic}/${sub}` : `/topics/${topic}`);
 export const authorHref = (slug: string) => `/authors/${slug}`;
+
+/**
+ * PSF Research lives on its own host in production (NEXT_PUBLIC_RESEARCH_URL, e.g. https://research.forumstrategic.com).
+ * Unset (local development without the host): it stays under /research on the main site.
+ */
+export const RESEARCH_ORIGIN = (process.env.NEXT_PUBLIC_RESEARCH_URL || "").replace(/\/+$/, "");
+const rTail = (p: string) => (p === "/" ? "" : p);
+/** A research page, linked from the main site. */
+export const researchHref = (p = "/") => (RESEARCH_ORIGIN ? RESEARCH_ORIGIN + (p === "/" ? "/" : p) : "/research" + rTail(p));
+/** A link between research pages (root-relative on the research host). */
+export const rPath = (p = "/") => (RESEARCH_ORIGIN ? p : "/research" + rTail(p) || "/research");
+/** Absolute research URL (canonical links, citations, structured data). `base` is the main site origin. */
+export const researchAbs = (base: string, p = "/") => (RESEARCH_ORIGIN ? RESEARCH_ORIGIN + p : base.replace(/\/+$/, "") + "/research" + rTail(p));
+export const researchUrl = (p = "/") => researchAbs(siteUrl("/"), p);

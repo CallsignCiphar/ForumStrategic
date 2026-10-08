@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { articleHref } from "@/lib/site";
+import { articleHref, researchHref } from "@/lib/site";
 import { PORTAL_URL } from "@/lib/demo";
 import { BEYOND, dotsPath, LABELS, MAP_H, MAP_W, mapDots, PLACES, project } from "@/lib/strategic-map";
 import { fmt, loadConcept } from "../data";
@@ -93,7 +93,7 @@ export default async function ConceptD() {
           <h2 className="cd-h2">PSF Research</h2>
           <div className="cd-papers">
             {papers.map((p) => (
-              <Link key={p.slug} href={`/research/${p.slug}`}>
+              <Link key={p.slug} href={researchHref(`/papers/${p.slug}`)}>
                 <span className="cd-p-type">{p.type} · Peer-reviewed</span>
                 <strong>{p.title}</strong>
                 <span>{p.authorNames.join(", ")}</span>

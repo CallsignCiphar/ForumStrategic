@@ -10,7 +10,7 @@ import { loadAtlas } from "@/lib/atlas";
 import { articleMap, PORTAL_URL } from "@/lib/demo";
 import { formatDate, formatShortDate } from "@/lib/format";
 import { graph, homeSchema } from "@/lib/schema";
-import { articleHref, topicHref } from "@/lib/site";
+import { articleHref, researchHref, topicHref } from "@/lib/site";
 import { person } from "@/mock/people";
 import { PAPERS } from "@/mock/research";
 import { TRACKERS } from "@/mock/trackers";
@@ -194,11 +194,11 @@ export default async function HomePage() {
       {/* 7. Research — journal covers */}
       <section className="research-band" aria-labelledby="research-h" data-reveal>
         <div className="container">
-          <SecBar id="research-h" title="PSF Research" href="/research" />
+          <SecBar id="research-h" title="PSF Research" href={researchHref("/")} />
           <p className="sec-lede">Peer-reviewed papers and policy briefs, reviewed by senior academics.</p>
           <div className="covers">
             {PAPERS.map((p, i) => (
-              <Link key={p.slug} href={`/research/${p.slug}`} className="cover-card" data-reveal-item>
+              <Link key={p.slug} href={researchHref(`/papers/${p.slug}`)} className="cover-card" data-reveal-item>
                 <span className="cover-top"><span>PSF Research</span><span>No. {String(14 - i * 4).padStart(2, "0")}</span></span>
                 <span className="cover-type">{p.type}</span>
                 <strong className="cover-title">{p.title}</strong>

@@ -17,3 +17,6 @@ articles/scraped_articles/
 # Local tooling
 .claude/
 *.log
+
+# Packaged archive bundles
+dist/

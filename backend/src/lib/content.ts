@@ -29,8 +29,9 @@ export function slugify(s: string): string {
 
 const readingMinutes = (words: number) => Math.max(1, Math.round(words / 230));
 
-function author(raw: string): AuthorRef {
-  const name = bylineDisplay[raw] ?? raw;
+function author(raw: string | null | undefined): AuthorRef {
+  // Some recovered posts have no byline; attribute them to the desk rather than inventing a name.
+  const name = (raw && (bylineDisplay[raw] ?? raw)) || "PSF Desk";
   return { slug: slugify(name), name, kind: name in DESKS ? "desk" : "person" };
 }
 const DESKS: Record<string, true> = { "PSF Desk": true };
@@ -94,7 +95,7 @@ function fromIndex(e: IndexEntry): Internal {
 type MigratedPost = {
   slug: string;
   title: string;
-  author: string;
+  author: string | null;
   published_at: string;
   modified_at?: string;
   categories?: { name: string }[];
@@ -179,7 +180,10 @@ function loadMigrated() {
     }
     try {
       const post = JSON.parse(fs.readFileSync(file, "utf8")) as MigratedPost;
-      if (post.slug && Array.isArray(post.blocks)) found.set(post.slug, { folder, post });
+      if (!post.slug || !post.title || !post.published_at || !Array.isArray(post.blocks)) continue;
+      // Duplicate captures of one slug (e.g. "__wp585" folders): keep the most complete one.
+      const prev = found.get(post.slug);
+      if (!prev || post.blocks.length > prev.post.blocks.length) found.set(post.slug, { folder, post });
     } catch {
       // Skip malformed migration records instead of failing the whole API.
     }
@@ -187,8 +191,10 @@ function loadMigrated() {
   return found;
 }
 
+let folders: { at: number; map: Map<string, string> } | null = null;
 export function postFolder(slug: string): string | undefined {
-  return loadMigrated().get(slug)?.folder;
+  if (!folders || Date.now() - folders.at > 60_000) folders = { at: Date.now(), map: new Map([...loadMigrated()].map(([s, v]) => [s, v.folder])) };
+  return folders.map.get(slug);
 }
 
 export const POSTS_ROOT = POSTS_DIR;
@@ -201,7 +207,11 @@ export function archiveArticles(): Internal[] {
   if (memo && Date.now() - memo.at < TTL_MS) return memo.items;
   const listings = new Map(readCatalog().map((e) => [e.slug, fromIndex(e)]));
   const all = new Map<string, Internal>(listings);
-  for (const [slug, { folder, post }] of loadMigrated()) all.set(slug, fromMigrated(folder, post, listings.get(slug)));
+  for (const [slug, { folder, post }] of loadMigrated()) {
+    // One bad record must never take the whole archive down.
+    try { all.set(slug, fromMigrated(folder, post, listings.get(slug))); }
+    catch (e) { console.warn(`[content] skipped ${folder}: ${(e as Error).message}`); }
+  }
   const items = [...all.values()].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
   memo = { at: Date.now(), items };
   return items;

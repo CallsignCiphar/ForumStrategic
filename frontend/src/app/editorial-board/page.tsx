@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero } from "@/components/PageParts";
 import { PEOPLE } from "@/mock/people";
+import { researchHref } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Editorial board", description: "The academics and senior analysts who review PSF research.", alternates: { canonical: "/editorial-board" }, robots: { index: false, follow: true } };
 
@@ -9,7 +10,7 @@ export default function BoardPage() {
   const board = PEOPLE.filter((p) => p.roles.includes("board"));
   return (
     <>
-      <PageHero crumbs={[{ name: "Home", href: "/" }, { name: "Research", href: "/research" }, { name: "Editorial board", href: "/editorial-board" }]} eyebrow="PSF Research" title="Editorial" accent="board"
+      <PageHero crumbs={[{ name: "Home", href: "/" }, { name: "Research", href: researchHref("/") }, { name: "Editorial board", href: "/editorial-board" }]} eyebrow="PSF Research" title="Editorial" accent="board"
         lede="Senior academics and practitioners who review submissions, mentor emerging scholars and uphold PSF's standards." />
       <div className="container page-body">
         <div className="board-grid" data-reveal>

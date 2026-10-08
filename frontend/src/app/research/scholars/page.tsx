@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PAPERS } from "@/mock/research";
 import { PEOPLE } from "@/mock/people";
+import { rPath, researchUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Scholars",
   description: "The authors, reviewers and editorial board members behind PSF Research.",
-  alternates: { canonical: "/research/scholars" },
+  alternates: { canonical: researchUrl("/scholars") },
 };
 
 const ROLE = { contributor: "Author", reviewer: "Reviewer", board: "Editorial board", editor: "Editor" } as const;
@@ -23,7 +24,7 @@ export default function ScholarsPage() {
       <ul className="sch-grid" role="list">
         {people.map((p) => (
           <li key={p.slug}>
-            <Link href={`/research/scholars/${p.slug}`} className="sch-card">
+            <Link href={rPath(`/scholars/${p.slug}`)} className="sch-card">
               <span className="sch-avatar" aria-hidden="true">{p.initials}</span>
               <span className="sch-roles">{p.roles.map((r) => <em key={r} className={`r-${r}`}>{ROLE[r]}</em>)}</span>
               <strong>{p.name}</strong>

@@ -1,279 +1,384 @@
 # Deploying PSF on Coolify
 
-This is a runbook for the person or AI agent doing the deployment. Follow it top to bottom. Each step lists what to do and how to check it worked.
+This is a runbook for the person or AI agent doing the deployment. Follow it top to bottom. Every step says what to do and how to check it worked.
 
-The repository was tested on 8 Oct 2026:
-- all three Docker images built and ran locally
-- migrations ran on a fresh Postgres 17
-- the database roles script, the admin CLI and the append-only audit log were checked
-- login through the Portal proxy set the shared cookie
+- **Domain:** `forumstrategic.com` (registered at **Namecheap**)
+- **Server:** a VPS running **Coolify v4**
+- **Code:** the private Git repository containing this file
+
+What was tested before handover (8 Oct 2026):
+- All three Docker images built and ran.
+- Migrations ran on a fresh Postgres 17. The roles script, the admin CLI and the append-only audit log were checked.
+- Signing in through the Portal proxy set the shared cookie.
+- Research-host routing and the bare-domain → www redirect worked.
+- The archive bundle imported into a fresh database, and a second run was a safe no-op.
 
 ---
 
-## 0. What you are deploying
+## 0. The big picture
 
-| Service | Folder | Port | Public domain (example) | Dockerfile |
-|---|---|---|---|---|
-| **PostgreSQL 17** | — | 5432 | none (internal only) | Coolify database resource |
-| **API** | `backend/` (Next.js route handlers) | 4000 | `api.forumstrategic.com` | `deploy/backend.Dockerfile` |
-| **Website** | `frontend/` (Next.js) | 3001 | `www.forumstrategic.com` (+ apex redirect) | `deploy/frontend.Dockerfile` |
-| **Portal** (accounts, submissions, review, moderation, admin) | `portal/` (Next.js) | 3002 | `portal.forumstrategic.com` | `deploy/portal.Dockerfile` |
-
-The production domain is **forumstrategic.com**. The canonical site is `https://www.forumstrategic.com`; the bare domain redirects to it.
-
-How the pieces talk to each other:
+| Address | What it is | Served by (Coolify resource) |
+|---|---|---|
+| `https://www.forumstrategic.com` | Public website: news, analysis, Atlas, trackers, research showcase | **website** (`frontend/`) |
+| `https://forumstrategic.com` | Redirects to `www.` (the app does this itself) | **website** |
+| `https://research.forumstrategic.com` | **PSF Research**: the journal site (papers, library, calls, author guidelines, scholars) | **website** (same app, different host; see §6) |
+| `https://portal.forumstrategic.com` | **PSF Portal**: sign-up and sign-in for everyone; submissions, peer review, editing, moderation, admin | **portal** (`portal/`) |
+| `https://api.forumstrategic.com` | The API: data for all sites, article images, future mobile app | **api** (`backend/`) |
+| *(no address)* | **PostgreSQL 17** database, only reachable inside the server | **postgres** (Coolify database) |
 
 ```
-Browser ──► www.forumstrategic.com (website) ──/api/v1/* proxy──► API ──► Postgres
-        ──► portal.forumstrategic.com (Portal) ─/api/v1/* proxy──► API
-        ──► api.forumstrategic.com (images, search box, newsletter, future mobile app)
-API ──POST /api/revalidate (Bearer secret)──► website   (refreshes pages after publish/moderation)
+                ┌──────────────── VPS (Coolify + Traefik, ports 80/443) ────────────────┐
+Browser ──────► │ website   (www. + research. + bare domain) ──/api/v1 proxy──┐          │
+Browser ──────► │ portal    (portal.)                         ──/api/v1 proxy──┼─► api ──► postgres
+Browser ──────► │ api       (api.: images, search, newsletter) ◄──────────────┘    │      (private)
+                │ api ──POST /api/revalidate──► website (refreshes pages after publishing)       │
+                │ api ── volume psf-articles (/app/articles: archive text, images, PDFs)        │
+                └───────────────────────────────────────────────────────────────────────────────┘
 ```
-
-- The site and Portal talk to the API through their own `/api/v1/*` proxy, so the login cookie is first-party.
-- With `COOKIE_DOMAIN=.forumstrategic.com`, one login works on both `www.` and `portal.`.
 
 **Key facts:**
-- It is a **pnpm 10 monorepo** on Node 22. Every Docker build uses the **repository root** as its context.
-- **Article archive:** the website's article archive is the `articles/` folder (scraper output). It is **baked into the API image**. To update it, commit it and redeploy the API. `articles/scraped_articles/` (raw scrape, 280 MB) is excluded by `.dockerignore`.
-- **The website build needs the API live.** It pre-renders pages from the API while building, so **deploy order matters: Postgres → API → Portal and website.**
-- **`NEXT_PUBLIC_*` variables are baked in at build time.** In Coolify, tick **"Is Build Variable?"** for them. Changing one means a rebuild, not a restart.
-- **Run one container per app.** Do not scale the API or website horizontally yet: page caches and rate limits are per process.
+- **The repo is a pnpm 10 monorepo on Node 22.** Every Docker build uses the **repository root** as its context.
+- **One login everywhere.** With `COOKIE_DOMAIN=.forumstrategic.com`, signing in on the Portal also signs you in on `www.` and `research.`.
+- **`NEXT_PUBLIC_*` variables are compiled in at build time.** In Coolify, tick **"Is Build Variable?"** for them. Changing one needs a **redeploy (rebuild)**, not just a restart.
+- **The website build reads from the live API.** **Deploy order:** ① Postgres → ② API → ③ Portal → ④ website.
+- **Run one container per app.** Don't scale horizontally yet: caches and rate limits are per process.
 
 ---
 
-## 1. Prerequisites (owner)
+## 1. Server (VPS) requirements
 
-1. **Push the code to a private GitHub repository.** The project is already a git repository (branch `main`, initial commit made). Secrets (`.env`, `.env*.local`, `*.local.md`), video renders and the raw scrape (`articles/scraped_articles/`) are git-ignored on purpose.
+| | Minimum | Recommended |
+|---|---|---|
+| CPU / RAM | 2 vCPU / 4 GB **+ 4 GB swap** | 4 vCPU / 8 GB |
+| Disk | 40 GB | 80 GB SSD |
+| OS | Ubuntu 22.04 / 24.04 LTS with Coolify v4 installed | |
+
+- **Builds run on the server.** A Next.js build needs about 3 GB RAM. On a 4 GB server, deploy the apps **one at a time**.
+- **Firewall:**
+  - Open only `22` (SSH), `80` and `443`.
+  - Coolify's dashboard port `8000`: restrict it to your IP, or give Coolify its own domain (optional DNS record in §2) and close 8000.
+  - **Never** open `5432`.
+
+---
+
+## 2. DNS at Namecheap
+
+Namecheap → **Domain List** → `forumstrategic.com` → **Manage** → **Advanced DNS**.
+
+1. **Nameservers:** keep **Namecheap BasicDNS** (Domain tab). If you move to Cloudflare later, see the note below.
+2. **Delete Namecheap's default parking records** under *Host Records*. They break the site:
+   - `CNAME  www  → parkingpage.namecheap.com`
+   - `URL Redirect Record  @  → http://www.forumstrategic.com/`
+3. **Add these records.** Replace `203.0.113.10` with the VPS's public IPv4.
+
+   | Type | Host | Value | TTL |
+   |---|---|---|---|
+   | A Record | `@` | `203.0.113.10` | Automatic |
+   | A Record | `www` | `203.0.113.10` | Automatic |
+   | A Record | `research` | `203.0.113.10` | Automatic |
+   | A Record | `portal` | `203.0.113.10` | Automatic |
+   | A Record | `api` | `203.0.113.10` | Automatic |
+   | A Record *(optional)* | `coolify` | `203.0.113.10` | Automatic, if Coolify's dashboard gets its own domain |
+   | AAAA Record *(optional)* | same hosts | VPS IPv6 | Automatic, only if the VPS has IPv6 **and** Coolify listens on it |
+
+4. **Leave any MX/TXT email records alone.** Email DNS (SPF, DKIM, DMARC) is added later, when an email provider is chosen.
+5. **Check propagation** before deploying. Certificates can only be issued once DNS resolves. Each command should print the VPS IP:
    ```bash
-   cd ~/dev_work/ForumStrategic
-   git remote add origin git@github.com:<org>/psf.git   # create it as PRIVATE first
-   git push -u origin main
+   for h in forumstrategic.com www.forumstrategic.com research.forumstrategic.com portal.forumstrategic.com api.forumstrategic.com; do echo "$h $(dig +short $h A)"; done
    ```
-2. **Connect Coolify to the repo.** In Coolify, add a **GitHub App** source (Sources → GitHub App) with access to the private repo.
-3. **Point DNS at the Coolify server.** At the registrar or DNS host for forumstrategic.com, create these records (TTL 300 while testing):
+   You can also use https://dnschecker.org.
 
-   | Type | Name | Value |
-   |---|---|---|
-   | A | `@` | VPS IPv4 |
-   | A | `www` | VPS IPv4 |
-   | A | `api` | VPS IPv4 |
-   | A | `portal` | VPS IPv4 |
-   | AAAA (optional) | same four names | VPS IPv6 |
-
-   If the DNS is on Cloudflare, start with the proxy **off** (grey cloud) so Let's Encrypt can issue certificates. If you turn the proxy on later, set `CLIENT_IP_HEADER=cf-connecting-ip` on the API and SSL mode "Full (strict)". Coolify/Traefik issues the certificates automatically once the records resolve.
-4. **Size the server.** Next.js builds need about **3–4 GB RAM** each. Use at least 4 GB RAM plus swap, or build one app at a time.
+- **SSL certificates:** Coolify's proxy (Traefik) issues Let's Encrypt certificates automatically for every domain you add to a resource. Nothing needs buying at Namecheap.
+- **Cloudflare (optional, later):**
+  1. Switch the nameservers to Cloudflare and recreate the same A records.
+  2. Keep the proxy **off (grey cloud)** until the certificates are issued.
+  3. Then you may turn it on with SSL mode **Full (strict)**, and set `CLIENT_IP_HEADER=cf-connecting-ip` on the API.
 
 ---
 
-## 2. Generate secrets
+## 3. Code access
 
-Generate these once and store them in a password manager:
+The project is a git repository on branch `main`. The owner pushes it to a **private** GitHub repository:
+```bash
+git remote add origin git@github.com:<org>/<repo>.git
+git push -u origin main
+```
+
+In Coolify, go to **Sources → + Add → GitHub App** and install it with access to that repository.
+
+What is **not** in git, on purpose:
+- **Secrets:** `.env`, `*.env.local`, `*.local.md`.
+- **Video renders.**
+- **The raw scrape** `articles/scraped_articles/` (280 MB). It reaches the server separately as an archive bundle; see `docs/ARCHIVE-IMPORT.md`.
+
+---
+
+## 4. Secrets
+
+Generate these once on any machine and keep them in a password manager:
 
 ```bash
-openssl rand -base64 48   # SESSION_SECRET      (API only — never change after users enable 2FA)
-openssl rand -base64 48   # REVALIDATE_SECRET   (same value on API and website)
-openssl rand -base64 32   # psf_owner DB password
-openssl rand -base64 32   # psf_app DB password
+openssl rand -base64 48   # SESSION_SECRET     API only. Never change it after users enable 2FA
+openssl rand -base64 48   # REVALIDATE_SECRET  Same value on API and website
+openssl rand -hex 32      # PSF_OWNER_PW       Database owner (migrations)
+openssl rand -hex 32      # PSF_APP_PW         Database app user (the API)
 ```
 
-**Avoid `/`, `@` and `:` in the database passwords.** They go inside connection URLs. Use `openssl rand -hex 32`, or URL-encode them.
+Database passwords use `-hex` because they go inside connection URLs.
 
 ---
 
-## 3. PostgreSQL
+## 5. Database (PostgreSQL 17)
 
-1. In Coolify, go to your Project → **New Resource → Databases → PostgreSQL**.
-   - Image: `postgres:17-alpine`.
+### How the database works
+
+- **One database, `psf`, with two users:**
+  - **`psf_owner`** owns the tables. It is used **only** to apply migrations, automatically when the API starts.
+  - **`psf_app`** is what the API uses day to day. It can read and write rows, but cannot change or drop tables, and cannot edit or delete the audit log.
+- **Postgres stores:**
+  - accounts, roles, sessions, 2FA (encrypted)
+  - applications, submissions and every version, reviews, the editorial event history
+  - published Portal articles
+  - one row per archive article: moderation state, edits, hide/restore
+  - reports, newsletter subscribers, saved items, Atlas flashpoints
+  - the audit log and the email outbox
+- **Files on a volume:** the **archive article text, images and PDFs** live on the API's persistent volume (`/app/articles`). The database holds one row per article that points to them. See `docs/ARCHIVE-IMPORT.md`.
+- **Schema changes ship as migrations** in `backend/src/db/migrations/`. They apply on API start (`RUN_MIGRATIONS=true`) and are idempotent.
+- **Never run `db:seed` or `db:reset` in production.** The seed creates the fictional preview content and test accounts used in development, and refuses to run in production anyway.
+
+### Steps
+
+1. **Create the database resource.** Coolify → Project → Environment → **+ New → Databases → PostgreSQL**.
+   - Image `postgres:17-alpine`.
    - Leave **"Make it publicly available" OFF**.
-2. Start it. Note the **internal hostname** shown in "Postgres URL (internal)", e.g. `postgresql://postgres:…@<uuid>:5432/postgres`. The `<uuid>` is the hostname.
-3. **Create the roles and database.** Open the database resource → **Terminal** (or any shell that can reach it) and run `deploy/postgres-roles.sql` as the `postgres` superuser. Paste the file's contents into `psql`, or copy it into the container:
-   ```bash
-   psql -U postgres -v ON_ERROR_STOP=1 \
-        -v owner_pw="'<owner-password>'" -v app_pw="'<app-password>'" \
-        -f postgres-roles.sql
+   - Start it.
+2. **Note the internal hostname.** On the database page, copy the **internal** URL (`postgres://postgres:…@<db-host>:5432/postgres`). `<db-host>` (a long id) is the hostname the API uses.
+3. **Create the users and the database.**
+   1. Open the database resource → **Terminal** and run `psql -U postgres`.
+   2. Paste the block below. Replace both passwords first. It's the same as `deploy/postgres-roles.sql`.
+   ```sql
+   CREATE ROLE psf_owner LOGIN PASSWORD 'PSF_OWNER_PW';
+   CREATE ROLE psf_app   LOGIN PASSWORD 'PSF_APP_PW';
+   CREATE DATABASE psf OWNER psf_owner;
+   \connect psf
+   ALTER SCHEMA public OWNER TO psf_owner;
+   REVOKE ALL ON SCHEMA public FROM PUBLIC;
+   GRANT USAGE ON SCHEMA public TO psf_app;
+   ALTER DEFAULT PRIVILEGES FOR ROLE psf_owner IN SCHEMA public GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO psf_app;
+   ALTER DEFAULT PRIVILEGES FOR ROLE psf_owner IN SCHEMA public GRANT USAGE, SELECT ON SEQUENCES TO psf_app;
+   CREATE EXTENSION IF NOT EXISTS citext;
+   CREATE EXTENSION IF NOT EXISTS pg_trgm;
+   \q
    ```
-   This creates:
-   - `psf_owner`: owns the schema and runs migrations
-   - `psf_app`: used by the API; rows only
-   - database `psf`
-   - extensions `citext` and `pg_trgm`
-4. **Turn on scheduled backups.** Database resource → **Backups**: daily, with an S3-compatible destination (Coolify → S3 Storages). Keep at least 14 days. **Test a restore once.**
+4. **Set up backups.**
+   1. Coolify → **S3 Storages** → add a bucket. Backblaze B2, Cloudflare R2, Wasabi and AWS all work.
+   2. Database resource → **Backups** → daily schedule, at least 14 days kept, destination = that bucket.
+   3. Run one backup now, and **test a restore** into a scratch database once.
 
-The two connection strings you need next:
+The connection strings for the API:
 ```
-DATABASE_URL=postgres://psf_app:<app-password>@<uuid>:5432/psf
-DATABASE_OWNER_URL=postgres://psf_owner:<owner-password>@<uuid>:5432/psf
+DATABASE_URL=postgres://psf_app:PSF_APP_PW@<db-host>:5432/psf
+DATABASE_OWNER_URL=postgres://psf_owner:PSF_OWNER_PW@<db-host>:5432/psf
 ```
 
 ---
 
-## 4. API (`backend`)
+## 6. Applications in Coolify
 
-**Create the resource:**
-- New Resource → **Private Repository (GitHub App)** → the repo, branch `main`.
-- Build pack: **Dockerfile**.
-- Base directory: `/`.
-- Dockerfile location: `/deploy/backend.Dockerfile`.
-- Ports exposes: `4000`.
-- Domain: `https://api.forumstrategic.com`.
-- Health check: path `/v1/health`, port 4000. The image also has its own `HEALTHCHECK`.
+For each app: **+ New → Private Repository (with GitHub App)** → choose the repo, branch `main`. Then on the app's **Configuration** page:
+- **Build Pack:** `Dockerfile`
+- **Base Directory:** `/`
+- **Dockerfile Location:** as listed below
+- **Ports Exposes:** as listed below
+- **Domains:** comma-separated, with `https://`
+- **Environment Variables:** tick **Build Variable?** where the table says ✅ build.
 
-**Environment variables** (runtime; none are build variables):
+### 6.1 API (deploy first)
+
+| Setting | Value |
+|---|---|
+| Dockerfile Location | `/deploy/backend.Dockerfile` |
+| Ports Exposes | `4000` |
+| Domains | `https://api.forumstrategic.com` |
+| Health check (Healthcheck tab) | path `/v1/health`, port `4000` |
+| **Persistent Storage** | **+ Add → Volume Mount**: name `psf-articles`, destination **`/app/articles`** |
+
+The volume keeps the article archive across redeploys. On first start Docker fills it with the starter archive from the image. The full archive is imported later (`docs/ARCHIVE-IMPORT.md`).
 
 | Variable | Value | Notes |
 |---|---|---|
-| `DATABASE_URL` | `postgres://psf_app:…@<db-uuid>:5432/psf` | Least-privilege role |
-| `DATABASE_OWNER_URL` | `postgres://psf_owner:…@<db-uuid>:5432/psf` | Used only for migrations |
-| `RUN_MIGRATIONS` | `true` | Applies pending migrations on start; a failure stops the container |
-| `SESSION_SECRET` | from step 2 | Derives the 2FA encryption key. **Never rotate casually** |
+| `DATABASE_URL` | `postgres://psf_app:…@<db-host>:5432/psf` | |
+| `DATABASE_OWNER_URL` | `postgres://psf_owner:…@<db-host>:5432/psf` | Migrations only |
+| `RUN_MIGRATIONS` | `true` | Migrations apply on start; a failure stops the container |
+| `SESSION_SECRET` | from §4 | |
+| `REVALIDATE_SECRET` | from §4 | Same on the website |
 | `SITE_URL` | `https://www.forumstrategic.com` | |
-| `PORTAL_URL` | `https://portal.forumstrategic.com` | Used in email links |
+| `PORTAL_URL` | `https://portal.forumstrategic.com` | Links in emails |
 | `API_PUBLIC_URL` | `https://api.forumstrategic.com` | Absolute image URLs |
-| `APP_ORIGINS` | `https://www.forumstrategic.com,https://portal.forumstrategic.com` | CSRF allow-list. **Must match exactly** (scheme, no trailing slash) |
-| `CORS_ORIGINS` | `https://www.forumstrategic.com` | The website's search box and newsletter form call the API cross-origin |
-| `COOKIE_DOMAIN` | `.forumstrategic.com` | One login across `www.` and `portal.`. Leave empty to keep them separate |
-| `REVALIDATE_SECRET` | from step 2 | Same as the website's |
-| `FRONTEND_INTERNAL_URL` | `https://www.forumstrategic.com` | Where the API sends cache-refresh calls. The public URL is simplest |
-| `ARTICLES_DIR` | `/app/articles` | Already the image default |
-| `CLIENT_IP_HEADER` | *(empty)* | Set to `cf-connecting-ip` **only** if Cloudflare proxies the domain |
-| `NEWSLETTER_ENDPOINT`, `NEWSLETTER_API_KEY` | *(empty)* | Optional. Subscribers are stored in the DB regardless |
+| `APP_ORIGINS` | `https://www.forumstrategic.com,https://research.forumstrategic.com,https://portal.forumstrategic.com` | CSRF allow-list. Exact match: no trailing slash |
+| `CORS_ORIGINS` | `https://www.forumstrategic.com,https://research.forumstrategic.com` | Search box and newsletter call the API directly |
+| `COOKIE_DOMAIN` | `.forumstrategic.com` | One login across all subdomains |
+| `FRONTEND_INTERNAL_URL` | `https://www.forumstrategic.com` | Where cache-refresh calls go |
+| `ARTICLES_DIR` | `/app/articles` | The volume (image default) |
+| `CLIENT_IP_HEADER` | *(empty)* | `cf-connecting-ip` **only** behind Cloudflare's proxy |
+| `NEWSLETTER_ENDPOINT`, `NEWSLETTER_API_KEY` | *(empty)* | Optional |
 
 **Deploy, then check:**
-- `curl https://api.forumstrategic.com/v1/health` returns `{"ok":true,"articles":…}`.
+- `curl https://api.forumstrategic.com/v1/health` → `{"ok":true,…}`
 - The logs show `✓ migrations applied`.
 
-**Create the first super admin.** This is the **only** way to create one: the UI can grant at most moderator. In the API resource's **Terminal**, run:
+**Create the first super admin.** This is the only way to create one. API resource → **Terminal**:
 ```bash
-cd /app/backend && ./node_modules/.bin/tsx src/db/create-admin.ts you@forumstrategic.com "Your Name"
+cd /app/backend && ./node_modules/.bin/tsx src/db/create-admin.ts admin@forumstrategic.com "Full Name"
 ```
-- It prints a **one-time password**. Sign in at the Portal, change the password, and turn on 2FA under Account.
-- Run the same command with an existing email to promote that account instead.
+- It prints a **one-time password**, shown once.
+- Sign in at the Portal, change the password, and turn on 2FA (Account page).
 
-**⚠ Never run `db:seed` or `db:reset` in production.** The seed refuses to run when `NODE_ENV=production`. It creates the fictional preview content and test accounts used locally.
+### 6.2 Portal
 
----
+| Setting | Value |
+|---|---|
+| Dockerfile Location | `/deploy/portal.Dockerfile` |
+| Ports Exposes | `3002` |
+| Domains | `https://portal.forumstrategic.com` |
+| Health check | path `/login`, port `3002` |
 
-## 5. Portal (`portal`)
-
-**Create the resource:**
-- Same repository and branch.
-- Build pack: **Dockerfile**, base directory `/`, Dockerfile location `/deploy/portal.Dockerfile`.
-- Ports exposes: `3002`.
-- Domain: `https://portal.forumstrategic.com`.
-- Health check path: `/login`.
-
-| Variable | Build variable? | Value |
+| Variable | Build? | Value |
 |---|---|---|
-| `API_URL` | ✅ and runtime | `https://api.forumstrategic.com`. An internal URL like `http://<api-container>:4000` also works at runtime |
-| `NEXT_PUBLIC_SITE_URL` | ✅ | `https://www.forumstrategic.com` |
+| `API_URL` | ✅ build + runtime | `https://api.forumstrategic.com` |
+| `NEXT_PUBLIC_SITE_URL` | ✅ build | `https://www.forumstrategic.com` |
 
 **Check:**
 - `https://portal.forumstrategic.com/login` loads.
-- Sign in with the super admin. The dashboard shows the Admin section.
-- The response headers include `X-Robots-Tag: noindex` and `X-Frame-Options: DENY`.
+- Sign in as the super admin.
+- Response headers include `X-Robots-Tag: noindex`.
 
----
+### 6.3 Website (`www.`, bare domain **and** `research.`)
 
-## 6. Website (`frontend`)
+**Deploy only after the API is healthy.** The build pre-renders pages from it.
 
-Deploy this **after** the API is healthy, because the build reads from it.
+| Setting | Value |
+|---|---|
+| Dockerfile Location | `/deploy/frontend.Dockerfile` |
+| Ports Exposes | `3001` |
+| Domains | `https://www.forumstrategic.com,https://forumstrategic.com,https://research.forumstrategic.com` |
+| Domain redirect setting | **Allow www & non-www** (no Coolify redirect). The app itself sends `forumstrategic.com` → `www.` and keeps `research.` separate |
+| Health check | path `/`, port `3001` |
 
-**Create the resource:**
-- Build pack: **Dockerfile**, base directory `/`, Dockerfile location `/deploy/frontend.Dockerfile`.
-- Ports exposes: `3001`.
-- Domains: `https://www.forumstrategic.com`, plus the apex `https://forumstrategic.com`. Make the apex **redirect to www** (Coolify → Domains → redirect setting).
-
-| Variable | Build variable? | Value |
+| Variable | Build? | Value |
 |---|---|---|
-| `API_URL` | ✅ and runtime | `https://api.forumstrategic.com`. It **must** be reachable from the build container, so use the public URL |
-| `NEXT_PUBLIC_API_URL` | ✅ | `https://api.forumstrategic.com` |
-| `NEXT_PUBLIC_PORTAL_URL` | ✅ | `https://portal.forumstrategic.com` |
-| `SITE_URL` | ✅ and runtime | `https://www.forumstrategic.com` |
-| `ALLOW_INDEXING` | ✅ and runtime | `false` until launch day (see §8) |
-| `REVALIDATE_SECRET` | runtime only | Same as the API's |
+| `API_URL` | ✅ build + runtime | `https://api.forumstrategic.com`. Must be reachable during the build, so use the public URL |
+| `NEXT_PUBLIC_API_URL` | ✅ build | `https://api.forumstrategic.com` |
+| `NEXT_PUBLIC_PORTAL_URL` | ✅ build | `https://portal.forumstrategic.com` |
+| `NEXT_PUBLIC_RESEARCH_URL` | ✅ build | `https://research.forumstrategic.com` |
+| `SITE_URL` | ✅ build + runtime | `https://www.forumstrategic.com` |
+| `ALLOW_INDEXING` | ✅ build + runtime | `false` until launch day (§9) |
+| `REVALIDATE_SECRET` | runtime | Same as the API |
+
+How the research host works:
+- **One app, two hosts.** `research.forumstrategic.com/library` is served from the app's `/research/library` page.
+- **Old research URLs:** `www.forumstrategic.com/research/...` permanently redirects (308) to `research.`.
+- **Main-site pages are not duplicated:** asking for a main-site page on `research.` (e.g. `/latest`) redirects to `www.`.
+- **Its own search files:** the research host has its own `robots.txt` and `sitemap.xml`.
 
 **Check:**
-- The homepage loads with articles.
-- `/atlas` shows the globe with flashpoints.
-- `/api/v1/health` (through the proxy) returns ok.
-- `/robots.txt` disallows everything while `ALLOW_INDEXING=false`.
+- `https://forumstrategic.com` → 308 to `https://www.forumstrategic.com/`.
+- The homepage loads with articles; `/atlas` shows the globe.
+- `https://research.forumstrategic.com/` shows PSF Research; `/library` and a paper page load.
+- `https://www.forumstrategic.com/research/library` → 308 to `https://research.forumstrategic.com/library`.
+- `https://research.forumstrategic.com/latest` → 308 to `https://www.forumstrategic.com/latest`.
+- `/robots.txt` on both hosts disallows everything while `ALLOW_INDEXING=false`.
 
 ---
 
-## 7. Post-deploy verification checklist
+## 7. Import the article archive (after the first deploy)
 
-Run every item and record the results.
+**What is in the archive:** the ~525 recovered PakStrategic articles (421 unique after duplicates are merged), with their images and PDFs.
 
+**How it reaches the server:** it is **not** in git. The owner builds a bundle on their Mac and uploads it to the API's volume. A command then registers every article in the database.
+
+The full procedure, including the data issues to fix first, is in **`docs/ARCHIVE-IMPORT.md`**. In short:
+```bash
+# on the Mac
+deploy/archive/package-archive.sh                  # → dist/psf-archive-YYYYMMDD.tar.gz (~165 MB)
+scp dist/psf-archive-*.tar.gz root@<vps>:/tmp/
+# on the VPS: copy it into the API container, unpack it into /app/articles, run the import
+```
+
+---
+
+## 8. Post-deploy verification checklist
+
+- [ ] All five hostnames have valid HTTPS certificates (padlock, no warnings).
 - [ ] `https://api.forumstrategic.com/v1/health` → 200.
-- [ ] `https://www.forumstrategic.com` loads; article pages load; images display (images are served by `api.`).
-- [ ] The search box on the site returns results. If not, check `CORS_ORIGINS` and `NEXT_PUBLIC_API_URL`.
-- [ ] Portal: sign in as the super admin, change the password, enable 2FA, sign out, then sign in again with a code.
-- [ ] With `COOKIE_DOMAIN` set: after signing in on the Portal, the site header shows **"My account"**.
-- [ ] Sign up a new reader account in the Portal. ⚠ It cannot verify its email until email is connected (see the wiring checklist, item A1).
+- [ ] `forumstrategic.com` → `www.`; `www.…/research` → `research.`; `research.…/latest` → `www.`.
+- [ ] Article pages load with images (images come from `api.`).
+- [ ] The site search box returns results. If not, check `CORS_ORIGINS` and `NEXT_PUBLIC_API_URL`.
+- [ ] Portal: super admin signs in, changes the password, enables 2FA, signs out, then signs in with a code.
+- [ ] After signing in on the Portal, the header on `www.` shows **"My account"** (shared cookie).
+- [ ] On `research.`, **Submit a paper** opens the Portal form with *Research paper* pre-selected.
 - [ ] Workflow end to end:
-  1. Grant a test user the contributor role (Admin → Users).
+  1. Grant a test user the contributor role.
   2. Submit.
-  3. As editor: claim → send to review → assign 2 reviewers.
+  3. Editor claims → sends to review → assigns 2 reviewers.
   4. Reviewers submit.
-  5. A different editor approves → publish.
-  6. The article appears on the site within seconds (revalidation works).
-- [ ] Moderation: hide that post → the site returns 404 for it; restore it → it is back.
-- [ ] Security headers: `curl -sI https://www.forumstrategic.com` shows `X-Frame-Options` and `Referrer-Policy`; the `__Secure-psf_session` / `__Host-psf_session` cookie is `HttpOnly; Secure; SameSite=Lax`.
-- [ ] CSRF: `curl -X POST https://portal.forumstrategic.com/api/v1/auth/login -H 'Origin: https://evil.test' -H 'content-type: application/json' -d '{}'` → **403**.
-- [ ] Postgres is **not** reachable from the internet: `nc -vz <server-ip> 5432` fails.
-- [ ] A backup ran and a restore was tested.
-- [ ] Uptime monitoring on `/v1/health` and the homepage (Coolify notifications, UptimeRobot or similar).
+  5. A **different** editor approves → publish.
+  6. The article appears on `www.` within seconds.
+- [ ] Moderation: hide that post → 404 on the site; restore it → it's back.
+- [ ] `curl -sI https://www.forumstrategic.com` shows `X-Frame-Options` and `Referrer-Policy`. The session cookie is `__Secure-psf_session; HttpOnly; Secure; SameSite=Lax; Domain=.forumstrategic.com`.
+- [ ] CSRF: `curl -s -o /dev/null -w '%{http_code}' -X POST https://portal.forumstrategic.com/api/v1/auth/login -H 'Origin: https://evil.test' -H 'content-type: application/json' -d '{}'` → `403`.
+- [ ] Postgres is not reachable from outside: `nc -vz <vps-ip> 5432` fails.
+- [ ] A database backup ran, and a restore was tested once.
+- [ ] Uptime monitoring on `https://api.forumstrategic.com/v1/health` and `https://www.forumstrategic.com` (Coolify notifications, UptimeRobot or Better Stack).
 
 ---
 
-## 8. Launch day: switch on indexing
+## 9. Launch day: let search engines in
 
-Do this only when the real domain is final, the legal pages are written and the preview content is removed (see `docs/WIRING-CHECKLIST.md`).
+Only after the preview content is replaced and the legal pages are written (`docs/WIRING-CHECKLIST.md`):
 
-1. Website → `ALLOW_INDEXING=true` (build variable) → **redeploy**.
-2. Submit `https://www.forumstrategic.com/sitemap.xml` to Google Search Console and Bing Webmaster Tools.
-3. Check that `/robots.txt`, `/llms.txt` and an article's `.md` twin load.
+1. Website → `ALLOW_INDEXING=true` → **Redeploy**.
+2. Google Search Console:
+   - Add **Domain property** `forumstrategic.com`. It is verified with a **TXT record at Namecheap**.
+   - Submit `https://www.forumstrategic.com/sitemap.xml` **and** `https://research.forumstrategic.com/sitemap.xml`.
+3. Do the same in Bing Webmaster Tools.
 
 ---
 
-## 9. Day-two operations
+## 10. Day-two operations
 
 | Task | How |
 |---|---|
-| Deploy a change | Push to `main` → Coolify redeploys (enable auto-deploy, or press Deploy). Deploy the API first if the database schema changed |
-| Schema change | Locally: edit `backend/src/db/schema.ts` → `pnpm --filter @psf/backend db:generate` → commit the new file in `backend/src/db/migrations/`. Production applies it on start (`RUN_MIGRATIONS=true`) |
-| New archive articles | Commit the updated `articles/` → redeploy the API (and the website, for new static pages) |
-| Promote staff | Portal → Admin → Users (admins can grant up to moderator; super admin only via the CLI in §4) |
+| Deploy a change | Push to `main` → Coolify redeploys (enable auto-deploy, or press Deploy). Schema change? Deploy the API first |
+| Change a `NEXT_PUBLIC_*` value | Edit it → **Redeploy** (rebuild). A restart is not enough |
+| Add or update archive articles | `docs/ARCHIVE-IMPORT.md` (new bundle → unpack → import). No code deploy needed |
+| Promote staff | Portal → Admin → Users (admins can grant up to moderator; super admin only via the CLI in §6.1) |
 | Logs | Coolify → resource → Logs. Audit trail: Portal → Admin → Audit log |
-| Rotate `REVALIDATE_SECRET` | Change it on the API **and** the website, then redeploy both |
-| Rotate DB passwords | `ALTER ROLE psf_app PASSWORD '…'` → update `DATABASE_URL` → restart the API |
+| Rotate `REVALIDATE_SECRET` | Change it on API **and** website, then redeploy both |
+| Rotate a DB password | `ALTER ROLE psf_app PASSWORD '…';` → update `DATABASE_URL` → restart the API |
+| Back up the archive volume | Covered in `docs/ARCHIVE-IMPORT.md` §6. The volume is **not** included in Coolify's database backups |
 
 ---
 
-## 10. Known limits at deployment time
+## 11. Known limits at deployment time
 
-These don't block deployment, but read them before inviting real users:
-
-- **No email provider connected.**
-  - Verification, password reset and review invitations are written to the `email_outbox` table and **not sent**.
-  - Unverified users can sign in but **cannot submit**.
-  - Fix: wiring checklist item A1.
-- **Fictional preview content is not created in production.** The seed doesn't run there. However:
-  - Research, trackers, OSINT, the knowledge base and the editorial board are still **bundled mock files** in the website and will appear publicly.
-  - Fix this before indexing: wiring checklist section B.
+- **No email provider yet.**
+  - Verification and password-reset emails are queued in `email_outbox` and **not sent**.
+  - Unverified users can sign in but cannot submit.
+  - Wiring checklist A1.
+- **Research, trackers, OSINT, knowledge base and editorial board still use bundled preview content.** Fix this before indexing (wiring checklist B).
 - **Legal pages** (`/privacy`, `/terms`) are placeholders.
 - **Security hardening still pending** (`docs/GAP-ANALYSIS.md`): CSP/HSTS headers, a neutral sign-up response, lockout abuse protection, mandatory staff 2FA, clean-up jobs.
-- **Single instance only** (in-process caches).
-- **Static pages after an archive update:** the website pre-renders article pages at build time. A newly added *archive* article appears after the API redeploys and the page cache expires (≤5 min) or the website rebuilds. Portal-published articles appear immediately.
+- **Single instance per app.**
 
 ## Files referenced
 
 | Path | Purpose |
 |---|---|
 | `deploy/backend.Dockerfile`, `deploy/frontend.Dockerfile`, `deploy/portal.Dockerfile` | Images (build context = repo root) |
-| `.dockerignore` | Keeps secrets, caches, videos and the raw scrape out of builds |
-| `deploy/postgres-roles.sql` | One-time database roles, database and extensions |
-| `backend/.env.example`, `frontend/.env.example`, `portal/.env.example` | Every variable, with an explanation |
-| `backend/src/db/migrations/` | SQL migrations applied on API start |
-| `docs/WIRING-CHECKLIST.md` | What is still static or not yet connected |
+| `deploy/postgres-roles.sql` | Database users, database and extensions (same SQL as §5) |
+| `deploy/archive/package-archive.sh` | Builds the archive bundle on the owner's Mac |
+| `backend/src/db/import-archive.ts` | Registers archive articles in the database |
+| `backend/.env.example`, `frontend/.env.example`, `portal/.env.example` | Every variable, explained |
+| `docs/ARCHIVE-IMPORT.md` | Getting the ~525 archive articles onto the live server |
+| `docs/WIRING-CHECKLIST.md` | What is still static or not connected yet |

@@ -12,7 +12,7 @@ import { formatDate } from "@/lib/format";
 import { formatCount } from "@/lib/research";
 import { loadResearch } from "@/lib/research-load";
 import { graph } from "@/lib/schema";
-import { articleHref, siteUrl } from "@/lib/site";
+import { articleHref, researchAbs, researchUrl, rPath, siteUrl } from "@/lib/site";
 import { person } from "@/mock/people";
 import { issue, PAPERS, paper } from "@/mock/research";
 
@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: p.title,
     description: p.abstract,
-    alternates: { canonical: `/research/${p.slug}` },
+    alternates: { canonical: researchUrl(`/papers/${p.slug}`) },
     robots: { index: false, follow: true }, // demo papers are never indexed
     // Highwire Press tags let Google Scholar index real papers once they exist.
     other: {
@@ -52,7 +52,7 @@ export default async function PaperPage({ params }: Props) {
   const card = cards.find((c) => c.slug === p.slug)!;
   const img = map.get(p.imageFrom)?.image;
   const authors = p.authors.map(person);
-  const url = siteUrl(`/research/${p.slug}`);
+  const url = researchUrl(`/papers/${p.slug}`);
   const iss = issue(p.issue);
   const related = cards.filter((c) => c.slug !== p.slug && (c.area.topic === p.area.topic || c.keywords.some((k) => p.keywords.includes(k)))).slice(0, 3);
   const cited = p.references.filter((r) => r.articleSlug).map((r) => map.get(r.articleSlug!)).filter((a) => !!a);
@@ -68,17 +68,17 @@ export default async function PaperPage({ params }: Props) {
     <article className="pr">
       <header className="pr-hero">
         <div className="container">
-          <Breadcrumbs items={[{ name: "Research", href: "/research" }, { name: "Library", href: "/research/library" }, { name: card.area.subName, href: `/research/library?area=${p.area.topic}` }]} dark />
+          <Breadcrumbs items={[{ name: "Research", href: rPath("/") }, { name: "Library", href: rPath("/library") }, { name: card.area.subName, href: rPath(`/library?area=${p.area.topic}`) }]} dark />
           <div className="pr-badges">
             <span className={`rs-type on-dark t-${p.type.split(" ")[0].toLowerCase()}`}>{p.type}</span>
             <span className="pr-badge">✓ Peer-reviewed · double-blind · {p.reviewers} reviewers</span>
-            <Link href={`/research/library?issue=${iss.id}`} className="pr-badge link">{iss.label}</Link>
+            <Link href={rPath(`/library?issue=${iss.id}`)} className="pr-badge link">{iss.label}</Link>
           </div>
           <h1 className="pr-title">{p.title}</h1>
           <ul className="pr-authors" role="list">
             {authors.map((a) => (
               <li key={a.slug}>
-                <Link href={`/research/scholars/${a.slug}`} className="pr-author">
+                <Link href={rPath(`/scholars/${a.slug}`)} className="pr-author">
                   <span className="pr-initials" aria-hidden="true">{a.initials}</span>
                   <span><strong>{a.name}</strong><span>{a.title}, {a.affiliation}</span></span>
                 </Link>
@@ -115,7 +115,7 @@ export default async function PaperPage({ params }: Props) {
             <h2>Abstract</h2>
             <p>{p.abstract}</p>
             <ul className="pr-kw" role="list" aria-label="Keywords">
-              {p.keywords.map((k) => <li key={k}><Link href={`/research/library?q=${encodeURIComponent(k)}`}>{k}</Link></li>)}
+              {p.keywords.map((k) => <li key={k}><Link href={rPath(`/library?q=${encodeURIComponent(k)}`)}>{k}</Link></li>)}
             </ul>
           </section>
 
@@ -141,7 +141,7 @@ export default async function PaperPage({ params }: Props) {
               <div><dt>Funding</dt><dd>{p.funding}</dd></div>
               <div><dt>Competing interests</dt><dd>{p.conflicts}</dd></div>
               <div><dt>Data availability</dt><dd>{p.dataAvailability}</dd></div>
-              <div><dt>Peer review</dt><dd>Double-blind review by {p.reviewers} independent reviewers, followed by editorial and final approval. <Link href="/research/guidelines#process">How review works</Link></dd></div>
+              <div><dt>Peer review</dt><dd>Double-blind review by {p.reviewers} independent reviewers, followed by editorial and final approval. <Link href={rPath("/guidelines#process")}>How review works</Link></dd></div>
               <div><dt>Licence</dt><dd>Free to read. Text licensed CC BY 4.0 once papers are live.</dd></div>
             </dl>
             <h3>Versions &amp; corrections</h3>
@@ -169,7 +169,7 @@ export default async function PaperPage({ params }: Props) {
             <h2 id="facts-h">At a glance</h2>
             <dl className="pr-facts">
               <div><dt>DOI</dt><dd>{p.doi}</dd></div>
-              <div><dt>Area</dt><dd><Link href={`/research/library?area=${p.area.topic}`}>{card.area.topicName} · {card.area.subName}</Link></dd></div>
+              <div><dt>Area</dt><dd><Link href={rPath(`/library?area=${p.area.topic}`)}>{card.area.topicName} · {card.area.subName}</Link></dd></div>
               <div><dt>Issue</dt><dd>{iss.label}</dd></div>
               <div><dt>Length</dt><dd>{p.pages} pages</dd></div>
               <div><dt>Time to publish</dt><dd>{Math.round((new Date(p.dates.published).getTime() - new Date(p.dates.received).getTime()) / 86400000)} days</dd></div>
@@ -187,7 +187,7 @@ export default async function PaperPage({ params }: Props) {
             <section className="pr-card" aria-labelledby="rel-h">
               <h2 id="rel-h">Related research</h2>
               <ul className="pr-mini" role="list">
-                {related.map((c) => <li key={c.slug}><Link href={`/research/${c.slug}`}>{c.title}</Link><span>{c.type} · {c.authors[0].name}</span></li>)}
+                {related.map((c) => <li key={c.slug}><Link href={rPath(`/papers/${c.slug}`)}>{c.title}</Link><span>{c.type} · {c.authors[0].name}</span></li>)}
               </ul>
             </section>
           )}
@@ -197,7 +197,7 @@ export default async function PaperPage({ params }: Props) {
         "@type": "ScholarlyArticle", headline: p.title, abstract: p.abstract, datePublished: p.dates.published, keywords: p.keywords.join(", "),
         identifier: { "@type": "PropertyValue", propertyID: "DOI", value: p.doi },
         author: authors.map((a) => ({ "@type": "Person", name: a.name, affiliation: a.affiliation, ...(a.orcid ? { sameAs: `https://orcid.org/${a.orcid}` } : {}) })),
-        isPartOf: { "@type": "PublicationIssue", name: iss.label }, url: `${baseUrl}/research/${p.slug}`,
+        isPartOf: { "@type": "PublicationIssue", name: iss.label }, url: researchAbs(baseUrl, `/papers/${p.slug}`),
       })} />
     </article>
   );

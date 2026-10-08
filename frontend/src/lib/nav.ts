@@ -4,6 +4,7 @@ import { FLASHPOINTS } from "@/mock/flashpoints";
 import { PAPERS } from "@/mock/research";
 import { TRACKERS } from "@/mock/trackers";
 import { articleHref, topicHref } from "./site";
+import { researchHref } from "@/lib/site";
 
 const feature = (a: ArticleSummary | undefined, kicker: string): NavGroup["featured"] =>
   a ? { kicker, title: a.title, href: articleHref(a.slug), image: a.image?.url ?? null, meta: a.format } : undefined;
@@ -59,31 +60,31 @@ export function primaryNav(topics: Topic[], articles: ArticleSummary[] = []): Na
     },
     {
       label: "Research",
-      href: "/research",
+      href: researchHref("/"),
       intro: "Peer-reviewed papers, policy briefs and open-source investigations — free to read, easy to cite.",
-      featured: { kicker: "Current issue", title: "Capability and resilience — Volume 1, Issue 2", href: "/research/library?issue=v1n2", image: null, meta: `${PAPERS.length} papers in the library`, art: "paper" },
+      featured: { kicker: "Current issue", title: "Capability and resilience — Volume 1, Issue 2", href: researchHref("/library?issue=v1n2"), image: null, meta: `${PAPERS.length} papers in the library`, art: "paper" },
       columns: [
-        { label: "Discover", href: "/research/library", children: [
-          { label: "Research library", href: "/research/library", icon: "paper", count: PAPERS.length },
+        { label: "Discover", href: researchHref("/library"), children: [
+          { label: "Research library", href: researchHref("/library"), icon: "paper", count: PAPERS.length },
           { label: "OSINT reports", href: "/osint", icon: "osint" },
           { label: "Knowledge base", href: "/knowledge", icon: "book" },
-          { label: "My library", href: "/research/saved", icon: "layers" },
+          { label: "My library", href: researchHref("/saved"), icon: "layers" },
         ] },
-        { label: "Publish", href: "/research/guidelines", children: [
-          { label: "Calls for papers", href: "/research/calls", icon: "live" },
-          { label: "Author guidelines", href: "/research/guidelines", icon: "timeline" },
-          { label: "Emerging Scholars", href: "/research/calls#emerging-scholars-2027", icon: "profiles" },
+        { label: "Publish", href: researchHref("/guidelines"), children: [
+          { label: "Calls for papers", href: researchHref("/calls"), icon: "live" },
+          { label: "Author guidelines", href: researchHref("/guidelines"), icon: "timeline" },
+          { label: "Emerging Scholars", href: researchHref("/calls#emerging-scholars-2027"), icon: "profiles" },
         ] },
-        { label: "People", href: "/research/scholars", children: [
-          { label: "Scholars", href: "/research/scholars", icon: "people" },
+        { label: "People", href: researchHref("/scholars"), children: [
+          { label: "Scholars", href: researchHref("/scholars"), icon: "people" },
           { label: "Editorial board", href: "/editorial-board", icon: "security" },
         ] },
       ],
       children: [
-        { label: "Research hub", href: "/research", icon: "paper" },
-        { label: "Library", href: "/research/library", icon: "osint" },
-        { label: "Calls for papers", href: "/research/calls", icon: "live" },
-        { label: "Scholars", href: "/research/scholars", icon: "people" },
+        { label: "Research hub", href: researchHref("/"), icon: "paper" },
+        { label: "Library", href: researchHref("/library"), icon: "osint" },
+        { label: "Calls for papers", href: researchHref("/calls"), icon: "live" },
+        { label: "Scholars", href: researchHref("/scholars"), icon: "people" },
       ],
       match: ["/research", "/osint", "/knowledge", "/editorial-board"],
     },

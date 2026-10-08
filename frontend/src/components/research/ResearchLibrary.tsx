@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import { formatCount, type PaperCard } from "@/lib/research";
 import { CiteButton } from "./CiteButton";
 import { SaveButton } from "./SaveButton";
+import { rPath, researchAbs } from "@/lib/site";
 
 type Area = { slug: string; name: string };
 type Sort = "newest" | "read" | "cited" | "title";
@@ -115,9 +116,9 @@ export function ResearchLibrary({ papers, areas, baseUrl, initial }: {
                 <span className={`rs-type t-${p.type.split(" ")[0].toLowerCase()}`}>{p.type}</span>
                 <span className="rs-reviewed">Peer-reviewed · {p.reviewers} reviewers</span>
               </div>
-              <h2 className="rl-title"><Link href={`/research/${p.slug}`}>{p.title}</Link></h2>
+              <h2 className="rl-title"><Link href={rPath(`/papers/${p.slug}`)}>{p.title}</Link></h2>
               <p className="rl-authors">
-                {p.authors.map((a, i) => <span key={a.slug}>{i > 0 && ", "}<Link href={`/research/scholars/${a.slug}`}>{a.name}</Link></span>)}
+                {p.authors.map((a, i) => <span key={a.slug}>{i > 0 && ", "}<Link href={rPath(`/scholars/${a.slug}`)}>{a.name}</Link></span>)}
                 <span className="rl-aff"> · {p.authors[0].affiliation}</span>
               </p>
               <p className="rl-abstract">{p.abstract}</p>
@@ -131,8 +132,8 @@ export function ResearchLibrary({ papers, areas, baseUrl, initial }: {
                 </span>
                 <span className="rl-actions">
                   <SaveButton slug={p.slug} title={p.title} />
-                  <CiteButton c={{ title: p.title, authors: p.authors.map((a) => a.name), year: p.year, doi: p.doi, url: `${baseUrl}/research/${p.slug}`, issue: p.issue.label }} />
-                  <Link href={`/research/${p.slug}`} className="rs-chip-btn primary">Read →</Link>
+                  <CiteButton c={{ title: p.title, authors: p.authors.map((a) => a.name), year: p.year, doi: p.doi, url: researchAbs(baseUrl, `/papers/${p.slug}`), issue: p.issue.label }} />
+                  <Link href={rPath(`/papers/${p.slug}`)} className="rs-chip-btn primary">Read →</Link>
                 </span>
               </div>
             </li>
@@ -141,7 +142,7 @@ export function ResearchLibrary({ papers, areas, baseUrl, initial }: {
         {results.length === 0 && (
           <div className="rl-empty">
             <strong>No papers match.</strong>
-            <p>Try a broader term, or <button type="button" onClick={clear}>clear all filters</button>. Can’t find research on your topic? <Link href="/research/calls">See open calls for papers</Link>.</p>
+            <p>Try a broader term, or <button type="button" onClick={clear}>clear all filters</button>. Can’t find research on your topic? <Link href={rPath("/calls")}>See open calls for papers</Link>.</p>
           </div>
         )}
       </div>

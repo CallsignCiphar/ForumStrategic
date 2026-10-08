@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Space_Grotesk } from "next/font/google";
 import Image from "next/image";
 import Link from "next/link";
-import { articleHref, topicHref } from "@/lib/site";
+import { articleHref, researchHref, topicHref } from "@/lib/site";
 import { PORTAL_URL } from "@/lib/demo";
 import { fmt, loadConcept } from "../data";
 import { Switcher } from "../Switcher";
@@ -118,10 +118,10 @@ export default async function ConceptC() {
         </section>
 
         <section className="cc-wrap cc-sec">
-          <div className="cc-sec-head"><h2>Research, peer-reviewed</h2><Link href="/research" className="cc-pill">Library ↗</Link></div>
+          <div className="cc-sec-head"><h2>Research, peer-reviewed</h2><Link href={researchHref("/")} className="cc-pill">Library ↗</Link></div>
           <div className="cc-papers">
             {papers.map((p, i) => (
-              <Link key={p.slug} href={`/research/${p.slug}`} className={`cc-paper p${i}`}>
+              <Link key={p.slug} href={researchHref(`/papers/${p.slug}`)} className={`cc-paper p${i}`}>
                 <span className="cc-paper-type">{p.type}</span>
                 <strong>{p.title}</strong>
                 <span>{p.authorNames.join(", ")}</span>

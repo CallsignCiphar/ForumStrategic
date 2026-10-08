@@ -34,10 +34,10 @@ These pages show bundled, **fictional preview content** to every visitor. It is 
 
 | # | Feature | Status | Data source today | Build | Done when |
 |---|---|---|---|---|---|
-| B1 | **Research hub**: `/research`, `/research/library`, `/research/[slug]` | 🔴 | `mock/research.ts` (8 papers, issues, series), via `lib/research.ts` and `lib/research-load.ts` | Tables `papers`, `paper_versions`, `issues`, `series`, `paper_files`. Publishing a *research-type* submission creates a paper (today it creates a plain article: `backend/src/server/workflow.ts` `publish`). Endpoints `GET /v1/papers`, `GET /v1/papers/:slug`, `GET /v1/issues`. Portal screens for issues and series | A paper accepted in the Portal appears in `/research/library` with its abstract, authors, citation and DOI field |
+| B1 | **PSF Research** (`research.forumstrategic.com`): home, `/library`, `/papers/[slug]` (code: `frontend/src/app/research/*`) | 🔴 | `mock/research.ts` (8 papers, issues, series), via `lib/research.ts` and `lib/research-load.ts` | Tables `papers`, `paper_versions`, `issues`, `series`, `paper_files`. Publishing a *research-type* submission creates a paper (today it creates a plain article: `backend/src/server/workflow.ts` `publish`). Endpoints `GET /v1/papers`, `GET /v1/papers/:slug`, `GET /v1/issues`. Portal screens for issues and series | A paper accepted in the Portal appears in `/research/library` with its abstract, authors, citation and DOI field |
 | B2 | Calls for papers: `/research/calls` | 🔴 | `CALLS` in `mock/research.ts` | `calls` table + `GET /v1/calls` + Portal editor; the submission form reads `?call=` and links the submission to the call | An editor opens a call in the Portal and it appears on the site; submissions show which call they answer |
 | B3 | Scholars: `/research/scholars`, `/research/scholars/[slug]` | 🔴 | `mock/people.ts`. Real profiles return 404 | List public profiles (`profiles.isPublic`) with their published papers and articles: `GET /v1/people`, `GET /v1/people/:slug` | A contributor who makes their profile public appears there |
-| B4 | PDF download on papers | ⚪ | The button is disabled (`frontend/src/app/research/[slug]/page.tsx:95`) | Generate the PDF on publish (or accept an uploaded PDF) and store it in file storage (needs S3, R2 or a Coolify volume) | The button downloads the paper |
+| B4 | PDF download on papers | ⚪ | The button is disabled (`frontend/src/app/research/papers/[slug]/page.tsx`) | Generate the PDF on publish (or accept an uploaded PDF) and store it in file storage (needs S3, R2 or a Coolify volume) | The button downloads the paper |
 | B5 | **Trackers**: `/trackers`, `/trackers/[slug]` | 🔴 | `mock/trackers.ts` | Tables `trackers` and `tracker_entries` (date, text, confidence, sources). Endpoints. Portal timeline editor; publishing an entry revalidates the `trackers` tag | An editor adds a timeline entry and it appears on the tracker page |
 | B6 | **OSINT reports**: `/osint`, `/osint/[slug]` | 🔴 | `mock/osint.ts` | Either an `osint` submission type in the existing workflow (preferred: it gets review) or its own table, plus a safety-review step | A reviewed OSINT report publishes from the Portal |
 | B7 | **Knowledge base**: `/knowledge`, `/knowledge/[slug]` | 🔴 | `mock/knowledge.ts` | Table `entities` (org, person, system, place) + Portal editor | An editor creates an entry and it appears on the site |
@@ -49,6 +49,16 @@ These pages show bundled, **fictional preview content** to every visitor. It is 
 | B13 | App preview: `/app-preview` | 🔴 | Mock data plus live articles | Marketing page only. Hide it in production (`noindex`, or remove the route) | Not public, or clearly a product page |
 | B14 | Design concepts: `/concepts/*` | 🔴 | `app/concepts/data.ts` | **Delete before launch** (internal design explorations) | The route returns 404 |
 | B15 | Info and legal pages: `/privacy`, `/terms`, `/editorial-policy`, `/corrections`, `/contact`, etc. | 🔴 | `frontend/src/lib/pages.ts`. `/privacy` says "Copy awaiting editorial approval" | Write the real copy (owner and legal). Optionally make them editable pages in the Portal | Real policy text; the sign-up form links to it |
+
+## B+. Article archive (≈525 recovered PakStrategic articles)
+
+| # | Feature | Status | Where | Build | Done when |
+|---|---|---|---|---|---|
+| B16 | Archive on the live server | 🟡 | Packaging, upload and import are ready and tested (`docs/ARCHIVE-IMPORT.md`); not yet run in production | Run it after the first deploy | `/v1/health` reports ~421 articles |
+| B17 | **Lists, headings, galleries, embeds and tables in archive articles** | ⚪ | `backend/src/lib/content.ts` renders only paragraphs and single images; ~1,190 blocks are dropped | Extend the `Block` contract and the article renderer | Lists and headings appear on archive article pages |
+| B18 | Page-chrome lines ("Admin PSF … 2 months ago") | ⚪ | 118 archive articles | Strip them in the loader | No stray byline/date paragraph at the top |
+| B19 | Archive PDFs | ⚪ | Stored on the volume, not served | Serve `article.pdf` + "Download PDF" link | Each archive article offers its PDF |
+| B20 | Archive bylines and topics | 🟡 | Missing or "Admin PSF" bylines show as **PSF Desk**; ~200 articles default to National affairs | Owner byline decision; review the category → topic map | Bylines approved; topics reviewed |
 
 ## C. Reader features that only half work
 

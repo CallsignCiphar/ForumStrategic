@@ -4,11 +4,12 @@ import { PORTAL_URL } from "@/lib/demo";
 import { formatDate } from "@/lib/format";
 import { person } from "@/mock/people";
 import { CALLS } from "@/mock/research";
+import { rPath, researchUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Calls for papers",
   description: "Open calls for papers from PSF Research — themes, scope, deadlines and guest editors.",
-  alternates: { canonical: "/research/calls" },
+  alternates: { canonical: researchUrl("/calls") },
 };
 
 const TODAY = new Date("2026-10-08T00:00:00Z"); // demo reference date
@@ -40,11 +41,11 @@ export default function CallsPage() {
                   <div><dt>Abstracts due</dt><dd>{formatDate(c.abstractsDue)}</dd></div>
                   <div><dt>Full papers due</dt><dd>{formatDate(c.papersDue)}</dd></div>
                   <div><dt>Accepting</dt><dd>{c.types.join(", ")}</dd></div>
-                  <div><dt>Guest editors</dt><dd>{c.guestEditors.map((g, i) => <span key={g}>{i > 0 && ", "}<Link href={`/research/scholars/${g}`}>{person(g).name}</Link></span>)}</dd></div>
+                  <div><dt>Guest editors</dt><dd>{c.guestEditors.map((g, i) => <span key={g}>{i > 0 && ", "}<Link href={rPath(`/scholars/${g}`)}>{person(g).name}</Link></span>)}</dd></div>
                 </dl>
                 <div className="call-cta">
-                  <a href={`${PORTAL_URL}/submissions/new?call=${c.slug}`} className="btn btn-primary">Submit an abstract</a>
-                  <Link href="/research/guidelines">Read the author guidelines →</Link>
+                  <a href={`${PORTAL_URL}/submissions/new?type=research&call=${c.slug}`} className="btn btn-primary">Submit an abstract</a>
+                  <Link href={rPath("/guidelines")}>Read the author guidelines →</Link>
                 </div>
               </div>
             </li>

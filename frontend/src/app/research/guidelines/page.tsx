@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PORTAL_URL } from "@/lib/demo";
+import { rPath, researchUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Author guidelines",
   description: "How to publish with PSF Research: the review process, article types and word limits, style, ethics and open access.",
-  alternates: { canonical: "/research/guidelines" },
+  alternates: { canonical: researchUrl("/guidelines") },
 };
 
 const STAGES = [
@@ -39,8 +40,8 @@ export default function GuidelinesPage() {
         <h1 id="g-h">From draft to DOI, <em>step by step.</em></h1>
         <p>A transparent process, named editors, and decisions you can follow at every stage.</p>
         <div className="rs-head-cta">
-          <a href={`${PORTAL_URL}/submissions/new`} className="btn btn-primary">Submit a paper</a>
-          <Link href="/research/calls" className="btn btn-outline">See open calls</Link>
+          <a href={`${PORTAL_URL}/submissions/new?type=research`} className="btn btn-primary">Submit a paper</a>
+          <Link href={rPath("/calls")} className="btn btn-outline">See open calls</Link>
         </div>
       </header>
 

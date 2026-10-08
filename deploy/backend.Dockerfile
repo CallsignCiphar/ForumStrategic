@@ -20,7 +20,8 @@ FROM node:22-slim AS run
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=4000 ARTICLES_DIR=/app/articles
 WORKDIR /app
 COPY --from=build --chown=node:node /app /app
-# The archive is read-only content shipped with the image (scraper output).
+# Starter archive. In production mount a persistent volume at /app/articles: Docker fills a new, empty
+# volume from this folder once, then the volume holds the full archive (docs/ARCHIVE-IMPORT.md).
 COPY --chown=node:node articles /app/articles
 USER node
 WORKDIR /app/backend

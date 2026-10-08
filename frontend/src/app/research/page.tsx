@@ -12,12 +12,13 @@ import { loadResearch } from "@/lib/research-load";
 import { OSINT } from "@/mock/osint";
 import { person } from "@/mock/people";
 import { CALLS, ISSUES, SERIES } from "@/mock/research";
+import { rPath, researchAbs, researchUrl } from "@/lib/site";
 
 export const revalidate = 300;
 export const metadata: Metadata = {
-  title: "PSF Research",
+  title: { absolute: "PSF Research — peer-reviewed research on Pakistan’s security and strategy" },
   description: "Peer-reviewed research papers, policy briefs and Emerging Scholars work on Pakistan’s defence, security and geopolitics — free to read, easy to cite.",
-  alternates: { canonical: "/research" },
+  alternates: { canonical: researchUrl("/") },
 };
 
 const TODAY = new Date("2026-10-08T00:00:00Z"); // demo reference date for deadlines
@@ -39,7 +40,7 @@ export default async function ResearchHub() {
           <div>
             <p className="rh-eyebrow">PSF Research · Peer-reviewed · Free to read</p>
             <h1 id="rh-h">Research that shapes Pakistan’s <em>strategic debate.</em></h1>
-            <form action="/research/library" className="rh-search" role="search">
+            <form action={rPath("/library")} className="rh-search" role="search">
               <label htmlFor="rh-q" className="sr-only">Search research</label>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
               <input id="rh-q" name="q" placeholder="Search by title, author, keyword or DOI" autoComplete="off" />
@@ -51,11 +52,11 @@ export default async function ResearchHub() {
             </form>
             <ul className="rh-popular" role="list" aria-label="Popular topics">
               <li>Popular:</li>
-              {keywords.map((k) => <li key={k}><Link href={`/research/library?q=${encodeURIComponent(k)}`}>{k}</Link></li>)}
+              {keywords.map((k) => <li key={k}><Link href={rPath(`/library?q=${encodeURIComponent(k)}`)}>{k}</Link></li>)}
             </ul>
           </div>
 
-          <Link href={`/research/library?issue=${current.id}`} className="rh-cover" aria-label={`Current issue: ${current.label}, ${current.theme}`}>
+          <Link href={rPath(`/library?issue=${current.id}`)} className="rh-cover" aria-label={`Current issue: ${current.label}, ${current.theme}`}>
             <span className="rh-cover-top"><span>PSF Research</span><span>{formatDate(current.date)}</span></span>
             <span className="rh-cover-vol">{current.label}</span>
             <strong className="rh-cover-theme">{current.theme}</strong>
@@ -82,21 +83,21 @@ export default async function ResearchHub() {
       <div className="container rh-body">
         {/* Featured */}
         <section className="rh-featured" aria-labelledby="rh-feat-h">
-          <Link href={`/research/${featured.slug}`} className="rh-feat-img" tabIndex={-1} aria-hidden="true">
+          <Link href={rPath(`/papers/${featured.slug}`)} className="rh-feat-img" tabIndex={-1} aria-hidden="true">
             {featured.image && <Image src={featured.image} alt="" fill sizes="(max-width: 1023px) 100vw, 560px" />}
           </Link>
           <div>
             <p className="rh-kicker">Featured paper · {featured.area.subName}</p>
-            <h2 id="rh-feat-h"><Link href={`/research/${featured.slug}`}>{featured.title}</Link></h2>
+            <h2 id="rh-feat-h"><Link href={rPath(`/papers/${featured.slug}`)}>{featured.title}</Link></h2>
             <p className="rh-feat-authors">{featured.authors.map((a) => a.name).join(", ")} · {featured.authors[0].affiliation}</p>
             <div className="rh-findings">
               <p>Key findings</p>
               <ul>{featured.keyFindings.map((k) => <li key={k}>{k}</li>)}</ul>
             </div>
             <div className="rh-feat-actions">
-              <Link href={`/research/${featured.slug}`} className="btn btn-primary">Read the paper</Link>
+              <Link href={rPath(`/papers/${featured.slug}`)} className="btn btn-primary">Read the paper</Link>
               <SaveButton slug={featured.slug} title={featured.title} />
-              <CiteButton c={{ title: featured.title, authors: featured.authors.map((a) => a.name), year: featured.year, doi: featured.doi, url: `${baseUrl}/research/${featured.slug}`, issue: featured.issue.label }} />
+              <CiteButton c={{ title: featured.title, authors: featured.authors.map((a) => a.name), year: featured.year, doi: featured.doi, url: researchAbs(baseUrl, `/papers/${featured.slug}`), issue: featured.issue.label }} />
               <span className="rh-feat-meta">{featured.pages} pp · {formatCount(featured.metrics.views)} reads · {featured.metrics.citations} citations</span>
             </div>
           </div>
@@ -104,12 +105,12 @@ export default async function ResearchHub() {
 
         {/* Browse by area */}
         <section className="rh-sec" aria-labelledby="rh-areas-h">
-          <div className="rh-sec-head"><h2 id="rh-areas-h">Browse by research area</h2><Link href="/research/library">Full library <ArrowRight size={14} /></Link></div>
+          <div className="rh-sec-head"><h2 id="rh-areas-h">Browse by research area</h2><Link href={rPath("/library")}>Full library <ArrowRight size={14} /></Link></div>
           <div className="rh-areas">
             {topics.map((t) => {
               const n = cards.filter((c) => c.area.topic === t.slug).length;
               return (
-                <Link key={t.slug} href={`/research/library?area=${t.slug}`} className="rh-area">
+                <Link key={t.slug} href={rPath(`/library?area=${t.slug}`)} className="rh-area">
                   <span className="rh-area-ico"><NavIcon name={t.subtopics[0]?.slug} size={22} /></span>
                   <strong>{t.name}</strong>
                   <span>{t.subtopics.map((s) => s.name).join(" · ")}</span>
@@ -122,12 +123,12 @@ export default async function ResearchHub() {
 
         {/* Latest */}
         <section className="rh-sec" aria-labelledby="rh-latest-h">
-          <div className="rh-sec-head"><h2 id="rh-latest-h">Latest papers</h2><Link href="/research/library">All papers <ArrowRight size={14} /></Link></div>
+          <div className="rh-sec-head"><h2 id="rh-latest-h">Latest papers</h2><Link href={rPath("/library")}>All papers <ArrowRight size={14} /></Link></div>
           <ol className="rh-latest" role="list">
             {latest.map((c) => (
               <li key={c.slug}>
                 <span className={`rs-type t-${c.type.split(" ")[0].toLowerCase()}`}>{c.type}</span>
-                <h3><Link href={`/research/${c.slug}`}>{c.title}</Link></h3>
+                <h3><Link href={rPath(`/papers/${c.slug}`)}>{c.title}</Link></h3>
                 <p>{c.authors.map((a) => a.name).join(", ")}</p>
                 <span className="rh-latest-meta">{c.area.subName} · {formatDate(c.published)}</span>
                 <SaveButton slug={c.slug} title={c.title} compact />
@@ -141,7 +142,7 @@ export default async function ResearchHub() {
           <div className="rh-sec-head"><h2 id="rh-series-h">Series</h2></div>
           <div className="rh-series">
             {SERIES.map((s) => (
-              <Link key={s.type} href={`/research/library?type=${encodeURIComponent(s.type)}`} className={`rh-serie t-${s.type.split(" ")[0].toLowerCase()}`}>
+              <Link key={s.type} href={rPath(`/library?type=${encodeURIComponent(s.type)}`)} className={`rh-serie t-${s.type.split(" ")[0].toLowerCase()}`}>
                 <strong>{s.type}</strong>
                 <span>{s.blurb}</span>
                 <em>{cards.filter((c) => c.type === s.type).length} published <ArrowRight size={14} /></em>
@@ -157,12 +158,12 @@ export default async function ResearchHub() {
 
         {/* Calls */}
         <section className="rh-sec" aria-labelledby="rh-calls-h">
-          <div className="rh-sec-head"><h2 id="rh-calls-h">Open calls for papers</h2><Link href="/research/calls">All calls <ArrowRight size={14} /></Link></div>
+          <div className="rh-sec-head"><h2 id="rh-calls-h">Open calls for papers</h2><Link href={rPath("/calls")}>All calls <ArrowRight size={14} /></Link></div>
           <div className="rh-calls">
             {CALLS.map((c) => {
               const d = daysLeft(c.abstractsDue);
               return (
-                <Link key={c.slug} href={`/research/calls#${c.slug}`} className="rh-call">
+                <Link key={c.slug} href={rPath(`/calls#${c.slug}`)} className="rh-call">
                   <span className="rh-call-status">{c.status} · {c.issue}</span>
                   <strong>{c.title}</strong>
                   <span className="rh-call-scope">{c.scope}</span>
@@ -180,7 +181,7 @@ export default async function ResearchHub() {
             <span className="rh-path-n">01</span>
             <h3>Publish with PSF</h3>
             <p>Send a paper or policy brief. A named editor checks it within a week, then two experts review it blind. You see every stage in your dashboard.</p>
-            <div><a href={`${PORTAL_URL}/submissions/new`} className="btn btn-primary btn-sm">Submit a paper</a><Link href="/research/guidelines">Author guidelines →</Link></div>
+            <div><a href={`${PORTAL_URL}/submissions/new?type=research`} className="btn btn-primary btn-sm">Submit a paper</a><Link href={rPath("/guidelines")}>Author guidelines →</Link></div>
           </div>
           <div className="rh-path">
             <span className="rh-path-n">02</span>
@@ -192,7 +193,7 @@ export default async function ResearchHub() {
             <span className="rh-path-n">03</span>
             <h3>Emerging Scholars</h3>
             <p>Students and early-career researchers are paired with a senior mentor from first draft to publication.</p>
-            <div><Link href="/research/calls#emerging-scholars-2027" className="btn btn-outline btn-sm">Apply for 2027</Link><Link href="/research/scholars">Meet the scholars →</Link></div>
+            <div><Link href={rPath("/calls#emerging-scholars-2027")} className="btn btn-outline btn-sm">Apply for 2027</Link><Link href={rPath("/scholars")}>Meet the scholars →</Link></div>
           </div>
         </section>
 

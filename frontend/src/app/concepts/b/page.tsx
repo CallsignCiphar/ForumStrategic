@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { IBM_Plex_Mono } from "next/font/google";
 import Image from "next/image";
 import Link from "next/link";
-import { articleHref, topicHref } from "@/lib/site";
+import { articleHref, researchHref, topicHref } from "@/lib/site";
 import { PORTAL_URL } from "@/lib/demo";
 import { fmt, loadConcept } from "../data";
 import { Switcher } from "../Switcher";
@@ -133,11 +133,11 @@ export default async function ConceptB() {
             </div>
           </section>
           <section className="cb-panel cb-research" aria-labelledby="rs-h">
-            <header className="cb-ph"><h2 id="rs-h">Research desk</h2><Link href="/research">Library →</Link></header>
+            <header className="cb-ph"><h2 id="rs-h">Research desk</h2><Link href={researchHref("/")}>Library →</Link></header>
             <ul>
               {papers.map((p) => (
                 <li key={p.slug}>
-                  <Link href={`/research/${p.slug}`}>
+                  <Link href={researchHref(`/papers/${p.slug}`)}>
                     <span className="cb-mono cb-dim">{p.doi}</span>
                     <strong>{p.title}</strong>
                     <span className="cb-mono"><span className="cb-ok">✓ PEER REVIEWED</span> · {p.type.toUpperCase()} · {p.pages}PP</span>

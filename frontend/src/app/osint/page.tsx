@@ -4,13 +4,14 @@ import { ArrowRight } from "@/components/Icons";
 import { PageHero } from "@/components/PageParts";
 import { formatDate } from "@/lib/format";
 import { OSINT } from "@/mock/osint";
+import { researchHref } from "@/lib/site";
 
 export const metadata: Metadata = { title: "OSINT reports", description: "Open-source investigations from Pakistan Strategic Forum.", alternates: { canonical: "/osint" } };
 
 export default function OsintIndex() {
   return (
     <>
-      <PageHero crumbs={[{ name: "Home", href: "/" }, { name: "Research", href: "/research" }, { name: "OSINT", href: "/osint" }]} eyebrow="OSINT desk" title="Evidence," accent="shown openly."
+      <PageHero crumbs={[{ name: "Home", href: "/" }, { name: "Research", href: researchHref("/") }, { name: "OSINT", href: "/osint" }]} eyebrow="OSINT desk" title="Evidence," accent="shown openly."
         lede="Open-source investigations with stated methods, graded confidence and archived sources — so readers can check our work." />
       <div className="container page-body">
         <div className="method-strip" data-reveal>

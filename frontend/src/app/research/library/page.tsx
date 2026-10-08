@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { ResearchLibrary } from "@/components/research/ResearchLibrary";
 import { loadResearch } from "@/lib/research-load";
+import { researchUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Research library",
   description: "Search and filter every PSF Research paper, policy brief and Emerging Scholars paper by type, area and issue.",
-  alternates: { canonical: "/research/library" },
+  alternates: { canonical: researchUrl("/library") },
 };
 
 type Props = { searchParams: Promise<Record<string, string | undefined>> };

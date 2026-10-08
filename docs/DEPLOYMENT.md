@@ -57,7 +57,7 @@ Browser ──────► │ api       (api.: images, search, newsletter) �
 | OS | Ubuntu 22.04 / 24.04 LTS with Coolify v4 installed | |
 
 - **Builds run on the server.** A Next.js build needs about 3 GB RAM. On a 4 GB server, deploy the apps **one at a time**.
-- **Log rotation (required by the Privacy Policy).** Create `/etc/docker/daemon.json` with the content below, then run `systemctl restart docker` (or reboot) **before** deploying. This caps every container's logs, so old entries are overwritten:
+- **Log rotation (required by the Privacy Policy).** First inspect the existing configuration and active containers. On the current VPS, `max-size=10m`, `max-file=3` and disabled Traefik access logs were verified on 8 October 2026; no restart was necessary. For a server without rotation, create `/etc/docker/daemon.json` with the content below, then run `systemctl restart docker` (or reboot) **before** deploying. This caps every container's logs, so old entries are overwritten:
   ```json
   { "log-driver": "json-file", "log-opts": { "max-size": "10m", "max-file": "3" } }
   ```
@@ -111,20 +111,20 @@ Namecheap → **Domain List** → `forumstrategic.com` → **Manage** → **Adva
 - Saved six A records (`@`, `www`, `research`, `portal`, `api`, `cms`) at `103.73.102.158`, each with Automatic TTL.
 - Verified at **18:48 PKT on 8 October 2026**: all six hostnames return `103.73.102.158` from both Namecheap authoritative nameservers and public resolvers `1.1.1.1` and `8.8.8.8`. Detailed answers: [`dns-verification-2026-10-08.json`](dns-verification-2026-10-08.json).
 - Replaced the `www` parking CNAME with an A record. Namecheap disabled its parking page and removed the default bare-domain URL redirect as part of that change.
-- `cms.forumstrategic.com` is included because the newer `docs/CMS-PLAN.md` specifies a separate staff CMS application. Its build and deployment are still in progress; DNS alone does not deploy it.
+- `cms.forumstrategic.com` is included because the newer `docs/CMS-PLAN.md` specifies a separate staff CMS application. Its deployment is tracked separately in H4; DNS alone does not deploy it.
 - Existing Namecheap email-forwarding MX records and the root SPF TXT record were retained. The owner confirmed that no email provider is configured yet, so no provider-specific DKIM, sending MX/SPF, or DMARC-report destination was invented. Finish `docs/EMAIL-SETUP.md` when the provider's exact verification values are available.
 - Optional `coolify` and IPv6 records were not added: they are not required for the application endpoints.
 - Coolify domain routing, HTTPS certificates, database creation, archive/media volumes and app deployment are pending. Do not treat DNS readiness as successful deployment.
 
 ## 3. Code access
 
-The project is a git repository on branch `main`. The owner pushes it to a **private** GitHub repository:
+The project is a git repository on branch `main`. The production source is the **private** GitHub repository `yaseenayub97/ForumStrategic`, created on 8 October 2026. The current local checkout is `/Users/yaseenayub/dev_work/ForumStrategic`. For a new installation, the owner pushes `main`:
 ```bash
 git remote add origin git@github.com:<org>/<repo>.git
 git push -u origin main
 ```
 
-In Coolify, go to **Sources → + Add → GitHub App** and install it with access to that repository.
+In Coolify, use a GitHub App with access to that repository, or a dedicated **read-only deploy key**. This installation uses the key named **PSF GitHub read-only** because no private GitHub App was installed. The key is restricted to this repository. Auto-deploy and preview deployments are disabled so API/schema changes and the other apps can be deployed in the documented order. Coolify’s external API remains disabled; deployment setup uses authenticated temporary requests inside its container, without saving API settings or retaining API tokens.
 
 What is **not** in git, on purpose:
 - **Secrets:** `.env`, `*.env.local`, `*.local.md`.
@@ -205,13 +205,18 @@ DATABASE_OWNER_URL=postgres://psf_owner:PSF_OWNER_PW@<db-host>:5432/psf
 
 ## 6. Applications in Coolify
 
-For each app: **+ New → Private Repository (with GitHub App)** → choose the repo, branch `main`. Then on the app's **Configuration** page:
+For each app: **+ New → Private Repository (with Deploy Key)** → choose the PSF read-only key, repository `git@github.com:yaseenayub97/ForumStrategic.git`, branch `main`. A GitHub App is also supported if installed later. Then on the app's **Configuration** page:
 - **Build Pack:** `Dockerfile`
 - **Base Directory:** `/`
 - **Dockerfile Location:** as listed below
 - **Ports Exposes:** as listed below
 - **Domains:** comma-separated, with `https://`
 - **Environment Variables:** tick **Build Variable?** where the table says ✅ build.
+- **Healthcheck type: Command.** Coolify 4.3.23's default HTTP check overrides the Dockerfile check and needs `curl`/`wget`; the `node:22-slim` runtime has neither. Keep checks enabled and use:
+  ```sh
+  node /app/deploy/healthcheck.mjs
+  ```
+  The shared script selects `/v1/health` for API (`PORT=4000`), `/login` for Portal/CMS (`3002`/`3003`), and `/` for website (`3001`). Coolify’s command validator rejects quoted JavaScript, so use the script path above. Interval 15 s, timeout 5 s, retries 5, start period 60 s. The Dockerfiles already contain Node checks; do not disable health checks to work around missing utilities.
 
 ### 6.1 API (deploy first)
 

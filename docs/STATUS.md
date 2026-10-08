@@ -145,12 +145,12 @@ See `docs/LEGAL-COMPLIANCE.md` for every promise and its evidence. Open items fr
 
 | ID | Item | Status | Remaining | Done when |
 |---|---|---|---|---|
-| H1 | Git repository | 🟡 | Local repo on `main` ✅. 👤 Push to a private GitHub repo | Coolify can pull it |
+| H1 | Git repository | ✅ | 8 Oct 2026: private yaseenayub97/ForumStrategic/main pushed. Coolify uses dedicated PSF GitHub read-only deploy key kzyiophtmkhvqitnnejivkzi. API deployment ruoqp9yzpubgzaxlfa69ihrx pulled b6204c07d8a2a146483832459d09e90ab2149e41 successfully; build in progress. | Coolify pulled the private repository |
 | H2 | DNS at Namecheap (`@`, www, research, portal, api, cms) | ✅ | Verified 8 Oct 2026: all six A records resolve to `103.73.102.158` on both Namecheap authoritative nameservers, Cloudflare `1.1.1.1` and Google `8.8.8.8`. Evidence: `docs/dns-verification-2026-10-08.json`; deployment settings in `docs/DEPLOYMENT.md` §2 | All resolve to the VPS (passed) |
-| H3 | Postgres in Coolify with roles | ❌ | §5 | `psf_app` can connect |
-| H4 | API, Portal, CMS and website deployed in order (API volumes `psf-articles` and `psf-media`) | ❌ | §6 | All health checks green |
+| H3 | Postgres in Coolify with roles | ✅ | 8 Oct 2026: Coolify PSF/production PostgreSQL 17 resource gjdyw0mjswzgn2ddrx7rynw2 is healthy and private (no host port mapping). psf database, psf_owner/psf_app roles and citext/pg_trgm created from §5. Password-authenticated psf_app connection returned current_user=psf_app, current_database=psf. | psf_app connection passed |
+| H4 | API, Portal, CMS and website deployed in order (API volumes `psf-articles` and `psf-media`) | 🟡 | 9 Oct 2026: API built and migrations applied. Coolify HTTP health check requires absent curl/wget, and its command validator rejects inline JavaScript. Shared deploy/healthcheck.mjs now copied into all four Docker images; Coolify command is node /app/deploy/healthcheck.mjs. Rebuilding API before Portal, CMS and website; named volumes retain data. | All health checks green |
 | H5 | Database backups: daily, keep 30, restore tested | ❌ | §5 step 4 (LEGAL P17) | A restore has been tested |
-| H6 | Docker log rotation on the VPS | ❌ | §1 (LEGAL P16) | `/etc/docker/daemon.json` in place |
+| H6 | Docker log rotation on the VPS | ✅ | 8 Oct 2026: existing /etc/docker/daemon.json has json-file logging, max-size=10m and max-file=3. Verified on running coolify-proxy; Traefik access logging is off. No global Docker restart required. | Required rotation configured and active |
 | H7 | Email provider live | 👤 | `docs/EMAIL-SETUP.md` (A1) | mail-tester score ≥ 9 |
 | H8 | Archive imported | ❌ | C2 | — |
 | H8b | Atlas flashpoints loaded and verified | ❌ | `tsx src/db/import-flashpoints.ts`, then editors review and publish | At least the key flashpoints are published |
@@ -181,3 +181,8 @@ See `docs/LEGAL-COMPLIANCE.md` for every promise and its evidence. Open items fr
 | 2026-10-08 | CMS phase 1 built (J1–J11): separate `cms/` app, rich editor, media library, draft/live snapshots, scheduling, revisions, SEO |
 | 2026-10-08 | Tracker created from the wiring checklist. Done: email system (code), policies rewritten (8 pages), terms, declaration and reviewer records, data export, correction notes, account-deletion clean-up, archive rendering and PDFs, research host, retention job |
 | 2026-10-08 | DNS preparation completed (H2): Namecheap parking disabled; all six A records at `103.73.102.158` verified on both authoritative nameservers and Cloudflare/Google public DNS. Evidence: `docs/dns-verification-2026-10-08.json`. No email provider is configured; its verification records remain pending. |
+| 2026-10-08 | PSF deployment started: private GitHub source prepared (H1); existing Docker log rotation and disabled Traefik access logs verified (H6). Indexing and preview remain disabled. |
+| 2026-10-08 | H3 verified: isolated private Postgres 17 is healthy, production roles/extensions created, and psf_app password authentication succeeds. API configuration started (H4). |
+| 2026-10-08 | H1 passed: Coolify pulled the private PSF repository using its dedicated read-only deploy key. First API build queued with both required named volumes (H4). |
+| 2026-10-09 | Deployment correction: Coolify 4.3.23 overrides Dockerfile HTTP health checks with curl/wget. Keep checks enabled and use Node fetch commands instead; API build and production migrations had already passed. |
+| 2026-10-09 | Added shared Node health-check script to all production images because Coolify's HTTP check requires curl/wget and its command validator rejects inline JavaScript. Deployment stays sequential, with indexing and preview disabled. |

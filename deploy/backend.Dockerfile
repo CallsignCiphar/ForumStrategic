@@ -26,10 +26,11 @@ COPY --from=build --chown=node:node /app /app
 COPY --chown=node:node articles /app/articles
 # CMS uploads. Mount a persistent volume here in production (docs/DEPLOYMENT.md §6.1).
 RUN mkdir -p /app/media && chown node:node /app/media
+COPY --chown=node:node deploy/healthcheck.mjs /app/deploy/healthcheck.mjs
 USER node
 WORKDIR /app/backend
 EXPOSE 4000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=40s --retries=3 \
-  CMD node -e "fetch('http://127.0.0.1:'+(process.env.PORT||4000)+'/v1/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+  CMD node /app/deploy/healthcheck.mjs
 # RUN_MIGRATIONS=true applies pending migrations as the schema owner before the API starts.
 CMD ["sh", "-c", "set -e; if [ \"$RUN_MIGRATIONS\" = \"true\" ]; then ./node_modules/.bin/tsx src/db/migrate.ts; fi; exec ./node_modules/.bin/next start --port \"$PORT\" --hostname 0.0.0.0"]

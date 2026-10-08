@@ -25,9 +25,10 @@ FROM node:22-slim AS run
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=3002
 WORKDIR /app
 COPY --from=build --chown=node:node /app /app
+COPY --chown=node:node deploy/healthcheck.mjs /app/deploy/healthcheck.mjs
 USER node
 WORKDIR /app/portal
 EXPOSE 3002
 HEALTHCHECK --interval=30s --timeout=5s --start-period=40s --retries=3 \
-  CMD node -e "fetch('http://127.0.0.1:'+(process.env.PORT||3002)+'/').then(r=>process.exit(r.status<500?0:1)).catch(()=>process.exit(1))"
+  CMD node /app/deploy/healthcheck.mjs
 CMD ["sh", "-c", "exec ./node_modules/.bin/next start --port \"$PORT\" --hostname 0.0.0.0"]

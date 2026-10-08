@@ -700,7 +700,7 @@ const editorial: Policy = {
     {
       id: "archive",
       title: "Archive material",
-      body: ["Articles first published on PSF's earlier website (pakstrategic.com, 2020–2024) have been recovered from public web archives. We keep their original text, dates and bylines unchanged, link to the archived source, and offer the archival PDF where one exists. Where original image credits were not recorded, we say so. If you hold rights in archived material and want it credited or removed, see our [Copyright & Takedown policy](/copyright)."],
+      body: ["Articles first published on PSF's earlier website (pakstrategic.com, 2020–2024) have been recovered from public web archives. We keep their original text, dates and bylines unchanged, note where they were first published, and offer the archival PDF where one exists. Links to the old website are redirected to the article's new home, or removed where that page no longer exists. Where original image credits were not recorded, we say so. If you hold rights in archived material and want it credited or removed, see our [Copyright & Takedown policy](/copyright)."],
     },
     {
       id: "corrections-reply",

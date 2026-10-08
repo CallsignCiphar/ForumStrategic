@@ -40,7 +40,7 @@
 |---|---|---|
 | **1. Foundation** | CMS app, login, access gate; article list; rich editor with autosave, toolbar and tables; media library (upload, metadata, picker); publish, schedule, unpublish; revisions and restore; SEO fields; featured image; slug; corrections; deployment files | Building (J1–J12) |
 | 2. Research workspace | Papers (from accepted submissions or written directly), issues and volumes, series, calls for papers, scholars from public profiles, PDF upload, licence and DOI fields; the research site reads the API | ❌ (J13) |
-| 3. Living content | Trackers with timeline entries (confidence and sources required), OSINT reports, knowledge base entities, Atlas create and story linking | ❌ (J14–J16) |
+| 3. Living content | Trackers with timeline entries (confidence and sources required); **PSF OSINT Bureau** (its own section and landing page: reports with methods, sources, confidence and a safety sign-off); knowledge base entities; Atlas create and story linking | ❌ (J14–J16) |
 | 4. Curation | Homepage slots, topic management, menu counts from the API | ❌ (J17–J18) |
 | 5. Distribution | Newsletter composer and sender (one-click unsubscribe headers already exist), social cards | ❌ (J19) |
 | 6. Workflow polish | Edit locks and presence, comments on drafts, assignments, notifications | ❌ (J20) |

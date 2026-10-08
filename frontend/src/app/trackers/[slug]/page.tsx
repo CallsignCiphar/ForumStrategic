@@ -13,11 +13,13 @@ import { articleHref, siteUrl } from "@/lib/site";
 import { entity } from "@/mock/knowledge";
 import { osint } from "@/mock/osint";
 import { TRACKERS, tracker } from "@/mock/trackers";
+import { previewOnly, SHOW_PREVIEW } from "@/lib/preview";
 
 export const revalidate = 300;
 type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
+  if (!SHOW_PREVIEW) return [];
   return TRACKERS.map((t) => ({ slug: t.slug }));
 }
 
@@ -30,6 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 const timeFmt = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Karachi" });
 
 export default async function TrackerPage({ params }: Props) {
+  previewOnly();
   const t = tracker((await params).slug);
   if (!t) notFound();
   const map = await articleMap();

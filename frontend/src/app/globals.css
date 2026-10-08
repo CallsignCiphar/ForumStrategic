@@ -791,7 +791,7 @@ main:focus { outline: none; }
 .prose-table th, .prose-table td { padding: 10px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule-soft); }
 .prose-table th { background: var(--canvas); font-weight: 650; color: var(--ink); }
 .prose-table tr:last-child > * { border-bottom: 0; }
-.prose-embed a { display: inline-flex; gap: 8px; padding: 10px 14px; border: 1px solid var(--rule); border-radius: var(--radius-sm); font: 600 15px/1.4 var(--sans); text-decoration: none !important; background: var(--surface); }
+.prose-embed-note { padding: 10px 14px; border-left: 3px solid var(--rule); font: italic 400 15px/1.5 var(--sans); color: var(--muted); }
 @media (max-width: 639px) { .prose-gallery.n3 > div { grid-template-columns: repeat(2, minmax(0, 1fr)); } .prose blockquote { font-size: 19px; } }
 .lead-para::first-letter {
   float: left; margin: 0.06em 0.12em 0 0; font-size: 4.1em; line-height: 0.8; font-weight: 600; color: var(--heritage-navy);
@@ -1276,3 +1276,12 @@ mark { background: rgba(241, 187, 62, 0.4); color: inherit; padding: 0 2px; bord
 .corr-kind { font: 700 11px/1 var(--sans); letter-spacing: .06em; text-transform: uppercase; padding: 4px 8px; border-radius: 999px; background: #fff4dc; color: var(--warning); }
 .corr-kind.k-update { background: var(--blue-tint); color: var(--action-hover); }
 .corr-policy { margin: 14px 0 0; font-size: 13.5px; color: var(--muted); }
+
+/* Small screens: search field keeps its button inside the viewport. */
+@media (max-width: 560px) {
+  .search-page-field { gap: 8px; padding: 6px 6px 6px 14px; }
+  .search-page-field input { font-size: 17px; }
+  .search-page-field .btn { flex: none; padding-inline: 16px; }
+  .search-page-field > svg { flex: none; }
+}
+.btn-row { display: flex; flex-wrap: wrap; gap: 10px; }

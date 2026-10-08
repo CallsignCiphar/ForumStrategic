@@ -322,6 +322,7 @@ On the **Portal**, also add `NEXT_PUBLIC_CMS_URL=https://cms.forumstrategic.com`
 | `NEXT_PUBLIC_RESEARCH_URL` | ✅ build | `https://research.forumstrategic.com` |
 | `SITE_URL` | ✅ build + runtime | `https://www.forumstrategic.com` |
 | `ALLOW_INDEXING` | ✅ build + runtime | `false` until launch day (§9) |
+| `NEXT_PUBLIC_SHOW_PREVIEW` | ✅ build | **`false`**. Hides sections that still contain fictional preview content (research papers, trackers, OSINT, knowledge base, editorial board, design concepts); the research site shows an "opening soon" page with working submissions. Never set it to `true` in production |
 | `REVALIDATE_SECRET` | runtime | Same as the API |
 
 How the research host works:
@@ -340,7 +341,15 @@ How the research host works:
 
 ---
 
-## 7. Import the article archive (after the first deploy)
+## 7. Load content (after the first deploy)
+
+**Atlas flashpoints.** Production starts with none, so the Atlas globe is empty. Load the 17 prepared flashpoints as **unpublished drafts** (API terminal):
+```bash
+cd /app/backend && ./node_modules/.bin/tsx src/db/import-flashpoints.ts
+```
+They have not been fact-checked. An editor reviews each one in **Portal → Atlas flashpoints**, corrects it, and ticks *Published*.
+
+**Article archive:** see below.
 
 **What is in the archive:** the ~525 recovered PakStrategic articles (421 unique after duplicates are merged), with their images and PDFs.
 

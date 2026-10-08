@@ -105,7 +105,6 @@ export function articleSchema(a: ArticleSummary & { wordCount: number }) {
     author: [{ "@type": a.author.kind === "desk" ? "Organization" : "Person", name: a.author.name, url: siteUrl(`/authors/${a.author.slug}`) }],
     publisher: { "@id": ORG_ID },
     isPartOf: { "@id": SITE_ID },
-    archivedAt: a.provenance.archiveUrl,
   };
 }
 

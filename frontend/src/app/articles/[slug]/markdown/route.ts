@@ -26,7 +26,7 @@ export async function GET(_req: Request, ctx: { params: Promise<{ slug: string }
           })
           .filter(Boolean)
           .join("\n\n")
-      : `${a.summary}\n\n_Full text is being restored. Archived original: ${a.provenance.archiveUrl}_`;
+      : `${a.summary}\n\n_Full text is being restored._`;
   const md = [
     "---",
     `title: ${JSON.stringify(a.title)}`,

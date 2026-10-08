@@ -5,12 +5,14 @@ import { loadResearch } from "@/lib/research-load";
 import { TRACKERS } from "@/mock/trackers";
 import { PhoneApp, type AppData } from "./PhoneApp";
 import "./phone.css";
+import { previewOnly } from "@/lib/preview";
 
 export const metadata: Metadata = { title: "PSF app", robots: { index: false, follow: false } };
 export const revalidate = 120;
 
 /** The PSF mobile app, previewed in a phone frame — fed by the same API and content as the website. */
 export default async function AppPreview() {
+  previewOnly();
   const [feed, flash, research, latest] = await Promise.all([api.home(), liveFlashpoints(), loadResearch(), api.articles({ pageSize: 12 })]);
   const s = (a: typeof feed.lead) => ({ slug: a.slug, title: a.title, summary: a.summary, topic: a.topic.subtopic?.name ?? a.topic.name, format: a.format, date: a.publishedAt, image: a.image?.url ?? null, author: a.author.name, minutes: a.readingMinutes });
   const data: AppData = {

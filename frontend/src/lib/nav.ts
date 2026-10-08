@@ -4,13 +4,30 @@ import { FLASHPOINTS } from "@/mock/flashpoints";
 import { PAPERS } from "@/mock/research";
 import { TRACKERS } from "@/mock/trackers";
 import { articleHref, topicHref } from "./site";
-import { researchHref } from "@/lib/site";
+import { researchHref, SHOW_PREVIEW } from "@/lib/site";
+
+const PORTAL = (process.env.NEXT_PUBLIC_PORTAL_URL || "http://localhost:3002").replace(/\/+$/, "");
 
 const feature = (a: ArticleSummary | undefined, kicker: string): NavGroup["featured"] =>
   a ? { kicker, title: a.title, href: articleHref(a.slug), image: a.image?.url ?? null, meta: a.format } : undefined;
 
 /** Main navigation. Each section opens a mega-panel: its parts, how much is in each, and one story to start with. */
 export function primaryNav(topics: Topic[], articles: ArticleSummary[] = []): NavGroup[] {
+  const groups = allNav(topics, articles);
+  if (SHOW_PREVIEW) return groups;
+  // Launch mode: no Trackers menu; Research points to the launch page and the real submission route.
+  return groups.filter((g) => g.label !== "Trackers").map((g) => (g.label !== "Research" ? g : {
+    label: "Research", href: researchHref("/"),
+    intro: "PSF Research — peer-reviewed papers and policy briefs on Pakistan's security and strategy. Opening soon; submissions are open now.",
+    children: [
+      { label: "About PSF Research", href: researchHref("/"), description: "What we publish and how peer review works.", icon: "paper" },
+      { label: "Submit a paper", href: `${PORTAL}/submissions/new?type=research`, description: "Send your manuscript through the PSF Portal.", icon: "timeline" },
+    ],
+    match: ["/research"],
+  } as NavGroup));
+}
+
+function allNav(topics: Topic[], articles: ArticleSummary[]): NavGroup[] {
   const newest = [...articles].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
   const active = FLASHPOINTS.filter((f) => f.status === "Active conflict").length;
   return [
@@ -43,7 +60,9 @@ export function primaryNav(topics: Topic[], articles: ArticleSummary[] = []): Na
       label: "Atlas",
       href: "/atlas",
       intro: "A live world map of conflicts, tensions and flashpoints — each connected to the reporting that explains it.",
-      featured: { kicker: "On the map", title: `${FLASHPOINTS.length} flashpoints tracked, ${active} rated active conflict`, href: "/atlas", image: "/atlas/preview.svg", meta: "Interactive world map", art: "map" },
+      featured: SHOW_PREVIEW
+        ? { kicker: "On the map", title: `${FLASHPOINTS.length} flashpoints tracked, ${active} rated active conflict`, href: "/atlas", image: "/atlas/preview.svg", meta: "Interactive world map", art: "map" }
+        : { kicker: "On the map", title: "Conflicts and tensions worldwide, through Pakistan's eyes", href: "/atlas", image: "/atlas/preview.svg", meta: "Interactive world map", art: "map" },
       children: [
         { label: "World flashpoints", href: "/atlas", description: "Every conflict and tension zone we follow, rated by severity.", icon: "globe" },
         { label: "South Asia", href: "/atlas?region=south-asia", description: "Pakistan’s borders, Kashmir and the Afghan frontier, up close.", icon: "pin" },

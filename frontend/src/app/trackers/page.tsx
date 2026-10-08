@@ -6,6 +6,7 @@ import { PageHero } from "@/components/PageParts";
 import { articleMap } from "@/lib/demo";
 import { formatDate } from "@/lib/format";
 import { TRACKERS } from "@/mock/trackers";
+import { previewOnly } from "@/lib/preview";
 
 export const revalidate = 300;
 export const metadata: Metadata = {
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
 };
 
 export default async function TrackersPage() {
+  previewOnly();
   const map = await articleMap();
   return (
     <>

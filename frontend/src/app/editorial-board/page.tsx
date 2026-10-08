@@ -3,10 +3,12 @@ import Link from "next/link";
 import { PageHero } from "@/components/PageParts";
 import { PEOPLE } from "@/mock/people";
 import { researchHref } from "@/lib/site";
+import { previewOnly } from "@/lib/preview";
 
 export const metadata: Metadata = { title: "Editorial board", description: "The academics and senior analysts who review PSF research.", alternates: { canonical: "/editorial-board" }, robots: { index: false, follow: true } };
 
 export default function BoardPage() {
+  previewOnly();
   const board = PEOPLE.filter((p) => p.roles.includes("board"));
   return (
     <>

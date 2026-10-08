@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, CheckIcon } from "@/components/Icons";
 import { PageHero } from "@/components/PageParts";
 import { PORTAL_URL } from "@/lib/demo";
+import { SHOW_PREVIEW } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Write for PSF",
@@ -62,7 +63,7 @@ export default function WritePage() {
           </div>
           <div className="cta-actions" data-reveal-item>
             <a href={`${PORTAL_URL}/apply`} className="btn btn-gold btn-lg arrow-link">Apply to contribute <ArrowRight /></a>
-            <Link href="/editorial-board" className="btn btn-light btn-lg">Meet the board</Link>
+            {SHOW_PREVIEW && <Link href="/editorial-board" className="btn btn-light btn-lg">Meet the board</Link>}
           </div>
         </section>
       </div>

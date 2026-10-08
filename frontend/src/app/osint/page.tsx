@@ -5,10 +5,12 @@ import { PageHero } from "@/components/PageParts";
 import { formatDate } from "@/lib/format";
 import { OSINT } from "@/mock/osint";
 import { researchHref } from "@/lib/site";
+import { previewOnly } from "@/lib/preview";
 
 export const metadata: Metadata = { title: "OSINT reports", description: "Open-source investigations from Pakistan Strategic Forum.", alternates: { canonical: "/osint" } };
 
 export default function OsintIndex() {
+  previewOnly();
   return (
     <>
       <PageHero crumbs={[{ name: "Home", href: "/" }, { name: "Research", href: researchHref("/") }, { name: "OSINT", href: "/osint" }]} eyebrow="OSINT desk" title="Evidence," accent="shown openly."

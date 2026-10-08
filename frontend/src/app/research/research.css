@@ -221,7 +221,8 @@
 .pr-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 28px; }
 .pr-actions .rs-save { background: transparent; color: #fff; border-color: rgba(255,255,255,.3); }
 .pr-actions .rs-save[aria-pressed="true"] { background: var(--emblem-gold); color: var(--heritage-navy); border-color: var(--emblem-gold); }
-.pr-actions .share-btn { color: #fff; border-color: rgba(255,255,255,.3); }
+.pr-actions .share-btn { background: transparent; color: #fff; border-color: rgba(255,255,255,.3); }
+.pr-actions .share-btn:hover { border-color: #fff; }
 .pr-metrics { margin-left: auto; font-size: 13px; color: #b9c5d8; }
 .pr-metrics strong { color: #fff; }
 
@@ -416,3 +417,26 @@
   .rl-item, .rs-cite-popover { animation: none; }
   .rh-cover { transform: none; }
 }
+
+/* Small screens: the hero search wraps instead of squeezing the input. */
+@media (max-width: 560px) {
+  .rh-search { flex-wrap: wrap; padding: 8px; gap: 6px; }
+  .rh-search > svg { display: none; }
+  .rh-search input { flex: 1 1 100%; padding: 0 10px; border-bottom: 1px solid var(--rule); }
+  .rh-search select { flex: 1; border-left: 0; padding-left: 10px; }
+}
+
+/* Launch page shown while PSF Research is being set up (ResearchComingSoon). */
+.rs-soon { background: radial-gradient(circle at 15% 0%, #233a72 0%, var(--night) 65%); color: #fff; padding: 72px 0 88px; }
+.rs-soon-inner { max-width: 880px; }
+.rs-soon-eyebrow { margin: 0 0 14px; font: 700 12px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--emblem-gold); }
+.rs-soon h1 { margin: 0; font: 600 clamp(32px, 5vw, 52px)/1.08 var(--serif); letter-spacing: -0.01em; }
+.rs-soon-lede { margin: 20px 0 0; max-width: 680px; font: 400 19px/1.6 var(--serif); color: rgba(255,255,255,.85); }
+.rs-soon-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.rs-soon-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 44px 0 0; padding: 0; }
+.rs-soon-steps li { display: flex; gap: 10px; padding: 16px; border: 1px solid rgba(255,255,255,.14); border-radius: 12px; background: rgba(255,255,255,.04); }
+.rs-soon-steps span { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--emblem-gold); color: var(--night); font: 700 13px/1 var(--sans); }
+.rs-soon-steps strong { display: block; font: 650 14.5px/1.3 var(--sans); }
+.rs-soon-steps p { margin: 4px 0 0; font-size: 13.5px; line-height: 1.45; color: rgba(255,255,255,.72); }
+.rs-soon-foot { margin-top: 32px; font-size: 14px; color: rgba(255,255,255,.7); }
+.rs-soon-foot a { color: var(--emblem-gold); }

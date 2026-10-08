@@ -8,6 +8,7 @@ import { fmt, loadConcept } from "../data";
 import { Switcher } from "../Switcher";
 import "../concepts.css";
 import "./b.css";
+import { previewOnly } from "@/lib/preview";
 
 const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--mono", display: "swap" });
 
@@ -17,6 +18,7 @@ export const revalidate = 300;
 const YEARS = [2020, 2021, 2022, 2023, 2024];
 
 export default async function ConceptB() {
+  previewOnly();
   const { feed, all, trackers, papers } = await loadConcept();
   const lead = feed.lead;
   const signals = all.slice(0, 9);

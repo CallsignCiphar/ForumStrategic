@@ -9,11 +9,13 @@ import { formatDate } from "@/lib/format";
 import { articleHref } from "@/lib/site";
 import { OSINT, osint } from "@/mock/osint";
 import { tracker } from "@/mock/trackers";
+import { previewOnly, SHOW_PREVIEW } from "@/lib/preview";
 
 export const revalidate = 300;
 type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
+  if (!SHOW_PREVIEW) return [];
   return OSINT.map((o) => ({ slug: o.slug }));
 }
 
@@ -23,6 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function OsintReportPage({ params }: Props) {
+  previewOnly();
   const o = osint((await params).slug);
   if (!o) notFound();
   const source = await api.article(o.basedOn).catch(() => null);

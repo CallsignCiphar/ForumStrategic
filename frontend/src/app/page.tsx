@@ -10,7 +10,7 @@ import { loadAtlas } from "@/lib/atlas";
 import { articleMap, PORTAL_URL } from "@/lib/demo";
 import { formatDate, formatShortDate } from "@/lib/format";
 import { graph, homeSchema } from "@/lib/schema";
-import { articleHref, researchHref, topicHref } from "@/lib/site";
+import { articleHref, researchHref, topicHref, SHOW_PREVIEW } from "@/lib/site";
 import { person } from "@/mock/people";
 import { PAPERS } from "@/mock/research";
 import { TRACKERS } from "@/mock/trackers";
@@ -71,11 +71,12 @@ export default async function HomePage() {
               </li>
             ))}
           </ol>
-          <p className="front-note">Preview edition · articles from the PakStrategic archive ({formatShortDate(feed.stats.earliest)} – {formatShortDate(feed.stats.latest)}) shown with original dates.</p>
+          <p className="front-note">Includes articles from the PakStrategic archive ({formatShortDate(feed.stats.earliest)} – {formatShortDate(feed.stats.latest)}), shown with their original dates.</p>
         </div>
       </section>
 
-      {/* 2. Live trackers */}
+      {/* 2. Live trackers (preview content: hidden unless enabled) */}
+      {SHOW_PREVIEW && (<>
       <section className="trackers-band" aria-labelledby="trk-h">
         <div className="container trackers-band-inner">
           <div className="band-head">
@@ -99,6 +100,8 @@ export default async function HomePage() {
           </ul>
         </div>
       </section>
+
+      </>)}
 
       {/* 2b. Atlas — flashpoints map */}
       <AtlasPreview data={atlas} />
@@ -191,7 +194,8 @@ export default async function HomePage() {
         ))}
       </div>
 
-      {/* 7. Research — journal covers */}
+      {/* 7. Research — journal covers (preview content: hidden unless enabled) */}
+      {SHOW_PREVIEW && (<>
       <section className="research-band" aria-labelledby="research-h" data-reveal>
         <div className="container">
           <SecBar id="research-h" title="PSF Research" href={researchHref("/")} />
@@ -215,6 +219,8 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+
+      </>)}
 
       {/* 8. History */}
       <Section id="history" title="History & profiles" href={topicHref("history")}>

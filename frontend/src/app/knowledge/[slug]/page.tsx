@@ -10,11 +10,13 @@ import { breadcrumbSchema, graph } from "@/lib/schema";
 import { articleHref, siteUrl } from "@/lib/site";
 import { ENTITIES, entity } from "@/mock/knowledge";
 import { tracker } from "@/mock/trackers";
+import { previewOnly, SHOW_PREVIEW } from "@/lib/preview";
 
 export const revalidate = 300;
 type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
+  if (!SHOW_PREVIEW) return [];
   return ENTITIES.map((e) => ({ slug: e.slug }));
 }
 
@@ -24,6 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function EntityPage({ params }: Props) {
+  previewOnly();
   const e = entity((await params).slug);
   if (!e) notFound();
   const map = await articleMap();

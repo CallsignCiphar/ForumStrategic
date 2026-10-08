@@ -4,6 +4,7 @@ import { LABELS, PLACES } from "./strategic-map";
 import { type GlobeShapes, globeShapes, type RegionId, REGIONS } from "./world-map";
 import { FLASHPOINTS, type Flashpoint, type FlashStatus } from "@/mock/flashpoints";
 import { tracker } from "@/mock/trackers";
+import { SHOW_PREVIEW } from "./site";
 
 type LonLat = [number, number];
 export type AtlasStory = { slug: string; title: string; topic: string; format: string; date: string; image: string | null };
@@ -34,19 +35,20 @@ const toStory = (a: ArticleSummary): AtlasStory => ({
 
 type DbFlash = { id: string; name: string; short: string; status: FlashStatus; region: Flashpoint["region"]; parties: string; lon: number; lat: number; radiusLon: number; radiusLat: number; summary: string; milestones: { date: string; text: string }[]; whyItMatters: string; storySlugs: string[]; trackerSlug: string | null };
 
-/** Flashpoints as maintained by editors in the Portal; falls back to the bundled set if the API is unreachable. */
+/** Flashpoints as maintained by editors in the Portal (published only). The bundled preview set is used only when previews are enabled. */
 export async function liveFlashpoints(): Promise<Flashpoint[]> {
   try {
     const res = await fetch(`${(process.env.API_URL || "http://localhost:4000").replace(/\/+$/, "")}/v1/atlas/flashpoints`, { next: { revalidate: 120, tags: ["atlas"] } });
     if (!res.ok) throw new Error(String(res.status));
     const { items } = (await res.json()) as { items: DbFlash[] };
-    if (!items.length) return FLASHPOINTS;
+    if (!items.length) return SHOW_PREVIEW ? FLASHPOINTS : [];
     const order = new Map(FLASHPOINTS.map((f, i) => [f.id, i]));
     return items
       .map((f) => ({ id: f.id, name: f.name, short: f.short, status: f.status, region: f.region, parties: f.parties, coord: [f.lon, f.lat] as [number, number], radius: [f.radiusLon, f.radiusLat] as [number, number], summary: f.summary, milestones: f.milestones, whyItMatters: f.whyItMatters, storySlugs: f.storySlugs, trackerSlug: f.trackerSlug ?? undefined }))
       .sort((a, b) => (order.get(a.id) ?? 99) - (order.get(b.id) ?? 99));
   } catch {
-    return FLASHPOINTS;
+    // Bundled preview flashpoints are unverified: only shown when previews are enabled.
+    return SHOW_PREVIEW ? FLASHPOINTS : [];
   }
 }
 
@@ -62,7 +64,7 @@ export async function loadAtlas(): Promise<AtlasData> {
       id: p.id, name: p.name, theatre: p.theatre, coord: p.coord, label: ("label" in p && p.label) || "right", stories: stories(p.slugs),
     }) as AtlasPlace),
     flashpoints: FPS.map((f) => {
-      const t = f.trackerSlug ? tracker(f.trackerSlug) : undefined;
+      const t = SHOW_PREVIEW && f.trackerSlug ? tracker(f.trackerSlug) : undefined;
       return {
         id: f.id, name: f.name, short: f.short, status: f.status, region: f.region, parties: f.parties, coord: f.coord, radius: f.radius,
         summary: f.summary, milestones: f.milestones, whyItMatters: f.whyItMatters,

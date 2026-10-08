@@ -124,6 +124,46 @@ type RawBlock = {
 
 /** WordPress theme chrome captured as a paragraph, e.g. "Admin PSF … 2 months ago". */
 const CHROME = /\b\d+\s+(second|minute|hour|day|week|month|year)s?\s+ago\b/i;
+/**
+ * Whole paragraphs that are old-site boilerplate rather than article text: hashtag lines (kept separately
+ * in `hashtags`), old social-media plugs, Categories/Tags footers, placeholders and IE conditional junk.
+ */
+const BOILERPLATE = [
+  /^(#[\p{L}\p{N}_]+\s*)+$/u,
+  /^follow us on (twitter|instagram|reddit|facebook|youtube|linkedin)\b/i,
+  /^(categories|tags)\s*:/i,
+  /^(image|content)$/i,
+  /\[if lt IE/i,
+  /^leave a comment$/i,
+];
+const isBoilerplate = (t: string) => BOILERPLATE.some((r) => r.test(t.replace(/\s+/g, " ").trim()));
+
+/** Old pakstrategic.com URLs, with or without dates, query strings or fragments. */
+const LEGACY_URL = /(?:https?:)?\/\/(?:www\.)?pakstrategic\.com(\/[^\s"'<)]*)?/gi;
+/** Map an old URL to its new article path, or null when it has no home here (tags, categories, uploads, missing posts). */
+function legacyTarget(url: string, known: Set<string>): string | null {
+  const path = (url.replace(/^(?:https?:)?\/\/(?:www\.)?pakstrategic\.com/i, "").split(/[?#]/)[0] || "/").replace(/\/+$/, "");
+  const m = path.match(/^(?:\/\d{4}\/\d{2}\/\d{2})?\/([a-z0-9-]+)$/i);
+  const slug = m?.[1]?.toLowerCase();
+  return slug && known.has(slug) ? `/articles/${slug}` : null;
+}
+/**
+ * Remove old-site addresses from archive HTML: links to old articles now point at their new pages,
+ * every other old link is unwrapped (its words kept), and raw URLs printed in the text are removed.
+ */
+function stripLegacy(html: string, known: Set<string>): string {
+  const out = html
+    .replace(/<a\b[^>]*href\s*=\s*["']([^"']*)["'][^>]*>([\s\S]*?)<\/a>/gi, (whole, href: string, inner: string) => {
+      if (!/pakstrategic\.com/i.test(href)) return whole;
+      const to = legacyTarget(href, known);
+      const label = inner.replace(LEGACY_URL, "").trim();
+      if (!to) return label;
+      return `<a href="${to}">${label || "read the article"}</a>`;
+    })
+    .replace(LEGACY_URL, (url) => { const to = legacyTarget(url, known); return to ? `<a href="${to}">read the article</a>` : ""; });
+  return out.replace(/:\s*(?:&nbsp;|\u00a0)?\s*$/, "").trim();
+}
+const stripLegacyText = (t: string) => t.replace(LEGACY_URL, "").replace(/[:\s\u00a0]+$/, "").trim();
 const strip = (h: string) => h.replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").trim();
 
 function mediaUrl(folder: string, localPath: string) {
@@ -139,7 +179,7 @@ function mapLegacy(cats: { name: string }[] = []) {
   return best ?? { topic: "national-affairs" };
 }
 
-function fromMigrated(folder: string, p: MigratedPost, listing?: Internal): Internal {
+function fromMigrated(folder: string, p: MigratedPost, listing: Internal | undefined, known: Set<string>): Internal {
   const assets = new Map(p.assets.filter((a) => a.status !== "missing").map((a) => [a.id, a]));
   const img = (id: string, caption = "", alt = ""): Image | null => {
     const a = assets.get(id);
@@ -149,22 +189,25 @@ function fromMigrated(folder: string, p: MigratedPost, listing?: Internal): Inte
   for (const b of p.blocks) {
     const text = (b.text ?? "").trim();
     switch (b.type) {
-      case "paragraph":
-        if (!text || (text.length < 120 && CHROME.test(text))) break;
-        blocks.push({ type: "paragraph", html: b.html ?? "", text });
+      case "paragraph": {
+        if (!text || (text.length < 120 && CHROME.test(text)) || isBoilerplate(text)) break;
+        const clean = stripLegacyText(text);
+        if (!clean) break;
+        blocks.push({ type: "paragraph", html: stripLegacy(b.html ?? "", known), text: clean });
         break;
+      }
       case "heading":
         // The first heading often repeats the article title, which the page already shows.
-        if (!text || text.toLowerCase() === p.title.trim().toLowerCase()) break;
-        blocks.push({ type: "heading", level: Math.min(4, Math.max(2, (b.level ?? 2) + (b.level === 1 ? 1 : 0))) as 2 | 3 | 4, text });
+        if (!text || text.toLowerCase() === p.title.trim().toLowerCase() || isBoilerplate(text)) break;
+        blocks.push({ type: "heading", level: Math.min(4, Math.max(2, (b.level ?? 2) + (b.level === 1 ? 1 : 0))) as 2 | 3 | 4, text: stripLegacyText(text) });
         break;
       case "list": {
-        const items = (b.items ?? []).map((h, i) => ({ html: h.replace(/^\s*<li[^>]*>|<\/li>\s*$/gi, ""), text: b.text_items?.[i] ?? strip(h) })).filter((it) => it.text);
+        const items = (b.items ?? []).map((h, i) => ({ html: stripLegacy(h.replace(/^\s*<li[^>]*>|<\/li>\s*$/gi, ""), known), text: stripLegacyText(b.text_items?.[i] ?? strip(h)) })).filter((it) => it.text);
         if (items.length) blocks.push({ type: "list", ordered: !!b.ordered, items });
         break;
       }
       case "blockquote":
-        if (text) blocks.push({ type: "quote", html: b.html ?? text, text });
+        if (text) blocks.push({ type: "quote", html: stripLegacy(b.html ?? text, known), text: stripLegacyText(text) });
         break;
       case "image": {
         const i = b.asset_id ? img(b.asset_id, b.caption, b.alt) : null;
@@ -181,8 +224,9 @@ function fromMigrated(folder: string, p: MigratedPost, listing?: Internal): Inte
         if (b.rows?.length) blocks.push({ type: "table", rows: b.rows.map((r) => r.map((c) => ({ text: c.text.trim(), header: !!c.header, ...(c.colspan && c.colspan > 1 ? { colspan: c.colspan } : {}), ...(c.rowspan && c.rowspan > 1 ? { rowspan: c.rowspan } : {}) }))) });
         break;
       case "embed": {
+        // Old-site media (e.g. pakstrategic.com uploads) is gone; the renderer shows a short note instead of the URL.
         const url = (b.url || (/^https?:\/\//.test(text) ? text : "")).trim();
-        if (url) blocks.push({ type: "embed", kind: b.media_type || "link", url, title: b.title || "" });
+        if (url) blocks.push({ type: "embed", kind: b.media_type || "link", url: /pakstrategic\.com/i.test(url) ? "" : url, title: b.title || "" });
         break;
       }
     }
@@ -257,9 +301,11 @@ export function archiveArticles(): Internal[] {
   if (memo && Date.now() - memo.at < TTL_MS) return memo.items;
   const listings = new Map(readCatalog().map((e) => [e.slug, fromIndex(e)]));
   const all = new Map<string, Internal>(listings);
-  for (const [slug, { folder, post }] of loadMigrated()) {
+  const migrated = loadMigrated();
+  const known = new Set([...listings.keys(), ...migrated.keys()]);
+  for (const [slug, { folder, post }] of migrated) {
     // One bad record must never take the whole archive down.
-    try { all.set(slug, fromMigrated(folder, post, listings.get(slug))); }
+    try { all.set(slug, fromMigrated(folder, post, listings.get(slug), known)); }
     catch (e) { console.warn(`[content] skipped ${folder}: ${(e as Error).message}`); }
   }
   const items = [...all.values()].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
@@ -299,8 +345,10 @@ export function pick(slugs: string[]): Internal[] {
 
 /** Map an old pakstrategic.com link to its new article path, or to the archived original. */
 export function resolveLegacyLink(href: string): string {
-  const m = href.match(/^https?:\/\/(?:www\.)?pakstrategic\.com\/(?:\d{4}\/\d{2}\/\d{2}\/)?([a-z0-9-]+)\/?$/i);
-  if (!m) return href;
+  if (!/pakstrategic\.com/i.test(href)) return href;
+  const m = href.split(/[?#]/)[0].match(/^https?:\/\/(?:www\.)?pakstrategic\.com\/(?:\d{4}\/\d{2}\/\d{2}\/)?([a-z0-9-]+)\/?$/i);
+  if (!m) return "";
   const slug = m[1].toLowerCase();
-  return findArticle(slug) ? `/articles/${slug}` : archiveUrlFor(slug);
+  // Old pakstrategic.com links become internal links when the article exists here; otherwise the link is dropped (text kept).
+  return findArticle(slug) ? `/articles/${slug}` : "";
 }

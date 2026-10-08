@@ -17,7 +17,7 @@ export default async function NewsletterStatus({ searchParams }: { searchParams:
     <>
       <PageHero crumbs={[{ name: "Home", href: "/" }, { name: "Briefing", href: "/newsletter" }]} eyebrow="The PSF briefing" title={s.title} lede={s.text} />
       <div className="container page-body">
-        <p><Link href="/" className="btn btn-primary">Back to the front page</Link> <Link href="/privacy" className="btn btn-outline">How we handle your data</Link></p>
+        <div className="btn-row"><Link href="/" className="btn btn-primary">Back to the front page</Link><Link href="/privacy" className="btn btn-outline">How we handle your data</Link></div>
       </div>
     </>
   );

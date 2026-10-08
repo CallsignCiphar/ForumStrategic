@@ -7,11 +7,13 @@ import { fmt, loadConcept } from "../data";
 import { Switcher } from "../Switcher";
 import "../concepts.css";
 import "./a.css";
+import { previewOnly } from "@/lib/preview";
 
 export const metadata: Metadata = { title: "Concept A — Prestige journal", robots: { index: false } };
 export const revalidate = 300;
 
 export default async function ConceptA() {
+  previewOnly();
   const { feed, trackers, papers, pool } = await loadConcept();
   const lead = feed.lead;
   const briefing = [...feed.secondary, ...pool(3)];

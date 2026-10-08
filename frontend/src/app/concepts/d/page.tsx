@@ -9,11 +9,13 @@ import { Switcher } from "../Switcher";
 import { MapExplorer, type MapStory } from "./MapExplorer";
 import "../concepts.css";
 import "./d.css";
+import { previewOnly } from "@/lib/preview";
 
 export const metadata: Metadata = { title: "Concept D — The Strategic Map", robots: { index: false } };
 export const revalidate = 300;
 
 export default async function ConceptD() {
+  previewOnly();
   const { feed, all, trackers, papers } = await loadConcept();
   const bySlug = new Map(all.map((a) => [a.slug, a]));
   const toStory = (slug: string): MapStory | null => {

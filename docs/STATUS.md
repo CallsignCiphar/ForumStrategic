@@ -35,7 +35,7 @@ Last updated: **8 Oct 2026**.
 
 ## B. Content still static (bundled preview content in `frontend/src/mock/*`)
 
-These pages show **fictional preview content** to every visitor. **All of B1–B9 must be connected or hidden before indexing is switched on (H9).**
+These pages contain **fictional preview content**. Since 8 Oct 2026 they are **hidden in production** by `NEXT_PUBLIC_SHOW_PREVIEW=false` (`frontend/src/lib/site.ts`, `lib/preview.ts`): the pages 404, they're removed from the menus and homepage, and the research site shows an "opening soon" page with working submissions. Each item below is still ❌ until it is connected to the database, and only then should it be shown in production.
 
 | ID | Item | Status | Data source today | Remaining | Done when |
 |---|---|---|---|---|---|
@@ -50,8 +50,8 @@ These pages show **fictional preview content** to every visitor. **All of B1–B
 | B9 | Homepage research and tracker blocks; menu counts | ❌ | `app/page.tsx`, `lib/nav.ts` import mocks | Switch to the B1 and B5 endpoints; counts from the API | No mock imports remain in `app/page.tsx` or `lib/nav.ts` |
 | B10 | Homepage curation | 🟡 | `backend/src/data/homepage.ts` (hard-coded) | `homepage_slots` + Portal screen | An editor changes the lead without a deploy |
 | B11 | Topics management | 🟡 | `backend/src/lib/taxonomy.ts` (code) | Admin screen, only if needed | — |
-| B12 | `/app-preview` marketing page | ❌ | Mock data | Hide in production (noindex or remove) | Not public |
-| B13 | `/concepts/*` design drafts | ❌ | `app/concepts/*` | **Delete before launch** | Route returns 404 |
+| B12 | `/app-preview` marketing page | ✅ hidden | 404 in production (`previewOnly()`) | — | — |
+| B13 | `/concepts/*` design drafts | ✅ hidden | 404 in production; delete when no longer useful | — | — |
 | B14 | Policy pages | ✅ | Eight policies in `frontend/src/lib/policies.ts`; claims mapped in `docs/LEGAL-COMPLIANCE.md` | 👤 counsel review (I3) | — |
 | B15 | Contact, Collaborations, Advertising, Publish-with-us pages | ❌ | Placeholders in `frontend/src/lib/pages.ts` | Write them (contact addresses as in `policies.ts` `CONTACT`) | No placeholder text left |
 
@@ -91,7 +91,7 @@ These pages show **fictional preview content** to every visitor. **All of B1–B
 | E6 | Moderation: hide, restore, archive, delete; reports | ✅ | Portal → Moderation | — | — |
 | E7 | Public correction notes | ✅ | Portal → Moderation → Posts → Correction; `/v1/admin/posts/:id/corrections`; article box. Tested 8 Oct 2026 | — | — |
 | E8 | Admin: users, rank-guarded roles, suspend, ban, sessions, audit | ✅ | Portal → Admin | — | — |
-| E9 | Atlas flashpoints | 🟡 | Public globe reads `/v1/atlas/flashpoints`; Portal edits | "New flashpoint" form and related-story picker (the API `POST` exists) | Editors add flashpoints without a developer |
+| E9 | Atlas flashpoints | 🟡 | Public globe reads published `/v1/atlas/flashpoints` (no bundled fallback in production); Portal edits; `src/db/import-flashpoints.ts` loads 17 drafts for editors to verify | "New flashpoint" form and related-story picker (the API `POST` exists) | Editors add flashpoints without a developer |
 | E10 | Rich text for **contributor submissions** (Portal) | ❌ | Submissions are still plain paragraphs (staff articles have rich text: J3) | Reuse the CMS editor and `lib/richtext.ts` in the Portal submission form | An author adds headings, links and images to a submission |
 | E11 | Notifications, reminders, deadlines | ❌ | — | Job runner (`instrumentation.ts` pattern) + Portal bell | Overdue reviewers get reminders |
 
@@ -132,7 +132,7 @@ See `docs/LEGAL-COMPLIANCE.md` for every promise and its evidence. Open items fr
 | J12 | Deployment (Dockerfile, env, DNS, media volume) | 🟡 | `deploy/cms.Dockerfile`, DEPLOYMENT §6.3 | Not yet deployed (H4) | CMS live at `cms.` |
 | J13 | Research workspace (papers, issues, calls, scholars, PDFs, licence/DOI) | ❌ | — | CMS-PLAN phase 2 (replaces B1–B4) | Research site reads only the API |
 | J14 | Trackers editor (timeline, confidence, sources) | ❌ | — | Phase 3 (replaces B5) | — |
-| J15 | OSINT and knowledge base | ❌ | — | Phase 3 (B6, B7) | — |
+| J15 | **PSF OSINT Bureau** (OSINT reports with methods, confidence and safety review) and knowledge base | ❌ | Owner wants a dedicated "PSF OSINT Bureau" section (8 Oct 2026) | Phase 3 (B6, B7): own landing page, report type with required methods, sources, confidence and safety sign-off | A reviewed OSINT report publishes under the Bureau |
 | J16 | Atlas in the CMS (create flashpoints, link stories) | ❌ | Portal edits only (E9) | Phase 3 | — |
 | J17 | Homepage curation | ❌ | — | Phase 4 (B10) | — |
 | J18 | Topics and menu management | ❌ | — | Phase 4 (B9, B11) | — |
@@ -152,6 +152,7 @@ See `docs/LEGAL-COMPLIANCE.md` for every promise and its evidence. Open items fr
 | H6 | Docker log rotation on the VPS | ❌ | §1 (LEGAL P16) | `/etc/docker/daemon.json` in place |
 | H7 | Email provider live | 👤 | `docs/EMAIL-SETUP.md` (A1) | mail-tester score ≥ 9 |
 | H8 | Archive imported | ❌ | C2 | — |
+| H8b | Atlas flashpoints loaded and verified | ❌ | `tsx src/db/import-flashpoints.ts`, then editors review and publish | At least the key flashpoints are published |
 | H9 | Indexing switched on | ❌ | Only after B1–B9 or hiding them, B12, B13 and I3 | `ALLOW_INDEXING=true` and sitemaps submitted |
 | H10 | Uptime monitoring | ❌ | §8 | Alerts reach the owner |
 | H11 | Post-deploy checklist run | ❌ | §8 | All boxes ticked |
@@ -174,6 +175,7 @@ See `docs/LEGAL-COMPLIANCE.md` for every promise and its evidence. Open items fr
 
 | Date | Change |
 |---|---|
+| 2026-10-08 | Launch prep: launch-mode switch hides preview sections; archive loader strips old pakstrategic.com and web-archive URLs (0 left in 425 articles) and WordPress boilerplate; UI fixes (search fields, paper Copy link, newsletter buttons); auth, verification, reset and role-escalation flows re-tested |
 | 2026-10-08 | CMS phase 1 built (J1–J11): separate `cms/` app, rich editor, media library, draft/live snapshots, scheduling, revisions, SEO |
 | 2026-10-08 | Tracker created from the wiring checklist. Done: email system (code), policies rewritten (8 pages), terms, declaration and reviewer records, data export, correction notes, account-deletion clean-up, archive rendering and PDFs, research host, retention job |
 | 2026-10-08 | DNS preparation completed (H2): Namecheap parking disabled; all six A records at `103.73.102.158` verified on both authoritative nameservers and Cloudflare/Google public DNS. Evidence: `docs/dns-verification-2026-10-08.json`. No email provider is configured; its verification records remain pending. |

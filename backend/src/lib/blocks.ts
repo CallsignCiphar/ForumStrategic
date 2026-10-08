@@ -9,7 +9,7 @@ export function blockText(b: Block): string {
     case "image": return b.image.caption || b.image.alt || "";
     case "gallery": return b.caption || "";
     case "table": return b.rows.map((r) => r.map((c) => c.text).join(" | ")).join("\n");
-    case "embed": return `${b.title || b.kind}: ${b.url}`;
+    case "embed": return b.url ? `${b.title || b.kind}: ${b.url}` : "";
     case "divider": return "";
   }
 }

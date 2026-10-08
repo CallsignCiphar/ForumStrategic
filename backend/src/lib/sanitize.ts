@@ -20,6 +20,7 @@ export function sanitizeInline(html: string): string {
       const raw = m ? m[1].replace(/&amp;/g, "&") : "";
       if (!/^(https?:|mailto:|\/)/i.test(raw)) return "<a>";
       const href = resolveLegacyLink(raw);
+      if (!href) return "<a>";
       const external = /^https?:/i.test(href);
       const safe = href.replace(/"/g, "%22").replace(/&/g, "&amp;");
       return external ? `<a href="${safe}" rel="noopener nofollow">` : `<a href="${safe}">`;

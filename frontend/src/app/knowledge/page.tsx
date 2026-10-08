@@ -4,6 +4,7 @@ import Link from "next/link";
 import { PageHero } from "@/components/PageParts";
 import { articleMap } from "@/lib/demo";
 import { ENTITIES } from "@/mock/knowledge";
+import { previewOnly } from "@/lib/preview";
 
 export const revalidate = 300;
 export const metadata: Metadata = {
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
 };
 
 export default async function KnowledgeIndex() {
+  previewOnly();
   const map = await articleMap();
   const groups = [...new Set(ENTITIES.map((e) => e.domain))];
   return (

@@ -217,10 +217,8 @@ export default async function ArticlePage({ params }: Props) {
                     );
                   case "embed":
                     return (
-                      <p key={i} className="prose-embed">
-                        <a href={`https://web.archive.org/web/2024/${b.url}`} rel="noopener nofollow" target="_blank">
-                          {b.kind === "video" ? "▶ Video" : "Linked media"} from the original article{b.title ? `: ${b.title}` : ""} (archived copy)
-                        </a>
+                      <p key={i} className="prose-embed-note">
+                        {b.kind === "video" ? "The original article included a video" : "The original article included embedded media"}{b.title ? ` (“${b.title}”)` : ""} that is no longer available.
                       </p>
                     );
                   case "divider":
@@ -239,12 +237,9 @@ export default async function ArticlePage({ params }: Props) {
               <div>
                 <h2>The full text is being restored</h2>
                 <p>
-                  This article is part of the PakStrategic archive and its full text is still being migrated. The summary above is from the original
-                  publication. Until it is restored here, you can read the archived original.
+                  This article is part of the PakStrategic archive and its full text is still being restored. The summary above is from the original
+                  publication. <Link href="/latest">Browse the latest articles</Link> in the meantime.
                 </p>
-                <a className="btn btn-primary arrow-link" href={a.provenance.archiveUrl} rel="noopener nofollow" target="_blank">
-                  Read the archived original <ArrowRight />
-                </a>
               </div>
             </div>
           )}
@@ -269,8 +264,7 @@ export default async function ArticlePage({ params }: Props) {
             <p>
               <strong>From the archive.</strong> Originally published on PakStrategic on {formatDate(a.publishedAt)} by {a.author.name}. Text,
               dates and image captions are reproduced as originally published.{" "}
-              <a href={a.provenance.archiveUrl} rel="noopener nofollow" target="_blank">View the archived original</a>
-              {a.pdfUrl && <> or <a href={a.pdfUrl} target="_blank" rel="noopener">download the archival PDF</a></>}.
+              {a.pdfUrl && <><a href={a.pdfUrl} target="_blank" rel="noopener">Download the archival PDF</a>.</>}
             </p>
             <ReportButton slug={a.slug} />
           </section>

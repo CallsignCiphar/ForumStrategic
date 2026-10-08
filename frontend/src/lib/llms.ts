@@ -26,6 +26,6 @@ export function llmsHeader() {
 }
 
 export function articleLine(a: ArticleSummary) {
-  const where = a.status === "full" ? siteUrl(articleHref(a.slug)) : a.provenance.archiveUrl;
+  const where = siteUrl(articleHref(a.slug));
   return `- [${a.title}](${where}): ${a.summary} (${a.format}, ${a.topic.subtopic ? `${a.topic.name} / ${a.topic.subtopic.name}` : a.topic.name}; ${a.author.name}; published ${day(a.publishedAt)})`;
 }

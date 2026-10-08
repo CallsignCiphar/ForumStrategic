@@ -37,3 +37,10 @@ export const rPath = (p = "/") => (RESEARCH_ORIGIN ? p : "/research" + rTail(p) 
 /** Absolute research URL (canonical links, citations, structured data). `base` is the main site origin. */
 export const researchAbs = (base: string, p = "/") => (RESEARCH_ORIGIN ? RESEARCH_ORIGIN + p : base.replace(/\/+$/, "") + "/research" + rTail(p));
 export const researchUrl = (p = "/") => researchAbs(siteUrl("/"), p);
+
+/**
+ * Sections still backed by fictional preview content (docs/STATUS.md B1–B13): research papers, trackers,
+ * OSINT, knowledge base, editorial board, design concepts, app preview. OFF unless explicitly enabled, so a
+ * production build never shows them. Local development sets NEXT_PUBLIC_SHOW_PREVIEW=true.
+ */
+export const SHOW_PREVIEW = process.env.NEXT_PUBLIC_SHOW_PREVIEW === "true";

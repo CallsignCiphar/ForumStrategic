@@ -47,6 +47,8 @@ Layout of the volume (the same layout the bundle unpacks into):
 | No categories, or categories that don't map to a PSF topic | ~200 | They all land in **National affairs** | Review the category → topic map (`backend/src/lib/taxonomy.ts`); editors re-file articles in the Portal | Me + editors |
 | Headings, lists, image galleries, tables, quotes, embeds | ~1,190 blocks | ✅ **Fixed 8 Oct 2026:** all rendered on article pages and included in Markdown and LLM text. Embeds (old video files) link to their archived copy | — | Done |
 | Page-chrome text captured as a paragraph ("Admin PSF … 2 months ago") | 118 articles | ✅ **Fixed:** removed by the loader | — | Done |
+| Old-site addresses (pakstrategic.com, web.archive.org) in links and text: ~1,100 links, plus URLs printed in about 30 paragraphs | 128 articles | ✅ **Fixed 8 Oct 2026:** links to old articles now point to their new `/articles/…` pages; tag, category, upload and missing-page links are removed (their words kept); printed URLs are removed. The article page no longer links to any archived copy. Scan result: 0 old URLs in 425 articles | — | Done |
+| WordPress boilerplate paragraphs (hashtag lines, "Follow us on…" social plugs, "Categories/Tags" footers, placeholders) | ~700 lines | ✅ **Fixed:** removed by the loader (hashtags are kept separately in the data) | — | Done |
 | PDFs | ~520 | ✅ **Fixed:** served at `api.…/media/pdf/<folder>`, with a "download the archival PDF" link on each article | — | Done |
 
 **Minimum before a public launch:** the owner's byline decision. The rendering fixes are done; topics and images can improve after launch.

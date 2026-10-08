@@ -8,6 +8,7 @@ import { fmt, loadConcept } from "../data";
 import { Switcher } from "../Switcher";
 import "../concepts.css";
 import "./c.css";
+import { previewOnly } from "@/lib/preview";
 
 const grotesk = Space_Grotesk({ subsets: ["latin"], weight: ["500", "600", "700"], variable: "--display", display: "swap" });
 
@@ -15,6 +16,7 @@ export const metadata: Metadata = { title: "Concept C — Bold contemporary", ro
 export const revalidate = 300;
 
 export default async function ConceptC() {
+  previewOnly();
   const { feed, trackers, papers, pool } = await loadConcept();
   const lead = feed.lead;
   const mosaic = [...feed.secondary, ...pool(5)];

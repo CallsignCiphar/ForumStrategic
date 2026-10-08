@@ -43,4 +43,4 @@
 | 3. Living content | Trackers with timeline entries (confidence and sources required); **PSF OSINT Bureau** (its own section and landing page: reports with methods, sources, confidence and a safety sign-off); knowledge base entities; Atlas create and story linking | ❌ (J14–J16) |
 | 4. Curation | Homepage slots, topic management, menu counts from the API | ❌ (J17–J18) |
 | 5. Distribution | Newsletter composer and sender (one-click unsubscribe headers already exist), social cards | ❌ (J19) |
-| 6. Workflow polish | Edit locks and presence, comments on drafts, assignments, notifications | ❌ (J20) |
+| 6. Workflow polish | ✅ Presence and soft lock (J20). Still to do: comments on drafts, assignments, notifications, real-time co-editing (J22) | 🟡 |

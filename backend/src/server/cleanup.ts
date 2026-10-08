@@ -14,5 +14,6 @@ export async function runRetention() {
   const limits = await db.delete(s.rateLimits).where(lt(s.rateLimits.resetAt, daysAgo(1))).returning({ key: s.rateLimits.key });
   const mail = await db.delete(s.emailOutbox).where(lt(s.emailOutbox.createdAt, daysAgo(90))).returning({ id: s.emailOutbox.id });
   const unconfirmed = await db.delete(s.newsletterSubscribers).where(and(eq(s.newsletterSubscribers.status, "pending"), lt(s.newsletterSubscribers.createdAt, daysAgo(30)))).returning({ id: s.newsletterSubscribers.id });
-  return { sessions: sessions.length, tokens: tokens.length, rateLimits: limits.length, emails: mail.length, unconfirmedSubscribers: unconfirmed.length };
+  const presence = await db.delete(s.postPresence).where(lt(s.postPresence.lastSeen, daysAgo(1))).returning({ postId: s.postPresence.postId });
+  return { presence: presence.length, sessions: sessions.length, tokens: tokens.length, rateLimits: limits.length, emails: mail.length, unconfirmedSubscribers: unconfirmed.length };
 }

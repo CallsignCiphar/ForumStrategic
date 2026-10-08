@@ -249,6 +249,14 @@ export const postRevisions = pgTable("post_revisions", {
   createdAt: now("created_at"),
 }, (t) => [index("post_revisions_post_idx").on(t.postId, t.createdAt)]);
 
+/** Who has a CMS article open right now (heartbeat every ~15 s; rows older than a day are deleted). */
+export const postPresence = pgTable("post_presence", {
+  postId: uuid("post_id").notNull().references(() => posts.id, { onDelete: "cascade" }),
+  userId: uuid("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  since: now("since"),
+  lastSeen: now("last_seen"),
+}, (t) => [primaryKey({ columns: [t.postId, t.userId] })]);
+
 /** Uploaded images. Files live in MEDIA_DIR; metadata (EXIF/GPS) is stripped on upload. */
 export const media = pgTable("media", {
   id: uuid("id").primaryKey().defaultRandom(),

@@ -121,7 +121,7 @@ See `docs/LEGAL-COMPLIANCE.md` for every promise and its evidence. Open items fr
 | J1 | CMS app, login, staff-only gate (`cms.access`) | ✅ | `cms/`, port 3003; permissions in `backend/src/server/permissions.ts` | — | — |
 | J2 | Article list with status, source and search filters | ✅ | `cms/src/app/(app)/articles`, `GET /v1/cms/posts` | Pagination controls in the UI | — |
 | J3 | Rich editor (headings, marks, links, lists, quotes, dividers, tables, library images) | ✅ | `cms/src/components/editor/RichEditor.tsx`; server allow-list `backend/src/lib/richtext.ts` (tested: iframe and `javascript:` rejected) | — | — |
-| J4 | Autosave with version check (no silent overwrites) | ✅ | `PATCH /v1/cms/posts/:id` → 409 on a stale version (tested) | Presence and edit locks (J20) | — |
+| J4 | Autosave with version check (no silent overwrites) | ✅ | `PATCH /v1/cms/posts/:id` → 409 on a stale version (tested) | — | — |
 | J5 | Draft/live separation (autosave never changes the public page) | ✅ | `posts.live` snapshot; tested 8 Oct 2026 | — | — |
 | J6 | Publish checks (headline, summary ≥ 40, section, body, alt text) | ✅ | `publishProblems()` in `backend/src/server/cms.ts` | — | — |
 | J7 | Publish, schedule, unpublish | ✅ | `/publish`, `/unpublish`; one-minute scheduler in `instrumentation.ts` | — | — |
@@ -137,7 +137,8 @@ See `docs/LEGAL-COMPLIANCE.md` for every promise and its evidence. Open items fr
 | J17 | Homepage curation | ❌ | — | Phase 4 (B10) | — |
 | J18 | Topics and menu management | ❌ | — | Phase 4 (B9, B11) | — |
 | J19 | Newsletter composer and sender | ❌ | — | Phase 5 (D3) | — |
-| J20 | Edit locks, presence, comments on drafts, assignments | ❌ | — | Phase 6 | — |
+| J20 | Editing presence and soft lock | ✅ | Heartbeat `POST /v1/cms/posts/:id/presence` every 15 s; later arrivals open read-only with a banner naming who's editing, plus "Edit anyway"; article list shows "✎ name" (tested with two editors 8 Oct 2026) | — | — |
+| J22 | Comments on drafts, assignments, real-time co-editing | ❌ | — | Phase 6 | — |
 | J21 | Edit the body of pipeline-published (Portal) articles in the CMS | ❌ | Body is read-only (`body_html`) | Convert `body_html` to an editor document on first edit | — |
 
 ## H. Deployment and operations (`docs/DEPLOYMENT.md`)
@@ -175,6 +176,7 @@ See `docs/LEGAL-COMPLIANCE.md` for every promise and its evidence. Open items fr
 
 | Date | Change |
 |---|---|
+| 2026-10-08 | CMS editing presence and soft lock (J20) |
 | 2026-10-08 | Launch prep: launch-mode switch hides preview sections; archive loader strips old pakstrategic.com and web-archive URLs (0 left in 425 articles) and WordPress boilerplate; UI fixes (search fields, paper Copy link, newsletter buttons); auth, verification, reset and role-escalation flows re-tested |
 | 2026-10-08 | CMS phase 1 built (J1–J11): separate `cms/` app, rich editor, media library, draft/live snapshots, scheduling, revisions, SEO |
 | 2026-10-08 | Tracker created from the wiring checklist. Done: email system (code), policies rewritten (8 pages), terms, declaration and reviewer records, data export, correction notes, account-deletion clean-up, archive rendering and PDFs, research host, retention job |

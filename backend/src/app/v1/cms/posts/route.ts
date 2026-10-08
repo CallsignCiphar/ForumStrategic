@@ -29,8 +29,14 @@ export const GET = api(async (req) => {
     scheduledAt: schema.posts.scheduledAt, updatedAt: schema.posts.updatedAt, hasDoc: sql<boolean>`${schema.posts.doc} is not null`,
     changed: sql<boolean>`${schema.posts.live} is not null and ${schema.posts.status} = 'published' and (${schema.posts.live}->>'title' is distinct from ${schema.posts.title} or ${schema.posts.live}->'doc' is distinct from ${schema.posts.doc} or ${schema.posts.live}->>'summary' is distinct from ${schema.posts.summary})`,
   }).from(schema.posts).where(where).orderBy(desc(schema.posts.updatedAt)).limit(50).offset((page - 1) * 50);
+  // Who is editing what, right now (heartbeat within 45 s).
+  const live = rows.length ? await db.select({ postId: schema.postPresence.postId, name: schema.users.name })
+    .from(schema.postPresence).innerJoin(schema.users, eq(schema.users.id, schema.postPresence.userId))
+    .where(sql`${schema.postPresence.lastSeen} > now() - interval '45 seconds'`) : [];
+  const editing = new Map<string, string[]>();
+  for (const l of live) editing.set(l.postId, [...(editing.get(l.postId) ?? []), l.name]);
   const counts = await db.select({ status: schema.posts.status, n: sql<number>`count(*)::int` }).from(schema.posts).groupBy(schema.posts.status);
-  return ok({ posts: rows, counts: Object.fromEntries(counts.map((c) => [c.status, c.n])), page });
+  return ok({ posts: rows.map((r) => ({ ...r, editing: editing.get(r.id) ?? [] })), counts: Object.fromEntries(counts.map((c) => [c.status, c.n])), page });
 });
 
 const Create = z.object({

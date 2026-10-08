@@ -33,6 +33,11 @@ export default function ArticleEditor() {
   const [state, setState] = useState<SaveState>("saved");
   const [tab, setTab] = useState<"write" | "preview">("write");
   const [picker, setPicker] = useState<null | ((m: Media | null) => void)>(null);
+  const { others, since } = usePresence(id);
+  const [takeover, setTakeover] = useState(false);
+  // Whoever opened it first keeps editing; later arrivals start read-only (the version check still guards every save).
+  const earlier = since ? others.filter((o) => new Date(o.since) < new Date(since)) : [];
+  const locked = earlier.length > 0 && !takeover;
   const pending = useRef<Partial<Editable>>({});
   const version = useRef(0);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -102,10 +107,24 @@ export default function ArticleEditor() {
           <button role="tab" aria-selected={tab === "preview"} onClick={async () => { await flush(); setTab("preview"); }}><I.Eye /> Preview</button>
         </div>
       </div>
+      {others.length > 0 && (
+        <div className={`presence-banner ${locked ? "is-locked" : ""}`} role="status">
+          <span className="presence-avatars" aria-hidden="true">{others.map((o) => <span key={o.userId} title={o.name}>{o.name.split(" ").map((w) => w[0]).slice(0, 2).join("")}</span>)}</span>
+          <span>
+            {earlier.length > 0 ? <>
+              <strong>{earlier.map((o) => o.name).join(", ")}</strong> {earlier.length === 1 ? "is" : "are"} already editing this article (since {fmtDateTime(earlier[0].since)}).{" "}
+              {locked ? "It's open read-only so you don't overwrite each other's work. It unlocks automatically when they leave." : "You chose to edit anyway — coordinate before saving; if they save first, your next save will be refused and you'll need to reload."}
+            </> : <>
+              <strong>{others.map((o) => o.name).join(", ")}</strong> also opened this article and can see that you're editing it. Their copy is read-only unless they choose “Edit anyway”.
+            </>}
+          </span>
+          {locked && <button className="btn btn-ghost btn-sm" onClick={() => setTakeover(true)}>Edit anyway</button>}
+        </div>
+      )}
       {state === "conflict" && <p className="alert alert-error">Someone else saved this article while you were editing. <button className="btn btn-text" onClick={() => location.reload()}>Reload to see their version</button> (copy any text you need first).</p>}
       {err && state !== "conflict" && <ErrorNote error={err} />}
 
-      <div className="editor-grid">
+      <fieldset className="editor-grid" disabled={locked}>
         <div className="editor-main">
           <textarea className="title-input" value={post.title} rows={1} maxLength={220} placeholder="Headline" aria-label="Headline"
             onChange={(e) => change({ title: e.target.value.replace(/\n/g, " ") })} />
@@ -113,7 +132,7 @@ export default function ArticleEditor() {
             onChange={(e) => change({ summary: e.target.value })} />
           <p className={`counter ${post.summary.length < 40 ? "warn" : ""}`}>{post.summary.length}/600 {post.summary.length < 40 && "· at least 40 characters to publish"}</p>
           {tab === "preview" ? <Preview id={id} title={post.title} summary={post.summary} featured={featured} /> : post.bodyEditable ? (
-            <RichEditor content={post.doc ?? { type: "doc", content: [{ type: "paragraph" }] }} onChange={(doc) => change({ doc })} pickImage={pickImage} />
+            <RichEditor content={post.doc ?? { type: "doc", content: [{ type: "paragraph" }] }} onChange={(doc) => change({ doc })} pickImage={pickImage} readOnly={locked} />
           ) : (
             <div className="readonly-body">
               <p className="alert alert-info">{post.source === "archive"
@@ -153,7 +172,7 @@ export default function ArticleEditor() {
           <Revisions id={id} version={version} onRestored={async () => { await load(); toast("Revision restored", "Publish to make it live."); }} />
           {post.status === "published" && <Corrections post={post} onAdded={async () => { await load(); toast("Correction published"); }} />}
         </aside>
-      </div>
+      </fieldset>
       {picker && <MediaPicker onPick={(m) => picker(m)} onClose={() => picker(null)} />}
     </div>
   );
@@ -285,4 +304,23 @@ function Preview({ id, title, summary, featured, bodyOnly }: { id: string; title
       {data ? <BlockView blocks={data.blocks} /> : !err && <Loading />}
     </div>
   );
+}
+
+type Presence = { userId: string; name: string; since: string };
+
+/** Heartbeat while this article is open; returns the other staff who have it open right now. */
+function usePresence(id: string) {
+  const [others, setOthers] = useState<Presence[]>([]);
+  const [since, setSince] = useState<string | null>(null);
+  useEffect(() => {
+    let alive = true;
+    const beat = () => { if (document.visibilityState === "visible") api<{ since: string; others: Presence[] }>(`/cms/posts/${id}/presence`, { body: {} }).then((r) => { if (alive) { setOthers(r.others); setSince(r.since); } }).catch(() => undefined); };
+    beat();
+    const t = setInterval(beat, 15_000);
+    const leave = () => { fetch(`/api/v1/cms/posts/${id}/presence`, { method: "DELETE", keepalive: true, credentials: "same-origin" }); };
+    document.addEventListener("visibilitychange", beat);
+    addEventListener("pagehide", leave);
+    return () => { alive = false; clearInterval(t); document.removeEventListener("visibilitychange", beat); removeEventListener("pagehide", leave); leave(); };
+  }, [id]);
+  return { others, since };
 }

@@ -7,7 +7,7 @@ import { Table, TableCell, TableHeader, TableRow } from "@tiptap/extension-table
 import Subscript from "@tiptap/extension-subscript";
 import Superscript from "@tiptap/extension-superscript";
 import { CharacterCount, Placeholder } from "@tiptap/extensions";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { Media } from "@/lib/api";
 
 /**
@@ -26,9 +26,9 @@ const LibraryImage = ImageExt.extend({
 
 const SAFE_HREF = /^(https?:\/\/|mailto:|\/(?!\/)|#)/i;
 
-type Props = { content: JSONContent; onChange: (doc: JSONContent) => void; pickImage: () => Promise<Media | null> };
+type Props = { content: JSONContent; onChange: (doc: JSONContent) => void; pickImage: () => Promise<Media | null>; readOnly?: boolean };
 
-export function RichEditor({ content, onChange, pickImage }: Props) {
+export function RichEditor({ content, onChange, pickImage, readOnly = false }: Props) {
   const [link, setLink] = useState<string | null>(null);
   const [imgEdit, setImgEdit] = useState<{ alt: string; caption: string } | null>(null);
   const editor = useEditor({
@@ -50,6 +50,7 @@ export function RichEditor({ content, onChange, pickImage }: Props) {
     },
     onUpdate: ({ editor }) => onChange(editor.getJSON()),
   });
+  useEffect(() => { editor?.setEditable(!readOnly); }, [editor, readOnly]);
 
   if (!editor) return <div className="rt-shell"><div className="rt-loading">Loading editor…</div></div>;
   const words = editor.storage.characterCount.words() as number;
@@ -61,8 +62,8 @@ export function RichEditor({ content, onChange, pickImage }: Props) {
 
   return (
     <div className="rt-shell">
-      <Toolbar editor={editor} onLink={() => setLink(editor.getAttributes("link").href ?? "")} onImage={insertImage}
-        onImageDetails={() => { const a = editor.getAttributes("image"); setImgEdit({ alt: a.alt ?? "", caption: a.caption ?? "" }); }} />
+      {!readOnly && <Toolbar editor={editor} onLink={() => setLink(editor.getAttributes("link").href ?? "")} onImage={insertImage}
+        onImageDetails={() => { const a = editor.getAttributes("image"); setImgEdit({ alt: a.alt ?? "", caption: a.caption ?? "" }); }} />}
       <EditorContent editor={editor} />
       <div className="rt-foot"><span>{words.toLocaleString()} words · about {Math.max(1, Math.round(words / 230))} min read</span><span className="muted">Saved automatically</span></div>
 

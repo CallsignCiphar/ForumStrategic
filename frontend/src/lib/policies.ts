@@ -134,6 +134,7 @@ const privacy: Policy = {
               ["Submissions, reviews, declarations and decisions", "Kept as the editorial record. If your account is deleted, your name and email are removed from your account and your profile is deleted"],
               ["Published work", "Remains published as part of the public record, subject to our Editorial and Corrections policies"],
               ["Staff audit trail", "Kept for accountability and security; it cannot be altered or deleted by the application"],
+              ["“Who is editing” indicators in the staff CMS", "Deleted within a day"],
               ["Application and server logs", "Size-limited and rotated automatically, so older entries are overwritten; we avoid writing personal data such as email addresses to them"],
               ["Database backups", "Kept for up to 30 days, then overwritten"],
             ],

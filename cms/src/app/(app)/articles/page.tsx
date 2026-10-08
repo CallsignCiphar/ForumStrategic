@@ -8,7 +8,7 @@ import { Card, PageHeader } from "@/components/ui";
 import { ago, fmtDate, fmtDateTime, SITE_URL } from "@/lib/api";
 import { useApi, useSession } from "@/lib/session";
 
-type Row = { id: string; slug: string; source: string; status: string; title: string; format: string; topic: string; byline: string | null; publishedAt: string | null; scheduledAt: string | null; updatedAt: string; changed: boolean };
+type Row = { id: string; slug: string; source: string; status: string; title: string; format: string; topic: string; byline: string | null; publishedAt: string | null; scheduledAt: string | null; updatedAt: string; changed: boolean; editing: string[] };
 const FILTERS = [["", "All"], ["draft", "Drafts"], ["scheduled", "Scheduled"], ["published", "Published"], ["under_review", "Hidden"], ["archived", "Archived"]] as const;
 const LABEL: Record<string, string> = { draft: "Draft", scheduled: "Scheduled", published: "Published", under_review: "Hidden", archived: "Archived", deleted: "Deleted", in_review: "In review" };
 const TONE: Record<string, string> = { draft: "grey", scheduled: "violet", published: "green", under_review: "amber", archived: "grey", deleted: "red" };
@@ -43,7 +43,8 @@ export default function Articles() {
                     <span className="small muted">{p.byline ?? "—"} · {p.format} · {p.source === "archive" ? "Archive" : "PSF"}{p.publishedAt ? ` · published ${fmtDate(p.publishedAt)}` : ""}</span></td>
                   <td><span className={`badge tone-${TONE[p.status] ?? "grey"}`}>{LABEL[p.status] ?? p.status}</span>
                     {p.changed && <><br /><span className="small" style={{ color: "var(--amber)" }}>Unpublished changes</span></>}
-                    {p.scheduledAt && <><br /><span className="small muted">{fmtDateTime(p.scheduledAt)}</span></>}</td>
+                    {p.scheduledAt && <><br /><span className="small muted">{fmtDateTime(p.scheduledAt)}</span></>}
+                    {p.editing.length > 0 && <><br /><span className="editing-pill" title="Has this article open right now">✎ {p.editing.join(", ")}</span></>}</td>
                   <td className="small">{p.topic}</td>
                   <td className="small">{ago(p.updatedAt)}</td>
                   <td>{p.status === "published" && <a className="btn btn-text btn-sm" href={`${SITE_URL}/articles/${p.slug}`} target="_blank" rel="noopener">View <I.External size={12} /></a>}</td>

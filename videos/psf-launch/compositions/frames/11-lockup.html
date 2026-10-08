@@ -1,0 +1,63 @@
+<template>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<style>
+@font-face { font-family: "Source Serif 4"; src: url("assets/fonts/SourceSerif4-Variable.woff2") format("woff2"); font-weight: 200 900; font-style: normal; }
+@font-face { font-family: "Source Serif 4"; src: url("assets/fonts/SourceSerif4-Italic-Variable.woff2") format("woff2"); font-weight: 200 900; font-style: italic; }
+@font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/JetBrainsMono-400.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/JetBrainsMono-700.woff2") format("woff2"); font-weight: 700; }
+@font-face { font-family: "Inter"; src: url("assets/fonts/Inter-Variable.woff2") format("woff2"); font-weight: 100 900; }
+#root { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; color: #FFFFFF; font-family: "Source Serif 4", serif; }
+.f11-bg { position: absolute; inset: 0; background: radial-gradient(1200px 800px at 50% 42%, #24386E 0%, #1C2C59 45%, #0F1A36 100%); }
+.f11-dots { position: absolute; inset: 0; background-image: radial-gradient(rgba(241,187,62,.22) 1.2px, transparent 1.6px); background-size: 26px 26px; opacity: .18; -webkit-mask-image: radial-gradient(ellipse at 50% 45%, #000 0%, transparent 70%); mask-image: radial-gradient(ellipse at 50% 45%, #000 0%, transparent 70%); }
+.f11-bar { position: absolute; left: 96px; right: 96px; top: 48px; height: 40px; display: flex; align-items: center; justify-content: space-between; font: 700 20px/1 "JetBrains Mono", monospace; letter-spacing: .18em; text-transform: uppercase; color: rgba(255,255,255,.72); border-bottom: 2px solid rgba(241,187,62,.55); padding-bottom: 14px; }
+.f11-bar b { color: #F1BB3E; font-weight: 700; }
+.f11-win { position: absolute; border-radius: 10px; overflow: hidden; background: #fff; box-shadow: 0 50px 110px -40px rgba(0,0,0,.75), 0 0 0 1px rgba(255,255,255,.10); }
+.f11-win img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+.f11-mono { font: 700 22px/1 "JetBrains Mono", monospace; letter-spacing: .16em; text-transform: uppercase; }
+.f11-pill { position: absolute; display: inline-flex; align-items: center; gap: 12px; padding: 14px 22px; border-radius: 999px; background: rgba(15,26,54,.88); border: 1.5px solid rgba(241,187,62,.65); color: #F1BB3E; font: 700 22px/1 "JetBrains Mono", monospace; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; box-shadow: 0 20px 40px -20px rgba(0,0,0,.6); }
+.f11-dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+
+.f11-halo { position: absolute; left: 610px; top: 0px; width: 700px; height: 700px; border-radius: 50%; background: radial-gradient(circle, rgba(241,187,62,.45) 0%, rgba(241,187,62,.1) 45%, transparent 70%); opacity: 0; }
+.f11-ring { position: absolute; left: 790px; top: 180px; width: 340px; height: 340px; }
+.f11-ring svg { width: 100%; height: 100%; overflow: visible; transform: rotate(-90deg); }
+.f11-ring circle { fill: none; stroke: #F1BB3E; stroke-width: 8; stroke-dasharray: 1194; stroke-dashoffset: 1194; filter: drop-shadow(0 0 10px rgba(241,187,62,.7)); }
+.f11-seal { position: absolute; left: 805px; top: 195px; width: 310px; height: 310px; border-radius: 50%; background: #FDFBF5; display: grid; place-items: center; opacity: 0; }
+.f11-seal img { width: 270px; height: 270px; }
+.f11-word { position: absolute; left: 0; right: 0; top: 560px; text-align: center; font-size: 86px; font-weight: 600; letter-spacing: -0.02em; opacity: 0; }
+.f11-line { position: absolute; left: 0; right: 0; top: 670px; text-align: center; font-size: 54px; font-weight: 400; color: rgba(255,255,255,.88); opacity: 0; }
+.f11-line em { color: #F1BB3E; font-style: italic; }
+.f11-cta { position: absolute; left: 0; right: 0; top: 790px; display: flex; justify-content: center; align-items: center; gap: 22px; opacity: 0; }
+.f11-url { font: 700 30px/1 "JetBrains Mono", monospace; letter-spacing: .12em; color: #F1BB3E; margin-right: 18px; }
+.f11-st { padding: 12px 20px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,.45); font: 600 20px/1 "Inter", sans-serif; color: #fff; }
+.f11-fade { position: absolute; inset: 0; background: #0F1A36; opacity: 0; }
+</style>
+<div data-hf-id="hf-rbq6" id="root" data-composition-id="11-lockup" data-width="1920" data-height="1080">
+  <div data-hf-id="hf-3bsa" class="clip f11-bg" id="f11-bg" data-start="0" data-duration="7.973" data-track-index="0"></div>
+  <div data-hf-id="hf-jdrn" class="clip f11-dots" id="f11-dots" data-start="0" data-duration="7.973" data-track-index="1"></div>
+  <div data-hf-id="hf-jzgo" class="clip f11-halo" id="f11-halo" data-start="0" data-duration="7.973" data-track-index="2"></div><div data-hf-id="hf-yrsr" class="clip f11-ring" id="f11-ring" data-start="0" data-duration="7.973" data-track-index="3"><svg data-hf-id="hf-j209" viewBox="0 0 400 400"><circle data-hf-id="hf-7zia" cx="200" cy="200" r="190" /></svg></div><div data-hf-id="hf-10lm" class="clip f11-seal" id="f11-seal" data-start="0" data-duration="7.973" data-track-index="4"><img data-hf-id="hf-rx7q" src="assets/psf-emblem-512.png" alt=""></div><div data-hf-id="hf-fybl" class="clip f11-word" id="f11-word" data-start="0" data-duration="7.973" data-track-index="5">Pakistan Strategic Forum</div><div data-hf-id="hf-4h7m" class="clip f11-line" id="f11-line" data-start="0" data-duration="7.973" data-track-index="6">Understand <em data-hf-id="hf-rtqc">what moves your world.</em></div><div data-hf-id="hf-vrt3" class="clip f11-cta" id="f11-cta" data-start="0" data-duration="7.973" data-track-index="7"><span data-hf-id="hf-8eod" class="f11-url">forumstrategic.com</span><span data-hf-id="hf-r1mt" class="f11-st">App Store</span><span data-hf-id="hf-pz58" class="f11-st">Google Play</span></div><div data-hf-id="hf-j7qu" class="clip f11-fade" id="f11-fade" data-start="0" data-duration="7.973" data-track-index="8"></div>
+  
+</div>
+<script>
+(function () {
+  const tl = gsap.timeline({ paused: true });
+  const q = (s) => document.querySelector('[data-composition-id="11-lockup"] ' + s);
+  const qa = (s) => document.querySelectorAll('[data-composition-id="11-lockup"] ' + s);
+
+  // Scene 1 — gold ring draws; the emblem blooms inside; wordmark builds
+  tl.to(q('.f11-ring circle'), { strokeDashoffset: 0, duration: 1.2, ease: 'power3.inOut' }, 0.2);
+  tl.fromTo(q('.f11-seal'), { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.9, ease: 'power3.out' }, 0.6);
+  tl.fromTo(q('.f11-halo'), { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 1.2, ease: 'power3.out' }, 0.6);
+  tl.fromTo(q('.f11-word'), { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' }, 1.1);
+  // Scene 2 — the promise
+  tl.fromTo(q('.f11-line'), { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' }, 2.35);
+  // Scene 3 — call to action; final glow; fade to night (final frame)
+  tl.fromTo(q('.f11-cta'), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' }, 4.6);
+  tl.to(q('.f11-halo'), { scale: 1.12, opacity: 0.8, duration: 2.0, ease: 'power1.inOut' }, 5.0);
+  tl.to(q('.f11-fade'), { opacity: 1, duration: 0.6, ease: 'power2.in' }, 7.35);
+
+  tl.set({}, {}, 7.973);
+  window.__timelines = window.__timelines || {};
+  window.__timelines["11-lockup"] = tl;
+})();
+</script>
+</template>

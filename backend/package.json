@@ -1,0 +1,40 @@
+{
+  "name": "@psf/backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev --port 4000",
+    "build": "next build",
+    "start": "next start --port 4000",
+    "typecheck": "tsc --noEmit",
+    "db:up": "docker compose -f ../docker-compose.yml --env-file ../.env up -d postgres",
+    "db:generate": "node --env-file=.env.local ./node_modules/drizzle-kit/bin.cjs generate",
+    "db:migrate": "tsx --env-file=.env.local src/db/migrate.ts",
+    "db:seed": "tsx --env-file=.env.local src/db/seed.ts",
+    "db:create-admin": "tsx --env-file=.env.local src/db/create-admin.ts",
+    "db:reset": "tsx --env-file=.env.local src/db/reset.ts",
+    "db:migrate:prod": "tsx src/db/migrate.ts",
+    "db:create-admin:prod": "tsx src/db/create-admin.ts",
+    "start:prod": "if [ \"$RUN_MIGRATIONS\" = \"true\" ]; then tsx src/db/migrate.ts; fi && next start --port ${PORT:-4000} --hostname 0.0.0.0"
+  },
+  "dependencies": {
+    "@node-rs/argon2": "^2.2.2",
+    "@psf/contracts": "workspace:*",
+    "drizzle-orm": "^0.45.3",
+    "next": "16.4.0",
+    "otplib": "^13.5.0",
+    "pg": "^8.23.1",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19",
+    "drizzle-kit": "^0.31.11",
+    "tsx": "^4.23.15",
+    "typescript": "^5"
+  }
+}

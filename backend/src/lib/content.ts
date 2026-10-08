@@ -1,0 +1,246 @@
+import fs from "node:fs";
+import path from "node:path";
+import type { ArticleDetail, ArticleSummary, AuthorRef, Block, Format, Image } from "@psf/contracts";
+import { getSubtopic, getTopic, LEGACY_CATEGORY_MAP } from "./taxonomy";
+import { apiUrl, archiveUrlFor, bylineDisplay } from "./site";
+
+/**
+ * All article data lives in the top-level `articles/` folder, separate from the code:
+ *   articles/posts/<date>__<slug>/article.json  full scraped articles (+ assets/)
+ *   articles/catalog/catalog.json               listing metadata for articles not yet fully scraped
+ *   articles/catalog/images/                    listing images
+ */
+export const ARTICLES_DIR = path.resolve(process.env.ARTICLES_DIR || path.join(process.cwd(), "..", "articles"));
+const POSTS_DIR = path.join(ARTICLES_DIR, "posts");
+export const CATALOG_IMAGES_DIR = path.join(ARTICLES_DIR, "catalog", "images");
+const CATALOG_FILE = path.join(ARTICLES_DIR, "catalog", "catalog.json");
+
+type Internal = ArticleDetail & { bodyText: string };
+
+export function slugify(s: string): string {
+  return s
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[̀-ͯ]/g, "")
+    .replace(/&/g, " and ")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+const readingMinutes = (words: number) => Math.max(1, Math.round(words / 230));
+
+function author(raw: string): AuthorRef {
+  const name = bylineDisplay[raw] ?? raw;
+  return { slug: slugify(name), name, kind: name in DESKS ? "desk" : "person" };
+}
+const DESKS: Record<string, true> = { "PSF Desk": true };
+
+function topicRef(topic: string, subtopic?: string) {
+  const t = getTopic(topic);
+  const s = subtopic ? getSubtopic(topic, subtopic) : undefined;
+  return { slug: topic, name: t?.name ?? topic, ...(s ? { subtopic: { slug: s.slug, name: s.name } } : {}) };
+}
+
+type IndexEntry = {
+  slug: string;
+  title: string;
+  summary: string;
+  author: string;
+  publishedAt: string;
+  modifiedAt: string;
+  topic: string;
+  subtopic?: string;
+  format: string;
+  tags: string[];
+  wordCount: number;
+  image: { src: string; width: number; height: number; alt: string; credit?: string } | null;
+  legacyUrl: string;
+};
+
+function readCatalog(): IndexEntry[] {
+  try {
+    return JSON.parse(fs.readFileSync(CATALOG_FILE, "utf8")) as IndexEntry[];
+  } catch {
+    console.warn(`[content] No readable catalog at ${CATALOG_FILE}`);
+    return [];
+  }
+}
+
+function fromIndex(e: IndexEntry): Internal {
+  return {
+    slug: e.slug,
+    title: e.title,
+    summary: e.summary,
+    format: e.format as Format,
+    topic: topicRef(e.topic, e.subtopic),
+    tags: e.tags,
+    author: author(e.author),
+    publishedAt: e.publishedAt,
+    modifiedAt: e.modifiedAt,
+    readingMinutes: readingMinutes(e.wordCount),
+    wordCount: e.wordCount,
+    image: e.image
+      ? { url: apiUrl(e.image.src), width: e.image.width, height: e.image.height, alt: e.image.alt, credit: e.image.credit }
+      : null,
+    status: "listing",
+    provenance: { legacyUrl: e.legacyUrl, archiveUrl: archiveUrlFor(e.slug), source: "pakstrategic-archive" },
+    blocks: [],
+    hashtags: [],
+    bodyText: "",
+  };
+}
+
+// Shape written by the article scraper into articles/posts (schema_version 1).
+type MigratedPost = {
+  slug: string;
+  title: string;
+  author: string;
+  published_at: string;
+  modified_at?: string;
+  categories?: { name: string }[];
+  tags?: string[];
+  body_hashtags?: string[];
+  source_description?: string;
+  source_url: string;
+  archive_url?: string;
+  featured_asset_id?: string;
+  assets: { id: string; local_path: string; width: number; height: number; alt?: string; caption?: string; status?: string }[];
+  blocks: ({ type: "paragraph"; html: string; text: string } | { type: "image"; asset_id: string; caption?: string; alt?: string })[];
+  body_text?: string;
+  word_count_whitespace?: number;
+  schema_word_count?: number;
+};
+
+function mediaUrl(folder: string, localPath: string) {
+  return apiUrl(`/media/posts/${encodeURIComponent(folder)}/${encodeURIComponent(localPath.replace(/^assets\//, ""))}`);
+}
+
+function mapLegacy(cats: { name: string }[] = []) {
+  let best: { topic: string; subtopic?: string } | undefined;
+  for (const c of cats) {
+    const m = LEGACY_CATEGORY_MAP[c.name];
+    if (m && (!best || (!best.subtopic && m.subtopic))) best = m;
+  }
+  return best ?? { topic: "national-affairs" };
+}
+
+function fromMigrated(folder: string, p: MigratedPost, listing?: Internal): Internal {
+  const assets = new Map(p.assets.filter((a) => a.status !== "missing").map((a) => [a.id, a]));
+  const blocks: Block[] = [];
+  for (const b of p.blocks) {
+    if (b.type === "paragraph") {
+      blocks.push({ type: "paragraph", html: b.html, text: b.text });
+      continue;
+    }
+    const a = assets.get(b.asset_id);
+    if (!a) continue;
+    const caption = b.caption || a.caption || "";
+    blocks.push({ type: "image", image: { url: mediaUrl(folder, a.local_path), width: a.width, height: a.height, alt: b.alt || a.alt || caption, caption } });
+  }
+  const featured = p.featured_asset_id ? assets.get(p.featured_asset_id) : undefined;
+  const image: Image | null = featured
+    ? { url: mediaUrl(folder, featured.local_path), width: featured.width, height: featured.height, alt: featured.alt || "", credit: "PakStrategic archive (original credit not recorded)" }
+    : listing?.image ?? null;
+  const words = p.schema_word_count || p.word_count_whitespace || (p.body_text ?? "").split(/\s+/).length;
+  const mapped = mapLegacy(p.categories);
+  return {
+    slug: p.slug,
+    title: listing?.title ?? p.title,
+    summary: listing?.summary ?? p.source_description ?? "",
+    format: listing?.format ?? "Analysis",
+    topic: listing?.topic ?? topicRef(mapped.topic, mapped.subtopic),
+    tags: listing?.tags ?? p.tags ?? [],
+    author: author(p.author),
+    publishedAt: p.published_at,
+    modifiedAt: p.modified_at || p.published_at,
+    readingMinutes: readingMinutes(words),
+    wordCount: words,
+    image,
+    status: "full",
+    provenance: { legacyUrl: p.source_url, archiveUrl: p.archive_url || archiveUrlFor(p.slug), source: "pakstrategic-archive" },
+    blocks,
+    hashtags: p.body_hashtags ?? [],
+    bodyText: p.body_text ?? blocks.map((b) => (b.type === "paragraph" ? b.text : "")).join("\n\n"),
+  };
+}
+
+function loadMigrated() {
+  const found = new Map<string, { folder: string; post: MigratedPost }>();
+  if (!fs.existsSync(POSTS_DIR)) return found;
+  for (const folder of fs.readdirSync(POSTS_DIR)) {
+    const file = path.join(POSTS_DIR, folder, "article.json");
+    if (!fs.existsSync(file)) continue;
+    // iCloud may offload files ("dataless": size > 0 but no local blocks). Reading one
+    // blocks until it downloads, so skip it for now rather than hanging the API.
+    const st = fs.statSync(file);
+    if (st.size > 0 && st.blocks === 0) {
+      console.warn(`[content] ${folder}/article.json is offloaded to iCloud; skipped until downloaded.`);
+      continue;
+    }
+    try {
+      const post = JSON.parse(fs.readFileSync(file, "utf8")) as MigratedPost;
+      if (post.slug && Array.isArray(post.blocks)) found.set(post.slug, { folder, post });
+    } catch {
+      // Skip malformed migration records instead of failing the whole API.
+    }
+  }
+  return found;
+}
+
+export function postFolder(slug: string): string | undefined {
+  return loadMigrated().get(slug)?.folder;
+}
+
+export const POSTS_ROOT = POSTS_DIR;
+
+let memo: { at: number; items: Internal[] } | null = null;
+const TTL_MS = 60_000;
+
+/** Archive articles from files, newest first. Migrated full text takes precedence over listing metadata. */
+export function archiveArticles(): Internal[] {
+  if (memo && Date.now() - memo.at < TTL_MS) return memo.items;
+  const listings = new Map(readCatalog().map((e) => [e.slug, fromIndex(e)]));
+  const all = new Map<string, Internal>(listings);
+  for (const [slug, { folder, post }] of loadMigrated()) all.set(slug, fromMigrated(folder, post, listings.get(slug)));
+  const items = [...all.values()].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+  memo = { at: Date.now(), items };
+  return items;
+}
+
+/**
+ * Public articles = archive files + database editorial state (moderation, edits) + Studio posts.
+ * Routes call `await ensureLive()` first; these helpers then read the merged snapshot synchronously.
+ */
+let live: Internal[] | null = null;
+export function setLive(items: Internal[] | null) { live = items; }
+export function allArticles(): Internal[] {
+  return live ?? archiveArticles();
+}
+export type { Internal };
+
+export function findArticle(slug: string): Internal | undefined {
+  return allArticles().find((a) => a.slug === slug);
+}
+
+export function toSummary(a: Internal): ArticleSummary {
+  const { blocks: _b, hashtags: _h, bodyText: _t, ...summary } = a;
+  return summary;
+}
+
+export function toDetail(a: Internal): ArticleDetail {
+  const { bodyText: _t, ...detail } = a;
+  return detail;
+}
+
+export function pick(slugs: string[]): Internal[] {
+  const all = allArticles();
+  return slugs.map((s) => all.find((a) => a.slug === s)).filter((a): a is Internal => Boolean(a));
+}
+
+/** Map an old pakstrategic.com link to its new article path, or to the archived original. */
+export function resolveLegacyLink(href: string): string {
+  const m = href.match(/^https?:\/\/(?:www\.)?pakstrategic\.com\/(?:\d{4}\/\d{2}\/\d{2}\/)?([a-z0-9-]+)\/?$/i);
+  if (!m) return href;
+  const slug = m[1].toLowerCase();
+  return findArticle(slug) ? `/articles/${slug}` : archiveUrlFor(slug);
+}

@@ -1,0 +1,68 @@
+<template>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<style>
+@font-face { font-family: "Source Serif 4"; src: url("assets/fonts/SourceSerif4-Variable.woff2") format("woff2"); font-weight: 200 900; font-style: normal; }
+@font-face { font-family: "Source Serif 4"; src: url("assets/fonts/SourceSerif4-Italic-Variable.woff2") format("woff2"); font-weight: 200 900; font-style: italic; }
+@font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/JetBrainsMono-400.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/JetBrainsMono-700.woff2") format("woff2"); font-weight: 700; }
+@font-face { font-family: "Inter"; src: url("assets/fonts/Inter-Variable.woff2") format("woff2"); font-weight: 100 900; }
+#root { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; color: #FFFFFF; font-family: "Source Serif 4", serif; }
+.f6-bg { position: absolute; inset: 0; background: radial-gradient(1200px 800px at 50% 42%, #24386E 0%, #1C2C59 45%, #0F1A36 100%); }
+.f6-dots { position: absolute; inset: 0; background-image: radial-gradient(rgba(241,187,62,.22) 1.2px, transparent 1.6px); background-size: 26px 26px; opacity: .18; -webkit-mask-image: radial-gradient(ellipse at 50% 45%, #000 0%, transparent 70%); mask-image: radial-gradient(ellipse at 50% 45%, #000 0%, transparent 70%); }
+.f6-bar { position: absolute; left: 96px; right: 96px; top: 48px; height: 40px; display: flex; align-items: center; justify-content: space-between; font: 700 20px/1 "JetBrains Mono", monospace; letter-spacing: .18em; text-transform: uppercase; color: rgba(255,255,255,.72); border-bottom: 2px solid rgba(241,187,62,.55); padding-bottom: 14px; }
+.f6-bar b { color: #F1BB3E; font-weight: 700; }
+.f6-win { position: absolute; border-radius: 10px; overflow: hidden; background: #fff; box-shadow: 0 50px 110px -40px rgba(0,0,0,.75), 0 0 0 1px rgba(255,255,255,.10); }
+.f6-win img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+.f6-mono { font: 700 22px/1 "JetBrains Mono", monospace; letter-spacing: .16em; text-transform: uppercase; }
+.f6-pill { position: absolute; display: inline-flex; align-items: center; gap: 12px; padding: 14px 22px; border-radius: 999px; background: rgba(15,26,54,.88); border: 1.5px solid rgba(241,187,62,.65); color: #F1BB3E; font: 700 22px/1 "JetBrains Mono", monospace; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; box-shadow: 0 20px 40px -20px rgba(0,0,0,.6); }
+.f6-dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+
+.f6-win { position: absolute; transform-origin: 0 0; }
+.f6-paper { clip-path: none; }
+.f6-lib { left: 900px; top: 200px; width: 900px; height: 506px; opacity: 0; filter: brightness(.6); }
+.f6-hub { left: 280px; top: 128px; width: 1360px; height: 765px; }
+.f6-paper { left: 280px; top: 128px; width: 1360px; height: 765px; opacity: 0; }
+.f6-hlr { position: absolute; border-radius: 6px; background: rgba(241,187,62,.30); transform-origin: left center; opacity: 0; mix-blend-mode: multiply; }
+#f6-r1 { left: 425.0px; top: 131.8px; width: 425.0px; height: 21.2px; }
+#f6-r2 { left: 425.0px; top: 159.4px; width: 439.2px; height: 21.2px; }
+#f6-r3 { left: 425.0px; top: 187.0px; width: 425.0px; height: 41.1px; }
+.f6-btn { position: absolute; left: 933.6px; top: 304.6px; width: 87.8px; height: 24.8px; border-radius: 999px; box-shadow: 0 0 0 3px #F1BB3E; opacity: 0; }
+.f6-rip { position: absolute; left: 937.5px; top: 276.6px; width: 80px; height: 80px; border-radius: 50%; border: 3px solid #F1BB3E; opacity: 0; }
+.f6-pills { position: absolute; left: 96px; top: 830px; display: flex; gap: 14px; }
+.f6-pp { position: relative; opacity: 0; }
+</style>
+<div data-hf-id="hf-x1q1" id="root" data-composition-id="06-research" data-width="1920" data-height="1080">
+  <div data-hf-id="hf-k0a0" class="clip f6-bg" id="f6-bg" data-start="0" data-duration="9.582" data-track-index="0"></div>
+  <div data-hf-id="hf-6bh5" class="clip f6-dots" id="f6-dots" data-start="0" data-duration="9.582" data-track-index="1"></div>
+  <div data-hf-id="hf-y2a5" class="clip f6-lib f6-win" id="f6-lib" data-start="0" data-duration="9.582" data-track-index="2"><img data-hf-id="hf-nutx" src="assets/web-research-library.png" alt=""></div><div data-hf-id="hf-6xgm" class="clip f6-hub f6-win" id="f6-hub" data-start="0" data-duration="9.582" data-track-index="3"><img data-hf-id="hf-0eip" src="assets/web-research-hub.png" alt=""></div><div data-hf-id="hf-ydyx" class="clip f6-paper f6-win" id="f6-paper" data-start="0" data-duration="9.582" data-track-index="4"><img data-hf-id="hf-y6db" src="assets/web-paper-body.png" alt=""><div data-hf-id="hf-li3j" class="f6-hlr" id="f6-r1"></div><div data-hf-id="hf-cu7o" class="f6-hlr" id="f6-r2"></div><div data-hf-id="hf-dlvh" class="f6-hlr" id="f6-r3"></div><div data-hf-id="hf-85fv" class="f6-btn"></div><div data-hf-id="hf-hedy" class="f6-rip"></div></div><div data-hf-id="hf-ujdv" class="clip f6-pills" id="f6-pills" data-start="0" data-duration="9.582" data-track-index="5"><span data-hf-id="hf-fdah" class="f6-pill f6-pp">✓ Peer-reviewed</span><span data-hf-id="hf-rhw3" class="f6-pill f6-pp">Free to read</span></div>
+  <div data-hf-id="hf-ubxq" class="clip f6-bar" id="f6-bar" data-start="0" data-duration="9.582" data-track-index="6"><span data-hf-id="hf-y2e1">Pakistan Strategic Forum</span><span data-hf-id="hf-uckh"><b data-hf-id="hf-ma2x">04 · Research</b></span></div>
+</div>
+<script>
+(function () {
+  const tl = gsap.timeline({ paused: true });
+  const q = (s) => document.querySelector('[data-composition-id="06-research"] ' + s);
+  const qa = (s) => document.querySelectorAll('[data-composition-id="06-research"] ' + s);
+
+  const hub = q('.f6-hub'), paper = q('.f6-paper'), lib = q('.f6-lib');
+  // Scene 1 — research hub rises; PEER-REVIEWED stamps
+  tl.fromTo(hub, { opacity: 0, y: 120 }, { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out' }, 0);
+  tl.fromTo(q('.f6-pp'), { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1, duration: 0.45, ease: 'power3.out' }, 2.3);
+  // Scene 2 — cut-the-curve: hub slides left and dims as the paper slides in; library peeks behind
+  tl.to(hub, { x: -520, scale: 0.84, opacity: 0.35, duration: 0.9, ease: 'power3.inOut' }, 3.0);
+  tl.fromTo(paper, { opacity: 0, x: 520 }, { opacity: 1, x: 0, duration: 0.9, ease: 'power3.inOut' }, 3.0);
+  tl.fromTo(lib, { opacity: 0, x: 140 }, { opacity: 0.55, x: 60, duration: 1.0, ease: 'power3.out' }, 3.2);
+  tl.fromTo(qa('.f6-pp')[1], { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1, duration: 0.45, ease: 'power3.out' }, 3.55);
+  // Scene 3 — zoom-to-target on key findings; highlight sweeps each finding
+  tl.to(paper, { ...{ x: -357.0, y: 120.0, scale: 1.6 }, duration: 0.9, ease: 'power3.inOut' }, 4.5);
+  ['#f6-r1', '#f6-r2', '#f6-r3'].forEach((s, i) => tl.fromTo(q(s), { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: 0.4, ease: 'power3.out' }, 4.95 + i * 0.4));
+  // Scene 4 — camera slides to the cite panel; a press ripple on Copy citation
+  tl.to(paper, { ...{ x: -1117.4, y: 7.7, scale: 1.75 }, duration: 0.9, ease: 'power3.inOut' }, 6.25);
+  tl.fromTo(q('.f6-btn'), { opacity: 0 }, { opacity: 1, duration: 0.3 }, 7.2);
+  tl.fromTo(q('.f6-rip'), { opacity: 0.9, scale: 0.3 }, { opacity: 0, scale: 1.6, duration: 0.7, ease: 'power2.out' }, 7.45);
+
+  tl.set({}, {}, 9.582);
+  window.__timelines = window.__timelines || {};
+  window.__timelines["06-research"] = tl;
+})();
+</script>
+</template>

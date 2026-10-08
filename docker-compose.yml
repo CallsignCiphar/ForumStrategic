@@ -1,0 +1,21 @@
+# Local infrastructure for PSF. Production uses a managed Postgres.
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: psf
+      POSTGRES_USER: psf_owner
+      POSTGRES_PASSWORD: ${POSTGRES_OWNER_PASSWORD:?set in .env}
+      POSTGRES_APP_PASSWORD: ${POSTGRES_APP_PASSWORD:?set in .env}
+    ports:
+      - "127.0.0.1:5433:5432" # bound to localhost only
+    volumes:
+      - psf-pg:/var/lib/postgresql/data
+      - ./infra/postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U psf_owner -d psf"]
+      interval: 5s
+      retries: 10
+volumes:
+  psf-pg:

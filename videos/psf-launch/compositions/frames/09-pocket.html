@@ -1,0 +1,64 @@
+<template>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<style>
+@font-face { font-family: "Source Serif 4"; src: url("assets/fonts/SourceSerif4-Variable.woff2") format("woff2"); font-weight: 200 900; font-style: normal; }
+@font-face { font-family: "Source Serif 4"; src: url("assets/fonts/SourceSerif4-Italic-Variable.woff2") format("woff2"); font-weight: 200 900; font-style: italic; }
+@font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/JetBrainsMono-400.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/JetBrainsMono-700.woff2") format("woff2"); font-weight: 700; }
+@font-face { font-family: "Inter"; src: url("assets/fonts/Inter-Variable.woff2") format("woff2"); font-weight: 100 900; }
+#root { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; color: #FFFFFF; font-family: "Source Serif 4", serif; }
+.f9-bg { position: absolute; inset: 0; background: radial-gradient(1200px 800px at 50% 42%, #24386E 0%, #1C2C59 45%, #0F1A36 100%); }
+.f9-dots { position: absolute; inset: 0; background-image: radial-gradient(rgba(241,187,62,.22) 1.2px, transparent 1.6px); background-size: 26px 26px; opacity: .18; -webkit-mask-image: radial-gradient(ellipse at 50% 45%, #000 0%, transparent 70%); mask-image: radial-gradient(ellipse at 50% 45%, #000 0%, transparent 70%); }
+.f9-bar { position: absolute; left: 96px; right: 96px; top: 48px; height: 40px; display: flex; align-items: center; justify-content: space-between; font: 700 20px/1 "JetBrains Mono", monospace; letter-spacing: .18em; text-transform: uppercase; color: rgba(255,255,255,.72); border-bottom: 2px solid rgba(241,187,62,.55); padding-bottom: 14px; }
+.f9-bar b { color: #F1BB3E; font-weight: 700; }
+.f9-win { position: absolute; border-radius: 10px; overflow: hidden; background: #fff; box-shadow: 0 50px 110px -40px rgba(0,0,0,.75), 0 0 0 1px rgba(255,255,255,.10); }
+.f9-win img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+.f9-mono { font: 700 22px/1 "JetBrains Mono", monospace; letter-spacing: .16em; text-transform: uppercase; }
+.f9-pill { position: absolute; display: inline-flex; align-items: center; gap: 12px; padding: 14px 22px; border-radius: 999px; background: rgba(15,26,54,.88); border: 1.5px solid rgba(241,187,62,.65); color: #F1BB3E; font: 700 22px/1 "JetBrains Mono", monospace; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; box-shadow: 0 20px 40px -20px rgba(0,0,0,.6); }
+.f9-dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+
+.f9-head { position: absolute; left: 150px; top: 330px; width: 760px; font-size: 104px; font-weight: 560; line-height: 1.02; letter-spacing: -0.025em; }
+.f9-w { display: inline-block; }
+.f9-sub { position: absolute; left: 154px; top: 600px; font: 700 26px/1 "JetBrains Mono", monospace; letter-spacing: .18em; text-transform: uppercase; color: #F1BB3E; }
+.f9-phone { position: absolute; left: 1180px; top: 60px; width: 393px; height: 820px; filter: drop-shadow(0 50px 70px rgba(0,0,0,.55)); }
+.f9-phone img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.f9-back { position: absolute; left: 930px; top: 120px; width: 338px; height: 705px; opacity: 0; filter: drop-shadow(0 40px 60px rgba(0,0,0,.5)) brightness(.8); transform-origin: 50% 100%; }
+.f9-back img { width: 100%; height: 100%; }
+.f9-note { position: absolute; left: 1150px; top: 120px; width: 450px; display: flex; gap: 16px; align-items: center; padding: 18px 20px; border-radius: 22px; background: rgba(250,251,253,.97); color: #0b1222; box-shadow: 0 24px 50px -16px rgba(0,0,0,.6); opacity: 0; }
+.f9-nd { width: 16px; height: 16px; border-radius: 50%; background: #F1BB3E; flex: none; box-shadow: 0 0 0 5px rgba(241,187,62,.25); }
+.f9-note b { display: block; font: 700 22px/1.2 "Inter", sans-serif; }
+.f9-note em { display: block; font: 500 17px/1.3 "Inter", sans-serif; font-style: normal; color: #4a5672; margin-top: 4px; }
+</style>
+<div data-hf-id="hf-pfh5" id="root" data-composition-id="09-pocket" data-width="1920" data-height="1080">
+  <div data-hf-id="hf-autk" class="clip f9-bg" id="f9-bg" data-start="0" data-duration="7.195" data-track-index="0"></div>
+  <div data-hf-id="hf-79rt" class="clip f9-dots" id="f9-dots" data-start="0" data-duration="7.195" data-track-index="1"></div>
+  <div data-hf-id="hf-jfak" class="clip f9-head" id="f9-head" data-start="0" data-duration="7.195" data-track-index="2"><span data-hf-id="hf-ntcj" class="f9-w">It</span> <span data-hf-id="hf-b771" class="f9-w">all</span> <span data-hf-id="hf-xa9k" class="f9-w">goes</span> <span data-hf-id="hf-xcsa" class="f9-w">with</span> <span data-hf-id="hf-ufn1" class="f9-w">you.</span></div><div data-hf-id="hf-v8ty" class="clip f9-sub" id="f9-sub" data-start="0" data-duration="7.195" data-track-index="3">Follow · Save · Get alerted</div><div data-hf-id="hf-ages" class="clip f9-back" id="f9-back" data-start="0" data-duration="7.195" data-track-index="4"><img data-hf-id="hf-6qun" src="assets/app-paper.png" alt=""></div><div data-hf-id="hf-krwp" class="clip f9-phone" id="f9-phone" data-start="0" data-duration="7.195" data-track-index="5"><img data-hf-id="hf-1jld" id="f9-p1" src="assets/app-today.png" alt=""><img data-hf-id="hf-s9nq" id="f9-p2" src="assets/app-atlas.png" alt=""><img data-hf-id="hf-hjve" id="f9-p3" src="assets/app-flash.png" alt=""></div><div data-hf-id="hf-p8ak" class="clip f9-note" id="f9-note" data-start="0" data-duration="7.195" data-track-index="6"><i data-hf-id="hf-e41y" class="f9-nd"></i><span data-hf-id="hf-uckh"><b data-hf-id="hf-jelp">Line of Control</b><em data-hf-id="hf-qpi6">New update on a flashpoint you follow</em></span></div>
+  <div data-hf-id="hf-xmyx" class="clip f9-bar" id="f9-bar" data-start="0" data-duration="7.195" data-track-index="7"><span data-hf-id="hf-y2e1">Pakistan Strategic Forum</span><span data-hf-id="hf-l73p"><b data-hf-id="hf-1foe">07 · Anywhere</b></span></div>
+</div>
+<script>
+(function () {
+  const tl = gsap.timeline({ paused: true });
+  const q = (s) => document.querySelector('[data-composition-id="09-pocket"] ' + s);
+  const qa = (s) => document.querySelectorAll('[data-composition-id="09-pocket"] ' + s);
+
+  const p1 = q('#f9-p1'), p2 = q('#f9-p2'), p3 = q('#f9-p3');
+  tl.set([p2, p3], { opacity: 0 }, 0);
+  // Scene 1 — phone rises; the line builds word by word
+  tl.fromTo(q('.f9-phone'), { opacity: 0, y: 220 }, { opacity: 1, y: 0, duration: 1.0, ease: 'power3.out' }, 0.05);
+  tl.fromTo(qa('.f9-w'), { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out', stagger: 0.16 }, 0.3);
+  // Scene 2 — follow a flashpoint: Atlas, then the flashpoint itself; a notification slides down
+  tl.set(p2, { opacity: 1 }, 1.85);
+  tl.set(p3, { opacity: 1 }, 2.45);
+  tl.fromTo(q('.f9-note'), { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.55, ease: 'power3.out' }, 2.75);
+  tl.fromTo(q('.f9-sub'), { opacity: 0 }, { opacity: 1, duration: 0.5 }, 2.0);
+  // Scene 3 — save a paper: a second phone tilts in behind
+  tl.fromTo(q('.f9-back'), { opacity: 0, x: 80, rotation: 0 }, { opacity: 1, x: 0, rotation: -8, duration: 0.8, ease: 'power3.out' }, 3.15);
+  // Scene 4 — the alert glows once; hold
+  tl.to(q('.f9-note'), { boxShadow: '0 0 0 3px #F1BB3E, 0 0 50px 10px rgba(241,187,62,.45)', duration: 0.5, ease: 'power2.out' }, 4.6);
+
+  tl.set({}, {}, 7.195);
+  window.__timelines = window.__timelines || {};
+  window.__timelines["09-pocket"] = tl;
+})();
+</script>
+</template>

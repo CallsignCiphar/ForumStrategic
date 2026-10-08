@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "preferences": {
+    "aspect": {
+      "value": "1920x1080",
+      "confirmed_in": [
+        "psf-launch"
+      ],
+      "updated_at": "2026-10-08T03:02:37.711Z"
+    },
+    "destination": {
+      "value": "youtube",
+      "confirmed_in": [
+        "psf-launch"
+      ],
+      "updated_at": "2026-10-08T03:02:41.908Z"
+    },
+    "language": {
+      "value": "en",
+      "confirmed_in": [
+        "psf-launch"
+      ],
+      "updated_at": "2026-10-08T03:02:41.949Z"
+    },
+    "flow": {
+      "value": "automation",
+      "confirmed_in": [
+        "psf-launch"
+      ],
+      "updated_at": "2026-10-08T03:02:41.989Z"
+    },
+    "storyboard": {
+      "value": "no",
+      "confirmed_in": [
+        "psf-launch"
+      ],
+      "updated_at": "2026-10-08T03:02:42.030Z"
+    },
+    "voice": {
+      "value": "bm_george",
+      "confirmed_in": [
+        "psf-launch"
+      ],
+      "updated_at": "2026-10-08T03:02:42.071Z"
+    },
+    "style_preset.product-launch-video": {
+      "value": "editorial-forest",
+      "confirmed_in": [
+        "psf-launch"
+      ],
+      "updated_at": "2026-10-08T03:09:21.660Z"
+    }
+  },
+  "sightings": {}
+}

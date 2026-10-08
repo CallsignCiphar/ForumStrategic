@@ -1,0 +1,199 @@
+[
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://pakstrategic.com/ksew-expansion-and-its-role-in-pakistan-navy-modernization/#article",
+        "isPartOf": {
+          "@id": "https://pakstrategic.com/ksew-expansion-and-its-role-in-pakistan-navy-modernization/"
+        },
+        "author": {
+          "name": "Taimur Hassan",
+          "@id": "https://pakstrategic.com/#/schema/person/cde64ec39db00a537e0e6553567b4bc7"
+        },
+        "headline": "KS&#038;EW Expansion and its Role in Pakistan Navy Modernization",
+        "datePublished": "2023-02-21T06:28:01+00:00",
+        "dateModified": "2023-02-21T06:29:11+00:00",
+        "mainEntityOfPage": {
+          "@id": "https://pakstrategic.com/ksew-expansion-and-its-role-in-pakistan-navy-modernization/"
+        },
+        "wordCount": 1084,
+        "commentCount": 0,
+        "publisher": {
+          "@id": "https://pakstrategic.com/#organization"
+        },
+        "image": {
+          "@id": "https://pakstrategic.com/ksew-expansion-and-its-role-in-pakistan-navy-modernization/#primaryimage"
+        },
+        "thumbnailUrl": "https://pakstrategic.com/wp-content/uploads/2023/02/KSEW.jpg",
+        "articleSection": [
+          "Blogs",
+          "Published Blogs",
+          "Sea",
+          "Sea Based Systems"
+        ],
+        "inLanguage": "en",
+        "potentialAction": [
+          {
+            "@type": "CommentAction",
+            "name": "Comment",
+            "target": [
+              "https://pakstrategic.com/ksew-expansion-and-its-role-in-pakistan-navy-modernization/#respond"
+            ]
+          }
+        ]
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://pakstrategic.com/ksew-expansion-and-its-role-in-pakistan-navy-modernization/",
+        "url": "https://pakstrategic.com/ksew-expansion-and-its-role-in-pakistan-navy-modernization/",
+        "name": "KS&EW Expansion and its Role in Pakistan Navy Modernization - Pakistan Strategic Forum",
+        "isPartOf": {
+          "@id": "https://pakstrategic.com/#website"
+        },
+        "primaryImageOfPage": {
+          "@id": "https://pakstrategic.com/ksew-expansion-and-its-role-in-pakistan-navy-modernization/#primaryimage"
+        },
+        "image": {
+          "@id": "https://pakstrategic.com/ksew-expansion-and-its-role-in-pakistan-navy-modernization/#primaryimage"
+        },
+        "thumbnailUrl": "https://pakstrategic.com/wp-content/uploads/2023/02/KSEW.jpg",
+        "datePublished": "2023-02-21T06:28:01+00:00",
+        "dateModified": "2023-02-21T06:29:11+00:00",
+        "description": "This article takes a comprehensive look at the expansion of KS&EW (Karachi Shipyard & Engineering Works) and the role it played upon the Pakistan Navy Modernization drive",
+        "breadcrumb": {
+          "@id": "https://pakstrategic.com/ksew-expansion-and-its-role-in-pakistan-navy-modernization/#breadcrumb"
+        },
+        "inLanguage": "en",
+        "potentialAction": [
+          {
+            "@type": "ReadAction",
+            "target": [
+              "https://pakstrategic.com/ksew-expansion-and-its-role-in-pakistan-navy-modernization/"
+            ]
+          }
+        ]
+      },
+      {
+        "@type": "ImageObject",
+        "inLanguage": "en",
+        "@id": "https://pakstrategic.com/ksew-expansion-and-its-role-in-pakistan-navy-modernization/#primaryimage",
+        "url": "https://pakstrategic.com/wp-content/uploads/2023/02/KSEW.jpg",
+        "contentUrl": "https://pakstrategic.com/wp-content/uploads/2023/02/KSEW.jpg",
+        "width": 640,
+        "height": 393
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://pakstrategic.com/ksew-expansion-and-its-role-in-pakistan-navy-modernization/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://pakstrategic.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "KS&#038;EW Expansion and its Role in Pakistan Navy Modernization"
+          }
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://pakstrategic.com/#website",
+        "url": "https://pakstrategic.com/",
+        "name": "Pakistan Strategic Forum",
+        "description": "Defense",
+        "publisher": {
+          "@id": "https://pakstrategic.com/#organization"
+        },
+        "potentialAction": [
+          {
+            "@type": "SearchAction",
+            "target": {
+              "@type": "EntryPoint",
+              "urlTemplate": "https://pakstrategic.com/?s={search_term_string}"
+            },
+            "query-input": "required name=search_term_string"
+          }
+        ],
+        "inLanguage": "en"
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://pakstrategic.com/#organization",
+        "name": "Pakistan Strategic Forum",
+        "alternateName": "PSF",
+        "url": "https://pakstrategic.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "inLanguage": "en",
+          "@id": "https://pakstrategic.com/#/schema/logo/image/",
+          "url": "https://pakstrategic.com/wp-content/uploads/2023/09/logo.png",
+          "contentUrl": "https://pakstrategic.com/wp-content/uploads/2023/09/logo.png",
+          "width": 2400,
+          "height": 2400,
+          "caption": "Pakistan Strategic Forum"
+        },
+        "image": {
+          "@id": "https://pakstrategic.com/#/schema/logo/image/"
+        },
+        "sameAs": [
+          "https://web.facebook.com/pakistanstrategicforum",
+          "https://twitter.com/ForumStrategic",
+          "https://www.youtube.com/channel/UCRsv6A7VkcqZwUJZoha7R1Q"
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://pakstrategic.com/#/schema/person/cde64ec39db00a537e0e6553567b4bc7",
+        "name": "Taimur Hassan",
+        "image": {
+          "@type": "ImageObject",
+          "inLanguage": "en",
+          "@id": "https://pakstrategic.com/#/schema/person/image/",
+          "url": "https://secure.gravatar.com/avatar/40036b026403b3d5a3ca6eef1e075760?s=96&d=mm&r=g",
+          "contentUrl": "https://secure.gravatar.com/avatar/40036b026403b3d5a3ca6eef1e075760?s=96&d=mm&r=g",
+          "caption": "Taimur Hassan"
+        },
+        "url": "https://pakstrategic.com/author/blitzfalcon/"
+      }
+    ]
+  },
+  {
+    "@context": "http://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "item": {
+          "@type": "WebSite",
+          "@id": "https://pakstrategic.com/",
+          "name": "Home"
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "item": {
+          "@type": "WebPage",
+          "@id": "https://pakstrategic.com/category/blogs/",
+          "name": "Blogs"
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "item": {
+          "@type": "WebPage",
+          "@id": "https://pakstrategic.com/ksew-expansion-and-its-role-in-pakistan-navy-modernization/",
+          "name": "KS&#038;EW Expansion and its Role in Pakistan Navy Modernization"
+        }
+      }
+    ]
+  }
+]

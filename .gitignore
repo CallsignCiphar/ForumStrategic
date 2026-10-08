@@ -1,0 +1,19 @@
+node_modules
+.next
+out
+*.tsbuildinfo
+next-env.d.ts
+.env
+.env*.local
+.DS_Store
+*.local.md
+
+# Large or regenerable media (kept on disk, not in git)
+videos/psf-launch/renders/
+videos/psf-launch/capture/
+videos/psf-launch/snapshots/
+# Raw scrape (280 MB, not read by the apps; catalog/ and posts/ are). Back it up separately.
+articles/scraped_articles/
+# Local tooling
+.claude/
+*.log

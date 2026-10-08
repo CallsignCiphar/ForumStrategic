@@ -1,0 +1,91 @@
+import type { ArticleSummary, Topic } from "@psf/contracts";
+import type { NavGroup } from "@/components/Header";
+import { FLASHPOINTS } from "@/mock/flashpoints";
+import { PAPERS } from "@/mock/research";
+import { TRACKERS } from "@/mock/trackers";
+import { articleHref, topicHref } from "./site";
+
+const feature = (a: ArticleSummary | undefined, kicker: string): NavGroup["featured"] =>
+  a ? { kicker, title: a.title, href: articleHref(a.slug), image: a.image?.url ?? null, meta: a.format } : undefined;
+
+/** Main navigation. Each section opens a mega-panel: its parts, how much is in each, and one story to start with. */
+export function primaryNav(topics: Topic[], articles: ArticleSummary[] = []): NavGroup[] {
+  const newest = [...articles].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+  const active = FLASHPOINTS.filter((f) => f.status === "Active conflict").length;
+  return [
+    { label: "Latest", href: "/latest" },
+    {
+      label: "Topics",
+      href: "/topics",
+      intro: "Defence, geopolitics, national affairs and history — every part of Pakistan’s strategic picture.",
+      count: articles.length,
+      featured: feature(newest.find((a) => a.image), "Latest story"),
+      columns: topics.map((t) => {
+        const inTopic = newest.filter((a) => a.topic.slug === t.slug);
+        return {
+          label: t.name,
+          href: topicHref(t.slug),
+          count: inTopic.length,
+          children: t.subtopics.map((s) => ({
+            label: s.name,
+            href: topicHref(t.slug, s.slug),
+            icon: s.slug,
+            count: inTopic.filter((a) => a.topic.subtopic?.slug === s.slug).length,
+          })),
+        };
+      }),
+      // Flat list keeps the mobile menu and current-section detection working.
+      children: topics.map((t) => ({ label: t.name, href: topicHref(t.slug), icon: t.subtopics[0]?.slug })),
+      match: ["/topics"],
+    },
+    {
+      label: "Atlas",
+      href: "/atlas",
+      intro: "A live world map of conflicts, tensions and flashpoints — each connected to the reporting that explains it.",
+      featured: { kicker: "On the map", title: `${FLASHPOINTS.length} flashpoints tracked, ${active} rated active conflict`, href: "/atlas", image: "/atlas/preview.svg", meta: "Interactive world map", art: "map" },
+      children: [
+        { label: "World flashpoints", href: "/atlas", description: "Every conflict and tension zone we follow, rated by severity.", icon: "globe" },
+        { label: "South Asia", href: "/atlas?region=south-asia", description: "Pakistan’s borders, Kashmir and the Afghan frontier, up close.", icon: "pin" },
+        { label: "Middle East", href: "/atlas?region=middle-east", description: "Gaza, the Red Sea, Iran and the Gulf.", icon: "pin" },
+        { label: "Our coverage", href: "/atlas?layer=coverage", description: "Every PSF story, pinned where it happened.", icon: "layers" },
+      ],
+    },
+    {
+      label: "Trackers",
+      href: "/trackers",
+      intro: "Developing stories, followed update by update — statements, reporting, OSINT and analysis on one living page.",
+      featured: { kicker: "Following now", title: TRACKERS[0].title, href: `/trackers/${TRACKERS[0].slug}`, image: null, meta: `${TRACKERS[0].entries.length} updates`, art: "pulse" },
+      children: TRACKERS.map((t) => ({ label: t.title, href: `/trackers/${t.slug}`, description: t.status === "Developing" ? "Developing story" : `${t.status} · ${t.entries.length} updates`, icon: t.status === "Developing" ? "live" : "timeline" })),
+    },
+    {
+      label: "Research",
+      href: "/research",
+      intro: "Peer-reviewed papers, policy briefs and open-source investigations — free to read, easy to cite.",
+      featured: { kicker: "Current issue", title: "Capability and resilience — Volume 1, Issue 2", href: "/research/library?issue=v1n2", image: null, meta: `${PAPERS.length} papers in the library`, art: "paper" },
+      columns: [
+        { label: "Discover", href: "/research/library", children: [
+          { label: "Research library", href: "/research/library", icon: "paper", count: PAPERS.length },
+          { label: "OSINT reports", href: "/osint", icon: "osint" },
+          { label: "Knowledge base", href: "/knowledge", icon: "book" },
+          { label: "My library", href: "/research/saved", icon: "layers" },
+        ] },
+        { label: "Publish", href: "/research/guidelines", children: [
+          { label: "Calls for papers", href: "/research/calls", icon: "live" },
+          { label: "Author guidelines", href: "/research/guidelines", icon: "timeline" },
+          { label: "Emerging Scholars", href: "/research/calls#emerging-scholars-2027", icon: "profiles" },
+        ] },
+        { label: "People", href: "/research/scholars", children: [
+          { label: "Scholars", href: "/research/scholars", icon: "people" },
+          { label: "Editorial board", href: "/editorial-board", icon: "security" },
+        ] },
+      ],
+      children: [
+        { label: "Research hub", href: "/research", icon: "paper" },
+        { label: "Library", href: "/research/library", icon: "osint" },
+        { label: "Calls for papers", href: "/research/calls", icon: "live" },
+        { label: "Scholars", href: "/research/scholars", icon: "people" },
+      ],
+      match: ["/research", "/osint", "/knowledge", "/editorial-board"],
+    },
+  ];
+}

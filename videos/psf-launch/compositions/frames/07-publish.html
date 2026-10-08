@@ -1,0 +1,72 @@
+<template>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<style>
+@font-face { font-family: "Source Serif 4"; src: url("assets/fonts/SourceSerif4-Variable.woff2") format("woff2"); font-weight: 200 900; font-style: normal; }
+@font-face { font-family: "Source Serif 4"; src: url("assets/fonts/SourceSerif4-Italic-Variable.woff2") format("woff2"); font-weight: 200 900; font-style: italic; }
+@font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/JetBrainsMono-400.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/JetBrainsMono-700.woff2") format("woff2"); font-weight: 700; }
+@font-face { font-family: "Inter"; src: url("assets/fonts/Inter-Variable.woff2") format("woff2"); font-weight: 100 900; }
+#root { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; color: #FFFFFF; font-family: "Source Serif 4", serif; }
+.f7-bg { position: absolute; inset: 0; background: radial-gradient(1200px 800px at 50% 42%, #24386E 0%, #1C2C59 45%, #0F1A36 100%); }
+.f7-dots { position: absolute; inset: 0; background-image: radial-gradient(rgba(241,187,62,.22) 1.2px, transparent 1.6px); background-size: 26px 26px; opacity: .18; -webkit-mask-image: radial-gradient(ellipse at 50% 45%, #000 0%, transparent 70%); mask-image: radial-gradient(ellipse at 50% 45%, #000 0%, transparent 70%); }
+.f7-bar { position: absolute; left: 96px; right: 96px; top: 48px; height: 40px; display: flex; align-items: center; justify-content: space-between; font: 700 20px/1 "JetBrains Mono", monospace; letter-spacing: .18em; text-transform: uppercase; color: rgba(255,255,255,.72); border-bottom: 2px solid rgba(241,187,62,.55); padding-bottom: 14px; }
+.f7-bar b { color: #F1BB3E; font-weight: 700; }
+.f7-win { position: absolute; border-radius: 10px; overflow: hidden; background: #fff; box-shadow: 0 50px 110px -40px rgba(0,0,0,.75), 0 0 0 1px rgba(255,255,255,.10); }
+.f7-win img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+.f7-mono { font: 700 22px/1 "JetBrains Mono", monospace; letter-spacing: .16em; text-transform: uppercase; }
+.f7-pill { position: absolute; display: inline-flex; align-items: center; gap: 12px; padding: 14px 22px; border-radius: 999px; background: rgba(15,26,54,.88); border: 1.5px solid rgba(241,187,62,.65); color: #F1BB3E; font: 700 22px/1 "JetBrains Mono", monospace; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; box-shadow: 0 20px 40px -20px rgba(0,0,0,.6); }
+.f7-dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+
+.f7-track { position: absolute; left: 260px; right: 260px; top: 132px; height: 70px; display: flex; justify-content: space-between; }
+.f7-line { position: absolute; left: 30px; right: 30px; top: 11px; height: 3px; background: rgba(255,255,255,.18); }
+.f7-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; background: #F1BB3E; transform-origin: left center; }
+.f7-st { position: relative; width: 60px; height: 70px; display: grid; justify-items: center; }
+.f7-sd { width: 24px; height: 24px; border-radius: 50%; background: #0F1A36; border: 3px solid rgba(255,255,255,.35); display: block; }
+.f7-st span { position: absolute; top: 40px; left: -70px; width: 200px; text-align: center; font: 700 17px/1 "JetBrains Mono", monospace; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; color: rgba(255,255,255,.7); }
+.f7-win { position: absolute; width: 780px; height: 439px; }
+.f7-c1 { left: 110px; top: 300px; }
+.f7-c2 { left: 570px; top: 350px; }
+.f7-c3 { left: 1030px; top: 400px; overflow: visible !important; }
+.f7-c3 img { border-radius: 10px; }
+.f7-seal { position: absolute !important; right: -24px; top: -26px; opacity: 0; background: #1C2C59 !important; }
+.f7-pipe { left: 338px; top: 236px; width: 1244px; height: 700px; opacity: 0; height: 650px; }
+.f7-tag { position: absolute; left: 110px; top: 760px; font: 700 26px/1 "JetBrains Mono", monospace; letter-spacing: .2em; text-transform: uppercase; color: #F1BB3E; }
+</style>
+<div data-hf-id="hf-gobj" id="root" data-composition-id="07-publish" data-width="1920" data-height="1080" data-duration="10.125">
+  <div data-hf-id="hf-1rb1" class="clip f7-bg" id="f7-bg" data-start="0" data-duration="10.125" data-track-index="0"></div>
+  <div data-hf-id="hf-g3m6" class="clip f7-dots" id="f7-dots" data-start="0" data-duration="10.125" data-track-index="1"></div>
+  <div data-hf-id="hf-a6cd" class="clip f7-track" id="f7-track" data-start="0" data-duration="10.125" data-track-index="2"><div data-hf-id="hf-qwhg" class="f7-line"><div data-hf-id="hf-8bih" class="f7-fill"></div></div><div data-hf-id="hf-6q2j" class="f7-st"><i data-hf-id="hf-h287" class="f7-sd"></i><span data-hf-id="hf-wu6u">Submitted</span></div><div data-hf-id="hf-zha3" class="f7-st"><i data-hf-id="hf-3t0n" class="f7-sd"></i><span data-hf-id="hf-xmh0">Desk check</span></div><div data-hf-id="hf-z2z2" class="f7-st"><i data-hf-id="hf-3epm" class="f7-sd"></i><span data-hf-id="hf-dwxz">Peer review</span></div><div data-hf-id="hf-yoo1" class="f7-st"><i data-hf-id="hf-30el" class="f7-sd"></i><span data-hf-id="hf-8ksl">Revisions</span></div><div data-hf-id="hf-u8dw" class="f7-st"><i data-hf-id="hf-5sjs" class="f7-sd"></i><span data-hf-id="hf-r6sq">Approval</span></div><div data-hf-id="hf-tu2v" class="f7-st"><i data-hf-id="hf-5e8r" class="f7-sd"></i><span data-hf-id="hf-q0zh">Published</span></div></div><div data-hf-id="hf-xkws" class="clip f7-c1 f7-win" id="f7-c1" data-start="0" data-duration="10.125" data-track-index="3"><img data-hf-id="hf-kco5" src="assets/studio-new-sub.png" alt=""></div><div data-hf-id="hf-hd95" class="clip f7-c2 f7-win" id="f7-c2" data-start="0" data-duration="10.125" data-track-index="4"><img data-hf-id="hf-safc" src="assets/studio-contrib-dash.png" alt=""></div><div data-hf-id="hf-c9fm" class="clip f7-c3 f7-win" id="f7-c3" data-start="0" data-duration="10.125" data-track-index="5"><img data-hf-id="hf-esxp" src="assets/studio-reviews.png" alt=""><span data-hf-id="hf-inf2" class="f7-seal f7-pill">Double-blind</span></div><div data-hf-id="hf-t3s5" class="clip f7-pipe f7-win" id="f7-pipe" data-start="0" data-duration="10.125" data-track-index="6"><img data-hf-id="hf-yv8m" src="assets/studio-pipeline.png" alt=""></div><div data-hf-id="hf-s1fs" class="clip f7-tag" id="f7-tag" data-start="0" data-duration="10.125" data-track-index="7">Submit</div>
+  <div data-hf-id="hf-7l0h" class="clip f7-bar" id="f7-bar" data-start="0" data-duration="10.125" data-track-index="8"><span data-hf-id="hf-y2e1">Pakistan Strategic Forum</span><span data-hf-id="hf-uckh"><b data-hf-id="hf-v960">05 · Publish</b></span></div>
+</div>
+<script>
+(function () {
+  const tl = gsap.timeline({ paused: true });
+  const q = (s) => document.querySelector('[data-composition-id="07-publish"] ' + s);
+  const qa = (s) => document.querySelectorAll('[data-composition-id="07-publish"] ' + s);
+
+  const dots = qa('.f7-sd'), labels = qa('.f7-st span');
+  tl.set(q('.f7-fill'), { scaleX: 0 }, 0);
+  const lightTo = (n, t) => { for (let i = 0; i < n; i++) { tl.to(dots[i], { background: '#F1BB3E', borderColor: '#F1BB3E', duration: 0.25 }, t + i * 0.08); tl.to(labels[i], { color: '#F7D993', duration: 0.25 }, t + i * 0.08); } tl.to(q('.f7-fill'), { scaleX: (n - 1) / 5, duration: 0.6, ease: 'power3.out' }, t); };
+  // Scene 1 — the submission editor card slides in; SUBMIT types beneath
+  tl.fromTo(q('.f7-c1'), { opacity: 0, x: -140, rotationY: 12 }, { opacity: 1, x: 0, rotationY: 0, duration: 0.8, ease: 'power3.out' }, 0.2);
+  tl.fromTo(q('.f7-tag'), { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.9);
+  tl.fromTo(qa('.f7-st'), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power3.out', stagger: 0.06 }, 0.6);
+  lightTo(1, 1.2);
+  // Scene 2 — the contributor dashboard stacks in; stages fill to peer review
+  tl.fromTo(q('.f7-c2'), { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, 2.75);
+  lightTo(3, 3.0);
+  // Scene 3 — the reviewer's queue lands in front; DOUBLE-BLIND seal stamps
+  tl.fromTo(q('.f7-c3'), { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, 4.6);
+  tl.fromTo(q('.f7-seal'), { opacity: 0, scale: 1.5, rotation: -8 }, { opacity: 1, scale: 1, rotation: -4, duration: 0.45, ease: 'power3.out' }, 5.35);
+  lightTo(5, 5.6);
+  // Scene 4 — cards scale-swap into the pipeline board; the final stage fills gold
+  tl.to([q('.f7-c1'), q('.f7-c2'), q('.f7-c3'), q('.f7-tag')], { opacity: 0, scale: 0.82, duration: 0.55, ease: 'power3.in' }, 6.1);
+  tl.fromTo(q('.f7-pipe'), { opacity: 0, scale: 0.86 }, { opacity: 1, scale: 1, duration: 0.8, ease: 'power3.out' }, 6.35);
+  lightTo(6, 7.4);
+
+  tl.set({}, {}, 9.625);
+  window.__timelines = window.__timelines || {};
+  window.__timelines["07-publish"] = tl;
+})();
+</script>
+</template>

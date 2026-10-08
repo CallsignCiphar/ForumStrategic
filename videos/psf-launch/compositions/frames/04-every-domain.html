@@ -1,0 +1,67 @@
+<template>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<style>
+@font-face { font-family: "Source Serif 4"; src: url("assets/fonts/SourceSerif4-Variable.woff2") format("woff2"); font-weight: 200 900; font-style: normal; }
+@font-face { font-family: "Source Serif 4"; src: url("assets/fonts/SourceSerif4-Italic-Variable.woff2") format("woff2"); font-weight: 200 900; font-style: italic; }
+@font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/JetBrainsMono-400.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/JetBrainsMono-700.woff2") format("woff2"); font-weight: 700; }
+@font-face { font-family: "Inter"; src: url("assets/fonts/Inter-Variable.woff2") format("woff2"); font-weight: 100 900; }
+#root { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; color: #FFFFFF; font-family: "Source Serif 4", serif; }
+.f4-bg { position: absolute; inset: 0; background: radial-gradient(1200px 800px at 50% 42%, #24386E 0%, #1C2C59 45%, #0F1A36 100%); }
+.f4-dots { position: absolute; inset: 0; background-image: radial-gradient(rgba(241,187,62,.22) 1.2px, transparent 1.6px); background-size: 26px 26px; opacity: .18; -webkit-mask-image: radial-gradient(ellipse at 50% 45%, #000 0%, transparent 70%); mask-image: radial-gradient(ellipse at 50% 45%, #000 0%, transparent 70%); }
+.f4-bar { position: absolute; left: 96px; right: 96px; top: 48px; height: 40px; display: flex; align-items: center; justify-content: space-between; font: 700 20px/1 "JetBrains Mono", monospace; letter-spacing: .18em; text-transform: uppercase; color: rgba(255,255,255,.72); border-bottom: 2px solid rgba(241,187,62,.55); padding-bottom: 14px; }
+.f4-bar b { color: #F1BB3E; font-weight: 700; }
+.f4-win { position: absolute; border-radius: 10px; overflow: hidden; background: #fff; box-shadow: 0 50px 110px -40px rgba(0,0,0,.75), 0 0 0 1px rgba(255,255,255,.10); }
+.f4-win img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+.f4-mono { font: 700 22px/1 "JetBrains Mono", monospace; letter-spacing: .16em; text-transform: uppercase; }
+.f4-pill { position: absolute; display: inline-flex; align-items: center; gap: 12px; padding: 14px 22px; border-radius: 999px; background: rgba(15,26,54,.88); border: 1.5px solid rgba(241,187,62,.65); color: #F1BB3E; font: 700 22px/1 "JetBrains Mono", monospace; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; box-shadow: 0 20px 40px -20px rgba(0,0,0,.6); }
+.f4-dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+
+.f4-cam { position: absolute; inset: 0; }
+#f4-win { left: 260px; top: 118px; width: 1400px; height: 788px; transform-origin: 0 0; }
+.f4-hl { position: absolute; border-radius: 8px; background: rgba(241,187,62,.28); box-shadow: inset 0 0 0 2px rgba(216,166,42,.9); transform-origin: left center; opacity: 0; }
+.f4-new { position: absolute !important; left: 554.2px; top: 256.7px; transform-origin: left center; opacity: 0; font-size: 15px !important; padding: 8px 14px !important; background: #1C2C59 !important; }
+.f4-cur { position: absolute; left: 0; top: 0; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; border: 3px solid #F1BB3E; background: rgba(241,187,62,.18); box-shadow: 0 6px 18px rgba(0,0,0,.35); opacity: 0; }
+.f4-cur i { position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; margin: -4px; border-radius: 50%; background: #1C2C59; }
+</style>
+<div data-hf-id="hf-8ysk" id="root" data-composition-id="04-every-domain" data-width="1920" data-height="1080" data-duration="8.93">
+  <div data-hf-id="hf-cnte" class="clip f4-bg" id="f4-bg" data-start="0" data-duration="8.93" data-track-index="0"></div>
+  <div data-hf-id="hf-gi6l" class="clip f4-dots" id="f4-dots" data-start="0" data-duration="8.93" data-track-index="1"></div>
+  <div data-hf-id="hf-h73w" class="clip f4-cam" id="f4-cam" data-start="0" data-duration="8.93" data-track-index="2"><div data-hf-id="hf-kbs2" class="f4-win" id="f4-win"><img data-hf-id="hf-cd2y" src="assets/web-topics-menu.png" alt=""><div data-hf-id="hf-td7e" class="f4-hl" id="f4-hl-land" style="left:403.2px;top:110.8px;width:140.0px;height:32.1px"></div><div data-hf-id="hf-xm9m" class="f4-hl" id="f4-hl-air" style="left:403.2px;top:141.5px;width:140.0px;height:32.1px"></div><div data-hf-id="hf-wbzn" class="f4-hl" id="f4-hl-sea" style="left:403.2px;top:172.1px;width:140.0px;height:32.1px"></div><div data-hf-id="hf-2hy7" class="f4-hl" id="f4-hl-strat" style="left:403.2px;top:204.2px;width:140.0px;height:40.8px"></div><div data-hf-id="hf-fjab" class="f4-hl" id="f4-hl-cyber" style="left:403.2px;top:247.2px;width:140.0px;height:40.8px"></div><span data-hf-id="hf-ed9m" class="f4-new f4-pill">New domain</span><div data-hf-id="hf-6t22" class="f4-cur" id="f4-cur"><i data-hf-id="hf-wt6k"></i></div></div></div>
+  <div data-hf-id="hf-zrup" class="clip f4-bar" id="f4-bar" data-start="0" data-duration="8.93" data-track-index="3"><span data-hf-id="hf-y2e1">Pakistan Strategic Forum</span><span data-hf-id="hf-uckh"><b data-hf-id="hf-a8av">02 · Every domain</b></span></div>
+</div>
+<script>
+(function () {
+  const tl = gsap.timeline({ paused: true });
+  const q = (s) => document.querySelector('[data-composition-id="04-every-domain"] ' + s);
+  const qa = (s) => document.querySelectorAll('[data-composition-id="04-every-domain"] ' + s);
+
+  const win = q('#f4-win'), cur = q('#f4-cur');
+  tl.fromTo(win, { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, 0);
+  // Scene 1 — designed cursor glides to Topics and clicks
+  tl.fromTo(cur, { opacity: 0, x: 875.0, y: 379.2 }, { opacity: 1, x: 875.0, y: 379.2, duration: 0.3 }, 0.4);
+  tl.to(cur, { x: 635.8, y: 24.8, duration: 0.9, ease: 'power3.inOut' }, 0.6);
+  tl.to(cur, { scale: 0.82, duration: 0.1, ease: 'power2.in' }, 1.5);
+  tl.to(cur, { scale: 1, duration: 0.25, ease: 'power3.out' }, 1.6);
+  // Scene 2 — zoom-to-target onto the Defence column; rows light up as named
+  tl.to(win, { x: -112.86500000000001, y: -8, scale: 1.55, duration: 1.3, ease: 'power3.inOut' }, 1.85);
+  const hits = [['#f4-hl-land', 437.5, 126.9, 2.7], ['#f4-hl-air', 437.5, 157.5, 3.25], ['#f4-hl-sea', 437.5, 188.1, 3.8], ['#f4-hl-strat', 459.4, 224.6, 4.4]];
+  hits.forEach(([sel, x, y, t]) => {
+    tl.to(cur, { x, y, duration: 0.35, ease: 'power3.out' }, t - 0.3);
+    tl.fromTo(q(sel), { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: 0.35, ease: 'power3.out' }, t);
+    tl.to(q(sel), { opacity: 0.45, duration: 0.4 }, t + 0.5);
+  });
+  // Scene 3 — cyber & information lights strongest, NEW DOMAIN pops, camera eases back
+  tl.to(cur, { x: 466.7, y: 267.6, duration: 0.4, ease: 'power3.out' }, 5.5);
+  tl.fromTo(q('#f4-hl-cyber'), { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: 0.4, ease: 'power3.out' }, 5.8);
+  tl.set(q('#f4-hl-cyber'), { background: 'rgba(241,187,62,.45)' }, 5.8);
+  tl.fromTo(q('.f4-new'), { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.5, ease: 'power3.out' }, 6.1);
+  tl.to(win, { x: -10.790000000000077, y: -4, scale: 1.3, duration: 1.4, ease: 'power3.inOut' }, 6.4);
+  tl.to(cur, { opacity: 0, duration: 0.4 }, 6.6);
+
+  tl.set({}, {}, 8.430);
+  window.__timelines = window.__timelines || {};
+  window.__timelines["04-every-domain"] = tl;
+})();
+</script>
+</template>

@@ -1,0 +1,76 @@
+<template>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<style>
+@font-face { font-family: "Source Serif 4"; src: url("assets/fonts/SourceSerif4-Variable.woff2") format("woff2"); font-weight: 200 900; font-style: normal; }
+@font-face { font-family: "Source Serif 4"; src: url("assets/fonts/SourceSerif4-Italic-Variable.woff2") format("woff2"); font-weight: 200 900; font-style: italic; }
+@font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/JetBrainsMono-400.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/JetBrainsMono-700.woff2") format("woff2"); font-weight: 700; }
+@font-face { font-family: "Inter"; src: url("assets/fonts/Inter-Variable.woff2") format("woff2"); font-weight: 100 900; }
+#root { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; color: #FFFFFF; font-family: "Source Serif 4", serif; }
+.f1-bg { position: absolute; inset: 0; background: radial-gradient(1200px 800px at 50% 42%, #24386E 0%, #1C2C59 45%, #0F1A36 100%); }
+.f1-dots { position: absolute; inset: 0; background-image: radial-gradient(rgba(241,187,62,.22) 1.2px, transparent 1.6px); background-size: 26px 26px; opacity: .18; -webkit-mask-image: radial-gradient(ellipse at 50% 45%, #000 0%, transparent 70%); mask-image: radial-gradient(ellipse at 50% 45%, #000 0%, transparent 70%); }
+.f1-bar { position: absolute; left: 96px; right: 96px; top: 48px; height: 40px; display: flex; align-items: center; justify-content: space-between; font: 700 20px/1 "JetBrains Mono", monospace; letter-spacing: .18em; text-transform: uppercase; color: rgba(255,255,255,.72); border-bottom: 2px solid rgba(241,187,62,.55); padding-bottom: 14px; }
+.f1-bar b { color: #F1BB3E; font-weight: 700; }
+.f1-win { position: absolute; border-radius: 10px; overflow: hidden; background: #fff; box-shadow: 0 50px 110px -40px rgba(0,0,0,.75), 0 0 0 1px rgba(255,255,255,.10); }
+.f1-win img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+.f1-mono { font: 700 22px/1 "JetBrains Mono", monospace; letter-spacing: .16em; text-transform: uppercase; }
+.f1-pill { position: absolute; display: inline-flex; align-items: center; gap: 12px; padding: 14px 22px; border-radius: 999px; background: rgba(15,26,54,.88); border: 1.5px solid rgba(241,187,62,.65); color: #F1BB3E; font: 700 22px/1 "JetBrains Mono", monospace; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; box-shadow: 0 20px 40px -20px rgba(0,0,0,.6); }
+.f1-dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+
+.f1-line1 { position: absolute; left: 0; right: 0; top: 410px; text-align: center; font-size: 104px; font-weight: 560; letter-spacing: -0.02em; }
+.f1-chars { display: inline-block; position: relative; }
+.f1-rule { position: absolute; right: 0; width: 300px; bottom: -12px; height: 6px; background: #F1BB3E; transform-origin: left center; border-radius: 3px; }
+.f1-glow { position: absolute; left: 610px; top: 290px; width: 700px; height: 440px; border-radius: 50%; filter: blur(70px); opacity: 0; }
+.f1-b1, .f1-b2, .f1-b3 { position: absolute; left: 0; right: 0; top: 420px; text-align: center; font-size: 132px; font-weight: 600; letter-spacing: -0.025em; opacity: 0; }
+.f1-stack { position: absolute; left: 140px; top: 330px; list-style: none; margin: 0; padding: 0; display: grid; gap: 34px; }
+.f1-stack li { display: flex; align-items: center; gap: 22px; font: 700 34px/1 "JetBrains Mono", monospace; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.88); opacity: 0; }
+.f1-dot { width: 18px; height: 18px; border-radius: 50%; display: inline-block; }
+.f1-kicker { position: absolute; right: 150px; top: 380px; width: 620px; text-align: right; font-size: 120px; font-weight: 560; letter-spacing: -0.02em; line-height: 1.02; opacity: 0; }
+</style>
+<div data-hf-id="hf-q46o" id="root" data-composition-id="01-world-moves" data-width="1920" data-height="1080" data-duration="7.131">
+  <div data-hf-id="hf-bpmm" class="clip f1-bg" id="f1-bg" data-start="0" data-duration="7.131" data-track-index="0"></div>
+  <div data-hf-id="hf-cppf" class="clip f1-dots" id="f1-dots" data-start="0" data-duration="7.131" data-track-index="1"></div>
+  <div data-hf-id="hf-pq6i" class="clip f1-line1" id="f1-line1" data-start="0" data-duration="7.131" data-track-index="2"><span data-hf-id="hf-m90q" class="f1-chars"><span data-hf-id="hf-k50x" class="f1-ch">E</span><span data-hf-id="hf-roug" class="f1-ch">v</span><span data-hf-id="hf-wutt" class="f1-ch">e</span><span data-hf-id="hf-q3mc" class="f1-ch">r</span><span data-hf-id="hf-s35h" class="f1-ch">y</span><span data-hf-id="hf-tp2m" class="f1-ch">&#160;</span><span data-hf-id="hf-x94u" class="f1-ch">d</span><span data-hf-id="hf-v9lp" class="f1-ch">a</span><span data-hf-id="hf-x1rd" class="f1-ch">y</span><span data-hf-id="hf-pv6u" class="f1-ch">,</span><span data-hf-id="hf-uu5u" class="f1-ch">&#160;</span><span data-hf-id="hf-qw8e" class="f1-ch">t</span><span data-hf-id="hf-yucy" class="f1-ch">h</span><span data-hf-id="hf-q5j9" class="f1-ch">e</span><span data-hf-id="hf-v8gv" class="f1-ch">&#160;</span><span data-hf-id="hf-rajf" class="f1-ch">w</span><span data-hf-id="hf-0tw3" class="f1-ch">o</span><span data-hf-id="hf-ycbw" class="f1-ch">r</span><span data-hf-id="hf-0fl2" class="f1-ch">l</span><span data-hf-id="hf-4hnm" class="f1-ch">d</span><span data-hf-id="hf-vmrw" class="f1-ch">&#160;</span><span data-hf-id="hf-01a1" class="f1-ch">m</span><span data-hf-id="hf-nusz" class="f1-ch">o</span><span data-hf-id="hf-ocu8" class="f1-ch">v</span><span data-hf-id="hf-rcgc" class="f1-ch">e</span><span data-hf-id="hf-ppbb" class="f1-ch">s</span><span data-hf-id="hf-qnsw" class="f1-ch">.</span><span data-hf-id="hf-rkl1" class="f1-rule"></span></span></div><div data-hf-id="hf-e9g9" class="clip f1-glow" id="f1-glow" data-start="0" data-duration="7.131" data-track-index="3"></div><div data-hf-id="hf-ai8w" class="clip f1-b1" id="f1-b1" data-start="0" data-duration="7.131" data-track-index="4">A border flares.</div><div data-hf-id="hf-wkdi" class="clip f1-b2" id="f1-b2" data-start="0" data-duration="7.131" data-track-index="5">A sea lane closes.</div><div data-hf-id="hf-ixqw" class="clip f1-b3" id="f1-b3" data-start="0" data-duration="7.131" data-track-index="6">A missile is tested.</div><ul data-hf-id="hf-30f5" class="clip f1-stack" id="f1-stack" data-start="0" data-duration="7.131" data-track-index="7"><li data-hf-id="hf-hxu6"><i data-hf-id="hf-hnyf" class="f1-dot" style="background:#FF5A52;box-shadow:0 0 16px #FF5A52"></i>A border flares</li><li data-hf-id="hf-5jv1"><i data-hf-id="hf-zbz7" class="f1-dot" style="background:#5CC8FF;box-shadow:0 0 16px #5CC8FF"></i>A sea lane closes</li><li data-hf-id="hf-onlo"><i data-hf-id="hf-d6tf" class="f1-dot" style="background:#FF9440;box-shadow:0 0 16px #FF9440"></i>A missile is tested</li></ul><div data-hf-id="hf-e8d3" class="clip f1-kicker" id="f1-kicker" data-start="0" data-duration="7.131" data-track-index="8">Every day.<br data-hf-id="hf-x5px"><em data-hf-id="hf-7gif" style="color:#F1BB3E;font-style:italic;font-weight:420">The world moves.</em></div>
+  
+</div>
+<script>
+(function () {
+  const tl = gsap.timeline({ paused: true });
+  const q = (s) => document.querySelector('[data-composition-id="01-world-moves"] ' + s);
+  const qa = (s) => document.querySelectorAll('[data-composition-id="01-world-moves"] ' + s);
+
+  // Scene 1 — type-on, then the gold rule draws under the line
+  const ch = qa('.f1-ch');
+  ch.forEach((c, i) => { tl.set(c, { opacity: 0 }, 0); tl.set(c, { opacity: 1 }, 0.55 + i * 0.045); });
+  tl.fromTo(q('.f1-rule'), { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: 'power3.out' }, 1.75);
+  // Scene 2 — hard-cut beat with a red glow pulse
+  tl.set(q('.f1-line1'), { opacity: 0 }, 2.32);
+  tl.set(q('.f1-b1'), { opacity: 1 }, 2.32);
+  tl.fromTo(q('.f1-b1'), { scale: 1.06 }, { scale: 1, duration: 0.9, ease: 'power3.out' }, 2.32);
+  tl.set(q('.f1-glow'), { background: 'radial-gradient(circle, rgba(255,90,82,.85), transparent 65%)' }, 2.32);
+  tl.fromTo(q('.f1-glow'), { opacity: 0, scale: .7 }, { opacity: .9, scale: 1, duration: 0.45, ease: 'power3.out' }, 2.32);
+  tl.to(q('.f1-glow'), { opacity: .25, duration: 0.7, ease: 'power2.out' }, 2.8);
+  // Scene 3 — sea lane, blue pulse
+  tl.set(q('.f1-b1'), { opacity: 0 }, 3.62);
+  tl.set(q('.f1-b2'), { opacity: 1 }, 3.62);
+  tl.fromTo(q('.f1-b2'), { scale: 1.06 }, { scale: 1, duration: 0.9, ease: 'power3.out' }, 3.62);
+  tl.set(q('.f1-glow'), { background: 'radial-gradient(circle, rgba(92,200,255,.8), transparent 65%)' }, 3.62);
+  tl.fromTo(q('.f1-glow'), { opacity: 0, scale: .7 }, { opacity: .85, scale: 1, duration: 0.45, ease: 'power3.out' }, 3.62);
+  tl.to(q('.f1-glow'), { opacity: .25, duration: 0.7, ease: 'power2.out' }, 4.1);
+  // Scene 4 — missile, orange pulse, then the events settle into a quiet list
+  tl.set(q('.f1-b2'), { opacity: 0 }, 4.92);
+  tl.set(q('.f1-b3'), { opacity: 1 }, 4.92);
+  tl.fromTo(q('.f1-b3'), { scale: 1.06 }, { scale: 1, duration: 0.8, ease: 'power3.out' }, 4.92);
+  tl.set(q('.f1-glow'), { background: 'radial-gradient(circle, rgba(255,148,64,.85), transparent 65%)' }, 4.92);
+  tl.fromTo(q('.f1-glow'), { opacity: 0, scale: .7 }, { opacity: .85, scale: 1, duration: 0.45, ease: 'power3.out' }, 4.92);
+  tl.to(q('.f1-b3'), { opacity: 0, y: -30, duration: 0.35, ease: 'power2.in' }, 5.75);
+  tl.to(q('.f1-glow'), { opacity: 0, duration: 0.4 }, 5.75);
+  tl.fromTo(qa('.f1-stack li'), { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.55, ease: 'power3.out', stagger: 0.1 }, 5.85);
+  tl.fromTo(q('.f1-kicker'), { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.6, ease: 'power3.out' }, 6.0);
+
+  tl.set({}, {}, 6.631);
+  window.__timelines = window.__timelines || {};
+  window.__timelines["01-world-moves"] = tl;
+})();
+</script>
+</template>

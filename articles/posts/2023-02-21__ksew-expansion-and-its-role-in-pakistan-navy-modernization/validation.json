@@ -1,0 +1,17 @@
+{
+  "source_paragraphs": 26,
+  "source_inline_figures": 6,
+  "pdf_images": 7,
+  "pdf_pages": 5,
+  "all_paragraphs_exact_in_json": true,
+  "all_captions_exact": true,
+  "body_order_matches_source": true,
+  "all_blocks_present_in_pdf": true,
+  "image_files_and_hashes_verified": true,
+  "word_count_whitespace": 988,
+  "schema_word_count": 1084,
+  "word_count_note": "Different tokenisation/source counts are retained. Completeness was checked by exact paragraph and caption comparison, not the schema count.",
+  "visual_qa": "passed_all_5_rendered_pages",
+  "verified_on": "2026-10-07",
+  "pdf_sha256": "bf4c8225f6b8e1e72997f073e1e6f12be494c0b7a7f517abb6044b07eb7d6ffe"
+}

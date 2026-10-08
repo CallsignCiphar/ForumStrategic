@@ -1,0 +1,14 @@
+# Build context is the repo root; keep it small and secret-free.
+**/node_modules
+**/.next
+**/*.tsbuildinfo
+**/.env
+**/.env*.local
+**/*.local.md
+**/.DS_Store
+.git
+.claude
+videos
+docs
+infra
+articles/scraped_articles

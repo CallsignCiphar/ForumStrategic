@@ -1,0 +1,60 @@
+<template>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<style>
+@font-face { font-family: "Source Serif 4"; src: url("assets/fonts/SourceSerif4-Variable.woff2") format("woff2"); font-weight: 200 900; font-style: normal; }
+@font-face { font-family: "Source Serif 4"; src: url("assets/fonts/SourceSerif4-Italic-Variable.woff2") format("woff2"); font-weight: 200 900; font-style: italic; }
+@font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/JetBrainsMono-400.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/JetBrainsMono-700.woff2") format("woff2"); font-weight: 700; }
+@font-face { font-family: "Inter"; src: url("assets/fonts/Inter-Variable.woff2") format("woff2"); font-weight: 100 900; }
+#root { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; color: #FFFFFF; font-family: "Source Serif 4", serif; }
+.f2-bg { position: absolute; inset: 0; background: radial-gradient(1200px 800px at 50% 42%, #24386E 0%, #1C2C59 45%, #0F1A36 100%); }
+.f2-dots { position: absolute; inset: 0; background-image: radial-gradient(rgba(241,187,62,.22) 1.2px, transparent 1.6px); background-size: 26px 26px; opacity: .18; -webkit-mask-image: radial-gradient(ellipse at 50% 45%, #000 0%, transparent 70%); mask-image: radial-gradient(ellipse at 50% 45%, #000 0%, transparent 70%); }
+.f2-bar { position: absolute; left: 96px; right: 96px; top: 48px; height: 40px; display: flex; align-items: center; justify-content: space-between; font: 700 20px/1 "JetBrains Mono", monospace; letter-spacing: .18em; text-transform: uppercase; color: rgba(255,255,255,.72); border-bottom: 2px solid rgba(241,187,62,.55); padding-bottom: 14px; }
+.f2-bar b { color: #F1BB3E; font-weight: 700; }
+.f2-win { position: absolute; border-radius: 10px; overflow: hidden; background: #fff; box-shadow: 0 50px 110px -40px rgba(0,0,0,.75), 0 0 0 1px rgba(255,255,255,.10); }
+.f2-win img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+.f2-mono { font: 700 22px/1 "JetBrains Mono", monospace; letter-spacing: .16em; text-transform: uppercase; }
+.f2-pill { position: absolute; display: inline-flex; align-items: center; gap: 12px; padding: 14px 22px; border-radius: 999px; background: rgba(15,26,54,.88); border: 1.5px solid rgba(241,187,62,.65); color: #F1BB3E; font: 700 22px/1 "JetBrains Mono", monospace; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; box-shadow: 0 20px 40px -20px rgba(0,0,0,.6); }
+.f2-dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+
+.f2-l1 { position: absolute; left: 0; right: 0; top: 250px; text-align: center; font: 700 30px/1 "JetBrains Mono", monospace; letter-spacing: .22em; text-transform: uppercase; color: rgba(255,255,255,.8); }
+.f2-w { display: inline-block; margin: 0 6px; }
+.f2-l2 { position: absolute; left: 0; right: 0; top: 340px; text-align: center; font-size: 132px; font-weight: 420; color: rgba(255,255,255,.62); letter-spacing: -0.02em; }
+.f2-what { position: relative; display: inline-block; }
+.f2-strike { position: absolute; left: -10px; right: -10px; top: 52%; height: 8px; border-radius: 4px; background: #F1BB3E; transform-origin: left center; }
+.f2-l3 { position: absolute; left: 0; right: 0; top: 520px; text-align: center; font-size: 150px; font-weight: 600; font-style: italic; color: #F1BB3E; letter-spacing: -0.025em; }
+.f2-halo { position: absolute; left: 610px; top: 120px; width: 700px; height: 700px; border-radius: 50%; background: radial-gradient(circle, rgba(241,187,62,.55) 0%, rgba(241,187,62,.12) 45%, transparent 70%); opacity: 0; }
+.f2-seal { position: absolute; left: 790px; top: 300px; width: 340px; height: 340px; border-radius: 50%; background: #FDFBF5; box-shadow: 0 0 0 6px rgba(241,187,62,.9), 0 30px 80px -20px rgba(0,0,0,.6); display: grid; place-items: center; opacity: 0; }
+.f2-seal img { width: 300px; height: 300px; }
+</style>
+<div data-hf-id="hf-in55" id="root" data-composition-id="02-understand-why" data-width="1920" data-height="1080" data-duration="7.245">
+  <div data-hf-id="hf-bl9q" class="clip f2-bg" id="f2-bg" data-start="0" data-duration="7.245" data-track-index="0"></div>
+  <div data-hf-id="hf-8spj" class="clip f2-dots" id="f2-dots" data-start="0" data-duration="7.245" data-track-index="1"></div>
+  <div data-hf-id="hf-wvzk" class="clip f2-l1" id="f2-l1" data-start="0" data-duration="7.245" data-track-index="2"><span data-hf-id="hf-i6iy" class="f2-w">Pakistan</span> <span data-hf-id="hf-ris2" class="f2-w">needs</span> <span data-hf-id="hf-tjf0" class="f2-w">to</span> <span data-hf-id="hf-azr7" class="f2-w">understand</span></div><div data-hf-id="hf-3wfn" class="clip f2-l2" id="f2-l2" data-start="0" data-duration="7.245" data-track-index="3"><span data-hf-id="hf-mk4f" class="f2-what">what happened<span data-hf-id="hf-0vg0" class="f2-strike"></span></span></div><div data-hf-id="hf-8n23" class="clip f2-l3" id="f2-l3" data-start="0" data-duration="7.245" data-track-index="4">why it matters</div><div data-hf-id="hf-esn5" class="clip f2-halo" id="f2-halo" data-start="0" data-duration="7.245" data-track-index="5"></div><div data-hf-id="hf-j7ao" class="clip f2-seal" id="f2-seal" data-start="0" data-duration="7.245" data-track-index="6"><img data-hf-id="hf-rx7q" src="assets/psf-emblem-512.png" alt=""></div>
+  
+</div>
+<script>
+(function () {
+  const tl = gsap.timeline({ paused: true });
+  const q = (s) => document.querySelector('[data-composition-id="02-understand-why"] ' + s);
+  const qa = (s) => document.querySelectorAll('[data-composition-id="02-understand-why"] ' + s);
+
+  // Scene 1 — words land one by one
+  tl.fromTo(qa('.f2-w'), { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out', stagger: 0.24 }, 0.55);
+  // Scene 2 — "what happened", then struck through as "why it matters" rises in gold
+  tl.fromTo(q('.f2-l2'), { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }, 2.55);
+  tl.fromTo(q('.f2-strike'), { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: 'power3.inOut' }, 3.75);
+  tl.to(q('.f2-l2'), { opacity: 0.35, duration: 0.4 }, 3.95);
+  tl.fromTo(q('.f2-l3'), { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' }, 3.95);
+  // Scene 3 — scale-swap the type into the emblem; a held breath
+  tl.to([q('.f2-l1'), q('.f2-l2'), q('.f2-l3')], { opacity: 0, scale: 0.86, duration: 0.5, ease: 'power3.in' }, 5.05);
+  tl.fromTo(q('.f2-halo'), { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 1.0, ease: 'power3.out' }, 5.25);
+  tl.fromTo(q('.f2-seal'), { opacity: 0, scale: 0.55 }, { opacity: 1, scale: 1, duration: 0.85, ease: 'power3.out' }, 5.3);
+  // handoff_out: emblem centre x=960 y=470, 340px wide, scale 1, opacity 1 — motionless by 6.2s
+
+  tl.set({}, {}, 6.745);
+  window.__timelines = window.__timelines || {};
+  window.__timelines["02-understand-why"] = tl;
+})();
+</script>
+</template>

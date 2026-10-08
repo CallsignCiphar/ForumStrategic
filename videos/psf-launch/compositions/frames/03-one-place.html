@@ -1,0 +1,59 @@
+<template>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<style>
+@font-face { font-family: "Source Serif 4"; src: url("assets/fonts/SourceSerif4-Variable.woff2") format("woff2"); font-weight: 200 900; font-style: normal; }
+@font-face { font-family: "Source Serif 4"; src: url("assets/fonts/SourceSerif4-Italic-Variable.woff2") format("woff2"); font-weight: 200 900; font-style: italic; }
+@font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/JetBrainsMono-400.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/JetBrainsMono-700.woff2") format("woff2"); font-weight: 700; }
+@font-face { font-family: "Inter"; src: url("assets/fonts/Inter-Variable.woff2") format("woff2"); font-weight: 100 900; }
+#root { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; color: #FFFFFF; font-family: "Source Serif 4", serif; }
+.f3-bg { position: absolute; inset: 0; background: radial-gradient(1200px 800px at 50% 42%, #24386E 0%, #1C2C59 45%, #0F1A36 100%); }
+.f3-dots { position: absolute; inset: 0; background-image: radial-gradient(rgba(241,187,62,.22) 1.2px, transparent 1.6px); background-size: 26px 26px; opacity: .18; -webkit-mask-image: radial-gradient(ellipse at 50% 45%, #000 0%, transparent 70%); mask-image: radial-gradient(ellipse at 50% 45%, #000 0%, transparent 70%); }
+.f3-bar { position: absolute; left: 96px; right: 96px; top: 48px; height: 40px; display: flex; align-items: center; justify-content: space-between; font: 700 20px/1 "JetBrains Mono", monospace; letter-spacing: .18em; text-transform: uppercase; color: rgba(255,255,255,.72); border-bottom: 2px solid rgba(241,187,62,.55); padding-bottom: 14px; }
+.f3-bar b { color: #F1BB3E; font-weight: 700; }
+.f3-win { position: absolute; border-radius: 10px; overflow: hidden; background: #fff; box-shadow: 0 50px 110px -40px rgba(0,0,0,.75), 0 0 0 1px rgba(255,255,255,.10); }
+.f3-win img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+.f3-mono { font: 700 22px/1 "JetBrains Mono", monospace; letter-spacing: .16em; text-transform: uppercase; }
+.f3-pill { position: absolute; display: inline-flex; align-items: center; gap: 12px; padding: 14px 22px; border-radius: 999px; background: rgba(15,26,54,.88); border: 1.5px solid rgba(241,187,62,.65); color: #F1BB3E; font: 700 22px/1 "JetBrains Mono", monospace; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; box-shadow: 0 20px 40px -20px rgba(0,0,0,.6); }
+.f3-dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+
+.f3-stage { position: absolute; inset: 0; perspective: 1800px; }
+#f3-home { left: 280px; top: 128px; width: 1360px; height: 765px; transform-origin: 50% 100%; }
+.f3-win2 { left: 1150px; top: 470px; width: 700px; height: 394px; opacity: 0; }
+.f3-labels { position: absolute; left: 34px; top: 300px; display: grid; gap: 18px; }
+.f3-labels .f3-pill { font-size: 17px; padding: 11px 16px; }
+.f3-lab { position: relative; opacity: 0; }
+.f3-seal { position: absolute; left: 790px; top: 300px; width: 340px; height: 340px; border-radius: 50%; background: #FDFBF5; box-shadow: 0 0 0 6px rgba(241,187,62,.9); display: grid; place-items: center; transform-origin: 50% 50%; }
+.f3-seal img { width: 300px; height: 300px; }
+</style>
+<div data-hf-id="hf-mik1" id="root" data-composition-id="03-one-place" data-width="1920" data-height="1080">
+  <div data-hf-id="hf-1gfh" class="clip f3-bg" id="f3-bg" data-start="0" data-duration="11.289" data-track-index="0"></div>
+  <div data-hf-id="hf-5zsi" class="clip f3-dots" id="f3-dots" data-start="0" data-duration="11.289" data-track-index="1"></div>
+  <div data-hf-id="hf-ueb7" class="clip f3-stage" id="f3-stage" data-start="0" data-duration="11.289" data-track-index="2"><div data-hf-id="hf-i669" class="f3-win" id="f3-home"><img data-hf-id="hf-61ut" src="assets/web-home.png" alt=""></div></div><div data-hf-id="hf-um9o" class="clip f3-win2 f3-win" id="f3-win2" data-start="0" data-duration="11.289" data-track-index="3"><img data-hf-id="hf-jkjp" src="assets/web-latest.png" alt=""></div><div data-hf-id="hf-t1wr" class="clip f3-labels" id="f3-labels" data-start="0" data-duration="11.289" data-track-index="4"><span data-hf-id="hf-qcrj" class="f3-pill f3-lab">Reporting</span><span data-hf-id="hf-3a9t" class="f3-pill f3-lab">Analysis</span><span data-hf-id="hf-03rq" class="f3-pill f3-lab">Research</span></div><div data-hf-id="hf-snji" class="clip f3-seal" id="f3-seal" data-start="0" data-duration="11.289" data-track-index="5"><img data-hf-id="hf-rx7q" src="assets/psf-emblem-512.png" alt=""></div>
+  <div data-hf-id="hf-wwwj" class="clip f3-bar" id="f3-bar" data-start="0" data-duration="11.289" data-track-index="6"><span data-hf-id="hf-y2e1">Pakistan Strategic Forum</span><span data-hf-id="hf-uckh"><b data-hf-id="hf-u2sh">01 · Read</b></span></div>
+</div>
+<script>
+(function () {
+  const tl = gsap.timeline({ paused: true });
+  const q = (s) => document.querySelector('[data-composition-id="03-one-place"] ' + s);
+  const qa = (s) => document.querySelectorAll('[data-composition-id="03-one-place"] ' + s);
+
+  // handoff_in: emblem at centre (340px), then shrinks toward the window's brand mark
+  tl.fromTo(q('.f3-seal'), { x: 0, y: 0, scale: 1, opacity: 1 }, { x: -438, y: -318, scale: 0.09, duration: 1.2, ease: 'power3.inOut' }, 0);
+  tl.to(q('.f3-seal'), { opacity: 0, duration: 0.25 }, 1.0);
+  // Scene 1 — the homepage window rises and flattens to face camera
+  tl.fromTo(q('#f3-home'), { opacity: 0, y: 160, rotationX: 22 }, { opacity: 1, y: 0, rotationX: 0, duration: 1.3, ease: 'power3.out' }, 0.2);
+  // Scene 2 — labels tick in on their words while the window pushes in
+  tl.fromTo(qa('.f3-lab'), { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.5, ease: 'power3.out', stagger: 0.55 }, 4.1);
+  tl.fromTo(q('#f3-home'), { scale: 1 }, { scale: 1.05, duration: 5.2, ease: 'power1.inOut' }, 3.4);
+  // Scene 3 — second window (latest coverage) slides in for depth
+  tl.fromTo(q('.f3-win2'), { opacity: 0, x: 120, y: 30 }, { opacity: 1, x: 0, y: 0, duration: 0.9, ease: 'power3.out' }, 6.9);
+  tl.to(q('#f3-home'), { opacity: 0.88, duration: 0.6 }, 7.0);
+  // Scene 4 — hold
+
+  tl.set({}, {}, 11.289);
+  window.__timelines = window.__timelines || {};
+  window.__timelines["03-one-place"] = tl;
+})();
+</script>
+</template>

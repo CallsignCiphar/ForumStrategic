@@ -1,0 +1,71 @@
+{
+  "lines": [
+    {
+      "id": "01",
+      "sfx": [
+        "impact-bass-1"
+      ]
+    },
+    {
+      "id": "02",
+      "sfx": [
+        "riser",
+        "sparkle"
+      ]
+    },
+    {
+      "id": "03",
+      "sfx": [
+        "whoosh-cinematic"
+      ]
+    },
+    {
+      "id": "04",
+      "sfx": [
+        "click-soft"
+      ]
+    },
+    {
+      "id": "05",
+      "sfx": [
+        "whoosh-cinematic"
+      ]
+    },
+    {
+      "id": "06",
+      "sfx": [
+        "whoosh-short"
+      ]
+    },
+    {
+      "id": "07",
+      "sfx": [
+        "pop",
+        "chime"
+      ]
+    },
+    {
+      "id": "08",
+      "sfx": [
+        "click"
+      ]
+    },
+    {
+      "id": "09",
+      "sfx": [
+        "whoosh",
+        "notification"
+      ]
+    },
+    {
+      "id": "11",
+      "sfx": [
+        "impact-bass-2",
+        "sparkle"
+      ]
+    }
+  ],
+  "bgm": {
+    "mode": "none"
+  }
+}

@@ -1,0 +1,67 @@
+<template>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<style>
+@font-face { font-family: "Source Serif 4"; src: url("assets/fonts/SourceSerif4-Variable.woff2") format("woff2"); font-weight: 200 900; font-style: normal; }
+@font-face { font-family: "Source Serif 4"; src: url("assets/fonts/SourceSerif4-Italic-Variable.woff2") format("woff2"); font-weight: 200 900; font-style: italic; }
+@font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/JetBrainsMono-400.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/JetBrainsMono-700.woff2") format("woff2"); font-weight: 700; }
+@font-face { font-family: "Inter"; src: url("assets/fonts/Inter-Variable.woff2") format("woff2"); font-weight: 100 900; }
+#root { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; color: #FFFFFF; font-family: "Source Serif 4", serif; }
+.f8-bg { position: absolute; inset: 0; background: radial-gradient(1200px 800px at 50% 42%, #24386E 0%, #1C2C59 45%, #0F1A36 100%); }
+.f8-dots { position: absolute; inset: 0; background-image: radial-gradient(rgba(241,187,62,.22) 1.2px, transparent 1.6px); background-size: 26px 26px; opacity: .18; -webkit-mask-image: radial-gradient(ellipse at 50% 45%, #000 0%, transparent 70%); mask-image: radial-gradient(ellipse at 50% 45%, #000 0%, transparent 70%); }
+.f8-bar { position: absolute; left: 96px; right: 96px; top: 48px; height: 40px; display: flex; align-items: center; justify-content: space-between; font: 700 20px/1 "JetBrains Mono", monospace; letter-spacing: .18em; text-transform: uppercase; color: rgba(255,255,255,.72); border-bottom: 2px solid rgba(241,187,62,.55); padding-bottom: 14px; }
+.f8-bar b { color: #F1BB3E; font-weight: 700; }
+.f8-win { position: absolute; border-radius: 10px; overflow: hidden; background: #fff; box-shadow: 0 50px 110px -40px rgba(0,0,0,.75), 0 0 0 1px rgba(255,255,255,.10); }
+.f8-win img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+.f8-mono { font: 700 22px/1 "JetBrains Mono", monospace; letter-spacing: .16em; text-transform: uppercase; }
+.f8-pill { position: absolute; display: inline-flex; align-items: center; gap: 12px; padding: 14px 22px; border-radius: 999px; background: rgba(15,26,54,.88); border: 1.5px solid rgba(241,187,62,.65); color: #F1BB3E; font: 700 22px/1 "JetBrains Mono", monospace; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; box-shadow: 0 20px 40px -20px rgba(0,0,0,.6); }
+.f8-dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+
+.f8-grid { position: absolute; inset: 0; perspective: 2000px; }
+.f8-t { width: 700px; height: 394px; opacity: 0; }
+#f8-a { left: 220px; top: 128px; }
+#f8-b { left: 1000px; top: 128px; }
+#f8-c { left: 220px; top: 540px; height: 356px; }
+#f8-d { left: 1000px; top: 540px; width: 342px; height: 356px; }
+#f8-e { left: 1358px; top: 540px; width: 342px; height: 356px; }
+#f8-d img, #f8-e img { object-position: 14% 0; }
+.f8-scan { position: absolute; left: 0; right: 0; top: 0; height: 80px; background: linear-gradient(180deg, transparent, rgba(241,187,62,.35), transparent); opacity: 0; }
+.f8-cap { position: absolute; left: 236px; top: 852px; }
+.f8-k { position: relative; opacity: 0; font-size: 17px !important; padding: 10px 16px !important; }
+.f8-shield { position: absolute; left: 870px; top: 330px; width: 180px; height: 210px; opacity: 0; filter: drop-shadow(0 0 30px rgba(241,187,62,.6)); }
+.f8-shield svg { width: 100%; height: 100%; overflow: visible; }
+.f8-sp { fill: rgba(15,26,54,.92); stroke: #F1BB3E; stroke-width: 5; stroke-dasharray: 420; stroke-dashoffset: 420; }
+.f8-ck { fill: none; stroke: #F1BB3E; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 80; stroke-dashoffset: 80; }
+</style>
+<div data-hf-id="hf-hf7n" id="root" data-composition-id="08-trust" data-width="1920" data-height="1080" data-duration="7.693">
+  <div data-hf-id="hf-6a9h" class="clip f8-bg" id="f8-bg" data-start="0" data-duration="7.693" data-track-index="0"></div>
+  <div data-hf-id="hf-1iqk" class="clip f8-dots" id="f8-dots" data-start="0" data-duration="7.693" data-track-index="1"></div>
+  <div data-hf-id="hf-181f" class="clip f8-grid" id="f8-grid" data-start="0" data-duration="7.693" data-track-index="2"><div data-hf-id="hf-vtvy" class="f8-t f8-win" id="f8-a"><img data-hf-id="hf-9hfd" src="assets/studio-mod-dash.png" alt=""></div><div data-hf-id="hf-po65" class="f8-t f8-win" id="f8-b"><img data-hf-id="hf-8ajl" src="assets/studio-content.png" alt=""></div><div data-hf-id="hf-owic" class="f8-t f8-win" id="f8-c"><img data-hf-id="hf-j6j3" src="assets/studio-audit.png" alt=""><div data-hf-id="hf-rxhw" class="f8-scan"></div></div><div data-hf-id="hf-cdzv" class="f8-t f8-win" id="f8-d"><img data-hf-id="hf-wvkj" src="assets/studio-account.png" alt=""></div><div data-hf-id="hf-8fvu" class="f8-t f8-win" id="f8-e"><img data-hf-id="hf-0826" src="assets/studio-users.png" alt=""></div></div><div data-hf-id="hf-y3ps" class="clip f8-cap" id="f8-cap" data-start="0" data-duration="7.693" data-track-index="3"><span data-hf-id="hf-8ikj" class="f8-pill f8-k">Append-only audit log</span></div><div data-hf-id="hf-z8af" class="clip f8-shield" id="f8-shield" data-start="0" data-duration="7.693" data-track-index="4"><svg data-hf-id="hf-hvm3" viewBox="0 0 120 140"><path data-hf-id="hf-v9rr" class="f8-sp" d="M60 6 L110 24 V66 C110 100 88 124 60 134 C32 124 10 100 10 66 V24 Z" /><path data-hf-id="hf-4b97" class="f8-ck" d="M38 70 L54 86 L84 54" /></svg></div>
+  <div data-hf-id="hf-2f7y" class="clip f8-bar" id="f8-bar" data-start="0" data-duration="7.693" data-track-index="5"><span data-hf-id="hf-y2e1">Pakistan Strategic Forum</span><span data-hf-id="hf-uckh"><b data-hf-id="hf-fkis">06 · Trust</b></span></div>
+</div>
+<script>
+(function () {
+  const tl = gsap.timeline({ paused: true });
+  const q = (s) => document.querySelector('[data-composition-id="08-trust"] ' + s);
+  const qa = (s) => document.querySelectorAll('[data-composition-id="08-trust"] ' + s);
+
+  // Scene 1 — dashboard and content controls cascade in
+  tl.fromTo([q('#f8-a'), q('#f8-b')], { opacity: 0, y: 50, rotationX: 10 }, { opacity: 1, y: 0, rotationX: 0, duration: 0.7, ease: 'power3.out', stagger: 0.35 }, 0.25);
+  // Scene 2 — every decision recorded: the audit log drops in and a scan line reads it
+  tl.fromTo(q('#f8-c'), { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' }, 2.45);
+  tl.fromTo(q('.f8-scan'), { opacity: 1, y: -80 }, { y: 360, duration: 1.1, ease: 'power1.inOut' }, 2.9);
+  tl.to(q('.f8-scan'), { opacity: 0, duration: 0.2 }, 3.9);
+  tl.fromTo(q('.f8-k'), { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.4, ease: 'power3.out' }, 3.0);
+  // Scene 3 — every account protected: security + users fill the last slot; the shield draws itself
+  tl.fromTo([q('#f8-d'), q('#f8-e')], { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out', stagger: 0.2 }, 4.1);
+  tl.to(qa('.f8-t'), { opacity: 0.55, duration: 0.6 }, 4.9);
+  tl.fromTo(q('.f8-shield'), { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.5, ease: 'power3.out' }, 4.85);
+  tl.to(q('.f8-sp'), { strokeDashoffset: 0, duration: 0.8, ease: 'power3.inOut' }, 4.9);
+  tl.to(q('.f8-ck'), { strokeDashoffset: 0, duration: 0.45, ease: 'power3.out' }, 5.6);
+
+  tl.set({}, {}, 7.193);
+  window.__timelines = window.__timelines || {};
+  window.__timelines["08-trust"] = tl;
+})();
+</script>
+</template>

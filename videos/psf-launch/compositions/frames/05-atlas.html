@@ -1,0 +1,64 @@
+<template>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<style>
+@font-face { font-family: "Source Serif 4"; src: url("assets/fonts/SourceSerif4-Variable.woff2") format("woff2"); font-weight: 200 900; font-style: normal; }
+@font-face { font-family: "Source Serif 4"; src: url("assets/fonts/SourceSerif4-Italic-Variable.woff2") format("woff2"); font-weight: 200 900; font-style: italic; }
+@font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/JetBrainsMono-400.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/JetBrainsMono-700.woff2") format("woff2"); font-weight: 700; }
+@font-face { font-family: "Inter"; src: url("assets/fonts/Inter-Variable.woff2") format("woff2"); font-weight: 100 900; }
+#root { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; color: #FFFFFF; font-family: "Source Serif 4", serif; }
+.f5-bg { position: absolute; inset: 0; background: radial-gradient(1200px 800px at 50% 42%, #24386E 0%, #1C2C59 45%, #0F1A36 100%); }
+.f5-dots { position: absolute; inset: 0; background-image: radial-gradient(rgba(241,187,62,.22) 1.2px, transparent 1.6px); background-size: 26px 26px; opacity: .18; -webkit-mask-image: radial-gradient(ellipse at 50% 45%, #000 0%, transparent 70%); mask-image: radial-gradient(ellipse at 50% 45%, #000 0%, transparent 70%); }
+.f5-bar { position: absolute; left: 96px; right: 96px; top: 48px; height: 40px; display: flex; align-items: center; justify-content: space-between; font: 700 20px/1 "JetBrains Mono", monospace; letter-spacing: .18em; text-transform: uppercase; color: rgba(255,255,255,.72); border-bottom: 2px solid rgba(241,187,62,.55); padding-bottom: 14px; }
+.f5-bar b { color: #F1BB3E; font-weight: 700; }
+.f5-win { position: absolute; border-radius: 10px; overflow: hidden; background: #fff; box-shadow: 0 50px 110px -40px rgba(0,0,0,.75), 0 0 0 1px rgba(255,255,255,.10); }
+.f5-win img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+.f5-mono { font: 700 22px/1 "JetBrains Mono", monospace; letter-spacing: .16em; text-transform: uppercase; }
+.f5-pill { position: absolute; display: inline-flex; align-items: center; gap: 12px; padding: 14px 22px; border-radius: 999px; background: rgba(15,26,54,.88); border: 1.5px solid rgba(241,187,62,.65); color: #F1BB3E; font: 700 22px/1 "JetBrains Mono", monospace; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; box-shadow: 0 20px 40px -20px rgba(0,0,0,.6); }
+.f5-dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+
+.f5-shot { position: absolute; inset: 0; transform-origin: 0 0; }
+.f5-shot img { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+.f5-vig { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15,26,54,.95) 0%, rgba(15,26,54,0) 16%, rgba(15,26,54,0) 80%, rgba(15,26,54,.9) 100%); pointer-events: none; }
+.f5-pills { position: absolute; left: 96px; top: 130px; display: flex; gap: 14px; }
+.f5-sp { position: relative; opacity: 0; border-color: rgba(255,255,255,.25) !important; }
+.f5-ring { position: absolute; left: 650px; top: 440px; width: 240px; height: 240px; overflow: visible; }
+.f5-ring circle { fill: none; stroke: #F1BB3E; stroke-width: 3; stroke-dasharray: 578; stroke-dashoffset: 578; filter: drop-shadow(0 0 8px rgba(241,187,62,.8)); }
+.f5-why { position: absolute; left: 1360px; top: 646px; width: 320px; height: 127px; border-radius: 12px; box-shadow: 0 0 0 3px #F1BB3E, 0 0 40px 6px rgba(241,187,62,.45); opacity: 0; }
+</style>
+<div data-hf-id="hf-gkgk" id="root" data-composition-id="05-atlas" data-width="1920" data-height="1080" data-duration="12.559">
+  <div data-hf-id="hf-cemo" class="clip f5-bg" id="f5-bg" data-start="0" data-duration="12.559" data-track-index="0"></div>
+  <div data-hf-id="hf-x2ez" class="clip f5-dots" id="f5-dots" data-start="0" data-duration="12.559" data-track-index="1"></div>
+  <div data-hf-id="hf-r6gi" class="clip f5-s1 f5-shot" id="f5-s1" data-start="0" data-duration="12.559" data-track-index="2"><img data-hf-id="hf-uzi4" src="assets/web-atlas-world.png" alt=""></div><div data-hf-id="hf-3tnb" class="clip f5-s2 f5-shot" id="f5-s2" data-start="0" data-duration="12.559" data-track-index="3"><img data-hf-id="hf-3q3d" src="assets/web-atlas-mideast.png" alt=""></div><div data-hf-id="hf-86gg" class="clip f5-s3 f5-shot" id="f5-s3" data-start="0" data-duration="12.559" data-track-index="4"><img data-hf-id="hf-akay" src="assets/web-atlas-loc.png" alt=""><svg data-hf-id="hf-dw34" class="f5-ring" viewBox="0 0 200 200"><circle data-hf-id="hf-1ygv" cx="100" cy="100" r="92" /></svg><div data-hf-id="hf-e9zq" class="f5-why"></div></div><div data-hf-id="hf-0ytz" class="clip f5-vig" id="f5-vig" data-start="0" data-duration="12.559" data-track-index="5"></div><div data-hf-id="hf-9kiq" class="clip f5-pills" id="f5-pills" data-start="0" data-duration="12.559" data-track-index="6"><span data-hf-id="hf-9b8w" class="f5-pill f5-sp" style="color:#FF5A52"><i data-hf-id="hf-5efl" class="f5-dot" style="background:#FF5A52;box-shadow:0 0 14px #FF5A52"></i>Active conflict</span><span data-hf-id="hf-xu9a" class="f5-pill f5-sp" style="color:#FF9440"><i data-hf-id="hf-jrk1" class="f5-dot" style="background:#FF9440;box-shadow:0 0 14px #FF9440"></i>High tension</span><span data-hf-id="hf-xfm5" class="f5-pill f5-sp" style="color:#5CC8FF"><i data-hf-id="hf-ya05" class="f5-dot" style="background:#5CC8FF;box-shadow:0 0 14px #5CC8FF"></i>Watch</span></div>
+  <div data-hf-id="hf-wof1" class="clip f5-bar" id="f5-bar" data-start="0" data-duration="12.559" data-track-index="7"><span data-hf-id="hf-y2e1">Pakistan Strategic Forum</span><span data-hf-id="hf-uckh"><b data-hf-id="hf-jodv">03 · Map</b></span></div>
+</div>
+<script>
+(function () {
+  const tl = gsap.timeline({ paused: true });
+  const q = (s) => document.querySelector('[data-composition-id="05-atlas"] ' + s);
+  const qa = (s) => document.querySelectorAll('[data-composition-id="05-atlas"] ' + s);
+
+  const s1 = q('.f5-s1'), s2 = q('.f5-s2'), s3 = q('.f5-s3');
+  tl.set([s2, s3], { opacity: 0 }, 0);
+  // Scene 1 — close on the glowing globe, slow push
+  tl.fromTo(s1, { x: -156.5, y: -214.0, scale: 1.45 }, { ...{ x: -271.2, y: -270.0, scale: 1.62 }, duration: 3.6, ease: 'power1.inOut' }, 0);
+  // Scene 2 — severity pills on cue, then zoom-through into the Middle East view
+  tl.fromTo(qa('.f5-sp'), { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out', stagger: 0.32 }, 3.4);
+  tl.to(s1, { ...{ x: -864.0, y: -660.0, scale: 2.4 }, opacity: 0, filter: 'blur(10px)', duration: 0.6, ease: 'power3.in' }, 4.2);
+  tl.fromTo(s2, { ...{ x: 86.0, y: -58.0, scale: 1.15 }, opacity: 0, filter: 'blur(10px)' }, { ...{ x: -88.8, y: -177.6, scale: 1.38 }, opacity: 1, filter: 'blur(0px)', duration: 0.7, ease: 'power3.out' }, 4.45);
+  tl.to(s2, { ...{ x: -55.0, y: -214.0, scale: 1.45 }, duration: 1.6, ease: 'power1.inOut' }, 5.15);
+  // Scene 3 — zoom-through into South Asia; pan to the Line of Control panel; gold ring draws on the links
+  tl.to(s2, { ...{ x: -510.0, y: -552.0, scale: 2.1 }, opacity: 0, filter: 'blur(10px)', duration: 0.55, ease: 'power3.in' }, 6.55);
+  tl.fromTo(s3, { ...{ x: -15.0, y: -160.0, scale: 1.25 }, opacity: 0, filter: 'blur(10px)' }, { ...{ x: -132.0, y: -244.0, scale: 1.4 }, opacity: 1, filter: 'blur(0px)', duration: 0.7, ease: 'power3.out' }, 6.8);
+  tl.to(q('.f5-ring circle'), { strokeDashoffset: 0, duration: 0.9, ease: 'power3.inOut' }, 7.5);
+  tl.to(s3, { ...{ x: -597.6, y: -80.4, scale: 1.32 }, duration: 1.6, ease: 'power3.inOut' }, 8.3);
+  // Scene 4 — "why it matters for Pakistan" blooms and holds
+  tl.fromTo(q('.f5-why'), { opacity: 0 }, { opacity: 1, duration: 0.6, ease: 'power3.out' }, 9.7);
+  tl.to(s3, { ...{ x: -1210.0, y: -421.0, scale: 1.55 }, duration: 1.4, ease: 'power3.inOut' }, 9.75);
+
+  tl.set({}, {}, 12.059);
+  window.__timelines = window.__timelines || {};
+  window.__timelines["05-atlas"] = tl;
+})();
+</script>
+</template>

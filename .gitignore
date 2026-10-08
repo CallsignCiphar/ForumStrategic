@@ -22,4 +22,4 @@ articles/scraped_articles/
 dist/
 
 # CMS uploads in development (production: Coolify volume)
-media/
+/media/

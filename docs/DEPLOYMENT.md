@@ -466,7 +466,7 @@ Only after the preview content is replaced or hidden and counsel has reviewed th
 | CMS | `7q5upg6kbk7co30qwz1ufbvj` | `vmgan8dgywae5ep4r4txjjbx` | `7d72b4d` |
 | Website + Research | `xmi5kr2gqlnho6cunn3antor` | `cg8i4q76ikrvdeyvk1pywjeq` | `7d72b4d` |
 
-Portal app source is unchanged between those two commits. Later runbook/status changes do not require rebuilding these application images. Newer uncommitted frontend edits observed during verification remain local; this record identifies the deployed source explicitly. Auto-deploy and preview deployments remain disabled.
+Portal app source is unchanged between those two commits. At this initial deployment, the newer frontend polish remained local; §13 records its subsequent release. Later documentation-only commits do not require rebuilding application images. Auto-deploy and preview deployments remain disabled.
 
 - API volumes are exactly `psf-articles` → `/app/articles` and `psf-media` → `/app/media`, both writable by Node UID 1000.
 - `ALLOW_INDEXING=false` and `NEXT_PUBLIC_SHOW_PREVIEW=false` remain set for **build and runtime**. Both public robots files disallow `/`; all application hosts carry `X-Robots-Tag: noindex, nofollow`. Preview sections return 404, and Research shows its opening-soon page.
@@ -480,6 +480,28 @@ Portal app source is unchanged between those two commits. Later runbook/status c
 **Still pending:** email-provider setup (H7), owner's offsite bucket (I4/H5), owner uptime-alert destination/account (H10), owner password change and 2FA, and a complete multi-editor publish/moderation workflow (H11). Editorial approval of the imported flashpoints, archive bylines/topics and policy counsel review remain separate launch tasks. **Do not enable indexing.**
 
 Machine-readable evidence (no credentials): [`deployment-verification-2026-10-09.json`](deployment-verification-2026-10-09.json). The H rows in `docs/STATUS.md` distinguish completed deployment checks from those remaining launch tasks.
+
+## 13. Latest application release — 9 October 2026
+
+All four application images now run **`d2fc97f9ee6bc268ae4030c6a92cf2c10eb6e38a`**, pushed to the private GitHub repository's `main` branch. The release includes the Topics heading alignment, homepage rotating globe, Research launch page and absolute navigation links, plus article photo fallback and designed placeholders.
+
+Postgres was already healthy and remained unchanged. Coolify rebuilt **API → Portal → CMS → website**, pinning each deployment to that commit so all apps used the same source. Each deployment finished successfully and its running Docker image was confirmed healthy. After verification, the configured Git revision was restored to `HEAD` for future manual deployments; auto-deploy and preview deployments remain disabled.
+
+| App | Successful Coolify deployment | Running source |
+|---|---|---|
+| API | `3fk5xl2m7ujpow5sqj4jchgt` | `d2fc97f` |
+| Portal | `vattn7zh6kmyxrgt83hqzjth` | `d2fc97f` |
+| CMS | `4fjkapbmfvs1u3dgo3ao07ar` | `d2fc97f` |
+| Website + Research | `sy4vcbbihkr6l21aqe28s1dn` | `d2fc97f` |
+
+- API app-role authentication as `psf_app` passed. Existing `psf-articles` and `psf-media` volumes remained mounted and writable. All **421 articles have full text**; the complete database posts-table checksum is identical before and after this release. No archive import, seed or reset was rerun, and the refreshed archive files and original publication dates remain intact.
+- The deployed image fallback provides **263 card images**, with designed placeholders for the other 158 articles. All 17 previously verified recovered image placements and three sampled PDFs still return HTTP 200 with their expected SHA-256 checksums.
+- Eleven public HTTP checks and six login/security checks passed, including anonymous CMS denial (401) and hostile-origin login rejection (403) on API, Portal and CMS. All five PSF resources are healthy. All 13 other pre-existing running VPS containers remained running, and those previously healthy remained healthy.
+- Browser checks passed at desktop and **375 px** phone width with no horizontal overflow or broken loaded images. Topics headings share the same top position and height, the homepage globe changes pixels while rotating, and Research's logo returns to `www`; its footer links also point to `www`. Research `/library` displays the launch page with HTTP 200 because its layout hides the preview children; main-site design preview routes return 404.
+- **`ALLOW_INDEXING=false` and `NEXT_PUBLIC_SHOW_PREVIEW=false` remain in effect.** Both public robots files disallow `/`, and public pages retain noindex headers. Coolify's external API remains disabled, with zero retained temporary deployment tokens.
+- Preflight article/media backup: `/root/backups/psf/psf-files-20261009T014039Z.tar.gz` (357,882,470 bytes, root-only mode 0600), retained under the existing daily pruning. The temporary preflight database dump was removed after the unchanged-row check; scheduled database backups and retention remain unchanged.
+
+Machine-readable evidence (no credentials): [`latest-release-verification-2026-10-09.json`](latest-release-verification-2026-10-09.json). **H13 is complete.** The remaining owner and launch tasks listed in §12 retain their status; indexing stays off.
 
 ## Files referenced
 

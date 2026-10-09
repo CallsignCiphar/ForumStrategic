@@ -1,0 +1,434 @@
+{
+  "verified_at_utc": "2026-10-09T02:04:30.660496+00:00",
+  "target_commit": "d2fc97f9ee6bc268ae4030c6a92cf2c10eb6e38a",
+  "deployment_order": [
+    "existing_healthy_postgres",
+    "api",
+    "portal",
+    "cms",
+    "website"
+  ],
+  "deployments": {
+    "api": {
+      "deployment_uuid": "3fk5xl2m7ujpow5sqj4jchgt",
+      "queued_at": "2026-10-09T01:41:59.287464+00:00",
+      "target": "d2fc97f9ee6bc268ae4030c6a92cf2c10eb6e38a",
+      "status": "finished",
+      "commit": "d2fc97f9ee6bc268ae4030c6a92cf2c10eb6e38a",
+      "container": "ctj9wg3yas0wrrlvdzswzk6y-014159254498",
+      "image": "ctj9wg3yas0wrrlvdzswzk6y:d2fc97f9ee6bc268ae4030c6a92cf2c10eb6e38a",
+      "verified_healthy": true,
+      "restored_git_commit_setting": "HEAD",
+      "finished_at": "2026-10-09T01:44:54.667164+00:00"
+    },
+    "portal": {
+      "deployment_uuid": "vattn7zh6kmyxrgt83hqzjth",
+      "queued_at": "2026-10-09T01:44:56.340295+00:00",
+      "target": "d2fc97f9ee6bc268ae4030c6a92cf2c10eb6e38a",
+      "status": "finished",
+      "commit": "d2fc97f9ee6bc268ae4030c6a92cf2c10eb6e38a",
+      "container": "knfnf11jvvb1zjahqvfwraoh-014456304903",
+      "image": "knfnf11jvvb1zjahqvfwraoh:d2fc97f9ee6bc268ae4030c6a92cf2c10eb6e38a",
+      "verified_healthy": true,
+      "restored_git_commit_setting": "HEAD",
+      "finished_at": "2026-10-09T01:47:33.663019+00:00"
+    },
+    "cms": {
+      "deployment_uuid": "4fjkapbmfvs1u3dgo3ao07ar",
+      "queued_at": "2026-10-09T01:47:34.700121+00:00",
+      "target": "d2fc97f9ee6bc268ae4030c6a92cf2c10eb6e38a",
+      "status": "finished",
+      "commit": "d2fc97f9ee6bc268ae4030c6a92cf2c10eb6e38a",
+      "container": "7q5upg6kbk7co30qwz1ufbvj-014734664055",
+      "image": "7q5upg6kbk7co30qwz1ufbvj:d2fc97f9ee6bc268ae4030c6a92cf2c10eb6e38a",
+      "verified_healthy": true,
+      "restored_git_commit_setting": "HEAD",
+      "finished_at": "2026-10-09T01:50:31.085960+00:00"
+    },
+    "website": {
+      "deployment_uuid": "sy4vcbbihkr6l21aqe28s1dn",
+      "queued_at": "2026-10-09T01:50:32.145315+00:00",
+      "target": "d2fc97f9ee6bc268ae4030c6a92cf2c10eb6e38a",
+      "status": "finished",
+      "commit": "d2fc97f9ee6bc268ae4030c6a92cf2c10eb6e38a",
+      "container": "xmi5kr2gqlnho6cunn3antor-015032113499",
+      "image": "xmi5kr2gqlnho6cunn3antor:d2fc97f9ee6bc268ae4030c6a92cf2c10eb6e38a",
+      "verified_healthy": true,
+      "restored_git_commit_setting": "HEAD",
+      "finished_at": "2026-10-09T01:53:36.043010+00:00"
+    }
+  },
+  "services": [
+    {
+      "name": "api",
+      "health": "healthy",
+      "image": "ctj9wg3yas0wrrlvdzswzk6y:d2fc97f9ee6bc268ae4030c6a92cf2c10eb6e38a"
+    },
+    {
+      "name": "portal",
+      "health": "healthy",
+      "image": "knfnf11jvvb1zjahqvfwraoh:d2fc97f9ee6bc268ae4030c6a92cf2c10eb6e38a"
+    },
+    {
+      "name": "cms",
+      "health": "healthy",
+      "image": "7q5upg6kbk7co30qwz1ufbvj:d2fc97f9ee6bc268ae4030c6a92cf2c10eb6e38a"
+    },
+    {
+      "name": "website",
+      "health": "healthy",
+      "image": "xmi5kr2gqlnho6cunn3antor:d2fc97f9ee6bc268ae4030c6a92cf2c10eb6e38a"
+    },
+    {
+      "name": "database",
+      "health": "healthy",
+      "image": "postgres:17-alpine"
+    }
+  ],
+  "api_volumes": [
+    {
+      "name": "psf-articles",
+      "destination": "/app/articles",
+      "rw": true
+    },
+    {
+      "name": "psf-media",
+      "destination": "/app/media",
+      "rw": true
+    }
+  ],
+  "api_verification": {
+    "db_app_connection": {
+      "role": "psf_app",
+      "archive_posts": 421
+    },
+    "health": {
+      "ok": true,
+      "articles": 421,
+      "full": 421
+    },
+    "volumes_preserved": true
+  },
+  "article_totals": {
+    "total": 421,
+    "full": 421,
+    "card_images": 263,
+    "card_placeholders": 158
+  },
+  "archive_preservation": {
+    "posts_before": {
+      "archive": 421,
+      "studio": 0,
+      "posts_md5": "fd46acefb0718ecba44d1daf5ca8a2dc"
+    },
+    "posts_after": {
+      "archive": 421,
+      "studio": 0,
+      "posts_md5": "fd46acefb0718ecba44d1daf5ca8a2dc"
+    },
+    "post_rows_unchanged": true,
+    "imports_or_seed_run": false
+  },
+  "public_http_checks": [
+    {
+      "url": "https://www.forumstrategic.com/",
+      "status": 200,
+      "noindex": true
+    },
+    {
+      "url": "https://research.forumstrategic.com/",
+      "status": 200,
+      "noindex": true
+    },
+    {
+      "url": "https://www.forumstrategic.com/latest",
+      "status": 200,
+      "noindex": true
+    },
+    {
+      "url": "https://www.forumstrategic.com/atlas",
+      "status": 200,
+      "noindex": true
+    },
+    {
+      "url": "https://www.forumstrategic.com/articles/chernobyl-nuclear-power-plant-disaster",
+      "status": 200,
+      "noindex": true
+    },
+    {
+      "url": "https://www.forumstrategic.com/privacy",
+      "status": 200,
+      "noindex": true
+    },
+    {
+      "url": "https://www.forumstrategic.com/app-preview",
+      "status": 404,
+      "noindex": true
+    },
+    {
+      "url": "https://www.forumstrategic.com/concepts/editorial",
+      "status": 404,
+      "noindex": true
+    },
+    {
+      "url": "https://research.forumstrategic.com/library",
+      "status": 200,
+      "noindex": true
+    },
+    {
+      "url": "https://www.forumstrategic.com/robots.txt",
+      "status": 200,
+      "noindex": true
+    },
+    {
+      "url": "https://research.forumstrategic.com/robots.txt",
+      "status": 200,
+      "noindex": true
+    }
+  ],
+  "recovered_asset_checks": [
+    {
+      "url": "https://api.forumstrategic.com/media/posts/2020-06-14__a-tale-of-jf-17-thunders-first-air-air-kill/refreshed-featured.jpg",
+      "status": 200,
+      "sha256": "ec57f652b69ce1efeedfa866ef48b5b4a30a8890524233290b9c5d9d855a4d46"
+    },
+    {
+      "url": "https://api.forumstrategic.com/media/posts/2020-06-14__chernobyl-nuclear-power-plant-disaster/refreshed-featured.jpg",
+      "status": 200,
+      "sha256": "783df23022e0f36ee15f545d827336e2d2798ee5650152b84f5370425ec02751"
+    },
+    {
+      "url": "https://api.forumstrategic.com/media/posts/2020-06-14__jf-17-thunders-first-air-air-kill/restored-featured.jpg",
+      "status": 200,
+      "sha256": "ec57f652b69ce1efeedfa866ef48b5b4a30a8890524233290b9c5d9d855a4d46"
+    },
+    {
+      "url": "https://api.forumstrategic.com/media/posts/2020-06-14__jf-17-thunders-first-air-air-kill/restored-image-001.jpg",
+      "status": 200,
+      "sha256": "ec57f652b69ce1efeedfa866ef48b5b4a30a8890524233290b9c5d9d855a4d46"
+    },
+    {
+      "url": "https://api.forumstrategic.com/media/posts/2020-07-29__exclusive-on-dassault-rafale-f-16-fighting-falcon-jf-17-thunder-block-3-way-forward-for-paf/refreshed-featured.jpg",
+      "status": 200,
+      "sha256": "7cfee23ea124f7c8634b4ac1eda96fd2b227c566f5c890ee75d7d746eb7c27ab"
+    },
+    {
+      "url": "https://api.forumstrategic.com/media/posts/2020-08-17__exclusive-on-mbdas-meteor-vs-chinas-pl-15-beyond-visual-range-missile/refreshed-featured.jpg",
+      "status": 200,
+      "sha256": "3452718840da74380f46bb78524af3f13904f40b302804deae39f077569dd7e1"
+    },
+    {
+      "url": "https://api.forumstrategic.com/media/posts/2020-09-06__armed-forces-adoption-to-new-realities-of-covid-19-world/refreshed-featured.jpg",
+      "status": 200,
+      "sha256": "70d25c80a8d1f9ae0871ce44c49513ebda83fb81516e9478457c02b825a89960"
+    },
+    {
+      "url": "https://api.forumstrategic.com/media/posts/2020-10-21__pakistan-navys-ras-atr-72-sea-eagle-mpa/refreshed-featured.jpg",
+      "status": 200,
+      "sha256": "c0808d7621d7805fa8b284334e7df39661d55aa182cbd4e1e7807ac7910d9765"
+    },
+    {
+      "url": "https://api.forumstrategic.com/media/posts/2021-03-27__predominant-weapons-systems-of-pakistan-armed-forces-at-pakistan-day-parade/refreshed-featured.jpg",
+      "status": 200,
+      "sha256": "18a207f59993fc3201066e87840ade200f9a9b00ecfd29e5d5240e5adb0cc968"
+    },
+    {
+      "url": "https://api.forumstrategic.com/media/posts/2022-07-16__national-contributions-of-pakistan-army/restored-image-002.jpg",
+      "status": 200,
+      "sha256": "9ce4a60f63b8c0a69301e17ce81ea1f2ec1490051c324d1470bcca77860e7ace"
+    },
+    {
+      "url": "https://api.forumstrategic.com/media/posts/2022-07-16__national-contributions-of-pakistan-army/restored-image-003.jpg",
+      "status": 200,
+      "sha256": "11ce080b7c4e3ad7a408f0213adbd16625b4d10001b86512530f9a9ad6e23261"
+    },
+    {
+      "url": "https://api.forumstrategic.com/media/posts/2022-07-16__national-contributions-of-pakistan-army/restored-image-005.jpg",
+      "status": 200,
+      "sha256": "e7ab96cd27dae702ab7424b1c05665e458d677407297fad6e4321421a8283e29"
+    },
+    {
+      "url": "https://api.forumstrategic.com/media/posts/2022-07-16__national-contributions-of-pakistan-army/restored-image-006.png",
+      "status": 200,
+      "sha256": "0a6bd609d5585204815787f4149aeb26e270e87162f3e1a96e6dc858909143d6"
+    },
+    {
+      "url": "https://api.forumstrategic.com/media/posts/2022-07-16__national-contributions-of-pakistan-army/restored-image-007.jpg",
+      "status": 200,
+      "sha256": "8d45fb46413be7e0107676115afab0d8ec3a531feab301d1df24f4782bd3cb16"
+    },
+    {
+      "url": "https://api.forumstrategic.com/media/posts/2022-07-16__national-contributions-of-pakistan-army/restored-image-008.png",
+      "status": 200,
+      "sha256": "90298052514317ab9333b61766810526795fd589bc267695bc8e43c1d09ec283"
+    },
+    {
+      "url": "https://api.forumstrategic.com/media/posts/2022-07-19__kashmir-accession-to-pakistan-day/refreshed-featured.jpg",
+      "status": 200,
+      "sha256": "baa10c520ae5cb1196dfb8e64d35d690bb5fa11752c829610b87a400892947ee"
+    },
+    {
+      "url": "https://api.forumstrategic.com/media/posts/2023-02-21__ksew-expansion-and-its-role-in-pakistan-navy-modernization/featured.jpg",
+      "status": 200,
+      "sha256": "a6a8d3b8931739e963c0dab90beff9f1d68644ff2b1f8f124efca6ee635f724a"
+    },
+    {
+      "url": "https://api.forumstrategic.com/media/pdf/2020-06-10__571",
+      "status": 200,
+      "sha256": "6ad3cb74a91861984ef08b7cb78fd36d9d310e01e7ad9ffd2148c352e30fb1e4"
+    },
+    {
+      "url": "https://api.forumstrategic.com/media/pdf/2020-06-14__chernobyl-nuclear-power-plant-disaster",
+      "status": 200,
+      "sha256": "03e6b790d4fa7bcb1fe05e3f5201921804b754173004cec648fd6fb107bbef2a"
+    },
+    {
+      "url": "https://api.forumstrategic.com/media/pdf/2022-07-16__national-level-contributions-of-pakistan-army",
+      "status": 200,
+      "sha256": "a4ff002e1b239255ef3ce0bc222e91a647ac69b5e743a8e182632d367e7983ae"
+    }
+  ],
+  "auth_security_checks": [
+    {
+      "method": "GET",
+      "url": "https://portal.forumstrategic.com/login",
+      "expected": 200,
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://cms.forumstrategic.com/login",
+      "expected": 200,
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://api.forumstrategic.com/v1/cms/posts",
+      "expected": 401,
+      "status": 401
+    },
+    {
+      "method": "POST",
+      "url": "https://api.forumstrategic.com/v1/auth/login",
+      "expected": 403,
+      "status": 403
+    },
+    {
+      "method": "POST",
+      "url": "https://portal.forumstrategic.com/api/v1/auth/login",
+      "expected": 403,
+      "status": 403
+    },
+    {
+      "method": "POST",
+      "url": "https://cms.forumstrategic.com/api/v1/auth/login",
+      "expected": 403,
+      "status": 403
+    }
+  ],
+  "allow_indexing": false,
+  "next_public_show_preview": false,
+  "coolify_settings": {
+    "external_api_enabled": false,
+    "ephemeral_tokens": 0,
+    "apps": [
+      {
+        "name": "psf-api",
+        "git_commit_sha": "HEAD",
+        "auto_deploy": false,
+        "preview_deployments": false
+      },
+      {
+        "name": "psf-cms",
+        "git_commit_sha": "HEAD",
+        "auto_deploy": false,
+        "preview_deployments": false
+      },
+      {
+        "name": "psf-website",
+        "git_commit_sha": "HEAD",
+        "auto_deploy": false,
+        "preview_deployments": false
+      },
+      {
+        "name": "psf-portal",
+        "git_commit_sha": "HEAD",
+        "auto_deploy": false,
+        "preview_deployments": false
+      }
+    ]
+  },
+  "browser": {
+    "desktop_home": {
+      "width": 1440,
+      "scroll_width": 1440,
+      "broken_images": []
+    },
+    "mobile_home": {
+      "width": 375,
+      "scroll_width": 375,
+      "broken_images": [],
+      "unrevealed_sections_after_scroll": 0
+    },
+    "homepage_globe": {
+      "canvas_width": 660,
+      "canvas_height": 660,
+      "animation_pixels_changed": true
+    },
+    "desktop_topics_menu": {
+      "headings_y": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "headings_height": [
+        44,
+        44,
+        44,
+        44
+      ],
+      "column_opacity": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "horizontal_overflow": false
+    },
+    "mobile_research": {
+      "width": 375,
+      "scroll_width": 375,
+      "broken_images": [],
+      "logo_href": "https://www.forumstrategic.com/",
+      "logo_click_destination": "https://www.forumstrategic.com/",
+      "all_footer_links_point_to_www": true
+    },
+    "research_library_guard": {
+      "status": 200,
+      "visible_opening_soon": true,
+      "visible_library_preview": false,
+      "visible_paper_cards": 0
+    },
+    "browser_errors": 0,
+    "screenshots_inspected": [
+      "psf-home-desktop.png",
+      "psf-home-mobile.png",
+      "psf-research-mobile.png",
+      "psf-topics-desktop.png"
+    ]
+  },
+  "other_workloads": {
+    "checked_count": 13,
+    "original_containers_still_running": true,
+    "previously_healthy_still_healthy": true
+  },
+  "backup": {
+    "file_backup": "/root/backups/psf/psf-files-20261009T014039Z.tar.gz",
+    "file_backup_bytes": 357882470,
+    "file_backup_mode": "0o600",
+    "retained_under_existing_30_day_pruning": true,
+    "temporary_preflight_db_dump_removed": true,
+    "scheduled_database_backups_unchanged": true
+  }
+}

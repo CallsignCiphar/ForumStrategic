@@ -33,5 +33,5 @@ echo "Validating with the API's own loader…"
 OUT="$ROOT/dist/psf-archive-$(date +%Y%m%d).tar.gz"
 # No Apple xattrs/resource forks: GNU tar on the server would warn about every file.
 COPYFILE_DISABLE=1 tar --no-xattrs --no-mac-metadata -czf "$OUT" -C "$STAGE" posts catalog
-shasum -a 256 "$OUT" | tee "$OUT.sha256"
+(cd "$(dirname "$OUT")" && shasum -a 256 "$(basename "$OUT")") | tee "$OUT.sha256"
 echo "✓ $n article folders → $OUT ($(du -h "$OUT" | cut -f1))"

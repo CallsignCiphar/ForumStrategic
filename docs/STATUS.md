@@ -14,7 +14,7 @@
 - ❌ **Not implemented.**
 - 👤 **Needs the owner:** a decision, an account, money or content only the owner can provide.
 
-Last updated: **8 Oct 2026**.
+Last updated: **9 Oct 2026**.
 
 ---
 
@@ -60,7 +60,7 @@ These pages contain **fictional preview content**. Since 8 Oct 2026 they are **h
 | ID | Item | Status | Where / evidence | Remaining | Done when |
 |---|---|---|---|---|---|
 | C1 | Packaging, upload and import tooling | ✅ | `deploy/archive/package-archive.sh`, `backend/src/db/import-archive.ts`; tested end to end in a container | — | — |
-| C2 | Archive imported on the live server | ❌ | — | Run `docs/ARCHIVE-IMPORT.md` §2–4 after the first deploy | `/v1/health` reports ~421 full articles |
+| C2 | Archive imported on the live server | ✅ | 9 Oct 2026: 421 full articles, original dates, recovered images/PDFs and idempotent DB registration; docs/deployment-verification-2026-10-09.json, H8 | — | Live health/list totals 421, representative article/image/PDF passed |
 | C3 | Headings, lists, galleries, tables, quotes and embeds rendered | ✅ | `backend/src/lib/content.ts`, article page | — | — |
 | C4 | WordPress chrome lines removed | ✅ | Loader filter | — | — |
 | C5 | Archival PDFs served and linked | ✅ | `/media/pdf/<folder>` | — | — |
@@ -129,7 +129,7 @@ See `docs/LEGAL-COMPLIANCE.md` for every promise and its evidence. Open items fr
 | J9 | Media library (upload, metadata, alt/caption/credit, delete-if-unused, picker) | ✅ | `backend/src/server/media.ts` (EXIF/GPS stripped, SVG refused, tested); `cms/src/app/(app)/media` | Image focal point and crops | — |
 | J10 | SEO title and description, featured image, web address | ✅ | Editor sidebar; site metadata uses the SEO fields | Social-card image override | — |
 | J11 | Archive articles: metadata, image, SEO and corrections editable; body read-only (Editorial Policy) | ✅ | `bodyEditable` flag | — | — |
-| J12 | Deployment (Dockerfile, env, DNS, media volume) | 🟡 | `deploy/cms.Dockerfile`, DEPLOYMENT §6.3 | Not yet deployed (H4) | CMS live at `cms.` |
+| J12 | Deployment (Dockerfile, env, DNS, media volume) | ✅ | 9 Oct 2026: cms.forumstrategic.com HTTPS and healthy container; Portal cookie, staff gate, private draft save and media upload/read/edit/delete verified (H4/H11) | — | Live CMS smoke checks passed |
 | J13 | Research workspace (papers, issues, calls, scholars, PDFs, licence/DOI) | ❌ | — | CMS-PLAN phase 2 (replaces B1–B4) | Research site reads only the API |
 | J14 | Trackers editor (timeline, confidence, sources) | ❌ | — | Phase 3 (replaces B5) | — |
 | J15 | **PSF OSINT Bureau** (OSINT reports with methods, confidence and safety review) and knowledge base | ❌ | Owner wants a dedicated "PSF OSINT Bureau" section (8 Oct 2026) | Phase 3 (B6, B7): own landing page, report type with required methods, sources, confidence and safety sign-off | A reviewed OSINT report publishes under the Bureau |
@@ -145,18 +145,18 @@ See `docs/LEGAL-COMPLIANCE.md` for every promise and its evidence. Open items fr
 
 | ID | Item | Status | Remaining | Done when |
 |---|---|---|---|---|
-| H1 | Git repository | ✅ | 8 Oct 2026: private yaseenayub97/ForumStrategic/main pushed. Coolify uses dedicated PSF GitHub read-only deploy key kzyiophtmkhvqitnnejivkzi. API deployment ruoqp9yzpubgzaxlfa69ihrx pulled b6204c07d8a2a146483832459d09e90ab2149e41 successfully; build in progress. | Coolify pulled the private repository |
+| H1 | Git repository | ✅ | 9 Oct 2026: private yaseenayub97/ForumStrategic/main pulled successfully by Coolify using its dedicated PSF GitHub read-only deploy key. All four successful deployment IDs/source commits are in docs/deployment-verification-2026-10-09.json. | Coolify pulled the private repository (passed) |
 | H2 | DNS at Namecheap (`@`, www, research, portal, api, cms) | ✅ | Verified 8 Oct 2026: all six A records resolve to `103.73.102.158` on both Namecheap authoritative nameservers, Cloudflare `1.1.1.1` and Google `8.8.8.8`. Evidence: `docs/dns-verification-2026-10-08.json`; deployment settings in `docs/DEPLOYMENT.md` §2 | All resolve to the VPS (passed) |
-| H3 | Postgres in Coolify with roles | ✅ | 8 Oct 2026: Coolify PSF/production PostgreSQL 17 resource gjdyw0mjswzgn2ddrx7rynw2 is healthy and private (no host port mapping). psf database, psf_owner/psf_app roles and citext/pg_trgm created from §5. Password-authenticated psf_app connection returned current_user=psf_app, current_database=psf. | psf_app connection passed |
-| H4 | API, Portal, CMS and website deployed in order (API volumes `psf-articles` and `psf-media`) | 🟡 | 9 Oct 2026: API and Portal healthy over HTTPS. Portal admin sign-in/logout and shared Secure/HttpOnly/SameSite=Lax cookie verified. CMS build exposed generic media/ Git ignore rule excluding existing CMS components/pages and API upload routes. Rule narrowed to /media/; omitted source added, local CMS production build passed. Redeploying API before CMS retry, then website. | All health checks green |
-| H5 | Database backups: daily, keep 30, restore tested | 🟡 | 9 Oct 2026: Coolify daily local backup schedule givyr8s546dbrivcrxus5gq4 configured at 02:00 UTC, psf database only, retention 30 copies and 30 days. Initial backup queued; restore test pending. Offsite S3 bucket still needs owner (I4). | A restore has been tested |
+| H3 | Postgres in Coolify with roles | ✅ | 9 Oct 2026: PostgreSQL 17 resource gjdyw0mjswzgn2ddrx7rynw2 is healthy/private; external 5432 probe fails. psf_owner owns all 21 public tables; psf_app password authentication passed. Eight migrations applied, citext/pg_trgm installed, app schema CREATE and audit UPDATE/DELETE/TRUNCATE denied. | Production app connection, migration and privilege checks passed |
+| H4 | API, Portal, CMS and website deployed in order (API volumes `psf-articles` and `psf-media`) | ✅ | 9 Oct 2026: Postgres→API→Portal/CMS→website deployed; five resources healthy, six hostnames validate HTTPS. API/CMS/website 7d72b4d; Portal 96c44a5 (same Portal source). Named volumes psf-articles and psf-media writable by Node. CMS shared login, draft save and image upload/read/delete passed; temporary data removed. Evidence: docs/deployment-verification-2026-10-09.json. | All app health checks green |
+| H5 | Database backups: daily, keep 30, restore tested | 🟡 | 9 Oct 2026: daily local Coolify DB backups at 02:00 UTC, 30 copies/30 days. Post-import snapshot kvc0mfy8ibihyswyikgtqzaf (159,217 bytes) restored into scratch: 421 archives/17 flashpoints/1 user/11 audit rows match; append-only audit and denied schema CREATE preserved; scratch removed. Weekly local article+media backup also verified, with daily pruning to enforce the 30-day bound. Offsite bucket pending owner I4. Restore procedure: deploy/postgres-restore-grants.sql, DEPLOYMENT §5. | Scratch restore passed; offsite storage still pending |
 | H6 | Docker log rotation on the VPS | ✅ | 8 Oct 2026: existing /etc/docker/daemon.json has json-file logging, max-size=10m and max-file=3. Verified on running coolify-proxy; Traefik access logging is off. No global Docker restart required. | Required rotation configured and active |
-| H7 | Email provider live | 👤 | `docs/EMAIL-SETUP.md` (A1) | mail-tester score ≥ 9 |
-| H8 | Archive imported | ❌ | C2 | — |
-| H8b | Atlas flashpoints loaded and verified | ❌ | `tsx src/db/import-flashpoints.ts`, then editors review and publish | At least the key flashpoints are published |
-| H9 | Indexing switched on | ❌ | Only after B1–B9 or hiding them, B12, B13 and I3 | `ALLOW_INDEXING=true` and sitemaps submitted |
-| H10 | Uptime monitoring | ❌ | §8 | Alerts reach the owner |
-| H11 | Post-deploy checklist run | ❌ | §8 | All boxes ticked |
+| H7 | Email provider live | 👤 | Owner confirmed no email provider is configured. No Resend/SMTP key supplied; verification/reset/newsletter emails cannot be delivered. Follow docs/EMAIL-SETUP.md (A1). | mail-tester score ≥ 9 and production delivery verified |
+| H8 | Archive imported | ✅ | 9 Oct 2026: checksum-verified 525-folder bundle imported as 421 unique full-text articles, preserving 2020-06-10–2024-05-30 dates. Rerun: 0 new / 421 existing. Health and article-list totals 421. Live page body/date, recovered image and PDF, search and refreshed homepage verified. Missing source assets/bylines remain C6–C8. Evidence: docs/deployment-verification-2026-10-09.json. | 421 archive rows/full articles and representative page assets verified |
+| H8b | Atlas flashpoints loaded and verified | 🟡 | 9 Oct 2026: import-flashpoints.ts loaded 17 unpublished drafts, rerun added 0. DB: 17 drafts/0 published; public Atlas returns 0. Editors must fact-check/review before publishing; no drafts automatically published. | Imported idempotently; editorial review/publication pending |
+| H9 | Indexing switched on | ❌ | Intentionally OFF per owner. Verified build/runtime ALLOW_INDEXING=false and NEXT_PUBLIC_SHOW_PREVIEW=false, robots Disallow: / on both public hosts, noindex headers and hidden preview routes. Do not enable without owner authorization and launch prerequisites. | Owner approves indexing after launch prerequisites |
+| H10 | Uptime monitoring | ❌ | App health checks enabled and VPS workloads healthy, but no owner alert destination/provider supplied or tested. Configure uptime alerts for API health and website per DEPLOYMENT §8; an alert must reach the owner. | Alerts reach the owner |
+| H11 | Post-deploy checklist run | 🟡 | 9 Oct 2026: 48 public checks passed; Portal shared-cookie auth, CMS draft/media flow, CSRF and anonymous denial, TLS/redirects/search/assets, private DB and scratch restore verified. Safari homepage/article/search/Research inspected; all app typechecks and CMS build passed. Remaining: owner password change/2FA and full multi-editor submit→review→publish→hide/restore workflow; email/alerts/offsite are separately pending. Evidence: docs/deployment-verification-2026-10-09.json. | Technical smoke checks passed; owner and complete workflow checks pending |
 
 ## I. Owner decisions and inputs
 
@@ -188,3 +188,8 @@ See `docs/LEGAL-COMPLIANCE.md` for every promise and its evidence. Open items fr
 | 2026-10-09 | Added shared Node health-check script to all production images because Coolify's HTTP check requires curl/wget and its command validator rejects inline JavaScript. Deployment stays sequential, with indexing and preview disabled. |
 | 2026-10-09 | Corrected API release is live with valid HTTPS and a passing Node health check. Daily local database backup schedule enabled with 30-day/30-copy retention; offsite bucket remains pending. |
 | 2026-10-09 | Deployment packaging fix: anchored the runtime-upload ignore rule to /media/ so existing CMS media pages/components and API upload routes ship in Git. Local CMS production build passed. Portal login, shared cookie attributes, logout and API security checks passed. |
+| 2026-10-09 | CMS is live with valid HTTPS and noindex headers after the media packaging fix. Website deployment follows, with indexing and preview both disabled. First local database backup succeeded. |
+| 2026-10-09 | H4 completed: all apps healthy in the requested deployment order; CMS shared sign-in, draft saving and persistent image upload verified with temporary data removed. Both production flags remain false. Archive and draft-flashpoint imports started next. |
+| 2026-10-09 | H8 completed: 421 unique full-text archive articles imported with original publication dates and recovered assets; rerun was a no-op and public health confirms 421/421. H8b: 17 draft flashpoints imported idempotently; none published. |
+| 2026-10-09 | Final deployment verification recorded: H1–H4/H6/H8 and C2/J12 passed; 421 archive articles and 17 draft flashpoints imported idempotently. H5 local backups and scratch restore passed, with explicit restore grants because Coolify omits ACL/owner data; offsite pending. H9 indexing/preview remain false. H7/H10 and owner/full-workflow H11 steps remain visible. All four app typechecks, CMS build and 48 public checks passed; no credentials in the verification receipt. |
+| 2026-10-09 | Versioned the combined-volume backup script and added daily pruning: weekly-only pruning could exceed the 30-day retention policy. Prune at 29 complete days daily, and retain only PSF script-owned backup filenames. New capture and expired-file removal verified. |

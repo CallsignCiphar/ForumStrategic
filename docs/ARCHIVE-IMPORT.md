@@ -73,7 +73,7 @@ What the script does:
 1. Copies `article.json`, `assets/` and `article.pdf` for every folder in `articles/scraped_articles/posts/`. Raw captures (`source.html` etc.) stay on the Mac.
 2. Adds anything already promoted into `articles/posts/` (which wins), plus `articles/catalog/`.
 3. **Validates the bundle with the API's own loader** and prints a report. It stops if no articles load.
-4. Writes `dist/psf-archive-YYYYMMDD.tar.gz` and a `.sha256` checksum file next to it. `dist/` is git-ignored.
+4. Writes `dist/psf-archive-YYYYMMDD.tar.gz` and a portable `.sha256` checksum file next to it (the checksum names the bundle basename, not the Mac’s absolute path). `dist/` is git-ignored.
 
 ---
 
@@ -96,6 +96,7 @@ cd /tmp && sha256sum -c psf-archive-YYYYMMDD.tar.gz.sha256      # must print: OK
 2. **Copy the bundle in and unpack it** as the app user. The old `posts/` and `catalog/` are replaced, so deleted articles disappear too:
    ```bash
    docker cp /tmp/psf-archive-YYYYMMDD.tar.gz "$API":/tmp/archive.tar.gz
+   docker exec -u 0 "$API" chown node:node /tmp/archive.tar.gz
    docker exec -u node "$API" sh -c '
      set -e; cd /app/articles
      rm -rf posts.new catalog.new && mkdir posts.new catalog.new
@@ -138,12 +139,34 @@ Coolify's database backups do **not** include the volume. Back it up whenever yo
 ```bash
 docker exec "$API" tar -czf - -C /app articles > /root/backups/psf-articles-$(date +%F).tar.gz
 ```
-Copy it off the server (to the same S3 bucket as the database backups, or `scp` it home). The latest bundle in `dist/` on the Mac is also a full copy.
+Include **both** volumes once CMS uploads are enabled:
+```bash
+mkdir -p /root/backups/psf
+umask 077
+docker exec "$API" tar -czf - -C /app articles media > /root/backups/psf/psf-files-$(date -u +%Y%m%dT%H%M%SZ).tar.gz
+```
+The deployed root script `/usr/local/sbin/psf-backup-volumes.sh` validates the tar listing before replacing its temporary file, refuses to select multiple API containers, and deletes only its own matching backups at 29 complete days (`-mtime +28`). `/etc/cron.d/psf-volumes` captures a backup **Sunday 03:00 UTC**, setting `PSF_API_RESOURCE_UUID` to the PSF API resource, and runs `--prune` **daily 03:30 UTC**. Daily pruning bounds retention to at most 30 days; pruning only weekly could retain files for up to 35 days. Script source: `deploy/backup-volumes.sh`. The current backup location is `/root/backups/psf`; the first combined snapshot was verified on 9 October 2026.
 
-**Restore:** unpack a backup into the volume with the same steps as §4, then run the import.
+Copy backups off the server to the owner's bucket once provided (I4). Until then these are **local** backups. The original bundle in `dist/` on the Mac is also a full copy of the imported archive, but does not contain future CMS uploads.
+
+**Restore:** the upload bundle and the combined backup have different layouts. The upload bundle contains `posts/` and `catalog/` (§4); the combined backup contains `articles/` and `media/`. For the combined backup, copy it into the API container, make the temporary copy Node-owned, and extract it as `node` into **empty staging directories**, with `--strip-components=1` separately for `articles` and `media`. Validate the staged files before swapping their child directories/files into `/app/articles` and `/app/media`, retaining previous contents for rollback. Keep the mounted volume roots themselves in place; a mounted directory cannot be renamed. Restore the corresponding database snapshot as described in `docs/DEPLOYMENT.md` §5, run the idempotent archive import, and revalidate the site. Do not extract a combined backup directly over live uploads.
 
 ---
 
 ## 7. Moving archive text into the database (later, optional)
 
 Right now archive text stays in files. When the Portal gets a full article editor (the "CMS phase" in `docs/GAP-ANALYSIS.md`), a one-off migration can copy each article's blocks into the database. Editors could then fix typos in archive articles directly, and the files would remain as the untouched historical record. This is not needed for launch.
+
+---
+
+## 8. Live import record — 9 October 2026
+
+- Source bundle: `dist/psf-archive-20261008.tar.gz`, including PDFs; SHA-256 `5fed2985dccecdfea843c98aa00d5bb9f10e8a12f72ba98c047c4f1b91567b73` verified on the VPS before extraction.
+- 525 source folders → **421 unique full-text articles**, no listing-only entries. Raw scraper records were not rewritten. Duplicate captures remain in the archive; the loader selects the best record for each slug.
+- Uploaded separately from Git, unpacked into the persistent `psf-articles` volume as Node, and registered with `import-archive.ts`: **421 new rows**. Rerun: **0 new / 421 already registered**. Original publication dates range **2020-06-10–2024-05-30**.
+- API health and article-list total both report 421; live article body/date, recovered featured image and archival PDF returned 200. Search and the refreshed homepage use the full archive. File caches were allowed to refresh before website revalidation.
+- Source limitations remain: 246 articles have no featured image, and 407 currently display PSF Desk. Missing source assets, byline policy (C6/I2) and topic mapping (C7) are editorial/recovery tasks, not deployment errors.
+- `import-flashpoints.ts`: **17 new drafts**, rerun **0 new / 17 already registered**. None published; editors must fact-check them first (H8b).
+- Post-import local database snapshot and combined article/media snapshot completed. Scratch DB restore preserved all aggregate counts and append-only audit access. Offsite backup needs the owner's bucket.
+
+Evidence: [`deployment-verification-2026-10-09.json`](deployment-verification-2026-10-09.json); status C2/H8/H8b.

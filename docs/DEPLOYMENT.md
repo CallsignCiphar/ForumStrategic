@@ -9,7 +9,7 @@ This is a runbook for the person or AI agent doing the deployment. Follow it top
 - **Code:** the private Git repository containing this file
 
 What was tested before handover (8 Oct 2026):
-- All three Docker images built and ran.
+- All four application Docker images built and ran.
 - Migrations ran on a fresh Postgres 17. The roles script, the admin CLI and the append-only audit log were checked.
 - Signing in through the Portal proxy set the shared cookie.
 - Research-host routing and the bare-domain → www redirect worked.
@@ -114,7 +114,7 @@ Namecheap → **Domain List** → `forumstrategic.com` → **Manage** → **Adva
 - `cms.forumstrategic.com` is included because the newer `docs/CMS-PLAN.md` specifies a separate staff CMS application. Its deployment is tracked separately in H4; DNS alone does not deploy it.
 - Existing Namecheap email-forwarding MX records and the root SPF TXT record were retained. The owner confirmed that no email provider is configured yet, so no provider-specific DKIM, sending MX/SPF, or DMARC-report destination was invented. Finish `docs/EMAIL-SETUP.md` when the provider's exact verification values are available.
 - Optional `coolify` and IPv6 records were not added: they are not required for the application endpoints.
-- Coolify domain routing, HTTPS certificates, database creation, archive/media volumes and app deployment are pending. Do not treat DNS readiness as successful deployment.
+- DNS readiness was verified separately from deployment. The completed Coolify deployment and live checks are recorded in §12 below.
 
 ## 3. Code access
 
@@ -130,6 +130,7 @@ What is **not** in git, on purpose:
 - **Secrets:** `.env`, `*.env.local`, `*.local.md`.
 - **Video renders.**
 - **The raw scrape** `articles/scraped_articles/` (280 MB). It reaches the server separately as an archive bundle; see `docs/ARCHIVE-IMPORT.md`.
+- **Runtime CMS uploads:** the Git ignore rule is `/media/` (root only). Do not use an unanchored `media/` rule: it would also exclude CMS media components/pages and backend upload routes. These source files must ship in Git.
 
 ---
 
@@ -191,9 +192,31 @@ Database passwords use `-hex` because they go inside connection URLs.
    \q
    ```
 4. **Set up backups.**
-   1. Coolify → **S3 Storages** → add a bucket. Backblaze B2, Cloudflare R2, Wasabi and AWS all work.
-   2. Database resource → **Backups** → daily schedule, **keep 30 backups** (the Privacy Policy says backups are kept up to 30 days, then overwritten), destination = that bucket.
-   3. Run one backup now, and **test a restore** into a scratch database once.
+   1. Database resource → **Backups** → daily schedule; back up database `psf`, keep **30 copies and no more than 30 days**. Enable local backups immediately.
+   2. For offsite protection, Coolify → **S3 Storages** → add the owner's bucket, then select it as the backup destination. The current installation has no supplied bucket, so local backups run while I4 remains pending. Do not describe them as offsite backups.
+   3. Run a backup now and **test a restore into a separate scratch database**. Never restore over production to test a backup.
+
+### Restoring a Coolify dump safely
+
+Coolify 4.3.23 runs `pg_dump --format=custom --no-acl --no-owner`. A dump contains the data and schema but does **not** preserve PSF ownership, app grants or the audit-log privilege restrictions. Restoring as `postgres` alone is insufficient.
+
+On the same server, with `psf_owner` and `psf_app` already present:
+
+```bash
+# DB_CONTAINER is the private Postgres container; DUMP is the chosen successful dump.
+# Use a new scratch name. Do not reuse a database containing data.
+docker exec "$DB_CONTAINER" psql -U postgres -v ON_ERROR_STOP=1 -d postgres \
+  -c 'CREATE DATABASE psf_restore_verify OWNER psf_owner TEMPLATE template0;'
+docker cp "$DUMP" "$DB_CONTAINER":/tmp/psf-restore-verify.dmp
+docker exec "$DB_CONTAINER" pg_restore -U postgres --role=psf_owner \
+  --exit-on-error --single-transaction -d psf_restore_verify /tmp/psf-restore-verify.dmp
+docker exec -i "$DB_CONTAINER" psql -U postgres -v ON_ERROR_STOP=1 \
+  -d psf_restore_verify < deploy/postgres-restore-grants.sql
+```
+
+Compare archive, flashpoint, user and audit row counts with the snapshot, and check the SQL file's privilege result is `t / f / f / f / f`. Check that table ownership is `psf_owner`. Delete **only the scratch database** after verification, and remove the copied temporary dump. On a replacement server, bootstrap the roles first with new credentials and set the API connection strings accordingly. For a real recovery, restore the matching file-volume backup as well, then validate before redirecting the API to the restored database.
+
+The 9 October 2026 scratch restore passed with 421 archive rows, 17 flashpoints, 1 user and 11 audit rows; audit UPDATE/DELETE/TRUNCATE and app schema CREATE were denied. Evidence: [`deployment-verification-2026-10-09.json`](deployment-verification-2026-10-09.json).
 
 The connection strings for the API:
 ```
@@ -225,7 +248,7 @@ For each app: **+ New → Private Repository (with Deploy Key)** → choose the 
 | Dockerfile Location | `/deploy/backend.Dockerfile` |
 | Ports Exposes | `4000` |
 | Domains | `https://api.forumstrategic.com` |
-| Health check (Healthcheck tab) | path `/v1/health`, port `4000` |
+| Health check (Healthcheck tab) | Command: `node /app/deploy/healthcheck.mjs` (`PORT=4000`) |
 | **Persistent Storage** | **+ Add → Volume Mount**: name `psf-articles`, destination **`/app/articles`** |
 
 Add a **second volume**: name `psf-media`, destination **`/app/media`**. It holds images uploaded in the CMS. **Back it up** together with the archive volume (`docs/ARCHIVE-IMPORT.md` §6); Coolify's database backups don't include volumes.
@@ -272,7 +295,7 @@ cd /app/backend && ./node_modules/.bin/tsx src/db/create-admin.ts admin@forumstr
 | Dockerfile Location | `/deploy/portal.Dockerfile` |
 | Ports Exposes | `3002` |
 | Domains | `https://portal.forumstrategic.com` |
-| Health check | path `/login`, port `3002` |
+| Health check | Command: `node /app/deploy/healthcheck.mjs` (`PORT=3002`) |
 
 | Variable | Build? | Value |
 |---|---|---|
@@ -291,7 +314,7 @@ cd /app/backend && ./node_modules/.bin/tsx src/db/create-admin.ts admin@forumstr
 | Dockerfile Location | `/deploy/cms.Dockerfile` |
 | Ports Exposes | `3003` |
 | Domains | `https://cms.forumstrategic.com` |
-| Health check | path `/login`, port `3003` |
+| Health check | Command: `node /app/deploy/healthcheck.mjs` (`PORT=3003`) |
 
 | Variable | Build? | Value |
 |---|---|---|
@@ -317,7 +340,7 @@ On the **Portal**, also add `NEXT_PUBLIC_CMS_URL=https://cms.forumstrategic.com`
 | Ports Exposes | `3001` |
 | Domains | `https://www.forumstrategic.com,https://forumstrategic.com,https://research.forumstrategic.com` |
 | Domain redirect setting | **Allow www & non-www** (no Coolify redirect). The app itself sends `forumstrategic.com` → `www.` and keeps `research.` separate |
-| Health check | path `/`, port `3001` |
+| Health check | Command: `node /app/deploy/healthcheck.mjs` (`PORT=3001`) |
 
 | Variable | Build? | Value |
 |---|---|---|
@@ -327,7 +350,7 @@ On the **Portal**, also add `NEXT_PUBLIC_CMS_URL=https://cms.forumstrategic.com`
 | `NEXT_PUBLIC_RESEARCH_URL` | ✅ build | `https://research.forumstrategic.com` |
 | `SITE_URL` | ✅ build + runtime | `https://www.forumstrategic.com` |
 | `ALLOW_INDEXING` | ✅ build + runtime | `false` until launch day (§9) |
-| `NEXT_PUBLIC_SHOW_PREVIEW` | ✅ build | **`false`**. Hides sections that still contain fictional preview content (research papers, trackers, OSINT, knowledge base, editorial board, design concepts); the research site shows an "opening soon" page with working submissions. Never set it to `true` in production |
+| `NEXT_PUBLIC_SHOW_PREVIEW` | ✅ build + runtime | **`false`**. Hides sections that still contain fictional preview content (research papers, trackers, OSINT, knowledge base, editorial board, design concepts); the research site shows an "opening soon" page with working submissions. Never set it to `true` in production |
 | `REVALIDATE_SECRET` | runtime | Same as the API |
 
 How the research host works:
@@ -339,7 +362,7 @@ How the research host works:
 **Check:**
 - `https://forumstrategic.com` → 308 to `https://www.forumstrategic.com/`.
 - The homepage loads with articles; `/atlas` shows the globe.
-- `https://research.forumstrategic.com/` shows PSF Research; `/library` and a paper page load.
+- `https://research.forumstrategic.com/` shows the opening-soon page and the Portal submission link. Bundled papers/library must remain hidden while `NEXT_PUBLIC_SHOW_PREVIEW=false`.
 - `https://www.forumstrategic.com/research/library` → 308 to `https://research.forumstrategic.com/library`.
 - `https://research.forumstrategic.com/latest` → 308 to `https://www.forumstrategic.com/latest`.
 - `/robots.txt` on both hosts disallows everything while `ALLOW_INDEXING=false`.
@@ -372,11 +395,11 @@ scp dist/psf-archive-*.tar.gz root@<vps>:/tmp/
 
 ## 8. Post-deploy verification checklist
 
-- [ ] All five hostnames have valid HTTPS certificates (padlock, no warnings).
-- [ ] `https://api.forumstrategic.com/v1/health` → 200.
-- [ ] `forumstrategic.com` → `www.`; `www.…/research` → `research.`; `research.…/latest` → `www.`.
-- [ ] Article pages load with images (images come from `api.`).
-- [ ] The site search box returns results. If not, check `CORS_ORIGINS` and `NEXT_PUBLIC_API_URL`.
+- [x] All six hostnames have valid HTTPS certificates (padlock, no warnings).
+- [x] `https://api.forumstrategic.com/v1/health` → 200.
+- [x] `forumstrategic.com` → `www.`; `www.…/research` → `research.`; `research.…/latest` → `www.`.
+- [x] Article pages load with images (images come from `api.`).
+- [x] The site search box returns results. If not, check `CORS_ORIGINS` and `NEXT_PUBLIC_API_URL`.
 - [ ] Portal: super admin signs in, changes the password, enables 2FA, signs out, then signs in with a code.
 - [ ] After signing in on the Portal, the header on `www.` shows **"My account"** (shared cookie).
 - [ ] On `research.`, **Submit a paper** opens the Portal form with *Research paper* pre-selected.
@@ -388,10 +411,10 @@ scp dist/psf-archive-*.tar.gz root@<vps>:/tmp/
   5. A **different** editor approves → publish.
   6. The article appears on `www.` within seconds.
 - [ ] Moderation: hide that post → 404 on the site; restore it → it's back.
-- [ ] `curl -sI https://www.forumstrategic.com` shows `X-Frame-Options` and `Referrer-Policy`. The session cookie is `__Secure-psf_session; HttpOnly; Secure; SameSite=Lax; Domain=.forumstrategic.com`.
-- [ ] CSRF: `curl -s -o /dev/null -w '%{http_code}' -X POST https://portal.forumstrategic.com/api/v1/auth/login -H 'Origin: https://evil.test' -H 'content-type: application/json' -d '{}'` → `403`.
-- [ ] Postgres is not reachable from outside: `nc -vz <vps-ip> 5432` fails.
-- [ ] A database backup ran, and a restore was tested once.
+- [x] `curl -sI https://www.forumstrategic.com` shows `X-Frame-Options` and `Referrer-Policy`. The session cookie is `__Secure-psf_session; HttpOnly; Secure; SameSite=Lax; Domain=.forumstrategic.com`.
+- [x] CSRF: `curl -s -o /dev/null -w '%{http_code}' -X POST https://portal.forumstrategic.com/api/v1/auth/login -H 'Origin: https://evil.test' -H 'content-type: application/json' -d '{}'` → `403`.
+- [x] Postgres is not reachable from outside: `nc -vz <vps-ip> 5432` fails.
+- [x] A database backup ran, and a restore was tested once.
 - [ ] Uptime monitoring on `https://api.forumstrategic.com/v1/health` and `https://www.forumstrategic.com` (Coolify notifications, UptimeRobot or Better Stack).
 
 ---
@@ -428,8 +451,35 @@ Only after the preview content is replaced or hidden and counsel has reviewed th
 - **Email needs its provider key.** Until `RESEND_API_KEY` (or `SMTP_URL`) is set, emails are queued but **not sent**. Unverified users can sign in but cannot submit. Setup: `docs/EMAIL-SETUP.md`.
 - **Research, trackers, OSINT, knowledge base and editorial board still use bundled preview content.** Fix this before indexing (`docs/STATUS.md` B1–B13).
 - **Eight policy pages are live** (`/privacy`, `/cookies`, `/terms`, `/disclaimer`, `/copyright`, `/contributor-agreement`, `/editorial-policy`, `/corrections`). Have Pakistani counsel review them before launch (STATUS I3). Their promises depend on deployment steps here: log rotation (§1) and 30-day backups (§5). See `docs/LEGAL-COMPLIANCE.md`.
-- **Security hardening still pending** (`docs/GAP-ANALYSIS.md`): CSP/HSTS headers, a neutral sign-up response, lockout abuse protection, mandatory staff 2FA, clean-up jobs.
+- **Security hardening still pending** (`docs/STATUS.md` F2–F5): CSP/HSTS headers, a neutral sign-up response, lockout abuse protection and mandatory staff 2FA. The retention job is implemented (F6).
 - **Single instance per app.**
+
+## 12. Production deployment record — 9 October 2026
+
+**Coolify 4.3.23**, VPS `103.73.102.158`, project **PSF / production** (`rqihbdkjihxc2f3opuixhgnb`). Deployed in order: Postgres → API → Portal/CMS → website. All five resources are healthy; all six HTTPS hostnames validate. Other running VPS workloads remained healthy and were not restarted.
+
+| Resource | Coolify UUID | Successful deployment | Source |
+|---|---|---|---|
+| Postgres 17 | `gjdyw0mjswzgn2ddrx7rynw2` | private database, no host port binding | `postgres:17-alpine` |
+| API | `ctj9wg3yas0wrrlvdzswzk6y` | `zbmhiy3uvugezabjqdco3nmk` | `7d72b4d` |
+| Portal | `knfnf11jvvb1zjahqvfwraoh` | `1s0bpyidjafrve0gknwta66i` | `96c44a5` |
+| CMS | `7q5upg6kbk7co30qwz1ufbvj` | `vmgan8dgywae5ep4r4txjjbx` | `7d72b4d` |
+| Website + Research | `xmi5kr2gqlnho6cunn3antor` | `cg8i4q76ikrvdeyvk1pywjeq` | `7d72b4d` |
+
+Portal app source is unchanged between those two commits. Later runbook/status changes do not require rebuilding these application images. Newer uncommitted frontend edits observed during verification remain local; this record identifies the deployed source explicitly. Auto-deploy and preview deployments remain disabled.
+
+- API volumes are exactly `psf-articles` → `/app/articles` and `psf-media` → `/app/media`, both writable by Node UID 1000.
+- `ALLOW_INDEXING=false` and `NEXT_PUBLIC_SHOW_PREVIEW=false` remain set for **build and runtime**. Both public robots files disallow `/`; all application hosts carry `X-Robots-Tag: noindex, nofollow`. Preview sections return 404, and Research shows its opening-soon page.
+- Archive import: 421 full articles, original dates **10 June 2020–30 May 2024**, recovered assets and archival PDFs. Second import added 0 rows. Atlas import: 17 **unpublished drafts**; second import added 0. Public Atlas has 0 published flashpoints pending editorial review.
+- Verified Portal shared-cookie sign-in, CMS staff authorization, private draft create/save, media upload/public read/alt edit/delete, and draft cleanup. Temporary verification content was never published and was removed. Anonymous CMS access returns 401; hostile-origin login requests return 403 on API, Portal and CMS.
+- Verified live article body/date, featured image and archival PDF, search results, host redirects, headers and valid TLS. Public read endpoints use non-credentialed `Access-Control-Allow-Origin: *` by design (`backend/src/lib/http.ts`). The live search UI was checked in Safari separately from API checks.
+- Daily **local** DB backup at **02:00 UTC**; keep 30 copies and at most 30 days. Final snapshot `kvc0mfy8ibihyswyikgtqzaf` restored into a scratch database, counts and audit grants verified, then scratch removed.
+- Weekly **local** backup of **both file volumes** at **Sunday 03:00 UTC**, via `/usr/local/sbin/psf-backup-volumes.sh` and `/etc/cron.d/psf-volumes`, retained up to 30 days under `/root/backups/psf`, with **daily 03:30 UTC pruning** at 29 complete days. The script source is `deploy/backup-volumes.sh`; the weekly cron sets `PSF_API_RESOURCE_UUID=ctj9wg3yas0wrrlvdzswzk6y`. Initial backup contains both articles and media; root-only mode 0600. For restoration instructions see `docs/ARCHIVE-IMPORT.md` §6.
+- First super-admin uses the owner's supplied email. Its initial login details are in the git-ignored local file `deploy/production-access.local.md` (mode 0600). Service secrets remain private in Coolify/root storage; no service-secret bundle was exported. Coolify's external API remains disabled, with no retained deployment API tokens.
+
+**Still pending:** email-provider setup (H7), owner's offsite bucket (I4/H5), owner uptime-alert destination/account (H10), owner password change and 2FA, and a complete multi-editor publish/moderation workflow (H11). Editorial approval of the imported flashpoints, archive bylines/topics and policy counsel review remain separate launch tasks. **Do not enable indexing.**
+
+Machine-readable evidence (no credentials): [`deployment-verification-2026-10-09.json`](deployment-verification-2026-10-09.json). The H rows in `docs/STATUS.md` distinguish completed deployment checks from those remaining launch tasks.
 
 ## Files referenced
 
@@ -437,6 +487,8 @@ Only after the preview content is replaced or hidden and counsel has reviewed th
 |---|---|
 | `deploy/backend.Dockerfile`, `deploy/frontend.Dockerfile`, `deploy/portal.Dockerfile`, `deploy/cms.Dockerfile` | Images (build context = repo root) |
 | `deploy/postgres-roles.sql` | Database users, database and extensions (same SQL as §5) |
+| `deploy/backup-volumes.sh` | Root-only article/media backup; weekly capture and daily age pruning configured on VPS |
+| `deploy/postgres-restore-grants.sql` | Reapply owner/app privileges after a Coolify dump restore; preserves append-only audit access |
 | `deploy/archive/package-archive.sh` | Builds the archive bundle on the owner's Mac |
 | `backend/src/db/import-archive.ts` | Registers archive articles in the database |
 | `backend/.env.example`, `frontend/.env.example`, `portal/.env.example` | Every variable, explained |

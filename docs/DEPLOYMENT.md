@@ -540,6 +540,18 @@ All app typechecks and the website production build pass. Live checks passed 48 
 
 Git revision was restored to HEAD after healthy verification. `ALLOW_INDEXING=false` and `NEXT_PUBLIC_SHOW_PREVIEW=false` remain in build/runtime; auto-deploy remains off. No persistent deployment token or external API access was enabled. Evidence: [reader-detail-verification-2026-10-09.json](reader-detail-verification-2026-10-09.json). H16 is complete; subsequent documentation-only commits do not require rebuilding application images.
 
+## 17. Public template and globe detail audit — 9 October 2026
+
+Website + Research run **`5aadc24df9036efe2c4c083c6c25d0d3b3a09591`**, successful Coolify deployment **`rive0spr22yaorlnpbmabzzv`**. Scope and local evidence are in [DETAIL-AUDIT-2026-10-09.md](DETAIL-AUDIT-2026-10-09.md): persistent globe orientation, responsive section/divider spacing, Research review steps, touch targets, contrast, animation scheduling and projection work, plus explicit noindex safeguards.
+
+The first build of 73310ab failed in Turbopack's internal Google font resolver before replacing the website. Retrying the same source succeeded (`5kmsvuzf06jlryeudvyij7mc`). Live checks then found a 320 px Defence grid overflow with production headlines absent from the local seed. The final CSS follow-up was rebuilt and deployed; the freshly loaded production homepage now measures zero horizontal overflow at 320 px. The receipt retains the failed and superseded successful attempts.
+
+API/Portal/CMS/deploy sources are unchanged from 5fde382; only the website was rebuilt. All five PSF resources are healthy. The full posts-table checksum is unchanged, preserving all 421 articles and original publication metadata; psf_app authentication and both named volumes pass. All 13 other VPS workloads retain their container IDs, running state and applicable health state. No import, seed, reset, production editorial write or newsletter signup was performed.
+
+All four application typechecks, the final website build, numeric globe projection regression and 15 local HTTP checks passed. Final live verification passed 54 route/content/security/launch-guard checks and all 14 homepage script/style requests. Safari desktop and phone Research, Atlas and a complete article were inspected privately; final 320 px production homepage has one h1, no broken loaded images and no sampled standalone targets below 44 px. Cached/previous-page captures were excluded from accepted evidence. Full physical-device, cross-browser, Core Web Vitals and multi-editor workflow testing remain outside this pass.
+
+Git revision is restored to HEAD. **ALLOW_INDEXING=false** and **NEXT_PUBLIC_SHOW_PREVIEW=false** remain in build/runtime, with robots disallowing all and noindex headers. Auto-deploy remains off; the existing internal deployment helper removes its temporary token after each request and external Coolify API access remains disabled. Evidence: [globe-spacing-verification-2026-10-09.json](globe-spacing-verification-2026-10-09.json). H17 is complete; the documentation-only follow-up needs no application rebuild.
+
 ## Files referenced
 
 | Path | Purpose |

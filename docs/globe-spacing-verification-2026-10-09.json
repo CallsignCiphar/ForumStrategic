@@ -1,0 +1,769 @@
+{
+  "target_commit": "5aadc24df9036efe2c4c083c6c25d0d3b3a09591",
+  "preflight_at": "2026-10-09T12:15:08.341997+00:00",
+  "completed_at": "2026-10-09T12:32:27.337069+00:00",
+  "deployments": {
+    "api": {
+      "deployment_uuid": "dn9jh4xgadgckwar2hueagf3",
+      "queued_at": "2026-10-09T10:11:28.213428+00:00",
+      "target": "5fde3829c56512c83964147d65074e7d2805b892",
+      "status": "finished",
+      "commit": "5fde3829c56512c83964147d65074e7d2805b892",
+      "container": "ctj9wg3yas0wrrlvdzswzk6y-101128179661",
+      "image": "ctj9wg3yas0wrrlvdzswzk6y:5fde3829c56512c83964147d65074e7d2805b892",
+      "verified_healthy": true,
+      "restored_git_commit_setting": "HEAD",
+      "finished_at": "2026-10-09T10:14:03.537637+00:00"
+    },
+    "portal": {
+      "deployment_uuid": "kcuupyelsxgxdvxilzp8tzyl",
+      "queued_at": "2026-10-09T10:14:27.499848+00:00",
+      "target": "5fde3829c56512c83964147d65074e7d2805b892",
+      "status": "finished",
+      "commit": "5fde3829c56512c83964147d65074e7d2805b892",
+      "container": "knfnf11jvvb1zjahqvfwraoh-101427467412",
+      "image": "knfnf11jvvb1zjahqvfwraoh:5fde3829c56512c83964147d65074e7d2805b892",
+      "verified_healthy": true,
+      "restored_git_commit_setting": "HEAD",
+      "finished_at": "2026-10-09T10:17:03.696057+00:00"
+    },
+    "cms": {
+      "deployment_uuid": "ihqhmndvzbxtwihvskufbrih",
+      "queued_at": "2026-10-09T10:17:37.892982+00:00",
+      "target": "5fde3829c56512c83964147d65074e7d2805b892",
+      "status": "finished",
+      "commit": "5fde3829c56512c83964147d65074e7d2805b892",
+      "container": "7q5upg6kbk7co30qwz1ufbvj-101737860180",
+      "image": "7q5upg6kbk7co30qwz1ufbvj:5fde3829c56512c83964147d65074e7d2805b892",
+      "verified_healthy": true,
+      "restored_git_commit_setting": "HEAD",
+      "finished_at": "2026-10-09T10:20:16.663170+00:00"
+    },
+    "website": {
+      "deployment_uuid": "rive0spr22yaorlnpbmabzzv",
+      "queued_at": "2026-10-09T12:28:32.672316+00:00",
+      "target": "5aadc24df9036efe2c4c083c6c25d0d3b3a09591",
+      "status": "finished",
+      "commit": "5aadc24df9036efe2c4c083c6c25d0d3b3a09591",
+      "container": "xmi5kr2gqlnho6cunn3antor-122832639744",
+      "image": "xmi5kr2gqlnho6cunn3antor:5aadc24df9036efe2c4c083c6c25d0d3b3a09591",
+      "verified_healthy": true,
+      "restored_git_commit_setting": "HEAD",
+      "finished_at": "2026-10-09T12:31:18.798609+00:00"
+    }
+  },
+  "services": [
+    {
+      "name": "api",
+      "container": "ctj9wg3yas0wrrlvdzswzk6y-101128179661",
+      "image": "ctj9wg3yas0wrrlvdzswzk6y:5fde3829c56512c83964147d65074e7d2805b892",
+      "healthy": true,
+      "runtime_flags": {}
+    },
+    {
+      "name": "portal",
+      "container": "knfnf11jvvb1zjahqvfwraoh-101427467412",
+      "image": "knfnf11jvvb1zjahqvfwraoh:5fde3829c56512c83964147d65074e7d2805b892",
+      "healthy": true,
+      "runtime_flags": {}
+    },
+    {
+      "name": "cms",
+      "container": "7q5upg6kbk7co30qwz1ufbvj-101737860180",
+      "image": "7q5upg6kbk7co30qwz1ufbvj:5fde3829c56512c83964147d65074e7d2805b892",
+      "healthy": true,
+      "runtime_flags": {}
+    },
+    {
+      "name": "website",
+      "container": "xmi5kr2gqlnho6cunn3antor-122832639744",
+      "image": "xmi5kr2gqlnho6cunn3antor:5aadc24df9036efe2c4c083c6c25d0d3b3a09591",
+      "healthy": true,
+      "runtime_flags": {
+        "NEXT_PUBLIC_SHOW_PREVIEW": "false",
+        "ALLOW_INDEXING": "false"
+      }
+    }
+  ],
+  "posts_before": {
+    "sha256": "dee9e6a74ed3a0998832f12678f431f2780d4eb58fe1f5801324cb6dced046e7",
+    "counts": {
+      "posts": 421,
+      "published": 421,
+      "oldest": "2020-06-10T15:30:13+00:00",
+      "newest": "2024-05-30T03:24:32+00:00"
+    }
+  },
+  "posts_unchanged": true,
+  "db_app_connection": {
+    "role": "psf_app",
+    "articles": 421
+  },
+  "other_workloads": [
+    {
+      "name": "coolify-sentinel",
+      "unchanged_container": true,
+      "healthy": "healthy"
+    },
+    {
+      "name": "mbbsease-production-api-1",
+      "unchanged_container": true,
+      "healthy": "healthy"
+    },
+    {
+      "name": "mbbsease-production-worker-1",
+      "unchanged_container": true,
+      "healthy": "healthy"
+    },
+    {
+      "name": "mbbsease-production-postgres-1",
+      "unchanged_container": true,
+      "healthy": "healthy"
+    },
+    {
+      "name": "mbbsease-production-edge-1",
+      "unchanged_container": true,
+      "healthy": "healthy"
+    },
+    {
+      "name": "mbbsease-production-valkey-1",
+      "unchanged_container": true,
+      "healthy": "healthy"
+    },
+    {
+      "name": "glances-tzh0ecslyjau1hna8oofwn4c",
+      "unchanged_container": true,
+      "healthy": "healthy"
+    },
+    {
+      "name": "coolify-proxy",
+      "unchanged_container": true,
+      "healthy": "healthy"
+    },
+    {
+      "name": "website-8xgumvuvtvj6eer0yzx0bdpt",
+      "unchanged_container": true,
+      "healthy": "healthy"
+    },
+    {
+      "name": "coolify",
+      "unchanged_container": true,
+      "healthy": "healthy"
+    },
+    {
+      "name": "coolify-db",
+      "unchanged_container": true,
+      "healthy": "healthy"
+    },
+    {
+      "name": "coolify-redis",
+      "unchanged_container": true,
+      "healthy": "healthy"
+    },
+    {
+      "name": "coolify-realtime",
+      "unchanged_container": true,
+      "healthy": "healthy"
+    }
+  ],
+  "api_mounts": [
+    {
+      "name": "psf-articles",
+      "destination": "/app/articles"
+    },
+    {
+      "name": "psf-media",
+      "destination": "/app/media"
+    }
+  ],
+  "db_backup": "/root/backups/psf/ui-release-20261009-before.dump",
+  "database_healthy": true,
+  "build_flags_before": [
+    {
+      "name": "api",
+      "flags": []
+    },
+    {
+      "name": "portal",
+      "flags": []
+    },
+    {
+      "name": "cms",
+      "flags": []
+    },
+    {
+      "name": "website",
+      "flags": [
+        {
+          "is_buildtime": true,
+          "is_runtime": true,
+          "key": "ALLOW_INDEXING",
+          "value": "false"
+        },
+        {
+          "is_buildtime": true,
+          "is_runtime": true,
+          "key": "NEXT_PUBLIC_SHOW_PREVIEW",
+          "value": "false"
+        },
+        {
+          "is_buildtime": true,
+          "is_runtime": true,
+          "key": "ALLOW_INDEXING",
+          "value": "false"
+        },
+        {
+          "is_buildtime": true,
+          "is_runtime": true,
+          "key": "NEXT_PUBLIC_SHOW_PREVIEW",
+          "value": "false"
+        }
+      ]
+    }
+  ],
+  "imports_or_seeds_run": false,
+  "failed_attempts": [
+    {
+      "deployment_uuid": "uc4gtacmedqvslctimnognft",
+      "commit": "73310abccf33b311b349a2dbdcc8112e5473afe1",
+      "status": "failed",
+      "reason": "Turbopack internal Google font resolver failed; previous website remains running"
+    }
+  ],
+  "superseded_verified_websites": [
+    {
+      "deployment_uuid": "5kmsvuzf06jlryeudvyij7mc",
+      "queued_at": "2026-10-09T12:20:09.624969+00:00",
+      "target": "73310abccf33b311b349a2dbdcc8112e5473afe1",
+      "status": "finished",
+      "commit": "73310abccf33b311b349a2dbdcc8112e5473afe1",
+      "container": "xmi5kr2gqlnho6cunn3antor-122009590784",
+      "image": "xmi5kr2gqlnho6cunn3antor:73310abccf33b311b349a2dbdcc8112e5473afe1",
+      "verified_healthy": true,
+      "restored_git_commit_setting": "HEAD",
+      "finished_at": "2026-10-09T12:22:58.937764+00:00"
+    }
+  ],
+  "followup_preflight_at": "2026-10-09T12:28:31.639621+00:00",
+  "public_http": {
+    "checked_at_utc": "2026-10-09T12:31:23.615223+00:00",
+    "checks": [
+      {
+        "name": "website",
+        "passed": true,
+        "url": "https://www.forumstrategic.com/",
+        "status": 200,
+        "expected_status": 200,
+        "tls_verified": true
+      },
+      {
+        "name": "website_noindex_header",
+        "passed": true,
+        "value": "noindex, nofollow"
+      },
+      {
+        "name": "website_security_headers",
+        "passed": true,
+        "frame_options": "SAMEORIGIN",
+        "referrer_policy": "strict-origin-when-cross-origin"
+      },
+      {
+        "name": "research",
+        "passed": true,
+        "url": "https://research.forumstrategic.com/",
+        "status": 200,
+        "expected_status": 200,
+        "tls_verified": true
+      },
+      {
+        "name": "research_noindex_header",
+        "passed": true,
+        "value": "noindex, nofollow"
+      },
+      {
+        "name": "research_security_headers",
+        "passed": true,
+        "frame_options": "SAMEORIGIN",
+        "referrer_policy": "strict-origin-when-cross-origin"
+      },
+      {
+        "name": "portal",
+        "passed": true,
+        "url": "https://portal.forumstrategic.com/login",
+        "status": 200,
+        "expected_status": 200,
+        "tls_verified": true
+      },
+      {
+        "name": "portal_noindex_header",
+        "passed": true,
+        "value": "noindex, nofollow"
+      },
+      {
+        "name": "portal_security_headers",
+        "passed": true,
+        "frame_options": "DENY",
+        "referrer_policy": "same-origin"
+      },
+      {
+        "name": "cms",
+        "passed": true,
+        "url": "https://cms.forumstrategic.com/login",
+        "status": 200,
+        "expected_status": 200,
+        "tls_verified": true
+      },
+      {
+        "name": "cms_noindex_header",
+        "passed": true,
+        "value": "noindex, nofollow"
+      },
+      {
+        "name": "cms_security_headers",
+        "passed": true,
+        "frame_options": "DENY",
+        "referrer_policy": "same-origin"
+      },
+      {
+        "name": "api_health",
+        "passed": true,
+        "url": "https://api.forumstrategic.com/v1/health",
+        "status": 200,
+        "expected_status": 200,
+        "tls_verified": true
+      },
+      {
+        "name": "api_health_noindex_header",
+        "passed": true,
+        "value": "noindex, nofollow"
+      },
+      {
+        "name": "bare_redirect",
+        "passed": true,
+        "url": "https://forumstrategic.com/",
+        "status": 308,
+        "expected_status": 308,
+        "tls_verified": true
+      },
+      {
+        "name": "research_redirect",
+        "passed": true,
+        "url": "https://www.forumstrategic.com/research",
+        "status": 308,
+        "expected_status": 308,
+        "tls_verified": true
+      },
+      {
+        "name": "research_main_redirect",
+        "passed": true,
+        "url": "https://research.forumstrategic.com/latest",
+        "status": 308,
+        "expected_status": 308,
+        "tls_verified": true
+      },
+      {
+        "name": "www_robots",
+        "passed": true,
+        "url": "https://www.forumstrategic.com/robots.txt",
+        "status": 200,
+        "expected_status": 200,
+        "tls_verified": true
+      },
+      {
+        "name": "www_robots_disallow_all",
+        "passed": true,
+        "body": "User-Agent: *\nDisallow: /"
+      },
+      {
+        "name": "research_robots",
+        "passed": true,
+        "url": "https://research.forumstrategic.com/robots.txt",
+        "status": 200,
+        "expected_status": 200,
+        "tls_verified": true
+      },
+      {
+        "name": "research_robots_disallow_all",
+        "passed": true,
+        "body": "User-agent: *\nDisallow: /"
+      },
+      {
+        "name": "latest",
+        "passed": true,
+        "url": "https://www.forumstrategic.com/latest",
+        "status": 200,
+        "expected_status": 200,
+        "tls_verified": true
+      },
+      {
+        "name": "search_page",
+        "passed": true,
+        "url": "https://www.forumstrategic.com/search?q=Pakistan",
+        "status": 200,
+        "expected_status": 200,
+        "tls_verified": true
+      },
+      {
+        "name": "atlas",
+        "passed": true,
+        "url": "https://www.forumstrategic.com/atlas",
+        "status": 200,
+        "expected_status": 200,
+        "tls_verified": true
+      },
+      {
+        "name": "preview_app_hidden",
+        "passed": true,
+        "url": "https://www.forumstrategic.com/app-preview",
+        "status": 404,
+        "expected_status": 404,
+        "tls_verified": true
+      },
+      {
+        "name": "preview_concepts_hidden",
+        "passed": true,
+        "url": "https://www.forumstrategic.com/concepts/a",
+        "status": 404,
+        "expected_status": 404,
+        "tls_verified": true
+      },
+      {
+        "name": "preview_trackers_hidden",
+        "passed": true,
+        "url": "https://www.forumstrategic.com/trackers",
+        "status": 404,
+        "expected_status": 404,
+        "tls_verified": true
+      },
+      {
+        "name": "preview_osint_hidden",
+        "passed": true,
+        "url": "https://www.forumstrategic.com/osint",
+        "status": 404,
+        "expected_status": 404,
+        "tls_verified": true
+      },
+      {
+        "name": "preview_knowledge_hidden",
+        "passed": true,
+        "url": "https://www.forumstrategic.com/knowledge",
+        "status": 404,
+        "expected_status": 404,
+        "tls_verified": true
+      },
+      {
+        "name": "preview_board_hidden",
+        "passed": true,
+        "url": "https://www.forumstrategic.com/editorial-board",
+        "status": 404,
+        "expected_status": 404,
+        "tls_verified": true
+      },
+      {
+        "name": "cms_anonymous_denied",
+        "passed": true,
+        "url": "https://api.forumstrategic.com/v1/cms/posts",
+        "status": 401,
+        "expected_status": 401,
+        "tls_verified": true
+      },
+      {
+        "name": "cms_media_anonymous_denied",
+        "passed": true,
+        "url": "https://api.forumstrategic.com/v1/cms/media",
+        "status": 401,
+        "expected_status": 401,
+        "tls_verified": true
+      },
+      {
+        "name": "full_archive_count",
+        "passed": true,
+        "health": {
+          "ok": true,
+          "articles": 421,
+          "full": 421
+        }
+      },
+      {
+        "name": "bare_redirect_target",
+        "passed": true,
+        "location": "https://www.forumstrategic.com/"
+      },
+      {
+        "name": "research_redirect_target",
+        "passed": true,
+        "location": "https://research.forumstrategic.com/"
+      },
+      {
+        "name": "research_main_redirect_target",
+        "passed": true,
+        "location": "https://www.forumstrategic.com/latest"
+      },
+      {
+        "name": "research_launch_mode",
+        "passed": true
+      },
+      {
+        "name": "archive_public_listing",
+        "passed": true,
+        "total": 421
+      },
+      {
+        "name": "archive_detail",
+        "passed": true,
+        "slug": "the-story-of-the-blown-up-generation-2",
+        "published_at": "2024-05-30T03:24:32+00:00",
+        "block_count": 18,
+        "tags": [],
+        "topic": {
+          "slug": "national-affairs",
+          "name": "National Affairs"
+        }
+      },
+      {
+        "name": "archive_page",
+        "passed": true,
+        "url": "https://www.forumstrategic.com/articles/the-story-of-the-blown-up-generation-2",
+        "status": 200
+      },
+      {
+        "name": "featured_image",
+        "passed": true,
+        "url": "https://api.forumstrategic.com/media/posts/2024-05-30__the-story-of-the-blown-up-generation-2/featured.jpg",
+        "status": 200,
+        "mime": "image/jpeg"
+      },
+      {
+        "name": "archival_pdf",
+        "passed": true,
+        "url": "https://api.forumstrategic.com/media/pdf/2024-05-30__the-story-of-the-blown-up-generation-2",
+        "status": 200,
+        "mime": "application/pdf"
+      },
+      {
+        "name": "search_results",
+        "passed": true,
+        "total": 420
+      },
+      {
+        "name": "search_cors",
+        "passed": true,
+        "allowed_origin": "*",
+        "credentialed": false,
+        "policy": "public read endpoint; backend/src/lib/http.ts"
+      },
+      {
+        "name": "csrf_denied_portal.forumstrategic.com",
+        "passed": true,
+        "status": 403
+      },
+      {
+        "name": "csrf_denied_cms.forumstrategic.com",
+        "passed": true,
+        "status": 403
+      },
+      {
+        "name": "csrf_denied_api.forumstrategic.com",
+        "passed": true,
+        "status": 403
+      },
+      {
+        "name": "unreviewed_flashpoints_hidden",
+        "passed": true,
+        "published_count": 0
+      },
+      {
+        "name": "launch_guard_/latest",
+        "passed": true,
+        "status": 200
+      },
+      {
+        "name": "launch_guard_/latest?format=Analysis",
+        "passed": true,
+        "status": 200
+      },
+      {
+        "name": "launch_guard_/latest?page=2",
+        "passed": true,
+        "status": 200
+      },
+      {
+        "name": "launch_guard_/topics/defence",
+        "passed": true,
+        "status": 200
+      },
+      {
+        "name": "launch_guard_/privacy",
+        "passed": true,
+        "status": 200
+      },
+      {
+        "name": "launch_guard_/articles/ksew-expansion-and-its-role-in-pakistan-navy-modernization",
+        "passed": true,
+        "status": 200
+      }
+    ],
+    "passed": true
+  },
+  "static_assets": {
+    "checked_at_utc": "2026-10-09T12:31:24.277991+00:00",
+    "passed": true,
+    "consent_precedes_submit": true,
+    "static_assets": [
+      {
+        "path": "/_next/static/chunks/09_rb28b8zsz3.js",
+        "status": 200,
+        "bytes": 5578,
+        "reader_css": false
+      },
+      {
+        "path": "/_next/static/chunks/0cz1d0mv5g_q7.js",
+        "status": 200,
+        "bytes": 112541,
+        "reader_css": false
+      },
+      {
+        "path": "/_next/static/chunks/0gmay0826_hcp.css",
+        "status": 200,
+        "bytes": 6083,
+        "reader_css": false
+      },
+      {
+        "path": "/_next/static/chunks/0tln-wsv-b1jo.js",
+        "status": 200,
+        "bytes": 21166,
+        "reader_css": false
+      },
+      {
+        "path": "/_next/static/chunks/11hx2kyzv_wnu.css",
+        "status": 200,
+        "bytes": 103701,
+        "reader_css": true
+      },
+      {
+        "path": "/_next/static/chunks/1ycwni768kgbn.js",
+        "status": 200,
+        "bytes": 28827,
+        "reader_css": false
+      },
+      {
+        "path": "/_next/static/chunks/2-cbwmb4q0_ys.js",
+        "status": 200,
+        "bytes": 229583,
+        "reader_css": false
+      },
+      {
+        "path": "/_next/static/chunks/23__fqxapcj3i.js",
+        "status": 200,
+        "bytes": 6352,
+        "reader_css": false
+      },
+      {
+        "path": "/_next/static/chunks/2qf196555olmi.js",
+        "status": 200,
+        "bytes": 168160,
+        "reader_css": false
+      },
+      {
+        "path": "/_next/static/chunks/2xrgz1pk0zhfp.js",
+        "status": 200,
+        "bytes": 13816,
+        "reader_css": false
+      },
+      {
+        "path": "/_next/static/chunks/3117hfypgrvrb.css",
+        "status": 200,
+        "bytes": 15936,
+        "reader_css": false
+      },
+      {
+        "path": "/_next/static/chunks/3ywfnu9-gjzgi.js",
+        "status": 200,
+        "bytes": 37617,
+        "reader_css": false
+      },
+      {
+        "path": "/_next/static/chunks/43orthxkph4n_.js",
+        "status": 200,
+        "bytes": 24115,
+        "reader_css": false
+      },
+      {
+        "path": "/_next/static/chunks/turbopack-2c3mg3r-05n1w.js",
+        "status": 200,
+        "bytes": 11255,
+        "reader_css": false
+      }
+    ]
+  },
+  "browser": {
+    "live-home-desktop": {
+      "page": [
+        {
+          "width": 1325,
+          "overflow": 0,
+          "h1": 1,
+          "brokenImages": 0
+        }
+      ],
+      "targets": 25,
+      "smallTargets": []
+    },
+    "live-home-320-final": {
+      "page": [
+        {
+          "width": 320,
+          "overflow": 0,
+          "h1": 1,
+          "brokenImages": 0
+        }
+      ],
+      "targets": 25,
+      "smallTargets": []
+    },
+    "live-research-final": {
+      "page": [
+        {
+          "width": 375,
+          "overflow": 0,
+          "h1": 1,
+          "brokenImages": 0
+        }
+      ],
+      "targets": 25,
+      "smallTargets": []
+    },
+    "live-atlas-phone-reloaded": {
+      "page": [
+        {
+          "width": 375,
+          "overflow": 0,
+          "h1": 1,
+          "brokenImages": 0
+        }
+      ],
+      "targets": 34,
+      "smallTargets": []
+    },
+    "live-article-phone-reloaded": {
+      "page": [
+        {
+          "width": 375,
+          "overflow": 0,
+          "h1": 1,
+          "brokenImages": 0
+        }
+      ],
+      "targets": 24,
+      "smallTargets": []
+    }
+  },
+  "validation": {
+    "all_four_typechecks": true,
+    "final_website_build": true,
+    "globe_projection_regression": true,
+    "local_http_routes": 15,
+    "screenshots_private": true,
+    "final_320_overflow": 0
+  }
+}

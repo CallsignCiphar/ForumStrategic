@@ -22,7 +22,7 @@ Private screenshots and detailed browser measurements are retained in the worksp
 
 The projection-only microbenchmark measured a median 10.517 ms before and 0.135 ms after for 18,000 points over 35 samples. This excludes canvas painting, layout, network and device differences; it is not a whole-page speed claim or a Core Web Vitals result.
 
-Machine-readable local evidence: [detail-audit-verification-2026-10-09.json](detail-audit-verification-2026-10-09.json). Live deployment is tracked by H17, with a separate release receipt after the running image, services, original posts and launch flags are verified.
+Machine-readable local evidence: [detail-audit-verification-2026-10-09.json](detail-audit-verification-2026-10-09.json). H17 is complete. Final website source is 5aadc24; [globe-spacing-verification-2026-10-09.json](globe-spacing-verification-2026-10-09.json) records the healthy image, 54 live checks, 14 static assets, final zero-overflow 320 px homepage and unchanged server data. Live mobile Research, Atlas and complete article checks also pass after refreshing cached page styling.
 
 ## Boundaries
 

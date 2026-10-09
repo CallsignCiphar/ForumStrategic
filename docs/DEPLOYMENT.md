@@ -530,6 +530,16 @@ The website image is healthy and its Git revision setting is restored to HEAD. A
 
 Evidence: [mobile-menu-verification-2026-10-09.json](mobile-menu-verification-2026-10-09.json). H15 is complete. Subsequent documentation-only commits need no application rebuild.
 
+## 16. Reader interaction follow-up — 9 October 2026
+
+Website + Research run **`8357b7d1ef112ce475635015069bfb8265431a8c`**, successful Coolify deployment **`junxixeguqs3larkhgv6zmhl`**. Scope and local verification are in [READER-DETAIL-2026-10-09.md](READER-DETAIL-2026-10-09.md): mobile article contents, search selection/retry/bottom controls, newsletter consent validation/order, touch targets, clipboard recovery and print layout.
+
+API/Portal/CMS/deploy sources are unchanged from `5fde382`; only the website was rebuilt. All five PSF services remain healthy, psf_app authentication passes, both named volumes are unchanged, and the entire posts-table checksum still matches the pre-release record (421 published original articles). All 13 other VPS containers retained their IDs/running/health state. No imports, seeds or production editorial writes were performed.
+
+All app typechecks and the website production build pass. Live checks passed 48 route/security assertions and all 14 homepage stylesheet/script requests. The new CSS and consent-before-submit markup were verified. Safari at 375×568 confirmed search results, visible keyboard selection, bottom Close and newsletter empty-email focus; desktop homepage also checked. No newsletter signup was sent. Screenshots are private. Local failure recovery used only the local API; the production API was not stopped.
+
+Git revision was restored to HEAD after healthy verification. `ALLOW_INDEXING=false` and `NEXT_PUBLIC_SHOW_PREVIEW=false` remain in build/runtime; auto-deploy remains off. No persistent deployment token or external API access was enabled. Evidence: [reader-detail-verification-2026-10-09.json](reader-detail-verification-2026-10-09.json). H16 is complete; subsequent documentation-only commits do not require rebuilding application images.
+
 ## Files referenced
 
 | Path | Purpose |

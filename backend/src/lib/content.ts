@@ -179,6 +179,15 @@ function mapLegacy(cats: { name: string }[] = []) {
   return best ?? { topic: "national-affairs" };
 }
 
+/** No featured image recorded: use the first reasonably large photo from the article body as its card image. */
+function firstPhoto(blocks: Block[]): Image | null {
+  for (const b of blocks) {
+    const img = b.type === "image" ? b.image : b.type === "gallery" ? b.images[0] : null;
+    if (img && img.width >= 480 && img.height >= 270) return { ...img, credit: "PakStrategic archive (original credit not recorded)" };
+  }
+  return null;
+}
+
 function fromMigrated(folder: string, p: MigratedPost, listing: Internal | undefined, known: Set<string>): Internal {
   const assets = new Map(p.assets.filter((a) => a.status !== "missing").map((a) => [a.id, a]));
   const img = (id: string, caption = "", alt = ""): Image | null => {
@@ -234,7 +243,7 @@ function fromMigrated(folder: string, p: MigratedPost, listing: Internal | undef
   const featured = p.featured_asset_id ? assets.get(p.featured_asset_id) : undefined;
   const image: Image | null = featured
     ? { url: mediaUrl(folder, featured.local_path), width: featured.width, height: featured.height, alt: featured.alt || "", credit: "PakStrategic archive (original credit not recorded)" }
-    : listing?.image ?? null;
+    : listing?.image ?? firstPhoto(blocks);
   const words = p.schema_word_count || p.word_count_whitespace || (p.body_text ?? "").split(/\s+/).length;
   const mapped = mapLegacy(p.categories);
   return {

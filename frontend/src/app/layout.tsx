@@ -46,7 +46,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       </head>
       <body>
         <a className="skip-link" href="#main">Skip to main content</a>
-        <Header nav={primaryNav(topics, articles)} />
+        <Header nav={primaryNav(topics, articles)} home={siteUrl("/")} />
         <main id="main" tabIndex={-1}>{children}</main>
         <Footer topics={topics} />
         <SearchLauncher apiBase={PUBLIC_API} />

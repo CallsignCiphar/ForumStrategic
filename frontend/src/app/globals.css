@@ -212,14 +212,17 @@ main:focus { outline: none; }
 .mega-txt strong { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 650; color: var(--heritage-navy); }
 .mega-txt strong em { font-style: normal; font-size: 11px; font-weight: 700; color: var(--muted); background: var(--canvas); border: 1px solid var(--rule-soft); border-radius: 999px; padding: 1px 7px; }
 .mega-txt > span { display: block; margin-top: 3px; font-size: 13px; line-height: 1.45; color: var(--muted); }
-.mega-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 24px; align-content: start; }
+.mega-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 28px; align-content: start; }
 .mega-col { animation: mega-item 460ms var(--ease-out) both; animation-delay: calc(var(--i) * 45ms + 60ms); }
-.mega-col-head { display: flex; align-items: center; gap: 8px; padding: 6px 0 10px; margin-bottom: 6px; border-bottom: 2px solid var(--heritage-navy); font-family: var(--serif); font-size: 19px; font-weight: 600; color: var(--heritage-navy); text-decoration: none; }
-.mega-col-head em { font: 700 11px/1 var(--sans); font-style: normal; color: var(--muted); }
+.mega-col-head { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 0 10px; margin-bottom: 6px; border-bottom: 2px solid var(--heritage-navy); font-family: var(--serif); font-size: 17px; line-height: 1.2; font-weight: 600; letter-spacing: -0.01em; color: var(--heritage-navy); text-decoration: none; white-space: nowrap; }
+/* Column titles stay on one line so every column's rule and list line up. */
+.mega-col-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.mega-col-head em, .mega-col-head svg { flex: none; }
+.mega-col-head em { margin-left: auto; font: 700 11px/1 var(--sans); font-style: normal; color: var(--muted); }
 .mega-col-head svg { margin-left: auto; opacity: .4; transition: transform var(--base) var(--ease-out), opacity var(--fast); }
 .mega-col-head:hover { color: var(--editorial-blue); }
 .mega-col-head:hover svg { opacity: 1; transform: translateX(3px); }
-.mega-col ul a { display: flex; align-items: center; gap: 10px; padding: 7px 8px; margin: 0 -8px; border-radius: 9px; font-size: 14.5px; font-weight: 550; color: var(--ink); text-decoration: none; transition: background-color var(--fast); }
+.mega-col ul a { display: flex; align-items: center; gap: 10px; min-height: 42px; padding: 6px 8px; margin: 0 -8px; border-radius: 9px; font-size: 14.5px; line-height: 1.25; font-weight: 550; color: var(--ink); text-decoration: none; transition: background-color var(--fast); }
 .mega-col ul a:hover { background: var(--canvas); }
 .mega-col ul a[aria-current="page"] { background: var(--blue-tint); }
 .mega-col-ico { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: var(--blue-tint); color: var(--editorial-blue); flex: none; transition: background-color var(--base), color var(--base); }
@@ -1285,3 +1288,41 @@ mark { background: rgba(241, 187, 62, 0.4); color: inherit; padding: 0 2px; bord
   .search-page-field > svg { flex: none; }
 }
 .btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* ---------- Image placeholders: articles with no photo (designed, not empty) ---------- */
+.img-box.ph, .card-img.ph {
+  position: relative; isolation: isolate;
+  background:
+    radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1.4px) 0 0 / 14px 14px,
+    radial-gradient(120% 90% at 85% 10%, #2c4583 0%, transparent 60%),
+    linear-gradient(155deg, #1c2c59 0%, #111c3c 100%);
+}
+.img-box.ph::before, .card-img.ph::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: linear-gradient(90deg, var(--emblem-gold), rgba(241, 187, 62, 0)); z-index: 1; }
+.img-box.ph::after, .card-img.ph::after {
+  content: ""; position: absolute; right: -8%; top: 50%; width: 58%; aspect-ratio: 1; transform: translateY(-50%);
+  background: url("/brand/psf-emblem-300.png") center / contain no-repeat; opacity: 0.09; filter: grayscale(1) brightness(2.2); z-index: 0; pointer-events: none;
+}
+.img-box.ph .ph-label, .card-img.ph .ph-label { position: relative; z-index: 1; font-size: clamp(16px, 1.6vw, 21px); line-height: 1.15; letter-spacing: -0.005em; text-shadow: 0 1px 12px rgba(0, 0, 0, 0.35); }
+.img-box.ph .ph-label em, .card-img.ph .ph-label em { order: -1; font-size: 10px; }
+/* Small thumbnails: emblem only — text at this size reads as clutter. */
+.mag-thumb.ph .ph-label { display: none; }
+.mag-thumb.ph::after { right: 50%; transform: translate(50%, -50%); width: 62%; opacity: 0.22; }
+.hist-ph { background: radial-gradient(rgba(241, 187, 62, 0.08) 1px, transparent 1.4px) 0 0 / 14px 14px, linear-gradient(160deg, #262a31, #121418); }
+
+/* ---------- Smoothness ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  /* Gentle fade between pages (supported browsers; others navigate normally). */
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 220ms; animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }
+}
+html { text-rendering: optimizeLegibility; -webkit-tap-highlight-color: transparent; }
+img { image-rendering: auto; }
+a, button { -webkit-tap-highlight-color: transparent; }
+
+/* Defence domain cards: equal title band so every picture starts at the same height; count sits at the bottom. */
+.domain { display: flex; flex-direction: column; }
+.domain-head { align-items: flex-start; min-height: 50px; }
+.domain-name { font-size: 21px; line-height: 1.15; }
+.domain-head .domain-n, .domain-head svg { margin-top: 5px; }
+.domain-count { margin-top: auto; padding-top: 4px; }

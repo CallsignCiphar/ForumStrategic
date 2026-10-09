@@ -4,7 +4,7 @@ import { FLASHPOINTS } from "@/mock/flashpoints";
 import { PAPERS } from "@/mock/research";
 import { TRACKERS } from "@/mock/trackers";
 import { articleHref, topicHref } from "./site";
-import { researchHref, SHOW_PREVIEW } from "@/lib/site";
+import { researchHref, SHOW_PREVIEW, siteHref } from "@/lib/site";
 
 const PORTAL = (process.env.NEXT_PUBLIC_PORTAL_URL || "http://localhost:3002").replace(/\/+$/, "");
 
@@ -13,6 +13,21 @@ const feature = (a: ArticleSummary | undefined, kicker: string): NavGroup["featu
 
 /** Main navigation. Each section opens a mega-panel: its parts, how much is in each, and one story to start with. */
 export function primaryNav(topics: Topic[], articles: ArticleSummary[] = []): NavGroup[] {
+  return absolute(launchNav(topics, articles));
+}
+
+/** Make main-site menu links absolute when a separate research host exists (see siteHref). `match` stays relative. */
+function absolute(groups: NavGroup[]): NavGroup[] {
+  type Linked = { href: string; children?: Linked[] };
+  const fix = <T extends Linked>(x: T): T => ({ ...x, href: siteHref(x.href), ...(x.children ? { children: x.children.map(fix) } : {}) });
+  return groups.map((g) => {
+    const out = fix(g as NavGroup & Linked) as NavGroup;
+    const gg = g as NavGroup & { featured?: Linked; columns?: Linked[] };
+    return { ...out, ...(gg.featured ? { featured: { ...gg.featured, href: siteHref(gg.featured.href) } } : {}), ...(gg.columns ? { columns: gg.columns.map(fix) } : {}) } as NavGroup;
+  });
+}
+
+function launchNav(topics: Topic[], articles: ArticleSummary[]): NavGroup[] {
   const groups = allNav(topics, articles);
   if (SHOW_PREVIEW) return groups;
   // Launch mode: no Trackers menu; Research points to the launch page and the real submission route.

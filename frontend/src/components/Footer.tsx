@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { INFO_PAGES } from "@/lib/pages";
 import type { Topic } from "@psf/contracts";
-import { topicHref } from "@/lib/site";
+import { siteHref, topicHref } from "@/lib/site";
 
 export function Footer({ topics }: { topics: Topic[] }) {
   const year = new Date().getFullYear();
@@ -21,18 +21,18 @@ export function Footer({ topics }: { topics: Topic[] }) {
         <nav className="footer-col" aria-labelledby="f-coverage">
           <h2 id="f-coverage">Coverage</h2>
           <ul>
-            <li><Link href="/latest">Latest</Link></li>
+            <li><Link href={siteHref("/latest")}>Latest</Link></li>
             {topics.map((t) => (
-              <li key={t.slug}><Link href={topicHref(t.slug)}>{t.name}</Link></li>
+              <li key={t.slug}><Link href={siteHref(topicHref(t.slug))}>{t.name}</Link></li>
             ))}
           </ul>
         </nav>
         <nav className="footer-col" aria-labelledby="f-publication">
           <h2 id="f-publication">Publication</h2>
           <ul>
-            <li><Link href="/about">About PSF</Link></li>
+            <li><Link href={siteHref("/about")}>About PSF</Link></li>
             {group("publication").map((p) => (
-              <li key={p.slug}><Link href={`/${p.slug}`}>{p.title}</Link></li>
+              <li key={p.slug}><Link href={siteHref(`/${p.slug}`)}>{p.title}</Link></li>
             ))}
           </ul>
         </nav>
@@ -40,7 +40,7 @@ export function Footer({ topics }: { topics: Topic[] }) {
           <h2 id="f-work">Work with us</h2>
           <ul>
             {group("work").map((p) => (
-              <li key={p.slug}><Link href={`/${p.slug}`}>{p.title}</Link></li>
+              <li key={p.slug}><Link href={siteHref(`/${p.slug}`)}>{p.title}</Link></li>
             ))}
           </ul>
         </nav>
@@ -48,10 +48,10 @@ export function Footer({ topics }: { topics: Topic[] }) {
           <h2 id="f-legal">Legal &amp; data</h2>
           <ul>
             {group("legal").map((p) => (
-              <li key={p.slug}><Link href={`/${p.slug}`}>{p.title}</Link></li>
+              <li key={p.slug}><Link href={siteHref(`/${p.slug}`)}>{p.title}</Link></li>
             ))}
-            <li><a href="/feed.xml">RSS feed</a></li>
-            <li><a href="/llms.txt">llms.txt</a></li>
+            <li><a href={siteHref("/feed.xml")}>RSS feed</a></li>
+            <li><a href={siteHref("/llms.txt")}>llms.txt</a></li>
           </ul>
         </nav>
       </div>
@@ -62,10 +62,10 @@ export function Footer({ topics }: { topics: Topic[] }) {
         <div className="container footer-bottom-inner">
           <p>© {year} Pakistan Strategic Forum. Archive articles retain their original publication dates.</p>
           <ul className="machine-links" aria-label="Machine-readable resources">
-            <li><a href="/sitemap.xml">Sitemap</a></li>
-            <li><a href="/feed.xml">RSS</a></li>
-            <li><a href="/llms.txt">llms.txt</a></li>
-            <li><a href="/llms-full.txt">llms-full.txt</a></li>
+            <li><a href={siteHref("/sitemap.xml")}>Sitemap</a></li>
+            <li><a href={siteHref("/feed.xml")}>RSS</a></li>
+            <li><a href={siteHref("/llms.txt")}>llms.txt</a></li>
+            <li><a href={siteHref("/llms-full.txt")}>llms-full.txt</a></li>
           </ul>
         </div>
       </div>

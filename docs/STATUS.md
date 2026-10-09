@@ -66,7 +66,7 @@ These pages contain **fictional preview content**. Since 8 Oct 2026 they are **h
 | C5 | Archival PDFs served and linked | ✅ | `/media/pdf/<folder>` | — | — |
 | C6 | Bylines ("Admin PSF" or missing → "PSF Desk") | 👤 | `backend/src/lib/site.ts` `bylineDisplay` | Owner decides the byline policy | Approved |
 | C7 | Topic mapping (~200 articles default to National affairs) | 🟡 | `LEGACY_CATEGORY_MAP` in `taxonomy.ts` | Improve the map; editors re-file in the Portal | Fewer than 50 uncategorised |
-| C8 | Featured images (246 missing) | 🟡 | — | Fallback to the first inline image | Cards show images where any exist |
+| C8 | Featured images | ✅ | Articles without a featured image use their first in-article photo (233 of 416 now have a card image); the rest get a designed emblem placeholder | — | — |
 
 ## D. Reader features
 
@@ -176,6 +176,7 @@ See `docs/LEGAL-COMPLIANCE.md` for every promise and its evidence. Open items fr
 
 | Date | Change |
 |---|---|
+| 2026-10-09 | Polish after first deploy: Topics menu columns align (single-line headings); logo always returns to www (also from research.); menu/footer links absolute on the research host (no cross-host prefetch errors); larger rotating canvas globe on the homepage, zero-safe Atlas copy; richer research launch page (formats, review steps, areas, live PSF analysis); photo fallback + designed placeholders; aligned Defence cards; smooth scrolling |
 | 2026-10-08 | CMS editing presence and soft lock (J20) |
 | 2026-10-08 | Launch prep: launch-mode switch hides preview sections; archive loader strips old pakstrategic.com and web-archive URLs (0 left in 425 articles) and WordPress boilerplate; UI fixes (search fields, paper Copy link, newsletter buttons); auth, verification, reset and role-escalation flows re-tested |
 | 2026-10-08 | CMS phase 1 built (J1–J11): separate `cms/` app, rich editor, media library, draft/live snapshots, scheduling, revisions, SEO |

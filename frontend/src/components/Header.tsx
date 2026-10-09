@@ -22,13 +22,16 @@ export type NavGroup = {
 };
 
 const PORTAL = (process.env.NEXT_PUBLIC_PORTAL_URL || "http://localhost:3002").replace(/\/+$/, "");
-const isCurrent = (pathname: string, href: string) => pathname === href || pathname.startsWith(href + "/");
+/** Compare by path only: menu links may be absolute (see siteHref) while usePathname() is relative. */
+const pathOf = (href: string) => (href.startsWith("http") ? new URL(href).pathname.replace(/\/$/, "") || "/" : href);
+const isCurrent = (pathname: string, href: string) => { const p = pathOf(href); return pathname === p || (p !== "/" && pathname.startsWith(p + "/")); };
 const inGroup = (pathname: string, g: NavGroup) => (g.match ? g.match.some((m) => isCurrent(pathname, m)) : isCurrent(pathname, g.href));
 const OPEN_DELAY = 110;
 const CLOSE_DELAY = 220;
 
 /** Slim header with hover mega-panels: each section shows its parts, their size, and a story to start with. */
-export function Header({ nav }: { nav: NavGroup[]; editionLabel?: string }) {
+/** `home` is the main site's absolute address, so the logo leads home from research.forumstrategic.com too. */
+export function Header({ nav, home = "/" }: { nav: NavGroup[]; editionLabel?: string; home?: string }) {
   const pathname = usePathname() ?? "/";
   const [open, setOpen] = useState<string | null>(null);
   const [dir, setDir] = useState(0);
@@ -125,7 +128,7 @@ export function Header({ nav }: { nav: NavGroup[]; editionLabel?: string }) {
     <header className="hdr" ref={hdrRef} data-scrolled={scrolled} data-menu-open={mobile} data-mega={open ? "open" : undefined}
       onPointerLeave={(e) => hover(e) && open && schedule(null, CLOSE_DELAY)} onPointerEnter={(e) => hover(e) && open && cancel()}>
       <div className="container hdr-row">
-        <Link href="/" className="hdr-brand">
+        <Link href={home} className="hdr-brand">
           <span className="hdr-seal"><Image src="/brand/psf-emblem-300.png" alt="" width={300} height={300} loading="eager" sizes="44px" /></span>
           <span className="hdr-name">Pakistan Strategic Forum<span className="sr-only">, home</span></span>
         </Link>
@@ -184,11 +187,11 @@ export function Header({ nav }: { nav: NavGroup[]; editionLabel?: string }) {
               <div className="mega-cols">
                 {current.columns.map((col, ci) => (
                   <div key={col.href} className="mega-col" style={{ "--i": ci } as React.CSSProperties}>
-                    <Link href={col.href} className="mega-col-head">{col.label}{typeof col.count === "number" && <em>{col.count}</em>}<ArrowRight size={14} /></Link>
+                    <Link href={col.href} className="mega-col-head" title={col.label}><span className="mega-col-label">{col.label}</span>{typeof col.count === "number" && <em>{col.count}</em>}</Link>
                     <ul role="list">
                       {col.children.map((c) => (
                         <li key={c.href}>
-                          <Link href={c.href} aria-current={pathname === c.href ? "page" : undefined}>
+                          <Link href={c.href} aria-current={pathname === pathOf(c.href) ? "page" : undefined}>
                             <span className="mega-col-ico"><NavIcon name={c.icon} size={16} /></span>{c.label}
                             {!!c.count && <span className="mega-col-n">{c.count}</span>}
                           </Link>
@@ -202,7 +205,7 @@ export function Header({ nav }: { nav: NavGroup[]; editionLabel?: string }) {
             <ul role="list" className={`mega-links${(current.children?.length ?? 0) > 4 ? " many" : ""}`}>
               {current.children!.map((c, i) => (
                 <li key={c.href} style={{ "--i": i } as React.CSSProperties}>
-                  <Link href={c.href} aria-current={pathname === c.href ? "page" : undefined}>
+                  <Link href={c.href} aria-current={pathname === pathOf(c.href) ? "page" : undefined}>
                     <span className="mega-ico"><NavIcon name={c.icon} /></span>
                     <span className="mega-txt">
                       <strong>{c.label}{typeof c.count === "number" && <em>{c.count}</em>}</strong>

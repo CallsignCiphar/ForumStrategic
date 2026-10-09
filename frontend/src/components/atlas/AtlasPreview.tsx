@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "@/components/Icons";
 import type { AtlasData } from "@/lib/atlas";
+import { SpinningGlobe } from "./SpinningGlobe";
 import "./atlas.css";
 
 const KIND = { "Active conflict": "active", "High tension": "high", Watch: "watch" } as const;
@@ -19,8 +20,12 @@ export function AtlasPreview({ data }: { data: AtlasData }) {
         <div className="atlas-teaser-copy">
           <p className="eyebrow">The PSF Atlas</p>
           <h2 id="atlas-teaser-h">The world’s flashpoints, <em>through Pakistan’s eyes.</em></h2>
-          <p className="lede">{flashpoints.length} conflicts and tensions worldwide — {active} of them active wars — each with why it matters for Pakistan and the reporting that explains it.</p>
-          <ul role="list" className="atlas-teaser-list">
+          <p className="lede">
+            {flashpoints.length > 0
+              ? <>{flashpoints.length} conflicts and tensions worldwide{active > 0 && <> — {active} of them active wars</>} — each with why it matters for Pakistan and the reporting that explains it.</>
+              : <>Conflicts and tensions worldwide, rated by severity — each with why it matters for Pakistan and the reporting that explains it.</>}
+          </p>
+          {shown.length > 0 && <ul role="list" className="atlas-teaser-list">
             {shown.map((f) => (
               <li key={f.id}>
                 <Link href={`/atlas#${f.id}`}>
@@ -29,12 +34,11 @@ export function AtlasPreview({ data }: { data: AtlasData }) {
                 </Link>
               </li>
             ))}
-          </ul>
+          </ul>}
           <Link href="/atlas" className="btn btn-gold">Explore the world map <ArrowRight size={16} /></Link>
         </div>
         <Link href="/atlas" className="atlas-teaser-map" aria-label="Open the Atlas map">
-          {/* eslint-disable-next-line @next/next/no-img-element -- SVG still with its own pulse animation */}
-          <img src="/atlas/preview.svg" alt="" width={800} height={800} loading="lazy" decoding="async" />
+          <SpinningGlobe shapes={data.shapes} markers={flashpoints.map((f) => ({ coord: f.coord, status: f.status }))} label="Rotating globe with the flashpoints PSF follows" />
         </Link>
       </div>
     </section>

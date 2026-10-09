@@ -20,7 +20,7 @@ const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 
 
 type DotSet = { n: number; xyz: Float32Array; kind: Uint8Array; count: number };
 
-function buildMask(s: GlobeShapes) {
+export function buildMask(s: GlobeShapes) {
   const c = document.createElement("canvas");
   c.width = MASK_W; c.height = MASK_H;
   const x = c.getContext("2d", { willReadFrequently: true })!;
@@ -32,7 +32,7 @@ function buildMask(s: GlobeShapes) {
 }
 
 /** Fibonacci-sphere points that fall on land, as unit vectors. kind: 0 land, 1 Pakistan, 2 disputed. */
-function buildDots(mask: Uint8ClampedArray, n: number): DotSet {
+export function buildDots(mask: Uint8ClampedArray, n: number): DotSet {
   const xyz = new Float32Array(n * 0.4 * 3);
   const kind = new Uint8Array(n * 0.4);
   const golden = Math.PI * (3 - Math.sqrt(5));

@@ -44,3 +44,10 @@ export const researchUrl = (p = "/") => researchAbs(siteUrl("/"), p);
  * production build never shows them. Local development sets NEXT_PUBLIC_SHOW_PREVIEW=true.
  */
 export const SHOW_PREVIEW = process.env.NEXT_PUBLIC_SHOW_PREVIEW === "true";
+
+/**
+ * A main-site link that also works from research.forumstrategic.com: absolute when a separate research host
+ * exists (so the browser never prefetches main-site pages from the research host), relative otherwise.
+ * Same-origin absolute links still navigate client-side on www.
+ */
+export const siteHref = (path: string) => (RESEARCH_ORIGIN && path.startsWith("/") ? siteUrl(path) : path);

@@ -213,7 +213,10 @@
 
 /* Homepage teaser */
 .atlas-teaser { padding: 72px 0; }
-.atlas-teaser-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 48px; align-items: center; }
+.atlas-teaser-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: center; }
+.atlas-teaser-map { display: block; justify-self: center; width: min(100%, 660px); border-radius: 50%; cursor: pointer; }
+.spin-globe { display: block; width: 100%; aspect-ratio: 1; transition: transform 600ms var(--ease-out); }
+.atlas-teaser-map:hover .spin-globe { transform: scale(1.015); }
 .atlas-teaser .eyebrow { font: 800 12px/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--emblem-gold); margin-bottom: 14px; }
 .atlas-teaser h2 { font-family: var(--serif); font-size: clamp(32px, 3.4vw, 48px); line-height: 1.04; font-weight: 600; letter-spacing: -0.03em; }
 .atlas-teaser h2 em { font-family: var(--serif-italic); font-weight: 400; color: var(--emblem-gold); }
@@ -222,8 +225,6 @@
 .atlas-teaser-list a { display: grid; grid-template-columns: 150px 1fr; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--a-line); transition: padding var(--base) var(--ease-out); }
 .atlas-teaser-list a:hover { padding-left: 8px; }
 .atlas-teaser-list strong { font-family: var(--serif); font-size: 17px; font-weight: 600; }
-.atlas-teaser-map { display: block; border-radius: 24px; transition: transform var(--slow) var(--ease-out); }
-.atlas-teaser-map:hover { transform: scale(1.015); }
 .atlas-teaser-map:focus-visible { outline: 2px solid var(--emblem-gold); outline-offset: 4px; }
 .atlas-teaser-map svg { display: block; width: 100%; height: auto; }
 @media (max-width: 900px) {
@@ -234,11 +235,5 @@
 .atlas-crumbs { padding-top: 20px; }
 .atlas-band .breadcrumbs, .atlas-band .breadcrumbs a { color: var(--a-dim); }
 .atlas-band .breadcrumbs [aria-current] { color: #e9eef7; }
-.atlas-teaser-map img { display: block; width: 100%; height: auto; }
-.atlas-teaser-grid { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); }
 .atlas-band > .container { max-width: 1560px; }
 .atlas-foot { padding-top: 14px; }
-.atlas-teaser-grid { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
-.atlas-teaser-map { max-width: 560px; justify-self: center; animation: globe-float 9s ease-in-out infinite; }
-@keyframes globe-float { 50% { transform: translateY(-8px); } }
-@media (prefers-reduced-motion: reduce) { .atlas-teaser-map { animation: none; } }

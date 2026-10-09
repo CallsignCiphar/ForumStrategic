@@ -100,10 +100,14 @@ export default async function ArticlePage({ params }: Props) {
     { name: a.title, href: articleHref(a.slug) },
   ];
   const headingIds = new Map<number, string>();
+  const usedHeadingIds = new Set<string>();
   const headings = a.blocks.flatMap((b, i) => {
     if (b.type !== "heading" && !isHeading(b)) return [];
     if (!("text" in b)) return [];
-    const id = `${slugId(b.text) || "section"}-${i}`;
+    const base = slugId(b.text) || "section";
+    let id = base, suffix = 2;
+    while (usedHeadingIds.has(id)) id = `${base}-${suffix++}`;
+    usedHeadingIds.add(id);
     headingIds.set(i, id);
     return [{ id, text: b.text.replace(/:\s*$/, "") }];
   });

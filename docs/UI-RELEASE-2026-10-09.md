@@ -31,6 +31,10 @@ pnpm typecheck
 
 Build the backend, keep the local API running, then build the website, Portal and CMS. The website prerenders content from the API. Safari on local HTTP uses the API's development cookies; production HTTPS retains Secure cookies.
 
+## Mobile refinement following owner review
+
+The open menu now reserves a bottom action area for Subscribe and a labelled Close control. Navigation scrolls independently, with 48 px action buttons, 44 px secondary links and home-indicator safe-area padding. CSS and resize behavior share the 1200 px desktop breakpoint. Main-site links work from the Research host. H15 tracks its verification and website-only deployment.
+
 ## Remaining work
 
 Email delivery/provider setup, approved editorial content, flashpoint publication, taxonomy review, offsite backups and owner launch decisions remain tracked in STATUS. Optional roadmap items such as synced reading lists, full-text search, rich contributor manuscripts, revision comparison and expanded Research publishing are separate work. Indexing and preview content remain disabled. Browser sampling and automated tests reduce regression risk; they do not prove absence of every possible defect.

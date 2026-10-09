@@ -503,6 +503,23 @@ Postgres was already healthy and remained unchanged. Coolify rebuilt **API → P
 
 Machine-readable evidence (no credentials): [`latest-release-verification-2026-10-09.json`](latest-release-verification-2026-10-09.json). **H13 is complete.** The remaining owner and launch tasks listed in §12 retain their status; indexing stays off.
 
+## 14. UI and workflow release — 9 October 2026
+
+The public UI, Portal and CMS fixes in `docs/UI-RELEASE-2026-10-09.md` were pushed and deployed in order. API, Portal and CMS run `5fde3829c56512c83964147d65074e7d2805b892`; website runs `04d37f408e5962549a687573f4009bdf54309063`, whose only application change preserves article heading anchors. API/Portal/CMS/deploy sources are identical between those commits.
+
+| App | Successful Coolify deployment | Source |
+|---|---|---|
+| API | `dn9jh4xgadgckwar2hueagf3` | `5fde382` |
+| Portal | `kcuupyelsxgxdvxilzp8tzyl` | `5fde382` |
+| CMS | `ihqhmndvzbxtwihvskufbrih` | `5fde382` |
+| Website + Research | `48zbsfhzzcgzytk5f6dyaqdh` | `04d37f4` |
+
+All five PSF services are healthy. The complete posts-table checksum is unchanged, preserving all 421 published articles and original dates. Both named volumes and psf_app authentication passed; 13 other VPS containers retained their IDs and running/health states. No import, reset or seed was run. Pre-release DB backup `/root/backups/psf/ui-release-20261009-before.dump` is root-only and its restore catalog was verified.
+
+Verification: all four builds/typechecks, six workflow tests, 43 local API assertions, 16 local HTTP checks, 48 live public checks, 12 additional live checks (including read-only authenticated CMS paging) and 20 recovered asset/PDF hashes. Safari layouts and workflows were inspected privately. Local rendered article anchors were checked; source articles with no headings correctly have no contents list. See [the verification receipt](ui-release-verification-2026-10-09.json).
+
+`ALLOW_INDEXING=false` and `NEXT_PUBLIC_SHOW_PREVIEW=false` remain set for build/runtime; robots and noindex headers passed. Git revision settings were restored to HEAD after verified builds; auto-deploy and the external Coolify API remain disabled, with no retained temporary deployment tokens. H14 is complete. H15 tracks the subsequent bottom-action mobile menu refinement.
+
 ## Files referenced
 
 | Path | Purpose |

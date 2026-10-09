@@ -257,8 +257,14 @@ main:focus { outline: none; }
   .hdr-nav, .hdr-signin { display: none; }
   .hdr-toggle { display: inline-flex; }
   .hdr-row { justify-content: space-between; }
-  .mnav[data-open="true"] { display: block; position: fixed; inset: var(--hdr-h) 0 0 0; background: var(--surface); overflow-y: auto; border-top: 1px solid var(--rule); animation: fade-in 200ms; }
-  .mnav nav { padding-block: 16px 40px; }
+  /* Fixed menu children must use the viewport, including in Safari. */
+  .hdr { -webkit-backdrop-filter: none; backdrop-filter: none; background: #fff; }
+  .mnav[data-open="true"] { display: flex; flex-direction: column; position: fixed; z-index: 51; inset: var(--hdr-h) 0 auto; height: calc(100dvh - var(--hdr-h)); background: var(--surface); overflow: hidden; border-top: 1px solid var(--rule); animation: fade-in 200ms; }
+  .mnav nav { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding-block: 16px 24px; }
+  .mnav-actions { flex: none; border-top: 1px solid var(--rule); background: var(--surface); padding-block: 12px calc(12px + env(safe-area-inset-bottom, 0px)); }
+  .mnav-actions-inner { display: flex; align-items: stretch; gap: 12px; }
+  .mnav-actions .btn { min-height: 48px; }
+  .mnav-close { flex: none; }
   .mnav-search { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 0 14px; margin-bottom: 8px; border: 1px solid var(--rule); border-radius: 10px; background: var(--canvas); color: var(--muted); font-size: 15px; cursor: text; }
   .mnav-group { border-bottom: 1px solid var(--rule-soft); }
   .mnav-row { display: flex; }
@@ -267,10 +273,10 @@ main:focus { outline: none; }
   .mnav-row button { width: 54px; border: 0; background: none; color: var(--muted); cursor: pointer; }
   .mnav-row button[aria-expanded="true"] svg { transform: rotate(180deg); }
   .mnav-sub { padding: 0 0 12px 14px; }
-  .mnav-sub a { display: flex; align-items: center; min-height: 42px; color: var(--ink-soft); text-decoration: none; }
+  .mnav-sub a { display: flex; align-items: center; min-height: 44px; color: var(--ink-soft); text-decoration: none; }
   .mnav-foot { display: flex; flex-wrap: wrap; gap: 6px 20px; padding-top: 18px; }
-  .mnav-foot a { min-height: 40px; display: inline-flex; align-items: center; color: var(--muted); text-decoration: none; }
-  .mnav-sub-btn { width: 100%; margin-top: 16px; }
+  .mnav-foot a { min-height: 44px; display: inline-flex; align-items: center; color: var(--muted); text-decoration: none; }
+  .mnav-sub-btn { flex: 1; min-width: 0; }
 }
 @media (max-width: 479px) { .hdr-name { font-size: 16px; } .hdr-sub { display: none; } }
 
@@ -1354,9 +1360,6 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .info-card p + p, .info-card ul + p { margin-top: 16px; }
 .info-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 @media (max-width: 1023px) {
-  /* A backdrop-filter establishes a containing block for fixed descendants in Safari. */
-  .hdr { -webkit-backdrop-filter: none; backdrop-filter: none; background: #fff; }
-  .mnav[data-open="true"] { z-index: 51; bottom: auto; height: calc(100dvh - var(--hdr-h)); overscroll-behavior: contain; padding-bottom: env(safe-area-inset-bottom); }
   .front { padding-top: 28px; }
   .front-grid { gap: 28px; }
   .front-img { max-height: 380px; }

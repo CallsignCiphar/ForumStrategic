@@ -132,7 +132,7 @@ export function Header({ nav, home = "/" }: { nav: NavGroup[]; editionLabel?: st
   }, [mobile]);
 
   useEffect(() => {
-    const media = matchMedia("(min-width: 1024px)");
+    const media = matchMedia("(min-width: 1200px)");
     const resize = () => { if (media.matches) { setMobile(false); setMobileGroup(null); } };
     media.addEventListener("change", resize);
     return () => media.removeEventListener("change", resize);
@@ -274,12 +274,19 @@ export function Header({ nav, home = "/" }: { nav: NavGroup[]; editionLabel?: st
             ))}
           </ul>
           <div className="mnav-foot">
-            <Link href="/about">About</Link>
-            <Link href="/write">Write for PSF</Link>
+            <Link href={`${home.replace(/\/$/, "")}/about`}>About</Link>
+            <Link href={`${home.replace(/\/$/, "")}/write`}>Write for PSF</Link>
             <a href={`${PORTAL}/login?next=${encodeURIComponent(returnTo)}`}>Sign in</a>
           </div>
-          <Link href="/#newsletter" className="btn btn-primary mnav-sub-btn" onClick={() => setMobile(false)}>Subscribe</Link>
         </nav>
+        <div className="mnav-actions">
+          <div className="container mnav-actions-inner">
+            <button type="button" className="btn btn-outline mnav-close" aria-label="Close menu" onClick={() => { setMobile(false); toggleRef.current?.focus(); }}>
+              <CloseIcon size={18} /> Close
+            </button>
+            <Link href={`${home}#newsletter`} className="btn btn-primary mnav-sub-btn">Subscribe</Link>
+          </div>
+        </div>
       </div>
     </header>
   );

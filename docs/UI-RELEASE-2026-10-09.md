@@ -33,7 +33,7 @@ Build the backend, keep the local API running, then build the website, Portal an
 
 ## Mobile refinement following owner review
 
-The open menu now reserves a bottom action area for Subscribe and a labelled Close control. Navigation scrolls independently, with 48 px action buttons, 44 px secondary links and home-indicator safe-area padding. CSS and resize behavior share the 1200 px desktop breakpoint. Main-site links work from the Research host. H15 tracks its verification and website-only deployment.
+The open menu now reserves a bottom action area for Subscribe and a labelled Close control. Navigation scrolls independently, with 48 px action buttons, 44 px secondary links and home-indicator safe-area padding. CSS and resize behavior share the 1200 px desktop breakpoint. Main-site links work from the Research host. H15 is verified and deployed from 5e7f345; DEPLOYMENT §15 and docs/mobile-menu-verification-2026-10-09.json record the browser/build/live checks.
 
 ## Remaining work
 

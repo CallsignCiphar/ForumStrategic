@@ -28,7 +28,7 @@ Last updated: **9 Oct 2026**.
 | A4 | Sign-in, 2FA, sessions, sign-out | ✅ | Portal `/login`, Account page | (2FA enforcement for staff is F5) | — |
 | A5 | Forgot / reset password | 🟡 | Works locally (tested) | Depends on A1 | Reset works in production |
 | A6 | Reader account page on the main site | 🟡 | `/account` redirects to the Portal; header shows "My account" with `COOKIE_DOMAIN` | Light `/account` on www using `/v1/auth/*` and `/v1/me/*` | A reader never needs the Portal |
-| A7 | Return to the original page after sign-in | ❌ | Header links to Portal `/login` | Pass `?next=` with the www URL, and allow it in the Portal's safe-redirect check | After sign-in the reader lands where they were |
+| A7 | Return to the original page after sign-in | ✅ | Header passes the full destination; Portal safeReturnTo retains approved www/research/portal paths and query strings. tests/ui-workflows.test.ts; Safari login → Policy brief checked (E12) | — | Allowed destinations retained; external/unsafe redirects rejected |
 | A8 | Profile and public profile toggle | 🟡 | `/v1/me/profile`, Portal → Account | Public scholar pages don't read it (B3) | Editing a bio changes the public page |
 | A9 | Download my data | ✅ | `GET /v1/me/export`; Portal → Account → Download my data. Tested 8 Oct 2026 | — | — |
 | A10 | Account deletion | 🟡 | Super admin: Portal → Admin → Users → Delete. Removes personal data (`DELETE /v1/admin/users/:id`) | Optional self-service "Delete my account" (password + 2FA) | A user can close their own account |
@@ -53,7 +53,7 @@ These pages contain **fictional preview content**. Since 8 Oct 2026 they are **h
 | B12 | `/app-preview` marketing page | ✅ hidden | 404 in production (`previewOnly()`) | — | — |
 | B13 | `/concepts/*` design drafts | ✅ hidden | 404 in production; delete when no longer useful | — | — |
 | B14 | Policy pages | ✅ | Eight policies in `frontend/src/lib/policies.ts`; claims mapped in `docs/LEGAL-COMPLIANCE.md` | 👤 counsel review (I3) | — |
-| B15 | Contact, Collaborations, Advertising, Publish-with-us pages | ❌ | Placeholders in `frontend/src/lib/pages.ts` | Write them (contact addresses as in `policies.ts` `CONTACT`) | No placeholder text left |
+| B15 | Contact, Collaborations, Advertising, Publish-with-us pages | ✅ | Practical public copy in frontend/src/lib/pages.ts and the info-page renderer; production HTTP checks and D7 | Email-provider activation remains A1/H7 | No placeholder text left (passed) |
 
 ## C. Article archive (≈525 recovered PakStrategic folders → 421 articles)
 
@@ -108,7 +108,7 @@ These pages contain **fictional preview content**. Since 8 Oct 2026 they are **h
 | F5 | Mandatory 2FA for editor and above | ❌ | Optional today | Block staff pages until 2FA is on | A staff account without 2FA can't use staff tools |
 | F6 | Daily retention / clean-up job | ✅ | `backend/src/server/cleanup.ts` via `instrumentation.ts` | — | — |
 | F7 | Dependency and secret scanning | ❌ | — | Dependabot/Renovate, `pnpm audit` in CI | Alerts on vulnerable packages |
-| F8 | Automated tests and CI | ❌ | No tests | Integration tests (auth, permissions, workflow, declarations, export) + CI (lint, typecheck, build) | CI green on every push |
+| F8 | Automated tests and CI | 🟡 | Six workflow tests and 43 local API assertions in tests/; run commands in docs/UI-RELEASE-2026-10-09.md | CI automation and broader workflow/export coverage remain | CI green on every push |
 | F9 | Written incident response procedure | ❌ | — | `docs/INCIDENT-RESPONSE.md`: who, how to contain, when to notify users and authorities (LEGAL P21) | Document exists and the owner has read it |
 | F10 | Notify authors when their post is hidden or removed | ❌ | Account actions email; post actions don't | Email the author (if any) with the moderation note (LEGAL T3) | Author receives the email |
 
@@ -121,7 +121,7 @@ See `docs/LEGAL-COMPLIANCE.md` for every promise and its evidence. Open items fr
 | ID | Item | Status | Where / evidence | Remaining | Done when |
 |---|---|---|---|---|---|
 | J1 | CMS app, login, staff-only gate (`cms.access`) | ✅ | `cms/`, port 3003; permissions in `backend/src/server/permissions.ts` | — | — |
-| J2 | Article list with status, source and search filters | ✅ | `cms/src/app/(app)/articles`, `GET /v1/cms/posts` | Pagination controls in the UI | — |
+| J2 | Article list with status, source and search filters | ✅ | cms/src/app/(app)/articles, GET /v1/cms/posts; filtered totals and paging verified locally and live (J23) | — | Paging, filtering and stable counts passed |
 | J3 | Rich editor (headings, marks, links, lists, quotes, dividers, tables, library images) | ✅ | `cms/src/components/editor/RichEditor.tsx`; server allow-list `backend/src/lib/richtext.ts` (tested: iframe and `javascript:` rejected) | — | — |
 | J4 | Autosave with version check (no silent overwrites) | ✅ | `PATCH /v1/cms/posts/:id` → 409 on a stale version (tested) | — | — |
 | J5 | Draft/live separation (autosave never changes the public page) | ✅ | `posts.live` snapshot; tested 8 Oct 2026 | — | — |
@@ -163,7 +163,7 @@ See `docs/LEGAL-COMPLIANCE.md` for every promise and its evidence. Open items fr
 | H12 | Refresh recovered archive images and PDFs without replacing editorial records | ✅ | 9 Oct 2026: checksum-verified compatibility bundle refreshed all 417 primary JSON/PDF records while retaining 108 capture folders for existing URLs. Live loader: 421/421 full articles; card images 175→186. 17 newly available image placements in 11 live URLs, 19 article responses (including every changed legacy slug), 3 PDF checks and 2 public pages passed. Import added 0 rows; complete posts-table checksum unchanged. All services healthy; indexing/preview remain false. File backup and posts.old/catalog.old retained. Evidence: docs/archive-refresh-verification-2026-10-09.json; deploy/archive/refresh-archive.py. | All existing slugs/dates/post rows preserved; recovered assets and website revalidation verified |
 | H13 | Deploy latest pushed application release | ✅ | 9 Oct 2026: API→Portal→CMS→website rebuilt from pinned GitHub commit d2fc97f; all four image tags and five healthy resources verified. All 421 full articles, original dates, complete posts-table checksum and both named volumes preserved. 11 public HTTP, 20 recovered asset/PDF and 6 auth/security checks passed. Desktop/375 px layouts, aligned Topics headings, rotating globe and Research navigation/launch guard checked. Indexing/preview remain false; auto-deploy remains disabled. Evidence: docs/latest-release-verification-2026-10-09.json; DEPLOYMENT §13. | All four images run d2fc97f, services healthy, design changes and recovered assets verified |
 | H14 | Deploy verified UI and workflow release | ✅ | 9 Oct 2026: API/Portal/CMS run 5fde382; website runs 04d37f4 (anchor compatibility only). Five healthy services; 421 published articles and full posts checksum unchanged; volumes preserved. All app builds/typechecks, six workflow tests, 43 local API assertions, 48 live public and 12 additional checks plus 20 asset hashes passed. Evidence: docs/ui-release-verification-2026-10-09.json; DEPLOYMENT §14. | All apps healthy with equivalent current source; original content and disabled launch flags verified |
-| H15 | Deploy thumb-reachable mobile menu refinement | 🟡 | Bottom Subscribe and Close actions, safe-area padding, scrollable navigation, larger secondary touch targets and consistent 1200 px breakpoint; Header.tsx and globals.css. Safari 320×568, 375×844, 812×375, 1100×768 and 1280 px checks passed, including independent scrolling, Close focus return and Subscribe destination. All app typechecks and website build passed; deployment pending. | Phone, landscape, tablet and desktop checks pass; website healthy on the new source, launch flags and article records unchanged |
+| H15 | Deploy thumb-reachable mobile menu refinement | ✅ | 9 Oct 2026: website source 5e7f345, Coolify hfqvncqalikxqyjl0u5ixfto finished/healthy. Bottom 48 px Subscribe/Close, safe-area padding, separate scrolling, 44 px secondary links and matching tablet breakpoint. Safari phone/landscape/tablet/desktop checks, all app typechecks and website build passed. 48 live checks and 14 script/style requests passed. Five healthy services, all posts unchanged, launch flags false. Evidence: docs/mobile-menu-verification-2026-10-09.json; DEPLOYMENT §15. | Layout, actions, release health and content-preservation checks passed |
 
 
 ## I. Owner decisions and inputs
@@ -208,3 +208,4 @@ See `docs/LEGAL-COMPLIANCE.md` for every promise and its evidence. Open items fr
 | 2026-10-09 | H14 compatibility follow-up before website deployment: preserve existing article heading anchors, adding suffixes only for duplicate headings. Website build/typecheck rerun; API/Portal/CMS source is unchanged from 5fde382. |
 
 | 2026-10-09 | H14 completed: all PSF services healthy, production public/staff/asset checks passed and all 421 posts unchanged; release receipt added. H15 follows the owner’s mobile-menu feedback with bottom actions and independent navigation scrolling. |
+| 2026-10-09 | H15 completed: website-only mobile menu refinement deployed from 5e7f345; Safari live Subscribe/Close layout verified. Indexing and previews stay disabled, 421 posts and both volumes unchanged, and 13 other VPS workloads unaffected. Reconciled A7/B15/F8/J2 with the already verified release; CI remains pending. |

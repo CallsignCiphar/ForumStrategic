@@ -520,6 +520,16 @@ Verification: all four builds/typechecks, six workflow tests, 43 local API asser
 
 `ALLOW_INDEXING=false` and `NEXT_PUBLIC_SHOW_PREVIEW=false` remain set for build/runtime; robots and noindex headers passed. Git revision settings were restored to HEAD after verified builds; auto-deploy and the external Coolify API remain disabled, with no retained temporary deployment tokens. H14 is complete. H15 tracks the subsequent bottom-action mobile menu refinement.
 
+## 15. Mobile menu follow-up — 9 October 2026
+
+Website + Research now run **`5e7f3453aebe9c7ba9ebc35503efe78844e3fa90`**, from successful Coolify deployment **`hfqvncqalikxqyjl0u5ixfto`**. This adds bottom Subscribe/Close controls, separate scrolling, touch-target spacing, safe-area padding and a consistent tablet breakpoint. API/Portal/CMS/deploy source is unchanged from §14, so those services were not rebuilt.
+
+Safari checks passed at 320×568, 375×844, 812×375, 1100×768 and desktop widths. Expanded navigation scrolls above the actions; Close and Escape return focus to the menu toggle; Subscribe closes the menu and reaches the newsletter. Main-site links were checked from Research. The deployed 375 px menu, newsletter destination and desktop homepage were inspected privately. Home-indicator padding uses the platform safe-area value; no physical phone test was performed.
+
+The website image is healthy and its Git revision setting is restored to HEAD. All five PSF resources remain healthy; all 421 posts and their complete checksum are unchanged, both named volumes are intact, psf_app authentication passes, and 13 other VPS containers are unchanged. All app typechecks and the website production build pass. Live verification passed 48 HTTP/security checks and all 14 homepage stylesheet/script requests, including the new menu stylesheet. Both indexing/preview flags remain false; auto-deploy remains off.
+
+Evidence: [mobile-menu-verification-2026-10-09.json](mobile-menu-verification-2026-10-09.json). H15 is complete. Subsequent documentation-only commits need no application rebuild.
+
 ## Files referenced
 
 | Path | Purpose |

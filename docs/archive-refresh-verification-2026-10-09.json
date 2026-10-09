@@ -1,0 +1,662 @@
+{
+  "verified_at": "2026-10-09T01:22:46.745763+00:00",
+  "bundle": {
+    "base_bundle": "psf-archive-20261008.tar.gz",
+    "base_sha256": "5fed2985dccecdfea843c98aa00d5bb9f10e8a12f72ba98c047c4f1b91567b73",
+    "base_article_ledger_sha256": "1b27a1eb46bd6830b3dc299e78721bff1392e3b4d37fb148e2fbe721a16851b3",
+    "latest_primary_folders": 417,
+    "preserved_compatibility_folders": 108,
+    "before_slugs": 421,
+    "after_slugs": 421,
+    "publication_dates_preserved": true,
+    "variant_asset_restores": [
+      {
+        "folder": "2020-06-14__a-tale-of-jf-17-thunders-first-air-air-kill",
+        "asset": "featured",
+        "primary": "2020-06-14__jf-17-thunders-first-air-air-kill"
+      },
+      {
+        "folder": "2020-06-14__chernobyl-nuclear-power-plant-disaster",
+        "asset": "featured",
+        "primary": "2020-06-14__chernobyl-nuclear-power-plant-disaster__wp793"
+      },
+      {
+        "folder": "2020-06-21__role-of-surface-to-air-missiles-in-military-warfare",
+        "asset": "featured",
+        "primary": "2020-06-21__role-of-surface-to-air-missiles-in-military-warfare__wp915"
+      },
+      {
+        "folder": "2020-07-29__exclusive-on-dassault-rafale-f-16-fighting-falcon-jf-17-thunder-block-3-way-forward-for-paf",
+        "asset": "featured",
+        "primary": "2020-07-29__exclusive-on-dassault-rafale-f-16-fighting-falcon-jf-17-thunder-block-3-way-forward-for-paf__wp1105"
+      },
+      {
+        "folder": "2020-08-16__pakistan-air-force-draws-the-first-blood",
+        "asset": "featured",
+        "primary": "2020-08-16__pakistan-air-force-draws-the-first-blood__wp1343"
+      },
+      {
+        "folder": "2020-08-17__exclusive-on-mbdas-meteor-vs-chinas-pl-15-beyond-visual-range-missile",
+        "asset": "featured",
+        "primary": "2020-08-17__exclusive-on-mbdas-meteor-vs-chinas-pl-15-beyond-visual-range-missile__wp1360"
+      },
+      {
+        "folder": "2020-09-06__armed-forces-adoption-to-new-realities-of-covid-19-world",
+        "asset": "featured",
+        "primary": "2020-09-06__armed-forces-adoption-to-new-realities-of-covid-19-world__wp1507"
+      },
+      {
+        "folder": "2020-10-21__pakistan-navys-ras-atr-72-sea-eagle-mpa",
+        "asset": "featured",
+        "primary": "2020-10-21__pakistan-navys-ras-atr-72-sea-eagle-mpa__wp1740"
+      },
+      {
+        "folder": "2021-01-16__sino-us-trade-war-review",
+        "asset": "featured",
+        "primary": "2021-01-16__sino-us-trade-war-review__wp2002"
+      },
+      {
+        "folder": "2021-03-27__predominant-weapons-systems-of-pakistan-armed-forces-at-pakistan-day-parade",
+        "asset": "featured",
+        "primary": "2021-03-27__predominant-weapons-systems-of-pakistan-armed-forces-at-pakistan-day-parade__wp2130"
+      },
+      {
+        "folder": "2022-07-19__kashmir-accession-to-pakistan-day",
+        "asset": "featured",
+        "primary": "2022-07-19__kashmir-accession-to-pakistan-day__wp2752"
+      }
+    ],
+    "invalid_variant_assets_excluded": [
+      {
+        "folder": "2020-07-18__professionalism-of-paf-pilot-group-captain-azman-khaleel-the-glorious-pac-kamra",
+        "asset": "image-001"
+      },
+      {
+        "folder": "2020-08-02__clarification-on-ace-of-pafs-post-article-indian-air-force-rafales-are-not-combat-ready",
+        "asset": "image-001"
+      },
+      {
+        "folder": "2022-06-13__akeron-family-mbdas-fifth-generation-tactical-combat-missiles",
+        "asset": "image-001"
+      }
+    ],
+    "public_article_image_gains": [
+      {
+        "slug": "a-tale-of-jf-17-thunders-first-air-air-kill",
+        "folder": "2020-06-14__a-tale-of-jf-17-thunders-first-air-air-kill",
+        "assets": [
+          {
+            "id": "featured",
+            "local_path": "assets/refreshed-featured.jpg",
+            "sha256": "ec57f652b69ce1efeedfa866ef48b5b4a30a8890524233290b9c5d9d855a4d46",
+            "role": "featured"
+          }
+        ]
+      },
+      {
+        "slug": "chernobyl-nuclear-power-plant-disaster",
+        "folder": "2020-06-14__chernobyl-nuclear-power-plant-disaster",
+        "assets": [
+          {
+            "id": "featured",
+            "local_path": "assets/refreshed-featured.jpg",
+            "sha256": "783df23022e0f36ee15f545d827336e2d2798ee5650152b84f5370425ec02751",
+            "role": "featured"
+          }
+        ]
+      },
+      {
+        "slug": "jf-17-thunders-first-air-air-kill",
+        "folder": "2020-06-14__jf-17-thunders-first-air-air-kill",
+        "assets": [
+          {
+            "id": "featured",
+            "local_path": "assets/restored-featured.jpg",
+            "sha256": "ec57f652b69ce1efeedfa866ef48b5b4a30a8890524233290b9c5d9d855a4d46",
+            "role": "featured"
+          },
+          {
+            "id": "image-001",
+            "local_path": "assets/restored-image-001.jpg",
+            "sha256": "ec57f652b69ce1efeedfa866ef48b5b4a30a8890524233290b9c5d9d855a4d46",
+            "role": "inline"
+          }
+        ]
+      },
+      {
+        "slug": "exclusive-on-dassault-rafale-f-16-fighting-falcon-jf-17-thunder-block-3-way-forward-for-paf",
+        "folder": "2020-07-29__exclusive-on-dassault-rafale-f-16-fighting-falcon-jf-17-thunder-block-3-way-forward-for-paf",
+        "assets": [
+          {
+            "id": "featured",
+            "local_path": "assets/refreshed-featured.jpg",
+            "sha256": "7cfee23ea124f7c8634b4ac1eda96fd2b227c566f5c890ee75d7d746eb7c27ab",
+            "role": "featured"
+          }
+        ]
+      },
+      {
+        "slug": "exclusive-on-mbdas-meteor-vs-chinas-pl-15-beyond-visual-range-missile",
+        "folder": "2020-08-17__exclusive-on-mbdas-meteor-vs-chinas-pl-15-beyond-visual-range-missile",
+        "assets": [
+          {
+            "id": "featured",
+            "local_path": "assets/refreshed-featured.jpg",
+            "sha256": "3452718840da74380f46bb78524af3f13904f40b302804deae39f077569dd7e1",
+            "role": "featured"
+          }
+        ]
+      },
+      {
+        "slug": "armed-forces-adoption-to-new-realities-of-covid-19-world",
+        "folder": "2020-09-06__armed-forces-adoption-to-new-realities-of-covid-19-world",
+        "assets": [
+          {
+            "id": "featured",
+            "local_path": "assets/refreshed-featured.jpg",
+            "sha256": "70d25c80a8d1f9ae0871ce44c49513ebda83fb81516e9478457c02b825a89960",
+            "role": "featured"
+          }
+        ]
+      },
+      {
+        "slug": "pakistan-navys-ras-atr-72-sea-eagle-mpa",
+        "folder": "2020-10-21__pakistan-navys-ras-atr-72-sea-eagle-mpa",
+        "assets": [
+          {
+            "id": "featured",
+            "local_path": "assets/refreshed-featured.jpg",
+            "sha256": "c0808d7621d7805fa8b284334e7df39661d55aa182cbd4e1e7807ac7910d9765",
+            "role": "featured"
+          }
+        ]
+      },
+      {
+        "slug": "predominant-weapons-systems-of-pakistan-armed-forces-at-pakistan-day-parade",
+        "folder": "2021-03-27__predominant-weapons-systems-of-pakistan-armed-forces-at-pakistan-day-parade",
+        "assets": [
+          {
+            "id": "featured",
+            "local_path": "assets/refreshed-featured.jpg",
+            "sha256": "18a207f59993fc3201066e87840ade200f9a9b00ecfd29e5d5240e5adb0cc968",
+            "role": "featured"
+          }
+        ]
+      },
+      {
+        "slug": "national-contributions-of-pakistan-army",
+        "folder": "2022-07-16__national-contributions-of-pakistan-army",
+        "assets": [
+          {
+            "id": "image-002",
+            "local_path": "assets/restored-image-002.jpg",
+            "sha256": "9ce4a60f63b8c0a69301e17ce81ea1f2ec1490051c324d1470bcca77860e7ace",
+            "role": "inline"
+          },
+          {
+            "id": "image-003",
+            "local_path": "assets/restored-image-003.jpg",
+            "sha256": "11ce080b7c4e3ad7a408f0213adbd16625b4d10001b86512530f9a9ad6e23261",
+            "role": "inline"
+          },
+          {
+            "id": "image-005",
+            "local_path": "assets/restored-image-005.jpg",
+            "sha256": "e7ab96cd27dae702ab7424b1c05665e458d677407297fad6e4321421a8283e29",
+            "role": "inline"
+          },
+          {
+            "id": "image-006",
+            "local_path": "assets/restored-image-006.png",
+            "sha256": "0a6bd609d5585204815787f4149aeb26e270e87162f3e1a96e6dc858909143d6",
+            "role": "inline"
+          },
+          {
+            "id": "image-007",
+            "local_path": "assets/restored-image-007.jpg",
+            "sha256": "8d45fb46413be7e0107676115afab0d8ec3a531feab301d1df24f4782bd3cb16",
+            "role": "inline"
+          },
+          {
+            "id": "image-008",
+            "local_path": "assets/restored-image-008.png",
+            "sha256": "90298052514317ab9333b61766810526795fd589bc267695bc8e43c1d09ec283",
+            "role": "inline"
+          }
+        ]
+      },
+      {
+        "slug": "kashmir-accession-to-pakistan-day",
+        "folder": "2022-07-19__kashmir-accession-to-pakistan-day",
+        "assets": [
+          {
+            "id": "featured",
+            "local_path": "assets/refreshed-featured.jpg",
+            "sha256": "baa10c520ae5cb1196dfb8e64d35d690bb5fa11752c829610b87a400892947ee",
+            "role": "featured"
+          }
+        ]
+      },
+      {
+        "slug": "ksew-expansion-and-its-role-in-pakistan-navy-modernization",
+        "folder": "2023-02-21__ksew-expansion-and-its-role-in-pakistan-navy-modernization",
+        "assets": [
+          {
+            "id": "featured",
+            "local_path": "assets/featured.jpg",
+            "sha256": "a6a8d3b8931739e963c0dab90beff9f1d68644ff2b1f8f124efca6ee635f724a",
+            "role": "featured"
+          }
+        ]
+      }
+    ],
+    "bundle_sha256": "35d5c342aa7835f1416e566b47c9cb6624f885acb4e4614abdd052300cf8cdb3",
+    "bundle_bytes": 182756759
+  },
+  "backups": {
+    "at": "20261009T011335Z",
+    "db_backup": "/root/backups/psf/psf-db-before-archive-20261009T011335Z.dump",
+    "db_bytes": 165253,
+    "files_backup": "/root/backups/psf/psf-files-20261009T011335Z.tar.gz",
+    "files_bytes": 178894556,
+    "api": "ctj9wg3yas0wrrlvdzswzk6y-235040707608",
+    "database": "gjdyw0mjswzgn2ddrx7rynw2",
+    "temporary_db_snapshot_removed_after_unchanged_posts_verified": true,
+    "database_retention": "Existing daily Coolify backups remain enabled (30 copies / 30 days); no posts changed during refresh"
+  },
+  "archive_articles": 421,
+  "card_images_before": 175,
+  "card_images_after": 186,
+  "post_rows_unchanged": true,
+  "posts_before_after_md5": "fd46acefb0718ecba44d1daf5ca8a2dc",
+  "image_checks": [
+    {
+      "url": "https://api.forumstrategic.com/media/posts/2020-06-14__a-tale-of-jf-17-thunders-first-air-air-kill/refreshed-featured.jpg",
+      "status": 200,
+      "sha256": "ec57f652b69ce1efeedfa866ef48b5b4a30a8890524233290b9c5d9d855a4d46"
+    },
+    {
+      "url": "https://api.forumstrategic.com/media/posts/2020-06-14__chernobyl-nuclear-power-plant-disaster/refreshed-featured.jpg",
+      "status": 200,
+      "sha256": "783df23022e0f36ee15f545d827336e2d2798ee5650152b84f5370425ec02751"
+    },
+    {
+      "url": "https://api.forumstrategic.com/media/posts/2020-06-14__jf-17-thunders-first-air-air-kill/restored-featured.jpg",
+      "status": 200,
+      "sha256": "ec57f652b69ce1efeedfa866ef48b5b4a30a8890524233290b9c5d9d855a4d46"
+    },
+    {
+      "url": "https://api.forumstrategic.com/media/posts/2020-06-14__jf-17-thunders-first-air-air-kill/restored-image-001.jpg",
+      "status": 200,
+      "sha256": "ec57f652b69ce1efeedfa866ef48b5b4a30a8890524233290b9c5d9d855a4d46"
+    },
+    {
+      "url": "https://api.forumstrategic.com/media/posts/2020-07-29__exclusive-on-dassault-rafale-f-16-fighting-falcon-jf-17-thunder-block-3-way-forward-for-paf/refreshed-featured.jpg",
+      "status": 200,
+      "sha256": "7cfee23ea124f7c8634b4ac1eda96fd2b227c566f5c890ee75d7d746eb7c27ab"
+    },
+    {
+      "url": "https://api.forumstrategic.com/media/posts/2020-08-17__exclusive-on-mbdas-meteor-vs-chinas-pl-15-beyond-visual-range-missile/refreshed-featured.jpg",
+      "status": 200,
+      "sha256": "3452718840da74380f46bb78524af3f13904f40b302804deae39f077569dd7e1"
+    },
+    {
+      "url": "https://api.forumstrategic.com/media/posts/2020-09-06__armed-forces-adoption-to-new-realities-of-covid-19-world/refreshed-featured.jpg",
+      "status": 200,
+      "sha256": "70d25c80a8d1f9ae0871ce44c49513ebda83fb81516e9478457c02b825a89960"
+    },
+    {
+      "url": "https://api.forumstrategic.com/media/posts/2020-10-21__pakistan-navys-ras-atr-72-sea-eagle-mpa/refreshed-featured.jpg",
+      "status": 200,
+      "sha256": "c0808d7621d7805fa8b284334e7df39661d55aa182cbd4e1e7807ac7910d9765"
+    },
+    {
+      "url": "https://api.forumstrategic.com/media/posts/2021-03-27__predominant-weapons-systems-of-pakistan-armed-forces-at-pakistan-day-parade/refreshed-featured.jpg",
+      "status": 200,
+      "sha256": "18a207f59993fc3201066e87840ade200f9a9b00ecfd29e5d5240e5adb0cc968"
+    },
+    {
+      "url": "https://api.forumstrategic.com/media/posts/2022-07-16__national-contributions-of-pakistan-army/restored-image-002.jpg",
+      "status": 200,
+      "sha256": "9ce4a60f63b8c0a69301e17ce81ea1f2ec1490051c324d1470bcca77860e7ace"
+    },
+    {
+      "url": "https://api.forumstrategic.com/media/posts/2022-07-16__national-contributions-of-pakistan-army/restored-image-003.jpg",
+      "status": 200,
+      "sha256": "11ce080b7c4e3ad7a408f0213adbd16625b4d10001b86512530f9a9ad6e23261"
+    },
+    {
+      "url": "https://api.forumstrategic.com/media/posts/2022-07-16__national-contributions-of-pakistan-army/restored-image-005.jpg",
+      "status": 200,
+      "sha256": "e7ab96cd27dae702ab7424b1c05665e458d677407297fad6e4321421a8283e29"
+    },
+    {
+      "url": "https://api.forumstrategic.com/media/posts/2022-07-16__national-contributions-of-pakistan-army/restored-image-006.png",
+      "status": 200,
+      "sha256": "0a6bd609d5585204815787f4149aeb26e270e87162f3e1a96e6dc858909143d6"
+    },
+    {
+      "url": "https://api.forumstrategic.com/media/posts/2022-07-16__national-contributions-of-pakistan-army/restored-image-007.jpg",
+      "status": 200,
+      "sha256": "8d45fb46413be7e0107676115afab0d8ec3a531feab301d1df24f4782bd3cb16"
+    },
+    {
+      "url": "https://api.forumstrategic.com/media/posts/2022-07-16__national-contributions-of-pakistan-army/restored-image-008.png",
+      "status": 200,
+      "sha256": "90298052514317ab9333b61766810526795fd589bc267695bc8e43c1d09ec283"
+    },
+    {
+      "url": "https://api.forumstrategic.com/media/posts/2022-07-19__kashmir-accession-to-pakistan-day/refreshed-featured.jpg",
+      "status": 200,
+      "sha256": "baa10c520ae5cb1196dfb8e64d35d690bb5fa11752c829610b87a400892947ee"
+    },
+    {
+      "url": "https://api.forumstrategic.com/media/posts/2023-02-21__ksew-expansion-and-its-role-in-pakistan-navy-modernization/featured.jpg",
+      "status": 200,
+      "sha256": "a6a8d3b8931739e963c0dab90beff9f1d68644ff2b1f8f124efca6ee635f724a"
+    }
+  ],
+  "article_checks": [
+    {
+      "slug": "571",
+      "status": 200,
+      "date": "2020-06-10T15:33:13+00:00",
+      "image": null,
+      "pdfUrl": "https://api.forumstrategic.com/media/pdf/2020-06-10__571"
+    },
+    {
+      "slug": "a-tale-of-jf-17-thunders-first-air-air-kill",
+      "status": 200,
+      "date": "2020-06-14T15:44:25+00:00",
+      "image": {
+        "url": "https://api.forumstrategic.com/media/posts/2020-06-14__a-tale-of-jf-17-thunders-first-air-air-kill/refreshed-featured.jpg",
+        "width": 1080,
+        "height": 707,
+        "alt": "",
+        "credit": "PakStrategic archive (original credit not recorded)"
+      },
+      "pdfUrl": "https://api.forumstrategic.com/media/pdf/2020-06-14__a-tale-of-jf-17-thunders-first-air-air-kill"
+    },
+    {
+      "slug": "armed-forces-adoption-to-new-realities-of-covid-19-world",
+      "status": 200,
+      "date": "2020-09-06T08:53:48+00:00",
+      "image": {
+        "url": "https://api.forumstrategic.com/media/posts/2020-09-06__armed-forces-adoption-to-new-realities-of-covid-19-world/refreshed-featured.jpg",
+        "width": 696,
+        "height": 398,
+        "alt": "",
+        "credit": "PakStrategic archive (original credit not recorded)"
+      },
+      "pdfUrl": "https://api.forumstrategic.com/media/pdf/2020-09-06__armed-forces-adoption-to-new-realities-of-covid-19-world"
+    },
+    {
+      "slug": "chernobyl-nuclear-power-plant-disaster",
+      "status": 200,
+      "date": "2020-06-14T15:35:36+00:00",
+      "image": {
+        "url": "https://api.forumstrategic.com/media/posts/2020-06-14__chernobyl-nuclear-power-plant-disaster/refreshed-featured.jpg",
+        "width": 635,
+        "height": 357,
+        "alt": "",
+        "credit": "PakStrategic archive (original credit not recorded)"
+      },
+      "pdfUrl": "https://api.forumstrategic.com/media/pdf/2020-06-14__chernobyl-nuclear-power-plant-disaster"
+    },
+    {
+      "slug": "exclusive-on-dassault-rafale-f-16-fighting-falcon-jf-17-thunder-block-3-way-forward-for-paf",
+      "status": 200,
+      "date": "2020-07-29T11:04:49+00:00",
+      "image": {
+        "url": "https://api.forumstrategic.com/media/posts/2020-07-29__exclusive-on-dassault-rafale-f-16-fighting-falcon-jf-17-thunder-block-3-way-forward-for-paf/refreshed-featured.jpg",
+        "width": 1080,
+        "height": 1080,
+        "alt": "",
+        "credit": "PakStrategic archive (original credit not recorded)"
+      },
+      "pdfUrl": "https://api.forumstrategic.com/media/pdf/2020-07-29__exclusive-on-dassault-rafale-f-16-fighting-falcon-jf-17-thunder-block-3-way-forward-for-paf"
+    },
+    {
+      "slug": "exclusive-on-mbdas-meteor-vs-chinas-pl-15-beyond-visual-range-missile",
+      "status": 200,
+      "date": "2020-08-17T12:57:14+00:00",
+      "image": {
+        "url": "https://api.forumstrategic.com/media/posts/2020-08-17__exclusive-on-mbdas-meteor-vs-chinas-pl-15-beyond-visual-range-missile/refreshed-featured.jpg",
+        "width": 1365,
+        "height": 786,
+        "alt": "",
+        "credit": "PakStrategic archive (original credit not recorded)"
+      },
+      "pdfUrl": "https://api.forumstrategic.com/media/pdf/2020-08-17__exclusive-on-mbdas-meteor-vs-chinas-pl-15-beyond-visual-range-missile"
+    },
+    {
+      "slug": "importance-of-barter-trade-between-pakistan-afghanistan",
+      "status": 200,
+      "date": "2022-07-09T08:36:40+00:00",
+      "image": {
+        "url": "https://api.forumstrategic.com/media/posts/2022-07-09__importance-of-barter-trade-between-pakistan-afghanistan/featured.png",
+        "width": 800,
+        "height": 600,
+        "alt": "",
+        "credit": "PakStrategic archive (original credit not recorded)"
+      },
+      "pdfUrl": "https://api.forumstrategic.com/media/pdf/2022-07-09__importance-of-barter-trade-between-pakistan-afghanistan"
+    },
+    {
+      "slug": "is-sidhu-moose-wala-a-victim-of-hindutva",
+      "status": 200,
+      "date": "2022-06-30T18:42:21+00:00",
+      "image": null,
+      "pdfUrl": "https://api.forumstrategic.com/media/pdf/2022-06-30__is-sidhu-moose-wala-a-victim-of-hindutva"
+    },
+    {
+      "slug": "jf-17-thunders-first-air-air-kill",
+      "status": 200,
+      "date": "2020-06-14T15:44:25+00:00",
+      "image": {
+        "url": "https://api.forumstrategic.com/media/posts/2020-06-14__jf-17-thunders-first-air-air-kill/restored-featured.jpg",
+        "width": 1080,
+        "height": 707,
+        "alt": "",
+        "credit": "PakStrategic archive (original credit not recorded)"
+      },
+      "pdfUrl": "https://api.forumstrategic.com/media/pdf/2020-06-14__jf-17-thunders-first-air-air-kill"
+    },
+    {
+      "slug": "kashmir-accession-to-pakistan-day",
+      "status": 200,
+      "date": "2022-07-19T07:34:47+00:00",
+      "image": {
+        "url": "https://api.forumstrategic.com/media/posts/2022-07-19__kashmir-accession-to-pakistan-day/refreshed-featured.jpg",
+        "width": 1200,
+        "height": 720,
+        "alt": "",
+        "credit": "PakStrategic archive (original credit not recorded)"
+      },
+      "pdfUrl": "https://api.forumstrategic.com/media/pdf/2022-07-19__kashmir-accession-to-pakistan-day"
+    },
+    {
+      "slug": "ksew-expansion-and-its-role-in-pakistan-navy-modernization",
+      "status": 200,
+      "date": "2023-02-21T06:28:01+00:00",
+      "image": {
+        "url": "https://api.forumstrategic.com/media/posts/2023-02-21__ksew-expansion-and-its-role-in-pakistan-navy-modernization/featured.jpg",
+        "width": 640,
+        "height": 393,
+        "alt": "",
+        "credit": "PakStrategic archive (original credit not recorded)"
+      },
+      "pdfUrl": "https://api.forumstrategic.com/media/pdf/2023-02-21__ksew-expansion-and-its-role-in-pakistan-navy-modernization"
+    },
+    {
+      "slug": "national-contributions-of-pakistan-army",
+      "status": 200,
+      "date": "2022-07-16T11:23:23+00:00",
+      "image": {
+        "url": "https://api.forumstrategic.com/media/posts/2022-07-16__national-contributions-of-pakistan-army/featured.jpg",
+        "width": 645,
+        "height": 400,
+        "alt": "",
+        "credit": "PakStrategic archive (original credit not recorded)"
+      },
+      "pdfUrl": "https://api.forumstrategic.com/media/pdf/2022-07-16__national-contributions-of-pakistan-army"
+    },
+    {
+      "slug": "national-level-contributions-of-pakistan-army",
+      "status": 200,
+      "date": "2022-07-16T11:23:23+00:00",
+      "image": {
+        "url": "https://api.forumstrategic.com/media/posts/2022-07-16__national-level-contributions-of-pakistan-army/featured.jpg",
+        "width": 645,
+        "height": 400,
+        "alt": "",
+        "credit": "PakStrategic archive (original credit not recorded)"
+      },
+      "pdfUrl": "https://api.forumstrategic.com/media/pdf/2022-07-16__national-level-contributions-of-pakistan-army"
+    },
+    {
+      "slug": "nur-khan-a-tale-of-a-legend-a-warrior-a-hero-a-patriot",
+      "status": 200,
+      "date": "2020-06-10T15:55:08+00:00",
+      "image": {
+        "url": "https://api.forumstrategic.com/media/posts/2020-06-10__nur-khan-a-tale-of-a-legend-a-warrior-a-hero-a-patriot/featured.jpg",
+        "width": 545,
+        "height": 451,
+        "alt": "",
+        "credit": "PakStrategic archive (original credit not recorded)"
+      },
+      "pdfUrl": "https://api.forumstrategic.com/media/pdf/2020-06-10__nur-khan-a-tale-of-a-legend-a-warrior-a-hero-a-patriot"
+    },
+    {
+      "slug": "pakistan-air-force-locked-its-horns-with-iaf",
+      "status": 200,
+      "date": "2020-06-10T15:39:37+00:00",
+      "image": null,
+      "pdfUrl": "https://api.forumstrategic.com/media/pdf/2020-06-10__pakistan-air-force-locked-its-horns-with-iaf"
+    },
+    {
+      "slug": "pakistan-navys-ras-atr-72-sea-eagle-mpa",
+      "status": 200,
+      "date": "2020-10-21T10:28:14+00:00",
+      "image": {
+        "url": "https://api.forumstrategic.com/media/posts/2020-10-21__pakistan-navys-ras-atr-72-sea-eagle-mpa/refreshed-featured.jpg",
+        "width": 1024,
+        "height": 573,
+        "alt": "",
+        "credit": "PakStrategic archive (original credit not recorded)"
+      },
+      "pdfUrl": "https://api.forumstrategic.com/media/pdf/2020-10-21__pakistan-navys-ras-atr-72-sea-eagle-mpa"
+    },
+    {
+      "slug": "pakistan-to-procure-two-more-upgraded-damen-yarmook-class-corvettes",
+      "status": 200,
+      "date": "2022-07-16T11:46:32+00:00",
+      "image": {
+        "url": "https://api.forumstrategic.com/media/posts/2022-07-16__pakistan-to-procure-two-more-upgraded-damen-yarmook-class-corvettes/featured.jpg",
+        "width": 640,
+        "height": 480,
+        "alt": "",
+        "credit": "PakStrategic archive (original credit not recorded)"
+      },
+      "pdfUrl": "https://api.forumstrategic.com/media/pdf/2022-07-16__pakistan-to-procure-two-more-upgraded-damen-yarmook-class-corvettes"
+    },
+    {
+      "slug": "predominant-weapons-systems-of-pakistan-armed-forces-at-pakistan-day-parade",
+      "status": 200,
+      "date": "2021-03-27T10:27:43+00:00",
+      "image": {
+        "url": "https://api.forumstrategic.com/media/posts/2021-03-27__predominant-weapons-systems-of-pakistan-armed-forces-at-pakistan-day-parade/refreshed-featured.jpg",
+        "width": 696,
+        "height": 696,
+        "alt": "",
+        "credit": "PakStrategic archive (original credit not recorded)"
+      },
+      "pdfUrl": "https://api.forumstrategic.com/media/pdf/2021-03-27__predominant-weapons-systems-of-pakistan-armed-forces-at-pakistan-day-parade"
+    },
+    {
+      "slug": "ttp-the-peace-negotiation-saga",
+      "status": 200,
+      "date": "2022-06-28T13:34:06+00:00",
+      "image": {
+        "url": "https://api.forumstrategic.com/media/posts/2022-06-28__ttp-the-peace-negotiation-saga/featured.jpg",
+        "width": 800,
+        "height": 540,
+        "alt": "",
+        "credit": "PakStrategic archive (original credit not recorded)"
+      },
+      "pdfUrl": "https://api.forumstrategic.com/media/pdf/2022-06-28__ttp-the-peace-negotiation-saga"
+    }
+  ],
+  "pdf_checks": [
+    {
+      "url": "https://api.forumstrategic.com/media/pdf/2020-06-10__571",
+      "status": 200,
+      "sha256": "6ad3cb74a91861984ef08b7cb78fd36d9d310e01e7ad9ffd2148c352e30fb1e4"
+    },
+    {
+      "url": "https://api.forumstrategic.com/media/pdf/2020-06-14__chernobyl-nuclear-power-plant-disaster",
+      "status": 200,
+      "sha256": "03e6b790d4fa7bcb1fe05e3f5201921804b754173004cec648fd6fb107bbef2a"
+    },
+    {
+      "url": "https://api.forumstrategic.com/media/pdf/2022-07-16__national-level-contributions-of-pakistan-army",
+      "status": 200,
+      "sha256": "a4ff002e1b239255ef3ce0bc222e91a647ac69b5e743a8e182632d367e7983ae"
+    }
+  ],
+  "page_checks": [
+    {
+      "url": "https://www.forumstrategic.com/articles/chernobyl-nuclear-power-plant-disaster",
+      "status": 200,
+      "updated_image_in_html": true,
+      "noindex": true
+    },
+    {
+      "url": "https://www.forumstrategic.com/articles/a-tale-of-jf-17-thunders-first-air-air-kill",
+      "status": 200,
+      "updated_image_in_html": true,
+      "noindex": true
+    }
+  ],
+  "revalidation": {
+    "ok": true,
+    "revalidated": [
+      "articles",
+      "home",
+      "topics"
+    ]
+  },
+  "apps": [
+    {
+      "name": "api",
+      "health": "healthy",
+      "image": "ctj9wg3yas0wrrlvdzswzk6y:7d72b4d6f8bedf4c3dad5c884409696706a711d7"
+    },
+    {
+      "name": "portal",
+      "health": "healthy",
+      "image": "knfnf11jvvb1zjahqvfwraoh:96c44a557007e0b9adb3b6aae1b49bcaaa94bffe"
+    },
+    {
+      "name": "cms",
+      "health": "healthy",
+      "image": "7q5upg6kbk7co30qwz1ufbvj:7d72b4d6f8bedf4c3dad5c884409696706a711d7"
+    },
+    {
+      "name": "website",
+      "health": "healthy",
+      "image": "xmi5kr2gqlnho6cunn3antor:7d72b4d6f8bedf4c3dad5c884409696706a711d7"
+    },
+    {
+      "name": "database",
+      "health": "healthy",
+      "image": "postgres:17-alpine"
+    }
+  ],
+  "allow_indexing": false,
+  "show_preview": false,
+  "rollback_directories": [
+    "posts.old",
+    "catalog.old"
+  ]
+}

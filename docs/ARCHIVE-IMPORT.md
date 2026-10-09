@@ -124,10 +124,29 @@ cd /tmp && sha256sum -c psf-archive-YYYYMMDD.tar.gz.sha256      # must print: OK
 
 ## 5. Updating later
 
-To refresh the archive or add newly recovered articles, repeat §2–§4. It's safe:
+For an archive whose folder/slug layout is unchanged, refresh it by repeating §2–§4:
 - Unchanged articles keep their database rows and moderation state.
 - New ones get rows.
 - Removed folders disappear from the site.
+
+### When the recovery agent consolidates duplicate captures
+
+Do not replace the deployed archive with a deduplicated folder tree until existing slugs have been reconciled. The reviewed October 9 source has 417 primary folders but 412 distinct `slug` strings; the deployed archive has 421 live slugs. Uploading only that newer tree would discard previously served full-text records.
+
+Use the compatibility refresh packager instead:
+
+```bash
+python3 deploy/archive/refresh-archive.py \
+  --base dist/psf-archive-20261008.tar.gz \
+  --latest articles/scraped_articles \
+  --output dist/psf-archive-refresh-20261009.tar.gz
+```
+
+For subsequent refreshes, `--base` must be the **last successfully deployed bundle**, rather than the original example filename. Compare its `base_article_ledger_sha256` report with a SHA-256 ledger of the live `posts/*/article.json` files before proceeding; stop if they differ. New CMS articles and uploads are not part of this bundle.
+
+The packager overlays the latest primary JSON/images/PDFs, preserves removed capture folders as compatibility records using the recovery agent's explicit `source-variants` mapping, and leaves all existing slugs and publication timestamps unchanged. It fills missing compatibility-image placements only from an exact original-URL match with verified bytes. Existing image files that fail their recorded SHA-256 are excluded from rendering when no verified replacement exists. Compatibility PDF URLs serve the latest reviewed PDF for their verified primary article. Recovery source files are never rewritten.
+
+The output includes `.sha256` and `.report.json` files. Before replacement, back up the database and both file volumes, extract into an empty staging directory, validate with the **running API image's own loader**, and confirm all existing slugs still have full text. Then swap the `posts` and `catalog` child directories, retain `.old` directories for rollback, and rerun `import-archive.ts`. Existing PostgreSQL rows, IDs, moderation and CMS edits stay intact; do not reset or delete the database. Wait for the API's 60-second file cache to expire before explicitly revalidating the website, so it does not recache the old snapshot.
 
 **Rollback:** in the container, run `cd /app/articles && rm -rf posts catalog && mv posts.old posts && mv catalog.old catalog`, then run the import again.
 
@@ -170,3 +189,16 @@ Right now archive text stays in files. When the Portal gets a full article edito
 - Post-import local database snapshot and combined article/media snapshot completed. Scratch DB restore preserved all aggregate counts and append-only audit access. Offsite backup needs the owner's bucket.
 
 Evidence: [`deployment-verification-2026-10-09.json`](deployment-verification-2026-10-09.json); status C2/H8/H8b.
+
+
+## 9. Recovery refresh record — 9 October 2026
+
+- New reviewed source: **417 primary folders**, mirrored unchanged from the recovery collection. The source contains 412 distinct slug strings; the previous deployment contains **421 live article URLs**. The compatibility packager retains the 108 consolidated capture folders and all previously served slugs rather than discarding full text or article URLs.
+- Bundle: `dist/psf-archive-refresh-20261009.tar.gz`, **182,756,759 bytes**; SHA-256 `35d5c342aa7835f1416e566b47c9cb6624f885acb4e4614abdd052300cf8cdb3`. The base article ledger matched the live volume exactly before replacement; the upload checksum and staged loader were verified.
+- Latest primary JSON, recovered image assets and reviewed PDFs replaced their previous deployment copies. Compatibility captures retain their own slugs/body placements and use the latest reviewed primary PDF. Three preserved variant-image records failed their recorded SHA-256 and were excluded from rendering; source records remain untouched on the Mac.
+- Live totals remain **421 full articles**. Card images increased **175 → 186** in the deployed API version. **17 additional image placements across 11 live URLs** were verified byte-for-byte over HTTPS; some of the recovery report's 41 primary restorations were already visible through alternate deployed captures. Original timestamps are unchanged.
+- `import-archive.ts`: **0 new / 421 already registered**. A checksum over every complete PostgreSQL `posts` row was identical before and after the refresh. Article IDs, metadata overrides, moderation, CMS publish snapshots and corrections were not reset or overwritten. CMS uploads were not part of the replacement.
+- Verified 19 article responses, including all nine historical slugs absent from the new primary source; three live PDFs matched their updated volume files; two rendered public article pages contain the refreshed card image. Website `articles`, `home` and `topics` cache revalidation returned 200 after API caches expired. All five resources remain healthy; application images were not redeployed. `ALLOW_INDEXING=false` and `NEXT_PUBLIC_SHOW_PREVIEW=false` remain in place.
+- A pre-refresh combined file backup is retained under `/root/backups/psf/psf-files-20261009T011335Z.tar.gz` with the existing daily pruning policy. `posts.old` and `catalog.old` retain the previous active archive for rollback. A temporary preflight DB snapshot was removed after exact unchanged-row verification; the existing daily Coolify database backups remain enabled with 30-copy/30-day retention.
+
+Evidence: [`archive-refresh-verification-2026-10-09.json`](archive-refresh-verification-2026-10-09.json); status **H12**. The compatibility folders are intentional until an explicit canonical-slug/redirect migration reconciles the verified duplicate captures.

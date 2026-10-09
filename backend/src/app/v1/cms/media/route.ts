@@ -1,4 +1,4 @@
-import { desc, ilike, or } from "drizzle-orm";
+import { desc, ilike, or, sql } from "drizzle-orm";
 import { db, schema } from "@/db/client";
 import { audit } from "@/server/audit";
 import { intParam } from "@/lib/http";
@@ -12,11 +12,15 @@ export const GET = api(async (req) => {
   await requireUser(req, "cms.access");
   const u = new URL(req.url);
   const q = (u.searchParams.get("q") ?? "").trim().slice(0, 100).replace(/[%_]/g, "\\$&");
-  const page = intParam(u.searchParams.get("page"), 1, 1, 500);
+  let page = intParam(u.searchParams.get("page"), 1, 1, 500);
   const m = schema.media;
-  const rows = await db.select().from(m).where(q ? or(ilike(m.originalName, `%${q}%`), ilike(m.alt, `%${q}%`), ilike(m.caption, `%${q}%`)) : undefined)
-    .orderBy(desc(m.createdAt)).limit(48).offset((page - 1) * 48);
-  return ok({ media: rows.map((r) => ({ ...r, url: mediaUrl(r) })), page });
+  const where = q ? or(ilike(m.originalName, `%${q}%`), ilike(m.alt, `%${q}%`), ilike(m.caption, `%${q}%`)) : undefined;
+  const [{ total }] = await db.select({ total: sql<number>`count(*)::int` }).from(m).where(where);
+  const pageCount = Math.max(1, Math.ceil(total / 48));
+  page = Math.min(page, pageCount);
+  const rows = await db.select().from(m).where(where)
+    .orderBy(desc(m.createdAt), desc(m.id)).limit(48).offset((page - 1) * 48);
+  return ok({ media: rows.map((r) => ({ ...r, url: mediaUrl(r) })), page, pageCount, total, pageSize: 48 });
 });
 
 /** Upload one image (multipart field "file"). */

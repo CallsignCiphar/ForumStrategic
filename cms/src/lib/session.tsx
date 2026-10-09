@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname, useRouter } from "next/navigation";
-import { createContext, useCallback, useContext, useEffect, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { api } from "./api";
 
 export type Me = { id: string; email: string; name: string; emailVerified: boolean; mfaEnabled: boolean; roles: string[]; permissions: string[] };
@@ -20,7 +20,7 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
   }, []);
   useEffect(() => { refresh(); }, [refresh]);
   useEffect(() => {
-    if (!loading && !me && !path.startsWith("/login")) router.replace(`/login?next=${encodeURIComponent(path)}`);
+    if (!loading && !me && !path.startsWith("/login")) router.replace(`/login?next=${encodeURIComponent(window.location.pathname + window.location.search)}`);
   }, [loading, me, path, router]);
   const signOut = useCallback(async () => {
     await api("/auth/logout", { method: "POST", body: {} }).catch(() => undefined);
@@ -36,12 +36,20 @@ export function useApi<T>(path: string | null) {
   const [data, setData] = useState<T | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(!!path);
+  const request = useRef(0);
   const load = useCallback(async () => {
-    if (!path) return;
+    const seq = ++request.current;
+    if (!path) { setData(null); setError(null); setLoading(false); return; }
     setLoading(true);
-    try { setData(await api<T>(path)); setError(null); } catch (e) { setError((e as Error).message); }
-    setLoading(false);
+    try { const result = await api<T>(path); if (seq === request.current) { setData(result); setError(null); } } catch (e) { if (seq === request.current) setError((e as Error).message); }
+    if (seq === request.current) setLoading(false);
   }, [path]);
-  useEffect(() => { load(); }, [load]);
+  useEffect(() => { load(); return () => { request.current++; }; }, [load]);
   return { data, error, loading, reload: load, setData };
+}
+
+export function useDebounced<T>(value: T, delay = 250) {
+  const [result, setResult] = useState(value);
+  useEffect(() => { const timer = setTimeout(() => setResult(value), delay); return () => clearTimeout(timer); }, [value, delay]);
+  return result;
 }

@@ -30,7 +30,7 @@ const FACTS = [
 export async function ResearchComingSoon() {
   const [topics, latest] = await Promise.all([
     api.topics().catch(() => []),
-    api.articles({ pageSize: 6 }).then((r) => r.items.filter((a) => a.status === "full").slice(0, 3)).catch(() => []),
+    api.articles({ pageSize: 6, format: "Analysis" }).then((r) => r.items.filter((a) => a.status === "full").slice(0, 3)).catch(() => []),
   ]);
   const submit = `${PORTAL}/submissions/new?type=research`;
   return (
@@ -41,7 +41,7 @@ export async function ResearchComingSoon() {
           <h1>Peer-reviewed research on Pakistan’s security and strategy.</h1>
           <p className="rs-soon-lede">
             PSF Research will publish research papers and policy briefs on defence, geopolitics, national security and strategic history —
-            free to read and easy to cite. We are setting up the journal now, and <strong>submissions are already open</strong>.
+            free to read and easy to cite. The journal is in preparation. Contributors can prepare manuscripts through the PSF Portal after email verification and contributor approval.
           </p>
           <div className="rs-soon-actions">
             <a className="btn btn-gold btn-lg" href={submit}>Submit a paper</a>
@@ -57,7 +57,7 @@ export async function ResearchComingSoon() {
         <div className="container rs-soon-wide">
           <h2>What we will publish</h2>
           <div className="rs-soon-formats">
-            {FORMATS.map(([t, d]) => <article key={t}><h3>{t}</h3><p>{d}</p><a href={submit}>Submit →</a></article>)}
+            {FORMATS.map(([t, d], i) => <article key={t}><h3>{t}</h3><p>{d}</p><a href={`${PORTAL}/submissions/new?type=${["research", "brief", "scholars"][i]}`}>Start a submission →</a></article>)}
           </div>
         </div>
       </section>
@@ -111,7 +111,7 @@ export async function ResearchComingSoon() {
 
       <section className="rs-soon-cta">
         <div className="container rs-soon-wide">
-          <div><h2>Have research on Pakistan’s security?</h2><p>Create a free PSF account and submit your manuscript — an editor will check it within seven days.</p></div>
+          <div><h2>Have research on Pakistan’s security?</h2><p>Create a PSF account, verify your email and apply to contribute. Approved contributors can submit manuscripts and follow the editorial process in the Portal.</p></div>
           <div className="rs-soon-actions"><a className="btn btn-gold btn-lg" href={submit}>Submit a paper</a><a className="btn btn-ghost-light btn-lg" href={siteUrl("/editorial-policy")}>Editorial Policy</a></div>
         </div>
       </section>

@@ -183,7 +183,7 @@ function mapLegacy(cats: { name: string }[] = []) {
 function firstPhoto(blocks: Block[]): Image | null {
   for (const b of blocks) {
     const img = b.type === "image" ? b.image : b.type === "gallery" ? b.images[0] : null;
-    if (img && img.width >= 480 && img.height >= 270) return { ...img, credit: "PakStrategic archive (original credit not recorded)" };
+    if (img && img.width >= 480 && img.height >= 270) return { ...img, credit: "Original image credit unavailable" };
   }
   return null;
 }
@@ -242,7 +242,7 @@ function fromMigrated(folder: string, p: MigratedPost, listing: Internal | undef
   }
   const featured = p.featured_asset_id ? assets.get(p.featured_asset_id) : undefined;
   const image: Image | null = featured
-    ? { url: mediaUrl(folder, featured.local_path), width: featured.width, height: featured.height, alt: featured.alt || "", credit: "PakStrategic archive (original credit not recorded)" }
+    ? { url: mediaUrl(folder, featured.local_path), width: featured.width, height: featured.height, alt: featured.alt || "", credit: "Original image credit unavailable" }
     : listing?.image ?? firstPhoto(blocks);
   const words = p.schema_word_count || p.word_count_whitespace || (p.body_text ?? "").split(/\s+/).length;
   const mapped = mapLegacy(p.categories);

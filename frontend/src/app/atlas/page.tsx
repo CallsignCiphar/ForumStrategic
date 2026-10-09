@@ -8,8 +8,8 @@ import { siteUrl } from "@/lib/site";
 
 export const revalidate = 300;
 export const metadata: Metadata = {
-  title: "Atlas — world conflicts and flashpoints map",
-  description: "An interactive world map of conflicts, tensions and flashpoints — rated by severity, with why each matters for Pakistan and links to PSF reporting.",
+  title: "Atlas — explore PSF coverage",
+  description: "An interactive map connecting places, regional security and international affairs with PSF reporting and analysis.",
   alternates: { canonical: "/atlas" },
 };
 
@@ -22,10 +22,10 @@ export default async function AtlasPage() {
         <div className="atlas-head">
           <div>
             <p className="eyebrow">The PSF Atlas</p>
-            <h1 id="atlas-h">The world’s flashpoints, <em>through Pakistan’s eyes.</em></h1>
+            <h1 id="atlas-h">{data.flashpoints.length ? "The world’s flashpoints," : "Explore our coverage,"} <em>through Pakistan’s eyes.</em></h1>
           </div>
           <div>
-            <p className="lede">Conflicts and tensions worldwide, rated by severity — each with why it matters for Pakistan, and connected to the reporting that explains it.</p>
+            <p className="lede">Explore regional security and international affairs through PSF reporting. Select a location to discover the stories behind it.</p>
           </div>
         </div>
         <AtlasMap data={data} />

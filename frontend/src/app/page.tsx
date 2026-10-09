@@ -29,10 +29,10 @@ export default async function HomePage() {
       </section>
     );
   }
-  const [map, atlas] = await Promise.all([articleMap(), loadAtlas()]);
+  const [map, atlas, newest] = await Promise.all([articleMap(), loadAtlas(), api.articles({ pageSize: 5 }).catch(() => ({ items: feed.latest }))]);
   const lead = feed.lead;
   const top = [...feed.secondary, feed.latest[0]];
-  const [bigLatest, ...restLatest] = feed.latest.slice(1).concat(feed.geopolitics.stories).slice(0, 5);
+  const [bigLatest, ...restLatest] = newest.items;
 
   return (
     <>
@@ -51,8 +51,8 @@ export default async function HomePage() {
               </h2>
               <p className="front-dek intro" style={{ "--d": 2 } as React.CSSProperties}>{lead.summary}</p>
               <div className="front-meta intro" style={{ "--d": 3 } as React.CSSProperties}>
+                <span>{lead.author.name} · <time dateTime={lead.publishedAt}>{formatDate(lead.publishedAt)}</time> · {lead.readingMinutes} min read</span>
                 <Link href={articleHref(lead.slug)} className="btn btn-gold">Read the story <ArrowRight size={16} /></Link>
-                <span>{lead.author.name} · {formatDate(lead.publishedAt)} · {lead.readingMinutes} min read</span>
               </div>
             </div>
             <Link href={articleHref(lead.slug)} className="front-img story" tabIndex={-1} aria-hidden="true">
@@ -71,7 +71,6 @@ export default async function HomePage() {
               </li>
             ))}
           </ol>
-          <p className="front-note">Includes articles from the PakStrategic archive ({formatShortDate(feed.stats.earliest)} – {formatShortDate(feed.stats.latest)}), shown with their original dates.</p>
         </div>
       </section>
 
@@ -103,11 +102,8 @@ export default async function HomePage() {
 
       </>)}
 
-      {/* 2b. Atlas — flashpoints map */}
-      <AtlasPreview data={atlas} />
-
       {/* 3. Latest — asymmetric */}
-      <Section id="latest" title="Latest analysis" href="/latest">
+      <Section id="latest" title="Latest coverage" href="/latest">
         <div className="mag">
           {bigLatest && (
             <article className="mag-big story" data-reveal-item>
@@ -133,6 +129,8 @@ export default async function HomePage() {
           </ol>
         </div>
       </Section>
+
+      <AtlasPreview data={atlas} />
 
       {/* 4. Defence */}
       <Section id="defence" title="Defence" href={topicHref("defence")} lede={feed.defence.topic.description}>

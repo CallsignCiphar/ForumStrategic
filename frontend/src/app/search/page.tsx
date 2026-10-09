@@ -45,7 +45,7 @@ export default async function SearchPage({ searchParams }: Props) {
 
   return (
     <>
-      <PageHero crumbs={[{ name: "Home", href: "/" }, { name: "Search", href: "/search" }]} eyebrow="Search" title="Search the" accent="archive">
+      <PageHero crumbs={[{ name: "Home", href: "/" }, { name: "Search", href: "/search" }]} eyebrow="Search" title="Search our" accent="coverage">
         <form className="search-page-form" action="/search" method="get" role="search">
           <label htmlFor="q" className="sr-only">Search articles</label>
           <div className="search-page-field">

@@ -4,7 +4,6 @@ import { ArrowRight } from "@/components/Icons";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageParts";
 import { api } from "@/lib/api";
-import { formatMonthYear } from "@/lib/format";
 import { breadcrumbSchema, graph } from "@/lib/schema";
 import { topicHref } from "@/lib/site";
 
@@ -16,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 export default async function AboutPage() {
-  const [topics, home] = await Promise.all([api.topics(), api.home().catch(() => null)]);
+  const topics = await api.topics();
   const crumbs = [{ name: "Home", href: "/" }, { name: "About", href: "/about" }];
   return (
     <>
@@ -29,19 +28,8 @@ export default async function AboutPage() {
               PSF helps readers understand defence developments, national security, regional affairs and strategic history. Coverage is organised
               into four desks, each with its own sections, and every article carries its author and original publication date.
             </p>
-            <h2>In our own words</h2>
-            <blockquote>
-              “Pakistan Strategic Forum (PSF) is an independent Pakistan National Policy and Defense Research Agency run by a team of researchers &amp;
-              analysts covering various topics of national significance such as Geo Politics, Defense and Economics.”
-              <cite>— PakStrategic About page, archived September 2024</cite>
-            </blockquote>
-            <p className="note">This is the organisation’s historical self-description. A current description will be confirmed by the editors.</p>
-            <h2>The archive</h2>
-            <p>
-              The site is being rebuilt from the PakStrategic archive{home ? `, which spans ${formatMonthYear(home.stats.earliest)} to ${formatMonthYear(home.stats.latest)}` : ""}.
-              Restored articles keep their original text, bylines, dates and captions. Where the full text is still being migrated, we show the
-              original summary and link to the archived copy.
-            </p>
+            <h2>Reporting with context</h2>
+            <p>Explore reporting, explainers and analysis across defence, geopolitics, national affairs and military history. Every article carries its publication date and byline, with related coverage to help readers explore the subject in depth.</p>
             <h2>Standards</h2>
             <p>
               We distinguish news, analysis, explainers, reports and profiles; keep sources close to the claims they support; and correct errors

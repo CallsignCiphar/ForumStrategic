@@ -57,7 +57,7 @@ export function PageHero({
 export function ArticleCard({ article, as = "h3", sizes = "(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 400px" }: { article: ArticleSummary; as?: "h2" | "h3"; sizes?: string }) {
   return (
     <article className="card story">
-      {article.image && <StoryImage article={article} ratio="3x2" sizes={sizes} />}
+      <StoryImage article={article} ratio="3x2" sizes={sizes} />
       <div className="card-body">
         <Kicker article={article} compact />
         <Headline article={article} as={as} size="md" />
@@ -86,25 +86,24 @@ export function RiverItem({ article, highlight, priority = false }: { article: A
         <p className="dek clamp-2">{highlight ? highlight(article.summary) : article.summary}</p>
         <Byline article={article} short />
       </div>
-      {article.image && <StoryImage article={article} ratio="3x2" sizes="(max-width: 639px) 100vw, 240px" className="river-media" priority={priority} />}
+      <StoryImage article={article} ratio="3x2" sizes="(max-width: 639px) 100vw, 240px" className="river-media" priority={priority} />
     </li>
   );
 }
 
 export function Pagination({ page, pageCount, hrefFor }: { page: number; pageCount: number; hrefFor: (p: number) => string }) {
   if (pageCount <= 1) return null;
+  const pages = Array.from(new Set([1, page - 1, page, page + 1, pageCount])).filter((p) => p > 0 && p <= pageCount).sort((a, b) => a - b);
   return (
     <nav className="pagination" aria-label="Pagination">
       {page > 1 ? (
-        <Link className="btn btn-outline" href={hrefFor(page - 1)} rel="prev">← Newer</Link>
+        <Link className="btn btn-outline" href={hrefFor(page - 1)} rel="prev">← Previous</Link>
       ) : (
         <span />
       )}
-      <span className="pagination-count">
-        Page {page} of {pageCount}
-      </span>
+      <div className="pagination-pages">{pages.map((p, i) => <span key={p}>{i > 0 && p - pages[i - 1] > 1 && <span className="pagination-gap">…</span>}<Link href={hrefFor(p)} aria-label={`Page ${p}`} aria-current={p === page ? "page" : undefined}>{p}</Link></span>)}</div>
       {page < pageCount ? (
-        <Link className="btn btn-outline" href={hrefFor(page + 1)} rel="next">Older →</Link>
+        <Link className="btn btn-outline" href={hrefFor(page + 1)} rel="next">Next →</Link>
       ) : (
         <span />
       )}

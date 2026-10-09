@@ -45,6 +45,8 @@ export function Header({ nav, home = "/" }: { nav: NavGroup[]; editionLabel?: st
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const openRef = useRef<string | null>(null);
   openRef.current = open;
+  const [returnTo, setReturnTo] = useState(pathname);
+  useEffect(() => { setReturnTo(window.location.href); }, [pathname]);
   const [me, setMe] = useState<{ name: string } | null>(null);
 
   // Signed-in state comes from the same-origin API proxy (first-party session cookie).
@@ -109,6 +111,13 @@ export function Header({ nav, home = "/" }: { nav: NavGroup[]; editionLabel?: st
   useEffect(() => {
     if (!mobile) return;
     const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Tab") {
+        const items = Array.from(hdrRef.current?.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), input') ?? [])
+          .filter((el) => el.getClientRects().length && !el.closest('[inert]'));
+        const first = items[0], last = items.at(-1);
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last?.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first?.focus(); }
+      }
       if (e.key === "Escape") {
         setMobile(false);
         toggleRef.current?.focus();
@@ -121,6 +130,13 @@ export function Header({ nav, home = "/" }: { nav: NavGroup[]; editionLabel?: st
       document.documentElement.classList.remove("menu-locked");
     };
   }, [mobile]);
+
+  useEffect(() => {
+    const media = matchMedia("(min-width: 1024px)");
+    const resize = () => { if (media.matches) { setMobile(false); setMobileGroup(null); } };
+    media.addEventListener("change", resize);
+    return () => media.removeEventListener("change", resize);
+  }, []);
 
   const hover = (e: React.PointerEvent) => e.pointerType === "mouse";
 
@@ -164,7 +180,7 @@ export function Header({ nav, home = "/" }: { nav: NavGroup[]; editionLabel?: st
           </button>
           {me ? (
             <a href={`${PORTAL}/dashboard`} className="hdr-signin hdr-me" title="Your PSF workspace"><span className="hdr-avatar" aria-hidden="true">{me.name.replace(/^(Dr\.|Prof\.)\s+/, "").split(/\s+/).map((w) => w[0]).slice(0, 2).join("")}</span>My account</a>
-          ) : <a href={`${PORTAL}/login`} className="hdr-signin">Sign in</a>}
+          ) : <a href={`${PORTAL}/login?next=${encodeURIComponent(returnTo)}`} className="hdr-signin">Sign in</a>}
           <Link href="/#newsletter" className="btn btn-primary btn-sm hdr-sub">Subscribe</Link>
           <button ref={toggleRef} type="button" className="icon-btn hdr-toggle" aria-expanded={mobile} aria-controls="mobile-menu" onClick={() => setMobile((v) => !v)}>
             {mobile ? <CloseIcon /> : <MenuIcon />}
@@ -231,7 +247,7 @@ export function Header({ nav, home = "/" }: { nav: NavGroup[]; editionLabel?: st
       </div>
       <div className="mega-scrim" data-open={!!current} aria-hidden="true" onClick={() => close(false)} />
 
-      <div id="mobile-menu" className="mnav" data-open={mobile} inert={!mobile}>
+      <div id="mobile-menu" className="mnav" data-open={mobile} inert={!mobile} onClick={(e) => { if ((e.target as HTMLElement).closest("a")) setMobile(false); }}>
         <nav className="container" aria-label="Main">
           <button type="button" className="mnav-search" onClick={() => { setMobile(false); openSearch(); }}>
             <SearchIcon size={18} /> Search articles
@@ -260,7 +276,7 @@ export function Header({ nav, home = "/" }: { nav: NavGroup[]; editionLabel?: st
           <div className="mnav-foot">
             <Link href="/about">About</Link>
             <Link href="/write">Write for PSF</Link>
-            <a href={`${PORTAL}/login`}>Sign in</a>
+            <a href={`${PORTAL}/login?next=${encodeURIComponent(returnTo)}`}>Sign in</a>
           </div>
           <Link href="/#newsletter" className="btn btn-primary mnav-sub-btn" onClick={() => setMobile(false)}>Subscribe</Link>
         </nav>

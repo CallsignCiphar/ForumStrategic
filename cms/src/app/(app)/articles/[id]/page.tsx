@@ -11,6 +11,7 @@ import { ErrorNote, Loading } from "@/components/kit";
 import { MediaPicker } from "@/components/media/MediaPicker";
 import { useToast } from "@/components/Toast";
 import { api, ApiError, fmtDateTime, FORMATS, type Media, SITE_URL, TOPICS } from "@/lib/api";
+import { flushChanges, localDateTime } from "@/lib/save-queue";
 import { useSession } from "@/lib/session";
 
 type Post = {
@@ -42,6 +43,8 @@ export default function ArticleEditor() {
   const version = useRef(0);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const inflight = useRef<Promise<void> | null>(null);
+  const blocked = useRef<Error | null>(null);
+  const [publishing, setPublishing] = useState(false);
 
   const load = useCallback(async () => {
     const r = await api<{ post: Post; featured: Media | null }>(`/cms/posts/${id}`);
@@ -51,39 +54,39 @@ export default function ArticleEditor() {
 
   /** Send queued changes; one request at a time, carrying the version we last saw. */
   const flush = useCallback(async () => {
-    if (inflight.current) await inflight.current;
-    const patch = pending.current;
-    if (!Object.keys(patch).length) return;
-    pending.current = {};
-    setState("saving");
-    inflight.current = (async () => {
-      try {
+    try {
+      await flushChanges<Editable>({ pending, inflight, blocked }, async (patch) => {
+        setState("saving");
         const r = await api<{ post: Post }>(`/cms/posts/${id}`, { method: "PATCH", body: { version: version.current, ...patch } });
         version.current = r.post.version;
-        setPost((p) => (p ? { ...p, version: r.post.version, unpublishedChanges: r.post.unpublishedChanges, slug: r.post.slug } : p));
-        setState(Object.keys(pending.current).length ? "dirty" : "saved");
-        setErr(null);
-      } catch (e) {
-        const ae = e as ApiError;
-        if (ae.status === 409) setState("conflict"); else { pending.current = { ...patch, ...pending.current }; setState("error"); }
-        setErr(ae.message);
-      } finally { inflight.current = null; }
-    })();
-    await inflight.current;
+        setPost((p) => p ? { ...p, version: r.post.version, unpublishedChanges: r.post.unpublishedChanges, slug: r.post.slug } : p);
+      });
+      setState("saved"); setErr(null);
+    } catch (error) {
+      setState(blocked.current ? "conflict" : "error");
+      setErr((error as Error).message);
+      throw error;
+    }
   }, [id]);
 
   const change = useCallback((patch: Partial<Editable>) => {
     setPost((p) => (p ? { ...p, ...patch } as Post : p));
     pending.current = { ...pending.current, ...patch };
-    setState("dirty");
+    setState(blocked.current ? "conflict" : "dirty");
     if (timer.current) clearTimeout(timer.current);
-    timer.current = setTimeout(() => { flush(); }, 1200);
+    timer.current = setTimeout(() => { void flush().catch(() => undefined); }, 1200);
   }, [flush]);
 
   useEffect(() => {
-    const warn = (e: BeforeUnloadEvent) => { if (Object.keys(pending.current).length) { e.preventDefault(); } };
+    const warn = (e: BeforeUnloadEvent) => { if (Object.keys(pending.current).length || inflight.current) { e.preventDefault(); } };
     addEventListener("beforeunload", warn);
-    return () => removeEventListener("beforeunload", warn);
+    const leave = (e: MouseEvent) => {
+      const link = (e.target as HTMLElement).closest?.("a[href]") as HTMLAnchorElement | null;
+      if (!link || link.target === "_blank" || link.href === location.href || link.getAttribute("href")?.startsWith("#")) return;
+      if ((Object.keys(pending.current).length || inflight.current) && !confirm("Some changes are not saved. Leave this article?")) { e.preventDefault(); e.stopPropagation(); }
+    };
+    document.addEventListener("click", leave, true);
+    return () => { removeEventListener("beforeunload", warn); document.removeEventListener("click", leave, true); if (timer.current) clearTimeout(timer.current); };
   }, []);
 
   const pickImage = useCallback(() => new Promise<Media | null>((resolve) => setPicker(() => (m: Media | null) => { setPicker(null); resolve(m); })), []);
@@ -100,11 +103,11 @@ export default function ArticleEditor() {
         <div className="editor-status">
           <span className={`badge tone-${tone}`}>{label}</span>
           {post.unpublishedChanges && <span className="badge tone-amber">Unpublished changes</span>}
-          <SaveIndicator state={state} onRetry={flush} />
+          <SaveIndicator state={state} onRetry={() => { void flush().catch(() => undefined); }} />
         </div>
         <div className="seg" role="tablist" aria-label="View">
           <button role="tab" aria-selected={tab === "write"} onClick={() => setTab("write")}>Write</button>
-          <button role="tab" aria-selected={tab === "preview"} onClick={async () => { await flush(); setTab("preview"); }}><I.Eye /> Preview</button>
+          <button role="tab" aria-selected={tab === "preview"} onClick={async () => { try { await flush(); setTab("preview"); } catch { /* The save error stays visible. */ } }}><I.Eye /> Preview</button>
         </div>
       </div>
       {others.length > 0 && (
@@ -121,10 +124,10 @@ export default function ArticleEditor() {
           {locked && <button className="btn btn-ghost btn-sm" onClick={() => setTakeover(true)}>Edit anyway</button>}
         </div>
       )}
-      {state === "conflict" && <p className="alert alert-error">Someone else saved this article while you were editing. <button className="btn btn-text" onClick={() => location.reload()}>Reload to see their version</button> (copy any text you need first).</p>}
+      {state === "conflict" && <p className="alert alert-error">Someone else saved this article while you were editing. Your unsaved changes remain in this window. <button className="btn btn-text" onClick={() => location.reload()}>Reload to see their version</button> <button className="btn btn-text" onClick={() => { const url = URL.createObjectURL(new Blob([JSON.stringify(post, null, 2)], { type: "application/json" })); const link = document.createElement("a"); link.href = url; link.download = "psf-unsaved-draft.json"; link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); }}>Download your draft</button> before reloading.</p>}
       {err && state !== "conflict" && <ErrorNote error={err} />}
 
-      <fieldset className="editor-grid" disabled={locked}>
+      <fieldset className="editor-grid" disabled={locked || publishing}>
         <div className="editor-main">
           <textarea className="title-input" value={post.title} rows={1} maxLength={220} placeholder="Headline" aria-label="Headline"
             onChange={(e) => change({ title: e.target.value.replace(/\n/g, " ") })} />
@@ -132,7 +135,7 @@ export default function ArticleEditor() {
             onChange={(e) => change({ summary: e.target.value })} />
           <p className={`counter ${post.summary.length < 40 ? "warn" : ""}`}>{post.summary.length}/600 {post.summary.length < 40 && "· at least 40 characters to publish"}</p>
           {tab === "preview" ? <Preview id={id} title={post.title} summary={post.summary} featured={featured} /> : post.bodyEditable ? (
-            <RichEditor content={post.doc ?? { type: "doc", content: [{ type: "paragraph" }] }} onChange={(doc) => change({ doc })} pickImage={pickImage} readOnly={locked} />
+            <RichEditor content={post.doc ?? { type: "doc", content: [{ type: "paragraph" }] }} onChange={(doc) => change({ doc })} pickImage={pickImage} readOnly={locked || publishing} />
           ) : (
             <div className="readonly-body">
               <p className="alert alert-info">{post.source === "archive"
@@ -144,7 +147,7 @@ export default function ArticleEditor() {
         </div>
 
         <aside className="editor-side">
-          <PublishPanel post={post} canPublish={can("posts.publish")} flush={flush} version={version} onDone={async (msg) => { await load(); toast(msg); }} onError={setErr} />
+          <PublishPanel post={post} canPublish={can("posts.publish")} flush={flush} onBusy={setPublishing} version={version} onDone={async (msg) => { await load(); toast(msg); }} onError={setErr} />
 
           <section className="side-card">
             <h3>Details</h3>
@@ -169,8 +172,8 @@ export default function ArticleEditor() {
           </section>
 
           <SeoPanel post={post} change={change} />
-          <Revisions id={id} version={version} onRestored={async () => { await load(); toast("Revision restored", "Publish to make it live."); }} />
-          {post.status === "published" && <Corrections post={post} onAdded={async () => { await load(); toast("Correction published"); }} />}
+          <Revisions id={id} version={version} beforeChange={flush} onRestored={async () => { await load(); toast("Revision restored", "Publish to make it live."); }} />
+          {post.status === "published" && <Corrections post={post} beforeChange={flush} onAdded={async () => { await load(); toast("Correction published"); }} />}
         </aside>
       </fieldset>
       {picker && <MediaPicker onPick={(m) => picker(m)} onClose={() => picker(null)} />}
@@ -183,15 +186,15 @@ function SaveIndicator({ state, onRetry }: { state: SaveState; onRetry: () => vo
   return <span className={`save-ind s-${state}`} aria-live="polite">{text}{state === "error" && <button className="btn btn-text btn-sm" onClick={onRetry}>Retry</button>}</span>;
 }
 
-function PublishPanel({ post, canPublish, flush, version, onDone, onError }: { post: Post; canPublish: boolean; flush: () => Promise<void>; version: React.RefObject<number>; onDone: (msg: string) => Promise<void>; onError: (e: string | null) => void }) {
+function PublishPanel({ post, canPublish, flush, onBusy, version, onDone, onError }: { post: Post; canPublish: boolean; flush: () => Promise<void>; onBusy: (busy: boolean) => void; version: React.RefObject<number>; onDone: (msg: string) => Promise<void>; onError: (e: string | null) => void }) {
   const [busy, setBusy] = useState(false);
   const [when, setWhen] = useState("");
   const [sched, setSched] = useState(false);
   const run = async (path: string, body: object, msg: string) => {
-    setBusy(true); onError(null);
+    setBusy(true); onBusy(true); onError(null);
     try { await flush(); await api(`/cms/posts/${post.id}/${path}`, { body: { version: version.current, ...body } }); await onDone(msg); setSched(false); }
     catch (e) { onError((e as Error).message); }
-    setBusy(false);
+    setBusy(false); onBusy(false);
   };
   const live = post.status === "published";
   return (
@@ -205,9 +208,9 @@ function PublishPanel({ post, canPublish, flush, version, onDone, onError }: { p
           <button className="btn btn-primary btn-block" disabled={busy} onClick={() => run("publish", {}, live ? "Changes are live" : "Published")}>{busy ? "Working…" : live ? "Publish changes" : "Publish now"}</button>
         )}
         {post.status !== "published" && post.source !== "archive" && (sched ? (
-          <div className="sched">
-            <input type="datetime-local" value={when} onChange={(e) => setWhen(e.target.value)} min={new Date(Date.now() + 120_000).toISOString().slice(0, 16)} aria-label="Publish at" />
-            <button className="btn btn-ghost btn-sm" disabled={!when || busy} onClick={() => run("publish", { at: new Date(when).toISOString() }, "Scheduled")}>Schedule</button>
+          <div className="sched"><p className="small muted">Time zone: {Intl.DateTimeFormat().resolvedOptions().timeZone}</p>
+            <input type="datetime-local" value={when} onChange={(e) => setWhen(e.target.value)} min={localDateTime(new Date(Date.now() + 120_000))} aria-label="Publish at" />
+            <button className="btn btn-ghost btn-sm" disabled={!when || busy || !Number.isFinite(new Date(when).getTime()) || new Date(when).getTime() < Date.now() + 60_000} onClick={() => run("publish", { at: new Date(when).toISOString() }, "Scheduled")}>Schedule</button>
           </div>
         ) : <button className="btn btn-ghost btn-block" onClick={() => setSched(true)}>Schedule…</button>)}
         {["published", "scheduled"].includes(post.status) && post.source !== "archive" && (
@@ -249,7 +252,7 @@ function TagInput({ value, onChange }: { value: string[]; onChange: (v: string[]
   return <input value={text} onChange={(e) => setText(e.target.value)} onBlur={() => onChange(text.split(",").map((s) => s.trim()).filter(Boolean).slice(0, 12))} />;
 }
 
-function Revisions({ id, version, onRestored }: { id: string; version: React.RefObject<number>; onRestored: () => Promise<void> }) {
+function Revisions({ id, version, beforeChange, onRestored }: { id: string; version: React.RefObject<number>; beforeChange: () => Promise<void>; onRestored: () => Promise<void> }) {
   const [open, setOpen] = useState(false);
   const [rows, setRows] = useState<{ id: string; reason: string; title: string; createdAt: string; by: string | null }[] | null>(null);
   return (
@@ -258,14 +261,14 @@ function Revisions({ id, version, onRestored }: { id: string; version: React.Ref
       {open && (!rows ? <Loading /> : rows.length ? (
         <ul className="rev-list" role="list">{rows.map((r) => (
           <li key={r.id}><span><strong>{r.reason}</strong> · {fmtDateTime(r.createdAt)}{r.by ? ` · ${r.by}` : ""}</span>
-            <button className="btn btn-text btn-sm" onClick={async () => { if (confirm("Replace the current draft with this revision? The current text is kept as a revision too.")) { await api(`/cms/posts/${id}/revisions/${r.id}`, { body: { version: version.current } }); await onRestored(); } }}>Restore</button></li>
+            <button className="btn btn-text btn-sm" onClick={async () => { if (confirm("Replace the current draft with this revision? The current text is kept as a revision too.")) { try { await beforeChange(); await api(`/cms/posts/${id}/revisions/${r.id}`, { body: { version: version.current } }); await onRestored(); } catch (error) { alert((error as Error).message); } } }}>Restore</button></li>
         ))}</ul>
       ) : <p className="small muted">Revisions are saved when you publish and every 10 minutes while editing.</p>)}
     </section>
   );
 }
 
-function Corrections({ post, onAdded }: { post: Post; onAdded: () => Promise<void> }) {
+function Corrections({ post, beforeChange, onAdded }: { post: Post; beforeChange: () => Promise<void>; onAdded: () => Promise<void> }) {
   const [open, setOpen] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   return (
@@ -278,7 +281,7 @@ function Corrections({ post, onAdded }: { post: Post; onAdded: () => Promise<voi
           <form className="form" onSubmit={async (e) => {
             e.preventDefault();
             const f = new FormData(e.currentTarget);
-            try { await api(`/admin/posts/${post.id}/corrections`, { body: { kind: f.get("kind"), text: f.get("text") } }); setOpen(false); await onAdded(); } catch (ex) { setErr((ex as Error).message); }
+            try { await beforeChange(); await api(`/admin/posts/${post.id}/corrections`, { body: { kind: f.get("kind"), text: f.get("text") } }); setOpen(false); await onAdded(); } catch (ex) { setErr((ex as Error).message); }
           }}>
             <ErrorNote error={err} />
             <label>Type<select name="kind"><option value="correction">Correction — a factual error was fixed</option><option value="clarification">Clarification — wording could mislead</option><option value="update">Update — new information added</option></select></label>

@@ -44,3 +44,7 @@
 | 4. Curation | Homepage slots, topic management, menu counts from the API | ❌ (J17–J18) |
 | 5. Distribution | Newsletter composer and sender (one-click unsubscribe headers already exist), social cards | ❌ (J19) |
 | 6. Workflow polish | ✅ Presence and soft lock (J20). Still to do: comments on drafts, assignments, notifications, real-time co-editing (J22) | 🟡 |
+
+## 9 October 2026 reliability follow-up
+
+Article and media lists now expose filtered totals and page controls. The editor drains one versioned save queue before publish/preview/restore/correction actions; failed patches remain queued, 409 conflicts block retries until reload, and a client-side draft download supports recovery. Scheduling uses local wall-clock input. See STATUS J23 and `tests/ui-workflows.test.ts`.

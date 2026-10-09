@@ -1,7 +1,7 @@
 "use client";
 
 import { geoDistance, geoOrthographic } from "d3-geo";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { GlobeShapes } from "@/lib/world-map";
 import { buildDots, buildMask } from "./Globe";
 
@@ -16,6 +16,7 @@ const SPEED = 4.5; // degrees per second
  */
 export function SpinningGlobe({ shapes, markers, label }: { shapes: GlobeShapes; markers: Marker[]; label: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
+  const [paused, setPaused] = useState(false);
   useEffect(() => {
     const canvas = ref.current!;
     const ctx = canvas.getContext("2d")!;
@@ -27,7 +28,7 @@ export function SpinningGlobe({ shapes, markers, label }: { shapes: GlobeShapes;
       ll[i * 2] = (Math.atan2(y, x) * 180) / Math.PI;
       ll[i * 2 + 1] = (Math.asin(z) * 180) / Math.PI;
     }
-    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduce = paused || matchMedia("(prefers-reduced-motion: reduce)").matches;
     let lon = -55; // start with Pakistan in view
     let raf = 0, last = performance.now(), visible = true, size = 0, dpr = 1;
     const proj = geoOrthographic().clipAngle(90);
@@ -89,6 +90,6 @@ export function SpinningGlobe({ shapes, markers, label }: { shapes: GlobeShapes;
     document.addEventListener("visibilitychange", vis);
     if (!reduce) start();
     return () => { cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); document.removeEventListener("visibilitychange", vis); };
-  }, [shapes, markers]);
-  return <canvas ref={ref} className="spin-globe" role="img" aria-label={label} />;
+  }, [shapes, markers, paused]);
+  return <div className="globe-preview"><canvas ref={ref} className="spin-globe" role="img" aria-label={label} /><button type="button" className="globe-pause" aria-pressed={paused} onClick={() => setPaused((v) => !v)}>{paused ? "Resume rotation" : "Pause rotation"}</button></div>;
 }

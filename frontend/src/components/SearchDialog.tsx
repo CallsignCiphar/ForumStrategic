@@ -25,11 +25,12 @@ export default function SearchDialog({ apiBase, autoOpen = false }: { apiBase: s
   const listId = useId();
   const [q, setQ] = useState("");
   const [state, setState] = useState<State>({ kind: "idle" });
-  const [active, setActive] = useState(0);
+  const [active, setActive] = useState(-1);
 
   const open = useCallback(() => {
     const d = dialogRef.current;
     if (!d || d.open) return;
+    setActive(-1);
     d.showModal();
     document.documentElement.classList.add("search-open");
     requestAnimationFrame(() => inputRef.current?.select());
@@ -80,12 +81,12 @@ export default function SearchDialog({ apiBase, autoOpen = false }: { apiBase: s
     }
     const ctl = new AbortController();
     const t = setTimeout(async () => {
-      setState((s) => (s.kind === "done" ? s : { kind: "loading" }));
+      setState({ kind: "loading" });
       try {
         const res = await fetch(`${apiBase}/v1/search?q=${encodeURIComponent(term)}&pageSize=6`, { signal: ctl.signal });
         if (!res.ok) throw new Error(String(res.status));
         setState({ kind: "done", data: (await res.json()) as SearchResponse });
-        setActive(0);
+        setActive(-1);
       } catch (err) {
         if ((err as Error).name !== "AbortError") setState({ kind: "error" });
       }
@@ -109,7 +110,7 @@ export default function SearchDialog({ apiBase, autoOpen = false }: { apiBase: s
       setActive((i) => (i + 1) % results.length);
     } else if (e.key === "ArrowUp" && results.length) {
       e.preventDefault();
-      setActive((i) => (i - 1 + results.length) % results.length);
+      setActive((i) => i <= 0 ? results.length - 1 : i - 1);
     } else if (e.key === "Enter") {
       e.preventDefault();
       if (results[active]) go(`/articles/${results[active].slug}`);
@@ -137,7 +138,8 @@ export default function SearchDialog({ apiBase, autoOpen = false }: { apiBase: s
             className="search-field"
             placeholder="Search defence, geopolitics, history…"
             value={q}
-            onChange={(e) => setQ(e.target.value)}
+            onChange={(e) => { setQ(e.target.value); setActive(-1); }}
+            aria-label="Search articles"
             onKeyDown={onKeyDown}
             role="combobox"
             aria-expanded={results.length > 0}
@@ -177,9 +179,10 @@ export default function SearchDialog({ apiBase, autoOpen = false }: { apiBase: s
             </p>
           )}
 
+          <p className="sr-only" role="status" aria-live="polite">{state.kind === "loading" ? "Searching…" : state.kind === "done" ? `${state.data.total} results` : ""}</p>
           <ul id={listId} className="search-results" role="listbox" aria-label="Results" hidden={!results.length}>
             {results.map((a, i) => (
-              <li key={a.slug} id={`${listId}-${i}`} role="option" aria-selected={i === active} className="search-result" onMouseEnter={() => setActive(i)}>
+              <li key={a.slug} id={`${listId}-${i}`} role="option" aria-selected={i === active} className="search-result">
                 <Link href={`/articles/${a.slug}`} onClick={(e) => { e.preventDefault(); go(`/articles/${a.slug}`); }} tabIndex={-1}>
                   <span className="search-thumb">
                     {a.image ? <Image src={a.image.url} alt="" width={96} height={64} sizes="96px" /> : <Image src="/brand/psf-emblem-64.png" alt="" width={32} height={32} />}
@@ -196,6 +199,9 @@ export default function SearchDialog({ apiBase, autoOpen = false }: { apiBase: s
           </ul>
         </div>
 
+        {q.trim().length >= 2 && <button className="search-all" type="button" onClick={() => go(`/search?q=${encodeURIComponent(q.trim())}`)}>
+          {state.kind === "done" ? `View all ${state.data.total} results` : "Search all articles"}<ArrowRight size={16} />
+        </button>}
         <div className="search-foot" aria-hidden="true">
           <span><kbd className="kbd">↑</kbd><kbd className="kbd">↓</kbd> to navigate</span>
           <span><kbd className="kbd">↵</kbd> to open</span>

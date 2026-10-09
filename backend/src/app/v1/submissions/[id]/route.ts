@@ -20,7 +20,7 @@ export const GET = api<P>(async (req, { params }) => {
 const Patch = z.object({
   type: z.enum(SUBMISSION_TYPES).optional(),
   title: z.string().trim().min(8).max(220).optional(),
-  abstract: z.string().trim().max(2500).optional(),
+  abstract: z.string().trim().max(2500).refine((text) => text.split(/\s+/).filter(Boolean).length <= 250, "The abstract must be 250 words or fewer.").optional(),
   areaTopic: z.string().trim().max(40).optional(),
   areaSub: z.string().trim().max(40).nullable().optional(),
   keywords: z.array(z.string().trim().min(2).max(40)).max(8).optional(),

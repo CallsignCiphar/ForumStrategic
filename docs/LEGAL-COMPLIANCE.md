@@ -74,7 +74,7 @@ Last audited: **8 Oct 2026**, against commit history up to that date.
 | D1 | PSF is independent and not affiliated with any government, armed force or ISPR | 👤 | **The owner must confirm this is factually true.** If any affiliation exists, the text must say so |
 | D2 | Maps illustrative; Jammu & Kashmir status statement | ✅ | `/disclaimer#maps`, plus the note under the Atlas globe (`frontend/src/app/atlas/page.tsx`). Owner and counsel should confirm the wording (STATUS I3) |
 | D3 | OSINT and trackers state confidence levels | 🟡 | The OSINT and tracker pages are still preview content (STATUS B5, B6). When they're built, confidence must be a required field |
-| D4 | Archive reproduced as originally published; first publication noted; archival PDF offered; no links to old pakstrategic.com or web-archive addresses | ✅ | `backend/src/lib/content.ts` keeps the original text; `resolveLegacyLink` maps old links to new articles or drops them; article page shows a provenance note and PDF only |
+| D4 | Original publication dates and attribution preserved; PDF offered where available; no links to old pakstrategic.com or web-archive addresses | ✅ | `backend/src/lib/content.ts` keeps the original text; `resolveLegacyLink` maps old links to new articles or drops them; article page shows its original date/byline and PDF link without migration or recovery banners. Editorial policy updated/versioned 2026-10-09; accepted Terms and Contributor Agreement are unchanged |
 
 ## Copyright & Takedown (`/copyright`)
 

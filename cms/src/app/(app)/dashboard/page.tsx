@@ -22,7 +22,7 @@ export default function Dashboard() {
           <Stat label="Published" value={String(data.counts.published ?? 0)} />
           <Stat label="Drafts" value={String(data.counts.draft ?? 0)} />
           <Stat label="Scheduled" value={String(data.counts.scheduled ?? 0)} />
-          <Stat label="Images" value={String(data.media)} />
+          <Stat label="CMS uploads" value={String(data.media)} />
         </div>
         <div className="grid-main" style={{ marginTop: 20 }}>
           <Card title="Recently edited">

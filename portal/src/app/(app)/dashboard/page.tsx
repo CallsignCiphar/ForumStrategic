@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense } from "react";
 import { I } from "@/components/Icons";
-import { StatusBadge } from "@/components/kit";
+import { StatusBadge, ErrorNote, Loading } from "@/components/kit";
 import { Card, Empty, PageHeader, Stat } from "@/components/ui";
 import { ago } from "@/lib/api";
 import { useApi, useSession } from "@/lib/session";
@@ -27,7 +27,7 @@ function Dashboard() {
   return (
     <>
       <PageHeader eyebrow="Dashboard" title={`Welcome${welcome ? "" : " back"}, ${me.name.split(" ")[0]}`} sub="Everything that needs your attention, in one place." />
-      {welcome && <p className="alert alert-ok" style={{ marginBottom: 20 }}>Your account is ready. We’ve sent a confirmation link to {me.email} (in development it’s printed in the backend log).</p>}
+      {welcome && <p className="alert alert-ok" style={{ marginBottom: 20 }}>Your account has been created. Confirm your email before applying to contribute. You can check verification and request a new link in Account & security.</p>}
 
       {s && (
         <div className="stats">
@@ -43,18 +43,18 @@ function Dashboard() {
       <div className="grid-2" style={{ marginTop: 24 }}>
         {can("submission.own") && (
           <Card title="My submissions" action={<Link href="/submissions/new" className="btn btn-primary btn-sm"><I.Plus size={16} /> New</Link>}>
-            {subs.data?.submissions.length ? (
+            {subs.error ? <ErrorNote error={subs.error} /> : subs.loading ? <Loading /> : subs.data?.submissions.length ? (
               <ul role="list" className="feed">
                 {subs.data.submissions.slice(0, 5).map((x) => (
                   <li key={x.id}><Link href={`/submissions/${x.id}`}><span><strong>{x.title}</strong><br /><span className="small muted">{x.code} · updated {ago(x.updatedAt)}</span></span><StatusBadge status={x.status} /></Link></li>
                 ))}
               </ul>
-            ) : <Empty title="Nothing yet" text="Start your first submission — drafts save as you go." />}
+            ) : <Empty title="Nothing yet" text="Start your first submission. Use Save draft to keep your progress before leaving." />}
           </Card>
         )}
         {can("review.perform") && (
           <Card title="Review requests">
-            {openReviews.length ? (
+            {reviews.error ? <ErrorNote error={reviews.error} /> : reviews.loading ? <Loading /> : openReviews.length ? (
               <ul role="list" className="feed">
                 {openReviews.map((r) => (
                   <li key={r.id}><Link href={`/reviews/${r.id}`}><span><strong>{r.submission.title}</strong><br /><span className="small muted">{r.submission.code} · {r.dueAt ? `due ${new Date(r.dueAt).toDateString()}` : "no due date"}</span></span><StatusBadge status={r.status} /></Link></li>
@@ -65,7 +65,7 @@ function Dashboard() {
         )}
         {!can("submission.own") && !can("review.perform") && !can("pipeline.view") && (
           <Card title="Write or review for PSF">
-            <p className="muted" style={{ marginBottom: 14 }}>Your account can save research and follow trackers. To submit work or review papers, apply for a role — the editors usually reply within a week.</p>
+            <p className="muted" style={{ marginBottom: 14 }}>To submit work or review papers, verify your email and apply for a contributor or reviewer role. The editorial team will assess your application.</p>
             {apps.data?.applications.length ? (
               <ul role="list" className="feed">{apps.data.applications.map((a) => <li key={a.createdAt}><span>{a.kind} application · {ago(a.createdAt)}</span><StatusBadge status={a.status === "pending" ? "submitted" : a.status === "approved" ? "published" : "rejected"} /></li>)}</ul>
             ) : <Link href="/apply" className="btn btn-primary">Apply to contribute or review</Link>}

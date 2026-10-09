@@ -60,7 +60,7 @@ export function Footer({ topics }: { topics: Topic[] }) {
       </div>
       <div className="footer-bottom">
         <div className="container footer-bottom-inner">
-          <p>© {year} Pakistan Strategic Forum. Archive articles retain their original publication dates.</p>
+          <p>© {year} Pakistan Strategic Forum. All rights reserved.</p>
           <ul className="machine-links" aria-label="Machine-readable resources">
             <li><a href={siteHref("/sitemap.xml")}>Sitemap</a></li>
             <li><a href={siteHref("/feed.xml")}>RSS</a></li>

@@ -27,7 +27,7 @@ export default async function LatestPage({ searchParams }: Props) {
   const page = pageParam(sp.page);
   const format = FORMATS.find((f) => f === str(sp.format));
   const data = await api.articles({ page, pageSize: 12, ...(format ? { format } : {}) });
-  const q = (p: number, f = format) => {
+  const q = (p: number, f: string | null = format ?? null) => {
     const params = new URLSearchParams();
     if (f) params.set("format", f);
     if (p > 1) params.set("page", String(p));
@@ -37,9 +37,9 @@ export default async function LatestPage({ searchParams }: Props) {
   const crumbs = [{ name: "Home", href: "/" }, { name: "Latest", href: "/latest" }];
   return (
     <>
-      <PageHero crumbs={crumbs} eyebrow="The archive" title="Latest" accent="coverage" lede="Every article, newest first. Archive pieces keep their original publication dates.">
+      <PageHero crumbs={crumbs} eyebrow="Pakistan Strategic Forum" title="Latest" accent="coverage" lede="Reporting, analysis and perspectives on defence, geopolitics and national security.">
         <ul className="chips chips-dark" role="list" aria-label="Filter by format">
-          <li><Link className="chip" href={q(1, undefined)} aria-current={!format ? "page" : undefined}>All formats</Link></li>
+          <li><Link className="chip" href={q(1, null)} aria-current={!format ? "page" : undefined}>All formats</Link></li>
           {FORMATS.map((f) => (
             <li key={f}><Link className="chip" href={q(1, f)} aria-current={format === f ? "page" : undefined}>{f}</Link></li>
           ))}

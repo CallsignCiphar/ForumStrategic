@@ -107,12 +107,12 @@ function Overview({ list, regionName, places, onFlash, onPlace }: { list: AtlasF
   const top = places.filter((p) => p.stories.length).sort((a, b) => b.stories.length - a.stories.length).slice(0, 4);
   return (
     <div className="ap-body ap-in" key={regionName}>
-      <p className="ap-kicker">{regionName} · {list.length} flashpoints</p>
-      <div className="ap-counts">
+      <p className="ap-kicker">{regionName}{list.length > 0 ? ` · ${list.length} flashpoints` : " · PSF coverage"}</p>
+      {list.length > 0 && <div className="ap-counts">
         <span className="c-active"><strong>{count("Active conflict")}</strong>Active</span>
         <span className="c-high"><strong>{count("High tension")}</strong>High tension</span>
         <span className="c-watch"><strong>{count("Watch")}</strong>Watch</span>
-      </div>
+      </div>}
       <ul role="list" className="ap-flash">
         {list.map((f) => (
           <li key={f.id}>
@@ -123,7 +123,7 @@ function Overview({ list, regionName, places, onFlash, onPlace }: { list: AtlasF
             </button>
           </li>
         ))}
-        {list.length === 0 && <li className="ap-empty">No flashpoints tracked in this region yet.</li>}
+        {list.length === 0 && <li className="ap-empty">Select a location on the map or choose from our coverage below.</li>}
       </ul>
       <p className="ap-kicker">Most covered by PSF</p>
       <ul role="list" className="ap-places">
@@ -131,7 +131,7 @@ function Overview({ list, regionName, places, onFlash, onPlace }: { list: AtlasF
           <li key={p.id}><button type="button" onClick={() => onPlace(p)}><span>{p.stories.length}</span>{p.name}</button></li>
         ))}
       </ul>
-      <p className="ap-note">Status levels are editorial assessments, reviewed regularly by PSF editors.</p>
+      <p className="ap-note">{list.length ? "Status levels are editorial assessments. Consult the linked reporting for context and publication dates." : "Coverage reflects the publication dates of the linked articles."}</p>
     </div>
   );
 }

@@ -19,11 +19,11 @@ export function AtlasPreview({ data }: { data: AtlasData }) {
       <div className="container atlas-teaser-grid">
         <div className="atlas-teaser-copy">
           <p className="eyebrow">The PSF Atlas</p>
-          <h2 id="atlas-teaser-h">The world’s flashpoints, <em>through Pakistan’s eyes.</em></h2>
+          <h2 id="atlas-teaser-h">{flashpoints.length ? "The world’s flashpoints," : "Explore our coverage,"} <em>through Pakistan’s eyes.</em></h2>
           <p className="lede">
             {flashpoints.length > 0
               ? <>{flashpoints.length} conflicts and tensions worldwide{active > 0 && <> — {active} of them active wars</>} — each with why it matters for Pakistan and the reporting that explains it.</>
-              : <>Conflicts and tensions worldwide, rated by severity — each with why it matters for Pakistan and the reporting that explains it.</>}
+              : <>Explore the places behind our reporting. Find analysis on regional security, international relations and the issues that matter for Pakistan.</>}
           </p>
           {shown.length > 0 && <ul role="list" className="atlas-teaser-list">
             {shown.map((f) => (
@@ -37,9 +37,9 @@ export function AtlasPreview({ data }: { data: AtlasData }) {
           </ul>}
           <Link href="/atlas" className="btn btn-gold">Explore the world map <ArrowRight size={16} /></Link>
         </div>
-        <Link href="/atlas" className="atlas-teaser-map" aria-label="Open the Atlas map">
-          <SpinningGlobe shapes={data.shapes} markers={flashpoints.map((f) => ({ coord: f.coord, status: f.status }))} label="Rotating globe with the flashpoints PSF follows" />
-        </Link>
+        <div className="atlas-teaser-map">
+          <SpinningGlobe shapes={data.shapes} markers={flashpoints.map((f) => ({ coord: f.coord, status: f.status }))} label="Globe showing the geography of PSF coverage" />
+        </div>
       </div>
     </section>
   );

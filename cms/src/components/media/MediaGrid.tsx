@@ -1,15 +1,18 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { Pager } from "@/components/Pager";
 import { I } from "@/components/Icons";
 import { ErrorNote, Loading } from "@/components/kit";
 import { api, type Media, uploadImage } from "@/lib/api";
-import { useApi } from "@/lib/session";
+import { useApi, useDebounced } from "@/lib/session";
 
 /** Searchable media grid with drag-and-drop upload. Used by the library page and the picker. */
 export function MediaGrid({ selected, onSelect, onUploaded }: { selected?: string | null; onSelect: (m: Media) => void; onUploaded?: (m: Media) => void }) {
   const [q, setQ] = useState("");
-  const { data, error, loading, reload } = useApi<{ media: Media[] }>(`/cms/media${q ? `?q=${encodeURIComponent(q)}` : ""}`);
+  const [page, setPage] = useState(1);
+  const query = useDebounced(q);
+  const { data, error, loading, reload } = useApi<{ media: Media[]; page: number; pageCount: number; total: number; pageSize: number }>(`/cms/media?page=${page}&q=${encodeURIComponent(query)}`);
   const [busy, setBusy] = useState(0);
   const [err, setErr] = useState<string | null>(null);
   const [drag, setDrag] = useState(false);
@@ -29,7 +32,7 @@ export function MediaGrid({ selected, onSelect, onUploaded }: { selected?: strin
   return (
     <div className="media-grid-wrap">
       <div className="media-tools">
-        <input type="search" placeholder="Search by name, alt text or caption" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search media" />
+        <input type="search" placeholder="Search by name, alt text or caption" value={q} onChange={(e) => { setQ(e.target.value); setPage(1); }} aria-label="Search media" />
         <button type="button" className="btn btn-primary" onClick={() => input.current?.click()}><I.Upload /> Upload images</button>
         <input ref={input} type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple hidden onChange={(e) => e.target.files && upload(e.target.files)} />
       </div>
@@ -50,8 +53,9 @@ export function MediaGrid({ selected, onSelect, onUploaded }: { selected?: strin
               </li>
             ))}
           </ul>
-        ) : <p className="muted media-empty">No images yet. Drop files here or use “Upload images”. JPEG, PNG, WebP or GIF up to 10 MB; location and camera data are removed automatically.</p>}
+        ) : <p className="muted media-empty">{query ? "No images match your search. Try another term or clear the search." : "No CMS uploads yet. Upload JPEG, PNG, WebP or GIF images up to 10 MB. Location and camera data are removed automatically."}</p>}
       </div>
+      {data && <Pager {...data} busy={loading} onPage={setPage} />}
     </div>
   );
 }

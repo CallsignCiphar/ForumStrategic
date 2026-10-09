@@ -30,7 +30,7 @@ export default function SubmissionPage() {
     <>
       <PageHeader eyebrow={s.code} title={s.title} back={{ href: "/submissions", label: "My submissions" }}
         actions={<><StatusBadge status={s.status} />{canEdit && !editing && <button className="btn btn-ghost" onClick={() => setEditing(true)}>{s.status === "draft" ? "Edit draft" : "Revise"}</button>}
-          {s.status === "draft" && <button className="btn btn-primary" disabled={!declared} title={declared ? undefined : "Confirm the declaration below first"} onClick={async () => { try { await act("submit", undefined, true); toast("Submitted", "An editor will check it within 7 days."); } catch (e) { setErr((e as Error).message); } }}>Submit</button>}
+          {s.status === "draft" && <button className="btn btn-primary" disabled={!declared} title={declared ? undefined : "Confirm the declaration below first"} onClick={async () => { try { await act("submit", undefined, true); toast("Submitted", "Follow its progress in the timeline."); } catch (e) { setErr((e as Error).message); } }}>Submit</button>}
           {s.status === "revisions_requested" && <button className="btn btn-primary" onClick={async () => { try { await act("resubmit"); toast("Revision submitted"); } catch (e) { setErr((e as Error).message); } }}>Resubmit</button>}
           {["submitted", "desk_review", "in_review", "revisions_requested", "draft"].includes(s.status) && <button className="btn btn-text" onClick={() => setDlg("withdraw")}>Withdraw</button>}</>} />
       <ErrorNote error={err} />
@@ -48,9 +48,9 @@ export default function SubmissionPage() {
                   try {
                     const { type, ...rest } = d;
                     await api(`/submissions/${s.id}`, { method: "PATCH", body: s.status === "draft" ? d : rest });
-                    setEditing(false); await reload(); toast("Saved");
-                  } catch (e) { setErr((e as ApiError).message); }
-                  setBusy(false);
+                    setEditing(false); await reload(); toast("Saved"); return true;
+                  } catch (e) { setErr((e as ApiError).message); return false; }
+                  finally { setBusy(false); }
                 }} />
             </Card>
           ) : <Card><Manuscript s={s} /></Card>}

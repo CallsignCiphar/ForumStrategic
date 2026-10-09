@@ -9,7 +9,7 @@ export default function NotFound() {
         <h1>This page is on its way</h1>
         <p>
           We’re building Pakistan Strategic Forum section by section. This page isn’t ready yet, or the address may have
-          changed. Search the archive or head back to the front page.
+          changed. Search our coverage or head back to the front page.
         </p>
         <Link href={siteUrl("/")} className="btn btn-primary arrow-link">
           Back to the front page <ArrowRight />

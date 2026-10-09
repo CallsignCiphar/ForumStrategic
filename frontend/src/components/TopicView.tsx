@@ -46,7 +46,7 @@ export function TopicView({
       <div className="container page-body" data-reveal>
         {data.total === 0 ? (
           <EmptyState title="Nothing here yet">
-            <p>Articles for this section are still being restored from the PakStrategic archive. Explore the rest of {topic.name} in the meantime.</p>
+            <p>There are no articles in this section yet. Explore more coverage from {topic.name}.</p>
             <Link href={topicHref(topic.slug)} className="btn btn-primary">All {topic.name} coverage</Link>
           </EmptyState>
         ) : (

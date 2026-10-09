@@ -440,8 +440,8 @@ const disclaimer: Policy = {
     },
     {
       id: "archive",
-      title: "Archive material",
-      body: ["Articles first published on PakStrategic (2020–2024) have been recovered from public web archives and are reproduced as originally published, with their original dates and bylines. They reflect the knowledge and views of that time and may not have been updated since."],
+      title: "Publication dates and attribution",
+      body: ["Articles display their publication date and credited author. Publication dates are not reset when the website is updated. Downloadable PDFs are provided where available. Substantive corrections are recorded in a dated note. For image credits or rights enquiries, see our [Copyright & Takedown policy](/copyright)."],
     },
     {
       id: "external",
@@ -615,7 +615,7 @@ const editorial: Policy = {
   kicker: "Standards",
   summary: "How Pakistan Strategic Forum sources, checks, reviews and labels what it publishes — and how it stays independent.",
   effective: EFFECTIVE,
-  updated: EFFECTIVE,
+  updated: "2026-10-09",
   inShort: [
     "Every piece is labelled as news, analysis, explainer, opinion, research, policy brief or OSINT report.",
     "Facts are checked against named or documented sources; claims we can't verify are not presented as fact.",
@@ -700,8 +700,8 @@ const editorial: Policy = {
     },
     {
       id: "archive",
-      title: "Archive material",
-      body: ["Articles first published on PSF's earlier website (pakstrategic.com, 2020–2024) have been recovered from public web archives. We keep their original text, dates and bylines unchanged, note where they were first published, and offer the archival PDF where one exists. Links to the old website are redirected to the article's new home, or removed where that page no longer exists. Where original image credits were not recorded, we say so. If you hold rights in archived material and want it credited or removed, see our [Copyright & Takedown policy](/copyright)."],
+      title: "Publication dates and attribution",
+      body: ["Articles retain their original publication dates and attribution. PDF editions are available where provided. We preserve the published record and identify substantive corrections with dated notes. Where an image credit is unavailable, we say so. To request a credit correction or removal of material you hold rights to, see our [Copyright & Takedown policy](/copyright)."],
     },
     {
       id: "corrections-reply",

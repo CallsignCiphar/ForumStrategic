@@ -1326,3 +1326,69 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .domain-name { font-size: 21px; line-height: 1.15; }
 .domain-head .domain-n, .domain-head svg { margin-top: 5px; }
 .domain-count { margin-top: auto; padding-top: 4px; }
+
+/* Production polish: flexible content, usable navigation and compact editorial rhythm. */
+.front-copy, .front-grid > *, .article-main, .card-body, .river-body, .split-col { min-width: 0; }
+.front-title, .article-title, .headline, .search-title, .prose { overflow-wrap: anywhere; }
+.front { padding-top: 48px; }
+.front-title { font-size: clamp(36px, 4.4vw, 66px); line-height: 1.07; }
+.front-meta { align-items: flex-start; gap: 18px; }
+.front-meta > span { font-size: 14px; line-height: 1.6; }
+.article-head { padding-top: 36px; }
+.article-title { font-size: clamp(34px, 4.5vw, 64px); line-height: 1.08; }
+.article-dek { margin-bottom: 24px; }
+.article-hero { margin-top: 28px; }
+.article-tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.prose :is(h2,h3,h4) { scroll-margin-top: 110px; }
+.search-all { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; padding: 17px 24px; border: 0; border-top: 1px solid var(--rule); background: var(--blue-tint); color: var(--editorial-blue); font: 650 15px var(--sans); cursor: pointer; }
+.search-all:hover { background: #e5eef8; }
+.pagination-pages { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; }
+.pagination-pages > span { display: flex; align-items: center; }
+.pagination-pages a { min-width: 40px; min-height: 44px; display: grid; place-items: center; border-radius: 8px; text-decoration: none; color: var(--ink); }
+.pagination-pages a[aria-current] { color: white; background: var(--heritage-navy); }
+.pagination-gap { padding: 0 4px; color: var(--muted); }
+.globe-preview { position: relative; width: 100%; }
+.globe-pause { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); min-height: 44px; padding: 8px 18px; white-space: nowrap; border: 1px solid #8e9ab4; border-radius: 24px; background: #142344; color: white; font: 600 13px var(--sans); cursor: pointer; }
+.info-sections { display: grid; gap: 24px; max-width: 860px; margin-inline: auto; }
+.info-sections .info-card { width: 100%; }
+.info-card p + p, .info-card ul + p { margin-top: 16px; }
+.info-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+@media (max-width: 1023px) {
+  /* A backdrop-filter establishes a containing block for fixed descendants in Safari. */
+  .hdr { -webkit-backdrop-filter: none; backdrop-filter: none; background: #fff; }
+  .mnav[data-open="true"] { z-index: 51; bottom: auto; height: calc(100dvh - var(--hdr-h)); overscroll-behavior: contain; padding-bottom: env(safe-area-inset-bottom); }
+  .front { padding-top: 28px; }
+  .front-grid { gap: 28px; }
+  .front-img { max-height: 380px; }
+  .front-meta { flex-wrap: wrap; }
+  .article-rail { position: static; }
+}
+@media (max-width: 639px) {
+  .front { padding-top: 20px; }
+  .front-grid { gap: 22px; }
+  .front-img { aspect-ratio: 16/9; max-height: 230px; min-height: 0; }
+  .front-title { font-size: clamp(29px, 8.2vw, 40px); margin-bottom: 14px; text-wrap: pretty; }
+  .front-dek { font-size: 17px; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .front-meta { flex-direction: column; gap: 14px; }
+  .front-rail { margin-top: 28px; padding-top: 24px; }
+  .article-head { padding-top: 24px; }
+  .article-title { font-size: clamp(30px, 8.2vw, 40px); text-wrap: pretty; }
+  .article-hero { margin-top: 22px; }
+  .article-layout { padding-block: 30px 52px; }
+  .article-tools { width: 100%; }
+  .pagination { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  .pagination-pages { order: -1; flex-basis: 100%; }
+  .pagination > span:empty { display: none; }
+  .footer-top { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; padding-top: 40px; }
+  .footer-brand { grid-column: 1 / -1; }
+  .footer-col a { overflow-wrap: anywhere; padding-block: 6px; }
+  .search-bar { padding-inline: 14px; }
+  .search-field { min-width: 0; font-size: 16px; }
+  .search-title { font-size: 15px; }
+  .search-kicker { font-size: 10px; }
+  .info-card { padding: 24px 20px; }
+}
+@media (max-width: 360px) {
+  .hdr-name { max-width: 155px; white-space: normal; font-size: 14px; }
+  .hdr-row { gap: 4px; }
+}

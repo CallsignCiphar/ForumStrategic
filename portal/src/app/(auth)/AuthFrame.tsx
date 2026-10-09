@@ -16,7 +16,7 @@ export function AuthFrame({ children }: { children: React.ReactNode }) {
           <h1>Read, write, review and publish — with one secure PSF account.</h1>
           <ul role="list">
             <li><I.Pen /> Submit papers and analysis, and track every stage</li>
-            <li><I.Users /> Double-blind peer review by senior academics</li>
+            <li><I.Users /> A structured editorial and peer-review process</li>
             <li><I.Shield /> Two-factor sign-in and full audit trail for staff</li>
           </ul>
         </div>

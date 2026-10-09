@@ -106,3 +106,18 @@ fieldset.editor-grid:disabled .editor-main, fieldset.editor-grid:disabled .edito
 .presence-avatars { display: inline-flex; } .presence-avatars span { display: grid; place-items: center; width: 30px; height: 30px; margin-left: -6px; border-radius: 50%; border: 2px solid #fff7e6; background: var(--navy); color: #fff; font: 700 11px/1 var(--sans); }
 .presence-avatars span:first-child { margin-left: 0; }
 .editing-pill { display: inline-block; margin-top: 4px; padding: 2px 8px; border-radius: 999px; background: #fff3d6; color: var(--amber); font-size: 11.5px; font-weight: 700; }
+
+.editor-head, .editor-status, .filters { flex-wrap: wrap; }
+.editor-main, .editor-side, .media-grid-wrap, .media-details, .picker-side { min-width: 0; }
+.serp-url, .presence-banner, .media-details p { overflow-wrap: anywhere; }
+.rt-toolbar { flex-wrap: wrap; position: static; }
+.rt-doc .tableWrapper { overflow-x: auto; max-width: 100%; }
+@media (max-width: 640px) {
+  .filters input, .filters select { min-width: 0; max-width: 100%; width: 100%; }
+  .title-input { min-height: 86px; }
+  .editor-head { gap: 12px; }
+  .editor-status { gap: 8px; }
+  .media-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .presence-banner > span:nth-child(2) { min-width: 0; }
+  .media-tools input { min-width: 0; width: 100%; flex-basis: 100%; }
+}

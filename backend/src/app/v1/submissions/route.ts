@@ -12,7 +12,7 @@ import { SUBMISSION_TYPES } from "@/server/workflow";
 const Draft = z.object({
   type: z.enum(SUBMISSION_TYPES),
   title: z.string().trim().min(8, "Give your submission a title (8+ characters).").max(220),
-  abstract: z.string().trim().max(2500).default(""),
+  abstract: z.string().trim().max(2500).refine((text) => text.split(/\s+/).filter(Boolean).length <= 250, "The abstract must be 250 words or fewer.").default(""),
   areaTopic: z.string().trim().max(40),
   areaSub: z.string().trim().max(40).nullable().optional(),
   keywords: z.array(z.string().trim().min(2).max(40)).max(8).default([]),

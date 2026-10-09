@@ -99,9 +99,15 @@ export default async function ArticlePage({ params }: Props) {
     ...(sub ? [{ name: sub.name, href: topicHref(a.topic.slug, sub.slug) }] : []),
     { name: a.title, href: articleHref(a.slug) },
   ];
-  const headings = a.blocks
-    .filter((b): b is Extract<Block, { type: "paragraph" | "heading" }> => b.type === "heading" ? b.level === 2 : isHeading(b))
-    .map((b) => ({ id: slugId(b.text), text: b.text.replace(/:\s*$/, "") }));
+  const headingIds = new Map<number, string>();
+  const headings = a.blocks.flatMap((b, i) => {
+    if (b.type !== "heading" && !isHeading(b)) return [];
+    if (!("text" in b)) return [];
+    const id = `${slugId(b.text) || "section"}-${i}`;
+    headingIds.set(i, id);
+    return [{ id, text: b.text.replace(/:\s*$/, "") }];
+  });
+  const baseLevel = Math.min(...a.blocks.filter((b) => b.type === "heading").map((b) => b.type === "heading" ? b.level : 2), 4);
   const firstParagraph = a.blocks.findIndex((b) => b.type === "paragraph" && !isHeading(b));
 
   return (
@@ -131,7 +137,7 @@ export default async function ArticlePage({ params }: Props) {
               </span>
             </span>
           </div>
-          <CopyLink url={url} />
+          <div className="article-tools"><CopyLink url={url} />{a.pdfUrl && <a href={a.pdfUrl} target="_blank" rel="noopener" className="btn btn-outline btn-sm">Download PDF</a>}</div>
         </div>
       </header>
 
@@ -194,8 +200,8 @@ export default async function ArticlePage({ params }: Props) {
                       </figure>
                     );
                   case "heading": {
-                    const H = `h${b.level}` as "h2" | "h3" | "h4";
-                    return <H key={i} id={b.level === 2 ? slugId(b.text) : undefined}>{b.text}</H>;
+                    const H = `h${Math.min(4, b.level - baseLevel + 2)}` as "h2" | "h3" | "h4";
+                    return <H key={i} id={headingIds.get(i)}>{b.text}</H>;
                   }
                   case "list": {
                     const L = b.ordered ? "ol" : "ul";
@@ -224,7 +230,7 @@ export default async function ArticlePage({ params }: Props) {
                   case "divider":
                     return <hr key={i} />;
                   case "paragraph":
-                    if (isHeading(b)) return <h2 key={i} id={slugId(b.text)}>{b.text.replace(/:\s*$/, "")}</h2>;
+                    if (isHeading(b)) return <h2 key={i} id={headingIds.get(i)}>{b.text.replace(/:\s*$/, "")}</h2>;
                     return <p key={i} className={i === firstParagraph ? "lead-para" : undefined} dangerouslySetInnerHTML={{ __html: b.html }} />;
                   default:
                     return null;
@@ -235,10 +241,9 @@ export default async function ArticlePage({ params }: Props) {
             <div className="restoring">
               <InfoIcon size={22} />
               <div>
-                <h2>The full text is being restored</h2>
+                <h2>Article unavailable</h2>
                 <p>
-                  This article is part of the PakStrategic archive and its full text is still being restored. The summary above is from the original
-                  publication. <Link href="/latest">Browse the latest articles</Link> in the meantime.
+                  The full article is temporarily unavailable. <Link href="/latest">Browse the latest articles</Link> in the meantime.
                 </p>
               </div>
             </div>
@@ -261,11 +266,6 @@ export default async function ArticlePage({ params }: Props) {
           )}
 
           <section className="provenance" aria-label="About this article">
-            <p>
-              <strong>From the archive.</strong> Originally published on PakStrategic on {formatDate(a.publishedAt)} by {a.author.name}. Text,
-              dates and image captions are reproduced as originally published.{" "}
-              {a.pdfUrl && <><a href={a.pdfUrl} target="_blank" rel="noopener">Download the archival PDF</a>.</>}
-            </p>
             <ReportButton slug={a.slug} />
           </section>
 

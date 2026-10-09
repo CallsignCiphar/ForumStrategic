@@ -481,7 +481,7 @@ main:focus { outline: none; }
 
 /* Defence */
 .domains { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; }
-.domain { display: grid; gap: 12px; align-content: start; padding: 18px; border-radius: 16px; background: var(--surface); border: 1px solid var(--rule); transition: box-shadow var(--base), transform var(--base) var(--ease-out); }
+.domain { min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-content: start; padding: 18px; border-radius: 16px; background: var(--surface); border: 1px solid var(--rule); transition: box-shadow var(--base), transform var(--base) var(--ease-out); }
 .domain:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
 .domain-head { display: flex; align-items: baseline; gap: 10px; color: var(--heritage-navy); text-decoration: none; }
 .domain-n { font-size: 12px; font-weight: 800; letter-spacing: 0.1em; color: var(--deep-gold); }
@@ -489,7 +489,7 @@ main:focus { outline: none; }
 .domain-head svg { color: var(--editorial-blue); transition: transform var(--base) var(--ease-out); }
 .domain:hover .domain-head svg { transform: translateX(4px); }
 .domain-img { aspect-ratio: 3 / 2; border-radius: 10px; }
-.domain h3 { font-family: var(--serif); font-size: 17px; line-height: 1.3; font-weight: 600; }
+.domain h3 { overflow-wrap: anywhere; font-family: var(--serif); font-size: 17px; line-height: 1.3; font-weight: 600; }
 .domain-count { font-size: 12.5px; color: var(--muted); }
 
 /* Cinematic in-depth */
@@ -557,7 +557,7 @@ main:focus { outline: none; }
   .front-rail li + li { border-left: 0; border-top: 1px solid rgba(255, 255, 255, 0.12); }
   .trackers-band-inner { grid-template-columns: 1fr; }
   .trk-list { grid-template-columns: 1fr; }
-  .domains, .covers, .history { grid-template-columns: 1fr 1fr; }
+  .domains, .covers, .history { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cine { min-height: 0; flex-direction: column; align-items: stretch; }
   .cine-img { position: relative; width: 100%; aspect-ratio: 21 / 9; }
   .cine::after { display: none; }
@@ -565,7 +565,7 @@ main:focus { outline: none; }
 }
 @media (max-width: 639px) {
   .front-grid { padding-block: 20px 28px; }
-  .domains, .covers, .history { grid-template-columns: 1fr; }
+  .domains, .covers, .history { grid-template-columns: minmax(0, 1fr); }
   .cover-card { aspect-ratio: auto; min-height: 280px; }
   .mag-list li { grid-template-columns: 30px minmax(0, 1fr) 80px; }
   .sec-rule { display: none; }

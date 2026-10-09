@@ -26,6 +26,18 @@ export default function SearchDialog({ apiBase, autoOpen = false }: { apiBase: s
   const [q, setQ] = useState("");
   const [state, setState] = useState<State>({ kind: "idle" });
   const [active, setActive] = useState(-1);
+  const [retry, setRetry] = useState(0);
+
+  function updateQuery(value: string) {
+    if (value === q) return;
+    setQ(value);
+    setActive(-1);
+    setState({ kind: value.trim().length >= 2 ? "loading" : "idle" });
+  }
+
+  useEffect(() => {
+    if (active >= 0) document.getElementById(`${listId}-${active}`)?.scrollIntoView({ block: "nearest" });
+  }, [active, listId]);
 
   const open = useCallback(() => {
     const d = dialogRef.current;
@@ -80,22 +92,22 @@ export default function SearchDialog({ apiBase, autoOpen = false }: { apiBase: s
       return;
     }
     const ctl = new AbortController();
+    setState({ kind: "loading" });
     const t = setTimeout(async () => {
-      setState({ kind: "loading" });
       try {
         const res = await fetch(`${apiBase}/v1/search?q=${encodeURIComponent(term)}&pageSize=6`, { signal: ctl.signal });
         if (!res.ok) throw new Error(String(res.status));
-        setState({ kind: "done", data: (await res.json()) as SearchResponse });
-        setActive(-1);
+        const data = (await res.json()) as SearchResponse;
+        if (!ctl.signal.aborted) { setState({ kind: "done", data }); setActive(-1); }
       } catch (err) {
-        if ((err as Error).name !== "AbortError") setState({ kind: "error" });
+        if (!ctl.signal.aborted && (err as Error).name !== "AbortError") setState({ kind: "error" });
       }
     }, 160);
     return () => {
       clearTimeout(t);
       ctl.abort();
     };
-  }, [q, apiBase]);
+  }, [q, apiBase, retry]);
 
   const results: ArticleSummary[] = state.kind === "done" ? state.data.items : [];
 
@@ -138,7 +150,7 @@ export default function SearchDialog({ apiBase, autoOpen = false }: { apiBase: s
             className="search-field"
             placeholder="Search defence, geopolitics, history…"
             value={q}
-            onChange={(e) => { setQ(e.target.value); setActive(-1); }}
+            onChange={(e) => updateQuery(e.target.value)}
             aria-label="Search articles"
             onKeyDown={onKeyDown}
             role="combobox"
@@ -164,14 +176,14 @@ export default function SearchDialog({ apiBase, autoOpen = false }: { apiBase: s
               <ul className="chips" role="list">
                 {SUGGESTIONS.map((s) => (
                   <li key={s}>
-                    <button type="button" className="chip" onClick={() => setQ(s)}>{s}</button>
+                    <button type="button" className="chip" onClick={() => { updateQuery(s); inputRef.current?.focus(); }}>{s}</button>
                   </li>
                 ))}
               </ul>
             </div>
           )}
 
-          {state.kind === "error" && <p className="search-empty">Search is unavailable right now. Please try again in a moment.</p>}
+          {state.kind === "error" && <div className="search-empty" role="alert"><p>We couldn’t load your results. Check your connection and try again.</p><button type="button" className="btn btn-outline" onClick={() => setRetry((n) => n + 1)}>Try again</button></div>}
 
           {state.kind === "done" && results.length === 0 && (
             <p className="search-empty">
@@ -199,9 +211,12 @@ export default function SearchDialog({ apiBase, autoOpen = false }: { apiBase: s
           </ul>
         </div>
 
+        <div className="search-actions">
+        <button type="button" className="search-dismiss" onClick={close}><CloseIcon size={18} /> Close</button>
         {q.trim().length >= 2 && <button className="search-all" type="button" onClick={() => go(`/search?q=${encodeURIComponent(q.trim())}`)}>
           {state.kind === "done" ? `View all ${state.data.total} results` : "Search all articles"}<ArrowRight size={16} />
         </button>}
+        </div>
         <div className="search-foot" aria-hidden="true">
           <span><kbd className="kbd">↑</kbd><kbd className="kbd">↓</kbd> to navigate</span>
           <span><kbd className="kbd">↵</kbd> to open</span>

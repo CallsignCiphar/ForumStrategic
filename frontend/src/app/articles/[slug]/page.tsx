@@ -181,6 +181,12 @@ export default async function ArticlePage({ params }: Props) {
         </aside>
 
         <div className="article-main">
+          {headings.length > 1 && <details className="mobile-toc">
+            <summary>In this article <span>{headings.length} sections</span></summary>
+            <nav aria-label="Article sections"><ol role="list">
+              {headings.map((h) => <li key={h.id}><a href={`#${h.id}`}>{h.text}</a></li>)}
+            </ol></nav>
+          </details>}
           {a.status === "full" ? (
             <div className="prose">
               {a.blocks.map((b, i) => {

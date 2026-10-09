@@ -80,6 +80,8 @@ These pages contain **fictional preview content**. Since 8 Oct 2026 they are **h
 | D6 | Comments | 👤 | Deliberately absent | Owner decision | — |
 | D7 | Public UI and discovery audit fixes | ✅ | 9 Oct 2026: responsive navigation/cards, search View all and keyboard behavior, format reset, numbered pages, original dates/PDF tools, professional info pages, neutral Atlas empty state; docs/UI-RELEASE-2026-10-09.md | — | Safari desktop/320/375/768 and 16 public HTTP checks passed |
 
+| D8 | Reader interaction and accessibility detail pass | ✅ | 9 Oct 2026: SearchDialog, NewsletterForm, CopyLink, article page and globals.css; docs/READER-DETAIL-2026-10-09.md. Safari phone/desktop interaction checks, outage/retry recovery, consent focus and print preview passed; all app typechecks and website build passed. | Live release tracked by H16 | Mobile/desktop reading, search and form checks passed |
+
 ## E. Portal and editorial
 
 | ID | Item | Status | Where / evidence | Remaining | Done when |
@@ -166,6 +168,8 @@ See `docs/LEGAL-COMPLIANCE.md` for every promise and its evidence. Open items fr
 | H15 | Deploy thumb-reachable mobile menu refinement | ✅ | 9 Oct 2026: website source 5e7f345, Coolify hfqvncqalikxqyjl0u5ixfto finished/healthy. Bottom 48 px Subscribe/Close, safe-area padding, separate scrolling, 44 px secondary links and matching tablet breakpoint. Safari phone/landscape/tablet/desktop checks, all app typechecks and website build passed. 48 live checks and 14 script/style requests passed. Five healthy services, all posts unchanged, launch flags false. Evidence: docs/mobile-menu-verification-2026-10-09.json; DEPLOYMENT §15. | Layout, actions, release health and content-preservation checks passed |
 
 
+| H16 | Deploy reader interaction refinement | 🟡 | Frontend-only follow-up to H15; launch flags remain disabled | Verified website release healthy; article rows and other workloads unchanged |
+
 ## I. Owner decisions and inputs
 
 | ID | Item | Status | Unblocks |
@@ -209,3 +213,4 @@ See `docs/LEGAL-COMPLIANCE.md` for every promise and its evidence. Open items fr
 
 | 2026-10-09 | H14 completed: all PSF services healthy, production public/staff/asset checks passed and all 421 posts unchanged; release receipt added. H15 follows the owner’s mobile-menu feedback with bottom actions and independent navigation scrolling. |
 | 2026-10-09 | H15 completed: website-only mobile menu refinement deployed from 5e7f345; Safari live Subscribe/Close layout verified. Indexing and previews stay disabled, 421 posts and both volumes unchanged, and 13 other VPS workloads unaffected. Reconciled A7/B15/F8/J2 with the already verified release; CI remains pending. |
+| 2026-10-09 | D8 verified locally: mobile article contents before the story, search query/keyboard/retry improvements, bottom search actions, correct newsletter consent validation/order, copy recovery and print styles. Existing consent payload and editorial content preserved. H16 deployment pending. |

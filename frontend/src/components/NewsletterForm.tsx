@@ -16,21 +16,23 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 export function NewsletterForm({ apiBase }: { apiBase: string }) {
   const id = useId();
   const inputRef = useRef<HTMLInputElement>(null);
+  const consentRef = useRef<HTMLInputElement>(null);
   const [email, setEmail] = useState("");
   const [consent, setConsent] = useState(false);
-  const [fieldError, setFieldError] = useState<string | null>(null);
+  const [fieldError, setFieldError] = useState<{ field: "email" | "consent"; message: string } | null>(null);
   const [status, setStatus] = useState<Status>({ kind: "idle" });
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const value = email.trim();
     if (!EMAIL_RE.test(value)) {
-      setFieldError("Enter a valid email address, for example name@example.com.");
+      setFieldError({ field: "email", message: "Enter a valid email address, for example name@example.com." });
       inputRef.current?.focus();
       return;
     }
     if (!consent) {
-      setFieldError("Please confirm you agree to receive the newsletter.");
+      setFieldError({ field: "consent", message: "Please confirm you agree to receive the newsletter." });
+      consentRef.current?.focus();
       return;
     }
     setFieldError(null);
@@ -65,17 +67,14 @@ export function NewsletterForm({ apiBase }: { apiBase: string }) {
           inputMode="email"
           placeholder="name@example.com"
           value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          aria-invalid={fieldError ? true : undefined}
-          aria-describedby={fieldError ? errId : undefined}
+          onChange={(e) => { setEmail(e.target.value); if (fieldError?.field === "email") setFieldError(null); }}
+          aria-invalid={fieldError?.field === "email" || undefined}
+          aria-describedby={fieldError?.field === "email" ? errId : undefined}
           required
         />
-        <button className="btn btn-primary" type="submit" disabled={status.kind === "loading"}>
-          {status.kind === "loading" ? (<><span className="spinner spinner-light" aria-hidden="true" /> Submitting</>) : "Subscribe"}
-        </button>
       </div>
       <label className="nl-consent">
-        <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
+        <input ref={consentRef} type="checkbox" checked={consent} aria-invalid={fieldError?.field === "consent" || undefined} aria-describedby={fieldError?.field === "consent" ? errId : undefined} onChange={(e) => { setConsent(e.target.checked); if (fieldError?.field === "consent") setFieldError(null); }} />
         <span>
           I agree to receive the PSF newsletter and understand I can unsubscribe at any time. See our{" "}
           <Link href="/privacy">privacy notice</Link>.
@@ -83,9 +82,12 @@ export function NewsletterForm({ apiBase }: { apiBase: string }) {
       </label>
       {fieldError && (
         <p id={errId} className="field-error" role="alert">
-          {fieldError}
+          {fieldError.message}
         </p>
       )}
+      <button className="btn btn-primary nl-submit" type="submit" disabled={status.kind === "loading"}>
+          {status.kind === "loading" ? (<><span className="spinner spinner-light" aria-hidden="true" /> Submitting</>) : "Subscribe"}
+      </button>
       <div aria-live="polite">
         {status.kind === "success" && (
           <p className="nl-status" data-tone="success"><CheckIcon /> {status.message}</p>

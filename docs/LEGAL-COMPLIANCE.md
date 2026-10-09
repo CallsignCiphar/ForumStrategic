@@ -29,7 +29,7 @@ Last audited: **8 Oct 2026**, against commit history up to that date.
 | P5 | Two-factor secrets stored encrypted | ✅ | AES-256-GCM, `backend/src/server/crypto.ts` |
 | P6 | Sessions record time, IP and browser; users can review and end them | ✅ | `sessions` table; Portal → Account → Signed-in devices |
 | P7 | Contributor declarations and Contributor Agreement acceptance recorded | ✅ | `submissions.declaration_accepted_at` and `declaration_version` (submit is refused without it, `backend/src/server/workflow.ts`); reviewers: `review_assignments.declaration_accepted_at` |
-| P8 | Briefing sign-up needs consent plus email confirmation (double opt-in) | 🟡 | ✅ Code: `backend/src/app/v1/newsletter/*`. Emails are only sent once `RESEND_API_KEY` or `SMTP_URL` is set in production (STATUS A1) |
+| P8 | Briefing sign-up needs consent plus email confirmation (double opt-in) | 🟡 | ✅ Code: `backend/src/app/v1/newsletter/*`. Reader-form refinement (9 Oct 2026) puts explicit consent before submission and associates validation with the correct control; consent requirements and transmitted fields are unchanged. Emails are only sent once `RESEND_API_KEY` or `SMTP_URL` is set in production (STATUS A1) |
 | P9 | Problems can be reported without an account | ✅ | `POST /v1/reports` uses optional `getUser` |
 | P10 | Research saved while signed out stays in the browser | ✅ | `localStorage` key `psf:saved-papers`, `frontend/src/components/research/useSaved.ts` |
 | P11 | Staff audit trail with IP and browser, which the application cannot alter | ✅ | `audit_log`; `REVOKE UPDATE, DELETE, TRUNCATE` in `backend/src/db/migrations/0001_hardening.sql` |

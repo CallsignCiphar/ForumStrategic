@@ -1,0 +1,287 @@
+{
+  "scope": "Website and Research detail audit; local production build, launch flags false",
+  "browser": "Safari responsive mode and desktop",
+  "measurements": {
+    "home-320-fixed": {
+      "page": [
+        {
+          "width": 320,
+          "overflow": 0,
+          "h1": 1,
+          "brokenImages": 0
+        }
+      ],
+      "targets": 25,
+      "smallTargets": []
+    },
+    "article-full-phone-confirmed": {
+      "page": [
+        {
+          "width": 374,
+          "overflow": 0,
+          "h1": 1,
+          "brokenImages": 0
+        }
+      ],
+      "targets": 24,
+      "smallTargets": []
+    },
+    "research-desktop-confirmed": {
+      "page": [
+        {
+          "width": 1325,
+          "overflow": 0,
+          "h1": 1,
+          "brokenImages": 0
+        }
+      ],
+      "targets": 25,
+      "smallTargets": []
+    },
+    "latest-desktop-confirmed": {
+      "page": [
+        {
+          "width": 1325,
+          "overflow": 0,
+          "h1": 1,
+          "brokenImages": 0
+        }
+      ],
+      "targets": 30,
+      "smallTargets": []
+    },
+    "atlas-desktop-confirmed": {
+      "page": [
+        {
+          "width": 1325,
+          "overflow": 0,
+          "h1": 1,
+          "brokenImages": 0
+        }
+      ],
+      "targets": 34,
+      "smallTargets": []
+    },
+    "search-desktop-confirmed": {
+      "page": [
+        {
+          "width": 1325,
+          "overflow": 0,
+          "h1": 1,
+          "brokenImages": 0
+        }
+      ],
+      "targets": 24,
+      "smallTargets": []
+    },
+    "privacy-desktop-confirmed": {
+      "page": [
+        {
+          "width": 1325,
+          "overflow": 0,
+          "h1": 1,
+          "brokenImages": 0
+        }
+      ],
+      "targets": 27,
+      "smallTargets": []
+    },
+    "article-desktop-confirmed": {
+      "page": [
+        {
+          "width": 1325,
+          "overflow": 0,
+          "h1": 1,
+          "brokenImages": 0
+        }
+      ],
+      "targets": 24,
+      "smallTargets": []
+    },
+    "research-phone-confirmed": {
+      "page": [
+        {
+          "width": 380,
+          "overflow": 0,
+          "h1": 1,
+          "brokenImages": 0
+        }
+      ],
+      "targets": 25,
+      "smallTargets": []
+    },
+    "atlas-phone-confirmed": {
+      "page": [
+        {
+          "width": 380,
+          "overflow": 0,
+          "h1": 1,
+          "brokenImages": 0
+        }
+      ],
+      "targets": 34,
+      "smallTargets": []
+    },
+    "latest-phone-confirmed": {
+      "page": [
+        {
+          "width": 380,
+          "overflow": 0,
+          "h1": 1,
+          "brokenImages": 0
+        }
+      ],
+      "targets": 30,
+      "smallTargets": []
+    },
+    "topic-phone-confirmed": {
+      "page": [
+        {
+          "width": 380,
+          "overflow": 0,
+          "h1": 1,
+          "brokenImages": 0
+        }
+      ],
+      "targets": 30,
+      "smallTargets": []
+    },
+    "topic-landscape-confirmed": {
+      "page": [
+        {
+          "width": 811,
+          "overflow": 0,
+          "h1": 1,
+          "brokenImages": 0
+        }
+      ],
+      "targets": 30,
+      "smallTargets": []
+    },
+    "home-tablet-confirmed": {
+      "page": [
+        {
+          "width": 768,
+          "overflow": 0,
+          "h1": 1,
+          "brokenImages": 0
+        }
+      ],
+      "targets": 25,
+      "smallTargets": []
+    }
+  },
+  "local_http": [
+    {
+      "path": "/",
+      "status": 200,
+      "noindex_header": true,
+      "seconds": 0.01
+    },
+    {
+      "path": "/latest",
+      "status": 200,
+      "noindex_header": true,
+      "seconds": 0.051
+    },
+    {
+      "path": "/latest?format=Analysis",
+      "status": 200,
+      "noindex_header": true,
+      "seconds": 0.065
+    },
+    {
+      "path": "/latest?page=2",
+      "status": 200,
+      "noindex_header": true,
+      "seconds": 0.039
+    },
+    {
+      "path": "/topics/defence",
+      "status": 200,
+      "noindex_header": true,
+      "seconds": 0.016
+    },
+    {
+      "path": "/topics/defence/sea",
+      "status": 200,
+      "noindex_header": true,
+      "seconds": 0.013
+    },
+    {
+      "path": "/atlas",
+      "status": 200,
+      "noindex_header": true,
+      "seconds": 0.007
+    },
+    {
+      "path": "/articles/ksew-expansion-and-its-role-in-pakistan-navy-modernization",
+      "status": 200,
+      "noindex_header": true,
+      "seconds": 0.013
+    },
+    {
+      "path": "/search?q=navy",
+      "status": 200,
+      "noindex_header": true,
+      "seconds": 0.018
+    },
+    {
+      "path": "/search?q=zzzznoresults",
+      "status": 200,
+      "noindex_header": true,
+      "seconds": 0.013
+    },
+    {
+      "path": "/about",
+      "status": 200,
+      "noindex_header": true,
+      "seconds": 0.007
+    },
+    {
+      "path": "/contact",
+      "status": 200,
+      "noindex_header": true,
+      "seconds": 0.006
+    },
+    {
+      "path": "/privacy",
+      "status": 200,
+      "noindex_header": true,
+      "seconds": 0.005
+    },
+    {
+      "path": "/newsletter",
+      "status": 200,
+      "noindex_header": true,
+      "seconds": 0.008
+    },
+    {
+      "path": "/not-a-real-route",
+      "status": 404,
+      "noindex_header": true,
+      "seconds": 0.007
+    }
+  ],
+  "globe_pause": {
+    "homepage_frame_unchanged": true,
+    "atlas_americas_paused_dot_field_unchanged": true,
+    "region": {
+      "left": 220,
+      "top": 1450,
+      "width": 900,
+      "height": 450
+    }
+  },
+  "checks": {
+    "all_four_typechecks": true,
+    "website_build": true,
+    "projection_regression_test": true
+  },
+  "limitations": [
+    "Screenshots are private by owner instruction.",
+    "Configured 375 px Safari viewport reports 374\u2013380 CSS px when Web Inspector changes its scaling.",
+    "No physical-phone, cross-browser or Core Web Vitals certification.",
+    "Production has 421 archive articles; local seeded database has 31 and only one complete recovered archive body."
+  ]
+}

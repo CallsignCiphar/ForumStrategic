@@ -5,17 +5,17 @@ import { useEffect, useState } from "react";
 export function BackToTop() {
   const [show, setShow] = useState(false);
   useEffect(() => {
-    let ticking = false;
+    let frame = 0;
     const onScroll = () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(() => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
         setShow(window.scrollY > window.innerHeight * 1.5);
-        ticking = false;
+        frame = 0;
       });
     };
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => { window.removeEventListener("scroll", onScroll); cancelAnimationFrame(frame); };
   }, []);
   return (
     <button

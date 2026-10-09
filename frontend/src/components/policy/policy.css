@@ -8,7 +8,7 @@
 .pol-side { position: sticky; top: calc(var(--hdr-h) + 24px); display: grid; gap: 28px; }
 .pol-toc p, .pol-others p { margin: 0 0 10px; font: 700 11px/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .pol-toc ol { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; border-left: 2px solid var(--rule-soft); }
-.pol-toc a { display: block; margin-left: -2px; padding: 7px 0 7px 14px; border-left: 2px solid transparent; font-size: 14px; line-height: 1.35; color: var(--muted); text-decoration: none; transition: color var(--fast), border-color var(--fast); }
+.pol-toc a { display: flex; align-items: center; min-height: 44px; margin-left: -2px; padding: 7px 0 7px 14px; border-left: 2px solid transparent; font-size: 14px; line-height: 1.35; color: var(--muted); text-decoration: none; transition: color var(--fast), border-color var(--fast); }
 .pol-toc a:hover { color: var(--ink); }
 .pol-toc a[aria-current] { color: var(--ink); font-weight: 650; border-left-color: var(--deep-gold); }
 .pol-toc-narrow { display: none; }
@@ -46,10 +46,10 @@
 
 .pol-contact { display: grid; grid-template-columns: 1fr 1.2fr; gap: 24px; margin-top: 56px; padding: 30px; border-radius: var(--radius); background: var(--night); color: #fff; }
 .pol-contact h2 { margin: 0 0 6px; font-family: var(--serif); font-size: 24px; color: #fff; }
-.pol-contact p { margin: 0; font-size: 15px; color: var(--muted); }
+.pol-contact p { margin: 0; font-size: 15px; color: var(--dark-muted); }
 .pol-contact ul { display: grid; gap: 12px; margin: 0; padding: 0; }
 .pol-contact li { display: grid; gap: 2px; }
-.pol-contact li span { font-size: 12.5px; color: var(--muted); }
+.pol-contact li span { font-size: 12.5px; color: var(--dark-muted); }
 .pol-contact a { color: var(--on-dark-link); font-weight: 600; word-break: break-all; }
 
 @media (max-width: 1023px) {
@@ -57,7 +57,7 @@
   .pol-side { position: static; }
   .pol-toc-wide, .pol-others { display: none; }
   .pol-toc-narrow { display: block; padding: 14px 18px; border: 1px solid var(--rule); border-radius: var(--radius-sm); background: var(--surface); }
-  .pol-toc-narrow summary { cursor: pointer; font-weight: 650; color: var(--ink); }
+  .pol-toc-narrow summary { min-height: 44px; align-content: center; cursor: pointer; font-weight: 650; color: var(--ink); }
   .pol-toc-narrow ol { margin-top: 12px; }
 }
 @media (max-width: 639px) {

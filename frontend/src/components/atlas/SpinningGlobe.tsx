@@ -4,6 +4,7 @@ import { geoDistance, geoOrthographic } from "d3-geo";
 import { useEffect, useRef, useState } from "react";
 import type { GlobeShapes } from "@/lib/world-map";
 import { buildDots, buildMask } from "./Globe";
+import { globeBasis } from "./globe-basis";
 
 type Marker = { coord: [number, number]; status: "Active conflict" | "High tension" | "Watch" };
 const COLOR = { "Active conflict": "255,92,92", "High tension": "255,159,67", Watch: "92,170,255" } as const;
@@ -12,24 +13,20 @@ const SPEED = 4.5; // degrees per second
 
 /**
  * Homepage globe: a canvas dot-field that turns slowly, with pulsing flashpoints on the visible side.
- * Lightweight (no controls); pauses off-screen and when the tab is hidden; static with reduced motion.
+ * Preserves orientation when paused, off-screen or hidden; static with reduced motion.
  */
 export function SpinningGlobe({ shapes, markers, label }: { shapes: GlobeShapes; markers: Marker[]; label: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const [paused, setPaused] = useState(false);
+  const pausedRef = useRef(false);
+  const longitude = useRef(-55); // Start with Pakistan in view, once per mounted globe.
+  const frameTime = useRef(0);
+  const syncAnimation = useRef<(() => void) | null>(null);
   useEffect(() => {
     const canvas = ref.current!;
     const ctx = canvas.getContext("2d")!;
     const dots = buildDots(buildMask(shapes), 46_000);
-    // unit vectors → lon/lat once
-    const ll = new Float32Array(dots.count * 2);
-    for (let i = 0; i < dots.count; i++) {
-      const x = dots.xyz[i * 3], y = dots.xyz[i * 3 + 1], z = dots.xyz[i * 3 + 2];
-      ll[i * 2] = (Math.atan2(y, x) * 180) / Math.PI;
-      ll[i * 2 + 1] = (Math.asin(z) * 180) / Math.PI;
-    }
-    const reduce = paused || matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let lon = -55; // start with Pakistan in view
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
     let raf = 0, last = performance.now(), visible = true, size = 0, dpr = 1;
     const proj = geoOrthographic().clipAngle(90);
 
@@ -41,6 +38,7 @@ export function SpinningGlobe({ shapes, markers, label }: { shapes: GlobeShapes;
     };
     const draw = (t: number) => {
       const W = canvas.width, r = proj.scale(), [cx, cy] = proj.translate();
+      const lon = longitude.current;
       proj.rotate([lon, TILT]);
       ctx.clearRect(0, 0, W, W);
       const halo = ctx.createRadialGradient(cx, cy, r * 0.9, cx, cy, r * 1.16);
@@ -51,14 +49,18 @@ export function SpinningGlobe({ shapes, markers, label }: { shapes: GlobeShapes;
       ctx.fillStyle = sea; ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
       const center: [number, number] = [-lon, -TILT];
       const d = 1.35 * dpr;
-      for (let i = 0; i < dots.count; i++) {
-        const p: [number, number] = [ll[i * 2], ll[i * 2 + 1]];
-        if (geoDistance(p, center) > 1.53) continue;
-        const xy = proj(p);
-        if (!xy) continue;
-        const k = dots.kind[i];
+      const { east, north, forward } = globeBasis(-lon, -TILT);
+      const { xyz, kind, count } = dots;
+      const horizon = Math.cos(1.53);
+      // Project the existing unit vectors directly: no per-dot trig or temporary arrays.
+      for (let i = 0; i < count; i++) {
+        const x = xyz[i * 3], y = xyz[i * 3 + 1], z = xyz[i * 3 + 2];
+        if (x * forward[0] + y * forward[1] + z * forward[2] < horizon) continue;
+        const px = cx + r * (x * east[0] + y * east[1]);
+        const py = cy - r * (x * north[0] + y * north[1] + z * north[2]);
+        const k = kind[i];
         ctx.fillStyle = k === 1 ? "#f1bb3e" : k === 2 ? "#c9b27a" : "rgba(170,200,255,0.62)";
-        ctx.fillRect(xy[0] - d / 2, xy[1] - d / 2, d, d);
+        ctx.fillRect(px - d / 2, py - d / 2, d, d);
       }
       for (const m of markers) {
         if (geoDistance(m.coord, center) > 1.45) continue;
@@ -74,22 +76,45 @@ export function SpinningGlobe({ shapes, markers, label }: { shapes: GlobeShapes;
       rim.addColorStop(0, "rgba(5,10,25,0)"); rim.addColorStop(1, "rgba(5,10,25,0.55)");
       ctx.fillStyle = rim; ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
     };
+    const canAnimate = () => !pausedRef.current && !motion.matches && visible && document.visibilityState === "visible";
+    const stop = () => { cancelAnimationFrame(raf); raf = 0; };
     const tick = (t: number) => {
+      raf = 0;
+      if (!canAnimate()) return;
       const dt = Math.min(64, t - last); last = t;
-      if (!reduce) lon += (SPEED * dt) / 1000;
+      longitude.current += (SPEED * dt) / 1000;
+      frameTime.current = t;
       draw(t);
-      if (!reduce && visible && document.visibilityState === "visible") raf = requestAnimationFrame(tick);
+      raf = requestAnimationFrame(tick);
     };
-    const start = () => { cancelAnimationFrame(raf); last = performance.now(); raf = requestAnimationFrame(tick); };
-    resize(); draw(0);
-    const ro = new ResizeObserver(() => { resize(); draw(performance.now()); });
+    const sync = () => {
+      if (!canAnimate()) { stop(); return; }
+      if (raf) return;
+      // Resume from the last rendered angle, without counting time spent paused.
+      last = performance.now();
+      raf = requestAnimationFrame(tick);
+    };
+    syncAnimation.current = sync;
+    resize(); draw(frameTime.current);
+    const ro = new ResizeObserver(() => { resize(); draw(frameTime.current); });
     ro.observe(canvas);
-    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) start(); });
+    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; sync(); });
     io.observe(canvas);
-    const vis = () => document.visibilityState === "visible" && visible && start();
-    document.addEventListener("visibilitychange", vis);
-    if (!reduce) start();
-    return () => { cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); document.removeEventListener("visibilitychange", vis); };
-  }, [shapes, markers, paused]);
-  return <div className="globe-preview"><canvas ref={ref} className="spin-globe" role="img" aria-label={label} /><button type="button" className="globe-pause" aria-pressed={paused} onClick={() => setPaused((v) => !v)}>{paused ? "Resume rotation" : "Pause rotation"}</button></div>;
+    document.addEventListener("visibilitychange", sync);
+    motion.addEventListener("change", sync);
+    sync();
+    return () => {
+      stop(); ro.disconnect(); io.disconnect();
+      document.removeEventListener("visibilitychange", sync);
+      motion.removeEventListener("change", sync);
+      syncAnimation.current = null;
+    };
+  }, [shapes, markers]);
+  const togglePause = () => {
+    pausedRef.current = !pausedRef.current;
+    // Cancel the pending frame immediately; pausing never redraws or resets the canvas.
+    syncAnimation.current?.();
+    setPaused(pausedRef.current);
+  };
+  return <div className="globe-preview"><canvas ref={ref} className="spin-globe" role="img" aria-label={label} /><button type="button" className="globe-pause" aria-pressed={paused} onClick={togglePause}>{paused ? "Resume rotation" : "Pause rotation"}</button></div>;
 }

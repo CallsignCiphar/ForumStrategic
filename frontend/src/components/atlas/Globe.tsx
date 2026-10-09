@@ -87,6 +87,7 @@ export const Globe = forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
   type Drag = { id: number; x: number; y: number; moved: boolean; pts: Map<number, { x: number; y: number }>; pinch?: number; t?: number };
   const drag = useRef<Drag | null>(null);
   const suppressClick = useRef(false);
+  const syncAnimation = useRef<(() => void) | null>(null);
   const reduced = useRef(false);
 
   const R0 = Math.min(size.w, size.h) * 0.43;
@@ -103,11 +104,19 @@ export const Globe = forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
     const el = wrap.current;
     if (!el) return;
     setMounted(true);
-    reduced.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced.current) setSpin(false);
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const onMotion = () => {
+      reduced.current = motion.matches;
+      if (motion.matches) {
+        anim.current.fly = undefined; anim.current.vel = undefined;
+        setSpin(false);
+      }
+    };
+    onMotion();
+    motion.addEventListener("change", onMotion);
     const ro = new ResizeObserver(([e]) => setSize({ w: Math.round(e.contentRect.width), h: Math.round(e.contentRect.height) }));
     ro.observe(el);
-    return () => ro.disconnect();
+    return () => { ro.disconnect(); motion.removeEventListener("change", onMotion); };
   }, []);
 
   /* dots — build the coarse set now, finer sets lazily on zoom */
@@ -186,8 +195,12 @@ export const Globe = forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
 
   /* animation loop: fly-to, inertia, idle spin */
   useEffect(() => {
-    let raf = 0;
+    let raf = 0, visible = true;
+    const canAnimate = () => visible && document.visibilityState === "visible" && !drag.current &&
+      Boolean(anim.current.fly || anim.current.vel || (spin && !selFlash && !selPlace && camRef.current.zoom < 1.8));
     const tick = (now: number) => {
+      raf = 0;
+      if (!canAnimate()) return;
       const a = anim.current;
       const dt = a.last ? Math.min(0.05, (now - a.last) / 1000) : 0;
       a.last = now;
@@ -203,10 +216,24 @@ export const Globe = forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
         c = { ...c, lon: c.lon + 5 * dt };
       }
       if (c !== camRef.current) update(c);
+      if (canAnimate()) raf = requestAnimationFrame(tick);
+    };
+    const sync = () => {
+      if (!canAnimate()) { cancelAnimationFrame(raf); raf = 0; return; }
+      if (raf) return;
+      anim.current.last = 0;
       raf = requestAnimationFrame(tick);
     };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
+    syncAnimation.current = sync;
+    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; sync(); });
+    if (wrap.current) io.observe(wrap.current);
+    document.addEventListener("visibilitychange", sync);
+    sync();
+    return () => {
+      cancelAnimationFrame(raf); io.disconnect();
+      document.removeEventListener("visibilitychange", sync);
+      syncAnimation.current = null;
+    };
   }, [spin, selFlash, selPlace, update]);
 
   const flyTo = useCallback((center: LonLat, zoom: number) => {
@@ -224,10 +251,11 @@ export const Globe = forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
       const [lon, lat] = interp(e);
       const dip = 1 - Math.min(0.55, dist * 1.4) * Math.sin(Math.PI * e);
       const z = Math.exp(Math.log(from.zoom) + (Math.log(to.zoom) - Math.log(from.zoom)) * e) * dip;
-      return t >= 1 ? null : { lon, lat, zoom: Math.max(MIN_Z, z) };
+      if (t >= 1) { anim.current.fly = undefined; return to; }
+      return { lon, lat, zoom: Math.max(MIN_Z, z) };
     };
-    // land exactly on target
-    setTimeout(() => { if (!anim.current.fly) update(to); }, dur + 40);
+    // The last frame lands on target; cancelled flights cannot later move the camera.
+    syncAnimation.current?.();
   }, [update]);
   useImperativeHandle(ref, () => ({ flyTo }), [flyTo]);
 
@@ -239,6 +267,7 @@ export const Globe = forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
     if (d.pts.size === 2) { const [a, b] = [...d.pts.values()]; d.pinch = Math.hypot(a.x - b.x, a.y - b.y); }
     drag.current = d;
     suppressClick.current = false;
+    syncAnimation.current?.();
   };
   const onPointerMove = (e: React.PointerEvent) => {
     const d = drag.current;
@@ -273,6 +302,7 @@ export const Globe = forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
       anim.current.idleSince = performance.now();
       if (!d.moved) anim.current.vel = undefined;
     } else d.pinch = undefined;
+    syncAnimation.current?.();
   };
   useEffect(() => {
     const el = wrap.current;
@@ -400,7 +430,10 @@ export const Globe = forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
       <div className="globe-ctrl" onPointerDown={(e) => e.stopPropagation()}>
         <button type="button" onClick={() => zoomBy(1.6)} aria-label="Zoom in">+</button>
         <button type="button" onClick={() => zoomBy(1 / 1.6)} aria-label="Zoom out">−</button>
-        <button type="button" onClick={() => setSpin((s) => !s)} aria-pressed={spin} aria-label={spin ? "Stop rotation" : "Rotate globe"}>{spin ? "❚❚" : "↻"}</button>
+        <button type="button" onClick={() => {
+          if (spin) { anim.current.fly = undefined; anim.current.vel = undefined; }
+          setSpin((s) => !s);
+        }} aria-pressed={spin} aria-label={spin ? "Stop rotation" : "Rotate globe"}>{spin ? "❚❚" : "↻"}</button>
       </div>
       <p className="globe-hint" aria-hidden="true">Drag to rotate · scroll to zoom · double-click to dive in</p>
     </div>

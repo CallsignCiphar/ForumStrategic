@@ -4,6 +4,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { PageHero, Pagination, RiverItem } from "@/components/PageParts";
 import { api } from "@/lib/api";
 import { pageParam, str } from "@/lib/params";
+import { indexingAllowed } from "@/lib/site";
 import { breadcrumbSchema, collectionSchema, graph } from "@/lib/schema";
 
 export const revalidate = 300;
@@ -18,7 +19,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
     title: format ? `Latest ${format.toLowerCase()}` : "Latest",
     description: "Every Pakistan Strategic Forum article, newest first, with original publication dates.",
     alternates: { canonical: "/latest" },
-    robots: format || page > 1 ? { index: false, follow: true } : undefined,
+    robots: !indexingAllowed() ? { index: false, follow: false } : format || page > 1 ? { index: false, follow: true } : undefined,
   };
 }
 

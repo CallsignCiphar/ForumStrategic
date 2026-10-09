@@ -447,12 +447,12 @@
 .rs-soon-formats article { padding: 26px; border: 1px solid var(--rule); border-top: 3px solid var(--emblem-gold); border-radius: 14px; background: var(--surface); display: grid; gap: 10px; align-content: start; }
 .rs-soon-formats h3 { margin: 0; font: 600 21px/1.25 var(--serif); color: var(--ink); }
 .rs-soon-formats p { margin: 0; color: var(--ink-soft); font-size: 15px; line-height: 1.6; }
-.rs-soon-formats a { font-weight: 650; font-size: 14px; color: var(--editorial-blue); text-decoration: none; }
+.rs-soon-formats a { display: inline-flex; align-items: center; min-height: 44px; justify-self: start; font-weight: 650; font-size: 14px; color: var(--editorial-blue); text-decoration: none; }
 .rs-soon-steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; margin: 0; padding: 0; counter-reset: s; }
 .rs-soon-steps li { position: relative; padding: 0 18px 0 0; }
 .rs-soon-steps li::before { content: ""; position: absolute; top: 15px; left: 34px; right: 0; height: 2px; background: var(--rule); }
 .rs-soon-steps li:last-child::before { display: none; }
-.rs-soon-steps span { position: relative; z-index: 1; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--heritage-navy); color: var(--emblem-gold); font: 700 14px/1 var(--sans); box-shadow: 0 0 0 5px var(--canvas); }
+.rs-soon-steps span { flex: 0 0 32px; position: relative; z-index: 1; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--heritage-navy); color: var(--emblem-gold); font: 700 14px/1 var(--sans); box-shadow: 0 0 0 5px var(--canvas); }
 .rs-soon-steps strong { display: block; margin-top: 16px; font: 650 16px/1.3 var(--sans); color: var(--ink); }
 .rs-soon-steps p { margin: 6px 0 0; font-size: 14.5px; line-height: 1.55; color: var(--muted); }
 .rs-soon-areas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin-top: 24px; }
@@ -481,10 +481,13 @@
   .rs-soon-steps { grid-template-columns: minmax(0, 1fr); gap: 22px; }
   .rs-soon-steps li { display: flex; gap: 14px; padding: 0; }
   .rs-soon-steps li::before { display: none; }
+  .rs-soon-steps li > div { min-width: 0; }
   .rs-soon-steps strong { margin-top: 4px; }
 }
 @media (max-width: 560px) {
   .rs-soon { padding: 56px 0 48px; }
+  .rs-soon-actions { width: 100%; }
+  .rs-soon-actions .btn { width: 100%; }
   .rs-soon-facts, .rs-soon-areas { grid-template-columns: minmax(0, 1fr); }
   .rs-soon-sec { padding: 52px 0; }
 }

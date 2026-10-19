@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "observedAt": "2026-10-19T16:57:04.768408+00:00",
+  "observedAt": "2026-10-19T17:09:14.628400+00:00",
   "scope": "Actual private GitHub feature CI and release-path configuration; no deployment",
   "repository": "yaseenayub97/ForumStrategic",
   "featureBranch": "Yaseen/platform-v1",
@@ -365,7 +365,111 @@
       "migrations": 66,
       "deterministicSocketOnlyInitializationRejected": true
     },
-    "followupCi": "Pending for corrected feature checkpoint",
+    "followupCi": "Corrected1ca1860 push39290015624 and PR39290022332 both pass all six jobs, including the deterministic20-check staging test.",
+    "productionChanged": false
+  },
+  "correctedAcceptedCheckpoint": {
+    "headSha": "1ca18603a63178df93df97e8ccc6a8c41ce450f9",
+    "ciRuns": [
+      {
+        "conclusion": "success",
+        "databaseId": 39290015624,
+        "event": "push",
+        "headSha": "1ca18603a63178df93df97e8ccc6a8c41ce450f9",
+        "jobs": [
+          {
+            "databaseId": 118187909877,
+            "name": "containers (cms)",
+            "conclusion": "success",
+            "status": "completed"
+          },
+          {
+            "databaseId": 118187910335,
+            "name": "containers (portal)",
+            "conclusion": "success",
+            "status": "completed"
+          },
+          {
+            "databaseId": 118187910353,
+            "name": "containers (backend)",
+            "conclusion": "success",
+            "status": "completed"
+          },
+          {
+            "databaseId": 118187910503,
+            "name": "containers (frontend)",
+            "conclusion": "success",
+            "status": "completed"
+          },
+          {
+            "databaseId": 118187910543,
+            "name": "verify",
+            "conclusion": "success",
+            "status": "completed"
+          },
+          {
+            "databaseId": 118189736506,
+            "name": "PSF required checks",
+            "conclusion": "success",
+            "status": "completed"
+          }
+        ]
+      },
+      {
+        "conclusion": "success",
+        "databaseId": 39290022332,
+        "event": "pull_request",
+        "headSha": "1ca18603a63178df93df97e8ccc6a8c41ce450f9",
+        "jobs": [
+          {
+            "databaseId": 118187934391,
+            "name": "containers (frontend)",
+            "conclusion": "success",
+            "status": "completed"
+          },
+          {
+            "databaseId": 118187934789,
+            "name": "verify",
+            "conclusion": "success",
+            "status": "completed"
+          },
+          {
+            "databaseId": 118187934853,
+            "name": "containers (cms)",
+            "conclusion": "success",
+            "status": "completed"
+          },
+          {
+            "databaseId": 118187934879,
+            "name": "containers (backend)",
+            "conclusion": "success",
+            "status": "completed"
+          },
+          {
+            "databaseId": 118187934980,
+            "name": "containers (portal)",
+            "conclusion": "success",
+            "status": "completed"
+          },
+          {
+            "databaseId": 118190003637,
+            "name": "PSF required checks",
+            "conclusion": "success",
+            "status": "completed"
+          }
+        ]
+      }
+    ],
+    "conclusion": "success",
+    "jobsPerRun": 6,
+    "fourDockerBuilds": true,
+    "remoteStagingBootstrap": {
+      "passed": true,
+      "checks": 20,
+      "migrations": 66,
+      "socketOnlyInitializationRejected": true,
+      "tcpReadinessRequired": true
+    },
     "productionChanged": false
   }
 }

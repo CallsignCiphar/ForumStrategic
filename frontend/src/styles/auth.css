@@ -99,3 +99,6 @@ body:has(.auth-page){background:var(--ivory-50)}
 .auth-complete-actions{display:flex;align-items:center;margin-top:24px}.auth-complete-actions .btn{min-height:44px;padding-inline:16px}
 .auth-complete-link{text-align:left}.auth-complete-link a{display:inline-flex;align-items:center;min-height:44px}
 @media(max-width:639px){.auth-complete-actions .btn{width:100%}}
+
+.auth-recovery-form>.btn{justify-self:start}.auth-panel:has(.auth-recovery-form)>.auth-link-note{text-align:left}.auth-panel:has(.auth-recovery-form)>.auth-link-note>a{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:639px){.auth-recovery-form>.btn{width:100%;justify-self:stretch}}

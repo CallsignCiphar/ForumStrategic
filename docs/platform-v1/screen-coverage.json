@@ -182,7 +182,7 @@
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "remaining": "Scoped desktop/real375/320px controls, neutral failed-login focus and recovery navigation/action alignment verified. Full source-state acceptance and configured Turnstile remain open; see auth-entry-browser-verification.json.",
       "packages": [
         "I06"
       ],
@@ -193,7 +193,8 @@
         "identity-verification.json",
         "login-verification.json",
         "account-security-verification.json",
-        "qa-verification-2026-10-18.json"
+        "qa-verification-2026-10-18.json",
+        "auth-entry-browser-verification.json"
       ]
     },
     {
@@ -767,7 +768,7 @@
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "remaining": "Scoped desktop/real375/320px controls, neutral failed-login focus and recovery navigation/action alignment verified. Full source-state acceptance and configured Turnstile remain open; see auth-entry-browser-verification.json.",
       "packages": [
         "I06"
       ],
@@ -778,7 +779,8 @@
         "identity-verification.json",
         "login-verification.json",
         "account-security-verification.json",
-        "qa-verification-2026-10-18.json"
+        "qa-verification-2026-10-18.json",
+        "auth-entry-browser-verification.json"
       ]
     },
     {
@@ -787,7 +789,7 @@
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "remaining": "Scoped desktop/real375/320px controls, neutral failed-login focus and recovery navigation/action alignment verified. Full source-state acceptance and configured Turnstile remain open; see auth-entry-browser-verification.json.",
       "packages": [
         "I06"
       ],
@@ -798,7 +800,8 @@
         "identity-verification.json",
         "login-verification.json",
         "account-security-verification.json",
-        "qa-verification-2026-10-18.json"
+        "qa-verification-2026-10-18.json",
+        "auth-entry-browser-verification.json"
       ]
     },
     {
@@ -4607,5 +4610,5 @@
     }
   ],
   "remainingWorkAudit": "REMAINING-WORK-2026-10-18.md",
-  "updatedAt": "2026-10-19T16:57:04.768408+00:00"
+  "updatedAt": "2026-10-19T17:09:14.628400+00:00"
 }

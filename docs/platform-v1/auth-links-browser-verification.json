@@ -90,5 +90,6 @@
       }
     ],
     "exactSuccessFrameVisualAcceptance": "Open after cosmetic change; functional human reset already passed."
-  }
+  },
+  "recoveryActionFollowup": "auth-entry-browser-verification.json"
 }

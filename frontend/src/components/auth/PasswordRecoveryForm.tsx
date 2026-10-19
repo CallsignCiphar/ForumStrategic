@@ -62,7 +62,7 @@ export function PasswordRecoveryForm({ token }: { token?: string }) {
       {reset ? <div className="auth-complete-actions"><Link className="btn btn-primary" href="/sign-in">Sign in</Link></div> : <p className="auth-link-note auth-complete-link"><Link href="/sign-in">Back to sign in</Link></p>}
     </> : <>
       <p>{reset ? "Choose a password you haven’t used elsewhere." : "Enter your account email to request a reset link."}</p>
-      <form ref={formRef} method="post" className="auth-form" aria-busy={busy} onSubmit={async e => {
+      <form ref={formRef} method="post" className="auth-form auth-recovery-form" aria-busy={busy} onSubmit={async e => {
         e.preventDefault(); if (busy) return;
         const data = new FormData(e.currentTarget);
         if (reset && data.get("password") !== data.get("confirmPassword")) { setField("confirmPassword"); setError("The passwords don’t match."); return; }

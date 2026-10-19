@@ -580,7 +580,8 @@
         "application-sample-build-browser-verification.json",
         "id-cards-layout-verification.json",
         "research-application-variants-verification.json",
-        "auth-links-browser-verification.json"
+        "auth-links-browser-verification.json",
+        "auth-entry-browser-verification.json"
       ],
       "remaining": "Chooser/account, article/enrolled/graduated/professional About, confirmation, six ID-card states and scoped document frames have individual evidence with documented exceptions. Human reset functionality passed; post-cosmetic success visual acceptance, other frames/states and signup OTP remain."
     },
@@ -600,7 +601,8 @@
         "application-sample-build-browser-verification.json",
         "id-cards-layout-verification.json",
         "research-application-variants-verification.json",
-        "auth-links-browser-verification.json"
+        "auth-links-browser-verification.json",
+        "auth-entry-browser-verification.json"
       ],
       "remaining": "Existing verified article/research application and human reset browser stories pass. Signup new-credential/OTP/terms and actual OS file selection remain. Whole-platform/device/assistive-technology and staged stories are not fully accepted."
     },
@@ -640,7 +642,8 @@
         "consent-boundary-verification.json:180; shared policy default removes version drift",
         "dependency-audit.json:0 reported production advisories",
         "final-build-verification.json",
-        "document-failure-verification.json"
+        "document-failure-verification.json",
+        "auth-entry-browser-verification.json"
       ],
       "remaining": "Final current security242/cache32/freshness206/consent180 regressions and fresh four-app builds pass. Live HTTPS/challenge/contact verification remains."
     },
@@ -680,7 +683,7 @@
         "vps-readiness-checkpoint.json",
         "github-release-verification.json"
       ],
-      "remaining": "Current bootstrap5d8364a passes both six-job runs; application578c9ec also passes both. Card60e8d47 PR passes, push exposed isolated PostgreSQL readiness race. Corrected deterministic local regression passes20 checks/66 migrations; new feature CI must pass. Independent review, plan-supported production approval(422), separate staging/TLS/data, provider/operations/browser acceptance and rollout remain; automation off."
+      "remaining": "Current bootstrap5d8364a and corrected application1ca1860 each pass both actual six-job CI runs, including four Docker builds. The deterministic20-check/66-migration bootstrap race regression passes locally/remotely. Current recovery action layout follow-up is build/typechecked and requires its own CI. Independent review, supported production approval(422), separate staging/TLS/data, provider/operations/browser acceptance and rollout remain; automation off."
     },
     {
       "id": "Q08",
@@ -710,7 +713,7 @@
     }
   ],
   "lastCheckpoint": {
-    "at": "2026-10-19T16:57:04.768408+00:00",
-    "summary": "Human reset now passes, token consumed/zero sessions/return navigation verified; disposable account/mail cleaned. Graduated/professional exact reference variants accepted locally. Recovery completion action aligned and website build/four types pass. Disposable staging readiness race reproduced and fixed:20 checks/66 migrations pass. Bootstrap5d8364a both six-job CI runs pass. Corrected feature CI is next; no deployment."
+    "at": "2026-10-19T17:09:14.628400+00:00",
+    "summary": "Human reset is accepted and cleaned; corrected1ca1860 push/PR both pass six-job CI and deterministic20-check/66-migration bootstrap. Broader real browser pass checks mobile bottom menu controls and sign-in failures. Recovery desktop action/return-link alignment corrected; latest website build and four types pass. Exact provider-dependent/full-frame/staging gates remain. Finished temporary compile fixture and clean pushed bootstrap worktree removed; no VPS/deployment/indexing change."
   }
 }

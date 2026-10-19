@@ -14,7 +14,7 @@
 - ❌ **Not implemented.**
 - 👤 **Needs the owner:** a decision, an account, money or content only the owner can provide.
 
-Last updated: **9 Oct 2026**.
+Last updated: **19 Oct 2026** (release-control preparation only; application rows remain the deployed legacy state).
 
 ---
 
@@ -168,6 +168,7 @@ See `docs/LEGAL-COMPLIANCE.md` for every promise and its evidence. Open items fr
 | H15 | Deploy thumb-reachable mobile menu refinement | ✅ | 9 Oct 2026: website source 5e7f345, Coolify hfqvncqalikxqyjl0u5ixfto finished/healthy. Bottom 48 px Subscribe/Close, safe-area padding, separate scrolling, 44 px secondary links and matching tablet breakpoint. Safari phone/landscape/tablet/desktop checks, all app typechecks and website build passed. 48 live checks and 14 script/style requests passed. Five healthy services, all posts unchanged, launch flags false. Evidence: docs/mobile-menu-verification-2026-10-09.json; DEPLOYMENT §15. | Layout, actions, release health and content-preservation checks passed |
 | H16 | Deploy reader interaction refinement | ✅ | 9 Oct 2026: website 8357b7d, Coolify junxixeguqs3larkhgv6zmhl finished/healthy. All app typechecks and website build pass. Safari local/live interaction checks, 48 live route/security checks and 14 static asset requests passed. Five healthy services, all 421 posts and named volumes unchanged, 13 other workloads unaffected. Evidence: docs/reader-detail-verification-2026-10-09.json; DEPLOYMENT §16. | Website healthy; original data and disabled indexing/preview flags verified |
 | H17 | Deploy broader public design and globe detail fixes | ✅ | 9 Oct 2026: website 5aadc24, Coolify rive0spr22yaorlnpbmabzzv finished/healthy. All app typechecks, final production build, projection regression, 15 local and 54 live checks plus 14 static assets passed. Safari final 320 px homepage, mobile Research/Atlas/article and desktop verified. Five services healthy; all 421 posts, both volumes and 13 other workloads unchanged; launch flags false. Evidence: docs/globe-spacing-verification-2026-10-09.json; DEPLOYMENT §17. | Running image, responsive correction and preservation checks passed |
+| H18 | Prepare reviewed CI/release-controller bootstrap | 🟡 | Code-only default-branch bootstrap, pinned CI/actions, four builds/Docker checks and exact-SHA ordered deployment controller. `docs/RELEASE-CONTROLLER.md`; eight local controller tests pass. Review, actual GitHub CI, expanded replacement CI, isolated staging, supported production approval and all provider/operations gates remain. Automatic release stays disabled. | Independent review and the separate v1 staging/release gates pass before activation |
 
 ## I. Owner decisions and inputs
 
@@ -216,3 +217,4 @@ See `docs/LEGAL-COMPLIANCE.md` for every promise and its evidence. Open items fr
 | 2026-10-09 | D9 completed: wider public-template audit fixes globe pause/reset and cancelled flights, section/divider padding, Research circles, touch targets, contrast, narrow-screen heading overflow, reduced-motion handling and unnecessary globe work. All app typechecks, website build, projection test and local/browser checks passed; H17 release pending. |
 | 2026-10-09 | H17 live verification caught a production-content-only 320 px Defence grid overflow after the first healthy release. Corrected implicit/minimum tracks and long-title wrapping before final sign-off; no articles or server settings changed. |
 | 2026-10-09 | H17 completed: wider design/globe release is live from 5aadc24. Server font-resolver failure recovered on retry; production-content grid follow-up deployed and final 320 px overflow is zero. Original posts, named volumes, other workloads and disabled indexing/preview preserved. Private browser evidence and credential-free release receipt recorded. |
+| 2026-10-19 | H18 preparation: release controls and CI isolated from unfinished platform replacement. Eight local release-control tests and script syntax pass; no application/schema/archive/env/VPS change. Both automation flags remain off. Actual PR CI and independent review are pending. |

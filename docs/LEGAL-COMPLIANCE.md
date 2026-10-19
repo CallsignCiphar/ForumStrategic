@@ -118,3 +118,5 @@ Last audited: **8 Oct 2026**, against commit history up to that date.
 - [ ] The `privacy@`, `legal@`, `corrections@` and `editor@` mailboxes forward to someone who reads them.
 - [ ] Email provider and backup storage DPAs accepted (P22).
 - [ ] Deployment items P16 and P17 done (log rotation, 30-day backups).
+
+19 October2026 — Release-controller bootstrap only: CI uses the existing private GitHub repository for source/build/test logs, with no application database, account exports, production env files or live credentials. Future staging Lighthouse reports are private artifacts retained14days, with no public report-storage upload. No browser tracker, application data collection, operational provider credential or deployment is enabled here; policy versions and application code remain unchanged. Production activation still requires supported approvals and the separate platform/staging gates.

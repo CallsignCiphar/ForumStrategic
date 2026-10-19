@@ -1,0 +1,77 @@
+name: PSF gated release
+on:
+  workflow_run:
+    workflows: [PSF CI]
+    types: [completed]
+    branches: [staging, main]
+permissions:
+  contents: read
+  deployments: write
+concurrency:
+  group: release-${{ github.event.workflow_run.head_branch }}
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: >-
+      github.repository == 'yaseenayub97/ForumStrategic' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      ((github.event.workflow_run.head_branch == 'staging' && vars.PSF_AUTO_STAGING == 'true') ||
+       (github.event.workflow_run.head_branch == 'main' && vars.PSF_AUTO_PRODUCTION == 'true'))
+    environment: ${{ github.event.workflow_run.head_branch == 'main' && 'production' || 'staging' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      RELEASE_SHA: ${{ github.event.workflow_run.head_sha }}
+      RELEASE_BRANCH: ${{ github.event.workflow_run.head_branch }}
+      PSF_RELEASE_CONFIG: ${{ vars.PSF_RELEASE_CONFIG }}
+    steps:
+      # Execute the protected default branch's release controller, never an artifact or PR script.
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '22'
+      - name: Validate environment and exact commit
+        run: node deploy/coolify/release.mjs
+      - name: Require successful staging of the same source tree
+        if: github.event.workflow_run.head_branch == 'main'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node deploy/coolify/staging-gate.mjs
+      - name: Record exact source commit
+        id: record
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node deploy/coolify/record-release.mjs start
+      - name: Ordered release and live checks
+        id: rollout
+        env:
+          COOLIFY_TOKEN: ${{ secrets.COOLIFY_TOKEN }}
+          PSF_DEPLOY_ENABLED: 'true'
+        run: node deploy/coolify/release.mjs --execute
+      - name: Staging payload and Lighthouse acceptance
+        id: performance
+        if: github.event.workflow_run.head_branch == 'staging'
+        run: |
+          node deploy/lighthouse/budgets.mjs
+          npm exec --yes --package @lhci/cli@0.15.1 -- lhci autorun --config=deploy/lighthouse/lighthouserc.cjs
+      - name: Retain staging audit evidence
+        if: always() && github.event.workflow_run.head_branch == 'staging'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: staging-performance-${{ env.RELEASE_SHA }}
+          path: .lighthouseci/
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Record verified outcome
+        if: always() && steps.record.outputs.deployment_id != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DEPLOYMENT_ID: ${{ steps.record.outputs.deployment_id }}
+          RELEASE_OUTCOME: ${{ steps.rollout.outcome == 'success' && (github.event.workflow_run.head_branch != 'staging' || steps.performance.outcome == 'success') && 'success' || 'failure' }}
+        run: node deploy/coolify/record-release.mjs finish

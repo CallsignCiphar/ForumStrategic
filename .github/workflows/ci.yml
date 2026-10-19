@@ -1,0 +1,78 @@
+name: PSF CI
+on:
+  pull_request:
+  push:
+    branches: [main, staging, 'Yaseen/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+      ALLOW_INDEXING: 'false'
+      NEXT_PUBLIC_SHOW_PREVIEW: 'false'
+      SITE_URL: http://www.localhost:3001
+      API_URL: http://127.0.0.1:4000
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: pnpm/action-setup@f40ffcd9367d9f12939873eb1018b921a783ffaa # v4
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '22'
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Dependency vulnerabilities
+        run: pnpm audit --audit-level high
+      - name: Secret and artifact boundary
+        run: python3 deploy/ci/source-boundary.py
+      # This default-branch bootstrap contains only the deployed legacy app and release controls.
+      # The replacement PR adds fresh-schema, archive and application acceptance; it is not merged here.
+      - name: Existing workflow and release-control checks
+        run: |
+          node --import ./backend/node_modules/tsx/dist/loader.mjs --test tests/ui-workflows.test.ts
+          node --test tests/coolify-release.test.mjs
+          for script in deploy/coolify/*.mjs deploy/lighthouse/*.mjs deploy/lighthouse/*.cjs; do node --check "$script"; done
+      - name: Build every app
+        run: pnpm build
+      - name: Typecheck every app
+        run: pnpm typecheck
+  containers:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [backend, portal, cms, frontend]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Build deployable image without pushing
+        env:
+          APP: ${{ matrix.app }}
+        run: >-
+          docker build --file "deploy/$APP.Dockerfile" --tag "psf-ci:$APP"
+          --build-arg ALLOW_INDEXING=false --build-arg NEXT_PUBLIC_SHOW_PREVIEW=false
+          --build-arg SITE_URL=https://www.forumstrategic.com
+          --build-arg NEXT_PUBLIC_SITE_URL=https://www.forumstrategic.com
+          --build-arg NEXT_PUBLIC_API_URL=https://api.forumstrategic.com .
+  acceptance:
+    name: PSF required checks
+    if: always()
+    needs: [verify, containers]
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Require every gate
+        env:
+          VERIFY: ${{ needs.verify.result }}
+          CONTAINERS: ${{ needs.containers.result }}
+        run: test "$VERIFY" = success && test "$CONTAINERS" = success

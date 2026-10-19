@@ -84,4 +84,6 @@ pnpm dev                                                # API :4000, site :3001,
 
 ## If you are the deployment agent
 
+Read `docs/RELEASE-CONTROLLER.md` before any push or rollout. The platform replacement stays on its feature branch until its separate acceptance and isolated staging gates pass. This bootstrap does not authorize activation of automatic deployment.
+
 Follow `docs/DEPLOYMENT.md` top to bottom. Record progress in the **H rows** of `docs/STATUS.md` (H1–H11): mark each ✅ with the date when its check passes, and write down anything you had to do differently in DEPLOYMENT.md itself. Then follow `docs/ARCHIVE-IMPORT.md` for the archive (C2 / H8). Don't switch on indexing (H9) without the owner's go-ahead.

@@ -8,7 +8,7 @@ The replacement is implemented locally but **not launch ready**. Original databa
 - Human password reset succeeded: token consumed, zero active disposable-account sessions, return-to-sign-in navigation verified without reading the new password. Exact local fixture/mail cleaned.
 - Graduated/professional application variants, private samples and all six card states have scoped browser/API evidence. Original421 archive rows/checksum remain unchanged after fixture cleanup.
 - Feature checkpoint1ca1860 passes both GitHub CI runs39290015624/39290022332, all six jobs each. The deterministic isolated database startup regression passes20 checks and66 migrations locally/remotely. Bootstrap5d8364a independently passes both six-job runs.
-- Follow-up recovery action placement passes a fresh website production build/four app typechecks and desktop/real375/320px keyboard/browser checks. Its own feature CI is required before merge.
+- Recovery action placement passes a fresh website production build/four app typechecks, desktop/real375/320px Firefox keyboard/browser checks and Safari rendering. Codebc57705 passes push39291792416 and PR39291802333, all six CI jobs each. Any receipt-only follow-up also requires its own CI before merge.
 
 ## External launch blockers
 

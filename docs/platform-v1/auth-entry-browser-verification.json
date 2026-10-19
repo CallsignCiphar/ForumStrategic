@@ -97,6 +97,18 @@
     {
       "privatePath": "/tmp/psf-public-menu-current-320.png",
       "sha256": "6dbe86aba528757d69999770e9ade8a57aec4ec8fbbae57bec64e4ef9b6e59b3"
+    },
+    {
+      "privatePath": "/tmp/psf-recovery-safari-desktop.png",
+      "sha256": "f56b8add12d99f12d2069e9e718e99961d21d9eb9a1fcfc068b2267a983515c4"
+    },
+    {
+      "privatePath": "/tmp/psf-recovery-safari-375.png",
+      "sha256": "dc084c10cb4e0ed789394871666ab17c706ecee30b29d1d327c16972016701f9"
+    },
+    {
+      "privatePath": "/tmp/psf-recovery-safari-320.png",
+      "sha256": "c730d98ec6c98ce04223c854295082ab4949225cb53cf494046107c62e6fd33e"
     }
   ],
   "builds": {
@@ -117,5 +129,16 @@
   "noExternalMailSent": true,
   "productionChanged": false,
   "indexingEnabled": false,
-  "previewEnabled": false
+  "previewEnabled": false,
+  "safariFollowup": {
+    "observedAt": "2026-10-19T17:15:55.914506+00:00",
+    "scope": "Separate owned Safari tab; desktop,375x500 and320x500 responsive mode. Real native rendering and accessible Width/Height controls verified.",
+    "accepted": [
+      "Compact desktop recovery button and left return link match the corrected production build.",
+      "375px and320px form, heading wrapping,16px gutters and full-width action render without horizontal clipping. Short screens scroll normally."
+    ],
+    "newCredentialEntered": false,
+    "providerChallengeSolved": false,
+    "cleanup": "Restored original375x500 responsive dimensions, exited responsive mode, closed only the temporary QA tab; original tabs preserved."
+  }
 }

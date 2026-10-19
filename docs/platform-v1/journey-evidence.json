@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "projectId": "psf",
   "environment": "isolated-local",
-  "baseRevision": "1ca18603a63178df93df97e8ccc6a8c41ce450f9",
-  "observedAt": "2026-10-19T17:09:14.628400+00:00",
-  "freshUntil": "2026-10-20T17:09:14.628400+00:00",
+  "baseRevision": "bc57705ba23cf7b4286c8aa7c3a1936b9c8d4dec",
+  "observedAt": "2026-10-19T17:15:55.914506+00:00",
+  "freshUntil": "2026-10-20T17:16:00.637454+00:00",
   "authority": "recorded-executable-and-real-browser-evidence",
   "confidence": "high_for_stated_local_scope",
   "scope": "Changed critical journeys only. Not a whole-platform launch verdict or live monitor.",
@@ -632,11 +632,11 @@
     },
     {
       "path": "docs/platform-v1/auth-entry-browser-verification.json",
-      "sha256": "e8683e56b904e543991dd0e163ceafb45428ceb2d52d1de934e2482d6a1c488d"
+      "sha256": "528297c7491284df462e5b4bb756d752ca502abc23102fc342e7f70c3cf45da7"
     }
   ],
   "privacy": "No credentials, raw tokens, identities, raw request URLs or runtime telemetry. No new collection, external service, cost or retention.",
   "freshnessRule": "Expired or source-mismatched evidence is unknown. This static manifest is not a scheduled monitor.",
   "bindingMeaning": "Digest detects source/claim drift; it is not an authenticity signature. Trusted review, actual CI and production gates are separate.",
-  "reviewedDigest": "5acffb5710c9649ee7b4dc935824f9b0316578d8f4052a44b508236a40073375"
+  "reviewedDigest": "9db4a4e839e91c40ec8f71e4458e07eac9b9c1f17a056ba7e4cbea88308a77dd"
 }

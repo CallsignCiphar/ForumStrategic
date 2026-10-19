@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "observedAt": "2026-10-19T17:09:14.628400+00:00",
+  "observedAt": "2026-10-19T17:15:55.914506+00:00",
   "scope": "Actual private GitHub feature CI and release-path configuration; no deployment",
   "repository": "yaseenayub97/ForumStrategic",
   "featureBranch": "Yaseen/platform-v1",
@@ -471,5 +471,103 @@
       "tcpReadinessRequired": true
     },
     "productionChanged": false
+  },
+  "recoveryActionAcceptedCheckpoint": {
+    "headSha": "bc57705ba23cf7b4286c8aa7c3a1936b9c8d4dec",
+    "conclusion": "success",
+    "ciRuns": [
+      {
+        "conclusion": "success",
+        "databaseId": 39291792416,
+        "event": "push",
+        "headSha": "bc57705ba23cf7b4286c8aa7c3a1936b9c8d4dec",
+        "jobs": [
+          {
+            "databaseId": 118194036368,
+            "name": "verify",
+            "conclusion": "success",
+            "status": "completed"
+          },
+          {
+            "databaseId": 118194036533,
+            "name": "containers (cms)",
+            "conclusion": "success",
+            "status": "completed"
+          },
+          {
+            "databaseId": 118194036555,
+            "name": "containers (portal)",
+            "conclusion": "success",
+            "status": "completed"
+          },
+          {
+            "databaseId": 118194036665,
+            "name": "containers (backend)",
+            "conclusion": "success",
+            "status": "completed"
+          },
+          {
+            "databaseId": 118194036767,
+            "name": "containers (frontend)",
+            "conclusion": "success",
+            "status": "completed"
+          },
+          {
+            "databaseId": 118196095186,
+            "name": "PSF required checks",
+            "conclusion": "success",
+            "status": "completed"
+          }
+        ]
+      },
+      {
+        "conclusion": "success",
+        "databaseId": 39291802333,
+        "event": "pull_request",
+        "headSha": "bc57705ba23cf7b4286c8aa7c3a1936b9c8d4dec",
+        "jobs": [
+          {
+            "databaseId": 118194066462,
+            "name": "containers (backend)",
+            "conclusion": "success",
+            "status": "completed"
+          },
+          {
+            "databaseId": 118194066742,
+            "name": "verify",
+            "conclusion": "success",
+            "status": "completed"
+          },
+          {
+            "databaseId": 118194066906,
+            "name": "containers (cms)",
+            "conclusion": "success",
+            "status": "completed"
+          },
+          {
+            "databaseId": 118194066974,
+            "name": "containers (frontend)",
+            "conclusion": "success",
+            "status": "completed"
+          },
+          {
+            "databaseId": 118194067178,
+            "name": "containers (portal)",
+            "conclusion": "success",
+            "status": "completed"
+          },
+          {
+            "databaseId": 118195715817,
+            "name": "PSF required checks",
+            "conclusion": "success",
+            "status": "completed"
+          }
+        ]
+      }
+    ],
+    "jobsPerRun": 6,
+    "fourDockerBuilds": true,
+    "productionChanged": false,
+    "note": "Any receipt-only follow-up is independently subject to required CI/review; no application merge or deployment is implied."
   }
 }

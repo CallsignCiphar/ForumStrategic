@@ -20,7 +20,7 @@ import { primaryNav } from "@/lib/nav";
 import { graph, organizationSchema, websiteSchema } from "@/lib/schema";
 import { siteUrl } from "@/lib/site";
 
-export async function PublicationShell({ children,editorialPreview=false }: { children: React.ReactNode;editorialPreview?:boolean }) {
+export async function PublicationShell({ children,editorialPreview=false,measurementDisabled=false }: { children: React.ReactNode;editorialPreview?:boolean;measurementDisabled?:boolean }) {
   const requestHeaders=await headers(),configuration=await publicPlatformConfig(requestHeaders),previewKey=requestHeaders.get("x-psf-cms-page");
   const [taxonomy, articles, social, navigation, footer, branding] = await Promise.all([api.taxonomy().catch(() => ({topics:[],reportCategories:[],researchCategories:[]})), allSummaries().catch(() => []),api.social().catch(()=>({channels:[]})),sitePage('navigation'),sitePage('footer'),sitePage('branding')]);
   const lightLogo=pageImage(branding,'logoLight'),darkLogo=pageImage(branding,'logoDark');
@@ -30,8 +30,8 @@ export async function PublicationShell({ children,editorialPreview=false }: { ch
   const logoProps=getImageProps({src:lightLogo?.url||'/brand/psf-emblem-300.png',alt:'',width:48,height:48,sizes:'48px'}).props;
   const nav=primaryNav(topics,articles,featured.slots,taxonomy,{title:nv.text('aboutTitle'),links:nv.rows<{label:string;href:string}>('aboutLinks')}).map(group=>{if(!group.featured?.image)return group;const image=getImageProps({src:group.featured.image,alt:'',width:300,height:200,sizes:'300px'}).props;return {...group,featured:{...group.featured,image:image.src,imageSrcSet:image.srcSet}};});
   return (
-    <ConsentProvider version={configuration.consentVersion} measurementDisabled={editorialPreview||!!previewKey}><PublicationSettingsProvider value={configuration.general}>
-        {!editorialPreview&&!previewKey&&<Suspense><ReaderAnalyticsGate initialViewId={requestHeaders.get("x-psf-analytics-view")} initialPath={requestHeaders.get("x-psf-analytics-path")}/></Suspense>}
+    <ConsentProvider version={configuration.consentVersion} measurementDisabled={measurementDisabled||editorialPreview||!!previewKey}><PublicationSettingsProvider value={configuration.general}>
+        {!measurementDisabled&&!editorialPreview&&!previewKey&&<Suspense><ReaderAnalyticsGate initialViewId={requestHeaders.get("x-psf-analytics-view")} initialPath={requestHeaders.get("x-psf-analytics-path")}/></Suspense>}
         {previewKey&&<aside className="cms-preview-banner" data-cms-preview role="status">Saved draft preview · Not published <Link href={"/admin/cms/pages/"+previewKey}>Return to page editor</Link></aside>}
         <a className="skip-link" href="#main">Skip to main content</a>
         <div style={{display:"contents"}} inert={editorialPreview||undefined}><Header logo={logoProps.src} logoSrcSet={logoProps.srcSet} copy={navCopy} social={social.channels} siteName={configuration.general.siteName} nav={nav} home={siteUrl("/")} date={new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: configuration.general.dateFormat, year: "numeric", timeZone: "Asia/Karachi" }).format(new Date())} /></div>

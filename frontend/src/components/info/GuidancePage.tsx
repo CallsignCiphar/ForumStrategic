@@ -7,7 +7,7 @@ import {pageValues,type CopySection} from '@/lib/page-values';
 
 export async function GuidancePage({pageKey,research=false,actionsAtTop=false}:{pageKey:string;research?:boolean;actionsAtTop?:boolean}){
  const v=pageValues(await sitePage(pageKey)),primary=v.link('primary'),secondary=v.link('secondary'),submission=pageKey==='submit-paper';
- const faqs=v.rows<CopySection>('faqs'),links=v.rows<{action:LinkValue}>('relatedLinks');
+ const faqs=v.rows<CopySection>('faqs')??[],links=v.rows<{action:LinkValue}>('relatedLinks')??[];
  const actions=<div className="btn-row"><Link href={primary.href} className="btn btn-primary">{primary.label}</Link><Link href={secondary.href} className="btn btn-outline">{secondary.label}</Link></div>;
  return <div className={submission?'research-submission-guide':undefined}>
   <PageHero narrow={submission} crumbs={[{name:'Home',href:'/'},...(research?[{name:'Research',href:'/research'}]:[]),{name:v.text('title'),href:pageTemplate(pageKey)!.path}]} eyebrow={v.text('eyebrow')} title={v.text('title')} accent={v.text('accent')} lede={v.text('lede')}>{actionsAtTop&&actions}</PageHero>

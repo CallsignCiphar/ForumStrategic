@@ -1,3 +1,3 @@
 import {statePage} from '@/lib/page-content';
-import {PageFailure} from '@/components/PageFailure';
-export default async function NotFound(){return <PageFailure page={await statePage('not-found')} search/>;}
+import {PublicationFailurePage} from '@/components/PublicationFailurePage';
+export default async function NotFound(){return <PublicationFailurePage page={await statePage('not-found')} search/>;}

@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "projectId": "psf",
   "environment": "isolated-local",
-  "baseRevision": "df19805d31b727f7885e96439e7828bc6ae20b7e",
-  "observedAt": "2026-10-19T11:00:08.295621+00:00",
-  "freshUntil": "2026-10-20T11:00:08.295621+00:00",
+  "baseRevision": "3822e3f010071833e30ed3116dd5176031994c69",
+  "observedAt": "2026-10-19T12:39:33.606076+00:00",
+  "freshUntil": "2026-10-20T12:39:33.606076+00:00",
   "authority": "recorded-executable-and-real-browser-evidence",
   "confidence": "high_for_stated_local_scope",
   "scope": "Changed critical journeys only. Not a whole-platform launch verdict or live monitor.",
@@ -129,6 +129,48 @@
         "/research/submit",
         "/join/research"
       ]
+    },
+    {
+      "id": "publication.policy-reading",
+      "implementation": "implemented",
+      "localVerification": {
+        "status": "degraded",
+        "reasonCode": "stated_document_scope_verified_other_variants_remain",
+        "evidence": [
+          "document-failure-verification.json"
+        ]
+      },
+      "production": {
+        "status": "unknown",
+        "reasonCode": "replacement_not_deployed"
+      },
+      "routeTemplates": [
+        "/privacy",
+        "/cookies",
+        "/terms",
+        "/research/peer-review"
+      ]
+    },
+    {
+      "id": "publication.failure-recovery",
+      "implementation": "implemented",
+      "localVerification": {
+        "status": "degraded",
+        "reasonCode": "actual_404_410_503_recovery_verified_individual_variants_remain",
+        "evidence": [
+          "document-failure-verification.json"
+        ]
+      },
+      "production": {
+        "status": "unknown",
+        "reasonCode": "replacement_not_deployed"
+      },
+      "routeTemplates": [
+        "/__missing_route__",
+        "/articles/__missing_article__",
+        "/content-unavailable",
+        "/cms-state/[state]"
+      ]
     }
   ],
   "sourceFiles": [
@@ -186,15 +228,15 @@
     },
     {
       "path": "packages/site-content/src/research-guidance.ts",
-      "sha256": "71fe2984d0b8e131608a144425ef28c1efdca8337caa43446882c8c4b3de7647"
+      "sha256": "2d39d9d8d8656780ccae578444fdb9fb42ea0132b044a6ac424c668a57ebb8f9"
     },
     {
       "path": "packages/site-content/src/index.ts",
-      "sha256": "64d8f8e96fd374c87742cb4031088cc9ff233150f347cef06ce27b76a0a50af9"
+      "sha256": "9571420a84d54197f4f884366452331293a02f7ddb246a560b50c219d1ca64ce"
     },
     {
       "path": "frontend/src/components/info/GuidancePage.tsx",
-      "sha256": "cafc610951747ae6b1943776a49cd2923a53fba4253ae379546f95bad1bbe119"
+      "sha256": "64141e80885870374952af540eece54bd9398836ab7ec7e8bad41f5fb47ff679"
     },
     {
       "path": "frontend/src/components/PageParts.tsx",
@@ -207,6 +249,54 @@
     {
       "path": "frontend/src/styles/reading.css",
       "sha256": "c0944fc0b48df9ec38560e5ca416ac5cc87b185f22bdaedbcf48ce1e704a7cc5"
+    },
+    {
+      "path": "frontend/src/components/policy/DocumentPage.tsx",
+      "sha256": "81d45365d4ed8ef7f64cde487f7f3bcd2b4c0117d60eb9212e86555df772bb61"
+    },
+    {
+      "path": "frontend/src/components/policy/PolicyView.tsx",
+      "sha256": "3290001c7d32c1d7e3d9be3974ed6467ec5fab032e2f58216e21a761006ce649"
+    },
+    {
+      "path": "frontend/src/components/policy/policy.css",
+      "sha256": "b7dfa75c8066865725f094ef8e43ffaed5ecd00d756f4df63b79c7b9a30a86ff"
+    },
+    {
+      "path": "frontend/src/components/info/PeerReviewPage.tsx",
+      "sha256": "2a993171a6effe2f2a7dbd98734f69221669997f6a58e8f5b8f9eb67827e7230"
+    },
+    {
+      "path": "frontend/src/components/PublicationFailurePage.tsx",
+      "sha256": "5d81336d8fc136c6f029a6c42d03ab5d576a64d6c83f7e93019b4681f65ba4e2"
+    },
+    {
+      "path": "frontend/src/components/PageFailure.tsx",
+      "sha256": "0c59b9d3cbf5afddb4651630c88c0d15209fd9474935a1c90ad7e6589f2a1ff4"
+    },
+    {
+      "path": "frontend/src/components/PublicationShell.tsx",
+      "sha256": "363312607e6404c15845a5ae55bd2bb1194ef149d8c5e9c9ddc134458dffcc17"
+    },
+    {
+      "path": "frontend/src/app/content-unavailable/page.tsx",
+      "sha256": "a430640acd08b42a33436d14486eacfa28f9cf9648ceb21c0b477a592f9e1b89"
+    },
+    {
+      "path": "frontend/src/app/cms-state/[state]/page.tsx",
+      "sha256": "97efb3dc9a9a28a8fbc29f6043fdedcffad4a024cdfb8f27f4f788b8a7309425"
+    },
+    {
+      "path": "frontend/src/styles/publication.css",
+      "sha256": "3c39edfc24b1b498b2001291ae024ab98078f7a6fc27edc61d885f73eef882b5"
+    },
+    {
+      "path": "tests/platform-public-page-rendering.mts",
+      "sha256": "5c7db24b42225f8c8b3c3b222cbd150d340affaff4637a7c007083046fe95ad3"
+    },
+    {
+      "path": "tests/platform-ci.mts",
+      "sha256": "a6f14b893ba3a3d1d64f595e56becf201f098cbf11d3d5a8b14a3e73e3e253b3"
     }
   ],
   "evidence": [
@@ -220,7 +310,7 @@
     },
     {
       "path": "docs/platform-v1/research-guidance-verification.json",
-      "sha256": "a7b21af63e7cf990009df3ff56da49b65307baa12ae4a42649ea788245900398"
+      "sha256": "08e386342c6c858a09a11ad5554cc9beefdaf9a980fc36fec2da2c5831f280f1"
     },
     {
       "path": "docs/platform-v1/research-guidance-browser-verification.json",
@@ -229,10 +319,26 @@
     {
       "path": "docs/platform-v1/recovery-guidance-build-verification.json",
       "sha256": "acc0409e6c6d53a258d4262491ff428c85b95cd904f177d9a29f4dd0b1e360a4"
+    },
+    {
+      "path": "docs/platform-v1/document-failure-verification.json",
+      "sha256": "b6d9de3a6a137b1e717ee550cf535a38a06c6592f6badcf390e474111f88e64c"
+    },
+    {
+      "path": "docs/platform-v1/page-cms-expanded-verification.json",
+      "sha256": "85765b880cf6986fb47284464678aa0a420b1acd7b5dd441ad179cbe014573f4"
+    },
+    {
+      "path": "docs/platform-v1/page-cms-legal-verification.json",
+      "sha256": "2d6ed58c469abd7b44337801ec81eb83e2e606eeb1ec768632867a18bbc37e2a"
+    },
+    {
+      "path": "docs/platform-v1/public-route-verification.json",
+      "sha256": "967933b048b8a1c3ad53dc339b51f947a396843ab88398b064f34853246ff84f"
     }
   ],
   "privacy": "No credentials, raw tokens, identities, raw request URLs or runtime telemetry. No new collection, external service, cost or retention.",
   "freshnessRule": "Expired or source-mismatched evidence is unknown. This static manifest is not a scheduled monitor.",
   "bindingMeaning": "Digest detects source/claim drift; it is not an authenticity signature. Trusted review, actual CI and production gates are separate.",
-  "reviewedDigest": "de0c1ad0086c8a07056cf657c0355385f5b81cc5be18753097df8e1b79186cb8"
+  "reviewedDigest": "a53d33cb58bf4bc5b29fdfafe35530074a2b0b5fffc79b3fc75cef5d4519d5a8"
 }

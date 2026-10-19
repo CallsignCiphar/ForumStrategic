@@ -5,13 +5,14 @@ import {createHash,randomBytes} from 'node:crypto';
 import {spawn} from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import {verifyPublicPageRendering} from './platform-public-page-rendering.mts';
 const require=createRequire(import.meta.url),{Client}=require('../backend/node_modules/pg');
 const root=path.resolve(import.meta.dirname,'..'),owner=new URL(process.env.DATABASE_OWNER_URL!),app=new URL(process.env.DATABASE_URL!);
 for(const u of [owner,app]){assert.ok(['localhost','127.0.0.1'].includes(u.hostname));assert.equal(u.port,'5433');assert.ok(['/postgres','/psf_platform_v1'].includes(u.pathname));}
 assert.equal(owner.username,'psf_owner');assert.equal(app.username,'psf_app');assert.equal(owner.host,app.host);
 const database='psf_ci_'+randomBytes(8).toString('hex'),adminUrl=new URL(owner);adminUrl.pathname='/postgres';
 const admin=new Client({connectionString:adminUrl.toString()}),databaseOwner=new URL(owner),databaseApp=new URL(app);databaseOwner.pathname=databaseApp.pathname='/'+database;
-await admin.connect();let created=false,checks=0,api:ReturnType<typeof spawn>|undefined,client:any,ownerClient:any;
+await admin.connect();let created=false,checks=0,api:ReturnType<typeof spawn>|undefined,web:ReturnType<typeof spawn>|undefined,client:any,ownerClient:any;
 const log=fs.openSync('/tmp/psf-ci-api.private.log','w',0o600);
 async function run(command:string,args:string[],env:NodeJS.ProcessEnv){await new Promise<void>((resolve,reject)=>{const child=spawn(command,args,{cwd:root,env,stdio:['ignore',log,log]});child.once('error',reject);child.once('exit',code=>code===0?resolve():reject(Error('CI subprocess failed; inspect private local log')));});}
 const env={...process.env,DATABASE_URL:databaseApp.toString(),DATABASE_OWNER_URL:databaseOwner.toString(),RUN_MIGRATIONS:'false',SESSION_SECRET:randomBytes(48).toString('hex'),APP_ORIGINS:'http://www.localhost:3001',SITE_URL:'http://www.localhost:3001',API_PUBLIC_URL:'http://localhost:4110',COOKIE_DOMAIN:'',RESEND_API_KEY:'',SMTP_URL:'',TURNSTILE_SECRET_KEY:'',YOUTUBE_API_KEY:'',CLAMD_HOST:'',OPS_HEALTH_TOKEN:randomBytes(32).toString('hex'),ALLOW_INDEXING:'false',NEXT_PUBLIC_SHOW_PREVIEW:'false',ARTICLES_DIR:path.join(root,'articles','posts'),MEDIA_DIR:'/tmp/psf-ci-media-'+database};
@@ -36,6 +37,13 @@ try{
  const superUser=await fixture('super_admin'),reader=await fixture('reader'),noMfa=await fixture('super_admin',false);
  api=spawn(process.execPath,['node_modules/next/dist/bin/next','start','--port','4110','--hostname','127.0.0.1'],{cwd:path.join(root,'backend'),env,stdio:['ignore',log,log]});
  let ready=false;for(let n=0;n<80;n++){if(api.exitCode!==null)throw Error('Fresh database API exited');try{if((await fetch('http://127.0.0.1:4110/v1/health',{signal:AbortSignal.timeout(1000)})).ok){ready=true;break;}}catch{}await new Promise(r=>setTimeout(r,200));}assert.ok(ready);checks++;
+ // Use the same canonical hostname for requests and SITE_URL. Next normalises IP aliases
+ // to localhost in rewrite targets; an alias would test an external proxy instead of the app.
+ web=spawn(process.execPath,['node_modules/next/dist/bin/next','start','--port','3011','--hostname','localhost'],{cwd:path.join(root,'frontend'),env:{...env,API_URL:'http://127.0.0.1:4110',SITE_URL:'http://localhost:3011'},stdio:['ignore',log,log]});
+ let webReady=false;for(let n=0;n<80;n++){if(web.exitCode!==null)throw Error('Fresh database website exited');try{if((await fetch('http://localhost:3011/sign-in',{signal:AbortSignal.timeout(1000)})).ok){webReady=true;break;}}catch{}await new Promise(r=>setTimeout(r,200));}assert.ok(webReady);checks++;
+ const removedSlug='psf-ci-removed-'+randomBytes(6).toString('hex');await client.query("insert into posts(slug,source,status,title,topic,published_at,deleted_at,deleted_from_status) values($1,'studio','deleted','CI removed publication fixture','national-affairs',now()-interval '1 day',now(),'published')",[removedSlug]);
+ const rendered=await verifyPublicPageRendering('http://127.0.0.1:4110','http://localhost:3011',{removedSlug});assert.ok(rendered.passed);checks+=rendered.pages;console.log(JSON.stringify({publicTemplates:rendered.pages,documentBodyChecks:rendered.documentBodyChecks,failureAndDeniedRoutes:rendered.failureStates.length,renderedPageErrors:0,noindex:true}));
+
  assert.equal((await (await request('/auth/me',200)).json()).user,null);checks++;
  for(const endpoint of ['/admin/users','/admin/roles','/admin/settings/operations','/admin/settings/email/delivery','/admin/inbox','/admin/activity-logs','/admin/ads/campaigns']){
   await request(endpoint,401);await request(endpoint,403,reader.token);await request(endpoint,403,noMfa.token);
@@ -51,6 +59,7 @@ try{
  await client.query("update users set status='suspended' where id=$1",[superUser.id]);await request('/admin/roles',401,superUser.token);
  console.log(JSON.stringify({passed:true,checks,migrations:first.n,freshDatabase:true,secondMigrationRunUnchanged:true,productionChanged:false,scope:'fresh migration, least privileges, production API access boundaries; full archive release acceptance is separate'}));
 }finally{
+ if(web){web.kill('SIGTERM');await new Promise<void>(r=>{if(web!.exitCode!==null)r();else web!.once('exit',()=>r());});}
  if(api){api.kill('SIGTERM');await new Promise<void>(r=>{if(api!.exitCode!==null)r();else api!.once('exit',()=>r());});}
  if(client)await client.end();if(ownerClient)await ownerClient.end();if(created)await admin.query('DROP DATABASE '+database+' WITH (FORCE)');await admin.end();fs.closeSync(log);
  fs.rmSync(env.MEDIA_DIR,{recursive:true,force:true});

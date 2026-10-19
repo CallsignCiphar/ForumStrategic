@@ -94,7 +94,7 @@ Full evidence filenames and remaining conditions are retained per row in [screen
 | F-8df53abf | Portal · submitted-report · Submission received | E01, E03, E11, E10 | Implemented locally; module evidence | Open |
 | F-7e25bb37 | Portal · submitted-research · Submission received | R01, R02, E12, E01 | Implemented locally; module evidence | Open |
 | F-2392535c | Public · / · Home | P01 | Implemented locally; module evidence | Open |
-| F-4b4293cb | Public · /404 · 404 | P02, M01 | Implemented locally; module evidence | Open |
+| F-4b4293cb | Public · /404 · 404 | P02, M01 | Implemented locally; module evidence | Accepted locally with documented content/accessibility exceptions |
 | F-916b7a28 | Public · /410 · 410 | P02, M01 | Implemented locally; module evidence | Open |
 | F-5db3d639 | Public · /500 · 500 | P02, M01 | Implemented locally; module evidence | Open |
 | F-f852fb3f | Public · /about · About PSF | P02, M01 | Implemented locally; module evidence | Open |
@@ -112,7 +112,7 @@ Full evidence filenames and remaining conditions are retained per row in [screen
 | F-b044178b | Public · /maintenance · Maintenance | M09, M01 | Implemented locally; module evidence | Open |
 | F-0c6aa9c8 | Public · /newsroom · Newsroom | K6 | Implemented locally; module evidence | Open |
 | F-2a4c0a8d | Public · /newsroom/001-evidence · How to assess open-source evidence | K6 | Implemented locally; module evidence | Open |
-| F-b0980429 | Public · /privacy · Privacy Policy | P02, M01 | Implemented locally; module evidence | Open |
+| F-b0980429 | Public · /privacy · Privacy Policy | P02, M01 | Implemented locally; module evidence | Accepted locally with documented content/accessibility exceptions |
 | F-0d436a68 | Public · /publish-with-us · Publish with PSF | P02, M01 | Implemented locally; module evidence | Open |
 | F-ce112c56 | Public · /reports · report | E11 | Implemented locally; module evidence | Open |
 | F-a21ea7f2 | Public · /reports/category/strategic-assessments · report | E11 | Implemented locally; module evidence | Open |
@@ -121,8 +121,8 @@ Full evidence filenames and remaining conditions are retained per row in [screen
 | F-2ec72860 | Public · /research/category/research-papers · Research Papers | E12, R05, R06 | Implemented locally; module evidence | Open |
 | F-54de841d | Public · /research/comparative-security-analysis · Research paper detail | E12, R05, R06 | Implemented locally; module evidence | Open |
 | F-e2de96e4 | Public · /research/papers · research | E12, R05, R06 | Implemented locally; module evidence | Open |
-| F-ac6f3231 | Public · /research/peer-review · How peer review works | P02, R04 | Implemented locally; module evidence | Open |
-| F-fb1babef | Public · /research/submit · Submit a paper | P02, R04 | Implemented locally; module evidence | Open |
+| F-ac6f3231 | Public · /research/peer-review · How peer review works | P02, R04 | Implemented locally; module evidence | Accepted locally with documented content/accessibility exceptions |
+| F-fb1babef | Public · /research/submit · Submit a paper | P02, R04 | Implemented locally; module evidence | Accepted locally with documented content exceptions |
 | F-581347b4 | Public · /search?q=security · Search results | P05 | Implemented locally; module evidence | Open |
 | F-0c7722e9 | Public · /search?q=unmatched · No search results | P05 | Implemented locally; module evidence | Open |
 | F-8016e3b8 | Public · /terms · Terms of Use | P02, M01 | Implemented locally; module evidence | Open |

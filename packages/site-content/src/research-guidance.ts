@@ -1,6 +1,14 @@
 import type {PageTemplate} from './index';
 /** Complete the supplied guidance frame while preserving saved editorial copy on read. */
 export function researchGuidanceTemplate(source:PageTemplate):PageTemplate {
+  if(source.key==='peer-review'){
+    const template=structuredClone(source),fields=template.defaults.fields;
+    fields.title='How peer review works';fields.eyebrow='';
+    const sections=fields.sections as {title:string;body:string}[];
+    const decision=sections.find(s=>s.title==='Decisions and revisions');
+    fields.sections=[{title:'Submission',body:'Approved Research Writers submit an anonymised manuscript, abstract, keywords and declarations through their contributor workspace.'},...sections.flatMap(s=>s===decision?[{title:'Decision',body:'Reviewers may recommend acceptance, minor revisions, major revisions or rejection. The handling editor considers their reports and records a decision.'},{title:'Revision',body:'Answer a request for revisions with a revised manuscript and a point-by-point response. The workspace records the revision and its review stage.'}]:[s])];
+    return template;
+  }
   if(source.key!=='submit-paper')return source;
   const template=structuredClone(source);
   Object.assign(template.defaults.fields,{

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "journeyId": "research.prepare-submission",
-  "observedAt": "2026-10-19T10:57:01.058Z",
+  "observedAt": "2026-10-19T12:24:45.679Z",
   "environment": "isolated-local-production-builds",
   "passed": true,
   "checks": 37,

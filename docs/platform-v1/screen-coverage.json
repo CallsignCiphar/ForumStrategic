@@ -1816,8 +1816,8 @@
       "name": "Public · /404 · 404",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented content/accessibility exceptions",
+      "remaining": "Scoped desktop/phone reference comparison accepted. See specific content exceptions in receipt; live staging and whole-platform release gates remain.",
       "packages": [
         "P02",
         "M01"
@@ -1829,7 +1829,11 @@
         "page-cms-legal-verification.json",
         "page-cms-api-verification.json",
         "page-cms-browser-verification.json",
-        "page-cms-build-verification.json"
+        "page-cms-build-verification.json",
+        "document-failure-verification.json"
+      ],
+      "visualEvidence": [
+        "document-failure-verification.json"
       ]
     },
     {
@@ -1838,7 +1842,7 @@
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "remaining": "Shared publication frame and actual fresh-DB410/outage503 are verified; individual variant visual acceptance remains open.",
       "packages": [
         "P02",
         "M01"
@@ -1850,7 +1854,8 @@
         "page-cms-legal-verification.json",
         "page-cms-api-verification.json",
         "page-cms-browser-verification.json",
-        "page-cms-build-verification.json"
+        "page-cms-build-verification.json",
+        "document-failure-verification.json"
       ]
     },
     {
@@ -1859,7 +1864,7 @@
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "remaining": "Shared publication frame and actual fresh-DB410/outage503 are verified; individual variant visual acceptance remains open.",
       "packages": [
         "P02",
         "M01"
@@ -1871,7 +1876,8 @@
         "page-cms-legal-verification.json",
         "page-cms-api-verification.json",
         "page-cms-browser-verification.json",
-        "page-cms-build-verification.json"
+        "page-cms-build-verification.json",
+        "document-failure-verification.json"
       ]
     },
     {
@@ -2183,8 +2189,8 @@
       "name": "Public · /privacy · Privacy Policy",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented content/accessibility exceptions",
+      "remaining": "Scoped desktop/phone reference comparison accepted. See specific content exceptions in receipt; live staging and whole-platform release gates remain.",
       "packages": [
         "P02",
         "M01"
@@ -2196,7 +2202,11 @@
         "page-cms-legal-verification.json",
         "page-cms-api-verification.json",
         "page-cms-browser-verification.json",
-        "page-cms-build-verification.json"
+        "page-cms-build-verification.json",
+        "document-failure-verification.json"
+      ],
+      "visualEvidence": [
+        "document-failure-verification.json"
       ]
     },
     {
@@ -2353,8 +2363,8 @@
       "name": "Public · /research/peer-review · How peer review works",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented content/accessibility exceptions",
+      "remaining": "Scoped desktop/phone reference comparison accepted. See specific content exceptions in receipt; live staging and whole-platform release gates remain.",
       "packages": [
         "P02",
         "R04"
@@ -2369,7 +2379,11 @@
         "portal-overview-verification.json",
         "research-browser-verification.json",
         "submission-browser-verification.json",
-        "research-build-verification.json"
+        "research-build-verification.json",
+        "document-failure-verification.json"
+      ],
+      "visualEvidence": [
+        "document-failure-verification.json"
       ]
     },
     {
@@ -4525,5 +4539,5 @@
     }
   ],
   "remainingWorkAudit": "REMAINING-WORK-2026-10-18.md",
-  "updatedAt": "2026-10-19T02:20:40.299350+00:00"
+  "updatedAt": "2026-10-19T12:39:33.606076+00:00"
 }

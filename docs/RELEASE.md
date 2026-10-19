@@ -1,6 +1,6 @@
 # Platform v1 CI, staging and release
 
-Current state: controller/tests/workflows are prepared locally. **Neither staging nor production automation is enabled.** Required GitHub execution, real Coolify API preflight, staging provisioning and browser/operations acceptance are still gates. Never push this unfinished replacement to the currently auto-deployed branch.
+Current state: the feature branch and draft PR to protected staging are on GitHub; the first complete PSF CI run passes, including all four Docker builds. **Neither staging nor production automation is enabled.** Production environment approval is blocked by the current private-repository plan. Reviewed default-branch controller bootstrap, real Coolify API preflight, staging provisioning and browser/operations acceptance are still gates. Never push this unfinished replacement to the currently auto-deployed branch.
 
 ## Change path
 
@@ -70,3 +70,9 @@ A failed or skipped staging performance step records a failed explicit deploymen
 The installed production PostgreSQL resource metadata names its initial bootstrap database `postgres`; PSF connects to the separately created `psf` database in that resource. The controller therefore accepts either the bootstrap database name or the environment’s application database in resource metadata, while requiring the exact application database in both connection URLs. Staging follows the same bootstrap pattern in its separate resource.
 
 19 October GitHub setup: main now enforces the PSF required checks status, an independent approving review of the latest push, resolved conversations and no force pushes/deletion, including administrators. Both automatic-release variables remain absent/off. Existing Git authentication works with the official checksum-verified temporary GitHub CLI; feature-branch CI execution is the next acceptance step. This protection requires a second authorized reviewer before promotion.
+
+19 October GitHub acceptance: feature commit3822e3f passes [PSF CI run39241829270](https://github.com/yaseenayub97/ForumStrategic/actions/runs/39241829270), including fresh migrations/API checks and four Docker builds. [Draft PR1](https://github.com/yaseenayub97/ForumStrategic/pull/1) targets staging. Both main/staging now enforce strict required checks, one independent latest-push review, stale-review dismissal, resolved conversations, administrator enforcement and no force push/deletion. The staging GitHub environment allows only its branch. GitHub rejects the production required-reviewers environment rule with HTTP422 because the private-repository plan does not support it; no weaker approval gate was substituted, and both automatic-release variables remain absent/off. No persistent deployment credential was created.
+
+Bootstrap dependency: workflow_run executes only a workflow present on the default branch. The current main does not yet contain this new release workflow/controller. Review and land only the release-control files in a separate bootstrap PR before expecting a staging merge to deploy. Do not merge the unfinished application tree to main to solve this. An independent authorized reviewer is still required; no collaborator was added.
+
+GitHub environment cleanup: its failed production protection request partially created an empty, unprotected environment. After confirming it was created by this attempt and had zero secrets, variables or deployments, it was removed and absence verified. Only branch-restricted staging remains; an unsupported gate is never treated as configured.

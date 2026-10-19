@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-10-19T11:11:15.604207+00:00",
+  "scope": "Actual private GitHub feature CI and release-path configuration; no deployment",
+  "repository": "yaseenayub97/ForumStrategic",
+  "featureBranch": "Yaseen/platform-v1",
+  "pullRequest": "https://github.com/yaseenayub97/ForumStrategic/pull/1",
+  "pullRequestDraft": true,
+  "ci": {
+    "id": 39241829270,
+    "url": "https://github.com/yaseenayub97/ForumStrategic/actions/runs/39241829270",
+    "sha": "3822e3f010071833e30ed3116dd5176031994c69",
+    "event": "push",
+    "conclusion": "success",
+    "jobs": [
+      {
+        "id": 118024237201,
+        "name": "verify",
+        "conclusion": "success"
+      },
+      {
+        "id": 118024237492,
+        "name": "containers (backend)",
+        "conclusion": "success"
+      },
+      {
+        "id": 118024237541,
+        "name": "containers (frontend)",
+        "conclusion": "success"
+      },
+      {
+        "id": 118024237567,
+        "name": "containers (cms)",
+        "conclusion": "success"
+      },
+      {
+        "id": 118024237609,
+        "name": "containers (portal)",
+        "conclusion": "success"
+      },
+      {
+        "id": 118025787923,
+        "name": "PSF required checks",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "branches": {
+    "main": {
+      "sha": "d41b1b5bc1adbe0996745afbd4914def5eed570f",
+      "protected": true,
+      "requiredChecks": [
+        "PSF required checks"
+      ],
+      "strict": true,
+      "requiredReviewCount": 1,
+      "lastPushApproval": true,
+      "dismissStale": true,
+      "enforceAdmins": true,
+      "resolveConversations": true,
+      "forcePush": false,
+      "deletion": false
+    },
+    "staging": {
+      "sha": "d41b1b5bc1adbe0996745afbd4914def5eed570f",
+      "protected": true,
+      "requiredChecks": [
+        "PSF required checks"
+      ],
+      "strict": true,
+      "requiredReviewCount": 1,
+      "lastPushApproval": true,
+      "dismissStale": true,
+      "enforceAdmins": true,
+      "resolveConversations": true,
+      "forcePush": false,
+      "deletion": false
+    }
+  },
+  "environments": [
+    {
+      "name": "staging",
+      "protectionRules": [
+        "branch_policy"
+      ],
+      "deploymentBranchPolicy": {
+        "protected_branches": false,
+        "custom_branch_policies": true
+      }
+    }
+  ],
+  "stagingBranches": [
+    {
+      "id": 63565106,
+      "node_id": "MDE2OkdhdGVCcmFuY2hQb2xpY3k2MzU2NTEwNg==",
+      "name": "staging",
+      "type": "branch"
+    }
+  ],
+  "automaticReleaseFlags": {
+    "PSF_AUTO_STAGING": "absent/off",
+    "PSF_AUTO_PRODUCTION": "absent/off"
+  },
+  "productionApprovalGate": {
+    "configured": false,
+    "attempted": "Required reviewer with prevent_self_review=true and can_admins_bypass=false",
+    "httpStatus": 422,
+    "reason": "GitHub private repository billing plan does not support required-reviewers environment protection; wait timers also rejected. No weaker production environment was substituted.",
+    "partialCreationCleanup": {
+      "observedAt": "2026-10-19T11:34:36.559070+00:00",
+      "createdByThisAttempt": true,
+      "secrets": 0,
+      "variables": 0,
+      "deployments": 0,
+      "emptyUnprotectedEnvironmentRemoved": true
+    }
+  },
+  "releaseBootstrap": {
+    "defaultBranchReleaseWorkflowPresent": false,
+    "note": "The new workflow/controller must first be reviewed onto protected default main, independently of the unfinished application tree. No automation enabled."
+  },
+  "productionChanged": false,
+  "remaining": [
+    "Supported production environment approval or an explicitly reviewed alternative",
+    "Independent authorized review before merge",
+    "Reviewed default-branch release-controller bootstrap",
+    "Isolated VPS staging resources/TLS/archive/mail catcher and actual authenticated API preflight",
+    "Staging browser/performance/operations acceptance and safe cutover"
+  ]
+}

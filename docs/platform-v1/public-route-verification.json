@@ -1,7 +1,8 @@
 {
-  "checkedAt": "2026-10-18T05:58:47.662048+00:00",
+  "checkedAt": "2026-10-19T11:38:26.217048+00:00",
   "mode": "local production build",
-  "pages": 471,
+  "source": "recursive sitemap index, current CMS template registry and all original article URLs",
+  "pages": 473,
   "originalArticleUrls": 421,
   "passed": true,
   "failures": [],
@@ -14,7 +15,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.27,
+      "headings": [
+        "Pakistan Strategic Forum \u2014 defence, geopolitics and national security"
+      ],
+      "seconds": 0.56,
       "failures": []
     },
     {
@@ -25,7 +29,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.31,
+      "headings": [
+        "About PSF"
+      ],
+      "seconds": 0.53,
       "failures": []
     },
     {
@@ -36,7 +43,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.31,
+      "headings": [
+        "Reach Pakistan\u2019s defence and policy audience."
+      ],
+      "seconds": 0.56,
       "failures": []
     },
     {
@@ -47,7 +57,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.34,
+      "headings": [
+        "1965 Pakistan-India War: Three AAAs that saved Pakistan \u2013 ALLAH, Artillery, and the Air Force"
+      ],
+      "seconds": 0.56,
       "failures": []
     },
     {
@@ -58,7 +71,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.19,
+      "headings": [
+        "1965 War: Battle of Batapur"
+      ],
+      "seconds": 0.5,
       "failures": []
     },
     {
@@ -69,7 +85,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.26,
+      "headings": [
+        "213 Regular Commissioning Course at Royal Military Academy Sandhurst"
+      ],
+      "seconds": 0.52,
       "failures": []
     },
     {
@@ -80,7 +99,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.29,
+      "headings": [
+        "Our Exclusive Report on Pakistan\u2019s Missile Arsenal (Land, Air & Sea) both Conventional & Nuclear"
+      ],
+      "seconds": 0.51,
       "failures": []
     },
     {
@@ -91,7 +113,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.33,
+      "headings": [
+        "75 Years of United Nations: The Unfinished Agendas"
+      ],
+      "seconds": 0.5,
       "failures": []
     },
     {
@@ -102,7 +127,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.31,
+      "headings": [
+        "77th UNGA Session & Afghanistan"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -113,7 +141,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.3,
+      "headings": [
+        "77th UNGA Session and Kashmir Issue"
+      ],
+      "seconds": 0.51,
       "failures": []
     },
     {
@@ -124,7 +155,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.28,
+      "headings": [
+        "A-26 Blekinge-Class Swedish Submarine: The Silent Killers"
+      ],
+      "seconds": 0.52,
       "failures": []
     },
     {
@@ -135,7 +169,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.31,
+      "headings": [
+        "A detailed look at Turkish Drones inducted by Pakistan"
+      ],
+      "seconds": 0.5,
       "failures": []
     },
     {
@@ -146,7 +183,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.37,
+      "headings": [
+        "A Tale of JF-17 Thunder\u2019s First Air-Air Kill"
+      ],
+      "seconds": 0.49,
       "failures": []
     },
     {
@@ -157,7 +197,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.29,
+      "headings": [
+        "Acquiring The Punch: Cobra Gunship Helicopter"
+      ],
+      "seconds": 0.49,
       "failures": []
     },
     {
@@ -168,7 +211,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.29,
+      "headings": [
+        "Adnan Afridi: A Hero\u2019s Sacrifice"
+      ],
+      "seconds": 0.48,
       "failures": []
     },
     {
@@ -179,7 +225,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.28,
+      "headings": [
+        "Afghanistan Peace Process: \u201cUNSC Press Statement on the UN Assistance Mission in Afghanistan\u201d."
+      ],
+      "seconds": 0.5,
       "failures": []
     },
     {
@@ -190,7 +239,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.3,
+      "headings": [
+        "Agnipath Crisis in India"
+      ],
+      "seconds": 0.5,
       "failures": []
     },
     {
@@ -201,7 +253,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.28,
+      "headings": [
+        "Aitzaz Hasan: A Human Wall of Resistance"
+      ],
+      "seconds": 0.49,
       "failures": []
     },
     {
@@ -212,7 +267,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.28,
+      "headings": [
+        "Akeron Family: MBDA\u2019s Fifth Generation Tactical Combat Missiles"
+      ],
+      "seconds": 0.49,
       "failures": []
     },
     {
@@ -223,7 +281,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.28,
+      "headings": [
+        "Al Qaeda Resurfaces in Afghanistan: A Return to Dark Days, A Looming Threat"
+      ],
+      "seconds": 0.51,
       "failures": []
     },
     {
@@ -234,7 +295,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.29,
+      "headings": [
+        "Alternative Perspective of KPK Security"
+      ],
+      "seconds": 0.44,
       "failures": []
     },
     {
@@ -245,7 +309,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.29,
+      "headings": [
+        "American Taliban; The Footprints of US Special Forces in War Against Terror"
+      ],
+      "seconds": 0.52,
       "failures": []
     },
     {
@@ -256,7 +323,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.3,
+      "headings": [
+        "Analysis of Pakistan\u2019s Second Strike Capability"
+      ],
+      "seconds": 0.52,
       "failures": []
     },
     {
@@ -267,7 +337,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.33,
+      "headings": [
+        "Analysis: US Drone Strike on Al-Zawahiri"
+      ],
+      "seconds": 0.57,
       "failures": []
     },
     {
@@ -278,7 +351,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.31,
+      "headings": [
+        "Anti-Radiation Missile, Its Role as SEAD/DEAD & ARM\u2019s Operational WITH PAF"
+      ],
+      "seconds": 0.45,
       "failures": []
     },
     {
@@ -289,7 +365,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.31,
+      "headings": [
+        "Antonov An-225 Mriya"
+      ],
+      "seconds": 0.49,
       "failures": []
     },
     {
@@ -300,7 +379,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.3,
+      "headings": [
+        "APS Attack: Most Brutal Day in History and Its Aftermath"
+      ],
+      "seconds": 0.45,
       "failures": []
     },
     {
@@ -311,7 +393,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.27,
+      "headings": [
+        "Are IRSTs Stealth Busters?"
+      ],
+      "seconds": 0.49,
       "failures": []
     },
     {
@@ -322,7 +407,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.3,
+      "headings": [
+        "Argentina Selects Pakistan\u2019s JF-17 Thunder Block-3"
+      ],
+      "seconds": 0.49,
       "failures": []
     },
     {
@@ -333,7 +421,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.3,
+      "headings": [
+        "Armed Forces: Adoption to New Realities of COVID-19 World"
+      ],
+      "seconds": 0.5,
       "failures": []
     },
     {
@@ -344,7 +435,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.31,
+      "headings": [
+        "Armenia-Azerbaijan Conflict: Between History and Future"
+      ],
+      "seconds": 0.5,
       "failures": []
     },
     {
@@ -355,7 +449,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.33,
+      "headings": [
+        "Artillery Guns in Service with Pakistan Army"
+      ],
+      "seconds": 0.52,
       "failures": []
     },
     {
@@ -366,7 +463,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.32,
+      "headings": [
+        "Ayodhya Verdict & its Implications"
+      ],
+      "seconds": 0.48,
       "failures": []
     },
     {
@@ -377,7 +477,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.33,
+      "headings": [
+        "Azerbaijan and Armenia War a New Crisis"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -388,7 +491,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.31,
+      "headings": [
+        "Azerbaijan-Armenia The Start of New Cold War"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -399,7 +505,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.33,
+      "headings": [
+        "Azerbaijan Shows Interest in JF-17 Thunder"
+      ],
+      "seconds": 0.46,
       "failures": []
     },
     {
@@ -410,7 +519,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.29,
+      "headings": [
+        "Babur Cruise Missile"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -421,7 +533,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.3,
+      "headings": [
+        "Baktar Shikan Anti-Tank Guided Missile Weapon System"
+      ],
+      "seconds": 0.48,
       "failures": []
     },
     {
@@ -432,7 +547,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.28,
+      "headings": [
+        "Balochistan & Pakistan\u2019s Prosperity"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -443,7 +561,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.28,
+      "headings": [
+        "Bangladesh Air Force Mig-29s: BVR Capable?"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -454,7 +575,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.28,
+      "headings": [
+        "Barter Trade: Benefits For Pakistan & Afghanistan"
+      ],
+      "seconds": 0.48,
       "failures": []
     },
     {
@@ -465,7 +589,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.28,
+      "headings": [
+        "Batch-II of Yarmook Class Corvette"
+      ],
+      "seconds": 0.49,
       "failures": []
     },
     {
@@ -476,7 +603,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.28,
+      "headings": [
+        "Battle of Chawinda & Heroics of 25th Cavalry"
+      ],
+      "seconds": 0.48,
       "failures": []
     },
     {
@@ -487,7 +617,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.28,
+      "headings": [
+        "Bayraktar Tactical UAS (UAV)"
+      ],
+      "seconds": 0.48,
       "failures": []
     },
     {
@@ -498,7 +631,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.29,
+      "headings": [
+        "BECA Pact: Increased Indo-US Cooperation (A Critical Assessment)"
+      ],
+      "seconds": 0.48,
       "failures": []
     },
     {
@@ -509,7 +645,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.3,
+      "headings": [
+        "Building Sustainable Tourism in AJK"
+      ],
+      "seconds": 0.5,
       "failures": []
     },
     {
@@ -520,7 +659,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.3,
+      "headings": [
+        "Canadian MP & his Anti-Pakistan Narrative"
+      ],
+      "seconds": 0.48,
       "failures": []
     },
     {
@@ -531,7 +673,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.32,
+      "headings": [
+        "Captain Hameed Ullah Khan Sumbal Shaheed: The Lion of Mianwali"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -542,7 +687,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.3,
+      "headings": [
+        "Captain Muhammad Sarwar Shaheed (NH)"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -553,7 +701,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.3,
+      "headings": [
+        "Captain Roohullah Shaheed: Heroic Story of Supreme Sacrifice"
+      ],
+      "seconds": 0.46,
       "failures": []
     },
     {
@@ -564,7 +715,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.3,
+      "headings": [
+        "Captain Sabih Abrar Shaheed: Heroic Story of Supreme Sacrifice"
+      ],
+      "seconds": 0.45,
       "failures": []
     },
     {
@@ -575,7 +729,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.25,
+      "headings": [
+        "CDS General Bipin Rawat Mi-17V5 Helicopter Crash: Technical Failure or Sabotage?"
+      ],
+      "seconds": 0.45,
       "failures": []
     },
     {
@@ -586,7 +743,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.28,
+      "headings": [
+        "Challenges for Pakistan"
+      ],
+      "seconds": 0.46,
       "failures": []
     },
     {
@@ -597,7 +757,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.27,
+      "headings": [
+        "Changing Security Dynamic of South Asia After Nuclearization"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -608,7 +771,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.28,
+      "headings": [
+        "Chernobyl Nuclear Power Plant Disaster"
+      ],
+      "seconds": 0.48,
       "failures": []
     },
     {
@@ -619,7 +785,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.3,
+      "headings": [
+        "Chief of Naval Staff Discloses New Procurements: Shallow Water Attack Submarines, MALE UAVs & a new Helicopter Fleet"
+      ],
+      "seconds": 0.48,
       "failures": []
     },
     {
@@ -630,7 +799,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.31,
+      "headings": [
+        "China\u2019s First Type-075 Landing Helicopter Dock (LHD)"
+      ],
+      "seconds": 0.41,
       "failures": []
     },
     {
@@ -641,7 +813,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.32,
+      "headings": [
+        "China\u2019s Hudong-Zhonghua Shipyard launches 2nd Type-54A/P Guided Missile Frigate for Pakistan Navy"
+      ],
+      "seconds": 0.45,
       "failures": []
     },
     {
@@ -652,7 +827,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.31,
+      "headings": [
+        "China\u2019s Military Reforms and Troops Reduction"
+      ],
+      "seconds": 0.48,
       "failures": []
     },
     {
@@ -663,7 +841,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.31,
+      "headings": [
+        "Clarification on ACE of PAF\u2019s Post/Article: \u201cIndian Air Force Rafales Are Not Combat Ready!\u201d"
+      ],
+      "seconds": 0.49,
       "failures": []
     },
     {
@@ -674,7 +855,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.3,
+      "headings": [
+        "Clarification on JF-17 Thunder\u2019s KG-600/700 SPJ Jamming Pod"
+      ],
+      "seconds": 0.42,
       "failures": []
     },
     {
@@ -685,7 +869,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.3,
+      "headings": [
+        "Clarification on \u201cThe Diplomat\u201d Magazine\u2019s Article \u201cIs the Chinese JH-7 an Answer to Pakistan Air Force Deep Strike Needs\u201d? Or if Pakistan is acquiring \u201c100 Xian JH-7\u201d"
+      ],
+      "seconds": 0.49,
       "failures": []
     },
     {
@@ -696,7 +883,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.3,
+      "headings": [
+        "Clarification on World Defense (News): \u201cDelivery of Shenyang J-15 & Chengdu J-10c to PAF\u201d"
+      ],
+      "seconds": 0.52,
       "failures": []
     },
     {
@@ -707,7 +897,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.31,
+      "headings": [
+        "Climate Change and its Implications for Pakistan"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -718,7 +911,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.31,
+      "headings": [
+        "COAS General Bajwas\u2019s 44 Years of service to Pakistan\u2019s Defence"
+      ],
+      "seconds": 0.54,
       "failures": []
     },
     {
@@ -729,7 +925,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.31,
+      "headings": [
+        "Comprehensive Analysis on Azerbaijan-Armenia Conflict"
+      ],
+      "seconds": 0.48,
       "failures": []
     },
     {
@@ -740,7 +939,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.31,
+      "headings": [
+        "Construction of Hindu Temple & Propaganda against Pakistan"
+      ],
+      "seconds": 0.5,
       "failures": []
     },
     {
@@ -751,7 +953,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.31,
+      "headings": [
+        "Corona Virus COVID-19 Pandemics: Impact on Mental Health"
+      ],
+      "seconds": 0.51,
       "failures": []
     },
     {
@@ -762,7 +967,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.32,
+      "headings": [
+        "Counter Insurgency Air Strike on India by Myanmar"
+      ],
+      "seconds": 0.49,
       "failures": []
     },
     {
@@ -773,7 +981,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.32,
+      "headings": [
+        "Counter Terrorism: The War or Narratives"
+      ],
+      "seconds": 0.49,
       "failures": []
     },
     {
@@ -784,7 +995,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.32,
+      "headings": [
+        "CPEC: A boom for Pakistan"
+      ],
+      "seconds": 0.41,
       "failures": []
     },
     {
@@ -795,7 +1009,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.33,
+      "headings": [
+        "Cyberattack on Indian Defense Company: Solar Industries India Limited"
+      ],
+      "seconds": 0.49,
       "failures": []
     },
     {
@@ -806,7 +1023,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.32,
+      "headings": [
+        "Dassault Rafale: Burst of Fire"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -817,7 +1037,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.31,
+      "headings": [
+        "Pakistan\u2019s Daudson\u2019s PAK-40 Automatic Grenade Launcher"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -828,7 +1051,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.32,
+      "headings": [
+        "Debunking Propaganda: Pakistan Army Aviation Crash"
+      ],
+      "seconds": 0.54,
       "failures": []
     },
     {
@@ -839,7 +1065,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.31,
+      "headings": [
+        "Deciding Wise from Unwise"
+      ],
+      "seconds": 0.46,
       "failures": []
     },
     {
@@ -850,7 +1079,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.32,
+      "headings": [
+        "Demographic Change in Occupied Kashmir (IIOJK)"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -861,7 +1093,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.31,
+      "headings": [
+        "Demographic Indian Occupation of Kashmir"
+      ],
+      "seconds": 0.46,
       "failures": []
     },
     {
@@ -872,7 +1107,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.31,
+      "headings": [
+        "Details of Chinese Drones Acquired by Pakistan Armed Forces"
+      ],
+      "seconds": 0.48,
       "failures": []
     },
     {
@@ -883,7 +1121,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.33,
+      "headings": [
+        "Diamer Basha Dam: Propaganda & Reality"
+      ],
+      "seconds": 0.48,
       "failures": []
     },
     {
@@ -894,7 +1135,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.31,
+      "headings": [
+        "Difference Between Mitsubishi F-2 & Lockheed Martin F-16"
+      ],
+      "seconds": 0.48,
       "failures": []
     },
     {
@@ -905,7 +1149,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.32,
+      "headings": [
+        "Differences between Pakistan Navy\u2019s Type-054A/P & PLAN\u2019s Type-054A"
+      ],
+      "seconds": 0.52,
       "failures": []
     },
     {
@@ -916,7 +1163,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.33,
+      "headings": [
+        "Digital Islamophobia"
+      ],
+      "seconds": 0.5,
       "failures": []
     },
     {
@@ -927,7 +1177,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.3,
+      "headings": [
+        "Digital Propaganda"
+      ],
+      "seconds": 0.49,
       "failures": []
     },
     {
@@ -938,7 +1191,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.32,
+      "headings": [
+        "Drone Warfare"
+      ],
+      "seconds": 0.5,
       "failures": []
     },
     {
@@ -949,7 +1205,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.31,
+      "headings": [
+        "Economics under Hazrat Umar-bin-Khattab R.A"
+      ],
+      "seconds": 0.52,
       "failures": []
     },
     {
@@ -960,7 +1219,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.31,
+      "headings": [
+        "Effect on Children Due to Armed Conflict"
+      ],
+      "seconds": 0.52,
       "failures": []
     },
     {
@@ -971,7 +1233,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.3,
+      "headings": [
+        "Effects of CAATSA on India in terms of Tejas & AMCA Program, MMRCA 2.0, Naval Fighter Procurement & Spares"
+      ],
+      "seconds": 0.51,
       "failures": []
     },
     {
@@ -982,7 +1247,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.31,
+      "headings": [
+        "Egypt, Ethiopia & Sudan Conflict"
+      ],
+      "seconds": 0.49,
       "failures": []
     },
     {
@@ -993,7 +1261,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.44,
+      "headings": [
+        "Emotional Intelligence & Military Leadership"
+      ],
+      "seconds": 0.5,
       "failures": []
     },
     {
@@ -1004,7 +1275,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.44,
+      "headings": [
+        "End Game of US: Endless War in Afghanistan"
+      ],
+      "seconds": 0.49,
       "failures": []
     },
     {
@@ -1015,7 +1289,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.44,
+      "headings": [
+        "English For Business Purposes: Its Current Status in The Field of Business"
+      ],
+      "seconds": 0.49,
       "failures": []
     },
     {
@@ -1026,7 +1303,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.4,
+      "headings": [
+        "Ensured Nuclear Strike: Indian Ballistic Missile Defense and Pakistani Countermeasures"
+      ],
+      "seconds": 0.43,
       "failures": []
     },
     {
@@ -1037,7 +1317,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.29,
+      "headings": [
+        "Erdogan\u2019s Neo-Ottomanism and Hagia Sophia"
+      ],
+      "seconds": 0.55,
       "failures": []
     },
     {
@@ -1048,7 +1331,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.27,
+      "headings": [
+        "Ethiopian Airlines Entry Into Pakistan"
+      ],
+      "seconds": 0.52,
       "failures": []
     },
     {
@@ -1059,7 +1345,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.28,
+      "headings": [
+        "European Imperialism in Africa"
+      ],
+      "seconds": 0.49,
       "failures": []
     },
     {
@@ -1070,7 +1359,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.27,
+      "headings": [
+        "Evolving Security Threats and China\u2019s Response"
+      ],
+      "seconds": 0.5,
       "failures": []
     },
     {
@@ -1081,7 +1373,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.26,
+      "headings": [
+        "Exclusive Analysis on Qasem Soleimani, how his Death will Affect the Region & Pakistan"
+      ],
+      "seconds": 0.44,
       "failures": []
     },
     {
@@ -1092,7 +1387,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.27,
+      "headings": [
+        "Exclusive: Fatah-1 Guided Multi-Launch Rocket System"
+      ],
+      "seconds": 0.49,
       "failures": []
     },
     {
@@ -1103,7 +1401,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.28,
+      "headings": [
+        "Exclusive on Air to Air Refueling, its Methods & Importance"
+      ],
+      "seconds": 0.49,
       "failures": []
     },
     {
@@ -1114,7 +1415,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.27,
+      "headings": [
+        "Exclusive on Dassault Rafale, F-16 Fighting Falcon, JF-17 Thunder Block-3 & Way Forward For PAF"
+      ],
+      "seconds": 0.48,
       "failures": []
     },
     {
@@ -1125,7 +1429,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.27,
+      "headings": [
+        "Exclusive Analysis Between MBDA\u2019s Meteor & China\u2019s PL-15 Beyond Visual Range Missile"
+      ],
+      "seconds": 0.45,
       "failures": []
     },
     {
@@ -1136,7 +1443,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.27,
+      "headings": [
+        "Exclusive on Modifications Incorporated in Al-Khalid-1 MBT of Pakistan Army"
+      ],
+      "seconds": 0.49,
       "failures": []
     },
     {
@@ -1147,7 +1457,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.25,
+      "headings": [
+        "Exclusive on Pakistan\u2019s RA\u2019AD II Air-Launched Cruise Missile (ALCM)"
+      ],
+      "seconds": 0.48,
       "failures": []
     },
     {
@@ -1158,7 +1471,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.26,
+      "headings": [
+        "Exclusive on Salient Features of The Updated Political Map of Pakistan"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -1169,7 +1485,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.26,
+      "headings": [
+        "Exclusive on US-Taliban Peace Deal \u201cAfghanistan Peace Deal\u201d"
+      ],
+      "seconds": 0.57,
       "failures": []
     },
     {
@@ -1180,7 +1499,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.25,
+      "headings": [
+        "Exclusive on Yarmook-Class Corvette of Pakistan Navy"
+      ],
+      "seconds": 0.49,
       "failures": []
     },
     {
@@ -1191,7 +1513,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.28,
+      "headings": [
+        "Exclusive Report on FATF and Pakistan"
+      ],
+      "seconds": 0.51,
       "failures": []
     },
     {
@@ -1202,7 +1527,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.28,
+      "headings": [
+        "Exclusive Report on Islamic State Khorasan Province"
+      ],
+      "seconds": 0.49,
       "failures": []
     },
     {
@@ -1213,7 +1541,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.27,
+      "headings": [
+        "Exclusive Report on Pakistan\u2019s Missile Arsenal (Land, Air & Sea) both Conventional & Nuclear"
+      ],
+      "seconds": 0.49,
       "failures": []
     },
     {
@@ -1224,7 +1555,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.28,
+      "headings": [
+        "Exclusive Report on Regrouping of TTP, a Renewed Threat"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -1235,7 +1569,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.28,
+      "headings": [
+        "Expanding CPEC to Afghanistan"
+      ],
+      "seconds": 0.49,
       "failures": []
     },
     {
@@ -1246,7 +1583,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.34,
+      "headings": [
+        "Explained: Pakistan\u2019s Missiles, Why We Test Them?"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -1257,7 +1597,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.34,
+      "headings": [
+        "Exposing The Print: Bahawalpur Mosque"
+      ],
+      "seconds": 0.55,
       "failures": []
     },
     {
@@ -1268,7 +1611,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.35,
+      "headings": [
+        "Failure of India\u2019s Swathi Weapon Locating Radar during Azerbaijan-Armenia Conflict"
+      ],
+      "seconds": 0.56,
       "failures": []
     },
     {
@@ -1279,7 +1625,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.32,
+      "headings": [
+        "FATF and a Blacklist Recommendation"
+      ],
+      "seconds": 0.56,
       "failures": []
     },
     {
@@ -1290,7 +1639,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.31,
+      "headings": [
+        "FATF and Pakistan"
+      ],
+      "seconds": 0.53,
       "failures": []
     },
     {
@@ -1301,7 +1653,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.32,
+      "headings": [
+        "FATF: History and Objectives"
+      ],
+      "seconds": 0.5,
       "failures": []
     },
     {
@@ -1312,7 +1667,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.3,
+      "headings": [
+        "FATF & Pakistan"
+      ],
+      "seconds": 0.5,
       "failures": []
     },
     {
@@ -1323,7 +1681,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.34,
+      "headings": [
+        "Features of Al-Zarrar Main Battle Tank of Pakistan Army"
+      ],
+      "seconds": 0.5,
       "failures": []
     },
     {
@@ -1334,7 +1695,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.3,
+      "headings": [
+        "Fifth Generation War Reality or Propaganda"
+      ],
+      "seconds": 0.51,
       "failures": []
     },
     {
@@ -1345,7 +1709,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.29,
+      "headings": [
+        "Fire Extinguished on USS John F Kennedy Aircraft Carrier"
+      ],
+      "seconds": 0.51,
       "failures": []
     },
     {
@@ -1356,7 +1723,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.3,
+      "headings": [
+        "Fire Onboard INS Vikramaditya"
+      ],
+      "seconds": 0.5,
       "failures": []
     },
     {
@@ -1367,7 +1737,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.29,
+      "headings": [
+        "Flying a myth: The Su-30MKI"
+      ],
+      "seconds": 0.49,
       "failures": []
     },
     {
@@ -1378,7 +1751,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.31,
+      "headings": [
+        "Force Multipliers of Pakistan Air Force"
+      ],
+      "seconds": 0.49,
       "failures": []
     },
     {
@@ -1389,7 +1765,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.31,
+      "headings": [
+        "Free & Fair Elections, and Pakistan"
+      ],
+      "seconds": 0.43,
       "failures": []
     },
     {
@@ -1400,7 +1779,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.31,
+      "headings": [
+        "From \u201cDo More!\u201d to \u201cAbsolutely Not!\u201d"
+      ],
+      "seconds": 0.49,
       "failures": []
     },
     {
@@ -1411,7 +1793,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.29,
+      "headings": [
+        "Future Weapons/Systems of Pakistan Navy"
+      ],
+      "seconds": 0.49,
       "failures": []
     },
     {
@@ -1422,7 +1807,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.3,
+      "headings": [
+        "General Asim Munir: An Overview"
+      ],
+      "seconds": 0.51,
       "failures": []
     },
     {
@@ -1433,7 +1821,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.27,
+      "headings": [
+        "Generative Adversarial Networks"
+      ],
+      "seconds": 0.49,
       "failures": []
     },
     {
@@ -1444,7 +1835,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.27,
+      "headings": [
+        "GIDS Shahpar-II MALE UAV"
+      ],
+      "seconds": 0.51,
       "failures": []
     },
     {
@@ -1455,7 +1849,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.28,
+      "headings": [
+        "Globalization and New Challenges for International Security"
+      ],
+      "seconds": 0.5,
       "failures": []
     },
     {
@@ -1466,7 +1863,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.29,
+      "headings": [
+        "Group Captain Cecil Chaudhry: A Heroic Story of a Legend from Pakistan\u2019s Christian Community"
+      ],
+      "seconds": 0.5,
       "failures": []
     },
     {
@@ -1477,7 +1877,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.3,
+      "headings": [
+        "Hafr Runway Penetration Bombs"
+      ],
+      "seconds": 0.5,
       "failures": []
     },
     {
@@ -1488,7 +1891,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.3,
+      "headings": [
+        "Hagia Sophia, Reality, Propaganda and Clash of Civilizations"
+      ],
+      "seconds": 0.49,
       "failures": []
     },
     {
@@ -1499,7 +1905,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.3,
+      "headings": [
+        "HAL LCA Tejas: Shocking Report, 60% Fleet Grounded"
+      ],
+      "seconds": 0.49,
       "failures": []
     },
     {
@@ -1510,7 +1919,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.29,
+      "headings": [
+        "Turkey\u2019s HAVA-SOJ (Stand Off Jammer) & Pakistan Air Force"
+      ],
+      "seconds": 0.48,
       "failures": []
     },
     {
@@ -1521,7 +1933,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.29,
+      "headings": [
+        "Hazrat Khalid ibn al-Walid: \u201cThe Sword of Allah Almighty\u201d"
+      ],
+      "seconds": 0.48,
       "failures": []
     },
     {
@@ -1532,7 +1947,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.3,
+      "headings": [
+        "Heckler & Koch G-3, its Variants & Pakistan Army\u2019s next Service Rifle"
+      ],
+      "seconds": 0.51,
       "failures": []
     },
     {
@@ -1543,7 +1961,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.3,
+      "headings": [
+        "Heroic Story of Supreme Sacrifice: Attack on OGDCL Convoy (Coastal highway near Ormara)"
+      ],
+      "seconds": 0.46,
       "failures": []
     },
     {
@@ -1554,7 +1975,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.29,
+      "headings": [
+        "Hisar Surface to Air Missile System"
+      ],
+      "seconds": 0.49,
       "failures": []
     },
     {
@@ -1565,7 +1989,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.28,
+      "headings": [
+        "Hitler\u2019s War Machine: The Fall of France May-June 1940"
+      ],
+      "seconds": 0.5,
       "failures": []
     },
     {
@@ -1576,7 +2003,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.29,
+      "headings": [
+        "How an Indian State-Sponsored Terrorist Ring Works in Pakistan"
+      ],
+      "seconds": 0.51,
       "failures": []
     },
     {
@@ -1587,7 +2017,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.27,
+      "headings": [
+        "How much Populism is playing in meek Global Response to COVID-19 Pandemic?"
+      ],
+      "seconds": 0.52,
       "failures": []
     },
     {
@@ -1598,7 +2031,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.28,
+      "headings": [
+        "How the Pakistani military plans to beat a numerically larger Indian military"
+      ],
+      "seconds": 0.57,
       "failures": []
     },
     {
@@ -1609,7 +2045,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.28,
+      "headings": [
+        "Impact of Social Media on National Security (Review)"
+      ],
+      "seconds": 0.49,
       "failures": []
     },
     {
@@ -1620,7 +2059,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.29,
+      "headings": [
+        "Impacts of CPEC on Economy & Security of Baluchistan"
+      ],
+      "seconds": 0.48,
       "failures": []
     },
     {
@@ -1631,7 +2073,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.3,
+      "headings": [
+        "Impacts of Dragging Military into Politics"
+      ],
+      "seconds": 0.48,
       "failures": []
     },
     {
@@ -1642,7 +2087,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.3,
+      "headings": [
+        "Importance of Barter Trade between Pakistan & Afghanistan"
+      ],
+      "seconds": 0.49,
       "failures": []
     },
     {
@@ -1653,7 +2101,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.29,
+      "headings": [
+        "Importance of Indus Water Treaty for Pakistan"
+      ],
+      "seconds": 0.51,
       "failures": []
     },
     {
@@ -1664,7 +2115,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.3,
+      "headings": [
+        "INDIA: A STATE OF TERRORISM"
+      ],
+      "seconds": 0.52,
       "failures": []
     },
     {
@@ -1675,7 +2129,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.29,
+      "headings": [
+        "India Challenging Chinese Naval Domination, Indo-Pacific Strategy, & Its Implications"
+      ],
+      "seconds": 0.5,
       "failures": []
     },
     {
@@ -1686,7 +2143,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.27,
+      "headings": [
+        "India successfully test-fires land attack version of BrahMos supersonic cruise missile"
+      ],
+      "seconds": 0.5,
       "failures": []
     },
     {
@@ -1697,7 +2157,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.28,
+      "headings": [
+        "Indian Military Modernization: Implications for Pakistan"
+      ],
+      "seconds": 0.51,
       "failures": []
     },
     {
@@ -1708,7 +2171,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.27,
+      "headings": [
+        "Indian Nuclear Weapons in Unsafe Hands"
+      ],
+      "seconds": 0.49,
       "failures": []
     },
     {
@@ -1719,7 +2185,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.28,
+      "headings": [
+        "INDIAN RELIGIOUS DIVERSITY: UNACCEPTABLE TO THE RSS"
+      ],
+      "seconds": 0.49,
       "failures": []
     },
     {
@@ -1730,7 +2199,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.31,
+      "headings": [
+        "India\u2019s annexation of Kashmir: Implications and Pakistan\u2019s options (Review)"
+      ],
+      "seconds": 0.52,
       "failures": []
     },
     {
@@ -1741,7 +2213,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.3,
+      "headings": [
+        "India\u2019s first SSBN Arihant-Class Submarine, a cheap Russian copy?"
+      ],
+      "seconds": 0.46,
       "failures": []
     },
     {
@@ -1752,7 +2227,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.3,
+      "headings": [
+        "India\u2019s Gamble in Afghanistan"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -1763,7 +2241,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.3,
+      "headings": [
+        "India\u2019s Indigenous Weapons: Cursed with Delays & Operational Failure"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -1774,7 +2255,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.3,
+      "headings": [
+        "India\u2019s Madras Atomic Power Station"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -1785,7 +2269,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.3,
+      "headings": [
+        "India\u2019s Nuclear Ballistic Missile Agni-I & its Implications"
+      ],
+      "seconds": 0.49,
       "failures": []
     },
     {
@@ -1796,7 +2283,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.3,
+      "headings": [
+        "India\u2019s Road to Fascism"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -1807,7 +2297,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.3,
+      "headings": [
+        "Indigenous Production of VT-4 MBT at HIT with ToT"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -1818,7 +2311,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.3,
+      "headings": [
+        "Inside Occupied Kashmir (IIOJK): World\u2019s Largest Open Air Prison"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -1829,7 +2325,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.29,
+      "headings": [
+        "International Campaign to Abolish Nuclear Weapons (ICAN)"
+      ],
+      "seconds": 0.49,
       "failures": []
     },
     {
@@ -1840,7 +2339,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.3,
+      "headings": [
+        "Iran-China Deal: Implications for Security of CPEC and Region"
+      ],
+      "seconds": 0.49,
       "failures": []
     },
     {
@@ -1851,7 +2353,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.3,
+      "headings": [
+        "Iran\u2019s \u201cProxy War\u201d & Pakistan"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -1862,7 +2367,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.29,
+      "headings": [
+        "Iraqi Air Force Strikes US Frigate USS Stark"
+      ],
+      "seconds": 0.48,
       "failures": []
     },
     {
@@ -1873,7 +2381,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.29,
+      "headings": [
+        "Is Cope Cage armor really effective?"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -1884,7 +2395,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.28,
+      "headings": [
+        "Is Sidhu Moose Wala a Victim of Hindutva?"
+      ],
+      "seconds": 0.49,
       "failures": []
     },
     {
@@ -1895,7 +2409,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.32,
+      "headings": [
+        "Islamophobia and Falling French Secularism"
+      ],
+      "seconds": 0.49,
       "failures": []
     },
     {
@@ -1906,7 +2423,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.3,
+      "headings": [
+        "Israel Air Force \u201cExcellence & Precision at its Best\u201d: \u201cOperation Opera\u201d"
+      ],
+      "seconds": 0.53,
       "failures": []
     },
     {
@@ -1917,7 +2437,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.3,
+      "headings": [
+        "\u201cIt\u2019s A Suicide Mission, Sir!\u201d: Indian Air Force Squadron Disbanded Due to Refusal By Pilots To Get Airborne"
+      ],
+      "seconds": 0.54,
       "failures": []
     },
     {
@@ -1928,7 +2451,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.3,
+      "headings": [
+        "J-10C 2nd Batch Delivery to Pakistan"
+      ],
+      "seconds": 0.54,
       "failures": []
     },
     {
@@ -1939,7 +2465,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.3,
+      "headings": [
+        "J-10D/CY: A New J-10 Variant"
+      ],
+      "seconds": 0.54,
       "failures": []
     },
     {
@@ -1950,7 +2479,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.33,
+      "headings": [
+        "JF-17 Thunder\u2019s First Air-Air Kill"
+      ],
+      "seconds": 0.49,
       "failures": []
     },
     {
@@ -1961,7 +2493,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.33,
+      "headings": [
+        "JF-17B Thunder (Bravo) Carrying FAE Bombs"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -1972,7 +2507,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.33,
+      "headings": [
+        "Jinnah Antarctic Station (JAS): Antarctic Scientific Research Station"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -1983,7 +2521,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.34,
+      "headings": [
+        "JIT Report of Lyari Gangster Uzair Baloch\u2019s Confesses to spying for Iranian Intelligence (IRGC)"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -1994,7 +2535,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.37,
+      "headings": [
+        "Karachi Shipyard Launches the Fourth & Final Babur Class Corvette \u201cPNS TARIQ\u201d"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -2005,7 +2549,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.35,
+      "headings": [
+        "Kashmir \u2013 Accession to Pakistan Day"
+      ],
+      "seconds": 0.44,
       "failures": []
     },
     {
@@ -2016,7 +2563,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.36,
+      "headings": [
+        "Kashmir: Land of Human Interests"
+      ],
+      "seconds": 0.5,
       "failures": []
     },
     {
@@ -2027,7 +2577,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.35,
+      "headings": [
+        "Kashmir The Way Forward"
+      ],
+      "seconds": 0.48,
       "failures": []
     },
     {
@@ -2038,7 +2591,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.36,
+      "headings": [
+        "Keel Laying Ceremony of Pakistan Navy\u2019s 3rd MILGEM Class Corvette at KS&EW Shipyard"
+      ],
+      "seconds": 0.48,
       "failures": []
     },
     {
@@ -2049,7 +2605,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.36,
+      "headings": [
+        "KF-51 Panther MBT"
+      ],
+      "seconds": 0.46,
       "failures": []
     },
     {
@@ -2060,7 +2619,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.35,
+      "headings": [
+        "Korkut Self Propelled Air Defense Gun System"
+      ],
+      "seconds": 0.45,
       "failures": []
     },
     {
@@ -2071,7 +2633,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.37,
+      "headings": [
+        "KS&EW Expansion and its Role in Pakistan Navy Modernization"
+      ],
+      "seconds": 0.46,
       "failures": []
     },
     {
@@ -2082,7 +2647,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.6,
+      "headings": [
+        "Lance Naik Muhammad Mahfuz Awan Shaheed (N.H)"
+      ],
+      "seconds": 0.46,
       "failures": []
     },
     {
@@ -2093,7 +2661,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.59,
+      "headings": [
+        "Lessons from Ukraine Russian Conflict"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -2104,7 +2675,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.6,
+      "headings": [
+        "Lieutenant Colonel Laeeq Mirza"
+      ],
+      "seconds": 0.51,
       "failures": []
     },
     {
@@ -2115,7 +2689,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.57,
+      "headings": [
+        "Lieutenant General Sarfraz Ali Soomro"
+      ],
+      "seconds": 0.49,
       "failures": []
     },
     {
@@ -2126,7 +2703,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.32,
+      "headings": [
+        "Local Body Elections: An Historic Victory for Balochistan & Unity of Pakistan"
+      ],
+      "seconds": 0.51,
       "failures": []
     },
     {
@@ -2137,7 +2717,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.32,
+      "headings": [
+        "Lockheed Martin\u2019s AN/TPS-77 MRR"
+      ],
+      "seconds": 0.55,
       "failures": []
     },
     {
@@ -2148,7 +2731,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.32,
+      "headings": [
+        "Major Jahanzeb Adnan Shaheed: Lion from Multan"
+      ],
+      "seconds": 0.53,
       "failures": []
     },
     {
@@ -2159,7 +2745,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.31,
+      "headings": [
+        "Major Raja Aziz Bhatti Shaheed"
+      ],
+      "seconds": 0.53,
       "failures": []
     },
     {
@@ -2170,7 +2759,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.3,
+      "headings": [
+        "Major Tufail Muhammad Shaheed (NH)"
+      ],
+      "seconds": 0.52,
       "failures": []
     },
     {
@@ -2181,7 +2773,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.3,
+      "headings": [
+        "MAK ONE For Pakistan Air Force"
+      ],
+      "seconds": 0.43,
       "failures": []
     },
     {
@@ -2192,7 +2787,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.3,
+      "headings": [
+        "MAXXPRO MRAP & it\u2019s Role in Pakistan Army"
+      ],
+      "seconds": 0.51,
       "failures": []
     },
     {
@@ -2203,7 +2801,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.3,
+      "headings": [
+        "MBDA Meteor vs Aim-120 AMRAAM"
+      ],
+      "seconds": 0.48,
       "failures": []
     },
     {
@@ -2214,7 +2815,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.32,
+      "headings": [
+        "Mechatronics -\u201cSignificance, Defense Applications & Future Implications\u201d"
+      ],
+      "seconds": 0.49,
       "failures": []
     },
     {
@@ -2225,7 +2829,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.32,
+      "headings": [
+        "MG3 Machine Gun & Pakistan Ordinance Factory\u2019s aka POF MG1A3"
+      ],
+      "seconds": 0.41,
       "failures": []
     },
     {
@@ -2236,7 +2843,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.33,
+      "headings": [
+        "Mi-35 M Attack Helicopters of Pakistan Army Aviation"
+      ],
+      "seconds": 0.49,
       "failures": []
     },
     {
@@ -2247,7 +2857,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.33,
+      "headings": [
+        "Military Diplomacy, Joint Military Exercises & their Advantages for Pakistan"
+      ],
+      "seconds": 0.49,
       "failures": []
     },
     {
@@ -2258,7 +2871,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.37,
+      "headings": [
+        "Minehunter Ships for Pakistan Navy"
+      ],
+      "seconds": 0.48,
       "failures": []
     },
     {
@@ -2269,7 +2885,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.36,
+      "headings": [
+        "Missile Approach Warning System (MAWS)"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -2280,7 +2899,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.35,
+      "headings": [
+        "Modern-Day Imperialism"
+      ],
+      "seconds": 0.52,
       "failures": []
     },
     {
@@ -2291,7 +2913,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.33,
+      "headings": [
+        "Exclusive on Modernization & Capabilities Of Pakistan Navy\u2019s Submarine Fleet"
+      ],
+      "seconds": 0.43,
       "failures": []
     },
     {
@@ -2302,7 +2927,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.27,
+      "headings": [
+        "Modifications in Z-10ME & Pakistan Army Aviation"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -2313,7 +2941,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.28,
+      "headings": [
+        "Moon Sighting, \u201cScience or Tradition\u201d (Mufti Muneeb or Fawad Chaudry)"
+      ],
+      "seconds": 0.44,
       "failures": []
     },
     {
@@ -2324,7 +2955,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.28,
+      "headings": [
+        "Pakistan\u2019s Indigenously Manufactured Muhafiz Light Armored Jeep"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -2335,7 +2969,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.31,
+      "headings": [
+        "Multilateralism & Corona Virus \u201cCOVID-19\u201d"
+      ],
+      "seconds": 0.48,
       "failures": []
     },
     {
@@ -2346,7 +2983,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.31,
+      "headings": [
+        "NASR Tactical Ballistic Missile: A Death To Indian Cold Start Doctrine"
+      ],
+      "seconds": 0.48,
       "failures": []
     },
     {
@@ -2357,7 +2997,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.3,
+      "headings": [
+        "National Contributions of Pakistan Army"
+      ],
+      "seconds": 0.48,
       "failures": []
     },
     {
@@ -2368,7 +3011,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.3,
+      "headings": [
+        "National Level Contributions of Pakistan Army"
+      ],
+      "seconds": 0.54,
       "failures": []
     },
     {
@@ -2379,7 +3025,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.28,
+      "headings": [
+        "New Camouflage For PAF\u2019s J-10C"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -2390,7 +3039,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.29,
+      "headings": [
+        "Nigerian Air Force & JF-17 Thunder"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -2401,7 +3053,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.29,
+      "headings": [
+        "NORINCO\u2019s VT-4 MBT & Pakistan"
+      ],
+      "seconds": 0.45,
       "failures": []
     },
     {
@@ -2412,7 +3067,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.31,
+      "headings": [
+        "Nuclear Arms Race in South Asia"
+      ],
+      "seconds": 0.5,
       "failures": []
     },
     {
@@ -2423,7 +3081,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.31,
+      "headings": [
+        "Nur Khan: A Tale of a Legend"
+      ],
+      "seconds": 0.5,
       "failures": []
     },
     {
@@ -2434,7 +3095,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.35,
+      "headings": [
+        "NUR KHAN: A Tale of a Legend, a Warrior, a Hero & a Patriot"
+      ],
+      "seconds": 0.49,
       "failures": []
     },
     {
@@ -2445,7 +3109,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.35,
+      "headings": [
+        "OPERATION BLACK THUNDERSTORM"
+      ],
+      "seconds": 0.5,
       "failures": []
     },
     {
@@ -2456,7 +3123,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.33,
+      "headings": [
+        "Operation Brasstacks"
+      ],
+      "seconds": 0.48,
       "failures": []
     },
     {
@@ -2467,7 +3137,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.32,
+      "headings": [
+        "Origins of Kashmir Conflict"
+      ],
+      "seconds": 0.48,
       "failures": []
     },
     {
@@ -2478,7 +3151,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.3,
+      "headings": [
+        "Exclusive on China\u2019s J-10C Vigorous Dragon"
+      ],
+      "seconds": 0.5,
       "failures": []
     },
     {
@@ -2489,7 +3165,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.3,
+      "headings": [
+        "Exclusive Report on Weapons Recovered from BLA Terrorists: \u201cPSE Attack\u201d"
+      ],
+      "seconds": 0.51,
       "failures": []
     },
     {
@@ -2500,7 +3179,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.3,
+      "headings": [
+        "PAF Procures Super King Air 350i"
+      ],
+      "seconds": 0.46,
       "failures": []
     },
     {
@@ -2511,7 +3193,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.31,
+      "headings": [
+        "PAF\u2019s Air to Air Refueling Capability"
+      ],
+      "seconds": 0.48,
       "failures": []
     },
     {
@@ -2522,7 +3207,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.31,
+      "headings": [
+        "PAF\u2019s Air to Air Refueling Capability"
+      ],
+      "seconds": 0.48,
       "failures": []
     },
     {
@@ -2533,7 +3221,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.29,
+      "headings": [
+        "Pakistan Acquires Rights To Anka Drone From Turkey, Joint Production & Technology Transfer"
+      ],
+      "seconds": 0.49,
       "failures": []
     },
     {
@@ -2544,7 +3235,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.29,
+      "headings": [
+        "Pakistan Air Force Acquires Airbus 319"
+      ],
+      "seconds": 0.42,
       "failures": []
     },
     {
@@ -2555,7 +3249,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.32,
+      "headings": [
+        "Pakistan Air Force Draws The First Blood"
+      ],
+      "seconds": 0.45,
       "failures": []
     },
     {
@@ -2566,7 +3263,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.3,
+      "headings": [
+        "Pakistan Air Force flying higher than the Himalayas"
+      ],
+      "seconds": 0.49,
       "failures": []
     },
     {
@@ -2577,7 +3277,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.31,
+      "headings": [
+        "Pakistan Air Force Locked its Horns with Israel Air Force"
+      ],
+      "seconds": 0.54,
       "failures": []
     },
     {
@@ -2588,7 +3291,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.31,
+      "headings": [
+        "Pakistan Air Force Locks its Horns with Israel"
+      ],
+      "seconds": 0.46,
       "failures": []
     },
     {
@@ -2599,7 +3305,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.27,
+      "headings": [
+        "Pakistan Air Force Procures Two Beechcraft Super King Air 350i Aircraft"
+      ],
+      "seconds": 0.48,
       "failures": []
     },
     {
@@ -2610,7 +3319,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.3,
+      "headings": [
+        "Pakistan Air Force \u201cThe Nation\u2019s Pride\u201d"
+      ],
+      "seconds": 0.46,
       "failures": []
     },
     {
@@ -2621,7 +3333,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.28,
+      "headings": [
+        "Pakistan Air Force to procure Belgian C-130 Transport Aircraft"
+      ],
+      "seconds": 0.48,
       "failures": []
     },
     {
@@ -2632,7 +3347,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.28,
+      "headings": [
+        "Pakistan Armed Forces at Glance in 2022"
+      ],
+      "seconds": 0.49,
       "failures": []
     },
     {
@@ -2643,7 +3361,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.32,
+      "headings": [
+        "Pakistan Armed Forces Camouflage Patterns"
+      ],
+      "seconds": 0.45,
       "failures": []
     },
     {
@@ -2654,7 +3375,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.28,
+      "headings": [
+        "Pakistan Army Air Defense"
+      ],
+      "seconds": 0.5,
       "failures": []
     },
     {
@@ -2665,7 +3389,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.28,
+      "headings": [
+        "Pakistan Army Aviation & its Role"
+      ],
+      "seconds": 0.5,
       "failures": []
     },
     {
@@ -2676,7 +3403,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.28,
+      "headings": [
+        "Pakistan Army Aviation & PAF\u2019s \u201cAgustaWestland AW139\u201d Medium-Lift SAR/Utility Helicopters"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -2687,7 +3417,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.29,
+      "headings": [
+        "Pakistan Army Inducts the DongFeng Mengshi GEN-III CSK-182 APC"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -2698,7 +3431,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.32,
+      "headings": [
+        "Pakistan Army Medical Corps"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -2709,7 +3445,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.3,
+      "headings": [
+        "Pakistan Army under the leadership of General Bajwa"
+      ],
+      "seconds": 0.46,
       "failures": []
     },
     {
@@ -2720,7 +3459,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.31,
+      "headings": [
+        "Pakistan Army\u2019s \u201c9M133 Kornet\u201d Anti-Tank Guided Missile"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -2731,7 +3473,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.28,
+      "headings": [
+        "Pakistan Army\u2019s Cyber Command"
+      ],
+      "seconds": 0.53,
       "failures": []
     },
     {
@@ -2742,7 +3487,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.3,
+      "headings": [
+        "Pakistan Army\u2019s New Generation Main Battle Tank & VT-4 MBT"
+      ],
+      "seconds": 0.46,
       "failures": []
     },
     {
@@ -2753,7 +3501,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.29,
+      "headings": [
+        "Pakistan Army\u2019s T-80UD MBT: Modernization Program"
+      ],
+      "seconds": 0.46,
       "failures": []
     },
     {
@@ -2764,7 +3515,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.29,
+      "headings": [
+        "Pakistan Defense Budget: Actual Realities & Negative Drop"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -2775,7 +3529,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.29,
+      "headings": [
+        "Pakistan Dispatches Relief Goods to Afghan Brothers after Deadly Earthquake"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -2786,7 +3543,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.28,
+      "headings": [
+        "Pakistan Inducts HQ-9P HIMADS"
+      ],
+      "seconds": 0.45,
       "failures": []
     },
     {
@@ -2797,7 +3557,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.28,
+      "headings": [
+        "Pakistan International Maritime Expo & Conference (PIMEC) 2023"
+      ],
+      "seconds": 0.45,
       "failures": []
     },
     {
@@ -2808,7 +3571,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.27,
+      "headings": [
+        "Pakistan: \u201cIran\u2019s involvement in PSE Attack & its support for BLA\u201d"
+      ],
+      "seconds": 0.48,
       "failures": []
     },
     {
@@ -2819,7 +3585,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.29,
+      "headings": [
+        "Pakistan Maritime Security Agency & It\u2019s Role"
+      ],
+      "seconds": 0.51,
       "failures": []
     },
     {
@@ -2830,7 +3599,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.3,
+      "headings": [
+        "Pakistan Military\u2019s Defense Budget & Major Procurements (2018-2022)"
+      ],
+      "seconds": 0.49,
       "failures": []
     },
     {
@@ -2841,7 +3613,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.3,
+      "headings": [
+        "Pakistan Navy Detects Indian Navy Submarine"
+      ],
+      "seconds": 0.48,
       "failures": []
     },
     {
@@ -2852,7 +3627,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.3,
+      "headings": [
+        "Pakistan Navy: From Dwarka to Gwadar"
+      ],
+      "seconds": 0.5,
       "failures": []
     },
     {
@@ -2863,7 +3641,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.3,
+      "headings": [
+        "Pakistan Navy procures WS-61 Sea King Helicopters from Qatar"
+      ],
+      "seconds": 0.5,
       "failures": []
     },
     {
@@ -2874,7 +3655,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.33,
+      "headings": [
+        "Pakistan Navy selects Embraer Lineage 1000E as new MPA: The Sea Sultan"
+      ],
+      "seconds": 0.5,
       "failures": []
     },
     {
@@ -2885,7 +3669,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.34,
+      "headings": [
+        "Pakistan Navy\u2019s Anti-Ship Missiles"
+      ],
+      "seconds": 0.44,
       "failures": []
     },
     {
@@ -2896,7 +3683,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.34,
+      "headings": [
+        "Pakistan Navy\u2019s ATR-72-500: \u201cSpecifications\u201d"
+      ],
+      "seconds": 0.57,
       "failures": []
     },
     {
@@ -2907,7 +3697,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.36,
+      "headings": [
+        "Pakistan Navy\u2019s ATR-72 MPA (Maritime Patrol Aircraft)"
+      ],
+      "seconds": 0.48,
       "failures": []
     },
     {
@@ -2918,7 +3711,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.34,
+      "headings": [
+        "Pakistan Navy\u2019s Babur Class Corvettes"
+      ],
+      "seconds": 0.48,
       "failures": []
     },
     {
@@ -2929,7 +3725,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.33,
+      "headings": [
+        "Pakistan Navy\u2019s future plans & destroyer options"
+      ],
+      "seconds": 0.46,
       "failures": []
     },
     {
@@ -2940,7 +3739,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.34,
+      "headings": [
+        "Pakistan Navy\u2019s LRMPA: A nightmare for Indian navy submarines"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -2951,7 +3753,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.3,
+      "headings": [
+        "Pakistan Navy\u2019s Milgem Class Corvette"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -2962,7 +3767,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.33,
+      "headings": [
+        "Pakistan Navy\u2019s P-3C Orion Aircraft (Anti-Submarine Warfare)"
+      ],
+      "seconds": 0.48,
       "failures": []
     },
     {
@@ -2973,7 +3781,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.34,
+      "headings": [
+        "Pakistan Navy\u2019s RAS ATR-72 Sea Eagle MPA"
+      ],
+      "seconds": 0.46,
       "failures": []
     },
     {
@@ -2984,7 +3795,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.34,
+      "headings": [
+        "Pakistan Navy\u2019s Zulfiquar Class Frigates: Debunking Propaganda"
+      ],
+      "seconds": 0.48,
       "failures": []
     },
     {
@@ -2995,7 +3809,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.34,
+      "headings": [
+        "Pakistan Procures Bayraktar TB-2 Drone"
+      ],
+      "seconds": 0.49,
       "failures": []
     },
     {
@@ -3006,7 +3823,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.31,
+      "headings": [
+        "Pakistan procures CASC Rainbow (CAI HONG) CH-4 Unmanned Aerial Vehicle (UAV)"
+      ],
+      "seconds": 0.48,
       "failures": []
     },
     {
@@ -3017,7 +3837,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.3,
+      "headings": [
+        "Pakistan Signs Contract with Ukraine to Overhaul its IL-78MP Fleet"
+      ],
+      "seconds": 0.48,
       "failures": []
     },
     {
@@ -3028,7 +3851,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.29,
+      "headings": [
+        "Pakistan Starts Construction of Hangor Class Submarines"
+      ],
+      "seconds": 0.46,
       "failures": []
     },
     {
@@ -3039,7 +3865,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.29,
+      "headings": [
+        "Pakistan Successfully Test Fires Babur-1B MRCM"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -3050,7 +3879,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.3,
+      "headings": [
+        "Pakistan to Commission First Tughril Class Frigate"
+      ],
+      "seconds": 0.48,
       "failures": []
     },
     {
@@ -3061,7 +3893,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.3,
+      "headings": [
+        "Pakistan to procure two more upgraded Damen/Yarmook Class Corvettes"
+      ],
+      "seconds": 0.48,
       "failures": []
     },
     {
@@ -3072,7 +3907,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.3,
+      "headings": [
+        "Pakistan to procure two more upgraded Yarmook Class Corvettes"
+      ],
+      "seconds": 0.49,
       "failures": []
     },
     {
@@ -3083,7 +3921,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.35,
+      "headings": [
+        "Pakistan-Turkey Bilateral Military Exercise ATATURK-2021"
+      ],
+      "seconds": 0.49,
       "failures": []
     },
     {
@@ -3094,7 +3935,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.27,
+      "headings": [
+        "Pakistan-US relations during Trump\u2019s Era"
+      ],
+      "seconds": 0.5,
       "failures": []
     },
     {
@@ -3105,7 +3949,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.3,
+      "headings": [
+        "Pakistan-US Relations Post Donald Trump: Implications of Changed US Presidency on Pakistan"
+      ],
+      "seconds": 0.5,
       "failures": []
     },
     {
@@ -3116,7 +3963,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.36,
+      "headings": [
+        "Pakistan, World\u2019s Most Improved Nation in Nuclear Security 2020 According to NTI Report"
+      ],
+      "seconds": 0.48,
       "failures": []
     },
     {
@@ -3127,7 +3977,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.32,
+      "headings": [
+        "Pakistani Military Aviation support to Mountain Rescue Operations and Peacekeeping Missions"
+      ],
+      "seconds": 0.51,
       "failures": []
     },
     {
@@ -3138,7 +3991,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.32,
+      "headings": [
+        "Pakistan\u2019s Blue Economy: Unleashing Marine Resources for Sustainable Growth"
+      ],
+      "seconds": 0.48,
       "failures": []
     },
     {
@@ -3149,7 +4005,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.3,
+      "headings": [
+        "Pakistan\u2019s Carrier Killer: CM-400AKG"
+      ],
+      "seconds": 0.49,
       "failures": []
     },
     {
@@ -3160,7 +4019,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.33,
+      "headings": [
+        "Pakistan\u2019s GIDS Unveils MALE UAV"
+      ],
+      "seconds": 0.51,
       "failures": []
     },
     {
@@ -3171,7 +4033,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.31,
+      "headings": [
+        "Pakistan\u2019s Growing Relations with Russia"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -3182,7 +4047,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.3,
+      "headings": [
+        "Pakistan\u2019s Hamza 8\u00d78 APC & 6\u00d76 MRAP"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -3193,7 +4061,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.31,
+      "headings": [
+        "Pakistan\u2019s Ideology & Real Motives Behind \u201cAurat March\u201d"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -3204,7 +4075,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.34,
+      "headings": [
+        "Pakistan\u2019s Indigenously Developed \u201cViper\u201d Infantry Fighting Vehicle"
+      ],
+      "seconds": 0.42,
       "failures": []
     },
     {
@@ -3215,7 +4089,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.27,
+      "headings": [
+        "Pakistan\u2019s Indigenously Manufactured Assault cum Sniper Rifle \u201cAZB (DMR) MK-1\u201d"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -3226,7 +4103,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.32,
+      "headings": [
+        "Pakistan\u2019s Indigenously Manufactured Baktar-Shikan Anti-Tank Guided Missile (ATGM)"
+      ],
+      "seconds": 0.49,
       "failures": []
     },
     {
@@ -3237,7 +4117,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.29,
+      "headings": [
+        "Pakistan\u2019s Indigenously Manufactured \u201cPOF EYE\u201d"
+      ],
+      "seconds": 0.49,
       "failures": []
     },
     {
@@ -3248,7 +4131,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.3,
+      "headings": [
+        "Pakistan\u2019s Investment in Afghanistan"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -3259,7 +4145,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.34,
+      "headings": [
+        "Pakistan\u2019s Naval Air Arm"
+      ],
+      "seconds": 0.5,
       "failures": []
     },
     {
@@ -3270,7 +4159,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.5,
+      "headings": [
+        "Pakistan\u2019s Nuclear Test & Reaction of Muslim World"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -3281,7 +4173,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.49,
+      "headings": [
+        "Pakistan\u2019s Removal from FATF\u2019s Grey List"
+      ],
+      "seconds": 0.54,
       "failures": []
     },
     {
@@ -3292,7 +4187,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.51,
+      "headings": [
+        "Pakistan\u2019s Second Chance"
+      ],
+      "seconds": 0.38,
       "failures": []
     },
     {
@@ -3303,7 +4201,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.5,
+      "headings": [
+        "Pakistan\u2019s Shibli Tarsier Laser Thermal Weapon Sight"
+      ],
+      "seconds": 0.48,
       "failures": []
     },
     {
@@ -3314,7 +4215,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.36,
+      "headings": [
+        "Pakistan\u2019s Viper IFV"
+      ],
+      "seconds": 0.53,
       "failures": []
     },
     {
@@ -3325,7 +4229,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.37,
+      "headings": [
+        "PAKISTAN, TTP AND IEA"
+      ],
+      "seconds": 0.49,
       "failures": []
     },
     {
@@ -3336,7 +4243,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.35,
+      "headings": [
+        "Russia\u2019s Pantsir S-1 Air Defense System"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -3347,7 +4257,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.35,
+      "headings": [
+        "PCL-191 GMLRS: China\u2019s Iron hands Extends to New Delhi"
+      ],
+      "seconds": 0.49,
       "failures": []
     },
     {
@@ -3358,7 +4271,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.32,
+      "headings": [
+        "Peace talks or Thunder strikes: Pakistan\u2019s message to the TTP"
+      ],
+      "seconds": 0.5,
       "failures": []
     },
     {
@@ -3369,7 +4285,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.32,
+      "headings": [
+        "Personalities and Factors Involved in Formulation of Foreign Policy"
+      ],
+      "seconds": 0.49,
       "failures": []
     },
     {
@@ -3380,7 +4299,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.33,
+      "headings": [
+        "Philippine Navy Provides Medical Assistance"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -3391,7 +4313,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.32,
+      "headings": [
+        "PL-15 China\u2019s Very Long Range BVRM"
+      ],
+      "seconds": 0.44,
       "failures": []
     },
     {
@@ -3402,7 +4327,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.32,
+      "headings": [
+        "PLA\u2019s 95th Anniversary"
+      ],
+      "seconds": 0.46,
       "failures": []
     },
     {
@@ -3413,7 +4341,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.32,
+      "headings": [
+        "PNS Hangor: The Fate of INS Khukri"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -3424,7 +4355,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.37,
+      "headings": [
+        "Police Martyrs Day"
+      ],
+      "seconds": 0.43,
       "failures": []
     },
     {
@@ -3435,7 +4369,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.37,
+      "headings": [
+        "Political Instability & Fall of Rupee"
+      ],
+      "seconds": 0.48,
       "failures": []
     },
     {
@@ -3446,7 +4383,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.39,
+      "headings": [
+        "Possible new variant of J-10 fighter jet"
+      ],
+      "seconds": 0.48,
       "failures": []
     },
     {
@@ -3457,7 +4397,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.37,
+      "headings": [
+        "Post-Pandemic World Order"
+      ],
+      "seconds": 0.49,
       "failures": []
     },
     {
@@ -3468,7 +4411,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.35,
+      "headings": [
+        "Predominant Weapons Systems of Pakistan Armed Forces at Pakistan Day Parade"
+      ],
+      "seconds": 0.5,
       "failures": []
     },
     {
@@ -3479,7 +4425,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.32,
+      "headings": [
+        "Problems Faced by Sukhoi Su-30MKIs of Indian Air Force"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -3490,7 +4439,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.35,
+      "headings": [
+        "Procurement of Z-9D Helicopter for Pakistan Navy"
+      ],
+      "seconds": 0.46,
       "failures": []
     },
     {
@@ -3501,7 +4453,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.35,
+      "headings": [
+        "Professionalism of PAF Pilot Group Captain Azman Khaleel & The Glorious PAC Kamra"
+      ],
+      "seconds": 0.46,
       "failures": []
     },
     {
@@ -3512,7 +4467,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.32,
+      "headings": [
+        "Project P-282: Pakistan Navy\u2019s Hypersonic Weapons Program"
+      ],
+      "seconds": 0.48,
       "failures": []
     },
     {
@@ -3523,7 +4481,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.32,
+      "headings": [
+        "Propaganda & War on Pakistan: \u201cThe Day when Al-Qaeda almost laid its hands on a Pakistani Nuclear Warhead\u201d"
+      ],
+      "seconds": 0.45,
       "failures": []
     },
     {
@@ -3534,7 +4495,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.31,
+      "headings": [
+        "PSF\u2019s Exclusive: Comedian Debugged"
+      ],
+      "seconds": 0.48,
       "failures": []
     },
     {
@@ -3545,7 +4509,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.3,
+      "headings": [
+        "PSF\u2019s Exclusive Response To Bangladeshi English daily \u201cThe Daily Star\u201d Report \u201cImproving Bangladesh-Pakistan Ties: Apology is a must to heal wounds\u201d"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -3556,7 +4523,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.31,
+      "headings": [
+        "Psychological Consequences of Terrorism: Case Study of Pakistan (Review)"
+      ],
+      "seconds": 0.45,
       "failures": []
     },
     {
@@ -3567,7 +4537,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.31,
+      "headings": [
+        "PTM and Pashtunistan: A War on Pakistan"
+      ],
+      "seconds": 0.51,
       "failures": []
     },
     {
@@ -3578,7 +4551,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.29,
+      "headings": [
+        "Significant Features of Qatar Emiri Air Force F-15QA"
+      ],
+      "seconds": 0.5,
       "failures": []
     },
     {
@@ -3589,7 +4565,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.31,
+      "headings": [
+        "Radar Modes in Modern Fighter Jets"
+      ],
+      "seconds": 0.49,
       "failures": []
     },
     {
@@ -3600,7 +4579,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.31,
+      "headings": [
+        "Radar Warning Receiver, its Working, Purpose & RWR Systems in Use with PAF"
+      ],
+      "seconds": 0.48,
       "failures": []
     },
     {
@@ -3611,7 +4593,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.32,
+      "headings": [
+        "RAFALE\u2019S SPECTRA (EW System)"
+      ],
+      "seconds": 0.45,
       "failures": []
     },
     {
@@ -3622,7 +4607,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.34,
+      "headings": [
+        "Rampage \u201cMARS\u201d (Multi-Purpose Air Launched Rocket System)"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -3633,7 +4621,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.33,
+      "headings": [
+        "Rape Culture in Pakistan between Myth and Reality"
+      ],
+      "seconds": 0.48,
       "failures": []
     },
     {
@@ -3644,7 +4635,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.34,
+      "headings": [
+        "Raytheon\u2019s & Lockheed Martin\u2019s ATGM: \u201cThe FGM-148 Javelin\u201d"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -3655,7 +4649,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.31,
+      "headings": [
+        "Reko Diq: Opportunities for Pakistan"
+      ],
+      "seconds": 0.46,
       "failures": []
     },
     {
@@ -3666,7 +4663,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.33,
+      "headings": [
+        "Remembering the 1995 Srebrenica massacre of Bosnian Muslims & The Role of ISI"
+      ],
+      "seconds": 0.46,
       "failures": []
     },
     {
@@ -3677,7 +4677,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.29,
+      "headings": [
+        "Remembering Vital Role Played by \u201cSilent Service\u201d in 1965 Pakistan-India War"
+      ],
+      "seconds": 0.46,
       "failures": []
     },
     {
@@ -3688,7 +4691,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.32,
+      "headings": [
+        "Rescue Operations During Karachi Floods"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -3699,7 +4705,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.32,
+      "headings": [
+        "Return of Taliban \u2013 What lies ahead for Pakistan"
+      ],
+      "seconds": 0.48,
       "failures": []
     },
     {
@@ -3710,7 +4719,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.33,
+      "headings": [
+        "Ripudaman Singh Malik"
+      ],
+      "seconds": 0.48,
       "failures": []
     },
     {
@@ -3721,7 +4733,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.31,
+      "headings": [
+        "Role of Pakistan Navy in 1965 War: Operation Dwarka"
+      ],
+      "seconds": 0.46,
       "failures": []
     },
     {
@@ -3732,7 +4747,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.31,
+      "headings": [
+        "Role of Propaganda and Information in Hybrid Warfare"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -3743,7 +4761,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.32,
+      "headings": [
+        "Role of Surface to Air Missiles in Military Warfare"
+      ],
+      "seconds": 0.46,
       "failures": []
     },
     {
@@ -3754,7 +4775,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.32,
+      "headings": [
+        "RSS Ideology & Its Rise in UK"
+      ],
+      "seconds": 0.51,
       "failures": []
     },
     {
@@ -3765,7 +4789,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.33,
+      "headings": [
+        "Russian invasion of Ukraine"
+      ],
+      "seconds": 0.5,
       "failures": []
     },
     {
@@ -3776,7 +4803,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.34,
+      "headings": [
+        "Salala Checkpost Attack"
+      ],
+      "seconds": 0.49,
       "failures": []
     },
     {
@@ -3787,7 +4817,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.36,
+      "headings": [
+        "Salient Features of Pakistan Army\u2019s VT-4 MBT"
+      ],
+      "seconds": 0.46,
       "failures": []
     },
     {
@@ -3798,7 +4831,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.33,
+      "headings": [
+        "Samurai Era Japanese Infantry"
+      ],
+      "seconds": 0.46,
       "failures": []
     },
     {
@@ -3809,7 +4845,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.33,
+      "headings": [
+        "Sea Guardians: Pakistan & Chinese Navy"
+      ],
+      "seconds": 0.48,
       "failures": []
     },
     {
@@ -3820,7 +4859,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.35,
+      "headings": [
+        "Search & Rescue Operations During Floods By Pakistan Armed Force"
+      ],
+      "seconds": 0.49,
       "failures": []
     },
     {
@@ -3831,7 +4873,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.29,
+      "headings": [
+        "Second Tughril Class Warship PNS Taimur Commissioned into Pakistan Navy"
+      ],
+      "seconds": 0.41,
       "failures": []
     },
     {
@@ -3842,7 +4887,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.32,
+      "headings": [
+        "Secular India under Modi"
+      ],
+      "seconds": 0.49,
       "failures": []
     },
     {
@@ -3853,7 +4901,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.33,
+      "headings": [
+        "China\u2019s SH-15 Self-Propelled Howitzer (155mm) & Pakistan"
+      ],
+      "seconds": 0.48,
       "failures": []
     },
     {
@@ -3864,7 +4915,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.32,
+      "headings": [
+        "Shaheen-3 Missile Test: Why Did We Test?"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -3875,7 +4929,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.3,
+      "headings": [
+        "Sidhu Moose Wala a Victim of Hindutva?"
+      ],
+      "seconds": 0.51,
       "failures": []
     },
     {
@@ -3886,7 +4943,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.31,
+      "headings": [
+        "Sikh Genocide: \u201cOperation Blue Star\u201d"
+      ],
+      "seconds": 0.59,
       "failures": []
     },
     {
@@ -3897,7 +4957,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.29,
+      "headings": [
+        "Sino-Indian Crisis in Galwan Valley & Their Implications on South Asia"
+      ],
+      "seconds": 0.55,
       "failures": []
     },
     {
@@ -3908,7 +4971,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.29,
+      "headings": [
+        "Sino-US Trade War (Review)"
+      ],
+      "seconds": 0.57,
       "failures": []
     },
     {
@@ -3919,7 +4985,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.3,
+      "headings": [
+        "Sniper Rifles in Service with Pakistan Army"
+      ],
+      "seconds": 0.5,
       "failures": []
     },
     {
@@ -3930,7 +4999,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.3,
+      "headings": [
+        "SOM Turkish Cruise Missile & its possible integration with PAF\u2019s Fleet"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -3941,7 +5013,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.29,
+      "headings": [
+        "Space Warfare as New Domain of War"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -3952,7 +5027,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.32,
+      "headings": [
+        "Space Weapons: A Rapidly Evolving Threat to South Asian Strategic Balance (Review)"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -3963,7 +5041,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.32,
+      "headings": [
+        "Specifications of Pakistan Army\u2019s Type-85UG Main Battle Tank"
+      ],
+      "seconds": 0.59,
       "failures": []
     },
     {
@@ -3974,7 +5055,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.32,
+      "headings": [
+        "SSG Diary\u2019s: Afghan Embassy Hostage Crisis"
+      ],
+      "seconds": 0.46,
       "failures": []
     },
     {
@@ -3985,7 +5069,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.32,
+      "headings": [
+        "Streamlining SMEs in Pakistan: A Path to Success"
+      ],
+      "seconds": 0.49,
       "failures": []
     },
     {
@@ -3996,7 +5083,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.32,
+      "headings": [
+        "Sungur SHOARD System"
+      ],
+      "seconds": 0.5,
       "failures": []
     },
     {
@@ -4007,7 +5097,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.31,
+      "headings": [
+        "Support Your Troops: How Civilian Support of Military is Crucial to Pakistan\u2019s National Security"
+      ],
+      "seconds": 0.43,
       "failures": []
     },
     {
@@ -4018,7 +5111,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.35,
+      "headings": [
+        "Surface to Air Weapon Systems"
+      ],
+      "seconds": 0.49,
       "failures": []
     },
     {
@@ -4029,7 +5125,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.31,
+      "headings": [
+        "Sweet to Die: Review of Maria\u2019s Rashid Book Casts Shadow on Martyrs of Nation"
+      ],
+      "seconds": 0.55,
       "failures": []
     },
     {
@@ -4040,7 +5139,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.33,
+      "headings": [
+        "T-80UD MBT of Pakistan Army"
+      ],
+      "seconds": 0.5,
       "failures": []
     },
     {
@@ -4051,7 +5153,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.33,
+      "headings": [
+        "The Afghan Proxy War on Pakistan"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -4062,7 +5167,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.35,
+      "headings": [
+        "The End of End of History"
+      ],
+      "seconds": 0.48,
       "failures": []
     },
     {
@@ -4073,7 +5181,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.34,
+      "headings": [
+        "The Glorious SSG \u201cFlight 455 Hijacking\u201d"
+      ],
+      "seconds": 0.49,
       "failures": []
     },
     {
@@ -4084,7 +5195,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.35,
+      "headings": [
+        "The GODFATHER of Pakistan\u2019s Missiles, Rockets & Space Program"
+      ],
+      "seconds": 0.48,
       "failures": []
     },
     {
@@ -4095,7 +5209,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.35,
+      "headings": [
+        "The Grim Fate: 210 Million Muslims in Neo Fascist India"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -4106,7 +5223,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.33,
+      "headings": [
+        "The Invisible Threat to China\u2019s Military Modernization- Corruption"
+      ],
+      "seconds": 0.48,
       "failures": []
     },
     {
@@ -4117,7 +5237,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.34,
+      "headings": [
+        "The Legend of PAF\u2019s ACE Saiful Azam: \u201cThe Living Eagle\u201d"
+      ],
+      "seconds": 0.48,
       "failures": []
     },
     {
@@ -4128,7 +5251,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.44,
+      "headings": [
+        "The Martyrdom of Burhan Wani"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -4139,7 +5265,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.38,
+      "headings": [
+        "The next Mig-21 of Indian Air Force"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -4150,7 +5279,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.52,
+      "headings": [
+        "The Nexus between Education and Pakistan\u2019s National Security"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -4161,6 +5293,9 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
+      "headings": [
+        "The Panic Buying: \u201cIAF orders (12) Su-30MKIs & (21) Mig-29s from Russia\u201d"
+      ],
       "seconds": 0.46,
       "failures": []
     },
@@ -4172,7 +5307,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.44,
+      "headings": [
+        "The Role of Social Media in Pakistan\u2019s Politics"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -4183,7 +5321,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.43,
+      "headings": [
+        "The Saffron Threat to South Asian Strategic Stability"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -4194,7 +5335,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.38,
+      "headings": [
+        "The Shining Stars of Russian Ukraine Conflict"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -4205,7 +5349,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.37,
+      "headings": [
+        "The Story of the Blown Up Generation"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -4216,7 +5363,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.38,
+      "headings": [
+        "The Story of the Blown Up Generation"
+      ],
+      "seconds": 0.46,
       "failures": []
     },
     {
@@ -4227,7 +5377,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.37,
+      "headings": [
+        "The Tiger Forces of Syrian Arab Army"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -4238,7 +5391,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.35,
+      "headings": [
+        "The Unknown Protectors: DD Naveed Sadiq & Inspector Nasir Abbas"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -4249,7 +5405,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.35,
+      "headings": [
+        "The Unyielding Valor: Minhas"
+      ],
+      "seconds": 0.48,
       "failures": []
     },
     {
@@ -4260,7 +5419,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.35,
+      "headings": [
+        "The White Part of Our National Flag: A Heroic Story of a Legend From Our Minority"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -4271,7 +5433,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.31,
+      "headings": [
+        "Third Pakistan Navy\u2019s Type-054AP Guided Missile Frigate Launched"
+      ],
+      "seconds": 0.48,
       "failures": []
     },
     {
@@ -4282,7 +5447,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.37,
+      "headings": [
+        "Thunder Bravo\u2019s Cockpit & Wings"
+      ],
+      "seconds": 0.49,
       "failures": []
     },
     {
@@ -4293,7 +5461,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.38,
+      "headings": [
+        "Thunder Bravo\u2019s DSI comparison with Alpha\u2019s DSI"
+      ],
+      "seconds": 0.49,
       "failures": []
     },
     {
@@ -4304,7 +5475,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.43,
+      "headings": [
+        "Thunder Bravo\u2019s new Landing Gear Lights"
+      ],
+      "seconds": 0.5,
       "failures": []
     },
     {
@@ -4315,7 +5489,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.45,
+      "headings": [
+        "Thunder Bravo\u2019s Nose & Ground Clearance"
+      ],
+      "seconds": 0.48,
       "failures": []
     },
     {
@@ -4326,7 +5503,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.45,
+      "headings": [
+        "Timeline of Indian Information Operations against Pakistan (2005 \u2013 present)"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -4337,7 +5517,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.42,
+      "headings": [
+        "Toyota Hilux (Utility vehicle)"
+      ],
+      "seconds": 0.46,
       "failures": []
     },
     {
@@ -4348,7 +5531,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.41,
+      "headings": [
+        "Tribute to Shaheeds of Gayari Sector Avalanche Incident 2012"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -4359,7 +5545,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.41,
+      "headings": [
+        "Trump\u2019s last gifts for Israel and Implications for the Region"
+      ],
+      "seconds": 0.48,
       "failures": []
     },
     {
@@ -4370,7 +5559,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.43,
+      "headings": [
+        "Trump\u2019s Peace Deal (Israel\u2019s annexation of West bank) and its Implications"
+      ],
+      "seconds": 0.48,
       "failures": []
     },
     {
@@ -4381,7 +5573,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.41,
+      "headings": [
+        "TTP: Peace Negotiation"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -4392,7 +5587,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.43,
+      "headings": [
+        "TTP: The Peace Negotiation Saga"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -4403,7 +5601,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.42,
+      "headings": [
+        "Tunneling Institute of Pakistan (TIP)"
+      ],
+      "seconds": 0.46,
       "failures": []
     },
     {
@@ -4414,7 +5615,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.38,
+      "headings": [
+        "Turkish ALTAY MBT: \u201cProblems with ALTAY MBT & Why Pakistan Army Rejected ALTAY MBT\u201d"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -4425,7 +5629,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.38,
+      "headings": [
+        "Turkish Kamikaze Drone & Pakistan Aeronautical Complex"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -4436,7 +5643,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.37,
+      "headings": [
+        "Pakistan Navy Procures more Embraer Lineage 1000"
+      ],
+      "seconds": 0.48,
       "failures": []
     },
     {
@@ -4447,7 +5657,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.37,
+      "headings": [
+        "Type-055 Destroyer"
+      ],
+      "seconds": 0.48,
       "failures": []
     },
     {
@@ -4458,7 +5671,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.41,
+      "headings": [
+        "UAE-Israel Normalization Deal"
+      ],
+      "seconds": 0.46,
       "failures": []
     },
     {
@@ -4469,7 +5685,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.42,
+      "headings": [
+        "UAS- Global Developing ZF-1V Stealth UCAV"
+      ],
+      "seconds": 0.46,
       "failures": []
     },
     {
@@ -4480,7 +5699,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.43,
+      "headings": [
+        "Ukraine Upgrades PAF Ilyushin Il-78MP Aerial Refueling Tanker & Military Transport Aircraft"
+      ],
+      "seconds": 0.46,
       "failures": []
     },
     {
@@ -4491,7 +5713,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.44,
+      "headings": [
+        "Turkish UMTAS Anti-Tank Missile"
+      ],
+      "seconds": 0.46,
       "failures": []
     },
     {
@@ -4502,7 +5727,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.41,
+      "headings": [
+        "Unfolding Afghan crisis: Impact on Pakistan"
+      ],
+      "seconds": 0.46,
       "failures": []
     },
     {
@@ -4513,7 +5741,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.4,
+      "headings": [
+        "United Nation and Falling Liberal World Order"
+      ],
+      "seconds": 0.49,
       "failures": []
     },
     {
@@ -4524,7 +5755,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.36,
+      "headings": [
+        "Update on Pakistan Air Force: \u201cSaab 2000 ERIEYE Airborne Early Warning & Control\u201d"
+      ],
+      "seconds": 0.49,
       "failures": []
     },
     {
@@ -4535,7 +5769,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.35,
+      "headings": [
+        "Update on Pakistan: \u201cHistory Made by Pakistan Atomic Energy Commission\u201d"
+      ],
+      "seconds": 0.51,
       "failures": []
     },
     {
@@ -4546,7 +5783,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.39,
+      "headings": [
+        "Update on Pakistan: \u201cJF-17 Thunder\u2019s Integration with RA\u2019AD II ALCM\u201d"
+      ],
+      "seconds": 0.48,
       "failures": []
     },
     {
@@ -4557,7 +5797,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.39,
+      "headings": [
+        "Update on Pakistan Navy: MILGEM Class Corvette"
+      ],
+      "seconds": 0.49,
       "failures": []
     },
     {
@@ -4568,6 +5811,9 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
+      "headings": [
+        "Update on Pakistan Navy: \u201cSix Stealth High Speed Gun Boats & Two Tugboats\u201d"
+      ],
       "seconds": 0.47,
       "failures": []
     },
@@ -4579,6 +5825,9 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
+      "headings": [
+        "US blocks Pakistan\u2019s move to designate an Indian as terrorist at UNSC"
+      ],
       "seconds": 0.48,
       "failures": []
     },
@@ -4590,6 +5839,9 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
+      "headings": [
+        "USAF\u2019s Next Generation Trainer \u201cT-7A Red Hawk\u201d"
+      ],
       "seconds": 0.49,
       "failures": []
     },
@@ -4601,7 +5853,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.48,
+      "headings": [
+        "Varsha Naval Base: Brief Overview"
+      ],
+      "seconds": 0.46,
       "failures": []
     },
     {
@@ -4612,7 +5867,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.46,
+      "headings": [
+        "VT-4 MBT: Deadliest Horse of Pakistan Army Armoured Corps"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -4623,7 +5881,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.4,
+      "headings": [
+        "When The Mountains Moved: How Pakistan Built A Nuclear Bomb"
+      ],
+      "seconds": 0.44,
       "failures": []
     },
     {
@@ -4634,7 +5895,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.44,
+      "headings": [
+        "Why India\u2019s Agni-P Does Not Provide A2/AD Anti-Ship Capabilities"
+      ],
+      "seconds": 0.48,
       "failures": []
     },
     {
@@ -4645,7 +5909,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.44,
+      "headings": [
+        "Why Pakistan Does Not Recognize Israel"
+      ],
+      "seconds": 0.48,
       "failures": []
     },
     {
@@ -4656,7 +5923,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.57,
+      "headings": [
+        "Why Islamic Economic System is Better"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -4667,7 +5937,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.63,
+      "headings": [
+        "World After This Pandemic"
+      ],
+      "seconds": 0.42,
       "failures": []
     },
     {
@@ -4678,7 +5951,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.43,
+      "headings": [
+        "PSF Desk"
+      ],
+      "seconds": 0.53,
       "failures": []
     },
     {
@@ -4689,7 +5965,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.42,
+      "headings": [
+        "Taimur Hassan"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -4700,7 +5979,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.25,
+      "headings": [
+        "Talha Ahmad"
+      ],
+      "seconds": 0.46,
       "failures": []
     },
     {
@@ -4711,7 +5993,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.3,
+      "headings": [
+        "Collaborations "
+      ],
+      "seconds": 0.43,
       "failures": []
     },
     {
@@ -4722,7 +6007,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.29,
+      "headings": [
+        "Contact PSF"
+      ],
+      "seconds": 0.38,
       "failures": []
     },
     {
@@ -4733,7 +6021,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.31,
+      "headings": [
+        "Contributor Agreement"
+      ],
+      "seconds": 0.42,
       "failures": []
     },
     {
@@ -4744,7 +6035,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.25,
+      "headings": [
+        "Cookie Policy"
+      ],
+      "seconds": 0.4,
       "failures": []
     },
     {
@@ -4755,7 +6049,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.28,
+      "headings": [
+        "Copyright & Takedown"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -4766,7 +6063,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.26,
+      "headings": [
+        "Corrections"
+      ],
+      "seconds": 0.41,
       "failures": []
     },
     {
@@ -4777,7 +6077,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.29,
+      "headings": [
+        "Disclaimer"
+      ],
+      "seconds": 0.43,
       "failures": []
     },
     {
@@ -4788,7 +6091,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.3,
+      "headings": [
+        "Editorial Policy"
+      ],
+      "seconds": 0.43,
       "failures": []
     },
     {
@@ -4799,7 +6105,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.01,
+      "headings": [
+        "Reset your password"
+      ],
+      "seconds": 0.32,
       "failures": []
     },
     {
@@ -4810,7 +6119,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.53,
+      "headings": [
+        "Global Watch"
+      ],
+      "seconds": 0.49,
       "failures": []
     },
     {
@@ -4821,7 +6133,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.01,
+      "headings": [
+        "Write for PSF"
+      ],
+      "seconds": 0.36,
       "failures": []
     },
     {
@@ -4832,7 +6147,8 @@
       "main": 1,
       "noindex": true,
       "clientHeading": true,
-      "seconds": 0.01,
+      "headings": [],
+      "seconds": 0.36,
       "failures": []
     },
     {
@@ -4843,7 +6159,8 @@
       "main": 1,
       "noindex": true,
       "clientHeading": true,
-      "seconds": 0.01,
+      "headings": [],
+      "seconds": 0.36,
       "failures": []
     },
     {
@@ -4854,7 +6171,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.48,
+      "headings": [
+        "Latest coverage"
+      ],
+      "seconds": 0.45,
       "failures": []
     },
     {
@@ -4865,7 +6185,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.52,
+      "headings": [
+        "Newsroom "
+      ],
+      "seconds": 0.43,
       "failures": []
     },
     {
@@ -4876,7 +6199,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.6,
+      "headings": [
+        "Privacy Policy"
+      ],
+      "seconds": 0.44,
       "failures": []
     },
     {
@@ -4887,7 +6213,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.37,
+      "headings": [
+        "Publish with PSF"
+      ],
+      "seconds": 0.43,
       "failures": []
     },
     {
@@ -4898,7 +6227,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.37,
+      "headings": [
+        "Reports"
+      ],
+      "seconds": 0.44,
       "failures": []
     },
     {
@@ -4909,7 +6241,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.32,
+      "headings": [
+        "Research that deepens understanding."
+      ],
+      "seconds": 0.45,
       "failures": []
     },
     {
@@ -4920,7 +6255,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.33,
+      "headings": [
+        "The research library."
+      ],
+      "seconds": 0.46,
       "failures": []
     },
     {
@@ -4931,7 +6269,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.35,
+      "headings": [
+        "How peer review works"
+      ],
+      "seconds": 0.5,
       "failures": []
     },
     {
@@ -4942,7 +6283,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.34,
+      "headings": [
+        "Submit a paper "
+      ],
+      "seconds": 0.45,
       "failures": []
     },
     {
@@ -4953,7 +6297,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.35,
+      "headings": [
+        "Search PSF "
+      ],
+      "seconds": 0.44,
       "failures": []
     },
     {
@@ -4964,7 +6311,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.01,
+      "headings": [
+        "Sign in"
+      ],
+      "seconds": 0.33,
       "failures": []
     },
     {
@@ -4975,7 +6325,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.26,
+      "headings": [
+        "Terms of Use"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -4986,7 +6339,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.29,
+      "headings": [
+        "Topics"
+      ],
+      "seconds": 0.44,
       "failures": []
     },
     {
@@ -4997,7 +6353,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.38,
+      "headings": [
+        "Defence"
+      ],
+      "seconds": 0.49,
       "failures": []
     },
     {
@@ -5008,7 +6367,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.47,
+      "headings": [
+        "Air"
+      ],
+      "seconds": 0.48,
       "failures": []
     },
     {
@@ -5019,7 +6381,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.44,
+      "headings": [
+        "Cyber & Information"
+      ],
+      "seconds": 0.49,
       "failures": []
     },
     {
@@ -5030,7 +6395,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.41,
+      "headings": [
+        "Land"
+      ],
+      "seconds": 0.48,
       "failures": []
     },
     {
@@ -5041,7 +6409,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.45,
+      "headings": [
+        "Sea"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -5052,7 +6423,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.49,
+      "headings": [
+        "Strategic Systems"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -5063,7 +6437,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.48,
+      "headings": [
+        "Geopolitics"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -5074,6 +6451,9 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
+      "headings": [
+        "Afghanistan"
+      ],
       "seconds": 0.45,
       "failures": []
     },
@@ -5085,7 +6465,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.53,
+      "headings": [
+        "Americas"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -5096,7 +6479,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.39,
+      "headings": [
+        "Middle East"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -5107,7 +6493,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.37,
+      "headings": [
+        "South Asia"
+      ],
+      "seconds": 0.45,
       "failures": []
     },
     {
@@ -5118,7 +6507,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.4,
+      "headings": [
+        "History"
+      ],
+      "seconds": 0.5,
       "failures": []
     },
     {
@@ -5129,7 +6521,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.4,
+      "headings": [
+        "Battles & Operations"
+      ],
+      "seconds": 0.46,
       "failures": []
     },
     {
@@ -5140,7 +6535,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.42,
+      "headings": [
+        "Profiles"
+      ],
+      "seconds": 0.48,
       "failures": []
     },
     {
@@ -5151,7 +6549,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.42,
+      "headings": [
+        "National Affairs"
+      ],
+      "seconds": 0.45,
       "failures": []
     },
     {
@@ -5162,7 +6563,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.39,
+      "headings": [
+        "Economy"
+      ],
+      "seconds": 0.54,
       "failures": []
     },
     {
@@ -5173,7 +6577,10 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.29,
+      "headings": [
+        "Policy"
+      ],
+      "seconds": 0.47,
       "failures": []
     },
     {
@@ -5184,7 +6591,38 @@
       "main": 1,
       "noindex": true,
       "clientHeading": false,
-      "seconds": 0.27,
+      "headings": [
+        "Security"
+      ],
+      "seconds": 0.47,
+      "failures": []
+    },
+    {
+      "path": "/videos",
+      "status": 200,
+      "finalPath": "/videos",
+      "h1": 1,
+      "main": 1,
+      "noindex": true,
+      "clientHeading": false,
+      "headings": [
+        "Videos "
+      ],
+      "seconds": 0.41,
+      "failures": []
+    },
+    {
+      "path": "/where-we-are",
+      "status": 200,
+      "finalPath": "/where-we-are",
+      "h1": 1,
+      "main": 1,
+      "noindex": true,
+      "clientHeading": false,
+      "headings": [
+        "Where We Are "
+      ],
+      "seconds": 0.16,
       "failures": []
     }
   ],

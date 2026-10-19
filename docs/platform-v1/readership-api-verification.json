@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "checks": 257,
+  "checkedAt": "2026-10-18T23:36:51.245Z",
+  "archiveRowsUnchanged": 421,
+  "archiveChecksumUnchanged": true,
+  "productionChanged": false,
+  "coverage": [
+    "consent and private-path exclusions",
+    "publication/current authorship/staff/bot/prefetch exclusion",
+    "document and concurrent navigation deduplication",
+    "rolling IP/item read uniqueness and duration/scroll threshold",
+    "tokens bound to browser/path/expiry and renewed sessions after idle",
+    "event replay, validation, no sensitive referrer/search data",
+    "independent rollup, raw retention and retained daily aggregates",
+    "current contributor/coauthor isolation and removed-access denial",
+    "Most read visibility without private counts",
+    "signed returning visitors, share attribution, session starts across PKT midnight",
+    "PKT visitor-log export and active-view replay protection"
+  ],
+  "pending": [
+    "Q01–Q03 complete platform release gates"
+  ]
+}

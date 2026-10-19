@@ -1,0 +1,32 @@
+{
+  "date": "2026-10-19",
+  "typechecks": {
+    "backend": "passed",
+    "frontend": "passed",
+    "portal": "passed",
+    "cms": "passed"
+  },
+  "productionBuilds": {
+    "backend": "passed",
+    "frontend": "passed"
+  },
+  "acceptanceChecks": 171,
+  "regressions": {
+    "userAdministration": 114,
+    "notifications": 86,
+    "profiles": 157,
+    "adminOverview": 188,
+    "settings": 264,
+    "readership": 257
+  },
+  "archiveRowsUnchanged": 421,
+  "archiveChecksumUnchanged": true,
+  "fixtureCleanup": true,
+  "productionChanged": false,
+  "indexingEnabled": false,
+  "remaining": [
+    "Whole-platform acceptance and release Q01-Q08",
+    "O5 verified production mail provider",
+    "O9 deletion/retention policy"
+  ]
+}

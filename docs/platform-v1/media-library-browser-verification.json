@@ -1,0 +1,34 @@
+{
+  "date": "2026-10-18",
+  "scope": "E02 local media browser acceptance",
+  "mode": "local production builds",
+  "viewports": [
+    "1440x1000",
+    "1280x900",
+    "375x844",
+    "320x500"
+  ],
+  "passed": [
+    "Image rules displayed before selection; undersized card rejected; square/portrait/landscape crop, zoom, pan, rotation and focal-point controls inspected.",
+    "Real upload, metadata save, conflict/reload, guarded discard and focus return.",
+    "Replacement preserves stable ID, immutable historical bytes and visible where-used records; deletion disabled while referenced.",
+    "Controlled API outage preserves selected file and adjustments; retry creates one version. Stop during server processing and retry creates one version.",
+    "Physical files for six versions match stored dimensions; first rotation/focal point retained; EXIF absent.",
+    "Article column/wide/full images and credits verified at desktop and phone widths without document overflow.",
+    "Contributor picker preserves pending upload across tabs; search empty state; card library includes eligible images while cover library excludes mismatched crops. Latest request cancellation implemented.",
+    "Legacy CMS uses same upload/crop pipeline; hiding and reopening preserves pending file; real upload and metadata save passed.",
+    "Final 320x500 replacement footer: both buttons57px high, bottom475; primary and cancel fully visible.375px modal351px wide and no page overflow;24px field/group spacing.",
+    "Final media page and contributor picker report no console errors."
+  ],
+  "notClaimed": [
+    "Native OS file drag/drop, physical phones, complete Chrome/Firefox/assistive-technology and Figma-state acceptance remain Q01-Q03.",
+    "Profile/invitation photo integration remains I01/I02; advanced editor blocks remain E01."
+  ],
+  "cleanup": {
+    "disposableUsersPostsAndImagesRemoved": true,
+    "priorDisposableOrphanRemoved": true,
+    "archiveCount": 421,
+    "archiveChecksumUnchanged": true
+  },
+  "productionChanged": false
+}

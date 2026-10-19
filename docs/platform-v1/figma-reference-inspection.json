@@ -1,0 +1,200 @@
+{
+  "date": "2026-10-18",
+  "access": "signed-in Figma, read-only inspection",
+  "source": "https://www.figma.com/design/AUi0jj4vAQonsR3jD7vA7a/Untitled",
+  "scope": "Selected shared tokens, homepage, article, collection, sign-in and Admin layers. Not every frame.",
+  "measuredLayers": [
+    {
+      "group": "home",
+      "layer": "Public navigation",
+      "properties": "Public navigation\nLayout\nFlow\nVertical\nWidth\nFixed (1,440px)\nHeight\nHug (108px)\nExport"
+    },
+    {
+      "group": "home",
+      "layer": "H1 \u00b7 Lead story and Newsroom",
+      "properties": "H1 \u00b7 Lead story and Newsroom\nLayout\nFlow\nHorizontal\nWidth\nFixed (1,440px)\nHeight\nFixed (640px)\nPadding\nTop\n40px\nRight\n80px\nBottom\n40px\nLeft\n80px\nGap\n32px\nColors\nColor format\nHex\n#F5F1E8\nExport"
+    },
+    {
+      "group": "home",
+      "layer": "Home sections",
+      "properties": "Home sections\nLayout\nFlow\nVertical\nWidth\nFixed (1,440px)\nHeight\nHug (9,772px)\nExport"
+    },
+    {
+      "group": "home",
+      "layer": "Footer",
+      "properties": "Footer\nLayout\nFlow\nVertical\nWidth\nFixed (1,440px)\nHeight\nHug (581px)\nPadding\nTop\n48px\nRight\n80px\nBottom\n24px\nLeft\n80px\nGap\n40px\nColors\nColor format\nHex\n#022C15\nExport"
+    },
+    {
+      "group": "home-sections",
+      "layer": "H2 \u00b7 Topic quick access",
+      "properties": "H2 \u00b7 Topic quick access\nLayout\nFlow\nHorizontal\nWidth\nFill (1,440px)\nHeight\nHug (152px)\nPadding\nTop\n32px\nRight\n80px\nBottom\n32px\nLeft\n80px\nGap\n24px\nColors\nColor format\nHex\n#FBF9F4\nExport"
+    },
+    {
+      "group": "home-sections",
+      "layer": "H3 \u00b7 Top stories",
+      "properties": "H3 \u00b7 Top stories\nLayout\nFlow\nVertical\nWidth\nFill (1,440px)\nHeight\nHug (759px)\nPadding\n80px\nGap\n32px\nExport"
+    },
+    {
+      "group": "home-sections",
+      "layer": "H5 \u00b7 Latest coverage",
+      "properties": "H5 \u00b7 Latest coverage\nLayout\nFlow\nVertical\nWidth\nFill (1,440px)\nHeight\nHug (1,153px)\nPadding\n80px\nGap\n32px\nExport"
+    },
+    {
+      "group": "home-sections",
+      "layer": "H6 \u00b7 PSF Coverage",
+      "properties": "H6 \u00b7 PSF Coverage\nLayout\nFlow\nVertical\nWidth\nFill (1,440px)\nHeight\nHug (712px)\nPadding\n80px\nGap\n24px\nColors\nColor format\nHex\n#FBF9F4\nExport"
+    },
+    {
+      "group": "home-sections",
+      "layer": "H7 \u00b7 Topic desks",
+      "properties": "H7 \u00b7 Topic desks\nLayout\nFlow\nVertical\nWidth\nFill (1,440px)\nHeight\nHug (3,204px)\nPadding\n80px\nGap\n80px\nExport"
+    },
+    {
+      "group": "home-sections",
+      "layer": "H8 \u00b7 Reports",
+      "properties": "H8 \u00b7 Reports\nLayout\nFlow\nVertical\nWidth\nFill (1,440px)\nHeight\nHug (553px)\nPadding\nRight\n80px\nBottom\n80px\nLeft\n80px\nGap\n32px\nExport"
+    },
+    {
+      "group": "home-sections",
+      "layer": "H9 \u00b7 Research and academia",
+      "properties": "H9 \u00b7 Research and academia\nLayout\nFlow\nVertical\nWidth\nFill (1,440px)\nHeight\nHug (362px)\nPadding\nRight\n80px\nBottom\n48px\nLeft\n80px\nGap\n32px\nExport"
+    },
+    {
+      "group": "home-sections",
+      "layer": "Research publishing process",
+      "properties": "Research publishing process\nLayout\nFlow\nVertical\nWidth\nFill (1,440px)\nHeight\nHug (333px)\nPadding\nTop\n48px\nRight\n80px\nBottom\n48px\nLeft\n80px\nGap\n24px\nColors\nColor format\nHex\n#F5F1E8\nExport"
+    },
+    {
+      "group": "home-sections",
+      "layer": "H14 \u00b7 Write for PSF",
+      "properties": "H14 \u00b7 Write for PSF\nLayout\nFlow\nHorizontal\nWidth\nFill (1,440px)\nHeight\nHug (356px)\nPadding\n80px\nGap\n80px\nColors\nColor format\nHex\n#022C15\nExport"
+    },
+    {
+      "group": "article",
+      "layer": "Share rail",
+      "properties": "Share rail\nLayout\nFlow\nVertical\nWidth\nFixed (80px)\nHeight\nHug (405px)\nPadding\nTop\n180px\nGap\n20px\nExport"
+    },
+    {
+      "group": "article",
+      "layer": "Editorial measure",
+      "properties": "Editorial measure\nLayout\nFlow\nVertical\nWidth\nFixed (850px)\nHeight\nHug (4,944px)\nGap\n32px\nExport"
+    },
+    {
+      "group": "article",
+      "layer": "Reading rail",
+      "properties": "Reading rail\nLayout\nFlow\nVertical\nWidth\nFill (286px)\nHeight\nHug (526px)\nPadding\nTop\n140px\nGap\n24px\nExport"
+    },
+    {
+      "group": "sign-in",
+      "layer": "PSF lockup",
+      "properties": "PSF lockup\nLayout\nFlow\nHorizontal\nWidth\nHug (224px)\nHeight\nHug (48px)\nGap\n10px\nExport"
+    },
+    {
+      "group": "sign-in",
+      "layer": "Authentication card",
+      "properties": "Authentication card\nLayout\nFlow\nVertical\nWidth\nFixed (640px)\nHeight\nHug (699px)\nRadius\n4px\nBorder\n1px\nPadding\n48px\nGap\n28px\nColors\nColor format\nHex\n#FFFFFF\nBorders\nColor format\nHex\n1px\nAll sides\n#E4E2DC\nInner alignment\nExport"
+    },
+    {
+      "frame": "Article",
+      "layer": "Long-form layout",
+      "properties": "Long-form layout\nLayout\nFlow\nHorizontal\nWidth\nFill (1,280px)\nHeight\nHug (4,944px)\nGap\n32px\nExport"
+    },
+    {
+      "frame": "Article",
+      "layer": "Share rail",
+      "properties": "Share rail\nLayout\nFlow\nVertical\nWidth\nFixed (80px)\nHeight\nHug (405px)\nPadding\nTop\n180px\nGap\n20px\nExport"
+    },
+    {
+      "frame": "Article",
+      "layer": "Editorial measure",
+      "properties": "Editorial measure\nLayout\nFlow\nVertical\nWidth\nFixed (850px)\nHeight\nHug (4,944px)\nGap\n32px\nExport"
+    },
+    {
+      "frame": "Article",
+      "layer": "Reading rail",
+      "properties": "Reading rail\nLayout\nFlow\nVertical\nWidth\nFill (286px)\nHeight\nHug (526px)\nPadding\nTop\n140px\nGap\n24px\nExport"
+    },
+    {
+      "frame": "Article",
+      "layer": "Heading",
+      "properties": "Text\u00a0\u00a0\nHeading\nLayout\nWidth\n850px\nHeight\n51px\nContent\nUnderstanding maritime domain awareness\nTypography\nFont\nSource Serif 4\nWeight\n600\nStyle\nSemiBold\nSize\n44px\nLine height\n114.99999999999999%\nLetter spacing\n0%\nColors\nColor format\nHex\n#14171A\nExport"
+    },
+    {
+      "frame": "Article",
+      "layer": "Byline",
+      "properties": "Byline\nLayout\nFlow\nHorizontal\nWidth\nFill (850px)\nHeight\nHug (45px)\nGap\n16px\nExport"
+    },
+    {
+      "frame": "Article",
+      "layer": "Reading body",
+      "properties": "Reading body\nLayout\nFlow\nVertical\nWidth\nFixed (720px)\nHeight\nHug (2,931px)\nGap\n28px\nExport"
+    },
+    {
+      "frame": "Topic",
+      "layer": "Public content",
+      "properties": "Public content\nLayout\nFlow\nVertical\nWidth\nFill (1,440px)\nHeight\nHug (3,171px)\nPadding\nTop\n48px\nRight\n80px\nBottom\n48px\nLeft\n80px\nGap\n40px\nExport"
+    },
+    {
+      "frame": "Topic",
+      "layer": "Collection",
+      "properties": "Collection\nLayout\nFlow\nVertical\nWidth\nFill (1,280px)\nHeight\nHug (3,017px)\nGap\n40px\nExport"
+    },
+    {
+      "frame": "Topic",
+      "layer": "Collection hero",
+      "properties": "Collection hero\nLayout\nFlow\nVertical\nWidth\nFill (1,280px)\nHeight\nHug (287px)\nMin height\n280px\nPadding\n40px\nGap\n24px\nColors\nColor format\nHex\n#F5F1E8\nExport"
+    },
+    {
+      "frame": "Topic",
+      "layer": "Subtopic access",
+      "properties": "Subtopic access\nLayout\nFlow\nHorizontal\nWidth\nHug (416px)\nHeight\nHug (23px)\nGap\n12px\nExport"
+    },
+    {
+      "frame": "Topic",
+      "layer": "Featured item",
+      "properties": "Featured item\nLayout\nFlow\nHorizontal\nWidth\nFill (1,280px)\nHeight\nHug (280px)\nGap\n32px\nExport"
+    },
+    {
+      "frame": "Topic",
+      "layer": "Latest and sidebar",
+      "properties": "Latest and sidebar\nLayout\nFlow\nHorizontal\nWidth\nFill (1,280px)\nHeight\nHug (2,216px)\nGap\n32px\nExport"
+    },
+    {
+      "frame": "Admin users",
+      "layer": "Sidebar",
+      "properties": "Sidebar\nLayout\nFlow\nVertical\nWidth\nFixed (264px)\nHeight\nFill (1,253px)\nMin height\n1100px\nBorder\nRight\n1px\nPadding\n20px\nGap\n14px\nColors\nColor format\nHex\n#F5F1E8\nBorders\nColor format\nHex\n1px\nRight side\n#E4E2DC\nInner alignment\nExport"
+    },
+    {
+      "frame": "Admin users",
+      "layer": "Workspace content",
+      "properties": "Workspace content\nLayout\nFlow\nVertical\nWidth\nFill (1,176px)\nHeight\nHug (1,137px)\nExport"
+    },
+    {
+      "frame": "Admin users",
+      "layer": "Topbar",
+      "properties": "Topbar\nLayout\nFlow\nHorizontal\nWidth\nFill (1,176px)\nHeight\nFixed (64px)\nBorder\nBottom\n1px\nJustify\nspace-between\nPadding\nRight\n32px\nLeft\n32px\nColors\nColor format\nHex\n#FFFFFF\nBorders\nColor format\nHex\n1px\nBottom side\n#E4E2DC\nInner alignment\nExport"
+    },
+    {
+      "frame": "Admin users",
+      "layer": "Main content",
+      "properties": "Main content\nLayout\nFlow\nVertical\nWidth\nFill (1,176px)\nHeight\nHug (1,073px)\nPadding\n32px\nGap\n32px\nExport"
+    }
+  ],
+  "workspaceLockup": {
+    "frame": "Admin /admin/users",
+    "width": 224,
+    "height": 48,
+    "crestBox": [
+      64,
+      48
+    ],
+    "gap": 10,
+    "wordmark": {
+      "font": "Source Serif 4",
+      "weight": 600,
+      "size": 17,
+      "lineHeight": 1.1,
+      "color": "#04411F"
+    }
+  }
+}

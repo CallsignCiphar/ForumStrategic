@@ -1,0 +1,72 @@
+# Platform v1 CI, staging and release
+
+Current state: controller/tests/workflows are prepared locally. **Neither staging nor production automation is enabled.** Required GitHub execution, real Coolify API preflight, staging provisioning and browser/operations acceptance are still gates. Never push this unfinished replacement to the currently auto-deployed branch.
+
+## Change path
+
+1. Work on `Yaseen/*`; open a PR to `staging`. Require **PSF required checks** before merging. Protect both `staging` and `main`, require reviewed PRs, prevent force pushes and restrict bypass. Protect workflow/controller changes through review. Use separate GitHub `staging` and `production` environments; production needs a reviewer, restricted branch `main` and no self-approval.
+2. `PSF CI` installs the frozen lockfile, audits dependencies, checks private artifacts, runs unit/release controls, builds/typechecks all four apps, applies all migrations to a fresh scratch database twice, tests least privileges and API denial, and builds each Dockerfile on its own runner. No images are pushed and no production credentials are supplied. This fresh-data CI does not replace the421-article archive and browser release suites.
+3. After setup and acceptance, setting repository variable `PSF_AUTO_STAGING=true` permits successful **push** CI on `staging` from this repository to deploy its exact SHA. Fork/PR runs cannot activate release. The privileged controller is read from the protected default branch, never from an uploaded CI artifact.
+4. Review the staging website, contributor/reviewer/Admin stories, email catcher, worker/scanner health, responsive states and migration/data evidence. Merge the approved source tree to `main`. With `PSF_AUTO_PRODUCTION=true`, successful main CI enters the protected production environment. Promotion requires a successful explicit `psf-release` staging deployment with the same Git tree (a merge SHA may differ). Implicit environment records are deliberately ignored.
+5. The controller preflights **all four resources before changing any**, pins the exact commit, then deploys API → Portal → CMS → website. It checks each finished deployment's commit and live HTTP. It stops after any failure; subsequent apps are not queued. Database is provisioned before this workflow and migrations run on API startup. The controller never seeds, resets or rolls back a database.
+
+## Separate staging resources
+
+Use a separate Coolify environment, a physically separate PostgreSQL resource with database `psf_staging`, roles `psf_owner`/`psf_app` and independent credentials, volumes `psf-staging-articles`/`psf-staging-media`, scanner and private Mailpit. Import the public archive with the existing idempotent importer. Create disposable test accounts; do not copy production sessions, private manuscripts, identity documents, email outboxes or personal data. Use independent session/revalidation/monitor secrets.
+
+Applied migrations grant to the existing `psf_owner`/`psf_app` names; do not rename those roles or edit applied migrations. Identical role names are safe only inside the separately provisioned staging PostgreSQL cluster. Bootstrap it with `deploy/postgres-staging-roles.sql`; the script refuses an existing role/DB collision instead of modifying production. The release controller verifies the database resource UUID, environment, private status, health and exact API connection hostname before any app mutation.
+
+Use a separate staging DNS suffix (for example Coolify's TLS-enabled sslip.io hostname or an owned testing domain), **outside `forumstrategic.com`**. The production parent-domain session cookie would otherwise be transmitted to the test host. Stage uses host-only cookies (`COOKIE_DOMAIN` empty), its own app origins and SMTP catcher only. Staff tools may require a separate login per legacy host. Keep staging protected by access control/network policy and noindex. A staging hostname/TLS/configuration has not been provisioned by this change.
+
+Disable direct Coolify push deployment on these apps; it would bypass CI and the ordered controller. Ensure `API_URL` points to the matching API URL or its exact Coolify resource DNS alias, and public URLs match the same environment. Enable HTTPS, database/scanner private networking, correct proxy headers and volumes before executing preflight.
+
+## Private configuration
+
+Each GitHub environment needs secret `COOLIFY_TOKEN` scoped to the intended resources and variable `PSF_RELEASE_CONFIG` containing this structure (values below are explanatory, not deployable configuration):
+
+```json
+{
+  "environment": "staging",
+  "environmentId": 0,
+  "database": "psf_staging",
+  "databaseResourceUuid": "EXACT-STAGING-POSTGRES-UUID",
+  "volumes": ["psf-staging-articles", "psf-staging-media"],
+  "archiveRows": 421,
+  "coolifyApi": "https://YOUR-COOLIFY-HOST/api/v1",
+  "apps": {
+    "api": {"uuid": "EXACT-UUID", "url": "https://API-STAGING-HOST"},
+    "portal": {"uuid": "EXACT-UUID", "url": "https://PORTAL-STAGING-HOST"},
+    "cms": {"uuid": "EXACT-UUID", "url": "https://CMS-STAGING-HOST"},
+    "website": {"uuid": "EXACT-UUID", "url": "https://WEBSITE-STAGING-HOST"}
+  }
+}
+```
+
+Use the real numeric Coolify environment ID, database resource UUID and exact application UUIDs. API database URLs must use that database UUID as their private hostname on port5432. Production uses database `psf`, `psf-articles`/`psf-media`, existing production domains and branch `main`. Do not put tokens/DB credentials in this JSON or git. All API env values are inspected privately; errors never print them. The controller requires an HTTPS Coolify API with valid TLS and refuses redirects. An older installed Coolify API schema may require a compatibility adjustment after **read-only** verification; never remove safeguards to make a rollout pass.
+
+Configure `ALLOW_INDEXING=false` and `NEXT_PUBLIC_SHOW_PREVIEW=false` in **both build and runtime** website settings. API prerequisites include `RUN_MIGRATIONS=true`, data paths, ClamAV and a32+character `OPS_HEALTH_TOKEN`. Staging forbids a Resend key and requires its internal Mailpit SMTP URL. Follow DEPLOYMENT/EMAIL-SETUP/OPERATIONS for all remaining secrets/services.
+
+With private env vars `PSF_RELEASE_CONFIG`, `RELEASE_SHA`, `RELEASE_BRANCH`:
+
+- `node deploy/coolify/release.mjs`: offline configuration validation only.
+- Add `--preflight` and a private `COOLIFY_TOKEN`: read-only resource/env/storage checks.
+- `--execute` additionally requires `PSF_DEPLOY_ENABLED=true`. The workflow supplies this only after CI/environment gates.
+
+## Failed release and rollback
+
+Retain the pre-release encrypted backup and a tested recovery path. The controller logs previous pinned commits and completed deployment IDs, never env bodies. If a build fails, confirm the old container is still healthy in Coolify. If API succeeds but a later app fails, keep indexing closed, stop promotion and inspect compatibility. Redeploy the exact previously accepted images/commits only after proving they can read the additive new schema; do not run down migrations. A data restore must use a fresh database and separate volumes as described in OPERATIONS.md. No automated destructive rollback is included.
+
+Before activating either variable, run actual staging deployment, rejection/failure rehearsal and full browser acceptance. Verify production environment protections exist; YAML cannot configure those GitHub account settings itself. CI passing and a successful home-page request alone are not full launch approval.
+
+Sources: [Coolify application update](https://coolify.io/docs/api/endpoints/applications/update-application-by-uuid), [deploy](https://coolify.io/docs/api/endpoints/deployments/deploy-by-tag-or-uuid), [deployment inspection](https://coolify.io/docs/api/endpoints/deployments/get-deployment-by-uuid), [GitHub workflow-run trust boundary](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#workflow_run).
+
+## Mandatory staging performance gate (prepared locally)
+After the ordered staging rollout, `deploy/lighthouse/budgets.mjs` checks the production article's initial modern-browser JavaScript against170,000 gzip bytes and confirms globe geometry is deferred. Pinned `@lhci/cli@0.15.1` runs three mobile audits on Home, Article, Topic and Global Watch. Median FCP1.8s/LCP2.5s/TBT200ms and pessimistic CLS0.1/accessibility1.0 are required. TBT is a lab interaction proxy, not a measured INP claim; field p75/mobile-device acceptance remains separate. Indexing stays disabled; SEO score is deliberately not a gate while noindex is required.
+
+A failed or skipped staging performance step records a failed explicit deployment. Production's same-tree staging check therefore cannot accept it. Reports remain private GitHub Actions artifacts for14days, using a pinned official upload action; they are never sent to Lighthouse public storage. Actual GitHub/staging execution is still pending. Local browser audits use Chrome DevTools through the permitted browser UI.
+
+19 October installed-server inspection: Coolify returns application storages as `{persistent_storages, file_storages}`. The controller validates that actual contract rather than an invented flat array. Database metadata columns and commit/auto-deploy update fields were confirmed read-only on the installed server. The real new-cluster staging bootstrap passes17 checks,66 migrations and a no-op repeat; no VPS writes/deployments were made.
+
+The installed production PostgreSQL resource metadata names its initial bootstrap database `postgres`; PSF connects to the separately created `psf` database in that resource. The controller therefore accepts either the bootstrap database name or the environment’s application database in resource metadata, while requiring the exact application database in both connection URLs. Staging follows the same bootstrap pattern in its separate resource.
+
+19 October GitHub setup: main now enforces the PSF required checks status, an independent approving review of the latest push, resolved conversations and no force pushes/deletion, including administrators. Both automatic-release variables remain absent/off. Existing Git authentication works with the official checksum-verified temporary GitHub CLI; feature-branch CI execution is the next acceptance step. This protection requires a second authorized reviewer before promotion.

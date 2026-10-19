@@ -1,0 +1,9 @@
+{
+  "checkedAt": "2026-10-19T01:31:11.065930+00:00",
+  "passed": true,
+  "originalArticles": 421,
+  "uniqueAssets": 885,
+  "failures": [],
+  "productionChanged": false,
+  "scope": "Every local image/PDF URL exposed by current public API responses for the421 original publications; read-only HEAD requests."
+}

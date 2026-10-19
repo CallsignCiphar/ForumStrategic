@@ -1,0 +1,20 @@
+{
+  "at": "2026-10-18T22:43:12.560442+00:00",
+  "passed": true,
+  "typechecks": [
+    "backend",
+    "frontend",
+    "portal",
+    "cms"
+  ],
+  "builds": [
+    "backend",
+    "frontend"
+  ],
+  "logs": [
+    "/tmp/psf-reader-final-types.log",
+    "/tmp/psf-reader-api-final-build.log",
+    "/tmp/psf-reader-web-acceptance-build.log"
+  ],
+  "productionChanged": false
+}

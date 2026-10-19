@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "checks": 188,
+  "checkedAt": "2026-10-18T16:31:53.185Z",
+  "scope": [
+    "dashboard and analytics separate permissions",
+    "anonymous/reviewer/MFA/CSRF boundaries",
+    "per-family queue counts and direct links",
+    "anonymous research and geography restriction",
+    "literal private admin search and pagination indication",
+    "exact overdue current-round filter",
+    "active campaign last-placement expiry",
+    "real PKT traffic/read/geo/series/heatmap",
+    "latest active page per browser with expiry",
+    "in-flight role revocation before and after data read",
+    "real website direct URL and proxy guards"
+  ],
+  "archiveRowsUnchanged": 421,
+  "archiveChecksumUnchanged": true,
+  "productionChanged": false,
+  "remaining": [
+    "responsive browser and Figma acceptance",
+    "shared saved views/columns/bulk/export and grouped navigation",
+    "affected regressions and whole-platform release"
+  ]
+}

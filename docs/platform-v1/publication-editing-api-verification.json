@@ -1,0 +1,8 @@
+{
+  "at": "2026-10-19T03:39:40.987Z",
+  "passed": 185,
+  "archiveRows": 421,
+  "archiveChecksumUnchanged": true,
+  "productionChanged": false,
+  "scope": "Independent family/MFA/CSRF gates, legacy adapters, complete revisions and images, private/public dates, original addresses and dates, safe legacy paragraph conversion, preview, concurrent saves and revoked access."
+}

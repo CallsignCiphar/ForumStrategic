@@ -1,0 +1,5 @@
+{
+  "at": "2026-10-18T21:57:47.427Z",
+  "passed": 45,
+  "scope": "Private/reserved/link-local/mapped/tunnel address denial, public IPv4/IPv6, safe protocols/ports/credentials, no local network requests, bounded explicit source checks."
+}

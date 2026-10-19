@@ -1,8 +1,10 @@
+import {currentPolicy} from "@/lib/page-content";
+import { CookieSettingsButton } from "@/components/CookieConsent";
 import Link from "next/link";
-import { Fragment } from "react";
+import { Fragment,type ReactNode } from "react";
 import { PageHero } from "@/components/PageParts";
 import { JsonLd } from "@/components/JsonLd";
-import { CONTACT, POLICIES, type Policy, type PolicyBlock } from "@/lib/policies";
+import { POLICIES, type Policy, type PolicyBlock } from "@/lib/policies";
 import { breadcrumbSchema, graph } from "@/lib/schema";
 import { siteUrl } from "@/lib/site";
 import { PolicyToc } from "./PolicyToc";
@@ -24,7 +26,7 @@ function Inline({ text }: { text: string }) {
   );
 }
 
-function Block({ b }: { b: PolicyBlock }) {
+export function PolicyBlockView({ b }: { b: PolicyBlock }) {
   if (typeof b === "string") return <p><Inline text={b} /></p>;
   if ("list" in b) return <ul className="pol-list">{b.list.map((x) => <li key={x}><Inline text={x} /></li>)}</ul>;
   if ("note" in b) return <p className="pol-note"><Inline text={b.note} /></p>;
@@ -41,7 +43,8 @@ function Block({ b }: { b: PolicyBlock }) {
 const fmt = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 const words = (p: Policy) => JSON.stringify(p.sections).split(/\s+/).length;
 
-export function PolicyView({ policy: p }: { policy: Policy }) {
+export async function PolicyView({ policy: baseline,additional=[] }: { policy: Policy;additional?:{id:string;label:string;content:ReactNode}[] }) {
+  const p=await currentPolicy(baseline.slug);
   const crumbs = [{ name: "Home", href: "/" }, { name: p.title, href: `/${p.slug}` }];
   const others = POLICIES.filter((x) => x.slug !== p.slug);
   return (
@@ -56,7 +59,7 @@ export function PolicyView({ policy: p }: { policy: Policy }) {
 
       <div className="container pol-wrap">
         <aside className="pol-side" aria-label="On this page">
-          <PolicyToc items={p.sections.map((s, i) => ({ id: s.id, label: `${i + 1}. ${s.title}` }))} />
+          <PolicyToc items={[...p.sections.map((s, i) => ({ id: s.id, label: `${i + 1}. ${s.title}` })),...additional.map(s=>({id:s.id,label:s.label}))]} />
           <nav className="pol-others" aria-label="Other policies">
             <p>Other policies</p>
             <ul role="list">{others.map((o) => <li key={o.slug}><Link href={`/${o.slug}`}>{o.title}</Link></li>)}</ul>
@@ -76,19 +79,21 @@ export function PolicyView({ policy: p }: { policy: Policy }) {
                 {s.title}
                 <a className="pol-anchor" href={`#${s.id}`} aria-label={`Link to “${s.title}”`}>#</a>
               </h2>
-              {s.body.map((b, j) => <Block key={j} b={b} />)}
+              {s.body.map((b, j) => <PolicyBlockView key={j} b={b} />)}
+              {p.slug === "cookies" && s.id === "control" && <CookieSettingsButton label="Change cookie settings" className="btn btn-outline" />}
             </section>
           ))}
 
+          {additional.map(s=><div key={s.id} className="pol-extra">{s.content}</div>)}
           <aside className="pol-contact" aria-label="Questions">
             <div>
               <h2>Questions about this policy?</h2>
-              <p>We read every message and reply within a few working days.</p>
+              <p>Use the contact form to reach the team.</p>
             </div>
             <ul role="list">
-              <li><span>Privacy and your data</span><a href={`mailto:${CONTACT.privacy}`}>{CONTACT.privacy}</a></li>
-              <li><span>Corrections</span><a href={`mailto:${CONTACT.corrections}`}>{CONTACT.corrections}</a></li>
-              <li><span>Editorial and everything else</span><a href={`mailto:${CONTACT.editor}`}>{CONTACT.editor}</a></li>
+              <li><span>Privacy and your data</span><Link href="/contact?reason=General+enquiry#message">Contact PSF</Link></li>
+              <li><span>Corrections</span><Link href="/corrections#message">Request a correction</Link></li>
+              <li><span>Editorial and everything else</span><Link href="/contact?reason=Editorial#message">Editorial enquiry</Link></li>
             </ul>
           </aside>
         </article>

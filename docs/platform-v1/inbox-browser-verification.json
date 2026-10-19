@@ -1,0 +1,39 @@
+{
+  "checkedAt": "2026-10-18T10:14:04.193616+00:00",
+  "scope": "M02 forms and inbox; campaign conversion remains M03",
+  "passed": true,
+  "widths": [
+    1440,
+    375,
+    320
+  ],
+  "shortPhone": [
+    375,
+    500
+  ],
+  "productionPhone": [
+    320,
+    500
+  ],
+  "checks": [
+    "Contact routing, required-field focus, success receipt and reset",
+    "Correction host-spoof rejection preserves input; narrow-width successful submission",
+    "Advertising placement validation and successful submission",
+    "Copyright required-field validation; full source intake verified separately by API suite",
+    "Staff MFA, source tabs, read-only role and copied unrelated admin URL denial",
+    "Assignment, immutable detail display, notes, stale write rejection and draft-preserving reload",
+    "Reply delivery, fixed mobile action footer, Tab loop, discard confirmation focus and Escape-to-edit",
+    "Spam warning, explicit block removal, reply closure and human-readable placement labels",
+    "API outage error preserves thread; production login and reply dialog verified after service restart"
+  ],
+  "fixed": [
+    "reply footer clipped on short phone viewports",
+    "discard confirmation lost keyboard focus",
+    "unordered original fields and exposed internal placement keys"
+  ],
+  "reference": "Contact, Corrections, Advertise and Copyright Figma frame structures inspected. Inbox detail is marked UNDELIVERED in supplied design inventory; uses FRD and shared design system. Full screen-by-screen design sign-off remains Q03.",
+  "captures": "/Users/yaseenayub/Documents/ChatGPT/Forumstrategic.com/reviews/platform-qa-2026-10-18/inbox-*.png",
+  "fixturesCleaned": true,
+  "archiveRowsUnchanged": 421,
+  "productionChanged": false
+}

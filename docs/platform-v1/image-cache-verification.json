@@ -1,0 +1,15 @@
+{
+  "checkedAt": "2026-10-19T03:40:56.510Z",
+  "passed": true,
+  "checks": 32,
+  "archiveRowsUnchanged": 421,
+  "productionChanged": false,
+  "coverage": [
+    "production Next image cache warmed before privacy and deletion changes",
+    "current visibility gate rejects cached bytes after withdrawal",
+    "zero browser cache lifetime and static bundled artwork retained",
+    "exact configured API origin, public media paths, version and redirect boundaries",
+    "no credentials forwarded by the availability check"
+  ],
+  "source": "https://nextjs.org/docs/app/api-reference/components/image#minimumcachettl"
+}

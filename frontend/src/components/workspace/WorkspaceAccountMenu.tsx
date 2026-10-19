@@ -1,0 +1,10 @@
+"use client";
+import Link from 'next/link';
+import {useEffect,useRef,useState} from 'react';
+import type {AccountUser} from '@/lib/auth-client';
+import {hasContributorWorkspace} from '@/lib/roles';
+export function WorkspaceAccountMenu({user,admin,canAdmin,restricted,signingOut,onSignOut}:{user:AccountUser;admin:boolean;canAdmin:boolean;restricted:boolean;signingOut:boolean;onSignOut:()=>void}){
+ const [open,setOpen]=useState(false),box=useRef<HTMLDivElement>(null),trigger=useRef<HTMLButtonElement>(null);
+ useEffect(()=>{if(!open)return;const outside=(e:PointerEvent)=>{if(!box.current?.contains(e.target as Node))setOpen(false);};const key=(e:KeyboardEvent)=>{if(e.key==='Escape'){setOpen(false);trigger.current?.focus();}};document.addEventListener('pointerdown',outside);document.addEventListener('keydown',key);box.current?.querySelector<HTMLElement>('nav a')?.focus();return()=>{document.removeEventListener('pointerdown',outside);document.removeEventListener('keydown',key);};},[open]);
+ return <div className="workspace-account-menu" ref={box} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget as Node|null))setOpen(false);}}><button ref={trigger} className="workspace-avatar" aria-label={`Account menu: ${user.name}`} aria-expanded={open} aria-controls="workspace-account-links" onClick={()=>setOpen(v=>!v)}>{user.name.split(/\s+/).map(n=>n[0]).slice(0,2).join('')}</button>{open&&<nav id="workspace-account-links" aria-label="Account"><p><strong>{user.name}</strong><small>{user.email}</small></p><Link href={admin?'/admin/account':'/portal/account'} onClick={()=>setOpen(false)}>My account</Link><Link href="/" onClick={()=>setOpen(false)}>View site</Link>{!restricted&&hasContributorWorkspace(user)&&<><Link href="/portal" onClick={()=>setOpen(false)}>Contributor portal</Link>{!admin&&<Link href="/portal/profile" onClick={()=>setOpen(false)}>My profile</Link>}</>}{!admin&&canAdmin&&!restricted&&<Link href="/admin" onClick={()=>setOpen(false)}>Admin</Link>}<button disabled={signingOut} onClick={()=>{setOpen(false);onSignOut();}}>{signingOut?'Signing out…':'Sign out'}</button></nav>}</div>;
+}

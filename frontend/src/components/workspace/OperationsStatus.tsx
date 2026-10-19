@@ -1,0 +1,16 @@
+'use client';
+import {useEffect,useState} from 'react';
+import {accountApi} from '@/lib/auth-client';
+import {workspaceDate} from '@/lib/workspace';
+type Status={ok:boolean;checkedAt:string;monitorConfigured:boolean;jobs:{key:string;label:string;required:boolean;state:string;intervalSeconds:number;succeededAt:string|null;consecutiveFailures:number;durationMs:number|null}[];queues:Record<string,number>};
+const stateLabels:Record<string,string>={healthy:'Healthy',running:'Running',failed:'Failed',stalled:'Stalled',overdue:'Overdue',pending:'Waiting for first run',not_configured:'Not configured'};
+const queueLabels:Record<string,string>={failed_mail:'Messages needing delivery review',delayed_mail:'Messages delayed over 15 minutes',delayed_scans:'Documents processing over 10 minutes',late_publications:'Publications delayed over 5 minutes'};
+export function OperationsStatus(){
+ const [data,setData]=useState<Status|null>(null),[error,setError]=useState(''),[busy,setBusy]=useState(true),[attempt,setAttempt]=useState(0);
+ useEffect(()=>{const c=new AbortController();setBusy(true);setError('');accountApi<Status>('/admin/settings/operations','GET',undefined,c.signal).then(v=>{if(!c.signal.aborted)setData(v);}).catch(e=>{if(!c.signal.aborted)setError((e as Error).message);}).finally(()=>{if(!c.signal.aborted)setBusy(false);});return()=>c.abort();},[attempt]);
+ return <section className="workspace-panel operations-status" aria-labelledby="operations-title"><header className="workspace-heading"><div><h2 id="operations-title">Background services</h2><p>Current job health and queue delays. Refresh after resolving a service or configuration issue.</p></div><button className="btn btn-outline" disabled={busy} onClick={()=>setAttempt(n=>n+1)}>{busy?'Refreshing…':'Refresh service status'}</button></header>
+ {error&&<p role="alert" className="auth-error">{error} Refresh service status to try again.</p>}{busy&&!data&&<p role="status">Loading service status…</p>}
+ {data&&<><p role="status" className={data.ok?'auth-success':'workspace-warning'}>{data.ok?'Background services are up to date.':'One or more services need attention. Review the status and queue counts below.'}</p><p className="editor-help">Checked {workspaceDate(data.checkedAt)}. {data.monitorConfigured?'A monitor token is configured; external alert delivery still needs an operator test.':'External monitoring is not configured.'} Backup and restore verification is recorded separately in the deployment runbook.</p><dl className="settings-facts">{Object.entries(data.queues).map(([key,value])=><div key={key}><dt>{queueLabels[key]||key}</dt><dd>{value.toLocaleString()}</dd></div>)}</dl>
+ <div className="workspace-table-wrap" role="region" aria-label="Background service status, scroll horizontally if needed" tabIndex={0}><table className="workspace-table"><thead><tr><th scope="col">Service</th><th scope="col">State</th><th scope="col">Last successful run</th><th scope="col">Failures since success</th></tr></thead><tbody>{data.jobs.map(job=><tr key={job.key}><th scope="row">{job.label}</th><td>{stateLabels[job.state]||job.state}</td><td>{job.succeededAt?workspaceDate(job.succeededAt):'Not yet recorded'}</td><td>{job.consecutiveFailures}</td></tr>)}</tbody></table></div></>}
+ </section>;
+}

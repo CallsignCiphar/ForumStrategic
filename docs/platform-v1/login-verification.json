@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "checks": 56,
+  "archiveRowsUnchanged": 421,
+  "archiveChecksumUnchanged": true,
+  "checkedAt": "2026-10-17T12:50:24.343Z",
+  "coverage": [
+    "5 failures within 15 minutes",
+    "fixed 15-minute lock, no extension",
+    "single lock notification",
+    "concurrent failure counters",
+    "expired window reset",
+    "password plus MFA/recovery lock recovery",
+    "single-use recovery",
+    "unknown account neutral error",
+    "IP rate limit",
+    "production challenge after account/IP failures",
+    "missing config, wrong hostname/action, outage fail closed"
+  ],
+  "providerNote": "Turnstile production contract uses a mocked vendor response locally; real provider configuration remains pending."
+}

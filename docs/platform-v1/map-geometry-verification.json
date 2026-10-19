@@ -1,0 +1,15 @@
+{
+  "checkedAt": "2026-10-19T02:00:28.759Z",
+  "passed": true,
+  "countries": 174,
+  "coordinatesCompared": 26666,
+  "maximumRoundingErrorDegrees": 0.00004999968066954352,
+  "preserved": [
+    "country identity and names",
+    "every geometry type and vertex",
+    "polygon/ring/line topology",
+    "shared border geometry"
+  ],
+  "scope": "Natural Earth110m display outline precision only; editorial locations unchanged",
+  "productionChanged": false
+}

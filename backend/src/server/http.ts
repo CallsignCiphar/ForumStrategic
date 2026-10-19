@@ -1,7 +1,7 @@
 import { ZodError, type ZodType } from "zod";
 
 export class HttpError extends Error {
-  constructor(public status: number, public code: string, message: string, public field?: string) { super(message); }
+  constructor(public status: number, public code: string, message: string, public field?: string, public retryAfter?:number) { super(message); }
 }
 export const bad = (message: string, field?: string) => new HttpError(400, "bad_request", message, field);
 export const unauthorized = (message = "Please sign in.") => new HttpError(401, "unauthorized", message);
@@ -24,24 +24,48 @@ export function ok(body: unknown, init: { status?: number; headers?: Record<stri
 
 export function errorResponse(e: unknown) {
   if (e instanceof HttpError) {
-    return ok({ error: { code: e.code, message: e.message, ...(e.field ? { field: e.field } : {}) } }, { status: e.status });
+    return ok({ error: { code: e.code, message: e.message, ...(e.field ? { field: e.field } : {}) } }, { status: e.status, ...(e.code==="maintenance"?{headers:{"Retry-After":String(e.retryAfter||60),"X-Robots-Tag":"noindex, nofollow"}}:{}) });
   }
   if (e instanceof ZodError) {
     const i = e.issues[0];
     return ok({ error: { code: "invalid", message: i?.message ?? "Invalid input.", field: i?.path.join(".") } }, { status: 400 });
   }
-  console.error("[api] unhandled", e);
+  // Query errors can contain submitted contact details, tokens or document metadata.
+  const failure=e instanceof Error?e:null,cause=failure?.cause as {code?:unknown}|undefined;
+  console.error("[api] unhandled",{name:failure?.name||"UnknownError",code:typeof cause?.code==="string"&&/^[A-Z0-9]{5}$/.test(cause.code)?cause.code:undefined,frames:failure?.stack?.split("\n").filter(line=>/^\s+at /.test(line)).slice(0,8)});
   return ok({ error: { code: "server_error", message: "Something went wrong. Please try again." } }, { status: 500 });
 }
 
-/** Parse a JSON body (max 200 KB) against a schema. */
+/** Parse bounded UTF-8 JSON, including requests without a Content-Length header. */
 export async function body<T>(req: Request, schema: ZodType<T>, maxBytes = 200_000): Promise<T> {
+  const tooLarge = () => new HttpError(413, "too_large", "Request is too large.");
   const len = Number(req.headers.get("content-length") || 0);
-  if (len > maxBytes) throw new HttpError(413, "too_large", "Request is too large.");
-  const text = await req.text();
-  if (text.length > maxBytes) throw new HttpError(413, "too_large", "Request is too large.");
+  if (len > maxBytes) throw tooLarge();
+  const reader = req.body?.getReader();
+  const chunks: Uint8Array[] = []; let size = 0;
+  if (reader) {
+    try {
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        size += value.byteLength;
+        if (size > maxBytes) {
+          // Stop consuming an oversized stream before retaining the offending chunk.
+          await reader.cancel().catch(() => {});
+          throw tooLarge();
+        }
+        chunks.push(value);
+      }
+    } catch (error) {
+      if (error instanceof HttpError) throw error;
+      throw bad("Unable to read request body.");
+    } finally { reader.releaseLock(); }
+  }
   let data: unknown;
-  try { data = text ? JSON.parse(text) : {}; } catch { throw bad("Invalid JSON."); }
+  try {
+    const text = new TextDecoder("utf-8", { fatal: true }).decode(Buffer.concat(chunks, size));
+    data = text ? JSON.parse(text) : {};
+  } catch { throw bad("Invalid JSON."); }
   return schema.parse(data);
 }
 

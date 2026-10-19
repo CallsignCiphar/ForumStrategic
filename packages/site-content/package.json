@@ -1,0 +1,11 @@
+{
+  "name": "@psf/site-content",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./policies": "./src/policies.ts",
+    "./error-default": "./src/error-default.ts"
+  }
+}

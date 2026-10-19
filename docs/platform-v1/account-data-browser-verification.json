@@ -1,0 +1,31 @@
+{
+  "date": "2026-10-19",
+  "localProductionBuild": true,
+  "viewports": [
+    "1440x1000",
+    "375x812",
+    "320x500"
+  ],
+  "passed": [
+    "Own-session sign-out removes the device and focuses success feedback",
+    "Export request prepares asynchronously and its emailed link requires the correct signed-in account",
+    "Private token remains in the fragment through sign-in, MFA and keyboard skip navigation; no token in the URL query",
+    "Wrong-account copied export link is denied; copied staff request URL redirects a restricted role to its permitted dashboard",
+    "Deletion form retains its draft through cancelled discard and keeps mobile footer actions reachable",
+    "Stale withdrawal is blocked until current history reloads; feedback remains inside the dialog and heading focus is restored",
+    "Local API outage followed by exact withdrawal retry applies once",
+    "Staff stale review retains response text and clears confirmation; recorded replies and closure are visible to the account holder",
+    "Closing a review leaves the account active; no erasure or byline change",
+    "Checklist read/hide/show actions retain keyboard focus and do not accept legal terms",
+    "Corrected 20px feedback/section spacing and scoped editor CSS; no horizontal page overflow"
+  ],
+  "remaining": [
+    "Whole-platform Figma, cross-browser and accessibility acceptance Q01-Q03",
+    "Production mail/provider and release gates Q04-Q08",
+    "O9 published-work retention decision before any account erasure can be enabled"
+  ],
+  "fixtureCleanup": true,
+  "archiveRowsUnchanged": 421,
+  "archiveChecksumUnchanged": true,
+  "screenshotsShared": false
+}

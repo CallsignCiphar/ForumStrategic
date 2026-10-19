@@ -13,3 +13,12 @@ docs
 infra
 articles/scraped_articles
 media
+
+# QA and scratch artifacts must not enter production build context.
+dist
+reviews
+tests
+**/__pycache__
+**/*.pyc
+.codex
+.agents

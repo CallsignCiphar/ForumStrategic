@@ -23,3 +23,17 @@ dist/
 
 # CMS uploads in development (production: Coolify volume)
 /media/
+
+# Local Lighthouse reports and temporary browser traces
+.lighthouseci/
+
+# Generated local Python bytecode
+__pycache__/
+*.pyc
+
+# Read-only large vector references; compact text/hash inventory is tracked.
+/reviews/figma-reference-exports/
+
+# Disposable editor/publication QA outputs; receipts remain in docs/platform-v1.
+/reviews/psf-editor-qa-image.png
+/reviews/publication-qa-2026-10-18/

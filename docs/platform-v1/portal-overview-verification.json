@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "checks": 93,
+  "checkedAt": "2026-10-18T08:37:02.081Z",
+  "coverage": [
+    "old revision requests survive newer drafts",
+    "bounded oldest-first tasks with complete family counts",
+    "actual published/unpublished/scheduled statuses",
+    "all five review stages included in article/report In review",
+    "other authors and invisible events excluded",
+    "MFA and permission denial",
+    "current active review tasks only, earliest deadline first",
+    "reviewer author identity remains private",
+    "expired invitations are closed and cannot be opened or accepted",
+    "old rounds retain feedback and scores without offering write actions",
+    "closed-round mutation remains denied"
+  ],
+  "archiveRowsUnchanged": 421,
+  "archiveChecksumUnchanged": true,
+  "productionChanged": false
+}

@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "checks": 101,
+  "archiveRowsUnchanged": 421,
+  "archiveChecksumUnchanged": true,
+  "coverage": [
+    "permission/MFA/CSRF and private scheduled-content limits",
+    "position/type/topic/time validation",
+    "read-only conflict preview and exact-version replacement",
+    "no overlap under concurrent requests",
+    "active/holding/replacement/cancellation transitions",
+    "reserved positions and within-section deduplication",
+    "scheduled content stays private until publication",
+    "ended placements do not revive",
+    "live homepage, report, research and topic fallbacks",
+    "atomic unpublish/ban removal and restricted history titles",
+    "all421 archive rows unchanged"
+  ]
+}

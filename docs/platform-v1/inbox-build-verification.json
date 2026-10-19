@@ -1,0 +1,35 @@
+{
+  "checkedAt": "2026-10-18T10:14:04.193616+00:00",
+  "passed": true,
+  "typechecks": [
+    "backend/contracts",
+    "backend",
+    "frontend",
+    "portal",
+    "cms"
+  ],
+  "builds": [
+    "API webpack production build",
+    "Website webpack production build"
+  ],
+  "acceptance": {
+    "inboxDevelopment": 252,
+    "inboxProductionGuards": 21,
+    "notificationRegression": 86,
+    "productionSecurityCookiesIncludingWebsiteProxy": 117
+  },
+  "databaseRole": {
+    "role": "psf_app",
+    "inboxInsert": true,
+    "deliveryColumnUpdate": true,
+    "fullEntryUpdate": false,
+    "threadDelete": false
+  },
+  "archiveRowsUnchanged": 421,
+  "productionChanged": false,
+  "pending": [
+    "external verified email and Turnstile provider acceptance",
+    "M03 conversion",
+    "integrated full-platform release"
+  ]
+}

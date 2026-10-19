@@ -1,0 +1,41 @@
+{
+  "date": "2026-10-19",
+  "passed": true,
+  "apiAssertions": 297,
+  "typechecks": [
+    "backend",
+    "frontend",
+    "portal",
+    "cms"
+  ],
+  "builds": [
+    "backend",
+    "frontend"
+  ],
+  "browser": {
+    "desktop": "1280x720",
+    "mobile": [
+      "375x500",
+      "320x500"
+    ],
+    "checks": [
+      "Per-query filters, Most read and clear filters",
+      "Typo recovery and meaningful zero-result recovery",
+      "Grouped publication/author/topic suggestions, canonical destinations",
+      "Arrow navigation wraps and scrolls active option into view",
+      "Escape closes and restores trigger focus",
+      "Recent five: ordering, deduplication, clear history, sensitive-pattern exclusion",
+      "Real API outage: friendly error, retry and input focus restored",
+      "Short-screen independent body scrolling and persistent safe-area bottom actions",
+      "Fresh rebuilt page console: no errors"
+    ]
+  },
+  "archiveRows": 421,
+  "archiveUnchanged": true,
+  "productionChanged": false,
+  "limitations": [
+    "Full cross-browser and Figma acceptance remains Q01-Q03.",
+    "Benchmark measures warm indexed projection, not its publication-triggered rebuild.",
+    "External release/staging gates remain open."
+  ]
+}

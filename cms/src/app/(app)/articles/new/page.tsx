@@ -14,7 +14,7 @@ export default function NewArticle() {
     <>
       <PageHeader eyebrow="New article" title="Start an article" sub="It's saved as a draft straight away. Nothing is public until you publish." back={{ href: "/articles", label: "Articles" }} />
       <Card>
-        <form className="form" style={{ maxWidth: 620 }} onSubmit={async (e) => {
+        <form method="post" className="form" style={{ maxWidth: 620 }} onSubmit={async (e) => {
           e.preventDefault();
           const f = new FormData(e.currentTarget);
           setBusy(true); setErr(null);

@@ -1,0 +1,25 @@
+{
+  "date": "2026-10-19",
+  "builds": [
+    "API production",
+    "Website production after final session-focus fix"
+  ],
+  "typechecks": [
+    "backend",
+    "frontend",
+    "portal",
+    "cms"
+  ],
+  "regressions": {
+    "userManagement": 70,
+    "userAdministration": 114,
+    "profiles": 157,
+    "roles": 150,
+    "invitations": 146,
+    "applicationReview": 93,
+    "activityLog": 114,
+    "workspaceViews": 570,
+    "notifications": 86
+  },
+  "productionChanged": false
+}

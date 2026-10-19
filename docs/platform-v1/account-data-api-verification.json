@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "checks": 171,
+  "archiveRowsUnchanged": 421,
+  "archiveChecksumUnchanged": true,
+  "coverage": [
+    "owner-bound encrypted24-hour exports",
+    "credential/staff-note exclusions",
+    "async failure/cancellation/expiry cleanup",
+    "current email/role/MFA/CSRF",
+    "one open deletion case and exact retry",
+    "rank-scoped staff queue/replies/withdrawal",
+    "legacy erasure gated; publications preserved",
+    "first-login checklist separate from consent",
+    "parsed sessions/ownership/idle expiry",
+    "in-flight revocation"
+  ],
+  "date": "2026-10-19",
+  "localProductionBuild": true,
+  "productionChanged": false,
+  "fixtureCleanup": true
+}

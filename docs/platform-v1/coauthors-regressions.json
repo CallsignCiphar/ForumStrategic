@@ -1,0 +1,51 @@
+{
+  "at": "2026-10-18T08:46:29.028190+00:00",
+  "results": [
+    {
+      "suite": "platform-coauthors-api",
+      "exit": 0,
+      "tail": "{\n  \"at\": \"2026-10-18T08:36:35.558Z\",\n  \"passed\": 230,\n  \"archiveRows\": 421,\n  \"archiveChecksumUnchanged\": true,\n  \"productionChanged\": false,\n  \"coverage\": [\n    \"approved contributor search and private profile filtering\",\n    \"ownership, MFA, CSRF and direct URL/file denial\",\n    \"four-author limit, duplicates, order and concurrent state guards\",\n    \"recipient-only acceptance/decline and stale-draft response protection\",\n    \"submission warning and removal of unaccepted contributors\",\n    \"frozen author versions and ordered publication byline\",\n    \"stable account identity after email change and independent editor enforcement\",\n    \"revoked contributor access and publication eligibility\",\n    \"private report/image scope, invitation removal/re-invitation\",\n    \"notifications, action-needed dashboard and private data export\"\n  ]\n}\n"
+    },
+    {
+      "suite": "platform-editorial-api",
+      "exit": 0,
+      "tail": "{\n  \"at\": \"2026-10-18T08:36:39.476Z\",\n  \"passed\": 92,\n  \"archiveRows\": 421,\n  \"archiveChecksumUnchanged\": true,\n  \"scope\": \"isolated psf_platform_v1\",\n  \"productionChanged\": false\n}\n"
+    },
+    {
+      "suite": "platform-documents-api",
+      "exit": 0,
+      "tail": "{\n  \"at\": \"2026-10-18T08:36:48.618Z\",\n  \"passed\": 106,\n  \"scanner\": \"real local ClamAV; clean and EICAR paths\",\n  \"archiveRows\": 421,\n  \"archiveChecksumUnchanged\": true,\n  \"scope\": \"isolated psf_platform_v1\",\n  \"productionChanged\": false\n}\n"
+    },
+    {
+      "suite": "platform-lifecycle-api",
+      "exit": 0,
+      "tail": "{\n  \"at\": \"2026-10-18T08:36:58.273Z\",\n  \"passed\": 454,\n  \"archiveRows\": 421,\n  \"archiveChecksumUnchanged\": true,\n  \"productionChanged\": false,\n  \"scope\": \"Local lifecycle/access API checks: withdrawal, soft delete/restore, immutable versions, MFA/ownership, automatic research decisions, formatting/final minor edits, screening, rich and anchored feedback, review reminders, resubmission and anonymous previous-round access.\"\n}\n"
+    },
+    {
+      "suite": "platform-notifications-api",
+      "exit": 0,
+      "tail": "{\n  \"at\": \"2026-10-18T08:37:01.442Z\",\n  \"passed\": 86,\n  \"archiveRows\": 421,\n  \"archiveChecksumUnchanged\": true,\n  \"productionChanged\": false,\n  \"scope\": \"Local notifications, preferences, PKT digest, recipient isolation, revoked access, anonymous-review conflict/expiry, mandatory account mail, CSRF and research settings/default deadlines.\"\n}\n"
+    },
+    {
+      "suite": "platform-portal-overview-api",
+      "exit": 0,
+      "tail": "{\"passed\":true,\"checks\":93,\"checkedAt\":\"2026-10-18T08:37:02.081Z\",\"coverage\":[\"old revision requests survive newer drafts\",\"bounded oldest-first tasks with complete family counts\",\"actual published/unpublished/scheduled statuses\",\"all five review stages included in article/report In review\",\"other authors and invisible events excluded\",\"MFA and permission denial\",\"current active review tasks only, earliest deadline first\",\"reviewer author identity remains private\",\"expired invitations are closed and cannot be opened or accepted\",\"old rounds retain feedback and scores without offering write actions\",\"closed-round mutation remains denied\"],\"archiveRowsUnchanged\":421,\"archiveChecksumUnchanged\":true,\"productionChanged\":false}\n"
+    },
+    {
+      "suite": "platform-scheduling-api",
+      "exit": 0,
+      "tail": " scheduled publish failed for schedule-1792312828921-blocked-queue: The scheduled manuscript no longer has approval for this version.\n{\"passed\":true,\"checks\":116,\"archiveRowsUnchanged\":421,\"archiveChecksumUnchanged\":true,\"coverage\":[\"future schedule with approved frozen snapshot\",\"CSRF/MFA/family/self/co-author/reviewer denials\",\"single-row scheduling and stable publication identity after cancellation\",\"private images and authenticated previews before first publication\",\"author/list state and schedule time\",\"cancellation returns to review and requires approval again\",\"legacy status routes cannot bypass initial workflow\",\"due/manual publish synchronise post and research workflow atomically\",\"frozen publication revision and public image alt text\",\"one author publication email and complete timeline\",\"stale approval cannot publish\",\"removed private image references limited to Super Admin\"]}\n"
+    },
+    {
+      "suite": "platform-content-management-api",
+      "exit": 0,
+      "tail": "{\"passed\":true,\"checks\":127,\"archiveRowsUnchanged\":421,\"archiveChecksumUnchanged\":true,\"coverage\":[\"all421 archive records discoverable with original preview dates/text\",\"one item per linked submission/publication\",\"family/MFA/reviewer/CSRF/self/co-author denial\",\"research identity suppression in views and search\",\"PKT inclusive dates and pending-first stable pagination\",\"version conflict and concurrent unpublish\",\"public HTML/API410 with preserved record\",\"author dashboard reflects unpublish/scheduled states without changing workflow approval\",\"approved snapshot retained across republication and scheduler\",\"JSONB key order does not falsely flag unpublished changes\",\"publish revisions record the approved snapshot\",\"corrections append once with audit history\"]}\n"
+    },
+    {
+      "suite": "platform-publication-api",
+      "exit": 0,
+      "tail": "{\n  \"at\": \"2026-10-18T08:41:18.736Z\",\n  \"passed\": 93,\n  \"archiveRows\": 421,\n  \"archiveChecksumUnchanged\": true,\n  \"productionChanged\": false,\n  \"coverage\": [\n    \"independent metadata editors\",\n    \"MFA/role/CSRF/stale-write denial\",\n    \"DOI format and uniqueness\",\n    \"frozen author version unchanged\",\n    \"private proof permissions\",\n    \"publisher PDF authors and page count\",\n    \"live-only download and old-URL protections\",\n    \"metadata changes update PDF and citations\",\n    \"empty DOI stays empty\"\n  ]\n}\n"
+    }
+  ],
+  "fixtureCorrections": "Scheduling positive fixtures now use real co-author consent and scanned research documents; old-case notification assertion updated. Earlier 400/failure was a stale fixture, not a weakened production check."
+}

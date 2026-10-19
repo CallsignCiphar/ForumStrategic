@@ -1,0 +1,41 @@
+{
+  "checkedAt": "2026-10-19T01:14:07.527471+00:00",
+  "passed": true,
+  "productionChanged": false,
+  "archiveRowsUnchanged": 421,
+  "fixturesRemoved": true,
+  "screenshotsShared": false,
+  "referenceFrames": {
+    "about": "17:23659",
+    "publish-with-us": "17:23896",
+    "contact": "17:24128",
+    "advertise": "17:24286"
+  },
+  "viewports": [
+    "1280x720",
+    "375x500",
+    "320x500"
+  ],
+  "evidence": [
+    "institutional-verification.json:86 assertions",
+    "page-cms-build-verification.json:272 assertions",
+    "page-cms-expanded-verification.json:420 assertions",
+    "page-cms-legal-verification.json:132 assertions",
+    "security-headers-verification.json:251 assertions"
+  ],
+  "browser": [
+    "About mission, editorial sections, pillars, desks and real counts compared with the actual signed-in Figma export.",
+    "Publish compact hero, two tracks, full-width phone actions, editorial/research steps and expandable FAQ compared with Figma.",
+    "Contact six routing cards, reason-prefill navigation, required-field focus and error spacing; no hard-coded response promise.",
+    "Advertise audience cards, eight placement cards, enquiry anchor, 375px form and expanded FAQ; no floating control covers mobile content.",
+    "CMS invalid threshold below5 blocks save; saved1000 threshold hides the item count while qualified research remains.",
+    "Optional timeline exists in a private draft preview only and fits the mobile embedded preview.",
+    "Manual audience statistics without provenance rejected; source/period/metric saved and private preview verified.",
+    "Unverified timeline/funding/length/audience claims stay hidden in defaults."
+  ],
+  "remaining": [
+    "Q01-Q03 comprehensive state/cross-browser acceptance",
+    "Production Turnstile/email/provider/staging activation",
+    "Owner approval for optional factual claims"
+  ]
+}

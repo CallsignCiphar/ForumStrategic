@@ -1,0 +1,8 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+const plan=JSON.parse(await fs.readFile('../docs/platform-v1/archive-redirect-import.json','utf8'));
+assert.equal(plan.mappings.length,421);
+const origin='http://www.localhost:3001',results:any[]=[];let next=0;
+async function worker(){while(next<plan.mappings.length){const item=plan.mappings[next++];const r=await fetch(origin+item.fromPath,{method:'HEAD',redirect:'manual',signal:AbortSignal.timeout(60000)}),location=r.headers.get('location');const target=location?new URL(location).pathname:'';let destinationStatus=0,metadata=false;if(r.status===301&&target===item.toPath){const page=await fetch(origin+item.toPath,{redirect:'manual',signal:AbortSignal.timeout(60000)});destinationStatus=page.status;const html=await page.text();metadata=html.includes('property="og:image"')&&html.includes('rel="canonical" href="'+origin+item.toPath+'"')&&!html.includes('NEXT_HTTP_ERROR_FALLBACK');}results.push({from:item.fromPath,to:item.toPath,status:r.status,destinationStatus,metadata,correctDestination:target===item.toPath});}}
+await Promise.all(Array.from({length:4},worker));const failures=results.filter(r=>r.status!==301||r.destinationStatus!==200||!r.correctDestination||!r.metadata);
+const report={checkedAt:new Date().toISOString(),scope:'All recovered original URL paths, on the local replacement host. External legacy-domain DNS/TLS remains a release check.',count:results.length,passed:results.length-failures.length,failures,productionChanged:false};await fs.writeFile('../docs/platform-v1/archive-redirect-crawl.json',JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report));assert.equal(failures.length,0);

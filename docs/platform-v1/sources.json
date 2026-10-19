@@ -1,0 +1,33 @@
+{
+  "received": "2026-10-17",
+  "documents": [
+    {
+      "file": "PSF-FRD-User-Flows (1).docx",
+      "sha256": "e6a45b0f76e73635c474d270fdc8fdbb0658753d71b07f62ab1358bb4e43940c",
+      "bytes": 5944932
+    },
+    {
+      "file": "PSF-FRD-User-Flows.md",
+      "sha256": "f19aac15f4d01dcbcccb3186a59b5f38190a25eb19c3af84419c0977b4649035",
+      "bytes": 224920
+    },
+    {
+      "file": "PSF-Flow-Diagrams-and-ERD.md",
+      "sha256": "2e34a0b5022c71bb1088f8cefbae969c910039ac8f522195acd32a49fdd3394a",
+      "bytes": 46924
+    },
+    {
+      "file": "PSF-Flow-Diagrams.pdf",
+      "sha256": "7c44b75160ad4c4d9d4c466c2651025d3c4c75b8fd3f14fad8fbad2d8017b10b",
+      "bytes": 2183953
+    },
+    {
+      "file": "PSF-Platform-Feature-Map.pdf",
+      "sha256": "de726a1ecc35e79e7be4f8fd2edffe6312c731e43b8d520b51a5ab1eae9a22d3",
+      "bytes": 543016
+    }
+  ],
+  "figma": "https://www.figma.com/design/AUi0jj4vAQonsR3jD7vA7a/Untitled?node-id=0-1",
+  "prototype": "https://psf-prototype.vercel.app/",
+  "tokens": "https://psf-prototype.vercel.app/Tokens"
+}

@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "checks": 65,
+  "archiveRowsUnchanged": 421,
+  "archiveChecksumUnchanged": true,
+  "checkedAt": "2026-10-17T12:50:49.594Z",
+  "coverage": [
+    "current password and MFA",
+    "CSRF and anonymous denial",
+    "email remains unchanged until verified",
+    "session-bound OTP",
+    "five committed failed attempts",
+    "expiry, replacement and replay denial",
+    "concurrent verification single-use",
+    "existing and blocked addresses",
+    "hashed codes",
+    "private data export",
+    "old/new address notices",
+    "other-session and reset-token revocation",
+    "password change invalidates pending email",
+    "optional MFA disable, mandatory denial and recovery invalidation"
+  ]
+}

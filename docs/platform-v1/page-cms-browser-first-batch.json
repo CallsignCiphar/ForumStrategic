@@ -1,0 +1,28 @@
+{
+  "checkedAt": "2026-10-18",
+  "status": "partial",
+  "productionChanged": false,
+  "passed": [
+    "Anonymous direct URL redirects to sign-in and retains destination",
+    "Mandatory staff MFA challenge and success",
+    "Page list search/empty/reset/draft filter",
+    "Save draft and actual private page preview",
+    "Publication requires a reason and records a revision",
+    "Unsaved-link navigation Keep editing preserves input",
+    "Stale save rejected; explicit reload confirmation restores server state",
+    "Restore creates a draft without publishing"
+  ],
+  "issuesFixedPendingRecheck": [
+    "Short-screen action bar partly below viewport; changed mobile controls to fixed bottom bar with reserved space"
+  ],
+  "open": [
+    "Complete expanded templates and uploads",
+    "Browser-history dirty guard",
+    "Final visual and production builds"
+  ],
+  "fixtureCleanup": {
+    "complete": true,
+    "archiveRows": 421,
+    "archiveChecksumUnchanged": true
+  }
+}

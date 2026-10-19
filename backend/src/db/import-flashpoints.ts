@@ -6,7 +6,7 @@
  * Safe to re-run: existing flashpoints (and editors' changes) are never overwritten.
  */
 import { pool, db, schema } from "@/db/client";
-import { FLASHPOINTS } from "../../../frontend/src/mock/flashpoints";
+import { FLASHPOINTS } from "./fixtures/flashpoints";
 
 let added = 0;
 for (const f of FLASHPOINTS) {

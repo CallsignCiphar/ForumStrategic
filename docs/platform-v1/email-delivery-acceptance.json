@@ -1,0 +1,28 @@
+{
+  "checkedAt": "2026-10-19T00:17:46.062898+00:00",
+  "scope": "Local Q05 delivery and private diagnostics",
+  "passed": true,
+  "productionChanged": false,
+  "archiveRowsUnchanged": 421,
+  "api": 104,
+  "regressions": {
+    "campaigns": 267,
+    "notifications": 86,
+    "securityNotices": 113,
+    "invitations": 146,
+    "securityHeaders": 251
+  },
+  "browser": [
+    "Desktop1280 and phone375x844/320x500: MFA, private delivery diagnostics, original account access and warning",
+    "Real API outage: visible retry and successful refresh after recovery",
+    "Fixed adjacent settings panels; full-width phone refresh control; no outer-page horizontal overflow in inspected states"
+  ],
+  "builds": [
+    "API and website production builds pass",
+    "Four app typechecks passed after mail changes"
+  ],
+  "limits": [
+    "Production provider/domain, real signed feedback and inbox placement remain pending",
+    "Unused CSS prefetch warnings remain in Q03"
+  ]
+}

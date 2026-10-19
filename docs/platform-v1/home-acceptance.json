@@ -1,0 +1,30 @@
+{
+  "checkedAt": "2026-10-19T01:14:07.527471+00:00",
+  "passed": true,
+  "productionChanged": false,
+  "archiveRowsUnchanged": 421,
+  "fixturesRemoved": true,
+  "screenshotsShared": false,
+  "reference": "Actual Figma public-home frame and retained prototype/token measurements",
+  "viewports": [
+    "1280x720",
+    "375x500",
+    "320x500"
+  ],
+  "evidence": [
+    "home-composition-verification.json:21 API assertions",
+    "archive-author-verification.json:19 assertions",
+    "profiles166 regression; fresh API/site builds and four typechecks"
+  ],
+  "browser": [
+    "Separate Most read five-item ranking and chronological eight-item Just published; full desktop DOM has no overflow.",
+    "Featured report and two compact reports retain readable cover fallbacks, category links and one section divider.",
+    "Real thresholded research statistics and four process steps have separate padded rules at desktop and375x500.",
+    "Research Submit action reaches the proper research application/sign-in path.",
+    "Original Taimur Hassan public bibliography remains accessible despite unrelated same-slug account.",
+    "Cleaned fixture homepage has no synthetic publications or undersized research statistics."
+  ],
+  "remaining": [
+    "Whole-platform Q01-Q08, including live provider and staging acceptance"
+  ]
+}

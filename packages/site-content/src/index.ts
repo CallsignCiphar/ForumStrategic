@@ -1,0 +1,47 @@
+import {ABOUT_TEMPLATE,institutionalTemplate} from './institutional';
+import {ADDITIONAL_PAGE_TEMPLATES} from './templates';
+import {POLICIES,type PolicyBlock} from './policies';
+export type ImageValue={mediaId:string;alt:string;mediaVersion?:number};
+export type LinkValue={label:string;href:string};
+export type FieldValue=string|number|boolean|ImageValue|null|{[key:string]:FieldValue}|FieldValue[];
+export type ContentField={key:string;label:string;kind:'text'|'richtext'|'image'|'link'|'list'|'toggle'|'number';hint?:string;min?:number;max?:number;fields?:ContentField[];ratio?:number;minWidth?:number;minHeight?:number;exactWidth?:number;exactHeight?:number;mimes?:string[]};
+export type ContentSection={key:string;label:string;optional?:boolean;fields:ContentField[]};
+export type PageDocument={seo:{title:string;description:string;shareImage:ImageValue|null};fields:Record<string,FieldValue>};
+export type PageTemplate={key:string;name:string;path:string;policy?:boolean;sections:ContentSection[];defaults:PageDocument};
+export type PageStatistics={items:{label:string;value:string}[];period:string;source:string};
+export type PageSnapshot={statistics?:PageStatistics|null;key:string;version:number;content:PageDocument;publishedAt:string|null;preview:boolean;media:Record<string,{url:string;width:number|null;height:number|null;focalPoint?:{x:number;y:number}}>};
+const text=(key:string,label:string,max=200,min=1):ContentField=>({key,label,kind:'text',max,min});
+const rich=(key:string,label:string):ContentField=>({key,label,kind:'richtext',min:1,max:30000,hint:'Paragraphs, **bold**, [links](https://…), bullet lists, > notes and tables. HTML and scripts are not supported.'});
+const list=(key:string,label:string,fields:ContentField[],max=30,min=0):ContentField=>({key,label,kind:'list',fields,max,min});
+const heroFields=[text('eyebrow','Eyebrow',80,0),text('title','Title',160),text('accent','Title accent',160,0),text('lede','Introduction',600)];
+export function blocksToRichText(blocks:PolicyBlock[]):string{return blocks.map(b=>typeof b==='string'?b:'list'in b?b.list.map(v=>'- '+v).join('\n'):'note'in b?'> '+b.note:'| '+b.table.head.join(' | ')+' |\n| '+b.table.head.map(()=>'---').join(' | ')+' |\n'+b.table.rows.map(row=>'| '+row.join(' | ')+' |').join('\n')).join('\n\n');}
+export function richTextToBlocks(value:string):PolicyBlock[]{return value.split(/\n\s*\n/).filter(Boolean).map(group=>{const lines=group.split('\n');if(lines.every(v=>v.startsWith('- ')))return{list:lines.map(v=>v.slice(2))};if(group.startsWith('> '))return{note:group.slice(2)};if(lines.length>=2&&lines[0].startsWith('|')&&/^\|(?:\s*:?-{3,}:?\s*\|)+$/.test(lines[1])){const cells=(s:string)=>s.replace(/^\||\|$/g,'').split('|').map(v=>v.trim());const head=cells(lines[0]),rows=lines.slice(2).map(cells);if(rows.every(row=>row.length===head.length))return{table:{head,rows}};}return group;});}
+function simple(key:string,name:string,path:string,eyebrow:string,title:string,lede:string,extra:ContentSection[]=[],values:Record<string,FieldValue>={}):PageTemplate{return{key,name,path,sections:[{key:'hero',label:'Page introduction',fields:heroFields},...extra],defaults:{seo:{title:name,description:lede,shareImage:null},fields:{eyebrow,title,accent:'',lede,...values}}};}
+const policyTemplates:PageTemplate[]=POLICIES.map(p=>({key:p.slug,name:p.title,path:'/'+p.slug,policy:true,sections:[{key:'intro',label:'Policy introduction',fields:[text('title','Title',160),text('kicker','Eyebrow',80),text('summary','Summary',1000)]},{key:'inShort',label:'At a glance',fields:[list('inShort','Summary points',[text('text','Point',1000)],12,1)]},{key:'body',label:'Policy text',fields:[list('sections','Sections',[text('id','Section anchor',80),text('title','Heading',180),rich('body','Content')],60,1)]}],defaults:{seo:{title:p.title,description:p.summary,shareImage:null},fields:{title:p.title,kicker:p.kicker,summary:p.summary,inShort:p.inShort.map(text=>({text})),sections:p.sections.map(s=>({id:s.id,title:s.title,body:blocksToRichText(s.body)}))}}}));
+export const PAGE_TEMPLATES:PageTemplate[]=[
+ ...policyTemplates,
+ ...ADDITIONAL_PAGE_TEMPLATES.map(institutionalTemplate),
+ ABOUT_TEMPLATE,
+ simple('videos','Videos','/videos','PSF on YouTube','Videos','Analysis, conversations and explainers from Pakistan Strategic Forum.',[{key:'actions',label:'Channel action',fields:[text('subscribeLabel','Subscribe label',60)]}],{subscribeLabel:'Subscribe on YouTube'}),
+ simple('where-we-are','Where We Are','/where-we-are','Stay connected','Where We Are','Follow Pakistan Strategic Forum on our official channels.'),
+];
+export const pageTemplate=(key:string)=>PAGE_TEMPLATES.find(t=>t.key===key);
+export const copyDocument=(key:string):PageDocument=>{const template=pageTemplate(key);if(!template)throw Error('Unknown page template');return structuredClone(template.defaults);};
+export function pageMediaIds(content:PageDocument):string[]{const ids=new Set<string>();function visit(v:unknown){if(!v||typeof v!=='object')return;if('mediaId'in v&&typeof v.mediaId==='string')ids.add(v.mediaId);for(const x of Object.values(v))visit(x);}visit(content);return [...ids].sort();}
+export function changedPageFields(before:PageDocument,after:PageDocument){return [...new Set([...Object.keys(before.fields),...Object.keys(after.fields)])].filter(k=>JSON.stringify(before.fields[k])!==JSON.stringify(after.fields[k])).concat(JSON.stringify(before.seo)!==JSON.stringify(after.seo)?['SEO']:[]);}
+
+/** Navigation and footer have a separate permission from editorial page copy. */
+export const pageEditPermission=(key:string):'cms.edit'|'navigation.manage'=>key==='navigation'||key==='footer'?'navigation.manage':'cms.edit';
+
+export const pageImageKey=(value:ImageValue)=>value.mediaId+(value.mediaVersion?':'+value.mediaVersion:'');
+export function pageMediaRefs(content:PageDocument):ImageValue[]{const refs=new Map<string,ImageValue>();function visit(v:unknown){if(!v||typeof v!=='object')return;if('mediaId'in v&&typeof v.mediaId==='string'){const image=v as ImageValue;refs.set(pageImageKey(image),image);}for(const x of Object.values(v))visit(x);}visit(content);return [...refs.values()];}
+
+/** Add new template fields to old saved documents without rewriting their historical content. */
+export function completePageDocument(key:string,stored:PageDocument|null|undefined):PageDocument{
+ const defaults=copyDocument(key);if(!stored)return defaults;
+ const fields={...defaults.fields,...stored.fields};
+ // Images added to an existing repeatable list are optional, including historical revisions.
+ const complete=(f:ContentField,v:FieldValue):FieldValue=>f.kind==='list'&&Array.isArray(v)?v.map(row=>{const item={...(row as Record<string,FieldValue>)};for(const child of f.fields||[]){if(child.kind==='image'&&item[child.key]===undefined)item[child.key]=null;else if(child.kind==='list')item[child.key]=complete(child,item[child.key]);}return item;}):v;
+ for(const f of pageTemplate(key)!.sections.flatMap(s=>s.fields))fields[f.key]=complete(f,fields[f.key]);
+ return{...stored,fields};
+}

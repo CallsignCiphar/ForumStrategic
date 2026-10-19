@@ -1,0 +1,17 @@
+import worldMap from '../../../shared/data/analytics-world-map.json';
+import sharp from 'sharp';
+import type {AnalyticsSection} from '@psf/contracts';
+import {bad} from './http';
+const escape=(v:unknown)=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&apos;');
+/** A fixed local SVG, generated only from the authorized report; no remote image/font references. */
+export async function analyticsChartPng(section:AnalyticsSection,from:string,to:string){
+ if(!section.chart)throw bad('This table does not have a chart. Choose CSV.');
+ if(section.id==='country'){
+  const counts=new Map(section.rows.map(r=>[String(r.code),Number(r.visitors)])),max=Math.max(1,...counts.values()),tones=['#E6EDE7','#91B99A','#38784A','#04411F'];const outlines=worldMap.countries.map(c=>{const n=counts.get(c.code)||0;return `<path d="${c.path}" fill="${n?tones[Math.min(3,Math.floor(n/max*3))]:'#F5F4F0'}" stroke="#D0CEC7" stroke-width=".5"/>`;}).join('');
+  return sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="760"><rect width="1100" height="760" fill="#fff"/><g font-family="Arial,sans-serif" fill="#14171A"><text x="40" y="45" font-size="15">PAKISTAN STRATEGIC FORUM · ANALYTICS</text><text x="40" y="82" font-size="25">Daily unique visitors by country</text><text x="40" y="110" font-size="14">${escape(from)} – ${escape(to)} · PKT</text><g transform="translate(40,150) scale(1.25)">${outlines}</g><text x="40" y="685" font-size="14">Darker green indicates more measured visits. Exact counts, including unknown, are in CSV.</text><text x="40" y="716" font-size="12">Source: PSF first-party measurement. Natural Earth boundaries are illustrative, not a statement of sovereignty.</text><text x="40" y="738" font-size="12">Consented traffic only. Approximate country lookup.</text></g></svg>`)).png().toBuffer();
+ }
+ const {label,value}=section.chart,rows=section.rows.slice(0,20),max=Math.max(1,...rows.map(r=>Number(r[value])||0)),height=Math.max(300,180+rows.length*42);
+ const bars=rows.map((r,i)=>{const number=Number(r[value])||0,name=String(r[label]||'Unknown');return `<g transform="translate(0,${130+i*42})"><text x="285" y="19" text-anchor="end" fill="#14171A" font-size="14">${escape(name.length>32?name.slice(0,31)+'…':name)}</text><rect x="305" width="${Math.max(0,number)/max*570}" height="28" rx="3" fill="#04411F"/><text x="${320+Math.max(0,number)/max*570}" y="19" fill="#14171A" font-size="14">${escape(number.toLocaleString('en-GB',{maximumFractionDigits:2}))}</text></g>`;}).join('');
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="${height}" role="img"><rect width="1100" height="${height}" fill="#fff"/><g font-family="Arial,sans-serif"><text x="40" y="40" font-size="15" fill="#5A6169">PAKISTAN STRATEGIC FORUM · ANALYTICS</text><text x="40" y="76" font-size="25" fill="#14171A">${escape(section.title)}</text><text x="40" y="104" font-size="14" fill="#5A6169">${escape(from)} – ${escape(to)} · PKT · ${escape(section.columns.find(c=>c.key===value)?.label||value)}</text>${bars}${rows.length?'':'<text x="40" y="160" font-size="18">No measurements in this period.</text>'}<text x="40" y="${height-22}" font-size="12" fill="#5A6169">Consented traffic only. Up to 20 categories shown; CSV contains the full table.</text></g></svg>`;
+ return sharp(Buffer.from(svg),{limitInputPixels:20_000_000}).png().toBuffer();
+}

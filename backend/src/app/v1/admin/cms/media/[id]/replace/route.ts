@@ -1,0 +1,1 @@
+import {z} from 'zod';import {api} from '@/server/route';import {ok} from '@/server/http';import {replaceMedia} from '@/server/media-library';export const POST=api<{id:string}>(async(req,{params})=>ok(await replaceMedia(req,z.uuid().parse(params.id))));

@@ -1,0 +1,50 @@
+[
+  {
+    "test": "platform-search-api",
+    "exitCode": 0,
+    "seconds": 9.78,
+    "log": "/tmp/psf-search-final-platform-search-api.log"
+  },
+  {
+    "test": "platform-public-browse-api",
+    "exitCode": 0,
+    "seconds": 0.76,
+    "log": "/tmp/psf-search-final-platform-public-browse-api.log"
+  },
+  {
+    "test": "platform-coverage-api",
+    "exitCode": 0,
+    "seconds": 1.04,
+    "log": "/tmp/psf-search-final-platform-coverage-api.log"
+  },
+  {
+    "test": "platform-profiles-api",
+    "exitCode": 0,
+    "seconds": 2.48,
+    "log": "/tmp/psf-search-final-platform-profiles-api.log"
+  },
+  {
+    "test": "platform-publication-editing-api",
+    "exitCode": 0,
+    "seconds": 2.58,
+    "log": "/tmp/psf-search-final-platform-publication-editing-api.log"
+  },
+  {
+    "test": "platform-related-api",
+    "exitCode": 0,
+    "seconds": 0.27,
+    "log": "/tmp/psf-search-final-platform-related-api.log"
+  },
+  {
+    "test": "platform-public-freshness-http",
+    "exitCode": 0,
+    "seconds": 3.95,
+    "log": "/tmp/psf-search-final-platform-public-freshness-http.log"
+  },
+  {
+    "test": "platform-search-performance",
+    "exitCode": 0,
+    "seconds": 29.95,
+    "log": "/tmp/psf-search-final-platform-search-performance.log"
+  }
+]

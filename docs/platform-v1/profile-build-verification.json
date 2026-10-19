@@ -1,0 +1,27 @@
+{
+  "checkedAt": "2026-10-18T18:37:29.454225+00:00",
+  "typechecks": {
+    "backend": "passed",
+    "frontend": "passed",
+    "portal": "passed",
+    "cms": "passed"
+  },
+  "productionBuilds": {
+    "backend": "passed",
+    "frontend": "passed"
+  },
+  "localProductionApiAssertions": {
+    "profiles": 157,
+    "userAdministration": 112,
+    "applicationReview": 93,
+    "publicationFreshness": 206,
+    "coauthors": 230
+  },
+  "localDevelopmentApiAssertions": {
+    "identityAndSignupPhoto": 83,
+    "accountBan": 102
+  },
+  "productionVerificationDependency": "Production signup correctly returns503 when anti-bot verification is not configured. No production bypass introduced.",
+  "archiveRowsUnchanged": 421,
+  "productionChanged": false
+}

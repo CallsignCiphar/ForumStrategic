@@ -1,0 +1,19 @@
+{
+  "checkedAt": "2026-10-19T00:18:18.792Z",
+  "passed": true,
+  "checks": 50,
+  "archiveRowsUnchanged": 421,
+  "productionChanged": false,
+  "scope": [
+    "same-process and cross-connection exclusion",
+    "due interval, crashed-run recovery and success reset",
+    "failed, stalled, overdue, pending and unconfigured states",
+    "no task error contents retained",
+    "private monitor, MFA, current permissions and maintenance boundaries"
+  ],
+  "remaining": [
+    "external uptime/alert delivery",
+    "new-schema restore rehearsal",
+    "production job observation and provider readiness"
+  ]
+}

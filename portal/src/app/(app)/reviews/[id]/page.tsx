@@ -9,7 +9,7 @@ import { Card, PageHeader } from "@/components/ui";
 import { api, ApiError, fmtDate, SITE_URL } from "@/lib/api";
 import { useApi } from "@/lib/session";
 
-type R = { id: string; status: string; dueAt: string | null; submissionId: string; recommendation: string | null; commentsToAuthor: string | null; commentsToEditor: string | null; submission: { id: string } };
+type R = { draftRevision:number; scores:Record<string,number>|null; id: string; status: string; dueAt: string | null; submissionId: string; recommendation: string | null; commentsToAuthor: string | null; commentsToEditor: string | null; submission: { id: string } };
 const RECS = [["accept", "Accept"], ["minor_revisions", "Minor revisions"], ["major_revisions", "Major revisions"], ["reject", "Reject"]] as const;
 
 export default function ReviewWorkspace() {
@@ -18,6 +18,7 @@ export default function ReviewWorkspace() {
   const list = useApi<{ reviews: R[] }>("/reviews");
   const r = list.data?.reviews.find((x) => x.id === id);
   const sub = useApi<{ submission: SubView }>(r ? `/submissions/${r.submissionId}` : null);
+  const [scores,setScores]=useState<Record<string,number>>({});
   const [rec, setRec] = useState<string>("");
   const [toAuthor, setToAuthor] = useState("");
   const [toEditor, setToEditor] = useState("");
@@ -35,10 +36,10 @@ export default function ReviewWorkspace() {
       {r.status === "invited" && (
         <Card>
           <p style={{ marginBottom: 12 }}>The editors invite you to review this manuscript. Please accept only if you have no conflict of interest and can finish by the due date.</p>
-          <div className="row-gap">
-            <button className="btn btn-primary" onClick={() => send({ action: "accept" }).then(() => toast("Invitation accepted")).catch(() => undefined)}>Accept invitation</button>
-            <button className="btn btn-ghost" onClick={() => setDecline(true)}>Decline</button>
-          </div>
+          <form method="post" className="row-gap" onSubmit={e=>{e.preventDefault();send({ action:"accept",declaration:true }).then(()=>toast("Invitation accepted")).catch(()=>undefined);}}><label className="check"><input type="checkbox" required/>I have no conflict of interest with this paper.</label>
+            <button className="btn btn-primary" type="submit">Accept invitation</button>
+            <button className="btn btn-ghost" type="button" onClick={() => setDecline(true)}>Decline</button>
+          </form>
         </Card>
       )}
       <div className="review-layout" style={{ marginTop: 16 }}>
@@ -46,10 +47,11 @@ export default function ReviewWorkspace() {
         <div className="stack">
           {r.status === "accepted" && (
             <Card title="Your review">
-              <form className="form" onSubmit={(e) => { e.preventDefault(); send({ action: "submit", recommendation: rec, commentsToAuthor: toAuthor, commentsToEditor: toEditor || undefined, declaration: true }).then(() => toast("Review submitted", "Thank you — the editor has been notified.")).catch(() => undefined); }}>
+              <form method="post" className="form" onSubmit={(e) => { e.preventDefault(); send({ action: "submit", draftRevision:r.draftRevision, scores, recommendation: rec, commentsToAuthor: toAuthor, commentsToEditor: toEditor || undefined, declaration: true }).then(() => toast("Review submitted", "Thank you — the editor has been notified.")).catch(() => undefined); }}>
                 <fieldset><legend className="field-label">Recommendation</legend>
                   <div className="rec-grid">{RECS.map(([k, l]) => <button key={k} type="button" className={`rec rec-${k.split("_")[0]}`} aria-pressed={rec === k} onClick={() => setRec(k)}>{l}</button>)}</div>
                 </fieldset>
+                <fieldset><legend>Review scores</legend>{[["originality","Originality"],["methodology","Methodological rigour"],["evidence","Evidence"],["clarity","Clarity"],["relevance","Relevance"]].map(([key,label])=><label key={key}>{label}<select required value={scores[key]||""} onChange={e=>setScores({...scores,[key]:Number(e.target.value)})}><option value="">Choose score</option>{[1,2,3,4,5].map(n=><option key={n}>{n}</option>)}</select></label>)}</fieldset>
                 <label>Comments to the author <span className="small muted">— shared anonymously; be specific and constructive</span>
                   <textarea rows={10} value={toAuthor} onChange={(e) => setToAuthor(e.target.value)} minLength={100} required />
                 </label>
@@ -79,7 +81,7 @@ export default function ReviewWorkspace() {
           </Card>
         </div>
       </div>
-      {decline && <ActionDialog title="Decline this review?" confirm="Decline" tone="warn" needNote="optional" notePlaceholder="Optional — e.g. a conflict of interest, or suggest another reviewer" onClose={() => setDecline(false)} onConfirm={(n) => send({ action: "decline", note: n || undefined }).then(() => toast("Declined"))} />}
+      {decline && <ActionDialog title="Decline this review?" confirm="Decline" tone="warn" needNote={true} notePlaceholder="For example, a conflict of interest, or suggest another reviewer" onClose={() => setDecline(false)} onConfirm={(n) => send({ action: "decline", note: n || undefined }).then(() => toast("Declined"))} />}
     </>
   );
 }

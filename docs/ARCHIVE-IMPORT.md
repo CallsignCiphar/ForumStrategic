@@ -202,3 +202,13 @@ Evidence: [`deployment-verification-2026-10-09.json`](deployment-verification-20
 - A pre-refresh combined file backup is retained under `/root/backups/psf/psf-files-20261009T011335Z.tar.gz` with the existing daily pruning policy. `posts.old` and `catalog.old` retain the previous active archive for rollback. A temporary preflight DB snapshot was removed after exact unchanged-row verification; the existing daily Coolify database backups remain enabled with 30-copy/30-day retention.
 
 Evidence: [`archive-refresh-verification-2026-10-09.json`](archive-refresh-verification-2026-10-09.json); status **H12**. The compatibility folders are intentional until an explicit canonical-slug/redirect migration reconciles the verified duplicate captures.
+
+### Platform v1 publication freshness (18 October2026, local implementation)
+
+The file archive retains its loader TTL. Database publication, authorship, media and taxonomy commits are detected across API/scheduler processes using compact row-version fingerprints before serving the merged snapshot. Rebuilds verify the revision again before installation; unchanged requests reuse the parsed snapshot. Status/date guards remain in place, and database failures do not disclose an unverified snapshot. This removes the old15-second window for a newly published item or an updated published title. Production deployment and performance gates are tracked separately.
+
+### Platform v1 redirect and editorial inventory (19 October 2026, local acceptance)
+
+After the archive is mounted and registered, run `tsx src/db/import-redirects.ts` as a dry run, then `tsx src/db/import-redirects.ts --apply --report=/private/report.json` during the approved release. It derives exact source paths from recovered provenance, inserts absent mappings and preserves existing redirects. The local import created421 mappings without changing any article row. Conflicts require review; never overwrite managed redirects or article slugs. Verify the old hostname's ownership, DNS and TLS before expecting cross-host redirects.
+
+`tsx src/db/audit-archive.ts --report=/private/archive-inventory.json` is read-only and records source categories, confirmed locations, image references/checksums and missing attribution. Current local evidence is in `platform-v1/archive-editorial-inventory.json`. Missing source images or credits must be recovered/licensed/verified rather than invented. The new public UI does not label retained articles as recovered or migrated. Archive format labels remain article-family records across staff and public paths.

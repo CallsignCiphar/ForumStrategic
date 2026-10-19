@@ -1,0 +1,24 @@
+{
+  "checkedAt": "2026-10-19T01:46:10.241Z",
+  "passed": true,
+  "origin": "http://www.localhost:3001",
+  "checks": {
+    "articleJavaScript": {
+      "bytes": 165256,
+      "limitBytes": 170000,
+      "passed": true,
+      "legacyNomoduleExcluded": true,
+      "basis": "Document script references before interaction"
+    },
+    "globeGeometry": {
+      "bytes": 125919,
+      "limitBytes": 150000,
+      "passed": true
+    },
+    "initialHome": {
+      "geometryInlined": false,
+      "passed": true
+    }
+  },
+  "measurement": "Production HTTP resources compressed independently with gzip level9; initial modern-browser scripts. Local lab, not field INP/p75."
+}

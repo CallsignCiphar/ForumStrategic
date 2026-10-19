@@ -1,0 +1,11 @@
+{
+  "checkedAt": "2026-10-19T02:25:01.089Z",
+  "passed": true,
+  "checks": 17,
+  "migrations": 66,
+  "isolatedDockerCluster": true,
+  "loopbackOnly": true,
+  "secondMigrationUnchanged": true,
+  "existingRoleRefused": true,
+  "productionChanged": false
+}

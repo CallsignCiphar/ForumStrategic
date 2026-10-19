@@ -1,4 +1,6 @@
-import { and, desc, eq, ilike, ne, or, sql } from "drizzle-orm";
+import {cmsVisiblePosts} from "@/server/publication-access";
+import { isSuperAdmin } from "@/server/publication-authors";
+import { and, desc, eq, ilike, isNull, ne, or, sql } from "drizzle-orm";
 import { z } from "zod";
 import { db, schema } from "@/db/client";
 import { audit } from "@/server/audit";
@@ -8,17 +10,18 @@ import { body, ok } from "@/server/http";
 import { api } from "@/server/route";
 import { requireUser } from "@/server/session";
 
-const STATUSES = ["draft", "scheduled", "published", "under_review", "archived", "deleted"] as const;
+const STATUSES = ["draft", "scheduled", "published", "under_review", "archived", "deleted", "removed_ban"] as const;
 
 /** CMS article list: every post (Portal-written, CMS-written and archive) with filters. */
 export const GET = api(async (req) => {
-  await requireUser(req, "cms.access");
+  const actor=await requireUser(req, "cms.access");
   const u = new URL(req.url);
   const status = u.searchParams.get("status");
   const source = u.searchParams.get("source");
   const q = (u.searchParams.get("q") ?? "").trim().slice(0, 100);
   let page = intParam(u.searchParams.get("page"), 1, 1, 500);
-  const where = and(
+  const visibility=and(cmsVisiblePosts(actor),isNull(schema.posts.purgedAt),isSuperAdmin(actor)?undefined:ne(schema.posts.status,"removed_ban"));
+  const where = and(visibility,
     status && (STATUSES as readonly string[]).includes(status) ? eq(schema.posts.status, status as (typeof STATUSES)[number]) : ne(schema.posts.status, "deleted"),
     source === "archive" ? eq(schema.posts.source, "archive") : source === "native" ? ne(schema.posts.source, "archive") : undefined,
     q ? or(ilike(schema.posts.title, `%${q.replace(/[%_]/g, "\\$&")}%`), ilike(schema.posts.slug, `%${q.replace(/[%_]/g, "\\$&")}%`)) : undefined,
@@ -38,14 +41,14 @@ export const GET = api(async (req) => {
     .where(sql`${schema.postPresence.lastSeen} > now() - interval '45 seconds'`) : [];
   const editing = new Map<string, string[]>();
   for (const l of live) editing.set(l.postId, [...(editing.get(l.postId) ?? []), l.name]);
-  const counts = await db.select({ status: schema.posts.status, n: sql<number>`count(*)::int` }).from(schema.posts).groupBy(schema.posts.status);
+  const counts = await db.select({ status: schema.posts.status, n: sql<number>`count(*)::int` }).from(schema.posts).where(visibility).groupBy(schema.posts.status);
   return ok({ posts: rows.map((r) => ({ ...r, editing: editing.get(r.id) ?? [] })), counts: Object.fromEntries(counts.map((c) => [c.status, c.n])), page, pageCount, total, pageSize: 50 });
 });
 
 const Create = z.object({
   title: z.string().trim().min(1).max(220),
   format: z.enum(FORMATS).default("News"),
-  topic: z.string().trim().max(40).default("national-affairs"),
+  topic: z.string().trim().max(80).default("national-affairs"),
 });
 
 /** Start a new CMS article (draft). */

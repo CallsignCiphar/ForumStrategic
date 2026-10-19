@@ -1,0 +1,1 @@
+import {api} from '@/server/route';import {ok,body} from '@/server/http';import {issuePagePreview,PagePreview} from '@/server/page-content';export const POST=api<{key:string}>(async(req,{params})=>ok(await issuePagePreview(req,params.key,await body(req,PagePreview)),{headers:{'X-Robots-Tag':'noindex, nofollow'}}));

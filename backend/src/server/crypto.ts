@@ -34,3 +34,9 @@ const signKey = () => Buffer.from(hkdfSync("sha256", secret(), "psf-salt", "psf-
 /** Stateless signature for emailed links (newsletter confirm / unsubscribe). */
 export const signValue = (purpose: string, value: string) =>
   createHmac("sha256", signKey()).update(`${purpose}:${value}`).digest("base64url").slice(0, 32);
+
+/** Dedicated key and public nonce permit audited invitation copying without storing a raw token. */
+export function invitationToken(id: string, nonce: string) {
+  const key = Buffer.from(hkdfSync("sha256", secret(), "psf-salt", "psf-invitation-token-v1", 32));
+  return createHmac("sha256", key).update(`${id}:${nonce}`).digest("base64url");
+}

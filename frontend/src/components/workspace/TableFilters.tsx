@@ -1,0 +1,19 @@
+"use client";
+import {cloneElement,useEffect,useId,useRef,useState,type ReactElement,type FormHTMLAttributes} from 'react';
+import Link from 'next/link';
+import {SlidersHorizontal} from 'lucide-react';
+import {TABLE_MODULES,tableConfig,tableViewHref} from '../../../../shared/workspace-tables';
+import {WorkspaceDialog} from './WorkspaceDialog';
+import './table-views.css';
+/** Keep presentation preferences through native GET filter forms. */
+export function TableViewFields({query}:{query:string}){
+ const sp=new URLSearchParams(query);
+ return <>{['view','columns','pageSize'].map(key=><input key={key} type="hidden" name={key} value={sp.get(key)||(key==='pageSize'?'25':'')}/>)}</>;
+}
+export function TableFilters({module,query,path,label,children}:{module:string;query:string;path?:string;label?:string;children:ReactElement<FormHTMLAttributes<HTMLFormElement>>}){
+ const [open,setOpen]=useState(false),button=useRef<HTMLButtonElement>(null),id=useId(),def=TABLE_MODULES[module],config=tableConfig(module,query);
+ const count=Object.entries(path?Object.fromEntries([...new URLSearchParams(query)].filter(([key])=>!['family','page'].includes(key)).map(([key,value])=>[key,[value]])):config.filters).filter(([k,v])=>!['sort','direction'].includes(k)&&v.some(s=>s&&s!=='all')).length;
+ useEffect(()=>setOpen(false),[query]);
+ useEffect(()=>{if(!open)return;const frame=requestAnimationFrame(()=>document.getElementById(id)?.querySelector<HTMLElement>('input:not([type=hidden]),select,textarea')?.focus());return()=>cancelAnimationFrame(frame);},[open,id]);
+ return <><button ref={button} className="btn btn-outline listing-filter-trigger" onClick={()=>setOpen(true)} aria-haspopup="dialog"><SlidersHorizontal size={16} aria-hidden/>Search and filters{count>0&&<span className="workspace-badge">{count} active</span>}</button>{open&&<WorkspaceDialog title={(label||def.label)+' filters'} className="workspace-filter-drawer" trigger={button.current} onClose={()=>setOpen(false)}><div className="workspace-modal-body">{cloneElement(children,{id,action:children.props.action||path||def.path,method:children.props.method||'get',className:(children.props.className||'')+' listing-filter-form'})}</div><footer className="workspace-modal-actions"><Link className="text-link" href={path||tableViewHref(module,{...config,filters:def.clearFilters||{}},new URLSearchParams(query).get('view')||undefined)}>Clear filters</Link><div className="btn-row"><button data-dialog-cancel className="btn btn-outline" onClick={()=>setOpen(false)}>Cancel</button><button type="submit" form={id} className="btn btn-primary">Apply filters</button></div></footer></WorkspaceDialog>}</>;
+}

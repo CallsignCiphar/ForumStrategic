@@ -1,0 +1,39 @@
+/** Isolated local worker exclusion, failure visibility and monitor authorization. */
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import {randomBytes,randomUUID,createHash} from 'node:crypto';
+import fs from 'node:fs/promises';
+import {runBackgroundJob,jobState,operationsStatus,closeJobConnections} from '../backend/src/server/background-jobs.ts';
+import {pool} from '../backend/src/db/client.ts';
+const require=createRequire(new URL('../backend/package.json',import.meta.url)),{Pool}=require('pg');
+const url=new URL(process.env.DATABASE_URL!);assert.equal(url.hostname,'127.0.0.1');assert.equal(url.port,'5433');assert.equal(url.pathname,'/psf_platform_v1');assert.ok(!process.env.RESEND_API_KEY);
+const db=new Pool({connectionString:process.env.DATABASE_OWNER_URL}),key='qa_ops_'+randomBytes(8).toString('hex'),spec={key,label:'Disposable QA worker',intervalMs:1000,startAfterMs:0,maxRunMs:20000,required:true},users:any[]=[],roleIds:string[]=[];
+let checks=0;const eq=(a:unknown,b:unknown,label='')=>{assert.deepEqual(a,b,label);checks++;},yes=(v:unknown,label='')=>{assert.ok(v,label);checks++;};
+const original=(await db.query("select count(*)::int n,md5(string_agg(row_to_json(p)::text,'' order by id)) digest from posts p where source='archive'")).rows[0];
+const job=async()=>(await db.query('select * from background_jobs where key=$1',[key])).rows[0];
+async function account(kind:string){const u={id:randomUUID(),token:randomBytes(32).toString('hex')};users.push(u);await db.query("insert into users(id,email,name,password_hash,email_verified_at,mfa_enabled) values($1,$2,'Local operations QA','!',now(),$3)",[u.id,key+'-'+kind+'@example.invalid',kind!=='no_mfa']);if(['super','no_mfa'].includes(kind))await db.query("insert into user_roles(user_id,role) values($1,'super_admin')",[u.id]);if(kind==='custom'){const r=randomUUID();roleIds.push(r);await db.query("insert into platform_roles(id,key,name,permissions,rank) values($1,$2,'Local operations custom',ARRAY['settings.manage'],2)",[r,key]);await db.query('insert into platform_role_grants(user_id,role_id) values($1,$2)',[u.id,r]);}await db.query("insert into sessions(user_id,token_hash,mfa_passed,expires_at,idle_expires_at) values($1,$2,true,now()+interval '1 hour',now()+interval '1 hour')",[u.id,createHash('sha256').update(u.token).digest('hex')]);return u;}
+async function http(path:string,status:number,token?:string){const r=await fetch('http://127.0.0.1:4000/v1'+path,{headers:token?{Authorization:'Bearer '+token}:{},signal:AbortSignal.timeout(20000)});eq(r.status,status,path);const t=await r.text();return {r,data:t?JSON.parse(t):null};}
+try{
+ let unblock:()=>void=()=>{},entered:()=>void=()=>{},runs=0;const gate=new Promise<void>(r=>{unblock=r}),start=new Promise<void>(r=>{entered=r});
+ const first=runBackgroundJob(spec,async()=>{runs++;entered();await gate;});await start;
+ eq((await job()).running,true);yes((await job()).heartbeat_at);eq(jobState(spec,await job()),'running');
+ eq((await runBackgroundJob(spec,async()=>{runs++;})).state,'busy');eq(runs,1);unblock();eq((await first).state,'succeeded');eq((await job()).running,false);eq(jobState(spec,await job()),'healthy');yes((await job()).succeeded_at);
+ eq((await runBackgroundJob(spec,async()=>{runs++;})).state,'not_due');eq(runs,1);
+ await db.query("update background_jobs set started_at=now()-interval '2 seconds' where key=$1",[key]);
+ const other=await db.connect();try{await other.query('select pg_advisory_lock(hashtext($1))',['psf-worker:'+key]);eq((await runBackgroundJob(spec,async()=>{runs++;})).state,'busy');eq(runs,1);}finally{await other.query('select pg_advisory_unlock(hashtext($1))',['psf-worker:'+key]);other.release();}
+ eq((await runBackgroundJob(spec,async()=>{throw Error('PRIVATE_TOKEN qa@example.invalid');})).state,'failed');eq(jobState(spec,await job()),'failed');eq((await job()).consecutive_failures,1);yes(!JSON.stringify(await job()).includes('PRIVATE_TOKEN'));yes(!JSON.stringify(await job()).includes('qa@example.invalid'));
+ await db.query("update background_jobs set started_at=now()-interval '1 day',running=true where key=$1",[key]);eq(jobState(spec,await job()),'stalled');eq((await runBackgroundJob(spec,async()=>{runs++;})).state,'succeeded');eq((await job()).consecutive_failures,0);eq((await job()).failure_code,null);
+ const healthy=await job();eq(jobState(spec,healthy,Date.now()+180000),'overdue');eq(jobState({...spec,configuration:'PSF_UNKNOWN_TEST_ONLY'},healthy),'not_configured');eq(jobState(spec,null),'pending');eq(jobState(spec,{...healthy,running:true,heartbeat_at:new Date(Date.now()-61000)}),'stalled');
+ await assert.rejects(()=>runBackgroundJob({...spec,key:'bad key'},async()=>{}));checks++;
+ const status=await operationsStatus();eq(status.jobs.length,15);yes(!status.jobs.some(j=>j.key===key));yes(!JSON.stringify(status).includes('DATABASE_URL'));yes(Object.values(status.queues).every(n=>Number.isInteger(n)&&Number(n)>=0));
+ // The monitor endpoint stays private even when maintenance is enabled.
+ await http('/health/jobs',404);await http('/health/jobs',404,'bad');
+ const env=await fs.readFile('/tmp/psf-mail-feedback.env','utf8'),secret=env.split('\n').find(l=>l.startsWith('OPS_HEALTH_TOKEN='))?.split('=')[1];yes(secret&&secret.length>=32);
+ const probe=await fetch('http://127.0.0.1:4000/v1/health/jobs',{headers:{Authorization:'Bearer '+secret}});yes([200,503].includes(probe.status));eq(probe.headers.get('cache-control'),'private, no-store');eq(probe.headers.get('referrer-policy'),'no-referrer');const monitored=await probe.json();eq(monitored.jobs.length,15);yes(!JSON.stringify(monitored).includes(secret!));
+ await http('/admin/settings/operations',401);for(const kind of ['ordinary','custom','no_mfa'])await http('/admin/settings/operations',403,(await account(kind)).token);
+ const admin=await account('super');eq((await http('/admin/settings/operations',200,admin.token)).data.jobs.length,15);
+ await db.query('delete from user_roles where user_id=$1',[admin.id]);await http('/admin/settings/operations',403,admin.token);
+ const prior=(await db.query("select * from platform_settings where key='maintenance'")).rows[0];try{await db.query("insert into platform_settings(key,value) values('maintenance',$1) on conflict(key) do update set value=excluded.value",[{enabled:true,retryAfterMinutes:10,message:'Local operations verification.'}]);await http('/health/jobs',404);const r=await fetch('http://127.0.0.1:4000/v1/health/jobs',{headers:{Authorization:'Bearer '+secret}});yes([200,503].includes(r.status));eq((await r.json()).jobs.length,15);}finally{if(prior)await db.query("update platform_settings set value=$1 where key='maintenance'",[prior.value]);else await db.query("delete from platform_settings where key='maintenance'");}
+ eq((await db.query("select count(*)::int n,md5(string_agg(row_to_json(p)::text,'' order by id)) digest from posts p where source='archive'")).rows[0],original);
+ const result={checkedAt:new Date().toISOString(),passed:true,checks,archiveRowsUnchanged:original.n,productionChanged:false,scope:['same-process and cross-connection exclusion','due interval, crashed-run recovery and success reset','failed, stalled, overdue, pending and unconfigured states','no task error contents retained','private monitor, MFA, current permissions and maintenance boundaries'],remaining:['external uptime/alert delivery','new-schema restore rehearsal','production job observation and provider readiness']};await fs.writeFile('../docs/platform-v1/operations-api-verification.json',JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result));
+}finally{await db.query('delete from background_jobs where key=$1',[key]);for(const u of users)await db.query('delete from users where id=$1',[u.id]);for(const id of roleIds)await db.query('delete from platform_roles where id=$1',[id]);await closeJobConnections();await pool.end();await db.end();}

@@ -1,0 +1,1 @@
+export default function Loading(){return <div className="workspace-loading" role="status"><span className="workspace-skeleton"/><span className="workspace-skeleton"/><p>Loading your workspace…</p></div>;}

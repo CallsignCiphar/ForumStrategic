@@ -1,0 +1,38 @@
+{
+  "checkedAt": "2026-10-18T13:45:36.983411+00:00",
+  "productionChanged": false,
+  "typechecks": [
+    "backend",
+    "frontend",
+    "portal",
+    "cms"
+  ],
+  "freshProductionBuilds": [
+    "backend",
+    "frontend"
+  ],
+  "productionChecks": {
+    "settings": 260,
+    "scheduling": 116,
+    "publicationFreshness": 206
+  },
+  "affectedRegressionChecks": {
+    "consent": 180,
+    "login": 56,
+    "accountSecurity": 65,
+    "identity": 76,
+    "notifications": 86,
+    "securityNotices": 117,
+    "readership": 257,
+    "advertising": 262,
+    "editorial": 92,
+    "inbox": 252,
+    "userManagement": 70
+  },
+  "archiveRowsUnchanged": 421,
+  "archiveChecksumUnchanged": true,
+  "limitations": [
+    "Production mail/account/channel verification remains owner configured.",
+    "Complete Figma, browser-history and deployment gates remain open."
+  ]
+}

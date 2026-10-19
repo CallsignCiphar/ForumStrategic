@@ -1,0 +1,2 @@
+import {api} from '@/server/route';import {requireUser} from '@/server/session';import {ok,forbidden} from '@/server/http';import {limit} from '@/server/rate-limit';import {overviewLive,freshAdmin} from '@/server/admin-overview';
+export const GET=api(async req=>{const actor=await requireUser(req,'dashboard.view');if(!actor.permissions.has('analytics.view'))throw forbidden();await limit('admin:live:'+actor.id,20,60);const live=await overviewLive();await freshAdmin(req,actor,'dashboard.view');return ok({asOf:new Date().toISOString(),live});});

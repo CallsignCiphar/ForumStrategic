@@ -1,0 +1,39 @@
+{
+  "checkedAt": "2026-10-18",
+  "passed": true,
+  "productionChanged": false,
+  "basis": [
+    "page-cms-browser-first-batch.json",
+    "Expanded and final production build browser passes"
+  ],
+  "viewports": [
+    "1440x1000",
+    "375x812",
+    "320x500"
+  ],
+  "passedChecks": [
+    "Anonymous direct URL retains sign-in destination; mandatory staff MFA",
+    "Page list search/empty/reset/filter; editor role sees 29 templates and navigation role sees only 2",
+    "Direct unauthorized template URLs redirect without editor data",
+    "Save, private real-page preview, publish reason, stale reload, restore-as-draft",
+    "Desktop two-column layout; no horizontal overflow at 320 or 375",
+    "Bottom action bar: 48px targets, Save/Publish y440-488 at 320x500",
+    "Safe SVG upload and library selection in earlier expanded batch",
+    "Back and Forward cancellation retain typed data; Back restores input focus; explicit Discard goes to destination",
+    "Revision pagination: earlier 20 to 25; final 20 to 24, focus moves to first newly loaded heading",
+    "Verification preview state selector; private sample card data; 48px select and 20px space after guidance",
+    "Publish confirmation focuses result notice, not removed dialog",
+    "Brand artwork resolved in publication, authentication, workspace and status views"
+  ],
+  "fixtureCleanup": {
+    "complete": true,
+    "archiveRows": 421,
+    "archiveChecksumUnchanged": true
+  },
+  "remaining": [
+    "Q01 full Figma per-state fidelity",
+    "Q02 navigation failure simulation",
+    "Q03 additional browsers, 200% zoom and performance",
+    "E02 complete media lifecycle"
+  ]
+}

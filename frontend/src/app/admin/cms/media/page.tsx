@@ -1,0 +1,3 @@
+import {privateApi,requireWorkspaceUser} from '@/lib/account-server';
+import {MediaLibrary,type MediaLibraryData} from '@/components/workspace/MediaLibrary';
+export default async function Page({searchParams}:{searchParams:Promise<Record<string,string|string[]|undefined>>}){await requireWorkspaceUser('media.manage');const values=await searchParams,p=new URLSearchParams();for(const [k,v] of Object.entries(values)){if(Array.isArray(v))v.forEach(x=>p.append(k,x));else if(v!==undefined)p.set(k,v);}return <MediaLibrary data={await privateApi<MediaLibraryData>('/admin/cms/media?'+p)} query={p.toString()}/>;}

@@ -1,0 +1,3 @@
+import {api} from '@/server/route';import {requireUser} from '@/server/session';import {body,ok} from '@/server/http';import {limit} from '@/server/rate-limit';import {listViews,createView,CreateView} from '@/server/workspace-views';
+export const GET=api(async req=>{const u=await requireUser(req);await limit('workspace-views:read:'+u.id,60,60);return ok(await listViews(u,new URL(req.url).searchParams.get('module')||undefined));});
+export const POST=api(async req=>{const u=await requireUser(req);await limit('workspace-views:write:'+u.id,40,60);const result=await createView(req,u,await body(req,CreateView,12000));return ok(result,{status:result.created?201:200});});

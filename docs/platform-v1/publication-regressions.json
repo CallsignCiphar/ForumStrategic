@@ -1,0 +1,40 @@
+{
+  "at": "2026-10-18T08:21:03.930409+00:00",
+  "results": [
+    {
+      "suite": "platform-documents-api",
+      "exit": 0,
+      "tail": "{\n  \"at\": \"2026-10-18T08:20:30.067Z\",\n  \"passed\": 106,\n  \"scanner\": \"real local ClamAV; clean and EICAR paths\",\n  \"archiveRows\": 421,\n  \"archiveChecksumUnchanged\": true,\n  \"scope\": \"isolated psf_platform_v1\",\n  \"productionChanged\": false\n}\n"
+    },
+    {
+      "suite": "platform-editorial-api",
+      "exit": 0,
+      "tail": "{\n  \"at\": \"2026-10-18T08:20:32.895Z\",\n  \"passed\": 92,\n  \"archiveRows\": 421,\n  \"archiveChecksumUnchanged\": true,\n  \"scope\": \"isolated psf_platform_v1\",\n  \"productionChanged\": false\n}\n"
+    },
+    {
+      "suite": "platform-lifecycle-api",
+      "exit": 0,
+      "tail": "{\n  \"at\": \"2026-10-18T08:20:47.411Z\",\n  \"passed\": 454,\n  \"archiveRows\": 421,\n  \"archiveChecksumUnchanged\": true,\n  \"productionChanged\": false,\n  \"scope\": \"Local lifecycle/access API checks: withdrawal, soft delete/restore, immutable versions, MFA/ownership, automatic research decisions, formatting/final minor edits, screening, rich and anchored feedback, review reminders, resubmission and anonymous previous-round access.\"\n}\n"
+    },
+    {
+      "suite": "platform-portal-overview-api",
+      "exit": 0,
+      "tail": "kedAt\":\"2026-10-18T08:20:48.065Z\",\"coverage\":[\"old revision requests survive newer drafts\",\"bounded oldest-first tasks with complete family counts\",\"actual published/unpublished/scheduled statuses\",\"all five review stages included in article/report In review\",\"other authors and invisible events excluded\",\"MFA and permission denial\",\"current active review tasks only, earliest deadline first\",\"reviewer author identity remains private\",\"expired invitations are closed and cannot be opened or accepted\",\"old rounds retain feedback and scores without offering write actions\",\"closed-round mutation remains denied\"],\"archiveRowsUnchanged\":421,\"archiveChecksumUnchanged\":true,\"productionChanged\":false}\n"
+    },
+    {
+      "suite": "platform-featured-api",
+      "exit": 0,
+      "tail": "{\"passed\":true,\"checks\":101,\"archiveRowsUnchanged\":421,\"archiveChecksumUnchanged\":true,\"coverage\":[\"permission/MFA/CSRF and private scheduled-content limits\",\"position/type/topic/time validation\",\"read-only conflict preview and exact-version replacement\",\"no overlap under concurrent requests\",\"active/holding/replacement/cancellation transitions\",\"reserved positions and within-section deduplication\",\"scheduled content stays private until publication\",\"ended placements do not revive\",\"live homepage, report, research and topic fallbacks\",\"atomic unpublish/ban removal and restricted history titles\",\"all421 archive rows unchanged\"]}\n"
+    },
+    {
+      "suite": "platform-coverage-api",
+      "exit": 0,
+      "tail": "cksumUnchanged\":true,\"coverage\":[\"all four publication families\",\"confirmed standard locations and multi-location deduplication\",\"public-only projection and research approval guard\",\"date/topic/subtopic/region/country/type filters\",\"PKT custom dates and input validation\",\"paginated location content\",\"breaking and recency states\",\"immediate unpublish/ban/expiry exclusion\",\"atomic due newsroom publication\",\"newsroom CSRF/MFA/permission/version denials and atomic audit history\",\"scheduled newsroom exclusion until committed publication\",\"newsroom removal and banned-author exclusion with public410\",\"expired newsroom remains readable until removed\",\"compact payload below150KB with fixture data\"]}\n"
+    },
+    {
+      "suite": "platform-public-freshness-http",
+      "exit": 1,
+      "tail": "8)\n      at afterConnectMultiple (node:net:1689:7) {\n    code: 'ECONNREFUSED',\n    [errors]: [\n      Error: connect ECONNREFUSED ::1:3011\n          at createConnectionError (node:net:1652:14)\n          at afterConnectMultiple (node:net:1682:16) {\n        errno: -61,\n        code: 'ECONNREFUSED',\n        syscall: 'connect',\n        address: '::1',\n        port: 3011\n      },\n      Error: connect ECONNREFUSED 127.0.0.1:3011\n          at createConnectionError (node:net:1652:14)\n          at afterConnectMultiple (node:net:1682:16) {\n        errno: -61,\n        code: 'ECONNREFUSED',\n        syscall: 'connect',\n        address: '127.0.0.1',\n        port: 3011\n      }\n    ]\n  }\n}\n\nNode.js v20.20.0\n"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "checkedAt": "2026-10-19T00:01:22.931628+00:00",
+  "passed": true,
+  "scope": "P08 preservation, loader, classification tools and access; source evidence gaps remain editorial work",
+  "productionChanged": false,
+  "inventory": "archive-editorial-inventory.json",
+  "apiReceipt": "security-boundaries-acceptance.json",
+  "browser": "Original Report label, read-only source, original31December2023 date and /articles/ URL retained; corrected Global Watch health link loaded both matching original records without saving.",
+  "remaining": {
+    "missingCardImages": 158,
+    "unmappedSourceCategories": 211,
+    "unconfirmedGeography": 421,
+    "renderedImagePlacementsWithoutExplicitCredit": 461,
+    "unavailableSourceAssetsNotRendered": 586
+  },
+  "policy": "Do not invent locations, attribution or replacement assets. All464 rendered image references exist and match recorded hashes;421 archive database rows unchanged."
+}

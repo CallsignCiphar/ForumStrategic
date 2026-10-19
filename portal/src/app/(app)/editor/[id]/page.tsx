@@ -21,11 +21,12 @@ export default function EditorSubmission() {
   const pool = useApi<{ reviewers: Reviewer[] }>(can("pipeline.assign") ? "/staff/reviewers" : null);
   const [dlg, setDlg] = useState<Dlg>(null);
   const [version, setVersion] = useState<number | undefined>();
+  const [screening,setScreening]=useState<Record<string,boolean>>({});
   const [err, setErr] = useState<string | null>(null);
   if (error) return <ErrorNote error={error} />;
   if (!data || !me) return <Loading />;
   const s = data.submission;
-  const act = async (action: string, note?: string) => { await api(`/submissions/${s.id}/actions`, { body: { action, note: note || undefined } }); await reload(); };
+  const act = async (action: string, note?: string) => { await api(`/submissions/${s.id}/actions`, { body: { action, note: note || undefined,...action==="send_to_review"?{screening}:{} } }); await reload(); };
   const st = s.status;
   const activeReviews = s.reviews.filter((r) => r.status !== "cancelled" && r.status !== "declined" && r.version === s.currentVersion);
   const invited = new Set(activeReviews.map((r) => r.reviewerId));
@@ -48,6 +49,7 @@ export default function EditorSubmission() {
       <PageHeader eyebrow={`${s.code} · ${s.type}`} title={s.title} back={{ href: can("pipeline.approve") && !can("pipeline.desk") ? "/approvals" : "/editor", label: "Back" }}
         actions={<StatusBadge status={st} />} />
       <ErrorNote error={err} />
+      {can("pipeline.assign")&&["submitted","desk_review"].includes(st)&&<Card title="Research screening"><div className="stack">{[["inScope","In scope"],["anonymised","Anonymised correctly"],["formatting","Formatting checked"],["references","References present"],["wordCount","Word count appropriate"]].map(([key,label])=><label key={key}><input type="checkbox" checked={!!screening[key]} onChange={e=>setScreening({...screening,[key]:e.target.checked})}/>{label}</label>)}</div></Card>}
       <div className="actions-inline" style={{ marginBottom: 18 }}>
         {buttons.filter((b) => b.show).map((b) => <button key={b.label} className={`btn ${b.cls ?? "btn-primary"}`} onClick={() => setDlg(b.dlg)}>{b.label}</button>)}
       </div>

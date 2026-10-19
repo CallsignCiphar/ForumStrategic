@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "checks": 127,
+  "archiveRowsUnchanged": 421,
+  "archiveChecksumUnchanged": true,
+  "suggestionReviewMs": 24,
+  "coverage": [
+    "all421 archive publications discoverable with original dates and media",
+    "four publication families and correct public paths",
+    "permission/MFA/CSRF/actor-state guards",
+    "private/future/removed/unapproved research exclusion",
+    "exact place-name suggestions require explicit confirmation",
+    "standard active locations, unique maximumfive, newsroom exactlyone",
+    "primary location selection and retained editor confirmation",
+    "optimistic versions, row locks and concurrent conflict",
+    "atomic append-only audit",
+    "immediate public map inclusion/removal",
+    "published newsroom dates preserved and expiry respected",
+    "archive post rows and original excerpts/photos remain unchanged"
+  ]
+}

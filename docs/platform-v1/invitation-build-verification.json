@@ -1,0 +1,27 @@
+{
+  "checkedAt": "2026-10-18T19:02:15.984125+00:00",
+  "productionChanged": false,
+  "typechecks": [
+    "backend",
+    "frontend",
+    "portal",
+    "cms"
+  ],
+  "builds": [
+    "backend",
+    "frontend"
+  ],
+  "assertions": {
+    "invitations": 146,
+    "profiles": 157,
+    "userAdministration": 114,
+    "productionSecurityNotices": 113,
+    "developmentIdentity": 86
+  },
+  "notes": [
+    "Identity development mode is needed for the existing local anti-bot test fixture; production protections remain fail-closed.",
+    "Final frontend navigation corrections typechecked and built; final copy stale-value clearing was included and built during I03 (role-management-build-verification.json).",
+    "ALLOW_INDEXING=false and NEXT_PUBLIC_SHOW_PREVIEW=false retained."
+  ],
+  "archiveRowsUnchanged": 421
+}

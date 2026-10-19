@@ -1,0 +1,1 @@
+import {api} from '@/server/route';import {ok,body} from '@/server/http';import {requireUser} from '@/server/session';import {actOnPage,PageAction} from '@/server/page-content';export const POST=api<{key:string}>(async(req,{params})=>ok(await actOnPage(req,await requireUser(req,'cms.publish'),params.key,'publish',await body(req,PageAction))));

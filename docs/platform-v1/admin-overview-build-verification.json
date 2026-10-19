@@ -1,0 +1,37 @@
+{
+  "checkedAt": "2026-10-18T17:12:08.752556+00:00",
+  "passed": true,
+  "typechecks": {
+    "backend": "passed",
+    "frontend": "passed",
+    "portal": "passed",
+    "cms": "passed"
+  },
+  "productionBuilds": {
+    "backend": "passed",
+    "frontend": "passed"
+  },
+  "flags": {
+    "ALLOW_INDEXING": false,
+    "NEXT_PUBLIC_SHOW_PREVIEW": false
+  },
+  "apiChecks": {
+    "overview": 188,
+    "sharedListings": 570,
+    "catalogues": 177
+  },
+  "affectedRegressions": {
+    "content": 127,
+    "users": 70,
+    "applications": 93,
+    "cards": 278,
+    "newsroom": 155,
+    "tags": 74,
+    "activity": 114,
+    "videos": 249,
+    "pageCMS": 272,
+    "pageCMSExpanded": 418
+  },
+  "archiveRowsUnchanged": 421,
+  "productionChanged": false
+}

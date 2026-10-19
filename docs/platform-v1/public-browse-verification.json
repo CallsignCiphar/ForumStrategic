@@ -1,0 +1,110 @@
+{
+  "passed": true,
+  "checks": 80,
+  "archiveRowsUnchanged": 421,
+  "archiveChecksumUnchanged": true,
+  "productionChanged": false,
+  "coverage": [
+    "mixed public streams and real original dates",
+    "private/scheduled/future content and private institutions excluded",
+    "confirmed countries without dropping unlocated items by default",
+    "PKT day/year boundaries and leap-day validation",
+    "category descendants and aliases",
+    "literal search, public institutions, labels and topic/subtopic filters",
+    "stable bounded pagination, no duplicates and empty/error states",
+    "fresh unpublication and deleted-row guards"
+  ],
+  "verifiedAt": "2026-10-17T18:21:52.428109+00:00",
+  "scope": "Local public catalogue, shared cards and recovery states; broader K3 remains in progress",
+  "regressions": {
+    "featured": 101,
+    "accountBans": 102
+  },
+  "typechecks": {
+    "backend": "passed",
+    "frontend": "passed",
+    "portal": "passed",
+    "cms": "passed"
+  },
+  "builds": {
+    "backend": "passed",
+    "frontend": "passed after final anchor spacing refinement"
+  },
+  "browser": {
+    "viewports": [
+      "1440x1000",
+      "375x844",
+      "375x500",
+      "320x640"
+    ],
+    "passed": [
+      "combined type/subtopic/year filters",
+      "pagination retains filters and focuses results",
+      "invalid date range retains fields and has associated error text",
+      "corrected date range and no-match recovery",
+      "research institution/topic/subtopic filtering and published co-authors",
+      "report portrait cards and PDF link",
+      "48px phone filter actions at viewport bottom with scrolling fields",
+      "no horizontal overflow in inspected pages",
+      "removed duplicate anchor offset",
+      "production outage preserves professional error state and reference",
+      "retry re-fetches and recovers when API returns",
+      "loading status and 404 search recovery"
+    ],
+    "screenshots": "Private local review evidence only; not shared in chat"
+  },
+  "http": [
+    {
+      "path": "/latest?format=News",
+      "status": 200,
+      "robots": "noindex, nofollow",
+      "bodyGuard": null
+    },
+    {
+      "path": "/reports?q=Annual",
+      "status": 200,
+      "robots": "noindex, nofollow",
+      "bodyGuard": null
+    },
+    {
+      "path": "/research/papers",
+      "status": 200,
+      "robots": "noindex, nofollow",
+      "bodyGuard": null
+    },
+    {
+      "path": "/robots.txt",
+      "status": 200,
+      "robots": "noindex, nofollow",
+      "bodyGuard": true
+    },
+    {
+      "path": "/app-preview",
+      "status": 404,
+      "robots": "noindex, nofollow",
+      "bodyGuard": null
+    },
+    {
+      "path": "/psf-local-missing-page-check",
+      "status": 404,
+      "robots": "noindex, nofollow",
+      "bodyGuard": null
+    },
+    {
+      "publicationPdfStatus": 200,
+      "mime": "application/pdf",
+      "pdfHeader": "%PDF-"
+    }
+  ],
+  "cleanup": {
+    "sqlTestFixtures": "removed in test finally blocks",
+    "temporaryRecoveryProxy": "stopped",
+    "temporaryProductionServer": "stopped"
+  },
+  "remaining": [
+    "readership ranking awaits analytics",
+    "complete public forms and remaining template details",
+    "full source-fidelity/accessibility/performance gates",
+    "whole-platform release acceptance"
+  ]
+}

@@ -1,0 +1,20 @@
+/** Enumerate actual API exports, then exercise every private route anonymously. */
+import assert from 'node:assert/strict';import {createRequire} from 'node:module';import {randomUUID,randomBytes,createHash} from 'node:crypto';import fs from 'node:fs/promises';import path from 'node:path';
+const require=createRequire(new URL('../backend/package.json',import.meta.url)),{Pool}=require('pg');
+const local=new URL(process.env.DATABASE_URL!);assert.equal(local.hostname,'127.0.0.1');assert.equal(local.port,'5433');assert.equal(local.pathname,'/psf_platform_v1');
+const db=new Pool({connectionString:process.env.DATABASE_OWNER_URL}),id=randomUUID(),token=randomBytes(32).toString('base64url'),marker='route-denial-'+Date.now(),origin='http://www.localhost:3001';
+const archive=async()=>(await db.query("select count(*)::int n,md5(string_agg(row_to_json(p)::text,'' order by id)) digest from posts p where source='archive'")).rows[0];const before=await archive();let checks=0;
+const root=path.resolve('src/app'),routes:{path:string;source:string;method:string}[]=[],results:any[]=[],failures:any[]=[];
+async function walk(dir:string){for(const file of await fs.readdir(dir,{withFileTypes:true})){const full=path.join(dir,file.name);if(file.isDirectory())await walk(full);else if(file.name==='route.ts'){const route='/'+path.relative(root,path.dirname(full)).split(path.sep).join('/');if(!/^\/v1\/(admin|cms|staff|reviews|submissions|portal|files|me)(\/|$)/.test(route)||route==='/v1/cms/preview')continue;const source=await fs.readFile(full,'utf8');for(const match of source.matchAll(/export\s+(?:const|async\s+function|function)\s+(GET|POST|PATCH|PUT|DELETE)\b/g))routes.push({path:route,source:path.relative(path.resolve('..'),full),method:match[1]});}}}
+try{
+ await walk(root);assert.ok(routes.length>150);checks++;
+ await db.query("insert into users(id,email,name,password_hash,email_verified_at) values($1,$2,'Local route boundary reader','!',now())",[id,marker+'@example.invalid']);
+ await db.query("insert into sessions(user_id,token_hash,expires_at,idle_expires_at,mfa_passed) values($1,$2,now()+interval '1 hour',now()+interval '1 hour',true)",[id,createHash('sha256').update(token).digest('hex')]);
+ for(const route of routes.sort((a,b)=>(a.path+a.method).localeCompare(b.path+b.method))){
+  const concrete=route.path.replace(/\[([^\]]+)\]/g,(_,key)=>key==='kind'?'article':key==='key'?'branding':key==='section'?'general':key==='bucket'?'articles':'00000000-0000-4000-8000-000000000001');
+  const actors=/^\/v1\/(admin|cms|staff)(\/|$)/.test(route.path)?['anonymous','reader']:['anonymous'];
+  for(const actor of actors){const response=await fetch('http://127.0.0.1:4000'+concrete,{method:route.method,headers:{Origin:origin,'Content-Type':'application/json',...(actor==='reader'?{Authorization:'Bearer '+token}:{})},...(route.method!=='GET'?{body:'{}'}:{}),redirect:'manual'});const text=await response.text();if(![400,401,403,404].includes(response.status))failures.push({method:route.method,path:route.path,actor,status:response.status});checks++;results.push({...route,actor,status:response.status});}
+ }
+ assert.deepEqual(failures,[]);checks++;assert.deepEqual(await archive(),before);checks++;
+ const receipt={checkedAt:new Date().toISOString(),passed:true,checks,productionChanged:false,archiveRowsUnchanged:before.n,routeMethods:routes.length,denialRequests:results.length,scope:'All source-enumerated private API method exports anonymous; administrative/CMS/staff methods also a signed-in reader.400/404 validation-first denials are recorded, not treated as authorization proof for valid inputs; module tests cover real-resource ownership/MFA/permission paths.',results};await fs.writeFile('../docs/platform-v1/route-denial-verification.json',JSON.stringify(receipt,null,2)+'\n');console.log(JSON.stringify({passed:true,checks,routeMethods:routes.length,denialRequests:results.length,archiveRowsUnchanged:before.n}));
+}finally{await db.query('delete from users where id=$1',[id]);assert.deepEqual(await archive(),before);await db.end();}

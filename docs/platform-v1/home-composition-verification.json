@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "checks": 21,
+  "archiveRowsUnchanged": 421,
+  "productionChanged": false,
+  "coverage": [
+    "chronological recent content and complete topic counts",
+    "sparse-topic threshold and unique featured/alternate desk items",
+    "report feature/category data and private-content exclusion",
+    "real seven-day rankings without exposing read counts",
+    "research small-cohort suppression and independent median comparison",
+    "additive CMS defaults preserve saved fields/history"
+  ],
+  "browserFixtureRetained": true
+}

@@ -1,0 +1,53 @@
+/** Fresh-schema CI acceptance. Only disposable local databases are ever created or dropped. */
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import {createHash,randomBytes} from 'node:crypto';
+import {spawn} from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+const require=createRequire(import.meta.url),{Client}=require('../backend/node_modules/pg');
+const root=path.resolve(import.meta.dirname,'..'),owner=new URL(process.env.DATABASE_OWNER_URL!),app=new URL(process.env.DATABASE_URL!);
+for(const u of [owner,app]){assert.ok(['localhost','127.0.0.1'].includes(u.hostname));assert.equal(u.port,'5433');assert.ok(['/postgres','/psf_platform_v1'].includes(u.pathname));}
+assert.equal(owner.username,'psf_owner');assert.equal(app.username,'psf_app');assert.equal(owner.host,app.host);
+const database='psf_ci_'+randomBytes(8).toString('hex'),adminUrl=new URL(owner);adminUrl.pathname='/postgres';
+const admin=new Client({connectionString:adminUrl.toString()}),databaseOwner=new URL(owner),databaseApp=new URL(app);databaseOwner.pathname=databaseApp.pathname='/'+database;
+await admin.connect();let created=false,checks=0,api:ReturnType<typeof spawn>|undefined,client:any,ownerClient:any;
+const log=fs.openSync('/tmp/psf-ci-api.private.log','w',0o600);
+async function run(command:string,args:string[],env:NodeJS.ProcessEnv){await new Promise<void>((resolve,reject)=>{const child=spawn(command,args,{cwd:root,env,stdio:['ignore',log,log]});child.once('error',reject);child.once('exit',code=>code===0?resolve():reject(Error('CI subprocess failed; inspect private local log')));});}
+const env={...process.env,DATABASE_URL:databaseApp.toString(),DATABASE_OWNER_URL:databaseOwner.toString(),RUN_MIGRATIONS:'false',SESSION_SECRET:randomBytes(48).toString('hex'),APP_ORIGINS:'http://www.localhost:3001',SITE_URL:'http://www.localhost:3001',API_PUBLIC_URL:'http://localhost:4110',COOKIE_DOMAIN:'',RESEND_API_KEY:'',SMTP_URL:'',TURNSTILE_SECRET_KEY:'',YOUTUBE_API_KEY:'',CLAMD_HOST:'',OPS_HEALTH_TOKEN:randomBytes(32).toString('hex'),ALLOW_INDEXING:'false',NEXT_PUBLIC_SHOW_PREVIEW:'false',ARTICLES_DIR:path.join(root,'articles','posts'),MEDIA_DIR:'/tmp/psf-ci-media-'+database};
+async function request(endpoint:string,expected:number,token='',method='GET',data?:unknown,origin='http://www.localhost:3001'){
+ const r=await fetch('http://127.0.0.1:4110/v1'+endpoint,{method,headers:{Origin:origin,...token?{Authorization:'Bearer '+token}:{},...data?{'Content-Type':'application/json'}:{}},body:data?JSON.stringify(data):undefined,signal:AbortSignal.timeout(10000)});assert.equal(r.status,expected,method+' '+endpoint);checks++;return r;
+}
+async function fixture(role:string,mfa=true){const u=(await client.query('insert into users(email,password_hash,name,email_verified_at,mfa_enabled) values($1,$2,$3,now(),$4) returning id',['ci-'+randomBytes(8).toString('hex')+'@example.invalid','!','CI boundary fixture',mfa])).rows[0];if(role!=='reader')await client.query('insert into user_roles(user_id,role) values($1,$2)',[u.id,role]);const token=randomBytes(32).toString('base64url');await client.query("insert into sessions(user_id,token_hash,expires_at,idle_expires_at,mfa_passed) values($1,$2,now()+interval '1 hour',now()+interval '1 hour',true)",[u.id,createHash('sha256').update(token).digest('hex')]);return{id:u.id,token};}
+try{
+ assert.equal((await admin.query('select 1 from pg_database where datname=$1',[database])).rowCount,0);
+ await admin.query('CREATE DATABASE '+database+' OWNER psf_owner TEMPLATE template0');created=true;
+ ownerClient=new Client({connectionString:databaseOwner.toString()});await ownerClient.connect();
+ // The CI service bootstraps only this row-writing role; existing local role is never changed.
+ if(!(await admin.query("select 1 from pg_roles where rolname='psf_app'")).rowCount){assert.equal(process.env.GITHUB_ACTIONS,'true');await admin.query("CREATE ROLE psf_app LOGIN PASSWORD 'ci-disposable-app-only'");}
+ await ownerClient.query('REVOKE ALL ON SCHEMA public FROM PUBLIC; GRANT USAGE ON SCHEMA public TO psf_app; ALTER DEFAULT PRIVILEGES FOR ROLE psf_owner IN SCHEMA public GRANT SELECT,INSERT,UPDATE,DELETE ON TABLES TO psf_app; ALTER DEFAULT PRIVILEGES FOR ROLE psf_owner IN SCHEMA public GRANT USAGE,SELECT ON SEQUENCES TO psf_app; CREATE EXTENSION IF NOT EXISTS citext; CREATE EXTENSION IF NOT EXISTS pg_trgm;');
+ const migrate=['--import','./backend/node_modules/tsx/dist/loader.mjs','backend/src/db/migrate.ts'];await run(process.execPath,migrate,env);
+ const journal=JSON.parse(fs.readFileSync(path.join(root,'backend/src/db/migrations/meta/_journal.json'),'utf8'));
+ const first=(await ownerClient.query('select count(*)::int n,md5(string_agg(hash,\',\' order by id)) digest from drizzle.__drizzle_migrations')).rows[0];assert.equal(first.n,journal.entries.length);checks++;
+ await run(process.execPath,migrate,env);assert.deepEqual((await ownerClient.query('select count(*)::int n,md5(string_agg(hash,\',\' order by id)) digest from drizzle.__drizzle_migrations')).rows[0],first);checks++;
+ client=new Client({connectionString:databaseApp.toString()});await client.connect();
+ for(const table of ['users','posts','submissions']){assert.equal((await client.query('select count(*)::int n from '+table)).rows[0].n,0);checks++;}
+ const grants=(await client.query("select has_table_privilege(current_user,'audit_log','INSERT') i,has_table_privilege(current_user,'audit_log','UPDATE') u,has_table_privilege(current_user,'audit_log','DELETE') d,has_table_privilege(current_user,'audit_log','TRUNCATE') t,has_schema_privilege(current_user,'public','CREATE') c")).rows[0];assert.deepEqual(grants,{i:true,u:false,d:false,t:false,c:false});checks++;
+ const superUser=await fixture('super_admin'),reader=await fixture('reader'),noMfa=await fixture('super_admin',false);
+ api=spawn(process.execPath,['node_modules/next/dist/bin/next','start','--port','4110','--hostname','127.0.0.1'],{cwd:path.join(root,'backend'),env,stdio:['ignore',log,log]});
+ let ready=false;for(let n=0;n<80;n++){if(api.exitCode!==null)throw Error('Fresh database API exited');try{if((await fetch('http://127.0.0.1:4110/v1/health',{signal:AbortSignal.timeout(1000)})).ok){ready=true;break;}}catch{}await new Promise(r=>setTimeout(r,200));}assert.ok(ready);checks++;
+ assert.equal((await (await request('/auth/me',200)).json()).user,null);checks++;
+ for(const endpoint of ['/admin/users','/admin/roles','/admin/settings/operations','/admin/settings/email/delivery','/admin/inbox','/admin/activity-logs','/admin/ads/campaigns']){
+  await request(endpoint,401);await request(endpoint,403,reader.token);await request(endpoint,403,noMfa.token);
+ }
+ const roles=await (await request('/admin/roles',200,superUser.token)).json();assert.equal(roles.permissions.length,55);checks++;
+ await request('/admin/settings/operations',200,superUser.token);await request('/health/jobs',404);await request('/health/jobs',404,'invalid');await request('/health/jobs',503,env.OPS_HEALTH_TOKEN);
+ await request('/auth/login',403,'','POST',{email:'ci@example.invalid',password:'irrelevant'},'https://outside.invalid');
+ const large=await fetch('http://127.0.0.1:4110/v1/auth/login',{method:'POST',headers:{Origin:env.APP_ORIGINS,'Content-Type':'application/json'},body:JSON.stringify({email:'ci@example.invalid',password:'x'.repeat(210000)})});assert.equal(large.status,413);checks++;
+ await client.query("update users set status='suspended' where id=$1",[superUser.id]);await request('/admin/roles',401,superUser.token);
+ console.log(JSON.stringify({passed:true,checks,migrations:first.n,freshDatabase:true,secondMigrationRunUnchanged:true,productionChanged:false,scope:'fresh migration, least privileges, production API access boundaries; full archive release acceptance is separate'}));
+}finally{
+ if(api){api.kill('SIGTERM');await new Promise<void>(r=>{if(api!.exitCode!==null)r();else api!.once('exit',()=>r());});}
+ if(client)await client.end();if(ownerClient)await ownerClient.end();if(created)await admin.query('DROP DATABASE '+database+' WITH (FORCE)');await admin.end();fs.closeSync(log);
+ fs.rmSync(env.MEDIA_DIR,{recursive:true,force:true});
+}

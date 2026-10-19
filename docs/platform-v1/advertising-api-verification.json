@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "checks": 267,
+  "checkedAt": "2026-10-19T00:12:52.857Z",
+  "archiveRowsUnchanged": 421,
+  "archiveChecksumUnchanged": true,
+  "productionChanged": false,
+  "coverage": [
+    "permissions, MFA, CSRF, revoked role after lock, no delete and stale versions",
+    "scanned rasters, exact/2x dimensions, metadata stripping and animation bounds",
+    "private/public creative isolation, schedule, enabled slot, pause, archive and expiry",
+    "atomic conflict across drafts/paused campaigns; adjacency and concurrent requests",
+    "idempotency, unique numbers and cross-campaign placement/slide isolation",
+    "calendar/search, enquiry permissions, topic-owner gate and upload retention",
+    "consent, visible-duration token, browser binding, replay, staff/bot exclusion and safe click destination",
+    "actual daily uniques, attribution, CSV/PDF, unsupported-glyph handling and export access",
+    "PKT rollups, retained aggregates, IP masking, event expiry and reminder permission/deduplication"
+  ],
+  "pending": [
+    "whole-platform release gates and configured provider dependencies; separate browser/build receipts retained"
+  ]
+}

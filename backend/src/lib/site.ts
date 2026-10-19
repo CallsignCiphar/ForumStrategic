@@ -16,4 +16,5 @@ export function archiveUrlFor(slug: string): string {
  */
 export const bylineDisplay: Record<string, string> = {
   "Admin PSF": "PSF Desk",
+  "https://pakstrategic.com/author/pkadmin/#author": "PSF Desk",
 };

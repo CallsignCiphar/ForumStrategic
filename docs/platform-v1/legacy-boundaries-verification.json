@@ -1,0 +1,17 @@
+{
+  "checkedAt": "2026-10-18T23:58:01.165Z",
+  "passed": true,
+  "checks": 76,
+  "archiveRowsUnchanged": 421,
+  "productionChanged": false,
+  "coverage": [
+    "legacy list has no writes, scoped counts, current family/reviewer/identity checks",
+    "guessed URL, wrong family, missing MFA, author/self, CSRF and revoked-session denial",
+    "private metadata snapshots, strict schema and stale version protection",
+    "concurrent correction and complaint resolution apply once",
+    "publish/unpublish use approved snapshots and retain original dates",
+    "unconfigured production intake fails closed",
+    "inbox linked research follows the manuscript publication state",
+    "staff sessions expire after eight hours even with recent activity"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "checkedAt": "2026-10-19T00:35:38.104Z",
+  "passed": true,
+  "checks": 104,
+  "archiveRowsUnchanged": 421,
+  "productionChanged": false,
+  "scope": [
+    "raw-body signatures, timestamp replay, type/size limits, malformed and forged denial",
+    "concurrent idempotent receipt and changed-payload collision denial",
+    "matched recipient/provider tag, early callback and safe unknown events",
+    "permanent bounce, complaint and ordered signed suppression removal",
+    "one actual Mailpit message after concurrent retry; pause prevents sending",
+    "provider acceptance versus delivery and safe retry errors",
+    "private account/export flags without account lockout; Super Admin-only redacted diagnostics",
+    "maintenance feedback,90-day event cleanup and tracking exclusion"
+  ],
+  "externalGates": [
+    "Verified production sender/domain and monitored reply mailboxes",
+    "Register real webhook and run provider bounce/complaint/removal tests",
+    "Real Gmail deliverability with SPF/DKIM/DMARC results"
+  ]
+}

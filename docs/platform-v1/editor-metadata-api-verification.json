@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "checks": 134,
+  "archiveRows": 421,
+  "archiveUnchanged": true,
+  "productionChanged": false,
+  "scope": [
+    "real private share uploads; exact dimensions and pinned versions",
+    "per-use card/cover alt text and private full share-image preview",
+    "owner/editor versus anonymous/foreign/stale URL denials",
+    "scheduled and immediate independent publication from frozen metadata",
+    "public promotion resolves original private bytes to a public version",
+    "explicit publisher removal overrides contributor fallback; CAS and usage guards",
+    "public-only tag suggestions; no draft-tag disclosure",
+    "anonymous research reviewers and blind editors cannot read identity-bearing share artwork",
+    "separate report portrait and wide covers, ordered summary lists, private ownership and cross-field dimension denials",
+    "report-only portrait covers, existing article dimensions, research optional-field limits, private suggestions/exclusions and no unsolicited reviewer invitation"
+  ]
+}

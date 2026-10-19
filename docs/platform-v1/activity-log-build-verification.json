@@ -1,0 +1,38 @@
+{
+  "checkedAt": "2026-10-18T12:55:57.333302+00:00",
+  "passed": true,
+  "typechecks": [
+    "backend",
+    "frontend",
+    "portal",
+    "cms"
+  ],
+  "productionBuilds": [
+    "backend",
+    "frontend"
+  ],
+  "productionChecks": {
+    "activityLog": 114,
+    "idCards": 278,
+    "advertising": 262,
+    "securityNotices": 117
+  },
+  "developmentRegressions": {
+    "identity": 76,
+    "login": 56,
+    "accountSecurity": 65,
+    "userManagement": 70,
+    "userAdministration": 112,
+    "roleApplications": 60,
+    "applicationFiles": 50,
+    "applicationReview": 93,
+    "featured": 101,
+    "scheduling": 116,
+    "editorial": 92,
+    "inbox": 252,
+    "newsroom": 155,
+    "notifications": 86
+  },
+  "archiveRowsUnchanged": 421,
+  "productionChanged": false
+}

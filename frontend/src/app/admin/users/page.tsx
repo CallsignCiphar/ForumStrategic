@@ -1,0 +1,62 @@
+import Link from 'next/link';
+import {TableSelection,TableRowSelect,TableSelectAll} from '@/components/workspace/TableSelection';
+import {TableFilters,TableViewFields} from '@/components/workspace/TableFilters';
+import {TableViewControls} from '@/components/workspace/TableViewControls';
+import {UserBulkActions} from '@/components/workspace/UserBulkActions';
+import {UserProfileVisibility} from '@/components/workspace/UserProfileVisibility';
+import {UserAvatar} from '@/components/workspace/UserAvatar';
+import {privateApi,requireWorkspaceUser} from '@/lib/account-server';
+import {RoleBadge} from '@/components/workspace/RoleDetails';
+import {accountRank} from '@/lib/roles';
+import {api} from '@/lib/api';
+import {workspaceDate,STATUS_LABEL} from '@/lib/workspace';
+import {StatusBadge} from '@/components/workspace/StatusBadge';
+import {UserActionsMenu} from '@/components/workspace/UserActionsMenu';
+type User={id:string;name:string;email:string;status:string;displayStatus:string;invited:boolean;roles:string[];platformRoles:{id:string;name:string;rank:number;color?:string}[];createdAt:string;lastActiveAt:string|null;mfaEnabled:boolean;institution:string|null;designation:string|null;published:number;pending:number;statusChangedAt:string|null;statusReason:string|null;statusChangedByName:string|null;banRemovedCount:number;signupCountry?:string;photoUrl:string|null;isPublic:boolean;programme:string|null;graduationStatus:string|null;graduationYear:number|null;orcid:string|null;reviewWorkload?:{open:number;completed:number;overdue:number;average_days:number|null}};
+type Result={users:User[];roleOptions:{key:string;name:string}[];countries?:string[];total:number;page:number;pageCount:number};
+const views=[['All users',''],['Article Writers','role=article_writer'],['Research Writers','role=research_writer'],['Approvers','role=approver'],['Experts','role=expert'],['Staff and admins','access=staff'],['Invited','status=invited'],['Deactivated','status=deactivated'],['Banned','status=banned'],['Permanently rejected','status=permanently_rejected']];
+const region=new Intl.DisplayNames(['en'],{type:'region'});
+export default async function Page({searchParams}:{searchParams:Promise<Record<string,string|string[]|undefined>>}){
+ const actor=await requireWorkspaceUser('users.view'),q=await searchParams,filters=new URLSearchParams();
+ for(const [key,value] of Object.entries(q))if(value)for(const item of Array.isArray(value)?value:[value])if(item)filters.append(key,item);
+ const [data,topics]=await Promise.all([privateApi<Result>('/admin/users?'+filters),api.topics()]);
+ const value=(key:string)=>filters.get(key)||'',href=(n:number)=>{const p=new URLSearchParams(filters);p.set('page',String(n));return '/admin/users?'+p;};
+ const rank=accountRank(actor),canIp=actor.permissions.includes('users.view_ip'),canReviews=actor.permissions.includes('research.assign')&&!actor.permissions.includes('research.review');
+ const columns=[['user','User'],['roles','Roles'],['status','Status'],['institution','Institution / designation'],['published','Published'],['pending','Pending'],['joined','Joined'],['active','Last active'],...canIp?[['country','Signup country']]:[],...canReviews?[['reviews','Reviewer workload']]:[],['public','Public profile'],['education','Research education / ORCID'],['decision','Account decision'],['action','Actions']];
+ return <>
+  <div className="workspace-heading"><div><h1>Users</h1><p>Accounts, contributor roles and access to PSF.</p></div>{actor.permissions.includes('users.create')&&<Link className="btn btn-primary" href="/admin/users/new">Invite user</Link>}</div>
+  <nav className="workspace-user-views" aria-label="User views">{views.map(([name,query])=><Link key={name} href={'/admin/users'+(query?'?'+query:'')} aria-current={query?[...new URLSearchParams(query)].every(([k,v])=>filters.getAll(k).length===1&&value(k)===v)?'page':undefined:!value('role')&&!value('status')&&!value('access')?'page':undefined}>{name}</Link>)}</nav>
+  <TableFilters module="users" query={filters.toString()}><form className="user-filter-form">
+   <TableViewFields query={filters.toString()}/>{value('access')==='staff'&&<input type="hidden" name="access" value="staff"/>}
+   <label>Search users<input name="q" type="search" defaultValue={value('q')} placeholder="Name, email or username" maxLength={100}/></label>
+   <label>Status<select name="status" defaultValue={value('status')}><option value="">All accounts</option>{['active','pending','returned','invited','deactivated','banned','permanently_rejected'].map(s=><option key={s} value={s}>{STATUS_LABEL[s]}</option>)}</select></label>
+   <details className="user-role-filter" open={filters.has('role')}><summary>Roles{filters.getAll('role').length?' · '+filters.getAll('role').length+' selected':''}</summary><p className="small">Match any selected role. Leave all unchecked to include everyone.</p><fieldset><legend className="sr-only">Account roles</legend>{data.roleOptions.map(r=><label className="auth-check" key={r.key}><input type="checkbox" name="role" value={r.key} defaultChecked={filters.getAll('role').includes(r.key)}/>{r.name}</label>)}</fieldset></details>
+   <label>Institution<input name="institution" defaultValue={value('institution')} maxLength={160}/></label>
+   <label>Expertise<select name="expertise" defaultValue={value('expertise')}><option value="">All topics</option>{topics.flatMap(t=>[{slug:t.slug,name:t.name},...t.subtopics.map(s=>({slug:t.slug+'/'+s.slug,name:t.name+' / '+s.name}))]).map(t=><option key={t.slug} value={t.slug}>{t.name}</option>)}</select></label>
+   {canIp&&<label>Signup country<select name="country" defaultValue={value('country')}><option value="">All countries</option>{[...new Set([...(data.countries||[]),...(value('country')?[value('country')]:[])])].sort().map(c=><option key={c} value={c}>{c==='ZZ'?'Not recorded':region.of(c)||c}</option>)}</select></label>}
+   <label>Two-factor authentication<select name="mfa" defaultValue={value('mfa')}><option value="">Any</option><option value="yes">Enabled</option><option value="no">Not enabled</option></select></label>
+   <label>Published work<select name="published" defaultValue={value('published')}><option value="">Any</option><option value="yes">Has published work</option><option value="no">No published work</option></select></label>
+   {[["joinedFrom","Joined from"],["joinedTo","Joined until"],["activeFrom","Last active from"],["activeTo","Last active until"]].map(([key,label])=><label key={key}>{label}<input type="date" name={key} defaultValue={value(key)}/></label>)}<p className="small">Date filters use Pakistan Standard Time. Signup location is approximate and may be unavailable.</p>
+  </form></TableFilters>
+  <TableViewControls module="users" query={filters.toString()} permissions={actor.permissions}><TableSelection module="users" query={filters.toString()} records={data.users.map(u=>({key:u.id,label:u.name}))} total={data.total} selectionHint="Select accounts to export or apply a reviewed action.">
+   <UserBulkActions canDeactivate={actor.permissions.includes('users.deactivate')} canEmail={actor.permissions.includes('users.edit')}/>
+   <div className="workspace-table-wrap" role="region" aria-label="User accounts" tabIndex={0}><table className="workspace-table user-accounts-table"><thead><tr><th scope="col" className="table-select-cell"><TableSelectAll/></th>{columns.map(([key,title])=><th key={key} scope="col" data-column={key}>{title}</th>)}</tr></thead><tbody>
+    {data.users.map(u=>{const canManage=actor.id!==u.id&&rank>accountRank({roles:u.roles,platformRoles:u.platformRoles}),canEdit=canManage&&actor.permissions.includes('users.edit')&&u.status!=='banned';return <tr key={u.id}>
+     <td className="table-select-cell"><TableRowSelect recordKey={u.id} label={u.name}/></td>
+     <td data-column="user"><div className="user-directory-identity"><UserAvatar name={u.name} url={u.photoUrl}/><div><Link href={'/admin/users/'+u.id}>{u.name}</Link><small>{u.email}</small><small>{u.mfaEnabled?'2FA enabled':'2FA not enabled'}</small></div></div></td>
+     <td data-column="roles"><span className="role-badges">{u.platformRoles.map(r=><RoleBadge key={r.id} name={r.name} color={r.color}/>)}{u.roles.filter(r=>r!=='reader').map(r=><RoleBadge key={r} name={r.replaceAll('_',' ')} color="slate"/>)}{!u.platformRoles.length&&!u.roles.some(r=>r!=='reader')&&'Applicant / reader'}</span></td>
+     <td data-column="status"><StatusBadge status={u.displayStatus}/></td><td data-column="institution">{u.institution||'—'}<small>{u.designation}</small></td>
+     <td data-column="published">{u.published}</td><td data-column="pending">{u.pending}</td><td data-column="joined">{workspaceDate(u.createdAt)}</td><td data-column="active">{workspaceDate(u.lastActiveAt)}</td>
+     {canIp&&<td data-column="country">{u.signupCountry&&u.signupCountry!=='ZZ'?region.of(u.signupCountry)||u.signupCountry:'Not recorded'}</td>}
+     {canReviews&&<td data-column="reviews">{u.reviewWorkload?<><strong>{u.reviewWorkload.open} open · {u.reviewWorkload.overdue} overdue</strong><small>{u.reviewWorkload.completed} completed</small><small>{u.reviewWorkload.average_days===null?'No completed turnaround':u.reviewWorkload.average_days+' days average'}</small></>:'—'}</td>}
+     <td data-column="public"><UserProfileVisibility id={u.id} name={u.name} visible={u.isPublic||false} canEdit={canEdit&&!u.invited}/></td>
+     <td data-column="education">{u.programme||'Not provided'}<small>{u.graduationStatus?.replaceAll('_',' ')}{u.graduationYear?' · '+u.graduationYear:''}</small>{u.orcid&&<small>ORCID {u.orcid}</small>}</td>
+     <td data-column="decision">{u.statusChangedAt?<>{workspaceDate(u.statusChangedAt)}<small>{u.statusChangedByName||'Staff member no longer available'}</small><small>{u.statusReason}</small>{u.status==='banned'&&<small>{u.banRemovedCount} items removed</small>}</>:'—'}</td>
+     <td data-column="action"><UserActionsMenu roleSignature={[...u.roles,...u.platformRoles.map(r=>r.id)].sort().join(',')} id={u.id} name={u.name} email={u.email} status={u.status} invited={u.invited} canInvite={canManage&&actor.permissions.includes('users.create')} canEdit={canEdit} canAssign={canManage&&actor.permissions.includes('users.assign_roles')} canDeactivate={canManage&&actor.permissions.includes('users.deactivate')} canBan={canManage&&actor.permissions.includes('users.ban')}/></td>
+    </tr>;})}
+    {!data.users.length&&<tr><td colSpan={columns.length+1}><div className="workspace-empty">No users match these filters.</div></td></tr>}
+   </tbody></table></div>
+   <div className="workspace-pagination"><span>{data.total} account{data.total===1?'':'s'} · Page {data.page} of {data.pageCount}</span><div>{data.page>1&&<Link className="btn btn-outline" href={href(data.page-1)}>Previous</Link>}{data.page<data.pageCount&&<Link className="btn btn-outline" href={href(data.page+1)}>Next</Link>}</div></div>
+  </TableSelection></TableViewControls>
+ </>;
+}

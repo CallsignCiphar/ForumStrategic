@@ -1,0 +1,18 @@
+{
+  "at": "2026-10-18T23:57:45.098Z",
+  "passed": 93,
+  "archiveRows": 421,
+  "archiveChecksumUnchanged": true,
+  "productionChanged": false,
+  "coverage": [
+    "independent metadata editors",
+    "MFA/role/CSRF/stale-write denial",
+    "DOI format and uniqueness",
+    "frozen author version unchanged",
+    "private proof permissions",
+    "publisher PDF authors and page count",
+    "live-only download and old-URL protections",
+    "metadata changes update PDF and citations",
+    "empty DOI stays empty"
+  ]
+}

@@ -1,0 +1,2 @@
+import {api} from '@/server/route';import {requireUser} from '@/server/session';import {ok,forbidden} from '@/server/http';import {contributorReadership} from '@/server/readership';
+export const GET=api(async req=>{const user=await requireUser(req);const report=await contributorReadership(user);const fresh=await requireUser(req);if(!['articles.submit','reports.submit','research.submit','submission.own'].some(p=>fresh.permissions.has(p as never)))throw forbidden();return ok(report);});

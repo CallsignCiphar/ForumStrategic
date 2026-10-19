@@ -1,0 +1,8 @@
+{
+  "at": "2026-10-18T23:37:08.123Z",
+  "checks": 147,
+  "archiveRows": 421,
+  "archiveChecksumUnchanged": true,
+  "productionChanged": false,
+  "scope": "Private author update requests, exact retry, real scanner/attachment access, current owner and family/MFA boundaries, immutable decisions, actual CMS draft versus published changes, original date, notifications/export, research independence, queues, concurrency, in-flight revocation, pagination and retention."
+}

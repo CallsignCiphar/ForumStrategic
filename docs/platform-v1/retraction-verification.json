@@ -1,0 +1,17 @@
+{
+  "at": "2026-10-18T23:57:47.822Z",
+  "passed": 81,
+  "archiveRows": 421,
+  "archiveChecksumUnchanged": true,
+  "productionChanged": false,
+  "coverage": [
+    "Super Admin and independent-actor/MFA/CSRF/current role checks",
+    "50–1500 character notice, explicit confirmation and stale-save guards",
+    "permanent database notice, original URL/date and immutable manuscript snapshots",
+    "current public notice and retracted admin/author status",
+    "legacy CMS/edit/restore/unpublish/moderation/purge denials",
+    "watermarked public and private PDF with legacy download parity",
+    "featured/home exclusion, explicit search/library labels and RSS removal",
+    "retraction-preserving clarification and citation metadata"
+  ]
+}

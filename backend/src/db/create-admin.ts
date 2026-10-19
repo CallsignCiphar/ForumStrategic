@@ -1,3 +1,4 @@
+import { appendAudit } from "@/server/audit";
 /**
  * Create (or promote) the first super admin — the only way to grant super_admin.
  *   pnpm db:create-admin you@example.com "Your Name"
@@ -24,6 +25,6 @@ if (!id) {
   await db.insert(schema.profiles).values({ userId: id, slug: `admin-${id.slice(0, 8)}` });
 }
 await db.insert(schema.userRoles).values({ userId: id!, role: "super_admin" }).onConflictDoNothing();
-await db.insert(schema.auditLog).values({ action: "user.super_admin_created_cli", targetType: "user", targetId: id! });
+await appendAudit(null,{ action: "user.super_admin_created_cli", targetType: "user", targetId: id! },db);
 console.log(`✓ ${email} is a super admin.${password ? `\n  One-time password: ${password}\n  Sign in, change it, and enable two-factor authentication.` : ""}`);
 await pool.end();

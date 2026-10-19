@@ -1,0 +1,32 @@
+{
+  "checkedAt": "2026-10-19T01:13:32.128454+00:00",
+  "passed": true,
+  "checks": 16,
+  "productionChanged": false,
+  "encryptedLocalRepository": true,
+  "offsiteVerified": false,
+  "pitrVerified": false,
+  "archiveRowsUnchanged": 421,
+  "restoredMigrations": 66,
+  "verifiedFiles": 1645,
+  "sourceArchiveDigestUnchanged": true,
+  "applicationSmoke": {
+    "passed": true,
+    "checks": 6,
+    "port": 4100,
+    "productionChanged": false
+  },
+  "coverage": [
+    "consistent stopped-API capture of database and both data directories",
+    "Restic encryption, repository check, exact snapshot restore and byte hashes",
+    "extra/corrupt file rejection and existing-directory refusal",
+    "new scratch database schema/data restoration with audit append-only grants",
+    "restored API health, publication and anonymous access boundaries"
+  ],
+  "remaining": [
+    "separate offsite provider, credentials and deletion/retention test",
+    "seven-day continuous WAL/PITR and quarterly production-shaped restore",
+    "production capture/drain duration and host-failure supervision (local watchdog separately accepted)"
+  ],
+  "watchdogEvidence": "capture-guard-verification.json"
+}

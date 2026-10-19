@@ -38,7 +38,7 @@ export default function AtlasEditor() {
       </Card>
       {edit && (
         <div className="modal-back" onClick={(e) => e.target === e.currentTarget && setEdit(null)}>
-          <form className="modal form" role="dialog" aria-modal="true" onSubmit={async (e) => {
+          <form method="post" className="modal form" role="dialog" aria-modal="true" onSubmit={async (e) => {
             e.preventDefault();
             const f = new FormData(e.currentTarget);
             const milestones = String(f.get("milestones")).split("\n").map((l) => l.trim()).filter(Boolean).map((l) => { const [date, ...rest] = l.split("|"); return { date: date.trim(), text: rest.join("|").trim() }; });

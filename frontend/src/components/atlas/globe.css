@@ -1,0 +1,30 @@
+/* Shared dark globe renderer; publication and homepage layouts live in coverage.css. */
+.atlas-stage { position: relative; height: clamp(440px, 72vh, 760px); border-radius: 22px; overflow: hidden; background: radial-gradient(70% 70% at 50% 50%, rgba(28, 44, 89, .5), rgba(7, 12, 24, .2) 70%), #060b16; border: 1px solid var(--a-line); }
+.atlas-stage::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.5) .6px, transparent .9px), radial-gradient(rgba(255,255,255,.25) .5px, transparent .8px); background-size: 140px 140px, 90px 90px; background-position: 13px 27px, 61px 9px; opacity: .35; pointer-events: none; }
+.globe { position: absolute; inset: 0; cursor: grab; touch-action: none; user-select: none; outline: none; }
+.globe:active { cursor: grabbing; }
+.globe:focus-visible { box-shadow: inset 0 0 0 2px var(--emblem-gold); border-radius: 22px; }
+.globe-canvas, .globe-svg { position: absolute; inset: 0; }
+.globe-svg { overflow: visible; }
+.globe-svg .pin-name { font-size: 13px; stroke-width: 3.5px; }
+.globe-svg .pin-n { font-size: 11px; }
+.globe-ctrl { position: absolute; right: 14px; top: 14px; display: grid; gap: 6px; }
+.globe-ctrl button { width: 44px; height: 44px; border-radius: 12px; border: 1px solid rgba(255,255,255,.16); background: rgba(7,12,24,.6); color: #e9eef7; font: 600 18px/1 var(--sans); cursor: pointer; backdrop-filter: blur(8px); transition: background-color var(--fast), border-color var(--fast); }
+.globe-ctrl button:hover { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.35); }
+.globe-ctrl button:focus-visible { outline: 2px solid var(--emblem-gold); outline-offset: 2px; }
+.globe-ctrl button:last-child { font-size: 12px; }
+.globe-hint { position: absolute; right: 16px; bottom: 14px; font-size: 12px; color: rgba(185,196,214,.65); pointer-events: none; }
+.pin { cursor: pointer; transition: opacity var(--base); }
+.pin:focus { outline: none; }
+.pin.dim { opacity: .28; }
+.pin-halo { transform-box: fill-box; transform-origin: center; animation: p-halo 3.2s ease-in-out infinite; }
+@keyframes p-halo { 50% { transform: scale(1.15); opacity: .5; } }
+.pin-core { fill: var(--emblem-gold); stroke: #fff; stroke-width: 1.5; }
+.pin-ring { fill: none; stroke: #fff; stroke-width: 1.5; opacity: 0; transition: opacity var(--fast); }
+.pin:hover .pin-ring, .pin:focus-visible .pin-ring, .pin.sel .pin-ring { opacity: .9; }
+.pin-n { font-family: var(--sans); font-weight: 800; fill: #0b1222; pointer-events: none; }
+.pin-name { font-family: var(--sans); font-weight: 650; fill: #fff; opacity: .88; paint-order: stroke; stroke: rgba(7, 12, 24, .9); stroke-linejoin: round; pointer-events: none; }
+.pin.sel .pin-name { fill: var(--emblem-gold); opacity: 1; }
+.atlas-pins[data-on="false"]{display:none}
+@media(max-width:640px){.globe-hint{display:none}}
+@media(prefers-reduced-motion:reduce){.pin-halo{animation:none!important}}

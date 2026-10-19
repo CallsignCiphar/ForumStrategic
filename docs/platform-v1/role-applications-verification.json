@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "checks": 60,
+  "archiveRowsUnchanged": 421,
+  "archiveChecksumUnchanged": true,
+  "environment": "isolated local psf_platform_v1",
+  "coverage": [
+    "both contributor tracks",
+    "concurrent idempotent creation",
+    "agreement/email/profile requirements",
+    "no premature grants",
+    "existing access during review",
+    "return/resubmit/approve",
+    "no account ban from additional-role decision",
+    "self-approval denial",
+    "ownership and CSRF",
+    "profile upsert with stable URL",
+    "ORCID checksum and current expertise",
+    "server-aligned biography limits",
+    "profile update atomicity",
+    "export"
+  ]
+}

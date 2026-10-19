@@ -1,0 +1,16 @@
+{
+  "checkedAt": "2026-10-19T01:17:28.813Z",
+  "passed": true,
+  "checks": 34,
+  "productionChanged": false,
+  "archiveRowsUnchanged": 421,
+  "coverage": [
+    "isolated production API with synthetic archive; original files untouched",
+    "only referenced hero/gallery/catalogue assets public",
+    "withdrawn/draft/removed/future parent denies saved image URLs",
+    "no-store permits immediate image access revocation",
+    "retired signup returns410 without storing an address",
+    "signed legacy confirmation/unsubscribe preserved; replay cannot reverse unsubscribe",
+    "token landing redirects have no-referrer/no-store"
+  ]
+}

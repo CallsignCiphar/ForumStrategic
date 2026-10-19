@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "checks": 50,
+  "archiveRowsUnchanged": 421,
+  "archiveChecksumUnchanged": true,
+  "checkedAt": "2026-10-17T12:55:37.303Z",
+  "scanner": "real local ClamAV",
+  "coverage": [
+    "optional pending-app upload",
+    "ownership/purpose checks",
+    "processing blocks submit but permits draft",
+    "unattached staff denial",
+    "staff MFA enforcement",
+    "reviewer and mixed-role denial",
+    "private processed copy and metadata removal",
+    "public/raw file denial",
+    "30-day deadline cannot extend",
+    "attached file retained",
+    "expiry denies access before cleanup",
+    "cleanup removes bytes and reference",
+    "application remains intact",
+    "image dimensions and 5MB limit",
+    "export omits storage keys",
+    "account deletion expires and purges ID files"
+  ]
+}

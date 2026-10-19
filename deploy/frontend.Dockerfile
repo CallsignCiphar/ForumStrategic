@@ -12,9 +12,13 @@ COPY backend/contracts/package.json backend/contracts/
 COPY frontend/package.json frontend/
 COPY portal/package.json portal/
 COPY cms/package.json cms/
+COPY packages/editor/package.json packages/editor/
+COPY packages/site-content/package.json packages/site-content/
 RUN pnpm install --frozen-lockfile --filter "@psf/frontend..."
 COPY backend/contracts backend/contracts
 COPY frontend frontend
+COPY shared shared
+COPY packages/editor packages/editor
 ARG API_URL
 ARG SITE_URL
 ARG NEXT_PUBLIC_API_URL
@@ -23,6 +27,7 @@ ARG NEXT_PUBLIC_RESEARCH_URL
 ARG NEXT_PUBLIC_SHOW_PREVIEW=false
 ARG ALLOW_INDEXING=false
 ENV API_URL=$API_URL SITE_URL=$SITE_URL NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL NEXT_PUBLIC_PORTAL_URL=$NEXT_PUBLIC_PORTAL_URL NEXT_PUBLIC_RESEARCH_URL=$NEXT_PUBLIC_RESEARCH_URL NEXT_PUBLIC_SHOW_PREVIEW=$NEXT_PUBLIC_SHOW_PREVIEW ALLOW_INDEXING=$ALLOW_INDEXING
+COPY packages/site-content packages/site-content
 RUN pnpm --filter @psf/frontend build
 
 FROM node:22-slim AS run

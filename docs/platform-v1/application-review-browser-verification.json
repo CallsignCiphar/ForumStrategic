@@ -1,0 +1,31 @@
+{
+  "checkedAt": "2026-10-18T12:36:52.636549+00:00",
+  "mode": "local development and production builds",
+  "productionChanged": false,
+  "archiveUnchanged": 421,
+  "fixturesCleaned": true,
+  "viewports": [
+    "1440x1000",
+    "375x844",
+    "320x500",
+    "375x500"
+  ],
+  "checks": [
+    "Review-only permission can preview but cannot download or see IP/context",
+    "Manager download and private context visible only with current permissions",
+    "Actual two-page PDF preview, zoom, rotation and reset",
+    "No root horizontal overflow; controls at least44px",
+    "Return decision updates history and focuses heading",
+    "Stale decision reload preserves feedback; success closes dialog and restores focus",
+    "Invalid date filters keep usable reset and fields",
+    "Expired document removes image, focuses error; retry recovers after fixture restoration",
+    "Fresh production build: pasted application URL requires password and MFA; restricted two-page viewer loads, next/zoom/rotate work"
+  ],
+  "evidence": [
+    "reviews/platform-qa-2026-10-18/application-viewer-phone.png",
+    "reviews/platform-qa-2026-10-18/application-viewer-desktop.png"
+  ],
+  "remaining": [
+    "Complete cross-browser and frame-by-frame platform gates Q01\u2013Q03"
+  ]
+}

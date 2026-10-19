@@ -1,22 +1,23 @@
-/**
- * Background work for the single API process (one instance per deployment — see docs/DEPLOYMENT.md):
- *   every minute  retry outbound email; publish CMS articles whose scheduled time has come
- *   daily         delete expired sessions, tokens, rate-limit rows, old email and unconfirmed sign-ups
- */
-export async function register() {
-  if (process.env.NEXT_RUNTIME !== "nodejs" || process.env.NEXT_PHASE === "phase-production-build") return;
-  const { flushOutbox, mailConfigured } = await import("@/server/mail");
-  const { runRetention } = await import("@/server/cleanup");
-  const { publishDue } = await import("@/server/cms");
-  const warn = (what: string) => (e: unknown) => console.warn(`[${what}] failed:`, (e as Error).message);
-
-  if (mailConfigured()) {
-    const flush = () => flushOutbox().catch(warn("mail"));
-    setInterval(flush, 60_000).unref();
-    setTimeout(flush, 5_000).unref();
-  }
-  setInterval(() => publishDue().catch(warn("cms schedule")), 60_000).unref();
-  const retention = () => runRetention().then((r) => console.info("[retention]", JSON.stringify(r))).catch(warn("retention"));
-  setInterval(retention, 24 * 3_600_000).unref();
-  setTimeout(retention, 60_000).unref();
+/** Durable, non-overlapping work. Business operations retain their own transaction/idempotency guards. */
+export async function register(){
+ if(process.env.NEXT_RUNTIME!=='nodejs'||process.env.NEXT_PHASE==='phase-production-build')return;
+ const {JOB_SPECS,jobEnabled}=await import('@/server/job-specs'),{runBackgroundJob}=await import('@/server/background-jobs');
+ const tasks:Record<string,()=>Promise<unknown>>={
+  public_search:async()=>(await import('@/server/public-search-index')).ensurePublicSearchIndex(),
+  private_files:async()=>(await import('@/server/private-files')).processPrivateFiles(),
+  account_exports:async()=>{const m=await import('@/server/account-exports');await m.expireAccountExports();return m.processAccountExports();},
+  email_outbox:async()=>(await import('@/server/mail')).flushOutbox(),
+  scheduled_publications:async()=>(await import('@/server/cms')).publishDue(),
+  scheduled_newsroom:async()=>(await import('@/server/newsroom')).publishNewsroomDue(),
+  featured:async()=>(await import('@/server/featured')).refreshFeatured(),
+  security_audit:async()=>(await import('@/server/security-audit')).flushSecurityAudit(),
+  research_deadlines:async()=>(await import('@/server/review-reminders')).processResearchDeadlines(),
+  campaign_notices:async()=>(await import('@/server/ad-reminders')).queueAdCampaignNotices(),
+  notification_digests:async()=>(await import('@/server/notifications')).queueNotificationDigests(),
+  editorial_reminders:async()=>(await import('@/server/notifications')).queueEditorialReminders(),
+  videos:async()=>{const m=await import('@/server/videos');await m.expireVideoMetadata();return m.syncVideos();},
+  card_scan_aggregation:async()=>(await import('@/server/id-cards')).auditCardScanDays(),
+  retention:async()=>(await import('@/server/cleanup')).runRetention(),
+ };
+ for(const spec of JOB_SPECS){if(!jobEnabled(spec))continue;const run=()=>{void runBackgroundJob(spec,tasks[spec.key]);};setTimeout(run,spec.startAfterMs).unref();setInterval(run,spec.intervalMs).unref();}
 }

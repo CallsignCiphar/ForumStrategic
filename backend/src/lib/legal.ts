@@ -3,8 +3,14 @@
  * or the Contributor Agreement changes materially (frontend/src/lib/policies.ts → `updated`),
  * so every acceptance record says exactly which text was agreed to.
  */
-export const TERMS_VERSION = "2026-10-08";
+export const TERMS_VERSION = "2026-10-19.7";
 export const CONTRIBUTOR_AGREEMENT_VERSION = "2026-10-08";
 
 /** Public editorial policy; not an account acceptance agreement. */
-export const EDITORIAL_POLICY_VERSION = "2026-10-09";
+export const EDITORIAL_POLICY_VERSION = "2026-10-18";
+
+/** Essential browser preferences and versioned optional consent; no change to the Contributor Agreement. */
+export {COOKIE_POLICY_VERSION} from "../../../shared/consent-policy";
+
+/** Correction-note presentation; accepted contributor terms are unchanged. */
+export const CORRECTIONS_POLICY_VERSION = "2026-10-18";

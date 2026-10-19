@@ -1,0 +1,1 @@
+import {api} from '@/server/route';import {ok} from '@/server/http';import {mediaLibrary,uploadLibraryImage} from '@/server/media-library';export const GET=api(async req=>ok(await mediaLibrary(req)));export const POST=api(async req=>ok(await uploadLibraryImage(req),{status:201}));

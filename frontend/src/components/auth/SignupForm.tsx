@@ -1,0 +1,154 @@
+"use client";
+import {LegalAcknowledgement,formLegalVersions} from "@/components/LegalAcknowledgement";
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import { AlertCircle, Check, ArrowLeft } from "lucide-react";
+import type { Topic } from "@psf/contracts";
+import { accountApi, type AccountUser, AccountError } from "@/lib/auth-client";
+import { PasswordField } from "./PasswordField";
+import { OtpCode } from "./OtpCode";
+import { PrivateFileField } from "@/components/workspace/PrivateFileField";
+import {SettingsLeaveGuard} from '@/components/workspace/SettingsLeaveGuard';
+import {ProfilePhotoField} from '@/components/workspace/ProfilePhotoField';
+import type {PreparedImageSelection} from '@psf/editor/image-upload';
+import type {ProfileData} from '@/components/workspace/ProfileFields';
+import { Challenge } from "./Challenge";
+
+type Profile = { firstName: string; lastName: string; institution: string; designation: string; expertise: string[]; track: "article" | "research" };
+type Application = { id: string; track: string; kind: "signup"|"role_upgrade"; status: string; version: number; profile: Profile; details: Record<string, unknown>; decisionNote: string | null; submittedAt: string | null };
+type ApplicationResult = { item: Application; user: { name: string; email: string } };
+const steps = ["Account", "Verify email", "About you", "Submitted"];
+const date = (value: string) => new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Karachi" }).format(new Date(value));
+
+export function SignupForm({ track, topics, statusOnly = false }: { track: "article" | "research"; topics: Topic[]; statusOnly?: boolean }) {
+  const [step, setStep] = useState(0), [busy, setBusy] = useState(false), [loading, setLoading] = useState(true);
+  const [photoSelection,setPhotoSelection]=useState<PreparedImageSelection|null>(null),[photoError,setPhotoError]=useState(''),[photoBusy,setPhotoBusy]=useState(false);
+  const [message,setMessage]=useState("");
+  const [errorField,setErrorField]=useState("");
+  const [error, setError] = useState(""), [attempt, setAttempt] = useState(0), [password, setPassword] = useState("");
+  const [challenge, setChallenge] = useState(""), [maskedEmail, setMaskedEmail] = useState(""), [countdown, setCountdown] = useState(0);
+  const [application, setApplication] = useState<Application | null>(null), [user, setUser] = useState<{ name: string; email: string } | null>(null);
+  const [selected, setSelected] = useState<string[]>([]), [code, setCode] = useState("");
+  const [accountDraft, setAccountDraft] = useState<Record<string, string>>({});
+  const otpForm = useRef<HTMLFormElement>(null), heading = useRef<HTMLHeadingElement>(null), feedback = useRef<HTMLParagraphElement>(null);
+  const label = track === "research" ? "Research Writer" : "Article Writer";
+  const loadApplication = async () => {
+    const result = await accountApi<ApplicationResult>(`/me/applications/${track}`);
+    setApplication(result.item); setUser(result.user);
+    setStep(["pending", "approved", "permanently_rejected"].includes(result.item.status) ? 3 : 2);
+  };
+  useEffect(() => {
+    let active = true;
+    accountApi<ApplicationResult>(`/me/applications/${track}`).then(result => {
+      if (!active) return;
+      setApplication(result.item); setUser(result.user);
+      setStep(["pending", "approved", "permanently_rejected"].includes(result.item.status) ? 3 : 2);
+    }).catch(err => {
+      if (active && statusOnly) setError(err instanceof AccountError && err.code === "unauthorized" ? "Sign in to view your application." : (err as Error).message);
+    }).finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
+  }, [track, statusOnly]);
+  useEffect(() => { if (countdown <= 0) return; const timer = setTimeout(() => setCountdown(s => Math.max(0, s - 1)), 1000); return () => clearTimeout(timer); }, [countdown]);
+  useEffect(() => { if (!loading) heading.current?.focus(); }, [step, loading]);
+  useEffect(() => { if(error||message) feedback.current?.focus(); },[error,message]);
+  useEffect(() => { if(step===1 && /^\d{6}$/.test(code) && !busy) otpForm.current?.requestSubmit(); }, [code,step]);
+  const fail = (err: unknown) => { setErrorField(err instanceof AccountError?err.field||"":"");setError((err as Error).message); setBusy(false); setAttempt(a => a + 1); };
+
+  async function start(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault(); setError(""); setErrorField(""); const f = new FormData(e.currentTarget);
+    const values = Object.fromEntries(["firstName", "lastName", "email", "institution", "designation"].map(k => [k, String(f.get(k) || "")]));
+    setAccountDraft(values);
+    if (f.get("password") !== f.get("confirmPassword")) { setErrorField("confirmPassword");setError("The passwords don’t match. Enter the same password in both fields."); return; }
+    if (!selected.length) { setError("Choose at least one area of expertise."); return; }
+    setBusy(true);
+    try {
+      const result = await accountApi<{ challenge: string; email: string; resendAfter: number }>("/auth/signup/start", "POST", { ...values, track, legalVersions:formLegalVersions(f), password: f.get("password"), expertise: selected, acceptTerms: f.get("agreements") === "on", challengeToken: f.get("cf-turnstile-response") || undefined });
+      setChallenge(result.challenge); setMaskedEmail(result.email); setCountdown(result.resendAfter); setCode(""); setStep(1); setPassword(""); setBusy(false);
+    } catch (err) { fail(err); }
+  }
+  async function savePendingPhoto(){
+    if(!photoSelection)return;setPhotoBusy(true);setPhotoError('');
+    try{const response=await fetch('/api/v1/me/profile/photo',{method:'POST',body:photoSelection.form,credentials:'same-origin',signal:AbortSignal.timeout(90000)}),result=await response.json();if(!response.ok)throw Error(result?.error?.message||'Your photo could not be saved.');const current=await accountApi<ProfileData>('/me/profile');await accountApi('/me/profile','PATCH',{revision:current.revision,photoId:result.media.id});setPhotoSelection(null);}
+    catch(e){setPhotoError((e as Error).message+' Your application details are kept. Retry the photo or continue without it.');}
+    finally{setPhotoBusy(false);}
+  }
+  async function verify(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault(); if (busy || !/^\d{6}$/.test(code)) return; setBusy(true); setError("");
+    try { await accountApi("/auth/signup/verify", "POST", { challenge, code }); await loadApplication(); await savePendingPhoto(); setBusy(false); }
+    catch (err) { fail(err); }
+  }
+  async function submitApplication(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault(); if (!application||photoBusy) return; const saving=(e.nativeEvent as SubmitEvent).submitter?.getAttribute("value")==="save"; setBusy(true); setError(""); setMessage(""); const f = new FormData(e.currentTarget);
+    const value = (name: string) => String(f.get(name) || "").trim();
+    const urls = (name: string) => String(f.get(name) || "").split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+    const details = track === "article" ? { statement: value("statement"), publications: urls("publications"), profileUrl: value("profileUrl") } : {
+      institution: application.profile.institution || value("institution"), designation: application.profile.designation,
+      department: value("department"), programme: value("programme"), graduationStatus: value("graduationStatus"), graduationYear: value("graduationYear") ? Number(value("graduationYear")) : null,
+      idFileId:value("idFileId")||null, registrationNumber: value("registrationNumber"), orcid: value("orcid"), profileUrls: urls("profileUrls"), interests: value("interests"), purpose: value("purpose"), publications: value("publications"),
+    };
+    try { const result = await accountApi<{ item: Application }>(`/me/applications/${track}`, "PATCH", { version: application.version, action: saving?"save":"submit", details }); setApplication(result.item); if(!saving)setStep(3);else setMessage("Application draft saved. You can return to it from your account."); setBusy(false); }
+    catch (err) { fail(err); }
+  }
+
+  if (loading) return <p role="status">Loading your application…</p>;
+  return <><SettingsLeaveGuard dirty={!!photoSelection||photoBusy}/>
+    <ol className="auth-steps" role="list" aria-label="Application progress">{(application?.kind==="role_upgrade"?steps.slice(2):steps).map((s, index) => {const i=application?.kind==="role_upgrade"?index+2:index;return <li key={s} aria-current={i === step ? "step" : undefined}><span>{i < step ? <Check size={14} /> : index + 1}</span>{s}</li>;})}</ol>
+    <p className="eyebrow">{label} application</p>
+    <h1 ref={heading} tabIndex={-1}>{step === 0 ? "Create your account" : step === 1 ? "Check your email" : step === 2 ? "Tell us about yourself" : application?.status === "approved" ? "Application approved" : application?.status === "permanently_rejected" ? "Application not accepted" : "Application submitted"}</h1>
+    {application?.kind==="role_upgrade"&&<p>Your current contributor access continues while this application is reviewed.</p>}
+    {message&&<p ref={feedback} tabIndex={-1} className="auth-success" role="status">{message}</p>}
+    {error && <p ref={feedback} tabIndex={-1} className="auth-error" role="alert"><AlertCircle size={16} />{error}</p>}
+    {statusOnly && !application ? <p className="auth-link-note"><Link href={"/sign-in?next=" + encodeURIComponent("/portal/application?track=" + track)}>Sign in</Link></p> : <>
+      {step === 0 && <form method="post" className="auth-form" onSubmit={start}>
+        <div className="auth-pair"><label>First name<input name="firstName" autoComplete="given-name" minLength={2} maxLength={50} required defaultValue={accountDraft.firstName}/></label><label>Last name<input name="lastName" autoComplete="family-name" minLength={2} maxLength={50} required defaultValue={accountDraft.lastName}/></label></div>
+        <label>Email<input name="email" type="email" autoComplete="email" maxLength={254} required defaultValue={accountDraft.email}/></label>
+        <PasswordField autoComplete="new-password" error={errorField==="password"?error:undefined} onChange={setPassword}/>
+        <div><div className="auth-progress" aria-hidden="true"><span style={{width: (password.length >= 14 && /[A-Za-z]/.test(password) && /[0-9]/.test(password) ? 100 : password.length >= 10 ? 60 : password.length ? 25 : 0) + "%"}}/></div><small>At least 10 characters, including a letter and a number. A longer passphrase is stronger.</small></div>
+        <PasswordField name="confirmPassword" label="Confirm password" autoComplete="new-password" error={errorField==="confirmPassword"?error:undefined} onChange={()=>{if(errorField==="confirmPassword"){setErrorField("");setError("");}}}/>
+        <div className="auth-field"><span id="expertise-label">Areas of expertise</span><div className="expertise-options" role="group" aria-labelledby="expertise-label">{topics.map(t => <fieldset key={t.slug}><legend>{t.name}</legend>{[{slug:t.slug,name:"All "+t.name}, ...t.subtopics.map(s=>({slug:t.slug+"/"+s.slug,name:s.name}))].map(option => <label className="auth-check" key={option.slug}><input type="checkbox" value={option.slug} checked={selected.includes(option.slug)} disabled={!selected.includes(option.slug)&&selected.length>=5} onChange={e=>setSelected(prev=>e.target.checked?[...prev,option.slug]:prev.filter(v=>v!==option.slug))}/>{option.name}</label>)}</fieldset>)}</div><small>{selected.length} of 5 selected. Choose topics or subtopics.</small></div>
+        <div className="auth-pair"><label>Institution / University <small>Optional</small><input name="institution" autoComplete="organization" maxLength={120} defaultValue={accountDraft.institution}/></label><label>Designation<input name="designation" list="designations" autoComplete="organization-title" maxLength={80} required defaultValue={accountDraft.designation}/><datalist id="designations">{["Student","Research Associate","Lecturer","Retired Officer","Analyst","Journalist"].map(s=><option value={s} key={s}/>)}</datalist></label></div>
+        <ProfilePhotoField photo={photoSelection?{id:String(photoSelection.form.get('uploadId')),url:photoSelection.preview,alt:String(photoSelection.form.get('alt')),credit:String(photoSelection.form.get('credit'))}:null} disabled={busy} onChange={()=>setPhotoSelection(null)} onPrepared={setPhotoSelection}/>
+        <LegalAcknowledgement disabled={busy}/>
+        <Challenge attempt={attempt}/><button className="btn btn-primary" disabled={busy}>{busy?"Sending verification code…":"Continue"}</button><Link className="text-link" href="/join"><ArrowLeft size={16}/>Back to choose a track</Link>
+      </form>}
+      {step === 1 && <><p>If this email can be registered, a six-digit code has been sent to <strong>{maskedEmail}</strong>. The code expires in 10 minutes.</p><form method="post" className="auth-form" ref={otpForm} onSubmit={verify}><OtpCode value={code} onChange={setCode} disabled={busy}/><button className="btn btn-primary" disabled={busy||!/^\d{6}$/.test(code)}>{busy?"Verifying…":"Verify email"}</button><button type="button" className="text-button" disabled={busy||countdown>0} onClick={async()=>{setBusy(true);setError("");try{await accountApi("/auth/signup/resend","POST",{challenge});setCountdown(60);setCode("");setBusy(false);}catch(err){fail(err);}}}>{countdown>0?`Resend code in ${countdown}s`:"Send a new code"}</button><button className="text-button" type="button" disabled={busy} onClick={()=>{setStep(0);setError("");setChallenge("");setCode("");}}>Use a different email</button></form></>}
+      {step === 2 && application && <>
+        <div className="auth-summary"><strong>{user?.name}</strong><p>{user?.email} · Email verified</p></div>
+        {(photoBusy||photoError)&&<section className="auth-feedback"><p role={photoError?'alert':'status'}>{photoBusy?'Saving your profile photo…':photoError}</p>{photoError&&<div className="btn-row"><button type="button" className="btn btn-outline" disabled={photoBusy} onClick={()=>void savePendingPhoto()}>Retry photo</button><button type="button" className="btn btn-ghost" disabled={photoBusy} onClick={()=>{setPhotoSelection(null);setPhotoError('');}}>Continue without photo</button></div>}</section>}
+        {application.decisionNote&&<blockquote className="auth-feedback"><strong>Editorial feedback</strong><p>{application.decisionNote}</p></blockquote>}
+        <form method="post" className="auth-form" onSubmit={submitApplication} key={application.id}>
+          {track==="article"?<>
+            <label>Tell us about yourself and your writing<textarea name="statement" minLength={100} maxLength={1500} required defaultValue={String(application.details.statement||"")}/><small>Your background, what you want to write about for PSF, and why. 100–1,500 characters.</small></label>
+            <label>Previous publications <small>Optional</small><textarea name="publications" defaultValue={(application.details.publications as string[]||[]).join("\n")}/><small>Up to three complete URLs, one per line.</small></label>
+            <label>Social / professional profile <small>Optional</small><input name="profileUrl" type="url" maxLength={1000} defaultValue={String(application.details.profileUrl||"")}/></label>
+          </>:<ResearchFields application={application}/>}
+          <p><small>You can review your details before submitting. Once submitted, the application is read-only while our editors review it.</small></p>
+          <div className="btn-row application-actions"><button className="btn btn-outline" type="submit" value="save" formNoValidate disabled={busy||photoBusy}>Save draft</button><button className="btn btn-primary" type="submit" value="submit" disabled={busy||photoBusy}>{busy?"Saving…":"Submit application"}</button></div>
+        </form>
+      </>}
+      {step === 3 && application && <>
+        <div className="auth-success" role="status"><Check size={24}/><p>{application.status==="approved"?"Your application has been approved. You can now contribute through your dashboard.":application.status==="permanently_rejected"?"This application has not been accepted and cannot be resubmitted.":"Your application is under review. We will email you when a decision is made."}</p></div>
+        <dl className="auth-summary"><dt>Name</dt><dd>{user?.name}</dd><dt>Email</dt><dd>{user?.email}</dd><dt>Track</dt><dd>{label}</dd>{application.submittedAt&&<><dt>Submitted</dt><dd>{date(application.submittedAt)}</dd></>}</dl>
+        <div className="btn-row"><Link className="btn btn-primary" href={application.status==="approved"?"/portal":"/"}>{application.status==="approved"?"Open dashboard":"Back to home"}</Link><Link className="btn btn-outline" href={"/portal/application?track="+track}>View application status</Link></div>
+        {application.status==="pending"&&<form method="post" className="auth-form" onSubmit={async e=>{e.preventDefault();setBusy(true);setError("");try{const result=await accountApi<{item:Application}>(`/me/applications/${track}`,"PATCH",{version:application.version,action:"withdraw"});setApplication(result.item);setStep(2);setBusy(false);}catch(err){fail(err);}}}><label className="auth-check"><input type="checkbox" required/><span>I want to withdraw this application from review so I can edit it.</span></label><button className="btn btn-outline" disabled={busy}>{busy?"Withdrawing…":"Withdraw application"}</button></form>}
+      </>}
+    </>}
+  </>;
+}
+
+function ResearchFields({application}:{application:Application}) {
+ const d=application.details;const [idFileId,setIdFileId]=useState<string|null>(typeof d.idFileId==="string"?d.idFileId:null);const [graduation,setGraduation]=useState(String(d.graduationStatus||"enrolled"));
+ return <>
+  <div className="auth-pair"><label>Institution / University<input name="institution" required maxLength={160} readOnly={!!application.profile.institution} defaultValue={application.profile.institution||String(d.institution||"")}/></label><label>Designation<input name="designation" readOnly value={application.profile.designation}/><small>From your account details.</small></label></div>
+  <div className="auth-pair"><label>Department / Faculty <small>Optional</small><input name="department" maxLength={120} defaultValue={String(d.department||"")}/></label><label>Programme / Degree<input name="programme" required maxLength={120} placeholder="For example, MPhil, International Relations" defaultValue={String(d.programme||"")}/></label></div>
+  <label>Graduation status<select name="graduationStatus" value={graduation} onChange={e=>setGraduation(e.target.value)}><option value="enrolled">Currently enrolled</option><option value="graduated">Graduated</option><option value="professional">Not applicable (faculty / professional)</option></select></label>
+  {graduation!=="professional"&&<label>{graduation==="enrolled"?"Expected graduation year":"Graduation year"}<input name="graduationYear" type="number" min={1950} max={new Date().getFullYear()+15} required defaultValue={d.graduationYear?Number(d.graduationYear):undefined}/></label>}
+  <label>University registration / roll number{graduation!=="enrolled"&&<small>Optional</small>}<input name="registrationNumber" maxLength={40} required={graduation==="enrolled"} defaultValue={String(d.registrationNumber||"")}/></label>
+  <input type="hidden" name="idFileId" value={idFileId||""}/><PrivateFileField purpose="application_id" value={idFileId} onChange={setIdFileId}/>
+  <label>ORCID iD <small>Optional</small><input name="orcid" placeholder="0000-0000-0000-0000" maxLength={19} defaultValue={String(d.orcid||"")}/></label>
+  <label>Professional profiles <small>Optional</small><textarea name="profileUrls" defaultValue={(d.profileUrls as string[]||[]).join("\n")}/><small>Up to three Google Scholar, LinkedIn or other profile URLs, one per line.</small></label>
+  <label>Research interests<textarea name="interests" minLength={50} maxLength={1000} required defaultValue={String(d.interests||"")}/><small>50–1,000 characters.</small></label>
+  <label>Why do you want to register on PSF?<textarea name="purpose" minLength={50} maxLength={1000} required defaultValue={String(d.purpose||"")}/><small>50–1,000 characters.</small></label>
+  <label>Previous publications <small>Optional</small><textarea name="publications" maxLength={2000} defaultValue={String(d.publications||"")}/><small>Citations or links, up to 2,000 characters.</small></label>
+ </>;
+}

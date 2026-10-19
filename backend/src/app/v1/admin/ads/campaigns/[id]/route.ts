@@ -1,0 +1,3 @@
+import {z} from "zod";import {api} from "@/server/route";import {ok,body,forbidden} from "@/server/http";import {requireUser} from "@/server/session";import {limit} from "@/server/rate-limit";import {CampaignUpdate,campaignDetail,saveCampaign} from "@/server/ads";
+export const GET=api<{id:string}>(async(req,{params})=>{const u=await requireUser(req,"ads.view");await limit("ads:read:"+u.id,120,60);return ok(await campaignDetail(z.uuid().parse(params.id)));});
+export const PUT=api<{id:string}>(async(req,{params})=>{const u=await requireUser(req,"ads.manage");if(!u.permissions.has("ads.view"))throw forbidden();await limit("ads:write:"+u.id,60,60);return ok(await saveCampaign(req,u,await body(req,CampaignUpdate,100000),z.uuid().parse(params.id)));});

@@ -1,0 +1,91 @@
+{
+  "checkedAt": "2026-10-19T02:04:00.468012+00:00",
+  "passed": false,
+  "mode": "Real Chrome Incognito DevTools navigation; mobile simulated4G/4x CPU; local production Next servers over HTTP",
+  "samplesPerPage": 1,
+  "audits": [
+    {
+      "page": "home",
+      "url": "http://www.localhost:3001/",
+      "lighthouseVersion": "13.4.1",
+      "performance": 92,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "fcpMs": 1121.08465,
+      "lcpMs": 3305.1692999999996,
+      "tbtMs": 78.50000000000045,
+      "cls": 0,
+      "sourceSha256": "d21859f28313b8e6a393ef4d29604f1a1002ed49b0b1a54d1474df195524d13d",
+      "privateReport": "/tmp/psf-lighthouse-home-direct.json"
+    },
+    {
+      "page": "article",
+      "url": "http://www.localhost:3001/articles/the-story-of-the-blown-up-generation-2",
+      "lighthouseVersion": "13.4.1",
+      "performance": 91,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "fcpMs": 1053.2469999999998,
+      "lcpMs": 3380.7410000000004,
+      "tbtMs": 111,
+      "cls": 0,
+      "sourceSha256": "1ab83bb2f377e77a2fc8a54d29fc397334ca8490fba8cbfeec33e59bfc5ddee7",
+      "privateReport": "/tmp/psf-lighthouse-article-direct.json"
+    },
+    {
+      "page": "topic",
+      "url": "http://www.localhost:3001/topics/defence",
+      "lighthouseVersion": "13.4.1",
+      "performance": 88,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "fcpMs": 1065.10985,
+      "lcpMs": 3640.3295499999995,
+      "tbtMs": 149.49999999999955,
+      "cls": 0,
+      "sourceSha256": "c482b60189e4658858d652eb73d7dbaf23d51eca876ee9f8e74cd87297f676e0",
+      "privateReport": "/tmp/psf-lighthouse-topic-direct.json"
+    },
+    {
+      "page": "coverage",
+      "url": "http://www.localhost:3001/global-watch",
+      "lighthouseVersion": "13.4.1",
+      "performance": 88,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "fcpMs": 1246.5965,
+      "lcpMs": 3751.087750000001,
+      "tbtMs": 117,
+      "cls": 0,
+      "sourceSha256": "c855153b805e846755deac2fb6af46519e683e136fcf0b6594c007097a912c98",
+      "privateReport": "/tmp/psf-lighthouse-coverage-direct.json"
+    }
+  ],
+  "limits": {
+    "performanceMin": 90,
+    "accessibilityMin": 100,
+    "fcpMsMax": 1800,
+    "lcpMsMax": 2500,
+    "tbtMsMax": 200,
+    "clsMax": 0.1
+  },
+  "passedGates": [
+    "All four pages have zero measured CLS and100 automated accessibility/best-practice scores",
+    "FCP and TBT meet limits",
+    "Separate initial article JavaScript and deferred geometry budgets pass"
+  ],
+  "open": [
+    "All four single-run LCP values exceed2.5s; topic/coverage performance score below90. Further optimization and isolated HTTPS staging3-run median acceptance required.",
+    "Manual keyboard/zoom/reduced motion and cross-browser checks continue; automated accessibility scores are not a complete WCAG audit."
+  ],
+  "changes": [
+    "Deferred homepage globe component and geometry until near viewport",
+    "Preserved all boundary vertices/rings while reducing display-only numeric precision",
+    "Removed editor CSS from public routes; consolidated and inlined shared CSS",
+    "Server-rendered responsive optimized images reduce hydration cost",
+    "Analytics and external media code loaded only when current consent permits",
+    "Route-specific catalogue loading boundaries retain loading UX without a universal hidden publication root"
+  ],
+  "seoNote": "69 is expected with intentional noindex; ALLOW_INDEXING remainsfalse.",
+  "productionChanged": false
+}

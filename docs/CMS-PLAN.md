@@ -48,3 +48,7 @@
 ## 9 October 2026 reliability follow-up
 
 Article and media lists now expose filtered totals and page controls. The editor drains one versioned save queue before publish/preview/restore/correction actions; failed patches remain queued, 409 conflicts block retries until reload, and a client-side draft download supports recovery. Scheduling uses local wall-clock input. See STATUS J23 and `tests/ui-workflows.test.ts`.
+
+## Platform v1 editorial extensions —19October2026
+
+The shared `packages/editor` supersedes the original basic toolbar described above. E01 adds stable source-linked footnotes, safe URL/internal-content links, pull quotes, info/note callouts, 2–8 image galleries, full-width infographics with optional downloads, canonical YouTube/X embeds, table header controls and Word/Docs paste cleanup. All new nodes are validated and canonically stored by `backend/src/lib/richtext.ts`; public HTML is allow-list sanitized. Gallery image versions and per-image credits are retained. Body drops use the existing scanned/metadata-stripped upload pipeline. The compatibility CMS accepts only publicly accessible exact media versions; the contributor editor retains owner/private-manuscript access. Provider frames never load in the editor. Public embeds use existing optional cookie categories, explicit video opening and sandboxed players. Local test/build/browser evidence is tracked under E01/E03 in `platform-v1/IMPLEMENTATION-PROGRESS.json`; implementation is not yet a release claim.

@@ -11,13 +11,17 @@ COPY backend/contracts/package.json backend/contracts/
 COPY frontend/package.json frontend/
 COPY portal/package.json portal/
 COPY cms/package.json cms/
+COPY packages/editor/package.json packages/editor/
+COPY packages/site-content/package.json packages/site-content/
 RUN pnpm install --frozen-lockfile --filter "@psf/backend..."
 COPY backend backend
-# The dev-only seed script (never run in production) imports the shared preview flashpoints; it must still typecheck.
-COPY frontend/src/mock/flashpoints.ts frontend/src/mock/flashpoints.ts
+COPY shared shared
+COPY packages/site-content packages/site-content
 RUN pnpm --filter @psf/backend build
 
 FROM node:22-slim AS run
+# Local raster previews keep private identity PDFs behind the download permission.
+RUN apt-get update && apt-get install -y --no-install-recommends poppler-utils && rm -rf /var/lib/apt/lists/*
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=4000 ARTICLES_DIR=/app/articles MEDIA_DIR=/app/media
 WORKDIR /app
 COPY --from=build --chown=node:node /app /app

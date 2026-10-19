@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "observedAt": "2026-10-19T16:27:22.211136+00:00",
+  "observedAt": "2026-10-19T16:57:04.768408+00:00",
   "scope": "Actual private GitHub feature CI and release-path configuration; no deployment",
   "repository": "yaseenayub97/ForumStrategic",
   "featureBranch": "Yaseen/platform-v1",
@@ -117,7 +117,7 @@
   },
   "releaseBootstrap": {
     "defaultBranchReleaseWorkflowPresent": false,
-    "note": "Separate bootstrap code checkpoint4ba7be3 passes both actual six-job CI runs, including the required rollup and four Docker builds. Initial inherited dependency/static-build failures were fixed without weakening audit or contacting production. Independent review/approval/staging gates remain; main unchanged and automation off. The follow-up head updates only the verification receipt/documentation; its own CI must also pass before merge.",
+    "note": "Current bootstrap head5d8364a passes both actual six-job CI runs, including four Docker builds and required rollup. Draft PR2 remains unmerged; independent review and production approval/staging gates remain. Main unchanged and automation off.",
     "draftPullRequest": "https://github.com/yaseenayub97/ForumStrategic/pull/2",
     "headBranch": "Yaseen/release-controller-bootstrap",
     "headCommit": "5d8364a94ce87a5510068816f5bfafdbbc9669a0",
@@ -125,14 +125,104 @@
     "localReleaseControlTests": 8,
     "merged": false,
     "automaticReleaseEnabled": false,
-    "ciStatus": "code_checkpoint_success_documentation_followup_pending",
+    "ciStatus": "head_success",
     "ciRuns": [
-      39279852313,
-      39279858181
+      39285739178,
+      39285747936
     ],
     "jobsPerRun": 6,
     "fourDockerBuilds": true,
-    "acceptedCodeCheckpoint": "4ba7be30c9588009eca9e72f6149bcd0f3306ec4"
+    "acceptedCodeCheckpoint": "4ba7be30c9588009eca9e72f6149bcd0f3306ec4",
+    "verifiedRuns": [
+      {
+        "conclusion": "success",
+        "databaseId": 39285739178,
+        "event": "push",
+        "headSha": "5d8364a94ce87a5510068816f5bfafdbbc9669a0",
+        "jobs": [
+          {
+            "databaseId": 118171028233,
+            "name": "containers (portal)",
+            "conclusion": "success",
+            "status": "completed"
+          },
+          {
+            "databaseId": 118171028265,
+            "name": "containers (cms)",
+            "conclusion": "success",
+            "status": "completed"
+          },
+          {
+            "databaseId": 118171028330,
+            "name": "verify",
+            "conclusion": "success",
+            "status": "completed"
+          },
+          {
+            "databaseId": 118171028437,
+            "name": "containers (frontend)",
+            "conclusion": "success",
+            "status": "completed"
+          },
+          {
+            "databaseId": 118171028570,
+            "name": "containers (backend)",
+            "conclusion": "success",
+            "status": "completed"
+          },
+          {
+            "databaseId": 118172288029,
+            "name": "PSF required checks",
+            "conclusion": "success",
+            "status": "completed"
+          }
+        ]
+      },
+      {
+        "conclusion": "success",
+        "databaseId": 39285747936,
+        "event": "pull_request",
+        "headSha": "5d8364a94ce87a5510068816f5bfafdbbc9669a0",
+        "jobs": [
+          {
+            "databaseId": 118171066104,
+            "name": "verify",
+            "conclusion": "success",
+            "status": "completed"
+          },
+          {
+            "databaseId": 118171066595,
+            "name": "containers (portal)",
+            "conclusion": "success",
+            "status": "completed"
+          },
+          {
+            "databaseId": 118171066819,
+            "name": "containers (frontend)",
+            "conclusion": "success",
+            "status": "completed"
+          },
+          {
+            "databaseId": 118171066858,
+            "name": "containers (backend)",
+            "conclusion": "success",
+            "status": "completed"
+          },
+          {
+            "databaseId": 118171067411,
+            "name": "containers (cms)",
+            "conclusion": "success",
+            "status": "completed"
+          },
+          {
+            "databaseId": 118172200468,
+            "name": "PSF required checks",
+            "conclusion": "success",
+            "status": "completed"
+          }
+        ]
+      }
+    ]
   },
   "productionChanged": false,
   "remaining": [
@@ -170,8 +260,112 @@
       39282537293,
       39282542965
     ],
-    "conclusion": "pending",
-    "note": "GitHub Actions incident caused delayed/inconsistent status; current jobs are progressing. No success claim for this checkpoint yet.",
+    "conclusion": "success",
+    "note": "Both six-job push/PR runs completed successfully; independently checked after initial incident delay.",
+    "productionChanged": false
+  },
+  "cardCheckpoint": {
+    "headSha": "60e8d47433159aeb82d5f94d9b068c964737ceff",
+    "ciRuns": [
+      {
+        "conclusion": "failure",
+        "databaseId": 39285836710,
+        "event": "push",
+        "headSha": "60e8d47433159aeb82d5f94d9b068c964737ceff",
+        "jobs": [
+          {
+            "databaseId": 118171421219,
+            "name": "verify",
+            "conclusion": "failure",
+            "status": "completed"
+          },
+          {
+            "databaseId": 118171421517,
+            "name": "containers (backend)",
+            "conclusion": "success",
+            "status": "completed"
+          },
+          {
+            "databaseId": 118171421597,
+            "name": "containers (portal)",
+            "conclusion": "success",
+            "status": "completed"
+          },
+          {
+            "databaseId": 118171421700,
+            "name": "containers (frontend)",
+            "conclusion": "success",
+            "status": "completed"
+          },
+          {
+            "databaseId": 118171421798,
+            "name": "containers (cms)",
+            "conclusion": "success",
+            "status": "completed"
+          },
+          {
+            "databaseId": 118172350146,
+            "name": "PSF required checks",
+            "conclusion": "failure",
+            "status": "completed"
+          }
+        ]
+      },
+      {
+        "conclusion": "success",
+        "databaseId": 39285845006,
+        "event": "pull_request",
+        "headSha": "60e8d47433159aeb82d5f94d9b068c964737ceff",
+        "jobs": [
+          {
+            "databaseId": 118171451215,
+            "name": "verify",
+            "conclusion": "success",
+            "status": "completed"
+          },
+          {
+            "databaseId": 118171451568,
+            "name": "containers (backend)",
+            "conclusion": "success",
+            "status": "completed"
+          },
+          {
+            "databaseId": 118171451664,
+            "name": "containers (portal)",
+            "conclusion": "success",
+            "status": "completed"
+          },
+          {
+            "databaseId": 118171451692,
+            "name": "containers (cms)",
+            "conclusion": "success",
+            "status": "completed"
+          },
+          {
+            "databaseId": 118171451723,
+            "name": "containers (frontend)",
+            "conclusion": "success",
+            "status": "completed"
+          },
+          {
+            "databaseId": 118173946628,
+            "name": "PSF required checks",
+            "conclusion": "success",
+            "status": "completed"
+          }
+        ]
+      }
+    ],
+    "conclusion": "push_failed_readiness_race_pr_success",
+    "fourDockerBuildsPerRun": true,
+    "failure": "Disposable PostgreSQL temporary Unix-socket readiness raced final TCP startup in the push run. The independent PR run passed all six jobs; the race is fixed rather than waived.",
+    "localRegression": {
+      "evidence": "staging-bootstrap-verification.json",
+      "checks": 20,
+      "migrations": 66,
+      "deterministicSocketOnlyInitializationRejected": true
+    },
+    "followupCi": "Pending for corrected feature checkpoint",
     "productionChanged": false
   }
 }

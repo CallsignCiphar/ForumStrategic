@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "observedAt": "2026-10-19T16:02:57.807522+00:00",
-  "freshUntil": "2026-10-20T16:02:57.807522+00:00",
+  "observedAt": "2026-10-19T16:57:04.768408+00:00",
+  "freshUntil": "2026-10-20T16:57:04.768408+00:00",
   "environment": "isolated-local-production-builds",
   "authority": "supplied-Figma-vector-real-browser-and-builds",
   "status": "scoped-layout-verified-functional-handoff-pending",
@@ -18,8 +18,8 @@
     "OTP invalid-state borders and64px desktop/48px phone cells corrected; actual OTP variants still need credential/terms handoff."
   ],
   "manualStep": {
-    "status": "requested_pending",
-    "reason": "Browser tool requires human entry of any new credential; agreement acceptance also requires action-time confirmation. A disposable reset fixture is prepared, with no real account or external email changed."
+    "status": "signup_credential_otp_terms_pending_reset_completed",
+    "reason": "Human password reset completed and independently verified; see auth-links-browser-verification.json. Separate signup credential entry/OTP/terms acceptance has not been completed in the browser."
   },
   "builds": {
     "websiteProduction": true,
@@ -74,13 +74,13 @@
     }
   ],
   "remaining": [
-    "Complete real new-credential/OTP browser story with required human handoff; current reset shows password mismatch rather than success.",
+    "Complete real signup new-credential/OTP/terms browser story with required human handoff. The separate human reset story has passed and its disposable fixture is removed.",
     "Actual OS selection of a local upload, dedicated unaccepted Figma variants and whole-platform physical-device/assistive-technology/performance/provider/staging/operations acceptance."
   ],
   "productionChanged": false,
   "indexingEnabled": false,
   "followup": {
     "evidence": "application-sample-build-browser-verification.json",
-    "writingSample": "Implemented;109 production API/scanner checks, desktop and real320/375px article/research save/remove/reload/submit/confirmation acceptance pass. Disposable application fixtures removed;421 archive records/checksum unchanged. Human credential/OTP and OS file-selection gates remain."
+    "writingSample": "Implemented;109 production API/scanner checks plus desktop/real320/375px application stories pass. Graduated/professional reference variants accepted with exceptions in research-application-variants-verification.json. Fixtures removed;421 archive checksum unchanged. Human reset passed; signup/OTP/terms and OS file selection remain."
   }
 }

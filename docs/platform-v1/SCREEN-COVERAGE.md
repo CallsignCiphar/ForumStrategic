@@ -30,8 +30,8 @@ Full evidence filenames and remaining conditions are retained per row in [screen
 | F-cc40de5d | Auth · /join/article/about · About you · article | I01, I05 | Implemented locally; module evidence | Accepted locally with documented content/accessibility exceptions |
 | F-cad347d8 | Auth · /join/research · account · research | I01, I05 | Implemented locally; module evidence | Open |
 | F-e5e23019 | Auth · /join/research/about · enrolled · research | I01, I05 | Implemented locally; module evidence | Accepted locally with documented content/accessibility exceptions |
-| F-64c72d63 | Auth · /join/research/about · graduated · research | I01, I05 | Implemented locally; module evidence | Open |
-| F-8489ec3e | Auth · /join/research/about · professional · research | I01, I05 | Implemented locally; module evidence | Open |
+| F-64c72d63 | Auth · /join/research/about · graduated · research | I01, I05 | Implemented locally; module evidence | Accepted locally with documented content/accessibility exceptions |
+| F-8489ec3e | Auth · /join/research/about · professional · research | I01, I05 | Implemented locally; module evidence | Accepted locally with documented content/accessibility exceptions |
 | F-e732f843 | Auth · /join/submitted · Application submitted! | I01, I05 | Implemented locally; module evidence | Accepted locally with documented content/accessibility exceptions |
 | F-6e6c99d3 | Auth · /join/verify · default | I01, I05 | Implemented locally; module evidence | Open |
 | F-6deba035 | Auth · /join/verify · error | I01, I05 | Implemented locally; module evidence | Open |

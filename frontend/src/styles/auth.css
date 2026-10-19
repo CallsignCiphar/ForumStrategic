@@ -93,3 +93,9 @@ body:has(.auth-page){background:var(--ivory-50)}
 .auth-flow .private-file-field .editor-help{font:400 12px/1.65 var(--sans);color:var(--ink-500)}
 
 .auth-graduation{border:0;padding:0;margin:0;min-width:0;display:grid;gap:4px}.auth-graduation legend{padding:0;margin-bottom:8px;font:600 14px/1.5 var(--sans)}.auth-graduation .auth-radio{align-items:center}.auth-graduation .auth-radio input{margin:0}.auth-graduation .auth-radio span{min-width:0;overflow-wrap:anywhere}
+
+/* Completion copy and primary action follow the standalone recovery frames. */
+.auth-panel>.auth-complete-message{font:400 14px/24px var(--sans);color:var(--ink-900);margin-top:24px}
+.auth-complete-actions{display:flex;align-items:center;margin-top:24px}.auth-complete-actions .btn{min-height:44px;padding-inline:16px}
+.auth-complete-link{text-align:left}.auth-complete-link a{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:639px){.auth-complete-actions .btn{width:100%}}

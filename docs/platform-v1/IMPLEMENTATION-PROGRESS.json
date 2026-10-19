@@ -161,9 +161,10 @@
         "Separate photos remain outside editorial media. Retention/export/privacy text and version2026-10-18.5 updated.421 archive records/checksum unchanged; fixtures removed.",
         "signup-layout-verification.json",
         "application-sample-api-verification.json",
-        "application-sample-build-browser-verification.json"
+        "application-sample-build-browser-verification.json",
+        "research-application-variants-verification.json"
       ],
-      "remaining": "Writing sample and guarded confirmation now pass109 production API/scanner/access checks plus desktop/real320/375px save/remove/reload/submission/status stories. Application fixtures removed;421 archive records/checksum unchanged. Actual OS upload selection, human new-credential/OTP and whole-platform Q01–Q08 release gates remain."
+      "remaining": "Writing sample and application/confirmation stories pass109 real-scanner/API checks plus desktop/320/375px save/remove/reload/submit/status checks. Graduated/professional source variants and human reset now pass within their recorded scope. Signup credential/OTP/terms, actual OS upload selection and whole-platform Q01–Q08 remain."
     },
     {
       "id": "I02",
@@ -213,9 +214,10 @@
         "application-review-build-verification.json:four typechecks, fresh API/website builds and applicationFiles50/roleApplications60/editorial92/readership257 regressions.",
         "signup-layout-verification.json",
         "application-sample-api-verification.json",
-        "application-sample-build-browser-verification.json"
+        "application-sample-build-browser-verification.json",
+        "research-application-variants-verification.json"
       ],
-      "remaining": "Writing sample and guarded confirmation now pass109 production API/scanner/access checks plus desktop/real320/375px save/remove/reload/submission/status stories. Application fixtures removed;421 archive records/checksum unchanged. Actual OS upload selection, human new-credential/OTP and whole-platform Q01–Q08 release gates remain."
+      "remaining": "Writing sample and application/confirmation stories pass109 real-scanner/API checks plus desktop/320/375px save/remove/reload/submit/status checks. Graduated/professional source variants and human reset now pass within their recorded scope. Signup credential/OTP/terms, actual OS upload selection and whole-platform Q01–Q08 remain."
     },
     {
       "id": "I06",
@@ -576,9 +578,11 @@
         "signup-layout-verification.json",
         "application-sample-api-verification.json",
         "application-sample-build-browser-verification.json",
-        "id-cards-layout-verification.json"
+        "id-cards-layout-verification.json",
+        "research-application-variants-verification.json",
+        "auth-links-browser-verification.json"
       ],
-      "remaining": "Chooser/account, article/enrolled About, submitted confirmation, six ID-card desktop/phone states and scoped document/recovery frames have individual evidence with documented exceptions. Dedicated graduated/professional variants, other frames/states and human OTP/reset stories remain."
+      "remaining": "Chooser/account, article/enrolled/graduated/professional About, confirmation, six ID-card states and scoped document frames have individual evidence with documented exceptions. Human reset functionality passed; post-cosmetic success visual acceptance, other frames/states and signup OTP remain."
     },
     {
       "id": "Q02",
@@ -594,9 +598,11 @@
         "signup-layout-verification.json",
         "application-sample-api-verification.json",
         "application-sample-build-browser-verification.json",
-        "id-cards-layout-verification.json"
+        "id-cards-layout-verification.json",
+        "research-application-variants-verification.json",
+        "auth-links-browser-verification.json"
       ],
-      "remaining": "Article/research existing verified application save/remove/reload/submit/status stories pass on desktop and real320/375px phone viewports. Human reset currently shows mismatch, not success; new signup/OTP/terms and actual OS upload selection remain. Whole-platform/browser/device/assistive-technology and staged user stories are not fully accepted."
+      "remaining": "Existing verified article/research application and human reset browser stories pass. Signup new-credential/OTP/terms and actual OS file selection remain. Whole-platform/device/assistive-technology and staged stories are not fully accepted."
     },
     {
       "id": "Q03",
@@ -674,7 +680,7 @@
         "vps-readiness-checkpoint.json",
         "github-release-verification.json"
       ],
-      "remaining": "Code checkpoint4ba7be3 in separate bootstrap draft PR2 passes both six-job CI runs including four Docker builds. Application578c9ec current CI is still in progress. Strict main/staging review remains; production environment approval unsupported under private plan(422), automation off. Independent review, separate staging/TLS/data, provider/operations/browser acceptance and rollout remain."
+      "remaining": "Current bootstrap5d8364a passes both six-job runs; application578c9ec also passes both. Card60e8d47 PR passes, push exposed isolated PostgreSQL readiness race. Corrected deterministic local regression passes20 checks/66 migrations; new feature CI must pass. Independent review, plan-supported production approval(422), separate staging/TLS/data, provider/operations/browser acceptance and rollout remain; automation off."
     },
     {
       "id": "Q08",
@@ -704,7 +710,7 @@
     }
   ],
   "lastCheckpoint": {
-    "at": "2026-10-19T16:27:22.211136+00:00",
-    "summary": "All six ID-card Figma reference states now have production browser evidence after status-band/wordmark/padding correction;278 API checks and all four typechecks pass. Owned card fixtures removed and421 archive checksum unchanged. Application578c9ec pushed, CI progressing; bootstrap4ba7be3 passes both six-job runs. Human reset remains pending."
+    "at": "2026-10-19T16:57:04.768408+00:00",
+    "summary": "Human reset now passes, token consumed/zero sessions/return navigation verified; disposable account/mail cleaned. Graduated/professional exact reference variants accepted locally. Recovery completion action aligned and website build/four types pass. Disposable staging readiness race reproduced and fixed:20 checks/66 migrations pass. Bootstrap5d8364a both six-job CI runs pass. Corrected feature CI is next; no deployment."
   }
 }

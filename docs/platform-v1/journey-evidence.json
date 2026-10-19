@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "projectId": "psf",
   "environment": "isolated-local",
-  "baseRevision": "578c9ec8551815a94dbb9b0b88e4684d5aa74cf3",
-  "observedAt": "2026-10-19T16:27:22.211136+00:00",
-  "freshUntil": "2026-10-20T16:27:22.211136+00:00",
+  "baseRevision": "60e8d47433159aeb82d5f94d9b068c964737ceff",
+  "observedAt": "2026-10-19T16:57:04.768408+00:00",
+  "freshUntil": "2026-10-20T16:57:04.768408+00:00",
   "authority": "recorded-executable-and-real-browser-evidence",
   "confidence": "high_for_stated_local_scope",
   "scope": "Changed critical journeys only. Not a whole-platform launch verdict or live monitor.",
@@ -57,8 +57,8 @@
       "id": "identity.password-reset",
       "implementation": "implemented",
       "localVerification": {
-        "status": "degraded",
-        "reasonCode": "browser_credential_entry_requires_handoff",
+        "status": "healthy",
+        "reasonCode": "human_reset_token_consumption_session_revocation_and_return_navigation_verified",
         "evidence": [
           "auth-links-api-verification.json",
           "auth-links-browser-verification.json"
@@ -87,8 +87,7 @@
         },
         {
           "id": "replace-credential-browser",
-          "localStatus": "unknown",
-          "reasonCode": "requires_user_handoff"
+          "localStatus": "healthy"
         },
         {
           "id": "revoke-prior-sessions-api",
@@ -191,7 +190,8 @@
           "signup-layout-verification.json",
           "identity-verification.json",
           "application-sample-api-verification.json",
-          "application-sample-build-browser-verification.json"
+          "application-sample-build-browser-verification.json",
+          "research-application-variants-verification.json"
         ]
       },
       "production": {
@@ -441,7 +441,7 @@
     },
     {
       "path": "frontend/src/components/auth/PasswordRecoveryForm.tsx",
-      "sha256": "c8fa381a7cbff206ab1e5baae8d0df3f455d87a42f08d965ecb86421a58d3c68"
+      "sha256": "5c03117d440c22b0e8ffce8cbd184a149d5b5cfbf70280d1071f95771b202769"
     },
     {
       "path": "frontend/src/components/auth/SignupForm.tsx",
@@ -485,7 +485,7 @@
     },
     {
       "path": "frontend/src/styles/auth.css",
-      "sha256": "c8351fab2d817557956d35904930e7f38906a95edc25823e2fea5d2c2641ccfa"
+      "sha256": "f1a81e3c91d7ecbdcbbcf47bb25b7ee041f3ee67a3e7b021d56581d538a9d994"
     },
     {
       "path": "frontend/src/styles/documents.css",
@@ -567,7 +567,7 @@
     },
     {
       "path": "docs/platform-v1/application-sample-build-browser-verification.json",
-      "sha256": "58464a87635b0e5298716c001fc3aae02611997f931ebc99bb8fe025b437b2af"
+      "sha256": "5916054d4ac43f6efe97d3155347c4102eb9928576c02e2d01661acfc4707461"
     },
     {
       "path": "docs/platform-v1/auth-links-api-verification.json",
@@ -575,7 +575,7 @@
     },
     {
       "path": "docs/platform-v1/auth-links-browser-verification.json",
-      "sha256": "0e42920b797f83e4a2f0d420d180fafd742e10b3a074cb3faa3f9beb383b3c23"
+      "sha256": "39a5ee59fbc8a4acef83524478ec807fb97715e60a128ccb8dbd66c21ef08691"
     },
     {
       "path": "docs/platform-v1/document-failure-verification.json",
@@ -615,7 +615,7 @@
     },
     {
       "path": "docs/platform-v1/signup-layout-verification.json",
-      "sha256": "7078403b8dce0e5f7a156e257e1be0305ba1c9b08dedec9126d46fe8e0fd5d8c"
+      "sha256": "ff2ca9549959c2511f7234c01a818f953ebe54cb469218a52a1a3f66282a7a12"
     },
     {
       "path": "docs/platform-v1/id-cards-layout-verification.json",
@@ -624,10 +624,14 @@
     {
       "path": "docs/platform-v1/id-cards-api-verification.json",
       "sha256": "ed26610c2a7b01bd47e8f5e80015abb8d9bd87fa35642f8eb1ab01bd870d5d0e"
+    },
+    {
+      "path": "docs/platform-v1/research-application-variants-verification.json",
+      "sha256": "69483f319a1b87080a959c72bac95c6443ab4e1c0b1bbb1c2c9619fef41dfcab"
     }
   ],
   "privacy": "No credentials, raw tokens, identities, raw request URLs or runtime telemetry. No new collection, external service, cost or retention.",
   "freshnessRule": "Expired or source-mismatched evidence is unknown. This static manifest is not a scheduled monitor.",
   "bindingMeaning": "Digest detects source/claim drift; it is not an authenticity signature. Trusted review, actual CI and production gates are separate.",
-  "reviewedDigest": "7390b1d25091342eafe80a98f8550b1f8b3eed977788841055560975a26b39c6"
+  "reviewedDigest": "43d05399131f8e73b46a67bc7a4016d2d6285a3f921e9f0b55dc7242ce8d3588"
 }

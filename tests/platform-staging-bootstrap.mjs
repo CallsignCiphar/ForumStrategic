@@ -12,12 +12,28 @@ const name='psf-staging-bootstrap-qa-'+randomBytes(6).toString('hex');
 const password=randomBytes(32).toString('hex'),ownerPassword=randomBytes(32).toString('hex'),appPassword=randomBytes(32).toString('hex');
 let started=false,app,owner,checks=0;
 function docker(args,input){return spawnSync('docker',args,{cwd:root,input,encoding:'utf8',timeout:120000});}
-function success(result,description){assert.equal(result.status,0,description);checks++;return result.stdout.trim();}
+function success(result,description){
+ let detail=[result.error?.message,result.stderr,result.stdout].filter(Boolean).join('\n');
+ for(const secret of [password,ownerPassword,appPassword])detail=detail.split(secret).join('[redacted]');
+ detail=detail.replace(/postgres(?:ql)?:\/\/[^\s'"]+/gi,'postgres://[redacted]');
+ assert.equal(result.status,0,description+(detail.trim()?'\n'+detail.trim().slice(-2000):''));checks++;return result.stdout.trim();
+}
+async function waitReady(host){
+ for(let n=0;n<80;n++){
+  if(docker(['exec',name,'pg_isready',...(host?['-h',host]:[]),'-U','postgres']).status===0)return true;
+  await new Promise(r=>setTimeout(r,250));
+ }
+ return false;
+}
 try{
- success(docker(['run','--rm','--detach','--name',name,'--publish','127.0.0.1::5432','--env','POSTGRES_PASSWORD='+password,'--tmpfs','/var/lib/postgresql/data:rw,size=512m','postgres:17-alpine']),'Start disposable cluster');started=true;
- let ready=false;
- for(let n=0;n<80;n++){if(docker(['exec',name,'pg_isready','-U','postgres']).status===0){ready=true;break;}await new Promise(r=>setTimeout(r,250));}
- assert(ready,'Disposable PostgreSQL did not become ready');checks++;
+ // The official entrypoint first runs a temporary Unix-socket-only server.
+ // Hold initialization until the test proves that socket readiness is insufficient.
+ const gatedInit="set -e\nprintf '%s\\n' 'until [ -f /tmp/psf-readiness-release ]; do sleep 0.1; done' > /docker-entrypoint-initdb.d/99-psf-readiness.sh\nexec /usr/local/bin/docker-entrypoint.sh postgres";
+ success(docker(['run','--rm','--detach','--name',name,'--publish','127.0.0.1::5432','--env','POSTGRES_PASSWORD='+password,'--tmpfs','/var/lib/postgresql/data:rw,size=512m','postgres:17-alpine','sh','-c',gatedInit]),'Start disposable cluster');started=true;
+ assert(await waitReady(),'Temporary initialization socket did not become ready');checks++;
+ assert.notEqual(docker(['exec',name,'pg_isready','-h','127.0.0.1','-U','postgres']).status,0,'Temporary socket readiness must not approve final TCP startup');checks++;
+ success(docker(['exec',name,'touch','/tmp/psf-readiness-release']),'Release only the disposable initialization gate');
+ assert(await waitReady('127.0.0.1'),'Final PostgreSQL TCP server did not become ready');checks++;
  const binding=success(docker(['port',name,'5432']),'Read loopback-only binding');assert.match(binding,/^127\.0\.0\.1:\d+$/);checks++;
  const sql=readFileSync(resolve(root,'deploy/postgres-staging-roles.sql'),'utf8');
  const bootstrap=['exec','-i',name,'psql','-X','-U','postgres','-d','postgres','--set=owner_pw=\''+ownerPassword+'\'','--set=app_pw=\''+appPassword+'\''];
@@ -38,7 +54,7 @@ try{
  assert.notEqual(docker(bootstrap,sql).status,0,'Bootstrap must refuse existing roles');checks++;
  assert.equal((await app.query('select count(*)::int n from users')).rows[0].n,1);checks++;
  assert.deepEqual((await owner.query(query)).rows[0],first);checks++;
- const result={checkedAt:new Date().toISOString(),passed:true,checks,migrations:first.n,isolatedDockerCluster:true,loopbackOnly:true,secondMigrationUnchanged:true,existingRoleRefused:true,productionChanged:false};
+ const result={checkedAt:new Date().toISOString(),passed:true,checks,migrations:first.n,isolatedDockerCluster:true,loopbackOnly:true,socketOnlyInitializationRejected:true,tcpReadinessRequired:true,secondMigrationUnchanged:true,existingRoleRefused:true,productionChanged:false};
  if(!process.env.GITHUB_ACTIONS)writeFileSync(resolve(root,'docs/platform-v1/staging-bootstrap-verification.json'),JSON.stringify(result,null,2)+'\n');
  console.log(JSON.stringify(result));
 }finally{

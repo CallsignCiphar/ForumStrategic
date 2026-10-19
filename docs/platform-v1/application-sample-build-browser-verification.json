@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "journeyId": "identity.application-writing-sample",
-  "observedAt": "2026-10-19T16:02:57.807522+00:00",
+  "observedAt": "2026-10-19T16:57:04.768408+00:00",
   "freshUntil": "2026-10-20T16:02:57.807522+00:00",
   "environment": "isolated-local-production-builds",
   "status": "implemented-and-scoped-desktop-phone-verified",
@@ -36,8 +36,8 @@
   ],
   "remaining": [
     "Actual OS/browser selection of a local upload remains blocked by extension file access. Native file-input focus/zone and remove/reload are browser verified; real PDF/DOCX upload/scan/malicious rejection/private serving are API verified.",
-    "New-password reset and signup/OTP browser journeys require the human credential/terms handoff. The reset currently displays a password-mismatch error; no success is claimed and no new credential was entered or submitted by the agent.",
-    "Dedicated exact graduated/professional reference-variant comparisons, other individual Figma states, physical-device/assistive-technology, performance and provider/staging/operations gates remain open."
+    "Human reset passed; separate signup/new-credential/OTP/terms browser story remains.",
+    "Graduated/professional exact reference comparison now accepted locally with documented exceptions; see research-application-variants-verification.json. Other individual Figma states, physical-device/assistive-technology, performance and provider/staging/operations gates remain."
   ],
   "fixtures": {
     "applicationBrowserFixture": "removed after final desktop/phone acceptance; owned test users/files/messages only",
@@ -186,5 +186,7 @@
     "F-e732f843": [
       "No unsupported3–5-day decision promise. Current applicant identity/status is read from the server; Home and Status are the confirmation actions."
     ]
-  }
+  },
+  "researchVariantFollowup": "research-application-variants-verification.json",
+  "humanResetFollowup": "auth-links-browser-verification.json"
 }

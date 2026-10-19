@@ -384,8 +384,8 @@
       "name": "Auth · /join/research/about · graduated · research",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Desktop and real320/375px conditional radio/year behavior, value preservation, save/reload and submission are verified. Dedicated exact graduated/professional source-variant comparison remains; no individual full-frame acceptance claimed.",
+      "visualAcceptance": "Accepted locally with documented content/accessibility exceptions",
+      "remaining": "Exact supplied graduated/professional vectors compared; desktop and native375/320px conditional/saved states verified. Radio, native year, draft and truthful private-retention exceptions recorded. Other Q01–Q08 release gates remain.",
       "packages": [
         "I01",
         "I05"
@@ -403,7 +403,11 @@
         "qa-verification-2026-10-18.json",
         "signup-layout-verification.json",
         "application-sample-api-verification.json",
-        "application-sample-build-browser-verification.json"
+        "application-sample-build-browser-verification.json",
+        "research-application-variants-verification.json"
+      ],
+      "visualEvidence": [
+        "research-application-variants-verification.json"
       ]
     },
     {
@@ -411,8 +415,8 @@
       "name": "Auth · /join/research/about · professional · research",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Desktop and real320/375px conditional radio/year behavior, value preservation, save/reload and submission are verified. Dedicated exact graduated/professional source-variant comparison remains; no individual full-frame acceptance claimed.",
+      "visualAcceptance": "Accepted locally with documented content/accessibility exceptions",
+      "remaining": "Exact supplied graduated/professional vectors compared; desktop and native375/320px conditional/saved states verified. Radio, native year, draft and truthful private-retention exceptions recorded. Other Q01–Q08 release gates remain.",
       "packages": [
         "I01",
         "I05"
@@ -430,7 +434,11 @@
         "qa-verification-2026-10-18.json",
         "signup-layout-verification.json",
         "application-sample-api-verification.json",
-        "application-sample-build-browser-verification.json"
+        "application-sample-build-browser-verification.json",
+        "research-application-variants-verification.json"
+      ],
+      "visualEvidence": [
+        "research-application-variants-verification.json"
       ]
     },
     {
@@ -615,7 +623,7 @@
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01. New credential entry/submission requires human browser handoff; API equivalents are verified.",
+      "remaining": "Human browser reset, consumed token, zero active sessions and Sign in navigation passed. Primary Sign in completion styling then corrected and build/typechecked; exact post-cosmetic success frame visual acceptance remains open. No second human reset run is claimed.",
       "packages": [
         "I06"
       ],
@@ -626,7 +634,8 @@
         "identity-verification.json",
         "login-verification.json",
         "account-security-verification.json",
-        "qa-verification-2026-10-18.json"
+        "qa-verification-2026-10-18.json",
+        "auth-links-browser-verification.json"
       ]
     },
     {
@@ -4598,5 +4607,5 @@
     }
   ],
   "remainingWorkAudit": "REMAINING-WORK-2026-10-18.md",
-  "updatedAt": "2026-10-19T16:27:22.211136+00:00"
+  "updatedAt": "2026-10-19T16:57:04.768408+00:00"
 }

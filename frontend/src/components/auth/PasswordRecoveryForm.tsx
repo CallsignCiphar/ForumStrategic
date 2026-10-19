@@ -58,8 +58,8 @@ export function PasswordRecoveryForm({ token }: { token?: string }) {
   return <>
     <h1>{done ? reset ? "Your password was changed." : "Check your email" : reset ? "Choose a new password" : "Reset your password"}</h1>
     {done ? <>
-      <p ref={success} tabIndex={-1} className="auth-success" role="status">{reset ? "Your password was changed. All other sessions have been signed out." : "If an account exists for that email, we’ve sent a reset link. Check your inbox and spam folder."}</p>
-      <p className="auth-link-note"><Link href="/sign-in">Back to sign in</Link></p>
+      <p ref={success} tabIndex={-1} className="auth-complete-message" role="status">{reset ? "Your password was changed. All other sessions have been signed out." : "If an account exists for that email, we’ve sent a reset link. Check your inbox and spam folder."}</p>
+      {reset ? <div className="auth-complete-actions"><Link className="btn btn-primary" href="/sign-in">Sign in</Link></div> : <p className="auth-link-note auth-complete-link"><Link href="/sign-in">Back to sign in</Link></p>}
     </> : <>
       <p>{reset ? "Choose a password you haven’t used elsewhere." : "Enter your account email to request a reset link."}</p>
       <form ref={formRef} method="post" className="auth-form" aria-busy={busy} onSubmit={async e => {

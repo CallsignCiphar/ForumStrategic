@@ -9,7 +9,9 @@ The replacement is implemented locally but **not launch ready**. The original da
 - Private application samples, graduated/professional application variants and all six public card states have scoped browser/API evidence. All 421 original archive records and their checksum remain unchanged after fixture cleanup.
 - Dashboard downloads pass 195 overview and 179 export API assertions. Actual CSV/PNG downloads, focused failure/retry, permissions, private country restrictions and keyboard table scrolling were tested. Fresh-database smoke passes 76 checks, all 66 migrations with no-op replay, 22 rendered templates and 539 document-body checks. [Overview evidence](admin-overview-export-verification.json).
 - Overview implementation `2d2764c` passes push run39304067424 and PR run39304367082: six jobs each, including four Docker builds. Receipt checkpoint `f806ddd` also passes both six-job runs. [Exact implementation receipt](admin-overview-ci-verification.json). Subsequent source changes must pass their own checks.
-- The latest local action-card correction matches the source's 28/32/13/12 px typography and x296/x316 alignment. Long labels, focus, keyboard activation and complete date fields pass desktop, 375 px and 320 px checks. The final website build and all four app typechecks pass; its fixtures were cleaned. [Scoped evidence](admin-action-card-layout-verification.json). Its own GitHub CI is the next check.
+- The latest local action-card correction matches the source's 28/32/13/12 px typography and x296/x316 alignment. Long labels, focus, keyboard activation and complete date fields pass desktop, 375 px and 320 px checks. The final website build and all four app typechecks pass; its fixtures were cleaned. [Scoped evidence](admin-action-card-layout-verification.json). Its actual b9fc559 push39310539991 and PR39310548442 each pass all six jobs. Later source changes need their own checks.
+
+- Public shell/research follow-up corrects14 observed findings. Native1440/768/375/320px and actual tablet-menu, page2+hash return, article contents/return, footer focus and clean research empty state pass.430 CMS,91 default/history,37 guidance,269 headers,6 navigation tests, four app types and API/website builds pass; visual fixtures cleaned and421 originals unchanged. Research hub F-d644fb04 is accepted with documented exceptions; full Contact/Videos/library states remain open. [Scoped evidence](public-shell-research-verification.json). This checkpoint still requires its own remote CI.
 
 ## External launch blockers
 
@@ -24,7 +26,7 @@ The replacement is implemented locally but **not launch ready**. The original da
 
 ## Acceptance work still required
 
-The 131-frame ledger has **16 accepted frames with documented exceptions, one intentional override and 114 open frames**. All 105 prototype boards remain inventoried. Scoped component verification does not approve an entire frame. The reset handler is functionally accepted; its changed completion styling still needs exact visual acceptance. Configured signup/OTP/terms, actual OS upload selection, remaining source states, physical-device and assistive-technology checks remain open.
+The 131-frame ledger has **17 accepted frames with documented exceptions, one intentional override and 113 open frames**. All 105 prototype boards remain inventoried. Scoped component verification does not approve an entire frame. The reset handler is functionally accepted; its changed completion styling still needs exact visual acceptance. Configured signup/OTP/terms, actual OS upload selection, remaining source states, physical-device and assistive-technology checks remain open.
 
 Performance requires three mobile samples per page on real HTTPS staging, the enforced JavaScript/LCP/FCP/TBT/CLS/accessibility budgets and device checks. Current local observations do not close that gate. Keep legacy Portal/CMS until the new routes, data, migrations and recovery path pass cutover acceptance.
 

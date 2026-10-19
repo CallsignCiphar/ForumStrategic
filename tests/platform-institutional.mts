@@ -11,6 +11,16 @@ try{
  const old={seo:copyDocument('about').seo,fields:{eyebrow:'Original',title:'Original about',accent:'',lede:'Original introduction',pillars:[{title:'Original heading',body:'Original copy'}],showTimeline:true,timeline:[{date:'2020',title:'Verified event',body:'Original milestone'}]}};
  const untouched=structuredClone(old),completed=completePageDocument('about',old);
  eq(old,untouched);eq(completed.fields.pillars,old.fields.pillars);eq((completed.fields.timeline as any[])[0].image,null);eq(validatePage('about',completed),completed);
+ // New landing-page fields must complete historical pages without replacing editorial copy or saved actions.
+ const savedResearch=copyDocument('research');
+ savedResearch.fields.title='A saved research heading';
+ savedResearch.fields.steps=[{title:'Saved review stage',body:'Saved editorial review guidance.'}];
+ savedResearch.fields.bottomPrimary={label:'Existing contributor action',href:'/research/submit'};
+ for(const key of ['standardsTitle','standardsLink','ctaTitle','ctaBody'])delete savedResearch.fields[key];
+ const originalResearch=structuredClone(savedResearch),currentResearch=completePageDocument('research',savedResearch);
+ eq(savedResearch,originalResearch);eq(currentResearch.fields.title,savedResearch.fields.title);
+ eq(currentResearch.fields.steps,savedResearch.fields.steps);eq(currentResearch.fields.bottomPrimary,savedResearch.fields.bottomPrimary);
+ eq(validatePage('research',currentResearch),currentResearch);
  for(const invalid of [-1,0,4,5.1,1000001,'5',null]){const doc=copyDocument('about');doc.fields.itemsMinimum=invalid;reject('about',doc);}
  const funding=copyDocument('about');funding.fields.showFunding=true;reject('about',funding);funding.fields.fundingBody='Approved statement with a verified funding source.';eq(validatePage('about',funding),funding);
  const lengths=copyDocument('publish-with-us');lengths.fields.showLengths=true;reject('publish-with-us',lengths);lengths.fields.lengths=[{format:'Analysis',length:'Owner-approved guidance'}];eq(validatePage('publish-with-us',lengths),lengths);

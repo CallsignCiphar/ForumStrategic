@@ -15,11 +15,12 @@
       "status": "implemented_locally",
       "evidence": [
         "0047 fixed-template drafts, publications, immutable revisions and retained media;31 public/shared/state templates.",
-        "page-cms-api-verification.json:272 checks; page-cms-expanded-verification.json:429 production API/real-preview/permission/media assertions.",
+        "page-cms-api-verification.json:272 checks; page-cms-expanded-verification.json:430 production API/real-preview/permission/media assertions.",
         "page-cms-legal-verification.json:132 policy-intake and concurrent-publication assertions;180 consent regression checks.",
         "page-cms-browser-verification.json:desktop/375/320x500; editor/navigation permission separation, save/preview/publish/conflict/restore, uploads, history focus and Back/Forward preservation.",
         "page-cms-build-verification.json:all four app typechecks and fresh API/website production builds;421 original rows unchanged.",
-        "document-failure-verification.json"
+        "document-failure-verification.json",
+        "public-shell-research-verification.json"
       ],
       "remaining": "Media lifecycle is accepted through E02. Full frame/state and browser/release gates Q01–Q08 remain."
     },
@@ -108,7 +109,8 @@
       "evidence": [
         "video-social-api-verification.json:249 production checks, archive checksum unchanged.",
         "video-social-browser-verification.json:responsive public/CMS flows, permissions/MFA, stale saves, consent/fallback, actual YouTube sample playback and measurement.",
-        "Additive0046, guarded thumbnail proxy, six-hour atomic channel sync, retained editorial controls and channel CMS; all four typechecks and fresh builds pass."
+        "Additive0046, guarded thumbnail proxy, six-hour atomic channel sync, retained editorial controls and channel CMS; all four typechecks and fresh builds pass.",
+        "public-shell-research-verification.json"
       ],
       "remaining": "Official YouTube profile and channel ID are owner-confirmed and configured locally. API-key/provider activation, other owner-supplied social profiles and Q01–Q08 release gates remain."
     },
@@ -494,7 +496,8 @@
         "page-cms-expanded-verification.json",
         "page-cms-legal-verification.json",
         "research-guidance-verification.json:37 CMS/default/history/file-rule/HTML checks; research-guidance-browser-verification.json:direct reference comparison and actual375/320px reflow/FAQ/signup.",
-        "document-failure-verification.json"
+        "document-failure-verification.json",
+        "public-shell-research-verification.json"
       ],
       "remaining": "Whole-platform Q01-Q08; optional funding/timeline/length/statistics require approved facts."
     },
@@ -586,9 +589,10 @@
         "id-cards-layout-verification.json",
         "research-application-variants-verification.json",
         "auth-links-browser-verification.json",
-        "auth-entry-browser-verification.json"
+        "auth-entry-browser-verification.json",
+        "public-shell-research-verification.json"
       ],
-      "remaining": "Chooser/account, article/enrolled/graduated/professional About, confirmation, six ID-card states and scoped document frames have individual evidence with documented exceptions. Human reset functionality passed; post-cosmetic success visual acceptance, other frames/states and signup OTP remain."
+      "remaining": "Chooser/account, article/enrolled/graduated/professional About, confirmation, six ID-card states and scoped document frames have individual evidence with documented exceptions. Human reset functionality passed; post-cosmetic success visual acceptance, other frames/states and signup OTP remain. Research hub source frame accepted locally on20October; full contact/video/library frames and other states remain open."
     },
     {
       "id": "Q02",
@@ -718,13 +722,14 @@
     }
   ],
   "lastCheckpoint": {
-    "date": "2026-10-19T19:18:56.023240+00:00",
+    "date": "2026-10-19T21:02:13.450849+00:00",
     "localDate": "2026-10-20",
-    "scope": "Q01/M11 exact action-card geometry and mobile date readability",
+    "scope": "Q01 public shell/research hub and scoped routing/channel corrections",
     "evidence": [
-      "admin-action-card-layout-verification.json"
+      "public-shell-research-verification.json",
+      "VISUAL-PASS-2026-10-20.md"
     ],
     "productionChanged": false,
-    "remaining": "Full exact frames/state and Q01–Q08 acceptance remain; no launch-complete claim."
+    "remaining": "17 individual frames accepted with documented exceptions,1 intentional override,113 open; Q01–Q08 remain."
   }
 }

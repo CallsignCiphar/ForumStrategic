@@ -1,6 +1,6 @@
 # Screen and state coverage
 
-Updated 19 October 2026. Companion to [REQUIREMENTS.md](REQUIREMENTS.md) and [IMPLEMENTATION-PROGRESS.json](IMPLEMENTATION-PROGRESS.json).
+Updated 20 October 2026. Companion to [REQUIREMENTS.md](REQUIREMENTS.md) and [IMPLEMENTATION-PROGRESS.json](IMPLEMENTATION-PROGRESS.json).
 
 **131 named Figma frames plus the original logo asset; 105 prototype boards.** These inventories overlap and must not be added as unique screens. Each exact source name and stable ID is preserved.
 
@@ -117,7 +117,7 @@ Full evidence filenames and remaining conditions are retained per row in [screen
 | F-ce112c56 | Public · /reports · report | E11 | Implemented locally; module evidence | Open |
 | F-a21ea7f2 | Public · /reports/category/strategic-assessments · report | E11 | Implemented locally; module evidence | Open |
 | F-8aea75d3 | Public · /reports/maritime-domain-awareness · Report detail | E11 | Implemented locally; module evidence | Open |
-| F-d644fb04 | Public · /research · PSF Research | E12, R05, R06 | Implemented locally; module evidence | Open |
+| F-d644fb04 | Public · /research · PSF Research | E12, R05, R06 | Implemented locally; source desktop and native tablet/phone checks | Accepted locally with documented content/accessibility exceptions |
 | F-2ec72860 | Public · /research/category/research-papers · Research Papers | E12, R05, R06 | Implemented locally; module evidence | Open |
 | F-54de841d | Public · /research/comparative-security-analysis · Research paper detail | E12, R05, R06 | Implemented locally; module evidence | Open |
 | F-e2de96e4 | Public · /research/papers · research | E12, R05, R06 | Implemented locally; module evidence | Open |

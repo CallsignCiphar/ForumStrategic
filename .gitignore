@@ -37,3 +37,6 @@ __pycache__/
 # Disposable editor/publication QA outputs; receipts remain in docs/platform-v1.
 /reviews/psf-editor-qa-image.png
 /reviews/publication-qa-2026-10-18/
+
+# Private visual QA captures; public receipts are in docs/platform-v1.
+/reviews/ui-audit-2026-10-20/

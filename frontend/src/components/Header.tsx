@@ -3,7 +3,7 @@ import {SocialLinks} from "./SocialLinks";
 import type {SocialChannel} from "@psf/contracts";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowRight, ChevronDown, Globe2, Menu, Search, X } from "lucide-react";
 import { openSearch } from "./SearchLauncher";
@@ -21,20 +21,22 @@ const isCurrent = (path: string, href: string) => { const p = pathOf(href); retu
 const inGroup = (path: string, g: NavGroup) => (g.match || [g.href]).some((p) => isCurrent(path, p));
 
 export type HeaderCopy={utilityLeft:{label:string;href:string}[];utilityRight:{label:string;href:string}[];writeLabel:string;signInLabel:string;dashboardLabel:string};
-export function Header({ logo,logoSrcSet,copy,nav, home = "/", date,siteName="Pakistan Strategic Forum",social=[] }: { logo?:string;logoSrcSet?:string;copy?:HeaderCopy;nav: NavGroup[]; editionLabel?: string; home?: string; date?: string;siteName?:string;social?:SocialChannel[] }) {
+export function Header({ logo,logoSrcSet,copy,nav, home = "/", date,siteName="Pakistan Strategic Forum",social=[] }: { logo?:string;logoSrcSet?:string;copy?:HeaderCopy;nav: NavGroup[]; home?: string; date?: string;siteName?:string;social?:SocialChannel[] }) {
   const pathname = usePathname() || "/";
+  const query = useSearchParams()?.toString() || "";
   const [open, setOpen] = useState<string | null>(null);
   const [topic, setTopic] = useState<string | null>(null);
   const [mobile, setMobile] = useState(false);
+  const [mobileTop, setMobileTop] = useState(0);
   const [mobileGroup, setMobileGroup] = useState<string | null>(null);
-  const [compact, setCompact] = useState(false);
-  const [returnTo, setReturnTo] = useState(pathname);
+  const [returnTo, setReturnTo] = useState(pathname + (query ? "?" + query : ""));
   const [me, setMe] = useState<{ name: string } | null>(null);
   const headerRef = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const searchRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const measureMobileTop = useCallback(() => Math.max(0, Math.ceil(headerRef.current?.getBoundingClientRect().bottom || 0)), []);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const current = nav.find((g) => g.label === open);
   const selected = current?.columns?.find((c) => c.href === topic) || current?.columns?.[0];
@@ -53,19 +55,18 @@ export function Header({ logo,logoSrcSet,copy,nav, home = "/", date,siteName="Pa
   const mouse = (e: React.PointerEvent) => e.pointerType === "mouse";
 
   useEffect(() => {
-    setReturnTo(window.location.href); cancelTimer(); setOpen(null); setMobile(false);
-  }, [pathname, cancelTimer]);
+    const updateReturnTo = () => setReturnTo(window.location.href);
+    updateReturnTo(); cancelTimer(); setOpen(null); setMobile(false);
+    window.addEventListener("hashchange", updateReturnTo);
+    return () => window.removeEventListener("hashchange", updateReturnTo);
+  }, [pathname, query, cancelTimer]);
   useEffect(() => {
     const abort = new AbortController();
     fetch("/api/v1/auth/me", { credentials: "same-origin", signal: abort.signal })
       .then((r) => r.ok ? r.json() : { user: null }).then((d) => setMe(d.user || null)).catch(() => undefined);
     return () => abort.abort();
   }, []);
-  useEffect(() => {
-    const scroll = () => setCompact(window.scrollY > 120);
-    scroll(); window.addEventListener("scroll", scroll, { passive: true });
-    return () => { window.removeEventListener("scroll", scroll); cancelTimer(); };
-  }, [cancelTimer]);
+  useEffect(() => cancelTimer, [cancelTimer]);
   useEffect(() => {
     if (!open) return;
     const key = (e: KeyboardEvent) => { if (e.key === "Escape") { e.preventDefault(); close(true); } };
@@ -79,6 +80,15 @@ export function Header({ logo,logoSrcSet,copy,nav, home = "/", date,siteName="Pa
     const oldMain = main?.inert, oldFooter = footer?.inert;
     if (main) main.inert = true; if (footer) footer.inert = true;
     document.documentElement.classList.add("menu-locked");
+    // The utility bar is still visible at tablet widths, so the menu must follow
+    // the actual sticky header edge rather than an assumed row height.
+    const positionMenu = () => setMobileTop(measureMobileTop());
+    positionMenu();
+    const observer = new ResizeObserver(positionMenu);
+    if (headerRef.current) observer.observe(headerRef.current);
+    window.addEventListener("resize", positionMenu);
+    window.addEventListener("scroll", positionMenu, {passive:true});
+    window.visualViewport?.addEventListener("resize", positionMenu);
     const frame = requestAnimationFrame(() => menuRef.current?.querySelector<HTMLButtonElement>(".mnav-search")?.focus());
     const key = (e: KeyboardEvent) => {
       if (e.key === "Escape") { e.preventDefault(); setMobile(false); toggleRef.current?.focus(); }
@@ -90,10 +100,13 @@ export function Header({ logo,logoSrcSet,copy,nav, home = "/", date,siteName="Pa
     };
     document.addEventListener("keydown", key);
     return () => {
-      cancelAnimationFrame(frame); document.removeEventListener("keydown", key); document.documentElement.classList.remove("menu-locked");
+      cancelAnimationFrame(frame); observer.disconnect();
+      window.removeEventListener("resize", positionMenu); window.removeEventListener("scroll", positionMenu);
+      window.visualViewport?.removeEventListener("resize", positionMenu);
+      document.removeEventListener("keydown", key); document.documentElement.classList.remove("menu-locked");
       if (main) main.inert = !!oldMain; if (footer) footer.inert = !!oldFooter;
     };
-  }, [mobile]);
+  }, [mobile, measureMobileTop]);
   useEffect(() => {
     const media = matchMedia("(min-width: 1200px)");
     const resize = () => { setOpen(null); if (media.matches) { setMobile(false); setMobileGroup(null); } };
@@ -112,7 +125,7 @@ export function Header({ logo,logoSrcSet,copy,nav, home = "/", date,siteName="Pa
         <div className="utility-group"><ReaderTextSize /><SocialLinks channels={social} placement="utility"/>{(copy?.utilityRight||[{label:'Advertise',href:'/advertise'}]).map((a,i)=><Link key={i} href={a.href}>{a.label}</Link>)}</div>
       </div>
     </div>
-    <header ref={headerRef} className={"hdr" + (compact && !mobile ? " hdr-compact" : "")} data-menu-open={mobile}
+    <header ref={headerRef} className="hdr" data-menu-open={mobile}
       onPointerLeave={(e) => { if (mouse(e)) schedule(null, 180); }} onPointerEnter={(e) => { if (mouse(e)) cancelTimer(); }}>
       <div className="container hdr-row">
         <Link className="hdr-brand" href={home} aria-label={siteName+", home"}><span className="hdr-seal"><img src={logo||"/brand/psf-emblem-300.png"} srcSet={logoSrcSet} alt="" width={48} height={48} fetchPriority="high" sizes="48px" /></span><span className="hdr-name">{siteName==="Pakistan Strategic Forum"?<><span>Pakistan</span>{" "}<span>Strategic Forum</span></>:<span>{siteName}</span>}</span></Link>
@@ -124,9 +137,9 @@ export function Header({ logo,logoSrcSet,copy,nav, home = "/", date,siteName="Pa
         </li>)}</ul></nav>
         <div className="hdr-actions">
           <button ref={searchRef} className="icon-btn" type="button" aria-label="Search" onClick={() => { close(); setMobile(false); searchRef.current?.focus(); openSearch(); }}><Search size={20} strokeWidth={1.5} aria-hidden="true" /></button>
-          {me ? <a className="hdr-signin hdr-me" href={destination("/portal")}><span className="hdr-avatar" aria-hidden="true">{me.name.split(/\s+/).map((n) => n[0]).slice(0, 2).join("")}</span>Dashboard</a> : <Link href={login} className="hdr-signin">Sign in</Link>}
+          {me ? <a className="hdr-signin hdr-me" href={destination("/portal")}><span className="hdr-avatar" aria-hidden="true">{me.name.split(/\s+/).map((n) => n[0]).slice(0, 2).join("")}</span>{copy?.dashboardLabel||'Dashboard'}</a> : <Link href={login} className="hdr-signin">{copy?.signInLabel||'Sign in'}</Link>}
           <Link href={destination("/join")} className="btn btn-primary hdr-sub">{copy?.writeLabel||'Write for PSF'}</Link>
-          <button ref={toggleRef} type="button" className="icon-btn hdr-toggle" aria-expanded={mobile} aria-controls="mobile-menu" aria-label={mobile ? "Close menu" : "Open menu"} onClick={() => { close(); setMobile((v) => !v); }}>
+          <button ref={toggleRef} type="button" className="icon-btn hdr-toggle" aria-expanded={mobile} aria-controls="mobile-menu" aria-label={mobile ? "Close menu" : "Open menu"} onClick={() => { close(); if (!mobile) setMobileTop(measureMobileTop()); setMobile((v) => !v); }}>
             {mobile ? <X size={22} strokeWidth={1.5} /> : <Menu size={22} strokeWidth={1.5} />}
           </button>
         </div>
@@ -153,7 +166,7 @@ export function Header({ logo,logoSrcSet,copy,nav, home = "/", date,siteName="Pa
         </> : <div className="container mega-grid"><ul className="mega-dropdown-list" role="list">{current.children?.map((c) => <li key={c.href}><Link href={c.href}><strong>{c.label}</strong>{c.description && <span>{c.description}</span>}</Link></li>)}</ul></div>)}
       </div>
       <div className="mega-scrim" aria-hidden="true" data-open={!!current} onClick={() => close()} />
-      <div id="mobile-menu" ref={menuRef} className="mnav" data-open={mobile} inert={!mobile} onClick={(e) => { if ((e.target as HTMLElement).closest("a")) setMobile(false); }}>
+      <div id="mobile-menu" ref={menuRef} className="mnav" data-open={mobile} style={{"--mobile-menu-top":mobileTop+"px"} as React.CSSProperties} inert={!mobile} onClick={(e) => { if ((e.target as HTMLElement).closest("a")) setMobile(false); }}>
         <nav className="container" aria-label="Mobile main">
           <button type="button" className="mnav-search" onClick={() => { setMobile(false); searchRef.current?.focus(); openSearch(); }}><Search size={20} strokeWidth={1.5} aria-hidden="true" />Search PSF</button>
           <ul role="list">{nav.map((g) => <li className="mnav-group" key={g.label}>

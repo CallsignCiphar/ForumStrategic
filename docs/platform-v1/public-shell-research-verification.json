@@ -1,0 +1,378 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "observedAt": "2026-10-19T21:02:13.450849+00:00",
+  "freshUntil": "2026-10-20T21:02:13.450849+00:00",
+  "localDate": "2026-10-20",
+  "environment": "isolated-local-production-builds",
+  "authority": "supplied-Figma-SVG-values-and-real-WebKit/native-Firefox-observation",
+  "confidence": "high_for_stated_component_and_research-hub_scope",
+  "baseRevision": "b9fc559f167e1c97e1e03d83140ea2962a3c79a5",
+  "scope": "Public shell, research hub and scoped contact/channel typography; not whole-platform acceptance",
+  "acceptedFrames": [
+    "F-d644fb04"
+  ],
+  "sourceReferences": [
+    {
+      "path": "reviews/figma-reference-exports/Public ·__contact · Contact PSF.svg",
+      "sha256": "ad324b013163eb4a558ee808988979c767a2a653afdbc50ccfd6becbfe3fff01"
+    },
+    {
+      "path": "reviews/figma-reference-exports/Public ·__where-we-are · Where we are.svg",
+      "sha256": "c74703a01483f39a37eb5abc58a1adac1977917dbda49565963da530b5f8cc9f"
+    },
+    {
+      "path": "reviews/figma-reference-exports/Public ·__research · PSF Research.svg",
+      "sha256": "097923f8894db7478aeb15d47869e74a8307e0ed07028df194b20492ea0fb0e0"
+    },
+    {
+      "path": "reviews/figma-reference-exports/Public ·__videos · Videos.svg",
+      "sha256": "185e78f1314f08889b14d1e4beae78a2d15590f2c2bb337917e4dd32149d3df4"
+    },
+    {
+      "path": "reviews/figma-reference-exports/Public ·__research__papers · research.svg",
+      "sha256": "2b07beba78f8dbe789ad923ede41b4713a2dc9fd68f38775c047fbb2278574fe"
+    }
+  ],
+  "sourceFiles": [
+    {
+      "path": "frontend/src/app/(publication)/research/page.tsx",
+      "sha256": "1885aa803be60c3a3d421719e4d0253d79524655887631739b3c76e729589a18"
+    },
+    {
+      "path": "frontend/src/app/(publication)/research/papers/page.tsx",
+      "sha256": "c0369029c65297e1b0ba79fd0091f689a1c31a128d402cf1ab2b8e3c81f8a8df"
+    },
+    {
+      "path": "frontend/src/app/(publication)/research/research.css",
+      "sha256": "8a83afe69478e17d75abd8a8b379a5bf4539a2659ef2bd3fb6c514e17922152e"
+    },
+    {
+      "path": "frontend/src/app/(publication)/videos/page.tsx",
+      "sha256": "540f0543efa5e4b2d16bbc33d270dace1cea55b81ff4a2104fbe4e1fd9a645a0"
+    },
+    {
+      "path": "frontend/src/app/(publication)/where-we-are/page.tsx",
+      "sha256": "640f7746855fe8e8ee361bc077d831c80d078a555b3a161395ac5225920550c2"
+    },
+    {
+      "path": "frontend/src/components/BackToTop.tsx",
+      "sha256": "00a5322323b63882632e28b38caf15a04ea627577a086cd64bffcb9ca5f0a805"
+    },
+    {
+      "path": "frontend/src/components/Footer.tsx",
+      "sha256": "8b30187dacbbee21155bc4dc788068b43966132d6ed9fd8ab15e189ea7444868"
+    },
+    {
+      "path": "frontend/src/components/Header.tsx",
+      "sha256": "ac6f0c480817a2e52bf8cd7509c1fc8c303bb404f66ab238ff7eddc1f8d7d549"
+    },
+    {
+      "path": "frontend/src/components/PageParts.tsx",
+      "sha256": "278231839dcd768f365ecb34b7cb79d79c05676318df07a72097e4215c25eb94"
+    },
+    {
+      "path": "frontend/src/components/SocialLinks.tsx",
+      "sha256": "dac5215b06d1a5df731884b5f33151d118be9dbf52dacaa80dd22995045b04f9"
+    },
+    {
+      "path": "frontend/src/components/VideoGallery.tsx",
+      "sha256": "873168c34fa47aef9e237dac5a40861aea0448f5bfcee073df95c4fe1c336e2c"
+    },
+    {
+      "path": "frontend/src/components/enquiries/forms.css",
+      "sha256": "447919dcfca4fd88de522eaf215192a18d2380450e2927144809784d1b9ccd17"
+    },
+    {
+      "path": "frontend/src/components/research/ResearchCard.tsx",
+      "sha256": "51f89beb234298f7719581a748a007e10bd68f88edd383005a67b8faecfe7483"
+    },
+    {
+      "path": "frontend/src/styles/navigation.css",
+      "sha256": "d6e2a051ab21bee8320aa96502672197e9417e7eae6ed5baf685a9bbf8917ea2"
+    },
+    {
+      "path": "frontend/src/styles/reading.css",
+      "sha256": "444b94dc908ec1f47e78271b2d912ff1f11b1454212bb09605051fbec65ec743"
+    },
+    {
+      "path": "frontend/src/styles/videos-social.css",
+      "sha256": "5dbaa411615d3f06c5d415d1debad4866e4072eb24a484c8be20627bee97782c"
+    },
+    {
+      "path": "packages/site-content/src/index.ts",
+      "sha256": "54b7e0657c358d05bbde6656d26e239bdb59aa020cf4ccbcd5dec287f1e9fcf2"
+    },
+    {
+      "path": "packages/site-content/src/research-hub.ts",
+      "sha256": "34a76c0ae92dca049454a75c786ca38c909716b63897d35ab960d39d74a23c73"
+    }
+  ],
+  "changes": [
+    "Source-aligned inset research hero, editorial lead plus six cards, categories, five process stages, standards and dark closing panel",
+    "Stable primary-green wordmark and source navigation/footer scales; obsolete compact header and unused research CSS removed",
+    "Tablet menu follows the measured sticky-header edge so its close control remains reachable",
+    "Sign-in preserves the current query and hash after catalogue pagination and anchor navigation",
+    "Desktop/mobile sign-in and dashboard labels share the validated CMS content",
+    "Three-column tablet footer and 44px touch links; floating return control hides at the footer",
+    "Shared56px desktop/32px phone public title scale; reference contact, video and social type; truthful configured-channel fallback",
+    "Additive research CMS completion preserves saved copy, actions and revisions without a database rewrite"
+  ],
+  "browser": {
+    "engines": [
+      "native Firefox responsive mode",
+      "in-app WebKit"
+    ],
+    "nativeViewports": [
+      [
+        1440,
+        900
+      ],
+      [
+        768,
+        900
+      ],
+      [
+        375,
+        900
+      ],
+      [
+        320,
+        500
+      ]
+    ],
+    "webKitViewport": [
+      957,
+      932
+    ],
+    "checks": [
+      "Research hero, cards, category/process boundaries, standards and closing/footer comparison on desktop; tablet and both phone reflows checked",
+      "Phone hero/closing actions occupy the available width and measure48px; narrow320x500 menu retains bottom close/sign-in/write actions",
+      "Tablet menu actual header/menu edge118px; close pointer hit, Escape, initial focus and inert/lock cleanup verified",
+      "Latest page2 plus section hash retained in actual Sign in URL; footer hash navigation updates the return destination",
+      "Cookie settings opens/closes with focus restored; footer intersection hides floating return control",
+      "Article contents jump settles below the73px sticky header at95.8px; floating return works mid-article and restores main focus",
+      "Contact routing cards at1440/375/320; Videos1440/375 real provider-empty state and official social375 reference typography checked",
+      "Actual WebKit document/viewport width957 with no horizontal overflow; one research h1, five process stages, robots noindex/nofollow",
+      "No WebKit warning/error entries at final inspection",
+      "Native responsive settings restored to320x500/touch enabled; only owned fourth Firefox tab and owned WebKit QA tab closed"
+    ],
+    "excludedCaptures": [
+      "initial empty fixture labelled populated",
+      "intermediate smooth-scroll capture",
+      "offscreen focus labelled footer",
+      "social screenshot before new stylesheet loaded"
+    ]
+  },
+  "tests": {
+    "institutional": 91,
+    "cmsExpanded": 430,
+    "researchGuidance": 37,
+    "securityHeaders": 269,
+    "navigationAndForms": 6
+  },
+  "builds": {
+    "api": "passed",
+    "website": "passed",
+    "allFourAppTypes": "passed",
+    "finalTypecheckSession": "27486",
+    "logs": [
+      {
+        "privatePath": "/tmp/psf-ui-api-build.log",
+        "sha256": "bc63205138076e85ad5bf2bff51893e0a8e34b181ef4c10033fc4d5fa5a0eae4"
+      },
+      {
+        "privatePath": "/tmp/psf-ui-site-build.log",
+        "sha256": "0f289b6afaf70ccdc46ff08e4db9668f368c96f170b24eaab5aa2dceb17d43e3"
+      },
+      {
+        "privatePath": "/tmp/psf-ui-institutional-tests.log",
+        "sha256": "8a77969b7d966f0d6b2308ae013704d09eecb7c34da3512283b88f577ed4f6c1"
+      },
+      {
+        "privatePath": "/tmp/psf-ui-cms-tests.log",
+        "sha256": "144e1b723741d2e5a0f5b58b265cda097e3494d6039fc1bb688ec60be78bd9cd"
+      },
+      {
+        "privatePath": "/tmp/psf-ui-guidance-tests.log",
+        "sha256": "fdb1d389e24ddf807dcfec660f0a0341276635f0e64ff6dcbfbe4468f182b50a"
+      },
+      {
+        "privatePath": "/tmp/psf-ui-header-tests.log",
+        "sha256": "0e709763a1fc77ab120abff03ca220ae3bca3c8e2b983fcdf21c7986384116e5"
+      },
+      {
+        "privatePath": "/tmp/psf-ui-workflow-tests.log",
+        "sha256": "52bd91161a6e1a128126547b1a89b154e910bb6f21acfa13f8772c6ca8ca95ce"
+      },
+      {
+        "privatePath": "/tmp/psf-ui-public-fixture-cleanup.log",
+        "sha256": "30665b25005632868dca62bf019413298c47b6e01ce23091790f74b43f9ecbf7"
+      },
+      {
+        "privatePath": "/tmp/psf-ui-reader-fixture-cleanup.log",
+        "sha256": "935b494c8c2338840f26cd99cb4e7efcbe2567660637ac28fa37d94d03d52f1d"
+      }
+    ]
+  },
+  "fixturesCleaned": true,
+  "visualFixturePublicationWorkflowClaimed": false,
+  "archiveRowsUnchanged": 421,
+  "archiveChecksumUnchanged": true,
+  "privateArtifacts": [
+    {
+      "privatePath": "reviews/ui-audit-2026-10-20/03-home-before-1440-viewport.png",
+      "sha256": "6f5bc7e53d1ba98eb90c4fdd24b35af7d9d91e03e98ab5a1e77066040b208a19"
+    },
+    {
+      "privatePath": "reviews/ui-audit-2026-10-20/20-tablet-menu-after-957.png",
+      "sha256": "0abf61f944a7ce610d7f28a88b36dd86c1e5fa0e06ae6ea6c3ee615b20ff9f1d"
+    },
+    {
+      "privatePath": "reviews/ui-audit-2026-10-20/26-footer-final-webkit-957.png",
+      "sha256": "43381b4bec4eaf484c2dd28fb336f050ba2da1e1ac730cb4fdf625497a4db3fd"
+    },
+    {
+      "privatePath": "reviews/ui-audit-2026-10-20/29-article-toc-settled-957.png",
+      "sha256": "8c13d301225ae2a0a77ad4cd0004141e4bcd02922ad3ac6cc2a961938a1ba766"
+    },
+    {
+      "privatePath": "reviews/ui-audit-2026-10-20/30-research-final-1440-top-viewport.png",
+      "sha256": "8b9387aaad6e898151cb00b04813d37e562bdd8f302ecf4d313212fff6c9406a"
+    },
+    {
+      "privatePath": "reviews/ui-audit-2026-10-20/31-research-final-1440-categories-viewport.png",
+      "sha256": "48543318bd117eca785acc5bce7589924b61a7e89f818b1c41026521048dd883"
+    },
+    {
+      "privatePath": "reviews/ui-audit-2026-10-20/32-research-final-1440-standards-viewport.png",
+      "sha256": "db5bb09694ac6f52d8667a43bb87d7ed1fb32e0f1cb04df3890d72533e6f5967"
+    },
+    {
+      "privatePath": "reviews/ui-audit-2026-10-20/33-research-final-1440-closing-viewport.png",
+      "sha256": "d28e8c61fae6a7ffebd485ea95321174632ad7a0f00c995705bf5551746274d3"
+    },
+    {
+      "privatePath": "reviews/ui-audit-2026-10-20/34-research-final-768-top-viewport.png",
+      "sha256": "fb1b664954a33a6bb3fccbde100d26c8cc32065118cf1339528b58a19934e675"
+    },
+    {
+      "privatePath": "reviews/ui-audit-2026-10-20/35-footer-final-768-viewport.png",
+      "sha256": "fdf9ea9168fb91b8ea870967622d30e68144a5e87d6ff60403f6302246b3b455"
+    },
+    {
+      "privatePath": "reviews/ui-audit-2026-10-20/36-research-final-375-top-viewport.png",
+      "sha256": "4bf41aad19af959e2672656b2ed84244bed9a1a3aba35be75e5ba065195d14fd"
+    },
+    {
+      "privatePath": "reviews/ui-audit-2026-10-20/37-research-final-375-lower-viewport.png",
+      "sha256": "5e541906fc8fb051a13b730bc25b48b0c7ddb2fffb1a52039bbfbbeea6e7c182"
+    },
+    {
+      "privatePath": "reviews/ui-audit-2026-10-20/38-research-final-375-closing-viewport.png",
+      "sha256": "e0eab897d7f02dd9005aec7bf570f68daea32b6ec9a7e8833d41d567fa03d19e"
+    },
+    {
+      "privatePath": "reviews/ui-audit-2026-10-20/39-research-final-320-top-viewport.png",
+      "sha256": "5b13464aa1aafc7e306a4776646a4a9eb5fc5b278e40a7b1896783f78a718705"
+    },
+    {
+      "privatePath": "reviews/ui-audit-2026-10-20/40-menu-final-320x500-viewport.png",
+      "sha256": "ad0e20f98501a50f6e46f0c3d3ccdbaa2b1e94974d0bd6f7b6d229eddc7bd8d6"
+    },
+    {
+      "privatePath": "reviews/ui-audit-2026-10-20/41-contact-final-320x500-viewport.png",
+      "sha256": "03bf0598514abfde9bf6d98b4418b073ea49e8ad49936392caec3f807339e16d"
+    },
+    {
+      "privatePath": "reviews/ui-audit-2026-10-20/42-contact-final-375-viewport.png",
+      "sha256": "a9426a61c4fab4b51468a243c215d340eae49ef70b146985c5c02f8bdf998a3a"
+    },
+    {
+      "privatePath": "reviews/ui-audit-2026-10-20/43-videos-final-375-viewport.png",
+      "sha256": "b1f6b1f9d3289c2afba482d6d6af6aea5b534c82334e6925813ea22b136181f8"
+    },
+    {
+      "privatePath": "reviews/ui-audit-2026-10-20/46-videos-final-1440-viewport.png",
+      "sha256": "2cb17574974432addc22b7779066416befc865afbd047ece4446c13f83c71aa9"
+    },
+    {
+      "privatePath": "reviews/ui-audit-2026-10-20/47-contact-final-1440-viewport.png",
+      "sha256": "a68fdd214a503500b144f9cae39a777380c156494c4852368135a5600b07f306"
+    },
+    {
+      "privatePath": "reviews/ui-audit-2026-10-20/48-research-final-1440-process-viewport.png",
+      "sha256": "bacb16fbb41dfb9876d8bcc9a923b399aa9fb73bc5ec8bec9f263a68fbe6c9b1"
+    },
+    {
+      "privatePath": "reviews/ui-audit-2026-10-20/49-research-final-320-process-viewport.png",
+      "sha256": "01ece07f3d182d65026d46a54dc650baaf740b1cb4cccfae3a26352361da7bb0"
+    },
+    {
+      "privatePath": "reviews/ui-audit-2026-10-20/50-social-final-375-confirmed-viewport.png",
+      "sha256": "46b4748d69a8d8c052a29b8e2f05183bf858ccdb5d5490ee1a094e49159e4be4"
+    },
+    {
+      "privatePath": "reviews/ui-audit-2026-10-20/51-research-clean-final-957.png",
+      "sha256": "dd980a13ead3ce8f04f83a382de86d9a04217bd13409e9801a43d3d73a0c3a7c"
+    },
+    {
+      "privatePath": "reviews/ui-audit-2026-10-20/tablet-menu-before.json",
+      "sha256": "b4e1130e95b527cf99c23a563cb47077989f6529c9012dbaed72263d3d5f1dab"
+    },
+    {
+      "privatePath": "reviews/ui-audit-2026-10-20/tablet-menu-after.json",
+      "sha256": "0b2796f08417638c327f1ea15a75d896b51e73dc4cfdcb807d56d7be596eb49e"
+    },
+    {
+      "privatePath": "reviews/ui-audit-2026-10-20/sign-in-return-before.json",
+      "sha256": "08f5db9345bed0c989e6cba4f7c6478c69f6f853f2194f9ec570106f0541ac89"
+    },
+    {
+      "privatePath": "reviews/ui-audit-2026-10-20/sign-in-return-after.json",
+      "sha256": "e3cd1d30025a3054a28970b1aa164872b2fe5328e3f09a0f0051ef2f73626f3c"
+    },
+    {
+      "privatePath": "reviews/ui-audit-2026-10-20/sign-in-hash-proof.json",
+      "sha256": "ab679bb16e9ef6ed66e9858b207410873d96353fefa113d17e6b241120d985af"
+    },
+    {
+      "privatePath": "reviews/ui-audit-2026-10-20/sign-in-entry-proof.json",
+      "sha256": "289cb15769b8b477980a9b4d6d355f3ca8a4d947ad9bd51a03b518e95034141b"
+    },
+    {
+      "privatePath": "reviews/ui-audit-2026-10-20/footer-visibility-proof.json",
+      "sha256": "41a309b8fa9bbb98d8366a53a46269c0a3fa2ead56e9396b5e4eddbfad7c7b4e"
+    },
+    {
+      "privatePath": "reviews/ui-audit-2026-10-20/article-toc-settled-proof.json",
+      "sha256": "afbd6f8ebfa023d81fcc781bff29503891b662a88c96be3d0105e229af4933d9"
+    },
+    {
+      "privatePath": "reviews/ui-audit-2026-10-20/channel-final-proof.json",
+      "sha256": "d729e3a5d747c4b8ec850fb1df671dd8420642fad6a02d8eb621d7c69d3ea6e7"
+    },
+    {
+      "privatePath": "reviews/ui-audit-2026-10-20/research-clean-final-proof.json",
+      "sha256": "d20c6f49156af3eff59baef0e09b893d1bc2bbe0bb61c3c75b5d59cc7fb68208"
+    }
+  ],
+  "referenceExceptions": [
+    "Original crest remains undistorted in a64x48 container instead of cropping its existing canvas",
+    "Actual available categories/publication types and original publication dates replace illustrative source content",
+    "Research rights refer to the existing Contributor Agreement; no unapproved CC BY or fixed review-time promise introduced",
+    "48px full-width phone actions and44px coarse-pointer links retain accessible thumb/keyboard targets",
+    "Only the owner-confirmed YouTube channel is shown; other accounts/counts are not invented",
+    "Saved CMS page headings/process/copy/actions are preserved rather than silently replaced by defaults"
+  ],
+  "productionChanged": false,
+  "flags": {
+    "ALLOW_INDEXING": false,
+    "NEXT_PUBLIC_SHOW_PREVIEW": false
+  },
+  "remaining": [
+    "Full exact videos/contact/library and other source-frame/state acceptance Q01",
+    "Configured signup/OTP/terms and actual OS file picker; 200% zoom/motion/physical-device/AT gates",
+    "Q02–Q08 staging, performance, providers, protected review, operations and owner/editorial inputs"
+  ]
+}

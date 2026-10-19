@@ -2333,8 +2333,8 @@
       "name": "Public · /research · PSF Research",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented content/accessibility exceptions",
+      "remaining": "Original dates, current types/categories and agreement rights retained. Populated and clean-empty states, source desktop layout and native tablet/phone reflows verified locally; full library/detail and release gates remain separate.",
       "packages": [
         "E12",
         "R05",
@@ -2345,7 +2345,11 @@
         "publication-browser-verification.json",
         "publication-regressions.json",
         "editorial-production-build-verification.json",
-        "retraction-verification.json"
+        "retraction-verification.json",
+        "public-shell-research-verification.json"
+      ],
+      "visualEvidence": [
+        "public-shell-research-verification.json"
       ]
     },
     {
@@ -4613,5 +4617,5 @@
     }
   ],
   "remainingWorkAudit": "REMAINING-WORK-2026-10-18.md",
-  "updatedAt": "2026-10-19T19:18:56.023240+00:00"
+  "updatedAt": "2026-10-19T21:02:13.450849+00:00"
 }

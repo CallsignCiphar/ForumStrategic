@@ -18,9 +18,9 @@
 .breadcrumbs ol{display:flex;flex-wrap:wrap;align-items:center;gap:4px 0;margin-bottom:24px;font-size:13px;color:var(--muted)}
 .breadcrumbs li+li::before{content:"/";display:inline-block;margin:0 10px;color:var(--ink-400)}.breadcrumbs a{color:inherit;text-decoration:none}
 .breadcrumbs a:hover{text-decoration:underline;color:var(--green-700)}.breadcrumbs [aria-current]{color:var(--ink-700)}
-.page-hero{background:var(--ivory-50);border-bottom:1px solid var(--line)}.page-hero-inner{padding-block:32px 48px}
+.page-hero{background:var(--ivory-100);border-bottom:1px solid var(--line)}.page-hero-inner{padding-block:32px 48px}
 .page-eyebrow{font:600 12px/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--green-700);margin-bottom:16px}
-.page-title{font:600 44px/1.12 var(--serif);max-width:28ch;text-wrap:pretty}.page-title em{font-style:normal}
+.page-title{font:600 56px/1.08 var(--serif);max-width:28ch;text-wrap:pretty;overflow-wrap:anywhere}.page-title em{font-style:normal}
 .page-lede{margin-top:16px;font:400 22px/1.45 var(--serif);max-width:65ch;color:var(--ink-700)}
 .page-hero-extra{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-top:24px}
 .page-count{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
@@ -196,6 +196,6 @@ mark{background:var(--green-100);color:inherit}
 
 .search-clear{flex:none;min-height:44px;min-width:44px;padding:8px 4px;border:0;background:transparent;color:var(--muted);font:13px/1.4 var(--sans);text-decoration:underline}
 
-/* Collection introductions use the supplied56px display scale; utility pages remain44px. */
-.collection-hero-panel .page-title{font-size:56px;line-height:1.08}
-@media(max-width:767px){.collection-hero-panel .page-title{font-size:32px;line-height:1.12}}
+/* Simple channel pages use the supplied uncluttered hero, with the same type scale. */
+.page-hero-plain .page-hero-inner{padding-block:48px}.page-hero-plain .btn-outline{background:var(--paper);color:var(--ink);border-color:var(--ink);font-weight:400;min-height:44px}
+@media(max-width:767px){.page-hero-plain .page-hero-inner{padding-block:32px}.page-hero-plain .page-hero-extra>.btn{width:100%;min-height:48px}}

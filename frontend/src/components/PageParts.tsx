@@ -28,6 +28,7 @@ export function PageHero({
   crumbs,
   collection = false,
   narrow = false,
+  plain = false,
   eyebrow,
   title,
   accent,
@@ -37,6 +38,7 @@ export function PageHero({
   crumbs: Crumb[];
   collection?: boolean;
   narrow?: boolean;
+  plain?: boolean;
   eyebrow?: string;
   title: string;
   accent?: string;
@@ -53,9 +55,9 @@ export function PageHero({
     {children && <div className="collection-hero-access">{children}</div>}
   </section>;
   return (
-    <section className="page-hero grain">
+    <section className={"page-hero grain"+(plain?" page-hero-plain":"")}>
       <div className="container page-hero-inner" data-narrow={narrow||undefined}>
-        <Breadcrumbs items={crumbs} dark />
+        {crumbs.length>0&&<Breadcrumbs items={crumbs} dark />}
         {eyebrow && <p className="page-eyebrow intro" style={{ "--d": 0 } as React.CSSProperties}>{eyebrow}</p>}
         <h1 className="page-title intro-solid" style={{ "--d": 1 } as React.CSSProperties}>
           {title} {accent && <em>{accent}</em>}

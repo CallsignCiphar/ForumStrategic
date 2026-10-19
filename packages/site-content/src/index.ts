@@ -1,3 +1,4 @@
+import {researchHubTemplate} from './research-hub';
 import {researchGuidanceTemplate} from './research-guidance';
 import {ABOUT_TEMPLATE,institutionalTemplate} from './institutional';
 import {ADDITIONAL_PAGE_TEMPLATES} from './templates';
@@ -21,10 +22,10 @@ function simple(key:string,name:string,path:string,eyebrow:string,title:string,l
 const policyTemplates:PageTemplate[]=POLICIES.map(p=>({key:p.slug,name:p.title,path:'/'+p.slug,policy:true,sections:[{key:'intro',label:'Policy introduction',fields:[text('title','Title',160),{...text('kicker','Metadata category',80),hint:'Used in page metadata; the reading layout shows the title and update date.'},text('summary','Summary',1000)]},{key:'inShort',label:'At a glance',fields:[list('inShort','Summary points',[text('text','Point',1000)],12,1)]},{key:'body',label:'Policy text',fields:[list('sections','Sections',[text('id','Section anchor',80),text('title','Heading',180),rich('body','Content')],60,1)]}],defaults:{seo:{title:p.title,description:p.summary,shareImage:null},fields:{title:p.title,kicker:p.kicker,summary:p.summary,inShort:p.inShort.map(text=>({text})),sections:p.sections.map(s=>({id:s.id,title:s.title,body:blocksToRichText(s.body)}))}}}));
 export const PAGE_TEMPLATES:PageTemplate[]=[
  ...policyTemplates,
- ...ADDITIONAL_PAGE_TEMPLATES.map(template=>researchGuidanceTemplate(institutionalTemplate(template))),
+ ...ADDITIONAL_PAGE_TEMPLATES.map(template=>researchGuidanceTemplate(researchHubTemplate(institutionalTemplate(template)))),
  ABOUT_TEMPLATE,
- simple('videos','Videos','/videos','PSF on YouTube','Videos','Analysis, conversations and explainers from Pakistan Strategic Forum.',[{key:'actions',label:'Channel action',fields:[text('subscribeLabel','Subscribe label',60)]}],{subscribeLabel:'Subscribe on YouTube'}),
- simple('where-we-are','Where We Are','/where-we-are','Stay connected','Where We Are','Follow Pakistan Strategic Forum on our official channels.'),
+ simple('videos','Videos','/videos','','Videos','Explainers, interviews and discussions.',[{key:'actions',label:'Channel action',fields:[text('subscribeLabel','Subscribe label',60)]}],{subscribeLabel:'Subscribe on YouTube'}),
+ simple('where-we-are','Where We Are','/where-we-are','','Where we are','Follow PSF on our official channels.'),
 ];
 export const pageTemplate=(key:string)=>PAGE_TEMPLATES.find(t=>t.key===key);
 export const copyDocument=(key:string):PageDocument=>{const template=pageTemplate(key);if(!template)throw Error('Unknown page template');return structuredClone(template.defaults);};

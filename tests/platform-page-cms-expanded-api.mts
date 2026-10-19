@@ -29,8 +29,13 @@ try{
  const cases=PAGE_TEMPLATES.filter(t=>!t.policy&&t.key!=='branding');
  for(const t of PAGE_TEMPLATES)eq(validatePage(t.key,t.defaults),t.defaults);
  for(const t of cases){const page=copyDocument(t.key),field=t.key==='verification'?'unavailableTitle':t.sections.flatMap(s=>s.fields).find(f=>f.kind==='text')!.key,value=t.key+' '+marker;page.fields[field]=value;
+ if(t.key==='navigation')page.fields.signInLabel='Entry '+marker;
  const owner=['navigation','footer'].includes(t.key)?navOnly:editor;let saved=await req('/admin/cms/pages/'+t.key,200,owner,'PUT',{version:1,reason,content:page});eq(saved.canUpload,false);eq((await req('/pages/'+t.key,200)).content,t.defaults);
  const preview=await req('/admin/cms/pages/'+t.key+'/preview',200,owner,'POST',{version:saved.version}),render=await web(preview.url,owner);eq(render.response.status,200);yes(render.html.includes(value),t.key+' preview must render its draft field');yes((render.response.headers.get('cache-control')||'').includes('no-store'));yes((render.response.headers.get('x-robots-tag')||'').includes('noindex'));
+ if(t.key==='navigation'){
+  const header=render.html.match(/<header\b[\s\S]*?<\/header>/)?.[0]||'';
+  eq(header.split('>'+String(page.fields.signInLabel)+'<').length-1,2);
+ }
  if(['not-found','gone','server-error'].includes(t.key)){yes(render.html.includes('Cookie settings')&&render.html.includes('aria-label="Main"'),'state preview must retain the real publication frame');eq((render.html.match(/<aside\b[^>]*class="cms-preview-banner"[^>]*>/g)||[]).length,1);yes(!render.html.includes('class="public-state-brand"'),'state preview must not use the old mini frame');}
  if(t.key==='verification'){for(const state of ['active','inactive','unknown','limited']){const variant=await web(preview.url+'&previewState='+state,owner);eq(variant.response.status,200);yes(variant.html.includes(String(page.fields[state+'Title'])));if(state==='active')yes(variant.html.includes('PREVIEW'));}const forgedState=await web('/verify/invalid?previewState=active');eq(forgedState.response.status,404);yes(!forgedState.html.includes('PREVIEW'));}
  const denied=await web(preview.url);eq(denied.response.status,401);yes(!denied.html.includes(value));

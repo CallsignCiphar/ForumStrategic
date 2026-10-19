@@ -60,3 +60,12 @@
 @container(max-width:100px){.report-cover-type{padding:8px;gap:8px}.report-cover-type>span:first-child{display:none}.report-cover-type>strong{font-size:11px;line-height:1.25;-webkit-line-clamp:4;flex-shrink:0}.report-cover-type>span:last-child{font-size:7px;line-height:1.25}}
 
 .executive-summary-content>:first-child{margin-top:0}.executive-summary-content>:last-child{margin-bottom:0}.executive-summary-content p+p,.executive-summary-content ul{margin-top:16px}.executive-summary-content ul{padding-left:24px;list-style:disc}.executive-summary-content li+li{margin-top:8px}.executive-summary-content a{text-decoration:underline;text-underline-offset:3px}
+
+/* The research hub and catalogue share one editorial card treatment. */
+.research-card-editorial{padding:24px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none}
+.research-card-editorial h3{margin-top:16px;font:600 24px/1.2 var(--serif)}
+.research-card-editorial .research-card-abstract{font:400 17px/1.6 var(--serif);color:var(--ink-700);margin-top:16px}
+.research-card-editorial .research-card-institutions{font:400 12px/1.6 var(--sans);color:var(--ink-500);margin-top:16px}
+.research-card-editorial .research-card-meta{border:0;padding:0;margin-top:16px;gap:6px 8px;align-items:baseline}
+.research-card-editorial .research-card-authors{display:flex;flex-wrap:wrap;gap:4px 12px;margin:0;font:inherit}
+.research-card-editorial .research-card-meta a{color:inherit}

@@ -2346,10 +2346,12 @@
         "publication-regressions.json",
         "editorial-production-build-verification.json",
         "retraction-verification.json",
-        "public-shell-research-verification.json"
+        "public-shell-research-verification.json",
+        "research-catalogue-ui-verification.json"
       ],
       "visualEvidence": [
-        "public-shell-research-verification.json"
+        "public-shell-research-verification.json",
+        "research-catalogue-ui-verification.json"
       ]
     },
     {
@@ -2358,7 +2360,7 @@
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "remaining": "Source-aligned research card/filter/copy details checked locally; full exact frame and remaining sidebar/source states still require Q01 acceptance.",
       "packages": [
         "E12",
         "R05",
@@ -2369,7 +2371,8 @@
         "publication-browser-verification.json",
         "publication-regressions.json",
         "editorial-production-build-verification.json",
-        "retraction-verification.json"
+        "retraction-verification.json",
+        "research-catalogue-ui-verification.json"
       ]
     },
     {
@@ -2398,7 +2401,7 @@
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "remaining": "Source-aligned research card/filter/copy details checked locally; full exact frame and remaining sidebar/source states still require Q01 acceptance.",
       "packages": [
         "E12",
         "R05",
@@ -2409,7 +2412,8 @@
         "publication-browser-verification.json",
         "publication-regressions.json",
         "editorial-production-build-verification.json",
-        "retraction-verification.json"
+        "retraction-verification.json",
+        "research-catalogue-ui-verification.json"
       ]
     },
     {
@@ -4617,5 +4621,5 @@
     }
   ],
   "remainingWorkAudit": "REMAINING-WORK-2026-10-18.md",
-  "updatedAt": "2026-10-19T21:02:13.450849+00:00"
+  "updatedAt": "2026-10-19T21:17:17.134437+00:00"
 }

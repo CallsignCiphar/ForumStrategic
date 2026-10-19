@@ -7,12 +7,6 @@
 .research-hub .home-section-head p{font-size:14px}
 .research-hub-lead{margin-bottom:40px}
 .research-hub-grid,.research-hub-categories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 24px}
-.research-hub .research-card-editorial{padding:24px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none}
-.research-hub .research-card-editorial h3{margin-top:16px;font:600 24px/1.2 var(--serif)}
-.research-hub .research-card-editorial .research-card-abstract{font:400 17px/1.6 var(--serif);color:var(--ink-700);margin-top:16px}
-.research-card-editorial .research-card-institutions{font:400 12px/1.6 var(--sans);color:var(--ink-500);margin-top:16px}
-.research-hub .research-card-editorial .research-card-meta{border:0;padding:0;margin-top:16px;gap:6px 8px;align-items:baseline}
-.research-card-editorial .research-card-authors{display:flex;flex-wrap:wrap;gap:4px 12px;margin:0;font:inherit}
 .research-hub-categories article{display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding:32px;border:1px solid var(--line);border-radius:4px;background:var(--paper)}
 .research-hub-categories h3{font:600 24px/1.25 var(--serif);overflow-wrap:anywhere}
 .research-hub-categories p{font:400 14px/1.7 var(--sans);color:var(--ink-700);margin-top:20px;flex:1}
@@ -61,5 +55,3 @@
 .research-submission-guide .static-prose>*{margin-top:0}
 .research-submission-guide .static-prose>section>h2{margin:0 0 40px;padding-bottom:16px;border-bottom:2px solid var(--ink)}
 @media(max-width:767px){.research-submission-guide .page-hero-inner{padding-top:24px}.research-submission-guide .breadcrumbs ol{margin-bottom:32px}.research-submission-guide .page-eyebrow{margin-bottom:24px}.research-submission-guide .page-lede{margin-top:24px}.research-submission-guide .static-prose{gap:48px}.research-submission-guide .static-prose>section>h2{margin-bottom:24px}}
-
-.research-card-editorial .research-card-meta a{color:inherit}

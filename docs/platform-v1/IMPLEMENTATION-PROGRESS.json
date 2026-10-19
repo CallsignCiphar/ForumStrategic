@@ -396,7 +396,8 @@
         "research-publication-verification.json (93 fresh API assertions)",
         "publication-browser-verification.json (desktop/phone, conflict recovery, PDF render/extraction/retention)",
         "publication-regressions.json; documents106/editorial92/lifecycle454/overview93/featured101/coverage96 and public freshness198 passed locally.",
-        "editorial-production-build-verification.json; fresh API/website production builds and production coauthors230/public-freshness198 pass."
+        "editorial-production-build-verification.json; fresh API/website production builds and production coauthors230/public-freshness198 pass.",
+        "research-catalogue-ui-verification.json"
       ],
       "releaseGate": "Local API/browser and production-build acceptance passed. Whole-platform staging/release gates remain open."
     },
@@ -460,7 +461,8 @@
         "research-publication-verification.json (93 fresh API assertions)",
         "publication-browser-verification.json (desktop/phone, conflict recovery, PDF render/extraction/retention)",
         "publication-regressions.json; documents106/editorial92/lifecycle454/overview93/featured101/coverage96 and public freshness198 passed locally.",
-        "editorial-production-build-verification.json; fresh API/website production builds and production coauthors230/public-freshness198 pass."
+        "editorial-production-build-verification.json; fresh API/website production builds and production coauthors230/public-freshness198 pass.",
+        "research-catalogue-ui-verification.json"
       ],
       "releaseGate": "Local API/browser and production-build acceptance passed. Whole-platform staging/release gates remain open."
     },
@@ -471,7 +473,8 @@
       "evidence": [
         "retraction-verification.json (79)",
         "Desktop1440, phone375/narrow320 consent/notice/citation checks; every-page PDF raster/text verified; fixtures removed.",
-        "editorial-production-build-verification.json; fresh API/website production builds and production coauthors230/public-freshness198 pass."
+        "editorial-production-build-verification.json; fresh API/website production builds and production coauthors230/public-freshness198 pass.",
+        "research-catalogue-ui-verification.json"
       ],
       "releaseGate": "Local API/browser and production-build acceptance passed. Whole-platform staging/release gates remain open."
     },
@@ -590,7 +593,8 @@
         "research-application-variants-verification.json",
         "auth-links-browser-verification.json",
         "auth-entry-browser-verification.json",
-        "public-shell-research-verification.json"
+        "public-shell-research-verification.json",
+        "research-catalogue-ui-verification.json"
       ],
       "remaining": "Chooser/account, article/enrolled/graduated/professional About, confirmation, six ID-card states and scoped document frames have individual evidence with documented exceptions. Human reset functionality passed; post-cosmetic success visual acceptance, other frames/states and signup OTP remain. Research hub source frame accepted locally on20October; full contact/video/library frames and other states remain open."
     },
@@ -690,7 +694,8 @@
         "../RELEASE.md:isolated staging Lighthouse and payload gates, private reports, failed-gate promotion denial",
         "staging-bootstrap-verification.json",
         "vps-readiness-checkpoint.json",
-        "github-release-verification.json"
+        "github-release-verification.json",
+        "public-ui-ci-verification.json"
       ],
       "remaining": "Bootstrap5d8364a and recovery-action applicationbc57705 each pass both actual six-job CI runs including four Docker builds. Deterministic20-check/66-migration readiness regression passes locally/remotely. Any receipt-only follow-up remains subject to CI/review. Independent review, plan-supported production approval(422), isolated staging/TLS/data, provider/operations/browser acceptance and rollout remain; automation off."
     },
@@ -722,14 +727,14 @@
     }
   ],
   "lastCheckpoint": {
-    "date": "2026-10-19T21:02:13.450849+00:00",
+    "date": "2026-10-19T21:17:17.134437+00:00",
     "localDate": "2026-10-20",
-    "scope": "Q01 public shell/research hub and scoped routing/channel corrections",
+    "scope": "Research catalogue responsive filters/cards and actual f7cf790 CI",
     "evidence": [
-      "public-shell-research-verification.json",
-      "VISUAL-PASS-2026-10-20.md"
+      "research-catalogue-ui-verification.json",
+      "public-ui-ci-verification.json"
     ],
     "productionChanged": false,
-    "remaining": "17 individual frames accepted with documented exceptions,1 intentional override,113 open; Q01–Q08 remain."
+    "remaining": "No additional full frame accepted;17 accepted with exceptions/1 override/113 open; latest catalogue code needs its own CI and Q01–Q08 remain."
   }
 }

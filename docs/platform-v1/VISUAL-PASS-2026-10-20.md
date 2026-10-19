@@ -37,4 +37,10 @@ One new test label initially exceeded the existing40-character schema limit. The
 
 Both exact disposable visual fixtures were removed. All421 original archive rows and checksum remain unchanged; no sample publication or fixture account remains from this pass. The final clean research state shows its truthful empty message and five process stages. Native responsive settings were restored, and only the owned QA tabs were closed.
 
-No merge to main/staging, VPS write, deployment, indexing activation or preview activation. Email/provider, verification keys, protected release/staging, operations and owner/editorial decisions remain in [launch readiness](LAUNCH-READINESS-2026-10-19.md). New GitHub CI for this checkpoint remains required.
+No merge to main/staging, VPS write, deployment, indexing activation or preview activation. Email/provider, verification keys, protected release/staging, operations and owner/editorial decisions remain in [launch readiness](LAUNCH-READINESS-2026-10-19.md). Public-shell/research code f7cf790 passes actual push39324641766 and PR39324653709, all six jobs each; no merge/deployment. See public-ui-ci-verification.json.
+
+## Catalogue follow-up
+
+U15–U18: desktop filters were collapsed, research labels/empty recovery were generic, library cards used a different treatment and the source featured band was omitted. Desktop/resize disclosure, research-specific labels and recovery, the existing guarded featured source, and shared editorial styles now work. Native1440/375/320x500 and WebKit1280px checks include actual selection/submission, no-match/clear recovery, invalid direct-URL year, focus/header clearance and a hub style regression.95 browse/API assertions pass; website build and frontend types pass. Exact visual fixture removed;421 originals/checksum unchanged. [Catalogue receipt](research-catalogue-ui-verification.json).
+
+Full library/category/featured/sidebar frame acceptance stays Open. Desktop disclosure opens after hydration; real staging CLS/performance remains a required gate. This follow-up introduces no API, schema, data handling or production change and requires its own feature-branch CI.

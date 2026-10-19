@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "projectId": "psf",
   "environment": "isolated-local",
-  "baseRevision": "b9fc559f167e1c97e1e03d83140ea2962a3c79a5",
+  "baseRevision": "f7cf79015bec8b1058d0b4a9e503a5c89247bf3f",
   "observedAt": "2026-10-19T18:35:06.984359+00:00",
   "freshUntil": "2026-10-20T18:35:06.984359+00:00",
   "authority": "recorded-executable-and-real-browser-evidence",
@@ -128,7 +128,8 @@
         "evidence": [
           "research-guidance-verification.json",
           "research-guidance-browser-verification.json",
-          "public-shell-research-verification.json"
+          "public-shell-research-verification.json",
+          "research-catalogue-ui-verification.json"
         ],
         "observedAt": "2026-10-19T21:02:13.450849+00:00",
         "freshUntil": "2026-10-20T21:02:13.450849+00:00"
@@ -375,7 +376,8 @@
       "implementation": "implemented",
       "routeTemplates": [
         "/latest",
-        "/sign-in"
+        "/sign-in",
+        "/research/papers"
       ],
       "localVerification": {
         "status": "healthy",
@@ -383,7 +385,8 @@
         "observedAt": "2026-10-19T21:02:13.450849+00:00",
         "freshUntil": "2026-10-20T21:02:13.450849+00:00",
         "evidence": [
-          "public-shell-research-verification.json"
+          "public-shell-research-verification.json",
+          "research-catalogue-ui-verification.json"
         ]
       },
       "production": {
@@ -511,11 +514,11 @@
     },
     {
       "path": "frontend/src/app/(publication)/research/papers/page.tsx",
-      "sha256": "c0369029c65297e1b0ba79fd0091f689a1c31a128d402cf1ab2b8e3c81f8a8df"
+      "sha256": "cff708bafd2f47fd4620561a476654a10201430a3f97ef4d03c60176570303aa"
     },
     {
       "path": "frontend/src/app/(publication)/research/research.css",
-      "sha256": "8a83afe69478e17d75abd8a8b379a5bf4539a2659ef2bd3fb6c514e17922152e"
+      "sha256": "ba175a2fd1df0c30bf374e84814dce570ab44709b41b15b85c45fde34034c357"
     },
     {
       "path": "frontend/src/app/(publication)/videos/page.tsx",
@@ -550,6 +553,10 @@
       "sha256": "00a5322323b63882632e28b38caf15a04ea627577a086cd64bffcb9ca5f0a805"
     },
     {
+      "path": "frontend/src/components/BrowseFilters.tsx",
+      "sha256": "1d7e656fc29d17aeec4ecb74d659de3f1f4216cce37b8bb2134ea8cdc2be4f90"
+    },
+    {
       "path": "frontend/src/components/Footer.tsx",
       "sha256": "8b30187dacbbee21155bc4dc788068b43966132d6ed9fd8ab15e189ea7444868"
     },
@@ -564,6 +571,10 @@
     {
       "path": "frontend/src/components/PageParts.tsx",
       "sha256": "278231839dcd768f365ecb34b7cb79d79c05676318df07a72097e4215c25eb94"
+    },
+    {
+      "path": "frontend/src/components/PublicBrowse.tsx",
+      "sha256": "c9af639753ad672bd9f53d03f426d684780eda7f5f4a3d3a56061a348e631cd9"
     },
     {
       "path": "frontend/src/components/PublicationFailurePage.tsx",
@@ -675,7 +686,7 @@
     },
     {
       "path": "frontend/src/styles/publication.css",
-      "sha256": "3c39edfc24b1b498b2001291ae024ab98078f7a6fc27edc61d885f73eef882b5"
+      "sha256": "d10a00b28333fab448ef3475a684c1a5ed5215c7c01ae46638272feeb0c0fb8a"
     },
     {
       "path": "frontend/src/styles/reading.css",
@@ -828,12 +839,20 @@
       "sha256": "e1cc6d4eb5c833831242fb9143abfe5339b155e71de032cc1ff5f6ec9b615677"
     },
     {
+      "path": "docs/platform-v1/public-ui-ci-verification.json",
+      "sha256": "6e123f70001fcc4fab18e14cd740b045883fbcc7893e8c17d090f3e3e4881a98"
+    },
+    {
       "path": "docs/platform-v1/recovery-guidance-build-verification.json",
       "sha256": "acc0409e6c6d53a258d4262491ff428c85b95cd904f177d9a29f4dd0b1e360a4"
     },
     {
       "path": "docs/platform-v1/research-application-variants-verification.json",
       "sha256": "69483f319a1b87080a959c72bac95c6443ab4e1c0b1bbb1c2c9619fef41dfcab"
+    },
+    {
+      "path": "docs/platform-v1/research-catalogue-ui-verification.json",
+      "sha256": "0bd1e4f055e0dd4759a87e8a1d05af6e383d6a2ac85ffe5a1c64df21652efc4d"
     },
     {
       "path": "docs/platform-v1/research-guidance-browser-verification.json",
@@ -855,6 +874,6 @@
   "privacy": "No credentials, raw tokens, identities, raw request URLs or runtime telemetry. No new collection, external service, cost or retention.",
   "freshnessRule": "Expired or source-mismatched evidence is unknown. This static manifest is not a scheduled monitor.",
   "bindingMeaning": "Digest detects source/claim drift; it is not an authenticity signature. Trusted review, actual CI and production gates are separate.",
-  "updatedAt": "2026-10-19T21:02:13.450849+00:00",
-  "reviewedDigest": "633098da1818ad3bff26e6cfc2b0de5ea7f6fb3edea2ba5e2648c5daca65952d"
+  "updatedAt": "2026-10-19T21:17:17.134437+00:00",
+  "reviewedDigest": "ec8ddf1b62244e8761a7921abdd51334a7c6c4aee735de3c60efe3f58b11debe"
 }

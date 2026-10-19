@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "projectId": "psf",
   "environment": "isolated-local",
-  "baseRevision": "6749682571bc4ce381254c4932bdaecbe3038dc9",
-  "observedAt": "2026-10-19T16:02:57.807522+00:00",
-  "freshUntil": "2026-10-20T16:02:57.807522+00:00",
+  "baseRevision": "578c9ec8551815a94dbb9b0b88e4684d5aa74cf3",
+  "observedAt": "2026-10-19T16:27:22.211136+00:00",
+  "freshUntil": "2026-10-20T16:27:22.211136+00:00",
   "authority": "recorded-executable-and-real-browser-evidence",
   "confidence": "high_for_stated_local_scope",
   "scope": "Changed critical journeys only. Not a whole-platform launch verdict or live monitor.",
@@ -259,6 +259,55 @@
           "reasonCode": "native_focus_remove_reload_verified_os_file_selection_not_accepted"
         }
       ]
+    },
+    {
+      "id": "identity.card-verification",
+      "implementation": "implemented",
+      "localVerification": {
+        "status": "healthy",
+        "reasonCode": "six_reference_states_and278_production_checks_pass",
+        "evidence": [
+          "id-cards-layout-verification.json",
+          "id-cards-api-verification.json"
+        ]
+      },
+      "production": {
+        "status": "blocked",
+        "reasonCode": "replacement_and_staging_release_gates_not_accepted",
+        "firstBreak": "unknown",
+        "downstream": "not_reached"
+      },
+      "routeTemplates": [
+        "/verify/[token]",
+        "/v1/cards/verify/[token]",
+        "/v1/admin/id-cards"
+      ],
+      "steps": [
+        {
+          "id": "permission_and_mfa_issuance",
+          "localStatus": "healthy"
+        },
+        {
+          "id": "first_scan_locks_identity",
+          "localStatus": "healthy"
+        },
+        {
+          "id": "current_state_public_projection",
+          "localStatus": "healthy"
+        },
+        {
+          "id": "status_and_rate_limit_headers",
+          "localStatus": "healthy"
+        },
+        {
+          "id": "desktop_phone_reference_states",
+          "localStatus": "healthy"
+        },
+        {
+          "id": "long_field_short_screen_scrolling",
+          "localStatus": "healthy"
+        }
+      ]
     }
   ],
   "sourceFiles": [
@@ -481,6 +530,30 @@
     {
       "path": "tests/platform-public-page-rendering.mts",
       "sha256": "5c7db24b42225f8c8b3c3b222cbd150d340affaff4637a7c007083046fe95ad3"
+    },
+    {
+      "path": "frontend/src/app/verify/[token]/page.tsx",
+      "sha256": "b9f654e9f7cedcb42fea8d39dd51dca19304d4dd96055a3d17f5f48f4d4c3a12"
+    },
+    {
+      "path": "frontend/src/styles/card-verification.css",
+      "sha256": "119f2f4245d1343d86b598e04e62884ff0c4f53351b9120c3f4459d32e528d7a"
+    },
+    {
+      "path": "frontend/src/lib/card-verification.ts",
+      "sha256": "e401e8d70992e78ade7d5d8238448e987d42769cc747cf4baa1ab7d4304b022b"
+    },
+    {
+      "path": "backend/src/server/id-cards.ts",
+      "sha256": "d6e50c5af61d9bb84eae299393c50bc47d7811e1706db6d9f64b9c7289ea3101"
+    },
+    {
+      "path": "backend/src/app/v1/cards/verify/[token]/route.ts",
+      "sha256": "215ba87014c74bc96232324249976f0c5323794dffa0b7d4c95e236161e4d7d1"
+    },
+    {
+      "path": "tests/platform-id-cards-api.mts",
+      "sha256": "75a1b7f4da664028f80ebda7693aecdb147135408b71b55304360d4c899db11d"
     }
   ],
   "evidence": [
@@ -494,7 +567,7 @@
     },
     {
       "path": "docs/platform-v1/application-sample-build-browser-verification.json",
-      "sha256": "df6a5c6b8c6acb13cfa892efbbf44b3c191f28bee991fd0139e1c5f2ee61dced"
+      "sha256": "58464a87635b0e5298716c001fc3aae02611997f931ebc99bb8fe025b437b2af"
     },
     {
       "path": "docs/platform-v1/auth-links-api-verification.json",
@@ -543,10 +616,18 @@
     {
       "path": "docs/platform-v1/signup-layout-verification.json",
       "sha256": "7078403b8dce0e5f7a156e257e1be0305ba1c9b08dedec9126d46fe8e0fd5d8c"
+    },
+    {
+      "path": "docs/platform-v1/id-cards-layout-verification.json",
+      "sha256": "ae5b1f12428e3ae40c9184486c3ad16cf544e51214ded5a43a12ad6a8590e7be"
+    },
+    {
+      "path": "docs/platform-v1/id-cards-api-verification.json",
+      "sha256": "ed26610c2a7b01bd47e8f5e80015abb8d9bd87fa35642f8eb1ab01bd870d5d0e"
     }
   ],
   "privacy": "No credentials, raw tokens, identities, raw request URLs or runtime telemetry. No new collection, external service, cost or retention.",
   "freshnessRule": "Expired or source-mismatched evidence is unknown. This static manifest is not a scheduled monitor.",
   "bindingMeaning": "Digest detects source/claim drift; it is not an authenticity signature. Trusted review, actual CI and production gates are separate.",
-  "reviewedDigest": "70637d14be5ffd5e53302ec3e9574445cd8b0db7041efb98cf56da766c63fc61"
+  "reviewedDigest": "7390b1d25091342eafe80a98f8550b1f8b3eed977788841055560975a26b39c6"
 }

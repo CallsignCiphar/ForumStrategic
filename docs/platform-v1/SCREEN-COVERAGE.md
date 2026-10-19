@@ -129,12 +129,12 @@ Full evidence filenames and remaining conditions are retained per row in [screen
 | F-ae56e929 | Public · /topics · Topics | P05 | Implemented locally; module evidence | Open |
 | F-ea043ede | Public · /topics/defence · topic | P05 | Implemented locally; module evidence | Open |
 | F-66a2e8ad | Public · /topics/defence/sea · subtopic | P05 | Implemented locally; module evidence | Open |
-| F-fe2f0d30 | Public · /verify/[token] · active | M04 | Implemented locally; module evidence | Open |
-| F-9c75c014 | Public · /verify/[token] · active · Responsive | M04 | Implemented locally; module evidence | Open |
-| F-83f744f8 | Public · /verify/[token] · inactive | M04 | Implemented locally; module evidence | Open |
-| F-c15782d2 | Public · /verify/[token] · inactive · Responsive | M04 | Implemented locally; module evidence | Open |
-| F-9965165b | Public · /verify/[token] · unknown | M04 | Implemented locally; module evidence | Open |
-| F-a7fb0af0 | Public · /verify/[token] · unknown · Responsive | M04 | Implemented locally; module evidence | Open |
+| F-fe2f0d30 | Public · /verify/[token] · active | M04 | Implemented locally; module evidence | Accepted locally with documented content/accessibility exceptions |
+| F-9c75c014 | Public · /verify/[token] · active · Responsive | M04 | Implemented locally; module evidence | Accepted locally with documented content/accessibility exceptions |
+| F-83f744f8 | Public · /verify/[token] · inactive | M04 | Implemented locally; module evidence | Accepted locally with documented content/accessibility exceptions |
+| F-c15782d2 | Public · /verify/[token] · inactive · Responsive | M04 | Implemented locally; module evidence | Accepted locally with documented content/accessibility exceptions |
+| F-9965165b | Public · /verify/[token] · unknown | M04 | Implemented locally; module evidence | Accepted locally with documented content/accessibility exceptions |
+| F-a7fb0af0 | Public · /verify/[token] · unknown · Responsive | M04 | Implemented locally; module evidence | Accepted locally with documented content/accessibility exceptions |
 | F-05c940ae | Public · /videos · Video player lightbox | M08 | Implemented locally; module evidence | Open |
 | F-ab21da6c | Public · /videos · Videos | M08 | Implemented locally; module evidence | Open |
 | F-799c0eab | Public · /where-we-are · Where we are | M08 | Implemented locally; module evidence | Open |

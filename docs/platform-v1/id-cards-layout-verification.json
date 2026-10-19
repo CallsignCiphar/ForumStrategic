@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 1,
+  "journeyId": "identity.card-verification",
+  "observedAt": "2026-10-19T16:27:22.211136+00:00",
+  "freshUntil": "2026-10-20T16:27:22.211136+00:00",
+  "environment": "isolated-local-production-build",
+  "status": "six-reference-states-accepted-locally-with-documented-exceptions",
+  "baseRevision": "578c9ec8551815a94dbb9b0b88e4684d5aa74cf3",
+  "authority": "actual-supplied-Figma-vectors-and-real-browser",
+  "frameIds": [
+    "F-fe2f0d30",
+    "F-9c75c014",
+    "F-83f744f8",
+    "F-c15782d2",
+    "F-9965165b",
+    "F-a7fb0af0"
+  ],
+  "references": [
+    {
+      "name": "Public ·__verify__[token] · active · Responsive.svg",
+      "sha256": "c1abb0f885d5ba5553c29f522636adca478bf9c15c7be20f3c196ad43dcb74b5"
+    },
+    {
+      "name": "Public ·__verify__[token] · active.svg",
+      "sha256": "c8a2c83c6b03edc6a339fd6498183ec92968bd1f196744a03037783b3ba96ff2"
+    },
+    {
+      "name": "Public ·__verify__[token] · inactive · Responsive.svg",
+      "sha256": "7b7fa5f9da7634dfdf4f174c100e5deac5b07adb25dda0472bddac6d51ea65b9"
+    },
+    {
+      "name": "Public ·__verify__[token] · inactive.svg",
+      "sha256": "d59514f95d64c93edce8378b64460906ce55f5e387adcb2737d1195814db4afa"
+    },
+    {
+      "name": "Public ·__verify__[token] · unknown · Responsive.svg",
+      "sha256": "f901f70131ee9cb7618ed78d85954effc6cb13b489ef430f7aab206af9d0422a"
+    },
+    {
+      "name": "Public ·__verify__[token] · unknown.svg",
+      "sha256": "42ebbb99f48ab4e74990ac7f24623904d213a288bffa356863fcc8bb5f2a4d43"
+    }
+  ],
+  "fixes": [
+    "Reserve the48px status band even in the unknown state; the previous collapsed band shortened the panel by72px. It remains aria-hidden and exposes no card information.",
+    "Wordmark17px/600 with10px gap. Padding32px includes the1px border, preserving420px desktop and342px reference phone panels.",
+    "No route, data, scanning, permission, privacy or retention behavior changed."
+  ],
+  "measurements": [
+    {
+      "font": "17px",
+      "labels": [
+        "Card ID"
+      ],
+      "panel": [
+        420,
+        422.796875
+      ],
+      "rootOverflow": false,
+      "state": "inactive",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "blankStatusHeight": 48,
+      "hasCardFields": false,
+      "panel": [
+        420,
+        281.59375
+      ],
+      "rootOverflow": false,
+      "state": "unknown",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "brandFont": "17px",
+      "brandGap": "10px",
+      "headingFont": "32px",
+      "labels": [
+        "Card ID",
+        "Designation"
+      ],
+      "panel": [
+        420,
+        467.796875
+      ],
+      "rootOverflow": false,
+      "state": "active",
+      "viewport": [
+        1280,
+        720
+      ]
+    }
+  ],
+  "browserAccepted": [
+    "IAB1280x720 production DOM and layout measurements for active/inactive/unknown. Native Firefox1440x1024 and390x844 exact-reference viewport controls and captures for all three states.",
+    "320x500 maximum40-character card ID and80-character unbroken designation wrap, remain contained and allow vertical scrolling to the verification timestamp.",
+    "Inactive shows card ID without designation. Unknown shows no card fields. No publication header/footer/navigation or tracking controls enter these standalone screens."
+  ],
+  "documentedExceptions": [
+    "Lucide check/cross icons replace the reference text glyphs while preserving state colors and48px status band.",
+    "Actual card IDs, designation and PKT verification time come from the current server response, rather than the illustrative reference values.",
+    "Source Serif4 uses native browser metrics and natural line wrapping; no hard-coded breaks or desktop clipping. At320px,16px outer gutters/24px inclusive inner padding and16px wordmark maintain readable content."
+  ],
+  "apiAcceptance": {
+    "evidence": "id-cards-api-verification.json",
+    "checks": 278,
+    "passed": true,
+    "mode": "production API and isolated corrected website port3005",
+    "includes": "permissions/MFA/CSRF/revocation, first-scan races, privacy, HTTP404/429/503, headers, counting, spoof rejection and cleanup"
+  },
+  "builds": {
+    "fourAppTypechecks": true,
+    "websiteProductionBuild": true,
+    "productionCheckoutSourceHashesMatch": true,
+    "openHumanResetFormUntouched": true
+  },
+  "fixtures": {
+    "syntheticUsersAndCardsRemoved": true,
+    "archiveRowsUnchanged": 421,
+    "archiveChecksumUnchanged": true
+  },
+  "privateLogs": [
+    {
+      "privatePath": "/tmp/psf-card-isolated-production-build.log",
+      "sha256": "0f95ce24512be377330735acf1920937860f2d41b073da64d71f357e4a5b44ee"
+    },
+    {
+      "privatePath": "/tmp/psf-card-layout-four-types.log",
+      "sha256": "c618c77d9969a81972208c5ccea22d6b10e88c84b27d9e3e175d520536a94d5b"
+    },
+    {
+      "privatePath": "/tmp/psf-card-final-api-regression.log",
+      "sha256": "9dc7dddb3b11893a0386e1aeeb7ccb3e115459c86ae013f3ca047d93e5359a11"
+    },
+    {
+      "privatePath": "/tmp/psf-card-final-fixture-cleanup.log",
+      "sha256": "24347aab68e408ffe98d220f1a8f9f26d8e2116085563d73f0cbdcdc3d9f0d59"
+    },
+    {
+      "privatePath": "/tmp/psf-card-production-dom-measurements.json",
+      "sha256": "e8045cc2f71d95c237756c1d29728d43ef91681381cb6d78d3f47c179eaf9bfb"
+    }
+  ],
+  "captures": [
+    {
+      "privatePath": "/tmp/psf-card-active-production-desktop.png",
+      "sha256": "35dd65603784ea3b103a4180e5ec332ed230e0f37646f5b5170dc8409dc1907c"
+    },
+    {
+      "privatePath": "/tmp/psf-card-inactive-production-desktop.png",
+      "sha256": "5a2a4ddb066f5166a813501e061e8a4848dfdd207e38be6aec8a5ee562e8133a"
+    },
+    {
+      "privatePath": "/tmp/psf-card-unknown-production-desktop.png",
+      "sha256": "22a41553f3db4f456d22a67adb243c28ed407ebd23b275d8583b7e150db9abc9"
+    },
+    {
+      "privatePath": "/tmp/psf-card-active-production-1440-reference.png",
+      "sha256": "b5203243461fe62dffc6e93b1f2418e355a2b7f4b3b54574d25150f1905e45cc"
+    },
+    {
+      "privatePath": "/tmp/psf-card-inactive-production-1440-reference.png",
+      "sha256": "d9fcfccd40bf0d05577f69de958434f61abf920395a9ed54bc8995d5d50ee02b"
+    },
+    {
+      "privatePath": "/tmp/psf-card-unknown-production-1440-reference.png",
+      "sha256": "6b62154b602d4e587913fa987e7b6a76a99703a43942c70f59616747afb82130"
+    },
+    {
+      "privatePath": "/tmp/psf-card-active-production-390.png",
+      "sha256": "bd687baf0737be19276fd321a54e35e7c3d41ab28cad4bdeb41630bf3d450820"
+    },
+    {
+      "privatePath": "/tmp/psf-card-inactive-production-390.png",
+      "sha256": "98b34d1d329544443f9b1c04356c2d5ae068bdc92bcf91a420fafc45e95e6ff7"
+    },
+    {
+      "privatePath": "/tmp/psf-card-unknown-production-390.png",
+      "sha256": "47d6af0fc9489f0abbc0cc59427ee4857f2d40c7eb63d2fe597d22cb9ab44b3d"
+    },
+    {
+      "privatePath": "/tmp/psf-card-long-production-320-top.png",
+      "sha256": "1c5ecb0ee1799ac794226f6710a0593447d7328f00e094aaa82f02c1489a0bb0"
+    },
+    {
+      "privatePath": "/tmp/psf-card-long-production-320-bottom.png",
+      "sha256": "455fdb3f27a471d3abdcfe69587e25383f586798b8bc41aa64823432b8b0a270"
+    }
+  ],
+  "remaining": [
+    "Physical-device/assistive-technology and whole-platform Q01–Q08 staging/provider/operations release gates remain."
+  ],
+  "productionChanged": false,
+  "indexingEnabled": false,
+  "previewEnabled": false
+}

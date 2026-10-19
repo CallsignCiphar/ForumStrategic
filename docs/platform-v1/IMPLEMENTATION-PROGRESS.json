@@ -54,7 +54,8 @@
       "evidence": [
         "id-cards-api-verification.json:278 production-mode checks; prior synthetic MMDB country lookup passed.",
         "id-cards-browser-verification.json:desktop1440,phone375,narrow320,QR file decoding,first-scan locks and unavailable state.",
-        "Four typechecks and fresh API/website production builds pass; production public-freshness198 and consent180 regressions pass."
+        "Four typechecks and fresh API/website production builds pass; production public-freshness198 and consent180 regressions pass.",
+        "id-cards-layout-verification.json"
       ],
       "releaseGate": "Licensed local country MMDB and production proxy/backup/release checks remain deployment inputs. No production change."
     },
@@ -574,9 +575,10 @@
         "document-failure-verification.json",
         "signup-layout-verification.json",
         "application-sample-api-verification.json",
-        "application-sample-build-browser-verification.json"
+        "application-sample-build-browser-verification.json",
+        "id-cards-layout-verification.json"
       ],
-      "remaining": "Chooser/account, article About, enrolled-research About, submitted confirmation and scoped document/recovery frames have specific local visual evidence with documented exceptions. Graduated/professional behavior is phone/desktop verified, but dedicated exact-variant comparison remains. Other individual frames/states and OTP human step remain."
+      "remaining": "Chooser/account, article/enrolled About, submitted confirmation, six ID-card desktop/phone states and scoped document/recovery frames have individual evidence with documented exceptions. Dedicated graduated/professional variants, other frames/states and human OTP/reset stories remain."
     },
     {
       "id": "Q02",
@@ -591,7 +593,8 @@
         "document-failure-verification.json",
         "signup-layout-verification.json",
         "application-sample-api-verification.json",
-        "application-sample-build-browser-verification.json"
+        "application-sample-build-browser-verification.json",
+        "id-cards-layout-verification.json"
       ],
       "remaining": "Article/research existing verified application save/remove/reload/submit/status stories pass on desktop and real320/375px phone viewports. Human reset currently shows mismatch, not success; new signup/OTP/terms and actual OS upload selection remain. Whole-platform/browser/device/assistive-technology and staged user stories are not fully accepted."
     },
@@ -671,7 +674,7 @@
         "vps-readiness-checkpoint.json",
         "github-release-verification.json"
       ],
-      "remaining": "Feature6749682 passes both six-job CI runs. Draft PR1 targets protected staging; separate draft PR2 now includes the legacy mail security update and isolated empty public build fixture. Eight controller tests, local four builds/types/audit and captured SMTP compatibility pass; corrected PR2 CI remains queued. Production approval unsupported under private plan(422); automation off. Independent review, separate staging/TLS/data, provider/operations/browser acceptance and rollout remain."
+      "remaining": "Code checkpoint4ba7be3 in separate bootstrap draft PR2 passes both six-job CI runs including four Docker builds. Application578c9ec current CI is still in progress. Strict main/staging review remains; production environment approval unsupported under private plan(422), automation off. Independent review, separate staging/TLS/data, provider/operations/browser acceptance and rollout remain."
     },
     {
       "id": "Q08",
@@ -701,7 +704,7 @@
     }
   ],
   "lastCheckpoint": {
-    "at": "2026-10-19T16:02:57.807522+00:00",
-    "summary": "I01/I05 writing sample, current-context guards, three graduation radio choices, bounded years, URL controls and submitted confirmation now pass109 scanner/API checks and desktop/320/375px application stories. Fixtures removed with421 archive checksum unchanged. Reset human step still shows mismatch; PR2 corrected CI queued; remaining Q01–Q08 explicit."
+    "at": "2026-10-19T16:27:22.211136+00:00",
+    "summary": "All six ID-card Figma reference states now have production browser evidence after status-band/wordmark/padding correction;278 API checks and all four typechecks pass. Owned card fixtures removed and421 archive checksum unchanged. Application578c9ec pushed, CI progressing; bootstrap4ba7be3 passes both six-job runs. Human reset remains pending."
   }
 }

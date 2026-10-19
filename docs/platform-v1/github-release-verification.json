@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "observedAt": "2026-10-19T16:02:57.807522+00:00",
+  "observedAt": "2026-10-19T16:27:22.211136+00:00",
   "scope": "Actual private GitHub feature CI and release-path configuration; no deployment",
   "repository": "yaseenayub97/ForumStrategic",
   "featureBranch": "Yaseen/platform-v1",
@@ -117,19 +117,22 @@
   },
   "releaseBootstrap": {
     "defaultBranchReleaseWorkflowPresent": false,
-    "note": "Draft PR2 isolates controller/workflows from unfinished platform. Initial CI correctly rejected a legacy Nodemailer advisory and absent static-build API. Dependency updated to10.1.7 and compile-only empty public API fixture added; local four builds/types/high-audit/SMTP compatibility pass. Corrected remote runs queued. No app routes/components/schema/archive/VPS changes; main unchanged, automation off.",
+    "note": "Separate bootstrap code checkpoint4ba7be3 passes both actual six-job CI runs, including the required rollup and four Docker builds. Initial inherited dependency/static-build failures were fixed without weakening audit or contacting production. Independent review/approval/staging gates remain; main unchanged and automation off. The follow-up head updates only the verification receipt/documentation; its own CI must also pass before merge.",
     "draftPullRequest": "https://github.com/yaseenayub97/ForumStrategic/pull/2",
     "headBranch": "Yaseen/release-controller-bootstrap",
-    "headCommit": "4ba7be30c9588009eca9e72f6149bcd0f3306ec4",
+    "headCommit": "5d8364a94ce87a5510068816f5bfafdbbc9669a0",
     "applicationCodeIncluded": false,
     "localReleaseControlTests": 8,
     "merged": false,
     "automaticReleaseEnabled": false,
-    "ciStatus": "queued",
+    "ciStatus": "code_checkpoint_success_documentation_followup_pending",
     "ciRuns": [
       39279852313,
       39279858181
-    ]
+    ],
+    "jobsPerRun": 6,
+    "fourDockerBuilds": true,
+    "acceptedCodeCheckpoint": "4ba7be30c9588009eca9e72f6149bcd0f3306ec4"
   },
   "productionChanged": false,
   "remaining": [
@@ -159,6 +162,16 @@
     "conclusion": "success",
     "jobsPerRun": 6,
     "fourDockerBuilds": true,
+    "productionChanged": false
+  },
+  "applicationAcceptedLocallyCheckpoint": {
+    "headSha": "578c9ec8551815a94dbb9b0b88e4684d5aa74cf3",
+    "ciRuns": [
+      39282537293,
+      39282542965
+    ],
+    "conclusion": "pending",
+    "note": "GitHub Actions incident caused delayed/inconsistent status; current jobs are progressing. No success claim for this checkpoint yet.",
     "productionChanged": false
   }
 }

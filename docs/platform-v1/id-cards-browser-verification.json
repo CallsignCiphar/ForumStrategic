@@ -68,5 +68,10 @@
     "fixtureAccountsAndCardsRemoved": true,
     "archiveRowsUnchanged": 421,
     "originalArchiveChecksumUnchanged": true
+  },
+  "followup": {
+    "date": "2026-10-19",
+    "evidence": "id-cards-layout-verification.json",
+    "scope": "Current production build corrects unknown status-band collapse, wordmark and inclusive panel padding; all six specific reference variants now recorded."
   }
 }

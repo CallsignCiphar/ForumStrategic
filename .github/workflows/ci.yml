@@ -9,6 +9,10 @@ permissions:
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
+env:
+  # Legacy static builds require a public API. Compile against empty local data, never the VPS.
+  PSF_CI_PUBLIC_BUILD_API: >-
+    import {createServer} from 'node:http'; createServer((req,res)=>{const path=new URL(req.url,'http://localhost').pathname;if(req.method!=='GET'||!['/v1/articles','/v1/topics'].includes(path)){res.writeHead(404);res.end();return;}res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify({items:[],total:0,page:1,pageSize:50,totalPages:0}));}).listen(Number(process.env.PSF_CI_BUILD_API_PORT||4000),'127.0.0.1');
 jobs:
   verify:
     runs-on: ubuntu-24.04
@@ -41,6 +45,8 @@ jobs:
           node --import ./backend/node_modules/tsx/dist/loader.mjs --test tests/ui-workflows.test.ts
           node --test tests/coolify-release.test.mjs
           for script in deploy/coolify/*.mjs deploy/lighthouse/*.mjs deploy/lighthouse/*.cjs; do node --check "$script"; done
+      - name: Start empty local public build fixture
+        run: node --input-type=module -e "$PSF_CI_PUBLIC_BUILD_API" > "$RUNNER_TEMP/psf-build-api.log" 2>&1 &
       - name: Build every app
         run: pnpm build
       - name: Typecheck every app
@@ -56,11 +62,17 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '22'
+      - name: Start empty local public build fixture
+        if: matrix.app == 'frontend'
+        run: node --input-type=module -e "$PSF_CI_PUBLIC_BUILD_API" > "$RUNNER_TEMP/psf-build-api.log" 2>&1 &
       - name: Build deployable image without pushing
         env:
           APP: ${{ matrix.app }}
         run: >-
-          docker build --file "deploy/$APP.Dockerfile" --tag "psf-ci:$APP"
+          docker build --network host --build-arg API_URL=http://127.0.0.1:4000 --file "deploy/$APP.Dockerfile" --tag "psf-ci:$APP"
           --build-arg ALLOW_INDEXING=false --build-arg NEXT_PUBLIC_SHOW_PREVIEW=false
           --build-arg SITE_URL=https://www.forumstrategic.com
           --build-arg NEXT_PUBLIC_SITE_URL=https://www.forumstrategic.com

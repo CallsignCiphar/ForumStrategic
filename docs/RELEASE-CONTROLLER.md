@@ -1,12 +1,12 @@
 # Release-controller bootstrap
 
-This branch adds the default-branch controller and CI required for the future PSF replacement. It contains **no application, database schema, archive, environment, DNS or VPS change**. The replacement remains on `Yaseen/platform-v1`; its full acceptance and isolated staging gates are separate.
+This branch adds the default-branch controller and CI required for the future PSF replacement. It contains **no application route/component, database schema, archive, environment, DNS or VPS change**. The legacy Nodemailer dependency is updated to10.1.7 (frozen lockfile) to resolve the four high advisories found by the new audit gate; the replacement already uses this version. The replacement remains on `Yaseen/platform-v1`; its full acceptance and isolated staging gates are separate.
 
 Both `PSF_AUTO_STAGING` and `PSF_AUTO_PRODUCTION` must remain absent/off. Do not add deployment credentials or enable either flag when merging this bootstrap. The current private-repository plan cannot configure the required production environment reviewer gate, so production automation remains blocked.
 
 ## What is installed
 
-- `PSF CI` runs secret/artifact checks, dependency audit, existing workflow tests, eight release-control tests, four application builds/typechecks and four independent Docker builds. `PSF required checks` requires every job to succeed. This bootstrap cannot run v1 fresh-schema/browser suites because their application code is not included; the replacement PR contains that expanded CI.
+- `PSF CI` runs secret/artifact checks, dependency audit, existing workflow tests, eight release-control tests, four application builds/typechecks and four independent Docker builds. `PSF required checks` requires every job to succeed. The legacy static website builds use an empty loopback-only public API fixture inside each isolated runner, with no production API or private data access; this is a compilation check, not functional acceptance. This bootstrap cannot run v1 fresh-schema/browser suites because their application code is not included; the replacement PR contains that expanded CI.
 - `PSF gated release` listens only for successful push CI from this repository on `staging` or `main`, and requires the matching explicitly enabled flag and GitHub environment. It checks out the protected default branch's controller rather than trusting a PR artifact or branch-provided release script.
 - The controller validates all four Coolify resources before any mutation, pins one exact source commit, deploys API → Portal → CMS → website, and verifies each deployment's commit and live health. It never seeds, resets or rolls back a database.
 - Production additionally requires a successful explicit `psf-release` staging deployment of the same Git tree. Failed staging performance or rollout records failure and cannot authorize promotion.
@@ -23,3 +23,5 @@ Both `PSF_AUTO_STAGING` and `PSF_AUTO_PRODUCTION` must remain absent/off. Do not
 The controller's offline validation is `node deploy/coolify/release.mjs`; it expects a private `PSF_RELEASE_CONFIG` plus `RELEASE_SHA` and `RELEASE_BRANCH`. Its JSON configuration contains exact environment/resource UUIDs and public URLs, never tokens or database passwords. `--preflight` additionally requires the separately supplied private `COOLIFY_TOKEN`; `--execute` also requires `PSF_DEPLOY_ENABLED=true`. Do not run execution from this bootstrap task.
 
 Full configuration, isolation, rollout and recovery guidance remains in `docs/RELEASE.md` on the replacement branch and must be reconciled before enabling anything. No approval, token, staging resource or deployment is claimed by this code-only PR.
+
+19 October2026 local follow-up: all four legacy app builds/typechecks, eight controller checks, the high-severity dependency audit and the existing legacy mail queue through real local Mailpit pass. The smoke message and outbox row were removed;421 original archive records remain unchanged. The single remaining audit finding is moderate; the high-severity threshold was not relaxed. Remote CI must still pass before review/merge.

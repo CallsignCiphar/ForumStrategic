@@ -146,7 +146,7 @@
       "module": "K7",
       "implementation": "Implemented locally; detailed overview/export/metric/table corrections verified",
       "visualAcceptance": "Open",
-      "remaining": "Scoped chart/geography/KPI/table, permissions, download/recovery and desktop/320/375px evidence is recorded. Full exact frame/state acceptance remains Q01; no blanket approval.",
+      "remaining": "Scoped chart/geography/KPI/table, export/permission/recovery and exact action-card/mobile-date evidence is recorded. Full exact frame/state acceptance remains Q01; no blanket approval.",
       "packages": [
         "M11"
       ],
@@ -159,7 +159,8 @@
         "user-directory-build-verification.json",
         "editorial-management-build-verification.json",
         "admin-overview-export-api-verification.json",
-        "admin-overview-export-verification.json"
+        "admin-overview-export-verification.json",
+        "admin-action-card-layout-verification.json"
       ]
     },
     {
@@ -4612,5 +4613,5 @@
     }
   ],
   "remainingWorkAudit": "REMAINING-WORK-2026-10-18.md",
-  "updatedAt": "2026-10-19T18:35:06.984359+00:00"
+  "updatedAt": "2026-10-19T19:18:56.023240+00:00"
 }

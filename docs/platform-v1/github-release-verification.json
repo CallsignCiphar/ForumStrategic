@@ -587,5 +587,14 @@
     "jobsPerRun": 6,
     "observedAt": "2026-10-19T18:44:57.324790+00:00",
     "evidence": "admin-overview-ci-verification.json"
+  },
+  "overviewReceiptAcceptedCheckpoint": {
+    "commit": "f806dddf08a7d63e8d863bf5874ce568484a4d45",
+    "pushRun": 39305257855,
+    "pullRequestRun": 39305265101,
+    "conclusion": "success",
+    "jobsPerRun": 6,
+    "observedAt": "2026-10-19T19:18:56.023240+00:00",
+    "scope": "Receipt-only checkpoint; the action-card follow-up needs its own CI."
   }
 }

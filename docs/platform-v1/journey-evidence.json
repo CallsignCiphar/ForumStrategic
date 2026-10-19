@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "projectId": "psf",
   "environment": "isolated-local",
-  "baseRevision": "2d2764cda7f8168d42929d046bd487e02f86d938",
+  "baseRevision": "f806dddf08a7d63e8d863bf5874ce568484a4d45",
   "observedAt": "2026-10-19T18:35:06.984359+00:00",
   "freshUntil": "2026-10-20T18:35:06.984359+00:00",
   "authority": "recorded-executable-and-real-browser-evidence",
@@ -319,7 +319,8 @@
         "evidence": [
           "admin-overview-api-verification.json",
           "admin-overview-export-api-verification.json",
-          "admin-overview-export-verification.json"
+          "admin-overview-export-verification.json",
+          "admin-action-card-layout-verification.json"
         ]
       },
       "production": {
@@ -636,11 +637,11 @@
     },
     {
       "path": "frontend/src/components/workspace/AdminOverview.tsx",
-      "sha256": "1b834f87deda8aa4bd72ffe750344978fbad48aefaf8f21dcf6e3fcee274e5e5"
+      "sha256": "ebdca1b2e49cf51f4555c2012d4a65f8e8d9538bdca7ace6617ff57831c2c910"
     },
     {
       "path": "frontend/src/components/workspace/admin-overview.css",
-      "sha256": "78e48309dbac02852110d15e3d657b67d6324693fb3c7be7b6b6d9d90df23882"
+      "sha256": "fd21cbb589f70474bf796ecf588e78d2d1babbcd87af06a3e5c94f8e4d0b2c0c"
     },
     {
       "path": "tests/platform-admin-overview-api.mts",
@@ -747,10 +748,14 @@
     {
       "path": "docs/platform-v1/admin-overview-ci-verification.json",
       "sha256": "7bbd295a5548999a86bdcae34546dbbe26e364d3714f25ccf4d8860b1fc1df2d"
+    },
+    {
+      "path": "docs/platform-v1/admin-action-card-layout-verification.json",
+      "sha256": "9d528b32d71a6df29d058076d04cc0aba28571d2779a7893d1a0ca353c028891"
     }
   ],
   "privacy": "No credentials, raw tokens, identities, raw request URLs or runtime telemetry. No new collection, external service, cost or retention.",
   "freshnessRule": "Expired or source-mismatched evidence is unknown. This static manifest is not a scheduled monitor.",
   "bindingMeaning": "Digest detects source/claim drift; it is not an authenticity signature. Trusted review, actual CI and production gates are separate.",
-  "reviewedDigest": "8a214c666ab7b557db86a9bd4c08e5675031e778f098b07f16d82e014fd35154"
+  "reviewedDigest": "99aa2a16860e4b20058815a69ac100775e64e484bb284ad08d484023fda5aed0"
 }

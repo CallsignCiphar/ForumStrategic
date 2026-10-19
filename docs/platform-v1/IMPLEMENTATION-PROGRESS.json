@@ -149,7 +149,8 @@
         "user-directory-build-verification.json",
         "editorial-management-build-verification.json",
         "admin-overview-export-api-verification.json",
-        "admin-overview-export-verification.json"
+        "admin-overview-export-verification.json",
+        "admin-action-card-layout-verification.json"
       ],
       "remaining": "Shared controls and overview exports/tables/metrics have current local API/build/browser evidence. Individual source-frame/state and whole-platform Q01–Q08 remain open."
     },
@@ -717,13 +718,13 @@
     }
   ],
   "lastCheckpoint": {
-    "date": "2026-10-19T18:35:06.984359+00:00",
-    "scope": "M05/M11 guarded overview downloads and detailed source/phone corrections",
+    "date": "2026-10-19T19:18:56.023240+00:00",
+    "localDate": "2026-10-20",
+    "scope": "Q01/M11 exact action-card geometry and mobile date readability",
     "evidence": [
-      "admin-overview-export-api-verification.json",
-      "admin-overview-export-verification.json"
+      "admin-action-card-layout-verification.json"
     ],
     "productionChanged": false,
-    "remaining": "Full Q01–Q08 acceptance/release gates; no blanket launch or Figma-complete claim."
+    "remaining": "Full exact frames/state and Q01–Q08 acceptance remain; no launch-complete claim."
   }
 }

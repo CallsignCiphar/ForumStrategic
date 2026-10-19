@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "observedAt": "2026-10-19T19:18:56.023240+00:00",
+  "localDate": "2026-10-20",
+  "freshUntil": "2026-10-20T19:18:56.023240+00:00",
+  "authority": "supplied-Figma-SVG-values-and-real-WebKit/native-Firefox-browser-inspection",
+  "confidence": "high_for_this_component_scope",
+  "environment": "isolated local production website3001/API4000",
+  "baseRevision": "f806dddf08a7d63e8d863bf5874ce568484a4d45",
+  "reference": {
+    "frame": "F-df3f5fa7",
+    "name": "Admin · overview · Overview",
+    "component": "Action centre",
+    "svgSha256": "588ec1dcaace286800058878c2e8f77838ce1ed99cd3197179d9bb967b0248ab",
+    "values": {
+      "headingPx": 28,
+      "countPx": 32,
+      "labelPx": 13,
+      "reviewPx": 12,
+      "contentX": 296,
+      "textX": 316
+    }
+  },
+  "changes": [
+    "Remove the redundant outer panel so cards align with main content",
+    "Use source typography, white card surfaces, inclusive20px desktop padding and12px internal gaps",
+    "Explicit Review cues retain the whole card as the accessible link/click target",
+    "Wrap long counts/labels and align Review cues in equal grid rows",
+    "Stack mobile date fields so the full year/calendar control are visible at375px and320px"
+  ],
+  "renderedMetrics": {
+    "allLinksVisible": true,
+    "background": "rgb(255, 255, 255)",
+    "body": 1280,
+    "cardGap": "12px",
+    "cardPadding": "19px",
+    "cardX": 296,
+    "cards": 15,
+    "count": "32px",
+    "cue": "12px",
+    "cues": 15,
+    "document": 1280,
+    "fontsStatus": "loaded",
+    "heading": "28px",
+    "headingFamily": "\"Source Serif 4\", \"Source Serif 4 Fallback\", \"Source Serif 4\", Georgia, serif",
+    "headingLineHeight": "42px",
+    "label": "13px",
+    "labelX": 316,
+    "minCardHeight": 169,
+    "sectionX": 296,
+    "viewport": 1280
+  },
+  "browser": {
+    "engines": [
+      "in-app WebKit",
+      "native Firefox"
+    ],
+    "viewports": [
+      [
+        1280,
+        720
+      ],
+      [
+        1440,
+        1000
+      ],
+      [
+        375,
+        500
+      ],
+      [
+        320,
+        500
+      ]
+    ],
+    "checks": [
+      "Rendered heading/count/label/cue sizes match28/32/13/12px",
+      "Section/card x296 and text x316 match the supplied source; borders are included in padding",
+      "All15 authorized cards retain a visible Review cue and touch area above44px",
+      "Keyboard Enter on Pending applications opens/admin/applications?status=pending and its truthful empty queue",
+      "Long Featured/Campaign/Globe labels wrap and Review cues remain aligned on both phone widths",
+      "Both complete2026 date values and calendar controls are readable on separate phone rows",
+      "Final WebKit body/document/viewport widths equal1280; no console warnings/errors",
+      "Native save-password prompt was declined; no credentials were saved"
+    ]
+  },
+  "builds": {
+    "website": "passed",
+    "typechecks": [
+      "backend",
+      "frontend",
+      "portal",
+      "cms"
+    ],
+    "logs": [
+      {
+        "path": "/tmp/psf-action-card-site-build.log",
+        "sha256": "28ef76ad598f1e6a365d338c9c626820c806bfa0ef16addaf230adc16309c2c6"
+      },
+      {
+        "path": "/tmp/psf-action-card-four-types.log",
+        "sha256": "ed473b38624845f9badca633141880de4c459dc5b47d6cba58383b0ebf29b2c4"
+      }
+    ]
+  },
+  "apiChanged": false,
+  "priorUnchangedApiEvidence": "admin-overview-export-api-verification.json and admin-overview-api-verification.json",
+  "fixturesCleaned": true,
+  "archiveRowsUnchanged": 421,
+  "archiveChecksumUnchanged": true,
+  "privateArtifacts": [
+    {
+      "path": "/tmp/psf-action-card-webkit-geometry-final.json",
+      "sha256": "7e602baf3e4ab169cab7eb0f054b0284bae5d626b1368532b027d6da19e2780b"
+    },
+    {
+      "path": "/tmp/psf-action-card-webkit-desktop-final.png",
+      "sha256": "edaf31663c4795ceff1a9cc033a20a42fdaebcbbb9f67ac23645390f0f286919"
+    },
+    {
+      "path": "/tmp/psf-action-card-keyboard-destination.png",
+      "sha256": "a96252fa1931e5225ce0eb2daac69ae6c359955a181b71ebecbab9a4a2520f9c"
+    },
+    {
+      "path": "/tmp/psf-action-card-firefox-1440.png",
+      "sha256": "3faf0a3ed0040c05c03b54606a0b6fdde919a48fd828a2a58b3355394003df46"
+    },
+    {
+      "path": "/tmp/psf-action-card-firefox-375.png",
+      "sha256": "2a17f451e51296e62bd03c5b4c78b312067b57d8744ebd3f26e7a521cdcbcb2c"
+    },
+    {
+      "path": "/tmp/psf-action-card-firefox-320.png",
+      "sha256": "9a2ff180e88d281aa096662e9b089d178e32d165d278063da4494bf0c9343481"
+    },
+    {
+      "path": "/tmp/psf-action-card-long-375-final.png",
+      "sha256": "eb8601c9cff8435a25f2f79b2edd4ebb68bcefd725e40e67e7650dc2cf67e43c"
+    },
+    {
+      "path": "/tmp/psf-action-card-long-320-final.png",
+      "sha256": "7e36bf4fb7c09e134086a908ed11612a11c495d5958e1b7b2510ac50faeda2e0"
+    },
+    {
+      "path": "/tmp/psf-action-card-dates-375-final.png",
+      "sha256": "04a5ae4420eaa2619cf685f112f6af037dadf2a293e5d318bab166ae7b9a9ad3"
+    },
+    {
+      "path": "/tmp/psf-action-card-dates-320-final.png",
+      "sha256": "0624446a47ef27e0d12f0d45be7972cb3dffaab594f79c4db9b9962a463eaef3"
+    }
+  ],
+  "cleanupLogSha256": "06172844f28fadc2295fe5a202be4c8849ccf39918b041b72430fa66c450fa0b",
+  "productionChanged": false,
+  "flags": {
+    "ALLOW_INDEXING": false,
+    "NEXT_PUBLIC_SHOW_PREVIEW": false
+  },
+  "sourceExceptions": [
+    "Actual authorized queues and oldest-pending timestamps are retained; sample source counts/content are not copied",
+    "The full card remains the target rather than a separate small nested Review link"
+  ],
+  "wholeFrameVisualAcceptance": "Open; this receipt accepts the action-card component and mobile date-field fix, not the full overview or whole platform",
+  "remaining": [
+    "Full individual source-frame/state acceptance Q01",
+    "Remaining Q02–Q08 launch/provider/staging/operations/review requirements"
+  ]
+}

@@ -55,7 +55,7 @@ test('reconciled functional modules cannot silently remove their release gates',
 
 test('critical journey claims retain their reviewed source, evidence and ancestor binding',()=>{
  const manifest=json('journey-evidence.json');assert.equal(manifest.schemaVersion,1);assert.equal(manifest.projectId,'psf');
- assert.deepEqual(manifest.journeys.map(j=>j.id).sort(),['identity.application-writing-sample','identity.card-verification','identity.invitation','identity.password-reset','identity.signup','publication.failure-recovery','publication.policy-reading','research.prepare-submission']);
+ assert.deepEqual(manifest.journeys.map(j=>j.id).sort(),['administration.overview-export','identity.application-writing-sample','identity.card-verification','identity.invitation','identity.password-reset','identity.signup','publication.failure-recovery','publication.policy-reading','research.prepare-submission']);
  for(const file of [...manifest.sourceFiles,...manifest.evidence]){evidenceExists(root,file.path);assert.equal(createHash('sha256').update(readFileSync(resolve(root,file.path))).digest('hex'),file.sha256,file.path);}
  const digest=manifest.reviewedDigest;delete manifest.reviewedDigest;
  const canonical=value=>Array.isArray(value)?value.map(canonical):value&&typeof value==='object'?Object.fromEntries(Object.keys(value).sort().map(k=>[k,canonical(value[k])])):value;

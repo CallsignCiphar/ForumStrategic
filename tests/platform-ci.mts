@@ -45,9 +45,11 @@ try{
  const rendered=await verifyPublicPageRendering('http://127.0.0.1:4110','http://localhost:3011',{removedSlug});assert.ok(rendered.passed);checks+=rendered.pages;console.log(JSON.stringify({publicTemplates:rendered.pages,documentBodyChecks:rendered.documentBodyChecks,failureAndDeniedRoutes:rendered.failureStates.length,renderedPageErrors:0,noindex:true}));
 
  assert.equal((await (await request('/auth/me',200)).json()).user,null);checks++;
- for(const endpoint of ['/admin/users','/admin/roles','/admin/settings/operations','/admin/settings/email/delivery','/admin/inbox','/admin/activity-logs','/admin/ads/campaigns']){
+ for(const endpoint of ['/admin/users','/admin/roles','/admin/settings/operations','/admin/settings/email/delivery','/admin/inbox','/admin/activity-logs','/admin/ads/campaigns','/admin/overview/export?section=traffic']){
   await request(endpoint,401);await request(endpoint,403,reader.token);await request(endpoint,403,noMfa.token);
  }
+ const overviewCsv=await request('/admin/overview/export?section=traffic',200,superUser.token);assert.ok((overviewCsv.headers.get('content-type')||'').includes('text/csv'));assert.ok((await overviewCsv.text()).includes('Daily unique visitors'));checks+=2;
+ await request('/admin/overview/export?section=cities&format=png',400,superUser.token);
  const roles=await (await request('/admin/roles',200,superUser.token)).json();assert.equal(roles.permissions.length,55);checks++;
  await request('/admin/settings/operations',200,superUser.token);await request('/health/jobs',404);await request('/health/jobs',404,'invalid');await request('/health/jobs',503,env.OPS_HEALTH_TOKEN);
  await request('/auth/login',403,'','POST',{email:'ci@example.invalid',password:'irrelevant'},'https://outside.invalid');

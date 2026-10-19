@@ -1,0 +1,219 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "observedAt": "2026-10-19T18:35:06.984359+00:00",
+  "freshUntil": "2026-10-20T18:35:06.984359+00:00",
+  "authority": "real-local-production-HTTP-native-Firefox-and-WebKit-browser-evidence",
+  "confidence": "high_for_stated_local_scope",
+  "environment": "isolated local production builds, website3001/API4000; no VPS changes",
+  "reference": {
+    "frame": "F-df3f5fa7",
+    "name": "Admin · overview · Overview",
+    "source": "figma-export-reference.json",
+    "sourceSvgSha256": "588ec1dcaace286800058878c2e8f77838ce1ed99cd3197179d9bb967b0248ab",
+    "frd": "12.2 / 12.3",
+    "wholeFrameVisualAcceptance": "Open; this is scoped component/flow acceptance, not blanket frame acceptance"
+  },
+  "changes": [
+    "Eight authorized CSV sections and three real PNG chart downloads",
+    "Reference chart proportions, stacked geography, four publication summary cards, recent-submission and live tables",
+    "Correct approved/final-decision denominator with explicit monthly submission cohort",
+    "Active contributors require existing sign-in/submission activity in current PKT month and current eligible account",
+    "Average duration and time delta use mm:ss (hours where needed)",
+    "Compact heatmap prevents weekday wrapping; all24 column labels and168 exact values remain accessible",
+    "Source tables keep long labels/paths inside their own bounds; replaced list styling removed"
+  ],
+  "apiChecks": {
+    "overview": 195,
+    "overviewExports": 179,
+    "securityHeaders": 268
+  },
+  "freshSchema": {
+    "checks": 76,
+    "migrations": 66,
+    "repeatNoop": true,
+    "renderedTemplates": 22,
+    "documentBodyChecks": 539,
+    "failedRenderedPages": 0
+  },
+  "builds": {
+    "api": "passed",
+    "website": "passed",
+    "typechecks": [
+      "backend",
+      "frontend",
+      "portal",
+      "cms"
+    ],
+    "artifactTypes": [
+      "psf-nextjs-api",
+      "psf-nextjs-website"
+    ]
+  },
+  "flags": {
+    "ALLOW_INDEXING": false,
+    "NEXT_PUBLIC_SHOW_PREVIEW": false
+  },
+  "browser": {
+    "engines": [
+      "native Firefox",
+      "in-app WebKit"
+    ],
+    "viewports": [
+      [
+        1440,
+        1000
+      ],
+      [
+        1280,
+        720
+      ],
+      [
+        375,
+        500
+      ],
+      [
+        320,
+        500
+      ]
+    ],
+    "checks": [
+      "All11 export buttons are44px; accessible download groups name the related block",
+      "Real CSV contains30 rows; native phone PNG is1100x580 with both series and PKT period",
+      "Unapplied native-keyboard date stays2026-10-18 while displayed/downloaded period remains2026-09-20 to2026-10-19",
+      "Real API stop returns focused export error, preserves loaded report/draft date, and successful retry clears error",
+      "Limited account routine password/MFA sign-in hides analytics, exports and IP-country header; direct analytics URL returns to permitted admin home",
+      "Final WebKit viewport/document/body widths equal1280; live region client/scroll widths equal902",
+      "Recent table keyboard ArrowRight scrolls39px inside412px region, rather than the page",
+      "Final phone captures keep table content inside layout at320/375px, including long country name and180+character public path",
+      "Approved/rejected/pending disposable cohort displays50%:1 approved of2 decisions, pending excluded",
+      "No final-session console warnings or errors"
+    ],
+    "limitations": [
+      "Native responsive browser emulation is not a physical-device or assistive-technology certification",
+      "Individual full Figma frame/state inventory remains Q01"
+    ]
+  },
+  "fixturesCleaned": true,
+  "ownedDownloadsCleaned": 7,
+  "ownedTabsClosed": true,
+  "publicHomeRetained": true,
+  "archiveRowsUnchanged": 421,
+  "archiveChecksumUnchanged": true,
+  "productionChanged": false,
+  "privacy": "No new collection/cookie/provider/retention. Existing current permissions, research blindness, IP-country restrictions, inert downloads and bounded audit metadata retained. Private captures remain local, outside git.",
+  "privateArtifacts": [
+    {
+      "path": "/tmp/psf-overview-final-webkit-desktop.png",
+      "purpose": "Final WebKit desktop rendering",
+      "sha256": "f86c1d17d2dd0297e3231319b735742f64f4ce6e4d9d9b0658f8968e68122560"
+    },
+    {
+      "path": "/tmp/psf-overview-final-1440-heatmap.png",
+      "purpose": "Desktop chart proportions and compact labelled heatmap",
+      "sha256": "7f10fb7c5111ffaf4504cdc5e2bd7d36f8c59eb886e6722ac657382271f3a560"
+    },
+    {
+      "path": "/tmp/psf-overview-final-1440-geography.png",
+      "purpose": "Countries/cities stacked beside map",
+      "sha256": "94d20bbf03476713fbf70ab04ff73c96ac650b95b8f4c73c30fb2da952db3c7d"
+    },
+    {
+      "path": "/tmp/psf-overview-final-1440-recent-fixed.png",
+      "purpose": "Four summary cards and bounded status/country columns",
+      "sha256": "baffd268e0fe95255aeebd18a13826645c920c1bb14528da87dfd7e1aada4911"
+    },
+    {
+      "path": "/tmp/psf-overview-final-1440-live-fixed.png",
+      "purpose": "Desktop live table empty state",
+      "sha256": "3c674e7115db675bf4b1d804879b6b68487727f2190786a2f534e325926ebd1a"
+    },
+    {
+      "path": "/tmp/psf-overview-final-320-top-navigation.png",
+      "purpose": "320px two-by-two date presets and header controls",
+      "sha256": "302aec85cd8f9edba397a066373d94529ab630da5c4fb31b07f9108ccce17bef"
+    },
+    {
+      "path": "/tmp/psf-overview-final-accepted-320-live.png",
+      "purpose": "Final 320px long live URL without page overflow or misleading scroll hint",
+      "sha256": "d9f60a49156cb3070269f2c30843219ebae564e46ef8ef5b2931a36f6569b31f"
+    },
+    {
+      "path": "/tmp/psf-overview-final-accepted-375-live.png",
+      "purpose": "Final 375px compact live table",
+      "sha256": "49fa4ea8acf28456512ccdd86afbc4a168557d1577c5d6f60a383c926b088755"
+    },
+    {
+      "path": "/tmp/psf-overview-final-accepted-320-recent.png",
+      "purpose": "Final narrow recent table and local overflow hint",
+      "sha256": "ee461dd933a4cbfa3a06820a01766b27d33a0ba4dd2890210cf228d752994fc2"
+    },
+    {
+      "path": "/tmp/psf-overview-export-failure-focus.png",
+      "purpose": "Real API interruption focuses error while preserving report and draft date",
+      "sha256": "bd49b39d8b97847b404fc1054a1563b75e90277b8169b7880f35899c9541d13e"
+    },
+    {
+      "path": "/tmp/psf-overview-limited-permissions.png",
+      "purpose": "Limited reviewer has no analytics/export controls",
+      "sha256": "1ee794547b240acc366e1193fbecd5bbbe671419552c34f39fc43d265f06b2ab"
+    },
+    {
+      "path": "/tmp/psf-overview-browser-final-traffic.csv",
+      "purpose": "Actual browser CSV: 30 PKT daily rows",
+      "sha256": "a887becd7397ce5c9a4a3736100d56bca68378c88bc6b4ebf5343bc5c21b27ac"
+    },
+    {
+      "path": "/tmp/psf-overview-browser-final-traffic.png",
+      "purpose": "Actual phone PNG: complete 1100x580 two-series report",
+      "sha256": "3d4141fea7d1bd2fadee59b23c9ba8e29a52090afdee019563ffa7f9f2f89fda"
+    },
+    {
+      "path": "/tmp/psf-overview-final-dom.json",
+      "purpose": "Final read-only DOM dimensions and accessible labels",
+      "sha256": "184ab5c68b829345f894351f6bcbdd5f9215077466a9cbf6c65546fe0d647d14"
+    }
+  ],
+  "logs": [
+    {
+      "path": "/tmp/psf-overview-export-api-build.log",
+      "sha256": "2fe1a12140db7f914a4b9ec16db3f486012f978fde222653c7ac6553df18c009"
+    },
+    {
+      "path": "/tmp/psf-overview-export-site-build.log",
+      "sha256": "51efed80b32ef9832d54d12e1167babf201bf93f26a5415b6830de7942c6a5f8"
+    },
+    {
+      "path": "/tmp/psf-overview-export-four-types.log",
+      "sha256": "2bbe57f1540e827d58d09c22985e00a320841a41f6614abf6e47999f5c682008"
+    },
+    {
+      "path": "/tmp/psf-overview-export-api-acceptance.log",
+      "sha256": "9162cc04a4e85bb04b7884b81f677c8b7774c0d833c455a58b6759ddd06fe272"
+    },
+    {
+      "path": "/tmp/psf-overview-export-overview-regression.log",
+      "sha256": "1d0620eb49679271f0f5dec1425390ab935fa12327b756dd4da83f4e357057d5"
+    },
+    {
+      "path": "/tmp/psf-overview-export-fresh-ci.log",
+      "sha256": "492b35f256bb5b8a7b25bc88b3e050d4b11ca649efe9f08bdca9af9b46f4137c"
+    },
+    {
+      "path": "/tmp/psf-overview-export-headers-regression.log",
+      "sha256": "a719df6bb6b488911fca1577abfa8b72a34eea5d42cde1f0233638341206c710"
+    },
+    {
+      "path": "/tmp/psf-overview-browser-fixture-cleanup.log",
+      "sha256": "06172844f28fadc2295fe5a202be4c8849ccf39918b041b72430fa66c450fa0b"
+    },
+    {
+      "path": "/tmp/psf-overview-download-cleanup.json",
+      "sha256": "1a5ac32e6e27c7b800c1b3e317b3114f94d59de6a444e3cbf58faaddfa8d67f7"
+    }
+  ],
+  "remaining": [
+    "Whole-frame/source-state and remaining user-story acceptance Q01/Q02",
+    "HTTPS staging performance/provider/operations/review/release gates Q03–Q08"
+  ]
+}

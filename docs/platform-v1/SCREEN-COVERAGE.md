@@ -20,7 +20,7 @@ Full evidence filenames and remaining conditions are retained per row in [screen
 | F-03b1eaa3 | Admin · analytics-Contributors · Analytics — Contributors | M05 | Implemented locally; module evidence | Open |
 | F-aa51ed7b | Admin · analytics-Engagement · Analytics — Engagement | M05 | Implemented locally; module evidence | Open |
 | F-d6445ef5 | Admin · analytics-Geography · Analytics — Geography | M05 | Implemented locally; module evidence | Open |
-| F-df3f5fa7 | Admin · overview · Overview | M11 | Implemented locally; module evidence | Open |
+| F-df3f5fa7 | Admin · overview · Overview | M11 | Implemented locally; scoped source/export/metric/table checks: admin-overview-export-verification.json | Open; full exact-frame acceptance remains |
 | F-4ebc39fd | Admin · visitor-log · Visitors log | M05 | Implemented locally; module evidence | Open |
 | F-2b69300d | Auth · /forgot-password · Reset your password | I06 | Implemented locally; module evidence | Open |
 | F-2de114c9 | Auth · /forgot-password · confirmation | I06 | Implemented locally; module evidence | Open |

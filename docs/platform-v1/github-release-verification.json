@@ -569,5 +569,14 @@
     "fourDockerBuilds": true,
     "productionChanged": false,
     "note": "Any receipt-only follow-up is independently subject to required CI/review; no application merge or deployment is implied."
+  },
+  "receiptAcceptedCheckpoint": {
+    "commit": "182feaac65f6f0ebea54ab664e50c6365a76faf1",
+    "pushRun": 39292646625,
+    "pullRequestRun": 39292654384,
+    "conclusion": "success",
+    "jobsPerRun": 6,
+    "observedAt": "2026-10-19T18:35:06.984359+00:00",
+    "scope": "Receipt checkpoint only; new overview code still needs its own CI."
   }
 }

@@ -69,9 +69,11 @@
         "readership-browser-verification.json:desktop/phone/narrow Admin/contributor checks plus production PDF/globe/search events and direct URL/MFA.",
         "readership-build-verification.json:four typechecks, fresh API/website builds; ads262/newsroom155/consent180/notifications86/freshness198 regressions; reader event lifecycle11.",
         "I05 applicant/submitter country/region aggregates completed with private identity-free projection.",
-        "M08 actual YouTube PLAYING integration accepted:0 events before play,1 after, unchanged after replay or Analytics rejection."
+        "M08 actual YouTube PLAYING integration accepted:0 events before play,1 after, unchanged after replay or Analytics rejection.",
+        "admin-overview-export-api-verification.json",
+        "admin-overview-export-verification.json"
       ],
-      "remaining": "Full visual/cross-browser/performance and release gates Q01–Q03; licensed GeoIP and proxy/provider operations."
+      "remaining": "Overview downloads, metrics, source component layouts, current permissions and desktop/320/375px recovery stories accepted locally. Full individual Figma/state and whole-platform Q01–Q08 launch gates remain."
     },
     {
       "id": "M06",
@@ -138,16 +140,18 @@
       "scope": "**Dashboard/shared Admin controls:** complete action centre, traffic/time/geography/live/recent sections, global search, notification bell, quick-create, badges; shared saved views/column chooser/export/bulk patterns. FRD 12.1/12.2/3.7.",
       "status": "implemented_locally",
       "evidence": [
-        "admin-overview-api-verification.json:188 production-mode assertions, original421 archive records unchanged.",
+        "admin-overview-api-verification.json:195 production-mode assertions, original421 archive records unchanged.",
         "workspace-views-api-verification.json:570 assertions; twelve guarded record listings, real25/50/100paging, private saved views, CAS/idempotency/capacity, fresh permissions, research anonymity, private geography and transient log IP filters.",
         "catalogue-listings-api-verification.json:177 assertions; page/video catalogues add strict filtering/pagination/columns/saved views/CSV while retaining navigation-only page access.",
         "Shared selected/all-filtered CSV exports enforce the current page and5000-row bound, neutralize spreadsheet formula cells and record safe export audit metadata.",
         "Latest affected production regressions pass:content127/users70/applications93/cards278/newsroom155/tags74/activity114/videos249/pageCMS272/expanded418. All four app typechecks pass; final browser/build checks continue.",
         "admin-overview-browser-verification.json and admin-overview-build-verification.json:desktop/phone/short-screen, direct URL, drawer/focus, saved-view conflict/outage, real CSV cancellation/retry, keyboard scrolling and fresh four-app/build acceptance. Disposable fixtures removed.",
         "user-directory-build-verification.json",
-        "editorial-management-build-verification.json"
+        "editorial-management-build-verification.json",
+        "admin-overview-export-api-verification.json",
+        "admin-overview-export-verification.json"
       ],
-      "remaining": "Shared controls, media, user/content bulk flows have local API/build/browser evidence. Whole-platform Q01–Q08 remain open."
+      "remaining": "Shared controls and overview exports/tables/metrics have current local API/build/browser evidence. Individual source-frame/state and whole-platform Q01–Q08 remain open."
     },
     {
       "id": "I01",
@@ -713,7 +717,13 @@
     }
   ],
   "lastCheckpoint": {
-    "at": "2026-10-19T17:15:55.914506+00:00",
-    "summary": "Human reset succeeded and disposable fixture/mail removed. Recovery action checkpointbc57705 passes both actual six-job CI runs, including four Docker builds; bootstrap5d8364a independently passes. Additional Safari desktop/375/320px recovery rendering verified and owned QA tab cleaned. All remaining source states/provider/staging/operations gates remain explicit; no merge/deploy/indexing/preview change."
+    "date": "2026-10-19T18:35:06.984359+00:00",
+    "scope": "M05/M11 guarded overview downloads and detailed source/phone corrections",
+    "evidence": [
+      "admin-overview-export-api-verification.json",
+      "admin-overview-export-verification.json"
+    ],
+    "productionChanged": false,
+    "remaining": "Full Q01–Q08 acceptance/release gates; no blanket launch or Figma-complete claim."
   }
 }

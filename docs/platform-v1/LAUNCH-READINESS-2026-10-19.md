@@ -10,6 +10,9 @@ The replacement is implemented locally but **not launch ready**. Original databa
 - Feature checkpoint1ca1860 passes both GitHub CI runs39290015624/39290022332, all six jobs each. The deterministic isolated database startup regression passes20 checks and66 migrations locally/remotely. Bootstrap5d8364a independently passes both six-job runs.
 - Recovery action placement passes a fresh website production build/four app typechecks, desktop/real375/320px Firefox keyboard/browser checks and Safari rendering. Codebc57705 passes push39291792416 and PR39291802333, all six CI jobs each. Any receipt-only follow-up also requires its own CI before merge.
 
+- Admin overview source corrections and guarded CSV/PNG downloads pass195 overview +179 export assertions, actual browser downloads, failure/retry and320/375px permission/layout checks. Fresh76-check/66-migration smoke and final four types/API/website builds pass; exact frame acceptance remains tracked separately. Owned fixtures/downloads cleaned;421 originals unchanged. Evidence: [overview verification](admin-overview-export-verification.json).
+- Receipt checkpoint182feaa passes push39292646625 and PR39292654384; the overview follow-up still requires its own feature-branch CI before merge.
+
 ## External launch blockers
 
 | Gate | Current evidence | Needed to close it |

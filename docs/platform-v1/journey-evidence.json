@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "projectId": "psf",
   "environment": "isolated-local",
-  "baseRevision": "bc57705ba23cf7b4286c8aa7c3a1936b9c8d4dec",
-  "observedAt": "2026-10-19T17:15:55.914506+00:00",
-  "freshUntil": "2026-10-20T17:16:00.637454+00:00",
+  "baseRevision": "182feaac65f6f0ebea54ab664e50c6365a76faf1",
+  "observedAt": "2026-10-19T18:35:06.984359+00:00",
+  "freshUntil": "2026-10-20T18:35:06.984359+00:00",
   "authority": "recorded-executable-and-real-browser-evidence",
   "confidence": "high_for_stated_local_scope",
   "scope": "Changed critical journeys only. Not a whole-platform launch verdict or live monitor.",
@@ -309,6 +309,60 @@
           "localStatus": "healthy"
         }
       ]
+    },
+    {
+      "id": "administration.overview-export",
+      "implementation": "implemented",
+      "localVerification": {
+        "status": "healthy",
+        "reasonCode": "current_permissions_downloads_failure_retry_and_responsive_layout_verified",
+        "evidence": [
+          "admin-overview-api-verification.json",
+          "admin-overview-export-api-verification.json",
+          "admin-overview-export-verification.json"
+        ]
+      },
+      "production": {
+        "status": "blocked",
+        "reasonCode": "replacement_and_staging_release_gates_not_accepted",
+        "firstBreak": "unknown",
+        "downstream": "not_reached"
+      },
+      "routeTemplates": [
+        "/admin",
+        "/v1/admin/overview",
+        "/v1/admin/overview/export"
+      ],
+      "steps": [
+        {
+          "id": "staff_mfa_current_permissions",
+          "localStatus": "healthy"
+        },
+        {
+          "id": "bounded_permission_filtered_projection",
+          "localStatus": "healthy"
+        },
+        {
+          "id": "private_csv_and_png_download",
+          "localStatus": "healthy"
+        },
+        {
+          "id": "revocation_and_denial",
+          "localStatus": "healthy"
+        },
+        {
+          "id": "focused_failure_preserved_filters_retry",
+          "localStatus": "healthy"
+        },
+        {
+          "id": "desktop_phone_table_and_label_bounds",
+          "localStatus": "healthy"
+        },
+        {
+          "id": "owned_fixture_cleanup",
+          "localStatus": "healthy"
+        }
+      ]
     }
   ],
   "sourceFiles": [
@@ -526,7 +580,7 @@
     },
     {
       "path": "tests/platform-ci.mts",
-      "sha256": "a6f14b893ba3a3d1d64f595e56becf201f098cbf11d3d5a8b14a3e73e3e253b3"
+      "sha256": "a7abc4ecf3643afb784f36f8e9378062b1022a71dd884062258d8d75c349339e"
     },
     {
       "path": "tests/platform-public-page-rendering.mts",
@@ -555,6 +609,50 @@
     {
       "path": "tests/platform-id-cards-api.mts",
       "sha256": "75a1b7f4da664028f80ebda7693aecdb147135408b71b55304360d4c899db11d"
+    },
+    {
+      "path": "backend/contracts/src/admin.ts",
+      "sha256": "bec999fcd9155f2c56dcf88357e8a913c31dcf0632766a0c30fa8a02530b9ea9"
+    },
+    {
+      "path": "backend/contracts/src/index.ts",
+      "sha256": "778c0c5699d038df44f23744f86ae214cf1e6ee35649cf9865f47b6e0366a931"
+    },
+    {
+      "path": "backend/src/app/v1/admin/overview/export/route.ts",
+      "sha256": "d54867a0471c2eb2e85ce333e7cbb3cbf787e9beb857c52533b2a9d443d268ed"
+    },
+    {
+      "path": "backend/src/server/admin-overview-export.ts",
+      "sha256": "cf3913baf4dc2a9de7a79ffb43c18fd1942b4308ca2afc8d76a1e543f3fed4a7"
+    },
+    {
+      "path": "backend/src/server/admin-overview.ts",
+      "sha256": "eb991921ed15efa7dc613fd449408bedcb7985de886971c1287e0c4581befa48"
+    },
+    {
+      "path": "frontend/src/app/admin/page.tsx",
+      "sha256": "30ca8a7e58dbcf8c5698af8e8608107b00fdc42f740b4629a159fd61ee4f540f"
+    },
+    {
+      "path": "frontend/src/components/workspace/AdminOverview.tsx",
+      "sha256": "1b834f87deda8aa4bd72ffe750344978fbad48aefaf8f21dcf6e3fcee274e5e5"
+    },
+    {
+      "path": "frontend/src/components/workspace/admin-overview.css",
+      "sha256": "78e48309dbac02852110d15e3d657b67d6324693fb3c7be7b6b6d9d90df23882"
+    },
+    {
+      "path": "tests/platform-admin-overview-api.mts",
+      "sha256": "7a17ec99a3b64149f6809916e9d06a4278ff8740b9212311467a6b10bb9d91ed"
+    },
+    {
+      "path": "tests/platform-admin-overview-export-api.mts",
+      "sha256": "d39e137a81e226becc607550cc7a794f1f8a0c4a44a60727a73b0604197c7924"
+    },
+    {
+      "path": "tests/platform-security-headers.mts",
+      "sha256": "48e3c6a3530801234d609655d0809c2b8121f722f831389d9176b4f9846283e7"
     }
   ],
   "evidence": [
@@ -612,7 +710,7 @@
     },
     {
       "path": "docs/platform-v1/security-headers-verification.json",
-      "sha256": "5294d5494f3224f4362e9c1178971b72fbe7d0973b886e0de6ecd721ce582590"
+      "sha256": "cf7097315cd9f96d6cc497b05a359b6468ac55dcc8b540c0abafbabf31043bb0"
     },
     {
       "path": "docs/platform-v1/signup-layout-verification.json",
@@ -633,10 +731,22 @@
     {
       "path": "docs/platform-v1/auth-entry-browser-verification.json",
       "sha256": "528297c7491284df462e5b4bb756d752ca502abc23102fc342e7f70c3cf45da7"
+    },
+    {
+      "path": "docs/platform-v1/admin-overview-api-verification.json",
+      "sha256": "608b84b94b18f83306adf4748d4403d52c9c6217cab0111cc7590cc8328e2dc3"
+    },
+    {
+      "path": "docs/platform-v1/admin-overview-export-api-verification.json",
+      "sha256": "e218afc1d2ea56e5a85c3a04d75f49e1e1e55b26807e2945e1576288bf4f032c"
+    },
+    {
+      "path": "docs/platform-v1/admin-overview-export-verification.json",
+      "sha256": "7aa09fae80dd67161eb835e3631e5ec9f09b108c870efcf01e64d093407d93d1"
     }
   ],
   "privacy": "No credentials, raw tokens, identities, raw request URLs or runtime telemetry. No new collection, external service, cost or retention.",
   "freshnessRule": "Expired or source-mismatched evidence is unknown. This static manifest is not a scheduled monitor.",
   "bindingMeaning": "Digest detects source/claim drift; it is not an authenticity signature. Trusted review, actual CI and production gates are separate.",
-  "reviewedDigest": "9db4a4e839e91c40ec8f71e4458e07eac9b9c1f17a056ba7e4cbea88308a77dd"
+  "reviewedDigest": "ed154f8a13f02c324dab30205853013a77b7df5612994eef829880a0cb165cbc"
 }

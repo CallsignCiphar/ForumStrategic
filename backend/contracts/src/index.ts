@@ -295,7 +295,7 @@ export type SocialConfiguration={version:number;updatedAt:string|null;channels:S
 export type PublicVideo={id:string;title:string;description:string;publishedAt:string;durationSeconds:number;thumbnailUrl:string;viewCount:number|null;playlistIds:string[];pinned:boolean;url:string;embeddable:boolean};
 export type PublicVideoFeed={items:PublicVideo[];featured:PublicVideo|null;playlists:{id:string;title:string}[];page:number;pageCount:number;total:number;channelUrl:string|null;updatedAt:string|null};
 
-export type {AdminAction,AdminSearchItem,AdminSearchResult,OverviewTraffic,AdminOverview} from './admin';
+export type {AdminAction,AdminSearchItem,AdminSearchResult,OverviewTraffic,AdminOverview,OverviewExportSection} from './admin';
 
 /** Public author projection: never contains account email, private education or review assignments. */
 export type PublicAuthorProfile = {

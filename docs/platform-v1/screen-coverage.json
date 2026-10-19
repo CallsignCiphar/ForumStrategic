@@ -144,9 +144,9 @@
       "id": "F-df3f5fa7",
       "name": "Admin · overview · Overview",
       "module": "K7",
-      "implementation": "Implemented locally; module evidence",
+      "implementation": "Implemented locally; detailed overview/export/metric/table corrections verified",
       "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "remaining": "Scoped chart/geography/KPI/table, permissions, download/recovery and desktop/320/375px evidence is recorded. Full exact frame/state acceptance remains Q01; no blanket approval.",
       "packages": [
         "M11"
       ],
@@ -157,7 +157,9 @@
         "admin-overview-browser-verification.json",
         "admin-overview-build-verification.json",
         "user-directory-build-verification.json",
-        "editorial-management-build-verification.json"
+        "editorial-management-build-verification.json",
+        "admin-overview-export-api-verification.json",
+        "admin-overview-export-verification.json"
       ]
     },
     {
@@ -4610,5 +4612,5 @@
     }
   ],
   "remainingWorkAudit": "REMAINING-WORK-2026-10-18.md",
-  "updatedAt": "2026-10-19T17:09:14.628400+00:00"
+  "updatedAt": "2026-10-19T18:35:06.984359+00:00"
 }

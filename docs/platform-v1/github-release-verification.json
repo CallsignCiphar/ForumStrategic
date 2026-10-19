@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "observedAt": "2026-10-19T11:11:15.604207+00:00",
+  "observedAt": "2026-10-19T16:02:57.807522+00:00",
   "scope": "Actual private GitHub feature CI and release-path configuration; no deployment",
   "repository": "yaseenayub97/ForumStrategic",
   "featureBranch": "Yaseen/platform-v1",
@@ -117,7 +117,19 @@
   },
   "releaseBootstrap": {
     "defaultBranchReleaseWorkflowPresent": false,
-    "note": "The new workflow/controller must first be reviewed onto protected default main, independently of the unfinished application tree. No automation enabled."
+    "note": "Draft PR2 isolates controller/workflows from unfinished platform. Initial CI correctly rejected a legacy Nodemailer advisory and absent static-build API. Dependency updated to10.1.7 and compile-only empty public API fixture added; local four builds/types/high-audit/SMTP compatibility pass. Corrected remote runs queued. No app routes/components/schema/archive/VPS changes; main unchanged, automation off.",
+    "draftPullRequest": "https://github.com/yaseenayub97/ForumStrategic/pull/2",
+    "headBranch": "Yaseen/release-controller-bootstrap",
+    "headCommit": "4ba7be30c9588009eca9e72f6149bcd0f3306ec4",
+    "applicationCodeIncluded": false,
+    "localReleaseControlTests": 8,
+    "merged": false,
+    "automaticReleaseEnabled": false,
+    "ciStatus": "queued",
+    "ciRuns": [
+      39279852313,
+      39279858181
+    ]
   },
   "productionChanged": false,
   "remaining": [
@@ -132,6 +144,17 @@
     "ciRuns": [
       39253826120,
       39253834834
+    ],
+    "conclusion": "success",
+    "jobsPerRun": 6,
+    "fourDockerBuilds": true,
+    "productionChanged": false
+  },
+  "signupAcceptedCheckpoint": {
+    "headSha": "6749682571bc4ce381254c4932bdaecbe3038dc9",
+    "ciRuns": [
+      39256237774,
+      39256244963
     ],
     "conclusion": "success",
     "jobsPerRun": 6,

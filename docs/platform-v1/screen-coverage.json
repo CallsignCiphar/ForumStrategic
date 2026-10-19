@@ -299,8 +299,8 @@
       "name": "Auth · /join/article/about · About you · article",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented content/accessibility exceptions",
+      "remaining": "Exact supplied reference, scoped desktop and real320/375px browser states compared; exceptions recorded per frame in application-sample-build-browser-verification.json. Human credential/OTP/OS upload selection and whole-platform release gates are separate.",
       "packages": [
         "I01",
         "I05"
@@ -316,7 +316,12 @@
         "login-verification.json",
         "account-security-verification.json",
         "qa-verification-2026-10-18.json",
-        "signup-layout-verification.json"
+        "signup-layout-verification.json",
+        "application-sample-api-verification.json",
+        "application-sample-build-browser-verification.json"
+      ],
+      "visualEvidence": [
+        "application-sample-build-browser-verification.json"
       ]
     },
     {
@@ -349,8 +354,8 @@
       "name": "Auth · /join/research/about · enrolled · research",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented content/accessibility exceptions",
+      "remaining": "Exact supplied reference, scoped desktop and real320/375px browser states compared; exceptions recorded per frame in application-sample-build-browser-verification.json. Human credential/OTP/OS upload selection and whole-platform release gates are separate.",
       "packages": [
         "I01",
         "I05"
@@ -366,7 +371,12 @@
         "login-verification.json",
         "account-security-verification.json",
         "qa-verification-2026-10-18.json",
-        "signup-layout-verification.json"
+        "signup-layout-verification.json",
+        "application-sample-api-verification.json",
+        "application-sample-build-browser-verification.json"
+      ],
+      "visualEvidence": [
+        "application-sample-build-browser-verification.json"
       ]
     },
     {
@@ -375,7 +385,7 @@
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "remaining": "Desktop and real320/375px conditional radio/year behavior, value preservation, save/reload and submission are verified. Dedicated exact graduated/professional source-variant comparison remains; no individual full-frame acceptance claimed.",
       "packages": [
         "I01",
         "I05"
@@ -391,7 +401,9 @@
         "login-verification.json",
         "account-security-verification.json",
         "qa-verification-2026-10-18.json",
-        "signup-layout-verification.json"
+        "signup-layout-verification.json",
+        "application-sample-api-verification.json",
+        "application-sample-build-browser-verification.json"
       ]
     },
     {
@@ -400,7 +412,7 @@
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "remaining": "Desktop and real320/375px conditional radio/year behavior, value preservation, save/reload and submission are verified. Dedicated exact graduated/professional source-variant comparison remains; no individual full-frame acceptance claimed.",
       "packages": [
         "I01",
         "I05"
@@ -416,7 +428,9 @@
         "login-verification.json",
         "account-security-verification.json",
         "qa-verification-2026-10-18.json",
-        "signup-layout-verification.json"
+        "signup-layout-verification.json",
+        "application-sample-api-verification.json",
+        "application-sample-build-browser-verification.json"
       ]
     },
     {
@@ -424,8 +438,8 @@
       "name": "Auth · /join/submitted · Application submitted!",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented content/accessibility exceptions",
+      "remaining": "Exact supplied reference, scoped desktop and real320/375px browser states compared; exceptions recorded per frame in application-sample-build-browser-verification.json. Human credential/OTP/OS upload selection and whole-platform release gates are separate.",
       "packages": [
         "I01",
         "I05"
@@ -441,7 +455,12 @@
         "login-verification.json",
         "account-security-verification.json",
         "qa-verification-2026-10-18.json",
-        "signup-layout-verification.json"
+        "signup-layout-verification.json",
+        "application-sample-api-verification.json",
+        "application-sample-build-browser-verification.json"
+      ],
+      "visualEvidence": [
+        "application-sample-build-browser-verification.json"
       ]
     },
     {
@@ -4555,5 +4574,5 @@
     }
   ],
   "remainingWorkAudit": "REMAINING-WORK-2026-10-18.md",
-  "updatedAt": "2026-10-19T12:57:55.333227+00:00"
+  "updatedAt": "2026-10-19T16:02:57.807522+00:00"
 }

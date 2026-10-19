@@ -24,6 +24,8 @@ export function documentPolicy(nonce:string,{preview=false,development=process.e
  ].map(s=>s.replace(/\s+/g,' ').trim()).join('; ');
 }
 /** API JSON/files never execute scripts; document viewing is restricted to configured PSF origins. */
+/** Inert files keep their sandbox even when proxy/configured headers replace route headers. */
+export function apiUsesSandbox(pathname:string){return pathname.startsWith('/media/uploads/')||pathname.startsWith('/media/documents/')||pathname.endsWith('/export')||/^\/v1\/files\/[^/]+\/(?:content|preview)$/.test(pathname);}
 export function apiPolicy(sandbox=false){const frames=configuredOrigins((process.env.APP_ORIGINS||'').split(','));return `default-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'${frames.length?' '+frames.join(' '):''}${sandbox?'; sandbox':''}`;}
 
 export function securityDisclosure(contact:string,canonical:string,now=Date.now()){

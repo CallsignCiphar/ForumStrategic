@@ -38,6 +38,14 @@ export async function validateApplicationFile(ownerId: string, id: unknown, exec
   if (file.status === "rejected") throw bad(file.rejectionReason || "Replace the rejected ID document.", "idFileId");
   if (ready && file.status !== "ready") throw conflict("Wait for the ID document to finish its security check, or remove the optional document before submitting.", "idFileId");
 }
+/** Optional article application samples never become submission/publication documents. */
+export async function validateApplicationWritingSample(ownerId:string,id:unknown,executor:Executor=db,ready=false){
+ if(!id)return;
+ const [file]=await executor.select().from(schema.privateFiles).where(eq(schema.privateFiles.id,String(id))).for("share");
+ if(!file||file.uploadedBy!==ownerId||file.purpose!=="application_writing_sample"||file.deletedAt||file.deleteAfter&&file.deleteAfter<=new Date())throw bad("Choose a writing sample you uploaded for this application.","writingSampleFileId");
+ if(file.status==="rejected")throw bad(file.rejectionReason||"Replace or remove the rejected writing sample.","writingSampleFileId");
+ if(ready&&file.status!=="ready")throw conflict("Wait for the writing sample to finish its security check, or remove the optional sample before submitting.","writingSampleFileId");
+}
 export async function readUpload(req: Request, max: number) {
   if (Number(req.headers.get("content-length") || 0) > max) throw new HttpError(413, "too_large", "This file exceeds the size limit.");
   const reader = req.body?.getReader(); if (!reader) throw bad("Choose a file.", "file");
@@ -77,6 +85,13 @@ export async function authorizedFile(u: AuthUser, id: string) {
     if (u.permissions.has("applications.view") && !u.permissions.has("research.review")) {
       const [application] = await db.select({ id: schema.contributorApplications.id }).from(schema.contributorApplications).where(sql`${schema.contributorApplications.details}->>'idFileId' = ${id}`).limit(1);
       if (application) return { file, owner: false };
+    }
+    throw notFound();
+  }
+  if(file.purpose==="application_writing_sample"){
+    if(u.permissions.has("applications.view")&&!u.permissions.has("research.review")&&file.uploadedBy){
+      const [application]=await db.select({id:schema.contributorApplications.id}).from(schema.contributorApplications).where(and(eq(schema.contributorApplications.track,"article"),eq(schema.contributorApplications.userId,file.uploadedBy),sql`${schema.contributorApplications.details}->>'writingSampleFileId' = ${id}`)).limit(1);
+      if(application)return {file,owner:false};
     }
     throw notFound();
   }
@@ -148,7 +163,7 @@ const referencedDocument = (id: string | typeof schema.privateFiles.id) => sql`e
   select 1 from submissions where details->>'reportFileId' = ${id}::text or details->>'manuscriptFileId' = ${id}::text or details->>'responseFileId' = ${id}::text or details->>'titlePageFileId' = ${id}::text or (details->'supplementaryFileIds') ? ${id}::text
 ) or exists (select 1 from review_assignments where annotated_file_id = ${id}::uuid)
   or exists (select 1 from posts where publication->'files' @> jsonb_build_array(jsonb_build_object('id',${id}::text)) or live->'publication'->'files' @> jsonb_build_array(jsonb_build_object('id',${id}::text)))
-  or exists (select 1 from contributor_applications where details->>'idFileId' = ${id}::text)
+  or exists (select 1 from contributor_applications where details->>'idFileId' = ${id}::text or details->>'writingSampleFileId' = ${id}::text)
   or exists (select 1 from inbox_threads where attachment_id = ${id}::uuid)
   or exists (select 1 from publication_update_requests where attachment_id = ${id}::uuid)
   or exists (select 1 from post_revisions where publication->'files' @> jsonb_build_array(jsonb_build_object('id',${id}::text)))`;

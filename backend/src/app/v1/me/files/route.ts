@@ -14,10 +14,10 @@ export const POST = api(async req => {
   if (purpose === "inbox_attachment") throw forbidden("Use the correction form to attach supporting evidence.");
   const permission = purpose === "report" ? "reports.submit" : purpose === "review_annotation" ? "review.perform" : "research.submit";
   if (u.mfaRequired && !u.mfaEnabled) throw forbidden();
-  if (purpose === "application_id") {
+  if (purpose === "application_id"||purpose === "application_writing_sample") {
     if (!u.emailVerified) throw forbidden("Verify your email before uploading an application document.");
-    const [application] = await db.select({ id: schema.contributorApplications.id }).from(schema.contributorApplications).where(and(eq(schema.contributorApplications.userId,u.id),eq(schema.contributorApplications.track,"research"),inArray(schema.contributorApplications.status,["draft","returned","withdrawn"])));
-    if (!application) throw forbidden("An editable research application is required.");
+    const [application] = await db.select({ id: schema.contributorApplications.id }).from(schema.contributorApplications).where(and(eq(schema.contributorApplications.userId,u.id),eq(schema.contributorApplications.track,purpose === "application_writing_sample"?"article":"research"),inArray(schema.contributorApplications.status,["draft","returned","withdrawn"])));
+    if (!application) throw forbidden(purpose === "application_writing_sample"?"An editable article application is required.":"An editable research application is required.");
   } else if (!u.permissions.has(permission)) throw forbidden();
   await limit("private-files:" + u.id, 40, 3600);
   let name: string;

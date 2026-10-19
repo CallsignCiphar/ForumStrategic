@@ -38,7 +38,7 @@ test('frame names, stable IDs and all 105 prototype boards stay accounted for',(
  for(const frame of [...coverage.frames,...coverage.prototype]){
   assert(frame.evidence.length,frame.name||frame.board);for(const p of frame.evidence)evidenceExists(docs,p);
   for(const p of frame.packages)assert(packageIds.has(p),p);
-  if(/^(accepted|passed|verified)$/i.test(frame.visualAcceptance)){
+  if(/^(accepted|passed|verified)\b/i.test(frame.visualAcceptance)){
    assert(frame.visualEvidence?.length,'Individual visual acceptance requires specific visual evidence');
    for(const p of frame.visualEvidence)evidenceExists(docs,p);
   }
@@ -55,7 +55,7 @@ test('reconciled functional modules cannot silently remove their release gates',
 
 test('critical journey claims retain their reviewed source, evidence and ancestor binding',()=>{
  const manifest=json('journey-evidence.json');assert.equal(manifest.schemaVersion,1);assert.equal(manifest.projectId,'psf');
- assert.deepEqual(manifest.journeys.map(j=>j.id).sort(),['identity.invitation','identity.password-reset','identity.signup','publication.failure-recovery','publication.policy-reading','research.prepare-submission']);
+ assert.deepEqual(manifest.journeys.map(j=>j.id).sort(),['identity.application-writing-sample','identity.invitation','identity.password-reset','identity.signup','publication.failure-recovery','publication.policy-reading','research.prepare-submission']);
  for(const file of [...manifest.sourceFiles,...manifest.evidence]){evidenceExists(root,file.path);assert.equal(createHash('sha256').update(readFileSync(resolve(root,file.path))).digest('hex'),file.sha256,file.path);}
  const digest=manifest.reviewedDigest;delete manifest.reviewedDigest;
  const canonical=value=>Array.isArray(value)?value.map(canonical):value&&typeof value==='object'?Object.fromEntries(Object.keys(value).sort().map(k=>[k,canonical(value[k])])):value;

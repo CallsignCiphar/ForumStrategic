@@ -8,6 +8,7 @@ export const FILE_RULES = {
   publication_update: { label: "Update request attachment", maxMB: 5, extensions: ["pdf", "jpg", "jpeg", "png"] },
   inbox_attachment: { label: "Supporting document", maxMB: 5, extensions: ["pdf", "jpg", "jpeg", "png"] },
   application_id: { label: "Application identity document", maxMB: 5, extensions: ["pdf", "jpg", "jpeg", "png"] },
+  application_writing_sample: { label: "Application writing sample", maxMB: 5, extensions: ["pdf", "docx"] },
   report: { label: "Full report", maxMB: 50, extensions: ["pdf"] },
   research_manuscript: { label: "Anonymised manuscript", maxMB: 20, extensions: ["pdf"] },
   research_response: { label: "Response to reviewers", maxMB: 10, extensions: ["pdf"] },

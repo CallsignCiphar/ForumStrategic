@@ -20,6 +20,6 @@ export const GET = api<{ id: string }>(async (req, { params }) => {
   return new Response(new Uint8Array(bytes), { headers: {
     "Content-Type": file.mime, "Content-Length": String(bytes.length), "Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff",
     "Content-Disposition": `${mode}; filename="document${path.extname(name).replace(/[^.a-z0-9]/g, "")}"; filename*=UTF-8''${encodeURIComponent(name)}`,
-    "Content-Security-Policy": "sandbox; default-src 'none'", "Referrer-Policy": "no-referrer", "X-Frame-Options": "SAMEORIGIN",
+    "Content-Security-Policy": "sandbox; default-src 'none'", "Referrer-Policy": "no-referrer", "X-Frame-Options": "SAMEORIGIN", "X-Robots-Tag":"noindex, nofollow, noarchive",
   }});
 });

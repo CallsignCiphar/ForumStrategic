@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "observedAt": "2026-10-19T12:57:55.333227+00:00",
-  "freshUntil": "2026-10-20T12:57:55.333227+00:00",
+  "observedAt": "2026-10-19T16:02:57.807522+00:00",
+  "freshUntil": "2026-10-20T16:02:57.807522+00:00",
   "environment": "isolated-local-production-builds",
   "authority": "supplied-Figma-vector-real-browser-and-builds",
   "status": "scoped-layout-verified-functional-handoff-pending",
@@ -74,11 +74,13 @@
     }
   ],
   "remaining": [
-    "Complete real new-credential/OTP browser story with required human handoff.",
-    "FRD9.7 optional writing-sample upload is missing from applicant and staff review; reopened I01/I05 for safe private-file implementation.",
-    "Research/about conditional and add-another-link variants remain under comparison.",
-    "Whole-platform remaining Figma/performance/provider/staging/operations acceptance."
+    "Complete real new-credential/OTP browser story with required human handoff; current reset shows password mismatch rather than success.",
+    "Actual OS selection of a local upload, dedicated unaccepted Figma variants and whole-platform physical-device/assistive-technology/performance/provider/staging/operations acceptance."
   ],
   "productionChanged": false,
-  "indexingEnabled": false
+  "indexingEnabled": false,
+  "followup": {
+    "evidence": "application-sample-build-browser-verification.json",
+    "writingSample": "Implemented;109 production API/scanner checks, desktop and real320/375px article/research save/remove/reload/submit/confirmation acceptance pass. Disposable application fixtures removed;421 archive records/checksum unchanged. Human credential/OTP and OS file-selection gates remain."
+  }
 }

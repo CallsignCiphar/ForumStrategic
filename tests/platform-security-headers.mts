@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
-import {documentPolicy,configuredOrigins,securityDisclosure,HSTS} from '../shared/security-headers.ts';
+import {apiUsesSandbox,documentPolicy,configuredOrigins,securityDisclosure,HSTS} from '../shared/security-headers.ts';
 let checks=0;const eq=(a:unknown,b:unknown)=>{assert.deepEqual(a,b);checks++;},yes=(v:unknown)=>{assert.ok(v);checks++;};
 const nonce='QWxvY2FsU2VjdXJpdHlUZXN0';
+for(const pathname of ['/v1/files/local/content','/v1/files/local/preview','/media/uploads/inert.svg','/media/documents/report','/v1/admin/listings/export']){assert.equal(apiUsesSandbox(pathname),true);checks++;}
+for(const pathname of ['/v1/files/local','/v1/files/local/content/other','/v1/health','/v1/files/content']){assert.equal(apiUsesSandbox(pathname),false);checks++;}
 const policy=documentPolicy(nonce,{development:false,secure:true,media:['https://api.example.invalid']});
 yes(policy.includes(`'nonce-${nonce}'`));yes(policy.includes("'strict-dynamic'"));yes(!policy.includes('unsafe-eval'));yes(!policy.match(/script-src [^;]*unsafe-inline/));yes(policy.includes("script-src-attr 'none'"));yes(policy.includes("frame-ancestors 'none'"));yes(policy.includes("object-src 'none'"));yes(policy.includes('upgrade-insecure-requests'));yes(policy.includes('https://www.youtube-nocookie.com'));yes(!policy.includes('frame-src *'));yes(documentPolicy(nonce,{preview:true}).includes("frame-ancestors 'self'"));yes(documentPolicy(nonce,{development:true,secure:false}).includes("'unsafe-eval'"));eq(configuredOrigins(['javascript:alert(1)','https://user:password@example.invalid','https://api.example.invalid/path','https://api.example.invalid/other','not a URL']),['https://api.example.invalid']);
 for(const value of ['',"nonce'; script-src *",'<unsafe>']){assert.throws(()=>documentPolicy(value));checks++;}

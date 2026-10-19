@@ -5,4 +5,4 @@ function Value({value}:{value:unknown}){
  const text=String(value);
  return /^https?:\/\//i.test(text)?<a className="application-profile-link" href={text} target="_blank" rel="noopener noreferrer">{text}<span className="sr-only"> (opens in a new tab)</span></a>:<>{text||'Not provided'}</>;
 }
-export function ApplicationFields({data}:{data:Record<string,unknown>}){return <dl className="workspace-record">{Object.keys(labels).filter(key=>key in data).map(key=><div key={key}><dt>{labels[key]}</dt><dd><Value value={data[key]}/></dd></div>)}</dl>;}
+export function ApplicationFields({data}:{data:Record<string,unknown>}){return <dl className="workspace-record">{Object.keys(labels).filter(key=>key in data).map(key=><div key={key}><dt>{labels[key]}</dt><dd><Value value={key==='graduationStatus'?({enrolled:'Currently enrolled',graduated:'Graduated',professional:'Not applicable (faculty / professional)'} as Record<string,string>)[String(data[key])]||data[key]:data[key]}/></dd></div>)}</dl>;}

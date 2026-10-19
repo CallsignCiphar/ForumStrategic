@@ -151,16 +151,18 @@
     {
       "id": "I01",
       "scope": "Optional profile photo/crop across signup/invites/profile; remaining department/programme/graduation, external profile links and public-preview fields; approved username/name change rules.",
-      "status": "in_progress",
+      "status": "implemented_locally",
       "evidence": [
         "Additive migration0050 adds separate private profile photos, professional/education fields, one-time username aliases and eligible staff listing approval.",
         "profile-api-verification.json:157 checks; strict values, permission/MFA/rank/ownership/copy URL, privacy, CAS, concurrent revocation, applicant photo scope and14-publication paging/counts.",
         "profile-browser-verification.json:responsive crop/form/preview/staff/application views; dirty/cancel/conflict/error/outage/retry and copied private URL denial.",
         "profile-build-verification.json:four app typechecks and API/website builds; related administration112/application93/freshness206/coauthors230; development signup-photo83/ban102 assertions.",
         "Separate photos remain outside editorial media. Retention/export/privacy text and version2026-10-18.5 updated.421 archive records/checksum unchanged; fixtures removed.",
-        "signup-layout-verification.json"
+        "signup-layout-verification.json",
+        "application-sample-api-verification.json",
+        "application-sample-build-browser-verification.json"
       ],
-      "remaining": "Exact signup comparison exposed the missing FRD9.7 private writing-sample field and review access. Complete its scanner/ownership/retention/denial checks; authenticated/about and credential/OTP visual stories also remain."
+      "remaining": "Writing sample and guarded confirmation now pass109 production API/scanner/access checks plus desktop/real320/375px save/remove/reload/submission/status stories. Application fixtures removed;421 archive records/checksum unchanged. Actual OS upload selection, human new-credential/OTP and whole-platform Q01–Q08 release gates remain."
     },
     {
       "id": "I02",
@@ -202,15 +204,17 @@
     {
       "id": "I05",
       "scope": "Application completion-time/duplicate/IP/domain flags, GeoIP/device details, and richer guarded ID viewer with zoom/rotate/download permissions.",
-      "status": "in_progress",
+      "status": "implemented_locally",
       "evidence": [
         "0043 private application/submission context and elapsed attempt time; guarded review/list/history and local PNG identity viewer.",
         "application-review-verification.json:93 production assertions, including real two-page preview, current permission revocation, private projections and source-download restriction.",
         "application-review-browser-verification.json:1440/375/320/short500, stale/retry/expiry/focus and production direct-URL/MFA checks.",
         "application-review-build-verification.json:four typechecks, fresh API/website builds and applicationFiles50/roleApplications60/editorial92/readership257 regressions.",
-        "signup-layout-verification.json"
+        "signup-layout-verification.json",
+        "application-sample-api-verification.json",
+        "application-sample-build-browser-verification.json"
       ],
-      "remaining": "Exact signup comparison exposed the missing FRD9.7 private writing-sample field and review access. Complete its scanner/ownership/retention/denial checks; authenticated/about and credential/OTP visual stories also remain."
+      "remaining": "Writing sample and guarded confirmation now pass109 production API/scanner/access checks plus desktop/real320/375px save/remove/reload/submission/status stories. Application fixtures removed;421 archive records/checksum unchanged. Actual OS upload selection, human new-credential/OTP and whole-platform Q01–Q08 release gates remain."
     },
     {
       "id": "I06",
@@ -568,9 +572,11 @@
         "SCREEN-COVERAGE.md",
         "requirements-coverage.json",
         "document-failure-verification.json",
-        "signup-layout-verification.json"
+        "signup-layout-verification.json",
+        "application-sample-api-verification.json",
+        "application-sample-build-browser-verification.json"
       ],
-      "remaining": "Chooser/signup default layout and scoped document/recovery frames verified. Remaining authenticated/OTP/about variants and other exact-frame/state acceptance continue; documented content exceptions remain."
+      "remaining": "Chooser/account, article About, enrolled-research About, submitted confirmation and scoped document/recovery frames have specific local visual evidence with documented exceptions. Graduated/professional behavior is phone/desktop verified, but dedicated exact-variant comparison remains. Other individual frames/states and OTP human step remain."
     },
     {
       "id": "Q02",
@@ -583,8 +589,11 @@
         "research-browser-verification.json",
         "submission-browser-verification.json",
         "document-failure-verification.json",
-        "signup-layout-verification.json"
-      ]
+        "signup-layout-verification.json",
+        "application-sample-api-verification.json",
+        "application-sample-build-browser-verification.json"
+      ],
+      "remaining": "Article/research existing verified application save/remove/reload/submit/status stories pass on desktop and real320/375px phone viewports. Human reset currently shows mismatch, not success; new signup/OTP/terms and actual OS upload selection remain. Whole-platform/browser/device/assistive-technology and staged user stories are not fully accepted."
     },
     {
       "id": "Q03",
@@ -662,7 +671,7 @@
         "vps-readiness-checkpoint.json",
         "github-release-verification.json"
       ],
-      "remaining": "Actual feature CI and four Docker builds pass; main/staging require independent reviewed PRs and PSF checks. Draft PR1 targets staging. GitHub private-plan production environment approval is unsupported (422); automation stays off. Reviewed default-branch workflow bootstrap, isolated staging/TLS/data, authenticated API preflight and rollout remain."
+      "remaining": "Feature6749682 passes both six-job CI runs. Draft PR1 targets protected staging; separate draft PR2 now includes the legacy mail security update and isolated empty public build fixture. Eight controller tests, local four builds/types/audit and captured SMTP compatibility pass; corrected PR2 CI remains queued. Production approval unsupported under private plan(422); automation off. Independent review, separate staging/TLS/data, provider/operations/browser acceptance and rollout remain."
     },
     {
       "id": "Q08",
@@ -692,7 +701,7 @@
     }
   ],
   "lastCheckpoint": {
-    "at": "2026-10-19T12:57:55.333227+00:00",
-    "summary": "Signup chooser/account layout, five-expertise limit and shared input specificity corrected and checked. Missing optional writing-sample field explicitly reopened I01/I05; credential/OTP human handoff pending."
+    "at": "2026-10-19T16:02:57.807522+00:00",
+    "summary": "I01/I05 writing sample, current-context guards, three graduation radio choices, bounded years, URL controls and submitted confirmation now pass109 scanner/API checks and desktop/320/375px application stories. Fixtures removed with421 archive checksum unchanged. Reset human step still shows mismatch; PR2 corrected CI queued; remaining Q01–Q08 explicit."
   }
 }

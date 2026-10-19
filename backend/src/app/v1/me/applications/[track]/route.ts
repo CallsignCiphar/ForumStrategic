@@ -8,7 +8,7 @@ import { api } from "@/server/route";
 import { requireUser } from "@/server/session";
 import { bad,body,clientIp,conflict,forbidden,notFound,ok } from "@/server/http";
 import { ArticleApplication,ResearchApplication,ArticleApplicationDraft,ResearchApplicationDraft,publicApplication } from "@/server/contributor-applications";
-import { validateApplicationFile } from "@/server/private-files";
+import { validateApplicationFile,validateApplicationWritingSample } from "@/server/private-files";
 import {notify,notifyStaff} from "@/server/notifications";
 import { limit } from "@/server/rate-limit";
 import { lockRoleManagement } from "@/server/role-management";
@@ -69,7 +69,10 @@ export const PATCH=api<{track:string}>(async(req,{params})=>{
     if(!["draft","returned","withdrawn"].includes(before.status))throw forbidden("This application is being reviewed and cannot be edited.");
     // Even saved drafts use a strict key allow-list; only minimum-length checks wait until submission.
     const partial=track==="article"?ArticleApplicationDraft:ResearchApplicationDraft;
-    const details=input.action==="submit"?(track==="article"?ArticleApplication:ResearchApplication).parse(input.details):partial.parse(input.details);
+    // Older clients do not know the additive sample field. Absence retains it; explicit null removes it.
+    const incoming=track==="article"&&!Object.hasOwn(input.details,"writingSampleFileId")&&typeof before.details.writingSampleFileId==="string"?{...input.details,writingSampleFileId:before.details.writingSampleFileId}:input.details;
+    const details=input.action==="submit"?(track==="article"?ArticleApplication:ResearchApplication).parse(incoming):partial.parse(incoming);
+    if(track==="article")await validateApplicationWritingSample(u.id,(details as {writingSampleFileId?:string|null}).writingSampleFileId,tx,input.action==="submit");
     if(track==="research"){
       await validateApplicationFile(u.id,(details as {idFileId?:string|null}).idFileId,tx,input.action==="submit");
       const d=details as {institution?:string;designation?:string};

@@ -1,0 +1,43 @@
+{
+  "observedAt": "2026-10-19T10:36:28Z",
+  "environment": "isolated-local",
+  "passed": true,
+  "suites": [
+    {
+      "suite": "platform-auth-links-api",
+      "exitCode": 0,
+      "seconds": 2.0,
+      "privateLog": "/tmp/psf-auth-guidance-platform-auth-links-api.log"
+    },
+    {
+      "suite": "platform-account-security-api",
+      "exitCode": 0,
+      "seconds": 1.5,
+      "privateLog": "/tmp/psf-auth-guidance-platform-account-security-api.log"
+    },
+    {
+      "suite": "platform-invitations-api",
+      "exitCode": 0,
+      "seconds": 4.0,
+      "privateLog": "/tmp/psf-auth-guidance-platform-invitations-api.log"
+    },
+    {
+      "suite": "platform-research-guidance",
+      "exitCode": 0,
+      "seconds": 0.6,
+      "privateLog": "/tmp/psf-auth-guidance-platform-research-guidance.log"
+    },
+    {
+      "suite": "platform-institutional",
+      "exitCode": 0,
+      "seconds": 1.0,
+      "privateLog": "/tmp/psf-auth-guidance-platform-institutional.log"
+    },
+    {
+      "suite": "platform-page-cms-api",
+      "exitCode": 0,
+      "seconds": 2.0,
+      "privateLog": "/tmp/psf-auth-guidance-platform-page-cms-api.log"
+    }
+  ]
+}

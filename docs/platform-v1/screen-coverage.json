@@ -10,7 +10,7 @@
   "frames": [
     {
       "id": "F-cca5b023",
-      "name": "Admin \u00b7 /admin/applications/APP-001 \u00b7 Application review",
+      "name": "Admin · /admin/applications/APP-001 · Application review",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -26,7 +26,7 @@
     },
     {
       "id": "F-6437b64d",
-      "name": "Admin \u00b7 /admin/users \u00b7 All users",
+      "name": "Admin · /admin/users · All users",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -46,7 +46,7 @@
     },
     {
       "id": "F-9c370070",
-      "name": "Admin \u00b7 analytics-Acquisition \u00b7 Analytics \u2014 Acquisition",
+      "name": "Admin · analytics-Acquisition · Analytics — Acquisition",
       "module": "K7",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -62,7 +62,7 @@
     },
     {
       "id": "F-687b8e1f",
-      "name": "Admin \u00b7 analytics-Audience \u00b7 Analytics \u2014 Audience",
+      "name": "Admin · analytics-Audience · Analytics — Audience",
       "module": "K7",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -78,7 +78,7 @@
     },
     {
       "id": "F-c06a7b81",
-      "name": "Admin \u00b7 analytics-Content \u00b7 Analytics \u2014 Content",
+      "name": "Admin · analytics-Content · Analytics — Content",
       "module": "K7",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -94,7 +94,7 @@
     },
     {
       "id": "F-03b1eaa3",
-      "name": "Admin \u00b7 analytics-Contributors \u00b7 Analytics \u2014 Contributors",
+      "name": "Admin · analytics-Contributors · Analytics — Contributors",
       "module": "K7",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -110,7 +110,7 @@
     },
     {
       "id": "F-aa51ed7b",
-      "name": "Admin \u00b7 analytics-Engagement \u00b7 Analytics \u2014 Engagement",
+      "name": "Admin · analytics-Engagement · Analytics — Engagement",
       "module": "K7",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -126,7 +126,7 @@
     },
     {
       "id": "F-d6445ef5",
-      "name": "Admin \u00b7 analytics-Geography \u00b7 Analytics \u2014 Geography",
+      "name": "Admin · analytics-Geography · Analytics — Geography",
       "module": "K7",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -142,7 +142,7 @@
     },
     {
       "id": "F-df3f5fa7",
-      "name": "Admin \u00b7 overview \u00b7 Overview",
+      "name": "Admin · overview · Overview",
       "module": "K7",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -162,7 +162,7 @@
     },
     {
       "id": "F-4ebc39fd",
-      "name": "Admin \u00b7 visitor-log \u00b7 Visitors log",
+      "name": "Admin · visitor-log · Visitors log",
       "module": "K7",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -178,7 +178,7 @@
     },
     {
       "id": "F-2b69300d",
-      "name": "Auth \u00b7 /forgot-password \u00b7 Reset your password",
+      "name": "Auth · /forgot-password · Reset your password",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -198,7 +198,7 @@
     },
     {
       "id": "F-2de114c9",
-      "name": "Auth \u00b7 /forgot-password \u00b7 confirmation",
+      "name": "Auth · /forgot-password · confirmation",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -218,7 +218,7 @@
     },
     {
       "id": "F-a840053d",
-      "name": "Auth \u00b7 /join \u00b7 Write for PSF",
+      "name": "Auth · /join · Write for PSF",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -242,7 +242,7 @@
     },
     {
       "id": "F-fafc28a9",
-      "name": "Auth \u00b7 /join/article \u00b7 account \u00b7 article",
+      "name": "Auth · /join/article · account · article",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -266,7 +266,7 @@
     },
     {
       "id": "F-02669eaf",
-      "name": "Auth \u00b7 /join/article \u00b7 validation \u00b7 article",
+      "name": "Auth · /join/article · validation · article",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -290,7 +290,7 @@
     },
     {
       "id": "F-cc40de5d",
-      "name": "Auth \u00b7 /join/article/about \u00b7 About you \u00b7 article",
+      "name": "Auth · /join/article/about · About you · article",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -314,7 +314,7 @@
     },
     {
       "id": "F-cad347d8",
-      "name": "Auth \u00b7 /join/research \u00b7 account \u00b7 research",
+      "name": "Auth · /join/research · account · research",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -338,7 +338,7 @@
     },
     {
       "id": "F-e5e23019",
-      "name": "Auth \u00b7 /join/research/about \u00b7 enrolled \u00b7 research",
+      "name": "Auth · /join/research/about · enrolled · research",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -362,7 +362,7 @@
     },
     {
       "id": "F-64c72d63",
-      "name": "Auth \u00b7 /join/research/about \u00b7 graduated \u00b7 research",
+      "name": "Auth · /join/research/about · graduated · research",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -386,7 +386,7 @@
     },
     {
       "id": "F-8489ec3e",
-      "name": "Auth \u00b7 /join/research/about \u00b7 professional \u00b7 research",
+      "name": "Auth · /join/research/about · professional · research",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -410,7 +410,7 @@
     },
     {
       "id": "F-e732f843",
-      "name": "Auth \u00b7 /join/submitted \u00b7 Application submitted!",
+      "name": "Auth · /join/submitted · Application submitted!",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -434,7 +434,7 @@
     },
     {
       "id": "F-6e6c99d3",
-      "name": "Auth \u00b7 /join/verify \u00b7 default",
+      "name": "Auth · /join/verify · default",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -458,7 +458,7 @@
     },
     {
       "id": "F-6deba035",
-      "name": "Auth \u00b7 /join/verify \u00b7 error",
+      "name": "Auth · /join/verify · error",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -482,7 +482,7 @@
     },
     {
       "id": "F-4726ca9c",
-      "name": "Auth \u00b7 /join/verify \u00b7 expired",
+      "name": "Auth · /join/verify · expired",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -506,7 +506,7 @@
     },
     {
       "id": "F-93b89c66",
-      "name": "Auth \u00b7 /join/verify \u00b7 resend",
+      "name": "Auth · /join/verify · resend",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -530,11 +530,11 @@
     },
     {
       "id": "F-1df87659",
-      "name": "Auth \u00b7 /reset-password?token= \u00b7 default",
+      "name": "Auth · /reset-password?token= · default",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01. New credential entry/submission requires human browser handoff; API equivalents are verified.",
+      "remaining": "Unavailable/default link states and responsive controls checked. Browser completion of new credential entry requires user handoff; success-state browser acceptance remains open. API reset160 is verified.",
       "packages": [
         "I06"
       ],
@@ -545,16 +545,19 @@
         "identity-verification.json",
         "login-verification.json",
         "account-security-verification.json",
-        "qa-verification-2026-10-18.json"
+        "qa-verification-2026-10-18.json",
+        "auth-links-api-verification.json",
+        "auth-links-browser-verification.json",
+        "recovery-guidance-build-verification.json"
       ]
     },
     {
       "id": "F-7ba13452",
-      "name": "Auth \u00b7 /reset-password?token= \u00b7 expired",
+      "name": "Auth · /reset-password?token= · expired",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01. New credential entry/submission requires human browser handoff; API equivalents are verified.",
+      "remaining": "Unavailable/default link states and responsive controls checked. Browser completion of new credential entry requires user handoff; success-state browser acceptance remains open. API reset160 is verified.",
       "packages": [
         "I06"
       ],
@@ -565,12 +568,15 @@
         "identity-verification.json",
         "login-verification.json",
         "account-security-verification.json",
-        "qa-verification-2026-10-18.json"
+        "qa-verification-2026-10-18.json",
+        "auth-links-api-verification.json",
+        "auth-links-browser-verification.json",
+        "recovery-guidance-build-verification.json"
       ]
     },
     {
       "id": "F-19348e6e",
-      "name": "Auth \u00b7 /reset-password?token= \u00b7 success",
+      "name": "Auth · /reset-password?token= · success",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -590,7 +596,7 @@
     },
     {
       "id": "F-ca143c59",
-      "name": "Auth \u00b7 /set-password?token= \u00b7 Set your password",
+      "name": "Auth · /set-password?token= · Set your password",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -610,7 +616,7 @@
     },
     {
       "id": "F-04e89f3b",
-      "name": "Auth \u00b7 /set-password?token= \u00b7 backup",
+      "name": "Auth · /set-password?token= · backup",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -630,11 +636,11 @@
     },
     {
       "id": "F-1a2bb81e",
-      "name": "Auth \u00b7 /set-password?token= \u00b7 expired",
+      "name": "Auth · /set-password?token= · expired",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01. New credential entry/submission requires human browser handoff; API equivalents are verified.",
+      "remaining": "Unavailable/default link states and responsive controls checked. Browser completion of new credential entry requires user handoff; success-state browser acceptance remains open. API reset160 is verified.",
       "packages": [
         "I02"
       ],
@@ -645,12 +651,15 @@
         "identity-verification.json",
         "login-verification.json",
         "account-security-verification.json",
-        "qa-verification-2026-10-18.json"
+        "qa-verification-2026-10-18.json",
+        "auth-links-api-verification.json",
+        "auth-links-browser-verification.json",
+        "recovery-guidance-build-verification.json"
       ]
     },
     {
       "id": "F-a21fb405",
-      "name": "Auth \u00b7 /set-password?token= \u00b7 qr",
+      "name": "Auth · /set-password?token= · qr",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -670,7 +679,7 @@
     },
     {
       "id": "F-09b9bc0c",
-      "name": "Auth \u00b7 /set-password?token= \u00b7 verify",
+      "name": "Auth · /set-password?token= · verify",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -690,7 +699,7 @@
     },
     {
       "id": "F-2082544b",
-      "name": "Auth \u00b7 /sign-in \u00b7 deactivated",
+      "name": "Auth · /sign-in · deactivated",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -710,7 +719,7 @@
     },
     {
       "id": "F-3e649a52",
-      "name": "Auth \u00b7 /sign-in \u00b7 default",
+      "name": "Auth · /sign-in · default",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -730,7 +739,7 @@
     },
     {
       "id": "F-bbde61e8",
-      "name": "Auth \u00b7 /sign-in \u00b7 failed",
+      "name": "Auth · /sign-in · failed",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -750,7 +759,7 @@
     },
     {
       "id": "F-b45334b8",
-      "name": "Auth \u00b7 /sign-in \u00b7 invited",
+      "name": "Auth · /sign-in · invited",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -770,7 +779,7 @@
     },
     {
       "id": "F-6527a5e8",
-      "name": "Auth \u00b7 /sign-in \u00b7 lockout",
+      "name": "Auth · /sign-in · lockout",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -790,7 +799,7 @@
     },
     {
       "id": "F-e631d354",
-      "name": "Auth \u00b7 /sign-in \u00b7 unavailable",
+      "name": "Auth · /sign-in · unavailable",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -810,7 +819,7 @@
     },
     {
       "id": "F-05f07c65",
-      "name": "Auth \u00b7 /two-factor \u00b7 Enter your code",
+      "name": "Auth · /two-factor · Enter your code",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -830,7 +839,7 @@
     },
     {
       "id": "F-b9a81086",
-      "name": "Auth \u00b7 /two-factor \u00b7 backup",
+      "name": "Auth · /two-factor · backup",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -850,7 +859,7 @@
     },
     {
       "id": "F-877a6edf",
-      "name": "Overlay \u00b7 Add ad placement \u00b7 booked \u00b7 Step 2",
+      "name": "Overlay · Add ad placement · booked · Step 2",
       "module": "K7",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -866,7 +875,7 @@
     },
     {
       "id": "F-cfdaf1c2",
-      "name": "PSF \u00b7 Route and state coverage index",
+      "name": "PSF · Route and state coverage index",
       "module": "K1/K2",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -890,7 +899,7 @@
     },
     {
       "id": "F-b679b208",
-      "name": "PSF \u00b7 Shared shells and component states",
+      "name": "PSF · Shared shells and component states",
       "module": "K1/K2",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -914,7 +923,7 @@
     },
     {
       "id": "F-cc3fb953",
-      "name": "Portal \u00b7 /portal/articles/new \u00b7 article",
+      "name": "Portal · /portal/articles/new · article",
       "module": "K5",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -940,7 +949,7 @@
     },
     {
       "id": "F-b8f0f1ce",
-      "name": "Portal \u00b7 /portal/research/new \u00b7 details",
+      "name": "Portal · /portal/research/new · details",
       "module": "K5",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -974,7 +983,7 @@
     },
     {
       "id": "F-d1f86af0",
-      "name": "Portal \u00b7 /portal/reviews/assignment \u00b7 paper",
+      "name": "Portal · /portal/reviews/assignment · paper",
       "module": "K5",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -994,7 +1003,7 @@
     },
     {
       "id": "F-b86eda10",
-      "name": "Portal \u00b7 account \u00b7 Account",
+      "name": "Portal · account · Account",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -1010,7 +1019,7 @@
     },
     {
       "id": "F-6c832796",
-      "name": "Portal \u00b7 application-pending \u00b7 Application status",
+      "name": "Portal · application-pending · Application status",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -1030,7 +1039,7 @@
     },
     {
       "id": "F-96a43496",
-      "name": "Portal \u00b7 application-returned \u00b7 Application status",
+      "name": "Portal · application-returned · Application status",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -1050,7 +1059,7 @@
     },
     {
       "id": "F-1dd68ac5",
-      "name": "Portal \u00b7 apply-article \u00b7 Apply for another role",
+      "name": "Portal · apply-article · Apply for another role",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -1070,7 +1079,7 @@
     },
     {
       "id": "F-4928aef0",
-      "name": "Portal \u00b7 apply-research \u00b7 Apply for another role",
+      "name": "Portal · apply-research · Apply for another role",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -1090,7 +1099,7 @@
     },
     {
       "id": "F-7f147d20",
-      "name": "Portal \u00b7 article-changes \u00b7 Article editor",
+      "name": "Portal · article-changes · Article editor",
       "module": "K5",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -1116,7 +1125,7 @@
     },
     {
       "id": "F-30021f35",
-      "name": "Portal \u00b7 article-view \u00b7 Article view",
+      "name": "Portal · article-view · Article view",
       "module": "K5",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -1142,7 +1151,7 @@
     },
     {
       "id": "F-49626ee1",
-      "name": "Portal \u00b7 my-articles \u00b7 My Articles",
+      "name": "Portal · my-articles · My Articles",
       "module": "K5",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -1158,7 +1167,7 @@
     },
     {
       "id": "F-a7fd2f7f",
-      "name": "Portal \u00b7 my-articles-empty \u00b7 My Articles",
+      "name": "Portal · my-articles-empty · My Articles",
       "module": "K5",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -1174,7 +1183,7 @@
     },
     {
       "id": "F-c4dd2131",
-      "name": "Portal \u00b7 my-reports \u00b7 My Reports",
+      "name": "Portal · my-reports · My Reports",
       "module": "K5",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -1190,7 +1199,7 @@
     },
     {
       "id": "F-7ca0c3d6",
-      "name": "Portal \u00b7 my-reports-empty \u00b7 My Reports",
+      "name": "Portal · my-reports-empty · My Reports",
       "module": "K5",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -1206,7 +1215,7 @@
     },
     {
       "id": "F-48744fce",
-      "name": "Portal \u00b7 my-research \u00b7 My Research",
+      "name": "Portal · my-research · My Research",
       "module": "K5",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -1236,7 +1245,7 @@
     },
     {
       "id": "F-c5053423",
-      "name": "Portal \u00b7 my-research-empty \u00b7 My Research",
+      "name": "Portal · my-research-empty · My Research",
       "module": "K5",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -1266,7 +1275,7 @@
     },
     {
       "id": "F-8a2119b6",
-      "name": "Portal \u00b7 notification-preferences \u00b7 Notification preferences",
+      "name": "Portal · notification-preferences · Notification preferences",
       "module": "K5",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -1283,7 +1292,7 @@
     },
     {
       "id": "F-d7fc0215",
-      "name": "Portal \u00b7 notifications \u00b7 Notifications",
+      "name": "Portal · notifications · Notifications",
       "module": "K5",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -1300,7 +1309,7 @@
     },
     {
       "id": "F-23606152",
-      "name": "Portal \u00b7 overview-approver \u00b7 Approver overview",
+      "name": "Portal · overview-approver · Approver overview",
       "module": "K5",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -1327,7 +1336,7 @@
     },
     {
       "id": "F-acf9fd4e",
-      "name": "Portal \u00b7 overview-first-login \u00b7 Overview",
+      "name": "Portal · overview-first-login · Overview",
       "module": "K5",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -1354,7 +1363,7 @@
     },
     {
       "id": "F-5d934d66",
-      "name": "Portal \u00b7 overview-research \u00b7 Research Writer overview",
+      "name": "Portal · overview-research · Research Writer overview",
       "module": "K5",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -1381,7 +1390,7 @@
     },
     {
       "id": "F-7f586771",
-      "name": "Portal \u00b7 overview-writer \u00b7 Article Writer overview",
+      "name": "Portal · overview-writer · Article Writer overview",
       "module": "K5",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -1408,7 +1417,7 @@
     },
     {
       "id": "F-26b8adcd",
-      "name": "Portal \u00b7 profile \u00b7 Profile",
+      "name": "Portal · profile · Profile",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -1425,7 +1434,7 @@
     },
     {
       "id": "F-36249aff",
-      "name": "Portal \u00b7 profile-preview \u00b7 Public profile preview",
+      "name": "Portal · profile-preview · Public profile preview",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -1442,7 +1451,7 @@
     },
     {
       "id": "F-69955e1d",
-      "name": "Portal \u00b7 report-editor \u00b7 Report editor",
+      "name": "Portal · report-editor · Report editor",
       "module": "K5",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -1468,7 +1477,7 @@
     },
     {
       "id": "F-7acce7b3",
-      "name": "Portal \u00b7 report-view \u00b7 Report view",
+      "name": "Portal · report-view · Report view",
       "module": "K5",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -1494,7 +1503,7 @@
     },
     {
       "id": "F-1eb71b8a",
-      "name": "Portal \u00b7 research-editor-files \u00b7 Submit research",
+      "name": "Portal · research-editor-files · Submit research",
       "module": "K5",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -1528,7 +1537,7 @@
     },
     {
       "id": "F-d7f9cf29",
-      "name": "Portal \u00b7 research-editor-manuscript \u00b7 Submit research",
+      "name": "Portal · research-editor-manuscript · Submit research",
       "module": "K5",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -1562,7 +1571,7 @@
     },
     {
       "id": "F-0a7b02b0",
-      "name": "Portal \u00b7 research-editor-revision \u00b7 Submit research",
+      "name": "Portal · research-editor-revision · Submit research",
       "module": "K5",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -1596,7 +1605,7 @@
     },
     {
       "id": "F-accae92a",
-      "name": "Portal \u00b7 research-status \u00b7 Research status",
+      "name": "Portal · research-status · Research status",
       "module": "K5",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -1626,7 +1635,7 @@
     },
     {
       "id": "F-777fc434",
-      "name": "Portal \u00b7 review-files \u00b7 Review workspace \u2014 Files",
+      "name": "Portal · review-files · Review workspace — Files",
       "module": "K5",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -1646,7 +1655,7 @@
     },
     {
       "id": "F-206a6333",
-      "name": "Portal \u00b7 review-pdf \u00b7 Review workspace \u2014 PDF",
+      "name": "Portal · review-pdf · Review workspace — PDF",
       "module": "K5",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -1666,7 +1675,7 @@
     },
     {
       "id": "F-296a471a",
-      "name": "Portal \u00b7 review-previous \u00b7 Review workspace \u2014 Previous round",
+      "name": "Portal · review-previous · Review workspace — Previous round",
       "module": "K5",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -1686,7 +1695,7 @@
     },
     {
       "id": "F-43c0d593",
-      "name": "Portal \u00b7 reviews \u00b7 Reviews",
+      "name": "Portal · reviews · Reviews",
       "module": "K5",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -1706,7 +1715,7 @@
     },
     {
       "id": "F-204a2d33",
-      "name": "Portal \u00b7 submitted-article \u00b7 Submission received",
+      "name": "Portal · submitted-article · Submission received",
       "module": "K5",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -1732,7 +1741,7 @@
     },
     {
       "id": "F-8df53abf",
-      "name": "Portal \u00b7 submitted-report \u00b7 Submission received",
+      "name": "Portal · submitted-report · Submission received",
       "module": "K5",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -1758,7 +1767,7 @@
     },
     {
       "id": "F-7e25bb37",
-      "name": "Portal \u00b7 submitted-research \u00b7 Submission received",
+      "name": "Portal · submitted-research · Submission received",
       "module": "K5",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -1788,7 +1797,7 @@
     },
     {
       "id": "F-2392535c",
-      "name": "Public \u00b7 / \u00b7 Home",
+      "name": "Public · / · Home",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -1804,7 +1813,7 @@
     },
     {
       "id": "F-4b4293cb",
-      "name": "Public \u00b7 /404 \u00b7 404",
+      "name": "Public · /404 · 404",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -1825,7 +1834,7 @@
     },
     {
       "id": "F-916b7a28",
-      "name": "Public \u00b7 /410 \u00b7 410",
+      "name": "Public · /410 · 410",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -1846,7 +1855,7 @@
     },
     {
       "id": "F-5db3d639",
-      "name": "Public \u00b7 /500 \u00b7 500",
+      "name": "Public · /500 · 500",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -1867,7 +1876,7 @@
     },
     {
       "id": "F-f852fb3f",
-      "name": "Public \u00b7 /about \u00b7 About PSF",
+      "name": "Public · /about · About PSF",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -1888,7 +1897,7 @@
     },
     {
       "id": "F-9d5f363b",
-      "name": "Public \u00b7 /advertise \u00b7 Advertise With Us",
+      "name": "Public · /advertise · Advertise With Us",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -1914,7 +1923,7 @@
     },
     {
       "id": "F-3c8b414c",
-      "name": "Public \u00b7 /articles/maritime-domain-awareness \u00b7 Understanding maritime domain awareness",
+      "name": "Public · /articles/maritime-domain-awareness · Understanding maritime domain awareness",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -1934,7 +1943,7 @@
     },
     {
       "id": "F-9f034a34",
-      "name": "Public \u00b7 /authors/amina-farooq \u00b7 Amina Farooq",
+      "name": "Public · /authors/amina-farooq · Amina Farooq",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -1950,7 +1959,7 @@
     },
     {
       "id": "F-49d67c3a",
-      "name": "Public \u00b7 /contact \u00b7 Contact PSF",
+      "name": "Public · /contact · Contact PSF",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -1976,7 +1985,7 @@
     },
     {
       "id": "F-50d9c587",
-      "name": "Public \u00b7 /contributor-agreement \u00b7 Contributor Agreement",
+      "name": "Public · /contributor-agreement · Contributor Agreement",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -1997,7 +2006,7 @@
     },
     {
       "id": "F-0ac581ba",
-      "name": "Public \u00b7 /cookies \u00b7 Cookie Policy",
+      "name": "Public · /cookies · Cookie Policy",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -2018,7 +2027,7 @@
     },
     {
       "id": "F-28be1d22",
-      "name": "Public \u00b7 /copyright \u00b7 Copyright and Takedown",
+      "name": "Public · /copyright · Copyright and Takedown",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -2044,7 +2053,7 @@
     },
     {
       "id": "F-bb9be7c2",
-      "name": "Public \u00b7 /corrections \u00b7 Corrections",
+      "name": "Public · /corrections · Corrections",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -2070,7 +2079,7 @@
     },
     {
       "id": "F-60d9644b",
-      "name": "Public \u00b7 /disclaimer \u00b7 Disclaimer",
+      "name": "Public · /disclaimer · Disclaimer",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -2091,7 +2100,7 @@
     },
     {
       "id": "F-8b04dc00",
-      "name": "Public \u00b7 /editorial-policy \u00b7 Editorial Policy",
+      "name": "Public · /editorial-policy · Editorial Policy",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -2112,7 +2121,7 @@
     },
     {
       "id": "F-46bd18ac",
-      "name": "Public \u00b7 /global-watch \u00b7 Global Watch",
+      "name": "Public · /global-watch · Global Watch",
       "module": "K6",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -2125,7 +2134,7 @@
     },
     {
       "id": "F-b044178b",
-      "name": "Public \u00b7 /maintenance \u00b7 Maintenance",
+      "name": "Public · /maintenance · Maintenance",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -2147,7 +2156,7 @@
     },
     {
       "id": "F-0c6aa9c8",
-      "name": "Public \u00b7 /newsroom \u00b7 Newsroom",
+      "name": "Public · /newsroom · Newsroom",
       "module": "K6",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -2159,7 +2168,7 @@
     },
     {
       "id": "F-2a4c0a8d",
-      "name": "Public \u00b7 /newsroom/001-evidence \u00b7 How to assess open-source evidence",
+      "name": "Public · /newsroom/001-evidence · How to assess open-source evidence",
       "module": "K6",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -2171,7 +2180,7 @@
     },
     {
       "id": "F-b0980429",
-      "name": "Public \u00b7 /privacy \u00b7 Privacy Policy",
+      "name": "Public · /privacy · Privacy Policy",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -2192,7 +2201,7 @@
     },
     {
       "id": "F-0d436a68",
-      "name": "Public \u00b7 /publish-with-us \u00b7 Publish with PSF",
+      "name": "Public · /publish-with-us · Publish with PSF",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -2213,7 +2222,7 @@
     },
     {
       "id": "F-ce112c56",
-      "name": "Public \u00b7 /reports \u00b7 report",
+      "name": "Public · /reports · report",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -2229,7 +2238,7 @@
     },
     {
       "id": "F-a21ea7f2",
-      "name": "Public \u00b7 /reports/category/strategic-assessments \u00b7 report",
+      "name": "Public · /reports/category/strategic-assessments · report",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -2245,7 +2254,7 @@
     },
     {
       "id": "F-8aea75d3",
-      "name": "Public \u00b7 /reports/maritime-domain-awareness \u00b7 Report detail",
+      "name": "Public · /reports/maritime-domain-awareness · Report detail",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -2261,7 +2270,7 @@
     },
     {
       "id": "F-d644fb04",
-      "name": "Public \u00b7 /research \u00b7 PSF Research",
+      "name": "Public · /research · PSF Research",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -2281,7 +2290,7 @@
     },
     {
       "id": "F-2ec72860",
-      "name": "Public \u00b7 /research/category/research-papers \u00b7 Research Papers",
+      "name": "Public · /research/category/research-papers · Research Papers",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -2301,7 +2310,7 @@
     },
     {
       "id": "F-54de841d",
-      "name": "Public \u00b7 /research/comparative-security-analysis \u00b7 Research paper detail",
+      "name": "Public · /research/comparative-security-analysis · Research paper detail",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -2321,7 +2330,7 @@
     },
     {
       "id": "F-e2de96e4",
-      "name": "Public \u00b7 /research/papers \u00b7 research",
+      "name": "Public · /research/papers · research",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -2341,7 +2350,7 @@
     },
     {
       "id": "F-ac6f3231",
-      "name": "Public \u00b7 /research/peer-review \u00b7 How peer review works",
+      "name": "Public · /research/peer-review · How peer review works",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -2365,11 +2374,11 @@
     },
     {
       "id": "F-fb1babef",
-      "name": "Public \u00b7 /research/submit \u00b7 Submit a paper",
+      "name": "Public · /research/submit · Submit a paper",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented content exceptions",
+      "remaining": "Owner O3/O15 copy/length activation, whole-platform Q01–Q08. Real375/320px Firefox and1440px desktop checked; no overall-platform acceptance implied.",
       "packages": [
         "P02",
         "R04"
@@ -2385,11 +2394,16 @@
         "research-browser-verification.json",
         "submission-browser-verification.json",
         "research-build-verification.json"
+      ],
+      "visualEvidence": [
+        "research-guidance-browser-verification.json",
+        "research-guidance-verification.json",
+        "recovery-guidance-build-verification.json"
       ]
     },
     {
       "id": "F-581347b4",
-      "name": "Public \u00b7 /search?q=security \u00b7 Search results",
+      "name": "Public · /search?q=security · Search results",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -2405,7 +2419,7 @@
     },
     {
       "id": "F-0c7722e9",
-      "name": "Public \u00b7 /search?q=unmatched \u00b7 No search results",
+      "name": "Public · /search?q=unmatched · No search results",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -2421,7 +2435,7 @@
     },
     {
       "id": "F-8016e3b8",
-      "name": "Public \u00b7 /terms \u00b7 Terms of Use",
+      "name": "Public · /terms · Terms of Use",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -2442,7 +2456,7 @@
     },
     {
       "id": "F-ae56e929",
-      "name": "Public \u00b7 /topics \u00b7 Topics",
+      "name": "Public · /topics · Topics",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -2460,7 +2474,7 @@
     },
     {
       "id": "F-ea043ede",
-      "name": "Public \u00b7 /topics/defence \u00b7 topic",
+      "name": "Public · /topics/defence · topic",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -2478,7 +2492,7 @@
     },
     {
       "id": "F-66a2e8ad",
-      "name": "Public \u00b7 /topics/defence/sea \u00b7 subtopic",
+      "name": "Public · /topics/defence/sea · subtopic",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -2496,7 +2510,7 @@
     },
     {
       "id": "F-fe2f0d30",
-      "name": "Public \u00b7 /verify/[token] \u00b7 active",
+      "name": "Public · /verify/[token] · active",
       "module": "K7",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -2511,7 +2525,7 @@
     },
     {
       "id": "F-9c75c014",
-      "name": "Public \u00b7 /verify/[token] \u00b7 active \u00b7 Responsive",
+      "name": "Public · /verify/[token] · active · Responsive",
       "module": "K7",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -2526,7 +2540,7 @@
     },
     {
       "id": "F-83f744f8",
-      "name": "Public \u00b7 /verify/[token] \u00b7 inactive",
+      "name": "Public · /verify/[token] · inactive",
       "module": "K7",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -2541,7 +2555,7 @@
     },
     {
       "id": "F-c15782d2",
-      "name": "Public \u00b7 /verify/[token] \u00b7 inactive \u00b7 Responsive",
+      "name": "Public · /verify/[token] · inactive · Responsive",
       "module": "K7",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -2556,7 +2570,7 @@
     },
     {
       "id": "F-9965165b",
-      "name": "Public \u00b7 /verify/[token] \u00b7 unknown",
+      "name": "Public · /verify/[token] · unknown",
       "module": "K7",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -2571,7 +2585,7 @@
     },
     {
       "id": "F-a7fb0af0",
-      "name": "Public \u00b7 /verify/[token] \u00b7 unknown \u00b7 Responsive",
+      "name": "Public · /verify/[token] · unknown · Responsive",
       "module": "K7",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -2586,7 +2600,7 @@
     },
     {
       "id": "F-05c940ae",
-      "name": "Public \u00b7 /videos \u00b7 Video player lightbox",
+      "name": "Public · /videos · Video player lightbox",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -2601,7 +2615,7 @@
     },
     {
       "id": "F-ab21da6c",
-      "name": "Public \u00b7 /videos \u00b7 Videos",
+      "name": "Public · /videos · Videos",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -2616,7 +2630,7 @@
     },
     {
       "id": "F-799c0eab",
-      "name": "Public \u00b7 /where-we-are \u00b7 Where we are",
+      "name": "Public · /where-we-are · Where we are",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -2631,7 +2645,7 @@
     },
     {
       "id": "F-bc9c6ff4",
-      "name": "Public \u00b7 article-archive \u00b7 From the archive",
+      "name": "Public · article-archive · From the archive",
       "module": "K3",
       "implementation": "Intentional owner override",
       "visualAcceptance": "Intentional override",
@@ -2651,7 +2665,7 @@
     },
     {
       "id": "F-9ce6edba",
-      "name": "Public \u00b7 article-correction \u00b7 Corrected article",
+      "name": "Public · article-correction · Corrected article",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -2671,7 +2685,7 @@
     },
     {
       "id": "F-f2d69781",
-      "name": "Public \u00b7 global-empty \u00b7 No coverage in period",
+      "name": "Public · global-empty · No coverage in period",
       "module": "K6",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -2684,7 +2698,7 @@
     },
     {
       "id": "F-48aaf800",
-      "name": "Public \u00b7 global-list \u00b7 Accessible coverage list",
+      "name": "Public · global-list · Accessible coverage list",
       "module": "K6",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -2697,7 +2711,7 @@
     },
     {
       "id": "F-e2bcf676",
-      "name": "Public \u00b7 global-location \u00b7 Islamabad selected",
+      "name": "Public · global-location · Islamabad selected",
       "module": "K6",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",

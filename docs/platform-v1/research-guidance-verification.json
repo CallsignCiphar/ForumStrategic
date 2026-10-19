@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "journeyId": "research.prepare-submission",
+  "observedAt": "2026-10-19T10:57:01.058Z",
+  "environment": "isolated-local-production-builds",
+  "passed": true,
+  "checks": 37,
+  "productionChanged": false,
+  "coverage": [
+    "all four supplied guidance sections and four FAQs",
+    "actual file rules and accessible table headers",
+    "safe FAQ links and optional unapproved-length guard",
+    "historical page copy retained without input mutation",
+    "CMS/public responses and noindex",
+    "correct research signup and related links"
+  ]
+}

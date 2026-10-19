@@ -34,4 +34,3 @@ export function Modal({ title, onClose, children, wide }: { title: string; onClo
     <div className="editor-modal-content"><div className="editor-modal-heading"><h2>{title}</h2><button type="button" aria-label="Close dialog" onClick={onClose}>×</button></div>{content}</div>
   </dialog>, document.body);
 }
-

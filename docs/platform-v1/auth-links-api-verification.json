@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "journeyId": "identity.password-reset",
+  "observedAt": "2026-10-19T10:36:19.457Z",
+  "environment": "isolated-local-production-api",
+  "status": "verified",
+  "passed": true,
+  "checks": 160,
+  "archiveRowsUnchanged": 421,
+  "productionChanged": false,
+  "coverage": [
+    "token shape/unknown/expiry/used/wrong-purpose denial",
+    "read-only repeated inspection without identity, token consumption, session or email mutation",
+    "suspended/deactivated/banned and invitation-only account denial",
+    "same-origin and method/body limits",
+    "separate bounded rate limit",
+    "final expiry recheck and concurrent single-use reset",
+    "all sessions revoked and one security notice",
+    "no raw token in audit projections"
+  ]
+}

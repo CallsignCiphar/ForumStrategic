@@ -10,7 +10,7 @@
 .newsroom-post-body{margin-block:32px}.newsroom-source{padding-block:20px;border-top:1px solid var(--line);font-size:14px}.newsroom-post>.btn{margin-top:24px}
 .share-popover{width:min(400px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:hidden;margin:auto;border:1px solid var(--line);border-radius:4px;padding:0;background:var(--paper);box-shadow:var(--shadow-modal);color:var(--ink)}
 .share-popover:popover-open{display:flex;flex-direction:column}.share-popover-body{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:24px}.share-popover-footer{flex-shrink:0;display:grid;gap:12px;padding:16px 24px;background:var(--paper);border-top:1px solid var(--line)}.share-popover-footer .btn-row{margin:0;gap:12px}.share-popover-footer .btn-row>*{flex:1}.share-notice{font:14px/1.5 var(--sans);color:var(--muted)}.share-notice:empty{display:none}
-.share-popover::backdrop{background:rgba(20,23,26,.35)}.share-popover h2{font:600 24px/1.25 var(--serif);margin-bottom:20px}
+.share-popover::backdrop{background:var(--modal-backdrop,rgba(20,23,26,.48))}.share-popover h2{font:600 24px/1.25 var(--serif);margin-bottom:20px}
 .share-popover ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;list-style:none;padding:0}
 .share-popover li>a{display:flex;align-items:center;gap:8px;min-height:44px;border:1px solid var(--line);padding:8px 12px;border-radius:2px;text-decoration:none;font-size:14px}
 .share-popover li>a:hover{border-color:var(--green-700);background:var(--green-50)}.share-popover-actions{display:flex;gap:12px;flex-wrap:wrap}.share-popover-actions .copy-link{flex:1;min-width:0}.share-popover-actions .share-btn{width:100%}

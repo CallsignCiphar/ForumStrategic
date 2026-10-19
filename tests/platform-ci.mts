@@ -43,6 +43,10 @@ try{
  const roles=await (await request('/admin/roles',200,superUser.token)).json();assert.equal(roles.permissions.length,55);checks++;
  await request('/admin/settings/operations',200,superUser.token);await request('/health/jobs',404);await request('/health/jobs',404,'invalid');await request('/health/jobs',503,env.OPS_HEALTH_TOKEN);
  await request('/auth/login',403,'','POST',{email:'ci@example.invalid',password:'irrelevant'},'https://outside.invalid');
+ await request('/auth/reset/inspect',403,'','POST',{token:'a'.repeat(43)},'https://outside.invalid');
+ await request('/auth/reset/inspect',400,'','POST',{token:''});
+ const resetLink=await request('/auth/reset/inspect',400,'','POST',{token:'a'.repeat(43)});assert.equal(resetLink.headers.get('cache-control'),'no-store');assert.equal(resetLink.headers.get('referrer-policy'),'no-referrer');checks+=2;
+ const unavailable=await resetLink.json();assert.equal(unavailable.error.code,'reset_link_unavailable');assert.equal(unavailable.error.field,'token');checks+=2;
  const large=await fetch('http://127.0.0.1:4110/v1/auth/login',{method:'POST',headers:{Origin:env.APP_ORIGINS,'Content-Type':'application/json'},body:JSON.stringify({email:'ci@example.invalid',password:'x'.repeat(210000)})});assert.equal(large.status,413);checks++;
  await client.query("update users set status='suspended' where id=$1",[superUser.id]);await request('/admin/roles',401,superUser.token);
  console.log(JSON.stringify({passed:true,checks,migrations:first.n,freshDatabase:true,secondMigrationRunUnchanged:true,productionChanged:false,scope:'fresh migration, least privileges, production API access boundaries; full archive release acceptance is separate'}));

@@ -55,7 +55,7 @@
         "docs/platform-v1/home-composition-verification.json",
         "docs/platform-v1/archive-author-verification.json"
       ],
-      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01\u2013Q08; module receipts do not certify the deployed system."
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system."
     },
     {
       "id": 5,
@@ -71,7 +71,7 @@
         "docs/platform-v1/home-composition-verification.json",
         "docs/platform-v1/archive-author-verification.json"
       ],
-      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01\u2013Q08; module receipts do not certify the deployed system."
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system."
     },
     {
       "id": 6,
@@ -87,7 +87,7 @@
         "docs/platform-v1/home-composition-verification.json",
         "docs/platform-v1/archive-author-verification.json"
       ],
-      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01\u2013Q08; module receipts do not certify the deployed system."
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system."
     },
     {
       "id": 7,
@@ -103,7 +103,7 @@
         "docs/platform-v1/home-composition-verification.json",
         "docs/platform-v1/archive-author-verification.json"
       ],
-      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01\u2013Q08; module receipts do not certify the deployed system."
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system."
     },
     {
       "id": 8,
@@ -132,7 +132,7 @@
         "docs/platform-v1/home-composition-verification.json",
         "docs/platform-v1/archive-author-verification.json"
       ],
-      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01\u2013Q08; module receipts do not certify the deployed system."
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system."
     },
     {
       "id": 10,
@@ -148,7 +148,7 @@
         "docs/platform-v1/home-composition-verification.json",
         "docs/platform-v1/archive-author-verification.json"
       ],
-      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01\u2013Q08; module receipts do not certify the deployed system."
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system."
     },
     {
       "id": 11,
@@ -164,7 +164,7 @@
         "docs/platform-v1/home-composition-verification.json",
         "docs/platform-v1/archive-author-verification.json"
       ],
-      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01\u2013Q08; module receipts do not certify the deployed system."
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system."
     },
     {
       "id": 12,
@@ -180,7 +180,7 @@
         "docs/platform-v1/search-performance-verification.json",
         "docs/platform-v1/search-regressions.json"
       ],
-      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01\u2013Q08; module receipts do not certify the deployed system."
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system."
     },
     {
       "id": 13,
@@ -212,7 +212,7 @@
         "docs/platform-v1/editor-metadata-api-verification.json",
         "docs/platform-v1/editor-completion-build-verification.json"
       ],
-      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01\u2013Q08; module receipts do not certify the deployed system."
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system."
     },
     {
       "id": 15,
@@ -227,7 +227,9 @@
         "docs/platform-v1/research-publication-verification.json",
         "docs/platform-v1/publication-browser-verification.json",
         "docs/platform-v1/publication-regressions.json",
-        "docs/platform-v1/editorial-production-build-verification.json"
+        "docs/platform-v1/editorial-production-build-verification.json",
+        "docs/platform-v1/research-guidance-verification.json",
+        "docs/platform-v1/research-guidance-browser-verification.json"
       ],
       "remaining": "Research workflow and anonymity verified locally. Approved licence/registrations (O3/O4), live mail and whole-platform release gates remain."
     },
@@ -278,7 +280,7 @@
         "docs/platform-v1/profile-browser-verification.json",
         "docs/platform-v1/profile-build-verification.json"
       ],
-      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01\u2013Q08; module receipts do not certify the deployed system."
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system."
     },
     {
       "id": 19,
@@ -294,7 +296,7 @@
         "docs/platform-v1/profile-browser-verification.json",
         "docs/platform-v1/profile-build-verification.json"
       ],
-      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01\u2013Q08; module receipts do not certify the deployed system."
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system."
     },
     {
       "id": 20,
@@ -314,7 +316,7 @@
         "docs/platform-v1/settings-browser-verification.json",
         "docs/platform-v1/settings-build-verification.json"
       ],
-      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01\u2013Q08; module receipts do not certify the deployed system. Production sender, reply addresses and anti-bot verification remain Q05/Q04."
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system. Production sender, reply addresses and anti-bot verification remain Q05/Q04."
     },
     {
       "id": 21,
@@ -349,7 +351,7 @@
         "docs/platform-v1/invitation-browser-verification.json",
         "docs/platform-v1/invitation-build-verification.json"
       ],
-      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01\u2013Q08; module receipts do not certify the deployed system."
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system."
     },
     {
       "id": 23,
@@ -365,7 +367,7 @@
         "docs/platform-v1/user-directory-browser-verification.json",
         "docs/platform-v1/user-directory-build-verification.json"
       ],
-      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01\u2013Q08; module receipts do not certify the deployed system."
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system."
     },
     {
       "id": 24,
@@ -429,7 +431,7 @@
         "docs/platform-v1/application-review-browser-verification.json",
         "docs/platform-v1/application-review-build-verification.json"
       ],
-      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01\u2013Q08; module receipts do not certify the deployed system. Production sender, reply addresses and anti-bot verification remain Q05/Q04."
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system. Production sender, reply addresses and anti-bot verification remain Q05/Q04."
     },
     {
       "id": 28,
@@ -445,7 +447,7 @@
         "docs/platform-v1/application-review-browser-verification.json",
         "docs/platform-v1/application-review-build-verification.json"
       ],
-      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01\u2013Q08; module receipts do not certify the deployed system. Production sender, reply addresses and anti-bot verification remain Q05/Q04."
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system. Production sender, reply addresses and anti-bot verification remain Q05/Q04."
     },
     {
       "id": 29,
@@ -461,7 +463,7 @@
         "docs/platform-v1/application-review-browser-verification.json",
         "docs/platform-v1/application-review-build-verification.json"
       ],
-      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01\u2013Q08; module receipts do not certify the deployed system. Production sender, reply addresses and anti-bot verification remain Q05/Q04."
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system. Production sender, reply addresses and anti-bot verification remain Q05/Q04."
     },
     {
       "id": 30,
@@ -477,7 +479,7 @@
         "docs/platform-v1/user-directory-browser-verification.json",
         "docs/platform-v1/user-directory-build-verification.json"
       ],
-      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01\u2013Q08; module receipts do not certify the deployed system."
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system."
     },
     {
       "id": 31,
@@ -493,7 +495,7 @@
         "docs/platform-v1/user-directory-browser-verification.json",
         "docs/platform-v1/user-directory-build-verification.json"
       ],
-      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01\u2013Q08; module receipts do not certify the deployed system."
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system."
     },
     {
       "id": 32,
@@ -509,7 +511,7 @@
         "docs/platform-v1/user-directory-browser-verification.json",
         "docs/platform-v1/user-directory-build-verification.json"
       ],
-      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01\u2013Q08; module receipts do not certify the deployed system."
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system."
     },
     {
       "id": 33,
@@ -525,7 +527,7 @@
         "docs/platform-v1/user-directory-browser-verification.json",
         "docs/platform-v1/user-directory-build-verification.json"
       ],
-      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01\u2013Q08; module receipts do not certify the deployed system."
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system."
     },
     {
       "id": 34,
@@ -541,7 +543,7 @@
         "docs/platform-v1/user-directory-browser-verification.json",
         "docs/platform-v1/user-directory-build-verification.json"
       ],
-      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01\u2013Q08; module receipts do not certify the deployed system."
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system."
     },
     {
       "id": 35,
@@ -563,7 +565,7 @@
         "docs/platform-v1/publication-updates-api-verification.json",
         "docs/platform-v1/email-delivery-acceptance.json"
       ],
-      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01\u2013Q08; module receipts do not certify the deployed system."
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system."
     },
     {
       "id": 36,
@@ -579,7 +581,7 @@
         "docs/platform-v1/editorial-management-browser-verification.json",
         "docs/platform-v1/editorial-management-build-verification.json"
       ],
-      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01\u2013Q08; module receipts do not certify the deployed system."
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system."
     },
     {
       "id": 37,
@@ -612,7 +614,7 @@
         "docs/platform-v1/editor-metadata-api-verification.json",
         "docs/platform-v1/editor-completion-build-verification.json"
       ],
-      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01\u2013Q08; module receipts do not certify the deployed system."
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system."
     },
     {
       "id": 39,
@@ -632,7 +634,7 @@
         "docs/platform-v1/editor-metadata-api-verification.json",
         "docs/platform-v1/editor-completion-build-verification.json"
       ],
-      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01\u2013Q08; module receipts do not certify the deployed system."
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system."
     },
     {
       "id": 40,
@@ -654,7 +656,7 @@
         "docs/platform-v1/editor-metadata-api-verification.json",
         "docs/platform-v1/editor-completion-build-verification.json"
       ],
-      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01\u2013Q08; module receipts do not certify the deployed system."
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system."
     },
     {
       "id": 41,
@@ -685,9 +687,11 @@
         "docs/platform-v1/profile-build-verification.json",
         "docs/platform-v1/editor-metadata-browser-verification.json",
         "docs/platform-v1/editor-metadata-api-verification.json",
-        "docs/platform-v1/editor-completion-build-verification.json"
+        "docs/platform-v1/editor-completion-build-verification.json",
+        "docs/platform-v1/research-guidance-verification.json",
+        "docs/platform-v1/research-guidance-browser-verification.json"
       ],
-      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01\u2013Q08; module receipts do not certify the deployed system."
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system."
     },
     {
       "id": 43,
@@ -708,7 +712,9 @@
         "docs/platform-v1/research-build-verification.json",
         "docs/platform-v1/editor-metadata-browser-verification.json",
         "docs/platform-v1/editor-metadata-api-verification.json",
-        "docs/platform-v1/editor-completion-build-verification.json"
+        "docs/platform-v1/editor-completion-build-verification.json",
+        "docs/platform-v1/research-guidance-verification.json",
+        "docs/platform-v1/research-guidance-browser-verification.json"
       ],
       "remaining": "Research workflow and anonymity verified locally. Approved licence/registrations (O3/O4), live mail and whole-platform release gates remain."
     },
@@ -824,7 +830,7 @@
         "docs/platform-v1/editor-metadata-api-verification.json",
         "docs/platform-v1/editor-completion-build-verification.json"
       ],
-      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01\u2013Q08; module receipts do not certify the deployed system."
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system."
     },
     {
       "id": 50,
@@ -880,7 +886,7 @@
         "docs/platform-v1/application-review-browser-verification.json",
         "docs/platform-v1/application-review-build-verification.json"
       ],
-      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01\u2013Q08; module receipts do not certify the deployed system."
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system."
     },
     {
       "id": 53,
@@ -912,7 +918,7 @@
         "docs/platform-v1/role-management-browser-verification.json",
         "docs/platform-v1/role-management-build-verification.json"
       ],
-      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01\u2013Q08; module receipts do not certify the deployed system."
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system."
     },
     {
       "id": 55,
@@ -944,7 +950,7 @@
         "docs/platform-v1/role-management-browser-verification.json",
         "docs/platform-v1/role-management-build-verification.json"
       ],
-      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01\u2013Q08; module receipts do not certify the deployed system."
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system."
     },
     {
       "id": 57,
@@ -969,7 +975,7 @@
         "docs/platform-v1/admin-overview-build-verification.json",
         "docs/platform-v1/user-directory-build-verification.json"
       ],
-      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01\u2013Q08; module receipts do not certify the deployed system."
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system."
     },
     {
       "id": 58,
@@ -994,7 +1000,7 @@
         "docs/platform-v1/admin-overview-build-verification.json",
         "docs/platform-v1/user-directory-build-verification.json"
       ],
-      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01\u2013Q08; module receipts do not certify the deployed system."
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system."
     },
     {
       "id": 59,
@@ -1061,7 +1067,7 @@
         "docs/platform-v1/home-composition-verification.json",
         "docs/platform-v1/archive-author-verification.json"
       ],
-      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01\u2013Q08; module receipts do not certify the deployed system."
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system."
     },
     {
       "id": 63,
@@ -1106,7 +1112,7 @@
         "docs/platform-v1/advertising-browser-verification.json",
         "docs/platform-v1/advertising-build-verification.json"
       ],
-      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01\u2013Q08; module receipts do not certify the deployed system. Campaign activation retains O17 topic-targeting decision; no invented pricing/audience kit (O13)."
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system. Campaign activation retains O17 topic-targeting decision; no invented pricing/audience kit (O13)."
     },
     {
       "id": 66,
@@ -1122,7 +1128,7 @@
         "docs/platform-v1/advertising-browser-verification.json",
         "docs/platform-v1/advertising-build-verification.json"
       ],
-      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01\u2013Q08; module receipts do not certify the deployed system. Campaign activation retains O17 topic-targeting decision; no invented pricing/audience kit (O13)."
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system. Campaign activation retains O17 topic-targeting decision; no invented pricing/audience kit (O13)."
     },
     {
       "id": 67,
@@ -1154,7 +1160,7 @@
         "docs/platform-v1/advertising-browser-verification.json",
         "docs/platform-v1/advertising-build-verification.json"
       ],
-      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01\u2013Q08; module receipts do not certify the deployed system. Campaign activation retains O17 topic-targeting decision; no invented pricing/audience kit (O13)."
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system. Campaign activation retains O17 topic-targeting decision; no invented pricing/audience kit (O13)."
     },
     {
       "id": 69,
@@ -1171,7 +1177,7 @@
         "docs/platform-v1/media-library-browser-verification.json",
         "docs/platform-v1/media-library-build-verification.json"
       ],
-      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01\u2013Q08; module receipts do not certify the deployed system."
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system."
     },
     {
       "id": 70,
@@ -1188,7 +1194,7 @@
         "docs/platform-v1/inbox-browser-verification.json",
         "docs/platform-v1/inbox-build-verification.json"
       ],
-      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01\u2013Q08; module receipts do not certify the deployed system. Production sender, reply addresses and anti-bot verification remain Q05/Q04."
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system. Production sender, reply addresses and anti-bot verification remain Q05/Q04."
     },
     {
       "id": 71,
@@ -1205,7 +1211,7 @@
         "docs/platform-v1/inbox-browser-verification.json",
         "docs/platform-v1/inbox-build-verification.json"
       ],
-      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01\u2013Q08; module receipts do not certify the deployed system. Production sender, reply addresses and anti-bot verification remain Q05/Q04."
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system. Production sender, reply addresses and anti-bot verification remain Q05/Q04."
     },
     {
       "id": 72,
@@ -1284,7 +1290,7 @@
         "docs/platform-v1/page-cms-browser-verification.json",
         "docs/platform-v1/page-cms-build-verification.json"
       ],
-      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01\u2013Q08; module receipts do not certify the deployed system."
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system."
     },
     {
       "id": 77,
@@ -1329,7 +1335,7 @@
         "docs/platform-v1/editor-metadata-api-verification.json",
         "docs/platform-v1/editor-completion-build-verification.json"
       ],
-      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01\u2013Q08; module receipts do not certify the deployed system."
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system."
     },
     {
       "id": 80,
@@ -1371,7 +1377,7 @@
         "docs/platform-v1/page-cms-expanded-verification.json",
         "docs/platform-v1/page-cms-legal-verification.json"
       ],
-      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01\u2013Q08; module receipts do not certify the deployed system. Production sender, reply addresses and anti-bot verification remain Q05/Q04."
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system. Production sender, reply addresses and anti-bot verification remain Q05/Q04."
     },
     {
       "id": 83,
@@ -1391,7 +1397,7 @@
         "docs/platform-v1/consent-boundary-verification.json",
         "docs/platform-v1/consent-browser-verification.json"
       ],
-      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01\u2013Q08; module receipts do not certify the deployed system."
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system."
     },
     {
       "id": 84,
@@ -1420,7 +1426,7 @@
         "docs/platform-v1/id-cards-api-verification.json",
         "docs/platform-v1/id-cards-browser-verification.json"
       ],
-      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01\u2013Q08; module receipts do not certify the deployed system."
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system."
     },
     {
       "id": 86,
@@ -1480,7 +1486,7 @@
         "docs/platform-v1/inbox-browser-verification.json",
         "docs/platform-v1/inbox-build-verification.json"
       ],
-      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01\u2013Q08; module receipts do not certify the deployed system. Production sender, reply addresses and anti-bot verification remain Q05/Q04."
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system. Production sender, reply addresses and anti-bot verification remain Q05/Q04."
     },
     {
       "id": 90,
@@ -1513,7 +1519,7 @@
         "docs/platform-v1/page-cms-browser-verification.json",
         "docs/platform-v1/page-cms-build-verification.json"
       ],
-      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01\u2013Q08; module receipts do not certify the deployed system."
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system."
     },
     {
       "id": 92,

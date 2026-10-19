@@ -1,3 +1,4 @@
+import {accountIsAvailable} from "@/server/account-state";
 import {audit} from "@/server/audit";
 import { eq } from "drizzle-orm";
 import { z } from "zod";
@@ -16,7 +17,7 @@ export const POST = api(async (req) => {
   await validateChallenge(challengeToken,"forgot-password");
   await limit(`forgot:email:${signValue("forgot-email", email)}`, 3, 3600);
   const [u] = await db.select().from(schema.users).where(eq(schema.users.email, email)).limit(1);
-  if (u && u.status === "active" && u.passwordHash.startsWith("$argon2")) await sendReset(u.id, u.email);
+  if (u && accountIsAvailable(u) && u.passwordHash.startsWith("$argon2")) await sendReset(u.id, u.email);
   await audit(req,null,"auth.password_reset_requested");
   return ok({ ok: true, message: "If an account exists for that email, we’ve sent a reset link." });
 });

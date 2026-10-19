@@ -4,6 +4,7 @@ import {readFileSync,existsSync} from 'node:fs';
 import {resolve,dirname,relative,isAbsolute} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const docs=resolve(root,'docs/platform-v1');
 const json=name=>JSON.parse(readFileSync(resolve(docs,name),'utf8'));
@@ -50,4 +51,15 @@ test('reconciled functional modules cannot silently remove their release gates',
   assert(current.samplesPerPage>=3,'Performance acceptance needs repeated samples');
   for(const audit of current.audits){assert(audit.lcpMs<=current.limits.lcpMsMax);assert(audit.accessibility>=current.limits.accessibilityMin);}
  }
+});
+
+test('critical journey claims retain their reviewed source, evidence and ancestor binding',()=>{
+ const manifest=json('journey-evidence.json');assert.equal(manifest.schemaVersion,1);assert.equal(manifest.projectId,'psf');
+ assert.deepEqual(manifest.journeys.map(j=>j.id).sort(),['identity.invitation','identity.password-reset','research.prepare-submission']);
+ for(const file of [...manifest.sourceFiles,...manifest.evidence]){evidenceExists(root,file.path);assert.equal(createHash('sha256').update(readFileSync(resolve(root,file.path))).digest('hex'),file.sha256,file.path);}
+ const digest=manifest.reviewedDigest;delete manifest.reviewedDigest;
+ const canonical=value=>Array.isArray(value)?value.map(canonical):value&&typeof value==='object'?Object.fromEntries(Object.keys(value).sort().map(k=>[k,canonical(value[k])])):value;
+ assert.equal(createHash('sha256').update(JSON.stringify(canonical(manifest))).digest('hex'),digest);
+ execFileSync('git',['merge-base','--is-ancestor',manifest.baseRevision,'HEAD'],{cwd:root,stdio:'pipe'});
+ assert(manifest.journeys.every(j=>j.production.status!=='healthy'),'Local verification cannot approve the undeployed replacement');
 });

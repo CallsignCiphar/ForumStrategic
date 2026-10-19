@@ -27,7 +27,7 @@ export default async function MyContent({params,searchParams}:{params:Promise<{f
    <label className="workspace-search">Search your {f}<input name="q" defaultValue={p.q} placeholder="Title or reference" maxLength={100}/></label>
    <label>Status<select name="status" defaultValue={active}>{tabs.map(([status,label])=><option value={status} key={status}>{label}</option>)}</select></label>
    <TaxonomyFilters topics={topics} initialTopic={p.topic} initialSubtopic={p.subtopic}/>
-   
+
    <label>Updated from<input type="date" name="from" defaultValue={p.from}/></label><label>Updated through<input type="date" name="to" defaultValue={p.to}/></label>
    <label>Sort by<select name="sort" defaultValue={p.sort||'updated'}><option value="updated">Last updated</option><option value="published">Published date</option><option value="reads">Reads</option></select></label><label>Order<select name="direction" defaultValue={p.direction||'desc'}><option value="desc">Descending</option><option value="asc">Ascending</option></select></label>
   </div><p className="small">Date ranges include the whole selected day in Pakistan Standard Time.</p></form></TableFilters>

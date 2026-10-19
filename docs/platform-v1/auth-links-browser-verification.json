@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "journeyId": "identity.password-reset",
+  "observedAt": "2026-10-19T10:58:34.863013+00:00",
+  "environment": "isolated-local-production-builds",
+  "status": "verified_with_recorded_manual_step",
+  "authority": "real-browser-observation",
+  "confidence": "high",
+  "freshUntil": "2026-10-20T10:58:34.863013+00:00",
+  "accepted": [
+    "Missing/malformed reset and invitation URLs show clear unavailable states without password inputs or raw schema messages",
+    "Expired real reset token is denied before fields appear; request-new-link navigation reaches the correct form",
+    "Valid disposable reset link displays exact New password/Confirm password accessible labels and separately described hints",
+    "Empty-field visibility toggles preserve the field, label and description; no password was entered",
+    "Actual API outage shows a focused error and retry; restored API succeeds and moves focus to the new-password input",
+    "Desktop and375/320px unavailable/valid states, spacing and viewport overflow checked",
+    "Disposed private fixture and421 original rows verified unchanged"
+  ],
+  "api": "auth-links-api-verification.json",
+  "manualStep": "Browser entry/submission of a new credential requires user handoff under the browser tool policy; actual atomic reset, expiry/replay and session revocation are covered by160 production API assertions.",
+  "captures": [
+    {
+      "privatePath": "/tmp/psf-auth-reset-unavailable-desktop.png",
+      "sha256": "9da61c26e60e9998eb82848ed27f058cd88de5b0499c95bddfba2c66dc9b7180"
+    },
+    {
+      "privatePath": "/tmp/psf-auth-invite-unavailable-final-320.png",
+      "sha256": "f4538d4b98a1efbe0df0ba36f2090d51432b781a967c4ac9df4923512bf2b44b"
+    },
+    {
+      "privatePath": "/tmp/psf-auth-reset-valid-final-320.png",
+      "sha256": "0c3781a7f03b9d54160272d5108a385687672d1d750c6b4f5e2f514c5cddd794"
+    },
+    {
+      "privatePath": "/tmp/psf-auth-reset-outage-final-320.png",
+      "sha256": "b06647103ba0bce51071b20454f28503fd8a4d05ec92c85d3bea309d5f6c38ad"
+    },
+    {
+      "privatePath": "/tmp/psf-auth-reset-recovered-final-320.png",
+      "sha256": "ec9c7ecfc04b4eac427768d2d2063ba9c61b3439ec0a9f78a15a7c3e4c366cb0"
+    },
+    {
+      "privatePath": "/tmp/psf-auth-final-accessible-labels.png",
+      "sha256": "f7f27700d1350413564e3106a1648e6d15d2b723593ea8ac6cd3b944ed46f0b2"
+    }
+  ],
+  "productionChanged": false
+}

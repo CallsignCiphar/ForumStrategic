@@ -106,7 +106,7 @@
 .search-reset{min-height:44px;display:flex;align-items:center;font-size:14px}.result-count{font-size:14px;color:var(--muted);margin-bottom:16px}
 mark{background:var(--green-100);color:inherit}
 .search-dialog{width:min(880px,calc(100vw - 32px));max-width:none;max-height:min(720px,calc(100dvh - 96px));margin:80px auto auto;padding:0;border:0;border-radius:4px;background:transparent;overflow:visible}
-.search-dialog::backdrop{background:rgba(20,23,26,.4)}.search-dialog[open]{animation:dialog-in 200ms ease-out}
+.search-dialog::backdrop{background:var(--modal-backdrop,rgba(20,23,26,.48))}.search-dialog[open]{animation:dialog-in 200ms ease-out}
 @keyframes dialog-in{from{opacity:0;transform:scale(.98)}}.search-dialog[data-closing]{opacity:0;transition:opacity 120ms}
 .search-panel{display:flex;flex-direction:column;max-height:inherit;background:white;border-radius:4px;box-shadow:var(--shadow-modal);overflow:hidden}
 .search-bar{display:flex;align-items:center;flex:none;gap:12px;padding:0 12px 0 24px;border-bottom:1px solid var(--line)}.search-bar-icon{flex:none;color:var(--muted)}
@@ -195,3 +195,7 @@ mark{background:var(--green-100);color:inherit}
 @media(max-width:767px){.search-dialog{height:calc(100dvh - 24px)}.search-panel{height:100%}.search-body{scroll-padding-block:12px}.search-bar{gap:8px;padding-right:8px}.search-group-heading{margin-inline:10px}.search-result .search-date{overflow-wrap:anywhere}}
 
 .search-clear{flex:none;min-height:44px;min-width:44px;padding:8px 4px;border:0;background:transparent;color:var(--muted);font:13px/1.4 var(--sans);text-decoration:underline}
+
+/* Collection introductions use the supplied56px display scale; utility pages remain44px. */
+.collection-hero-panel .page-title{font-size:56px;line-height:1.08}
+@media(max-width:767px){.collection-hero-panel .page-title{font-size:32px;line-height:1.12}}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-10-19T10:58:34.863013+00:00",
+  "environment": "isolated-local",
+  "allFourBuilds": "passed",
+  "buildLog": "/tmp/psf-final-auth-a11y-builds.log",
+  "allFourTypechecks": "passed",
+  "typeLog": "/tmp/psf-final-recovery-guidance-types.log",
+  "freshDatabaseCi": {
+    "passed": true,
+    "migrations": 66,
+    "checks": 46,
+    "log": "/tmp/psf-final-ci-api-check.log"
+  },
+  "regressions": "auth-guidance-regressions.json",
+  "productionChanged": false,
+  "indexingEnabled": false
+}

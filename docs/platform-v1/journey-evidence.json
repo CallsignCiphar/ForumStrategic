@@ -1,0 +1,238 @@
+{
+  "schemaVersion": 1,
+  "projectId": "psf",
+  "environment": "isolated-local",
+  "baseRevision": "df19805d31b727f7885e96439e7828bc6ae20b7e",
+  "observedAt": "2026-10-19T11:00:08.295621+00:00",
+  "freshUntil": "2026-10-20T11:00:08.295621+00:00",
+  "authority": "recorded-executable-and-real-browser-evidence",
+  "confidence": "high_for_stated_local_scope",
+  "scope": "Changed critical journeys only. Not a whole-platform launch verdict or live monitor.",
+  "components": [
+    {
+      "id": "website",
+      "kind": "web-ui"
+    },
+    {
+      "id": "api",
+      "kind": "http-api"
+    },
+    {
+      "id": "database",
+      "kind": "postgres"
+    },
+    {
+      "id": "email-provider",
+      "kind": "external-provider"
+    }
+  ],
+  "dependencies": [
+    {
+      "from": "website",
+      "to": "api",
+      "kind": "request"
+    },
+    {
+      "from": "api",
+      "to": "database",
+      "kind": "current-state"
+    },
+    {
+      "from": "api",
+      "to": "email-provider",
+      "kind": "delivery"
+    }
+  ],
+  "journeys": [
+    {
+      "id": "identity.password-reset",
+      "implementation": "implemented",
+      "localVerification": {
+        "status": "degraded",
+        "reasonCode": "browser_credential_entry_requires_handoff",
+        "evidence": [
+          "auth-links-api-verification.json",
+          "auth-links-browser-verification.json"
+        ]
+      },
+      "production": {
+        "status": "blocked",
+        "reasonCode": "email_and_staging_not_configured",
+        "firstBreak": "unknown",
+        "downstream": "not_reached"
+      },
+      "routeTemplates": [
+        "/v1/auth/forgot",
+        "/v1/auth/reset/inspect",
+        "/v1/auth/reset",
+        "/reset-password"
+      ],
+      "steps": [
+        {
+          "id": "inspect-current-link",
+          "localStatus": "healthy"
+        },
+        {
+          "id": "replace-credential-api",
+          "localStatus": "healthy"
+        },
+        {
+          "id": "replace-credential-browser",
+          "localStatus": "unknown",
+          "reasonCode": "requires_user_handoff"
+        },
+        {
+          "id": "revoke-prior-sessions-api",
+          "localStatus": "healthy"
+        }
+      ]
+    },
+    {
+      "id": "identity.invitation",
+      "implementation": "implemented",
+      "localVerification": {
+        "status": "degraded",
+        "reasonCode": "scoped_unavailable_state_and_api_acceptance",
+        "evidence": [
+          "invitation-api-verification.json",
+          "auth-links-browser-verification.json"
+        ]
+      },
+      "production": {
+        "status": "blocked",
+        "reasonCode": "email_and_staging_not_configured",
+        "firstBreak": "unknown",
+        "downstream": "not_reached"
+      },
+      "routeTemplates": [
+        "/v1/auth/invitation",
+        "/v1/auth/invitation/request",
+        "/set-password"
+      ]
+    },
+    {
+      "id": "research.prepare-submission",
+      "implementation": "implemented",
+      "localVerification": {
+        "status": "healthy",
+        "reasonCode": "guidance_cms_faq_and_signup_navigation_verified",
+        "evidence": [
+          "research-guidance-verification.json",
+          "research-guidance-browser-verification.json"
+        ]
+      },
+      "production": {
+        "status": "unknown",
+        "reasonCode": "replacement_not_deployed"
+      },
+      "routeTemplates": [
+        "/research/submit",
+        "/join/research"
+      ]
+    }
+  ],
+  "sourceFiles": [
+    {
+      "path": "shared/auth-links.ts",
+      "sha256": "7c906e826a01842d80fda7a7f7534120dd999315a5ac25b5093d2c19ed8bc581"
+    },
+    {
+      "path": "backend/src/server/account-state.ts",
+      "sha256": "7870dfa757b892f46176906fd47d8bc3062c11c28a760179a09b14d0f81eb359"
+    },
+    {
+      "path": "backend/src/server/password-reset.ts",
+      "sha256": "15daa41c83db44123d9c88c158a6e84219c1100b6a960e2eb2c56abeef08219c"
+    },
+    {
+      "path": "backend/src/server/password.ts",
+      "sha256": "d90f5c75d8d1fd7bfeedff46cbb3dac8ae2a7b2da07d6aa54da17b0f218d61da"
+    },
+    {
+      "path": "backend/src/app/v1/auth/reset/route.ts",
+      "sha256": "12c02afd6251e10a19285e361a3ef647edceb512361a7f02d098eea698148579"
+    },
+    {
+      "path": "backend/src/app/v1/auth/reset/inspect/route.ts",
+      "sha256": "9a201047a14e9aeade572685f95ae7aff39c391f13eaf65e9001d13f36da7acd"
+    },
+    {
+      "path": "backend/src/app/v1/auth/forgot/route.ts",
+      "sha256": "36a6284126b4af158cefea8d3b6567fe868506f23ee4d78a5a9343dd330307d2"
+    },
+    {
+      "path": "backend/src/app/v1/auth/invitation/route.ts",
+      "sha256": "e868996f3ebbc293d5c0e2a587e2290a33f8b94d84d9e631e9b85b19d205f1fe"
+    },
+    {
+      "path": "backend/src/app/v1/auth/invitation/request/route.ts",
+      "sha256": "54edca33677adaabb6487fcaf119f5c5427cb1ebfa94a13070979e3bd4b695d6"
+    },
+    {
+      "path": "frontend/src/components/auth/PasswordField.tsx",
+      "sha256": "3a5c653461503eb3ab641aa88420a8b9a1ce94c36f213be05fcb3a3657bde2c2"
+    },
+    {
+      "path": "frontend/src/components/auth/PasswordRecoveryForm.tsx",
+      "sha256": "c8fa381a7cbff206ab1e5baae8d0df3f455d87a42f08d965ecb86421a58d3c68"
+    },
+    {
+      "path": "frontend/src/components/auth/InvitationForm.tsx",
+      "sha256": "a4adee9f6c531201d9fb2e6ba885a4bd7a284347a05a7be6aa992756757fe66e"
+    },
+    {
+      "path": "frontend/src/styles/auth.css",
+      "sha256": "2845748bcd8ecf505a9fe73f828603223f60b747e050256d7cc3fb7391492303"
+    },
+    {
+      "path": "packages/site-content/src/research-guidance.ts",
+      "sha256": "71fe2984d0b8e131608a144425ef28c1efdca8337caa43446882c8c4b3de7647"
+    },
+    {
+      "path": "packages/site-content/src/index.ts",
+      "sha256": "64d8f8e96fd374c87742cb4031088cc9ff233150f347cef06ce27b76a0a50af9"
+    },
+    {
+      "path": "frontend/src/components/info/GuidancePage.tsx",
+      "sha256": "cafc610951747ae6b1943776a49cd2923a53fba4253ae379546f95bad1bbe119"
+    },
+    {
+      "path": "frontend/src/components/PageParts.tsx",
+      "sha256": "9cb92fa0634845e135ed896b99927f788ffa259365bd79ec86393ea898b9347e"
+    },
+    {
+      "path": "frontend/src/app/(publication)/research/research.css",
+      "sha256": "ed38349fb6ea5fbe70e1f8525c7224401534858827f55b0a8854c1045fdd2b5d"
+    },
+    {
+      "path": "frontend/src/styles/reading.css",
+      "sha256": "c0944fc0b48df9ec38560e5ca416ac5cc87b185f22bdaedbcf48ce1e704a7cc5"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "docs/platform-v1/auth-links-api-verification.json",
+      "sha256": "06c66c0ffb9380d40bc4cc7665d8248dcde8d70db28394a1107962e055a77513"
+    },
+    {
+      "path": "docs/platform-v1/auth-links-browser-verification.json",
+      "sha256": "0e42920b797f83e4a2f0d420d180fafd742e10b3a074cb3faa3f9beb383b3c23"
+    },
+    {
+      "path": "docs/platform-v1/research-guidance-verification.json",
+      "sha256": "a7b21af63e7cf990009df3ff56da49b65307baa12ae4a42649ea788245900398"
+    },
+    {
+      "path": "docs/platform-v1/research-guidance-browser-verification.json",
+      "sha256": "16260b90aaea4790f7e4e81c7426a71b95bd0cb4a0769d951a6352ac11179a07"
+    },
+    {
+      "path": "docs/platform-v1/recovery-guidance-build-verification.json",
+      "sha256": "acc0409e6c6d53a258d4262491ff428c85b95cd904f177d9a29f4dd0b1e360a4"
+    }
+  ],
+  "privacy": "No credentials, raw tokens, identities, raw request URLs or runtime telemetry. No new collection, external service, cost or retention.",
+  "freshnessRule": "Expired or source-mismatched evidence is unknown. This static manifest is not a scheduled monitor.",
+  "bindingMeaning": "Digest detects source/claim drift; it is not an authenticity signature. Trusted review, actual CI and production gates are separate.",
+  "reviewedDigest": "de0c1ad0086c8a07056cf657c0355385f5b81cc5be18753097df8e1b79186cb8"
+}

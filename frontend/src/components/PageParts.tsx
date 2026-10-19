@@ -27,6 +27,7 @@ export function Breadcrumbs({ items, dark = false, ancestors = false }: { items:
 export function PageHero({
   crumbs,
   collection = false,
+  narrow = false,
   eyebrow,
   title,
   accent,
@@ -35,6 +36,7 @@ export function PageHero({
 }: {
   crumbs: Crumb[];
   collection?: boolean;
+  narrow?: boolean;
   eyebrow?: string;
   title: string;
   accent?: string;
@@ -52,7 +54,7 @@ export function PageHero({
   </section>;
   return (
     <section className="page-hero grain">
-      <div className="container page-hero-inner">
+      <div className="container page-hero-inner" data-narrow={narrow||undefined}>
         <Breadcrumbs items={crumbs} dark />
         {eyebrow && <p className="page-eyebrow intro" style={{ "--d": 0 } as React.CSSProperties}>{eyebrow}</p>}
         <h1 className="page-title intro-solid" style={{ "--d": 1 } as React.CSSProperties}>

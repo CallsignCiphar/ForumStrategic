@@ -29,7 +29,7 @@ export async function publicBrowse(p:URLSearchParams,options:{includeNewsroom?:b
   const summary={...toSummary(a),retraction:row?.retraction||undefined},publication=a.publication,publicationType=publication?.type||a.format;
   const item:PublicBrowseItem={kind:family,article:summary,...family==="research"?{research:{...summary,researchType:publicationType,abstract:publication?.abstract||a.summary,receivedAt:publication?.receivedAt||null,acceptedAt:publication?.acceptedAt||null,reviewerCount:publication?.reviewerCount||0}}:{}};
   const authors=publication?.authors.length?publication.authors.map(person=>person.name):[a.author.name];
- 
+
   entries.push({authors,tags:tags.project(a.tags).map(tagKey),item,slug:a.slug,time:published,topic:a.topic.slug,subtopic:a.topic.subtopic?.slug||"",type:publicationType,search:[a.title,a.summary,publication?.abstract||"",...a.tags,a.author.name,...publication?.authors.map(author=>author.name)||[]].join(" ").toLowerCase(),countries:located.get(family+":"+a.slug)||[],institutions:[...new Set(publication?.authors.flatMap(author=>author.institution?[author.institution]:[])||[])]});
  }
  for(const n of await newsroomPublic(newsRows,now)){

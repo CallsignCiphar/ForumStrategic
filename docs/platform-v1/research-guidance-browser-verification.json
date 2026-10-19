@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "journeyId": "research.prepare-submission",
+  "observedAt": "2026-10-19T10:58:34.863013+00:00",
+  "authority": "actual-Figma-SVG-and-real-browser",
+  "confidence": "high",
+  "freshUntil": "2026-10-20T10:58:34.863013+00:00",
+  "status": "verified_with_documented_content_exceptions",
+  "reference": "figma-export-reference.json: Public /research/submit; foundation FRD3.7/section388",
+  "environments": [
+    "IAB1440x1024 desktop, document client1425px",
+    "Firefox responsive375x500 and320x500, DPR3, actual toolbar and layout confirmed"
+  ],
+  "accepted": [
+    "Outer breadcrumb container and850px text measure;56px display heading and ruled32px sections",
+    "All four guidance sections, five file/image requirement rows and four FAQ answers",
+    "FAQ answers initially visible as in the source; pointer close and keyboard reopen retain focus",
+    "Mobile file table reflows into readable labelled rows; no clipped columns",
+    "375px to320px live reflow retains the FAQ content and controls",
+    "Closing Sign up action is reachable on a short phone and opens /join/research",
+    "Current archive content and unconfigured optional social accounts follow the existing truthfulness rules"
+  ],
+  "exceptions": [
+    "Unapproved length table is prepared in CMS but hidden (O15)",
+    "No draft CC BY licence or fixed review-time promise is published (O3)",
+    "Figma design-only demonstration annotation is omitted per owner instruction",
+    "Original crest aspect and44px touch controls are preserved; native scrollbar reduces content width15px",
+    "Offline SVG raster may use fallback fonts; explicit SVG type metadata and computed app fonts/sizes provide the typography contract"
+  ],
+  "api": "research-guidance-verification.json",
+  "rejectedCaptures": [
+    "/tmp/psf-guidance-faq-phone.png and /tmp/psf-guidance-faq-phone-actual.png remained1440px and are not phone evidence; Firefox captures replace them"
+  ],
+  "captures": [
+    {
+      "privatePath": "/tmp/psf-guidance-reference-final-desktop.png",
+      "sha256": "d766904798ce3312cc7d2acf1d133a80676bc6c9515efcbdf3ef20b799dea27e"
+    },
+    {
+      "privatePath": "/tmp/psf-guidance-firefox375-top.png",
+      "sha256": "cee4135444763568e56f1a7582136e756bc506973b4603ae7451f7c63bd6ca6d"
+    },
+    {
+      "privatePath": "/tmp/psf-guidance-firefox375-files.png",
+      "sha256": "d8d1bf569057154b74c1f8d35648d696da7e59bd82859464a5d0acac72085999"
+    },
+    {
+      "privatePath": "/tmp/psf-guidance-firefox375-faq.png",
+      "sha256": "25b784788cd732c0c5e0045dabeb49021baae2323b023f168a8ac6457f75c295"
+    },
+    {
+      "privatePath": "/tmp/psf-guidance-firefox320-faq.png",
+      "sha256": "954ae1705d4bc9df29453a1d960de811f970e7e92b569f0d8dd59d4d766bcdd5"
+    },
+    {
+      "privatePath": "/tmp/psf-guidance-firefox320-actions.png",
+      "sha256": "7ea8a48383590f1e9d5c88ff2d9d8088e8a06e7d83cd8b9d72dc05b8cbab97bb"
+    }
+  ],
+  "remaining": [
+    "Full131-frame Q01 acceptance and remaining cross-browser stories",
+    "Live HTTPS/performance/provider and operational gates"
+  ],
+  "productionChanged": false
+}

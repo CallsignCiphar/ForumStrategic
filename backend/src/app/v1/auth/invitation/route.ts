@@ -1,3 +1,4 @@
+import {isInvitationLinkToken,invitationLinkUnavailable} from '../../../../../../shared/auth-links';
 import {LegalVersions,checkLegalAcceptance} from '@/server/legal-versions';
 import {appendAudit} from '@/server/audit';
 import {eq,sql} from 'drizzle-orm';
@@ -13,7 +14,7 @@ import {createSession} from '@/server/session';
 /** POST keeps invitation tokens out of API URLs and access logs. */
 export const POST=api(async req=>{
  await limit('invitation:ip:'+clientIp(req),20,3600);
- const d=await body(req,z.discriminatedUnion('action',[z.object({action:z.literal('inspect'),token:z.string().min(40).max(100)}).strict(),z.object({action:z.literal('accept'),legalVersions:LegalVersions.optional(),token:z.string().min(40).max(100),password:z.string().min(10).max(128),acceptTerms:z.literal(true),isPublic:z.boolean().optional()}).strict()]));
+ const d=await body(req,z.discriminatedUnion('action',[z.object({action:z.literal('inspect'),token:z.string().refine(isInvitationLinkToken,invitationLinkUnavailable)}).strict(),z.object({action:z.literal('accept'),legalVersions:LegalVersions.optional(),token:z.string().refine(isInvitationLinkToken,invitationLinkUnavailable),password:z.string().min(10).max(128),acceptTerms:z.literal(true),isPublic:z.boolean().optional()}).strict()]));
  const {user}=await invitationByToken(d.token);
  if(d.action==='inspect')return db.transaction(async tx=>{
   await tx.execute(sql`select pg_advisory_xact_lock(hashtext('psf-role-management'))`);const {user:current}=await invitationByToken(d.token,tx),access=await invitationAccess(current.id,tx),[profile]=await tx.select({isPublic:schema.profiles.isPublic}).from(schema.profiles).where(eq(schema.profiles.userId,current.id));

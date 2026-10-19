@@ -20,11 +20,11 @@
         "page-cms-browser-verification.json:desktop/375/320x500; editor/navigation permission separation, save/preview/publish/conflict/restore, uploads, history focus and Back/Forward preservation.",
         "page-cms-build-verification.json:all four app typechecks and fresh API/website production builds;421 original rows unchanged."
       ],
-      "remaining": "Media lifecycle is accepted through E02. Full frame/state and browser/release gates Q01\u2013Q08 remain."
+      "remaining": "Media lifecycle is accepted through E02. Full frame/state and browser/release gates Q01–Q08 remain."
     },
     {
       "id": "M02",
-      "scope": "**Public forms and unified inbox:** Contact, Corrections, Advertise and Copyright/Takedown; attachments, consent, spam protection, acknowledgement, assignment/status, private notes/replies, correction links and campaign conversion. FRD 7.18/7.21\u201323/12.14; 70/71/82/89.",
+      "scope": "**Public forms and unified inbox:** Contact, Corrections, Advertise and Copyright/Takedown; attachments, consent, spam protection, acknowledgement, assignment/status, private notes/replies, correction links and campaign conversion. FRD 7.18/7.21–23/12.14; 70/71/82/89.",
       "status": "implemented_locally",
       "evidence": [
         "inbox-api-verification.json:252 checks, including real Mailpit acknowledgements/replies and ClamAV attachments.",
@@ -37,7 +37,7 @@
     },
     {
       "id": "M03",
-      "scope": "**Advertising:** campaign CRUD, eight-slot registry, booking calendar, atomic overlap prevention, responsive creatives, scheduled/pause/expiry/carousel behavior, click/impression measurement and branded CSV/PDF reports. FRD 12.13/15; 65\u201368.",
+      "scope": "**Advertising:** campaign CRUD, eight-slot registry, booking calendar, atomic overlap prevention, responsive creatives, scheduled/pause/expiry/carousel behavior, click/impression measurement and branded CSV/PDF reports. FRD 12.13/15; 65–68.",
       "status": "implemented_locally",
       "evidence": [
         "advertising-api-verification.json:262 production API/direct-website assertions, including separate ads.export permission.",
@@ -62,14 +62,14 @@
       "scope": "**Analytics/read counts/visitor log:** events, deduplication and exclusions, GeoIP, retention/aggregation, six Admin tabs, filters/exports, contributor charts and Most read. FRD 12.3/17; 50/51/63/73.",
       "status": "implemented_locally",
       "evidence": [
-        "Additive0040\u20130042 applied locally; consent-gated ingestion, atomic reads, session starts, exact168-hour cohorts, retained aggregates and privacy boundaries implemented.",
+        "Additive0040–0042 applied locally; consent-gated ingestion, atomic reads, session starts, exact168-hour cohorts, retained aggregates and privacy boundaries implemented.",
         "readership-api-verification.json:257 production assertions; read/export and contributor-ownership revocation while blocked are denied.",
         "readership-browser-verification.json:desktop/phone/narrow Admin/contributor checks plus production PDF/globe/search events and direct URL/MFA.",
         "readership-build-verification.json:four typechecks, fresh API/website builds; ads262/newsroom155/consent180/notifications86/freshness198 regressions; reader event lifecycle11.",
         "I05 applicant/submitter country/region aggregates completed with private identity-free projection.",
         "M08 actual YouTube PLAYING integration accepted:0 events before play,1 after, unchanged after replay or Analytics rejection."
       ],
-      "remaining": "Full visual/cross-browser/performance and release gates Q01\u2013Q03; licensed GeoIP and proxy/provider operations."
+      "remaining": "Full visual/cross-browser/performance and release gates Q01–Q03; licensed GeoIP and proxy/provider operations."
     },
     {
       "id": "M06",
@@ -80,12 +80,12 @@
         "security-notices-verification.json:117 production-mode acceptance checks, including both Secure cookies through the website proxy; browser receipt; account-security65/login56/notifications86 regressions; four typechecks and fresh API/website builds pass.",
         "M02 inbox receipt/assignment hooks now integrated;252 inbox and86 notification regressions pass locally.",
         "I06 export delivery and account-request receipt/response/withdrawal hooks accepted locally;171 account-data and86 notification assertions.",
-        "NOTIFICATION-COVERAGE.md: N1\u2013N34 source/recipient/channel coverage",
+        "NOTIFICATION-COVERAGE.md: N1–N34 source/recipient/channel coverage",
         "advertising-api-verification.json:267 including campaign ending/ended dedupe",
         "publication-updates-api-verification.json:147",
         "email-delivery-acceptance.json"
       ],
-      "remaining": "Q05 production provider/DNS/real message acceptance and whole-platform Q01\u2013Q03/Q07 gates."
+      "remaining": "Q05 production provider/DNS/real message acceptance and whole-platform Q01–Q03/Q07 gates."
     },
     {
       "id": "M07",
@@ -106,7 +106,7 @@
         "video-social-browser-verification.json:responsive public/CMS flows, permissions/MFA, stale saves, consent/fallback, actual YouTube sample playback and measurement.",
         "Additive0046, guarded thumbnail proxy, six-hour atomic channel sync, retained editorial controls and channel CMS; all four typechecks and fresh builds pass."
       ],
-      "remaining": "Official YouTube profile and channel ID are owner-confirmed and configured locally. API-key/provider activation, other owner-supplied social profiles and Q01\u2013Q08 release gates remain."
+      "remaining": "Official YouTube profile and channel ID are owner-confirmed and configured locally. API-key/provider activation, other owner-supplied social profiles and Q01–Q08 release gates remain."
     },
     {
       "id": "M09",
@@ -117,7 +117,7 @@
         "settings-browser-verification.json:desktop1440,phone375,narrow320,save/conflict,permission/MFA,consent,maintenance,outage and maximum-length brand.",
         "settings-build-verification.json:all four typechecks,fresh API/website builds,affected regressions. Cross-process publication116/freshness206 pass."
       ],
-      "remaining": "E07 recovery handling is accepted; owner approval still gates destructive purge. Whole-platform Q01\u2013Q08 and verified production configuration remain."
+      "remaining": "E07 recovery handling is accepted; owner approval still gates destructive purge. Whole-platform Q01–Q08 and verified production configuration remain."
     },
     {
       "id": "M10",
@@ -145,7 +145,7 @@
         "user-directory-build-verification.json",
         "editorial-management-build-verification.json"
       ],
-      "remaining": "Shared controls, media, user/content bulk flows have local API/build/browser evidence. Whole-platform Q01\u2013Q08 remain open."
+      "remaining": "Shared controls, media, user/content bulk flows have local API/build/browser evidence. Whole-platform Q01–Q08 remain open."
     },
     {
       "id": "I01",
@@ -195,7 +195,7 @@
         "user-directory-browser-verification.json:desktop/375/320x500, stale/outage/receipt, permission-filtered columns, individual sessions and direct URL restrictions.",
         "user-directory-build-verification.json:four app typechecks, API/website production builds and affected regressions."
       ],
-      "remaining": "Q01\u2013Q03 full Figma/cross-browser and Q04\u2013Q08 release gates."
+      "remaining": "Q01–Q03 full Figma/cross-browser and Q04–Q08 release gates."
     },
     {
       "id": "I05",
@@ -207,7 +207,7 @@
         "application-review-browser-verification.json:1440/375/320/short500, stale/retry/expiry/focus and production direct-URL/MFA checks.",
         "application-review-build-verification.json:four typechecks, fresh API/website builds and applicationFiles50/roleApplications60/editorial92/readership257 regressions."
       ],
-      "remaining": "Institution-domain settings are implemented through M09. Q01\u2013Q08 remain. Signup does not collect a phone number, so phone comparison is inapplicable; no new personal data introduced."
+      "remaining": "Institution-domain settings are implemented through M09. Q01–Q08 remain. Signup does not collect a phone number, so phone comparison is inapplicable; no new personal data introduced."
     },
     {
       "id": "I06",
@@ -217,9 +217,12 @@
         "Additive0053: encrypted owner-bound24-hour exports; request correspondence and separate onboarding read acknowledgement.",
         "account-data-api-verification.json:171 production assertions including live Mailpit delivery, current role/email/MFA checks, in-flight revocation, retries and retention.",
         "account-data-browser-verification.json:desktop/375/320x500, copied-URL denials, private fragment sign-in, stale/outage recovery, draft and focus checks.",
-        "account-data-build-verification.json:four typechecks, API/website builds and affected regressions; fixtures removed and421 archive checksum unchanged."
+        "account-data-build-verification.json:four typechecks, API/website builds and affected regressions; fixtures removed and421 archive checksum unchanged.",
+        "auth-links-api-verification.json:160 production API checks for non-consuming inspection, current eligibility, expiry/replay, CSRF, rate limits and concurrent final reset.",
+        "auth-links-browser-verification.json:neutral unavailable states, actual outage/retry/focus, exact labels and phone layouts.",
+        "recovery-guidance-build-verification.json:four builds/types and46 fresh66-migration CI assertions."
       ],
-      "remaining": "O9 published-work retention decision gates erasure; whole-platform Figma/cross-browser/provider/release gates remain Q01\u2013Q08."
+      "remaining": "O9 published-work retention decision gates erasure; whole-platform Figma/cross-browser/provider/release gates remain Q01–Q08."
     },
     {
       "id": "E01",
@@ -236,7 +239,7 @@
         "report-artwork-regressions.json:12 current affected suites",
         "editor-metadata-browser-verification.json:desktop,320/375px,save/reload/preview/formatting/restore/field validation"
       ],
-      "remaining": "Field/control completion is accepted locally. Exact full-frame visual/state comparison, current final build receipt and whole-platform Q01\u2013Q08 remain; no production rollout."
+      "remaining": "Field/control completion is accepted locally. Exact full-frame visual/state comparison, current final build receipt and whole-platform Q01–Q08 remain; no production rollout."
     },
     {
       "id": "E02",
@@ -266,7 +269,7 @@
         "report-artwork-regressions.json:12 current affected suites",
         "editor-metadata-browser-verification.json:desktop,320/375px,save/reload/preview/formatting/restore/field validation"
       ],
-      "remaining": "Field/control completion is accepted locally. Exact full-frame visual/state comparison, current final build receipt and whole-platform Q01\u2013Q08 remain; no production rollout."
+      "remaining": "Field/control completion is accepted locally. Exact full-frame visual/state comparison, current final build receipt and whole-platform Q01–Q08 remain; no production rollout."
     },
     {
       "id": "E04",
@@ -295,7 +298,7 @@
     },
     {
       "id": "E06",
-      "scope": "Correct article/report Withdraw \u2192 Draft while keeping research withdrawal terminal.",
+      "scope": "Correct article/report Withdraw → Draft while keeping research withdrawal terminal.",
       "status": "implemented",
       "evidence": [
         "lifecycle-verification.json (454)",
@@ -311,12 +314,12 @@
       "scope": "Soft deletion/restoration and approved purge/retention handling, including contributor drafts.",
       "status": "implemented_locally",
       "evidence": [
-        "Additive0054\u20130055: exact prior-state recovery, 30-day deadline, bounded daily purge and unavailable-URL tombstones.",
+        "Additive0054–0055: exact prior-state recovery, 30-day deadline, bounded daily purge and unavailable-URL tombstones.",
         "content-recovery-api-verification.json:179 real API/website assertions, including access revoked while waiting and legacy newsroom/status bypass denials.",
         "content-recovery-browser-verification.json:1440/375/320x500, stale/outage/retry/focus, original date and expired schedule controls.",
         "content-recovery-build-verification.json:four typechecks, API/site builds and affected regressions;421 originals unchanged and fixtures removed."
       ],
-      "remaining": "Legacy deletions without reliable recovery metadata require pre-release operational review. Whole-platform Q01\u2013Q08 gates remain open."
+      "remaining": "Legacy deletions without reliable recovery metadata require pre-release operational review. Whole-platform Q01–Q08 gates remain open."
     },
     {
       "id": "E08",
@@ -324,10 +327,10 @@
       "status": "implemented_locally",
       "evidence": [
         "publication-updates-api-verification.json:147 assertions.",
-        "publication-updates-browser-verification.json:real sign-in/MFA, stale/outage/retry, responsive form and request\u2192review\u2192publish\u2192resolve.",
+        "publication-updates-browser-verification.json:real sign-in/MFA, stale/outage/retry, responsive form and request→review→publish→resolve.",
         "publication-updates-build-verification.json:builds, four typechecks and affected regressions;421 originals unchanged."
       ],
-      "remaining": "Whole-platform Q01\u2013Q08 and production mail/deployment remain open."
+      "remaining": "Whole-platform Q01–Q08 and production mail/deployment remain open."
     },
     {
       "id": "E09",
@@ -366,7 +369,7 @@
         "report-artwork-regressions.json:12 current affected suites",
         "editor-metadata-browser-verification.json:desktop,320/375px,save/reload/preview/formatting/restore/field validation"
       ],
-      "remaining": "Field/control completion is accepted locally. Exact full-frame visual/state comparison, current final build receipt and whole-platform Q01\u2013Q08 remain; no production rollout."
+      "remaining": "Field/control completion is accepted locally. Exact full-frame visual/state comparison, current final build receipt and whole-platform Q01–Q08 remain; no production rollout."
     },
     {
       "id": "E12",
@@ -474,7 +477,8 @@
         "institutional-acceptance.json",
         "institutional-verification.json",
         "page-cms-expanded-verification.json",
-        "page-cms-legal-verification.json"
+        "page-cms-legal-verification.json",
+        "research-guidance-verification.json:37 CMS/default/history/file-rule/HTML checks; research-guidance-browser-verification.json:direct reference comparison and actual375/320px reflow/FAQ/signup."
       ],
       "remaining": "Whole-platform Q01-Q08; optional funding/timeline/length/statistics require approved facts."
     },
@@ -526,7 +530,7 @@
         "report-artwork-regressions.json:12 current affected suites",
         "editor-metadata-browser-verification.json:desktop,320/375px,save/reload/preview/formatting/restore/field validation"
       ],
-      "remaining": "Field/control completion is accepted locally. Exact full-frame visual/state comparison, current final build receipt and whole-platform Q01\u2013Q08 remain; no production rollout."
+      "remaining": "Field/control completion is accepted locally. Exact full-frame visual/state comparison, current final build receipt and whole-platform Q01–Q08 remain; no production rollout."
     },
     {
       "id": "P07",
@@ -560,7 +564,7 @@
         "SCREEN-COVERAGE.md",
         "requirements-coverage.json"
       ],
-      "remaining": "131 exact named frames mapped to implemented modules; per-frame visual acceptance remains open. Retain only documented owner overrides."
+      "remaining": "Research guidance, auth-link and foundation dimensions corrected with specific evidence. Complete remaining exact-frame/state acceptance; documented owner content overrides remain."
     },
     {
       "id": "Q02",
@@ -648,7 +652,7 @@
         "staging-bootstrap-verification.json",
         "vps-readiness-checkpoint.json"
       ],
-      "remaining": "Real installed-server metadata and contracts inspected; local controller8/evidence4 tests and fresh staging bootstrap17 pass. Actual GitHub/container execution, protections, isolated staging/TLS/data and authenticated API preflight/cutover remain."
+      "remaining": "Main is protected; local four-app builds/types and fresh66-migration46 CI assertions pass. Push feature branch and verify actual GitHub execution, staging protections/resources/TLS, API preflight and rollout."
     },
     {
       "id": "Q08",
@@ -673,7 +677,7 @@
         "report-artwork-regressions.json:12 current affected suites",
         "editor-metadata-browser-verification.json:desktop,320/375px,save/reload/preview/formatting/restore/field validation"
       ],
-      "remaining": "Field/control completion is accepted locally. Exact full-frame visual/state comparison, current final build receipt and whole-platform Q01\u2013Q08 remain; no production rollout."
+      "remaining": "Field/control completion is accepted locally. Exact full-frame visual/state comparison, current final build receipt and whole-platform Q01–Q08 remain; no production rollout."
     }
   ],
   "lastCheckpoint": {

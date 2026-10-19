@@ -13,6 +13,7 @@
   --space-6:24px; --space-8:32px; --space-10:40px; --space-12:48px; --space-16:64px;
   --space-20:80px; --space-24:96px; --space-32:128px;
   --container:1280px; --gutter:32px; --reading-width:720px; --section-gap:80px;
+  --modal-backdrop:rgba(20,23,26,.48); --dialog-standard:560px; --dialog-large:880px; --drawer-width:480px;
   --radius-control:2px; --radius:4px; --radius-sm:4px; --hdr-h:72px; --nav-h:72px;
   --fast:150ms; --base:200ms; --slow:400ms; --ease:ease-out; --ease-out:ease-out;
   --shadow-menu:0 8px 24px rgba(20,23,26,.08); --shadow-modal:0 24px 64px rgba(20,23,26,.16);

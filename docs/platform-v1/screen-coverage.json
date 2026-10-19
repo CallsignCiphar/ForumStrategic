@@ -221,8 +221,8 @@
       "name": "Auth · /join · Write for PSF",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented typography/accessibility exceptions",
+      "remaining": "Both chooser links and375px bottom actions verified. Other signup/OTP/about states are separate open frames.",
       "packages": [
         "I01",
         "I05"
@@ -237,7 +237,11 @@
         "identity-verification.json",
         "login-verification.json",
         "account-security-verification.json",
-        "qa-verification-2026-10-18.json"
+        "qa-verification-2026-10-18.json",
+        "signup-layout-verification.json"
+      ],
+      "visualEvidence": [
+        "signup-layout-verification.json"
       ]
     },
     {
@@ -261,7 +265,8 @@
         "identity-verification.json",
         "login-verification.json",
         "account-security-verification.json",
-        "qa-verification-2026-10-18.json"
+        "qa-verification-2026-10-18.json",
+        "signup-layout-verification.json"
       ]
     },
     {
@@ -285,7 +290,8 @@
         "identity-verification.json",
         "login-verification.json",
         "account-security-verification.json",
-        "qa-verification-2026-10-18.json"
+        "qa-verification-2026-10-18.json",
+        "signup-layout-verification.json"
       ]
     },
     {
@@ -309,7 +315,8 @@
         "identity-verification.json",
         "login-verification.json",
         "account-security-verification.json",
-        "qa-verification-2026-10-18.json"
+        "qa-verification-2026-10-18.json",
+        "signup-layout-verification.json"
       ]
     },
     {
@@ -333,7 +340,8 @@
         "identity-verification.json",
         "login-verification.json",
         "account-security-verification.json",
-        "qa-verification-2026-10-18.json"
+        "qa-verification-2026-10-18.json",
+        "signup-layout-verification.json"
       ]
     },
     {
@@ -357,7 +365,8 @@
         "identity-verification.json",
         "login-verification.json",
         "account-security-verification.json",
-        "qa-verification-2026-10-18.json"
+        "qa-verification-2026-10-18.json",
+        "signup-layout-verification.json"
       ]
     },
     {
@@ -381,7 +390,8 @@
         "identity-verification.json",
         "login-verification.json",
         "account-security-verification.json",
-        "qa-verification-2026-10-18.json"
+        "qa-verification-2026-10-18.json",
+        "signup-layout-verification.json"
       ]
     },
     {
@@ -405,7 +415,8 @@
         "identity-verification.json",
         "login-verification.json",
         "account-security-verification.json",
-        "qa-verification-2026-10-18.json"
+        "qa-verification-2026-10-18.json",
+        "signup-layout-verification.json"
       ]
     },
     {
@@ -429,7 +440,8 @@
         "identity-verification.json",
         "login-verification.json",
         "account-security-verification.json",
-        "qa-verification-2026-10-18.json"
+        "qa-verification-2026-10-18.json",
+        "signup-layout-verification.json"
       ]
     },
     {
@@ -453,7 +465,8 @@
         "identity-verification.json",
         "login-verification.json",
         "account-security-verification.json",
-        "qa-verification-2026-10-18.json"
+        "qa-verification-2026-10-18.json",
+        "signup-layout-verification.json"
       ]
     },
     {
@@ -477,7 +490,8 @@
         "identity-verification.json",
         "login-verification.json",
         "account-security-verification.json",
-        "qa-verification-2026-10-18.json"
+        "qa-verification-2026-10-18.json",
+        "signup-layout-verification.json"
       ]
     },
     {
@@ -501,7 +515,8 @@
         "identity-verification.json",
         "login-verification.json",
         "account-security-verification.json",
-        "qa-verification-2026-10-18.json"
+        "qa-verification-2026-10-18.json",
+        "signup-layout-verification.json"
       ]
     },
     {
@@ -525,7 +540,8 @@
         "identity-verification.json",
         "login-verification.json",
         "account-security-verification.json",
-        "qa-verification-2026-10-18.json"
+        "qa-verification-2026-10-18.json",
+        "signup-layout-verification.json"
       ]
     },
     {
@@ -4539,5 +4555,5 @@
     }
   ],
   "remainingWorkAudit": "REMAINING-WORK-2026-10-18.md",
-  "updatedAt": "2026-10-19T12:39:33.606076+00:00"
+  "updatedAt": "2026-10-19T12:57:55.333227+00:00"
 }

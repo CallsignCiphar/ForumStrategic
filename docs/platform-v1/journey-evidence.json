@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "projectId": "psf",
   "environment": "isolated-local",
-  "baseRevision": "3822e3f010071833e30ed3116dd5176031994c69",
-  "observedAt": "2026-10-19T12:39:33.606076+00:00",
-  "freshUntil": "2026-10-20T12:39:33.606076+00:00",
+  "baseRevision": "b3d482c6c9553109eb48558f823e4056b8bcdd32",
+  "observedAt": "2026-10-19T12:57:55.333227+00:00",
+  "freshUntil": "2026-10-20T12:57:55.333227+00:00",
   "authority": "recorded-executable-and-real-browser-evidence",
   "confidence": "high_for_stated_local_scope",
   "scope": "Changed critical journeys only. Not a whole-platform launch verdict or live monitor.",
@@ -171,6 +171,29 @@
         "/content-unavailable",
         "/cms-state/[state]"
       ]
+    },
+    {
+      "id": "identity.signup",
+      "implementation": "partial",
+      "localVerification": {
+        "status": "degraded",
+        "reasonCode": "layout_verified_writing_sample_and_human_credential_steps_remain",
+        "evidence": [
+          "signup-layout-verification.json",
+          "identity-verification.json"
+        ]
+      },
+      "production": {
+        "status": "blocked",
+        "reasonCode": "replacement_and_provider_gates_not_accepted"
+      },
+      "routeTemplates": [
+        "/join",
+        "/join/[track]",
+        "/v1/auth/signup/start",
+        "/v1/auth/signup/verify",
+        "/v1/me/applications/[track]"
+      ]
     }
   ],
   "sourceFiles": [
@@ -224,7 +247,7 @@
     },
     {
       "path": "frontend/src/styles/auth.css",
-      "sha256": "2845748bcd8ecf505a9fe73f828603223f60b747e050256d7cc3fb7391492303"
+      "sha256": "51c9e4ccf59db2ba0b7770bd1e82a815da83a98789257c08e1f5b4da9bfa415a"
     },
     {
       "path": "packages/site-content/src/research-guidance.ts",
@@ -297,6 +320,22 @@
     {
       "path": "tests/platform-ci.mts",
       "sha256": "a6f14b893ba3a3d1d64f595e56becf201f098cbf11d3d5a8b14a3e73e3e253b3"
+    },
+    {
+      "path": "frontend/src/components/auth/AuthFrame.tsx",
+      "sha256": "723947b541c21e7a8935592cbe230eb9154ac196aeef0386950b594471d5b5de"
+    },
+    {
+      "path": "frontend/src/components/auth/SignupForm.tsx",
+      "sha256": "17532ec09a9336d3a9cc36c08d597c6eb6760a7f17995e7565f43fc4d7835dcb"
+    },
+    {
+      "path": "frontend/src/app/(auth)/join/page.tsx",
+      "sha256": "579fcf6032dcab9f77c68692f57ab24d68066f205f7979eac54dc6682f9e63ee"
+    },
+    {
+      "path": "frontend/src/app/(auth)/join/[track]/page.tsx",
+      "sha256": "49cbbfd1f0a6d6a4f02e2f2d68d7910344ba0396f80448fe200ba1fb15ec3bb6"
     }
   ],
   "evidence": [
@@ -335,10 +374,18 @@
     {
       "path": "docs/platform-v1/public-route-verification.json",
       "sha256": "967933b048b8a1c3ad53dc339b51f947a396843ab88398b064f34853246ff84f"
+    },
+    {
+      "path": "docs/platform-v1/signup-layout-verification.json",
+      "sha256": "4ec9380290a8da833e4dd948a87ba5db5ce59f9421f00b31ba337505ee53a4bf"
+    },
+    {
+      "path": "docs/platform-v1/identity-verification.json",
+      "sha256": "c65aa172864dbbf8167cc7d4a49bd86a44c9832afa6233e2ed78daef94466a98"
     }
   ],
   "privacy": "No credentials, raw tokens, identities, raw request URLs or runtime telemetry. No new collection, external service, cost or retention.",
   "freshnessRule": "Expired or source-mismatched evidence is unknown. This static manifest is not a scheduled monitor.",
   "bindingMeaning": "Digest detects source/claim drift; it is not an authenticity signature. Trusted review, actual CI and production gates are separate.",
-  "reviewedDigest": "a53d33cb58bf4bc5b29fdfafe35530074a2b0b5fffc79b3fc75cef5d4519d5a8"
+  "reviewedDigest": "05c58f36c24581f42c78332b0d8ae5daa30d1892339b0f82d9e2a33f9c792190"
 }

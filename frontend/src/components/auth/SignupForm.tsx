@@ -1,10 +1,10 @@
 "use client";
 import {LegalAcknowledgement,formLegalVersions} from "@/components/LegalAcknowledgement";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { AlertCircle, Check, ArrowLeft } from "lucide-react";
 import type { Topic } from "@psf/contracts";
-import { accountApi, type AccountUser, AccountError } from "@/lib/auth-client";
+import { accountApi, AccountError } from "@/lib/auth-client";
 import { PasswordField } from "./PasswordField";
 import { OtpCode } from "./OtpCode";
 import { PrivateFileField } from "@/components/workspace/PrivateFileField";
@@ -32,22 +32,31 @@ export function SignupForm({ track, topics, statusOnly = false }: { track: "arti
   const [accountDraft, setAccountDraft] = useState<Record<string, string>>({});
   const otpForm = useRef<HTMLFormElement>(null), heading = useRef<HTMLHeadingElement>(null), feedback = useRef<HTMLParagraphElement>(null);
   const label = track === "research" ? "Research Writer" : "Article Writer";
+  const feedbackId=useId(),expertiseHintId=useId();
+  const [loadAttempt,setLoadAttempt]=useState(0),[loadError,setLoadError]=useState(""),[signupVerified,setSignupVerified]=useState(false);
+  const selectedLabels=topics.flatMap(t=>[{slug:t.slug,name:t.name},...t.subtopics.map(option=>({slug:t.slug+"/"+option.slug,name:t.name+" / "+option.name}))]).filter(t=>selected.includes(t.slug)).map(t=>t.name);
+  const fieldError=(name:string)=>errorField===name?error:undefined;
+  const strength=password.length>=14&&/[A-Za-z]/.test(password)&&/[0-9]/.test(password)?3:password.length>=10&&/[A-Za-z]/.test(password)&&/[0-9]/.test(password)?2:password?1:0;
   const loadApplication = async () => {
     const result = await accountApi<ApplicationResult>(`/me/applications/${track}`);
     setApplication(result.item); setUser(result.user);
     setStep(["pending", "approved", "permanently_rejected"].includes(result.item.status) ? 3 : 2);
   };
   useEffect(() => {
-    let active = true;
-    accountApi<ApplicationResult>(`/me/applications/${track}`).then(result => {
+    let active = true; const controller=new AbortController();
+    setLoading(true);setLoadError("");
+    accountApi<ApplicationResult>(`/me/applications/${track}`,"GET",undefined,controller.signal).then(result => {
       if (!active) return;
       setApplication(result.item); setUser(result.user);
       setStep(["pending", "approved", "permanently_rejected"].includes(result.item.status) ? 3 : 2);
     }).catch(err => {
-      if (active && statusOnly) setError(err instanceof AccountError && err.code === "unauthorized" ? "Sign in to view your application." : (err as Error).message);
+      if(!active)return;
+      if(err instanceof AccountError&&["unauthorized","not_found"].includes(err.code)){
+        if(statusOnly)setError(err.code==="unauthorized"?"Sign in to view your application.":err.message);
+      }else setLoadError((err as Error).message);
     }).finally(() => { if (active) setLoading(false); });
-    return () => { active = false; };
-  }, [track, statusOnly]);
+    return () => { active = false;controller.abort(); };
+  }, [track, statusOnly,loadAttempt]);
   useEffect(() => { if (countdown <= 0) return; const timer = setTimeout(() => setCountdown(s => Math.max(0, s - 1)), 1000); return () => clearTimeout(timer); }, [countdown]);
   useEffect(() => { if (!loading) heading.current?.focus(); }, [step, loading]);
   useEffect(() => { if(error||message) feedback.current?.focus(); },[error,message]);
@@ -59,7 +68,7 @@ export function SignupForm({ track, topics, statusOnly = false }: { track: "arti
     const values = Object.fromEntries(["firstName", "lastName", "email", "institution", "designation"].map(k => [k, String(f.get(k) || "")]));
     setAccountDraft(values);
     if (f.get("password") !== f.get("confirmPassword")) { setErrorField("confirmPassword");setError("The passwords don’t match. Enter the same password in both fields."); return; }
-    if (!selected.length) { setError("Choose at least one area of expertise."); return; }
+    if (!selected.length) { setErrorField("expertise");setError("Choose at least one area of expertise."); return; }
     setBusy(true);
     try {
       const result = await accountApi<{ challenge: string; email: string; resendAfter: number }>("/auth/signup/start", "POST", { ...values, track, legalVersions:formLegalVersions(f), password: f.get("password"), expertise: selected, acceptTerms: f.get("agreements") === "on", challengeToken: f.get("cf-turnstile-response") || undefined });
@@ -74,8 +83,16 @@ export function SignupForm({ track, topics, statusOnly = false }: { track: "arti
   }
   async function verify(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault(); if (busy || !/^\d{6}$/.test(code)) return; setBusy(true); setError("");
-    try { await accountApi("/auth/signup/verify", "POST", { challenge, code }); await loadApplication(); await savePendingPhoto(); setBusy(false); }
-    catch (err) { fail(err); }
+    let verified=false;
+    try { await accountApi("/auth/signup/verify", "POST", { challenge, code }); verified=true;setSignupVerified(true);await loadApplication(); await savePendingPhoto(); setBusy(false); }
+    catch (err) { if(verified){setLoadError("Your email is verified. "+(err as Error).message);setBusy(false);}else fail(err); }
+  }
+  async function retryApplication(){
+    if(!signupVerified){setLoadAttempt(n=>n+1);return;}
+    setLoading(true);setLoadError("");
+    try{await loadApplication();await savePendingPhoto();}
+    catch(err){setLoadError("Your email is verified. "+(err as Error).message);}
+    finally{setLoading(false);}
   }
   async function submitApplication(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault(); if (!application||photoBusy) return; const saving=(e.nativeEvent as SubmitEvent).submitter?.getAttribute("value")==="save"; setBusy(true); setError(""); setMessage(""); const f = new FormData(e.currentTarget);
@@ -90,28 +107,29 @@ export function SignupForm({ track, topics, statusOnly = false }: { track: "arti
     catch (err) { fail(err); }
   }
 
-  if (loading) return <p role="status">Loading your application…</p>;
-  return <><SettingsLeaveGuard dirty={!!photoSelection||photoBusy}/>
-    <ol className="auth-steps" role="list" aria-label="Application progress">{(application?.kind==="role_upgrade"?steps.slice(2):steps).map((s, index) => {const i=application?.kind==="role_upgrade"?index+2:index;return <li key={s} aria-current={i === step ? "step" : undefined}><span>{i < step ? <Check size={14} /> : index + 1}</span>{s}</li>;})}</ol>
-    <p className="eyebrow">{label} application</p>
+  const progress=<ol className="auth-steps" role="list" aria-label="Application progress">{(application?.kind==="role_upgrade"?steps.slice(2):steps).map((s,index)=>{const i=application?.kind==="role_upgrade"?index+2:index;return <li key={s} aria-current={!loading&&i===step?"step":undefined} data-complete={!loading&&i<step||undefined}><span aria-hidden="true">{i<step?<Check size={14}/>:index+1}</span>{s}</li>;})}</ol>;
+  const content=loading?<p role="status">Loading your application…</p>:loadError?<><h1 ref={heading} tabIndex={-1}>Application unavailable</h1><p className="auth-error" role="alert">{loadError}</p><button className="btn btn-primary" type="button" onClick={()=>void retryApplication()}>Try again</button></>:<>
     <h1 ref={heading} tabIndex={-1}>{step === 0 ? "Create your account" : step === 1 ? "Check your email" : step === 2 ? "Tell us about yourself" : application?.status === "approved" ? "Application approved" : application?.status === "permanently_rejected" ? "Application not accepted" : "Application submitted"}</h1>
+    {step===0&&<p className="eyebrow">{label} application</p>}
     {application?.kind==="role_upgrade"&&<p>Your current contributor access continues while this application is reviewed.</p>}
     {message&&<p ref={feedback} tabIndex={-1} className="auth-success" role="status">{message}</p>}
-    {error && <p ref={feedback} tabIndex={-1} className="auth-error" role="alert"><AlertCircle size={16} />{error}</p>}
+    {error && <p ref={feedback} id={feedbackId} tabIndex={-1} className="auth-error" role="alert"><AlertCircle size={16} />{error}</p>}
     {statusOnly && !application ? <p className="auth-link-note"><Link href={"/sign-in?next=" + encodeURIComponent("/portal/application?track=" + track)}>Sign in</Link></p> : <>
       {step === 0 && <form method="post" className="auth-form" onSubmit={start}>
-        <div className="auth-pair"><label>First name<input name="firstName" autoComplete="given-name" minLength={2} maxLength={50} required defaultValue={accountDraft.firstName}/></label><label>Last name<input name="lastName" autoComplete="family-name" minLength={2} maxLength={50} required defaultValue={accountDraft.lastName}/></label></div>
-        <label>Email<input name="email" type="email" autoComplete="email" maxLength={254} required defaultValue={accountDraft.email}/></label>
-        <PasswordField autoComplete="new-password" error={errorField==="password"?error:undefined} onChange={setPassword}/>
-        <div><div className="auth-progress" aria-hidden="true"><span style={{width: (password.length >= 14 && /[A-Za-z]/.test(password) && /[0-9]/.test(password) ? 100 : password.length >= 10 ? 60 : password.length ? 25 : 0) + "%"}}/></div><small>At least 10 characters, including a letter and a number. A longer passphrase is stronger.</small></div>
+        <AccountField label="First name" name="firstName" autoComplete="given-name" minLength={2} maxLength={50} required defaultValue={accountDraft.firstName} hint="2 to 50 characters" error={fieldError("firstName")}/>
+        <AccountField label="Last name" name="lastName" autoComplete="family-name" minLength={2} maxLength={50} required defaultValue={accountDraft.lastName} hint="2 to 50 characters" error={fieldError("lastName")}/>
+        <AccountField label="Email" name="email" type="email" autoComplete="email" maxLength={254} required defaultValue={accountDraft.email} error={fieldError("email")}/>
+        <div className="signup-password"><PasswordField autoComplete="new-password" error={fieldError("password")} onChange={setPassword} hint={"At least 10 characters, including a letter and a number."+(password?" Strength: "+(["Not entered","Weak","Fair","Strong"][strength])+".":"")}/><meter className="auth-strength" min={0} max={3} low={1} high={2} optimum={3} value={strength} aria-label="Password strength" aria-valuetext={["Not entered","Weak","Fair","Strong"][strength]}/></div>
         <PasswordField name="confirmPassword" label="Confirm password" autoComplete="new-password" error={errorField==="confirmPassword"?error:undefined} onChange={()=>{if(errorField==="confirmPassword"){setErrorField("");setError("");}}}/>
-        <div className="auth-field"><span id="expertise-label">Areas of expertise</span><div className="expertise-options" role="group" aria-labelledby="expertise-label">{topics.map(t => <fieldset key={t.slug}><legend>{t.name}</legend>{[{slug:t.slug,name:"All "+t.name}, ...t.subtopics.map(s=>({slug:t.slug+"/"+s.slug,name:s.name}))].map(option => <label className="auth-check" key={option.slug}><input type="checkbox" value={option.slug} checked={selected.includes(option.slug)} disabled={!selected.includes(option.slug)&&selected.length>=5} onChange={e=>setSelected(prev=>e.target.checked?[...prev,option.slug]:prev.filter(v=>v!==option.slug))}/>{option.name}</label>)}</fieldset>)}</div><small>{selected.length} of 5 selected. Choose topics or subtopics.</small></div>
-        <div className="auth-pair"><label>Institution / University <small>Optional</small><input name="institution" autoComplete="organization" maxLength={120} defaultValue={accountDraft.institution}/></label><label>Designation<input name="designation" list="designations" autoComplete="organization-title" maxLength={80} required defaultValue={accountDraft.designation}/><datalist id="designations">{["Student","Research Associate","Lecturer","Retired Officer","Analyst","Journalist"].map(s=><option value={s} key={s}/>)}</datalist></label></div>
+        <div className="auth-field"><span id="expertise-label">Areas of expertise</span><details className="auth-expertise"><summary aria-labelledby="expertise-label expertise-selection" aria-describedby={expertiseHintId} aria-invalid={errorField==="expertise"||undefined}><span id="expertise-selection">{selectedLabels.join(" · ")||"Choose areas of expertise"}</span></summary><div className="expertise-options" role="group" aria-labelledby="expertise-label">{topics.map(t=><fieldset key={t.slug}><legend>{t.name}</legend>{[{slug:t.slug,name:"All "+t.name},...t.subtopics.map(s=>({slug:t.slug+"/"+s.slug,name:s.name}))].map(option=><label className="auth-check" key={option.slug}><input type="checkbox" value={option.slug} checked={selected.includes(option.slug)} disabled={busy||!selected.includes(option.slug)&&selected.length>=5} onChange={e=>{setSelected(prev=>e.target.checked?[...prev,option.slug]:prev.filter(v=>v!==option.slug));if(errorField==="expertise"){setError("");setErrorField("");}}}/>{option.name}</label>)}</fieldset>)}</div></details><small id={expertiseHintId} aria-live="polite">{selected.length} of 5 selected. Choose topics or subtopics.</small></div>
+        <AccountField label="Institution / University" name="institution" autoComplete="organization" maxLength={120} defaultValue={accountDraft.institution} hint="Optional" error={fieldError("institution")}/>
+        <AccountField label="Designation" name="designation" list="designations" autoComplete="organization-title" maxLength={80} required defaultValue={accountDraft.designation} hint="Student, Research Associate, Lecturer, Retired Officer, Analyst, Journalist" error={fieldError("designation")}/>
+        <datalist id="designations">{["Student","Research Associate","Lecturer","Retired Officer","Analyst","Journalist"].map(s=><option value={s} key={s}/>)}</datalist>
         <ProfilePhotoField photo={photoSelection?{id:String(photoSelection.form.get('uploadId')),url:photoSelection.preview,alt:String(photoSelection.form.get('alt')),credit:String(photoSelection.form.get('credit'))}:null} disabled={busy} onChange={()=>setPhotoSelection(null)} onPrepared={setPhotoSelection}/>
-        <LegalAcknowledgement disabled={busy}/>
+        <fieldset className="auth-agreements"><legend>Agreements</legend><LegalAcknowledgement disabled={busy}/></fieldset>
         <Challenge attempt={attempt}/><button className="btn btn-primary" disabled={busy}>{busy?"Sending verification code…":"Continue"}</button><Link className="text-link" href="/join"><ArrowLeft size={16}/>Back to choose a track</Link>
       </form>}
-      {step === 1 && <><p>If this email can be registered, a six-digit code has been sent to <strong>{maskedEmail}</strong>. The code expires in 10 minutes.</p><form method="post" className="auth-form" ref={otpForm} onSubmit={verify}><OtpCode value={code} onChange={setCode} disabled={busy}/><button className="btn btn-primary" disabled={busy||!/^\d{6}$/.test(code)}>{busy?"Verifying…":"Verify email"}</button><button type="button" className="text-button" disabled={busy||countdown>0} onClick={async()=>{setBusy(true);setError("");try{await accountApi("/auth/signup/resend","POST",{challenge});setCountdown(60);setCode("");setBusy(false);}catch(err){fail(err);}}}>{countdown>0?`Resend code in ${countdown}s`:"Send a new code"}</button><button className="text-button" type="button" disabled={busy} onClick={()=>{setStep(0);setError("");setChallenge("");setCode("");}}>Use a different email</button></form></>}
+      {step === 1 && <><p>If this email can be registered, a six-digit code has been sent to <strong>{maskedEmail}</strong>. The code expires in 10 minutes.</p><form method="post" className="auth-form" ref={otpForm} onSubmit={verify}><OtpCode value={code} onChange={setCode} disabled={busy} invalid={!!error&&errorField==="code"} describedBy={error?feedbackId:undefined}/><button className="btn btn-primary" disabled={busy||!/^\d{6}$/.test(code)}>{busy?"Verifying…":"Verify email"}</button><button type="button" className="text-button" disabled={busy||countdown>0} onClick={async()=>{setBusy(true);setError("");try{await accountApi("/auth/signup/resend","POST",{challenge});setCountdown(60);setCode("");setBusy(false);}catch(err){fail(err);}}}>{countdown>0?`Resend code in ${countdown}s`:"Send a new code"}</button><button className="text-button" type="button" disabled={busy} onClick={()=>{setStep(0);setError("");setChallenge("");setCode("");}}>Use a different email</button></form></>}
       {step === 2 && application && <>
         <div className="auth-summary"><strong>{user?.name}</strong><p>{user?.email} · Email verified</p></div>
         {(photoBusy||photoError)&&<section className="auth-feedback"><p role={photoError?'alert':'status'}>{photoBusy?'Saving your profile photo…':photoError}</p>{photoError&&<div className="btn-row"><button type="button" className="btn btn-outline" disabled={photoBusy} onClick={()=>void savePendingPhoto()}>Retry photo</button><button type="button" className="btn btn-ghost" disabled={photoBusy} onClick={()=>{setPhotoSelection(null);setPhotoError('');}}>Continue without photo</button></div>}</section>}
@@ -134,6 +152,12 @@ export function SignupForm({ track, topics, statusOnly = false }: { track: "arti
       </>}
     </>}
   </>;
+  return <><SettingsLeaveGuard dirty={!!photoSelection||photoBusy}/>{statusOnly?<>{progress}{content}</>:<div className="auth-flow">{progress}<section className="auth-panel" aria-busy={loading||undefined}>{content}</section></div>}</>;
+}
+
+function AccountField({label,hint,error,...props}:{label:string;hint?:string;error?:string}&React.InputHTMLAttributes<HTMLInputElement>){
+ const id=useId(),hintId=id+"-hint",errorId=id+"-error";
+ return <div className="auth-field"><label htmlFor={id}>{label}</label><input {...props} id={id} aria-invalid={!!error||undefined} aria-describedby={[hint?hintId:null,error?errorId:null].filter(Boolean).join(" ")||undefined}/>{hint&&<small id={hintId}>{hint}</small>}{error&&<small id={errorId} className="field-error">{error}</small>}</div>;
 }
 
 function ResearchFields({application}:{application:Application}) {

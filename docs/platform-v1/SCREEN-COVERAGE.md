@@ -24,7 +24,7 @@ Full evidence filenames and remaining conditions are retained per row in [screen
 | F-4ebc39fd | Admin · visitor-log · Visitors log | M05 | Implemented locally; module evidence | Open |
 | F-2b69300d | Auth · /forgot-password · Reset your password | I06 | Implemented locally; module evidence | Open |
 | F-2de114c9 | Auth · /forgot-password · confirmation | I06 | Implemented locally; module evidence | Open |
-| F-a840053d | Auth · /join · Write for PSF | I01, I05 | Implemented locally; module evidence | Open |
+| F-a840053d | Auth · /join · Write for PSF | I01, I05 | Implemented locally; module evidence | Accepted locally with documented typography/accessibility exceptions |
 | F-fafc28a9 | Auth · /join/article · account · article | I01, I05 | Implemented locally; module evidence | Open |
 | F-02669eaf | Auth · /join/article · validation · article | I01, I05 | Implemented locally; module evidence | Open |
 | F-cc40de5d | Auth · /join/article/about · About you · article | I01, I05 | Implemented locally; module evidence | Open |

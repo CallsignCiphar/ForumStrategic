@@ -151,15 +151,16 @@
     {
       "id": "I01",
       "scope": "Optional profile photo/crop across signup/invites/profile; remaining department/programme/graduation, external profile links and public-preview fields; approved username/name change rules.",
-      "status": "implemented_locally",
+      "status": "in_progress",
       "evidence": [
         "Additive migration0050 adds separate private profile photos, professional/education fields, one-time username aliases and eligible staff listing approval.",
         "profile-api-verification.json:157 checks; strict values, permission/MFA/rank/ownership/copy URL, privacy, CAS, concurrent revocation, applicant photo scope and14-publication paging/counts.",
         "profile-browser-verification.json:responsive crop/form/preview/staff/application views; dirty/cancel/conflict/error/outage/retry and copied private URL denial.",
         "profile-build-verification.json:four app typechecks and API/website builds; related administration112/application93/freshness206/coauthors230; development signup-photo83/ban102 assertions.",
-        "Separate photos remain outside editorial media. Retention/export/privacy text and version2026-10-18.5 updated.421 archive records/checksum unchanged; fixtures removed."
+        "Separate photos remain outside editorial media. Retention/export/privacy text and version2026-10-18.5 updated.421 archive records/checksum unchanged; fixtures removed.",
+        "signup-layout-verification.json"
       ],
-      "remaining": "Invitation integration accepted through I02. Complete production signup and cross-browser/Figma gates remain Q01-Q03; O8 default audited name edits retained."
+      "remaining": "Exact signup comparison exposed the missing FRD9.7 private writing-sample field and review access. Complete its scanner/ownership/retention/denial checks; authenticated/about and credential/OTP visual stories also remain."
     },
     {
       "id": "I02",
@@ -201,14 +202,15 @@
     {
       "id": "I05",
       "scope": "Application completion-time/duplicate/IP/domain flags, GeoIP/device details, and richer guarded ID viewer with zoom/rotate/download permissions.",
-      "status": "implemented_locally",
+      "status": "in_progress",
       "evidence": [
         "0043 private application/submission context and elapsed attempt time; guarded review/list/history and local PNG identity viewer.",
         "application-review-verification.json:93 production assertions, including real two-page preview, current permission revocation, private projections and source-download restriction.",
         "application-review-browser-verification.json:1440/375/320/short500, stale/retry/expiry/focus and production direct-URL/MFA checks.",
-        "application-review-build-verification.json:four typechecks, fresh API/website builds and applicationFiles50/roleApplications60/editorial92/readership257 regressions."
+        "application-review-build-verification.json:four typechecks, fresh API/website builds and applicationFiles50/roleApplications60/editorial92/readership257 regressions.",
+        "signup-layout-verification.json"
       ],
-      "remaining": "Institution-domain settings are implemented through M09. Q01–Q08 remain. Signup does not collect a phone number, so phone comparison is inapplicable; no new personal data introduced."
+      "remaining": "Exact signup comparison exposed the missing FRD9.7 private writing-sample field and review access. Complete its scanner/ownership/retention/denial checks; authenticated/about and credential/OTP visual stories also remain."
     },
     {
       "id": "I06",
@@ -565,9 +567,10 @@
         "screen-coverage.json",
         "SCREEN-COVERAGE.md",
         "requirements-coverage.json",
-        "document-failure-verification.json"
+        "document-failure-verification.json",
+        "signup-layout-verification.json"
       ],
-      "remaining": "Submission guidance, policy/review reading and404 frames have scoped reference/browser evidence. Complete remaining exact-frame/state acceptance and documented content exceptions; this is not full visual acceptance."
+      "remaining": "Chooser/signup default layout and scoped document/recovery frames verified. Remaining authenticated/OTP/about variants and other exact-frame/state acceptance continue; documented content exceptions remain."
     },
     {
       "id": "Q02",
@@ -579,7 +582,8 @@
         "portal-overview-verification.json (93)",
         "research-browser-verification.json",
         "submission-browser-verification.json",
-        "document-failure-verification.json"
+        "document-failure-verification.json",
+        "signup-layout-verification.json"
       ]
     },
     {
@@ -688,7 +692,7 @@
     }
   ],
   "lastCheckpoint": {
-    "at": "2026-10-19T12:39:33.606076+00:00",
-    "summary": "Policy/review/failure frame acceptance, CMS preview compatibility,22 rendered templates/538 document checks and473 public paths verified. Individual remaining frames and release gates remain open."
+    "at": "2026-10-19T12:57:55.333227+00:00",
+    "summary": "Signup chooser/account layout, five-expertise limit and shared input specificity corrected and checked. Missing optional writing-sample field explicitly reopened I01/I05; credential/OTP human handoff pending."
   }
 }

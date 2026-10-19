@@ -126,5 +126,16 @@
     "Reviewed default-branch release-controller bootstrap",
     "Isolated VPS staging resources/TLS/archive/mail catcher and actual authenticated API preflight",
     "Staging browser/performance/operations acceptance and safe cutover"
-  ]
+  ],
+  "additionalAcceptedCheckpoint": {
+    "headSha": "b3d482c6c9553109eb48558f823e4056b8bcdd32",
+    "ciRuns": [
+      39253826120,
+      39253834834
+    ],
+    "conclusion": "success",
+    "jobsPerRun": 6,
+    "fourDockerBuilds": true,
+    "productionChanged": false
+  }
 }

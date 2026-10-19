@@ -1,5 +1,5 @@
 {
-  "observedAt": "2026-10-19T15:40:58.196023+00:00",
+  "observedAt": "2026-10-19T16:28:05.461514+00:00",
   "scope": "Default-branch release-control bootstrap only; runtime application routes/components remain unchanged",
   "sourceBase": "d41b1b5",
   "local": {
@@ -15,17 +15,23 @@
   },
   "ci": {
     "initialRun": 39277819762,
-    "conclusion": "failure",
+    "conclusion": "success",
     "reason": "four high Nodemailer advisories and absent API during legacy static build",
     "fix": "patched dependency; empty local public compile fixture only, no VPS API access",
-    "correctedRun": "pending"
+    "correctedRun": 39279852313,
+    "initialConclusion": "failure",
+    "correctedCheckpoint": "4ba7be30c9588009eca9e72f6149bcd0f3306ec4",
+    "correctedPrRun": 39279858181,
+    "jobsPerRun": 6,
+    "fourDockerBuilds": true,
+    "requiredCheckPassed": true
   },
   "productionChanged": false,
   "automaticReleaseEnabled": false,
   "privateLogs": [
     {
       "path": "/tmp/psf-bootstrap-release-tests.log",
-      "sha256": "a6393e1c5d082de97b665bd6071c8438be228657b2889b9283ca1915eacd4a31"
+      "sha256": "58b552cab23629b01879960046b2dac5d4ebc1f18f9fdc60fe70fc32aafdae09"
     },
     {
       "path": "/tmp/psf-bootstrap-four-builds.log",

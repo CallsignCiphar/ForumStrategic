@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "projectId": "psf",
   "environment": "isolated-local",
-  "baseRevision": "182feaac65f6f0ebea54ab664e50c6365a76faf1",
+  "baseRevision": "2d2764cda7f8168d42929d046bd487e02f86d938",
   "observedAt": "2026-10-19T18:35:06.984359+00:00",
   "freshUntil": "2026-10-20T18:35:06.984359+00:00",
   "authority": "recorded-executable-and-real-browser-evidence",
@@ -743,10 +743,14 @@
     {
       "path": "docs/platform-v1/admin-overview-export-verification.json",
       "sha256": "7aa09fae80dd67161eb835e3631e5ec9f09b108c870efcf01e64d093407d93d1"
+    },
+    {
+      "path": "docs/platform-v1/admin-overview-ci-verification.json",
+      "sha256": "7bbd295a5548999a86bdcae34546dbbe26e364d3714f25ccf4d8860b1fc1df2d"
     }
   ],
   "privacy": "No credentials, raw tokens, identities, raw request URLs or runtime telemetry. No new collection, external service, cost or retention.",
   "freshnessRule": "Expired or source-mismatched evidence is unknown. This static manifest is not a scheduled monitor.",
   "bindingMeaning": "Digest detects source/claim drift; it is not an authenticity signature. Trusted review, actual CI and production gates are separate.",
-  "reviewedDigest": "ed154f8a13f02c324dab30205853013a77b7df5612994eef829880a0cb165cbc"
+  "reviewedDigest": "8a214c666ab7b557db86a9bd4c08e5675031e778f098b07f16d82e014fd35154"
 }

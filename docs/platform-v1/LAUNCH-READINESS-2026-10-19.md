@@ -11,7 +11,7 @@ The replacement is implemented locally but **not launch ready**. Original databa
 - Recovery action placement passes a fresh website production build/four app typechecks, desktop/real375/320px Firefox keyboard/browser checks and Safari rendering. Codebc57705 passes push39291792416 and PR39291802333, all six CI jobs each. Any receipt-only follow-up also requires its own CI before merge.
 
 - Admin overview source corrections and guarded CSV/PNG downloads pass195 overview +179 export assertions, actual browser downloads, failure/retry and320/375px permission/layout checks. Fresh76-check/66-migration smoke and final four types/API/website builds pass; exact frame acceptance remains tracked separately. Owned fixtures/downloads cleaned;421 originals unchanged. Evidence: [overview verification](admin-overview-export-verification.json).
-- Receipt checkpoint182feaa passes push39292646625 and PR39292654384; the overview follow-up still requires its own feature-branch CI before merge.
+- Receipt checkpoint182feaa passes push39292646625 and PR39292654384; overview code2d2764c also passes push39304067424 and PR39304367082, six jobs each ([exact receipt](admin-overview-ci-verification.json)). Later receipt-only heads remain subject to required CI and independent review.
 
 ## External launch blockers
 

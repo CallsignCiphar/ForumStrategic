@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "commit": "2d2764cda7f8168d42929d046bd487e02f86d938",
+  "authority": "GitHub Actions run and individual-job API responses",
+  "observedAt": "2026-10-19T18:44:57.324790+00:00",
+  "freshUntil": "2026-10-20T18:44:57.324790+00:00",
+  "confidence": "high_for_exact_recorded_commit",
+  "passed": true,
+  "runs": [
+    {
+      "conclusion": "success",
+      "event": "push",
+      "head_sha": "2d2764cda7f8168d42929d046bd487e02f86d938",
+      "html_url": "https://github.com/yaseenayub97/ForumStrategic/actions/runs/39304067424",
+      "id": 39304067424,
+      "status": "completed",
+      "updated_at": "2026-10-19T18:41:56Z",
+      "jobs": [
+        {
+          "conclusion": "success",
+          "html_url": "https://github.com/yaseenayub97/ForumStrategic/actions/runs/39304067424/job/118236434626",
+          "name": "verify",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "html_url": "https://github.com/yaseenayub97/ForumStrategic/actions/runs/39304067424/job/118236434847",
+          "name": "containers (backend)",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "html_url": "https://github.com/yaseenayub97/ForumStrategic/actions/runs/39304067424/job/118236434962",
+          "name": "containers (cms)",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "html_url": "https://github.com/yaseenayub97/ForumStrategic/actions/runs/39304067424/job/118236435093",
+          "name": "containers (portal)",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "html_url": "https://github.com/yaseenayub97/ForumStrategic/actions/runs/39304067424/job/118236435139",
+          "name": "containers (frontend)",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "html_url": "https://github.com/yaseenayub97/ForumStrategic/actions/runs/39304067424/job/118238539190",
+          "name": "PSF required checks",
+          "status": "completed"
+        }
+      ]
+    },
+    {
+      "conclusion": "success",
+      "event": "pull_request",
+      "head_sha": "2d2764cda7f8168d42929d046bd487e02f86d938",
+      "html_url": "https://github.com/yaseenayub97/ForumStrategic/actions/runs/39304367082",
+      "id": 39304367082,
+      "status": "completed",
+      "updated_at": "2026-10-19T18:43:26Z",
+      "jobs": [
+        {
+          "conclusion": "success",
+          "html_url": "https://github.com/yaseenayub97/ForumStrategic/actions/runs/39304367082/job/118237460597",
+          "name": "containers (cms)",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "html_url": "https://github.com/yaseenayub97/ForumStrategic/actions/runs/39304367082/job/118237461001",
+          "name": "containers (portal)",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "html_url": "https://github.com/yaseenayub97/ForumStrategic/actions/runs/39304367082/job/118237461016",
+          "name": "containers (frontend)",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "html_url": "https://github.com/yaseenayub97/ForumStrategic/actions/runs/39304367082/job/118237461136",
+          "name": "containers (backend)",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "html_url": "https://github.com/yaseenayub97/ForumStrategic/actions/runs/39304367082/job/118237461324",
+          "name": "verify",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "html_url": "https://github.com/yaseenayub97/ForumStrategic/actions/runs/39304367082/job/118239277056",
+          "name": "PSF required checks",
+          "status": "completed"
+        }
+      ]
+    }
+  ],
+  "scope": "Overview implementation code checkpoint. A later receipt-only commit must pass its own checks. No merge or deployment approval is implied.",
+  "automaticReleaseFlags": "absent/off at final read",
+  "productionChanged": false,
+  "launchReady": false,
+  "remaining": "Q01–Q08 and the independent review/provider/staging/operations gates in LAUNCH-READINESS-2026-10-19.md"
+}

@@ -578,5 +578,14 @@
     "jobsPerRun": 6,
     "observedAt": "2026-10-19T18:35:06.984359+00:00",
     "scope": "Receipt checkpoint only; new overview code still needs its own CI."
+  },
+  "overviewAcceptedCheckpoint": {
+    "commit": "2d2764cda7f8168d42929d046bd487e02f86d938",
+    "pushRun": 39304067424,
+    "pullRequestRun": 39304367082,
+    "conclusion": "success",
+    "jobsPerRun": 6,
+    "observedAt": "2026-10-19T18:44:57.324790+00:00",
+    "evidence": "admin-overview-ci-verification.json"
   }
 }

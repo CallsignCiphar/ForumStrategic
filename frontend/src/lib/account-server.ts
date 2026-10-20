@@ -9,6 +9,7 @@ export async function redirectToSignIn():Promise<never>{
   const next=path&&/^\/(admin|portal)([/?]|$)/.test(path)&&!/[\\\r\n]/.test(path)?path:"/portal";
   redirect("/sign-in?next="+encodeURIComponent(next));
 }
+export class WorkspaceQueryError extends Error{}
 export async function privateApi<T>(path:string):Promise<T>{
   const jar=await cookies(),incoming=await headers();
   const cookie=jar.getAll().filter(c=>["psf_session","__Secure-psf_session","__Host-psf_session"].includes(c.name)).map(c=>c.name+"="+c.value).join("; ");
@@ -17,6 +18,7 @@ export async function privateApi<T>(path:string):Promise<T>{
   if(r.status===401)return redirectToSignIn();
   if(r.status===403){const error=await r.json().catch(()=>null);if(error?.error?.code==="mfa_setup_required")redirect("/portal/account?setup=2fa");notFound();}
   if(r.status===404)notFound();
+  if(r.status===400){const error=await r.json().catch(()=>null);throw new WorkspaceQueryError(error?.error?.message||'Check your filters and try again.');}
   if(!r.ok)throw new Error("Your workspace could not be loaded. Please try again.");
   return r.json();
 }

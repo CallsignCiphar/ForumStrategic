@@ -40,12 +40,17 @@ const Draft = z.object({
  */
 export const GET=api(async req=>{
  const u=await requireUser(req),p=new URL(req.url).searchParams,s=schema.submissions,conditions:SQL[]=[];
+ if([...p.keys()].some(key=>p.getAll(key).length>1))throw bad('Use one value per submission filter.');
+ if(p.has('scope')&&!['own','all'].includes(p.get('scope')!))throw bad('Choose a valid submission scope.');
+ if(p.has('pageSize')&&!['25','50','100'].includes(p.get('pageSize')!))throw bad('Choose 25, 50 or 100 rows per page.','pageSize');
+ if(p.has('page')&&(!/^[1-9]\d{0,5}$/.test(p.get('page')!)||Number(p.get('page'))>100000))throw bad('Choose a valid page number.','page');
+ let scopePermission:Permission|undefined;
  if(!isSuperAdmin(u))conditions.push(sql`${s.status} <> 'removed_ban'`);
  if(!p.get("status")?.split(",").includes("deleted"))conditions.push(sql`${s.status} <> 'deleted'`);
  const taxonomy=await taxonomySnapshot(),classification=classificationSql(taxonomy,s.areaTopic,s.areaSub);
  const family=p.get("family");if(family&&!["articles","reports","research"].includes(family))throw bad("Choose a valid content family.");
  if(p.get("scope")==="all"&&u.permissions.has("research.review"))throw forbidden("Reviewer access is limited to assigned submissions.");
- if(p.get("scope")==="all")await requireUser(req,family&&u.permissions.has(`${family}.view_all` as Permission)?`${family}.view_all` as Permission:"pipeline.view");else conditions.push(eq(s.authorId,u.id));
+ if(p.get("scope")==="all"){scopePermission=family&&u.permissions.has(`${family}.view_all` as Permission)?`${family}.view_all` as Permission:"pipeline.view";await requireUser(req,scopePermission);}else conditions.push(eq(s.authorId,u.id));
  const familySql=sql`case when ${s.type} in ('Research paper','Policy brief','Emerging Scholars') then 'research' when ${s.type} in ('Report','OSINT report') then 'reports' else 'articles' end`;
  if(family)conditions.push(sql`${familySql}=${family}`);
  const q=(p.get("q")||"").trim().slice(0,100).replace(/[\%_]/g,"\\$&");
@@ -66,14 +71,15 @@ export const GET=api(async req=>{
  if(p.get("status")){const states=z.array(z.enum([...schema.submissionStatusEnum.enumValues,"scheduled","unpublished","deleted","under_review","retracted"])).parse(p.get("status")!.split(","));conditions.push(inArray(displayedSubmissionStatusSql,states));}
  else if(p.get("scope")==="all"&&!family)conditions.push(inArray(s.status,["submitted","desk_review","in_review","revisions_requested","returned_formatting","minor_edits","editor_decision","awaiting_approval","approved"]));
  const [{total}]=await db.select({total:sql<number>`count(*)::int`}).from(s).where(and(...conditions));
- const pageSize=p.has("page")?25:200,pageCount=Math.max(1,Math.ceil(total/pageSize)),page=Math.min(pageCount,intParam(p.get("page"),1,1,100000));
+ const pageSize=p.has("pageSize")?Number(p.get("pageSize")):p.has("page")?25:200,pageCount=Math.max(1,Math.ceil(total/pageSize)),page=Math.min(pageCount,intParam(p.get("page"),1,1,100000));
  const editor=alias(schema.users,"handling_editor");
  const oldest=p.get("scope")==="all"&&!!p.get("status")&&p.get("status")!.split(",").every(status=>["submitted","desk_review","in_review"].includes(status));
  const sort=z.enum(['updated','published','reads','submitted']).parse(p.get('sort')||(oldest?'submitted':'updated')),direction=z.enum(['asc','desc']).parse(p.get('direction')||(oldest?'asc':'desc'));
  const sortColumn={updated:s.updatedAt,published:schema.posts.publishedAt,reads,submitted:s.submittedAt}[sort],order=direction==='asc'?sql`asc`:sql`desc`;
  const rows=await db.select({reads:readCountSql(sql`${s.publishedPostId}`),s,displayStatus:displayedSubmissionStatusSql,author:schema.users.name,editorName:editor.name,publishedAt:schema.posts.publishedAt,publishedSlug:schema.posts.slug}).from(s).innerJoin(schema.users,eq(schema.users.id,s.authorId)).leftJoin(editor,eq(editor.id,s.editorId)).leftJoin(schema.posts,eq(schema.posts.id,s.publishedPostId)).where(and(...conditions)).orderBy(sql`${sortColumn} ${order} nulls last`,sql`${s.id} ${order}`).limit(pageSize).offset((page-1)*pageSize);
  const ids=rows.map(r=>r.s.id),reviews=ids.length?await db.select({sid:schema.reviewAssignments.submissionId,version:schema.reviewAssignments.version,status:schema.reviewAssignments.status,reassignmentReason:schema.reviewAssignments.reassignmentReason}).from(schema.reviewAssignments).where(inArray(schema.reviewAssignments.submissionId,ids)):[];
- await requireUser(req);
+ const fresh=await requireUser(req,scopePermission);
+ if([...u.permissions].some(permission=>!fresh.permissions.has(permission))||isSuperAdmin(u)&&!isSuperAdmin(fresh)||p.get('scope')==='all'&&fresh.permissions.has('research.review'))throw forbidden('Your access changed. Reload this workspace before continuing.');
  return ok({page,pageCount,pageSize,total,counts,sort,direction,submissions:rows.map(({s,reads,displayStatus,author,editorName,publishedAt,publishedSlug})=>({reads:Number(reads),id:s.id,code:s.code,type:s.type,title:s.title,status:displayStatus,areaTopic:taxonomy.classification(s.areaTopic,s.areaSub).slug,areaSub:taxonomy.classification(s.areaTopic,s.areaSub).subtopic?.slug||s.areaSub,currentVersion:s.currentVersion,editRevision:s.editRevision,submittedAt:s.submittedAt,updatedAt:s.updatedAt,publishedAt,publishedSlug,publishedPostId:s.publishedPostId,editorId:s.editorId,editorName:p.get("scope")==="all"?editorName:undefined,author:s.authorId===u.id||!["Research paper","Policy brief","Emerging Scholars"].includes(s.type)||u.permissions.has("research.see_identities")?author:null,reviews:{...(p.get("scope")==="all"?{reassignmentNeeded:reviews.filter(r=>r.sid===s.id&&r.version===s.currentVersion&&["invited","accepted","cancelled"].includes(r.status)&&r.reassignmentReason).length}:{}),total:reviews.filter(r=>r.sid===s.id&&r.version===s.currentVersion&&!["cancelled","declined"].includes(r.status)).length,done:reviews.filter(r=>r.sid===s.id&&r.version===s.currentVersion&&r.status==="submitted").length}}))});
 });
 

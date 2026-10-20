@@ -1,0 +1,20 @@
+{
+  "checkedAt": "2026-10-20T21:39:23.769Z",
+  "passed": true,
+  "checks": 37,
+  "scope": "Local API route boundary and server functions",
+  "archiveRows": 421,
+  "archiveChecksumUnchanged": true,
+  "productionChanged": false,
+  "coverage": [
+    "scoping before top100 limit",
+    "measured raw and retained reads",
+    "no private counts",
+    "draft/retracted/future/current removal exclusions",
+    "query validation CORS no-store",
+    "global ranking compatibility"
+  ],
+  "remaining": [
+    "Rendered sidebar and production-build HTTP acceptance"
+  ]
+}

@@ -285,8 +285,9 @@ export type ReaderMetric = 'views'|'visitors'|'sessions'|'reads'|'duration'|'rea
 export type ReaderMetrics = Record<ReaderMetric,number>;
 export type AnalyticsTab='Audience'|'Content'|'Acquisition'|'Geography'|'Contributors'|'Engagement';
 export type AnalyticsColumn={key:string;label:string;format?:'number'|'seconds'|'percent'|'date'};
-export type AnalyticsSection={id:string;tab:AnalyticsTab;title:string;description?:string;columns:AnalyticsColumn[];rows:Record<string,string|number|null>[];chart?:{label:string;value:string};};
-export type ReaderAnalytics={asOf:string;from:string;to:string;compare:boolean;totals:ReaderMetrics;previous:ReaderMetrics|null;series:({day:string}&ReaderMetrics)[];previousSeries:({day:string}&ReaderMetrics)[];sections:AnalyticsSection[];notes:string[];options:{types:string[];topics:string[];subtopics:string[];countries:string[];devices:string[]};};
+export type AnalyticsSection={id:string;tab:AnalyticsTab;title:string;description?:string;columns:AnalyticsColumn[];rows:Record<string,string|number|null>[];chart?:{label:string;value:string;kind?:'line'|'bar';series?:{key:string;label:string;colour:string}[]};comparison?:{from:string;to:string;rows:Record<string,string|number|null>[]};};
+export type AnalyticsKpi={id:string;tab:AnalyticsTab;label:string;value:number|string|null;format?:'number'|'percent'|'seconds'|'days'|'text';note?:string;previous?:number|string|null};
+export type ReaderAnalytics={asOf:string;from:string;to:string;compare:boolean;totals:ReaderMetrics;previous:ReaderMetrics|null;series:({day:string}&ReaderMetrics)[];previousSeries:({day:string}&ReaderMetrics)[];sections:AnalyticsSection[];kpis:AnalyticsKpi[];notes:string[];options:{types:string[];topics:string[];subtopics:string[];countries:string[];devices:string[]};};
 export type VisitorLog={items:{at:string;ip:string|null;country:string|null;city:string|null;device:string;browser:string|null;landing:string;pages:number;referrer:string|null}[];page:number;hasMore:boolean;};
 
 export type SocialPlatform="x"|"facebook"|"instagram"|"youtube"|"linkedin"|"telegram"|"whatsapp";
@@ -323,3 +324,13 @@ export type ShareImageSettings = {
 
 export type DiscoveryItem={kind:'article'|'report'|'research'|'newsroom';path:string;title:string;summary:string;author:string;topic:string;topicName:string;publishedAt:string;modifiedAt:string;image:string|null;retracted:boolean};
 export type PublicDiscovery={name:string;description:string;items:DiscoveryItem[];authors:string[];topics:string[];pages:{path:string;modifiedAt:string|null}[];topicFeeds:{slug:string;name:string;description:string}[]};
+
+/** Private contributor metrics, restricted to current published authorship; no reader identifiers. */
+export type ContributorReadership={
+ from:string;to:string;range:30|90;generatedAt:string;totalReads:number;readsLast30:number;readsPrevious30:number;changePercent:number|null;
+ comparison:{from:string;to:string};
+ series:{day:string;reads:number;shares:number;downloads:number}[];
+ items:{id:string;title:string;reads:number;periodReads:number;slug:string;kind:string;publishedAt:string}[];
+ countries:{code:string;name:string;reads:number}[];countryReads:number;
+ measurement:string;
+};

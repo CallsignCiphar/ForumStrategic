@@ -16,7 +16,7 @@ export function EmailChangeForm({ email, mfaEnabled, onChanged }: { email: strin
     try { await action(); } catch (e) { setError((e as Error).message); } finally { setBusy(false); }
   };
   return <section className="account-section account-email" aria-labelledby="email-heading">
-    <h2 id="email-heading">Email address</h2>
+    <h2 id="email-heading">Change email</h2>
     <p>Your current sign-in address is <strong>{email}</strong>. We’ll verify a new address before changing it.</p>
     {(error || message) && <p ref={feedback} tabIndex={-1} className={error ? "auth-error" : "auth-success"} role={error ? "alert" : "status"}>{error || message}</p>}
     {pending ? <form method="post" className="auth-form" onSubmit={e => {
@@ -35,7 +35,7 @@ export function EmailChangeForm({ email, mfaEnabled, onChanged }: { email: strin
       <label>New email address<input type="email" name="email" autoComplete="email" required maxLength={254} disabled={busy}/></label>
       <PasswordField label="Current password"/>
       {mfaEnabled && <label>Current authenticator code<input name="code" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} required disabled={busy}/><small>Use your authenticator app to confirm this change.</small></label>}
-      <button className="btn btn-outline" disabled={busy}>{busy ? "Requesting verification…" : "Verify new email address"}</button>
+      <button className="btn btn-primary" disabled={busy}>{busy ? "Requesting verification…" : "Verify new email address"}</button>
     </form>}
   </section>;
 }

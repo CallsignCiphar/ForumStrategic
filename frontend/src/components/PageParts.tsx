@@ -33,6 +33,7 @@ export function PageHero({
   title,
   accent,
   lede,
+  metadata,
   children,
 }: {
   crumbs: Crumb[];
@@ -43,6 +44,7 @@ export function PageHero({
   title: string;
   accent?: string;
   lede?: string;
+  metadata?: React.ReactNode;
   children?: React.ReactNode;
 }) {
   if (collection) return <section className="container collection-hero">
@@ -51,6 +53,7 @@ export function PageHero({
       {eyebrow && <p className="page-eyebrow">{eyebrow}</p>}
       <h1 className="page-title">{title}{accent && <> <em>{accent}</em></>}</h1>
       {lede && <p className="page-lede">{lede}</p>}
+      {metadata && <p className="collection-hero-meta">{metadata}</p>}
     </div>
     {children && <div className="collection-hero-access">{children}</div>}
   </section>;

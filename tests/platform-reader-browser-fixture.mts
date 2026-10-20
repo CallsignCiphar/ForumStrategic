@@ -10,8 +10,22 @@ const digest=async()=>(await db.query("select count(*)::int n,md5(string_agg(row
 try{
  if(mode==='cleanup'){
   const s=JSON.parse(await fs.readFile(statePath,'utf8'));
-  await db.query('delete from content_locations where content_slug=$1',[s.slug]);await db.query('delete from posts where id=$1',[s.postId]);
+  const slugs=[s.slug,...s.defaultSlug?[s.defaultSlug]:[]],posts=[s.postId,...s.defaultPostId?[s.defaultPostId]:[]];
+  await db.query('delete from content_locations where content_slug=ANY($1::text[])',[slugs]);await db.query('delete from posts where id=ANY($1::uuid[])',[posts]);
   for(const id of s.userIds)await db.query('delete from users where id=$1',[id]);assert.deepEqual(await digest(),s.archive);await fs.unlink(statePath);console.log(JSON.stringify({cleaned:true,archiveRows:s.archive.n,archiveChecksumUnchanged:true}));
+ }else if(mode==='complete'){
+  const s=JSON.parse(await fs.readFile(statePath,'utf8'));assert.ok(s.marker.startsWith('reader-qa-'));
+  const original=(await db.query("select * from posts where id=$1 and slug=$2 and source='studio'",[s.postId,s.slug])).rows[0];assert.ok(original);
+  const publication={...original.publication,takeaways:['Distinguish an observation from an assessment.','State the provenance and limits of the evidence.','Explain the alternatives before making a policy recommendation.'],references:[{text:'Local analytical framework: definitions and evidence for this acceptance article.'},{text:'Local research notes: assumptions and sources recorded for review.'}]};
+  const text=(value:string)=>({type:'paragraph',content:[{type:'text',text:value}]});
+  const table={type:'table',content:[['Responsibility','Question','Analytical limit'],['Collection','What was observed?','Coverage and timing'],['Assessment','What might it mean?','Context and uncertainty'],['Communication','What can be concluded?','Confidence and alternatives']].map((row,i)=>({type:'tableRow',content:row.map(value=>({type:i?'tableCell':'tableHeader',attrs:{colspan:1,rowspan:1},content:[text(value)]}))}))};
+  const doc={...original.doc,content:[...original.doc.content.slice(0,4),table,{type:'blockquote',content:[text('A useful assessment explains how its conclusions follow from the evidence.')]},...original.doc.content.slice(4)]};
+  const live={...original.live,doc,publication};await db.query('update posts set doc=$2,publication=$3,live=$4 where id=$1',[s.postId,doc,publication,live]);
+  if(!s.defaultPostId){s.defaultPostId=randomUUID();s.defaultSlug=s.marker+'-default';await fs.writeFile(statePath,JSON.stringify(s,null,2));}
+  const title='Regional security: understanding evidence and policy choices';
+  await db.query("insert into posts(id,slug,source,status,title,summary,format,topic,subtopic,tags,byline,doc,publication,live,author_id,published_at) values($1,$2,'studio','published',$3,$4,'Analysis','defence','air',$5,$6,$7,$8,$9,$10,'2023-06-12T18:45:00Z') on conflict(id) do update set doc=excluded.doc,publication=excluded.publication,live=excluded.live",[s.defaultPostId,s.defaultSlug,title,original.summary,original.tags,original.byline,doc,publication,{...live,title},original.author_id]);
+  for(let i=0;i<s.userIds.length;i++)await db.query('insert into post_authors(post_id,position,user_id) values($1,$2,$3) on conflict do nothing',[s.defaultPostId,i,s.userIds[i]]);
+  assert.deepEqual(await digest(),s.archive);console.log(JSON.stringify({prepared:true,defaultArticle:'/articles/'+s.defaultSlug,archiveUnchanged:true}));
  }else{
   await assert.rejects(fs.access(statePath),'Clean the prior reader fixture before another setup.');
   const marker='reader-qa-'+Date.now(),postId=randomUUID(),userIds=[randomUUID(),randomUUID()],slug=marker,archive=await digest();

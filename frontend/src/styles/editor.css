@@ -42,3 +42,34 @@ textarea.editor-title{min-height:108px;resize:vertical;overflow-wrap:anywhere;li
 .editor-conflicts{border:0;padding:0;display:grid;gap:16px;min-width:0}.editor-conflicts legend{font-weight:600;margin-bottom:16px}.editor-conflicts .auth-check{min-height:44px}
 
 .finding-field{display:grid;gap:12px;min-width:0}.finding-field+.finding-field{border-top:1px solid var(--line);padding-top:20px}.finding-actions{display:flex;flex-wrap:wrap;gap:8px}.finding-actions .btn{min-height:44px}.newsroom-summary-toolbar{flex-wrap:wrap}.executive-summary-content ol{padding-inline-start:1.5rem}.revision-summary-formats ol{padding-inline-start:1.5rem}
+
+.editor-topbar{top:64px;align-items:center}
+.editor-topbar>div.editor-page-heading{display:grid;gap:8px;align-content:start}
+.editor-page-heading>a{font:400 13px/1.5 var(--sans);min-height:24px}
+.editor-page-heading h1{margin:0}
+.submission-editor textarea.editor-title{font:400 22px/1.35 var(--serif)!important;letter-spacing:0;min-height:84px;overflow-y:hidden;resize:none}
+.submission-editor textarea.editor-title::placeholder{font:400 16px/1.6 var(--sans)}
+@media(min-width:1280px) and (min-height:700px){.submission-editor .editor-settings{top:224px;max-height:calc(100dvh - 248px)}}
+@media(max-width:767px){.editor-topbar{position:static;align-items:start}.editor-topbar>div.editor-page-heading{display:grid;gap:8px;justify-content:start}.editor-page-heading h1{font-size:28px}.submission-editor textarea.editor-title{font-size:22px!important}}
+
+.editor-version-history>summary{min-height:44px;cursor:pointer;align-content:center;font:600 24px/1.3 var(--serif)}.editor-history-body{padding-top:24px}.editor-version-history .workspace-activity{list-style:none;padding:0}.editor-version-history .workspace-activity .btn{margin-top:12px}.editor-comment-history h2{margin-bottom:24px}.editor-version-content .version-review{min-width:0}
+
+/* Validation links are full touch targets, including wrapped messages. */
+.editor-validation li a{display:block;min-height:44px;padding-block:10px;font-size:14px;line-height:1.5}
+
+.editor-settings summary{font:600 24px/1.3 var(--serif)}
+@media(max-width:767px){.editor-settings summary{font-size:22px}}
+
+/* Research uses the supplied sequential form, not the article editor sidebar. */
+.submission-editor[data-research-step] .editor-layout{display:block;max-width:850px}
+.submission-editor[data-research-step] .editor-settings{display:block;position:static;max-height:none;overflow:visible;padding:0;scrollbar-gutter:auto}
+.research-details{display:grid;gap:24px;margin-bottom:24px}
+.research-details .workspace-panel{margin:0;padding:0;border:0;background:transparent}
+.research-details .auth-form{margin:0}
+.research-details>div.auth-form{padding:0}
+.submission-editor[data-research-step] textarea.editor-title{font:400 16px/1.6 var(--sans)!important;min-height:48px!important}
+.research-details details>summary{font:600 18px/1.4 var(--serif);margin-bottom:20px;cursor:pointer;min-height:44px;align-content:center}
+.research-details .research-profile{margin-bottom:20px}
+.research-suggestions,.research-step-actions,.research-history{max-width:850px}
+.research-step-actions{margin-top:24px;padding-block:24px;border-top:1px solid var(--line);display:flex;gap:12px;flex-wrap:wrap}
+@media(max-width:767px){.research-step-actions{display:none}.research-details{gap:24px}}

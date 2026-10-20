@@ -1,0 +1,766 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "checkedAt": "2026-10-20T16:13:47.396602+00:00",
+  "freshUntil": "2026-10-21T16:13:47.396602+00:00",
+  "environment": "isolated-local-production-builds",
+  "baseRevision": "ef2967e9367706a2c39934e5a9f51c10d0d8a6ea",
+  "scope": "21 exact supplied frame states; other states are not approved by these claims",
+  "acceptedFrames": [
+    "F-3e649a52",
+    "F-2082544b",
+    "F-e631d354",
+    "F-6527a5e8",
+    "F-05f07c65",
+    "F-b9a81086",
+    "F-2b69300d",
+    "F-1df87659",
+    "F-7ba13452",
+    "F-581347b4",
+    "F-0c7722e9",
+    "F-ae56e929",
+    "F-ea043ede",
+    "F-66a2e8ad",
+    "F-f852fb3f",
+    "F-0d436a68",
+    "F-9f034a34",
+    "F-26b8adcd",
+    "F-36249aff",
+    "F-b86eda10",
+    "F-6437b64d"
+  ],
+  "frames": [
+    {
+      "id": "F-3e649a52",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Auth \u00b7__sign-in \u00b7 default.svg",
+        "sha256": "0c8a241b93cf1a0f6abb2e7bd19d961cf5c502db8da3f50e57f1d83eb369cc81"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/124-sign-in-final-1440.png",
+          "sha256": "644ed53a043dc294abcfe36f18b35d8f2112612cfadef52792d3ee9c24a9cdea"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/124-sign-in-final-768.png",
+          "sha256": "764568e49f7f319c4a39186af4295f3480c4d93a181cdfa269b9ad3ba49f99e9"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/124-sign-in-final-375.png",
+          "sha256": "26d066d7747827e51d2c295b076db64349240f34c345965ed8a9b96e78c9a743"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/124-sign-in-final-320.png",
+          "sha256": "fa547df0137c1ac07463f27cbea0bc068818f329991a21b119c27dc05c6d9dd8"
+        }
+      ],
+      "verdict": "accepted_locally_with_documented_exceptions",
+      "story": "Labelled email/password/session controls; keyboard and return focus; safe destination retained."
+    },
+    {
+      "id": "F-2082544b",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Auth \u00b7__sign-in \u00b7 deactivated.svg",
+        "sha256": "2924bdb57f6dbb73f29e1208ea92a4c878e3d6d7c1dcb5d24c2bc689d7be0b75"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/105-signin-deactivated-action-1440.png",
+          "sha256": "4db152a8589a0e173fc016253882370eece0654f9d8241436a8b7606a194b006"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/105-signin-deactivated-action-768.png",
+          "sha256": "ce7125ee10174bcc7e8af7972984e9dbda4bb94e086214864c2926ade06033bd"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/105-signin-deactivated-action-375.png",
+          "sha256": "e90af066209a6f7fc97b43ce7a781990036280dbb7044782450989a31b7ab39b"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/105-signin-deactivated-action-320.png",
+          "sha256": "29dee78ae9f3c562ad3821b2f6ee3f85e14b69648e99db0e3872a3eab3c8f330"
+        }
+      ],
+      "verdict": "accepted_locally_with_documented_exceptions",
+      "story": "Actual suspended account; focused error; Contact PSF action reaches the public contact route."
+    },
+    {
+      "id": "F-e631d354",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Auth \u00b7__sign-in \u00b7 unavailable.svg",
+        "sha256": "fec6af74a3214c9e611a32e1c87337e77f90a244147eb0f70278de4c7db300ac"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/104-signin-banned-action-1440.png",
+          "sha256": "3a9a08b4df6939c645129b0b85ab8d9c0e5cc12cb5b8d2008a9ea81b8046bfea"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/104-signin-banned-action-768.png",
+          "sha256": "3b72100c236c776d00a6cf566d81bb0a57318c8e85e034719c59ee0ab8dfd1f0"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/104-signin-banned-action-375.png",
+          "sha256": "bd5cb4b103155f875d6b9f441d9e4df562a07de140a5146a541b7a4d4fb5277f"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/104-signin-banned-action-320.png",
+          "sha256": "81a7f912e651b4008d0d218ce0a35d71fffd8ab9132613e27d749ce669f1af85"
+        }
+      ],
+      "verdict": "accepted_locally_with_documented_exceptions",
+      "story": "Actual banned account denial; contact action; no authenticated destination granted."
+    },
+    {
+      "id": "F-6527a5e8",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Auth \u00b7__sign-in \u00b7 lockout.svg",
+        "sha256": "5d79ccdc664ae505efc2f44b7ecdfe949b21274b4f275f5ec6588b2f874a17fa"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/100-signin-locked-after-1440.png",
+          "sha256": "730f1dac47de3d23f7f7fbed1d68efd8f9610b1950b9b0d054ef2615b486552d"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/100-signin-locked-after-768.png",
+          "sha256": "7599363bf0d4f5fc5857a0042d8bfee0d421e0b7b97c2fec875cf9b1ae7ef168"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/100-signin-locked-after-375.png",
+          "sha256": "16527604e1660aef32b10fd34541229bdd3c7bd3b870cabb5a66381551ac3a5b"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/100-signin-locked-after-320.png",
+          "sha256": "e67111d3e3eef9d71e581c439697a82cfb511d1bc6d5b5e5b098232913e3f7f6"
+        }
+      ],
+      "verdict": "accepted_locally_with_documented_exceptions",
+      "story": "Actual lock; optional code retry after expiry transitions to mandatory MFA; current code focus and blank Verify disabled."
+    },
+    {
+      "id": "F-05f07c65",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Auth \u00b7__two-factor \u00b7 Enter your code.svg",
+        "sha256": "ecdde1e9a37be0c87b2d2605bd4c384f88d35755bbe54e0ac8896ab66eb87f69"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/122-mfa-final-1440.png",
+          "sha256": "d5596c08bf18894949856dc7f77da54399dddb4ad51c72a60748fe4c5733b87d"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/122-mfa-final-768.png",
+          "sha256": "40a982725a2fb8fa72b31703577646bd303d049b5f0fa13100435020085851e1"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/122-mfa-final-375.png",
+          "sha256": "7e727731d357a6df57b02be4f13183cde8924ad3eb0258666da96ff6cc9dd0bc"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/122-mfa-final-320.png",
+          "sha256": "3b85a570a678c67b126e63721c0e7db2cff9406ef29963f74443bbb041e950b1"
+        }
+      ],
+      "verdict": "accepted_locally_with_documented_exceptions",
+      "story": "Actual password-to-MFA transition; code focus, pending/invalid state, disabled blank Verify, existing QA account sign-in."
+    },
+    {
+      "id": "F-b9a81086",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Auth \u00b7__two-factor \u00b7 backup.svg",
+        "sha256": "d6e4f75a475cb40a37e8423017be8871031f497152ccef9840493e6002bdcedf"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/123-recovery-final-1440.png",
+          "sha256": "e86b466348ba3265aa6377f92817b8ab31ff8b911369e457458d16f78d1380df"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/123-recovery-final-768.png",
+          "sha256": "c4420fe82cbd10905e506cd69b15712005cd9f30602d0f22ec4bde7965e138a4"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/123-recovery-final-375.png",
+          "sha256": "74104eb3fa9b8957fb580511409d877906fb72f8cb8197a32ed41df76aa67a38"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/123-recovery-final-320.png",
+          "sha256": "f5009fb093f51542db872ffaf69cbeac23bbc9b8e741746fee43a4948b9b5f1a"
+        }
+      ],
+      "verdict": "accepted_locally_with_documented_exceptions",
+      "story": "Recovery mode focuses its field; authenticating/back preserves the expected session guards; invalid/code format and API single-use checks retained."
+    },
+    {
+      "id": "F-2b69300d",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Auth \u00b7__forgot-password \u00b7 Reset your password.svg",
+        "sha256": "597ddae51af4a1d49ccf5029481937aa87da9f97b47f8234893f4f7c5efe8886"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/107-forgot-default-1440.png",
+          "sha256": "563e32f43c76ff8cee71ac212899408dd03382b3aa3b32b4f78cf64ec4097b89"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/107-forgot-default-768.png",
+          "sha256": "2ad625807c03c548cb97b2530403e0b60fc1c4f4ce324c9b0105001ab4801a0d"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/107-forgot-default-375.png",
+          "sha256": "a7f47a702463abc121f95c040764972369941616590b6d67260755fd5fda75c6"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/107-forgot-default-320.png",
+          "sha256": "0e5f2e90734ab8ec143d1741072cd99ad7ca2017fffad646aec5f8efe953b6c7"
+        }
+      ],
+      "verdict": "accepted_locally_with_documented_exceptions",
+      "story": "Default recovery layout and existing route; delivery/challenge confirmation is a separate open frame."
+    },
+    {
+      "id": "F-1df87659",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Auth \u00b7__reset-password_token= \u00b7 default.svg",
+        "sha256": "4bdd1ecd5b2a725f6a7ffcfa8f628dd81e6a63092f99d08494243bad045a7038"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/106-reset-valid-1440.png",
+          "sha256": "f73b48682c797306d5aa51e1aa939780ab64ab2ecaffc1b066748aa15776669b"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/106-reset-valid-768.png",
+          "sha256": "ec6ce05d26f7fcb75458e20d36711d1dd524afb1d126c12f25f90345e239a9b5"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/106-reset-valid-375.png",
+          "sha256": "8a5d8e1cc810588e7b5bdbebc61ef8b629edfc8162cbe784d2f920ae62154a49"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/106-reset-valid-320.png",
+          "sha256": "23f7d4db62393294b465b3d922de70a761132710a5eedb77b568a0cf4c40ceaa"
+        }
+      ],
+      "verdict": "accepted_locally_with_documented_exceptions",
+      "story": "Actual disposable valid reset token inspection presents labelled new-password controls; no new password entered by automation."
+    },
+    {
+      "id": "F-7ba13452",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Auth \u00b7__reset-password_token= \u00b7 expired.svg",
+        "sha256": "b7a3f5aec0a10affaa0c7a94d263d50ae2f10e82610454e4da8181bee37a8cd1"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/106-reset-expired-1440.png",
+          "sha256": "778e98fac33832e2fe6066fbd474d68bdd4b188d71d809767c76b93be786bd35"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/106-reset-expired-768.png",
+          "sha256": "ded41020c9efc30283a72a247c713962db381656292775c28372e9860971ae38"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/106-reset-expired-375.png",
+          "sha256": "98d55215c7a44406893eae3836a7f20be4fc28edfa303721397a7b9e65e980b2"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/106-reset-expired-320.png",
+          "sha256": "3f5e39414096d0aa1ca3b6df08593354cac453f13908f1f3e2e4a7de15f816da"
+        }
+      ],
+      "verdict": "accepted_locally_with_documented_exceptions",
+      "story": "Actual expired reset token shows the unavailable state; Request new link reaches Forgot password."
+    },
+    {
+      "id": "F-581347b4",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Public \u00b7__search_q=security \u00b7 Search results.svg",
+        "sha256": "b32b29e9a8186a80c2e480ec4d82b80d6a6a37d33f6b52418cc7120f4ec151f3"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/116-search-results-1440.png",
+          "sha256": "52cb6d37d40dec915a848be3a9322413409b299320ea0f3824a8e9260e984bbb"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/116-search-results-768.png",
+          "sha256": "3d1b7c6978e8fb5cf9d9544d81012a5424f5e71e877ddb856c9dd01024a1378f"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/116-search-results-375.png",
+          "sha256": "ea2d0c9e856fb43526609094a9aeca4eec3ccaea347967660a7253a61af65da2"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/116-search-results-320.png",
+          "sha256": "924bad0aa69f838e76aae5eb85c9445b78610575f03de925bcc74f2f1e5c32f5"
+        }
+      ],
+      "verdict": "accepted_locally_with_documented_exceptions",
+      "story": "Real security query, facets/highlights, native sort with unsubmitted filter preservation, clear/relevance recovery, page2 and result focus."
+    },
+    {
+      "id": "F-0c7722e9",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Public \u00b7__search_q=unmatched \u00b7 No search results.svg",
+        "sha256": "318e68db5612e524fe0918a18af39cb3130016d873058199688f2deef8d444b3"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/116-search-empty-1440.png",
+          "sha256": "a3c400caf99705672110d01200b377712fb11d4c87d82c4bc1528c916f967e81"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/116-search-empty-768.png",
+          "sha256": "e86c6d532ab147d152c0b25cb592526d3084018ca8df2e65fda9f621d86d4ec4"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/116-search-empty-375.png",
+          "sha256": "213b656d8d292c5019e6068fb85b944a57e370af1e36a0e9c83b8358329b3cb8"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/116-search-empty-320.png",
+          "sha256": "83df0fe9f1b1007decdfd3dd8b9caa5b21fb414de0561b9a0c30a49facfe1afc"
+        }
+      ],
+      "verdict": "accepted_locally_with_documented_exceptions",
+      "story": "Genuine zero-result query; reachable full-width recovery actions; sort and invalid-URL recovery."
+    },
+    {
+      "id": "F-ae56e929",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Public \u00b7__topics \u00b7 Topics.svg",
+        "sha256": "fbfe4e9fb792367dc35c52273e59adf7e6375596d4252e6f64df9cf3c03807d8"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/116-topics-1440.png",
+          "sha256": "edff5952620bba073403eafd30459855df2aebf0a4bd883f8ad87a30bf9ec34e"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/116-topics-768.png",
+          "sha256": "87723b4a29f94c662c8369cdfd2bf784e2c1b283c24d61f9e52ee0c37ee5af4b"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/116-topics-375.png",
+          "sha256": "2efe340e0cb4b0d7f07c092ad09da2b02e10d50993bca16475ee4ac4f7a14834"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/116-topics-320.png",
+          "sha256": "0035428b8f423a134259dfaeca67322da03278900b948284ba4e9a9dfc5c7110"
+        }
+      ],
+      "verdict": "accepted_locally_with_documented_exceptions",
+      "story": "Real publication counts and existing topic links; responsive cards and long headings; visible artwork loaded."
+    },
+    {
+      "id": "F-ea043ede",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Public \u00b7__topics__defence \u00b7 topic.svg",
+        "sha256": "b6740dfeb5859cc60f3c232d6bfd5f8b3ffff99f09b863fafdcbb59be4f8b0e0"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/116-defence-1440.png",
+          "sha256": "448c581ea975ec717a327404d1ca84e2cc6ba993345a62baed8d69afebd56d17"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/116-defence-768.png",
+          "sha256": "74ddd1a0aed1f8cc90f53775a77dd10ec8331f4d01bc38ce618b48007299b95d"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/116-defence-375.png",
+          "sha256": "86a365b43e55e50dd32885cb9aafd589a2da7025ba03de4cb47b983e1a8ab1f7"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/116-defence-320.png",
+          "sha256": "97a5eb3a73c493726152085afe8c5bd7264b0a5f3ac36f28669ec1ccd2472d0f"
+        }
+      ],
+      "verdict": "accepted_locally_with_documented_exceptions",
+      "story": "True unfiltered count, active sections, featured/live stream, filters and scoped measured Most read before top100 limit."
+    },
+    {
+      "id": "F-66a2e8ad",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Public \u00b7__topics__defence__sea \u00b7 subtopic.svg",
+        "sha256": "15133cecb8dbceebda1433be0e5faca565a0c56a4aca55aa8d8b3d3df8c01aec"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/116-sea-1440.png",
+          "sha256": "380f9b65ca68a2265cdc7b170b16f1773793598fe598f0efecf6e8b23e1a05f2"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/116-sea-768.png",
+          "sha256": "0606200a0888e47338efc0f8a3d8655c8cfc379fc9ce1f51eeeca33ea1dc6339"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/116-sea-375.png",
+          "sha256": "4691c1aa619cc7e9cddca29986a9c11595e6701e5f87f154aaf4e680301cf191"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/116-sea-320.png",
+          "sha256": "1d0e257771aa6525e34228732196093b98f57dde8ef18f413651562c3c4dd89c"
+        }
+      ],
+      "verdict": "accepted_locally_with_documented_exceptions",
+      "story": "Subtopic breadcrumb/title/description/count; current active chip, scoped publications; ranking hidden when no real in-scope measurements."
+    },
+    {
+      "id": "F-f852fb3f",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Public \u00b7__about \u00b7 About PSF.svg",
+        "sha256": "f1f86ec2a0acfeaa9cf98be71e1c3453da3adbb68a7aa284f3a2ce353f4af50b"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/116-about-1440.png",
+          "sha256": "866d7dde72ef9c436772431202a7afd1ba270129bb6d46473a4d7cab3289a607"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/116-about-768.png",
+          "sha256": "c5b86221bdbf537638e3822f6df193e236c87e82691273e76278f87140752d10"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/116-about-375.png",
+          "sha256": "5eab3365f881aa17096b63d89415b11fc8b37a2c67dbb4bf8c323a18468e5d93"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/116-about-320.png",
+          "sha256": "2d75da1fd60bcb95d0df90b197743e86fb75fd70f35edba1e6d8df66ab962319"
+        }
+      ],
+      "verdict": "accepted_locally_with_documented_exceptions",
+      "story": "Source mission/identity hierarchy and boundaries; approved facts retained, unsupported timeline/funding claims remain gated."
+    },
+    {
+      "id": "F-0d436a68",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Public \u00b7__publish-with-us \u00b7 Publish with PSF.svg",
+        "sha256": "bd112d88c2070da2c8cb9e56f93394fa28324703f685bd59d07e8fa43e4e248d"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/116-publish-1440.png",
+          "sha256": "f569452eadaf2716516bca0a1e0cf806c133ddabdf6504fd8c2c28799d7822b4"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/116-publish-768.png",
+          "sha256": "d6b0573dbae13d69306f83276aa0acd3b848e9bb173ba80a23214c978d36bd22"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/116-publish-375.png",
+          "sha256": "1d8ac8da25ff31bf96e71cd9fffc3fbf1a839bc67b6b1acb34a3f9284a913fbd"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/116-publish-320.png",
+          "sha256": "50fc0ee876e967070343ea08be06bb3d4c163e57a7426726107ab227dd7323ef"
+        }
+      ],
+      "verdict": "accepted_locally_with_documented_exceptions",
+      "story": "Source primary actions, track typography/spacing, FAQ pointer and Enter toggle; closing actions and contributor agreement route."
+    },
+    {
+      "id": "F-9f034a34",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Public \u00b7__authors__amina-farooq \u00b7 Amina Farooq.svg",
+        "sha256": "2920437fdb709bea44856a6d5160b9f1be7f32eaa7964b9be1ced05839e29968"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/112-author-final-1440.png",
+          "sha256": "c5b14e86e1dfd349505e8b95a682e66ec735dfaf841180e5db3e46ecc905c816"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/112-author-final-768.png",
+          "sha256": "9296b906890db7127aaadb3967541acfe25305a7f5691662392aa2b7e3b97b95"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/112-author-final-375.png",
+          "sha256": "aa5dbdd75640dc83c500d3babe57e2966d27ed01b710f36a357b3f252c19528f"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/112-author-final-320.png",
+          "sha256": "f1c41f2b4cbd99b63a0d713b9c4f5fd08dfaf0a8b9219634de597a2f2f702ef3"
+        }
+      ],
+      "verdict": "accepted_locally_with_documented_exceptions",
+      "story": "Public author circle/title/serif biography, factual byline, work counts and tabs; private author education/contact/link restrictions remain enforced."
+    },
+    {
+      "id": "F-26b8adcd",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Portal \u00b7 profile \u00b7 Profile.svg",
+        "sha256": "516cdba5d226a541cf4579b193da8c7138bb2e41fb8d5707e4f66979869b178c"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/115-profile-source-1440.png",
+          "sha256": "7452020b454a6474d2ff1fddbc4f956432039cacb9156a31a94e1d04808f3f2e"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/115-profile-source-768.png",
+          "sha256": "724898c7eee47d585434470ce97fb0aac220550de60cbfcca4d9755500c26a0a"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/115-profile-source-375.png",
+          "sha256": "e8865fafcabcda78e1263368cb57a175ed834d9a474cd02da946d66a6525f5d2"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/115-profile-source-320.png",
+          "sha256": "f3e4d49fc2e1a6e1e126324cf24225b4085faf4282ee3fa5b18e75bc7a105ce0"
+        }
+      ],
+      "verdict": "accepted_locally_with_documented_exceptions",
+      "story": "Source grouped cards and live public projection; actual chooser/crop/rotate/scan/save/reload/remove, anonymous private photo404, live unsaved fields, keep/discard, API outage and focused retry."
+    },
+    {
+      "id": "F-36249aff",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Portal \u00b7 profile-preview \u00b7 Public profile preview.svg",
+        "sha256": "15a4b5b8de303437d319c98659c9eceb85f5d59a624900ea8fc34904b25d11b8"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/133-preview-final-1440.png",
+          "sha256": "a6086e907cf583d7c47f2273779bc512bc3abc9d51c41424d7b73fbfe31b545e"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/133-preview-final-768.png",
+          "sha256": "540e88920fa5347f2cc52c2df97c52f87e9e33272222869f3d8e8898e27d4883"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/133-preview-final-375.png",
+          "sha256": "63ea1e039b53ceb98efcf641515c843947debadd8e43c63ef01955cb1606ce52"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/133-preview-final-320.png",
+          "sha256": "4ac899fa1c483dac3ccc8267987c6b00bf1ed157fe1265bf982ea4d9635cbbc0"
+        }
+      ],
+      "verdict": "accepted_locally_with_documented_exceptions",
+      "story": "Named workspace heading, return action, single main heading, saved-only private projection; ineligible preview never creates a public author URL."
+    },
+    {
+      "id": "F-b86eda10",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Portal \u00b7 account \u00b7 Account.svg",
+        "sha256": "6789b8e0c5b95f50c4cb198e8733db9145328f46fbf8cf82f52d5263171f2dfe"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/132-account-final-1440.png",
+          "sha256": "99dbac2e9acd1eedbbdc90a106c25230874315c2f857bdf9cf074a629771bec6"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/132-account-final-768.png",
+          "sha256": "7bd9410c5a73a1ba0761264408d22f331fb5200adf631b0e4299f9eae5ba27ea"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/132-account-final-375.png",
+          "sha256": "60b8d88b9e4da438813c6e951cd2104318fe6a3fae7b7626813c52de78b629fc"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/132-account-final-320.png",
+          "sha256": "6503f34b5a7bafa240dfc573c99c699a31be23f873b164bd8b9307dc3b9548b7"
+        }
+      ],
+      "verdict": "accepted_locally_with_documented_exceptions",
+      "story": "Source email/password/MFA/session/data cards; all four reflows; mandatory MFA-first state retained. Existing65 account-security regressions cover actual credential/session/CSRF constraints."
+    },
+    {
+      "id": "F-6437b64d",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Admin \u00b7__admin__users \u00b7 All users.svg",
+        "sha256": "362aba2ec90f06857f2a4d11bc34896f24ed8ea081948dabc7c8fc584e660b86"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/134-users-final-1440.png",
+          "sha256": "f14a25901acaade8887ca44ed1139ed5871ea326975caf639b2b7fa70e6792c0"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/134-users-final-768.png",
+          "sha256": "9cf6310a4b0e1f22f0e29ac0a3d943b434ff3b750c182ecc133fd1a12e221d3d"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/134-users-final-375.png",
+          "sha256": "a5912861d458e5edcfb55fd241aa46b8b2be8c1297821f771d9f622f2accb5d1"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/134-users-final-320.png",
+          "sha256": "e4ffe36651195e3bc03d308cfdabbbec5710ddcb0dde4543fbc0f911891a7481"
+        }
+      ],
+      "verdict": "accepted_locally_with_documented_exceptions",
+      "story": "Source compact combined toolbar, stable labels/columns/presets, conditional bulk selection, native keyboard horizontal scrolling and no root overflow.144 directory checks retained."
+    }
+  ],
+  "sourceFiles": [
+    {
+      "path": "frontend/src/components/auth/SignInForm.tsx",
+      "sha256": "684647d0af3f4e5d310152a596578189c68551685b0c5a566b5a276bb3b57348"
+    },
+    {
+      "path": "frontend/src/components/auth/AccountPanel.tsx",
+      "sha256": "e0edc13f88e00881a87e3250fee102f7bacf637b077b9f9848657dd6bacd3e29"
+    },
+    {
+      "path": "frontend/src/components/AuthorProfile.tsx",
+      "sha256": "03faf39d4ef93093f1bdde8f5f028e6a1c3c011ea53cd6bdc14e9bd374316194"
+    },
+    {
+      "path": "frontend/src/components/PageParts.tsx",
+      "sha256": "008c4c6767c0b717ed258e49eff891a4cf6aebd4b6fd1ac401c5385d8be6f9ca"
+    },
+    {
+      "path": "frontend/src/components/TopicView.tsx",
+      "sha256": "20bcfdad79d0e488a9e13ffcdeeb7691dec98449951f8dd3383cc0180a99b60a"
+    },
+    {
+      "path": "frontend/src/components/PublicBrowse.tsx",
+      "sha256": "2f732d4acf8a55101a6c8df9afb223fef51e939150ec5ae02dc35d6b94ceba22"
+    },
+    {
+      "path": "frontend/src/components/SearchSort.tsx",
+      "sha256": "cfe1168105edb3ceaff7d76733fdca577b82cb21e59cd64ef00b42c2e47e311d"
+    },
+    {
+      "path": "frontend/src/components/MostReadSidebar.tsx",
+      "sha256": "3b22225077517525a1a9d6ad11579bb6cacd79cf10cc2fe160435d6c71c0ff40"
+    },
+    {
+      "path": "frontend/src/components/workspace/ProfileForm.tsx",
+      "sha256": "a3cd229ace17cb50445431f77fc2323937d17cf60912a70647307dc858f92970"
+    },
+    {
+      "path": "frontend/src/components/workspace/ProfileFields.tsx",
+      "sha256": "b8cb14b427b91c895bc17756e8cdddc9565d8391dd085f6300bf7c76034d7bb4"
+    },
+    {
+      "path": "frontend/src/components/workspace/ProfileLivePreview.tsx",
+      "sha256": "ea9007299dd05a26bb672240fa1e1eafb31a07a93d27b1133a07dafe8c335f5e"
+    },
+    {
+      "path": "frontend/src/components/workspace/ProfilePhotoField.tsx",
+      "sha256": "14fde5e0715923213f55a912cb17bb105d4695abe37a9ce56da825cdfb009cf0"
+    },
+    {
+      "path": "frontend/src/components/workspace/TableViewControls.tsx",
+      "sha256": "6be4a2d6268ae1d771eb76140d9a885241d55dc75d9835daa1ffbcfc3dbd71b6"
+    },
+    {
+      "path": "frontend/src/components/workspace/WorkspaceShell.tsx",
+      "sha256": "554b3fd182c6debed3c7d4a11ba5918335c79fc93d5676426a31aaccfe75ba29"
+    },
+    {
+      "path": "frontend/src/components/workspace/WorkspaceTabs.tsx",
+      "sha256": "f9c950cb6f22c6cecdaefe03edf3cc74cb31cedf23d26b03b2f307eee6eb5b0f"
+    },
+    {
+      "path": "frontend/src/app/portal/profile/preview/page.tsx",
+      "sha256": "49ae59a1be3b2c5c47065c3e80e1815fda9fb4824fb62b9c1c3dd132c3293214"
+    },
+    {
+      "path": "frontend/src/styles/base.css",
+      "sha256": "122eef68c0790959541a516617f8bce1e140e1069aa116eb7cf45b16a3869014"
+    },
+    {
+      "path": "frontend/src/styles/auth.css",
+      "sha256": "9ef691ca0769e7de783b571c0def46fd8fe45555a7dc21ce2f8507cb1ae09f56"
+    },
+    {
+      "path": "frontend/src/styles/author.css",
+      "sha256": "9e256bd0a651e91d3a4ab34c016f1ad133214bc5488fabd92b75fe53c6c918e9"
+    },
+    {
+      "path": "frontend/src/styles/publication.css",
+      "sha256": "c06fba7712ad848b6c8cd6163bcfc2ecc1f17eeb76a407fde3dfaff91d613e3c"
+    },
+    {
+      "path": "frontend/src/styles/workspace.css",
+      "sha256": "e81e803e2d4450f5f6f7fac1750059715b524ae7bb4c683e28d70681fdd355f3"
+    },
+    {
+      "path": "frontend/src/styles/reading.css",
+      "sha256": "59b63401eb67e6b9e7d468a6350d7081e34240f33725e41ed0e0309f7596b8b6"
+    },
+    {
+      "path": "frontend/src/components/info/InstitutionalPages.tsx",
+      "sha256": "c338e4cea6001bc068b94f23890ed8b8778cd08e98b42fe679653626aa1e011b"
+    },
+    {
+      "path": "frontend/src/components/info/institutional.css",
+      "sha256": "9ecfa2a68480a54f317c3661ebb15e2e3357be3ee93dbef0733eb666aaaf317a"
+    },
+    {
+      "path": "backend/src/server/readership.ts",
+      "sha256": "67b9f2a6690d47235a86b2ad578122d9244288332583be701e153d0a9f217360"
+    },
+    {
+      "path": "backend/src/app/v1/most-read/route.ts",
+      "sha256": "26435d6d237e578ef9790c21a2cf96afd324beed2142a209ad3ea0e83e4b7d47"
+    },
+    {
+      "path": "shared/profile-preview.ts",
+      "sha256": "dd7114b76147b1d1dcb1a8de18892c218d07b81ec5a0c30c379eb3e7c9c37432"
+    }
+  ],
+  "viewports": [
+    [
+      1440,
+      1024
+    ],
+    [
+      768,
+      1024
+    ],
+    [
+      375,
+      844
+    ],
+    [
+      320,
+      500
+    ]
+  ],
+  "browser": "in-app WebKit with measured actual viewport and native input",
+  "exceptions": [
+    "Use current approved PSF content, original article dates, actual results/counts, role-dependent navigation and truthful artwork fallbacks; do not copy fictional source people/statistics.",
+    "Touch actions remain at least44px on narrow/coarse-pointer screens; stronger native input borders are kept for contrast.",
+    "Blocked/locked sign-in provides actionable recovery and preserves MFA; invitation identity is never disclosed by an email-only probe. The source lockout wording is replaced with precise bounded guidance.",
+    "Private preview has an explicit saved-only notice and never exposes education, email, credentials, internal notes or an ineligible public URL.",
+    "All operational directory columns are retained in an explicitly keyboard-scrollable region rather than compressed into illegible cells.",
+    "Public About facts, licence/timeline/funding/editorial approvals and real providers remain independent launch gates."
+  ],
+  "verification": {
+    "publicBrowse": 95,
+    "search": 348,
+    "rankingScope": 37,
+    "readership": 264,
+    "directory": 144,
+    "profiles": 166,
+    "publicProfileProjection": 30,
+    "accountSecurity": 65,
+    "productionLoginWithIsolatedProviderFixture": 56,
+    "allFourTypechecks": true,
+    "apiAndWebsiteProductionBuilds": true
+  },
+  "additionalProof": [
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/lock-expiry-focus-proof.json",
+      "sha256": "24e4d2fb6cddee4d0a91f201dbea6ae8136438355577d16e5e3ed374f0d3be95"
+    }
+  ],
+  "productionChanged": false,
+  "indexingEnabled": false,
+  "previewEnabled": false,
+  "archiveRows": 421,
+  "archiveChecksum": "21dcaaaa3dc99f3940f35f8deb3b2297",
+  "remaining": [
+    "Other signup/invitation/credential/OTP/provider states and all other named Open frames retain their individual gates.",
+    "Full platform E2E, current feature CI, isolated HTTPS staging, operations, independent review and production promotion are separate."
+  ]
+}

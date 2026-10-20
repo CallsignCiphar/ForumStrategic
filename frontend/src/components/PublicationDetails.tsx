@@ -2,7 +2,7 @@ import {PublicationSources} from "./PublicationSources";
 import type { PublicationRecord } from "@psf/contracts";
 
 export function PublicationIntro({record}:{record:PublicationRecord}) {
-  const Findings=record.kind==="report"?"ol":"ul";
+  const Findings=record.kind!=="research"?"ol":"ul";
   return <>
     {record.kind!=="article"&&<section className="publication-detail"><h2>Authors</h2><ul className="publication-authors" role="list">{record.authors.map((a,i)=><li key={i}><strong>{a.name}</strong>{a.institution&&<span>{a.institution}</span>}{a.orcid&&<a href={"https://orcid.org/"+a.orcid} target="_blank" rel="noopener noreferrer">ORCID {a.orcid}</a>}{a.corresponding&&<small>Corresponding author</small>}</li>)}</ul></section>}
     {record.takeaways.length>0&&<section className="publication-takeaways"><h2>{record.kind==="report"?"Key findings":"Key takeaways"}</h2><Findings>{record.takeaways.map((text,i)=><li key={i}>{text}</li>)}</Findings></section>}

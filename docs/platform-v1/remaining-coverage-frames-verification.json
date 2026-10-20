@@ -1,0 +1,252 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "checkedAt": "2026-10-20T21:45:18.340401+00:00",
+  "freshUntil": "2026-10-21T21:45:18.340401+00:00",
+  "environment": "isolated-local-production-builds",
+  "baseRevision": "ef2967e9367706a2c39934e5a9f51c10d0d8a6ea",
+  "acceptedFrames": [
+    "F-46bd18ac",
+    "F-48aaf800",
+    "F-e2bcf676",
+    "F-f2d69781"
+  ],
+  "frames": [
+    {
+      "id": "F-46bd18ac",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Public ·__global-watch · Global Watch.svg",
+        "sha256": "c6bec61f57b6055b63cced1016d184af93d7d367a0a9c7dad69f94060123426e"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/151-recorded-global-globe-1440.png",
+          "sha256": "b64a34f982653b85f1203baff0ce332e63e1d86b3e7164b92cc4f325a332a2ca"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/151-recorded-global-globe-768.png",
+          "sha256": "c19e471315871c2206b0534ddcfe09d8dc4489f50fe0922054250bf3dd65fa63"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/151-recorded-global-globe-375.png",
+          "sha256": "4a221f33521f61375deb55e66e3c0a4507dc25147beec83473a955ece719bc42"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/151-recorded-global-globe-320.png",
+          "sha256": "33821baf8b1a1839dd0cbd1c9ceb4c6e2d11ecee0da5f3ad0d29de04ae2fc904"
+        }
+      ],
+      "verdict": "accepted_locally_with_owner_globe_and_data_accessibility_exceptions"
+    },
+    {
+      "id": "F-48aaf800",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Public · global-list · Accessible coverage list.svg",
+        "sha256": "1cd63fc60a1d81130dcf12a811c82c9d5790f4d040590e65331f517a36cfb6a7"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/152-recorded-global-list-1440.png",
+          "sha256": "9c6d65f88a241f4899da7aaafda4ca6f719748b3efd4dbc4a3026c7e1d10cc78"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/152-recorded-global-list-768.png",
+          "sha256": "262896f6d21bdbcceb4b6432fc0dc295356184f8997c50dfbdb564e9a349a50f"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/152-recorded-global-list-375.png",
+          "sha256": "43d4e6832fe8e4bd00dbaf33be8e53a99057f3a67e293160745b6c3eb9a91f11"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/152-recorded-global-list-320.png",
+          "sha256": "33821baf8b1a1839dd0cbd1c9ceb4c6e2d11ecee0da5f3ad0d29de04ae2fc904"
+        }
+      ],
+      "verdict": "accepted_locally_with_owner_globe_and_data_accessibility_exceptions"
+    },
+    {
+      "id": "F-e2bcf676",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Public · global-location · Islamabad selected.svg",
+        "sha256": "c0a737a737d389491bc04b4d459901bc57f0f7f25df461a66de83f4351645976"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/153-recorded-global-location-1440.png",
+          "sha256": "29b8b8d4421814440544f20bb35ea1c6d5a443ef9d127c2e60ad7adcd810ec4c"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/153-recorded-global-location-768.png",
+          "sha256": "f0f7b14823c2b02605942a27d5af174d687f4dfdd3096980a52cd515ecede6e3"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/153-recorded-global-location-375.png",
+          "sha256": "fe253244ec9768b994b83c3a3fa93c648eb4659214c2c558ac7a6de07153e08b"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/153-recorded-global-location-320.png",
+          "sha256": "0b8adc8d1466b6c98932bb11dcecdb43d1b1efee0922164121e36b184637dcbc"
+        }
+      ],
+      "verdict": "accepted_locally_with_owner_globe_and_data_accessibility_exceptions"
+    },
+    {
+      "id": "F-f2d69781",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Public · global-empty · No coverage in period.svg",
+        "sha256": "78b9385d784f466711ea3fa6db2833f8caedbcb95bece66b8f1b4819b7df39ed"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/154-recorded-global-empty-1440.png",
+          "sha256": "b77d96743fa283155785bb4853297e4e81e8791e1b16109ccbe16f829dcd3859"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/154-recorded-global-empty-768.png",
+          "sha256": "5039be1d1b8f8b8a4d1638d395f4684d53e264bd09f5676b1fb2301aa8b1656f"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/154-recorded-global-empty-375.png",
+          "sha256": "c5d451eaf7b9e284ebcd98c0d90303f91433506d9244042ad8158fed009d05b8"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/154-recorded-global-empty-320.png",
+          "sha256": "617fc09df60a74dd249841fe72514e0f95b94ec9ab5e37ad8b1de9d20f677d98"
+        }
+      ],
+      "verdict": "accepted_locally_with_owner_globe_and_data_accessibility_exceptions"
+    }
+  ],
+  "sourceFiles": [
+    {
+      "path": "frontend/src/components/coverage/CoverageExplorer.tsx",
+      "sha256": "7bd49931274104cf89f94765b84c12ea035be3ab9eac1624ebe1cff8435271f0"
+    },
+    {
+      "path": "frontend/src/components/coverage/CoverageGlobe.tsx",
+      "sha256": "69fdbc06f939eba535f4843ec80a31e4a5f26f28da35e94b4b580e209aba6ca5"
+    },
+    {
+      "path": "frontend/src/components/coverage/CoverageFilters.tsx",
+      "sha256": "7b9e020a79d7b387a57acb65e1c5df1ad4fa7778af34463e4a563c5e93b30eaf"
+    },
+    {
+      "path": "frontend/src/components/coverage/CoverageDrawer.tsx",
+      "sha256": "d8df13ecec70694bd08e4e856b0d6f6e89fa4b057cb33020ce1c181e71495b05"
+    },
+    {
+      "path": "frontend/src/components/atlas/Globe.tsx",
+      "sha256": "529881888e5f4430bcedcb3d178b6aa5f69b93cefdd17abe751ab82bf46e27e1"
+    },
+    {
+      "path": "frontend/src/styles/coverage.css",
+      "sha256": "f9017f9e4a48fa5cfb167bd6f40d2cb2b192d34ead17e0fab5d10bc3c7f00584"
+    }
+  ],
+  "additionalProof": [
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/globe-final-pause-return-proof.json",
+      "sha256": "e119ef3ec87cf920a7c66e71de1a1e149393a57a24ee41e57520955108ddbc67"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/coverage-view-url-race-before.json",
+      "sha256": "d312776206693172a7bdd80a9e39333961060a267965c98cd70dcf7337499098"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/coverage-view-url-race-after.json",
+      "sha256": "0f1965576c954479db4a8fa7d24274fc90452cb5c88634ac245cc2ba14d1f025"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/global-sharing-fullscreen-proof.json",
+      "sha256": "4eb19d9208de9254fe5f23970a5ba0d28a17841b0b7fc8ee8a229df378604eaa"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/223-coverage-component-globe-1440.png",
+      "sha256": "4f4dc53813b1ef00687c785d535f6bcb9f9a26427f0a80906a9ee58da5e5b5dc"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/223-coverage-component-globe-768.png",
+      "sha256": "bec5e1d87b02a9452f7db62fdc9309cefaf14ee79d9b465550c0abd23b0e1876"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/223-coverage-component-globe-375.png",
+      "sha256": "a71fd8106f03fc6b289d5f31948d289c541a8678fc2af6e8f2f0c76386b627a9"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/223-coverage-component-globe-320.png",
+      "sha256": "3f2efc79050bbb64369c1f450787cc8fb71b4cd64d71daf1a9b55fc61c77b8e5"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/225-coverage-readable-list-1440.png",
+      "sha256": "f633d4b893d106257de6d2c8e58a8acf4589f518065f8b42662011a1248b25be"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/225-coverage-readable-list-768.png",
+      "sha256": "4d0f16bd4f05deb4d04b2920ef210b027257ec83ac63adc9ca05dd6866877b17"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/225-coverage-readable-list-375.png",
+      "sha256": "1659baed44f7e0d821e7887f55522488239c5858da74be2f689436adb7baff1d"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/225-coverage-readable-list-320.png",
+      "sha256": "843626c0469fe0fad91c8506755b3ae56a154a19c5efca8bfcf829aaa06e809f"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/coverage-readable-list-keyboard-proof.json",
+      "sha256": "f9ea4e2cad2036add55740d5200d8e3a2a9abdcdd60717344709ef6f5f1829eb"
+    }
+  ],
+  "viewports": [
+    [
+      1440,
+      1024
+    ],
+    [
+      768,
+      1024
+    ],
+    [
+      375,
+      844
+    ],
+    [
+      320,
+      500
+    ]
+  ],
+  "stories": [
+    "Pause at longitude-57.2918/latitude18/zoom1 preserves the exact current camera; list→Globe returns the same paused camera.",
+    "The hidden visited globe is both hidden and inert. List-first visits do not mount it or eagerly request geometry.",
+    "Source hierarchy, summary/rules and current coverage/list/empty states have zero root overflow at all four measured widths.",
+    "Actual all-time public fixture supplies one confirmed Islamabad location with the original12 June2023 publication date; Last30 days is genuinely empty.",
+    "Native date filter apply, immediate view change and final URL/visible-mode agreement pass after the observed pending-navigation race was corrected. Dependent controls cannot race the pending filter response; camera controls remain separate.",
+    "The real location drawer fits320x500, keeps44px country/copy actions within the viewport and supports internal content scrolling. Escape closes it and restores focus to the selected Islamabad row.",
+    "Actual location Copy action changes to Link copied. Supported fullscreen entry presents Exit fullscreen; exit restores the Fullscreen control.",
+    "Genuine empty state recovers through Explore all-time coverage without inventing recent publications or location metadata.",
+    "Actual lower-fold globe/list components captured at all four viewports; table heading remains286px wide, table660px; nativeArrowRight scroll33px, zero root overflow. Earlier151/152hero-only captures are supplemented, not treated as proof of the lower component."
+  ],
+  "exceptions": [
+    "Retain the owner-preferred interactive globe instead of the rough flat-map placeholder. The supplied source people/counts/dates are examples; actual confirmed public data and original dates remain authoritative.",
+    "Only publications with confirmed coverage locations are mapped. Unassigned original archive geography is not inferred or silently confirmed.",
+    "At narrow widths the reference desktop drawer becomes an accessible viewport-bounded dialog with reachable bottom actions; tables retain keyboard horizontal scrolling.",
+    "Rejected150-prefixed intermediate captures intentionally record a list URL/Globe state mismatch; they are not visual acceptance evidence. Post-fix151–154 captures replace them."
+  ],
+  "verification": {
+    "websiteProductionBuild": true,
+    "allFourTypechecks": true,
+    "legacyPortalBuild": true,
+    "legacyCmsBuild": true,
+    "earlierScopedCoverageApi": 110,
+    "archiveRows": 421,
+    "archiveChecksumUnchanged": true,
+    "coverageApi": 110
+  },
+  "remaining": [
+    "Fresh combined API/crawl/CI and owned fixture cleanup follow the current browser batch.",
+    "Physical-device/assistive/staged/provider and remaining exact-frame gates remain open."
+  ],
+  "productionChanged": false,
+  "indexingEnabled": false,
+  "previewEnabled": false
+}

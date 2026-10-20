@@ -1,0 +1,718 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "checkedAt": "2026-10-20T21:34:09.944787+00:00",
+  "freshUntil": "2026-10-21T21:34:09.944787+00:00",
+  "environment": "isolated-local production builds",
+  "baseRevision": "ef2967e9367706a2c39934e5a9f51c10d0d8a6ea",
+  "acceptedFrames": [
+    "F-3c8b414c",
+    "F-9ce6edba",
+    "F-acf9fd4e",
+    "F-7f586771",
+    "F-cc3fb953",
+    "F-7f147d20",
+    "F-69955e1d",
+    "F-49626ee1",
+    "F-a7fd2f7f",
+    "F-c4dd2131",
+    "F-7ca0c3d6",
+    "F-48744fce",
+    "F-c5053423",
+    "F-b8f0f1ce",
+    "F-d7f9cf29",
+    "F-1eb71b8a",
+    "F-30021f35",
+    "F-7acce7b3"
+  ],
+  "frames": [
+    {
+      "id": "F-3c8b414c",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Public ·__articles__maritime-domain-awareness · Understanding maritime domain awareness.svg",
+        "sha256": "6e6d841c3cf6ad13cb50b3f975530ff6002e311db5d93a2f1671c833ae914db3"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/221-article-reader-final-1440.png",
+          "sha256": "54ada418bb2dd3f58895941ce1f53acc1c38f77c86173802a607320558a9948a"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/221-article-reader-final-768.png",
+          "sha256": "93aac0edc95e7b168d7f7436e4d8f04f5e8e3da3f6dabad8bad487e4b9a9c2f9"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/221-article-reader-final-375.png",
+          "sha256": "86a32f5dbc8bc18e79a47700fb85279e32990431266dfd606e5257ac296f5844"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/221-article-reader-final-320.png",
+          "sha256": "ff48b82f9366a3e6c8d6ccdab7e61d9aa85064f2074fc16126c45eb439f7a1a9"
+        }
+      ],
+      "verdict": "accepted_locally_with_documented_exceptions",
+      "story": "Public article typography, ordered takeaways, bibliography, byline/privacy projection, keyboard table scroll and share sheet."
+    },
+    {
+      "id": "F-9ce6edba",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Public · article-correction · Corrected article.svg",
+        "sha256": "6308a7b59703b799218c3b57a51a2b5fe7269e4d18b2578d5e9eab8ef1eb1d5f"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/222-corrected-reader-final-1440.png",
+          "sha256": "96114dfc5b6d0197e8d94d4058b54c6877c519dc1982661cf758c96fd4e47c55"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/222-corrected-reader-final-768.png",
+          "sha256": "5a3dde5dfa94fc8d6703c6caedc3fe74520d0362d5b9bbae96fc3b37209d1212"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/222-corrected-reader-final-375.png",
+          "sha256": "1ee71ae85feba3e9c6d7ed0368effa613916df5f2f4a4495b05d5b6af6492463"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/222-corrected-reader-final-320.png",
+          "sha256": "6b48c996b6782a55a3d2b676195d08ce4a473448f8a3020a07920fa0b7fa45d7"
+        }
+      ],
+      "verdict": "accepted_locally_with_documented_exceptions",
+      "story": "Actual dated correction precedes title; original12June2023 publication is preserved; correction-record navigation and mobile sharing pass."
+    },
+    {
+      "id": "F-acf9fd4e",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Portal · overview-first-login · Overview.svg",
+        "sha256": "49c8ceef86cf685fd73e1a5b8c355294bfdd026a8da81d9e5ea26ceac10670e7"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/207-first-login-final-1440.png",
+          "sha256": "0849390ee90158511bed1f7c0533e03163d6e38fe9806f2a226c65c9cee88bae"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/207-first-login-final-768.png",
+          "sha256": "8af7178e1ee99a0fc3b36b1fe0caeba02e20d561f051b593045eec4e0d8e906d"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/207-first-login-final-375.png",
+          "sha256": "c217c76c9f89f76e3eb6f8bd6aea7107b76301bb216c4c3008c830a89e7d14a3"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/207-first-login-final-320.png",
+          "sha256": "be012757aefd9ea7f8a1ee83acebb1cefa765efd180e02b7811eb8771be4b69a"
+        }
+      ],
+      "verdict": "accepted_locally_with_documented_exceptions",
+      "story": "Compact first-login checklist; real Article Writer role; dismiss and account-menu reopen preserve focus; no legal acceptance submitted."
+    },
+    {
+      "id": "F-7f586771",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Portal · overview-writer · Article Writer overview.svg",
+        "sha256": "ef415f5793ce6d34b5571b62cab5351461c7c180a9ed6bef00a1e472231db314"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/206-writer-overview-final-1440.png",
+          "sha256": "baf267038bc8c551f7b0be244197240d4798f3923c7a79e14381bdee4d4e6dc0"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/206-writer-overview-final-768.png",
+          "sha256": "0ff69b21d0d8a17cfb23cd0854dec948f76ceffd2c8232c4054bdc29f3e4a142"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/206-writer-overview-final-375.png",
+          "sha256": "a5eba14c0be210d36964cc890335abe25b00d513150f9e06271319b717adcf14"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/206-writer-overview-final-320.png",
+          "sha256": "26220cfae9fb2a589af34b5c1bd20cb01a066e8f12877049de82d93d9858f483"
+        }
+      ],
+      "verdict": "accepted_locally_with_documented_exceptions",
+      "story": "Six authoritative KPI cards, complete30/90PKT series, period geography/top content, actual outage/error/retry/focus and real quick-create permissions."
+    },
+    {
+      "id": "F-cc3fb953",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Portal ·__portal__articles__new · article.svg",
+        "sha256": "6bba4b760e8f3ad985719b16ce9df6c1611f4b9b1c3f3e8c0076b2626d277e40"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/198-new-article-editor-1440.png",
+          "sha256": "204d9942fe76c5930a0ca26a352e042c9a21dccafe6f3f5d4a7242757dc612a6"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/198-new-article-editor-768.png",
+          "sha256": "5a447f347c609b2c0654f2633b13dc987d96730ac5ef16f5efd3b68aebce0fb1"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/198-new-article-editor-375.png",
+          "sha256": "d6f658a0ad9c322b21d23a1471b13552d6172cfacbfd7b40152c3d38549ea88d"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/198-new-article-editor-320.png",
+          "sha256": "4edf00301eb944f5bcfa484e3342f33197d3b8403eeeea3ba0241c3dd2953a66"
+        }
+      ],
+      "verdict": "accepted_locally_with_documented_exceptions",
+      "story": "Blank article editor and populated final197 captures; long title autosizing,44px mobile validation links, H2/H3/H4 and save/preview/version restore."
+    },
+    {
+      "id": "F-7f147d20",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Portal · article-changes · Article editor.svg",
+        "sha256": "68139017f64fa3f0f554fe93d21894f3eea3952a7872aae1bfc4bee8d46d7ba6"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/208-article-revisions-1440.png",
+          "sha256": "44435cd795550804a94169b569e96b62ea1fca32da0cdbcedd7e90597f0f1120"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/208-article-revisions-768.png",
+          "sha256": "8590c9ecfdd1edd23cb57bf5e7c340a3f7c42ee60b041a7e0cedb0393fffb4cb"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/208-article-revisions-375.png",
+          "sha256": "6c6ee5b95b7253167d445021e0f3663cc5f096cb5528e5d7f774e078b544cbec"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/208-article-revisions-320.png",
+          "sha256": "309905cd08986e1121483f38095d81be1268b48a4f306d2c8371d64b41ec6934"
+        }
+      ],
+      "verdict": "accepted_locally_with_documented_exceptions",
+      "story": "Actual requested-changes workflow; retained editor note and author response; native save/reload confirms persistence."
+    },
+    {
+      "id": "F-69955e1d",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Portal · report-editor · Report editor.svg",
+        "sha256": "5369abae2dd48067a034b6131510946347b37fd27e43b849c027c4e39bb80bc3"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/196-report-editor-final-1440.png",
+          "sha256": "d4332e58743032c99727fa01fa48ee60625a6646a166f009a775f476596ca6a0"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/196-report-editor-final-768.png",
+          "sha256": "3f418ae08862baa0f81d14071e8cade76acb1f6400f26bfe0f47144a43a9d0d0"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/196-report-editor-final-375.png",
+          "sha256": "94fb3fadb5953f0fada1fb616ab3d80cd33a90f85cf60b5815a51f6a63ea72d4"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/196-report-editor-final-320.png",
+          "sha256": "9667d4e44a75b4fc40993078a860ed34d9346f86f7bf0e53d4f637fd9e69ac89"
+        }
+      ],
+      "verdict": "accepted_locally_with_documented_exceptions",
+      "story": "Report summary/findings/body/artwork/PDF panels; native invalid-image rejection, scanned PDF upload/save/reload and anonymous file denial."
+    },
+    {
+      "id": "F-49626ee1",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Portal · my-articles · My Articles.svg",
+        "sha256": "816b50f94d742b7459135cd59ad817c02080bed160496c656be1f9b62596cf3a"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/199-my-articles-final-1440.png",
+          "sha256": "66dd1b9ff2a7300db6e69cbc303f7cd0dd59ee5ab0ff5614307c9cc839d31f86"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/199-my-articles-final-768.png",
+          "sha256": "7188c26ffb793bece0154bc1ad5b41bc647d1d7369b185996dfe5b12e5979ae5"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/199-my-articles-final-375.png",
+          "sha256": "5a1d3be01e94cd0bf43eaa32c5a7b489686dc1631c43a39f0a5b1f8bdda58dcd"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/199-my-articles-final-320.png",
+          "sha256": "8f6c7e10d182636be4cec0bb1a6a07070a6313a4b8ec6e410116770b29bbf030"
+        }
+      ],
+      "verdict": "accepted_locally_with_documented_exceptions",
+      "story": "53owned article drafts; native25/50/100paging, last-row bounds, filter preservation, invalid-query recovery and focus."
+    },
+    {
+      "id": "F-a7fd2f7f",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Portal · my-articles-empty · My Articles.svg",
+        "sha256": "96013557827d450aef4fe07bff93c12c7d29cc6c9fd701318a692877f5394ef1"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/218-empty-articles-1440.png",
+          "sha256": "743455a8aaab980629a78ca6542722e4e862083bae96e03c57bc89615c2ea268"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/218-empty-articles-768.png",
+          "sha256": "3c4511e9d5ff7cf5e0436d27b48b6a1d9d0bc15104110231c2e1e5b25e6fb4cd"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/218-empty-articles-375.png",
+          "sha256": "0b1d3a1bb24cae89910397645299de8aa2d98b8ad1d62a11c2580c1550ae9f8e"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/218-empty-articles-320.png",
+          "sha256": "b8a83e45f7a44fdd0a1b788ab2f114dc4635247eab732fe011cc420ffd512bca"
+        }
+      ],
+      "verdict": "accepted_locally_with_documented_exceptions",
+      "story": "Genuinely zero owned article submissions; working create action and compact accessible filter/status controls."
+    },
+    {
+      "id": "F-c4dd2131",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Portal · my-reports · My Reports.svg",
+        "sha256": "2ad12782e50d1df8b83ffbab28ca88a72711cd8d49b97ee277a7ccf2c278746e"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/200-my-reports-1440.png",
+          "sha256": "3d21f388b67e91e59d1f2230111d0458286572aeb576cd4c42b4b40abe96087a"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/200-my-reports-768.png",
+          "sha256": "de655d9966901a89ef125d859fd68e25f023128bb758bf65ed60fc6894486837"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/200-my-reports-375.png",
+          "sha256": "8f6c3eba55fd0bf91a8a3e053f17e3c99bbc0048cf48452c7ded2fb79149a380"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/200-my-reports-320.png",
+          "sha256": "8f65c7263b6a79d4864eb4a5929d7340fbe0abe3efbf13a49b4c633f59ffc847"
+        }
+      ],
+      "verdict": "accepted_locally_with_documented_exceptions",
+      "story": "Actual report row, report-specific create/view route, status counts and shared accessible responsive table."
+    },
+    {
+      "id": "F-7ca0c3d6",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Portal · my-reports-empty · My Reports.svg",
+        "sha256": "d580cc43a87af774c4763bc64cd519c07d8b9e8c067b7bfd29e0ae6ad411423f"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/219-empty-reports-1440.png",
+          "sha256": "2e813b65ecc374ed52118d49b8e21673e7e0eabc4a566801cfd0ed540363f558"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/219-empty-reports-768.png",
+          "sha256": "143138e058af76cb22b3d7e18ca5b9de5a72fd44d79914b7b48aec14dca02617"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/219-empty-reports-375.png",
+          "sha256": "fde4d86e8579ddd2f85b9ad9701d08103d0fdc831028f00d94880a2a12dab633"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/219-empty-reports-320.png",
+          "sha256": "ab6377a17bdeb34584de33931536a72a900388153c463ecdc91cb242521ed491"
+        }
+      ],
+      "verdict": "accepted_locally_with_documented_exceptions",
+      "story": "Genuinely zero owned report submissions and report-specific create action."
+    },
+    {
+      "id": "F-48744fce",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Portal · my-research · My Research.svg",
+        "sha256": "4ba34862b129ac18000c440c0135566521ac2035c79825305a3063bad599929f"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/201-my-research-1440.png",
+          "sha256": "ca1fe0dd00891cfa43692726371bcb2c8a828d40402b5f8804a74d15278e77e5"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/201-my-research-768.png",
+          "sha256": "5c2a6e33cdbbea66ba42ac3570706ca0fc275c07fa213a705e78e3cd5764cefa"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/201-my-research-375.png",
+          "sha256": "66b1ba613db5b0540a597c07ea9fcd10e5a3d65243d31b33e4a3ffb41569763b"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/201-my-research-320.png",
+          "sha256": "f768faf0f67caf5c272dac476893804f201a73b4d9f923194db50f4182dff99e"
+        }
+      ],
+      "verdict": "accepted_locally_with_documented_exceptions",
+      "story": "Actual private research draft, research status groups, actions and exact family isolation."
+    },
+    {
+      "id": "F-c5053423",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Portal · my-research-empty · My Research.svg",
+        "sha256": "954873502ae8d1b355ca9b68b97a24ad9faeb8c7886e711b8133786eae6e0704"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/220-empty-research-1440.png",
+          "sha256": "40a7ffa811a5057b0fbd77158872465015d72fddddc2709d0374ded12997041a"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/220-empty-research-768.png",
+          "sha256": "badf3dcc1c242e4fe94385db92b43f4ae2e54f00d929ac9e86b5d948c080ffd2"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/220-empty-research-375.png",
+          "sha256": "b0a5e6ccf4de5e7a34de29f1a67a6dabb88f4de0a35727e21900420e29563914"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/220-empty-research-320.png",
+          "sha256": "7d3efb28d6ff2fb293bf62e14100b54d312020d57d4964ceda129ab37d6bf90b"
+        }
+      ],
+      "verdict": "accepted_locally_with_documented_exceptions",
+      "story": "Genuinely zero owned research submissions and research-specific start action."
+    },
+    {
+      "id": "F-b8f0f1ce",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Portal ·__portal__research__new · details.svg",
+        "sha256": "d718be0efe28820a650d251d59b45dc71c9aa8a5ce16ffd1cbc34e7a08281665"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/226-research-details-typography-1440.png",
+          "sha256": "8924ebf2c4fa3f344e41d7efccf3199a0049b5ee707441504d16f45fddd65531"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/226-research-details-typography-768.png",
+          "sha256": "3293893c6a0af5864b714b2a2fff0aff8ba92660171b6e2cd9b3881f8dbe6e1f"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/226-research-details-typography-375.png",
+          "sha256": "89e06d17208695a924e05853d9507137e3c9d17e6af0e6643e89f468127f9676"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/226-research-details-typography-320.png",
+          "sha256": "d2105c7172303c1c8cbd60cde1d8378cd343895fdddcdcb1a0c60ffa8d29cd5b"
+        }
+      ],
+      "verdict": "accepted_locally_with_documented_exceptions",
+      "story": "Sequential850px research form, source16px title input, classification/location/abstract/authors/statements and save-and-continue."
+    },
+    {
+      "id": "F-d7f9cf29",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Portal · research-editor-manuscript · Submit research.svg",
+        "sha256": "3d8c367ca536ac5cd274562478e14b8f381e2e67b20fef07df9263fa87c0052e"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/216-research-manuscript-final-1440.png",
+          "sha256": "f8835a53d8af11794b1c2c41f539f9a1bfd99c3cddb46229f5d7bc77ce539551"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/216-research-manuscript-final-768.png",
+          "sha256": "c655ed1e2ed84b37921be1e96da7e3aab15c8d3cb5df18e4569647606fc4a7ee"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/216-research-manuscript-final-375.png",
+          "sha256": "64abdd6a02e110095589210b6ab39935dbd0ec0d3975659241d5de29928589ae"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/216-research-manuscript-final-320.png",
+          "sha256": "977fb6968a2c56e53d9e3f1f436527a423688931ef4d6b6946ed1445563a1a25"
+        }
+      ],
+      "verdict": "accepted_locally_with_documented_exceptions",
+      "story": "Manuscript step, direct heading controls, figure/table inventory, references and reload-preserved selected step."
+    },
+    {
+      "id": "F-1eb71b8a",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Portal · research-editor-files · Submit research.svg",
+        "sha256": "fc5b758b5b073070a26cfb5c0b8b9ee9945682b5c07c1badf6f4a3cf30baf1b9"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/217-research-files-final-1440.png",
+          "sha256": "a2069e2bd418f88cdf11400c0129392a77f2fd95c08f88e8bd331be73ca63d12"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/217-research-files-final-768.png",
+          "sha256": "133341e41ff8d903d9fd43e432040d170b3ee90f4e350d9880958a337219c049"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/217-research-files-final-375.png",
+          "sha256": "f6ba3870ae08bf6fab97b811d5001c1e3c1ab153af7cb017d751edc9b790a198"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/217-research-files-final-320.png",
+          "sha256": "9b55819c477d2d84c400cdaf7202d1f18b56d07cf322d235794d2db435e8b9a2"
+        }
+      ],
+      "verdict": "accepted_locally_with_documented_exceptions",
+      "story": "Sequential manuscript/title-page/supplementary files, artwork, declarations, reviewer suggestions and private file controls; no final legal acceptance."
+    },
+    {
+      "id": "F-30021f35",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Portal · article-view · Article view.svg",
+        "sha256": "cec89396030137134733eb4e0e50f8d53f7adacdba93793e3ad941009966a699"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/210-article-private-reader-1440.png",
+          "sha256": "855fb457241869a638e96377701a79291b3f86abce9577088b5fa2c1b34adfa4"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/210-article-private-reader-768.png",
+          "sha256": "8b81dbfe76c3440ad0651f9d30d24d21dd0410afbf9cf97f501a567fddc03d05"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/210-article-private-reader-375.png",
+          "sha256": "df05876a562e75a93a9dbc6e58217f9ab3140ef8aef441665487841effc5ce5c"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/210-article-private-reader-320.png",
+          "sha256": "e56cdefc9bf416764030352a03a351866b65bf264a0d0d9f2a42798ba6dd88ba"
+        }
+      ],
+      "verdict": "accepted_locally_with_documented_exceptions",
+      "story": "Author-owned saved article uses protected reading template with real revision lock/note; foreign and mismatched-family URLs disclose no manuscript."
+    },
+    {
+      "id": "F-7acce7b3",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Portal · report-view · Report view.svg",
+        "sha256": "ba45a0f54ae65577e2973f846c68f19b2a989c6691d9e8b7726aa5a7bec63936"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/214-report-private-reader-1440.png",
+          "sha256": "3cb8e129ac59377421230b830325e5530cd0dda4c96aed720121df0d6fd18cd9"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/214-report-private-reader-768.png",
+          "sha256": "4b058f1237620c5662025d03a7166667f8b8505079973a1e030db813372cad7b"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/214-report-private-reader-375.png",
+          "sha256": "7d5ae601b1a90d51252931a45fbff13843d2aa4ee8dce9d8e7711fd3ecc384aa"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/214-report-private-reader-320.png",
+          "sha256": "e13f3bea3f9a76ea7ff2172fc3e6de367c14ffff0f35a5297a603fe679361f81"
+        }
+      ],
+      "verdict": "accepted_locally_with_documented_exceptions",
+      "story": "Author-owned report uses protected report template; original private history/actions retained and preview authority freshly checked."
+    }
+  ],
+  "sourceFiles": [
+    {
+      "path": "frontend/src/components/ArticleReader.tsx",
+      "sha256": "db603d024635cea201cbb63080b52cc553dbaed47e9f77b570ad8db12283ebd6"
+    },
+    {
+      "path": "frontend/src/components/ArticleBlocks.tsx",
+      "sha256": "fa9d923a85465c2b209be3c2d61df037793a509d6ded716719b27f5f668e6625"
+    },
+    {
+      "path": "frontend/src/components/PublicationDetails.tsx",
+      "sha256": "908641f924cd9bec38c6ce6649e251a7ed7ccdb8607704f6214936367771a2e1"
+    },
+    {
+      "path": "frontend/src/components/ShareMenu.tsx",
+      "sha256": "7cca6e68e7a72c3a0da67c5710b78b54ddf8e9236f071a6a4845e95e6bd4137a"
+    },
+    {
+      "path": "frontend/src/components/workspace/SubmissionEditor.tsx",
+      "sha256": "d2ad4623a5342960f463cca290b886a84ccf3a231160cf2d2992da1c3e0395bd"
+    },
+    {
+      "path": "frontend/src/components/workspace/EditorVersionHistory.tsx",
+      "sha256": "8de1f8f55ca9a65d0393a984ca2135bbb83c4104b505a00f229cc60d3909c5b2"
+    },
+    {
+      "path": "frontend/src/components/workspace/ContributorReadership.tsx",
+      "sha256": "219440f1e7178f181822d980ed500d6f7894f1ec26662d2515896eb8379ca5a0"
+    },
+    {
+      "path": "frontend/src/components/workspace/OnboardingChecklist.tsx",
+      "sha256": "c14b5b8f538a92a050fd943f1782eb4f45eecdb15efbe6124380b9e5d2d9fcde"
+    },
+    {
+      "path": "frontend/src/components/workspace/ContributorTools.tsx",
+      "sha256": "7527a57d1be49169b14f1cba75039a504e4ba3ae9cfef573359a5bad3028bfc8"
+    },
+    {
+      "path": "frontend/src/components/workspace/SubmissionPagination.tsx",
+      "sha256": "22f98eb1acb03c2efd2b52cbd3b2426da95edc4f1256aaca22fabcc0cab71dca"
+    },
+    {
+      "path": "frontend/src/components/workspace/WorkspaceShell.tsx",
+      "sha256": "b6325ba56c3e433acb52fcc6020a48cd9d361af6aa2090fd0815395966a2bf72"
+    },
+    {
+      "path": "frontend/src/components/workspace/WorkspaceAccountMenu.tsx",
+      "sha256": "dbbebc94819463161f7da815adce24c265c5a8e622b1138a4ef53593167bb3e2"
+    },
+    {
+      "path": "frontend/src/components/workspace/VersionHistory.tsx",
+      "sha256": "f22f5be451a2659ccf1099a70e0e173480af049fb950da55ee0c2823e6d7a201"
+    },
+    {
+      "path": "frontend/src/app/portal/[family]/[id]/page.tsx",
+      "sha256": "a55cc7940ba94c483a858674e3815ef574609fce523ce995748817304ae51c00"
+    },
+    {
+      "path": "frontend/src/app/portal/[family]/page.tsx",
+      "sha256": "53aec053160bf1f0234b150cf2522e87fbe19cef8376e4fcc4df83360631bc10"
+    },
+    {
+      "path": "frontend/src/app/portal/page.tsx",
+      "sha256": "04d0519b471b550cb3bf6d1c5057eec58529d2b0d49d9497683728e2756683c6"
+    },
+    {
+      "path": "frontend/src/styles/editor.css",
+      "sha256": "5427372a7f9fe1859e9efb2328c21fbae8eb1dd0a8af2b77d3d2e399f4ecc697"
+    },
+    {
+      "path": "frontend/src/styles/reading.css",
+      "sha256": "72e8950ae796f091a85988410002b5fe8c7cba312d5d9403630ff5ce961175b1"
+    },
+    {
+      "path": "frontend/src/styles/workspace.css",
+      "sha256": "dc6ad68851134e5037d46f72d580faed7ddc6ed0aae0d18337aef6181d473746"
+    },
+    {
+      "path": "packages/editor/src/RichEditor.tsx",
+      "sha256": "ff9798ce7579278ec1ad0c8c8ffc216b773a288e3f0f7dc6b3edfc8ecdbb8e93"
+    },
+    {
+      "path": "packages/editor/src/editor.css",
+      "sha256": "0e174283097a7755fdf05049ae9faec49a62b1f55721a1adb96649ddf99f091b"
+    },
+    {
+      "path": "backend/src/server/readership.ts",
+      "sha256": "6ec13cb350b30c9ed514c6a3b5a4e2d8613f7655e74837a26b0195f5a5543656"
+    },
+    {
+      "path": "backend/src/app/v1/portal/readership/route.ts",
+      "sha256": "7d960c42d3002e973285ec4acdff11534095892d35ecc64f40dd9dd21b4edd38"
+    },
+    {
+      "path": "backend/src/app/v1/submissions/route.ts",
+      "sha256": "83cd1e8c2b624b70bc4827678c62d54fb220469f91b03c3edfda98d39835c6d1"
+    },
+    {
+      "path": "backend/src/app/v1/submissions/[id]/route.ts",
+      "sha256": "052d97fb08ec03a7f61d5c8d32cdf7f46d826d9e23502aaac6d13410ea40fe49"
+    },
+    {
+      "path": "backend/contracts/src/index.ts",
+      "sha256": "3562822281d015d967e7bc252c2480afe314013cd6dec9e788910fabccf4c71c"
+    }
+  ],
+  "additionalProof": [
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/reader-correction-navigation-proof.json",
+      "sha256": "25ef758a91dc783dc95d18d4fb191d911ddca90f18e643308c6e435072189267"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/reader-table-keyboard-proof.json",
+      "sha256": "cbe458b8ee6e3ca7e27eb6a7d81281279bab8bfa078297d82aca3d9b24937bcd"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/contributor-dismiss-reopen-proof.json",
+      "sha256": "997f36cb1f3549633ab242bef4548c535621eb62f83fb8e7ed32dc48bcb3030e"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/contributor-failure-proof.json",
+      "sha256": "251dff179b48a1bdc8ca7481b9bc7a2a47b3a1e9685fabca1c172b4806639d66"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/contributor-recovery-proof.json",
+      "sha256": "2db32a0e323ec3a04ce2537172954648cf8055bdd23047f5033d3f950ccaa80b"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/contributor-list-pagination-proof.json",
+      "sha256": "47b2607e2bfce4e70cac7ba820ff710c8f0193882f05ed96722b577b2b24204a"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/editor-preview-version-proof.json",
+      "sha256": "1a9696af944b17be5ca220b02dbeffe15794a0c32f78ec5313797d2f98de69dd"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/editor-validation-final-proof.json",
+      "sha256": "c5b62717717e8369eb3d8f2c6639a6e8950357c618956b922a9ba09f6b0a673d"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/report-native-file-proof.json",
+      "sha256": "f928507999ef285a12c5f27e957394d099c4d475cd3c563685adfa12d9aae58b"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/revision-response-save-proof.json",
+      "sha256": "83be61eabf3d9f167d02da0206cdddfd8f2b5384eec409ca6c4e5eab14b56b53"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/research-step-navigation-proof.json",
+      "sha256": "3ab1fa1465a187bff4f6f17d56367393f20fb273b1ba253c38f493e8de715243"
+    },
+    {
+      "path": "docs/platform-v1/private-reader-design-api-verification.json",
+      "sha256": "f59b4f9a3127500980ee02e79649e481ab5e4ea6adf0b8782f3479b6d1748c6a"
+    }
+  ],
+  "viewports": [
+    [
+      1440,
+      1024
+    ],
+    [
+      768,
+      1024
+    ],
+    [
+      375,
+      844
+    ],
+    [
+      320,
+      500
+    ]
+  ],
+  "browser": "in-app WebKit, actual viewport and native input",
+  "exceptions": [
+    "Use actual approved/current content, role permissions, workflow state and measured counts instead of fictional Figma people/data.",
+    "Phone actions remain at least44px, with bottom editor controls and horizontally scrollable tables instead of squeezed cells.",
+    "Research retains extra protected version history and explicit step navigation; live scanner status, file metadata and mandatory declarations remain authoritative.",
+    "Private reading disables sharing and public publication metadata; former contributors retain authorised history without receiving lost preview authority.",
+    "No binding agreement/credential step was completed by browser automation. Real provider, release, broader-engine/device and performance gates remain separate."
+  ],
+  "verification": {
+    "contributorOverviewApi": 73,
+    "submissionPaginationAndInFlightAccessApi": 94,
+    "privateReaderHttp": 43,
+    "editorMetadataApi": 134,
+    "editorialPreviewApi": 124,
+    "editorialApi": 92,
+    "richEditorUnit": 88,
+    "richEditorApi": 62,
+    "publicationUpdatesApi": 147,
+    "websiteProductionBuild": true,
+    "archiveRows": 421,
+    "archiveChecksum": "21dcaaaa3dc99f3940f35f8deb3b2297",
+    "fixtureCleanup": "design-checkpoint-cleanup-verification.json; exact owned accounts/sessions/files/mail removed;421 full rows unchanged",
+    "securityHeaders": 269,
+    "allFourTypes": true
+  },
+  "productionChanged": false,
+  "indexingEnabled": false,
+  "previewEnabled": false
+}

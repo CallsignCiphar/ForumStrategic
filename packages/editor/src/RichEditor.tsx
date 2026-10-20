@@ -99,6 +99,7 @@ function Toolbar({ compact=false,editor, onLink, onImage, onImageDetails, onBloc
       }}>
         <option value="p">Paragraph</option><option value="h2">Heading</option><option value="h3">Subheading</option><option value="h4">Small heading</option>
       </select>
+      {!compact&&([2,3,4] as const).map(level=><span key={level}>{btn('H'+level,'Heading '+level,editor.isActive('heading',{level}),()=>c().toggleHeading({level}).run())}</span>)}
       <span className="rt-sep" />
       {btn("B", "Bold (⌘B)", editor.isActive("bold"), () => c().toggleBold().run())}
       {btn("I", "Italic (⌘I)", editor.isActive("italic"), () => c().toggleItalic().run())}

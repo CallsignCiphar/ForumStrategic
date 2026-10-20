@@ -1,0 +1,1210 @@
+{
+  "startedAt": "2026-10-20T12:24:10.111278+00:00",
+  "baseRevision": "ef2967e9367706a2c39934e5a9f51c10d0d8a6ea",
+  "authority": "Current local source and saved supplied Figma exports; acceptance requires new screenshots and interactions",
+  "scope": "All108 previously Open frames; no production change",
+  "baseline": {
+    "accepted": 22,
+    "intentionalOverride": 1,
+    "open": 108
+  },
+  "state": "in_progress",
+  "frames": [
+    {
+      "id": "F-cca5b023",
+      "name": "Admin · /admin/applications/APP-001 · Application review",
+      "status": "queued",
+      "evidence": [],
+      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01."
+    },
+    {
+      "id": "F-6437b64d",
+      "name": "Admin · /admin/users · All users",
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-core-frames-verification.json"
+      ],
+      "remaining": "This exact local state passes the attached reference/viewport/story evidence. Other states and whole-platform release gates remain separate."
+    },
+    {
+      "id": "F-9c370070",
+      "name": "Admin · analytics-Acquisition · Analytics — Acquisition",
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-analytics-frames-verification.json"
+      ],
+      "remaining": "This exact local source state passes the attached visual, API, interaction and recovery evidence. Production datasets/providers, whole-platform and release acceptance remain separate."
+    },
+    {
+      "id": "F-687b8e1f",
+      "name": "Admin · analytics-Audience · Analytics — Audience",
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-analytics-frames-verification.json"
+      ],
+      "remaining": "This exact local source state passes the attached visual, API, interaction and recovery evidence. Production datasets/providers, whole-platform and release acceptance remain separate."
+    },
+    {
+      "id": "F-c06a7b81",
+      "name": "Admin · analytics-Content · Analytics — Content",
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-analytics-frames-verification.json"
+      ],
+      "remaining": "This exact local source state passes the attached visual, API, interaction and recovery evidence. Production datasets/providers, whole-platform and release acceptance remain separate."
+    },
+    {
+      "id": "F-03b1eaa3",
+      "name": "Admin · analytics-Contributors · Analytics — Contributors",
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-analytics-frames-verification.json"
+      ],
+      "remaining": "This exact local source state passes the attached visual, API, interaction and recovery evidence. Production datasets/providers, whole-platform and release acceptance remain separate."
+    },
+    {
+      "id": "F-aa51ed7b",
+      "name": "Admin · analytics-Engagement · Analytics — Engagement",
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-analytics-frames-verification.json"
+      ],
+      "remaining": "This exact local source state passes the attached visual, API, interaction and recovery evidence. Production datasets/providers, whole-platform and release acceptance remain separate."
+    },
+    {
+      "id": "F-d6445ef5",
+      "name": "Admin · analytics-Geography · Analytics — Geography",
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-analytics-frames-verification.json"
+      ],
+      "remaining": "This exact local source state passes the attached visual, API, interaction and recovery evidence. Production datasets/providers, whole-platform and release acceptance remain separate."
+    },
+    {
+      "id": "F-df3f5fa7",
+      "name": "Admin · overview · Overview",
+      "status": "queued",
+      "evidence": [],
+      "remaining": "Scoped chart/geography/KPI/table, export/permission/recovery and exact action-card/mobile-date evidence is recorded. Full exact frame/state acceptance remains Q01; no blanket approval."
+    },
+    {
+      "id": "F-4ebc39fd",
+      "name": "Admin · visitor-log · Visitors log",
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-analytics-frames-verification.json"
+      ],
+      "remaining": "This exact local source state passes the attached visual, API, interaction and recovery evidence. Production datasets/providers, whole-platform and release acceptance remain separate."
+    },
+    {
+      "id": "F-2b69300d",
+      "name": "Auth · /forgot-password · Reset your password",
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-core-frames-verification.json"
+      ],
+      "remaining": "This exact local state passes the attached reference/viewport/story evidence. Other states and whole-platform release gates remain separate."
+    },
+    {
+      "id": "F-2de114c9",
+      "name": "Auth · /forgot-password · confirmation",
+      "status": "queued",
+      "evidence": [],
+      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01."
+    },
+    {
+      "id": "F-fafc28a9",
+      "name": "Auth · /join/article · account · article",
+      "status": "in_progress; current responsive captures and source comparison; full state acceptance pending",
+      "evidence": [],
+      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01. New credential entry/submission requires human browser handoff; API equivalents are verified."
+    },
+    {
+      "id": "F-02669eaf",
+      "name": "Auth · /join/article · validation · article",
+      "status": "queued",
+      "evidence": [],
+      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01."
+    },
+    {
+      "id": "F-cad347d8",
+      "name": "Auth · /join/research · account · research",
+      "status": "in_progress; current responsive captures and source comparison; full state acceptance pending",
+      "evidence": [],
+      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01. New credential entry/submission requires human browser handoff; API equivalents are verified."
+    },
+    {
+      "id": "F-6e6c99d3",
+      "name": "Auth · /join/verify · default",
+      "status": "queued",
+      "evidence": [],
+      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01."
+    },
+    {
+      "id": "F-6deba035",
+      "name": "Auth · /join/verify · error",
+      "status": "queued",
+      "evidence": [],
+      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01."
+    },
+    {
+      "id": "F-4726ca9c",
+      "name": "Auth · /join/verify · expired",
+      "status": "queued",
+      "evidence": [],
+      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01."
+    },
+    {
+      "id": "F-93b89c66",
+      "name": "Auth · /join/verify · resend",
+      "status": "queued",
+      "evidence": [],
+      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01."
+    },
+    {
+      "id": "F-1df87659",
+      "name": "Auth · /reset-password?token= · default",
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-core-frames-verification.json"
+      ],
+      "remaining": "This exact local state passes the attached reference/viewport/story evidence. Other states and whole-platform release gates remain separate."
+    },
+    {
+      "id": "F-7ba13452",
+      "name": "Auth · /reset-password?token= · expired",
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-core-frames-verification.json"
+      ],
+      "remaining": "This exact local state passes the attached reference/viewport/story evidence. Other states and whole-platform release gates remain separate."
+    },
+    {
+      "id": "F-19348e6e",
+      "name": "Auth · /reset-password?token= · success",
+      "status": "queued",
+      "evidence": [],
+      "remaining": "Human browser reset, consumed token, zero active sessions and Sign in navigation passed. Primary Sign in completion styling then corrected and build/typechecked; exact post-cosmetic success frame visual acceptance remains open. No second human reset run is claimed."
+    },
+    {
+      "id": "F-ca143c59",
+      "name": "Auth · /set-password?token= · Set your password",
+      "status": "queued",
+      "evidence": [],
+      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01. New credential entry/submission requires human browser handoff; API equivalents are verified."
+    },
+    {
+      "id": "F-04e89f3b",
+      "name": "Auth · /set-password?token= · backup",
+      "status": "queued",
+      "evidence": [],
+      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01. New credential entry/submission requires human browser handoff; API equivalents are verified."
+    },
+    {
+      "id": "F-1a2bb81e",
+      "name": "Auth · /set-password?token= · expired",
+      "status": "queued",
+      "evidence": [],
+      "remaining": "Unavailable/default link states and responsive controls checked. Browser completion of new credential entry requires user handoff; success-state browser acceptance remains open. API reset160 is verified."
+    },
+    {
+      "id": "F-a21fb405",
+      "name": "Auth · /set-password?token= · qr",
+      "status": "queued",
+      "evidence": [],
+      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01. New credential entry/submission requires human browser handoff; API equivalents are verified."
+    },
+    {
+      "id": "F-09b9bc0c",
+      "name": "Auth · /set-password?token= · verify",
+      "status": "queued",
+      "evidence": [],
+      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01. New credential entry/submission requires human browser handoff; API equivalents are verified."
+    },
+    {
+      "id": "F-2082544b",
+      "name": "Auth · /sign-in · deactivated",
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-core-frames-verification.json"
+      ],
+      "remaining": "This exact local state passes the attached reference/viewport/story evidence. Other states and whole-platform release gates remain separate."
+    },
+    {
+      "id": "F-3e649a52",
+      "name": "Auth · /sign-in · default",
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-core-frames-verification.json"
+      ],
+      "remaining": "This exact local state passes the attached reference/viewport/story evidence. Other states and whole-platform release gates remain separate."
+    },
+    {
+      "id": "F-bbde61e8",
+      "name": "Auth · /sign-in · failed",
+      "status": "queued",
+      "evidence": [],
+      "remaining": "Scoped desktop/real375/320px controls, neutral failed-login focus and recovery navigation/action alignment verified. Full source-state acceptance and configured Turnstile remain open; see auth-entry-browser-verification.json."
+    },
+    {
+      "id": "F-b45334b8",
+      "name": "Auth · /sign-in · invited",
+      "status": "queued",
+      "evidence": [],
+      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01."
+    },
+    {
+      "id": "F-6527a5e8",
+      "name": "Auth · /sign-in · lockout",
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-core-frames-verification.json"
+      ],
+      "remaining": "This exact local state passes the attached reference/viewport/story evidence. Other states and whole-platform release gates remain separate."
+    },
+    {
+      "id": "F-e631d354",
+      "name": "Auth · /sign-in · unavailable",
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-core-frames-verification.json"
+      ],
+      "remaining": "This exact local state passes the attached reference/viewport/story evidence. Other states and whole-platform release gates remain separate."
+    },
+    {
+      "id": "F-05f07c65",
+      "name": "Auth · /two-factor · Enter your code",
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-core-frames-verification.json"
+      ],
+      "remaining": "This exact local state passes the attached reference/viewport/story evidence. Other states and whole-platform release gates remain separate."
+    },
+    {
+      "id": "F-b9a81086",
+      "name": "Auth · /two-factor · backup",
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-core-frames-verification.json"
+      ],
+      "remaining": "This exact local state passes the attached reference/viewport/story evidence. Other states and whole-platform release gates remain separate."
+    },
+    {
+      "id": "F-877a6edf",
+      "name": "Overlay · Add ad placement · booked · Step 2",
+      "status": "queued",
+      "evidence": [],
+      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01."
+    },
+    {
+      "id": "F-cfdaf1c2",
+      "name": "PSF · Route and state coverage index",
+      "status": "queued",
+      "evidence": [],
+      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01."
+    },
+    {
+      "id": "F-b679b208",
+      "name": "PSF · Shared shells and component states",
+      "status": "queued",
+      "evidence": [],
+      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01."
+    },
+    {
+      "id": "F-cc3fb953",
+      "name": "Portal · /portal/articles/new · article",
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-contributor-reader-frames-verification.json"
+      ],
+      "remaining": "This stated local source state passes its reference, viewport and story evidence. Other states, human agreement/credential actions, providers and whole-platform release gates remain separate."
+    },
+    {
+      "id": "F-b8f0f1ce",
+      "name": "Portal · /portal/research/new · details",
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-contributor-reader-frames-verification.json"
+      ],
+      "remaining": "This stated local source state passes its reference, viewport and story evidence. Other states, human agreement/credential actions, providers and whole-platform release gates remain separate."
+    },
+    {
+      "id": "F-d1f86af0",
+      "name": "Portal · /portal/reviews/assignment · paper",
+      "status": "queued",
+      "evidence": [],
+      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01."
+    },
+    {
+      "id": "F-b86eda10",
+      "name": "Portal · account · Account",
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-core-frames-verification.json"
+      ],
+      "remaining": "This exact local state passes the attached reference/viewport/story evidence. Other states and whole-platform release gates remain separate."
+    },
+    {
+      "id": "F-6c832796",
+      "name": "Portal · application-pending · Application status",
+      "status": "queued",
+      "evidence": [],
+      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01."
+    },
+    {
+      "id": "F-96a43496",
+      "name": "Portal · application-returned · Application status",
+      "status": "queued",
+      "evidence": [],
+      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01."
+    },
+    {
+      "id": "F-1dd68ac5",
+      "name": "Portal · apply-article · Apply for another role",
+      "status": "queued",
+      "evidence": [],
+      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01."
+    },
+    {
+      "id": "F-4928aef0",
+      "name": "Portal · apply-research · Apply for another role",
+      "status": "queued",
+      "evidence": [],
+      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01."
+    },
+    {
+      "id": "F-7f147d20",
+      "name": "Portal · article-changes · Article editor",
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-contributor-reader-frames-verification.json"
+      ],
+      "remaining": "This stated local source state passes its reference, viewport and story evidence. Other states, human agreement/credential actions, providers and whole-platform release gates remain separate."
+    },
+    {
+      "id": "F-30021f35",
+      "name": "Portal · article-view · Article view",
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-contributor-reader-frames-verification.json"
+      ],
+      "remaining": "This stated local source state passes its reference, viewport and story evidence. Other states, human agreement/credential actions, providers and whole-platform release gates remain separate."
+    },
+    {
+      "id": "F-49626ee1",
+      "name": "Portal · my-articles · My Articles",
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-contributor-reader-frames-verification.json"
+      ],
+      "remaining": "This stated local source state passes its reference, viewport and story evidence. Other states, human agreement/credential actions, providers and whole-platform release gates remain separate."
+    },
+    {
+      "id": "F-a7fd2f7f",
+      "name": "Portal · my-articles-empty · My Articles",
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-contributor-reader-frames-verification.json"
+      ],
+      "remaining": "This stated local source state passes its reference, viewport and story evidence. Other states, human agreement/credential actions, providers and whole-platform release gates remain separate."
+    },
+    {
+      "id": "F-c4dd2131",
+      "name": "Portal · my-reports · My Reports",
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-contributor-reader-frames-verification.json"
+      ],
+      "remaining": "This stated local source state passes its reference, viewport and story evidence. Other states, human agreement/credential actions, providers and whole-platform release gates remain separate."
+    },
+    {
+      "id": "F-7ca0c3d6",
+      "name": "Portal · my-reports-empty · My Reports",
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-contributor-reader-frames-verification.json"
+      ],
+      "remaining": "This stated local source state passes its reference, viewport and story evidence. Other states, human agreement/credential actions, providers and whole-platform release gates remain separate."
+    },
+    {
+      "id": "F-48744fce",
+      "name": "Portal · my-research · My Research",
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-contributor-reader-frames-verification.json"
+      ],
+      "remaining": "This stated local source state passes its reference, viewport and story evidence. Other states, human agreement/credential actions, providers and whole-platform release gates remain separate."
+    },
+    {
+      "id": "F-c5053423",
+      "name": "Portal · my-research-empty · My Research",
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-contributor-reader-frames-verification.json"
+      ],
+      "remaining": "This stated local source state passes its reference, viewport and story evidence. Other states, human agreement/credential actions, providers and whole-platform release gates remain separate."
+    },
+    {
+      "id": "F-8a2119b6",
+      "name": "Portal · notification-preferences · Notification preferences",
+      "status": "in_progress; current responsive captures and source comparison; full state acceptance pending",
+      "evidence": [],
+      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01."
+    },
+    {
+      "id": "F-d7fc0215",
+      "name": "Portal · notifications · Notifications",
+      "status": "in_progress; current responsive captures and source comparison; full state acceptance pending",
+      "evidence": [],
+      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01."
+    },
+    {
+      "id": "F-23606152",
+      "name": "Portal · overview-approver · Approver overview",
+      "status": "queued",
+      "evidence": [],
+      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01."
+    },
+    {
+      "id": "F-acf9fd4e",
+      "name": "Portal · overview-first-login · Overview",
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-contributor-reader-frames-verification.json"
+      ],
+      "remaining": "This stated local source state passes its reference, viewport and story evidence. Other states, human agreement/credential actions, providers and whole-platform release gates remain separate."
+    },
+    {
+      "id": "F-5d934d66",
+      "name": "Portal · overview-research · Research Writer overview",
+      "status": "queued",
+      "evidence": [],
+      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01."
+    },
+    {
+      "id": "F-7f586771",
+      "name": "Portal · overview-writer · Article Writer overview",
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-contributor-reader-frames-verification.json"
+      ],
+      "remaining": "This stated local source state passes its reference, viewport and story evidence. Other states, human agreement/credential actions, providers and whole-platform release gates remain separate."
+    },
+    {
+      "id": "F-26b8adcd",
+      "name": "Portal · profile · Profile",
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-core-frames-verification.json"
+      ],
+      "remaining": "This exact local state passes the attached reference/viewport/story evidence. Other states and whole-platform release gates remain separate."
+    },
+    {
+      "id": "F-36249aff",
+      "name": "Portal · profile-preview · Public profile preview",
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-core-frames-verification.json"
+      ],
+      "remaining": "This exact local state passes the attached reference/viewport/story evidence. Other states and whole-platform release gates remain separate."
+    },
+    {
+      "id": "F-69955e1d",
+      "name": "Portal · report-editor · Report editor",
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-contributor-reader-frames-verification.json"
+      ],
+      "remaining": "This stated local source state passes its reference, viewport and story evidence. Other states, human agreement/credential actions, providers and whole-platform release gates remain separate."
+    },
+    {
+      "id": "F-7acce7b3",
+      "name": "Portal · report-view · Report view",
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-contributor-reader-frames-verification.json"
+      ],
+      "remaining": "This stated local source state passes its reference, viewport and story evidence. Other states, human agreement/credential actions, providers and whole-platform release gates remain separate."
+    },
+    {
+      "id": "F-1eb71b8a",
+      "name": "Portal · research-editor-files · Submit research",
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-contributor-reader-frames-verification.json"
+      ],
+      "remaining": "This stated local source state passes its reference, viewport and story evidence. Other states, human agreement/credential actions, providers and whole-platform release gates remain separate."
+    },
+    {
+      "id": "F-d7f9cf29",
+      "name": "Portal · research-editor-manuscript · Submit research",
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-contributor-reader-frames-verification.json"
+      ],
+      "remaining": "This stated local source state passes its reference, viewport and story evidence. Other states, human agreement/credential actions, providers and whole-platform release gates remain separate."
+    },
+    {
+      "id": "F-0a7b02b0",
+      "name": "Portal · research-editor-revision · Submit research",
+      "status": "queued",
+      "evidence": [],
+      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01."
+    },
+    {
+      "id": "F-accae92a",
+      "name": "Portal · research-status · Research status",
+      "status": "queued",
+      "evidence": [],
+      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01."
+    },
+    {
+      "id": "F-777fc434",
+      "name": "Portal · review-files · Review workspace — Files",
+      "status": "queued",
+      "evidence": [],
+      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01."
+    },
+    {
+      "id": "F-206a6333",
+      "name": "Portal · review-pdf · Review workspace — PDF",
+      "status": "queued",
+      "evidence": [],
+      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01."
+    },
+    {
+      "id": "F-296a471a",
+      "name": "Portal · review-previous · Review workspace — Previous round",
+      "status": "queued",
+      "evidence": [],
+      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01."
+    },
+    {
+      "id": "F-43c0d593",
+      "name": "Portal · reviews · Reviews",
+      "status": "queued",
+      "evidence": [],
+      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01."
+    },
+    {
+      "id": "F-204a2d33",
+      "name": "Portal · submitted-article · Submission received",
+      "status": "queued",
+      "evidence": [],
+      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01."
+    },
+    {
+      "id": "F-8df53abf",
+      "name": "Portal · submitted-report · Submission received",
+      "status": "queued",
+      "evidence": [],
+      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01."
+    },
+    {
+      "id": "F-7e25bb37",
+      "name": "Portal · submitted-research · Submission received",
+      "status": "queued",
+      "evidence": [],
+      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01."
+    },
+    {
+      "id": "F-2392535c",
+      "name": "Public · / · Home",
+      "status": "queued",
+      "evidence": [],
+      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01."
+    },
+    {
+      "id": "F-916b7a28",
+      "name": "Public · /410 · 410",
+      "status": "queued",
+      "evidence": [],
+      "remaining": "Shared publication frame and actual fresh-DB410/outage503 are verified; individual variant visual acceptance remains open."
+    },
+    {
+      "id": "F-5db3d639",
+      "name": "Public · /500 · 500",
+      "status": "queued",
+      "evidence": [],
+      "remaining": "Shared publication frame and actual fresh-DB410/outage503 are verified; individual variant visual acceptance remains open."
+    },
+    {
+      "id": "F-f852fb3f",
+      "name": "Public · /about · About PSF",
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-core-frames-verification.json"
+      ],
+      "remaining": "This exact local state passes the attached reference/viewport/story evidence. Other states and whole-platform release gates remain separate."
+    },
+    {
+      "id": "F-9d5f363b",
+      "name": "Public · /advertise · Advertise With Us",
+      "status": "queued",
+      "evidence": [],
+      "remaining": "1440/768/375/320px layout, form controls/errors, navigation and configured-origin guards verified. Full exact-frame acceptance remains Open: real Turnstile rendering/human acceptance and configured-provider success/delivery remain unverified. Corrections additionally has populated/clean-empty log and linked dated article proof."
+    },
+    {
+      "id": "F-3c8b414c",
+      "name": "Public · /articles/maritime-domain-awareness · Understanding maritime domain awareness",
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-contributor-reader-frames-verification.json"
+      ],
+      "remaining": "This stated local source state passes its reference, viewport and story evidence. Other states, human agreement/credential actions, providers and whole-platform release gates remain separate."
+    },
+    {
+      "id": "F-9f034a34",
+      "name": "Public · /authors/amina-farooq · Amina Farooq",
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-core-frames-verification.json"
+      ],
+      "remaining": "This exact local state passes the attached reference/viewport/story evidence. Other states and whole-platform release gates remain separate."
+    },
+    {
+      "id": "F-49d67c3a",
+      "name": "Public · /contact · Contact PSF",
+      "status": "queued",
+      "evidence": [],
+      "remaining": "1440/768/375/320px layout, form controls/errors, navigation and configured-origin guards verified. Full exact-frame acceptance remains Open: real Turnstile rendering/human acceptance and configured-provider success/delivery remain unverified. Corrections additionally has populated/clean-empty log and linked dated article proof."
+    },
+    {
+      "id": "F-28be1d22",
+      "name": "Public · /copyright · Copyright and Takedown",
+      "status": "queued",
+      "evidence": [],
+      "remaining": "1440/768/375/320px layout, form controls/errors, navigation and configured-origin guards verified. Full exact-frame acceptance remains Open: real Turnstile rendering/human acceptance and configured-provider success/delivery remain unverified. Corrections additionally has populated/clean-empty log and linked dated article proof."
+    },
+    {
+      "id": "F-bb9be7c2",
+      "name": "Public · /corrections · Corrections",
+      "status": "queued",
+      "evidence": [],
+      "remaining": "1440/768/375/320px layout, form controls/errors, navigation and configured-origin guards verified. Full exact-frame acceptance remains Open: real Turnstile rendering/human acceptance and configured-provider success/delivery remain unverified. Corrections additionally has populated/clean-empty log and linked dated article proof."
+    },
+    {
+      "id": "F-46bd18ac",
+      "name": "Public · /global-watch · Global Watch",
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-coverage-frames-verification.json"
+      ],
+      "remaining": "This exact source state and the owner-preferred globe variant pass the attached local visual and interaction evidence. Editorial location confirmation and whole-platform release gates remain separate."
+    },
+    {
+      "id": "F-b044178b",
+      "name": "Public · /maintenance · Maintenance",
+      "status": "queued",
+      "evidence": [],
+      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01."
+    },
+    {
+      "id": "F-0c6aa9c8",
+      "name": "Public · /newsroom · Newsroom",
+      "status": "queued",
+      "evidence": [],
+      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01."
+    },
+    {
+      "id": "F-2a4c0a8d",
+      "name": "Public · /newsroom/001-evidence · How to assess open-source evidence",
+      "status": "queued",
+      "evidence": [],
+      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01."
+    },
+    {
+      "id": "F-0d436a68",
+      "name": "Public · /publish-with-us · Publish with PSF",
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-core-frames-verification.json"
+      ],
+      "remaining": "This exact local state passes the attached reference/viewport/story evidence. Other states and whole-platform release gates remain separate."
+    },
+    {
+      "id": "F-ce112c56",
+      "name": "Public · /reports · report",
+      "status": "queued",
+      "evidence": [],
+      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01."
+    },
+    {
+      "id": "F-a21ea7f2",
+      "name": "Public · /reports/category/strategic-assessments · report",
+      "status": "queued",
+      "evidence": [],
+      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01."
+    },
+    {
+      "id": "F-8aea75d3",
+      "name": "Public · /reports/maritime-domain-awareness · Report detail",
+      "status": "queued",
+      "evidence": [],
+      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01."
+    },
+    {
+      "id": "F-2ec72860",
+      "name": "Public · /research/category/research-papers · Research Papers",
+      "status": "queued",
+      "evidence": [],
+      "remaining": "Source-aligned research card/filter/copy details checked locally; full exact frame and remaining sidebar/source states still require Q01 acceptance."
+    },
+    {
+      "id": "F-54de841d",
+      "name": "Public · /research/comparative-security-analysis · Research paper detail",
+      "status": "queued",
+      "evidence": [],
+      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01."
+    },
+    {
+      "id": "F-e2de96e4",
+      "name": "Public · /research/papers · research",
+      "status": "queued",
+      "evidence": [],
+      "remaining": "Source-aligned research card/filter/copy details checked locally; full exact frame and remaining sidebar/source states still require Q01 acceptance."
+    },
+    {
+      "id": "F-581347b4",
+      "name": "Public · /search?q=security · Search results",
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-core-frames-verification.json"
+      ],
+      "remaining": "This exact local state passes the attached reference/viewport/story evidence. Other states and whole-platform release gates remain separate."
+    },
+    {
+      "id": "F-0c7722e9",
+      "name": "Public · /search?q=unmatched · No search results",
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-core-frames-verification.json"
+      ],
+      "remaining": "This exact local state passes the attached reference/viewport/story evidence. Other states and whole-platform release gates remain separate."
+    },
+    {
+      "id": "F-ae56e929",
+      "name": "Public · /topics · Topics",
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-core-frames-verification.json"
+      ],
+      "remaining": "This exact local state passes the attached reference/viewport/story evidence. Other states and whole-platform release gates remain separate."
+    },
+    {
+      "id": "F-ea043ede",
+      "name": "Public · /topics/defence · topic",
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-core-frames-verification.json"
+      ],
+      "remaining": "This exact local state passes the attached reference/viewport/story evidence. Other states and whole-platform release gates remain separate."
+    },
+    {
+      "id": "F-66a2e8ad",
+      "name": "Public · /topics/defence/sea · subtopic",
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-core-frames-verification.json"
+      ],
+      "remaining": "This exact local state passes the attached reference/viewport/story evidence. Other states and whole-platform release gates remain separate."
+    },
+    {
+      "id": "F-05c940ae",
+      "name": "Public · /videos · Video player lightbox",
+      "status": "queued",
+      "evidence": [],
+      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01."
+    },
+    {
+      "id": "F-ab21da6c",
+      "name": "Public · /videos · Videos",
+      "status": "queued",
+      "evidence": [],
+      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01."
+    },
+    {
+      "id": "F-799c0eab",
+      "name": "Public · /where-we-are · Where we are",
+      "status": "queued",
+      "evidence": [],
+      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01."
+    },
+    {
+      "id": "F-9ce6edba",
+      "name": "Public · article-correction · Corrected article",
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-contributor-reader-frames-verification.json"
+      ],
+      "remaining": "This stated local source state passes its reference, viewport and story evidence. Other states, human agreement/credential actions, providers and whole-platform release gates remain separate."
+    },
+    {
+      "id": "F-f2d69781",
+      "name": "Public · global-empty · No coverage in period",
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-coverage-frames-verification.json"
+      ],
+      "remaining": "This exact source state and the owner-preferred globe variant pass the attached local visual and interaction evidence. Editorial location confirmation and whole-platform release gates remain separate."
+    },
+    {
+      "id": "F-48aaf800",
+      "name": "Public · global-list · Accessible coverage list",
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-coverage-frames-verification.json"
+      ],
+      "remaining": "This exact source state and the owner-preferred globe variant pass the attached local visual and interaction evidence. Editorial location confirmation and whole-platform release gates remain separate."
+    },
+    {
+      "id": "F-e2bcf676",
+      "name": "Public · global-location · Islamabad selected",
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-coverage-frames-verification.json"
+      ],
+      "remaining": "This exact source state and the owner-preferred globe variant pass the attached local visual and interaction evidence. Editorial location confirmation and whole-platform release gates remain separate."
+    }
+  ],
+  "fixes": [
+    {
+      "id": "DF01",
+      "description": "Restore scoped topic/subtopic Most read and Featured hierarchy",
+      "status": "implemented; final source/browser acceptance in progress"
+    },
+    {
+      "id": "DF02",
+      "description": "Use publication counts for mixed content families",
+      "status": "implemented; final source/browser acceptance in progress"
+    },
+    {
+      "id": "DF03",
+      "description": "Match search header, count position and refinement typography",
+      "status": "implemented; final source/browser acceptance in progress"
+    },
+    {
+      "id": "DF04",
+      "description": "Restore sort toolbar and submit current unsaved filters",
+      "status": "implemented; final source/browser acceptance in progress"
+    },
+    {
+      "id": "DF05",
+      "description": "Show Clear filters only when meaningful and provide recovery destinations",
+      "status": "implemented; final source/browser acceptance in progress"
+    },
+    {
+      "id": "DF06",
+      "description": "Correct empty-state action gaps and full-width phone buttons",
+      "status": "implemented; final source/browser acceptance in progress"
+    },
+    {
+      "id": "DF07",
+      "description": "Keep narrow disclosure markers inside controls and use correct badge type",
+      "status": "implemented; final source/browser acceptance in progress"
+    },
+    {
+      "id": "DF08",
+      "description": "Restore MFA input focus and consistent empty/pending recovery states",
+      "status": "implemented; final source/browser acceptance in progress"
+    },
+    {
+      "id": "DF09",
+      "description": "Match workspace36/24px heading scale with28px phone titles",
+      "status": "implemented; final source/browser acceptance in progress"
+    },
+    {
+      "id": "DF10",
+      "description": "Separate directory name/email/MFA lines and retain readable full PKT timestamps",
+      "status": "implemented; final source/browser acceptance in progress"
+    },
+    {
+      "id": "DF11",
+      "description": "Prevent multiple active preset user views",
+      "status": "implemented; final source/browser acceptance in progress"
+    },
+    {
+      "id": "DF12",
+      "description": "Remove obsolete first-cell sizing after table-selection migration",
+      "status": "implemented; final source/browser acceptance in progress"
+    },
+    {
+      "id": "DF13",
+      "description": "Preserve the globe camera and pause state through list/globe changes; keep list-first visits lazy",
+      "status": "browser verified; title-scale follow-up awaiting final build"
+    },
+    {
+      "id": "DF14",
+      "description": "Keep tablet touch controls at44px and large controls at48px",
+      "status": "browser verified"
+    },
+    {
+      "id": "DF15",
+      "description": "Reset the sort control after clearing filters; associate invalid URL sort with field feedback",
+      "status": "browser verified"
+    },
+    {
+      "id": "DF16",
+      "description": "Restore About mission hierarchy and publishing card typography/actions",
+      "status": "browser verified;91 institutional checks pass"
+    },
+    {
+      "id": "DF17",
+      "description": "Combine directory controls and reveal bulk actions for selected accounts",
+      "status": "browser verified;320px toolbar follow-up awaiting final build"
+    },
+    {
+      "id": "DF18",
+      "description": "Match author typography, light surface, avatar and compact publication totals",
+      "status": "final source refinements built; renewed screenshots pending"
+    },
+    {
+      "id": "DF19",
+      "description": "Split account controls into source cards, preserve required MFA-first gating, add load retry/focus",
+      "status": "Source account cards and four-width reflow verified;65 account security checks pass"
+    },
+    {
+      "id": "DF20",
+      "description": "Restore grouped profile fields and a private live preview using explicit public field projection",
+      "status": "Live edits, privacy, native photo chooser/crop/scan/save/remove, discard/keep and outage/retry verified;30 projection and166 profile API checks pass"
+    },
+    {
+      "id": "DF21",
+      "description": "Keep the profile save controls balanced inside the new column layout",
+      "status": "Final desktop/768/375/320px save-bar captures have zero page overflow"
+    },
+    {
+      "id": "DF22",
+      "description": "Offer invitation guidance on generic sign-in failures without disclosing invited account identity",
+      "status": "Generic failure guidance verified at four widths; invited-account identity is not disclosed"
+    },
+    {
+      "id": "DF23",
+      "description": "Restore all36 measured analytics summaries, shared new/returning/device donuts and header export dialog",
+      "status": "Verified within the explicit scope of remaining-analytics-frames-verification.json or remaining-core-frames-verification.json; unrelated frames remain open"
+    },
+    {
+      "id": "DF24",
+      "description": "Add all six supplied primary analytics time-series from retained measured buckets and actual submission/approval events",
+      "status": "Verified within the explicit scope of remaining-analytics-frames-verification.json or remaining-core-frames-verification.json; unrelated frames remain open"
+    },
+    {
+      "id": "DF25",
+      "description": "Exclude unsubmitted drafts and use submission timestamps for submitted-cohort counts and approval rates",
+      "status": "Verified within the explicit scope of remaining-analytics-frames-verification.json or remaining-core-frames-verification.json; unrelated frames remain open"
+    },
+    {
+      "id": "DF26",
+      "description": "Compare all35 period-bound metrics and six time-series with the actual previous period; keep current zero-read inventory distinct",
+      "status": "Verified within the explicit scope of remaining-analytics-frames-verification.json or remaining-core-frames-verification.json; unrelated frames remain open"
+    },
+    {
+      "id": "DF27",
+      "description": "Use shared full-period plot geometry for UI and PNG, including all366 dates, previous series, grouped publication types and responsive date ticks",
+      "status": "Verified within the explicit scope of remaining-analytics-frames-verification.json or remaining-core-frames-verification.json; unrelated frames remain open"
+    },
+    {
+      "id": "DF28",
+      "description": "Keep selected analytics tabs visible after resizing and the workspace header reachable while scrolling",
+      "status": "Verified within the explicit scope of remaining-analytics-frames-verification.json or remaining-core-frames-verification.json; unrelated frames remain open"
+    },
+    {
+      "id": "DF29",
+      "description": "Recover locked sign-in with optional code retry while preserving mandatory MFA after expiry and field focus",
+      "status": "Verified within the explicit scope of remaining-analytics-frames-verification.json or remaining-core-frames-verification.json; unrelated frames remain open"
+    },
+    {
+      "id": "DF30",
+      "description": "Style text action buttons consistently and restore the saved-profile preview heading, return action and workspace title",
+      "status": "Verified within the explicit scope of remaining-analytics-frames-verification.json or remaining-core-frames-verification.json; unrelated frames remain open"
+    },
+    {
+      "id": "DF31",
+      "description": "Show actionable Contact PSF for unavailable accounts and a clear disabled verification-unavailable state",
+      "status": "Verified within the explicit scope of remaining-analytics-frames-verification.json or remaining-core-frames-verification.json; unrelated frames remain open"
+    },
+    {
+      "id": "DF32",
+      "description": "Restore true unfiltered topic publication counts without presenting filtered totals as entire topic counts",
+      "status": "Verified within the explicit scope of remaining-analytics-frames-verification.json or remaining-core-frames-verification.json; unrelated frames remain open"
+    },
+    {
+      "id": "DF33",
+      "description": "Use source three-column KPI grid, compact applied filters and paired primary chart/summary panels",
+      "status": "Verified within the explicit scope of remaining-analytics-frames-verification.json or remaining-core-frames-verification.json; unrelated frames remain open"
+    },
+    {
+      "id": "DF34",
+      "description": "Bound analytics tables to25/50/100 rows with current-page controls and focus at the changed rows",
+      "status": "Verified within the explicit scope of remaining-analytics-frames-verification.json or remaining-core-frames-verification.json; unrelated frames remain open"
+    },
+    {
+      "id": "DF35",
+      "description": "Restore IP-based region summary with daily reader deduplication across cities and safe legacy daily-aggregate refresh",
+      "status": "Verified within the explicit scope of remaining-analytics-frames-verification.json or remaining-core-frames-verification.json; unrelated frames remain open"
+    },
+    {
+      "id": "DF36",
+      "description": "Exclude unknown city groups from city counts and remove an inaccurate private-report threshold claim",
+      "status": "Verified within the explicit scope of remaining-analytics-frames-verification.json or remaining-core-frames-verification.json; unrelated frames remain open"
+    },
+    {
+      "id": "DF37",
+      "description": "Render complete24-hour/seven-weekday distributions and full grouped publication periods",
+      "status": "Verified within the explicit scope of remaining-analytics-frames-verification.json or remaining-core-frames-verification.json; unrelated frames remain open"
+    },
+    {
+      "id": "DF38",
+      "description": "Use a single25/50/100 server visitor pager; retain IP/row-size through date/retry changes; Reset filters preserves the chosen section and clears filters",
+      "status": "Verified within the explicit scope of remaining-analytics-frames-verification.json or remaining-core-frames-verification.json; unrelated frames remain open"
+    },
+    {
+      "id": "DF39",
+      "description": "Replace raw analytics JSON parser errors with shared timed/abortable request handling and restore result focus after retry",
+      "status": "Verified within the explicit scope of remaining-analytics-frames-verification.json or remaining-core-frames-verification.json; unrelated frames remain open"
+    },
+    {
+      "id": "DF40",
+      "description": "Match utility export button, human date ranges, per-card period metadata and padded clock durations to the source",
+      "status": "Verified within the explicit scope of remaining-analytics-frames-verification.json or remaining-core-frames-verification.json; unrelated frames remain open"
+    },
+    {
+      "id": "DF41",
+      "description": "Prevent pending coverage filter navigation from overwriting view/selection URL state; keep pause/zoom independent",
+      "status": "Before/after actual view-URL race, lazy list, exact camera retention, drawer sharing and fullscreen verified"
+    },
+    {
+      "id": "DF42",
+      "description": "Match article grid, byline scale, inline sharing, takeaways and ranked-rail hierarchy to the exact reader source; preserve report/research layouts",
+      "status": "Verified locally; see remaining-contributor-reader-frames-verification.json and scoped API/browser receipts"
+    },
+    {
+      "id": "DF43",
+      "description": "Place dated article correction notice above taxonomy in the supplied amber status treatment, retaining original publication and separate update dates",
+      "status": "Verified locally; see remaining-contributor-reader-frames-verification.json and scoped API/browser receipts"
+    },
+    {
+      "id": "DF44",
+      "description": "Keep phone sharing actions directly available through the accessible sheet, with native sharing as an optional secondary action",
+      "status": "Verified locally; see remaining-contributor-reader-frames-verification.json and scoped API/browser receipts"
+    },
+    {
+      "id": "DF45",
+      "description": "Prevent publication table columns from crushing words on phones; readable minimum width, contained native keyboard scrolling and a phone hint",
+      "status": "Verified locally; see remaining-contributor-reader-frames-verification.json and scoped API/browser receipts"
+    },
+    {
+      "id": "DF46",
+      "description": "Complete contributor overview six KPIs, actual30-day comparison,30/90-day chart, top published content and period-scoped country bars; restrict measurements to current published authorship",
+      "status": "Verified locally; see remaining-contributor-reader-frames-verification.json and scoped API/browser receipts"
+    },
+    {
+      "id": "DF47",
+      "description": "Match first-login welcome/checklist, compact dismiss/reopen focus, and source Action needed/Recent activity pairing before geography; preserve reviewer access and research pipeline",
+      "status": "Verified locally; see remaining-contributor-reader-frames-verification.json and scoped API/browser receipts"
+    },
+    {
+      "id": "DF48",
+      "description": "Add permission-scoped contributor header quick-create actions and exact editor/review/detail page titles with compact phone controls",
+      "status": "Verified locally; see remaining-contributor-reader-frames-verification.json and scoped API/browser receipts"
+    },
+    {
+      "id": "DF49",
+      "description": "Restore visible editor heading, correct title/help/body scales and H2/H3/H4 shortcuts; keep sticky desktop controls below workspace header and mobile actions at the bottom",
+      "status": "Verified locally; see remaining-contributor-reader-frames-verification.json and scoped API/browser receipts"
+    },
+    {
+      "id": "DF50",
+      "description": "Dismiss first-login help without leaving a blank overview row; retain a guarded Getting started action in the account menu and return focus to the visible welcome heading",
+      "status": "Verified locally; see remaining-contributor-reader-frames-verification.json and scoped API/browser receipts"
+    },
+    {
+      "id": "DF51",
+      "description": "Fix the editor heading selector specificity and expand title textareas with text/viewport width so long phone titles remain fully visible",
+      "status": "Verified locally; see remaining-contributor-reader-frames-verification.json and scoped API/browser receipts"
+    },
+    {
+      "id": "DF52",
+      "description": "Complete contributor25/50/100 server pagination, keep native filters across pages and render actionable invalid-filter recovery",
+      "status": "Verified locally; see remaining-contributor-reader-frames-verification.json and scoped API/browser receipts"
+    },
+    {
+      "id": "DF53",
+      "description": "Recheck private submission listing/detail authority and current reviewer assignment after awaited data before returning sensitive content",
+      "status": "Verified locally; see remaining-contributor-reader-frames-verification.json and scoped API/browser receipts"
+    },
+    {
+      "id": "DF54",
+      "description": "Expose current guarded version/comment history inside the author editor; block restoring over unsaved work and avoid creating manual-save versions merely by previewing",
+      "status": "Verified locally; see remaining-contributor-reader-frames-verification.json and scoped API/browser receipts"
+    },
+    {
+      "id": "DF55",
+      "description": "Give title, standfirst/abstract and artwork-alt controls stable visible label names; expose changing counters and constraints as descriptions",
+      "status": "Verified locally; see remaining-contributor-reader-frames-verification.json and scoped API/browser receipts"
+    },
+    {
+      "id": "DF56",
+      "description": "Show the start of the validation summary and focus actual fields below responsive sticky chrome; skip disabled dependent-subtopic prompts and require a non-empty location",
+      "status": "Verified locally; see remaining-contributor-reader-frames-verification.json and scoped API/browser receipts"
+    },
+    {
+      "id": "DF57",
+      "description": "Research intake: replace the inherited two-column editor with the sequential 850px form and add guarded save-and-continue controls",
+      "status": "Verified locally; see remaining-contributor-reader-frames-verification.json and scoped API/browser receipts"
+    },
+    {
+      "id": "DF58",
+      "description": "Private article and report views: render the saved protected publication template with real workflow status, retaining history/actions and former-contributor access fallback",
+      "status": "Verified locally; see remaining-contributor-reader-frames-verification.json and scoped API/browser receipts"
+    },
+    {
+      "id": "DF59",
+      "description": "Keep the Global Watch location-table heading outside the horizontal scroller and expose a mobile scrolling hint",
+      "status": "Verified by lower-fold four-viewport captures and keyboard-scroll proof in remaining-coverage-frames-verification.json"
+    },
+    {
+      "id": "DF60",
+      "description": "Do not swallow Next.js authentication/denial signals into the private-reader fallback; skip preview for former writers and rethrow framework-controlled denial",
+      "status": "43 real website/API checks pass, including session deletion while the protected preview waits on its authority lock; no private title/body leaks"
+    }
+  ],
+  "blockers": [],
+  "updatedAt": "2026-10-20T21:45:18.340401+00:00",
+  "verification": {
+    "rankingScope": 37,
+    "existingReadership": 266,
+    "apiProductionBuild": true,
+    "websiteProductionBuild": true,
+    "frontendTypecheck": true,
+    "archiveRows": 421,
+    "archiveChecksumUnchanged": true,
+    "publicBrowse": 95,
+    "search": 348,
+    "coverage": 110,
+    "institutional": 91,
+    "userDirectory": 144,
+    "profiles": 166,
+    "profilePreviewProjection": 30,
+    "allFourTypes": true,
+    "currentAcceptance": "72 accepted/1 override/58 Open",
+    "productionChanged": false,
+    "analyticsDesignApi": 71,
+    "analyticsSummary": 62,
+    "accountSecurity": 65,
+    "loginProduction": 56,
+    "notifications": 86,
+    "savedTableViews": 743,
+    "contributorOverviewApi": 73,
+    "submissionListDesignApi": 94,
+    "privateReaderHttp": 43,
+    "securityHeaders": 269,
+    "combinedRegression": "design-checkpoint-regression-verification.json",
+    "fixtureCleanup": "design-checkpoint-cleanup-verification.json"
+  },
+  "current": {
+    "accepted": 72,
+    "intentionalOverride": 1,
+    "open": 58
+  }
+}

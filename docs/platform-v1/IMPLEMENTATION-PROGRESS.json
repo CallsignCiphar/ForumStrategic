@@ -75,7 +75,8 @@
         "I05 applicant/submitter country/region aggregates completed with private identity-free projection.",
         "M08 actual YouTube PLAYING integration accepted:0 events before play,1 after, unchanged after replay or Analytics rejection.",
         "admin-overview-export-api-verification.json",
-        "admin-overview-export-verification.json"
+        "admin-overview-export-verification.json",
+        "remaining-analytics-frames-verification.json"
       ],
       "remaining": "Overview downloads, metrics, source component layouts, current permissions and desktop/320/375px recovery stories accepted locally. Full individual Figma/state and whole-platform Q01–Q08 launch gates remain."
     },
@@ -155,7 +156,8 @@
         "editorial-management-build-verification.json",
         "admin-overview-export-api-verification.json",
         "admin-overview-export-verification.json",
-        "admin-action-card-layout-verification.json"
+        "admin-action-card-layout-verification.json",
+        "remaining-analytics-frames-verification.json"
       ],
       "remaining": "Shared controls and overview exports/tables/metrics have current local API/build/browser evidence. Individual source-frame/state and whole-platform Q01–Q08 remain open."
     },
@@ -172,7 +174,8 @@
         "signup-layout-verification.json",
         "application-sample-api-verification.json",
         "application-sample-build-browser-verification.json",
-        "research-application-variants-verification.json"
+        "research-application-variants-verification.json",
+        "remaining-core-frames-verification.json"
       ],
       "remaining": "Writing sample and application/confirmation stories pass109 real-scanner/API checks plus desktop/320/375px save/remove/reload/submit/status checks. Graduated/professional source variants and human reset now pass within their recorded scope. Signup credential/OTP/terms, actual OS upload selection and whole-platform Q01–Q08 remain."
     },
@@ -209,7 +212,8 @@
       "evidence": [
         "user-directory-api-verification.json:144 production assertions; original421 archive checksum unchanged.",
         "user-directory-browser-verification.json:desktop/375/320x500, stale/outage/receipt, permission-filtered columns, individual sessions and direct URL restrictions.",
-        "user-directory-build-verification.json:four app typechecks, API/website production builds and affected regressions."
+        "user-directory-build-verification.json:four app typechecks, API/website production builds and affected regressions.",
+        "remaining-core-frames-verification.json"
       ],
       "remaining": "Q01–Q03 full Figma/cross-browser and Q04–Q08 release gates."
     },
@@ -240,7 +244,8 @@
         "account-data-build-verification.json:four typechecks, API/website builds and affected regressions; fixtures removed and421 archive checksum unchanged.",
         "auth-links-api-verification.json:160 production API checks for non-consuming inspection, current eligibility, expiry/replay, CSRF, rate limits and concurrent final reset.",
         "auth-links-browser-verification.json:neutral unavailable states, actual outage/retry/focus, exact labels and phone layouts.",
-        "recovery-guidance-build-verification.json:four builds/types and46 fresh66-migration CI assertions."
+        "recovery-guidance-build-verification.json:four builds/types and46 fresh66-migration CI assertions.",
+        "remaining-core-frames-verification.json"
       ],
       "remaining": "O9 published-work retention decision gates erasure; whole-platform Figma/cross-browser/provider/release gates remain Q01–Q08."
     },
@@ -371,7 +376,8 @@
       "evidence": [
         "content-listings-api-verification.json:139 checks include filtering, permissions, role/session/verification revocation, duplicate retries and archive preservation.",
         "editorial-management-browser-verification.json:contributor/Admin filters, row actions, phone bottom-close menu, title preview and correct focus.",
-        "editorial-management-build-verification.json:all four typechecks and fresh API/site builds."
+        "editorial-management-build-verification.json:all four typechecks and fresh API/site builds.",
+        "remaining-core-frames-verification.json"
       ],
       "remaining": "Full Figma/cross-browser and production release gates remain Q01-Q08. Disposable fixtures removed with421 originals unchanged."
     },
@@ -504,7 +510,8 @@
         "research-guidance-verification.json:37 CMS/default/history/file-rule/HTML checks; research-guidance-browser-verification.json:direct reference comparison and actual375/320px reflow/FAQ/signup.",
         "document-failure-verification.json",
         "public-shell-research-verification.json",
-        "document-intake-ui-verification.json"
+        "document-intake-ui-verification.json",
+        "remaining-core-frames-verification.json"
       ],
       "remaining": "Whole-platform Q01-Q08; optional funding/timeline/length/statistics require approved facts."
     },
@@ -516,7 +523,8 @@
         "Shared public/preview AuthorProfile consumes an explicit private-safe API projection with real author identity, retained approved bylines, opt-in details and role-eligible staff listings.",
         "Profile API157 assertions cover family counts, newest ordering,12-item pages, future/ban/private states, aliases, frozen names and approved unpublished listings.",
         "Desktop1440 and phone375/320 browser checks verify160/120avatar,3/1-column cards, tab/empty state, private preview, actual byline navigation and privacy updates.",
-        "No archive rows rewritten; photos, account email, education and applicant files do not leak through public responses."
+        "No archive rows rewritten; photos, account email, education and applicant files do not leak through public responses.",
+        "remaining-core-frames-verification.json"
       ],
       "remaining": "Reviewer badge wording O7 remains hidden pending approval. Whole-platform design, accessibility, cross-browser and release gates Q01-Q08 still apply."
     },
@@ -538,7 +546,8 @@
       "evidence": [
         "search-acceptance.json:297 API assertions; four typechecks; fresh API/site builds; desktop and short phones;421 originals unchanged.",
         "search-performance-verification.json:50,000 indexed450-word documents,100 API samples,p95 232.04ms,p50 159.67ms. Warm projection; no rebuild included.",
-        "search-regressions.json: browse95,coverage111,profiles166,publication-editing177,related13 and public freshness206 pass."
+        "search-regressions.json: browse95,coverage111,profiles166,publication-editing177,related13 and public freshness206 pass.",
+        "remaining-core-frames-verification.json"
       ],
       "remaining": "Whole-platform Figma, cross-browser/accessibility/performance and production gates Q01-Q08 remain open."
     },
@@ -599,9 +608,15 @@
         "auth-entry-browser-verification.json",
         "public-shell-research-verification.json",
         "research-catalogue-ui-verification.json",
-        "document-intake-ui-verification.json"
+        "document-intake-ui-verification.json",
+        "remaining-core-frames-verification.json",
+        "remaining-analytics-frames-verification.json",
+        "remaining-coverage-frames-verification.json",
+        "remaining-contributor-reader-frames-verification.json",
+        "design-checkpoint-regression-verification.json",
+        "design-checkpoint-cleanup-verification.json"
       ],
-      "remaining": "22 source frames accepted locally with documented exceptions,1 intentional override,108 Open. Five policy frames close in the document/intake pass; four enquiry frames retain real challenge/provider gates. Other exact variants, authenticated states and physical-device/assistive checks remain."
+      "remaining": "72 source frames accepted locally with documented exceptions,1 intentional override,58 Open. The remaining-frame pass closes50 of the original108 individual states; other exact variants, provider/credential states and device/assistive checks remain."
     },
     {
       "id": "Q02",
@@ -621,9 +636,15 @@
         "research-application-variants-verification.json",
         "auth-links-browser-verification.json",
         "auth-entry-browser-verification.json",
-        "document-intake-ui-verification.json"
+        "document-intake-ui-verification.json",
+        "remaining-core-frames-verification.json",
+        "remaining-analytics-frames-verification.json",
+        "remaining-coverage-frames-verification.json",
+        "remaining-contributor-reader-frames-verification.json",
+        "design-checkpoint-regression-verification.json",
+        "design-checkpoint-cleanup-verification.json"
       ],
-      "remaining": "Existing verified article/research application and human reset browser stories pass. Signup new-credential/OTP/terms and actual OS file selection remain. Whole-platform/device/assistive-technology and staged stories are not fully accepted."
+      "remaining": "Scoped native profile image chooser/crop/scan/save/remove, dirty-preview/outage/retry, search/filter, auth lock-expiry/MFA and account-card stories now pass. Other new-credential/OTP/terms/provider states, named Open frames, document/file variants and whole-platform/staging/device stories remain."
     },
     {
       "id": "Q03",
@@ -663,9 +684,12 @@
         "final-build-verification.json",
         "document-failure-verification.json",
         "auth-entry-browser-verification.json",
-        "document-intake-ui-verification.json"
+        "document-intake-ui-verification.json",
+        "remaining-contributor-reader-frames-verification.json",
+        "design-checkpoint-regression-verification.json",
+        "design-checkpoint-cleanup-verification.json"
       ],
-      "remaining": "Final current security242/cache32/freshness206/consent180 regressions and fresh four-app builds pass. Live HTTPS/challenge/contact verification remains."
+      "remaining": "Current local source checkpoint passes14 serial HTTP suites,43 private-reader/authority-lock cases,269 cross-app headers and shared unit/type/build checks. Live HTTPS/challenge/contact verification and release acceptance remain."
     },
     {
       "id": "Q05",
@@ -717,7 +741,10 @@
         "screen-coverage.json",
         "IMPLEMENTATION.md",
         "document-failure-verification.json",
-        "document-intake-ui-verification.json"
+        "document-intake-ui-verification.json",
+        "remaining-contributor-reader-frames-verification.json",
+        "design-checkpoint-regression-verification.json",
+        "design-checkpoint-cleanup-verification.json"
       ],
       "remaining": "Current architecture,93 requirement mappings and131-frame/105-board ledger reconciled; source-boundary and four fresh builds/typechecks pass. Final cutover-specific retirement checks remain."
     },
@@ -734,15 +761,6 @@
       "remaining": "Field/control completion is accepted locally. Exact full-frame visual/state comparison, current final build receipt and whole-platform Q01–Q08 remain; no production rollout."
     }
   ],
-  "lastCheckpoint": {
-    "date": "2026-10-20T05:57:49.719839+00:00",
-    "localDate": "2026-10-20",
-    "scope": "Document/enquiry source detail and flow acceptance; safe configured-origin intake; public draft protection",
-    "evidence": [
-      "document-intake-ui-verification.json",
-      "screen-coverage.json"
-    ],
-    "productionChanged": false,
-    "remaining": "22 accepted with exceptions/1 override/108 open; four enquiry frames need real Turnstile/provider acceptance. This exact commit still needs feature CI and Q01–Q08 remain."
-  }
+  "lastCheckpoint": "21 October2026 local: 54 accepted/1 override/76 Open;41 observed corrections tracked. Further contributor/editorial/source states continue; no production change.",
+  "updatedAt": "2026-10-20T21:45:18.340401+00:00"
 }

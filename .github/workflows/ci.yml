@@ -51,6 +51,8 @@ jobs:
         run: |
           node --import ./backend/node_modules/tsx/dist/loader.mjs --test tests/ui-workflows.test.ts
           node --import ./backend/node_modules/tsx/dist/loader.mjs tests/platform-request-body.mts
+          node --import ./backend/node_modules/tsx/dist/loader.mjs tests/platform-profile-live-preview.mts
+          node --import ./backend/node_modules/tsx/dist/loader.mjs tests/platform-analytics-summary.mts
           node --test tests/coolify-release.test.mjs tests/platform-evidence.test.mjs
       - name: Isolated staging database bootstrap
         run: node tests/platform-staging-bootstrap.mjs

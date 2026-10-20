@@ -102,3 +102,7 @@ body:has(.auth-page){background:var(--ivory-50)}
 
 .auth-recovery-form>.btn{justify-self:start}.auth-panel:has(.auth-recovery-form)>.auth-link-note{text-align:left}.auth-panel:has(.auth-recovery-form)>.auth-link-note>a{display:inline-flex;align-items:center;min-height:44px}
 @media(max-width:639px){.auth-recovery-form>.btn{width:100%;justify-self:stretch}}
+
+.auth-error .auth-invitation-help{display:block;margin-top:8px;font:400 13px/1.6 var(--sans)}
+
+.auth-code-help{font:400 13px/1.6 var(--sans);color:var(--ink-500);margin:0}.auth-error .auth-feedback-action{display:flex;align-items:center;min-height:44px;width:fit-content;margin-top:4px;color:inherit;text-decoration:underline;text-underline-offset:3px}

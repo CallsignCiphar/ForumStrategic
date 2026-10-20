@@ -1,0 +1,16 @@
+{
+  "checkedAt": "2026-10-20T21:42:12.649Z",
+  "passed": true,
+  "checks": 43,
+  "scope": "Actual local production website SSR and API against psf_platform_v1",
+  "verified": [
+    "Article/report saved publication reading templates",
+    "Author access and retained former-contributor history without preview authority",
+    "Controlled mid-flight session revocation at the preview authority lock cannot be swallowed into a manuscript fallback",
+    "Anonymous redirect and unrelated-account/direct-family URL denial without private text",
+    "Noindex, no private-publication structured data or public caching of private manuscripts",
+    "421 archive checksum unchanged"
+  ],
+  "productionChanged": false,
+  "cleanup": "Exact disposable submissions, sessions, users and roles removed in finally"
+}

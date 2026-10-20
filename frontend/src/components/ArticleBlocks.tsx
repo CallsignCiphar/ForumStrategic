@@ -50,6 +50,7 @@ export function ArticleBlocks({blocks,numberedFigures=false,legacyHeadings=false
                   case "table":
                     return (
                       <div key={i} className="prose-table" role="region" aria-label="Table" tabIndex={0}>
+                        <p className="table-scroll-hint">Scroll horizontally to read the table.</p>
                         <table>
                           <tbody>
                             {b.rows.map((r, j) => (

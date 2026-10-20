@@ -42,7 +42,12 @@ a:hover{color:var(--green-600)}button,a{transition:color var(--fast),background-
 .back-to-top{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:30;width:44px;height:44px;display:grid;place-items:center;background:var(--green-700);color:white;border:1px solid var(--green-200);border-radius:2px;opacity:0;pointer-events:none}
 .back-to-top[data-show=true]{opacity:1;pointer-events:auto}.back-to-top:hover{background:var(--green-800)}
 html.menu-locked .back-to-top,html.search-open .back-to-top{visibility:hidden}
-@media(pointer:coarse){.btn,.btn-sm{min-height:44px}}
-@media(max-width:767px){.page-body{padding-block:32px 48px}.btn{min-height:44px}.back-to-top{display:none}}
+/* Touch targets also apply to tablet widths; large actions retain their48px minimum. */
+@media(pointer:coarse),(max-width:1023px){.btn,.btn-sm{min-height:44px}.btn-lg{min-height:48px}}
+@media(max-width:767px){.page-body{padding-block:32px 48px}.back-to-top{display:none}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+
+
+button.text-link{appearance:none;display:inline-flex;align-items:center;min-height:44px;border:0;background:transparent;padding:8px 0;color:var(--green-700);font:inherit;text-align:left;text-decoration:underline;text-underline-offset:3px}button.text-link:hover{color:var(--green-600)}button.text-link:disabled{opacity:.55;cursor:default}

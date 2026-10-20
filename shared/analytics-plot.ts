@@ -1,0 +1,12 @@
+import type {AnalyticsSection} from '../backend/contracts/src/index';
+import {ANALYTICS_SERIES_COLOURS} from './analytics-trends';
+const amount=(value:unknown)=>typeof value==='number'&&Number.isFinite(value)&&value>0?value:0;
+/** Identical series, scale and full date coverage for screen and PNG exports. */
+export function analyticsPlot(section:AnalyticsSection,width=1000,height=260){
+ const rows=section.rows.slice(0,366),chart=section.chart!,keys=(chart.series||[{key:chart.value,label:section.columns.find(c=>c.key===chart.value)?.label||chart.value,colour:ANALYTICS_SERIES_COLOURS[0]}]).slice(0,5),previous=section.comparison?.rows.slice(0,rows.length)||[],left=48,right=14,top=16,bottom=44,inner=Math.max(100,width-left-right),innerHeight=height-top-bottom;
+ const highest=Math.max(0,...rows.flatMap(r=>keys.map(k=>amount(r[k.key]))),...previous.flatMap(r=>keys.map(k=>amount(r[k.key])))),power=10**Math.floor(Math.log10(highest||1)),normalized=highest/power,max=(normalized<=1?1:normalized<=2?2:normalized<=5?5:10)*power;
+ const x=(i:number)=>left+(rows.length===1?.5:i/Math.max(1,rows.length-1))*inner,y=(v:number)=>top+(1-v/max)*innerHeight;
+ const lines=keys.map((k,index)=>({...k,colour:/^#[0-9a-f]{6}$/i.test(k.colour)?k.colour:ANALYTICS_SERIES_COLOURS[index],points:rows.map((r,i)=>[x(i),y(amount(r[k.key]))] as const),previous:previous.map((r,i)=>[x(i),y(amount(r[k.key]))] as const),bars:rows.map((r,i)=>{const slot=inner/Math.max(1,rows.length),group=slot*.8,bar=group/keys.length;return {x:left+(i+.1)*slot+index*bar,y:y(amount(r[k.key])),width:Math.max(.5,bar-1),height:amount(r[k.key])/max*innerHeight};})}));
+ const labelIndexes=(width<520?[0,rows.length-1]:[0,Math.floor((rows.length-1)/2),rows.length-1]).filter((v,i,a)=>v>=0&&a.indexOf(v)===i);
+ return {width,height,left,right,top,bottom,max,hasMeasurements:highest>0,kind:chart.kind||'line',lines,ticks:[0,.25,.5,.75,1].map(f=>({value:f*max,y:y(f*max)})),labels:labelIndexes.map(i=>({x:chart.kind==='bar'?left+(i+.5)/rows.length*inner:x(i),fullLabel:String(rows[i][chart.label]||''),label:/^\d{4}-\d{2}-\d{2}$/.test(String(rows[i][chart.label]))?new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',timeZone:'UTC'}).format(new Date(String(rows[i][chart.label])+'T12:00:00Z')):String(rows[i][chart.label]||''),anchor:rows.length===1?'middle':i===0?'start':i===rows.length-1?'end':'middle'})),comparison:section.comparison};
+}

@@ -32,7 +32,7 @@ export const api = {
   videos:(p:{playlist?:string;page?:number}={})=>get<import("@psf/contracts").PublicVideoFeed>("/v1/videos?"+new URLSearchParams(Object.entries(p).map(([k,v])=>[k,String(v)])),0),
   social:()=>get<{channels:import("@psf/contracts").SocialChannel[]}>("/v1/social",0),
   related:(slug:string)=>get<{items:ArticleSummary[]}>("/v1/articles/"+encodeURIComponent(slug)+"/related",0),
-  mostRead:()=>get<{items:ArticleSummary[]}>("/v1/most-read",0),
+  mostRead:(scope:{topic?:string;subtopic?:string}={})=>get<{items:ArticleSummary[]}>("/v1/most-read"+(Object.keys(scope).length?"?"+new URLSearchParams(Object.entries(scope).filter((entry):entry is [string,string]=>!!entry[1])):""),0),
   formOptions:()=>get<FormOptions>("/v1/inbox/options",0),
   corrections:(page=1)=>get<CorrectionsLog>("/v1/corrections?page="+page,0),
   browse:(q:Record<string,string|number>={},fresh=true)=>get<PublicBrowseFeed>("/v1/browse?"+new URLSearchParams(Object.entries(q).map(([k,v])=>[k,String(v)])),fresh?0:60,["articles","research","newsroom","taxonomy"]),

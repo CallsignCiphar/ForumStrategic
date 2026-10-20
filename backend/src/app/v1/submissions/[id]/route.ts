@@ -9,9 +9,14 @@ import { requireUser } from "@/server/session";
 import { lockRoleManagement } from "@/server/role-management";
 import {reportSummaryText} from "@/server/report-summary";
 import { SubmissionDetails,parseDocument,snapshotMetadata,validateClassification,validateSectionCategory,validateSubmissionMedia } from "@/server/submission-document";
-import { canSubmitType,loadSubmission,SUBMISSION_TYPES,viewSubmission } from "@/server/workflow";
+import { accessFor,canSubmitType,loadSubmission,SUBMISSION_TYPES,viewSubmission } from "@/server/workflow";
 type P={id:string};
-export const GET=api<P>(async(req,{params})=>{const u=await requireUser(req);return ok({submission:await viewSubmission(u,await loadSubmission(z.uuid().parse(params.id)))});});
+export const GET=api<P>(async(req,{params})=>{
+ const u=await requireUser(req),id=z.uuid().parse(params.id),submission=await viewSubmission(u,await loadSubmission(id));
+ const fresh=await requireUser(req),current=await loadSubmission(id);
+ if([...u.permissions].some(permission=>!fresh.permissions.has(permission))||await accessFor(fresh,current)!==submission.access)throw forbidden('Your access changed. Reload this workspace before continuing.');
+ return ok({submission});
+});
 const Patch=z.object({
  editRevision:z.number().int().positive(),saveKind:z.enum(["auto","manual"]).default("manual"),
  type:z.enum(SUBMISSION_TYPES).optional(),title:z.string().trim().min(1).max(220).optional(),

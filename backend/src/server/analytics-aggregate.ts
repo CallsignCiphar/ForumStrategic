@@ -41,7 +41,7 @@ export async function aggregateReaderEvents(where:SQL):Promise<AnalyticsDay[]>{
  select day,d.dimension,d.key,${totals} from selected e cross join lateral(values
  ('total','all'),('device',device),('browser',browser),('os',os),('screen',screen),('type',item_kind),('topic',topic),('subtopic',subtopic),('label',content_label),
  ('acquisition',acquisition),('referrer',coalesce(referrer,'Direct')),('utm',case when utm_source is not null or utm_medium is not null or utm_campaign is not null then jsonb_build_array(utm_source,utm_medium,utm_campaign)::text end),
- ('country',coalesce(country,'ZZ')),('city',jsonb_build_array(coalesce(country,'ZZ'),coalesce(region,''),coalesce(city,'Unknown'))::text),('country_topic',case when topic is not null then jsonb_build_array(coalesce(country,'ZZ'),topic)::text end),
+ ('country',coalesce(country,'ZZ')),('region',jsonb_build_array(coalesce(country,'ZZ'),coalesce(region,''))::text),('city',jsonb_build_array(coalesce(country,'ZZ'),coalesce(region,''),coalesce(city,'Unknown'))::text),('country_topic',case when topic is not null then jsonb_build_array(coalesce(country,'ZZ'),topic)::text end),
  ('hour',extract(hour from at at time zone 'Asia/Karachi')::int::text),('weekday',extract(isodow from at at time zone 'Asia/Karachi')::int::text),
  ('item',case when item_id is not null then item_id::text end),('page',path),
  ('landing',case when kind='page_view' and first_page=1 then path end),('exit',case when kind='page_view' and last_page=1 then path end),

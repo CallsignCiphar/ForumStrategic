@@ -10,11 +10,14 @@ import {pool} from '../backend/src/db/client.ts';
 const url=new URL(process.env.DATABASE_URL!);assert.ok(['localhost','127.0.0.1'].includes(url.hostname)&&url.port==='5433'&&url.pathname==='/psf_platform_v1');
 const require=createRequire(import.meta.url),{Client}=require('../backend/node_modules/pg'),{generateSecret,generate}=require('../backend/node_modules/otplib');
 const db=new Client({connectionString:process.env.DATABASE_URL});await db.connect();
+const apiBase=process.env.PSF_TEST_API_URL||'http://localhost:4000';
+assert.ok(['http://localhost:4000','http://127.0.0.1:4010'].includes(apiBase),'Use only the named local login test server.');
+const challengeToken=process.env.PSF_TEST_CHALLENGE_TOKEN;
 const marker='login-'+Date.now(),users:{id:string;email:string;password:string;secret:string}[]=[];
 let checks=0,call=0;
 async function fixture(mfa=false){const email=marker+'-'+users.length+'@example.invalid',password='Safe'+randomBytes(18).toString('hex')+'9',secret=generateSecret();const {id}=(await db.query('insert into users(email,password_hash,name,mfa_enabled,mfa_secret,email_verified_at) values($1,$2,$3,$4,$5,now()) returning id',[email,await hashPassword(password),'Local login fixture',mfa,mfa?encrypt(secret):null])).rows[0];const u={id,email,password,secret};users.push(u);return u;}
 async function login(user:{email:string},password:string,status:number,code?:string,ip?:string){
- const r=await fetch('http://localhost:4000/v1/auth/login',{method:'POST',headers:{Origin:'http://www.localhost:3001','Content-Type':'application/json','x-forwarded-for':ip??('127.79.'+(++call%250+1)+'.1')},body:JSON.stringify({email:user.email,password,code})});const data=await r.json();assert.equal(r.status,status,data.error?.message);checks++;return {r,data};
+ const r=await fetch(apiBase+'/v1/auth/login',{method:'POST',headers:{Origin:'http://www.localhost:3001','Content-Type':'application/json','x-forwarded-for':ip??('127.79.'+(++call%250+1)+'.1')},body:JSON.stringify({email:user.email,password,code,...challengeToken?{challengeToken}:{}})});const data=await r.json();assert.equal(r.status,status,data.error?.message);checks++;return {r,data};
 }
 const archive=async()=> (await db.query("select count(*)::int n,md5(string_agg(row_to_json(p)::text,'' order by id)) digest from posts p where source='archive'")).rows[0];const before=await archive();
 const originalFetch=globalThis.fetch,originalEnv=process.env.NODE_ENV,originalKey=process.env.TURNSTILE_SECRET_KEY;

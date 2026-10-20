@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-10-19T02:00:17.626406+00:00",
+  "checkedAt": "2026-10-20T21:45:18.340401+00:00",
   "meaning": "Implementation and module evidence only. Release acceptance is tracked separately; no blanket frame or production sign-off.",
   "requirements": [
     {
@@ -11,7 +11,8 @@
       "releaseAcceptance": "open",
       "evidence": [
         "frontend/src/styles/tokens.css",
-        "docs/platform-v1/figma-reference-inspection.json"
+        "docs/platform-v1/figma-reference-inspection.json",
+        "docs/platform-v1/remaining-contributor-reader-frames-verification.json"
       ],
       "remaining": "Shared token implementation; full frame/state and cross-browser acceptance remains Q01/Q03."
     },
@@ -24,7 +25,8 @@
       "releaseAcceptance": "open",
       "evidence": [
         "frontend/src/lib/fonts.ts",
-        "docs/platform-v1/performance-checkpoint.json"
+        "docs/platform-v1/performance-checkpoint.json",
+        "docs/platform-v1/remaining-contributor-reader-frames-verification.json"
       ],
       "remaining": "Source Serif 4 and Inter self-host through Next/font; measured mobile LCP remains Q03."
     },
@@ -114,7 +116,8 @@
       "releaseAcceptance": "open",
       "evidence": [
         "docs/platform-v1/coverage-verification.json",
-        "docs/platform-v1/map-geometry-verification.json"
+        "docs/platform-v1/map-geometry-verification.json",
+        "docs/platform-v1/remaining-coverage-frames-verification.json"
       ],
       "remaining": "Real confirmed publication locations; no geography invented for the421 originals."
     },
@@ -210,7 +213,8 @@
         "docs/platform-v1/report-publication-build-verification.json",
         "docs/platform-v1/editor-metadata-browser-verification.json",
         "docs/platform-v1/editor-metadata-api-verification.json",
-        "docs/platform-v1/editor-completion-build-verification.json"
+        "docs/platform-v1/editor-completion-build-verification.json",
+        "docs/platform-v1/remaining-contributor-reader-frames-verification.json"
       ],
       "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system."
     },
@@ -612,7 +616,8 @@
         "docs/platform-v1/editorial-build-verification.json",
         "docs/platform-v1/editor-metadata-browser-verification.json",
         "docs/platform-v1/editor-metadata-api-verification.json",
-        "docs/platform-v1/editor-completion-build-verification.json"
+        "docs/platform-v1/editor-completion-build-verification.json",
+        "docs/platform-v1/remaining-contributor-reader-frames-verification.json"
       ],
       "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system."
     },
@@ -654,7 +659,8 @@
         "docs/platform-v1/editorial-build-verification.json",
         "docs/platform-v1/editor-metadata-browser-verification.json",
         "docs/platform-v1/editor-metadata-api-verification.json",
-        "docs/platform-v1/editor-completion-build-verification.json"
+        "docs/platform-v1/editor-completion-build-verification.json",
+        "docs/platform-v1/remaining-contributor-reader-frames-verification.json"
       ],
       "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system."
     },
@@ -714,7 +720,8 @@
         "docs/platform-v1/editor-metadata-api-verification.json",
         "docs/platform-v1/editor-completion-build-verification.json",
         "docs/platform-v1/research-guidance-verification.json",
-        "docs/platform-v1/research-guidance-browser-verification.json"
+        "docs/platform-v1/research-guidance-browser-verification.json",
+        "docs/platform-v1/remaining-contributor-reader-frames-verification.json"
       ],
       "remaining": "Research workflow and anonymity verified locally. Approved licence/registrations (O3/O4), live mail and whole-platform release gates remain."
     },
@@ -771,7 +778,8 @@
         "docs/platform-v1/portal-overview-verification.json",
         "docs/platform-v1/research-browser-verification.json",
         "docs/platform-v1/submission-browser-verification.json",
-        "docs/platform-v1/research-build-verification.json"
+        "docs/platform-v1/research-build-verification.json",
+        "docs/platform-v1/remaining-contributor-reader-frames-verification.json"
       ],
       "remaining": "Research workflow and anonymity verified locally. Approved licence/registrations (O3/O4), live mail and whole-platform release gates remain."
     },
@@ -828,7 +836,8 @@
         "docs/platform-v1/report-publication-build-verification.json",
         "docs/platform-v1/editor-metadata-browser-verification.json",
         "docs/platform-v1/editor-metadata-api-verification.json",
-        "docs/platform-v1/editor-completion-build-verification.json"
+        "docs/platform-v1/editor-completion-build-verification.json",
+        "docs/platform-v1/remaining-contributor-reader-frames-verification.json"
       ],
       "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system."
     },
@@ -852,7 +861,8 @@
         "docs/platform-v1/admin-overview-browser-verification.json",
         "docs/platform-v1/admin-overview-build-verification.json",
         "docs/platform-v1/user-directory-build-verification.json",
-        "docs/platform-v1/editorial-management-build-verification.json"
+        "docs/platform-v1/editorial-management-build-verification.json",
+        "docs/platform-v1/remaining-analytics-frames-verification.json"
       ],
       "remaining": "Real consent-gated measurement, private IP controls and reports implemented. Verified GeoIP/production proxy remain; public read totals/historical backfill are not invented (O6/O20)."
     },
@@ -868,7 +878,8 @@
       "evidence": [
         "docs/platform-v1/readership-api-verification.json",
         "docs/platform-v1/readership-browser-verification.json",
-        "docs/platform-v1/readership-build-verification.json"
+        "docs/platform-v1/readership-build-verification.json",
+        "docs/platform-v1/remaining-analytics-frames-verification.json"
       ],
       "remaining": "Real consent-gated measurement, private IP controls and reports implemented. Verified GeoIP/production proxy remain; public read totals/historical backfill are not invented (O6/O20)."
     },
@@ -1081,7 +1092,9 @@
       "evidence": [
         "docs/platform-v1/readership-api-verification.json",
         "docs/platform-v1/readership-browser-verification.json",
-        "docs/platform-v1/readership-build-verification.json"
+        "docs/platform-v1/readership-build-verification.json",
+        "docs/platform-v1/remaining-contributor-reader-frames-verification.json",
+        "docs/platform-v1/remaining-analytics-frames-verification.json"
       ],
       "remaining": "Real consent-gated measurement, private IP controls and reports implemented. Verified GeoIP/production proxy remain; public read totals/historical backfill are not invented (O6/O20)."
     },
@@ -1243,7 +1256,8 @@
       "evidence": [
         "docs/platform-v1/readership-api-verification.json",
         "docs/platform-v1/readership-browser-verification.json",
-        "docs/platform-v1/readership-build-verification.json"
+        "docs/platform-v1/readership-build-verification.json",
+        "docs/platform-v1/remaining-analytics-frames-verification.json"
       ],
       "remaining": "Real consent-gated measurement, private IP controls and reports implemented. Verified GeoIP/production proxy remain; public read totals/historical backfill are not invented (O6/O20)."
     },
@@ -1347,7 +1361,8 @@
       "implementation": "implemented_locally",
       "releaseAcceptance": "open",
       "evidence": [
-        "docs/platform-v1/taxonomy-verification.json"
+        "docs/platform-v1/taxonomy-verification.json",
+        "docs/platform-v1/remaining-contributor-reader-frames-verification.json"
       ],
       "remaining": "Shared taxonomy covers report/research families. Placeholder category activation stays pending O14."
     },

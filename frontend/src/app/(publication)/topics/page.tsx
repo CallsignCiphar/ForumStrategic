@@ -27,7 +27,7 @@ export default async function TopicsPage() {
               <section key={t.slug} className="ti-card" data-reveal-item aria-labelledby={`ti-${t.slug}`}>
                 <Link href={topicHref(t.slug)} className="ti-head">
                   <h2 id={`ti-${t.slug}`}>{t.name}</h2>
-                  <span>{inTopic.length} articles <ArrowRight size={15} /></span>
+                  <span>{inTopic.length} {inTopic.length===1?'publication':'publications'} <ArrowRight size={15} /></span>
                 </Link>
                 <div className="ti-intro"><p>{t.description}</p>{inTopic[0]&&<StoryImage article={inTopic[0]} ratio="21x9" sizes="(max-width:767px) 100vw, 530px"/>}</div>
                 <ul className="ti-subtopics" role="list">

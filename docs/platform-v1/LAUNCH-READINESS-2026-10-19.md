@@ -1,4 +1,4 @@
-# PSF launch readiness — 20 October 2026
+# PSF launch readiness — 21 October 2026
 
 The replacement is implemented locally but **not launch ready**. The original database and articles remain intact. `ALLOW_INDEXING=false` and `NEXT_PUBLIC_SHOW_PREVIEW=false`. No v1 VPS rollout or merge to main/staging is claimed.
 
@@ -17,6 +17,10 @@ The replacement is implemented locally but **not launch ready**. The original da
 
 - Document/intake follow-up fixes18 observed details/flows across11 screens;5 policy frames gain local acceptance. Four enquiry frames stay Open for real challenge/provider states.35 proxy checks,9 workflow/URL tests,91 defaults,22 templates/539 body checks, four app types and API/website builds pass. Public draft protection and safe configured-site intake are verified; fixtures cleaned and421 originals unchanged. [Evidence](document-intake-ui-verification.json). This exact commit still requires feature CI.
 
+- Current source pass records **72 individually accepted frames,1 intentional override,58 Open**:50 of the original108 checks are closed.60 tracked corrections cover scoped ranking/search, profiles, identity, analytics, coverage, readers, contributor lists/dashboards and editors. Four actual viewport sizes and native focus/save/reload/paging/retry/version/citation stories are retained privately. [Frame ledger](design-frame-pass-2026-10-20.json), [contributor/reader evidence](remaining-contributor-reader-frames-verification.json).
+- Current local regressions:14 serial production-HTTP suites pass, plus62 analytics,30 public-profile and88 rich-editor unit checks; all four app types and current website build pass.43 private-reader cases include controlled session revocation while preview is pending. All six current browser-fixture groups and their exact owned files/mail/downloads were cleaned; independent full-row checksum remains421/21dcaaaa3dc99f3940f35f8deb3b2297. [Regressions](design-checkpoint-regression-verification.json), [cleanup](design-checkpoint-cleanup-verification.json). This checkpoint still needs its own real feature CI.
+- The remaining58 named design states, complete authenticated browser stories, broader device/engine/assistive checks and performance acceptance are still agent/release work. They are **not all owner blockers**. Provider/account configuration, protected release review, operational destinations and the specific decisions below require external input.
+
 ## External launch blockers
 
 | Gate | Current evidence | Needed to close it |
@@ -30,10 +34,16 @@ The replacement is implemented locally but **not launch ready**. The original da
 
 ## Acceptance work still required
 
-The 131-frame ledger has **22 accepted frames with documented exceptions, one intentional override and 108 open frames**. All 105 prototype boards remain inventoried. Scoped component verification does not approve an entire frame. The reset handler is functionally accepted; its changed completion styling still needs exact visual acceptance. Configured signup/OTP/terms, actual OS upload selection, remaining source states, physical-device and assistive-technology checks remain open.
+The 131-frame ledger has **54 accepted frames with documented exceptions, one intentional override and 76 open frames**. All 105 prototype boards remain inventoried. Scoped component verification does not approve an entire frame. The reset handler is functionally accepted; its changed completion styling still needs exact visual acceptance. Configured signup/OTP/terms, actual OS upload selection, remaining source states, physical-device and assistive-technology checks remain open.
 
 Performance requires three mobile samples per page on real HTTPS staging, the enforced JavaScript/LCP/FCP/TBT/CLS/accessibility budgets and device checks. Current local observations do not close that gate. Keep legacy Portal/CMS until the new routes, data, migrations and recovery path pass cutover acceptance.
 
 Archive editorial gaps remain: missing artwork, classification, geography, credits and unavailable original assets require truthful fallbacks or editorial replacement. Preserve original dates and body text; do not add recovered-content labels to public articles.
 
 Evidence: [implementation ledger](IMPLEMENTATION-PROGRESS.json), [screen ledger](screen-coverage.json), [GitHub checks](github-release-verification.json), [human reset](auth-links-browser-verification.json), [release gates](../RELEASE.md), [owner decisions](OWNER-DECISIONS.md).
+
+20 October remaining-frame checkpoint:21 exact local states now have independent source/screenshot/story evidence in [remaining-core-frames-verification.json](remaining-core-frames-verification.json). Profile native image selection/crop/scan/save/remove is verified; other document/file/credential/provider states retain their own gates. Analytics source/layout acceptance and further workspace flows continue. No production approval is implied.
+
+Analytics source checkpoint:all six analytics tabs and the Visitors log now have individual local acceptance in [remaining-analytics-frames-verification.json](remaining-analytics-frames-verification.json).71 production HTTP,62 summary/plot and266 readership assertions pass, with actual CSV/PNG, paging, filter, outage/retry and keyboard recovery stories. These claims do not activate production datasets/providers or approve launch.
+
+Coverage source checkpoint:four exact globe/list/selected/empty states are accepted in [remaining-coverage-frames-verification.json](remaining-coverage-frames-verification.json). Exact current-pose pause/list return, lazy mounting, pending filter/view URL agreement, short-screen drawer, copy and supported fullscreen enter/exit pass. Unassigned archive geography remains an editorial dependency.

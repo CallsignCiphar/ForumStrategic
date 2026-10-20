@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "projectId": "psf",
   "environment": "isolated-local",
-  "baseRevision": "135947f10bfc1a6114d102a17a5b132560c63559",
-  "observedAt": "2026-10-19T18:35:06.984359+00:00",
-  "freshUntil": "2026-10-20T18:35:06.984359+00:00",
+  "baseRevision": "ef2967e9367706a2c39934e5a9f51c10d0d8a6ea",
+  "observedAt": "2026-10-20T21:45:18.340401+00:00",
+  "freshUntil": "2026-10-21T21:45:18.340401+00:00",
   "authority": "recorded-executable-and-real-browser-evidence",
   "confidence": "high_for_stated_local_scope",
-  "scope": "Changed critical journeys only. Not a whole-platform launch verdict or live monitor.",
+  "scope": "Reviewed local source/evidence binding. Only the stated per-journey scope is accepted; older per-journey freshness and unaccepted human/provider/release states remain explicit. Not a production monitor.",
   "components": [
     {
       "id": "website",
@@ -132,16 +132,20 @@
       "id": "research.prepare-submission",
       "implementation": "implemented",
       "localVerification": {
-        "status": "healthy",
-        "reasonCode": "hub_guidance_cms_filter_and_signup_navigation_verified",
+        "status": "degraded",
+        "reasonCode": "protected_sequential_draft_save_preview_history_and_authority_races_verified_final_human_legal_confirmation_not_accepted",
         "evidence": [
           "research-guidance-verification.json",
           "research-guidance-browser-verification.json",
           "public-shell-research-verification.json",
-          "research-catalogue-ui-verification.json"
+          "research-catalogue-ui-verification.json",
+          "remaining-contributor-reader-frames-verification.json",
+          "submission-list-design-api-verification.json",
+          "private-reader-design-api-verification.json",
+          "design-checkpoint-cleanup-verification.json"
         ],
-        "observedAt": "2026-10-19T21:02:13.450849+00:00",
-        "freshUntil": "2026-10-20T21:02:13.450849+00:00"
+        "observedAt": "2026-10-20T21:45:18.340401+00:00",
+        "freshUntil": "2026-10-21T21:45:18.340401+00:00"
       },
       "production": {
         "status": "unknown",
@@ -151,7 +155,37 @@
         "/research",
         "/research/papers",
         "/research/submit",
-        "/join/research"
+        "/join/research",
+        "/portal/[family]",
+        "/portal/[family]/[id]",
+        "/portal/[family]/[id]/edit",
+        "/v1/submissions",
+        "/v1/submissions/[id]",
+        "/v1/submissions/[id]/preview",
+        "/v1/submissions/[id]/restore"
+      ],
+      "steps": [
+        {
+          "id": "responsive_sequential_details_manuscript_files",
+          "localStatus": "healthy"
+        },
+        {
+          "id": "save_reload_validation_history_restore_and_private_preview",
+          "localStatus": "healthy"
+        },
+        {
+          "id": "current_authority_direct_url_and_in_flight_revocation",
+          "localStatus": "healthy"
+        },
+        {
+          "id": "native_final_binding_agreement_confirmation",
+          "localStatus": "not_reached",
+          "reasonCode": "action_time_human_confirmation_required"
+        },
+        {
+          "id": "owned_fixture_cleanup",
+          "localStatus": "healthy"
+        }
       ]
     },
     {
@@ -338,13 +372,18 @@
       "implementation": "implemented",
       "localVerification": {
         "status": "healthy",
-        "reasonCode": "current_permissions_downloads_failure_retry_and_responsive_layout_verified",
+        "reasonCode": "scoped_36_metrics_six_tabs_private_exports_visitors_paging_and_native_recovery_verified",
         "evidence": [
           "admin-overview-api-verification.json",
           "admin-overview-export-api-verification.json",
           "admin-overview-export-verification.json",
-          "admin-action-card-layout-verification.json"
-        ]
+          "admin-action-card-layout-verification.json",
+          "remaining-analytics-frames-verification.json",
+          "analytics-design-api-verification.json",
+          "design-checkpoint-cleanup-verification.json"
+        ],
+        "observedAt": "2026-10-20T21:45:18.340401+00:00",
+        "freshUntil": "2026-10-21T21:45:18.340401+00:00"
       },
       "production": {
         "status": "blocked",
@@ -355,7 +394,12 @@
       "routeTemplates": [
         "/admin",
         "/v1/admin/overview",
-        "/v1/admin/overview/export"
+        "/v1/admin/overview/export",
+        "/admin/analytics",
+        "/admin/visitors",
+        "/v1/admin/analytics",
+        "/v1/admin/analytics/export",
+        "/v1/admin/analytics/visitors"
       ],
       "steps": [
         {
@@ -394,16 +438,26 @@
       "routeTemplates": [
         "/latest",
         "/sign-in",
-        "/research/papers"
+        "/research/papers",
+        "/articles/[slug]",
+        "/search",
+        "/portal",
+        "/v1/portal/readership",
+        "/global-watch",
+        "/v1/most-read"
       ],
       "localVerification": {
         "status": "healthy",
-        "reasonCode": "actual_paginated_query_hash_menu_and_sign_in_return_verified",
-        "observedAt": "2026-10-19T21:02:13.450849+00:00",
-        "freshUntil": "2026-10-20T21:02:13.450849+00:00",
+        "reasonCode": "scoped_public_reading_search_ranking_profile_mfa_and_contributor_metrics_recovery_verified",
+        "observedAt": "2026-10-20T21:45:18.340401+00:00",
+        "freshUntil": "2026-10-21T21:45:18.340401+00:00",
         "evidence": [
           "public-shell-research-verification.json",
-          "research-catalogue-ui-verification.json"
+          "research-catalogue-ui-verification.json",
+          "remaining-core-frames-verification.json",
+          "remaining-coverage-frames-verification.json",
+          "remaining-contributor-reader-frames-verification.json",
+          "design-checkpoint-cleanup-verification.json"
         ]
       },
       "production": {
@@ -476,7 +530,7 @@
     },
     {
       "path": "backend/contracts/src/index.ts",
-      "sha256": "778c0c5699d038df44f23744f86ae214cf1e6ee35649cf9865f47b6e0366a931"
+      "sha256": "3562822281d015d967e7bc252c2480afe314013cd6dec9e788910fabccf4c71c"
     },
     {
       "path": "backend/src/app/v1/admin/overview/export/route.ts",
@@ -644,7 +698,7 @@
     },
     {
       "path": "frontend/src/components/BrowseFilters.tsx",
-      "sha256": "1d7e656fc29d17aeec4ecb74d659de3f1f4216cce37b8bb2134ea8cdc2be4f90"
+      "sha256": "afbea30d79c85eebf9ae7c9c5e3598960c9ae3e19df0f1284493b9f5a8ac0904"
     },
     {
       "path": "frontend/src/components/Footer.tsx",
@@ -664,11 +718,11 @@
     },
     {
       "path": "frontend/src/components/PageParts.tsx",
-      "sha256": "278231839dcd768f365ecb34b7cb79d79c05676318df07a72097e4215c25eb94"
+      "sha256": "008c4c6767c0b717ed258e49eff891a4cf6aebd4b6fd1ac401c5385d8be6f9ca"
     },
     {
       "path": "frontend/src/components/PublicBrowse.tsx",
-      "sha256": "c9af639753ad672bd9f53d03f426d684780eda7f5f4a3d3a56061a348e631cd9"
+      "sha256": "2f732d4acf8a55101a6c8df9afb223fef51e939150ec5ae02dc35d6b94ceba22"
     },
     {
       "path": "frontend/src/components/PublicationFailurePage.tsx",
@@ -764,7 +818,7 @@
     },
     {
       "path": "frontend/src/components/workspace/ProfilePhotoField.tsx",
-      "sha256": "6287da341dcaa2ac0ebae4a94243cf8b804b171ffd55ac0aab82d6417a5c0726"
+      "sha256": "14fde5e0715923213f55a912cb17bb105d4695abe37a9ce56da825cdfb009cf0"
     },
     {
       "path": "frontend/src/components/workspace/SettingsLeaveGuard.tsx",
@@ -792,7 +846,7 @@
     },
     {
       "path": "frontend/src/styles/auth.css",
-      "sha256": "fbe1cafeb38997e7853d0a5f957c15cf366a59aae6a3acc4fbfa69f3b6c012d0"
+      "sha256": "9ef691ca0769e7de783b571c0def46fd8fe45555a7dc21ce2f8507cb1ae09f56"
     },
     {
       "path": "frontend/src/styles/card-verification.css",
@@ -808,11 +862,11 @@
     },
     {
       "path": "frontend/src/styles/publication.css",
-      "sha256": "d10a00b28333fab448ef3475a684c1a5ed5215c7c01ae46638272feeb0c0fb8a"
+      "sha256": "c06fba7712ad848b6c8cd6163bcfc2ecc1f17eeb76a407fde3dfaff91d613e3c"
     },
     {
       "path": "frontend/src/styles/reading.css",
-      "sha256": "444b94dc908ec1f47e78271b2d912ff1f11b1454212bb09605051fbec65ec743"
+      "sha256": "72e8950ae796f091a85988410002b5fe8c7cba312d5d9403630ff5ce961175b1"
     },
     {
       "path": "frontend/src/styles/videos-social.css",
@@ -889,6 +943,270 @@
     {
       "path": "tests/ui-workflows.test.ts",
       "sha256": "2b584a66f1cd0440b77c8372a6a83907dbacec757ef12c70a85c9b9153ec2ea4"
+    },
+    {
+      "path": "backend/src/app/v1/admin/analytics/export/route.ts",
+      "sha256": "b4db52828678bc809347326e3cd7395f3b2a20569daff150fb76c18939d22aa0"
+    },
+    {
+      "path": "backend/src/app/v1/most-read/route.ts",
+      "sha256": "26435d6d237e578ef9790c21a2cf96afd324beed2142a209ad3ea0e83e4b7d47"
+    },
+    {
+      "path": "backend/src/app/v1/portal/readership/route.ts",
+      "sha256": "7d960c42d3002e973285ec4acdff11534095892d35ecc64f40dd9dd21b4edd38"
+    },
+    {
+      "path": "backend/src/app/v1/submissions/[id]/route.ts",
+      "sha256": "052d97fb08ec03a7f61d5c8d32cdf7f46d826d9e23502aaac6d13410ea40fe49"
+    },
+    {
+      "path": "backend/src/app/v1/submissions/route.ts",
+      "sha256": "83cd1e8c2b624b70bc4827678c62d54fb220469f91b03c3edfda98d39835c6d1"
+    },
+    {
+      "path": "backend/src/server/analytics-aggregate.ts",
+      "sha256": "adc01437596952761876343e323ff70e8d4e3c281173143e2cf4143dec884cbd"
+    },
+    {
+      "path": "backend/src/server/analytics-chart.ts",
+      "sha256": "7788b68515e93336de13f1c58446270f183646ffc0d3138304b816488bbf59ba"
+    },
+    {
+      "path": "backend/src/server/analytics-report.ts",
+      "sha256": "c56bc325ef2d8bb70b8b2f6afa35735f95951f4f6259b88ce7b6410d65501ac9"
+    },
+    {
+      "path": "backend/src/server/readership.ts",
+      "sha256": "6ec13cb350b30c9ed514c6a3b5a4e2d8613f7655e74837a26b0195f5a5543656"
+    },
+    {
+      "path": "frontend/src/app/(publication)/search/page.tsx",
+      "sha256": "bba70b1668c34e15ffdc872933f29410e9c6525800ec71c451d322e8dc6f543a"
+    },
+    {
+      "path": "frontend/src/app/(publication)/topics/page.tsx",
+      "sha256": "32f0606142af844ac046e9961baa4985f1031d1f2a366e072df63cf548dcf5d3"
+    },
+    {
+      "path": "frontend/src/app/admin/users/page.tsx",
+      "sha256": "7def697bd10ba31a898c226acb5bb7412e0f66a90bab442c2d27228271fbbf91"
+    },
+    {
+      "path": "frontend/src/app/portal/[family]/[id]/page.tsx",
+      "sha256": "a55cc7940ba94c483a858674e3815ef574609fce523ce995748817304ae51c00"
+    },
+    {
+      "path": "frontend/src/app/portal/[family]/page.tsx",
+      "sha256": "53aec053160bf1f0234b150cf2522e87fbe19cef8376e4fcc4df83360631bc10"
+    },
+    {
+      "path": "frontend/src/app/portal/account/page.tsx",
+      "sha256": "3f7d00a384c455c92d5f66bba0297b2b94e2f56f51953cde12af6e6207484321"
+    },
+    {
+      "path": "frontend/src/app/portal/page.tsx",
+      "sha256": "04d0519b471b550cb3bf6d1c5057eec58529d2b0d49d9497683728e2756683c6"
+    },
+    {
+      "path": "frontend/src/app/portal/profile/preview/page.tsx",
+      "sha256": "49ae59a1be3b2c5c47065c3e80e1815fda9fb4824fb62b9c1c3dd132c3293214"
+    },
+    {
+      "path": "frontend/src/components/ArticleBlocks.tsx",
+      "sha256": "fa9d923a85465c2b209be3c2d61df037793a509d6ded716719b27f5f668e6625"
+    },
+    {
+      "path": "frontend/src/components/ArticleReader.tsx",
+      "sha256": "db603d024635cea201cbb63080b52cc553dbaed47e9f77b570ad8db12283ebd6"
+    },
+    {
+      "path": "frontend/src/components/AuthorProfile.tsx",
+      "sha256": "03faf39d4ef93093f1bdde8f5f028e6a1c3c011ea53cd6bdc14e9bd374316194"
+    },
+    {
+      "path": "frontend/src/components/PublicationDetails.tsx",
+      "sha256": "908641f924cd9bec38c6ce6649e251a7ed7ccdb8607704f6214936367771a2e1"
+    },
+    {
+      "path": "frontend/src/components/ShareMenu.tsx",
+      "sha256": "7cca6e68e7a72c3a0da67c5710b78b54ddf8e9236f071a6a4845e95e6bd4137a"
+    },
+    {
+      "path": "frontend/src/components/TopicView.tsx",
+      "sha256": "20bcfdad79d0e488a9e13ffcdeeb7691dec98449951f8dd3383cc0180a99b60a"
+    },
+    {
+      "path": "frontend/src/components/auth/AccountPanel.tsx",
+      "sha256": "e0edc13f88e00881a87e3250fee102f7bacf637b077b9f9848657dd6bacd3e29"
+    },
+    {
+      "path": "frontend/src/components/auth/EmailChangeForm.tsx",
+      "sha256": "fe04a3dbf06227effadcd6891c24404b44e079179378d6694982ec654fc3613d"
+    },
+    {
+      "path": "frontend/src/components/auth/SignInForm.tsx",
+      "sha256": "684647d0af3f4e5d310152a596578189c68551685b0c5a566b5a276bb3b57348"
+    },
+    {
+      "path": "frontend/src/components/coverage/CoverageExplorer.tsx",
+      "sha256": "7bd49931274104cf89f94765b84c12ea035be3ab9eac1624ebe1cff8435271f0"
+    },
+    {
+      "path": "frontend/src/components/info/InstitutionalPages.tsx",
+      "sha256": "c338e4cea6001bc068b94f23890ed8b8778cd08e98b42fe679653626aa1e011b"
+    },
+    {
+      "path": "frontend/src/components/info/institutional.css",
+      "sha256": "9ecfa2a68480a54f317c3661ebb15e2e3357be3ee93dbef0733eb666aaaf317a"
+    },
+    {
+      "path": "frontend/src/components/workspace/AnalyticsDashboard.tsx",
+      "sha256": "87f592c83a5b8c32d1e0605a0868e2937d7f99dab88e16ed3e59877286f4f9ae"
+    },
+    {
+      "path": "frontend/src/components/workspace/ContributorReadership.tsx",
+      "sha256": "219440f1e7178f181822d980ed500d6f7894f1ec26662d2515896eb8379ca5a0"
+    },
+    {
+      "path": "frontend/src/components/workspace/OnboardingChecklist.tsx",
+      "sha256": "c14b5b8f538a92a050fd943f1782eb4f45eecdb15efbe6124380b9e5d2d9fcde"
+    },
+    {
+      "path": "frontend/src/components/workspace/ProfileFields.tsx",
+      "sha256": "b8cb14b427b91c895bc17756e8cdddc9565d8391dd085f6300bf7c76034d7bb4"
+    },
+    {
+      "path": "frontend/src/components/workspace/ProfileForm.tsx",
+      "sha256": "a3cd229ace17cb50445431f77fc2323937d17cf60912a70647307dc858f92970"
+    },
+    {
+      "path": "frontend/src/components/workspace/ReportChart.tsx",
+      "sha256": "0cb4923dd2046b9cb31fc1f7750f2156c79c36c15fddb12d180c7c3d4711654b"
+    },
+    {
+      "path": "frontend/src/components/workspace/SubmissionEditor.tsx",
+      "sha256": "d2ad4623a5342960f463cca290b886a84ccf3a231160cf2d2992da1c3e0395bd"
+    },
+    {
+      "path": "frontend/src/components/workspace/TableFilters.tsx",
+      "sha256": "0be5da1b54ae4ae47f9dfbf390418ff46bff7d32451ead2776f099ad0facf0d0"
+    },
+    {
+      "path": "frontend/src/components/workspace/TableViewControls.tsx",
+      "sha256": "6be4a2d6268ae1d771eb76140d9a885241d55dc75d9835daa1ffbcfc3dbd71b6"
+    },
+    {
+      "path": "frontend/src/components/workspace/UserBulkActions.tsx",
+      "sha256": "4b418ec54373a6acea3f153d270ff7b3392226253ce9b24c6639c505b5eb63b0"
+    },
+    {
+      "path": "frontend/src/components/workspace/VersionHistory.tsx",
+      "sha256": "f22f5be451a2659ccf1099a70e0e173480af049fb950da55ee0c2823e6d7a201"
+    },
+    {
+      "path": "frontend/src/components/workspace/WorkspaceAccountMenu.tsx",
+      "sha256": "dbbebc94819463161f7da815adce24c265c5a8e622b1138a4ef53593167bb3e2"
+    },
+    {
+      "path": "frontend/src/components/workspace/WorkspaceShell.tsx",
+      "sha256": "b6325ba56c3e433acb52fcc6020a48cd9d361af6aa2090fd0815395966a2bf72"
+    },
+    {
+      "path": "frontend/src/components/workspace/WorkspaceTabs.tsx",
+      "sha256": "f9c950cb6f22c6cecdaefe03edf3cc74cb31cedf23d26b03b2f307eee6eb5b0f"
+    },
+    {
+      "path": "frontend/src/components/workspace/table-views.css",
+      "sha256": "6060317a4246ba30d7afe3c1112b73245d05e233e50142a75e4532dc9fea89e2"
+    },
+    {
+      "path": "frontend/src/lib/account-server.ts",
+      "sha256": "31798b0720609471c27a1871807c2d6aef2bbca3d83043fdd8f974bc1015c30e"
+    },
+    {
+      "path": "frontend/src/lib/api.ts",
+      "sha256": "f81877b91d2d6d0665acba88f4e544302c3a455252a35e8ec3986f4c93fe38e9"
+    },
+    {
+      "path": "frontend/src/styles/analytics.css",
+      "sha256": "eebad746dd4581e59f88d8fad13d6de16925198900707ee82925c96dfffe0001"
+    },
+    {
+      "path": "frontend/src/styles/author.css",
+      "sha256": "9e256bd0a651e91d3a4ab34c016f1ad133214bc5488fabd92b75fe53c6c918e9"
+    },
+    {
+      "path": "frontend/src/styles/base.css",
+      "sha256": "122eef68c0790959541a516617f8bce1e140e1069aa116eb7cf45b16a3869014"
+    },
+    {
+      "path": "frontend/src/styles/content-listings.css",
+      "sha256": "7638bd4dde735d4f4749620071dd69fd3d37a56ae2bbb2c55c51c43d19376d1a"
+    },
+    {
+      "path": "frontend/src/styles/coverage.css",
+      "sha256": "f9017f9e4a48fa5cfb167bd6f40d2cb2b192d34ead17e0fab5d10bc3c7f00584"
+    },
+    {
+      "path": "frontend/src/styles/editor.css",
+      "sha256": "5427372a7f9fe1859e9efb2328c21fbae8eb1dd0a8af2b77d3d2e399f4ecc697"
+    },
+    {
+      "path": "frontend/src/styles/workspace.css",
+      "sha256": "dc6ad68851134e5037d46f72d580faed7ddc6ed0aae0d18337aef6181d473746"
+    },
+    {
+      "path": "packages/editor/src/RichEditor.tsx",
+      "sha256": "ff9798ce7579278ec1ad0c8c8ffc216b773a288e3f0f7dc6b3edfc8ecdbb8e93"
+    },
+    {
+      "path": "packages/editor/src/editor.css",
+      "sha256": "0e174283097a7755fdf05049ae9faec49a62b1f55721a1adb96649ddf99f091b"
+    },
+    {
+      "path": "frontend/src/components/MostReadSidebar.tsx",
+      "sha256": "3b22225077517525a1a9d6ad11579bb6cacd79cf10cc2fe160435d6c71c0ff40"
+    },
+    {
+      "path": "frontend/src/components/SearchSort.tsx",
+      "sha256": "cfe1168105edb3ceaff7d76733fdca577b82cb21e59cd64ef00b42c2e47e311d"
+    },
+    {
+      "path": "frontend/src/components/workspace/ContributorTools.tsx",
+      "sha256": "7527a57d1be49169b14f1cba75039a504e4ba3ae9cfef573359a5bad3028bfc8"
+    },
+    {
+      "path": "frontend/src/components/workspace/EditorVersionHistory.tsx",
+      "sha256": "8de1f8f55ca9a65d0393a984ca2135bbb83c4104b505a00f229cc60d3909c5b2"
+    },
+    {
+      "path": "frontend/src/components/workspace/ProfileLivePreview.tsx",
+      "sha256": "ea9007299dd05a26bb672240fa1e1eafb31a07a93d27b1133a07dafe8c335f5e"
+    },
+    {
+      "path": "frontend/src/components/workspace/SubmissionPagination.tsx",
+      "sha256": "22f98eb1acb03c2efd2b52cbd3b2426da95edc4f1256aaca22fabcc0cab71dca"
+    },
+    {
+      "path": "shared/analytics-donut.ts",
+      "sha256": "a4d88360e17af715b15c3cc5247e073096862f4721dcf54e387f47e8eeadef81"
+    },
+    {
+      "path": "shared/analytics-kpis.ts",
+      "sha256": "8fdc19170b22cf87e0ffa5e11c973d225f658dbae99384a9bcbd674749d67915"
+    },
+    {
+      "path": "shared/analytics-plot.ts",
+      "sha256": "aeccf6f63084e0c623300428986d4719764d517e6e2a081010ea89b3a2ba7329"
+    },
+    {
+      "path": "shared/analytics-trends.ts",
+      "sha256": "70ee19e1d0e5a55984555dc29a5e86ccfaef828dc7f4aa7b4868c70aed76bd40"
+    },
+    {
+      "path": "shared/profile-preview.ts",
+      "sha256": "dd7114b76147b1d1dcb1a8de18892c218d07b81ec5a0c30c379eb3e7c9c37432"
     }
   ],
   "evidence": [
@@ -958,7 +1276,7 @@
     },
     {
       "path": "docs/platform-v1/institutional-verification.json",
-      "sha256": "2506ca8e91842549bee76e35bd1d3fd12775c1c9e055544924100135455f566c"
+      "sha256": "57e199e2df8c4e7393895c30731c1e02cd31027601db1ba19f92486ff8aceaef"
     },
     {
       "path": "docs/platform-v1/page-cms-expanded-verification.json",
@@ -1002,16 +1320,60 @@
     },
     {
       "path": "docs/platform-v1/security-headers-verification.json",
-      "sha256": "bcb8f7bc94db9b7b66ac47746324f3ab5afbb3c863eab7edeb4c0778c82756c7"
+      "sha256": "29727c024eb0338b980967131b4329221b52a9f943a6b81fa50168022b23e6f3"
     },
     {
       "path": "docs/platform-v1/signup-layout-verification.json",
       "sha256": "ff2ca9549959c2511f7234c01a818f953ebe54cb469218a52a1a3f66282a7a12"
+    },
+    {
+      "path": "docs/platform-v1/remaining-core-frames-verification.json",
+      "sha256": "f97ac606b9651ef2837f26e50722527770e3920c14cc6c6badf7ca84193f2914"
+    },
+    {
+      "path": "docs/platform-v1/remaining-analytics-frames-verification.json",
+      "sha256": "b1e1b28256483aae550dd6a46a7e833e8e3d9af8fc9c629ca9a4a1fb8cf43383"
+    },
+    {
+      "path": "docs/platform-v1/remaining-coverage-frames-verification.json",
+      "sha256": "ea3344b4eea97d281d10eb4d580cce60e6dce1ace38a17d41d58adc569c45ccd"
+    },
+    {
+      "path": "docs/platform-v1/remaining-contributor-reader-frames-verification.json",
+      "sha256": "c8b622f8db8c5ef32db62a4470af14621437b7b1118d0fb59bf17cba828afa60"
+    },
+    {
+      "path": "docs/platform-v1/analytics-design-api-verification.json",
+      "sha256": "09726108567bbf3065838d4484491afa0b9bdc18e075033826af084b6e9ac865"
+    },
+    {
+      "path": "docs/platform-v1/contributor-overview-api-verification.json",
+      "sha256": "ebc79980bd06d9ab115eeda9c1f32ce72ca6eea69d95595fb603d06846addfe9"
+    },
+    {
+      "path": "docs/platform-v1/submission-list-design-api-verification.json",
+      "sha256": "9fbad4c48f980f7d27f63dc8c7a48103f6d4220c9ea259e2ee46060a2dafeef7"
+    },
+    {
+      "path": "docs/platform-v1/private-reader-design-api-verification.json",
+      "sha256": "f59b4f9a3127500980ee02e79649e481ab5e4ea6adf0b8782f3479b6d1748c6a"
+    },
+    {
+      "path": "docs/platform-v1/most-read-scope-verification.json",
+      "sha256": "170e510a067c73309e014f3784dd9c7d5e00fd2d9a2cf51829bf7ccac4f70b50"
+    },
+    {
+      "path": "docs/platform-v1/design-checkpoint-regression-verification.json",
+      "sha256": "2d625f6ef68e4fa43e359303b7cd5a133f6e31a8d85fe6870cf578408968ec1f"
+    },
+    {
+      "path": "docs/platform-v1/design-checkpoint-cleanup-verification.json",
+      "sha256": "b088c17f3cbca040e50880c90e3a12727ab93f45fc7c28e14fce0805a6963eb0"
     }
   ],
   "privacy": "No credentials, raw tokens, identities, raw request URLs or runtime telemetry. No new collection, external service, cost or retention.",
   "freshnessRule": "Expired or source-mismatched evidence is unknown. This static manifest is not a scheduled monitor.",
   "bindingMeaning": "Digest detects source/claim drift; it is not an authenticity signature. Trusted review, actual CI and production gates are separate.",
   "updatedAt": "2026-10-20T05:57:49.719839+00:00",
-  "reviewedDigest": "2c111ea7fda16001654751a0e057f797539dce2147c809f6b9ae40f805d092a8"
+  "reviewedDigest": "bac51775444deb89b6fbedab13ff8cdc96bb0a68066b40e03f9b9c5d585c11df"
 }

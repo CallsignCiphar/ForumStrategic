@@ -11,9 +11,9 @@ export function ShareMenu({ url, title,disabled=false }: { url: string; title: s
   const [notice, setNotice] = useState("");
   useEffect(() => setNative(typeof navigator.share === "function"), []);
   const destinations = shareDestinations(url, title);
-  const nativeShare=async()=>{try{await navigator.share({title,url});readerEvent('share_click','native');}catch(e){if(!(e instanceof DOMException&&e.name==='AbortError')){setNotice('Sharing is unavailable. Choose a service or copy the link below.');panel.current?.showPopover();}}};
+
   return <>
-    <button type="button" className="share-btn" disabled={disabled} title={disabled?"Sharing becomes available after publication":undefined} onClick={event=>{if(native&&window.matchMedia('(max-width:767px)').matches){event.preventDefault();void nativeShare();}}} popoverTarget={id}><Share2 size={16} strokeWidth={1.5} />Share</button>
+    <button type="button" className="share-btn" disabled={disabled} title={disabled?"Sharing becomes available after publication":undefined} popoverTarget={id}><Share2 size={16} strokeWidth={1.5} />Share</button>
     <div ref={panel} id={id} popover="auto" className="share-popover" aria-labelledby={id+"-title"}>
       <div className="share-popover-body"><h2 id={id+"-title"}>Share this publication</h2>
       <ul role="list">{destinations.map(([name, href]) => <li key={name}><a href={href} onClick={()=>readerEvent("share_click",name.toLowerCase())} target="_blank" rel="noopener noreferrer" aria-label={"Share on " + name + " (opens a new tab)"}>{name}</a></li>)}
@@ -37,7 +37,8 @@ function shareDestinations(url: string, title: string) {
   ];
 }
 
-export function ShareRail({ url, title,disabled=false }: { url: string; title: string;disabled?:boolean }) {
-  if(disabled)return <div className="share-rail-links" aria-label="Sharing becomes available after publication"><p>Share</p>{['X','Facebook','WhatsApp','LinkedIn','Telegram','Email'].map(name=><span key={name} aria-disabled="true">{name}</span>)}<button type="button" className="share-btn" disabled>Copy link</button></div>;
-  return <div className="share-rail-links"><p>Share</p>{shareDestinations(url, title).map(([name, href]) => <a key={name} href={href} onClick={()=>readerEvent("share_click",name.toLowerCase())} target="_blank" rel="noopener noreferrer" aria-label={"Share on " + name + " (opens a new tab)"}>{name}</a>)}<a onClick={()=>readerEvent("share_click","email")} href={"mailto:?subject=" + encodeURIComponent(title) + "&body=" + encodeURIComponent(title + "\n\n" + url)}>Email</a><CopyLink url={url}/></div>;
+export function ShareRail({ url, title,disabled=false,inline=false }: { url: string; title: string;disabled?:boolean;inline?:boolean }) {
+  const className=inline?"share-inline-links":"share-rail-links";
+  if(disabled)return <div className={className} aria-label="Sharing becomes available after publication"><p>Share</p>{['X','Facebook','WhatsApp','LinkedIn','Telegram','Email'].map(name=><span key={name} aria-disabled="true">{name}</span>)}<button type="button" className="share-btn" disabled>Copy link</button></div>;
+  return <div className={className}><p>Share</p>{shareDestinations(url, title).map(([name, href]) => <a key={name} href={href} onClick={()=>readerEvent("share_click",name.toLowerCase())} target="_blank" rel="noopener noreferrer" aria-label={"Share on " + name + " (opens a new tab)"}>{name}</a>)}<a onClick={()=>readerEvent("share_click","email")} href={"mailto:?subject=" + encodeURIComponent(title) + "&body=" + encodeURIComponent(title + "\n\n" + url)}>Email</a><CopyLink url={url}/></div>;
 }

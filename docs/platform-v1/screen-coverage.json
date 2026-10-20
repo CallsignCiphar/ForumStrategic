@@ -10,7 +10,7 @@
   "frames": [
     {
       "id": "F-cca5b023",
-      "name": "Admin · /admin/applications/APP-001 · Application review",
+      "name": "Admin \u00b7 /admin/applications/APP-001 \u00b7 Application review",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -26,11 +26,11 @@
     },
     {
       "id": "F-6437b64d",
-      "name": "Admin · /admin/users · All users",
+      "name": "Admin \u00b7 /admin/users \u00b7 All users",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented content/accessibility exceptions",
+      "remaining": "This exact local state passes the attached reference/viewport/story evidence. Other states and whole-platform release gates remain separate.",
       "packages": [
         "I04",
         "I03"
@@ -41,108 +41,136 @@
         "user-directory-build-verification.json",
         "role-management-api-verification.json",
         "role-management-browser-verification.json",
-        "role-management-build-verification.json"
+        "role-management-build-verification.json",
+        "remaining-core-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-core-frames-verification.json"
       ]
     },
     {
       "id": "F-9c370070",
-      "name": "Admin · analytics-Acquisition · Analytics — Acquisition",
+      "name": "Admin \u00b7 analytics-Acquisition \u00b7 Analytics \u2014 Acquisition",
       "module": "K7",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented data/accessibility exceptions",
+      "remaining": "This exact local source state passes the attached visual, API, interaction and recovery evidence. Production datasets/providers, whole-platform and release acceptance remain separate.",
       "packages": [
         "M05"
       ],
       "evidence": [
         "readership-api-verification.json",
         "readership-browser-verification.json",
-        "readership-build-verification.json"
+        "readership-build-verification.json",
+        "remaining-analytics-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-analytics-frames-verification.json"
       ]
     },
     {
       "id": "F-687b8e1f",
-      "name": "Admin · analytics-Audience · Analytics — Audience",
+      "name": "Admin \u00b7 analytics-Audience \u00b7 Analytics \u2014 Audience",
       "module": "K7",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented data/accessibility exceptions",
+      "remaining": "This exact local source state passes the attached visual, API, interaction and recovery evidence. Production datasets/providers, whole-platform and release acceptance remain separate.",
       "packages": [
         "M05"
       ],
       "evidence": [
         "readership-api-verification.json",
         "readership-browser-verification.json",
-        "readership-build-verification.json"
+        "readership-build-verification.json",
+        "remaining-analytics-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-analytics-frames-verification.json"
       ]
     },
     {
       "id": "F-c06a7b81",
-      "name": "Admin · analytics-Content · Analytics — Content",
+      "name": "Admin \u00b7 analytics-Content \u00b7 Analytics \u2014 Content",
       "module": "K7",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented data/accessibility exceptions",
+      "remaining": "This exact local source state passes the attached visual, API, interaction and recovery evidence. Production datasets/providers, whole-platform and release acceptance remain separate.",
       "packages": [
         "M05"
       ],
       "evidence": [
         "readership-api-verification.json",
         "readership-browser-verification.json",
-        "readership-build-verification.json"
+        "readership-build-verification.json",
+        "remaining-analytics-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-analytics-frames-verification.json"
       ]
     },
     {
       "id": "F-03b1eaa3",
-      "name": "Admin · analytics-Contributors · Analytics — Contributors",
+      "name": "Admin \u00b7 analytics-Contributors \u00b7 Analytics \u2014 Contributors",
       "module": "K7",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented data/accessibility exceptions",
+      "remaining": "This exact local source state passes the attached visual, API, interaction and recovery evidence. Production datasets/providers, whole-platform and release acceptance remain separate.",
       "packages": [
         "M05"
       ],
       "evidence": [
         "readership-api-verification.json",
         "readership-browser-verification.json",
-        "readership-build-verification.json"
+        "readership-build-verification.json",
+        "remaining-analytics-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-analytics-frames-verification.json"
       ]
     },
     {
       "id": "F-aa51ed7b",
-      "name": "Admin · analytics-Engagement · Analytics — Engagement",
+      "name": "Admin \u00b7 analytics-Engagement \u00b7 Analytics \u2014 Engagement",
       "module": "K7",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented data/accessibility exceptions",
+      "remaining": "This exact local source state passes the attached visual, API, interaction and recovery evidence. Production datasets/providers, whole-platform and release acceptance remain separate.",
       "packages": [
         "M05"
       ],
       "evidence": [
         "readership-api-verification.json",
         "readership-browser-verification.json",
-        "readership-build-verification.json"
+        "readership-build-verification.json",
+        "remaining-analytics-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-analytics-frames-verification.json"
       ]
     },
     {
       "id": "F-d6445ef5",
-      "name": "Admin · analytics-Geography · Analytics — Geography",
+      "name": "Admin \u00b7 analytics-Geography \u00b7 Analytics \u2014 Geography",
       "module": "K7",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented data/accessibility exceptions",
+      "remaining": "This exact local source state passes the attached visual, API, interaction and recovery evidence. Production datasets/providers, whole-platform and release acceptance remain separate.",
       "packages": [
         "M05"
       ],
       "evidence": [
         "readership-api-verification.json",
         "readership-browser-verification.json",
-        "readership-build-verification.json"
+        "readership-build-verification.json",
+        "remaining-analytics-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-analytics-frames-verification.json"
       ]
     },
     {
       "id": "F-df3f5fa7",
-      "name": "Admin · overview · Overview",
+      "name": "Admin \u00b7 overview \u00b7 Overview",
       "module": "K7",
       "implementation": "Implemented locally; detailed overview/export/metric/table corrections verified",
       "visualAcceptance": "Open",
@@ -165,27 +193,31 @@
     },
     {
       "id": "F-4ebc39fd",
-      "name": "Admin · visitor-log · Visitors log",
+      "name": "Admin \u00b7 visitor-log \u00b7 Visitors log",
       "module": "K7",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented data/accessibility exceptions",
+      "remaining": "This exact local source state passes the attached visual, API, interaction and recovery evidence. Production datasets/providers, whole-platform and release acceptance remain separate.",
       "packages": [
         "M05"
       ],
       "evidence": [
         "readership-api-verification.json",
         "readership-browser-verification.json",
-        "readership-build-verification.json"
+        "readership-build-verification.json",
+        "remaining-analytics-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-analytics-frames-verification.json"
       ]
     },
     {
       "id": "F-2b69300d",
-      "name": "Auth · /forgot-password · Reset your password",
+      "name": "Auth \u00b7 /forgot-password \u00b7 Reset your password",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Scoped desktop/real375/320px controls, neutral failed-login focus and recovery navigation/action alignment verified. Full source-state acceptance and configured Turnstile remain open; see auth-entry-browser-verification.json.",
+      "visualAcceptance": "Accepted locally with documented content/accessibility exceptions",
+      "remaining": "This exact local state passes the attached reference/viewport/story evidence. Other states and whole-platform release gates remain separate.",
       "packages": [
         "I06"
       ],
@@ -197,12 +229,16 @@
         "login-verification.json",
         "account-security-verification.json",
         "qa-verification-2026-10-18.json",
-        "auth-entry-browser-verification.json"
+        "auth-entry-browser-verification.json",
+        "remaining-core-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-core-frames-verification.json"
       ]
     },
     {
       "id": "F-2de114c9",
-      "name": "Auth · /forgot-password · confirmation",
+      "name": "Auth \u00b7 /forgot-password \u00b7 confirmation",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -222,7 +258,7 @@
     },
     {
       "id": "F-a840053d",
-      "name": "Auth · /join · Write for PSF",
+      "name": "Auth \u00b7 /join \u00b7 Write for PSF",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Accepted locally with documented typography/accessibility exceptions",
@@ -250,7 +286,7 @@
     },
     {
       "id": "F-fafc28a9",
-      "name": "Auth · /join/article · account · article",
+      "name": "Auth \u00b7 /join/article \u00b7 account \u00b7 article",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -275,7 +311,7 @@
     },
     {
       "id": "F-02669eaf",
-      "name": "Auth · /join/article · validation · article",
+      "name": "Auth \u00b7 /join/article \u00b7 validation \u00b7 article",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -300,7 +336,7 @@
     },
     {
       "id": "F-cc40de5d",
-      "name": "Auth · /join/article/about · About you · article",
+      "name": "Auth \u00b7 /join/article/about \u00b7 About you \u00b7 article",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Accepted locally with documented content/accessibility exceptions",
@@ -330,7 +366,7 @@
     },
     {
       "id": "F-cad347d8",
-      "name": "Auth · /join/research · account · research",
+      "name": "Auth \u00b7 /join/research \u00b7 account \u00b7 research",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -355,7 +391,7 @@
     },
     {
       "id": "F-e5e23019",
-      "name": "Auth · /join/research/about · enrolled · research",
+      "name": "Auth \u00b7 /join/research/about \u00b7 enrolled \u00b7 research",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Accepted locally with documented content/accessibility exceptions",
@@ -385,11 +421,11 @@
     },
     {
       "id": "F-64c72d63",
-      "name": "Auth · /join/research/about · graduated · research",
+      "name": "Auth \u00b7 /join/research/about \u00b7 graduated \u00b7 research",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Accepted locally with documented content/accessibility exceptions",
-      "remaining": "Exact supplied graduated/professional vectors compared; desktop and native375/320px conditional/saved states verified. Radio, native year, draft and truthful private-retention exceptions recorded. Other Q01–Q08 release gates remain.",
+      "remaining": "Exact supplied graduated/professional vectors compared; desktop and native375/320px conditional/saved states verified. Radio, native year, draft and truthful private-retention exceptions recorded. Other Q01\u2013Q08 release gates remain.",
       "packages": [
         "I01",
         "I05"
@@ -416,11 +452,11 @@
     },
     {
       "id": "F-8489ec3e",
-      "name": "Auth · /join/research/about · professional · research",
+      "name": "Auth \u00b7 /join/research/about \u00b7 professional \u00b7 research",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Accepted locally with documented content/accessibility exceptions",
-      "remaining": "Exact supplied graduated/professional vectors compared; desktop and native375/320px conditional/saved states verified. Radio, native year, draft and truthful private-retention exceptions recorded. Other Q01–Q08 release gates remain.",
+      "remaining": "Exact supplied graduated/professional vectors compared; desktop and native375/320px conditional/saved states verified. Radio, native year, draft and truthful private-retention exceptions recorded. Other Q01\u2013Q08 release gates remain.",
       "packages": [
         "I01",
         "I05"
@@ -447,7 +483,7 @@
     },
     {
       "id": "F-e732f843",
-      "name": "Auth · /join/submitted · Application submitted!",
+      "name": "Auth \u00b7 /join/submitted \u00b7 Application submitted!",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Accepted locally with documented content/accessibility exceptions",
@@ -477,7 +513,7 @@
     },
     {
       "id": "F-6e6c99d3",
-      "name": "Auth · /join/verify · default",
+      "name": "Auth \u00b7 /join/verify \u00b7 default",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -502,7 +538,7 @@
     },
     {
       "id": "F-6deba035",
-      "name": "Auth · /join/verify · error",
+      "name": "Auth \u00b7 /join/verify \u00b7 error",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -527,7 +563,7 @@
     },
     {
       "id": "F-4726ca9c",
-      "name": "Auth · /join/verify · expired",
+      "name": "Auth \u00b7 /join/verify \u00b7 expired",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -552,7 +588,7 @@
     },
     {
       "id": "F-93b89c66",
-      "name": "Auth · /join/verify · resend",
+      "name": "Auth \u00b7 /join/verify \u00b7 resend",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -577,11 +613,11 @@
     },
     {
       "id": "F-1df87659",
-      "name": "Auth · /reset-password?token= · default",
+      "name": "Auth \u00b7 /reset-password?token= \u00b7 default",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Unavailable/default link states and responsive controls checked. Browser completion of new credential entry requires user handoff; success-state browser acceptance remains open. API reset160 is verified.",
+      "visualAcceptance": "Accepted locally with documented content/accessibility exceptions",
+      "remaining": "This exact local state passes the attached reference/viewport/story evidence. Other states and whole-platform release gates remain separate.",
       "packages": [
         "I06"
       ],
@@ -595,16 +631,20 @@
         "qa-verification-2026-10-18.json",
         "auth-links-api-verification.json",
         "auth-links-browser-verification.json",
-        "recovery-guidance-build-verification.json"
+        "recovery-guidance-build-verification.json",
+        "remaining-core-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-core-frames-verification.json"
       ]
     },
     {
       "id": "F-7ba13452",
-      "name": "Auth · /reset-password?token= · expired",
+      "name": "Auth \u00b7 /reset-password?token= \u00b7 expired",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Unavailable/default link states and responsive controls checked. Browser completion of new credential entry requires user handoff; success-state browser acceptance remains open. API reset160 is verified.",
+      "visualAcceptance": "Accepted locally with documented content/accessibility exceptions",
+      "remaining": "This exact local state passes the attached reference/viewport/story evidence. Other states and whole-platform release gates remain separate.",
       "packages": [
         "I06"
       ],
@@ -618,12 +658,16 @@
         "qa-verification-2026-10-18.json",
         "auth-links-api-verification.json",
         "auth-links-browser-verification.json",
-        "recovery-guidance-build-verification.json"
+        "recovery-guidance-build-verification.json",
+        "remaining-core-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-core-frames-verification.json"
       ]
     },
     {
       "id": "F-19348e6e",
-      "name": "Auth · /reset-password?token= · success",
+      "name": "Auth \u00b7 /reset-password?token= \u00b7 success",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -644,7 +688,7 @@
     },
     {
       "id": "F-ca143c59",
-      "name": "Auth · /set-password?token= · Set your password",
+      "name": "Auth \u00b7 /set-password?token= \u00b7 Set your password",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -664,7 +708,7 @@
     },
     {
       "id": "F-04e89f3b",
-      "name": "Auth · /set-password?token= · backup",
+      "name": "Auth \u00b7 /set-password?token= \u00b7 backup",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -684,7 +728,7 @@
     },
     {
       "id": "F-1a2bb81e",
-      "name": "Auth · /set-password?token= · expired",
+      "name": "Auth \u00b7 /set-password?token= \u00b7 expired",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -707,7 +751,7 @@
     },
     {
       "id": "F-a21fb405",
-      "name": "Auth · /set-password?token= · qr",
+      "name": "Auth \u00b7 /set-password?token= \u00b7 qr",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -727,7 +771,7 @@
     },
     {
       "id": "F-09b9bc0c",
-      "name": "Auth · /set-password?token= · verify",
+      "name": "Auth \u00b7 /set-password?token= \u00b7 verify",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -747,31 +791,11 @@
     },
     {
       "id": "F-2082544b",
-      "name": "Auth · /sign-in · deactivated",
+      "name": "Auth \u00b7 /sign-in \u00b7 deactivated",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
-      "packages": [
-        "I06"
-      ],
-      "evidence": [
-        "account-data-api-verification.json",
-        "account-data-browser-verification.json",
-        "account-data-build-verification.json",
-        "identity-verification.json",
-        "login-verification.json",
-        "account-security-verification.json",
-        "qa-verification-2026-10-18.json"
-      ]
-    },
-    {
-      "id": "F-3e649a52",
-      "name": "Auth · /sign-in · default",
-      "module": "K4",
-      "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Scoped desktop/real375/320px controls, neutral failed-login focus and recovery navigation/action alignment verified. Full source-state acceptance and configured Turnstile remain open; see auth-entry-browser-verification.json.",
+      "visualAcceptance": "Accepted locally with documented content/accessibility exceptions",
+      "remaining": "This exact local state passes the attached reference/viewport/story evidence. Other states and whole-platform release gates remain separate.",
       "packages": [
         "I06"
       ],
@@ -783,12 +807,40 @@
         "login-verification.json",
         "account-security-verification.json",
         "qa-verification-2026-10-18.json",
-        "auth-entry-browser-verification.json"
+        "remaining-core-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-core-frames-verification.json"
+      ]
+    },
+    {
+      "id": "F-3e649a52",
+      "name": "Auth \u00b7 /sign-in \u00b7 default",
+      "module": "K4",
+      "implementation": "Implemented locally; module evidence",
+      "visualAcceptance": "Accepted locally with documented content/accessibility exceptions",
+      "remaining": "This exact local state passes the attached reference/viewport/story evidence. Other states and whole-platform release gates remain separate.",
+      "packages": [
+        "I06"
+      ],
+      "evidence": [
+        "account-data-api-verification.json",
+        "account-data-browser-verification.json",
+        "account-data-build-verification.json",
+        "identity-verification.json",
+        "login-verification.json",
+        "account-security-verification.json",
+        "qa-verification-2026-10-18.json",
+        "auth-entry-browser-verification.json",
+        "remaining-core-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-core-frames-verification.json"
       ]
     },
     {
       "id": "F-bbde61e8",
-      "name": "Auth · /sign-in · failed",
+      "name": "Auth \u00b7 /sign-in \u00b7 failed",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -809,7 +861,7 @@
     },
     {
       "id": "F-b45334b8",
-      "name": "Auth · /sign-in · invited",
+      "name": "Auth \u00b7 /sign-in \u00b7 invited",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -829,11 +881,11 @@
     },
     {
       "id": "F-6527a5e8",
-      "name": "Auth · /sign-in · lockout",
+      "name": "Auth \u00b7 /sign-in \u00b7 lockout",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented content/accessibility exceptions",
+      "remaining": "This exact local state passes the attached reference/viewport/story evidence. Other states and whole-platform release gates remain separate.",
       "packages": [
         "I06"
       ],
@@ -844,16 +896,20 @@
         "identity-verification.json",
         "login-verification.json",
         "account-security-verification.json",
-        "qa-verification-2026-10-18.json"
+        "qa-verification-2026-10-18.json",
+        "remaining-core-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-core-frames-verification.json"
       ]
     },
     {
       "id": "F-e631d354",
-      "name": "Auth · /sign-in · unavailable",
+      "name": "Auth \u00b7 /sign-in \u00b7 unavailable",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented content/accessibility exceptions",
+      "remaining": "This exact local state passes the attached reference/viewport/story evidence. Other states and whole-platform release gates remain separate.",
       "packages": [
         "I06"
       ],
@@ -864,16 +920,20 @@
         "identity-verification.json",
         "login-verification.json",
         "account-security-verification.json",
-        "qa-verification-2026-10-18.json"
+        "qa-verification-2026-10-18.json",
+        "remaining-core-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-core-frames-verification.json"
       ]
     },
     {
       "id": "F-05f07c65",
-      "name": "Auth · /two-factor · Enter your code",
+      "name": "Auth \u00b7 /two-factor \u00b7 Enter your code",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented content/accessibility exceptions",
+      "remaining": "This exact local state passes the attached reference/viewport/story evidence. Other states and whole-platform release gates remain separate.",
       "packages": [
         "I06"
       ],
@@ -884,16 +944,20 @@
         "identity-verification.json",
         "login-verification.json",
         "account-security-verification.json",
-        "qa-verification-2026-10-18.json"
+        "qa-verification-2026-10-18.json",
+        "remaining-core-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-core-frames-verification.json"
       ]
     },
     {
       "id": "F-b9a81086",
-      "name": "Auth · /two-factor · backup",
+      "name": "Auth \u00b7 /two-factor \u00b7 backup",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented content/accessibility exceptions",
+      "remaining": "This exact local state passes the attached reference/viewport/story evidence. Other states and whole-platform release gates remain separate.",
       "packages": [
         "I06"
       ],
@@ -904,12 +968,16 @@
         "identity-verification.json",
         "login-verification.json",
         "account-security-verification.json",
-        "qa-verification-2026-10-18.json"
+        "qa-verification-2026-10-18.json",
+        "remaining-core-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-core-frames-verification.json"
       ]
     },
     {
       "id": "F-877a6edf",
-      "name": "Overlay · Add ad placement · booked · Step 2",
+      "name": "Overlay \u00b7 Add ad placement \u00b7 booked \u00b7 Step 2",
       "module": "K7",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -925,7 +993,7 @@
     },
     {
       "id": "F-cfdaf1c2",
-      "name": "PSF · Route and state coverage index",
+      "name": "PSF \u00b7 Route and state coverage index",
       "module": "K1/K2",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -949,7 +1017,7 @@
     },
     {
       "id": "F-b679b208",
-      "name": "PSF · Shared shells and component states",
+      "name": "PSF \u00b7 Shared shells and component states",
       "module": "K1/K2",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -973,11 +1041,11 @@
     },
     {
       "id": "F-cc3fb953",
-      "name": "Portal · /portal/articles/new · article",
+      "name": "Portal \u00b7 /portal/articles/new \u00b7 article",
       "module": "K5",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented data/accessibility exceptions",
+      "remaining": "This stated local source state passes its reference, viewport and story evidence. Other states, human agreement/credential actions, providers and whole-platform release gates remain separate.",
       "packages": [
         "E01",
         "E03",
@@ -994,16 +1062,20 @@
         "content-bulk-api-verification.json",
         "editorial-management-browser-verification.json",
         "editorial-management-build-verification.json",
-        "content-listings-api-verification.json"
+        "content-listings-api-verification.json",
+        "remaining-contributor-reader-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-contributor-reader-frames-verification.json"
       ]
     },
     {
       "id": "F-b8f0f1ce",
-      "name": "Portal · /portal/research/new · details",
+      "name": "Portal \u00b7 /portal/research/new \u00b7 details",
       "module": "K5",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented data/accessibility exceptions",
+      "remaining": "This stated local source state passes its reference, viewport and story evidence. Other states, human agreement/credential actions, providers and whole-platform release gates remain separate.",
       "packages": [
         "R01",
         "R02",
@@ -1028,12 +1100,16 @@
         "editorial-build-verification.json",
         "editor-metadata-api-verification.json",
         "editor-metadata-browser-verification.json",
-        "editor-completion-build-verification.json"
+        "editor-completion-build-verification.json",
+        "remaining-contributor-reader-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-contributor-reader-frames-verification.json"
       ]
     },
     {
       "id": "F-d1f86af0",
-      "name": "Portal · /portal/reviews/assignment · paper",
+      "name": "Portal \u00b7 /portal/reviews/assignment \u00b7 paper",
       "module": "K5",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -1053,23 +1129,27 @@
     },
     {
       "id": "F-b86eda10",
-      "name": "Portal · account · Account",
+      "name": "Portal \u00b7 account \u00b7 Account",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented content/accessibility exceptions",
+      "remaining": "This exact local state passes the attached reference/viewport/story evidence. Other states and whole-platform release gates remain separate.",
       "packages": [
         "I06"
       ],
       "evidence": [
         "account-data-api-verification.json",
         "account-data-browser-verification.json",
-        "account-data-build-verification.json"
+        "account-data-build-verification.json",
+        "remaining-core-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-core-frames-verification.json"
       ]
     },
     {
       "id": "F-6c832796",
-      "name": "Portal · application-pending · Application status",
+      "name": "Portal \u00b7 application-pending \u00b7 Application status",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -1089,7 +1169,7 @@
     },
     {
       "id": "F-96a43496",
-      "name": "Portal · application-returned · Application status",
+      "name": "Portal \u00b7 application-returned \u00b7 Application status",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -1109,7 +1189,7 @@
     },
     {
       "id": "F-1dd68ac5",
-      "name": "Portal · apply-article · Apply for another role",
+      "name": "Portal \u00b7 apply-article \u00b7 Apply for another role",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -1129,7 +1209,7 @@
     },
     {
       "id": "F-4928aef0",
-      "name": "Portal · apply-research · Apply for another role",
+      "name": "Portal \u00b7 apply-research \u00b7 Apply for another role",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -1149,11 +1229,11 @@
     },
     {
       "id": "F-7f147d20",
-      "name": "Portal · article-changes · Article editor",
+      "name": "Portal \u00b7 article-changes \u00b7 Article editor",
       "module": "K5",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented data/accessibility exceptions",
+      "remaining": "This stated local source state passes its reference, viewport and story evidence. Other states, human agreement/credential actions, providers and whole-platform release gates remain separate.",
       "packages": [
         "E01",
         "E03",
@@ -1170,16 +1250,20 @@
         "content-bulk-api-verification.json",
         "editorial-management-browser-verification.json",
         "editorial-management-build-verification.json",
-        "content-listings-api-verification.json"
+        "content-listings-api-verification.json",
+        "remaining-contributor-reader-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-contributor-reader-frames-verification.json"
       ]
     },
     {
       "id": "F-30021f35",
-      "name": "Portal · article-view · Article view",
+      "name": "Portal \u00b7 article-view \u00b7 Article view",
       "module": "K5",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented data/accessibility exceptions",
+      "remaining": "This stated local source state passes its reference, viewport and story evidence. Other states, human agreement/credential actions, providers and whole-platform release gates remain separate.",
       "packages": [
         "E01",
         "E03",
@@ -1196,80 +1280,100 @@
         "content-bulk-api-verification.json",
         "editorial-management-browser-verification.json",
         "editorial-management-build-verification.json",
-        "content-listings-api-verification.json"
+        "content-listings-api-verification.json",
+        "remaining-contributor-reader-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-contributor-reader-frames-verification.json"
       ]
     },
     {
       "id": "F-49626ee1",
-      "name": "Portal · my-articles · My Articles",
+      "name": "Portal \u00b7 my-articles \u00b7 My Articles",
       "module": "K5",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented data/accessibility exceptions",
+      "remaining": "This stated local source state passes its reference, viewport and story evidence. Other states, human agreement/credential actions, providers and whole-platform release gates remain separate.",
       "packages": [
         "E10"
       ],
       "evidence": [
         "content-listings-api-verification.json",
         "editorial-management-browser-verification.json",
-        "editorial-management-build-verification.json"
+        "editorial-management-build-verification.json",
+        "remaining-contributor-reader-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-contributor-reader-frames-verification.json"
       ]
     },
     {
       "id": "F-a7fd2f7f",
-      "name": "Portal · my-articles-empty · My Articles",
+      "name": "Portal \u00b7 my-articles-empty \u00b7 My Articles",
       "module": "K5",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented data/accessibility exceptions",
+      "remaining": "This stated local source state passes its reference, viewport and story evidence. Other states, human agreement/credential actions, providers and whole-platform release gates remain separate.",
       "packages": [
         "E10"
       ],
       "evidence": [
         "content-listings-api-verification.json",
         "editorial-management-browser-verification.json",
-        "editorial-management-build-verification.json"
+        "editorial-management-build-verification.json",
+        "remaining-contributor-reader-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-contributor-reader-frames-verification.json"
       ]
     },
     {
       "id": "F-c4dd2131",
-      "name": "Portal · my-reports · My Reports",
+      "name": "Portal \u00b7 my-reports \u00b7 My Reports",
       "module": "K5",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented data/accessibility exceptions",
+      "remaining": "This stated local source state passes its reference, viewport and story evidence. Other states, human agreement/credential actions, providers and whole-platform release gates remain separate.",
       "packages": [
         "E10"
       ],
       "evidence": [
         "content-listings-api-verification.json",
         "editorial-management-browser-verification.json",
-        "editorial-management-build-verification.json"
+        "editorial-management-build-verification.json",
+        "remaining-contributor-reader-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-contributor-reader-frames-verification.json"
       ]
     },
     {
       "id": "F-7ca0c3d6",
-      "name": "Portal · my-reports-empty · My Reports",
+      "name": "Portal \u00b7 my-reports-empty \u00b7 My Reports",
       "module": "K5",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented data/accessibility exceptions",
+      "remaining": "This stated local source state passes its reference, viewport and story evidence. Other states, human agreement/credential actions, providers and whole-platform release gates remain separate.",
       "packages": [
         "E10"
       ],
       "evidence": [
         "content-listings-api-verification.json",
         "editorial-management-browser-verification.json",
-        "editorial-management-build-verification.json"
+        "editorial-management-build-verification.json",
+        "remaining-contributor-reader-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-contributor-reader-frames-verification.json"
       ]
     },
     {
       "id": "F-48744fce",
-      "name": "Portal · my-research · My Research",
+      "name": "Portal \u00b7 my-research \u00b7 My Research",
       "module": "K5",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented data/accessibility exceptions",
+      "remaining": "This stated local source state passes its reference, viewport and story evidence. Other states, human agreement/credential actions, providers and whole-platform release gates remain separate.",
       "packages": [
         "R01",
         "R02",
@@ -1290,16 +1394,20 @@
         "rich-editor-unit-verification.json",
         "rich-editor-api-verification.json",
         "editorial-browser-verification.json",
-        "editorial-build-verification.json"
+        "editorial-build-verification.json",
+        "remaining-contributor-reader-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-contributor-reader-frames-verification.json"
       ]
     },
     {
       "id": "F-c5053423",
-      "name": "Portal · my-research-empty · My Research",
+      "name": "Portal \u00b7 my-research-empty \u00b7 My Research",
       "module": "K5",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented data/accessibility exceptions",
+      "remaining": "This stated local source state passes its reference, viewport and story evidence. Other states, human agreement/credential actions, providers and whole-platform release gates remain separate.",
       "packages": [
         "R01",
         "R02",
@@ -1320,12 +1428,16 @@
         "rich-editor-unit-verification.json",
         "rich-editor-api-verification.json",
         "editorial-browser-verification.json",
-        "editorial-build-verification.json"
+        "editorial-build-verification.json",
+        "remaining-contributor-reader-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-contributor-reader-frames-verification.json"
       ]
     },
     {
       "id": "F-8a2119b6",
-      "name": "Portal · notification-preferences · Notification preferences",
+      "name": "Portal \u00b7 notification-preferences \u00b7 Notification preferences",
       "module": "K5",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -1342,7 +1454,7 @@
     },
     {
       "id": "F-d7fc0215",
-      "name": "Portal · notifications · Notifications",
+      "name": "Portal \u00b7 notifications \u00b7 Notifications",
       "module": "K5",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -1359,7 +1471,7 @@
     },
     {
       "id": "F-23606152",
-      "name": "Portal · overview-approver · Approver overview",
+      "name": "Portal \u00b7 overview-approver \u00b7 Approver overview",
       "module": "K5",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -1386,11 +1498,11 @@
     },
     {
       "id": "F-acf9fd4e",
-      "name": "Portal · overview-first-login · Overview",
+      "name": "Portal \u00b7 overview-first-login \u00b7 Overview",
       "module": "K5",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented data/accessibility exceptions",
+      "remaining": "This stated local source state passes its reference, viewport and story evidence. Other states, human agreement/credential actions, providers and whole-platform release gates remain separate.",
       "packages": [
         "M11",
         "R01"
@@ -1408,12 +1520,16 @@
         "portal-overview-verification.json",
         "research-browser-verification.json",
         "submission-browser-verification.json",
-        "research-build-verification.json"
+        "research-build-verification.json",
+        "remaining-contributor-reader-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-contributor-reader-frames-verification.json"
       ]
     },
     {
       "id": "F-5d934d66",
-      "name": "Portal · overview-research · Research Writer overview",
+      "name": "Portal \u00b7 overview-research \u00b7 Research Writer overview",
       "module": "K5",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -1440,11 +1556,11 @@
     },
     {
       "id": "F-7f586771",
-      "name": "Portal · overview-writer · Article Writer overview",
+      "name": "Portal \u00b7 overview-writer \u00b7 Article Writer overview",
       "module": "K5",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented data/accessibility exceptions",
+      "remaining": "This stated local source state passes its reference, viewport and story evidence. Other states, human agreement/credential actions, providers and whole-platform release gates remain separate.",
       "packages": [
         "M11",
         "R01"
@@ -1462,16 +1578,20 @@
         "portal-overview-verification.json",
         "research-browser-verification.json",
         "submission-browser-verification.json",
-        "research-build-verification.json"
+        "research-build-verification.json",
+        "remaining-contributor-reader-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-contributor-reader-frames-verification.json"
       ]
     },
     {
       "id": "F-26b8adcd",
-      "name": "Portal · profile · Profile",
+      "name": "Portal \u00b7 profile \u00b7 Profile",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented content/accessibility exceptions",
+      "remaining": "This exact local state passes the attached reference/viewport/story evidence. Other states and whole-platform release gates remain separate.",
       "packages": [
         "I01",
         "P03"
@@ -1479,16 +1599,20 @@
       "evidence": [
         "profile-browser-verification.json",
         "profile-build-verification.json",
-        "profile-api-verification.json"
+        "profile-api-verification.json",
+        "remaining-core-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-core-frames-verification.json"
       ]
     },
     {
       "id": "F-36249aff",
-      "name": "Portal · profile-preview · Public profile preview",
+      "name": "Portal \u00b7 profile-preview \u00b7 Public profile preview",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented content/accessibility exceptions",
+      "remaining": "This exact local state passes the attached reference/viewport/story evidence. Other states and whole-platform release gates remain separate.",
       "packages": [
         "I01",
         "P03"
@@ -1496,16 +1620,20 @@
       "evidence": [
         "profile-browser-verification.json",
         "profile-build-verification.json",
-        "profile-api-verification.json"
+        "profile-api-verification.json",
+        "remaining-core-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-core-frames-verification.json"
       ]
     },
     {
       "id": "F-69955e1d",
-      "name": "Portal · report-editor · Report editor",
+      "name": "Portal \u00b7 report-editor \u00b7 Report editor",
       "module": "K5",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented data/accessibility exceptions",
+      "remaining": "This stated local source state passes its reference, viewport and story evidence. Other states, human agreement/credential actions, providers and whole-platform release gates remain separate.",
       "packages": [
         "E01",
         "E03",
@@ -1522,16 +1650,20 @@
         "report-publication-build-verification.json",
         "content-listings-api-verification.json",
         "editorial-management-browser-verification.json",
-        "editorial-management-build-verification.json"
+        "editorial-management-build-verification.json",
+        "remaining-contributor-reader-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-contributor-reader-frames-verification.json"
       ]
     },
     {
       "id": "F-7acce7b3",
-      "name": "Portal · report-view · Report view",
+      "name": "Portal \u00b7 report-view \u00b7 Report view",
       "module": "K5",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented data/accessibility exceptions",
+      "remaining": "This stated local source state passes its reference, viewport and story evidence. Other states, human agreement/credential actions, providers and whole-platform release gates remain separate.",
       "packages": [
         "E01",
         "E03",
@@ -1548,16 +1680,20 @@
         "report-publication-build-verification.json",
         "content-listings-api-verification.json",
         "editorial-management-browser-verification.json",
-        "editorial-management-build-verification.json"
+        "editorial-management-build-verification.json",
+        "remaining-contributor-reader-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-contributor-reader-frames-verification.json"
       ]
     },
     {
       "id": "F-1eb71b8a",
-      "name": "Portal · research-editor-files · Submit research",
+      "name": "Portal \u00b7 research-editor-files \u00b7 Submit research",
       "module": "K5",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented data/accessibility exceptions",
+      "remaining": "This stated local source state passes its reference, viewport and story evidence. Other states, human agreement/credential actions, providers and whole-platform release gates remain separate.",
       "packages": [
         "R01",
         "R02",
@@ -1582,16 +1718,20 @@
         "editorial-build-verification.json",
         "editor-metadata-api-verification.json",
         "editor-metadata-browser-verification.json",
-        "editor-completion-build-verification.json"
+        "editor-completion-build-verification.json",
+        "remaining-contributor-reader-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-contributor-reader-frames-verification.json"
       ]
     },
     {
       "id": "F-d7f9cf29",
-      "name": "Portal · research-editor-manuscript · Submit research",
+      "name": "Portal \u00b7 research-editor-manuscript \u00b7 Submit research",
       "module": "K5",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented data/accessibility exceptions",
+      "remaining": "This stated local source state passes its reference, viewport and story evidence. Other states, human agreement/credential actions, providers and whole-platform release gates remain separate.",
       "packages": [
         "R01",
         "R02",
@@ -1616,12 +1756,16 @@
         "editorial-build-verification.json",
         "editor-metadata-api-verification.json",
         "editor-metadata-browser-verification.json",
-        "editor-completion-build-verification.json"
+        "editor-completion-build-verification.json",
+        "remaining-contributor-reader-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-contributor-reader-frames-verification.json"
       ]
     },
     {
       "id": "F-0a7b02b0",
-      "name": "Portal · research-editor-revision · Submit research",
+      "name": "Portal \u00b7 research-editor-revision \u00b7 Submit research",
       "module": "K5",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -1655,7 +1799,7 @@
     },
     {
       "id": "F-accae92a",
-      "name": "Portal · research-status · Research status",
+      "name": "Portal \u00b7 research-status \u00b7 Research status",
       "module": "K5",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -1685,7 +1829,7 @@
     },
     {
       "id": "F-777fc434",
-      "name": "Portal · review-files · Review workspace — Files",
+      "name": "Portal \u00b7 review-files \u00b7 Review workspace \u2014 Files",
       "module": "K5",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -1705,7 +1849,7 @@
     },
     {
       "id": "F-206a6333",
-      "name": "Portal · review-pdf · Review workspace — PDF",
+      "name": "Portal \u00b7 review-pdf \u00b7 Review workspace \u2014 PDF",
       "module": "K5",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -1725,7 +1869,7 @@
     },
     {
       "id": "F-296a471a",
-      "name": "Portal · review-previous · Review workspace — Previous round",
+      "name": "Portal \u00b7 review-previous \u00b7 Review workspace \u2014 Previous round",
       "module": "K5",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -1745,7 +1889,7 @@
     },
     {
       "id": "F-43c0d593",
-      "name": "Portal · reviews · Reviews",
+      "name": "Portal \u00b7 reviews \u00b7 Reviews",
       "module": "K5",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -1765,7 +1909,7 @@
     },
     {
       "id": "F-204a2d33",
-      "name": "Portal · submitted-article · Submission received",
+      "name": "Portal \u00b7 submitted-article \u00b7 Submission received",
       "module": "K5",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -1791,7 +1935,7 @@
     },
     {
       "id": "F-8df53abf",
-      "name": "Portal · submitted-report · Submission received",
+      "name": "Portal \u00b7 submitted-report \u00b7 Submission received",
       "module": "K5",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -1817,7 +1961,7 @@
     },
     {
       "id": "F-7e25bb37",
-      "name": "Portal · submitted-research · Submission received",
+      "name": "Portal \u00b7 submitted-research \u00b7 Submission received",
       "module": "K5",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -1847,7 +1991,7 @@
     },
     {
       "id": "F-2392535c",
-      "name": "Public · / · Home",
+      "name": "Public \u00b7 / \u00b7 Home",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -1863,7 +2007,7 @@
     },
     {
       "id": "F-4b4293cb",
-      "name": "Public · /404 · 404",
+      "name": "Public \u00b7 /404 \u00b7 404",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Accepted locally with documented content/accessibility exceptions",
@@ -1888,7 +2032,7 @@
     },
     {
       "id": "F-916b7a28",
-      "name": "Public · /410 · 410",
+      "name": "Public \u00b7 /410 \u00b7 410",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -1910,7 +2054,7 @@
     },
     {
       "id": "F-5db3d639",
-      "name": "Public · /500 · 500",
+      "name": "Public \u00b7 /500 \u00b7 500",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -1932,11 +2076,11 @@
     },
     {
       "id": "F-f852fb3f",
-      "name": "Public · /about · About PSF",
+      "name": "Public \u00b7 /about \u00b7 About PSF",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented content/accessibility exceptions",
+      "remaining": "This exact local state passes the attached reference/viewport/story evidence. Other states and whole-platform release gates remain separate.",
       "packages": [
         "P02",
         "M01"
@@ -1948,12 +2092,16 @@
         "page-cms-legal-verification.json",
         "page-cms-api-verification.json",
         "page-cms-browser-verification.json",
-        "page-cms-build-verification.json"
+        "page-cms-build-verification.json",
+        "remaining-core-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-core-frames-verification.json"
       ]
     },
     {
       "id": "F-9d5f363b",
-      "name": "Public · /advertise · Advertise With Us",
+      "name": "Public \u00b7 /advertise \u00b7 Advertise With Us",
       "module": "K3",
       "implementation": "Implemented locally; document-intake-ui-verification.json adds source comparison, responsive details, validation, draft protection and safe URL checks",
       "visualAcceptance": "Open",
@@ -1983,11 +2131,11 @@
     },
     {
       "id": "F-3c8b414c",
-      "name": "Public · /articles/maritime-domain-awareness · Understanding maritime domain awareness",
+      "name": "Public \u00b7 /articles/maritime-domain-awareness \u00b7 Understanding maritime domain awareness",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented data/accessibility exceptions",
+      "remaining": "This stated local source state passes its reference, viewport and story evidence. Other states, human agreement/credential actions, providers and whole-platform release gates remain separate.",
       "packages": [
         "P04",
         "E08"
@@ -1998,28 +2146,36 @@
         "reader-build-verification.json",
         "publication-updates-api-verification.json",
         "publication-updates-browser-verification.json",
-        "publication-updates-build-verification.json"
+        "publication-updates-build-verification.json",
+        "remaining-contributor-reader-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-contributor-reader-frames-verification.json"
       ]
     },
     {
       "id": "F-9f034a34",
-      "name": "Public · /authors/amina-farooq · Amina Farooq",
+      "name": "Public \u00b7 /authors/amina-farooq \u00b7 Amina Farooq",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented content/accessibility exceptions",
+      "remaining": "This exact local state passes the attached reference/viewport/story evidence. Other states and whole-platform release gates remain separate.",
       "packages": [
         "P03"
       ],
       "evidence": [
         "profile-browser-verification.json",
         "profile-build-verification.json",
-        "profile-api-verification.json"
+        "profile-api-verification.json",
+        "remaining-core-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-core-frames-verification.json"
       ]
     },
     {
       "id": "F-49d67c3a",
-      "name": "Public · /contact · Contact PSF",
+      "name": "Public \u00b7 /contact \u00b7 Contact PSF",
       "module": "K3",
       "implementation": "Implemented locally; document-intake-ui-verification.json adds source comparison, responsive details, validation, draft protection and safe URL checks",
       "visualAcceptance": "Open",
@@ -2049,7 +2205,7 @@
     },
     {
       "id": "F-50d9c587",
-      "name": "Public · /contributor-agreement · Contributor Agreement",
+      "name": "Public \u00b7 /contributor-agreement \u00b7 Contributor Agreement",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Accepted locally with documented content/accessibility exceptions",
@@ -2074,7 +2230,7 @@
     },
     {
       "id": "F-0ac581ba",
-      "name": "Public · /cookies · Cookie Policy",
+      "name": "Public \u00b7 /cookies \u00b7 Cookie Policy",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Accepted locally with documented content/accessibility exceptions",
@@ -2099,7 +2255,7 @@
     },
     {
       "id": "F-28be1d22",
-      "name": "Public · /copyright · Copyright and Takedown",
+      "name": "Public \u00b7 /copyright \u00b7 Copyright and Takedown",
       "module": "K3",
       "implementation": "Implemented locally; document-intake-ui-verification.json adds source comparison, responsive details, validation, draft protection and safe URL checks",
       "visualAcceptance": "Open",
@@ -2129,7 +2285,7 @@
     },
     {
       "id": "F-bb9be7c2",
-      "name": "Public · /corrections · Corrections",
+      "name": "Public \u00b7 /corrections \u00b7 Corrections",
       "module": "K3",
       "implementation": "Implemented locally; document-intake-ui-verification.json adds source comparison, responsive details, validation, draft protection and safe URL checks",
       "visualAcceptance": "Open",
@@ -2159,7 +2315,7 @@
     },
     {
       "id": "F-60d9644b",
-      "name": "Public · /disclaimer · Disclaimer",
+      "name": "Public \u00b7 /disclaimer \u00b7 Disclaimer",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Accepted locally with documented content/accessibility exceptions",
@@ -2184,7 +2340,7 @@
     },
     {
       "id": "F-8b04dc00",
-      "name": "Public · /editorial-policy · Editorial Policy",
+      "name": "Public \u00b7 /editorial-policy \u00b7 Editorial Policy",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Accepted locally with documented content/accessibility exceptions",
@@ -2209,20 +2365,24 @@
     },
     {
       "id": "F-46bd18ac",
-      "name": "Public · /global-watch · Global Watch",
+      "name": "Public \u00b7 /global-watch \u00b7 Global Watch",
       "module": "K6",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented globe/data/accessibility exceptions",
+      "remaining": "This exact source state and the owner-preferred globe variant pass the attached local visual and interaction evidence. Editorial location confirmation and whole-platform release gates remain separate.",
       "packages": [],
       "evidence": [
         "coverage-verification.json",
-        "globe-management-verification.json"
+        "globe-management-verification.json",
+        "remaining-coverage-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-coverage-frames-verification.json"
       ]
     },
     {
       "id": "F-b044178b",
-      "name": "Public · /maintenance · Maintenance",
+      "name": "Public \u00b7 /maintenance \u00b7 Maintenance",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -2244,7 +2404,7 @@
     },
     {
       "id": "F-0c6aa9c8",
-      "name": "Public · /newsroom · Newsroom",
+      "name": "Public \u00b7 /newsroom \u00b7 Newsroom",
       "module": "K6",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -2256,7 +2416,7 @@
     },
     {
       "id": "F-2a4c0a8d",
-      "name": "Public · /newsroom/001-evidence · How to assess open-source evidence",
+      "name": "Public \u00b7 /newsroom/001-evidence \u00b7 How to assess open-source evidence",
       "module": "K6",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -2268,7 +2428,7 @@
     },
     {
       "id": "F-b0980429",
-      "name": "Public · /privacy · Privacy Policy",
+      "name": "Public \u00b7 /privacy \u00b7 Privacy Policy",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Accepted locally with documented content/accessibility exceptions",
@@ -2295,11 +2455,11 @@
     },
     {
       "id": "F-0d436a68",
-      "name": "Public · /publish-with-us · Publish with PSF",
+      "name": "Public \u00b7 /publish-with-us \u00b7 Publish with PSF",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented content/accessibility exceptions",
+      "remaining": "This exact local state passes the attached reference/viewport/story evidence. Other states and whole-platform release gates remain separate.",
       "packages": [
         "P02",
         "M01"
@@ -2311,12 +2471,16 @@
         "page-cms-legal-verification.json",
         "page-cms-api-verification.json",
         "page-cms-browser-verification.json",
-        "page-cms-build-verification.json"
+        "page-cms-build-verification.json",
+        "remaining-core-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-core-frames-verification.json"
       ]
     },
     {
       "id": "F-ce112c56",
-      "name": "Public · /reports · report",
+      "name": "Public \u00b7 /reports \u00b7 report",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -2332,7 +2496,7 @@
     },
     {
       "id": "F-a21ea7f2",
-      "name": "Public · /reports/category/strategic-assessments · report",
+      "name": "Public \u00b7 /reports/category/strategic-assessments \u00b7 report",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -2348,7 +2512,7 @@
     },
     {
       "id": "F-8aea75d3",
-      "name": "Public · /reports/maritime-domain-awareness · Report detail",
+      "name": "Public \u00b7 /reports/maritime-domain-awareness \u00b7 Report detail",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -2364,7 +2528,7 @@
     },
     {
       "id": "F-d644fb04",
-      "name": "Public · /research · PSF Research",
+      "name": "Public \u00b7 /research \u00b7 PSF Research",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Accepted locally with documented content/accessibility exceptions",
@@ -2390,7 +2554,7 @@
     },
     {
       "id": "F-2ec72860",
-      "name": "Public · /research/category/research-papers · Research Papers",
+      "name": "Public \u00b7 /research/category/research-papers \u00b7 Research Papers",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -2411,7 +2575,7 @@
     },
     {
       "id": "F-54de841d",
-      "name": "Public · /research/comparative-security-analysis · Research paper detail",
+      "name": "Public \u00b7 /research/comparative-security-analysis \u00b7 Research paper detail",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -2431,7 +2595,7 @@
     },
     {
       "id": "F-e2de96e4",
-      "name": "Public · /research/papers · research",
+      "name": "Public \u00b7 /research/papers \u00b7 research",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -2452,7 +2616,7 @@
     },
     {
       "id": "F-ac6f3231",
-      "name": "Public · /research/peer-review · How peer review works",
+      "name": "Public \u00b7 /research/peer-review \u00b7 How peer review works",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Accepted locally with documented content/accessibility exceptions",
@@ -2482,11 +2646,11 @@
     },
     {
       "id": "F-fb1babef",
-      "name": "Public · /research/submit · Submit a paper",
+      "name": "Public \u00b7 /research/submit \u00b7 Submit a paper",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Accepted locally with documented content exceptions",
-      "remaining": "Owner O3/O15 copy/length activation, whole-platform Q01–Q08. Real375/320px Firefox and1440px desktop checked; no overall-platform acceptance implied.",
+      "remaining": "Owner O3/O15 copy/length activation, whole-platform Q01\u2013Q08. Real375/320px Firefox and1440px desktop checked; no overall-platform acceptance implied.",
       "packages": [
         "P02",
         "R04"
@@ -2511,39 +2675,47 @@
     },
     {
       "id": "F-581347b4",
-      "name": "Public · /search?q=security · Search results",
+      "name": "Public \u00b7 /search?q=security \u00b7 Search results",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented content/accessibility exceptions",
+      "remaining": "This exact local state passes the attached reference/viewport/story evidence. Other states and whole-platform release gates remain separate.",
       "packages": [
         "P05"
       ],
       "evidence": [
         "search-acceptance.json",
         "search-performance-verification.json",
-        "search-regressions.json"
+        "search-regressions.json",
+        "remaining-core-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-core-frames-verification.json"
       ]
     },
     {
       "id": "F-0c7722e9",
-      "name": "Public · /search?q=unmatched · No search results",
+      "name": "Public \u00b7 /search?q=unmatched \u00b7 No search results",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented content/accessibility exceptions",
+      "remaining": "This exact local state passes the attached reference/viewport/story evidence. Other states and whole-platform release gates remain separate.",
       "packages": [
         "P05"
       ],
       "evidence": [
         "search-acceptance.json",
         "search-performance-verification.json",
-        "search-regressions.json"
+        "search-regressions.json",
+        "remaining-core-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-core-frames-verification.json"
       ]
     },
     {
       "id": "F-8016e3b8",
-      "name": "Public · /terms · Terms of Use",
+      "name": "Public \u00b7 /terms \u00b7 Terms of Use",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Accepted locally with documented content/accessibility exceptions",
@@ -2568,11 +2740,11 @@
     },
     {
       "id": "F-ae56e929",
-      "name": "Public · /topics · Topics",
+      "name": "Public \u00b7 /topics \u00b7 Topics",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented content/accessibility exceptions",
+      "remaining": "This exact local state passes the attached reference/viewport/story evidence. Other states and whole-platform release gates remain separate.",
       "packages": [
         "P05"
       ],
@@ -2581,16 +2753,20 @@
         "search-performance-verification.json",
         "search-regressions.json",
         "taxonomy-verification.json",
-        "public-browse-verification.json"
+        "public-browse-verification.json",
+        "remaining-core-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-core-frames-verification.json"
       ]
     },
     {
       "id": "F-ea043ede",
-      "name": "Public · /topics/defence · topic",
+      "name": "Public \u00b7 /topics/defence \u00b7 topic",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented content/accessibility exceptions",
+      "remaining": "This exact local state passes the attached reference/viewport/story evidence. Other states and whole-platform release gates remain separate.",
       "packages": [
         "P05"
       ],
@@ -2599,16 +2775,20 @@
         "search-performance-verification.json",
         "search-regressions.json",
         "taxonomy-verification.json",
-        "public-browse-verification.json"
+        "public-browse-verification.json",
+        "remaining-core-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-core-frames-verification.json"
       ]
     },
     {
       "id": "F-66a2e8ad",
-      "name": "Public · /topics/defence/sea · subtopic",
+      "name": "Public \u00b7 /topics/defence/sea \u00b7 subtopic",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented content/accessibility exceptions",
+      "remaining": "This exact local state passes the attached reference/viewport/story evidence. Other states and whole-platform release gates remain separate.",
       "packages": [
         "P05"
       ],
@@ -2617,12 +2797,16 @@
         "search-performance-verification.json",
         "search-regressions.json",
         "taxonomy-verification.json",
-        "public-browse-verification.json"
+        "public-browse-verification.json",
+        "remaining-core-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-core-frames-verification.json"
       ]
     },
     {
       "id": "F-fe2f0d30",
-      "name": "Public · /verify/[token] · active",
+      "name": "Public \u00b7 /verify/[token] \u00b7 active",
       "module": "K7",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Accepted locally with documented content/accessibility exceptions",
@@ -2641,7 +2825,7 @@
     },
     {
       "id": "F-9c75c014",
-      "name": "Public · /verify/[token] · active · Responsive",
+      "name": "Public \u00b7 /verify/[token] \u00b7 active \u00b7 Responsive",
       "module": "K7",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Accepted locally with documented content/accessibility exceptions",
@@ -2660,7 +2844,7 @@
     },
     {
       "id": "F-83f744f8",
-      "name": "Public · /verify/[token] · inactive",
+      "name": "Public \u00b7 /verify/[token] \u00b7 inactive",
       "module": "K7",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Accepted locally with documented content/accessibility exceptions",
@@ -2679,7 +2863,7 @@
     },
     {
       "id": "F-c15782d2",
-      "name": "Public · /verify/[token] · inactive · Responsive",
+      "name": "Public \u00b7 /verify/[token] \u00b7 inactive \u00b7 Responsive",
       "module": "K7",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Accepted locally with documented content/accessibility exceptions",
@@ -2698,7 +2882,7 @@
     },
     {
       "id": "F-9965165b",
-      "name": "Public · /verify/[token] · unknown",
+      "name": "Public \u00b7 /verify/[token] \u00b7 unknown",
       "module": "K7",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Accepted locally with documented content/accessibility exceptions",
@@ -2717,7 +2901,7 @@
     },
     {
       "id": "F-a7fb0af0",
-      "name": "Public · /verify/[token] · unknown · Responsive",
+      "name": "Public \u00b7 /verify/[token] \u00b7 unknown \u00b7 Responsive",
       "module": "K7",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Accepted locally with documented content/accessibility exceptions",
@@ -2736,7 +2920,7 @@
     },
     {
       "id": "F-05c940ae",
-      "name": "Public · /videos · Video player lightbox",
+      "name": "Public \u00b7 /videos \u00b7 Video player lightbox",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -2751,7 +2935,7 @@
     },
     {
       "id": "F-ab21da6c",
-      "name": "Public · /videos · Videos",
+      "name": "Public \u00b7 /videos \u00b7 Videos",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -2766,7 +2950,7 @@
     },
     {
       "id": "F-799c0eab",
-      "name": "Public · /where-we-are · Where we are",
+      "name": "Public \u00b7 /where-we-are \u00b7 Where we are",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
       "visualAcceptance": "Open",
@@ -2781,7 +2965,7 @@
     },
     {
       "id": "F-bc9c6ff4",
-      "name": "Public · article-archive · From the archive",
+      "name": "Public \u00b7 article-archive \u00b7 From the archive",
       "module": "K3",
       "implementation": "Intentional owner override",
       "visualAcceptance": "Intentional override",
@@ -2801,11 +2985,11 @@
     },
     {
       "id": "F-9ce6edba",
-      "name": "Public · article-correction · Corrected article",
+      "name": "Public \u00b7 article-correction \u00b7 Corrected article",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented data/accessibility exceptions",
+      "remaining": "This stated local source state passes its reference, viewport and story evidence. Other states, human agreement/credential actions, providers and whole-platform release gates remain separate.",
       "packages": [
         "P04",
         "E08"
@@ -2816,46 +3000,62 @@
         "reader-build-verification.json",
         "publication-updates-api-verification.json",
         "publication-updates-browser-verification.json",
-        "publication-updates-build-verification.json"
+        "publication-updates-build-verification.json",
+        "remaining-contributor-reader-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-contributor-reader-frames-verification.json"
       ]
     },
     {
       "id": "F-f2d69781",
-      "name": "Public · global-empty · No coverage in period",
+      "name": "Public \u00b7 global-empty \u00b7 No coverage in period",
       "module": "K6",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented globe/data/accessibility exceptions",
+      "remaining": "This exact source state and the owner-preferred globe variant pass the attached local visual and interaction evidence. Editorial location confirmation and whole-platform release gates remain separate.",
       "packages": [],
       "evidence": [
         "coverage-verification.json",
-        "globe-management-verification.json"
+        "globe-management-verification.json",
+        "remaining-coverage-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-coverage-frames-verification.json"
       ]
     },
     {
       "id": "F-48aaf800",
-      "name": "Public · global-list · Accessible coverage list",
+      "name": "Public \u00b7 global-list \u00b7 Accessible coverage list",
       "module": "K6",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented globe/data/accessibility exceptions",
+      "remaining": "This exact source state and the owner-preferred globe variant pass the attached local visual and interaction evidence. Editorial location confirmation and whole-platform release gates remain separate.",
       "packages": [],
       "evidence": [
         "coverage-verification.json",
-        "globe-management-verification.json"
+        "globe-management-verification.json",
+        "remaining-coverage-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-coverage-frames-verification.json"
       ]
     },
     {
       "id": "F-e2bcf676",
-      "name": "Public · global-location · Islamabad selected",
+      "name": "Public \u00b7 global-location \u00b7 Islamabad selected",
       "module": "K6",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented globe/data/accessibility exceptions",
+      "remaining": "This exact source state and the owner-preferred globe variant pass the attached local visual and interaction evidence. Editorial location confirmation and whole-platform release gates remain separate.",
       "packages": [],
       "evidence": [
         "coverage-verification.json",
-        "globe-management-verification.json"
+        "globe-management-verification.json",
+        "remaining-coverage-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-coverage-frames-verification.json"
       ]
     }
   ],
@@ -4661,5 +4861,5 @@
     }
   ],
   "remainingWorkAudit": "REMAINING-WORK-2026-10-18.md",
-  "updatedAt": "2026-10-20T05:57:49.719839+00:00"
+  "updatedAt": "2026-10-20T20:04:45.254457+00:00"
 }

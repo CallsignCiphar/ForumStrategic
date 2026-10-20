@@ -77,6 +77,13 @@ try {
     state.submissionIds.push(result.submission.id); await persist();
     await db.query('delete from sessions where token_hash=$1', [createHash('sha256').update(token).digest('hex')]);
     console.log(JSON.stringify({ ready: true, submissionId: result.submission.id, archiveUnchanged: JSON.stringify(await digest()) === JSON.stringify(state.archiveBefore), credentials: 'backend/dev-accounts.local.md (private)' }));
+  } else if (process.argv[2] === 'prepare-revision') {
+    assert.ok(state);assert.match(state.marker,/^qa-browser-workflow-\d+$/);const tokens:any={};
+    try{
+      for(const key of ['author','editor']){const user=state.users[key];assert.ok(user.email.startsWith(state.marker+'-'));const token=randomBytes(32).toString('base64url');tokens[key]=token;await db.query("insert into sessions(user_id,token_hash,expires_at,idle_expires_at,mfa_passed) values($1,$2,now()+interval '30 minutes',now()+interval '30 minutes',true)",[user.id,createHash('sha256').update(token).digest('hex')]);}
+      for(const [name,key]of [['submit','author'],['claim','editor'],['request_revisions','editor']]){const current=(await db.query('select status,edit_revision from submissions where id=$1',[state.submissionIds[0]])).rows[0];const expected={submit:'draft',claim:'submitted',request_revisions:'desk_review'}[name];if(current.status==='revisions_requested')break;assert.equal(current.status,expected);await api('/submissions/'+state.submissionIds[0]+'/actions',tokens[key],{action:name,editRevision:current.edit_revision,...name==='submit'?{declaration:true}:{},...name==='request_revisions'?{note:'Distinguish the evidence from the assessment and expand the source explanation before resubmitting.'}:{}});}
+      assert.deepEqual(await digest(),state.archiveBefore);console.log(JSON.stringify({prepared:true,status:'revisions_requested',privateFixture:true,archiveUnchanged:true}));
+    }finally{for(const token of Object.values(tokens))await db.query('delete from sessions where token_hash=$1',[createHash('sha256').update(token as string).digest('hex')]);}
   } else if (process.argv[2] === 'inspect') {
     assert.ok(state);
     const rows = await db.query('select id,status,code,title,published_post_id from submissions where id=any($1::uuid[])', [state.submissionIds]);

@@ -32,6 +32,8 @@ export async function ArticleReader({ article: a, canonicalPath, publicationKind
   const authorMore = authorFeed?.items.filter(item=>!item.retraction&&item.slug!==a.slug&&!more.some(related=>related.slug===item.slug)).slice(0,3)||[];
   const profiles=await Promise.all(authors.map(author=>author.profileSlug?api.author(author.profileSlug).catch(()=>null):null));
   const correction=a.corrections?.filter(note=>note.kind==="correction").at(-1);
+  const correctionNotice=correction&&<section className="reader-correction-notice" aria-label="Correction notice"><p><strong>Correction, <time dateTime={correction.at}><PublicationDate value={correction.at}/></time>:</strong> {correction.text}</p><a href="#corrections">Read the correction record</a></section>;
+  const mostReadSection=mostRead.items.some(item=>item.slug!==a.slug)&&<section className="reader-most-read"><h2>Most read this week</h2><ol>{mostRead.items.filter(item=>item.slug!==a.slug).slice(0,5).map(item=><li key={item.slug}><Link href={contentHref(item)}>{item.title}</Link></li>)}</ol></section>;
   const portraitFallback=a.publication?.kind==='report'&&!a.heroImage,cover=(a.publication?.kind==='report'?a.heroImage:null)||a.coverImage||a.image,pdf=a.publication?.files.find(f=>['report','research_manuscript','research_publisher_pdf'].includes(f.purpose)),pdfUrl=pdf?.url||a.pdfUrl;
   const url = siteUrl(canonicalPath || articleHref(a.slug));
   const sub = a.topic.subtopic;
@@ -58,12 +60,13 @@ export async function ArticleReader({ article: a, canonicalPath, publicationKind
   const firstParagraph = a.blocks.findIndex((b) => b.type === "paragraph" && !(legacyHeadings&&isHeading(b)));
 
   return (
-    <article className="article">
+    <article className={"article article-kind-"+publicationKind}>
       <div className={"container article-layout"+(publicationKind!=="research"?" article-with-ad-slots":"")}>
         <aside className="article-share-rail" aria-label="Share this publication"><ShareRail url={url} title={a.title} disabled={preview}/></aside>
         <div className="article-editorial">
       <header className="article-head">
         <Breadcrumbs items={crumbs.slice(0, -1)} ancestors />
+        {publicationKind==="article"&&correctionNotice}
         <p className="kicker intro" style={{ "--d": 0 } as React.CSSProperties}>
           <span className="format">{label || a.format}</span>
           <Link href={topicHref(a.topic.slug, sub?.slug)}>{sub ? `${a.topic.name} · ${sub.name}` : a.topic.name}</Link>
@@ -87,10 +90,11 @@ export async function ArticleReader({ article: a, canonicalPath, publicationKind
               </span>
             </span>
           </div>
-          <div className="article-tools">{pdfUrl && <PublicationDownload className={publicationKind==='report'?'btn btn-primary':'btn btn-outline btn-sm'} url={pdfUrl} path={new URL(url).pathname}>{a.retraction?"Download retracted PDF":"Download PDF"}</PublicationDownload>}{extraTools}<ShareMenu url={url} title={a.title} disabled={preview} /></div>
+          <div className="article-tools">{pdfUrl && <PublicationDownload className={publicationKind==='report'?'btn btn-primary':'btn btn-outline btn-sm'} url={pdfUrl} path={new URL(url).pathname}>{a.retraction?"Download retracted PDF":"Download PDF"}</PublicationDownload>}{extraTools}<span className="article-share-menu"><ShareMenu url={url} title={a.title} disabled={preview} /></span></div>
         </div>
+        {publicationKind==="article"&&<div className="article-inline-sharing"><ShareRail url={url} title={a.title} disabled={preview} inline/></div>}
         {!!a.locations?.length&&<nav className="article-locations" aria-label="Places covered"><ul className="chips" role="list">{a.locations.map(location=><li key={location.id}><Link className="chip" href={'/global-watch?'+new URLSearchParams({range:'all',loc:location.id,...location.countryCode?{country:location.countryCode}:{}})}>{location.name===location.countryName?location.name:location.name+', '+location.countryName}</Link></li>)}</ul></nav>}
-        {correction&&<section className="reader-correction-notice" aria-label="Correction notice"><p><strong>Correction · <time dateTime={correction.at}><PublicationDate value={correction.at}/></time></strong></p><p>{correction.text}</p><a href="#corrections">Read the correction record</a></section>}
+        {publicationKind!=="article"&&correctionNotice}
       </header>
 
       <figure className={"article-hero"+(portraitFallback?' article-report-hero':'')}>
@@ -171,14 +175,15 @@ export async function ArticleReader({ article: a, canonicalPath, publicationKind
 
         </div>
         <aside className="article-rail" aria-label={publicationKind==="report"?"Report details":publicationKind==="research"?"Paper details":"Article details"}>
-          <dl className="rail-facts">
+          {publicationKind==="article"&&mostReadSection}
+          {publicationKind!=="article"&&<dl className="rail-facts">
             <div><dt>Section</dt><dd><Link href={topicHref(a.topic.slug, sub?.slug)}>{sub?.name ?? a.topic.name}</Link></dd></div>
             <div><dt>Format</dt><dd>{label||a.format}</dd></div>
             <div><dt>Published</dt><dd>{preview&&!previewPublished?"Not yet published":<PublicationDate value={a.publishedAt}/>}</dd></div>
             <div><dt>Length</dt><dd>{a.wordCount.toLocaleString("en-GB")} words</dd></div>
-          </dl>
+          </dl>}
           {headings.length > 1 && <ArticleContents headings={headings} title={tocTitle}/>}
-          {mostRead.items.some(item=>item.slug!==a.slug)&&<section className="reader-most-read"><h2>Most read this week</h2><ol role="list">{mostRead.items.filter(item=>item.slug!==a.slug).slice(0,5).map(item=><li key={item.slug}><Link href={contentHref(item)}>{item.title}</Link></li>)}</ol></section>}
+          {publicationKind!=="article"&&mostReadSection}
           {!preview&&publicationKind!=="research"&&<PublicAd slotKey="article_sidebar" display="wide"/>}
         </aside>
 

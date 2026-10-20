@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "projectId": "psf",
   "environment": "isolated-local",
-  "baseRevision": "f7cf79015bec8b1058d0b4a9e503a5c89247bf3f",
+  "baseRevision": "135947f10bfc1a6114d102a17a5b132560c63559",
   "observedAt": "2026-10-19T18:35:06.984359+00:00",
   "freshUntil": "2026-10-20T18:35:06.984359+00:00",
   "authority": "recorded-executable-and-real-browser-evidence",
@@ -28,6 +28,10 @@
     {
       "id": "malware-scanner",
       "kind": "clamav"
+    },
+    {
+      "id": "challenge-provider",
+      "kind": "external-provider"
     }
   ],
   "dependencies": [
@@ -50,6 +54,11 @@
       "from": "api",
       "to": "malware-scanner",
       "kind": "required-private-file-scan"
+    },
+    {
+      "from": "api",
+      "to": "challenge-provider",
+      "kind": "required-human-verification"
     }
   ],
   "journeys": [
@@ -149,10 +158,13 @@
       "id": "publication.policy-reading",
       "implementation": "implemented",
       "localVerification": {
-        "status": "degraded",
-        "reasonCode": "stated_document_scope_verified_other_variants_remain",
+        "status": "healthy",
+        "reasonCode": "stated_policy_layout_contents_keyboard_actions_and_resize_verified",
+        "observedAt": "2026-10-20T05:57:49.719839+00:00",
+        "freshUntil": "2026-10-21T05:57:49.719839+00:00",
         "evidence": [
-          "document-failure-verification.json"
+          "document-failure-verification.json",
+          "document-intake-ui-verification.json"
         ]
       },
       "production": {
@@ -163,6 +175,11 @@
         "/privacy",
         "/cookies",
         "/terms",
+        "/disclaimer",
+        "/editorial-policy",
+        "/contributor-agreement",
+        "/copyright",
+        "/corrections",
         "/research/peer-review"
       ]
     },
@@ -393,6 +410,63 @@
         "status": "unknown",
         "reasonCode": "replacement_not_deployed"
       }
+    },
+    {
+      "id": "publication.public-enquiry",
+      "implementation": "implemented",
+      "routeTemplates": [
+        "/contact",
+        "/advertise",
+        "/corrections",
+        "/copyright",
+        "/v1/inbox",
+        "/v1/admin/inbox",
+        "/v1/admin/inbox/:id",
+        "/v1/admin/inbox/staff"
+      ],
+      "localVerification": {
+        "status": "degraded",
+        "reasonCode": "responsive_validation_draft_protection_and_fail_closed_verified_provider_success_pending",
+        "observedAt": "2026-10-20T05:57:49.719839+00:00",
+        "freshUntil": "2026-10-21T05:57:49.719839+00:00",
+        "evidence": [
+          "document-intake-ui-verification.json",
+          "inbox-api-verification.json",
+          "inbox-production-verification.json"
+        ]
+      },
+      "production": {
+        "status": "blocked",
+        "reasonCode": "real_challenge_email_and_staging_not_configured",
+        "firstBreak": "challenge-provider",
+        "downstream": "not_reached"
+      },
+      "steps": [
+        {
+          "id": "render-and-validate",
+          "localStatus": "healthy"
+        },
+        {
+          "id": "protect-unsent-input",
+          "localStatus": "healthy"
+        },
+        {
+          "id": "validate-publication-origin",
+          "localStatus": "healthy"
+        },
+        {
+          "id": "deny-private-inbox",
+          "localStatus": "healthy"
+        },
+        {
+          "id": "configured-human-challenge",
+          "localStatus": "blocked"
+        },
+        {
+          "id": "confirmed-external-delivery",
+          "localStatus": "not_reached"
+        }
+      ]
     }
   ],
   "sourceFiles": [
@@ -481,6 +555,14 @@
       "sha256": "d6e50c5af61d9bb84eae299393c50bc47d7811e1706db6d9f64b9c7289ea3101"
     },
     {
+      "path": "backend/src/server/inbox-publication-url.ts",
+      "sha256": "6f1d383a6e9f5ca13cdf0e6692834a4a7dfdccc25fca9e1c8eb5fda5d61582e0"
+    },
+    {
+      "path": "backend/src/server/inbox.ts",
+      "sha256": "1ff6592713fe75aa59cf21bace8db88882d9707dfc5f97f8eb82fc79c8d19725"
+    },
+    {
       "path": "backend/src/server/media-library.ts",
       "sha256": "f27569de32c529a65e6e81c6026deed8ee9c825ff8a25a455da5aa664197da80"
     },
@@ -507,6 +589,14 @@
     {
       "path": "frontend/src/app/(auth)/join/submitted/page.tsx",
       "sha256": "5b1ce614344d3dabb4d5059f84c976bab498f461ccf410fe29439b9a9be65a9f"
+    },
+    {
+      "path": "frontend/src/app/(publication)/(info)/copyright/page.tsx",
+      "sha256": "2825ce4263de2fc97259cf30bff012872da9c627dd0d08b656448c147e335af3"
+    },
+    {
+      "path": "frontend/src/app/(publication)/(info)/corrections/page.tsx",
+      "sha256": "97c4aecb41e10574ef3850a4f275489e48b8f38d5ffe314db19558297d6bf6fe"
     },
     {
       "path": "frontend/src/app/(publication)/research/page.tsx",
@@ -565,6 +655,10 @@
       "sha256": "ac6f0c480817a2e52bf8cd7509c1fc8c303bb404f66ab238ff7eddc1f8d7d549"
     },
     {
+      "path": "frontend/src/components/LegalAcknowledgement.tsx",
+      "sha256": "aeb3f7940be01931b0eb1ef4eb9e3ea7f06de39ef66f384f46600d4df4035eb4"
+    },
+    {
       "path": "frontend/src/components/PageFailure.tsx",
       "sha256": "0c59b9d3cbf5afddb4651630c88c0d15209fd9474935a1c90ad7e6589f2a1ff4"
     },
@@ -583,6 +677,10 @@
     {
       "path": "frontend/src/components/PublicationShell.tsx",
       "sha256": "363312607e6404c15845a5ae55bd2bb1194ef149d8c5e9c9ddc134458dffcc17"
+    },
+    {
+      "path": "frontend/src/components/ReportButton.tsx",
+      "sha256": "471ade95d40be67f36593e35d9475983696f6527dc7d155d547dd8ed93336c2a"
     },
     {
       "path": "frontend/src/components/SocialLinks.tsx",
@@ -613,8 +711,16 @@
       "sha256": "fcd478beb22d94feb59804bc79128098f6915deb4ccc623fad9fd76d9366a2ff"
     },
     {
+      "path": "frontend/src/components/enquiries/EnquiryForm.tsx",
+      "sha256": "3b5cc6fd7b901c1c40b95cdc5807ab988475008612a43b32994c346af9a50267"
+    },
+    {
+      "path": "frontend/src/components/enquiries/EnquiryPages.tsx",
+      "sha256": "33fcd6f5145d5c452f93240aaa7f78874009655d68c9d93811da262833d133ed"
+    },
+    {
       "path": "frontend/src/components/enquiries/forms.css",
-      "sha256": "447919dcfca4fd88de522eaf215192a18d2380450e2927144809784d1b9ccd17"
+      "sha256": "7cb8b6877b36aab9f20f851b4f033faabc395ec9788101d8e181222f141610cf"
     },
     {
       "path": "frontend/src/components/info/GuidancePage.tsx",
@@ -629,12 +735,16 @@
       "sha256": "81d45365d4ed8ef7f64cde487f7f3bcd2b4c0117d60eb9212e86555df772bb61"
     },
     {
+      "path": "frontend/src/components/policy/PolicyToc.tsx",
+      "sha256": "ef15c5511a6773ce5d468d75cc2b205fd2cb75b69fd3f894326bc047c51a078a"
+    },
+    {
       "path": "frontend/src/components/policy/PolicyView.tsx",
-      "sha256": "3290001c7d32c1d7e3d9be3974ed6467ec5fab032e2f58216e21a761006ce649"
+      "sha256": "bdbe11f7ee8dfed36b77a58f0ab4194374b4eefdcc7706ec4472712f2ab0d76a"
     },
     {
       "path": "frontend/src/components/policy/policy.css",
-      "sha256": "b7dfa75c8066865725f094ef8e43ffaed5ecd00d756f4df63b79c7b9a30a86ff"
+      "sha256": "e40141f311e60050a5d2f6615f404f1099b6fa346e1da2d3d56a74de08f47a0d"
     },
     {
       "path": "frontend/src/components/research/ResearchCard.tsx",
@@ -657,8 +767,16 @@
       "sha256": "6287da341dcaa2ac0ebae4a94243cf8b804b171ffd55ac0aab82d6417a5c0726"
     },
     {
+      "path": "frontend/src/components/workspace/SettingsLeaveGuard.tsx",
+      "sha256": "999ab37a86eaae44c069e61cfdced5439443324604b4f63ecf7e6d2a02baa420"
+    },
+    {
       "path": "frontend/src/components/workspace/UserApplicationSnapshot.tsx",
       "sha256": "6ba3d9ed779ab37f215d4724e90d6a96aa835a92e6977bf821b8100bf8d42882"
+    },
+    {
+      "path": "frontend/src/components/workspace/WorkspaceDialog.tsx",
+      "sha256": "963e3eb27ead5a363ebd75bd779df16cf2df46efd93e74668ba0dc37b6fcee2e"
     },
     {
       "path": "frontend/src/components/workspace/admin-overview.css",
@@ -667,6 +785,10 @@
     {
       "path": "frontend/src/lib/card-verification.ts",
       "sha256": "e401e8d70992e78ade7d5d8238448e987d42769cc747cf4baa1ab7d4304b022b"
+    },
+    {
+      "path": "frontend/src/lib/navigation-guard.ts",
+      "sha256": "070e4d1618c3e95e5d971fbb5824a66f4013157e21b1f473bf8f23fbd1ebf14d"
     },
     {
       "path": "frontend/src/styles/auth.css",
@@ -695,6 +817,10 @@
     {
       "path": "frontend/src/styles/videos-social.css",
       "sha256": "5dbaa411615d3f06c5d415d1debad4866e4072eb24a484c8be20627bee97782c"
+    },
+    {
+      "path": "frontend/src/styles/workspace-modal.css",
+      "sha256": "76a74236a32e27177ae595e90cdad863a2f3a49e2ddd3db180c8830d176ea324"
     },
     {
       "path": "packages/site-content/src/index.ts",
@@ -737,6 +863,10 @@
       "sha256": "a7abc4ecf3643afb784f36f8e9378062b1022a71dd884062258d8d75c349339e"
     },
     {
+      "path": "tests/platform-evidence.test.mjs",
+      "sha256": "8c0311153dee3f4a8130021d7b32d9a92bae212c76d49c5d3adc3191afe2bbe0"
+    },
+    {
       "path": "tests/platform-id-cards-api.mts",
       "sha256": "75a1b7f4da664028f80ebda7693aecdb147135408b71b55304360d4c899db11d"
     },
@@ -755,6 +885,10 @@
     {
       "path": "tests/platform-security-headers.mts",
       "sha256": "48e3c6a3530801234d609655d0809c2b8121f722f831389d9176b4f9846283e7"
+    },
+    {
+      "path": "tests/ui-workflows.test.ts",
+      "sha256": "2b584a66f1cd0440b77c8372a6a83907dbacec757ef12c70a85c9b9153ec2ea4"
     }
   ],
   "evidence": [
@@ -807,6 +941,10 @@
       "sha256": "b6d9de3a6a137b1e717ee550cf535a38a06c6592f6badcf390e474111f88e64c"
     },
     {
+      "path": "docs/platform-v1/document-intake-ui-verification.json",
+      "sha256": "d74655c4f225856d4b8c7ea236cb284359a943441ec91767acda4b128c2e16ce"
+    },
+    {
       "path": "docs/platform-v1/id-cards-api-verification.json",
       "sha256": "ed26610c2a7b01bd47e8f5e80015abb8d9bd87fa35642f8eb1ab01bd870d5d0e"
     },
@@ -820,7 +958,7 @@
     },
     {
       "path": "docs/platform-v1/institutional-verification.json",
-      "sha256": "c3d5c0ff74f089ef34cc7172808bf0d40c62b505af597bbefcdd42b57acaf200"
+      "sha256": "2506ca8e91842549bee76e35bd1d3fd12775c1c9e055544924100135455f566c"
     },
     {
       "path": "docs/platform-v1/page-cms-expanded-verification.json",
@@ -874,6 +1012,6 @@
   "privacy": "No credentials, raw tokens, identities, raw request URLs or runtime telemetry. No new collection, external service, cost or retention.",
   "freshnessRule": "Expired or source-mismatched evidence is unknown. This static manifest is not a scheduled monitor.",
   "bindingMeaning": "Digest detects source/claim drift; it is not an authenticity signature. Trusted review, actual CI and production gates are separate.",
-  "updatedAt": "2026-10-19T21:17:17.134437+00:00",
-  "reviewedDigest": "ec8ddf1b62244e8761a7921abdd51334a7c6c4aee735de3c60efe3f58b11debe"
+  "updatedAt": "2026-10-20T05:57:49.719839+00:00",
+  "reviewedDigest": "2c111ea7fda16001654751a0e057f797539dce2147c809f6b9ae40f805d092a8"
 }

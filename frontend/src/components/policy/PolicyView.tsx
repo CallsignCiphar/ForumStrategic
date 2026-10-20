@@ -30,7 +30,7 @@ export function PolicyBlockView({ b }: { b: PolicyBlock }) {
   if ("list" in b) return <ul className="pol-list">{b.list.map((x) => <li key={x}><Inline text={x} /></li>)}</ul>;
   if ("note" in b) return <p className="pol-note"><Inline text={b.note} /></p>;
   return (
-    <div className="pol-table" role="region" aria-label="Table" tabIndex={0}>
+    <div className="pol-table" data-columns={b.table.head.length} role="region" aria-label="Table" tabIndex={0}>
       <table>
         <thead><tr>{b.table.head.map((h) => <th key={h} scope="col">{h}</th>)}</tr></thead>
         <tbody>{b.table.rows.map((r, i) => <tr key={i}>{r.map((c, j) => (j === 0 ? <th key={j} scope="row"><Inline text={c} /></th> : <td key={j} data-label={b.table.head[j]}><Inline text={c} /></td>))}</tr>)}</tbody>

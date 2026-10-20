@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { flushChanges, localDateTime, type QueueRefs } from '../cms/src/lib/save-queue';
+import {isPsfPublicationAddress} from '../backend/src/server/inbox-publication-url';
 import { safeReturnTo } from '../portal/src/lib/navigation';
 const refs = (patch = { title: 'First' }): QueueRefs<{title:string}> => ({ pending:{current:patch}, inflight:{current:null}, blocked:{current:null} });
 test('failed save rejects publication gate and retains the newest edit for retry', async () => {
@@ -30,4 +31,22 @@ test('sign-in keeps submission type, query, and allowed public destinations',()=
 });
 test('sign-in rejects external, credentialed, script and malformed redirects',()=>{
  for(const path of ['//evil.example','https://portal.forumstrategic.com.evil.example','javascript:alert(1)','https://user@www.forumstrategic.com','/\\evil.example','/login?next=/login','/signup','https://evil.example','\n/dashboard']) assert.equal(safeReturnTo(path,portal,site),'/dashboard');
+});
+
+test('publication enquiries accept original domains and the exact isolated staging origin',()=>{
+ const context={production:true,siteUrl:'https://psf-stage.example.invalid'};
+ for(const value of ['https://forumstrategic.com/articles/original','https://www.forumstrategic.com/reports/report','https://research.forumstrategic.com/papers/paper','https://psf-stage.example.invalid/articles/article#corrections'])assert.equal(isPsfPublicationAddress(value,context),true,value);
+ for(const value of ['https://psf-stage.example.invalid.evil.invalid/articles/a','https://evil.invalid/articles/a','http://psf-stage.example.invalid/articles/a','https://psf-stage.example.invalid:8443/articles/a'])assert.equal(isPsfPublicationAddress(value,context),false,value);
+});
+test('publication enquiries reject credentialed, non-web, malformed and spoofed addresses',()=>{
+ const context={production:true,siteUrl:'https://psf-stage.example.invalid'};
+ for(const value of ['https://user@forumstrategic.com/articles/a','https://user:pass@psf-stage.example.invalid/articles/a','javascript:alert(1)','file:///articles/a','//www.forumstrategic.com/articles/a','https://www.forumstrategic.com:444/articles/a','https://www.forumstrategic.com/articles/%ZZ','https://www.forumstrategic.com.evil.invalid/articles/a','https://www.forumstrategic.com\\@evil.invalid/articles/a','https://psf-stage.example.invalid/articles/a b'])assert.equal(isPsfPublicationAddress(value,context),false,value);
+ assert.equal(isPsfPublicationAddress('http://unverified.example.invalid/articles/a',{production:true,siteUrl:'http://unverified.example.invalid'}),false);
+});
+test('local production QA accepts only its configured loopback origin without broadening production hosts',()=>{
+ const context={production:true,siteUrl:'http://www.localhost:3001'};
+ assert.equal(isPsfPublicationAddress('http://www.localhost:3001/articles/a',context),true);
+ for(const value of ['http://www.localhost:3002/articles/a','http://localhost:3001/articles/a','http://www.localhost.evil.invalid:3001/articles/a','https://www.localhost:3001/articles/a'])assert.equal(isPsfPublicationAddress(value,context),false,value);
+ assert.equal(isPsfPublicationAddress('http://www.localhost:3001/articles/a',{production:true,siteUrl:'https://www.forumstrategic.com',localOrigins:['http://www.localhost:3001']}),false);
+ assert.equal(isPsfPublicationAddress('http://www.localhost:3001/articles/a',{production:false,localOrigins:['http://www.localhost:3001']}),true);
 });

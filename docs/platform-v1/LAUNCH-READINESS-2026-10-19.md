@@ -15,6 +15,8 @@ The replacement is implemented locally but **not launch ready**. The original da
 
 - Catalogue follow-up passes95 API checks and actual native desktop/phone filtering, invalid-URL recovery, sticky actions and shared hub-card regression. Its exact fixture is cleaned. Full library frame/sidebar acceptance stays open, and its own CI remains required. [Evidence](research-catalogue-ui-verification.json).
 
+- Document/intake follow-up fixes18 observed details/flows across11 screens;5 policy frames gain local acceptance. Four enquiry frames stay Open for real challenge/provider states.35 proxy checks,9 workflow/URL tests,91 defaults,22 templates/539 body checks, four app types and API/website builds pass. Public draft protection and safe configured-site intake are verified; fixtures cleaned and421 originals unchanged. [Evidence](document-intake-ui-verification.json). This exact commit still requires feature CI.
+
 ## External launch blockers
 
 | Gate | Current evidence | Needed to close it |
@@ -28,7 +30,7 @@ The replacement is implemented locally but **not launch ready**. The original da
 
 ## Acceptance work still required
 
-The 131-frame ledger has **17 accepted frames with documented exceptions, one intentional override and 113 open frames**. All 105 prototype boards remain inventoried. Scoped component verification does not approve an entire frame. The reset handler is functionally accepted; its changed completion styling still needs exact visual acceptance. Configured signup/OTP/terms, actual OS upload selection, remaining source states, physical-device and assistive-technology checks remain open.
+The 131-frame ledger has **22 accepted frames with documented exceptions, one intentional override and 108 open frames**. All 105 prototype boards remain inventoried. Scoped component verification does not approve an entire frame. The reset handler is functionally accepted; its changed completion styling still needs exact visual acceptance. Configured signup/OTP/terms, actual OS upload selection, remaining source states, physical-device and assistive-technology checks remain open.
 
 Performance requires three mobile samples per page on real HTTPS staging, the enforced JavaScript/LCP/FCP/TBT/CLS/accessibility budgets and device checks. Current local observations do not close that gate. Keep legacy Portal/CMS until the new routes, data, migrations and recovery path pass cutover acceptance.
 

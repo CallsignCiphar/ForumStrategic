@@ -23,7 +23,7 @@ Accepted locally for the scope below. This does not approve production or the wh
 
 Research hub frame F-d644fb04 is accepted locally with documented content/accessibility exceptions: actual dates/types/categories and the existing Contributor Agreement replace illustrative source values; no unapproved CC BY claim. The source desktop layout, populated and clean-empty states, tablet/phone reflow, standards/process spacing and closing/footer boundaries were inspected. The source-design notice is outside product UI and was not copied.
 
-The frame ledger now has17 accepted with documented exceptions,1 intentional override and113 open out of131;105 prototype boards remain inventoried. A typography correction does not approve the full Contact, Videos, library or player frames. Broad zoom/motion/physical-device/assistive-technology acceptance remains open.
+The earlier shell/catalogue checkpoint had17 accepted with documented exceptions,1 intentional override and113 open out of131;105 prototype boards remain inventoried. The document/intake follow-up below updates the current verdict. A typography correction does not approve the full Contact, Videos, library or player frames. Broad zoom/motion/physical-device/assistive-technology acceptance remains open.
 
 - Institutional/default/history compatibility:91 checks.
 - Actual CMS preview/publication/permission/media/history:430 checks across31 templates and22 rendered previews.
@@ -44,3 +44,14 @@ No merge to main/staging, VPS write, deployment, indexing activation or preview 
 U15–U18: desktop filters were collapsed, research labels/empty recovery were generic, library cards used a different treatment and the source featured band was omitted. Desktop/resize disclosure, research-specific labels and recovery, the existing guarded featured source, and shared editorial styles now work. Native1440/375/320x500 and WebKit1280px checks include actual selection/submission, no-match/clear recovery, invalid direct-URL year, focus/header clearance and a hub style regression.95 browse/API assertions pass; website build and frontend types pass. Exact visual fixture removed;421 originals/checksum unchanged. [Catalogue receipt](research-catalogue-ui-verification.json).
 
 Full library/category/featured/sidebar frame acceptance stays Open. Desktop disclosure opens after hydration; real staging CLS/performance remains a required gate. This follow-up introduces no API, schema, data handling or production change and requires its own feature-branch CI.
+
+
+## Document and enquiry follow-up
+
+Eleven public screens were compared with the supplied vectors and captured at1440,768,375 and320px, with600px desktop and500px phone height checks. The receipt records18 detail/flow corrections: cookie action spacing/table widths, stable contents navigation, long-rail keyboard access, primary-link contrast, shared form typography/heights/errors, source Contact/Advertise type and accurate previews, accessible consent, draft departure protection, dialog gutters and safe configured-site intake addresses.
+
+**Current verdict:22 accepted with documented exceptions,1 intentional override,108 Open.** Cookies, Terms, Contributor Agreement, Disclaimer and Editorial Policy gain individual local acceptance. Copyright, Corrections, Contact and Advertise have scoped design/flow evidence but remain Open for actual configured Turnstile and successful provider delivery. No static challenge mockup substitutes for that gate. Current policies and real dates are preserved; licence/legal approval remains an owner decision.
+
+Validation:35 real website-proxy assertions,9 CI workflow/URL tests,91 institutional checks,22 rendered templates/539 policy-body checks, all four app typechecks and fresh API/website builds. Actual browser stories cover required-field and consent errors, reason presets, seven settled contents destinations, cookie settings/focus, FAQ, dated correction-log/article/report navigation and Keep editing/Discard at short widths. Firefox independently verifies the correction flow at desktop and320x500. The exact local article/authors/counters are cleaned;421 archive rows retain their checksum.
+
+Evidence: [document/intake receipt](document-intake-ui-verification.json). Screenshots stay private in ignored reviews. Real provider, full remaining frame/state, HTTPS staging/performance, independent review and operations gates remain. No deployment or indexing change.

@@ -27,6 +27,7 @@ import {lockRoleManagement} from "./role-management";
 import {limit} from "./rate-limit";
 import type {AuthUser} from "./session";
 import {validateChallenge} from "./signup-security";
+import {isPsfPublicationAddress} from "./inbox-publication-url";
 
 export const INBOX_SOURCES=["contact","corrections","advertise","copyright"] as const;
 export const INBOX_STATUSES=["new","open","replied","closed","spam"] as const;
@@ -59,12 +60,9 @@ const site=()=> (process.env.SITE_URL||"https://www.forumstrategic.com").replace
 export function sourceAddress(source:Source){const value=process.env["MAIL_FORM_"+source.toUpperCase()+"_FROM"]?.trim();return value&&z.email().safeParse(value).success?value:null;}
 export const formConfirmation=(source:Source)=>source==="corrections"?"Thank you. Our editors will review your request and reply by email if we need more information.":source==="copyright"?"Thank you. Your request has been received for editorial review.":source==="advertise"?"Thank you. We have received your advertising enquiry and will review the details.":"Thank you. We have received your message. We aim to reply within 3 working days.";
 function psfUrl(value:string){
- const u=new URL(value.trim()),allowed=new Set(["forumstrategic.com","www.forumstrategic.com","research.forumstrategic.com"]);
- if(process.env.NODE_ENV!=="production")for(const origin of (process.env.APP_ORIGINS||"").split(",")){try{const o=new URL(origin.trim());if(o.hostname==='localhost'||o.hostname.endsWith('.localhost'))allowed.add(o.hostname);}catch{}}
- if(!allowed.has(u.hostname)||u.port&&u.port!=="443"&&process.env.NODE_ENV==="production")throw bad("Use the full address of an item on forumstrategic.com.","fields.itemUrl");
- try{decodeURIComponent(u.pathname);}catch{throw bad("Use a valid item address.","fields.itemUrl");}
- return u;
+ if(!isPsfPublicationAddress(value,{siteUrl:process.env.SITE_URL,production:process.env.NODE_ENV==="production",localOrigins:(process.env.APP_ORIGINS||"").split(",")}))throw bad("Use the full address of a PSF publication.","fields.itemUrl");
 }
+
 /** Bounded multipart input: never buffer an unbounded anonymous upload. */
 export async function receiveEnquiry(req:Request){
  const ip=clientIp(req),ipKey=hash("ip",ip);

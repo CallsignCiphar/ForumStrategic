@@ -1955,9 +1955,9 @@
       "id": "F-9d5f363b",
       "name": "Public · /advertise · Advertise With Us",
       "module": "K3",
-      "implementation": "Implemented locally; module evidence",
+      "implementation": "Implemented locally; document-intake-ui-verification.json adds source comparison, responsive details, validation, draft protection and safe URL checks",
       "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "remaining": "1440/768/375/320px layout, form controls/errors, navigation and configured-origin guards verified. Full exact-frame acceptance remains Open: real Turnstile rendering/human acceptance and configured-provider success/delivery remain unverified. Corrections additionally has populated/clean-empty log and linked dated article proof.",
       "packages": [
         "M02",
         "P02",
@@ -1974,7 +1974,11 @@
         "page-cms-legal-verification.json",
         "page-cms-api-verification.json",
         "page-cms-browser-verification.json",
-        "page-cms-build-verification.json"
+        "page-cms-build-verification.json",
+        "document-intake-ui-verification.json"
+      ],
+      "visualEvidence": [
+        "document-intake-ui-verification.json"
       ]
     },
     {
@@ -2017,9 +2021,9 @@
       "id": "F-49d67c3a",
       "name": "Public · /contact · Contact PSF",
       "module": "K3",
-      "implementation": "Implemented locally; module evidence",
+      "implementation": "Implemented locally; document-intake-ui-verification.json adds source comparison, responsive details, validation, draft protection and safe URL checks",
       "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "remaining": "1440/768/375/320px layout, form controls/errors, navigation and configured-origin guards verified. Full exact-frame acceptance remains Open: real Turnstile rendering/human acceptance and configured-provider success/delivery remain unverified. Corrections additionally has populated/clean-empty log and linked dated article proof.",
       "packages": [
         "M02",
         "P02",
@@ -2036,7 +2040,11 @@
         "page-cms-legal-verification.json",
         "page-cms-api-verification.json",
         "page-cms-browser-verification.json",
-        "page-cms-build-verification.json"
+        "page-cms-build-verification.json",
+        "document-intake-ui-verification.json"
+      ],
+      "visualEvidence": [
+        "document-intake-ui-verification.json"
       ]
     },
     {
@@ -2044,8 +2052,8 @@
       "name": "Public · /contributor-agreement · Contributor Agreement",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented content/accessibility exceptions",
+      "remaining": "Supplied reading-frame geometry and type, current complete policy text, contents/keyboard/resize/actions and desktop/tablet/375/320px verified. Keep truthful policy/effective dates and current legal commitments; owner legal approval and platform release gates remain separate.",
       "packages": [
         "P02",
         "M01"
@@ -2057,7 +2065,11 @@
         "page-cms-legal-verification.json",
         "page-cms-api-verification.json",
         "page-cms-browser-verification.json",
-        "page-cms-build-verification.json"
+        "page-cms-build-verification.json",
+        "document-intake-ui-verification.json"
+      ],
+      "visualEvidence": [
+        "document-intake-ui-verification.json"
       ]
     },
     {
@@ -2065,8 +2077,8 @@
       "name": "Public · /cookies · Cookie Policy",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented content/accessibility exceptions",
+      "remaining": "Supplied reading-frame geometry and type, current complete policy text, contents/keyboard/resize/actions and desktop/tablet/375/320px verified. Keep truthful policy/effective dates and current legal commitments; owner legal approval and platform release gates remain separate.",
       "packages": [
         "P02",
         "M01"
@@ -2078,16 +2090,20 @@
         "page-cms-legal-verification.json",
         "page-cms-api-verification.json",
         "page-cms-browser-verification.json",
-        "page-cms-build-verification.json"
+        "page-cms-build-verification.json",
+        "document-intake-ui-verification.json"
+      ],
+      "visualEvidence": [
+        "document-intake-ui-verification.json"
       ]
     },
     {
       "id": "F-28be1d22",
       "name": "Public · /copyright · Copyright and Takedown",
       "module": "K3",
-      "implementation": "Implemented locally; module evidence",
+      "implementation": "Implemented locally; document-intake-ui-verification.json adds source comparison, responsive details, validation, draft protection and safe URL checks",
       "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "remaining": "1440/768/375/320px layout, form controls/errors, navigation and configured-origin guards verified. Full exact-frame acceptance remains Open: real Turnstile rendering/human acceptance and configured-provider success/delivery remain unverified. Corrections additionally has populated/clean-empty log and linked dated article proof.",
       "packages": [
         "M02",
         "P02",
@@ -2104,16 +2120,20 @@
         "page-cms-legal-verification.json",
         "page-cms-api-verification.json",
         "page-cms-browser-verification.json",
-        "page-cms-build-verification.json"
+        "page-cms-build-verification.json",
+        "document-intake-ui-verification.json"
+      ],
+      "visualEvidence": [
+        "document-intake-ui-verification.json"
       ]
     },
     {
       "id": "F-bb9be7c2",
       "name": "Public · /corrections · Corrections",
       "module": "K3",
-      "implementation": "Implemented locally; module evidence",
+      "implementation": "Implemented locally; document-intake-ui-verification.json adds source comparison, responsive details, validation, draft protection and safe URL checks",
       "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "remaining": "1440/768/375/320px layout, form controls/errors, navigation and configured-origin guards verified. Full exact-frame acceptance remains Open: real Turnstile rendering/human acceptance and configured-provider success/delivery remain unverified. Corrections additionally has populated/clean-empty log and linked dated article proof.",
       "packages": [
         "M02",
         "P02",
@@ -2130,7 +2150,11 @@
         "page-cms-legal-verification.json",
         "page-cms-api-verification.json",
         "page-cms-browser-verification.json",
-        "page-cms-build-verification.json"
+        "page-cms-build-verification.json",
+        "document-intake-ui-verification.json"
+      ],
+      "visualEvidence": [
+        "document-intake-ui-verification.json"
       ]
     },
     {
@@ -2138,8 +2162,8 @@
       "name": "Public · /disclaimer · Disclaimer",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented content/accessibility exceptions",
+      "remaining": "Supplied reading-frame geometry and type, current complete policy text, contents/keyboard/resize/actions and desktop/tablet/375/320px verified. Keep truthful policy/effective dates and current legal commitments; owner legal approval and platform release gates remain separate.",
       "packages": [
         "P02",
         "M01"
@@ -2151,7 +2175,11 @@
         "page-cms-legal-verification.json",
         "page-cms-api-verification.json",
         "page-cms-browser-verification.json",
-        "page-cms-build-verification.json"
+        "page-cms-build-verification.json",
+        "document-intake-ui-verification.json"
+      ],
+      "visualEvidence": [
+        "document-intake-ui-verification.json"
       ]
     },
     {
@@ -2159,8 +2187,8 @@
       "name": "Public · /editorial-policy · Editorial Policy",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented content/accessibility exceptions",
+      "remaining": "Supplied reading-frame geometry and type, current complete policy text, contents/keyboard/resize/actions and desktop/tablet/375/320px verified. Keep truthful policy/effective dates and current legal commitments; owner legal approval and platform release gates remain separate.",
       "packages": [
         "P02",
         "M01"
@@ -2172,7 +2200,11 @@
         "page-cms-legal-verification.json",
         "page-cms-api-verification.json",
         "page-cms-browser-verification.json",
-        "page-cms-build-verification.json"
+        "page-cms-build-verification.json",
+        "document-intake-ui-verification.json"
+      ],
+      "visualEvidence": [
+        "document-intake-ui-verification.json"
       ]
     },
     {
@@ -2253,10 +2285,12 @@
         "page-cms-api-verification.json",
         "page-cms-browser-verification.json",
         "page-cms-build-verification.json",
-        "document-failure-verification.json"
+        "document-failure-verification.json",
+        "document-intake-ui-verification.json"
       ],
       "visualEvidence": [
-        "document-failure-verification.json"
+        "document-failure-verification.json",
+        "document-intake-ui-verification.json"
       ]
     },
     {
@@ -2438,10 +2472,12 @@
         "research-browser-verification.json",
         "submission-browser-verification.json",
         "research-build-verification.json",
-        "document-failure-verification.json"
+        "document-failure-verification.json",
+        "document-intake-ui-verification.json"
       ],
       "visualEvidence": [
-        "document-failure-verification.json"
+        "document-failure-verification.json",
+        "document-intake-ui-verification.json"
       ]
     },
     {
@@ -2510,8 +2546,8 @@
       "name": "Public · /terms · Terms of Use",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented content/accessibility exceptions",
+      "remaining": "Supplied reading-frame geometry and type, current complete policy text, contents/keyboard/resize/actions and desktop/tablet/375/320px verified. Keep truthful policy/effective dates and current legal commitments; owner legal approval and platform release gates remain separate.",
       "packages": [
         "P02",
         "M01"
@@ -2523,7 +2559,11 @@
         "page-cms-legal-verification.json",
         "page-cms-api-verification.json",
         "page-cms-browser-verification.json",
-        "page-cms-build-verification.json"
+        "page-cms-build-verification.json",
+        "document-intake-ui-verification.json"
+      ],
+      "visualEvidence": [
+        "document-intake-ui-verification.json"
       ]
     },
     {
@@ -4621,5 +4661,5 @@
     }
   ],
   "remainingWorkAudit": "REMAINING-WORK-2026-10-18.md",
-  "updatedAt": "2026-10-19T21:17:17.134437+00:00"
+  "updatedAt": "2026-10-20T05:57:49.719839+00:00"
 }

@@ -20,7 +20,8 @@
         "page-cms-browser-verification.json:desktop/375/320x500; editor/navigation permission separation, save/preview/publish/conflict/restore, uploads, history focus and Back/Forward preservation.",
         "page-cms-build-verification.json:all four app typechecks and fresh API/website production builds;421 original rows unchanged.",
         "document-failure-verification.json",
-        "public-shell-research-verification.json"
+        "public-shell-research-verification.json",
+        "document-intake-ui-verification.json"
       ],
       "remaining": "Media lifecycle is accepted through E02. Full frame/state and browser/release gates Q01–Q08 remain."
     },
@@ -33,7 +34,8 @@
         "inbox-production-verification.json:21 fail-closed verification/auth/CSRF checks.",
         "inbox-browser-verification.json:1440/375/320 layouts, short-screen actions, draft preservation, stale changes, staff restrictions and production login.",
         "inbox-build-verification.json:all four app typechecks and fresh API/website builds; notification86 and production security117 regressions.",
-        "M03 campaign conversion passed API permission checks and browser prefill/save/linked-enquiry acceptance."
+        "M03 campaign conversion passed API permission checks and browser prefill/save/linked-enquiry acceptance.",
+        "document-intake-ui-verification.json"
       ],
       "remaining": "Configured production Turnstile and verified source mailboxes/provider (O5); whole-platform design/release gates."
     },
@@ -44,7 +46,8 @@
       "evidence": [
         "advertising-api-verification.json:262 production API/direct-website assertions, including separate ads.export permission.",
         "advertising-browser-verification.json:responsive campaign/calendar/public placement, consent, expiry, image recovery and enquiry conversion.",
-        "advertising-build-verification.json:fresh API/website builds, all four typechecks; notifications86, consent180 and public visibility198 regressions."
+        "advertising-build-verification.json:fresh API/website builds, all four typechecks; notifications86, consent180 and public visibility198 regressions.",
+        "document-intake-ui-verification.json"
       ],
       "releaseGate": "O17 topic-targeting activation, licensed GeoIP/proxy configuration, whole-platform cross-browser/visual/staging gates; lost-success-response browser simulation remains Q02. No production change."
     },
@@ -500,7 +503,8 @@
         "page-cms-legal-verification.json",
         "research-guidance-verification.json:37 CMS/default/history/file-rule/HTML checks; research-guidance-browser-verification.json:direct reference comparison and actual375/320px reflow/FAQ/signup.",
         "document-failure-verification.json",
-        "public-shell-research-verification.json"
+        "public-shell-research-verification.json",
+        "document-intake-ui-verification.json"
       ],
       "remaining": "Whole-platform Q01-Q08; optional funding/timeline/length/statistics require approved facts."
     },
@@ -594,9 +598,10 @@
         "auth-links-browser-verification.json",
         "auth-entry-browser-verification.json",
         "public-shell-research-verification.json",
-        "research-catalogue-ui-verification.json"
+        "research-catalogue-ui-verification.json",
+        "document-intake-ui-verification.json"
       ],
-      "remaining": "Chooser/account, article/enrolled/graduated/professional About, confirmation, six ID-card states and scoped document frames have individual evidence with documented exceptions. Human reset functionality passed; post-cosmetic success visual acceptance, other frames/states and signup OTP remain. Research hub source frame accepted locally on20October; full contact/video/library frames and other states remain open."
+      "remaining": "22 source frames accepted locally with documented exceptions,1 intentional override,108 Open. Five policy frames close in the document/intake pass; four enquiry frames retain real challenge/provider gates. Other exact variants, authenticated states and physical-device/assistive checks remain."
     },
     {
       "id": "Q02",
@@ -615,7 +620,8 @@
         "id-cards-layout-verification.json",
         "research-application-variants-verification.json",
         "auth-links-browser-verification.json",
-        "auth-entry-browser-verification.json"
+        "auth-entry-browser-verification.json",
+        "document-intake-ui-verification.json"
       ],
       "remaining": "Existing verified article/research application and human reset browser stories pass. Signup new-credential/OTP/terms and actual OS file selection remain. Whole-platform/device/assistive-technology and staged stories are not fully accepted."
     },
@@ -656,7 +662,8 @@
         "dependency-audit.json:0 reported production advisories",
         "final-build-verification.json",
         "document-failure-verification.json",
-        "auth-entry-browser-verification.json"
+        "auth-entry-browser-verification.json",
+        "document-intake-ui-verification.json"
       ],
       "remaining": "Final current security242/cache32/freshness206/consent180 regressions and fresh four-app builds pass. Live HTTPS/challenge/contact verification remains."
     },
@@ -709,7 +716,8 @@
         "final-build-verification.json",
         "screen-coverage.json",
         "IMPLEMENTATION.md",
-        "document-failure-verification.json"
+        "document-failure-verification.json",
+        "document-intake-ui-verification.json"
       ],
       "remaining": "Current architecture,93 requirement mappings and131-frame/105-board ledger reconciled; source-boundary and four fresh builds/typechecks pass. Final cutover-specific retirement checks remain."
     },
@@ -727,14 +735,14 @@
     }
   ],
   "lastCheckpoint": {
-    "date": "2026-10-19T21:17:17.134437+00:00",
+    "date": "2026-10-20T05:57:49.719839+00:00",
     "localDate": "2026-10-20",
-    "scope": "Research catalogue responsive filters/cards and actual f7cf790 CI",
+    "scope": "Document/enquiry source detail and flow acceptance; safe configured-origin intake; public draft protection",
     "evidence": [
-      "research-catalogue-ui-verification.json",
-      "public-ui-ci-verification.json"
+      "document-intake-ui-verification.json",
+      "screen-coverage.json"
     ],
     "productionChanged": false,
-    "remaining": "No additional full frame accepted;17 accepted with exceptions/1 override/113 open; latest catalogue code needs its own CI and Q01–Q08 remain."
+    "remaining": "22 accepted with exceptions/1 override/108 open; four enquiry frames need real Turnstile/provider acceptance. This exact commit still needs feature CI and Q01–Q08 remain."
   }
 }

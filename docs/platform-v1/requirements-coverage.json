@@ -1192,7 +1192,8 @@
         "docs/platform-v1/inbox-api-verification.json",
         "docs/platform-v1/inbox-production-verification.json",
         "docs/platform-v1/inbox-browser-verification.json",
-        "docs/platform-v1/inbox-build-verification.json"
+        "docs/platform-v1/inbox-build-verification.json",
+        "docs/platform-v1/document-intake-ui-verification.json"
       ],
       "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system. Production sender, reply addresses and anti-bot verification remain Q05/Q04."
     },
@@ -1209,7 +1210,8 @@
         "docs/platform-v1/inbox-api-verification.json",
         "docs/platform-v1/inbox-production-verification.json",
         "docs/platform-v1/inbox-browser-verification.json",
-        "docs/platform-v1/inbox-build-verification.json"
+        "docs/platform-v1/inbox-build-verification.json",
+        "docs/platform-v1/document-intake-ui-verification.json"
       ],
       "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system. Production sender, reply addresses and anti-bot verification remain Q05/Q04."
     },
@@ -1375,7 +1377,8 @@
         "docs/platform-v1/institutional-acceptance.json",
         "docs/platform-v1/institutional-verification.json",
         "docs/platform-v1/page-cms-expanded-verification.json",
-        "docs/platform-v1/page-cms-legal-verification.json"
+        "docs/platform-v1/page-cms-legal-verification.json",
+        "docs/platform-v1/document-intake-ui-verification.json"
       ],
       "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system. Production sender, reply addresses and anti-bot verification remain Q05/Q04."
     },
@@ -1395,7 +1398,8 @@
         "docs/platform-v1/page-cms-expanded-verification.json",
         "docs/platform-v1/page-cms-legal-verification.json",
         "docs/platform-v1/consent-boundary-verification.json",
-        "docs/platform-v1/consent-browser-verification.json"
+        "docs/platform-v1/consent-browser-verification.json",
+        "docs/platform-v1/document-intake-ui-verification.json"
       ],
       "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system."
     },
@@ -1484,7 +1488,8 @@
         "docs/platform-v1/inbox-api-verification.json",
         "docs/platform-v1/inbox-production-verification.json",
         "docs/platform-v1/inbox-browser-verification.json",
-        "docs/platform-v1/inbox-build-verification.json"
+        "docs/platform-v1/inbox-build-verification.json",
+        "docs/platform-v1/document-intake-ui-verification.json"
       ],
       "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system. Production sender, reply addresses and anti-bot verification remain Q05/Q04."
     },
@@ -1551,5 +1556,6 @@
       ],
       "remaining": "Five immutable supplied originals,93 requirement mappings and20 owner decisions retained."
     }
-  ]
+  ],
+  "updatedAt": "2026-10-20T05:57:49.719839+00:00"
 }

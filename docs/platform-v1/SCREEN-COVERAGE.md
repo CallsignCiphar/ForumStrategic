@@ -6,6 +6,7 @@ Updated 20 October 2026. Companion to [REQUIREMENTS.md](REQUIREMENTS.md) and [IM
 
 **Implementation and visual acceptance are separate.** The prior missing-module labels are replaced with current functional evidence. A module receipt covers only the listed states/viewports; it does not automatically approve each Figma variant. Default/empty/loading/invalid/denied/error/retry/success/read-only states, desktop/phone/short-screen behaviour and keyboard/focus require specific evidence. The owner’s archive-label and globe overrides remain binding.
 
+Current individual verdict: **22 accepted with documented exceptions, 1 intentional override, 108 open**. The four enquiry frames have additional scoped evidence but stay open for their real challenge/provider states.
 Full evidence filenames and remaining conditions are retained per row in [screen-coverage.json](screen-coverage.json). Whole-platform browser/performance/staging gates remain open.
 
 ## Figma frames
@@ -98,16 +99,16 @@ Full evidence filenames and remaining conditions are retained per row in [screen
 | F-916b7a28 | Public · /410 · 410 | P02, M01 | Implemented locally; module evidence | Open |
 | F-5db3d639 | Public · /500 · 500 | P02, M01 | Implemented locally; module evidence | Open |
 | F-f852fb3f | Public · /about · About PSF | P02, M01 | Implemented locally; module evidence | Open |
-| F-9d5f363b | Public · /advertise · Advertise With Us | M02, P02, M01 | Implemented locally; module evidence | Open |
+| F-9d5f363b | Public · /advertise · Advertise With Us | M02, P02, M01 | Implemented locally; document-intake-ui-verification.json adds source comparison, responsive details, validation, draft protection and safe URL checks | Open |
 | F-3c8b414c | Public · /articles/maritime-domain-awareness · Understanding maritime domain awareness | P04, E08 | Implemented locally; module evidence | Open |
 | F-9f034a34 | Public · /authors/amina-farooq · Amina Farooq | P03 | Implemented locally; module evidence | Open |
-| F-49d67c3a | Public · /contact · Contact PSF | M02, P02, M01 | Implemented locally; module evidence | Open |
-| F-50d9c587 | Public · /contributor-agreement · Contributor Agreement | P02, M01 | Implemented locally; module evidence | Open |
-| F-0ac581ba | Public · /cookies · Cookie Policy | P02, M01 | Implemented locally; module evidence | Open |
-| F-28be1d22 | Public · /copyright · Copyright and Takedown | M02, P02, M01 | Implemented locally; module evidence | Open |
-| F-bb9be7c2 | Public · /corrections · Corrections | M02, P02, M01 | Implemented locally; module evidence | Open |
-| F-60d9644b | Public · /disclaimer · Disclaimer | P02, M01 | Implemented locally; module evidence | Open |
-| F-8b04dc00 | Public · /editorial-policy · Editorial Policy | P02, M01 | Implemented locally; module evidence | Open |
+| F-49d67c3a | Public · /contact · Contact PSF | M02, P02, M01 | Implemented locally; document-intake-ui-verification.json adds source comparison, responsive details, validation, draft protection and safe URL checks | Open |
+| F-50d9c587 | Public · /contributor-agreement · Contributor Agreement | P02, M01 | Implemented locally; module evidence | Accepted locally with documented content/accessibility exceptions |
+| F-0ac581ba | Public · /cookies · Cookie Policy | P02, M01 | Implemented locally; module evidence | Accepted locally with documented content/accessibility exceptions |
+| F-28be1d22 | Public · /copyright · Copyright and Takedown | M02, P02, M01 | Implemented locally; document-intake-ui-verification.json adds source comparison, responsive details, validation, draft protection and safe URL checks | Open |
+| F-bb9be7c2 | Public · /corrections · Corrections | M02, P02, M01 | Implemented locally; document-intake-ui-verification.json adds source comparison, responsive details, validation, draft protection and safe URL checks | Open |
+| F-60d9644b | Public · /disclaimer · Disclaimer | P02, M01 | Implemented locally; module evidence | Accepted locally with documented content/accessibility exceptions |
+| F-8b04dc00 | Public · /editorial-policy · Editorial Policy | P02, M01 | Implemented locally; module evidence | Accepted locally with documented content/accessibility exceptions |
 | F-46bd18ac | Public · /global-watch · Global Watch | K6 | Implemented locally; module evidence | Open |
 | F-b044178b | Public · /maintenance · Maintenance | M09, M01 | Implemented locally; module evidence | Open |
 | F-0c6aa9c8 | Public · /newsroom · Newsroom | K6 | Implemented locally; module evidence | Open |
@@ -125,7 +126,7 @@ Full evidence filenames and remaining conditions are retained per row in [screen
 | F-fb1babef | Public · /research/submit · Submit a paper | P02, R04 | Implemented locally; module evidence | Accepted locally with documented content exceptions |
 | F-581347b4 | Public · /search?q=security · Search results | P05 | Implemented locally; module evidence | Open |
 | F-0c7722e9 | Public · /search?q=unmatched · No search results | P05 | Implemented locally; module evidence | Open |
-| F-8016e3b8 | Public · /terms · Terms of Use | P02, M01 | Implemented locally; module evidence | Open |
+| F-8016e3b8 | Public · /terms · Terms of Use | P02, M01 | Implemented locally; module evidence | Accepted locally with documented content/accessibility exceptions |
 | F-ae56e929 | Public · /topics · Topics | P05 | Implemented locally; module evidence | Open |
 | F-ea043ede | Public · /topics/defence · topic | P05 | Implemented locally; module evidence | Open |
 | F-66a2e8ad | Public · /topics/defence/sea · subtopic | P05 | Implemented locally; module evidence | Open |

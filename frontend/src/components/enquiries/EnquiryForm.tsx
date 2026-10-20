@@ -1,4 +1,5 @@
 "use client";
+import {SettingsLeaveGuard} from "@/components/workspace/SettingsLeaveGuard";
 import {LegalAcknowledgement,formLegalVersions} from "@/components/LegalAcknowledgement";
 import {useConsent} from "@/components/CookieConsent";
 import {PublicationContact} from '@/components/PublicationSettings';
@@ -16,7 +17,6 @@ export function EnquiryForm({source,options,itemUrl="",reason=""}:{source:InboxS
  const form=useRef<HTMLFormElement>(null),feedback=useRef<HTMLDivElement>(null),key=useRef("");
  const [ready,setReady]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState(""),[field,setField]=useState(""),[done,setDone]=useState(""),[attempt,setAttempt]=useState(0),[fileName,setFileName]=useState(""),[dirty,setDirty]=useState(false),[conflict,setConflict]=useState(false);
  useEffect(()=>{key.current=crypto.randomUUID();setReady(true);},[]);
- useEffect(()=>{if(!dirty||done)return;const warn=(e:BeforeUnloadEvent)=>{e.preventDefault();};window.addEventListener("beforeunload",warn);return()=>window.removeEventListener("beforeunload",warn);},[dirty,done]);
  useEffect(()=>{if(!error&&!done)return;const element=field?form.current?.querySelector<HTMLElement>(`[name="${field.replace(/[^a-zA-Z0-9_-]/g,"")}"]`):null;if(element){element.focus();element.scrollIntoView({block:"center",behavior:"instant"});}else feedback.current?.focus();},[error,field,done]);
  function props(name:string){return {disabled:preview,id:source+"-"+name,name,"aria-invalid":field===name||undefined,"aria-describedby":source+"-"+name+"-help"+(field===name?" "+source+"-error":"")};}
 
@@ -39,7 +39,7 @@ export function EnquiryForm({source,options,itemUrl="",reason=""}:{source:InboxS
    setDone(result.message);setDirty(false);readerEvent("form_submit",source);
   }catch(e){setError(e instanceof AccountError?e.message:"We couldn’t confirm receipt. Check your connection and try again; the same message will not be submitted twice.");if(e instanceof AccountError){if(e.field==="legalVersions")window.dispatchEvent(new Event("psf-legal-changed"));setField(e.field?.replace(/^fields\./,"")||"");setConflict(e.code==="conflict"&&!e.field);}setAttempt(a=>a+1);}finally{setBusy(false);}
  }
- return <section className="enquiry-section" id="message" aria-labelledby={source+"-form-title"}><h2 id={source+"-form-title"}>{TITLES[source]}</h2><PublicationContact source={source}/>{done?<div ref={feedback} tabIndex={-1} className="enquiry-success" role="status"><h3>Request received</h3><p>{done}</p><button type="button" className="btn btn-outline" onClick={reset}>Send another message</button></div>:<>
+ return <><SettingsLeaveGuard dirty={!!(dirty&&!done||busy)}/><section className="enquiry-section" id="message" aria-labelledby={source+"-form-title"}><h2 id={source+"-form-title"}>{TITLES[source]}</h2><PublicationContact source={source}/>{done?<div ref={feedback} tabIndex={-1} className="enquiry-success" role="status"><h3>Request received</h3><p>{done}</p><button type="button" className="btn btn-outline" onClick={reset}>Send another message</button></div>:<>
   <p className="enquiry-intro">Fields marked with an asterisk (*) are required.</p>
   {preview&&<p role="status">Forms are disabled in this draft preview.</p>}
   <form ref={form} method="post" className="enquiry-form" noValidate onSubmit={submit} onChange={()=>setDirty(true)} aria-busy={busy}>
@@ -57,13 +57,13 @@ export function EnquiryForm({source,options,itemUrl="",reason=""}:{source:InboxS
     <div className="enquiry-pair"><Field prefix={source} name="start" label="Approximate campaign start" required={false}><input {...props("start")} type="date"/></Field><Field prefix={source} name="duration" label="Duration" required={false}><select {...props("duration")} defaultValue=""><option value="">Not sure yet</option>{["1 week","2 weeks","1 month","3 months","Longer"].map(v=><option key={v}>{v}</option>)}</select></Field></div>
    </>}
    {source==="copyright"&&<Field prefix={source} name="owner" label="Copyright owner"><input {...props("owner")} required minLength={2} maxLength={200}/></Field>}
-   {(source==="corrections"||source==="copyright")&&<Field prefix={source} name="itemUrl" label="URL of PSF content" help="A full forumstrategic.com item address"><input {...props("itemUrl")} type="url" defaultValue={itemUrl} required maxLength={2000}/></Field>}
+   {(source==="corrections"||source==="copyright")&&<Field prefix={source} name="itemUrl" label="URL of PSF content" help="The full web address of the PSF publication"><input {...props("itemUrl")} type="url" defaultValue={itemUrl} required maxLength={2000}/></Field>}
    {source==="copyright"&&<Field prefix={source} name="originalUrl" label="URL of the original work"><input {...props("originalUrl")} type="url" required maxLength={2000}/></Field>}
    <Field prefix={source} name="message" label={source==="corrections"?"What is incorrect":source==="advertise"?"Message / objectives":source==="copyright"?"Description":"Message"} help={"20 to "+(["contact","copyright"].includes(source)?"3,000":"2,000")+" characters"}><textarea {...props("message")} required minLength={20} maxLength={["contact","copyright"].includes(source)?3000:2000} rows={6}/></Field>
    {source==="corrections"&&<><Field prefix={source} name="suggestion" label="Suggested correction and source" required={false} help="Optional · up to 2,000 characters"><textarea {...props("suggestion")} rows={4} maxLength={2000}/></Field><Field prefix={source} name="supportingUrl" label="Supporting link" required={false} help="Provide a link or attach a file below"><input {...props("supportingUrl")} type="url" maxLength={2000}/></Field><Field prefix={source} name="file" label="Supporting file" required={false} help="Optional · PDF, JPG or PNG, up to 5 MB. Files are security-checked before staff can open them."><input {...props("file")} type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" onChange={e=>setFileName(e.target.files?.[0]?.name||"")}/>{fileName&&<button type="button" className="enquiry-remove" onClick={()=>{const input=form.current?.elements.namedItem("file") as HTMLInputElement;input.value="";setFileName("");}}>Remove file</button>}</Field></>}
    {source==="advertise"&&<label className="enquiry-check"><input name="mediaKit" type="checkbox"/><span>Send me the media kit, when available</span></label>}
    {source==="copyright"&&<><label className="enquiry-check"><input {...props("goodFaith")} type="checkbox" required/><span>I have a good-faith belief that the disputed use is not authorised by the rights owner, their agent or the law, and that the information in this request is accurate.</span></label><small id={source+"-goodFaith-help"}>You must be the rights owner or authorised to act for them.</small><Field prefix={source} name="signature" label="Electronic signature" help="Type your full name"><input {...props("signature")} required minLength={2} maxLength={101}/></Field></>}
-   {(source==="contact"||source==="advertise")&&<><LegalAcknowledgement name="consent" mode="privacy" disabled={preview||busy}/><small id={source+"-consent-help"}>This does not subscribe you to marketing emails.</small></>}
+   {(source==="contact"||source==="advertise")&&<><LegalAcknowledgement name="consent" mode="privacy" disabled={preview||busy} invalid={field==="consent"} describedBy={source+"-consent-help"+(field==="consent"?" "+source+"-error":"")}/><small id={source+"-consent-help"}>This does not subscribe you to marketing emails.</small></>}
    {(source==="corrections"||source==="copyright")&&<LegalAcknowledgement mode="privacy" noticeOnly/>}
    {(source==="corrections"||source==="copyright")&&<p className="enquiry-privacy">Your request and supporting material are shared with authorised staff for review. Read our <Link href="/privacy" target="_blank">Privacy Policy</Link>.</p>}
    <div className="enquiry-trap" aria-hidden="true"><label>Leave this empty<input name="websiteTrap" tabIndex={-1} autoComplete="off"/></label></div>
@@ -71,5 +71,5 @@ export function EnquiryForm({source,options,itemUrl="",reason=""}:{source:InboxS
    </fieldset>
    <div className="enquiry-actions"><button className="btn btn-primary" disabled={preview||!ready||busy||conflict||source==="advertise"&&!options.placements.length}>{busy?"Sending…":BUTTONS[source]}</button></div>
   </form></>}
- </section>;
+ </section></>;
 }

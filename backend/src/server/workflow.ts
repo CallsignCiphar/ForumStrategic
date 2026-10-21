@@ -73,10 +73,10 @@ export async function viewSubmission(u: AuthUser, s: Sub) {
   for(const v of versions)v.doc=await presentImageDocument(v.doc,v.frozenAt||undefined);
   const reviews = await db.select({ r: schema.reviewAssignments, name: schema.users.name, email: schema.users.email })
     .from(schema.reviewAssignments).innerJoin(schema.users, eq(schema.users.id, schema.reviewAssignments.reviewerId))
-    .where(eq(schema.reviewAssignments.submissionId, s.id)).orderBy(asc(schema.reviewAssignments.createdAt));
+    .where(eq(schema.reviewAssignments.submissionId, s.id)).orderBy(asc(schema.reviewAssignments.createdAt),asc(schema.reviewAssignments.id));
   const events = await db.select({ e: schema.submissionEvents, actor: schema.users.name }).from(schema.submissionEvents)
     .leftJoin(schema.users, eq(schema.users.id, schema.submissionEvents.actorId))
-    .where(eq(schema.submissionEvents.submissionId, s.id)).orderBy(asc(schema.submissionEvents.createdAt));
+    .where(eq(schema.submissionEvents.submissionId, s.id)).orderBy(asc(schema.submissionEvents.createdAt),asc(schema.submissionEvents.id));
   const [author] = await db.select({ id: schema.users.id, name: schema.users.name, email: schema.users.email }).from(schema.users).where(eq(schema.users.id, s.authorId));
   const [editor] = s.editorId ? await db.select({ name: schema.users.name }).from(schema.users).where(eq(schema.users.id, s.editorId)) : [];
 
@@ -95,7 +95,9 @@ export async function viewSubmission(u: AuthUser, s: Sub) {
     return { ...base, ...blindMetadata(v?.metadata), currentVersion:v?.version??s.currentVersion, author: null, editor: null, versions: v ? [{ version: v.version, body: v.body, doc:v.doc, createdAt: v.createdAt }] : [], myReviews: mine, reviews: [], events: [] };
   }
   const reviewVersions=[...new Set(reviews.map(r=>r.r.version))].sort((a,b)=>a-b);
-  const reviewLabel=(row:typeof reviews[number])=>`Reviewer ${reviews.filter(r=>r.r.version===row.r.version&&r.r.status==="submitted").findIndex(r=>r.r.id===row.r.id)+1}`;
+  // Keep each paper's anonymous reviewer identity stable across rounds and replacements.
+  const reviewerLabels=new Map([...new Set(reviews.map(row=>row.r.reviewerId))].map((id,index)=>[id,`Reviewer ${index+1}`]));
+  const reviewLabel=(row:typeof reviews[number])=>reviewerLabels.get(row.r.reviewerId)!;
   if (access === "author") {
     return {
       ...base, details, author, editor: editor ? { name: editor.name } : null,

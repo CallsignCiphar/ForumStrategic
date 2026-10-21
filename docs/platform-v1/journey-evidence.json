@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "projectId": "psf",
   "environment": "isolated-local",
-  "baseRevision": "ef2967e9367706a2c39934e5a9f51c10d0d8a6ea",
-  "observedAt": "2026-10-20T21:45:18.340401+00:00",
-  "freshUntil": "2026-10-21T21:45:18.340401+00:00",
+  "baseRevision": "0c1def67cdb1ee7b5709fd964af1bfd572e3ad98",
+  "observedAt": "2026-10-21T01:06:19.929968+00:00",
+  "freshUntil": "2026-10-22T01:06:19.929968+00:00",
   "authority": "recorded-executable-and-real-browser-evidence",
   "confidence": "high_for_stated_local_scope",
   "scope": "Reviewed local source/evidence binding. Only the stated per-journey scope is accepted; older per-journey freshness and unaccepted human/provider/release states remain explicit. Not a production monitor.",
@@ -133,7 +133,7 @@
       "implementation": "implemented",
       "localVerification": {
         "status": "degraded",
-        "reasonCode": "protected_sequential_draft_save_preview_history_and_authority_races_verified_final_human_legal_confirmation_not_accepted",
+        "reasonCode": "research_status_revision_review_lists_annotated_pdf_private_preview_upload_guard_and_receipts_verified_native_final_legal_and_device_release_gates_remain",
         "evidence": [
           "research-guidance-verification.json",
           "research-guidance-browser-verification.json",
@@ -142,10 +142,16 @@
           "remaining-contributor-reader-frames-verification.json",
           "submission-list-design-api-verification.json",
           "private-reader-design-api-verification.json",
-          "design-checkpoint-cleanup-verification.json"
+          "design-checkpoint-cleanup-verification.json",
+          "remaining-research-review-frames-verification.json",
+          "submission-receipts-api-verification.json",
+          "private-document-preview-verification.json",
+          "upload-ingress-verification.json",
+          "submission-reference-verification.json",
+          "research-public-fixture-cleanup-verification.json"
         ],
-        "observedAt": "2026-10-20T21:45:18.340401+00:00",
-        "freshUntil": "2026-10-21T21:45:18.340401+00:00"
+        "observedAt": "2026-10-21T01:06:19.929968+00:00",
+        "freshUntil": "2026-10-22T01:06:19.929968+00:00"
       },
       "production": {
         "status": "unknown",
@@ -162,7 +168,13 @@
         "/v1/submissions",
         "/v1/submissions/[id]",
         "/v1/submissions/[id]/preview",
-        "/v1/submissions/[id]/restore"
+        "/v1/submissions/[id]/restore",
+        "/portal/[family]/[id]/submitted",
+        "/portal/reviews",
+        "/portal/reviews/[id]",
+        "/v1/reviews",
+        "/v1/reviews/[id]",
+        "/v1/files/[id]/preview"
       ],
       "steps": [
         {
@@ -221,11 +233,14 @@
       "id": "publication.failure-recovery",
       "implementation": "implemented",
       "localVerification": {
-        "status": "degraded",
-        "reasonCode": "actual_404_410_503_recovery_verified_individual_variants_remain",
+        "status": "healthy",
+        "reasonCode": "scoped_individual_404_410_500_maintenance_reference_and_real_failure_retry_behaviour_verified_locally_only",
         "evidence": [
-          "document-failure-verification.json"
-        ]
+          "document-failure-verification.json",
+          "remaining-public-frames-verification.json"
+        ],
+        "observedAt": "2026-10-21T01:06:19.929968+00:00",
+        "freshUntil": "2026-10-22T01:06:19.929968+00:00"
       },
       "production": {
         "status": "unknown",
@@ -448,16 +463,21 @@
       ],
       "localVerification": {
         "status": "healthy",
-        "reasonCode": "scoped_public_reading_search_ranking_profile_mfa_and_contributor_metrics_recovery_verified",
-        "observedAt": "2026-10-20T21:45:18.340401+00:00",
-        "freshUntil": "2026-10-21T21:45:18.340401+00:00",
+        "reasonCode": "scoped_public_collections_readers_newsroom_home_ranking_and_private_notification_native_states_verified",
+        "observedAt": "2026-10-21T01:06:19.929968+00:00",
+        "freshUntil": "2026-10-22T01:06:19.929968+00:00",
         "evidence": [
           "public-shell-research-verification.json",
           "research-catalogue-ui-verification.json",
           "remaining-core-frames-verification.json",
           "remaining-coverage-frames-verification.json",
           "remaining-contributor-reader-frames-verification.json",
-          "design-checkpoint-cleanup-verification.json"
+          "design-checkpoint-cleanup-verification.json",
+          "remaining-public-frames-verification.json",
+          "remaining-notification-frames-verification.json",
+          "most-read-scope-verification.json",
+          "publication-reading-http-verification.json",
+          "research-public-fixture-cleanup-verification.json"
         ]
       },
       "production": {
@@ -530,7 +550,7 @@
     },
     {
       "path": "backend/contracts/src/index.ts",
-      "sha256": "3562822281d015d967e7bc252c2480afe314013cd6dec9e788910fabccf4c71c"
+      "sha256": "f0ff1137e788da595836ea38b9d56fa01e724d03f18990a435562801b14ccaea"
     },
     {
       "path": "backend/src/app/v1/admin/overview/export/route.ts",
@@ -630,7 +650,7 @@
     },
     {
       "path": "backend/src/server/private-files.ts",
-      "sha256": "41a136f2f85873193da50865c5756aa3c4935cdf3d140a489f8fe54767f8c187"
+      "sha256": "b66c7ac544df25cd2a72ad2624f7a0cbeebd685980c419794f38c7fc4c8f4719"
     },
     {
       "path": "frontend/src/app/(auth)/join/[track]/page.tsx",
@@ -658,11 +678,11 @@
     },
     {
       "path": "frontend/src/app/(publication)/research/papers/page.tsx",
-      "sha256": "cff708bafd2f47fd4620561a476654a10201430a3f97ef4d03c60176570303aa"
+      "sha256": "8f692de1e4217fe748cf0a4e6efd0343d9d1e01efd399c25fa310690a435e6a2"
     },
     {
       "path": "frontend/src/app/(publication)/research/research.css",
-      "sha256": "ba175a2fd1df0c30bf374e84814dce570ab44709b41b15b85c45fde34034c357"
+      "sha256": "2d6a3cd05986de20d856f86ba4bd2b6ac194e85cc92873db6e976dc65c9685cb"
     },
     {
       "path": "frontend/src/app/(publication)/videos/page.tsx",
@@ -698,11 +718,11 @@
     },
     {
       "path": "frontend/src/components/BrowseFilters.tsx",
-      "sha256": "afbea30d79c85eebf9ae7c9c5e3598960c9ae3e19df0f1284493b9f5a8ac0904"
+      "sha256": "23ea8c6116e94e5c71916e440284dc7ee0e0ceaa29479e8c3b4988a20b343ab5"
     },
     {
       "path": "frontend/src/components/Footer.tsx",
-      "sha256": "8b30187dacbbee21155bc4dc788068b43966132d6ed9fd8ab15e189ea7444868"
+      "sha256": "7aa2c849c2a9aa7e29e496ac83d093525692b96aebac0b8c40c678f307624b9a"
     },
     {
       "path": "frontend/src/components/Header.tsx",
@@ -718,11 +738,11 @@
     },
     {
       "path": "frontend/src/components/PageParts.tsx",
-      "sha256": "008c4c6767c0b717ed258e49eff891a4cf6aebd4b6fd1ac401c5385d8be6f9ca"
+      "sha256": "967b39e855dcab5c78f054ae6d9081d5990df04a07c1a12077ad594df5091b67"
     },
     {
       "path": "frontend/src/components/PublicBrowse.tsx",
-      "sha256": "2f732d4acf8a55101a6c8df9afb223fef51e939150ec5ae02dc35d6b94ceba22"
+      "sha256": "03a4d354ce43928f1e341fa0ce7f7c868aebdc1571934774d556cbea041e349e"
     },
     {
       "path": "frontend/src/components/PublicationFailurePage.tsx",
@@ -730,7 +750,7 @@
     },
     {
       "path": "frontend/src/components/PublicationShell.tsx",
-      "sha256": "363312607e6404c15845a5ae55bd2bb1194ef149d8c5e9c9ddc134458dffcc17"
+      "sha256": "101f9466ed167b887f6bae4dac12397b5ab6faaddf3cc8622b33399b370b300a"
     },
     {
       "path": "frontend/src/components/ReportButton.tsx",
@@ -814,7 +834,7 @@
     },
     {
       "path": "frontend/src/components/workspace/PrivateFileField.tsx",
-      "sha256": "13a64d4ba555c92b124871944e764d8f05bd98b55e8c5e63df01ba3850f57ede"
+      "sha256": "6ce94d75c6474a519886ec7c3acca3516457ed968accbcde0697734fa5cc407f"
     },
     {
       "path": "frontend/src/components/workspace/ProfilePhotoField.tsx",
@@ -862,7 +882,7 @@
     },
     {
       "path": "frontend/src/styles/publication.css",
-      "sha256": "c06fba7712ad848b6c8cd6163bcfc2ecc1f17eeb76a407fde3dfaff91d613e3c"
+      "sha256": "e7b490aba973d2b35a59ec654b5d5a14a9b2dce111a73db6bf0f7329454bc622"
     },
     {
       "path": "frontend/src/styles/reading.css",
@@ -942,7 +962,7 @@
     },
     {
       "path": "tests/ui-workflows.test.ts",
-      "sha256": "2b584a66f1cd0440b77c8372a6a83907dbacec757ef12c70a85c9b9153ec2ea4"
+      "sha256": "be4f894f10d912e0a0fc822e74bbb7401ec1d08cc035540afe223cea1aa7140f"
     },
     {
       "path": "backend/src/app/v1/admin/analytics/export/route.ts",
@@ -950,7 +970,7 @@
     },
     {
       "path": "backend/src/app/v1/most-read/route.ts",
-      "sha256": "26435d6d237e578ef9790c21a2cf96afd324beed2142a209ad3ea0e83e4b7d47"
+      "sha256": "aee51e3666083ecd4985163c19e00f0779be931e44561be202d21b27c7201d0d"
     },
     {
       "path": "backend/src/app/v1/portal/readership/route.ts",
@@ -962,7 +982,7 @@
     },
     {
       "path": "backend/src/app/v1/submissions/route.ts",
-      "sha256": "83cd1e8c2b624b70bc4827678c62d54fb220469f91b03c3edfda98d39835c6d1"
+      "sha256": "349cff532c712459939b70cd410c5c5a39a16a243be959a9b9c90daa1f1785e4"
     },
     {
       "path": "backend/src/server/analytics-aggregate.ts",
@@ -978,7 +998,7 @@
     },
     {
       "path": "backend/src/server/readership.ts",
-      "sha256": "6ec13cb350b30c9ed514c6a3b5a4e2d8613f7655e74837a26b0195f5a5543656"
+      "sha256": "03def8239f57d95b456d6e29401f3e403754cfbc4463ea2e312074e754ea0734"
     },
     {
       "path": "frontend/src/app/(publication)/search/page.tsx",
@@ -994,7 +1014,7 @@
     },
     {
       "path": "frontend/src/app/portal/[family]/[id]/page.tsx",
-      "sha256": "a55cc7940ba94c483a858674e3815ef574609fce523ce995748817304ae51c00"
+      "sha256": "7f61f6b2475e5e22cacbbd7c9daaf08f384837ce246f27b6e6c698e91c05ce29"
     },
     {
       "path": "frontend/src/app/portal/[family]/page.tsx",
@@ -1006,7 +1026,7 @@
     },
     {
       "path": "frontend/src/app/portal/page.tsx",
-      "sha256": "04d0519b471b550cb3bf6d1c5057eec58529d2b0d49d9497683728e2756683c6"
+      "sha256": "7fc2b8057b223c5a8a9d231cd4ee610a29e472f53b58ae2394473fb055e52d38"
     },
     {
       "path": "frontend/src/app/portal/profile/preview/page.tsx",
@@ -1018,7 +1038,7 @@
     },
     {
       "path": "frontend/src/components/ArticleReader.tsx",
-      "sha256": "db603d024635cea201cbb63080b52cc553dbaed47e9f77b570ad8db12283ebd6"
+      "sha256": "39c942b7b23887655f8ae6a0bd3e16be724a177142c1b1566adeb1fcef986bed"
     },
     {
       "path": "frontend/src/components/AuthorProfile.tsx",
@@ -1026,7 +1046,7 @@
     },
     {
       "path": "frontend/src/components/PublicationDetails.tsx",
-      "sha256": "908641f924cd9bec38c6ce6649e251a7ed7ccdb8607704f6214936367771a2e1"
+      "sha256": "78ba48b69c02a3a449cf7cedda53da2cf7e0b59285f9258474e6f0b9578239e8"
     },
     {
       "path": "frontend/src/components/ShareMenu.tsx",
@@ -1086,7 +1106,7 @@
     },
     {
       "path": "frontend/src/components/workspace/SubmissionEditor.tsx",
-      "sha256": "d2ad4623a5342960f463cca290b886a84ccf3a231160cf2d2992da1c3e0395bd"
+      "sha256": "41cb7c8a9ab2cd148c0e649c840a1c2f7b16e8724402d5e2ed5cf8c29c3a341f"
     },
     {
       "path": "frontend/src/components/workspace/TableFilters.tsx",
@@ -1110,7 +1130,7 @@
     },
     {
       "path": "frontend/src/components/workspace/WorkspaceShell.tsx",
-      "sha256": "b6325ba56c3e433acb52fcc6020a48cd9d361af6aa2090fd0815395966a2bf72"
+      "sha256": "a8b7135e6a0f3820aefb03eb91f47cac34f91d05e5f40707845d691b96233bd8"
     },
     {
       "path": "frontend/src/components/workspace/WorkspaceTabs.tsx",
@@ -1126,7 +1146,7 @@
     },
     {
       "path": "frontend/src/lib/api.ts",
-      "sha256": "f81877b91d2d6d0665acba88f4e544302c3a455252a35e8ec3986f4c93fe38e9"
+      "sha256": "7700c5301476e083a3807dc5ada1abd8ae7205adafb5821ff1e3d2be619dd850"
     },
     {
       "path": "frontend/src/styles/analytics.css",
@@ -1150,11 +1170,11 @@
     },
     {
       "path": "frontend/src/styles/editor.css",
-      "sha256": "5427372a7f9fe1859e9efb2328c21fbae8eb1dd0a8af2b77d3d2e399f4ecc697"
+      "sha256": "706d7542a71f7faded64e47359afb30d3066beb2b52dc1d10c4474c23b59bbaf"
     },
     {
       "path": "frontend/src/styles/workspace.css",
-      "sha256": "dc6ad68851134e5037d46f72d580faed7ddc6ed0aae0d18337aef6181d473746"
+      "sha256": "030f23a4e9d4f41a0b750a61ec26238656ec08bcf21cf8a14c91a5c461838c0d"
     },
     {
       "path": "packages/editor/src/RichEditor.tsx",
@@ -1174,7 +1194,7 @@
     },
     {
       "path": "frontend/src/components/workspace/ContributorTools.tsx",
-      "sha256": "7527a57d1be49169b14f1cba75039a504e4ba3ae9cfef573359a5bad3028bfc8"
+      "sha256": "73c87b4ee138bdb93effceca1ee5e82325223744d38b8491736ef864502ffdf3"
     },
     {
       "path": "frontend/src/components/workspace/EditorVersionHistory.tsx",
@@ -1207,6 +1227,246 @@
     {
       "path": "shared/profile-preview.ts",
       "sha256": "dd7114b76147b1d1dcb1a8de18892c218d07b81ec5a0c30c379eb3e7c9c37432"
+    },
+    {
+      "path": "backend/next.config.ts",
+      "sha256": "670556e3f351aa5b4f32aba08d8e84cd150938084f86ebd40330c225a86d9d61"
+    },
+    {
+      "path": "backend/src/app/v1/files/[id]/preview/route.ts",
+      "sha256": "ee7a1d81929ba7c3d55eb04b13595a8792336bb02f8c8e41830979a9cf598f6a"
+    },
+    {
+      "path": "backend/src/app/v1/portal/overview/route.ts",
+      "sha256": "97a63f29474d1d9df9981bea5e0b1e00527c0b676f55b0364e9d0e591f1daba2"
+    },
+    {
+      "path": "backend/src/app/v1/reviews/[id]/route.ts",
+      "sha256": "ab5fe4aa3af855dcd1ef53b358571fa6f1d4668720d633a6ef3c1c2989d2a098"
+    },
+    {
+      "path": "backend/src/app/v1/reviews/route.ts",
+      "sha256": "1ade0d0dd2225df419b7e192a6272aadeeef2fcc35dfe1be462aee15607958a1"
+    },
+    {
+      "path": "backend/src/server/workflow.ts",
+      "sha256": "4cafceb17b716323fcf5bff2ca2ca43681521837567eebfdfe74f1adf2c56937"
+    },
+    {
+      "path": "cms/next.config.ts",
+      "sha256": "c1b82cfb8304a3dc07ed2183ea1961434acd3de1aa2c1032c07087f29ddd4312"
+    },
+    {
+      "path": "frontend/src/app/(publication)/newsroom/[slug]/page.tsx",
+      "sha256": "55adf7b98fa6cebd573acd38036be9db8fa3f02edbf9549153027346ceddc094"
+    },
+    {
+      "path": "frontend/src/app/(publication)/newsroom/page.tsx",
+      "sha256": "eb02a309e736fcbd980bd6b42eaa570d0c75b48c5d62929040b92d8cd6605dde"
+    },
+    {
+      "path": "frontend/src/app/(publication)/reports/page.tsx",
+      "sha256": "ab71e1e8c49224ec345ca332825c108fbbfe4f12f66968e173758d7c7d3e5ce1"
+    },
+    {
+      "path": "frontend/src/app/(publication)/research/[slug]/page.tsx",
+      "sha256": "8153255ee3f98f53a09d8c5d3e51a235304f4f3008f62cd2b2913f6728ba3fed"
+    },
+    {
+      "path": "frontend/src/app/admin/notifications/preferences/page.tsx",
+      "sha256": "8e2ace62a0e79c72453760c4091ca6fcedd15e9478b711c5bb13fccc5836ba19"
+    },
+    {
+      "path": "frontend/src/app/maintenance/maintenance.css",
+      "sha256": "0d4a3487a378f3d7694ca355555ab52366b4a6c26c3a94d421eb6226c5ca31ed"
+    },
+    {
+      "path": "frontend/src/app/maintenance/page.tsx",
+      "sha256": "1c176a54ac5a02607e4d889e92c387019bf0d63439582c51793b1ee446325571"
+    },
+    {
+      "path": "frontend/src/app/portal/notifications/preferences/page.tsx",
+      "sha256": "b6c78ef2b73059c57f78f39f2111fc0e13cbd96cba0e9bb8a7bf392f1bc88fc1"
+    },
+    {
+      "path": "frontend/src/app/portal/reviews/[id]/page.tsx",
+      "sha256": "2d4f7b48c2180b6800dab4c122dcb48b7feb06f8560183dfa18f40819108142d"
+    },
+    {
+      "path": "frontend/src/app/portal/reviews/page.tsx",
+      "sha256": "13b14bb57185e197929b76ae388d4c8bf02579b6e276d141684589166c3a9eb7"
+    },
+    {
+      "path": "frontend/src/components/CitationMenu.tsx",
+      "sha256": "cc997ff7cb6d14d0a318773fd58581e5850dc00153cdd206db5b2eb3eeb440f8"
+    },
+    {
+      "path": "frontend/src/components/PublicationError.tsx",
+      "sha256": "e5a79fd603dc63c8f0ce64cfffad5a4106b54417c0a87309a6b49e137c2c402b"
+    },
+    {
+      "path": "frontend/src/components/PublicationSources.tsx",
+      "sha256": "d61664187a448248d726c8ca68555ad936ac15cf23fc56b5156942164db1615e"
+    },
+    {
+      "path": "frontend/src/components/SectionCategoryView.tsx",
+      "sha256": "7db111790a479bf7711280f913201fb2e71b18eeb17159720f72297f9f3be4ca"
+    },
+    {
+      "path": "frontend/src/components/workspace/Notifications.tsx",
+      "sha256": "dc0bafb068a1261b7a44c76fdcc95cfbc7c0c45f9ce4df7f2a1706828efbf172"
+    },
+    {
+      "path": "frontend/src/components/workspace/ReviewWorkspace.tsx",
+      "sha256": "6bae0d6358282d5944fe9b83b71e38f09b430decb440a145fe5c8313ef8276ff"
+    },
+    {
+      "path": "frontend/src/components/workspace/SubmissionActions.tsx",
+      "sha256": "c675d9b10e7a7a48c0ecb35d185801c6bdda608015d0ecac8c3c523ab60671fe"
+    },
+    {
+      "path": "frontend/src/lib/submissions.ts",
+      "sha256": "1ffed6ed99ba0652f864d613efcc1ebf32e087c9770d175bfdb13a12c1898267"
+    },
+    {
+      "path": "frontend/src/lib/workspace.ts",
+      "sha256": "4893461c1547b0f1128b80a1795f7d71e9082b7cd1a79712859bab651461c0e5"
+    },
+    {
+      "path": "frontend/src/styles/newsroom.css",
+      "sha256": "94c75bc73cf3d54b03d24d2435d58ee0209ab7385671ba953b8d010efc0de49a"
+    },
+    {
+      "path": "portal/next.config.ts",
+      "sha256": "c9ca8134b3cd41df67128be6b73823aa00d2e8561fe5b9bede279e4b3d0ee97d"
+    },
+    {
+      "path": "tests/editorial-fixture.mts",
+      "sha256": "5fac292ccc8664dd551b335628b3a4f67736d95742cdc51fd1c8d831fad73932"
+    },
+    {
+      "path": "tests/platform-application-review-browser-fixture.mts",
+      "sha256": "a6979904206e67c44599997d2d2b7e601a57a12b369d1bfccdd459e1e71336dd"
+    },
+    {
+      "path": "tests/platform-application-sample-browser-fixture.mts",
+      "sha256": "96ee14c438a97c5e74c5ff5049c0526945cc44e8323a391697273d9f09e81dab"
+    },
+    {
+      "path": "tests/platform-documents-api.mts",
+      "sha256": "f4060282559c7c589da255db1c4dced91fb1e32c7ef7c1af51565b57a26f150c"
+    },
+    {
+      "path": "tests/platform-lifecycle-api.mts",
+      "sha256": "5f5a4e3df49f52f0f4f35c56c01609ddb5de5dff9e025ee57bf6879f5a63b3ed"
+    },
+    {
+      "path": "tests/platform-most-read-scope-api.mts",
+      "sha256": "a5e45c32e62aa2535077383b768d8884f8d9bae3d4880c0c0554f83d5a8e32b9"
+    },
+    {
+      "path": "tests/platform-notifications-browser-fixture.mts",
+      "sha256": "642b718a8425f815c94c7d08ad30f7f13608264f593f811f73955c8f2c830d8b"
+    },
+    {
+      "path": "tests/platform-portal-overview-api.mts",
+      "sha256": "e4aba06930af1be3c757ee41be08c305a1b448715b173c0d9220f7584b067cad"
+    },
+    {
+      "path": "tests/platform-private-reader-design-api.mts",
+      "sha256": "d6967d46cd3d7f7534092727681aa48992676d23228fd243f9ba5f2367b274a3"
+    },
+    {
+      "path": "tests/platform-research-browser-fixture.mts",
+      "sha256": "13addf24a5ea6cdb37ac66669326e45be2b06c0a761b222089fcc8194ef8d780"
+    },
+    {
+      "path": "tests/platform-security-notices-api.mts",
+      "sha256": "671bd2e1b508434f8f97b13cb96dc8545f853a8c7e56f19919542e97a8a25340"
+    },
+    {
+      "path": "backend/src/server/private-document-preview.ts",
+      "sha256": "5f19315e16084f3f30393eeb6869b8f733c2a724617ad192bf3a61b3779d718a"
+    },
+    {
+      "path": "backend/src/server/review-list.ts",
+      "sha256": "ba0f54405aac4be9b2f4f0b7de1549e1ada85b35ed8207ad8747711ba7205974"
+    },
+    {
+      "path": "backend/src/server/reviewer-overview.ts",
+      "sha256": "24e227bbc86f3ebb98a4b020d7244d96a9967f0ea15487f86350c685e84fb7fd"
+    },
+    {
+      "path": "frontend/src/app/portal/[family]/[id]/submitted/page.tsx",
+      "sha256": "dbb14ea2632b0e49e6832d8152bde6bb77663f2c38340b4bccc049aab56f4512"
+    },
+    {
+      "path": "frontend/src/components/CoverageMapLink.tsx",
+      "sha256": "ab0efd2776061a21823a3359686ea337e1d08597a0f78e532a36f945537c9ea9"
+    },
+    {
+      "path": "frontend/src/components/newsroom/NewsroomRegions.tsx",
+      "sha256": "be501d5286698c75fea69db3011b8947ca8bc97784a44db8da65809fd36d1a5f"
+    },
+    {
+      "path": "frontend/src/components/workspace/PrivateDocumentViewer.tsx",
+      "sha256": "e96f8a9b30cb4b4d3bf3496ae5cbfbe21eaf32ede7b411629586a0612e6bc36a"
+    },
+    {
+      "path": "frontend/src/components/workspace/PrivateUploadBoundary.tsx",
+      "sha256": "641bfe9da293fc908d702e2908a4259ec37e5cd02e5e05fa2cf80a187f550ed3"
+    },
+    {
+      "path": "frontend/src/components/workspace/ResearchRevisionPanel.tsx",
+      "sha256": "4f91e395681c79d929679f39faef0c2e249d2c02771cb0c3308c1cd944a75445"
+    },
+    {
+      "path": "frontend/src/components/workspace/ResearchStatusBoard.tsx",
+      "sha256": "d21b2f3589608fba3b43dc1de85f4d867525e08d6944f9a0903880532fd7f877"
+    },
+    {
+      "path": "frontend/src/components/workspace/ResearchSubmissionStatus.tsx",
+      "sha256": "788f662dd51e40d470ab8438d247410c0ac8f9d9c8a81ec6380d6924f02d1aee"
+    },
+    {
+      "path": "frontend/src/components/workspace/ReviewerSummary.tsx",
+      "sha256": "78588cc6fdb58e210c27518b19d6ba8588c7a08f6e3ad70664893003aff9d39f"
+    },
+    {
+      "path": "frontend/src/components/workspace/SubmissionReceived.tsx",
+      "sha256": "7843e441d1489659df82538df74f1a5547c67432817f611534e2fcde77843a13"
+    },
+    {
+      "path": "shared/notification-groups.ts",
+      "sha256": "d4e88e3221f13ec2f5da71bc9423a0e352b05118270dc853436bb32eb2b1afc6"
+    },
+    {
+      "path": "shared/research-dashboard.ts",
+      "sha256": "bb0f67706f9a35bb8bb36066afb0272718abe6172f2a11a687779793b3a03422"
+    },
+    {
+      "path": "shared/review-list.ts",
+      "sha256": "998f3b47ed8f5adb955220aeacf7232537f831fe1ddf679b9bf85ac5b6f9de80"
+    },
+    {
+      "path": "tests/platform-publication-reading-http.py",
+      "sha256": "7f184654431105792ebf501c7bb0f132e0ad947cbf2c3ad386b751ac8d17422f"
+    },
+    {
+      "path": "tests/platform-submission-receipts-api.mts",
+      "sha256": "032a4a25813dfb1168d7210934039d108f226083e35c6e7c0244b86a3cd9fb7c"
+    },
+    {
+      "path": "tests/platform-submission-reference-api.mts",
+      "sha256": "07442c745251a5d4f1a8686fbd275d89bf640e0da3afd2f0c45c0c67305ca51b"
+    },
+    {
+      "path": "tests/platform-upload-ingress-api.mts",
+      "sha256": "d8a668699d3db1a1077096ee391526cadfba16c07f2b17a736681e99f03029ab"
+    },
+    {
+      "path": "tests/test-mailpit-cleanup.mts",
+      "sha256": "704bff79cd02e247a2bb83b95aefd7a88b7962c03696a302f66458ca0960fd61"
     }
   ],
   "evidence": [
@@ -1232,7 +1492,7 @@
     },
     {
       "path": "docs/platform-v1/application-review-verification.json",
-      "sha256": "b5f5994a414605a4c4a70107b8326fb9c8ab9bf4ed54c577ae5c7b1fd69aa6a5"
+      "sha256": "3ea911946a3b525daf7f650fbce46974b131da9fabbea6121827dfdbc4bbf199"
     },
     {
       "path": "docs/platform-v1/application-sample-api-verification.json",
@@ -1288,7 +1548,7 @@
     },
     {
       "path": "docs/platform-v1/public-route-verification.json",
-      "sha256": "967933b048b8a1c3ad53dc339b51f947a396843ab88398b064f34853246ff84f"
+      "sha256": "577d2fd1c150dd93c6d38236db86619a3c00add13dd304241b0a9bae14661153"
     },
     {
       "path": "docs/platform-v1/public-shell-research-verification.json",
@@ -1356,11 +1616,11 @@
     },
     {
       "path": "docs/platform-v1/private-reader-design-api-verification.json",
-      "sha256": "f59b4f9a3127500980ee02e79649e481ab5e4ea6adf0b8782f3479b6d1748c6a"
+      "sha256": "820838f9494e4bc734f8f8f40381913279cb51e06a33c70c38a7cb2727b3d093"
     },
     {
       "path": "docs/platform-v1/most-read-scope-verification.json",
-      "sha256": "170e510a067c73309e014f3784dd9c7d5e00fd2d9a2cf51829bf7ccac4f70b50"
+      "sha256": "7eacde8ff2ce96ba2503aa22f95168a2da05d5bacbb57259e465462cccef15e0"
     },
     {
       "path": "docs/platform-v1/design-checkpoint-regression-verification.json",
@@ -1369,11 +1629,59 @@
     {
       "path": "docs/platform-v1/design-checkpoint-cleanup-verification.json",
       "sha256": "b088c17f3cbca040e50880c90e3a12727ab93f45fc7c28e14fce0805a6963eb0"
+    },
+    {
+      "path": "docs/platform-v1/remaining-research-review-frames-verification.json",
+      "sha256": "df259af70b238874dca8ecb06f36dfcce418c48b58a023cfd4372675d8d9be6b"
+    },
+    {
+      "path": "docs/platform-v1/remaining-public-frames-verification.json",
+      "sha256": "3e8159586eb9389b78a9c2e0e0982b3dac9c2761993e8d8ba4859757c7929016"
+    },
+    {
+      "path": "docs/platform-v1/remaining-notification-frames-verification.json",
+      "sha256": "4b77de63eeb3c1b13c8b09d86081ee9b9620f4c63d321d81b6d22b17745380dd"
+    },
+    {
+      "path": "docs/platform-v1/private-document-preview-verification.json",
+      "sha256": "9e4af3ac4560dd42409708e95b71cd4e3d6aa7fa5b26adb0adba4e2595ff31be"
+    },
+    {
+      "path": "docs/platform-v1/upload-ingress-verification.json",
+      "sha256": "7a40ab89187da4a7f731cd6901be1e385b28eba533bc821a26cced5713a8d60c"
+    },
+    {
+      "path": "docs/platform-v1/submission-reference-verification.json",
+      "sha256": "52a381e98eed4462a161df8e213997d8b48d1406b3c800f425cb43699049282d"
+    },
+    {
+      "path": "docs/platform-v1/submission-receipts-api-verification.json",
+      "sha256": "d4b51edc67581678671b7ffcf2a14a7e18ad7b0507bd15c3b4cd49ef0485c65c"
+    },
+    {
+      "path": "docs/platform-v1/publication-reading-http-verification.json",
+      "sha256": "d3c099862ea973cbce43f7fd9f96f203fa3ae54029673789aa34c7f5b74c7fbf"
+    },
+    {
+      "path": "docs/platform-v1/research-public-fixture-cleanup-verification.json",
+      "sha256": "8ff67fb4b911c409bc6ae191992b70586481d5e7c069e69c37a5de91f1a6788b"
+    },
+    {
+      "path": "docs/platform-v1/research-public-notification-checkpoint-verification.json",
+      "sha256": "c8421e0bba6ec073970d95e1d272cc9a3b364df943d2091388d076e6bd764636"
+    },
+    {
+      "path": "docs/platform-v1/security-notices-verification.json",
+      "sha256": "31ccc9c2450873d2d8e22f7fcc24304aa8c6276f143d12f87605610407ace8af"
+    },
+    {
+      "path": "docs/platform-v1/design-frame-checkpoint-ci-verification.json",
+      "sha256": "0b03c24bd1872640375f6a8465d7e1b21520d485f46067a35906ceae75dca981"
     }
   ],
   "privacy": "No credentials, raw tokens, identities, raw request URLs or runtime telemetry. No new collection, external service, cost or retention.",
   "freshnessRule": "Expired or source-mismatched evidence is unknown. This static manifest is not a scheduled monitor.",
   "bindingMeaning": "Digest detects source/claim drift; it is not an authenticity signature. Trusted review, actual CI and production gates are separate.",
   "updatedAt": "2026-10-20T05:57:49.719839+00:00",
-  "reviewedDigest": "bac51775444deb89b6fbedab13ff8cdc96bb0a68066b40e03f9b9c5d585c11df"
+  "reviewedDigest": "1270845a8120037b658d6ab8ca4305483c9e478e2551dc773f25f427fbcedbc3"
 }

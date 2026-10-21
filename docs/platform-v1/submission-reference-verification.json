@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "checkedAt": "2026-10-20T23:46:09.618Z",
+  "checks": 27,
+  "environment": "isolated local production API, psf_platform_v1",
+  "coverage": [
+    "six content types receive ART/REP/RES with PKT year and nontruncated atomic sequence",
+    "parallel draft creations receive unique references",
+    "concurrent retry of the same draft returns its original reference and one row",
+    "foreign draft retry denied without reference disclosure",
+    "all existing submission references unchanged",
+    "421 complete archive rows/checksum unchanged"
+  ],
+  "productionChanged": false,
+  "cleanup": "Exact owned drafts, sessions, users and roles removed in finally"
+}

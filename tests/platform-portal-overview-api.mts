@@ -69,6 +69,7 @@ try{
     if(['stale round','complete'].includes(key))await db.query("update review_assignments set comments_to_author='Retained anonymous feedback.',comments_to_editor='Retained confidential feedback.',scores=$2 where id=$1",[id,{originality:3,methodology:4,evidence:3,clarity:4,relevance:5}]);
     if(['overdue','invitation','no deadline'].includes(key))state.activeAssignments.push(id);
   }
+  await db.query("update review_assignments set created_at=now()-interval '4 days',accepted_at=now()-interval '3.5 days',submitted_at=now()-interval '1 day' where id=$1",[state.assignments.complete]);
   await persist();
   await request('/portal/overview',401,'');await request('/portal/overview',403,outsider.token);await request('/portal/overview',403,noMfa.token);
   const overview=await request('/portal/overview');
@@ -83,12 +84,21 @@ try{
   const reports=await request('/submissions?family=reports&page=1&status=revisions_requested');assert.equal(reports.total,1);checks++;
   const review=await request('/portal/overview',200,reviewer.token);assert.deepEqual(review.assignments.map((r:any)=>r.id),state.activeAssignments);assert.deepEqual(review.counts,[]);assert.deepEqual(review.recent,[]);assert.deepEqual(review.revisions,[]);checks+=4;
   assert.ok(!JSON.stringify(review).includes(other.email));assert.ok(!JSON.stringify(review).includes(other.name));checks+=2;
+  assert.equal(review.reviewerSummary.assigned,6);assert.equal(review.reviewerSummary.pending,3);assert.equal(review.reviewerSummary.invitations,2);assert.equal(review.reviewerSummary.accepted,1);assert.equal(review.reviewerSummary.completed,1);assert.equal(review.reviewerSummary.completionSamples,1);assert.equal(review.reviewerSummary.completionDays,2.5);checks+=7;
+  assert.deepEqual(review.reviewerSummary.pipeline,{submitted:1,screening:1,under_review:3,changes_requested:0,awaiting_approval:0,published:0});assert.equal(review.reviewerSummary.period.timezone,'Asia/Karachi');assert.ok(review.reviewerSummary.activity.length<=10);assert.ok(review.reviewerSummary.activity.some((event:any)=>event.kind==='review_submit'));checks+=4;
+  assert.equal(overview.reviewerSummary,null);checks++;
+  const weekStart=new Date(review.reviewerSummary.period.from+'T00:00:00+05:00'),weekEnd=new Date(weekStart.getTime()+7*86400000);
+  const originalDue=(await db.query('select id,due_at from review_assignments where id=any($1::uuid[])',[[state.assignments.overdue,state.assignments.invitation]])).rows;
+  await db.query('update review_assignments set due_at=$2 where id=$1',[state.assignments.overdue,weekStart]);await db.query('update review_assignments set due_at=$2 where id=$1',[state.assignments.invitation,weekEnd]);assert.equal((await request('/portal/overview',200,reviewer.token)).reviewerSummary.dueThisWeek,1);checks++;
+  await db.query('update review_assignments set due_at=$2 where id=$1',[state.assignments.invitation,new Date(weekEnd.getTime()-1)]);assert.equal((await request('/portal/overview',200,reviewer.token)).reviewerSummary.dueThisWeek,2);checks++;
+  for(const row of originalDue)await db.query('update review_assignments set due_at=$2 where id=$1',[row.id,row.due_at]);
+
   const target=(await db.query('select submission_id from review_assignments where id=$1',[state.activeAssignments[0]])).rows[0].submission_id;
   for(const frozen of [false,true]){
    const details={coauthors:[{name:'Private co-author',email:reviewer.email,institution:'Local institution'}]};
    if(frozen)await db.query('update submission_versions set metadata=$2 where submission_id=$1',[target,{title:'Secret conflicted title',details}]);
    else await db.query('update submissions set details=$2 where id=$1',[target,details]);
-   const denied=await request('/portal/overview',200,reviewer.token);assert.ok(!denied.assignments.some((a:any)=>a.id===state.activeAssignments[0]));assert.ok(!JSON.stringify(denied).includes('Secret conflicted title'));checks+=2;
+   const denied=await request('/portal/overview',200,reviewer.token);assert.ok(!denied.assignments.some((a:any)=>a.id===state.activeAssignments[0]));assert.ok(!JSON.stringify(denied).includes('Secret conflicted title'));assert.equal(denied.reviewerSummary.assigned,5);assert.equal(denied.reviewerSummary.pending,2);assert.equal(denied.reviewerSummary.pipeline.under_review,2);checks+=5;
    await db.query("update submissions set details='{}' where id=$1",[target]);await db.query("update submission_versions set metadata='{}' where submission_id=$1",[target]);
   }
   const list=await request('/reviews',200,reviewer.token);
@@ -104,12 +114,35 @@ try{
   }
   for(const key of ['stale round','withdrawn'])await request('/reviews/'+state.assignments[key],409,reviewer.token,'POST',{action:'save',draftRevision:1,commentsToAuthor:'Must not replace historical feedback.'});
   await request('/reviews/'+state.assignments.expired,409,reviewer.token,'POST',{action:'accept',declaration:true});
+  // Real listing filters operate on all eligible own metadata before paging.
+  for(const token of ['',outsider.token,noMfa.token])await request('/reviews?view=listing',token?403:401,token);
+  const listing=await request('/reviews?view=listing',200,reviewer.token);assert.equal(listing.total,9);assert.equal(listing.reviews.length,9);assert.equal(listing.counts[''],9);assert.equal(listing.counts.accepted,1);assert.equal(listing.counts.closed,4);assert.equal(listing.timezone,'Asia/Karachi');checks+=6;
+  const byReference=await request('/reviews?view=listing&q='+encodeURIComponent(listing.reviews[0].submission.code),200,reviewer.token);assert.equal(byReference.total,1);assert.equal(byReference.reviews[0].id,listing.reviews[0].id);checks+=2;
+  assert.equal((await request('/reviews?view=listing&q=UNMATCHED_REFERENCE',200,reviewer.token)).total,0);checks++;
+  assert.equal((await request('/reviews?view=listing&due=overdue',200,reviewer.token)).total,1);assert.equal((await request('/reviews?view=listing&due=none',200,reviewer.token)).total,1);checks+=2;
+  assert.equal((await request('/reviews?view=listing&topic=defence',200,reviewer.token)).total,9);assert.equal((await request('/reviews?view=listing&topic=not-a-private-topic',200,reviewer.token)).total,0);checks+=2;
+  for(const invalid of ['page=0','page=1.5','page=1000000','pageSize=500','due=invalid','status=invalid','q='+('x'.repeat(101))])await request('/reviews?view=listing&'+invalid,400,reviewer.token);
+  const historyIds=[];
+  for(let i=0;i<27;i++){const sid=await submission(other,'in_review','Listing history '+String(i+1).padStart(2,'0'),'Research paper'),id=randomUUID();historyIds.push(id);await db.query("insert into review_assignments(id,submission_id,reviewer_id,version,status,recommendation,submitted_at) values($1,$2,$3,1,'submitted','accept',now())",[id,sid,reviewer.id]);}
+  const firstPage=await request('/reviews?view=listing&q=Listing%20history&page=1',200,reviewer.token),secondPage=await request('/reviews?view=listing&q=Listing%20history&page=2',200,reviewer.token);
+  assert.equal(firstPage.total,27);assert.equal(firstPage.reviews.length,25);assert.equal(firstPage.pageCount,2);assert.equal(secondPage.reviews.length,2);assert.equal(new Set([...firstPage.reviews,...secondPage.reviews].map((item:any)=>item.id)).size,27);assert.equal(firstPage.counts['completed-accept'],27);checks+=6;
+  assert.equal((await request('/reviews?view=listing&q=Listing%20history&page=999',200,reviewer.token)).page,2);assert.equal((await request('/reviews?view=listing&q=Listing%20history&pageSize=50',200,reviewer.token)).reviews.length,27);checks+=2;
+  for(const frozen of [false,true]){const details={coauthors:[{name:'Private conflicted co-author',email:reviewer.email,institution:'Local institution'}]};if(frozen)await db.query('update submission_versions set metadata=$2 where submission_id=$1',[target,{title:'Private conflicted title',details}]);else await db.query('update submissions set details=$2 where id=$1',[target,details]);const result=await request('/reviews?view=listing',200,reviewer.token);assert.equal(result.total,35);assert.ok(!result.reviews.some((item:any)=>item.id===state.activeAssignments[0]));assert.ok(!JSON.stringify(result).includes('Private conflicted'));checks+=3;await db.query("update submissions set details='{}' where id=$1",[target]);await db.query("update submission_versions set metadata='{}' where submission_id=$1",[target]);}
+  for(const field of [other.email,other.name,'Retained confidential feedback.','A private local QA manuscript.']){assert.ok(!JSON.stringify(firstPage).includes(field));checks++;}
+  // Both list and summary authority are rechecked after waiting, never inferred from a rendered link.
+  await db.query('begin');let listWaiting:Promise<any>|undefined;
+  try{await db.query("select pg_advisory_xact_lock(hashtext('psf-role-management'))");listWaiting=request('/reviews?view=listing',403,reviewer.token).catch(error=>error);let blocked=false;for(let attempt=0;attempt<120;attempt++){blocked=(await db.query("select exists(select 1 from pg_locks where locktype='advisory' and objid=hashtext('psf-role-management')::oid and not granted) waiting")).rows[0].waiting;if(blocked)break;await new Promise(resolve=>setTimeout(resolve,50));}assert.ok(blocked);checks++;await db.query('delete from platform_role_grants where user_id=$1',[reviewer.id]);await db.query('commit');const revoked=await listWaiting;if(revoked instanceof Error)throw revoked;assert.ok(!revoked.reviews&&!revoked.counts);checks++;}catch(error){await db.query('rollback');if(listWaiting)await listWaiting;throw error;}
+  await db.query('insert into platform_role_grants(user_id,role_id) values($1,$2)',[reviewer.id,reviewer.roleId]);
+  // A reviewer role revoked while the read waits must not return either identities or aggregates.
+  await db.query('begin');let waiting:Promise<any>|undefined;
+  try{await db.query("select pg_advisory_xact_lock(hashtext('psf-role-management'))");waiting=request('/portal/overview',403,reviewer.token).catch(error=>error);let blocked=false;for(let attempt=0;attempt<120;attempt++){blocked=(await db.query("select exists(select 1 from pg_locks where locktype='advisory' and objid=hashtext('psf-role-management')::oid and not granted) waiting")).rows[0].waiting;if(blocked)break;await new Promise(resolve=>setTimeout(resolve,50));}assert.ok(blocked);checks++;await db.query('delete from platform_role_grants where user_id=$1',[reviewer.id]);await db.query('commit');const revoked=await waiting;if(revoked instanceof Error)throw revoked;assert.ok(!revoked.reviewerSummary&&!revoked.assignments);checks++;}catch(error){await db.query('rollback');if(waiting)await waiting;throw error;}
+  await db.query('insert into platform_role_grants(user_id,role_id) values($1,$2)',[reviewer.id,reviewer.roleId]);
   // Publication changes must be reflected without altering the workflow approval.
   await db.query("update submissions set updated_at=now()+interval '1 minute' where id=any($1::uuid[])",[Object.values(state.publications)]);
   const refreshed=await request('/portal/overview');
   for(const [key,expected] of [['published','published'],['archived','unpublished'],['scheduled','scheduled']]){assert.equal(refreshed.recent.find((s:any)=>s.id===state.publications[key]).status,expected);checks++;}
   assert.deepEqual(await digest(),state.archiveBefore);checks++;
-  const receipt={passed:true,checks,checkedAt:new Date().toISOString(),coverage:['old revision requests survive newer drafts','bounded oldest-first tasks with complete family counts','actual published/unpublished/scheduled statuses','all five review stages included in article/report In review','other authors and invisible events excluded','MFA and permission denial','current active review tasks only, earliest deadline first','reviewer author identity remains private','expired invitations are closed and cannot be opened or accepted','old rounds retain feedback and scores without offering write actions','closed-round mutation remains denied'],archiveRowsUnchanged:421,archiveChecksumUnchanged:true,productionChanged:false};
+  const receipt={passed:true,checks,checkedAt:new Date().toISOString(),coverage:['old revision requests survive newer drafts','bounded oldest-first tasks with complete family counts','actual published/unpublished/scheduled statuses','all five review stages included in article/report In review','other authors and invisible events excluded','MFA and permission denial','current active review tasks only, earliest deadline first','reviewer author identity remains private','expired invitations are closed and cannot be opened or accepted','old rounds retain feedback and scores without offering write actions','closed-round mutation remains denied','five own-review summary metrics with recorded completion samples','distinct assigned-paper status board, no author identifiers','inclusive/exclusive PKT Monday-week due boundaries','current/frozen co-author conflicts excluded from summaries and activity','role revocation while waiting on authority lock denies all private projections','reviewer list search, topic and deadline filters before 25/50/100 paging','complete tab totals and stable non-overlapping pages beyond 25 rows','list conflict and current-authority denial without manuscript or private-note projection'],archiveRowsUnchanged:421,archiveChecksumUnchanged:true,productionChanged:false};
   await fs.writeFile('../docs/platform-v1/portal-overview-verification.json',JSON.stringify(receipt,null,2)+'\n');console.log(JSON.stringify(receipt));
   keep=process.argv[2]==='keep';
  }

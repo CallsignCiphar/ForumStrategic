@@ -331,9 +331,11 @@
     {
       "id": "F-d1f86af0",
       "name": "Portal · /portal/reviews/assignment · paper",
-      "status": "queued",
-      "evidence": [],
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01."
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-research-review-frames-verification.json"
+      ],
+      "remaining": "This individual local source state passes its reference, four viewports and scoped native/API stories. Native final binding declarations, physical fullscreen rendering, real providers and whole-platform release remain separate."
     },
     {
       "id": "F-b86eda10",
@@ -447,23 +449,29 @@
     {
       "id": "F-8a2119b6",
       "name": "Portal · notification-preferences · Notification preferences",
-      "status": "in_progress; current responsive captures and source comparison; full state acceptance pending",
-      "evidence": [],
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01."
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-notification-frames-verification.json"
+      ],
+      "remaining": "This exact source state passes the attached four-viewport/native/API evidence. Real provider activation, whole-platform/device/assistive/staging/release acceptance remain separate."
     },
     {
       "id": "F-d7fc0215",
       "name": "Portal · notifications · Notifications",
-      "status": "in_progress; current responsive captures and source comparison; full state acceptance pending",
-      "evidence": [],
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01."
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-notification-frames-verification.json"
+      ],
+      "remaining": "This exact source state passes the attached four-viewport/native/API evidence. Real provider activation, whole-platform/device/assistive/staging/release acceptance remain separate."
     },
     {
       "id": "F-23606152",
       "name": "Portal · overview-approver · Approver overview",
-      "status": "queued",
-      "evidence": [],
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01."
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-research-review-frames-verification.json"
+      ],
+      "remaining": "This individual local source state passes its reference, four viewports and scoped native/API stories. Native final binding declarations, physical fullscreen rendering, real providers and whole-platform release remain separate."
     },
     {
       "id": "F-acf9fd4e",
@@ -477,9 +485,11 @@
     {
       "id": "F-5d934d66",
       "name": "Portal · overview-research · Research Writer overview",
-      "status": "queued",
-      "evidence": [],
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01."
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-research-review-frames-verification.json"
+      ],
+      "remaining": "This individual local source state passes its reference, four viewports and scoped native/API stories. Native final binding declarations, physical fullscreen rendering, real providers and whole-platform release remain separate."
     },
     {
       "id": "F-7f586771",
@@ -547,86 +557,110 @@
     {
       "id": "F-0a7b02b0",
       "name": "Portal · research-editor-revision · Submit research",
-      "status": "queued",
-      "evidence": [],
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01."
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-research-review-frames-verification.json"
+      ],
+      "remaining": "This individual local source state passes its reference, four viewports and scoped native/API stories. Native final binding declarations, physical fullscreen rendering, real providers and whole-platform release remain separate."
     },
     {
       "id": "F-accae92a",
       "name": "Portal · research-status · Research status",
-      "status": "queued",
-      "evidence": [],
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01."
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-research-review-frames-verification.json"
+      ],
+      "remaining": "This individual local source state passes its reference, four viewports and scoped native/API stories. Native final binding declarations, physical fullscreen rendering, real providers and whole-platform release remain separate."
     },
     {
       "id": "F-777fc434",
       "name": "Portal · review-files · Review workspace — Files",
-      "status": "queued",
-      "evidence": [],
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01."
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-research-review-frames-verification.json"
+      ],
+      "remaining": "This individual local source state passes its reference, four viewports and scoped native/API stories. Native final binding declarations, physical fullscreen rendering, real providers and whole-platform release remain separate."
     },
     {
       "id": "F-206a6333",
       "name": "Portal · review-pdf · Review workspace — PDF",
-      "status": "queued",
-      "evidence": [],
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01."
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-research-review-frames-verification.json"
+      ],
+      "remaining": "This individual local source state passes its reference, four viewports and scoped native/API stories. Native final binding declarations, physical fullscreen rendering, real providers and whole-platform release remain separate."
     },
     {
       "id": "F-296a471a",
       "name": "Portal · review-previous · Review workspace — Previous round",
-      "status": "queued",
-      "evidence": [],
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01."
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-research-review-frames-verification.json"
+      ],
+      "remaining": "This individual local source state passes its reference, four viewports and scoped native/API stories. Native final binding declarations, physical fullscreen rendering, real providers and whole-platform release remain separate."
     },
     {
       "id": "F-43c0d593",
       "name": "Portal · reviews · Reviews",
-      "status": "queued",
-      "evidence": [],
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01."
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-research-review-frames-verification.json"
+      ],
+      "remaining": "This individual local source state passes its reference, four viewports and scoped native/API stories. Native final binding declarations, physical fullscreen rendering, real providers and whole-platform release remain separate."
     },
     {
       "id": "F-204a2d33",
       "name": "Portal · submitted-article · Submission received",
-      "status": "queued",
-      "evidence": [],
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01."
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-research-review-frames-verification.json"
+      ],
+      "remaining": "This individual local source state passes its reference, four viewports and scoped native/API stories. Native final binding declarations, physical fullscreen rendering, real providers and whole-platform release remain separate."
     },
     {
       "id": "F-8df53abf",
       "name": "Portal · submitted-report · Submission received",
-      "status": "queued",
-      "evidence": [],
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01."
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-research-review-frames-verification.json"
+      ],
+      "remaining": "This individual local source state passes its reference, four viewports and scoped native/API stories. Native final binding declarations, physical fullscreen rendering, real providers and whole-platform release remain separate."
     },
     {
       "id": "F-7e25bb37",
       "name": "Portal · submitted-research · Submission received",
-      "status": "queued",
-      "evidence": [],
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01."
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-research-review-frames-verification.json"
+      ],
+      "remaining": "This individual local source state passes its reference, four viewports and scoped native/API stories. Native final binding declarations, physical fullscreen rendering, real providers and whole-platform release remain separate."
     },
     {
       "id": "F-2392535c",
       "name": "Public · / · Home",
-      "status": "queued",
-      "evidence": [],
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01."
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-public-frames-verification.json"
+      ],
+      "remaining": "This exact source state passes the attached source/four-viewport/native/HTTP evidence. Real content/provider activation, broader physical/assistive/engine checks and whole-platform release remain separate."
     },
     {
       "id": "F-916b7a28",
       "name": "Public · /410 · 410",
-      "status": "queued",
-      "evidence": [],
-      "remaining": "Shared publication frame and actual fresh-DB410/outage503 are verified; individual variant visual acceptance remains open."
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-public-frames-verification.json"
+      ],
+      "remaining": "This exact source state passes the attached source/four-viewport/native/HTTP evidence. Real content/provider activation, broader physical/assistive/engine checks and whole-platform release remain separate."
     },
     {
       "id": "F-5db3d639",
       "name": "Public · /500 · 500",
-      "status": "queued",
-      "evidence": [],
-      "remaining": "Shared publication frame and actual fresh-DB410/outage503 are verified; individual variant visual acceptance remains open."
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-public-frames-verification.json"
+      ],
+      "remaining": "This exact source state passes the attached source/four-viewport/native/HTTP evidence. Real content/provider activation, broader physical/assistive/engine checks and whole-platform release remain separate."
     },
     {
       "id": "F-f852fb3f",
@@ -695,23 +729,29 @@
     {
       "id": "F-b044178b",
       "name": "Public · /maintenance · Maintenance",
-      "status": "queued",
-      "evidence": [],
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01."
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-public-frames-verification.json"
+      ],
+      "remaining": "This exact source state passes the attached source/four-viewport/native/HTTP evidence. Real content/provider activation, broader physical/assistive/engine checks and whole-platform release remain separate."
     },
     {
       "id": "F-0c6aa9c8",
       "name": "Public · /newsroom · Newsroom",
-      "status": "queued",
-      "evidence": [],
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01."
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-public-frames-verification.json"
+      ],
+      "remaining": "This exact source state passes the attached source/four-viewport/native/HTTP evidence. Real content/provider activation, broader physical/assistive/engine checks and whole-platform release remain separate."
     },
     {
       "id": "F-2a4c0a8d",
       "name": "Public · /newsroom/001-evidence · How to assess open-source evidence",
-      "status": "queued",
-      "evidence": [],
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01."
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-public-frames-verification.json"
+      ],
+      "remaining": "This exact source state passes the attached source/four-viewport/native/HTTP evidence. Real content/provider activation, broader physical/assistive/engine checks and whole-platform release remain separate."
     },
     {
       "id": "F-0d436a68",
@@ -725,44 +765,56 @@
     {
       "id": "F-ce112c56",
       "name": "Public · /reports · report",
-      "status": "queued",
-      "evidence": [],
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01."
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-public-frames-verification.json"
+      ],
+      "remaining": "This exact source state passes the attached source/four-viewport/native/HTTP evidence. Real content/provider activation, broader physical/assistive/engine checks and whole-platform release remain separate."
     },
     {
       "id": "F-a21ea7f2",
       "name": "Public · /reports/category/strategic-assessments · report",
-      "status": "queued",
-      "evidence": [],
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01."
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-public-frames-verification.json"
+      ],
+      "remaining": "This exact source state passes the attached source/four-viewport/native/HTTP evidence. Real content/provider activation, broader physical/assistive/engine checks and whole-platform release remain separate."
     },
     {
       "id": "F-8aea75d3",
       "name": "Public · /reports/maritime-domain-awareness · Report detail",
-      "status": "queued",
-      "evidence": [],
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01."
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-public-frames-verification.json"
+      ],
+      "remaining": "This exact source state passes the attached source/four-viewport/native/HTTP evidence. Real content/provider activation, broader physical/assistive/engine checks and whole-platform release remain separate."
     },
     {
       "id": "F-2ec72860",
       "name": "Public · /research/category/research-papers · Research Papers",
-      "status": "queued",
-      "evidence": [],
-      "remaining": "Source-aligned research card/filter/copy details checked locally; full exact frame and remaining sidebar/source states still require Q01 acceptance."
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-public-frames-verification.json"
+      ],
+      "remaining": "This exact source state passes the attached source/four-viewport/native/HTTP evidence. Real content/provider activation, broader physical/assistive/engine checks and whole-platform release remain separate."
     },
     {
       "id": "F-54de841d",
       "name": "Public · /research/comparative-security-analysis · Research paper detail",
-      "status": "queued",
-      "evidence": [],
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01."
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-public-frames-verification.json"
+      ],
+      "remaining": "This exact source state passes the attached source/four-viewport/native/HTTP evidence. Real content/provider activation, broader physical/assistive/engine checks and whole-platform release remain separate."
     },
     {
       "id": "F-e2de96e4",
       "name": "Public · /research/papers · research",
-      "status": "queued",
-      "evidence": [],
-      "remaining": "Source-aligned research card/filter/copy details checked locally; full exact frame and remaining sidebar/source states still require Q01 acceptance."
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-public-frames-verification.json"
+      ],
+      "remaining": "This exact source state passes the attached source/four-viewport/native/HTTP evidence. Real content/provider activation, broader physical/assistive/engine checks and whole-platform release remain separate."
     },
     {
       "id": "F-581347b4",
@@ -1167,10 +1219,150 @@
       "id": "DF60",
       "description": "Do not swallow Next.js authentication/denial signals into the private-reader fallback; skip preview for former writers and rethrow framework-controlled denial",
       "status": "43 real website/API checks pass, including session deletion while the protected preview waits on its authority lock; no private title/body leaks"
+    },
+    {
+      "id": "DF61",
+      "description": "Research status: restore the source timeline/anonymous decision feedback/saved versions/next-steps order and retain the full manuscript behind an explicit reading control",
+      "status": "Verified locally for the stated normal source/API/native scope in remaining-research-review-frames-verification.json; legal/fullscreen/provider/release exceptions remain explicit"
+    },
+    {
+      "id": "DF62",
+      "description": "Hide edit, duplicate and version-restore affordances after the corresponding writing permission is lost, while preserving authorised retained history and withdrawal rights",
+      "status": "Verified locally for the stated normal source/API/native scope in remaining-research-review-frames-verification.json; legal/fullscreen/provider/release exceptions remain explicit"
+    },
+    {
+      "id": "DF63",
+      "description": "Record review receipts before the automatic decision and preserve insertion order when event timestamps match; use professional timeline labels",
+      "status": "Verified locally for the stated normal source/API/native scope in remaining-research-review-frames-verification.json; legal/fullscreen/provider/release exceptions remain explicit"
+    },
+    {
+      "id": "DF64",
+      "description": "Implement the missing five reviewer KPIs, assigned-only six-state research board, anonymous review activity, current-role task counts and PKT due-week boundaries",
+      "status": "Verified locally for the stated normal source/API/native scope in remaining-research-review-frames-verification.json; legal/fullscreen/provider/release exceptions remain explicit"
+    },
+    {
+      "id": "DF65",
+      "description": "Reviewer workspace: include the manuscript in Files, keep the feedback form reachable beside/below long papers, focus recoverable errors, confirm unsaved navigation and retain edits made during a pending save",
+      "status": "Verified locally for the stated normal source/API/native scope in remaining-research-review-frames-verification.json; legal/fullscreen/provider/release exceptions remain explicit"
+    },
+    {
+      "id": "DF66",
+      "description": "Protected file metadata: show explicit loading/empty/error/retry states, cancel stale requests and return focus after a requested retry",
+      "status": "Verified locally for the stated normal source/API/native scope in remaining-research-review-frames-verification.json; legal/fullscreen/provider/release exceptions remain explicit"
+    },
+    {
+      "id": "DF67",
+      "description": "Complete reviewer-list search/reference, topic/deadline/status filters, complete tab counts, bounded paging and review guidance with current-authority and frozen-conflict checks",
+      "status": "Verified locally for the stated normal source/API/native scope in remaining-research-review-frames-verification.json; legal/fullscreen/provider/release exceptions remain explicit"
+    },
+    {
+      "id": "DF68",
+      "description": "Replace the observed blank native PDF embed with real private raster-page previews, page/zoom/fullscreen controls and original-file reading fallback; recheck authorization after bounded rendering",
+      "status": "Verified locally for the stated normal source/API/native scope in remaining-research-review-frames-verification.json; legal/fullscreen/provider/release exceptions remain explicit"
+    },
+    {
+      "id": "DF69",
+      "description": "Align all four app proxy-body envelopes with documented private-document limits and reject incomplete bodies before storing; verify actual over-10MB valid PDFs end to end",
+      "status": "Verified locally for the stated normal source/API/native scope in remaining-research-review-frames-verification.json; legal/fullscreen/provider/release exceptions remain explicit"
+    },
+    {
+      "id": "DF70",
+      "description": "Use consistent reading typography for plain/rich anonymous review feedback and remove the read-only editor minimum height that created a large empty block",
+      "status": "Verified locally for the stated normal source/API/native scope in remaining-research-review-frames-verification.json; legal/fullscreen/provider/release exceptions remain explicit"
+    },
+    {
+      "id": "DF71",
+      "description": "Keep anonymous reviewer labels stable across rounds and resolve timestamp ties; avoid Reviewer0 for pending blind-staff assignments without exposing identities",
+      "status": "Verified locally for the stated normal source/API/native scope in remaining-research-review-frames-verification.json; legal/fullscreen/provider/release exceptions remain explicit"
+    },
+    {
+      "id": "DF72",
+      "description": "Restore anonymous current-round decision feedback and the required point-by-point response at the start of research revision details; link later steps back, retain private response PDF and correct validation focus",
+      "status": "Verified locally for the stated normal source/API/native scope in remaining-research-review-frames-verification.json; legal/fullscreen/provider/release exceptions remain explicit"
+    },
+    {
+      "id": "DF73",
+      "description": "Implement complete protected article/report/research submission receipts, current metadata and truthful stage guidance; retain guarded legacy links and support automatic re-review resubmissions",
+      "status": "Verified locally for the stated normal source/API/native scope in remaining-research-review-frames-verification.json; legal/fullscreen/provider/release exceptions remain explicit"
+    },
+    {
+      "id": "DF74",
+      "description": "Keep the research step URL in sync when validation jumps back to a required field, so reload retains the corrected step and focus target",
+      "status": "Verified locally for the stated normal source/API/native scope in remaining-research-review-frames-verification.json; legal/fullscreen/provider/release exceptions remain explicit"
+    },
+    {
+      "id": "DF75",
+      "description": "Make the wrapped receipt status link a complete44px touch target and use a fresh protected navigation; keyboard/server checks isolated the pointer hit-area issue",
+      "status": "Verified locally for the stated normal source/API/native scope in remaining-research-review-frames-verification.json; legal/fullscreen/provider/release exceptions remain explicit"
+    },
+    {
+      "id": "DF76",
+      "description": "Prevent reviewer tab labels shrinking below their text and retain the complete selected tab inside the horizontal viewport after resize",
+      "status": "Verified locally for the stated normal source/API/native scope in remaining-research-review-frames-verification.json; legal/fullscreen/provider/release exceptions remain explicit"
+    },
+    {
+      "id": "DF77",
+      "description": "Keep Save, Preview, submission confirmation and research-step actions unavailable until every private-file upload settles; retain previous attachments on cancellation and warn before leaving an active upload.",
+      "status": "Verified locally for the stated native/API/reference scope in remaining-public-frames-verification.json; provider/physical/production release gates remain separate"
+    },
+    {
+      "id": "DF78",
+      "description": "Issue new ART/REP/RES-YYYY-NNNNN submission references from the existing atomic sequence and PKT year; preserve every prior reference and idempotent draft retry.",
+      "status": "Verified locally for the stated native/API/reference scope in remaining-public-frames-verification.json; provider/physical/production release gates remain separate"
+    },
+    {
+      "id": "DF79",
+      "description": "Restore Reports hero actions, Featured→Categories→Latest reports hierarchy, category link affordances and family-specific filter labels.",
+      "status": "Verified locally for the stated native/API/reference scope in remaining-public-frames-verification.json; provider/physical/production release gates remain separate"
+    },
+    {
+      "id": "DF80",
+      "description": "Keep all latest results visible when the only item is featured; clamp research featured abstracts and restore the research library/category coverage-map sidebar.",
+      "status": "Verified locally for the stated native/API/reference scope in remaining-public-frames-verification.json; provider/physical/production release gates remain separate"
+    },
+    {
+      "id": "DF81",
+      "description": "Scope measured most-read ranking by publication family and category before the ranking limit and after current-visibility recheck; validate duplicate/invalid scope queries.",
+      "status": "Verified locally for the stated native/API/reference scope in remaining-public-frames-verification.json; provider/physical/production release gates remain separate"
+    },
+    {
+      "id": "DF82",
+      "description": "Restore the white newsroom heading and regional/coverage context sidebar on the stream and detail pages; retain one authoritative update and real related coverage rather than duplicate example feed text.",
+      "status": "Verified locally for the stated native/API/reference scope in remaining-public-frames-verification.json; provider/physical/production release gates remain separate"
+    },
+    {
+      "id": "DF83",
+      "description": "Include actual abstract/keywords/authors/findings/references/statements/files/peer-review/licence sections in reader contents; reserve section IDs against manuscript collisions, shorten repeated research standfirst, show truthful review dates/category and use the specified reading typography.",
+      "status": "Verified locally for the stated native/API/reference scope in remaining-public-frames-verification.json; provider/physical/production release gates remain separate"
+    },
+    {
+      "id": "DF84",
+      "description": "Keep failure-screen eyebrow and heading clear of the sticky header after programmatic focus; use the shared publication shell for maintenance with emergency-only content fallback, optional measurement disabled and truthful retry/staff access.",
+      "status": "Verified locally for the stated native/API/reference scope in remaining-public-frames-verification.json; provider/physical/production release gates remain separate"
+    },
+    {
+      "id": "DF85",
+      "description": "Request measured weekly regional context on newsroom detail, even when no other updates exist; label related research by its actual publication family rather than the legacy Report format.",
+      "status": "Verified locally for the stated native/API/reference scope in remaining-public-frames-verification.json; provider/physical/production release gates remain separate"
+    },
+    {
+      "id": "DF86",
+      "description": "Restore actual PKT Today/Earlier notification groups, protected delivery address and locked mandatory switches; prevent silent loss on preference links/Cancel/back and recognise a reverted switch as clean. Editorial-only digest follows FRD rather than the demonstration writer toggle.",
+      "status": "Verified locally by individual source/four-viewport/native/race/API evidence in remaining-notification-frames-verification.json"
+    },
+    {
+      "id": "DF87",
+      "description": "Keep notification date headings at the specified small sans scale despite workspace heading styles, focus the explicit stale-reload acknowledgement, and ignore read-state refreshes that finish after navigation changes the selected view.",
+      "status": "Verified locally by individual source/four-viewport/native/race/API evidence in remaining-notification-frames-verification.json"
+    },
+    {
+      "id": "DF88",
+      "description": "Keep notification email controls ahead of the secondary explanation card when the desktop sidebar stacks at tablet width, matching the phone reading/action order.",
+      "status": "Verified in349 native four-viewport preference captures; actual768px settings precede the secondary card, with zero root overflow and no small phone controls"
     }
   ],
   "blockers": [],
-  "updatedAt": "2026-10-20T21:45:18.340401+00:00",
+  "updatedAt": "2026-10-21T01:06:19.929968+00:00",
   "verification": {
     "rankingScope": 37,
     "existingReadership": 266,
@@ -1187,7 +1379,7 @@
     "profiles": 166,
     "profilePreviewProjection": 30,
     "allFourTypes": true,
-    "currentAcceptance": "72 accepted/1 override/58 Open",
+    "currentAcceptance": "98 accepted/1 override/32 Open",
     "productionChanged": false,
     "analyticsDesignApi": 71,
     "analyticsSummary": 62,
@@ -1197,14 +1389,30 @@
     "savedTableViews": 743,
     "contributorOverviewApi": 73,
     "submissionListDesignApi": 94,
-    "privateReaderHttp": 43,
+    "privateReaderHttp": 45,
     "securityHeaders": 269,
     "combinedRegression": "design-checkpoint-regression-verification.json",
-    "fixtureCleanup": "design-checkpoint-cleanup-verification.json"
+    "fixtureCleanup": "research-public-fixture-cleanup-verification.json; notification fixture generations also removed; application fixtures remain active",
+    "lifecycleApi": 720,
+    "reviewerOverviewAndListApi": 190,
+    "privateDocumentsApi": 144,
+    "identityReviewRegression": 93,
+    "largeUploadIngressApi": 24,
+    "protectedReceiptHttp": 82,
+    "archiveChecksum": "21dcaaaa3dc99f3940f35f8deb3b2297",
+    "renderedPublicationHttp": 98,
+    "rankingScopeApi": 77,
+    "newReferenceApi": 27,
+    "allFourTypechecks": true,
+    "nativeFileGuardCancelRetry": true,
+    "nativeCitationCopyDownload": true,
+    "realOutageRetry": true,
+    "realGoneHttp": 410,
+    "currentCheckpoint": "research-public-notification-checkpoint-verification.json"
   },
   "current": {
-    "accepted": 72,
+    "accepted": 98,
     "intentionalOverride": 1,
-    "open": 58
+    "open": 32
   }
 }

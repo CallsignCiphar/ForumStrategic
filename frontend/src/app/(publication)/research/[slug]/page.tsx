@@ -22,8 +22,6 @@ export default async function ResearchPaperPage({params}: Props) {
   const canonicalPath = "/research/"+p.slug;
   return <ArticleReader article={a} canonicalPath={canonicalPath} publicationKind="research" label={p.researchType}
     extraTools={<CitationMenu retracted={!!a.retraction} record={a.publication} title={p.title} author={p.author.name} authors={a.publication?.authors.map(a=>a.name)} date={p.publishedAt} url={siteUrl(canonicalPath)}/>}
-    bodyIntro={<section className="research-record" aria-label="Publication record"><h2>Abstract</h2><p>{p.abstract || p.summary}</p><dl>
-      {p.receivedAt && <div><dt>Received</dt><dd><PublicationDate value={p.receivedAt}/></dd></div>}{p.acceptedAt && <div><dt>Accepted</dt><dd><PublicationDate value={p.acceptedAt}/></dd></div>}<div><dt>Published</dt><dd><PublicationDate value={p.publishedAt}/></dd></div>
-      </dl>{p.reviewerCount>0 && <p>This publication completed double-blind review by {p.reviewerCount} {p.reviewerCount===1?"reviewer":"reviewers"} before editorial approval.</p>}</section>}
+    bodyIntro={<section className="research-record" aria-label="Publication record"><h2>Abstract</h2><p>{p.abstract || p.summary}</p></section>}
   />;
 }

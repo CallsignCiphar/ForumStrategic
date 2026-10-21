@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-10-20T21:39:23.769Z",
+  "checkedAt": "2026-10-21T00:01:08.754Z",
   "passed": true,
-  "checks": 37,
+  "checks": 77,
   "scope": "Local API route boundary and server functions",
   "archiveRows": 421,
   "archiveChecksumUnchanged": true,
@@ -12,7 +12,9 @@
     "no private counts",
     "draft/retracted/future/current removal exclusions",
     "query validation CORS no-store",
-    "global ranking compatibility"
+    "global ranking compatibility",
+    "family and canonical hierarchical category before ranking limits",
+    "kind/category query validation and current removal recheck"
   ],
   "remaining": [
     "Rendered sidebar and production-build HTTP acceptance"

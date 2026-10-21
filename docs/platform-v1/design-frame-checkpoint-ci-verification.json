@@ -1,0 +1,89 @@
+{
+  "checkedAt": "2026-10-20T22:06:01.894174+00:00",
+  "passed": true,
+  "implementationCommit": "0c1def67cdb1ee7b5709fd964af1bfd572e3ad98",
+  "branch": "Yaseen/platform-v1",
+  "pullRequest": "https://github.com/yaseenayub97/ForumStrategic/pull/1",
+  "runs": [
+    {
+      "event": "push",
+      "runId": 39503221497,
+      "url": "https://github.com/yaseenayub97/ForumStrategic/actions/runs/39503221497",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "conclusion": "success",
+          "name": "containers (backend)",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "containers (portal)",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "containers (frontend)",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "verify",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "containers (cms)",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "PSF required checks",
+          "status": "completed"
+        }
+      ]
+    },
+    {
+      "event": "pull_request",
+      "runId": 39503229639,
+      "url": "https://github.com/yaseenayub97/ForumStrategic/actions/runs/39503229639",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "conclusion": "success",
+          "name": "containers (backend)",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "containers (portal)",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "containers (frontend)",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "verify",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "containers (cms)",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "PSF required checks",
+          "status": "completed"
+        }
+      ]
+    }
+  ],
+  "productionChanged": false,
+  "merged": false,
+  "automaticReleaseEnabled": false,
+  "remaining": "Later local research status/reviewer work requires its own validation and CI; no staged/production acceptance is implied."
+}

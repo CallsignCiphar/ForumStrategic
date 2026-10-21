@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-10-20T22:52:17.824Z",
+  "passed": true,
+  "checks": 24,
+  "environment": "isolated local production builds, psf_platform_v1",
+  "ingresses": [
+    "API4000",
+    "website3001",
+    "retained Portal3002",
+    "retained CMS3003"
+  ],
+  "actualPdfInputBytes": 12588020,
+  "verified": "Every ingress stored the complete declared byte count and exact SHA256; real ClamAV and PDF processing produced two ready pages.",
+  "incompleteDeclaredBodyDenied": true,
+  "perPurposeLimitsRetained": true,
+  "archiveRowsUnchanged": 421,
+  "archiveChecksumUnchanged": true,
+  "productionChanged": false
+}

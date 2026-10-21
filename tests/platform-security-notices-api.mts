@@ -1,3 +1,4 @@
+import {cleanupTestMailpit} from './test-mailpit-cleanup.mts';
 /** Mandatory security notices and session-race acceptance: isolated local DB/Mailpit only. */
 import assert from 'node:assert/strict';
 import {randomBytes,randomUUID,createHash} from 'node:crypto';
@@ -69,5 +70,6 @@ try{
 }finally{
  await lock.query('rollback').catch(()=>{});
  for(const u of users){await db.query('delete from users where id=$1',[u.id]);await db.query('delete from email_outbox where "to"=$1',[u.email]);}
+ await cleanupTestMailpit(users.map(user=>user.email));
  await db.end();await lock.end();const {pool}=await import('../backend/src/db/client.ts');await pool.end();
 }

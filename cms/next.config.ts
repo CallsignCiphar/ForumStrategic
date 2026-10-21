@@ -2,6 +2,8 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Preserve complete bodies for the documented 50 MB report upload; route limits still apply.
+  experimental: { proxyClientMaxBodySize: "52mb" },
   transpilePackages: ["@psf/editor"],
   async rewrites() {
     const api = (process.env.API_URL || "http://localhost:4000").replace(/\/+$/, "");

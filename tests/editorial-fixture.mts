@@ -26,7 +26,13 @@ export class EditorialFixture {
  async cleanup(){
   for(const c of this.categories.values()){await this.db.query('delete from taxonomy_aliases where category_id=$1',[c.id]);await this.db.query('delete from taxonomy_categories where id=$1',[c.id]);}
   for(const id of this.fileIds){await this.db.query('delete from private_files where id=$1',[id]);await fs.rm(path.resolve(process.env.MEDIA_DIR||'../media','documents',id),{recursive:true,force:true});}
-  for(const id of this.mediaIds)await this.db.query('delete from media where id=$1',[id]);for(const key of this.keys)await fs.unlink(path.resolve(process.env.MEDIA_DIR||'../media',key)).catch(()=>{});
+  const mediaRoot=path.resolve(process.env.MEDIA_DIR||'../media'),ownedKeys=new Set(this.keys);
+  for(const id of this.mediaIds){
+   const rows=(await this.db.query('select storage_key key from media where id=$1 union select file_key key from media where id=$1 union select file_key key from media_versions where media_id=$1',[id])).rows;
+   for(const row of rows)if(row.key){ownedKeys.add(row.key);ownedKeys.add(row.key.replace(/^private\//,''));}
+   await this.db.query('delete from media where id=$1',[id]);
+  }
+  for(const key of ownedKeys){const full=path.resolve(mediaRoot,key);assert.ok(full.startsWith(mediaRoot+path.sep),'Owned fixture media must remain inside MEDIA_DIR');await fs.unlink(full).catch(error=>{if(error.code!=='ENOENT')throw error;});}
  }
  async close(){if(this.storage&&!this.storage.pool.ended)await this.storage.pool.end();}
 }

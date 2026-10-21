@@ -33,9 +33,9 @@ async function draft(actor:Actor,type='Analysis',details:object={}){
 }
 const scores={originality:4,methodology:4,evidence:4,clarity:4,relevance:4};
 const feedback='Please clarify the research methods, explain the selection of evidence, and respond to each point with supporting references and a clear rationale.';
-async function submitReview(id:string,actor:Actor,recommendation:string){
+async function submitReview(id:string,actor:Actor,recommendation:string,authorFeedback=feedback){
  const r=(await request('/reviews/'+id,200,actor)).review;
- await request('/reviews/'+id,200,actor,'POST',{action:'submit',draftRevision:r.draftRevision,commentsDoc:r.commentsDoc||undefined,passageComments:r.passageComments,recommendation,commentsToAuthor:feedback,commentsToEditor:'PRIVATE_EDITOR_ONLY',scores,declaration:true});
+ await request('/reviews/'+id,200,actor,'POST',{action:'submit',draftRevision:r.draftRevision,commentsDoc:r.commentsDoc||undefined,passageComments:r.passageComments,recommendation,commentsToAuthor:authorFeedback,commentsToEditor:'PRIVATE_EDITOR_ONLY',scores,declaration:true});
 }
 const before=await baseline();
 try{
@@ -45,7 +45,7 @@ try{
  }
  const author=await fixture(['articles.submit','reports.submit','research.submit']),other=await fixture(['articles.submit']);
  const editor=await fixture(['articles.view_all','articles.decide','articles.delete','reports.view_all','reports.delete','research.view_all','research.screen','research.assign','research.final_decide','research.publish','research.delete','research.see_identities']);
- const final=await fixture(['research.view_all','research.final_decide','research.publish']);
+ const final=await fixture(['research.view_all','research.final_decide','research.publish']),blindStaff=await fixture(['research.view_all']);
  const reviewers=await Promise.all([1,2,3].map(()=>fixture(['research.review'])));
  // Direct routes and object identifiers cannot substitute for permission, MFA or an active session.
  const id=await draft(author);await request('/submissions/'+id,401);await request('/submissions/'+id,404,other);
@@ -198,7 +198,10 @@ try{
  await request('/submissions/'+good.sid+'/actions',403,editor,'POST',{action:'approve'});
  await request('/submissions/'+good.sid+'/actions',200,final,'POST',{action:'approve'});
  // Automatic revision outcome then a fresh invitation for each eligible prior reviewer.
- const revised=await reviewedPaper(['minor_revisions','accept']);s=await state(revised.sid,author);assert.equal(s.status,'revisions_requested');checks++;
+ const revised=await reviewedPaper(['minor_revisions','accept']);for(let index=0;index<revised.assignments.length;index++)await db.query("update review_assignments set created_at=now()-$2*interval '1 hour' where id=$1",[revised.assignments[index].id,3-index]);s=await state(revised.sid,author);assert.equal(s.status,'revisions_requested');checks++;const firstRoundLabels=[s.reviews.find((row:any)=>row.recommendation==='minor_revisions').label,s.reviews.find((row:any)=>row.recommendation==='accept').label];
+ const orderedTimeline=(await state(revised.sid,author)).events;assert.ok(orderedTimeline.findLastIndex((event:any)=>event.kind==='review_submit')<orderedTimeline.findIndex((event:any)=>event.kind==='revisions_requested'),'All review receipts precede the resulting revision decision');checks++;
+ await db.query("update submission_events set created_at='2026-10-01T00:00:00Z' where submission_id=$1",[revised.sid]);
+ const tiedTimeline=(await state(revised.sid,author)).events;assert.deepEqual(tiedTimeline.map((event:any)=>event.kind),orderedTimeline.map((event:any)=>event.kind),'Equal transaction timestamps preserve the actual recorded workflow order');checks++;
  assert.ok(!JSON.stringify(s).includes('PRIVATE_EDITOR_ONLY'));for(const reviewer of reviewers)assert.ok(!JSON.stringify(s).includes(reviewer.email));checks+=4;
  await request('/submissions/'+revised.sid,200,author,'PATCH',{editRevision:s.editRevision,body:completeText('The revised version explains the selection method and evaluation. '.repeat(70),3000),saveKind:'manual'});
  s=await state(revised.sid,author);await request('/submissions/'+revised.sid+'/actions',400,author,'POST',{action:'resubmit',editRevision:s.editRevision});
@@ -211,9 +214,9 @@ try{
   const assignment=next.find((a:any)=>a.reviewer_id===reviewer.id);
   const view=await request('/reviews/'+assignment.id,200,reviewer);assert.equal(view.previousRound.version,1);assert.ok(view.responseToReviewers.includes('clarified'));checks+=2;
   for(const forbidden of [author.email,author.id,'PRIVATE_EDITOR_ONLY',reviewers.find(u=>u.id!==reviewer.id)!.email]){assert.ok(!JSON.stringify(view).includes(forbidden),'Blind previous-round DTO leaked a restricted field');checks++;}
-  await request('/reviews/'+assignment.id,200,reviewer,'POST',{action:'accept',declaration:true});await submitReview(assignment.id,reviewer,'accept');
+  await db.query("update review_assignments set created_at=now()-$2*interval '1 second' where id=$1",[assignment.id,reviewers.indexOf(reviewer)+1]);await request('/reviews/'+assignment.id,200,reviewer,'POST',{action:'accept',declaration:true});await submitReview(assignment.id,reviewer,'accept','Returning reviewer '+reviewers.indexOf(reviewer)+': '+feedback);
  }
- assert.equal((await state(revised.sid,author)).status,'awaiting_approval');checks++;
+ const returnedReviews=await state(revised.sid,author);assert.equal(returnedReviews.status,'awaiting_approval');checks++;for(let index=0;index<2;index++){assert.equal(returnedReviews.reviews.find((row:any)=>row.commentsToAuthor.startsWith('Returning reviewer '+index+':')).label,firstRoundLabels[index],'A returning reviewer keeps the same anonymous label even when next-round invitation order changes');checks++;}
  const pdfRound=await reviewedPaper(['minor_revisions','accept']);s=await state(pdfRound.sid,author);
  const responseFileId=await resources.document(author,'research_response');
  await request('/submissions/'+pdfRound.sid,200,author,'PATCH',{editRevision:s.editRevision,body:completeText('The revised manuscript addresses the reviewer comments in the attached response.',3000),details:{...s.details,responseToReviewers:'',responseFileId},saveKind:'manual'});
@@ -235,6 +238,7 @@ try{
  const toolsPaper=await draft(author,'Research paper');await request('/submissions/'+toolsPaper+'/actions',200,author,'POST',{action:'submit',declaration:true});
  const first=(await request('/submissions/'+toolsPaper+'/reviewers',201,editor,'POST',{reviewerId:reviewers[0].id})).assignment;
  const second=(await request('/submissions/'+toolsPaper+'/reviewers',201,editor,'POST',{reviewerId:reviewers[1].id})).assignment;
+ const blindPending=(await state(toolsPaper,blindStaff)).reviews;assert.equal(blindPending.length,2);assert.ok(blindPending.every((row:any)=>/^Reviewer [1-9]\d*$/.test(row.label)));assert.equal(new Set(blindPending.map((row:any)=>row.label)).size,2);for(const reviewer of reviewers)assert.ok(!JSON.stringify(blindPending).includes(reviewer.email));checks+=6;
  const remind='/submissions/'+toolsPaper+'/reviewers/'+first.id+'/remind';
  await request(remind,403,author,'POST',{});await request(remind,200,editor,'POST',{});await request(remind,409,editor,'POST',{});
  await request('/submissions/'+toolsPaper+'/reviewers/'+good.assignments[0].id+'/remind',404,editor,'POST',{});

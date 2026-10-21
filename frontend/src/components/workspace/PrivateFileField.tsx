@@ -1,6 +1,7 @@
 "use client";
-import { useEffect, useId, useRef, useState } from "react";
+import { useContext, useEffect, useId, useRef, useState } from "react";
 import "@/styles/documents.css";
+import {PrivateUploadContext} from "./PrivateUploadBoundary";
 import {Upload} from "lucide-react";
 import { accountApi } from "@/lib/auth-client";
 export type DocumentFile = { id:string; purpose:string; name:string; mime:string; bytes:number; pageCount:number|null; status:string; error:string|null; authorMetadataWarning:boolean; url:string|null; deleteAfter?:string|null };
@@ -20,32 +21,34 @@ export const fileSize=(bytes:number)=>bytes>=1024*1024?(bytes/1024/1024).toFixed
 export function FileStatus({file}:{file:DocumentFile}){
  return <div className="document-status"><strong>{file.name}</strong><span>{fileSize(file.bytes)}{file.pageCount?` · ${file.pageCount} ${file.pageCount===1?"page":"pages"}`:""}</span>{file.status==="processing"?<p role="status">Processing · checking the file before it can be opened.</p>:file.status==="rejected"?<p className="auth-error" role="alert">{file.error||"This file could not be accepted. Upload a new copy."}</p>:file.url?<a className="document-open" href={file.url} target="_blank" rel="noopener noreferrer">Open document <span className="sr-only">in a new tab</span> ↗</a>:null}{file.deleteAfter&&<p>Available until {new Intl.DateTimeFormat("en-GB",{dateStyle:"medium",timeZone:"Asia/Karachi"}).format(new Date(file.deleteAfter))}. Then removed under the document retention policy.</p>}{file.authorMetadataWarning&&<p className="document-warning">Your name was found in the PDF’s author metadata. That metadata has been removed from the viewing copy. Check the page contents and references for identifying details too.</p>}</div>;
 }
-export function PrivateFileField({purpose,value,onChange,label,removable=false,uploadPath="/me/files",onUploading,disabled=false,allowRemove=true}:{purpose:FilePurpose;value?:string|null;onChange:(id:string|null)=>void;label?:string;removable?:boolean;uploadPath?:string;onUploading?:(busy:boolean)=>void;disabled?:boolean;allowRemove?:boolean}){
+export function PrivateFileField({purpose,value,onChange,label,removable=false,uploadPath="/me/files",onUploading,disabled=false,allowRemove=true,dropzone=false}:{purpose:FilePurpose;value?:string|null;onChange:(id:string|null)=>void;label?:string;removable?:boolean;uploadPath?:string;onUploading?:(busy:boolean)=>void;disabled?:boolean;allowRemove?:boolean;dropzone?:boolean}){
+ const trackUpload=useContext(PrivateUploadContext);
  const rule=rules[purpose],uid=useId(),[file,setFile]=useState<DocumentFile|null>(null),[error,setError]=useState(""),[progress,setProgress]=useState<number|null>(null),[loading,setLoading]=useState(false),[retry,setRetry]=useState(0),request=useRef<XMLHttpRequest|null>(null),input=useRef<HTMLInputElement>(null);
  useEffect(()=>{let active=true,timer:ReturnType<typeof setTimeout>|undefined;setFile(null);setError("");setLoading(false);if(!value)return;
   const load=async()=>{setLoading(true);try{const result=await accountApi<{file:DocumentFile}>("/files/"+value);if(active){setFile(result.file);if(result.file.status==="processing")timer=setTimeout(load,5000);}}catch(e){if(active)setError((e as Error).message);}finally{if(active)setLoading(false);}};void load();return()=>{active=false;clearTimeout(timer);};
  },[value,retry]);
- useEffect(()=>()=>request.current?.abort(),[]);
- useEffect(()=>{onUploading?.(progress!==null);return()=>{onUploading?.(false);};},[progress,onUploading]);
+ useEffect(()=>()=>{request.current?.abort();trackUpload?.(uid,false);},[trackUpload,uid]);
+ const uploading=progress!==null;
+ useEffect(()=>{onUploading?.(uploading);return()=>{onUploading?.(false);};},[uploading,onUploading]);
  const upload=(selected:File)=>{
-  if(disabled)return;
+  if(disabled||request.current)return;
   const ext=selected.name.split(".").pop()?.toLowerCase();
   if(!ext||!rule.extensions.includes(ext==="jpeg"?"jpg":ext)){setError("Choose a "+rule.extensions.join(", ").toUpperCase()+" file.");return;}
   if(!selected.size||selected.size>rule.max*1024*1024){setError(`Choose a non-empty file of ${rule.max} MB or smaller.`);return;}
-  setError("");setProgress(0);const xhr=new XMLHttpRequest();request.current=xhr;
+  setError("");setProgress(0);trackUpload?.(uid,true);const finish=()=>{setProgress(null);request.current=null;trackUpload?.(uid,false);};const xhr=new XMLHttpRequest();request.current=xhr;
   xhr.open("POST","/api/v1"+uploadPath);xhr.timeout=180000;xhr.setRequestHeader("Content-Type","application/octet-stream");xhr.setRequestHeader("X-Upload-Purpose",purpose);xhr.setRequestHeader("X-File-Name",encodeURIComponent(selected.name));
   xhr.upload.onprogress=e=>{if(e.lengthComputable)setProgress(Math.round(e.loaded/e.total*100));};
-  xhr.onload=()=>{setProgress(null);request.current=null;let result:{file?:DocumentFile;error?:{message:string}};try{result=JSON.parse(xhr.responseText);}catch{setError("The upload could not be completed. Try again.");return;}if(xhr.status>=200&&xhr.status<300&&result.file){setFile(result.file);onChange(result.file.id);}else setError(result.error?.message||"The upload could not be completed. Try again.");};
-  xhr.onerror=()=>{request.current=null;setError("The upload was interrupted. Check your connection and try again.");setProgress(null);};xhr.ontimeout=xhr.onerror;xhr.onabort=()=>{request.current=null;setProgress(null);};xhr.send(selected);
+  xhr.onload=()=>{try{let result:{file?:DocumentFile;error?:{message:string}};try{result=JSON.parse(xhr.responseText);}catch{setError("The upload could not be completed. Try again.");return;}if(xhr.status>=200&&xhr.status<300&&result.file){setFile(result.file);onChange(result.file.id);}else setError(result.error?.message||"The upload could not be completed. Try again.");}finally{finish();}};
+  xhr.onerror=()=>{setError("The upload was interrupted. Check your connection and try again.");finish();};xhr.ontimeout=xhr.onerror;xhr.onabort=finish;try{xhr.send(selected);}catch{setError("The upload could not be started. Try again.");finish();}
  };
- const applicationFile=purpose==="application_id"||purpose==="application_writing_sample";
+ const applicationFile=purpose==="application_id"||purpose==="application_writing_sample",useDropzone=applicationFile||dropzone;
  const help=<p className="editor-help" id={uid+"-help"}>{rule.help} {rule.extensions.join(", ").toUpperCase()} · max {rule.max} MB.</p>;
  const fileInput=<input ref={input} id={uid} type="file" accept={rule.extensions.map(e=>"."+e).join(",")+(rule.extensions.includes("jpg")?",.jpeg":"")} aria-invalid={!!error||undefined} aria-describedby={[uid+"-help",error?uid+"-error":null].filter(Boolean).join(" ")} disabled={disabled||progress!==null} onChange={e=>{if(e.target.files?.[0])upload(e.target.files[0]);e.target.value="";}}/>;
  return <div className={"private-file-field"+(applicationFile?" application-file-field":"")} onDragOver={e=>e.preventDefault()} onDrop={e=>{e.preventDefault();if(!disabled&&progress===null&&e.dataTransfer.files[0])upload(e.dataTransfer.files[0]);}}>
   <label className="document-label" htmlFor={uid}>{label||rule.label}</label>
-  {!applicationFile&&help}
-  {applicationFile?<div className="application-file-dropzone">{fileInput}<span aria-hidden="true"><Upload size={18} strokeWidth={1.5}/>Choose file or drag and drop</span></div>:fileInput}
-  {applicationFile&&help}
+  {!useDropzone&&help}
+  {useDropzone?<div className="application-file-dropzone">{fileInput}<span aria-hidden="true"><Upload size={18} strokeWidth={1.5}/>Choose file or drag and drop</span></div>:fileInput}
+  {useDropzone&&help}
   {progress!==null&&<div className="document-progress" role="status"><label htmlFor={uid+"-progress"}>Uploading {progress}%</label><progress id={uid+"-progress"} max={100} value={progress}/><button type="button" className="btn btn-ghost" onClick={()=>request.current?.abort()}>Cancel upload</button></div>}
   {file?<FileStatus file={file}/>:loading&&<p role="status">Loading file details…</p>}
   {allowRemove&&(value||removable)&&<button type="button" className="btn btn-ghost" disabled={disabled||progress!==null} onClick={()=>{onChange(null);input.current?.focus();}}>Remove file</button>}
@@ -53,7 +56,11 @@ export function PrivateFileField({purpose,value,onChange,label,removable=false,u
  </div>;
 }
 export function PrivateFileList({ids}:{ids:string[]}){
- const [files,setFiles]=useState<DocumentFile[]>([]),[error,setError]=useState("");const key=ids.join(",");
- useEffect(()=>{let active=true;setFiles([]);setError("");Promise.all(key.split(",").filter(Boolean).map(id=>accountApi<{file:DocumentFile}>("/files/"+id))).then(items=>{if(active)setFiles(items.map(x=>x.file));}).catch(e=>{if(active)setError(e.message);});return()=>{active=false;};},[key]);
- return <div className="document-list">{files.map(f=><FileStatus key={f.id} file={f}/>)}{error&&<p role="alert" className="auth-error">{error}</p>}</div>;
+ const [files,setFiles]=useState<DocumentFile[]>([]),[error,setError]=useState(""),[loading,setLoading]=useState(true),[attempt,setAttempt]=useState(0),notice=useRef<HTMLParagraphElement>(null),list=useRef<HTMLDivElement>(null);const key=ids.filter(Boolean).join(",");
+ useEffect(()=>{const controller=new AbortController();setFiles([]);setError("");setLoading(true);const signal=AbortSignal.any([controller.signal,AbortSignal.timeout(20000)]);
+  void Promise.all(key.split(",").filter(Boolean).map(id=>accountApi<{file:DocumentFile}>("/files/"+id,'GET',undefined,signal))).then(items=>{if(!controller.signal.aborted){setFiles(items.map(item=>item.file));setLoading(false);if(attempt)requestAnimationFrame(()=>list.current?.querySelector<HTMLElement>('a,button')?.focus());}}).catch(e=>{if(!controller.signal.aborted){setError(signal.aborted?'The file check took too long. Try again.':e instanceof Error?e.message:'The file details could not be loaded.');setLoading(false);}});
+  return()=>controller.abort();
+ },[key,attempt]);
+ useEffect(()=>{if(error&&attempt)notice.current?.focus();},[error,attempt]);
+ return <div ref={list} className="document-list" aria-busy={loading}>{loading&&<p role="status">Loading file details…</p>}{files.map(file=><FileStatus key={file.id} file={file}/>)}{!loading&&!error&&!files.length&&<p>No attached files.</p>}{error&&<div className="auth-error"><p ref={notice} tabIndex={-1} role="alert">{error}</p><button type="button" className="btn btn-outline" onClick={()=>setAttempt(value=>value+1)}>Try loading files again</button></div>}</div>;
 }

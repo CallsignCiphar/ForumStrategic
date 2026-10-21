@@ -52,6 +52,8 @@ export async function readUpload(req: Request, max: number) {
   const chunks: Uint8Array[] = []; let size = 0;
   try { for (;;) { const { done, value } = await reader.read(); if (done) break; size += value.length; if (size > max) { await reader.cancel(); throw new HttpError(413, "too_large", "This file exceeds the size limit."); } chunks.push(value); } }
   finally { reader.releaseLock(); }
+  const declared=req.headers.get("content-length");
+  if(declared!==null&&Number(declared)!==size)throw bad("The file upload was incomplete. Try uploading it again.","file");
   return Buffer.concat(chunks, size);
 }
 export async function storePrivateFile(req: Request, u: AuthUser, purpose: FilePurpose, name: string) {

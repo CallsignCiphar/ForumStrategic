@@ -334,3 +334,15 @@ export type ContributorReadership={
  countries:{code:string;name:string;reads:number}[];countryReads:number;
  measurement:string;
 };
+
+export type PortalReviewSummary={
+ assigned:number;pending:number;invitations:number;accepted:number;completed:number;
+ completionDays:number|null;completionSamples:number;dueThisWeek:number;
+ period:{from:string;to:string;timezone:'Asia/Karachi'};
+ pipeline:Record<'submitted'|'screening'|'under_review'|'changes_requested'|'awaiting_approval'|'published',number>;
+ activity:{id:string;assignmentId:string;title:string;kind:'review_invite'|'review_accept'|'review_submit';at:string}[];
+};
+
+/** Reviewer-owned list projection. Author identities, manuscript bodies and private notes are excluded. */
+export type ReviewListingRow={id:string;status:string;round:number;version:number;createdAt:string;acceptedAt:string|null;dueAt:string|null;submittedAt:string|null;recommendation:string|null;availability:{state:string;canOpen:boolean;canRespond:boolean;reason:string|null};submission:{id:string;code:string;title:string;type:string;abstract:string;areaTopic:string}};
+export type ReviewListing={reviews:ReviewListingRow[];total:number;page:number;pageSize:number;pageCount:number;counts:Record<string,number>;filters:{q:string;topic:string;due:string;status:string};topics:string[];timezone:'Asia/Karachi'};

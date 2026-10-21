@@ -1112,8 +1112,8 @@
       "name": "Portal \u00b7 /portal/reviews/assignment \u00b7 paper",
       "module": "K5",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented data/accessibility exceptions",
+      "remaining": "This individual local source state passes its reference, four viewports and scoped native/API stories. Native final binding declarations, physical fullscreen rendering, real providers and whole-platform release remain separate.",
       "packages": [
         "R03",
         "R04"
@@ -1124,7 +1124,11 @@
         "portal-overview-verification.json",
         "research-browser-verification.json",
         "submission-browser-verification.json",
-        "research-build-verification.json"
+        "research-build-verification.json",
+        "remaining-research-review-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-research-review-frames-verification.json"
       ]
     },
     {
@@ -1440,8 +1444,8 @@
       "name": "Portal \u00b7 notification-preferences \u00b7 Notification preferences",
       "module": "K5",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented data/accessibility exceptions",
+      "remaining": "This exact source state passes the attached four-viewport/native/API evidence. Real provider activation, whole-platform/device/assistive/staging/release acceptance remain separate.",
       "packages": [
         "M06"
       ],
@@ -1449,7 +1453,11 @@
         "security-notices-verification.json",
         "advertising-api-verification.json",
         "publication-updates-api-verification.json",
-        "email-delivery-acceptance.json"
+        "email-delivery-acceptance.json",
+        "remaining-notification-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-notification-frames-verification.json"
       ]
     },
     {
@@ -1457,8 +1465,8 @@
       "name": "Portal \u00b7 notifications \u00b7 Notifications",
       "module": "K5",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented data/accessibility exceptions",
+      "remaining": "This exact source state passes the attached four-viewport/native/API evidence. Real provider activation, whole-platform/device/assistive/staging/release acceptance remain separate.",
       "packages": [
         "M06"
       ],
@@ -1466,7 +1474,11 @@
         "security-notices-verification.json",
         "advertising-api-verification.json",
         "publication-updates-api-verification.json",
-        "email-delivery-acceptance.json"
+        "email-delivery-acceptance.json",
+        "remaining-notification-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-notification-frames-verification.json"
       ]
     },
     {
@@ -1474,8 +1486,8 @@
       "name": "Portal \u00b7 overview-approver \u00b7 Approver overview",
       "module": "K5",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented data/accessibility exceptions",
+      "remaining": "This individual local source state passes its reference, four viewports and scoped native/API stories. Native final binding declarations, physical fullscreen rendering, real providers and whole-platform release remain separate.",
       "packages": [
         "M11",
         "R01"
@@ -1493,7 +1505,11 @@
         "portal-overview-verification.json",
         "research-browser-verification.json",
         "submission-browser-verification.json",
-        "research-build-verification.json"
+        "research-build-verification.json",
+        "remaining-research-review-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-research-review-frames-verification.json"
       ]
     },
     {
@@ -1532,8 +1548,8 @@
       "name": "Portal \u00b7 overview-research \u00b7 Research Writer overview",
       "module": "K5",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented data/accessibility exceptions",
+      "remaining": "This individual local source state passes its reference, four viewports and scoped native/API stories. Native final binding declarations, physical fullscreen rendering, real providers and whole-platform release remain separate.",
       "packages": [
         "M11",
         "R01"
@@ -1551,7 +1567,11 @@
         "portal-overview-verification.json",
         "research-browser-verification.json",
         "submission-browser-verification.json",
-        "research-build-verification.json"
+        "research-build-verification.json",
+        "remaining-research-review-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-research-review-frames-verification.json"
       ]
     },
     {
@@ -1768,8 +1788,8 @@
       "name": "Portal \u00b7 research-editor-revision \u00b7 Submit research",
       "module": "K5",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented data/accessibility exceptions",
+      "remaining": "This individual local source state passes its reference, four viewports and scoped native/API stories. Native final binding declarations, physical fullscreen rendering, real providers and whole-platform release remain separate.",
       "packages": [
         "R01",
         "R02",
@@ -1794,7 +1814,11 @@
         "editorial-build-verification.json",
         "editor-metadata-api-verification.json",
         "editor-metadata-browser-verification.json",
-        "editor-completion-build-verification.json"
+        "editor-completion-build-verification.json",
+        "remaining-research-review-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-research-review-frames-verification.json"
       ]
     },
     {
@@ -1802,8 +1826,8 @@
       "name": "Portal \u00b7 research-status \u00b7 Research status",
       "module": "K5",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented data/accessibility exceptions",
+      "remaining": "This individual local source state passes its reference, four viewports and scoped native/API stories. Native final binding declarations, physical fullscreen rendering, real providers and whole-platform release remain separate.",
       "packages": [
         "R01",
         "R02",
@@ -1824,7 +1848,11 @@
         "rich-editor-unit-verification.json",
         "rich-editor-api-verification.json",
         "editorial-browser-verification.json",
-        "editorial-build-verification.json"
+        "editorial-build-verification.json",
+        "remaining-research-review-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-research-review-frames-verification.json"
       ]
     },
     {
@@ -1832,8 +1860,8 @@
       "name": "Portal \u00b7 review-files \u00b7 Review workspace \u2014 Files",
       "module": "K5",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented data/accessibility exceptions",
+      "remaining": "This individual local source state passes its reference, four viewports and scoped native/API stories. Native final binding declarations, physical fullscreen rendering, real providers and whole-platform release remain separate.",
       "packages": [
         "R03",
         "R04"
@@ -1844,7 +1872,11 @@
         "portal-overview-verification.json",
         "research-browser-verification.json",
         "submission-browser-verification.json",
-        "research-build-verification.json"
+        "research-build-verification.json",
+        "remaining-research-review-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-research-review-frames-verification.json"
       ]
     },
     {
@@ -1852,8 +1884,8 @@
       "name": "Portal \u00b7 review-pdf \u00b7 Review workspace \u2014 PDF",
       "module": "K5",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented data/accessibility exceptions",
+      "remaining": "This individual local source state passes its reference, four viewports and scoped native/API stories. Native final binding declarations, physical fullscreen rendering, real providers and whole-platform release remain separate.",
       "packages": [
         "R03",
         "R04"
@@ -1864,7 +1896,11 @@
         "portal-overview-verification.json",
         "research-browser-verification.json",
         "submission-browser-verification.json",
-        "research-build-verification.json"
+        "research-build-verification.json",
+        "remaining-research-review-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-research-review-frames-verification.json"
       ]
     },
     {
@@ -1872,8 +1908,8 @@
       "name": "Portal \u00b7 review-previous \u00b7 Review workspace \u2014 Previous round",
       "module": "K5",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented data/accessibility exceptions",
+      "remaining": "This individual local source state passes its reference, four viewports and scoped native/API stories. Native final binding declarations, physical fullscreen rendering, real providers and whole-platform release remain separate.",
       "packages": [
         "R03",
         "R04"
@@ -1884,7 +1920,11 @@
         "portal-overview-verification.json",
         "research-browser-verification.json",
         "submission-browser-verification.json",
-        "research-build-verification.json"
+        "research-build-verification.json",
+        "remaining-research-review-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-research-review-frames-verification.json"
       ]
     },
     {
@@ -1892,8 +1932,8 @@
       "name": "Portal \u00b7 reviews \u00b7 Reviews",
       "module": "K5",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented data/accessibility exceptions",
+      "remaining": "This individual local source state passes its reference, four viewports and scoped native/API stories. Native final binding declarations, physical fullscreen rendering, real providers and whole-platform release remain separate.",
       "packages": [
         "R03",
         "R04"
@@ -1904,7 +1944,11 @@
         "portal-overview-verification.json",
         "research-browser-verification.json",
         "submission-browser-verification.json",
-        "research-build-verification.json"
+        "research-build-verification.json",
+        "remaining-research-review-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-research-review-frames-verification.json"
       ]
     },
     {
@@ -1912,8 +1956,8 @@
       "name": "Portal \u00b7 submitted-article \u00b7 Submission received",
       "module": "K5",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented data/accessibility exceptions",
+      "remaining": "This individual local source state passes its reference, four viewports and scoped native/API stories. Native final binding declarations, physical fullscreen rendering, real providers and whole-platform release remain separate.",
       "packages": [
         "E01",
         "E03",
@@ -1930,7 +1974,11 @@
         "content-bulk-api-verification.json",
         "editorial-management-browser-verification.json",
         "editorial-management-build-verification.json",
-        "content-listings-api-verification.json"
+        "content-listings-api-verification.json",
+        "remaining-research-review-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-research-review-frames-verification.json"
       ]
     },
     {
@@ -1938,8 +1986,8 @@
       "name": "Portal \u00b7 submitted-report \u00b7 Submission received",
       "module": "K5",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented data/accessibility exceptions",
+      "remaining": "This individual local source state passes its reference, four viewports and scoped native/API stories. Native final binding declarations, physical fullscreen rendering, real providers and whole-platform release remain separate.",
       "packages": [
         "E01",
         "E03",
@@ -1956,7 +2004,11 @@
         "report-publication-build-verification.json",
         "content-listings-api-verification.json",
         "editorial-management-browser-verification.json",
-        "editorial-management-build-verification.json"
+        "editorial-management-build-verification.json",
+        "remaining-research-review-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-research-review-frames-verification.json"
       ]
     },
     {
@@ -1964,8 +2016,8 @@
       "name": "Portal \u00b7 submitted-research \u00b7 Submission received",
       "module": "K5",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented data/accessibility exceptions",
+      "remaining": "This individual local source state passes its reference, four viewports and scoped native/API stories. Native final binding declarations, physical fullscreen rendering, real providers and whole-platform release remain separate.",
       "packages": [
         "R01",
         "R02",
@@ -1986,7 +2038,11 @@
         "rich-editor-unit-verification.json",
         "rich-editor-api-verification.json",
         "editorial-browser-verification.json",
-        "editorial-build-verification.json"
+        "editorial-build-verification.json",
+        "remaining-research-review-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-research-review-frames-verification.json"
       ]
     },
     {
@@ -1994,15 +2050,19 @@
       "name": "Public \u00b7 / \u00b7 Home",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented data/accessibility exceptions",
+      "remaining": "This exact source state passes the attached source/four-viewport/native/HTTP evidence. Real content/provider activation, broader physical/assistive/engine checks and whole-platform release remain separate.",
       "packages": [
         "P01"
       ],
       "evidence": [
         "home-acceptance.json",
         "home-composition-verification.json",
-        "archive-author-verification.json"
+        "archive-author-verification.json",
+        "remaining-public-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-public-frames-verification.json"
       ]
     },
     {
@@ -2035,8 +2095,8 @@
       "name": "Public \u00b7 /410 \u00b7 410",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Shared publication frame and actual fresh-DB410/outage503 are verified; individual variant visual acceptance remains open.",
+      "visualAcceptance": "Accepted locally with documented data/accessibility exceptions",
+      "remaining": "This exact source state passes the attached source/four-viewport/native/HTTP evidence. Real content/provider activation, broader physical/assistive/engine checks and whole-platform release remain separate.",
       "packages": [
         "P02",
         "M01"
@@ -2049,7 +2109,11 @@
         "page-cms-api-verification.json",
         "page-cms-browser-verification.json",
         "page-cms-build-verification.json",
-        "document-failure-verification.json"
+        "document-failure-verification.json",
+        "remaining-public-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-public-frames-verification.json"
       ]
     },
     {
@@ -2057,8 +2121,8 @@
       "name": "Public \u00b7 /500 \u00b7 500",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Shared publication frame and actual fresh-DB410/outage503 are verified; individual variant visual acceptance remains open.",
+      "visualAcceptance": "Accepted locally with documented data/accessibility exceptions",
+      "remaining": "This exact source state passes the attached source/four-viewport/native/HTTP evidence. Real content/provider activation, broader physical/assistive/engine checks and whole-platform release remain separate.",
       "packages": [
         "P02",
         "M01"
@@ -2071,7 +2135,11 @@
         "page-cms-api-verification.json",
         "page-cms-browser-verification.json",
         "page-cms-build-verification.json",
-        "document-failure-verification.json"
+        "document-failure-verification.json",
+        "remaining-public-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-public-frames-verification.json"
       ]
     },
     {
@@ -2385,8 +2453,8 @@
       "name": "Public \u00b7 /maintenance \u00b7 Maintenance",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented data/accessibility exceptions",
+      "remaining": "This exact source state passes the attached source/four-viewport/native/HTTP evidence. Real content/provider activation, broader physical/assistive/engine checks and whole-platform release remain separate.",
       "packages": [
         "M09",
         "M01"
@@ -2399,7 +2467,11 @@
         "page-cms-expanded-verification.json",
         "page-cms-legal-verification.json",
         "page-cms-browser-verification.json",
-        "page-cms-build-verification.json"
+        "page-cms-build-verification.json",
+        "remaining-public-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-public-frames-verification.json"
       ]
     },
     {
@@ -2407,11 +2479,15 @@
       "name": "Public \u00b7 /newsroom \u00b7 Newsroom",
       "module": "K6",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented data/accessibility exceptions",
+      "remaining": "This exact source state passes the attached source/four-viewport/native/HTTP evidence. Real content/provider activation, broader physical/assistive/engine checks and whole-platform release remain separate.",
       "packages": [],
       "evidence": [
-        "newsroom-verification.json"
+        "newsroom-verification.json",
+        "remaining-public-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-public-frames-verification.json"
       ]
     },
     {
@@ -2419,11 +2495,15 @@
       "name": "Public \u00b7 /newsroom/001-evidence \u00b7 How to assess open-source evidence",
       "module": "K6",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented data/accessibility exceptions",
+      "remaining": "This exact source state passes the attached source/four-viewport/native/HTTP evidence. Real content/provider activation, broader physical/assistive/engine checks and whole-platform release remain separate.",
       "packages": [],
       "evidence": [
-        "newsroom-verification.json"
+        "newsroom-verification.json",
+        "remaining-public-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-public-frames-verification.json"
       ]
     },
     {
@@ -2483,15 +2563,19 @@
       "name": "Public \u00b7 /reports \u00b7 report",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented data/accessibility exceptions",
+      "remaining": "This exact source state passes the attached source/four-viewport/native/HTTP evidence. Real content/provider activation, broader physical/assistive/engine checks and whole-platform release remain separate.",
       "packages": [
         "E11"
       ],
       "evidence": [
         "report-publication-api-verification.json",
         "report-publication-browser-verification.json",
-        "report-publication-build-verification.json"
+        "report-publication-build-verification.json",
+        "remaining-public-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-public-frames-verification.json"
       ]
     },
     {
@@ -2499,15 +2583,19 @@
       "name": "Public \u00b7 /reports/category/strategic-assessments \u00b7 report",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented data/accessibility exceptions",
+      "remaining": "This exact source state passes the attached source/four-viewport/native/HTTP evidence. Real content/provider activation, broader physical/assistive/engine checks and whole-platform release remain separate.",
       "packages": [
         "E11"
       ],
       "evidence": [
         "report-publication-api-verification.json",
         "report-publication-browser-verification.json",
-        "report-publication-build-verification.json"
+        "report-publication-build-verification.json",
+        "remaining-public-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-public-frames-verification.json"
       ]
     },
     {
@@ -2515,15 +2603,19 @@
       "name": "Public \u00b7 /reports/maritime-domain-awareness \u00b7 Report detail",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented data/accessibility exceptions",
+      "remaining": "This exact source state passes the attached source/four-viewport/native/HTTP evidence. Real content/provider activation, broader physical/assistive/engine checks and whole-platform release remain separate.",
       "packages": [
         "E11"
       ],
       "evidence": [
         "report-publication-api-verification.json",
         "report-publication-browser-verification.json",
-        "report-publication-build-verification.json"
+        "report-publication-build-verification.json",
+        "remaining-public-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-public-frames-verification.json"
       ]
     },
     {
@@ -2557,8 +2649,8 @@
       "name": "Public \u00b7 /research/category/research-papers \u00b7 Research Papers",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Source-aligned research card/filter/copy details checked locally; full exact frame and remaining sidebar/source states still require Q01 acceptance.",
+      "visualAcceptance": "Accepted locally with documented data/accessibility exceptions",
+      "remaining": "This exact source state passes the attached source/four-viewport/native/HTTP evidence. Real content/provider activation, broader physical/assistive/engine checks and whole-platform release remain separate.",
       "packages": [
         "E12",
         "R05",
@@ -2570,7 +2662,11 @@
         "publication-regressions.json",
         "editorial-production-build-verification.json",
         "retraction-verification.json",
-        "research-catalogue-ui-verification.json"
+        "research-catalogue-ui-verification.json",
+        "remaining-public-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-public-frames-verification.json"
       ]
     },
     {
@@ -2578,28 +2674,8 @@
       "name": "Public \u00b7 /research/comparative-security-analysis \u00b7 Research paper detail",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
-      "packages": [
-        "E12",
-        "R05",
-        "R06"
-      ],
-      "evidence": [
-        "research-publication-verification.json",
-        "publication-browser-verification.json",
-        "publication-regressions.json",
-        "editorial-production-build-verification.json",
-        "retraction-verification.json"
-      ]
-    },
-    {
-      "id": "F-e2de96e4",
-      "name": "Public \u00b7 /research/papers \u00b7 research",
-      "module": "K3",
-      "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Source-aligned research card/filter/copy details checked locally; full exact frame and remaining sidebar/source states still require Q01 acceptance.",
+      "visualAcceptance": "Accepted locally with documented data/accessibility exceptions",
+      "remaining": "This exact source state passes the attached source/four-viewport/native/HTTP evidence. Real content/provider activation, broader physical/assistive/engine checks and whole-platform release remain separate.",
       "packages": [
         "E12",
         "R05",
@@ -2611,7 +2687,35 @@
         "publication-regressions.json",
         "editorial-production-build-verification.json",
         "retraction-verification.json",
-        "research-catalogue-ui-verification.json"
+        "remaining-public-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-public-frames-verification.json"
+      ]
+    },
+    {
+      "id": "F-e2de96e4",
+      "name": "Public \u00b7 /research/papers \u00b7 research",
+      "module": "K3",
+      "implementation": "Implemented locally; module evidence",
+      "visualAcceptance": "Accepted locally with documented data/accessibility exceptions",
+      "remaining": "This exact source state passes the attached source/four-viewport/native/HTTP evidence. Real content/provider activation, broader physical/assistive/engine checks and whole-platform release remain separate.",
+      "packages": [
+        "E12",
+        "R05",
+        "R06"
+      ],
+      "evidence": [
+        "research-publication-verification.json",
+        "publication-browser-verification.json",
+        "publication-regressions.json",
+        "editorial-production-build-verification.json",
+        "retraction-verification.json",
+        "research-catalogue-ui-verification.json",
+        "remaining-public-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-public-frames-verification.json"
       ]
     },
     {

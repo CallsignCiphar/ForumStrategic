@@ -50,3 +50,12 @@ test('local production QA accepts only its configured loopback origin without br
  assert.equal(isPsfPublicationAddress('http://www.localhost:3001/articles/a',{production:true,siteUrl:'https://www.forumstrategic.com',localOrigins:['http://www.localhost:3001']}),false);
  assert.equal(isPsfPublicationAddress('http://www.localhost:3001/articles/a',{production:false,localOrigins:['http://www.localhost:3001']}),true);
 });
+
+
+test('notification date groups use the API PKT day across UTC midnight and retain each page row once',async()=>{
+ const {notificationGroups}=await import('../shared/notification-groups');
+ const a={id:'current',createdAt:'2026-12-31T20:01:00Z'},b={id:'prior',createdAt:'2026-12-31T18:59:59Z'},c={id:'utc-next',createdAt:'2027-01-01T01:00:00Z'};
+ const groups=notificationGroups([c,a,b],'2027-01-01T01:30:00Z');
+ assert.deepEqual(groups.map(g=>g.key),['today','earlier']);assert.equal(groups[0].label,'Today · 1 January 2027');assert.deepEqual(groups.map(g=>g.items.map(x=>x.id)),[['utc-next','current'],['prior']]);
+ assert.deepEqual(notificationGroups([],a.createdAt),[]);assert.deepEqual(notificationGroups([b],a.createdAt).map(g=>g.key),['earlier']);
+});

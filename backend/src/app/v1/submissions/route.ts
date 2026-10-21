@@ -18,7 +18,7 @@ import { api } from "@/server/route";
 import { requireUser } from "@/server/session";
 import {reportSummaryText} from "@/server/report-summary";
 import { SubmissionDetails, parseDocument, snapshotMetadata, validateClassification, validateSectionCategory, validateSubmissionMedia } from "@/server/submission-document";
-import { canSubmitType, SUBMISSION_TYPES } from "@/server/workflow";
+import { contentFamily, canSubmitType, SUBMISSION_TYPES } from "@/server/workflow";
 
 const Draft = z.object({
   draftId:z.uuid().optional(),
@@ -98,9 +98,13 @@ export const POST = api(async (req) => {
     await validateClassification(d.areaTopic,d.areaSub,tx);await validateSectionCategory(d.type,d.details,tx);
     await validateSubmissionMedia(u.id,rich?.doc,d.details,tx,undefined,d.type);if(!canSubmitType(current,d.type))throw forbidden("Your contributor access has changed.");
     if(d.draftId){await tx.execute(sql`select pg_advisory_xact_lock(hashtext(${d.draftId}))`);const [existing]=await tx.select().from(schema.submissions).where(eq(schema.submissions.id,d.draftId));if(existing){if(existing.authorId!==u.id)throw forbidden();return existing;}}
+    // Reuse the existing atomic sequence; references never renumber an older submission.
+    const reference=(await tx.execute<{number:string;year:string}>(sql`select nextval('submission_code_seq')::text as number, to_char(current_timestamp at time zone 'Asia/Karachi','YYYY') as year`)).rows[0];
+    const prefix={articles:"ART",reports:"REP",research:"RES"}[contentFamily(d.type)];
+    const code=`${prefix}-${reference.year}-${reference.number.padStart(5,"0")}`;
     const [s] = await tx.insert(schema.submissions).values({
       id:d.draftId, authorId: u.id, type: d.type, title: d.title, abstract: d.abstract, areaTopic: d.areaTopic, areaSub: d.areaSub ?? null,
-      keywords: d.keywords, details: d.details, callSlug: d.callSlug ?? null, code: undefined as unknown as string,
+      keywords: d.keywords, details: d.details, callSlug: d.callSlug ?? null, code,
     }).returning();
     await tx.insert(schema.submissionVersions).values({ submissionId: s.id, version: 1, body: rich?.body ?? d.body, doc: rich?.doc, metadata: snapshotMetadata(s), coverNote: d.coverNote });
     await tx.insert(schema.submissionEvents).values({ submissionId: s.id, actorId: u.id, kind: "created" });

@@ -34,6 +34,7 @@ export function PageHero({
   accent,
   lede,
   metadata,
+  actions,
   children,
 }: {
   crumbs: Crumb[];
@@ -45,6 +46,7 @@ export function PageHero({
   accent?: string;
   lede?: string;
   metadata?: React.ReactNode;
+  actions?: React.ReactNode;
   children?: React.ReactNode;
 }) {
   if (collection) return <section className="container collection-hero">
@@ -54,6 +56,7 @@ export function PageHero({
       <h1 className="page-title">{title}{accent && <> <em>{accent}</em></>}</h1>
       {lede && <p className="page-lede">{lede}</p>}
       {metadata && <p className="collection-hero-meta">{metadata}</p>}
+      {actions&&<div className="collection-hero-actions btn-row">{actions}</div>}
     </div>
     {children && <div className="collection-hero-access">{children}</div>}
   </section>;
@@ -130,8 +133,8 @@ export function Pagination({ page, pageCount, hrefFor }: { page: number; pageCou
   );
 }
 
-export function FeaturedBand({ article }: { article: ArticleSummary }) {
-  if(article.publicationKind==="report"||!article.publicationKind&&article.format==="Report") return <ReportCard article={article} featured/>;
+export function FeaturedBand({ article,headingLevel="h2" }: { article: ArticleSummary;headingLevel?:"h2"|"h3" }) {
+  if(article.publicationKind==="report"||!article.publicationKind&&article.format==="Report") return <ReportCard article={article} featured headingLevel={headingLevel}/>;
   const readLabel=article.publicationKind==="research"?"the paper":article.format==="News"?"the story":`the ${article.format.toLowerCase()}`;
   return (
     <article className="featured-band story" data-reveal-item>
@@ -139,7 +142,7 @@ export function FeaturedBand({ article }: { article: ArticleSummary }) {
       <div className="featured-band-body">
         <p className="featured-label">Featured</p>
         <Kicker article={article} compact />
-        <Headline article={article} as="h2" size="lg" />
+        <Headline article={article} as={headingLevel} size="lg" />
         <p className="dek">{article.summary}</p>
         <Byline article={article} />
         <Link href={contentHref(article)} className="btn btn-primary arrow-link featured-cta">

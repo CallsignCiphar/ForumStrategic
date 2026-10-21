@@ -10,3 +10,6 @@ export const textDoc=(text:string):JSONContent=>({type:"doc",content:(text?text.
 export const documentText=(n:JSONContent):string=>n.type==="text"?n.text||"":n.type==="hardBreak"?"\n":(n.content||[]).map(documentText).join(["paragraph","heading"].includes(n.type||"")?"":"\n");
 
 export const submissionFileIds=(d:SubmissionDetails)=>[d.reportFileId,d.manuscriptFileId,d.titlePageFileId,d.responseFileId,...(d.supplementaryFileIds||[])].filter((id):id is string=>!!id);
+
+/** Receipt routes require a recorded submission in a currently locked review state. */
+export function submissionReceiptAvailable(item:Pick<Submission,"status"|"submittedAt"|"events">){return !!item.submittedAt&&(["submitted","desk_review"].includes(item.status)||item.status==="in_review"&&item.events.some(event=>event.kind==="resubmitted"));}

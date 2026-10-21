@@ -2,15 +2,16 @@ import {sql} from 'drizzle-orm';
 import type {ContributorReadership} from '@psf/contracts';
 import {db} from '@/db/client';
 import {currentPublicArticles} from './public-visibility';
-import {toSummary} from '@/lib/content';
+import {toSummary,type Internal} from '@/lib/content';
 import {analyticsDay} from './analytics-privacy';
 import type {AuthUser} from './session';
 import {forbidden,HttpError} from './http';
 
-export async function mostRead(limit=5, scope:{topic?:string;subtopic?:string}={}){
- const publicItems=(await currentPublicArticles()).filter(p=>!p.retraction&&(!scope.topic||p.topic.slug===scope.topic)&&(!scope.subtopic||p.topic.subtopic?.slug===scope.subtopic));
+export async function mostRead(limit=5, scope:{topic?:string;subtopic?:string;kind?:'article'|'report'|'research';category?:string}={}){
+ const matches=(p:Internal)=>!p.retraction&&(!scope.topic||p.topic.slug===scope.topic)&&(!scope.subtopic||p.topic.subtopic?.slug===scope.subtopic)&&(!scope.kind||(p.publicationKind||'article')===scope.kind)&&(!scope.category||(p.publication?.category||p.sectionCategory)?.slug===scope.category);
+ const publicItems=(await currentPublicArticles()).filter(matches);
  if(!publicItems.length)return [];
- const scoped=!!scope.topic||!!scope.subtopic;
+ const scoped=!!scope.topic||!!scope.subtopic||!!scope.kind||!!scope.category;
  const ids=(await db.execute<{id:string;slug:string}>(sql`select id,slug from posts where slug in (${sql.join(publicItems.map(p=>sql`${p.slug}`),sql`,`)} )`)).rows;
  if(!ids.length)return [];
  const itemScope=scoped?sql`and item_id in (${sql.join(ids.map(r=>sql`${r.id}::uuid`),sql`,`)})`:sql``;
@@ -18,7 +19,7 @@ export async function mostRead(limit=5, scope:{topic?:string;subtopic?:string}={
  const ranked=(await db.execute<{item_id:string;reads:string}>(sql`select item_id,sum(reads)::text reads from(select item_id,reads from daily_item_stats where day>=${analyticsDay(from)}::date and day<${today}::date ${itemScope} union all select item_id,count(*)::bigint from analytics_events e where kind='read' and item_id is not null ${itemScope} and at>=${from} and (at>=${boundary} or not exists(select 1 from daily_item_stats d where d.item_id=e.item_id and d.day=(e.at at time zone 'Asia/Karachi')::date)) group by item_id) r group by item_id having sum(reads)>0 order by sum(reads) desc,item_id limit 100`)).rows;
  if(!ranked.length)return [];
  // Recheck visibility and classification after waiting for ranking data.
- const latest=(await currentPublicArticles()).filter(p=>!p.retraction&&(!scope.topic||p.topic.slug===scope.topic)&&(!scope.subtopic||p.topic.subtopic?.slug===scope.subtopic));
+ const latest=(await currentPublicArticles()).filter(matches);
  const map=new Map(ids.map(r=>[r.id,r.slug])),bySlug=new Map(latest.map(p=>[p.slug,p]));
  return ranked.flatMap(r=>{const item=bySlug.get(map.get(r.item_id)||'');return item?[toSummary(item)]:[];}).slice(0,Math.max(1,Math.min(10,limit)));
 }

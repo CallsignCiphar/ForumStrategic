@@ -1,7 +1,7 @@
 {
   "passed": true,
-  "checks": 93,
-  "checkedAt": "2026-10-18T08:37:02.081Z",
+  "checks": 190,
+  "checkedAt": "2026-10-20T23:12:01.392Z",
   "coverage": [
     "old revision requests survive newer drafts",
     "bounded oldest-first tasks with complete family counts",
@@ -13,7 +13,15 @@
     "reviewer author identity remains private",
     "expired invitations are closed and cannot be opened or accepted",
     "old rounds retain feedback and scores without offering write actions",
-    "closed-round mutation remains denied"
+    "closed-round mutation remains denied",
+    "five own-review summary metrics with recorded completion samples",
+    "distinct assigned-paper status board, no author identifiers",
+    "inclusive/exclusive PKT Monday-week due boundaries",
+    "current/frozen co-author conflicts excluded from summaries and activity",
+    "role revocation while waiting on authority lock denies all private projections",
+    "reviewer list search, topic and deadline filters before 25/50/100 paging",
+    "complete tab totals and stable non-overlapping pages beyond 25 rows",
+    "list conflict and current-authority denial without manuscript or private-note projection"
   ],
   "archiveRowsUnchanged": 421,
   "archiveChecksumUnchanged": true,

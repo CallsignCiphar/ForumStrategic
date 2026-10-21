@@ -1,3 +1,4 @@
+import {cleanupTestMailpit} from './test-mailpit-cleanup.mts';
 import assert from 'node:assert/strict';
 import {randomBytes,randomUUID,createHash} from 'node:crypto';
 import {createRequire} from 'node:module';
@@ -28,6 +29,6 @@ try{
  }else if(process.argv[2]==='cleanup'){
   assert.ok(state);if(state.settings)await db.query("update platform_settings set value=$1,version=$2,updated_by=$3,updated_at=$4 where key='research'",[state.settings.value,state.settings.version,state.settings.updated_by,state.settings.updated_at]);else await db.query("delete from platform_settings where key='research'");
   for(const user of Object.values(state.users) as any[]){await db.query('delete from sessions where user_id=$1',[user.id]);await db.query('delete from platform_role_grants where user_id=$1',[user.id]);await db.query('delete from users where id=$1',[user.id]);await db.query('delete from platform_roles where id=$1',[user.role]);}
-  await db.query('delete from email_outbox where "to" like $1',[state.marker+'%']);const old=await fs.readFile(file,'utf8');await fs.writeFile(file,old.slice(0,old.indexOf(begin))+old.slice(old.indexOf(end)+end.length),{mode:0o600});assert.deepEqual(await digest(),state.archive);console.log(JSON.stringify({cleaned:true,archiveRows:state.archive.n,archiveUnchanged:true}));
+  await db.query('delete from email_outbox where "to" like $1',[state.marker+'%']);const old=await fs.readFile(file,'utf8');await fs.writeFile(file,old.slice(0,old.indexOf(begin))+old.slice(old.indexOf(end)+end.length),{mode:0o600});await cleanupTestMailpit((Object.values(state.users) as any[]).map(user=>user.email));assert.deepEqual(await digest(),state.archive);console.log(JSON.stringify({cleaned:true,archiveRows:state.archive.n,archiveUnchanged:true}));
  }else throw Error('Choose setup, inspect, stale or cleanup');
 }finally{await db.end();await storage.pool.end();}

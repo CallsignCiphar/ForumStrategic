@@ -86,9 +86,9 @@ export const POST=api<{id:string}>(async(req,{params})=>{
    }
    await tx.update(schema.reviewAssignments).set({annotatedFileId:d.annotatedFileId, recommendation:d.recommendation??null,commentsToAuthor:feedback.text,commentsDoc:feedback.doc,passageComments,commentsToEditor:d.commentsToEditor,scores:d.scores as Record<string,number>,draftRevision:a.draftRevision+1,...(d.action==="submit"?{status:"submitted" as const,submittedAt:new Date(),declarationAcceptedAt:new Date()}: {})}).where(eq(schema.reviewAssignments.id,id));
   }
+  if(d.action!=="save")await tx.insert(schema.submissionEvents).values({submissionId:s.id,actorId:u.id,kind:"review_"+d.action,visibleToAuthor:d.action==="submit"});
   if(d.action==="submit"||d.action==="decline")await completeResearchRound(tx,req,u,s);
   if(d.action==="submit"||d.action==="decline")await notifyStaff(tx,"research.assign",{kind:"review_"+d.action,category:"reviews",title:`${s.code}: ${d.action==="submit"?"Review submitted":"Review invitation declined"}`,body:d.action==="submit"?"A reviewer has submitted their assessment. Open the research record to see the review tracker.":"A reviewer declined the assignment. Review the private explanation and the updated review tracker.",href:`/admin/research/${s.id}`,dedupeKey:`review:${a.id}:${a.createdAt.toISOString()}:${d.action}`,email:false});
-  if(d.action!=="save")await tx.insert(schema.submissionEvents).values({submissionId:s.id,actorId:u.id,kind:"review_"+d.action,visibleToAuthor:d.action==="submit"});
   await audit(req,u,"review."+d.action,{type:"review",id},undefined,undefined,tx);
   return {ok:true,draftRevision:a.draftRevision+(d.action==="save"||d.action==="submit"?1:0)};
  });return ok(result);

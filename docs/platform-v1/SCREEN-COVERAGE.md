@@ -6,7 +6,7 @@ Updated 21 October 2026. Companion to [REQUIREMENTS.md](REQUIREMENTS.md) and [IM
 
 **Implementation and visual acceptance are separate.** The prior missing-module labels are replaced with current functional evidence. A module receipt covers only the listed states/viewports; it does not automatically approve each Figma variant. Default/empty/loading/invalid/denied/error/retry/success/read-only states, desktop/phone/short-screen behaviour and keyboard/focus require specific evidence. The owner’s archive-label and globe overrides remain binding.
 
-Current individual verdict: **72 accepted with documented exceptions, 1 intentional override, 58 open**. The four enquiry frames have additional scoped evidence but stay open for their real challenge/provider states.
+Current individual verdict: **98 accepted with documented exceptions, 1 intentional override, 32 open**. The four enquiry frames have additional scoped evidence but stay open for their real challenge/provider states.
 Full evidence filenames and remaining conditions are retained per row in [screen-coverage.json](screen-coverage.json). Whole-platform browser/performance/staging gates remain open.
 
 ## Figma frames
@@ -59,7 +59,7 @@ Full evidence filenames and remaining conditions are retained per row in [screen
 | F-b679b208 | PSF · Shared shells and component states | M11, M07 | Implemented locally; module evidence | Open |
 | F-cc3fb953 | Portal · /portal/articles/new · article | E01, E03, E09, E10 | Implemented locally; module evidence | Accepted locally with documented data/accessibility exceptions |
 | F-b8f0f1ce | Portal · /portal/research/new · details | R01, R02, E12, E01 | Implemented locally; module evidence | Accepted locally with documented data/accessibility exceptions |
-| F-d1f86af0 | Portal · /portal/reviews/assignment · paper | R03, R04 | Implemented locally; module evidence | Open |
+| F-d1f86af0 | Portal · /portal/reviews/assignment · paper | R03, R04 | Implemented locally; module evidence | Accepted locally with documented data/accessibility exceptions |
 | F-b86eda10 | Portal · account · Account | I06 | Implemented locally; module evidence | Accepted locally with documented content/accessibility exceptions |
 | F-6c832796 | Portal · application-pending · Application status | I05, I01 | Implemented locally; module evidence | Open |
 | F-96a43496 | Portal · application-returned · Application status | I05, I01 | Implemented locally; module evidence | Open |
@@ -73,11 +73,11 @@ Full evidence filenames and remaining conditions are retained per row in [screen
 | F-7ca0c3d6 | Portal · my-reports-empty · My Reports | E10 | Implemented locally; module evidence | Accepted locally with documented data/accessibility exceptions |
 | F-48744fce | Portal · my-research · My Research | R01, R02, E12, E01 | Implemented locally; module evidence | Accepted locally with documented data/accessibility exceptions |
 | F-c5053423 | Portal · my-research-empty · My Research | R01, R02, E12, E01 | Implemented locally; module evidence | Accepted locally with documented data/accessibility exceptions |
-| F-8a2119b6 | Portal · notification-preferences · Notification preferences | M06 | Implemented locally; module evidence | Open |
-| F-d7fc0215 | Portal · notifications · Notifications | M06 | Implemented locally; module evidence | Open |
-| F-23606152 | Portal · overview-approver · Approver overview | M11, R01 | Implemented locally; module evidence | Open |
+| F-8a2119b6 | Portal · notification-preferences · Notification preferences | M06 | Implemented locally; module evidence | Accepted locally with documented data/accessibility exceptions |
+| F-d7fc0215 | Portal · notifications · Notifications | M06 | Implemented locally; module evidence | Accepted locally with documented data/accessibility exceptions |
+| F-23606152 | Portal · overview-approver · Approver overview | M11, R01 | Implemented locally; module evidence | Accepted locally with documented data/accessibility exceptions |
 | F-acf9fd4e | Portal · overview-first-login · Overview | M11, R01 | Implemented locally; module evidence | Accepted locally with documented data/accessibility exceptions |
-| F-5d934d66 | Portal · overview-research · Research Writer overview | M11, R01 | Implemented locally; module evidence | Open |
+| F-5d934d66 | Portal · overview-research · Research Writer overview | M11, R01 | Implemented locally; module evidence | Accepted locally with documented data/accessibility exceptions |
 | F-7f586771 | Portal · overview-writer · Article Writer overview | M11, R01 | Implemented locally; module evidence | Accepted locally with documented data/accessibility exceptions |
 | F-26b8adcd | Portal · profile · Profile | I01, P03 | Implemented locally; module evidence | Accepted locally with documented content/accessibility exceptions |
 | F-36249aff | Portal · profile-preview · Public profile preview | I01, P03 | Implemented locally; module evidence | Accepted locally with documented content/accessibility exceptions |
@@ -85,19 +85,19 @@ Full evidence filenames and remaining conditions are retained per row in [screen
 | F-7acce7b3 | Portal · report-view · Report view | E01, E03, E11, E10 | Implemented locally; module evidence | Accepted locally with documented data/accessibility exceptions |
 | F-1eb71b8a | Portal · research-editor-files · Submit research | R01, R02, E12, E01 | Implemented locally; module evidence | Accepted locally with documented data/accessibility exceptions |
 | F-d7f9cf29 | Portal · research-editor-manuscript · Submit research | R01, R02, E12, E01 | Implemented locally; module evidence | Accepted locally with documented data/accessibility exceptions |
-| F-0a7b02b0 | Portal · research-editor-revision · Submit research | R01, R02, E12, E01 | Implemented locally; module evidence | Open |
-| F-accae92a | Portal · research-status · Research status | R01, R02, E12, E01 | Implemented locally; module evidence | Open |
-| F-777fc434 | Portal · review-files · Review workspace — Files | R03, R04 | Implemented locally; module evidence | Open |
-| F-206a6333 | Portal · review-pdf · Review workspace — PDF | R03, R04 | Implemented locally; module evidence | Open |
-| F-296a471a | Portal · review-previous · Review workspace — Previous round | R03, R04 | Implemented locally; module evidence | Open |
-| F-43c0d593 | Portal · reviews · Reviews | R03, R04 | Implemented locally; module evidence | Open |
-| F-204a2d33 | Portal · submitted-article · Submission received | E01, E03, E09, E10 | Implemented locally; module evidence | Open |
-| F-8df53abf | Portal · submitted-report · Submission received | E01, E03, E11, E10 | Implemented locally; module evidence | Open |
-| F-7e25bb37 | Portal · submitted-research · Submission received | R01, R02, E12, E01 | Implemented locally; module evidence | Open |
-| F-2392535c | Public · / · Home | P01 | Implemented locally; module evidence | Open |
+| F-0a7b02b0 | Portal · research-editor-revision · Submit research | R01, R02, E12, E01 | Implemented locally; module evidence | Accepted locally with documented data/accessibility exceptions |
+| F-accae92a | Portal · research-status · Research status | R01, R02, E12, E01 | Implemented locally; module evidence | Accepted locally with documented data/accessibility exceptions |
+| F-777fc434 | Portal · review-files · Review workspace — Files | R03, R04 | Implemented locally; module evidence | Accepted locally with documented data/accessibility exceptions |
+| F-206a6333 | Portal · review-pdf · Review workspace — PDF | R03, R04 | Implemented locally; module evidence | Accepted locally with documented data/accessibility exceptions |
+| F-296a471a | Portal · review-previous · Review workspace — Previous round | R03, R04 | Implemented locally; module evidence | Accepted locally with documented data/accessibility exceptions |
+| F-43c0d593 | Portal · reviews · Reviews | R03, R04 | Implemented locally; module evidence | Accepted locally with documented data/accessibility exceptions |
+| F-204a2d33 | Portal · submitted-article · Submission received | E01, E03, E09, E10 | Implemented locally; module evidence | Accepted locally with documented data/accessibility exceptions |
+| F-8df53abf | Portal · submitted-report · Submission received | E01, E03, E11, E10 | Implemented locally; module evidence | Accepted locally with documented data/accessibility exceptions |
+| F-7e25bb37 | Portal · submitted-research · Submission received | R01, R02, E12, E01 | Implemented locally; module evidence | Accepted locally with documented data/accessibility exceptions |
+| F-2392535c | Public · / · Home | P01 | Implemented locally; module evidence | Accepted locally with documented data/accessibility exceptions |
 | F-4b4293cb | Public · /404 · 404 | P02, M01 | Implemented locally; module evidence | Accepted locally with documented content/accessibility exceptions |
-| F-916b7a28 | Public · /410 · 410 | P02, M01 | Implemented locally; module evidence | Open |
-| F-5db3d639 | Public · /500 · 500 | P02, M01 | Implemented locally; module evidence | Open |
+| F-916b7a28 | Public · /410 · 410 | P02, M01 | Implemented locally; module evidence | Accepted locally with documented data/accessibility exceptions |
+| F-5db3d639 | Public · /500 · 500 | P02, M01 | Implemented locally; module evidence | Accepted locally with documented data/accessibility exceptions |
 | F-f852fb3f | Public · /about · About PSF | P02, M01 | Implemented locally; module evidence | Accepted locally with documented content/accessibility exceptions |
 | F-9d5f363b | Public · /advertise · Advertise With Us | M02, P02, M01 | Implemented locally; document-intake-ui-verification.json adds source comparison, responsive details, validation, draft protection and safe URL checks | Open |
 | F-3c8b414c | Public · /articles/maritime-domain-awareness · Understanding maritime domain awareness | P04, E08 | Implemented locally; module evidence | Accepted locally with documented data/accessibility exceptions |
@@ -110,18 +110,18 @@ Full evidence filenames and remaining conditions are retained per row in [screen
 | F-60d9644b | Public · /disclaimer · Disclaimer | P02, M01 | Implemented locally; module evidence | Accepted locally with documented content/accessibility exceptions |
 | F-8b04dc00 | Public · /editorial-policy · Editorial Policy | P02, M01 | Implemented locally; module evidence | Accepted locally with documented content/accessibility exceptions |
 | F-46bd18ac | Public · /global-watch · Global Watch | K6 | Implemented locally; module evidence | Accepted locally with documented globe/data/accessibility exceptions |
-| F-b044178b | Public · /maintenance · Maintenance | M09, M01 | Implemented locally; module evidence | Open |
-| F-0c6aa9c8 | Public · /newsroom · Newsroom | K6 | Implemented locally; module evidence | Open |
-| F-2a4c0a8d | Public · /newsroom/001-evidence · How to assess open-source evidence | K6 | Implemented locally; module evidence | Open |
+| F-b044178b | Public · /maintenance · Maintenance | M09, M01 | Implemented locally; module evidence | Accepted locally with documented data/accessibility exceptions |
+| F-0c6aa9c8 | Public · /newsroom · Newsroom | K6 | Implemented locally; module evidence | Accepted locally with documented data/accessibility exceptions |
+| F-2a4c0a8d | Public · /newsroom/001-evidence · How to assess open-source evidence | K6 | Implemented locally; module evidence | Accepted locally with documented data/accessibility exceptions |
 | F-b0980429 | Public · /privacy · Privacy Policy | P02, M01 | Implemented locally; module evidence | Accepted locally with documented content/accessibility exceptions |
 | F-0d436a68 | Public · /publish-with-us · Publish with PSF | P02, M01 | Implemented locally; module evidence | Accepted locally with documented content/accessibility exceptions |
-| F-ce112c56 | Public · /reports · report | E11 | Implemented locally; module evidence | Open |
-| F-a21ea7f2 | Public · /reports/category/strategic-assessments · report | E11 | Implemented locally; module evidence | Open |
-| F-8aea75d3 | Public · /reports/maritime-domain-awareness · Report detail | E11 | Implemented locally; module evidence | Open |
+| F-ce112c56 | Public · /reports · report | E11 | Implemented locally; module evidence | Accepted locally with documented data/accessibility exceptions |
+| F-a21ea7f2 | Public · /reports/category/strategic-assessments · report | E11 | Implemented locally; module evidence | Accepted locally with documented data/accessibility exceptions |
+| F-8aea75d3 | Public · /reports/maritime-domain-awareness · Report detail | E11 | Implemented locally; module evidence | Accepted locally with documented data/accessibility exceptions |
 | F-d644fb04 | Public · /research · PSF Research | E12, R05, R06 | Implemented locally; source desktop and native tablet/phone checks | Accepted locally with documented content/accessibility exceptions |
-| F-2ec72860 | Public · /research/category/research-papers · Research Papers | E12, R05, R06 | Implemented locally; module evidence | Open |
-| F-54de841d | Public · /research/comparative-security-analysis · Research paper detail | E12, R05, R06 | Implemented locally; module evidence | Open |
-| F-e2de96e4 | Public · /research/papers · research | E12, R05, R06 | Implemented locally; module evidence | Open |
+| F-2ec72860 | Public · /research/category/research-papers · Research Papers | E12, R05, R06 | Implemented locally; module evidence | Accepted locally with documented data/accessibility exceptions |
+| F-54de841d | Public · /research/comparative-security-analysis · Research paper detail | E12, R05, R06 | Implemented locally; module evidence | Accepted locally with documented data/accessibility exceptions |
+| F-e2de96e4 | Public · /research/papers · research | E12, R05, R06 | Implemented locally; module evidence | Accepted locally with documented data/accessibility exceptions |
 | F-ac6f3231 | Public · /research/peer-review · How peer review works | P02, R04 | Implemented locally; module evidence | Accepted locally with documented content/accessibility exceptions |
 | F-fb1babef | Public · /research/submit · Submit a paper | P02, R04 | Implemented locally; module evidence | Accepted locally with documented content exceptions |
 | F-581347b4 | Public · /search?q=security · Search results | P05 | Implemented locally; module evidence | Accepted locally with documented content/accessibility exceptions |

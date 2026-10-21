@@ -3,6 +3,8 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Preserve complete bodies for the documented 50 MB report upload; route limits still apply.
+  experimental: { proxyClientMaxBodySize: "52mb" },
   transpilePackages: ["@psf/site-content"],
   // Archive/media are runtime volumes, copied or mounted explicitly by deploy/backend.Dockerfile.
   outputFileTracingExcludes: {

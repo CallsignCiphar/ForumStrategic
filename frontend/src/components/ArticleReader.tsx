@@ -42,9 +42,13 @@ export async function ArticleReader({ article: a, canonicalPath, publicationKind
     ...(publicationKind === "article" ? [{ name: a.topic.name, href: topicHref(a.topic.slug) }, ...(sub ? [{ name: sub.name, href: topicHref(a.topic.slug, sub.slug) }] : [])] : [{name:publicationKind === "report" ? "Reports" : "Research", href:publicationKind === "report" ? "/reports" : "/research"}]),
     { name: a.title, href: canonicalPath || articleHref(a.slug) },
   ];
+  const record=a.publication;
+  const introContents=[...(bodyIntro?[{id:'publication-intro',text:publicationKind==='report'?'Executive summary':'Abstract'}]:[]),...(publicationKind==='research'&&a.tags.length?[{id:'publication-keywords',text:'Keywords'}]:[]),...(record&&record.kind!=='article'?[{id:'publication-authors',text:'Authors'}]:[]),...(record?.takeaways.length?[{id:'publication-takeaways',text:record.kind==='report'?'Key findings':'Key takeaways'}]:[])];
+  const endContents=[...(record?.references.length?[{id:'references',text:'Sources and references'}]:[]),...(record?.files.some(file=>file.purpose==='research_supplement'&&file.url)?[{id:'publication-supplements',text:'Supplementary materials'}]:[]),...(record&&[record.funding,record.conflicts,record.ethics,record.dataAvailability].some(Boolean)?[{id:'publication-statements',text:'Research statements'}]:[]),...(record&&[record.publisher,record.issn,record.volume,record.issue,record.pages,record.doi].some(Boolean)?[{id:'publication-identifiers',text:'Publication details'}]:[]),...(record?.kind==='research'&&record.reviewerCount>0?[{id:'publication-peer-review',text:'Peer review statement'}]:[]),...(record?.licence?[{id:'publication-licence',text:'Licence'}]:[]),...(a.corrections?.length?[{id:'corrections',text:'Corrections and updates'}]:[]),{id:'publication-about-author',text:authors.length>1?'About the authors':'About the author'}];
+  const summaryCharacters=Array.from(a.summary),shortSummary=publicationKind==='research'&&summaryCharacters.length>220?summaryCharacters.slice(0,220).join('').replace(/\s+\S*$/,'').trimEnd()+'…':a.summary;
   const legacyHeadings=a.provenance.source==="pakstrategic-archive";
   const headingIds = new Map<number, string>();
-  const usedHeadingIds = new Set<string>();
+  const usedHeadingIds = new Set<string>([...introContents,...endContents].map(section=>section.id));
   const headings = a.blocks.flatMap((b, i) => {
     if (b.type !== "heading" && !(legacyHeadings&&isHeading(b))) return [];
     if (!("text" in b)) return [];
@@ -55,6 +59,7 @@ export async function ArticleReader({ article: a, canonicalPath, publicationKind
     headingIds.set(i, id);
     return [{ id, text: b.text.replace(/:\s*$/, "") }];
   });
+  const contents=[...introContents,...headings,...endContents];
   const tocTitle=publicationKind === "article" ? "In this article" : "Contents";
   const baseLevel = Math.min(...a.blocks.filter((b) => b.type === "heading").map((b) => b.type === "heading" ? b.level : 2), 4);
   const firstParagraph = a.blocks.findIndex((b) => b.type === "paragraph" && !(legacyHeadings&&isHeading(b)));
@@ -68,12 +73,12 @@ export async function ArticleReader({ article: a, canonicalPath, publicationKind
         <Breadcrumbs items={crumbs.slice(0, -1)} ancestors />
         {publicationKind==="article"&&correctionNotice}
         <p className="kicker intro" style={{ "--d": 0 } as React.CSSProperties}>
-          <span className="format">{label || a.format}</span>
+          {publicationKind==='research'&&(record?.reviewerCount||0)>0&&<span className="research-reviewed-label">Peer reviewed</span>}<span className="format">{label || a.format}</span>{publicationKind==='research'&&record?.category&&<Link href={'/research/category/'+record.category.slug}>{record.category.name}</Link>}
           <Link href={topicHref(a.topic.slug, sub?.slug)}>{sub ? `${a.topic.name} · ${sub.name}` : a.topic.name}</Link>
         </p>
         <h1 className="article-title intro-solid" style={{ "--d": 1 } as React.CSSProperties}>{a.title}</h1>
         {a.retraction&&<section className="retraction-notice" aria-labelledby="retraction-title" id="retraction"><h2 id="retraction-title">This paper has been retracted</h2><p><time dateTime={a.retraction.at}><PublicationDate value={a.retraction.at}/></time></p><p className="preserve-lines">{a.retraction.text}</p><p>The paper remains available as part of the scholarly record. Its downloadable PDF is marked RETRACTED.</p></section>}
-        {publicationKind!=="report"&&<p className="article-dek intro" style={{ "--d": 2 } as React.CSSProperties}>{a.summary}</p>}
+        {publicationKind!=="report"&&<p className="article-dek intro" style={{ "--d": 2 } as React.CSSProperties}>{shortSummary}</p>}
         {a.publication?.kind==='report'&&<dl className="report-meta-strip">{a.publication.reportNumber&&<div><dt>Report number</dt><dd>{a.publication.reportNumber}</dd></div>}{a.publication.category&&<div><dt>Category</dt><dd><Link href={'/reports/category/'+a.publication.category.slug}>{a.publication.category.name}</Link></dd></div>}<div><dt>Published</dt><dd>{preview&&!previewPublished?'Assigned on publication':<PublicationDate value={a.publishedAt}/>}</dd></div>{pdf?.pageCount&&<div><dt>Length</dt><dd>{pdf.pageCount} {pdf.pageCount===1?'page':'pages'}</dd></div>}{pdf&&<div><dt>PDF size</dt><dd>{pdf.bytes>=1048576?(pdf.bytes/1048576).toFixed(1)+' MB':Math.ceil(pdf.bytes/1024)+' KB'}</dd></div>}</dl>}
         <div className="article-meta intro" style={{ "--d": 3 } as React.CSSProperties}>
           <div className="author-chip">
@@ -92,20 +97,22 @@ export async function ArticleReader({ article: a, canonicalPath, publicationKind
           </div>
           <div className="article-tools">{pdfUrl && <PublicationDownload className={publicationKind==='report'?'btn btn-primary':'btn btn-outline btn-sm'} url={pdfUrl} path={new URL(url).pathname}>{a.retraction?"Download retracted PDF":"Download PDF"}</PublicationDownload>}{extraTools}<span className="article-share-menu"><ShareMenu url={url} title={a.title} disabled={preview} /></span></div>
         </div>
+        {publicationKind==='research'&&(record?.receivedAt||record?.acceptedAt)&&<dl className="research-publication-dates">{record.receivedAt&&<div><dt>Received</dt><dd><PublicationDate value={record.receivedAt}/></dd></div>}{record.acceptedAt&&<div><dt>Accepted</dt><dd><PublicationDate value={record.acceptedAt}/></dd></div>}</dl>}
         {publicationKind==="article"&&<div className="article-inline-sharing"><ShareRail url={url} title={a.title} disabled={preview} inline/></div>}
         {!!a.locations?.length&&<nav className="article-locations" aria-label="Places covered"><ul className="chips" role="list">{a.locations.map(location=><li key={location.id}><Link className="chip" href={'/global-watch?'+new URLSearchParams({range:'all',loc:location.id,...location.countryCode?{country:location.countryCode}:{}})}>{location.name===location.countryName?location.name:location.name+', '+location.countryName}</Link></li>)}</ul></nav>}
         {publicationKind!=="article"&&correctionNotice}
       </header>
 
-      <figure className={"article-hero"+(portraitFallback?' article-report-hero':'')}>
+      {(publicationKind!=="research"||!!a.coverImage)&&<figure className={"article-hero"+(portraitFallback?' article-report-hero':'')}>
         {portraitFallback?<div className="article-report-cover"><ReportCover cover={cover} title={a.title} number={a.publication?.reportNumber} year={new Date(a.publishedAt).getUTCFullYear()} priority/></div>:cover ? <div className="article-hero-media"><Image src={cover.url} unoptimized={cover.url.startsWith("/api/v1/me/media/")} alt={cover.alt || ""} width={cover.width} height={cover.height} priority sizes="(max-width: 1023px) 100vw, 850px"/></div> : <div className="article-no-image" aria-hidden="true"><span>{label || a.format} · {a.topic.name}</span><strong>{a.topic.name.slice(0,1)}</strong><i/></div>}
         {cover && (cover.caption || cover.credit) && <figcaption>{cover.caption}{cover.caption && cover.credit ? " · " : ""}{cover.credit && <span className="credit-text">Image: {cover.credit}</span>}</figcaption>}
-      </figure>
+      </figure>}
 
 
         <div className="article-main">
-          {headings.length > 1 && <ArticleContents headings={headings} title={tocTitle} mobile/>}
-          {bodyIntro}
+          {contents.length > 1 && <ArticleContents headings={contents} title={tocTitle} mobile/>}
+          {bodyIntro&&<div id="publication-intro" tabIndex={-1}>{bodyIntro}</div>}
+          {publicationKind==='research'&&a.tags.length>0&&<section id="publication-keywords" tabIndex={-1} className="research-keywords"><h2>Keywords</h2><ul role="list" className="chips">{a.tags.map(tag=><li key={tag}><Link className="chip" href={'/search?tag='+encodeURIComponent(tag)}>{tag}</Link></li>)}</ul></section>}
           {a.publication&&<PublicationIntro record={a.publication}/>}
           {a.status === "full" ? (
             <div className="prose">
@@ -140,13 +147,13 @@ export async function ArticleReader({ article: a, canonicalPath, publicationKind
             </section>
           )}
 
-          {a.tags.length>0&&<nav className="article-tags" aria-label="Article tags"><ul role="list" className="chips">{a.tags.map(tag=><li key={tag}><Link className="chip" href={"/search?tag="+encodeURIComponent(tag)}>{tag}</Link></li>)}</ul></nav>}
+          {publicationKind!=="research"&&a.tags.length>0&&<nav className="article-tags" aria-label="Article tags"><ul role="list" className="chips">{a.tags.map(tag=><li key={tag}><Link className="chip" href={"/search?tag="+encodeURIComponent(tag)}>{tag}</Link></li>)}</ul></nav>}
 
           <section className="provenance" aria-label={publicationKind==="report"?"About this report":publicationKind==="research"?"About this paper":"About this article"}>
             <ReportButton slug={a.slug} family={a.publication?.kind==="research"?"research":a.publication?.kind==="report"||a.publicationKind!=="article"&&a.format==="Report"?"reports":"articles"} />
           </section>
 
-          <section className="reader-author-cards" aria-label={authors.length>1?"About the authors":"About the author"}>
+          <section id="publication-about-author" tabIndex={-1} className="reader-author-cards" aria-label={authors.length>1?"About the authors":"About the author"}>
             {authors.map((author,i)=>{const profile=profiles[i],institution=profile?.affiliation||('institution' in author?author.institution:undefined);return <div className="author-box" key={author.profileSlug||author.name+'-'+i}><AuthorAvatar name={author.name} src={profile?.photo?.url} large/><div className="reader-author-copy"><p className="author-box-label">Written by</p><h2 className="author-box-name">{author.profileSlug?<Link href={authorHref(author.profileSlug)}>{author.name}</Link>:author.name}</h2>{profile?.badges.includes('PSF Expert')&&<span className="reader-author-badge">PSF Expert</span>}{(profile?.title||institution)&&<p className="reader-author-role">{[profile?.title,institution].filter(Boolean).join(' · ')}</p>}{profile?.bio&&<p className="reader-author-bio">{profile.bio}</p>}{author.profileSlug&&<Link href={authorHref(author.profileSlug)} className="arrow-link author-box-link">More from {author.name} <ArrowRight size={14}/></Link>}{profile?.photo?.credit&&<p className="reader-author-photo-credit">Photo: {profile.photo.credit}</p>}</div></div>;})}
           </section>
         </div>
@@ -182,7 +189,7 @@ export async function ArticleReader({ article: a, canonicalPath, publicationKind
             <div><dt>Published</dt><dd>{preview&&!previewPublished?"Not yet published":<PublicationDate value={a.publishedAt}/>}</dd></div>
             <div><dt>Length</dt><dd>{a.wordCount.toLocaleString("en-GB")} words</dd></div>
           </dl>}
-          {headings.length > 1 && <ArticleContents headings={headings} title={tocTitle}/>}
+          {contents.length > 1 && <ArticleContents headings={contents} title={tocTitle}/>}
           {publicationKind!=="article"&&mostReadSection}
           {!preview&&publicationKind!=="research"&&<PublicAd slotKey="article_sidebar" display="wide"/>}
         </aside>

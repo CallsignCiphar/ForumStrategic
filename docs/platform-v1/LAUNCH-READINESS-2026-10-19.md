@@ -1,4 +1,4 @@
-# PSF launch readiness — 21 October 2026
+# PSF launch readiness — 22 October 2026
 
 The replacement is implemented locally but **not launch ready**. The original database and articles remain intact. `ALLOW_INDEXING=false` and `NEXT_PUBLIC_SHOW_PREVIEW=false`. No v1 VPS rollout or merge to main/staging is claimed.
 
@@ -65,3 +65,5 @@ Latest local application/overview checkpoint:all nine affected suites pass1,075 
 Latest auth/media checkpoint:114 accepted/1 override/16 Open (92 of108 original checks closed). Eight runtime states plus two source reference boards are accepted in remaining-auth-media-frames-verification.json.708 API assertions,11 workflow units, four app types/current clean-data build,473 routes and exact eight-actor/settings/17-message cleanup pass.16 remaining source states need provider or human actions; broader release gates are retained. No unproven production readiness or deployment is claimed.
 
 Verified implementationd1cfc04:push39545618109 and PR39545622589 each pass all six CI jobs, including every deployable Docker image. Current114/1/16 source acceptance and the exact input/release gates remain. The receipt-only follow-up changes no product source; the draft remains unmerged and no VPS deployment/indexing is enabled.
+
+22 October local SEO/recovery checkpoint: `SEO-2026-10-22.md`, `seo-verification.json` and `seo-http-verification.json` record12 corrected blank descriptions, current pagination/sharing/schema metadata, permanent auth noindex and readable guarded404 documents.9,456 HTTP checks/487 URLs,21 units,1,483 scoped API/security assertions,22 templates/539 body checks, both changed builds and four types pass. A native Home snapshot passes6/6 applicable SEO,30/30 accessibility and4/4 best practices; full navigation failed with NO_FCP/background paint and is not accepted. All421 original rows/checksum and existing16 provider/human source states remain. Current source CI and the independent/staging/operations gates are still required.

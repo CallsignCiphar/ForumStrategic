@@ -1,4 +1,4 @@
-import {listingMetadata} from '@/lib/listing-metadata';
+import {listingMetadata,listingCanonicalPath} from '@/lib/listing-metadata';
 import type {Metadata} from 'next';
 import {JsonLd} from '@/components/JsonLd';
 import {PageHero} from '@/components/PageParts';
@@ -14,5 +14,5 @@ export default async function LatestPage({searchParams}:{searchParams:Promise<Br
  const crumbs=[{name:'Home',href:'/'},{name:'Latest',href:'/latest'}];
  return <><PageHero crumbs={crumbs} eyebrow="Pakistan Strategic Forum" title="Latest" accent="coverage" lede="Reporting, analysis and perspectives on defence, geopolitics and national security."/>
  <div className="container page-body"><PublicBrowse path="/latest" {...catalogue} topics={topics}/></div>
- <JsonLd data={graph(browseCollectionSchema('Latest coverage','The latest publications from Pakistan Strategic Forum.','/latest',catalogue.data.items),breadcrumbSchema(crumbs))}/></>;
+ <JsonLd data={graph(browseCollectionSchema('Latest coverage','The latest publications from Pakistan Strategic Forum.',listingCanonicalPath('/latest',await searchParams),catalogue.data.items),breadcrumbSchema(crumbs))}/></>;
 }

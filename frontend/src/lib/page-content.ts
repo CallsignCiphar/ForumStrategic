@@ -1,4 +1,5 @@
-import {siteUrl} from './site';
+import {site,siteUrl} from './site';
+import {publicPageMetadata} from './public-metadata';
 import {pageImageKey} from '@psf/site-content';
 import 'server-only';
 import {cache} from 'react';
@@ -17,7 +18,8 @@ export const sitePage=cache(async(key:string):Promise<PageSnapshot>=>{
 export async function pageMetadata(key:string):Promise<Metadata>{
  const {content,preview,version}=await sitePage(key),template=pageTemplate(key)!,brand=await publicationBrand();
  const title=content.seo.title,description=content.seo.description.slice(0,160),image={url:siteUrl('/share/page/'+encodeURIComponent(key)+'?v='+version),alt:title+' — '+brand.name,width:1200,height:630,type:'image/jpeg'};
- return {title,description,alternates:{canonical:template.path},...(preview?{robots:{index:false,follow:false}}:{}),openGraph:{type:'website',url:siteUrl(template.path||'/'),title,description,siteName:brand.name,images:[image]},twitter:{card:'summary_large_image',title,description,images:[image]}};
+ const homeTitle=key==='home'&&/^home$/i.test(title.trim())?brand.name+' — '+brand.tagline:null;
+ return publicPageMetadata(template.path||'/',{title:homeTitle?{absolute:homeTitle}:title,description,...(preview?{robots:{index:false,follow:false}}:{}),openGraph:{type:'website',title:homeTitle||title,description,siteName:brand.name,images:[image]},twitter:{card:'summary_large_image',title:homeTitle||title,description,images:[image]}});
 }
 export async function currentPolicy(slug:string):Promise<Policy>{const baseline=getPolicy(slug);if(!baseline)throw Error('Unknown policy');const snapshot=await sitePage(slug),f=snapshot.content.fields;return{...baseline,title:f.title as string,kicker:f.kicker as string,summary:f.summary as string,inShort:(f.inShort as {text:string}[]).map(v=>v.text),sections:(f.sections as {id:string;title:string;body:string}[]).map(s=>({...s,body:richTextToBlocks(s.body)})),updated:snapshot.publishedAt?new Date(Date.parse(snapshot.publishedAt)+5*3600000).toISOString().slice(0,10):baseline.updated};}
 
@@ -27,4 +29,4 @@ export async function statePage(key:'not-found'|'gone'|'server-error'|'verificat
 export function pageImage(page:PageSnapshot,key:string){const value=page.content.fields[key] as import('@psf/site-content').ImageValue|null;return value&&page.media[pageImageKey(value)]?{...page.media[pageImageKey(value)],alt:value.alt}:null;}
 
 /** Keep sign-in and failure screens usable when the content service is unavailable. */
-export const publicationBrand=cache(async()=>{const [page,config]=await Promise.all([sitePage('branding').catch(()=>null),publicPlatformConfig(await headers()).catch(()=>null)]);return{name:config?.general.siteName||'Pakistan Strategic Forum',logo:page&&pageImage(page,'logoLight')?.url||'/brand/psf-emblem-300.png'};});
+export const publicationBrand=cache(async()=>{const [page,config]=await Promise.all([sitePage('branding').catch(()=>null),publicPlatformConfig(await headers()).catch(()=>null)]);return{name:config?.general.siteName||'Pakistan Strategic Forum',tagline:config?.general.tagline||site.descriptor,logo:page&&pageImage(page,'logoLight')?.url||'/brand/psf-emblem-300.png'};});

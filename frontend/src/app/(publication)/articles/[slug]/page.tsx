@@ -1,4 +1,5 @@
 import {shareMetadata} from '@/lib/share-metadata';
+import {publicationDescription} from '../../../../../../shared/publication-seo';
 import type { ArticleDetail } from "@psf/contracts";
 import type { Metadata } from "next";
 import { notFound,permanentRedirect } from "next/navigation";
@@ -25,10 +26,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!a) return { title: "Article not found" };
   const url = contentHref(a);
   const title = a.seo?.title || a.title;
-  const description = (a.seo?.description || a.summary).slice(0,160);
+  const description = publicationDescription(a);
   return {
     ...(await shareMetadata(a.publicationKind||'article',slug)),
-    title,
+    title: a.retraction ? '[Retracted] '+title : title,
     description,
     alternates: { canonical: url, types: { "text/markdown": `${url}.md` } },
     authors: [{ name: a.author.name, url: siteUrl(authorHref(a.author.slug)) }],

@@ -21,7 +21,7 @@ export async function generateMetadata():Promise<Metadata>{
   publisher: name,
   category: "news",
   alternates: { canonical: siteUrl(incoming.get("x-psf-current-path")||"/"), types: { "application/rss+xml": [{ url: "/rss.xml", title: `${name} RSS` }] } },
-  openGraph: { type: "website", siteName: name, locale: site.locale, url: siteUrl("/"), title: name, description },
+  openGraph: { type: "website", siteName: name, locale: site.locale, url: siteUrl(incoming.get("x-psf-current-path")||"/"), title: name, description },
   twitter: { card: "summary_large_image", title: name, description },
   robots: indexingAllowed()
     ? { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } }

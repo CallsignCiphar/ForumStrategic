@@ -1,6 +1,7 @@
 import {SearchSort} from "@/components/SearchSort";
 import {SearchMeasurement} from "@/components/SearchMeasurement";
 import type {Metadata} from "next";
+import {publicPageMetadata} from '@/lib/public-metadata';
 import Link from "next/link";
 import {Search} from "lucide-react";
 import {BrowseFilters} from "@/components/BrowseFilters";
@@ -9,7 +10,7 @@ import {api,ApiRequestError} from "@/lib/api";
 import {browseValues,browseHref,hasBrowseFilters,type BrowseParams} from "@/lib/browse-params";
 import {searchResult} from "@/lib/search-result";
 import {formatShortDate} from "@/lib/format";
-export const metadata:Metadata={title:"Search",description:"Search PSF articles, reports, research and newsroom updates.",robots:{index:false,follow:false},alternates:{canonical:"/search"}};
+export const metadata:Metadata=publicPageMetadata("/search",{title:"Search",description:"Search PSF articles, reports, research and newsroom updates.",robots:{index:false,follow:false}});
 function highlight(text:string,terms:string[]){
  if(!terms.length)return text;
  const escaped=terms.map(term=>term.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"));

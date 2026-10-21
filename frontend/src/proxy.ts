@@ -71,6 +71,9 @@ async function routeRequest(req: NextRequest,event:NextFetchEvent,requestHeaders
     try{platform=await publicPlatformConfig(req.headers);}catch{/* Do not serve a cached publication when operational state is unknown. */}
     if(!platform||platform.maintenance.enabled){const target=req.nextUrl.clone();target.pathname='/maintenance';target.search='';return NextResponse.rewrite(target,{request:{headers:requestHeaders},status:503,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex, nofollow','Retry-After':String((platform?.maintenance.retryAfterMinutes||1)*60)}});}
   }
+  // These internal state routes are not public pages; authorised CMS previews were handled above.
+  // Resolve its 404 before rendering; a late notFound() here produced an empty Next error document.
+  if(pathname==='/maintenance'||/^\/cms-state(?:\/|$)/.test(pathname)){const target=req.nextUrl.clone();target.pathname='/content-unavailable';target.search='?state=unknown';return NextResponse.rewrite(target,{request:{headers:requestHeaders},status:404,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex, nofollow'}});}
   if(/^\/verify(?:\/|$)/.test(pathname))return verificationResponse(req,requestHeaders);
   // Read managed public redirects before a route starts streaming. No cookies are forwarded.
   if((req.method==='GET'||req.method==='HEAD')&&!PRIVATE_ROUTE.test(pathname)&&redirectPath(pathname)){

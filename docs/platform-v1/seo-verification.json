@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "authority": "Current local production builds, executable HTTP/API/unit regressions and scoped native DevTools observation",
+  "observedAt": "2026-10-21T19:41:08.429972+00:00",
+  "freshUntil": "2026-10-22T19:41:08.429972+00:00",
+  "confidence": "high for stated local scope; external/navigation release gates remain unaccepted",
+  "environment": "isolated-local",
+  "baseRevision": "0354123216ed7fc39ff69cdd02550704747699c2",
+  "passed": true,
+  "scope": "Local technical SEO, public descriptions/sharing, configured home branding, guarded recovery documents and unchanged security/data boundaries",
+  "baseline": {
+    "observedAt": "2026-10-21T19:01:57.136072+00:00",
+    "pages": 486,
+    "articlesWithoutDescription": 12,
+    "paths": [
+      "/articles/571",
+      "/articles/chinas-military-reforms-and-troops-reduction",
+      "/articles/deciding-wise-from-unwise",
+      "/articles/drone-warfare",
+      "/articles/fifth-generation-war-reality-or-propaganda",
+      "/articles/pakistan-air-force-locked-its-horns-with-iaf",
+      "/articles/pakistans-indigenously-manufactured-pof-eye",
+      "/articles/radar-warning-receiver-it-is-working-purpose-rwr-systems-in-use-with-paf",
+      "/articles/raytheons-lockheed-martins-atgm-the-fgm-148-javelin",
+      "/articles/the-afghan-proxy-war-on-pakistan",
+      "/articles/the-godfather-of-pakistans-missiles-rockets-space-program",
+      "/articles/uas-global-developing-zf-1-v1-stealth-ucav"
+    ],
+    "source": "Read-only local production HTTP before source edits"
+  },
+  "http": {
+    "evidence": "seo-http-verification.json",
+    "checks": 9456,
+    "pages": 487,
+    "originalArticleUrls": 421,
+    "articlesWithoutDescription": 0
+  },
+  "regressions": {
+    "seoUnitTests": 10,
+    "existingWorkflowUnitTests": 11,
+    "discoveryApi": 330,
+    "settingsAndMaintenanceApi": 268,
+    "sharingApi": 186,
+    "cmsPreviewApi": 430,
+    "securityHeaders": 269,
+    "publicTemplates": 22,
+    "documentBodyChecks": 539
+  },
+  "browser": {
+    "evidence": "seo-lighthouse-snapshot.json",
+    "mode": "snapshot",
+    "seoApplicableChecksPassed": 6,
+    "navigationAuditAccepted": false,
+    "realHttpsStagingAccepted": false
+  },
+  "builds": {
+    "backend": {
+      "passed": true,
+      "buildId": "nUmemTBOnZBgtYmSW1Gsh",
+      "logSha256": "b1c6b7c0bc6e8efb9b6d8098c31488b2ddee43c1a072fd67e273a52e5fbabc20"
+    },
+    "frontend": {
+      "passed": true,
+      "buildId": "5BxKfGwhjI6AV5LE9SWT-",
+      "logSha256": "f4c6a4199164ac78336d1398b4d5c16de6b40d960c360a3375dc1187e248f2b3"
+    }
+  },
+  "typechecks": {
+    "apps": [
+      "backend",
+      "frontend",
+      "portal",
+      "cms"
+    ],
+    "passed": true,
+    "logSha256": "dc79c441d0a810994e6a518c9e51d23f668dc9d15038de4f3e16a04208def149"
+  },
+  "payload": {
+    "articleJavaScript": {
+      "bytes": 162687,
+      "limitBytes": 170000,
+      "passed": true,
+      "legacyNomoduleExcluded": true,
+      "basis": "Document script references before interaction"
+    },
+    "globeGeometry": {
+      "bytes": 125919,
+      "limitBytes": 150000,
+      "passed": true
+    },
+    "initialHome": {
+      "geometryInlined": false,
+      "passed": true
+    }
+  },
+  "archive": {
+    "rows": 421,
+    "checksum": "21dcaaaa3dc99f3940f35f8deb3b2297"
+  },
+  "matchingSyntheticAccounts": 0,
+  "fixes": [
+    "Nonempty search/share/schema descriptions for12 original articles, derived only from approved public copy",
+    "Page-specific collection sharing metadata and artwork fallbacks",
+    "Distinct pagination titles and collection identities with existing canonical/filter policy preserved",
+    "Descriptive default home title follows current public name/tagline and retains explicit editorial SEO overrides",
+    "Full structured article headlines and original dates",
+    "Permanent noindex for auth/account-entry flows, independent of future public indexing approval",
+    "Real, readable404 documents for inactive maintenance and unapproved CMS state URLs; valid private previews preserved",
+    "Actionable SEO audits added to the isolated-staging Lighthouse gate without removing noindex"
+  ],
+  "privacy": "No new collection, cookies, provider, retention or external report upload. Private working copies remain excluded. Existing policy acceptance versions are unchanged.",
+  "remaining": [
+    "16 source states still require configured providers/human actions",
+    "Fresh foreground navigation-mode and3-run HTTPS staging performance/accessibility/SEO acceptance",
+    "Independent review, production approval, isolated staging, verified mail/challenge and operations gates"
+  ],
+  "productionChanged": false,
+  "indexingEnabled": false,
+  "previewEnabled": false,
+  "ciAtCommit": "Required on the new feature-branch source; previous CI does not approve these edits"
+}

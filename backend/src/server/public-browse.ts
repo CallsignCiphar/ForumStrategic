@@ -8,7 +8,8 @@ import {researchPublicSql} from "./public-visibility";
 import {ensureLive} from "@/lib/live";
 import {intParam} from "@/lib/http";
 import {newsroomPublic,newsroomVisible} from "./newsroom";
-export const plainSummary=(html:string)=>html.replace(/<[^>]*>/g," ").replace(/&(#x[0-9a-f]+|#\d+|amp|lt|gt|quot|apos|nbsp);/gi,(match,key:string)=>{const named:Record<string,string>={amp:"&",lt:"<",gt:">",quot:'"',apos:"'",nbsp:" "};if(!key.startsWith('#'))return named[key.toLowerCase()]??match;const code=key[1].toLowerCase()==='x'?parseInt(key.slice(2),16):Number(key.slice(1));return code>0&&code<=0x10ffff?String.fromCodePoint(code):match;}).replace(/\s+/g," ").trim();
+import {plainSummary} from '../../../shared/publication-seo';
+export {plainSummary};
 type Entry={item:PublicBrowseItem;slug:string;time:number;topic:string;subtopic:string;type:string;search:string;countries:{code:string;name:string}[];institutions:string[];authors:string[];tags:string[]};
 export async function publicBrowse(p:URLSearchParams,options:{includeNewsroom?:boolean}={}):Promise<PublicBrowseFeed>{
  const {now,q,kind,type,institution,country,tags,rawTag,tag,author,from,to,taxonomy,topic,subtopic,target,category}=await browseQuery(p);

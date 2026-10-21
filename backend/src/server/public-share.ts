@@ -8,7 +8,7 @@ import {newsroomVisible,newsroomPublic,newsroomAvailability} from './newsroom';
 import {approvedShareImage} from './share-images';
 import {HttpError,notFound} from './http';
 import {toDetail} from '@/lib/content';
-import {plainSummary} from './public-browse';
+import {plainSummary,publicationDescription} from '../../../shared/publication-seo';
 const date=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Karachi'});
 const time=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Karachi'});
 type Card=Omit<PublicShareCard,'revision'>;
@@ -30,5 +30,5 @@ export async function publicShareCard(kind:ShareCardKind,slug:string):Promise<Pu
  const [row]=await db.select({id:schema.posts.id}).from(schema.posts).where(eq(schema.posts.slug,slug));
  const share=row?await approvedShareImage('publication',row.id,a.publication):{image:null,revision:''},authors=a.publication?.authors.map(a=>a.name)||[a.author.name],title=(current.retraction?'[Retracted] ':'')+(a.seo?.title||a.title);
  const section=[a.topic.name,a.topic.subtopic?.name].filter(Boolean).join(' / '),report=kind==='report';
- return versioned({kind,slug,title,description:plainSummary(a.seo?.description||a.publication?.abstract||a.summary).slice(0,160),kicker:report?'REPORT · PDF'+(a.publication?.reportNumber?' · '+a.publication.reportNumber:''):kind==='research'?'PSF RESEARCH':a.format.toUpperCase()+' · '+section.toUpperCase(),meta:authors.join(', ')+' · '+date.format(new Date(a.publishedAt)),image:a.image||null,override:current.retraction?null:share.image,canonicalPath:'/'+(report?'reports':kind==='research'?'research':'articles')+'/'+slug,publishedAt:a.publishedAt,modifiedAt:a.modifiedAt,section,authors,...kind==='research'?{badge:current.retraction?'RETRACTED':(a.publication?.reviewerCount||0)>0?'PEER-REVIEWED':undefined}:{}},share.revision);
+ return versioned({kind,slug,title,description:publicationDescription(a),kicker:report?'REPORT · PDF'+(a.publication?.reportNumber?' · '+a.publication.reportNumber:''):kind==='research'?'PSF RESEARCH':a.format.toUpperCase()+' · '+section.toUpperCase(),meta:authors.join(', ')+' · '+date.format(new Date(a.publishedAt)),image:a.image||null,override:current.retraction?null:share.image,canonicalPath:'/'+(report?'reports':kind==='research'?'research':'articles')+'/'+slug,publishedAt:a.publishedAt,modifiedAt:a.modifiedAt,section,authors,...kind==='research'?{badge:current.retraction?'RETRACTED':(a.publication?.reviewerCount||0)>0?'PEER-REVIEWED':undefined}:{}},share.revision);
 }

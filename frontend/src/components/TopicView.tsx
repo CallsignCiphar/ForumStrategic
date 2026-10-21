@@ -1,3 +1,4 @@
+import {listingCanonicalPath} from '@/lib/listing-metadata';
 import {PublicAd} from './PublicAd';
 import type {Topic} from '@psf/contracts';
 import Link from 'next/link';
@@ -18,5 +19,5 @@ export async function TopicView({topic,subSlug,query}:{topic:Topic;subSlug?:stri
  {topic.subtopics.some(s=>s.active!==false)&&<ul className="chips chips-dark" role="list" aria-label={topic.name+' sections'}><li><Link className="chip" href={topicHref(topic.slug)} aria-current={!sub?'page':undefined}>All {topic.name}</Link></li>{topic.subtopics.filter(s=>s.active!==false).map(s=><li key={s.slug}><Link className="chip" href={topicHref(topic.slug,s.slug)} aria-current={s.slug===sub?.slug?'page':undefined}>{s.name}</Link></li>)}</ul>}
  {hero&&<Image className="category-hero-image" src={hero.url} alt={hero.alt} width={hero.width} height={hero.height} sizes="(max-width:767px) 100vw, 1200px" priority/>}
  </PageHero><div className="container page-body"><PublicBrowse path={href} {...catalogue} locked={locked} topics={[topic]} featured={featured} mostRead={mostRead.items} mostReadTitle={'Most read in '+(sub?.name||topic.name)} afterFeatured={<PublicAd slotKey="topic_banner"/>}/></div>
- <JsonLd data={graph(browseCollectionSchema(sub?sub.name+' — '+topic.name:topic.name,sub?.description??topic.description,href,catalogue.data.items),breadcrumbSchema(crumbs))}/></>;
+ <JsonLd data={graph(browseCollectionSchema(sub?sub.name+' — '+topic.name:topic.name,sub?.description??topic.description,listingCanonicalPath(href,query,locked),catalogue.data.items),breadcrumbSchema(crumbs))}/></>;
 }

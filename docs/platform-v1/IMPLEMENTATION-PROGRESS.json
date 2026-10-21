@@ -601,7 +601,10 @@
         "discovery-acceptance.json",
         "discovery-api-verification.json:330 assertions",
         "archive-redirect-crawl.json:421 full pages and metadata",
-        "archive-redirect-import.json:421 additive local mappings"
+        "archive-redirect-import.json:421 additive local mappings",
+        "seo-verification.json",
+        "seo-http-verification.json",
+        "seo-lighthouse-snapshot.json"
       ],
       "releaseGate": "External legacy-domain routing and whole-platform release gates remain open."
     },
@@ -693,7 +696,10 @@
         "performance-checkpoint.json",
         "payload-budget-verification.json",
         "map-geometry-verification.json",
-        "cross-browser-final-checkpoint.json"
+        "cross-browser-final-checkpoint.json",
+        "seo-verification.json",
+        "seo-http-verification.json",
+        "seo-lighthouse-snapshot.json"
       ],
       "remaining": "Mobile local LCP exceeds2.5s. Public Safari/Firefox/Chrome motion, short-phone and Safari200 percent zoom checks pass. Finish authenticated cross-browser/state checks and require3-run HTTPS staging median; physical-device acceptance remains."
     },
@@ -810,6 +816,6 @@
       "remaining": "Field/control completion is accepted locally. Exact full-frame visual/state comparison, current final build receipt and whole-platform Q01–Q08 remain; no production rollout."
     }
   ],
-  "lastCheckpoint": "21 October2026 local:114 accepted/1 override/16 Open;92 of108 original checks closed;112 tracked corrections. Remaining source states require configured providers or human credential/legal/MFA actions. Physical-device/assistive/HTTPS/staging/release acceptance remains separate; no production change. Implementationd1cfc04 passes both push/PR six-job CI runs; final evidence-only follow-up retains identical product source.",
-  "updatedAt": "2026-10-21T04:39:27.377561+00:00"
+  "lastCheckpoint": "22 October 2026 local SEO/recovery:12 blank descriptions repaired;9,456 HTTP checks/487 URLs,21 unit tests,1,483 API/security assertions and current types/builds pass. Home snapshot6/6 applicable SEO only; navigation/HTTPS staging and production gates remain.114 accepted/1 override/16 Open unchanged; indexing/preview disabled. New feature CI still required.",
+  "updatedAt": "2026-10-21T19:41:08.429972+00:00"
 }

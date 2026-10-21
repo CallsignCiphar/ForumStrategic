@@ -1,5 +1,6 @@
 import type { PublicAuthorProfile, PublicBrowseItem, ArticleDetail, ArticleSummary, HomeFeed } from "@psf/contracts";
 import { contentHref, site, siteUrl } from "./site";
+import {publicationDescription} from '../../../shared/publication-seo';
 
 const ORG_ID = siteUrl("/#organization");
 const SITE_ID = siteUrl("/#website");
@@ -41,7 +42,7 @@ export function websiteSchema(general?:{siteName:string;tagline:string}) {
 function articleRef(a: ArticleSummary) {
   return {
     "@type": a.format === "News" ? "NewsArticle" : "Article",
-    headline: a.title.slice(0, 110),
+    headline: a.title,
     ...(a.retraction?{creativeWorkStatus:"Retracted"}:{}),
     url: siteUrl(contentHref(a)),
     datePublished: a.publishedAt,
@@ -91,9 +92,9 @@ export function articleSchema(a: ArticleDetail, canonicalPath = contentHref(a)) 
   return {
     "@type": type,
     "@id": `${url}#article`,
-    headline: a.title.slice(0, 110),
+    headline: a.title,
     ...(a.retraction?{creativeWorkStatus:"Retracted"}:{}),
-    description: a.summary,
+    description: publicationDescription(a),
     url,
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
     datePublished: a.publishedAt,

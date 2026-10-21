@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "projectId": "psf",
   "environment": "isolated-local",
-  "baseRevision": "d1cfc04c3e1121bf69f461b87c3794c358128590",
-  "observedAt": "2026-10-21T04:41:10.594614+00:00",
-  "freshUntil": "2026-10-22T04:41:10.594614+00:00",
+  "baseRevision": "0354123216ed7fc39ff69cdd02550704747699c2",
+  "observedAt": "2026-10-21T19:41:08.429972+00:00",
+  "freshUntil": "2026-10-22T19:41:08.429972+00:00",
   "authority": "recorded-executable-and-real-browser-evidence",
   "confidence": "high_for_stated_local_scope",
   "scope": "Reviewed local source/evidence binding. Only the stated per-journey scope is accepted; older per-journey freshness and unaccepted human/provider/release states remain explicit. Not a production monitor.",
@@ -506,13 +506,29 @@
           "research-public-fixture-cleanup-verification.json",
           "remaining-auth-media-frames-verification.json",
           "auth-media-checkpoint-verification.json",
-          "auth-media-browser-cleanup-verification.json"
+          "auth-media-browser-cleanup-verification.json",
+          "seo-verification.json",
+          "seo-http-verification.json",
+          "seo-lighthouse-snapshot.json"
         ]
       },
       "production": {
         "status": "unknown",
         "reasonCode": "replacement_not_deployed"
-      }
+      },
+      "steps": [
+        {
+          "id": "public-seo-and-disabled-indexing",
+          "localStatus": "healthy",
+          "observedAt": "2026-10-21T19:37:55.704373+00:00",
+          "freshUntil": "2026-10-22T19:37:55.704373+00:00",
+          "evidence": [
+            "seo-verification.json",
+            "seo-http-verification.json"
+          ],
+          "scope": "Local HTTP metadata/recovery only; no provider/navigation/staging approval"
+        }
+      ]
     },
     {
       "id": "publication.public-enquiry",
@@ -707,7 +723,7 @@
     },
     {
       "path": "frontend/src/app/(publication)/research/papers/page.tsx",
-      "sha256": "8f692de1e4217fe748cf0a4e6efd0343d9d1e01efd399c25fa310690a435e6a2"
+      "sha256": "a7b3514f2058bd75238ac615cf49e1be6492798cbfb3b63703da21b386dc0f51"
     },
     {
       "path": "frontend/src/app/(publication)/research/research.css",
@@ -983,7 +999,7 @@
     },
     {
       "path": "tests/platform-public-page-rendering.mts",
-      "sha256": "5c7db24b42225f8c8b3c3b222cbd150d340affaff4637a7c007083046fe95ad3"
+      "sha256": "fec43651d8cf28c1b09128e51bece49dbc6fd0eff0806a7347f4c0ccad7bc61a"
     },
     {
       "path": "tests/platform-security-headers.mts",
@@ -1031,7 +1047,7 @@
     },
     {
       "path": "frontend/src/app/(publication)/search/page.tsx",
-      "sha256": "bba70b1668c34e15ffdc872933f29410e9c6525800ec71c451d322e8dc6f543a"
+      "sha256": "d6cca990e13433dc22ad77d7032af1ff30bcdad05cf381b09317afba017e08eb"
     },
     {
       "path": "frontend/src/app/(publication)/topics/page.tsx",
@@ -1083,7 +1099,7 @@
     },
     {
       "path": "frontend/src/components/TopicView.tsx",
-      "sha256": "20bcfdad79d0e488a9e13ffcdeeb7691dec98449951f8dd3383cc0180a99b60a"
+      "sha256": "dfeb0db7697f7324239a60ede1a7a7580bbc7e9a766f953fa0b604459fe46e7a"
     },
     {
       "path": "frontend/src/components/auth/AccountPanel.tsx",
@@ -1295,7 +1311,7 @@
     },
     {
       "path": "frontend/src/app/(publication)/reports/page.tsx",
-      "sha256": "ab71e1e8c49224ec345ca332825c108fbbfe4f12f66968e173758d7c7d3e5ce1"
+      "sha256": "2dc078f519b27bdded407d87957d992e2852a6f4c3411df93cc3c9c9597a4f13"
     },
     {
       "path": "frontend/src/app/(publication)/research/[slug]/page.tsx",
@@ -1339,7 +1355,7 @@
     },
     {
       "path": "frontend/src/components/SectionCategoryView.tsx",
-      "sha256": "7db111790a479bf7711280f913201fb2e71b18eeb17159720f72297f9f3be4ca"
+      "sha256": "89f95212775d61f651fa736e666a041b82b7f46efbbf35145d5aee838fdd8878"
     },
     {
       "path": "frontend/src/components/workspace/Notifications.tsx",
@@ -1648,6 +1664,90 @@
     {
       "path": "tests/platform-invitation-state-browser-fixture.mts",
       "sha256": "1521d9b8a9bb3a96913db8d336dfea48733984f78d21d1a89da436d920408bdd"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "sha256": "066bf81d417023937ba9b5b30e6eb0e91e3cc93737ede4a4145bd0a698ac5a6f"
+    },
+    {
+      "path": "backend/src/server/public-browse.ts",
+      "sha256": "060d42ca46f29f391b667ad0e606622aa051863f59e2f51ee47a0ef409d8279d"
+    },
+    {
+      "path": "backend/src/server/public-share.ts",
+      "sha256": "8d38504d3a8759fb8df89914b682f49a4e3dbc698a5b63cbb984d23328b72ad9"
+    },
+    {
+      "path": "deploy/lighthouse/lighthouserc.cjs",
+      "sha256": "d5c4d2feaa4b33e43ed8dab7e862ee1732c0e387bfea6a5aa54ac0769f710bb6"
+    },
+    {
+      "path": "docs/LEGAL-COMPLIANCE.md",
+      "sha256": "27aa50d9232e6604459681531f60b35f4971287d4751d1fda5800a985da2a6f2"
+    },
+    {
+      "path": "docs/RELEASE.md",
+      "sha256": "1495fa86e14c8d8214e8dd4d8bfe013bef2369ef39a388512f41666585ca07cd"
+    },
+    {
+      "path": "docs/STATUS.md",
+      "sha256": "2a7245d2ff78062d07f6646aab1ba5d195fd5061f451696b26b8e02599df17b5"
+    },
+    {
+      "path": "frontend/src/app/(auth)/layout.tsx",
+      "sha256": "c82b3664fcef292bf9106b83869b41b83184fde983572b733e5b8a72d9923395"
+    },
+    {
+      "path": "frontend/src/app/(publication)/articles/[slug]/page.tsx",
+      "sha256": "2c03024423245ed0eedb2b9c5d14df3501d2692613a34ab132232136d5bd39db"
+    },
+    {
+      "path": "frontend/src/app/(publication)/latest/page.tsx",
+      "sha256": "cb013e715400a1ffbb72f69b9378dc0e29b53bfa8cd527e8e057445d4454f964"
+    },
+    {
+      "path": "frontend/src/app/global-not-found.tsx",
+      "sha256": "c89e4bbe35d41e10ca9a204f8e6e0f9772f87d2aaeda7030324a779f044d09a9"
+    },
+    {
+      "path": "frontend/src/app/layout.tsx",
+      "sha256": "7c887becc190564198b239882b9f1063aa5a0a468b2abae59575a26599070ad5"
+    },
+    {
+      "path": "frontend/src/lib/listing-metadata.ts",
+      "sha256": "45fc9dad06f11e0aece8081af5526067d8e1cfbb46773d766aa6106c0e92d164"
+    },
+    {
+      "path": "frontend/src/lib/page-content.ts",
+      "sha256": "08421a0ffc14d0adcd2a742e02b07ff19c944b0d3e209872b4a341506e153b40"
+    },
+    {
+      "path": "frontend/src/lib/public-metadata.ts",
+      "sha256": "5b4f8fcbf2b653a7b89ffc0eab0f60dcb0197efda5c376f0febe83a8151c9be0"
+    },
+    {
+      "path": "frontend/src/lib/schema.ts",
+      "sha256": "f99a4d6f2ba46eeabfdd2e7290a3b70e1be2bef172352fbed98e2d01f0ae704b"
+    },
+    {
+      "path": "frontend/src/proxy.ts",
+      "sha256": "1ad56b23ecd7e5a448dfd71e13fe8f8c2ac73c9d57ddc5900fa72413f75f7d8f"
+    },
+    {
+      "path": "shared/publication-seo.ts",
+      "sha256": "e6a8b5ca257e460189cc7ef1b7e43e2e9170b8ab61f9d365b7ec14e449cc9bb9"
+    },
+    {
+      "path": "tests/platform-seo-http.py",
+      "sha256": "41b20139f9bb8ca17d22a241202f1d6b31d811d69cdd6a6be1db2e8db48afe61"
+    },
+    {
+      "path": "tests/platform-seo.test.ts",
+      "sha256": "6cf0338be37430c1461f09ff9d353d779f99077470cc52724bcb96687556625d"
+    },
+    {
+      "path": "tests/platform-settings-api.mts",
+      "sha256": "4b8f51ed59612c82b367de220948521142d07c36cfdb90dd640c983090312447"
     }
   ],
   "evidence": [
@@ -1721,7 +1821,7 @@
     },
     {
       "path": "docs/platform-v1/page-cms-expanded-verification.json",
-      "sha256": "bcf1d66afe2dea51dac0f8cf1700a1663e9c9f702a7080737b769ac20fe72b2c"
+      "sha256": "f478f5e47d8e1635366362fa8ca4610fda78cb75aafae874f38276f8ea4ba77f"
     },
     {
       "path": "docs/platform-v1/page-cms-legal-verification.json",
@@ -1761,7 +1861,7 @@
     },
     {
       "path": "docs/platform-v1/security-headers-verification.json",
-      "sha256": "29727c024eb0338b980967131b4329221b52a9f943a6b81fa50168022b23e6f3"
+      "sha256": "33f15190c98a848656c5d8f8196c2764cfcc219613d3a893dcabb606c0ddbb45"
     },
     {
       "path": "docs/platform-v1/signup-layout-verification.json",
@@ -1906,11 +2006,35 @@
     {
       "path": "docs/platform-v1/OWNER-INPUTS-2026-10-21.md",
       "sha256": "5ed3479f501724ea8e31a536c14ce8efaccc024691119b3a7790a80bed9e7b3b"
+    },
+    {
+      "path": "docs/platform-v1/IMPLEMENTATION-PROGRESS.json",
+      "sha256": "bfcf1449c4cb34dfd6be91a6370982189b5dd3c79a868862b5061ae1b80a8e5b"
+    },
+    {
+      "path": "docs/platform-v1/LAUNCH-READINESS-2026-10-19.md",
+      "sha256": "2cfeba7270eec5d315a38f7c25179f041a9a740b5ed0600dbb687ba7360ce08a"
+    },
+    {
+      "path": "docs/platform-v1/SEO-2026-10-22.md",
+      "sha256": "7ca39ed6e47a927028aa9888f8015c6f6ab8f7d99db2763ba492d432fecb0e3c"
+    },
+    {
+      "path": "docs/platform-v1/seo-http-verification.json",
+      "sha256": "cbc07e7a8ab4efbcec5e71964cb813101fc4028fa7ea56fb27efaaa8bd9efb02"
+    },
+    {
+      "path": "docs/platform-v1/seo-lighthouse-snapshot.json",
+      "sha256": "b8cb5a11070b70abafd70a3febe911f9a6c625b4f12a767a161d11ea9e118c77"
+    },
+    {
+      "path": "docs/platform-v1/seo-verification.json",
+      "sha256": "62740d4ca8d084e35141b6ddbc0b32fe85b9f3a0957bcacee4bd891fcb14b14a"
     }
   ],
   "privacy": "No credentials, raw tokens, identities, raw request URLs or runtime telemetry. No new collection, external service, cost or retention.",
   "freshnessRule": "Expired or source-mismatched evidence is unknown. This static manifest is not a scheduled monitor.",
   "bindingMeaning": "Digest detects source/claim drift; it is not an authenticity signature. Trusted review, actual CI and production gates are separate.",
-  "updatedAt": "2026-10-20T05:57:49.719839+00:00",
-  "reviewedDigest": "5ac8bcd177674a8029dec6a8ea215cdc64871995df88f012e941a6ab01764523"
+  "updatedAt": "2026-10-21T19:41:08.429972+00:00",
+  "reviewedDigest": "8566fb8d7f62b74f7948991a828a7b787d87a67f0de07d3094808c83572e184c"
 }

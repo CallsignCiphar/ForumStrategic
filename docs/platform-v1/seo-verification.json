@@ -117,5 +117,11 @@
   "productionChanged": false,
   "indexingEnabled": false,
   "previewEnabled": false,
-  "ciAtCommit": "Required on the new feature-branch source; previous CI does not approve these edits"
+  "ciAtCommit": "Implementation eea17a0 passes both six-job push/PR CI runs, including verify and all four Docker builds. Receipt-only or later changes remain subject to their own required checks.",
+  "ci": {
+    "evidence": "seo-ci-verification.json",
+    "sourceRevision": "eea17a0f2a92bd7e84549aed8b13007964fdf925",
+    "observedAt": "2026-10-21T19:50:36.401355+00:00",
+    "passed": true
+  }
 }

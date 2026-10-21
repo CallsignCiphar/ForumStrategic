@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "projectId": "psf",
   "environment": "isolated-local",
-  "baseRevision": "0354123216ed7fc39ff69cdd02550704747699c2",
-  "observedAt": "2026-10-21T19:41:08.429972+00:00",
-  "freshUntil": "2026-10-22T19:41:08.429972+00:00",
+  "baseRevision": "eea17a0f2a92bd7e84549aed8b13007964fdf925",
+  "observedAt": "2026-10-21T19:50:46.360938+00:00",
+  "freshUntil": "2026-10-22T19:50:46.360938+00:00",
   "authority": "recorded-executable-and-real-browser-evidence",
   "confidence": "high_for_stated_local_scope",
-  "scope": "Reviewed local source/evidence binding. Only the stated per-journey scope is accepted; older per-journey freshness and unaccepted human/provider/release states remain explicit. Not a production monitor.",
+  "scope": "Reviewed current source/evidence binding plus exact implementation GitHub CI. Only the stated per-journey local scope is accepted; older per-journey freshness and unaccepted human/provider/release states remain explicit. Not a production monitor.",
   "components": [
     {
       "id": "website",
@@ -1687,11 +1687,11 @@
     },
     {
       "path": "docs/RELEASE.md",
-      "sha256": "1495fa86e14c8d8214e8dd4d8bfe013bef2369ef39a388512f41666585ca07cd"
+      "sha256": "8dae357cffa773ca51f0780ca273b8d30d2f75339a71b14f098e81aa49e17c6c"
     },
     {
       "path": "docs/STATUS.md",
-      "sha256": "2a7245d2ff78062d07f6646aab1ba5d195fd5061f451696b26b8e02599df17b5"
+      "sha256": "735683e5eb33572fa7f1c71285597c63e3153de50f3b27f8833116f739c3becb"
     },
     {
       "path": "frontend/src/app/(auth)/layout.tsx",
@@ -2009,15 +2009,15 @@
     },
     {
       "path": "docs/platform-v1/IMPLEMENTATION-PROGRESS.json",
-      "sha256": "bfcf1449c4cb34dfd6be91a6370982189b5dd3c79a868862b5061ae1b80a8e5b"
+      "sha256": "60f19eed1df6ca0c360f8ad34d539f5feb475da368a81c5fb26d3a612f1668ef"
     },
     {
       "path": "docs/platform-v1/LAUNCH-READINESS-2026-10-19.md",
-      "sha256": "2cfeba7270eec5d315a38f7c25179f041a9a740b5ed0600dbb687ba7360ce08a"
+      "sha256": "f0a7476275f55a1399040734e8175e70dbcb8fa3b3c282a9d061a527789da05d"
     },
     {
       "path": "docs/platform-v1/SEO-2026-10-22.md",
-      "sha256": "7ca39ed6e47a927028aa9888f8015c6f6ab8f7d99db2763ba492d432fecb0e3c"
+      "sha256": "1e6f3742d352a573e5162995a6b3fa2aa47a90cb07da2d0997dcfe3940f861cd"
     },
     {
       "path": "docs/platform-v1/seo-http-verification.json",
@@ -2029,12 +2029,16 @@
     },
     {
       "path": "docs/platform-v1/seo-verification.json",
-      "sha256": "62740d4ca8d084e35141b6ddbc0b32fe85b9f3a0957bcacee4bd891fcb14b14a"
+      "sha256": "fec7cf7f64d4de3bd5fe8911e178362c17c207b5c22a6e0dd267e96d75f45197"
+    },
+    {
+      "path": "docs/platform-v1/seo-ci-verification.json",
+      "sha256": "1af3e9992f692deeab66ff89deaee697a0f7b39322291cef15d644c81cc8f8b0"
     }
   ],
   "privacy": "No credentials, raw tokens, identities, raw request URLs or runtime telemetry. No new collection, external service, cost or retention.",
   "freshnessRule": "Expired or source-mismatched evidence is unknown. This static manifest is not a scheduled monitor.",
   "bindingMeaning": "Digest detects source/claim drift; it is not an authenticity signature. Trusted review, actual CI and production gates are separate.",
-  "updatedAt": "2026-10-21T19:41:08.429972+00:00",
-  "reviewedDigest": "8566fb8d7f62b74f7948991a828a7b787d87a67f0de07d3094808c83572e184c"
+  "updatedAt": "2026-10-21T19:50:46.360938+00:00",
+  "reviewedDigest": "e6353940b5b395f454bfd9a8c57e8fc0d0a8717365472aa9bff8f4ed11fa2fee"
 }

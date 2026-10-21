@@ -604,7 +604,8 @@
         "archive-redirect-import.json:421 additive local mappings",
         "seo-verification.json",
         "seo-http-verification.json",
-        "seo-lighthouse-snapshot.json"
+        "seo-lighthouse-snapshot.json",
+        "seo-ci-verification.json"
       ],
       "releaseGate": "External legacy-domain routing and whole-platform release gates remain open."
     },
@@ -699,7 +700,8 @@
         "cross-browser-final-checkpoint.json",
         "seo-verification.json",
         "seo-http-verification.json",
-        "seo-lighthouse-snapshot.json"
+        "seo-lighthouse-snapshot.json",
+        "seo-ci-verification.json"
       ],
       "remaining": "Mobile local LCP exceeds2.5s. Public Safari/Firefox/Chrome motion, short-phone and Safari200 percent zoom checks pass. Finish authenticated cross-browser/state checks and require3-run HTTPS staging median; physical-device acceptance remains."
     },
@@ -776,9 +778,10 @@
         "staging-bootstrap-verification.json",
         "vps-readiness-checkpoint.json",
         "github-release-verification.json",
-        "public-ui-ci-verification.json"
+        "public-ui-ci-verification.json",
+        "seo-ci-verification.json"
       ],
-      "remaining": "Bootstrap5d8364a and recovery-action applicationbc57705 each pass both actual six-job CI runs including four Docker builds. Deterministic20-check/66-migration readiness regression passes locally/remotely. Any receipt-only follow-up remains subject to CI/review. Independent review, plan-supported production approval(422), isolated staging/TLS/data, provider/operations/browser acceptance and rollout remain; automation off."
+      "remaining": "Technical SEO/recovery implementation eea17a0 passes both actual six-job push/PR CI runs, including all four Docker builds. Bootstrap5d8364a remains separately accepted by CI. Receipt-only/later changes retain required checks. Independent review, plan-supported production approval(422), isolated staging/TLS/data, provider/operations/browser acceptance and rollout remain; automation off."
     },
     {
       "id": "Q08",
@@ -816,6 +819,6 @@
       "remaining": "Field/control completion is accepted locally. Exact full-frame visual/state comparison, current final build receipt and whole-platform Q01–Q08 remain; no production rollout."
     }
   ],
-  "lastCheckpoint": "22 October 2026 local SEO/recovery:12 blank descriptions repaired;9,456 HTTP checks/487 URLs,21 unit tests,1,483 API/security assertions and current types/builds pass. Home snapshot6/6 applicable SEO only; navigation/HTTPS staging and production gates remain.114 accepted/1 override/16 Open unchanged; indexing/preview disabled. New feature CI still required.",
-  "updatedAt": "2026-10-21T19:41:08.429972+00:00"
+  "lastCheckpoint": "22 October 2026 local SEO/recovery:12 blank descriptions repaired;9,456 HTTP checks/487 URLs,21 unit tests,1,483 API/security assertions and current types/builds pass. Home snapshot6/6 applicable SEO only; navigation/HTTPS staging and production gates remain.114 accepted/1 override/16 Open unchanged; indexing/preview disabled. Implementation eea17a0 passes both six-job push/PR CI runs; receipt-only/later changes still require CI. No merge/deploy; independent launch gates remain.",
+  "updatedAt": "2026-10-21T19:50:46.360938+00:00"
 }

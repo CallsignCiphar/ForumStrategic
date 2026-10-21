@@ -1,7 +1,10 @@
+import {db} from "@/db/client";
+import {lockRoleManagement} from "@/server/role-management";
+import {assertWorkspaceAccess} from "@/server/workspace-access";
 import {api} from "@/server/route";
 import {requireUser} from "@/server/session";
 import {body,ok} from "@/server/http";
 import {limit} from "@/server/rate-limit";
 import {preferences,savePreferences,PreferenceInput} from "@/server/notifications";
-export const GET=api(async req=>ok(await preferences((await requireUser(req,"account.self")).id)));
+export const GET=api(async req=>{const actor=await requireUser(req,"account.self");return db.transaction(async tx=>{const current=await lockRoleManagement(tx,actor,"account.self");assertWorkspaceAccess(current);const data=await preferences(current.id,tx);assertWorkspaceAccess(await lockRoleManagement(tx,actor,"account.self"));return ok(data);});});
 export const PUT=api(async req=>{const u=await requireUser(req,"account.self");await limit("notifications:preferences:"+u.id,30,3600);return ok(await savePreferences(req,u,await body(req,PreferenceInput)));});

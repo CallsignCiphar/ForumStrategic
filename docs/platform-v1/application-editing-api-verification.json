@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "checkedAt": "2026-10-21T03:46:40.876Z",
+  "checks": 167,
+  "environment": "isolated-local production API and website",
+  "coverage": [
+    "Own full safe metadata and active profile revision",
+    "Returned signup atomic profile/background edit and current owned photo",
+    "Strict payload/name/expertise/photo ownership and foreign mutation denial",
+    "Pending read-only state, withdrawal and exact attempt increments",
+    "Concurrent application and profile revision conflicts preserve all saved data",
+    "Recorded policy freshness and explicit current reacceptance; invalid policy submission is atomic",
+    "Additional-role profile locked while current contributor access remains; revoked original track blocks save/submit/approval; inactive/unverified target cannot be approved; restoring eligibility permits the legitimate decision",
+    "Research graduation, registration, ORCID and Unicode constraints",
+    "Invalid/duplicate/missing-own track URLs reach the real not-found boundary without the application; streamed responses use Next16 documented200 fallback",
+    "Current authority denies a read suspended while awaiting its lock; email verification removed after authentication while waiting on the exact account row denies submission atomically",
+    "All original421 archive rows/checksum unchanged"
+  ],
+  "archiveRows": 421,
+  "archiveChecksum": "21dcaaaa3dc99f3940f35f8deb3b2297",
+  "productionChanged": false
+}

@@ -1,3 +1,4 @@
+import {hasAdminWorkspacePermissions} from '../../../shared/workspace-access';
 import "server-only";
 import { cookies, headers } from "next/headers";
 import { notFound, redirect } from "next/navigation";
@@ -23,7 +24,7 @@ export async function privateApi<T>(path:string):Promise<T>{
   return r.json();
 }
 export const getAccount=cache(()=>privateApi<{user:AccountUser|null;applications:AccountApplication[]}>("/auth/me"));
-export function hasAdminAccess(user:AccountUser){return user.permissions.some(p=>/^(dashboard|analytics|users|applications|roles|newsroom|featured|taxonomy|globe|ads|inbox|cards|cms|navigation|media|logs|settings)\./.test(p)||/^(articles|reports|research)\.(view_all|edit_any|decide|publish|delete|screen|assign|final_decide|see_identities)$/.test(p));}
+export function hasAdminAccess(user:AccountUser){return hasAdminWorkspacePermissions(user.permissions);}
 export async function requireWorkspaceUser(permission?:string){
   const {user,applications}=await getAccount();
   if(!user||user.mfaPending)return redirectToSignIn();

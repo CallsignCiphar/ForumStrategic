@@ -6,14 +6,14 @@ Updated 21 October 2026. Companion to [REQUIREMENTS.md](REQUIREMENTS.md) and [IM
 
 **Implementation and visual acceptance are separate.** The prior missing-module labels are replaced with current functional evidence. A module receipt covers only the listed states/viewports; it does not automatically approve each Figma variant. Default/empty/loading/invalid/denied/error/retry/success/read-only states, desktop/phone/short-screen behaviour and keyboard/focus require specific evidence. The owner’s archive-label and globe overrides remain binding.
 
-Current individual verdict: **98 accepted with documented exceptions, 1 intentional override, 32 open**. The four enquiry frames have additional scoped evidence but stay open for their real challenge/provider states.
+Current individual verdict: **104 accepted with documented exceptions, 1 intentional override, 26 open**. The four enquiry frames have additional scoped evidence but stay open for their real challenge/provider states.
 Full evidence filenames and remaining conditions are retained per row in [screen-coverage.json](screen-coverage.json). Whole-platform browser/performance/staging gates remain open.
 
 ## Figma frames
 
 | ID | Exact source frame | Functional packages | Implementation | Individual visual acceptance |
 |---|---|---|---|---|
-| F-cca5b023 | Admin · /admin/applications/APP-001 · Application review | I05 | Implemented locally; module evidence | Open |
+| F-cca5b023 | Admin · /admin/applications/APP-001 · Application review | I05 | Implemented locally; module evidence | Accepted locally with documented data/accessibility exceptions |
 | F-6437b64d | Admin · /admin/users · All users | I04, I03 | Implemented locally; module evidence | Accepted locally with documented content/accessibility exceptions |
 | F-9c370070 | Admin · analytics-Acquisition · Analytics — Acquisition | M05 | Implemented locally; module evidence | Accepted locally with documented data/accessibility exceptions |
 | F-687b8e1f | Admin · analytics-Audience · Analytics — Audience | M05 | Implemented locally; module evidence | Accepted locally with documented data/accessibility exceptions |
@@ -21,7 +21,7 @@ Full evidence filenames and remaining conditions are retained per row in [screen
 | F-03b1eaa3 | Admin · analytics-Contributors · Analytics — Contributors | M05 | Implemented locally; module evidence | Accepted locally with documented data/accessibility exceptions |
 | F-aa51ed7b | Admin · analytics-Engagement · Analytics — Engagement | M05 | Implemented locally; module evidence | Accepted locally with documented data/accessibility exceptions |
 | F-d6445ef5 | Admin · analytics-Geography · Analytics — Geography | M05 | Implemented locally; module evidence | Accepted locally with documented data/accessibility exceptions |
-| F-df3f5fa7 | Admin · overview · Overview | M11 | Implemented locally; scoped source/export/metric/table checks plus admin-action-card-layout-verification.json | Open |
+| F-df3f5fa7 | Admin · overview · Overview | M11 | Implemented locally; scoped source/export/metric/table checks plus admin-action-card-layout-verification.json | Accepted locally with documented data/accessibility exceptions |
 | F-4ebc39fd | Admin · visitor-log · Visitors log | M05 | Implemented locally; module evidence | Accepted locally with documented data/accessibility exceptions |
 | F-2b69300d | Auth · /forgot-password · Reset your password | I06 | Implemented locally; module evidence | Accepted locally with documented content/accessibility exceptions |
 | F-2de114c9 | Auth · /forgot-password · confirmation | I06 | Implemented locally; module evidence | Open |
@@ -61,10 +61,10 @@ Full evidence filenames and remaining conditions are retained per row in [screen
 | F-b8f0f1ce | Portal · /portal/research/new · details | R01, R02, E12, E01 | Implemented locally; module evidence | Accepted locally with documented data/accessibility exceptions |
 | F-d1f86af0 | Portal · /portal/reviews/assignment · paper | R03, R04 | Implemented locally; module evidence | Accepted locally with documented data/accessibility exceptions |
 | F-b86eda10 | Portal · account · Account | I06 | Implemented locally; module evidence | Accepted locally with documented content/accessibility exceptions |
-| F-6c832796 | Portal · application-pending · Application status | I05, I01 | Implemented locally; module evidence | Open |
-| F-96a43496 | Portal · application-returned · Application status | I05, I01 | Implemented locally; module evidence | Open |
-| F-1dd68ac5 | Portal · apply-article · Apply for another role | I05, I01 | Implemented locally; module evidence | Open |
-| F-4928aef0 | Portal · apply-research · Apply for another role | I05, I01 | Implemented locally; module evidence | Open |
+| F-6c832796 | Portal · application-pending · Application status | I05, I01 | Implemented locally; module evidence | Accepted locally with documented data/accessibility exceptions |
+| F-96a43496 | Portal · application-returned · Application status | I05, I01 | Implemented locally; module evidence | Accepted locally with documented data/accessibility exceptions |
+| F-1dd68ac5 | Portal · apply-article · Apply for another role | I05, I01 | Implemented locally; module evidence | Accepted locally with documented data/accessibility exceptions |
+| F-4928aef0 | Portal · apply-research · Apply for another role | I05, I01 | Implemented locally; module evidence | Accepted locally with documented data/accessibility exceptions |
 | F-7f147d20 | Portal · article-changes · Article editor | E01, E03, E09, E10 | Implemented locally; module evidence | Accepted locally with documented data/accessibility exceptions |
 | F-30021f35 | Portal · article-view · Article view | E01, E03, E09, E10 | Implemented locally; module evidence | Accepted locally with documented data/accessibility exceptions |
 | F-49626ee1 | Portal · my-articles · My Articles | E10 | Implemented locally; module evidence | Accepted locally with documented data/accessibility exceptions |

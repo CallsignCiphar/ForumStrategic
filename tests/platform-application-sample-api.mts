@@ -1,3 +1,5 @@
+import {cleanupTestApplications} from './test-application-cleanup.mts';
+import {testLegalVersions} from './test-legal-versions.mts';
 /** Local-only acceptance for private optional Article Writer application samples. */
 import assert from 'node:assert/strict';
 import {randomBytes,randomUUID,createHash} from 'node:crypto';
@@ -25,7 +27,7 @@ async function actor(permissions:string[]=[],mfa=true,verified=true):Promise<Act
  await db.query("insert into sessions(user_id,token_hash,expires_at,idle_expires_at,mfa_passed) values($1,$2,now()+interval '1 hour',now()+interval '1 hour',true)",[id,sha(token)]);return{id,email,token};
 }
 async function application(a:Actor,track='article'){
- return(await db.query("insert into contributor_applications(user_id,track,profile,terms_version,agreement_version) values($1,$2,$3,'local-test','local-test') returning *",[a.id,track,{track,firstName:'Local',lastName:'Sample Applicant',institution:'',designation:'Writer',expertise:['defence/air']}])).rows[0];
+ return(await db.query("insert into contributor_applications(user_id,track,profile,terms_version,agreement_version) values($1,$2,$3,$4,$5) returning *",[a.id,track,{track,firstName:'Local',lastName:'Sample Applicant',institution:'',designation:'Writer',expertise:['defence/air']},(await testLegalVersions()).terms,(await testLegalVersions()).agreement])).rows[0];
 }
 async function request(route:string,status:number,a?:Actor,method='GET',body?:unknown){
  const response=await fetch(base+'/v1'+route,{method,headers:{Origin:'http://www.localhost:3001',...(a?{Authorization:'Bearer '+a.token}:{}),...(body!==undefined?{'Content-Type':'application/json'}:{})},body:body===undefined?undefined:JSON.stringify(body),signal:AbortSignal.timeout(30000)});
@@ -115,6 +117,7 @@ try{
  const receipt={schemaVersion:1,journeyId:'identity.application-writing-sample',observedAt:new Date().toISOString(),passed:true,checks,environment:process.env.NODE_ENV==='production'?'isolated-local-production-api':'isolated-local-api',scanner:'real local ClamAV',archiveRowsUnchanged:421,archiveChecksumUnchanged:true,productionChanged:false,coverage:['verified editable article application only','PDF/DOCX5MB and content-signature limits','owner/purpose/deleted/expiry checks','processing permits save and blocks submit','rejected/malicious Office and EICAR denial','unattached/foreign/public/raw/media-catalogue denial','application staff MFA and peer-review/mixed-role denial','processed PDF/Office metadata removal','legacy omitted field preserves reference and explicit null removes it','read-only submitted applications','owner export without storage paths','attached reference survives7-day cleanup','detachment immediately revokes staff fetch','unattached original/processed bytes are purged','confirmation requires current own pending application and rejects signed-out/draft/invalid-track URLs','logged-in signup respects MFA, existing applications and current/extra contributor access','future completed graduation year denied; enrolled ID/year remain conditional','all421 original records unchanged']};
  await fs.writeFile('../docs/platform-v1/application-sample-api-verification.json',JSON.stringify(receipt,null,2)+'\n');console.log(JSON.stringify(receipt));
 }finally{
+ await cleanupTestApplications(db,users,emails);
  const targets=(await db.query('select id from contributor_applications where user_id=any($1::uuid[])',[users])).rows.map((a:any)=>'/admin/applications/'+a.id),notices=targets.length?(await db.query('select id from notifications where href=any($1::text[])',[targets])).rows.map((n:any)=>n.id):[];
  if(notices.length){await db.query('delete from email_outbox where notification_ids && $1::uuid[]',[notices]);await db.query('delete from notifications where id=any($1::uuid[])',[notices]);}
  for(const id of users)await db.query('delete from contributor_applications where user_id=$1',[id]);

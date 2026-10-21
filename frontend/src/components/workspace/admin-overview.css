@@ -26,3 +26,5 @@
 .overview-live-table{overflow:auto;max-width:100%}
 
 .overview-actions .overview-action-link{margin-top:auto;color:var(--green-700);font:400 12px/1.5 var(--sans)}.overview-actions .overview-action-link span{font:inherit}
+
+.admin-overview>.workspace-heading>.btn{min-height:44px}.overview-presets .btn[aria-pressed=true]{background:var(--green-50);border-color:var(--green-700);color:var(--green-700)}

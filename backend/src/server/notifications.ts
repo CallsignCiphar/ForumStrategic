@@ -1,3 +1,4 @@
+import {assertWorkspaceAccess} from './workspace-access';
 import {templateFields,renderEmailTemplate,type EmailTemplateContext} from './email-templates';
 import {randomUUID} from "node:crypto";
 import {and,asc,desc,eq,inArray,isNull,lte,or,sql,type SQL} from "drizzle-orm";
@@ -59,18 +60,19 @@ export async function notifyStaff(tx:Tx,permission:Permission,input:Omit<Notice,
  const candidates=await tx.select({id:schema.users.id}).from(schema.users).where(sql`exists(select 1 from platform_role_grants g join platform_roles r on r.id=g.role_id where g.user_id=${schema.users.id} and ${permission}=any(r.permissions)) or exists(select 1 from user_roles ur where ur.user_id=${schema.users.id} and ${JSON.stringify(legacy)}::jsonb ? ur.role::text)`);
  for(const user of candidates)await notify(tx,{...input,userId:user.id,permission});
 }
-export async function notificationList(u:AuthUser,params:URLSearchParams){
+export async function notificationList(u:AuthUser,params:URLSearchParams,executor:Pick<typeof db,"select">=db){
+ assertWorkspaceAccess(u);
  const category=params.get("category")||"all",unread=params.get("state")==="unread";if(category!=="all"&&!NOTIFICATION_CATEGORIES.includes(category as Category))throw bad("Choose a valid notification category.");
  const n=schema.notifications,visible=visibleNotifications(u),where=and(visible,...(category!=="all"?[eq(n.category,category)]:[]),...(unread?[isNull(n.readAt)]:[]));
- const [{total}]=await db.select({total:sql<number>`count(*)::int`}).from(n).where(where);
- const [{unreadCount}]=await db.select({unreadCount:sql<number>`count(*)::int`}).from(n).where(and(visible,isNull(n.readAt)));
+ const [{total}]=await executor.select({total:sql<number>`count(*)::int`}).from(n).where(where);
+ const [{unreadCount}]=await executor.select({unreadCount:sql<number>`count(*)::int`}).from(n).where(and(visible,isNull(n.readAt)));
  const pageSize=params.get("compact")==="true"?5:25,pageCount=Math.max(1,Math.ceil(total/pageSize)),page=Math.min(pageCount,Math.max(1,Number(params.get("page"))||1));
- const items=await db.select({id:n.id,kind:n.kind,category:n.category,title:n.title,body:n.body,href:n.href,readAt:n.readAt,createdAt:n.createdAt}).from(n).where(where).orderBy(desc(n.createdAt),desc(n.id)).limit(pageSize).offset((Math.floor(page)-1)*pageSize);
+ const items=await executor.select({id:n.id,kind:n.kind,category:n.category,title:n.title,body:n.body,href:n.href,readAt:n.readAt,createdAt:n.createdAt}).from(n).where(where).orderBy(desc(n.createdAt),desc(n.id)).limit(pageSize).offset((Math.floor(page)-1)*pageSize);
  return {items,total,unread:unreadCount,page:Math.floor(page),pageCount,asOf:new Date().toISOString()};
 }
 export const ReadInput=z.discriminatedUnion("action",[z.object({action:z.literal("read"),ids:z.array(z.uuid()).min(1).max(100),read:z.boolean()}),z.object({action:z.literal("read_all"),before:z.iso.datetime({offset:true})})]);
 export async function changeRead(req:Request,actor:AuthUser,input:z.infer<typeof ReadInput>){return db.transaction(async tx=>{
- const u=await lockRoleManagement(tx,actor,"account.self"),n=schema.notifications,visible=visibleNotifications(u);
+ const u=await lockRoleManagement(tx,actor,"account.self");assertWorkspaceAccess(u);const n=schema.notifications,visible=visibleNotifications(u);
  const bound=input.action==="read_all"?new Date(Math.min(Date.now(),new Date(input.before).getTime())):null;
  const where=and(visible,input.action==="read"?inArray(n.id,input.ids):lte(n.createdAt,bound!));
  if(input.action==="read"){const rows=await tx.select({id:n.id}).from(n).where(where);if(rows.length!==new Set(input.ids).size)throw notFound("A notification is no longer available.");}
@@ -78,7 +80,7 @@ export async function changeRead(req:Request,actor:AuthUser,input:z.infer<typeof
  return {changed:rows.length};
 });}
 export async function savePreferences(req:Request,actor:AuthUser,input:z.infer<typeof PreferenceInput>){return db.transaction(async tx=>{
- const u=await lockRoleManagement(tx,actor,"account.self");
+ const u=await lockRoleManagement(tx,actor,"account.self");assertWorkspaceAccess(u);
  if(input.dailyDigest&&!canDigest(u.permissions))throw bad("Daily digests are available to editorial decision-makers.","dailyDigest");
  await tx.insert(schema.notificationPreferences).values({userId:u.id}).onConflictDoNothing();
  const [row]=await tx.select().from(schema.notificationPreferences).where(eq(schema.notificationPreferences.userId,u.id)).for("update");

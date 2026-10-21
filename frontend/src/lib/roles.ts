@@ -1,3 +1,4 @@
+import {hasContributorWorkspacePermissions} from '../../../shared/workspace-access';
 export type PlatformRole={id:string;key:string;name:string;description:string;color?:string;permissions:string[];rank:number;system:boolean;version:number;userCount:number;updatedAt:string};
 export const permissionLabel=(value:string)=>value.split(".").slice(1).join(" ").replaceAll("_"," ").replace(/^./,s=>s.toUpperCase());
 
@@ -6,7 +7,7 @@ export function accountRank(user:{roles:string[];platformRoles:{rank:number}[]})
  return Math.max(0,...user.roles.map(r=>ranks[r]||0),...user.platformRoles.map(r=>r.rank));
 }
 
-export const hasContributorWorkspace=(user:{permissions:string[]})=>user.permissions.some(permission=>["articles.submit","reports.submit","research.submit","research.review"].includes(permission));
+export const hasContributorWorkspace=(user:{permissions:string[]})=>hasContributorWorkspacePermissions(user.permissions);
 
 export const ROLE_COLORS=['green','blue','amber','red','slate','olive'] as const;
 export type RoleColor=typeof ROLE_COLORS[number];

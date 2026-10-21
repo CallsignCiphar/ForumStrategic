@@ -1,3 +1,4 @@
+import {cleanupTestApplications} from './test-application-cleanup.mts';
 import assert from "node:assert/strict";
 import { createHash,randomBytes,randomUUID } from "node:crypto";
 import { createRequire } from "node:module";
@@ -51,6 +52,12 @@ try{
  assert.equal(response[1].item.id,app.id);assert.equal(app.kind,"role_upgrade");assert.equal(app.status,"draft");assert.equal(app.profile.institution,"Local University");assert.equal(app.details.orcid,"0000-0002-1825-0097");checks+=5;
  assert.equal((await db.query("select count(*)::int n from contributor_applications where user_id=$1 and track='research'",[author.id])).rows[0].n,1);checks++;
  await req("/me/applications/research",404,researcher.token);
+ const firstView=await req('/me/applications/research',200,author.token);
+ await req('/me/profile',200,author.token,'PATCH',{firstName:'Mary Jane',lastName:'Khan'});
+ const changedView=await req('/me/applications/research',200,author.token);assert.equal(changedView.item.profile.firstName,'Mary Jane');assert.equal(changedView.item.profile.lastName,'Khan');checks+=2;
+ const staleProfile=await req('/me/applications/research',409,author.token,'PATCH',{version:app.version,action:'save',details:{},profileRevision:firstView.profileRevision});assert.equal(staleProfile.error.field,'profileRevision');checks++;
+ assert.equal((await db.query('select version from contributor_applications where id=$1',[app.id])).rows[0].version,app.version);checks++;
+ app=(await req('/me/applications/research',200,author.token,'PATCH',{version:app.version,action:'save',details:{},profileRevision:changedView.profileRevision})).item;assert.equal(app.profile.firstName,'Mary Jane');assert.equal(app.profile.lastName,'Khan');checks+=2;
  const access=(await req("/auth/me",200,author.token)).user.permissions;
  assert.ok(access.includes("articles.submit")&&access.includes("reports.submit")&&!access.includes("research.submit"));checks++;
  const details={institution:"Local University",designation:"Analyst",programme:"Local Research",graduationStatus:"professional",interests:"An isolated test of research application data and editorial safeguards.",purpose:"A disposable application to check that existing writer access continues during review.",orcid:"0000-0002-1825-0097"};
@@ -75,5 +82,5 @@ try{
  await req("/admin/contributor-applications/"+self.id,403,empty.token,"PATCH",{version:self.version,action:"approve"});
  await db.query("update users set email_verified_at=null where id=$1",[empty.id]);await req("/me/applications/research",403,empty.token,"POST",{acceptTerms:true});
  assert.deepEqual(await digest(),before,"All archive fields unchanged");checks++;
- console.log(JSON.stringify({passed:true,checks,archiveRowsUnchanged:before.n,archiveChecksumUnchanged:true,coverage:["both contributor tracks","concurrent idempotent creation","agreement/email/profile requirements","no premature grants","existing access during review","return/resubmit/approve","no account ban from additional-role decision","self-approval denial","ownership and CSRF","profile upsert with stable URL","ORCID checksum and current expertise","server-aligned role biography limits","profile update atomicity","export"]}));
-}finally{for(const id of users)await db.query("delete from users where id=$1",[id]);for(const id of roles)await db.query("delete from platform_roles where id=$1",[id]);for(const email of emails)await db.query('delete from email_outbox where "to"=$1',[email]);await db.end();}
+ console.log(JSON.stringify({passed:true,checks,archiveRowsUnchanged:before.n,archiveChecksumUnchanged:true,coverage:["both contributor tracks","concurrent idempotent creation","agreement/email/profile requirements","no premature grants","existing access during review","return/resubmit/approve","no account ban from additional-role decision","self-approval denial","ownership and CSRF","profile upsert with stable URL","additional-role current profile prefill and saved multi-part names","stale profile revision denied before application write","ORCID checksum and current expertise","server-aligned role biography limits","profile update atomicity","export"]}));
+}finally{await cleanupTestApplications(db,users,emails);for(const id of users)await db.query("delete from users where id=$1",[id]);for(const id of roles)await db.query("delete from platform_roles where id=$1",[id]);for(const email of emails)await db.query('delete from email_outbox where "to"=$1',[email]);await db.end();}

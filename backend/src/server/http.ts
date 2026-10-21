@@ -5,7 +5,7 @@ export class HttpError extends Error {
 }
 export const bad = (message: string, field?: string) => new HttpError(400, "bad_request", message, field);
 export const unauthorized = (message = "Please sign in.") => new HttpError(401, "unauthorized", message);
-export const forbidden = (message = "You don’t have permission to do that.") => new HttpError(403, "forbidden", message);
+export const forbidden = (message = "You don’t have permission to do that.",field?:string) => new HttpError(403, "forbidden", message,field);
 export const notFound = (message = "Not found.") => new HttpError(404, "not_found", message);
 export const conflict = (message: string, field?: string) => new HttpError(409, "conflict", message, field);
 export const tooMany = (message = "Too many attempts. Please wait and try again.") => new HttpError(429, "rate_limited", message);

@@ -11,3 +11,15 @@ export async function cleanupTestMailpit(emails:string[]){
  }
  return count;
 }
+
+/** Remove staff notices only when the captured body links to one exact disposable application. */
+export async function cleanupTestMailpitApplications(ids:string[]){
+ let removed=0;
+ async function matching(id:string){
+  const response=await fetch('http://localhost:8025/api/v1/search?query='+encodeURIComponent(id)+'&limit=200');assert.ok(response.ok);const result=await response.json();assert.ok((result.messages||[]).length<200,'Unexpectedly large application fixture mail set');const owned:string[]=[];
+  for(const row of result.messages||[]){const response=await fetch('http://localhost:8025/api/v1/message/'+encodeURIComponent(row.ID));assert.ok(response.ok);const detail=await response.json();if([detail.Text,detail.HTML].some(value=>typeof value==='string'&&value.includes('/admin/applications/'+id)))owned.push(row.ID);}
+  return owned;
+ }
+ for(const id of new Set(ids)){assert.match(id,/^[a-f0-9]{8}-[a-f0-9]{4}-[1-8][a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i);const ids=await matching(id);if(ids.length){const response=await fetch('http://localhost:8025/api/v1/messages',{method:'DELETE',headers:{'content-type':'application/json'},body:JSON.stringify({IDs:ids})});assert.ok(response.ok);removed+=ids.length;}assert.equal((await matching(id)).length,0);}
+ return removed;
+}

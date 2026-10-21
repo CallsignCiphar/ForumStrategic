@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "projectId": "psf",
   "environment": "isolated-local",
-  "baseRevision": "0c1def67cdb1ee7b5709fd964af1bfd572e3ad98",
-  "observedAt": "2026-10-21T01:06:19.929968+00:00",
-  "freshUntil": "2026-10-22T01:06:19.929968+00:00",
+  "baseRevision": "323a9e356a03ab7c8a45982b90c61fe371beb381",
+  "observedAt": "2026-10-21T03:52:47.405716+00:00",
+  "freshUntil": "2026-10-22T03:52:47.405716+00:00",
   "authority": "recorded-executable-and-real-browser-evidence",
   "confidence": "high_for_stated_local_scope",
   "scope": "Reviewed local source/evidence binding. Only the stated per-journey scope is accepted; older per-journey freshness and unaccepted human/provider/release states remain explicit. Not a production monitor.",
@@ -258,14 +258,19 @@
       "implementation": "implemented",
       "localVerification": {
         "status": "degraded",
-        "reasonCode": "layout_and_verified_application_desktop_phone_checked_human_credential_otp_pending",
+        "reasonCode": "scoped_current_profile_application_authority_and_returned_flows_verified_final_native_credentials_terms_otp_remain",
         "evidence": [
           "signup-layout-verification.json",
           "identity-verification.json",
           "application-sample-api-verification.json",
           "application-sample-build-browser-verification.json",
-          "research-application-variants-verification.json"
-        ]
+          "research-application-variants-verification.json",
+          "remaining-application-overview-frames-verification.json",
+          "application-overview-checkpoint-verification.json",
+          "application-browser-fixture-cleanup-verification.json"
+        ],
+        "observedAt": "2026-10-21T03:52:47.405716+00:00",
+        "freshUntil": "2026-10-22T03:52:47.405716+00:00"
       },
       "production": {
         "status": "blocked",
@@ -283,12 +288,17 @@
       "id": "identity.application-writing-sample",
       "implementation": "implemented",
       "localVerification": {
-        "status": "degraded",
-        "reasonCode": "api_scanner_desktop_phone_submit_pass_os_file_selection_pending",
+        "status": "healthy",
+        "reasonCode": "scoped_owner_scanner_native_file_selection_processing_retry_restrictions_and_cleaned_four_size_source_states_verified_locally",
         "evidence": [
           "application-sample-api-verification.json",
-          "application-sample-build-browser-verification.json"
-        ]
+          "application-sample-build-browser-verification.json",
+          "remaining-application-overview-frames-verification.json",
+          "application-overview-checkpoint-verification.json",
+          "application-browser-fixture-cleanup-verification.json"
+        ],
+        "observedAt": "2026-10-21T03:52:47.405716+00:00",
+        "freshUntil": "2026-10-22T03:52:47.405716+00:00"
       },
       "production": {
         "status": "blocked",
@@ -303,7 +313,11 @@
         "/v1/me/files",
         "/v1/files/[id]",
         "/v1/files/[id]/content",
-        "/v1/admin/contributor-applications/[id]"
+        "/v1/admin/contributor-applications/[id]",
+        "/portal/application",
+        "/portal/apply-role",
+        "/v1/me/notifications",
+        "/v1/me/notifications/preferences"
       ],
       "steps": [
         {
@@ -328,8 +342,8 @@
         },
         {
           "id": "responsive-browser-file-selection",
-          "localStatus": "degraded",
-          "reasonCode": "native_focus_remove_reload_verified_os_file_selection_not_accepted"
+          "localStatus": "healthy",
+          "reasonCode": "native_synthetic_photo_and_document_selection_crop_scan_save_reload_submit_verified"
         }
       ]
     },
@@ -387,7 +401,7 @@
       "implementation": "implemented",
       "localVerification": {
         "status": "healthy",
-        "reasonCode": "scoped_36_metrics_six_tabs_private_exports_visitors_paging_and_native_recovery_verified",
+        "reasonCode": "populated_source_overview_pending_dates_scoped_native_downloads_recovery_and_fixture_restoration_verified",
         "evidence": [
           "admin-overview-api-verification.json",
           "admin-overview-export-api-verification.json",
@@ -395,10 +409,13 @@
           "admin-action-card-layout-verification.json",
           "remaining-analytics-frames-verification.json",
           "analytics-design-api-verification.json",
-          "design-checkpoint-cleanup-verification.json"
+          "design-checkpoint-cleanup-verification.json",
+          "remaining-application-overview-frames-verification.json",
+          "application-overview-checkpoint-verification.json",
+          "application-browser-fixture-cleanup-verification.json"
         ],
-        "observedAt": "2026-10-20T21:45:18.340401+00:00",
-        "freshUntil": "2026-10-21T21:45:18.340401+00:00"
+        "observedAt": "2026-10-21T03:52:47.405716+00:00",
+        "freshUntil": "2026-10-22T03:52:47.405716+00:00"
       },
       "production": {
         "status": "blocked",
@@ -586,7 +603,7 @@
     },
     {
       "path": "backend/src/app/v1/me/applications/[track]/route.ts",
-      "sha256": "7a48c27317608fb3cf6d6183fd629fb1801054bb0437442ec19ec554f626e847"
+      "sha256": "a4a4069ee93ee53f328da197e0c664324389a318d9592f280ca6b6517acaba36"
     },
     {
       "path": "backend/src/app/v1/me/files/route.ts",
@@ -694,7 +711,7 @@
     },
     {
       "path": "frontend/src/app/admin/applications/[id]/page.tsx",
-      "sha256": "bb98a2b1bf59184c0bfd7dea6db1e8045b6eb8a30aed9639242149dc8274812f"
+      "sha256": "c6aeef8d16c3cdd7691ac0ff9d22e084386dfc348ea1419ca6dba3ad6d95e663"
     },
     {
       "path": "frontend/src/app/admin/page.tsx",
@@ -782,7 +799,7 @@
     },
     {
       "path": "frontend/src/components/auth/SignupForm.tsx",
-      "sha256": "fcd478beb22d94feb59804bc79128098f6915deb4ccc623fad9fd76d9366a2ff"
+      "sha256": "96afdccf0556ba499745c904601b6be95886b3ef3ac6cea383e971bf05346f53"
     },
     {
       "path": "frontend/src/components/enquiries/EnquiryForm.tsx",
@@ -826,11 +843,11 @@
     },
     {
       "path": "frontend/src/components/workspace/AdminOverview.tsx",
-      "sha256": "ebdca1b2e49cf51f4555c2012d4a65f8e8d9538bdca7ace6617ff57831c2c910"
+      "sha256": "809f143f8bc619efb25229deeb64ca8c70f35c949f876d1c9d243818c0051a24"
     },
     {
       "path": "frontend/src/components/workspace/ApplicationFields.tsx",
-      "sha256": "b5a7d7d895755522141f8010474b13d7835480b0c67249ca2a0e7a77b6dd5ab2"
+      "sha256": "c14cd18b12f048c0f8b9b5db8a38ab59abfbc5041a2ed57919e109c93a80a278"
     },
     {
       "path": "frontend/src/components/workspace/PrivateFileField.tsx",
@@ -854,7 +871,7 @@
     },
     {
       "path": "frontend/src/components/workspace/admin-overview.css",
-      "sha256": "fd21cbb589f70474bf796ecf588e78d2d1babbcd87af06a3e5c94f8e4d0b2c0c"
+      "sha256": "1126653619998e8ddb6f27bf14eef3540712e0777521b71b9fe64be4d326238d"
     },
     {
       "path": "frontend/src/lib/card-verification.ts",
@@ -930,7 +947,7 @@
     },
     {
       "path": "tests/platform-application-sample-api.mts",
-      "sha256": "0b425441ff69ef04fe1ab231d51920a5c325c43be166c01f344a38f39abb825c"
+      "sha256": "535cfc6dca6741fad91d91573e90e9056ffc82e7122ca91185457603a43a96a8"
     },
     {
       "path": "tests/platform-ci.mts",
@@ -1022,7 +1039,7 @@
     },
     {
       "path": "frontend/src/app/portal/account/page.tsx",
-      "sha256": "3f7d00a384c455c92d5f66bba0297b2b94e2f56f51953cde12af6e6207484321"
+      "sha256": "9868dfded2e179a997f878781cbc8e8ff735b767d6b5642235f759e5a925134a"
     },
     {
       "path": "frontend/src/app/portal/page.tsx",
@@ -1142,7 +1159,7 @@
     },
     {
       "path": "frontend/src/lib/account-server.ts",
-      "sha256": "31798b0720609471c27a1871807c2d6aef2bbca3d83043fdd8f974bc1015c30e"
+      "sha256": "d569a2c2087d363c2f9be5c0e3cd1e3c8ba850c5e588719cda3f63e66121c2b3"
     },
     {
       "path": "frontend/src/lib/api.ts",
@@ -1286,7 +1303,7 @@
     },
     {
       "path": "frontend/src/app/portal/notifications/preferences/page.tsx",
-      "sha256": "b6c78ef2b73059c57f78f39f2111fc0e13cbd96cba0e9bb8a7bf392f1bc88fc1"
+      "sha256": "20e323ca1d485cd1a0fd699ce8363c532181e525e16476d482028929d553b563"
     },
     {
       "path": "frontend/src/app/portal/reviews/[id]/page.tsx",
@@ -1346,11 +1363,11 @@
     },
     {
       "path": "tests/platform-application-review-browser-fixture.mts",
-      "sha256": "a6979904206e67c44599997d2d2b7e601a57a12b369d1bfccdd459e1e71336dd"
+      "sha256": "95aa203bb27c543cc55cd1e15c1ee238cb470a4f2e6595334eddda9b751ed6aa"
     },
     {
       "path": "tests/platform-application-sample-browser-fixture.mts",
-      "sha256": "96ee14c438a97c5e74c5ff5049c0526945cc44e8323a391697273d9f09e81dab"
+      "sha256": "9ef1ba15bde93f67615d0d63989c9f2a5e1aed74304431e6fd24484c63e6ad3f"
     },
     {
       "path": "tests/platform-documents-api.mts",
@@ -1466,7 +1483,123 @@
     },
     {
       "path": "tests/test-mailpit-cleanup.mts",
-      "sha256": "704bff79cd02e247a2bb83b95aefd7a88b7962c03696a302f66458ca0960fd61"
+      "sha256": "fd29c0f2890dd5ebc524e418063dbbe11790ebfde051286544c1cd93e591b5c9"
+    },
+    {
+      "path": "backend/src/app/v1/admin/contributor-applications/[id]/route.ts",
+      "sha256": "f0e275f57427e13af0b63716c4a6bed97ce5a32aeed8c33b8dd735d5a37fc767"
+    },
+    {
+      "path": "backend/src/app/v1/me/notifications/preferences/route.ts",
+      "sha256": "20713928b63670d32f9d103e18bdb3f20b37e1416fafa51ab13c0ae1e8acf444"
+    },
+    {
+      "path": "backend/src/app/v1/me/notifications/route.ts",
+      "sha256": "4c40f5a95d8df2de8dae27f2a2d5e7a75870aad03686d0aee8fbd74f6d2cb934"
+    },
+    {
+      "path": "backend/src/server/http.ts",
+      "sha256": "4550c6b87d99e2d18b0d64c864d357c4dfe20e6f90ed6f59f2b1c35d1bb89470"
+    },
+    {
+      "path": "backend/src/server/legal-versions.ts",
+      "sha256": "ff0e156402bf20163a30a43a920d7ce90f7ccece5c988715f4b85744af8d522b"
+    },
+    {
+      "path": "backend/src/server/notifications.ts",
+      "sha256": "5871a3926c68e04f63708cb12177b2af329028694ae910358ffdb4d271910b61"
+    },
+    {
+      "path": "backend/src/server/profile-management.ts",
+      "sha256": "4faa079c4532808dafcac053bb5af24528371f2e4c74de9f33d332b2376b7bc2"
+    },
+    {
+      "path": "frontend/src/app/portal/application/page.tsx",
+      "sha256": "52c86eb5423013944285f63f9239b28c5df2195afb0e44e259901a108473d137"
+    },
+    {
+      "path": "frontend/src/app/portal/apply-role/page.tsx",
+      "sha256": "f16bb11585b64b3bd12e2f28ab832560eb4a3102924784c40acba12238da2e61"
+    },
+    {
+      "path": "frontend/src/app/portal/layout.tsx",
+      "sha256": "fcc56f92f72cb292d6776d697b0d6928282b123f586a44771d224b0b395b3a80"
+    },
+    {
+      "path": "frontend/src/app/portal/notifications/page.tsx",
+      "sha256": "7285f84ff596f6a6f94fb8a21c963d82e618684253115c04a4959d1e80a7fbf5"
+    },
+    {
+      "path": "frontend/src/lib/roles.ts",
+      "sha256": "312afc8f5c26e0a694e87a3540ca4d71b85e7627d5073ab5027c0a760e4939f7"
+    },
+    {
+      "path": "tests/platform-application-files-api.mts",
+      "sha256": "3fe765dcebf8df4c11c6b9de939fc55ebb4ad9c21bf907ce4727d4f99c592586"
+    },
+    {
+      "path": "tests/platform-application-review-api.mts",
+      "sha256": "81486d4c26aec2ae4feefdadda90cea61bc66397ebff803e74130134f64e85df"
+    },
+    {
+      "path": "tests/platform-notifications-api.mts",
+      "sha256": "67a99cadb656813aa07222805a7bd0745f038e1c7cde480804f1133edb509b00"
+    },
+    {
+      "path": "tests/platform-role-applications-api.mts",
+      "sha256": "260ad72f19e62a055e560a19451f2c44a6912e584b19e8f313f5bc0cf2b19e4d"
+    },
+    {
+      "path": "backend/src/server/workspace-access.ts",
+      "sha256": "ca6ab6e4a37ed70e59d033e77530a643501c80f34d4b3450ba88f4b509f52b52"
+    },
+    {
+      "path": "frontend/src/components/auth/ApplicationBackgroundFields.tsx",
+      "sha256": "67f15eb9b58ab90fb7c2d60cfa22bd9727ff5dec3d1e7cb20d9096442da38259"
+    },
+    {
+      "path": "frontend/src/components/auth/ApplicationProfileEditor.tsx",
+      "sha256": "e102a4a89cbbfecdb6848981f740a15e6b0009ebfdcb6edefa20b3ae4ea2fc92"
+    },
+    {
+      "path": "frontend/src/components/auth/ApplicationRecord.tsx",
+      "sha256": "34f4e13fc38bed18b286883664deac28073725e6d0fd49cd0f35cc4088ccdd94"
+    },
+    {
+      "path": "frontend/src/lib/applications.ts",
+      "sha256": "8ba85b5a65556ac87e16b18e6c541ca80363dde72383fc1ec34182683eb7d0cf"
+    },
+    {
+      "path": "frontend/src/styles/applications.css",
+      "sha256": "90b5a6dd6ef6974cc6cbe758bc8de48bae3bf2c93207aaddab6da425f0c1292c"
+    },
+    {
+      "path": "shared/workspace-access.ts",
+      "sha256": "c258ffc3cefbf438467ce240c3ec837f87ed46eb33dec050f5db8719e3da5f8a"
+    },
+    {
+      "path": "tests/platform-application-editing-api.mts",
+      "sha256": "200fcaee361e376e7327327d0a1df053f4d2ab1bf8550feccc435efaec8bf88c"
+    },
+    {
+      "path": "tests/platform-application-state-browser-fixture.mts",
+      "sha256": "f206638f476a3c89779dc18b5dc1a2c32d39012f99469044db6648224985b119"
+    },
+    {
+      "path": "tests/platform-overview-browser-fixture.mts",
+      "sha256": "8a6e2f77c579fc2a269657a49e58264882cf22c97e5ad3ab9e18d9db278c4b16"
+    },
+    {
+      "path": "tests/platform-workspace-restrictions-api.mts",
+      "sha256": "df0b0de02813c61eb958ae4485c40242ad4213014aef36b58e1eaa13e900acee"
+    },
+    {
+      "path": "tests/test-application-cleanup.mts",
+      "sha256": "eeb56066b82eb468634bf984a42d6acc8defd2be3c599e15b4f153cbef08865c"
+    },
+    {
+      "path": "tests/test-legal-versions.mts",
+      "sha256": "cd067d6cb885d3fc7da42bace0cb3f7a4575e975347710e0ddfdd3751c2b4d52"
     }
   ],
   "evidence": [
@@ -1492,11 +1625,11 @@
     },
     {
       "path": "docs/platform-v1/application-review-verification.json",
-      "sha256": "3ea911946a3b525daf7f650fbce46974b131da9fabbea6121827dfdbc4bbf199"
+      "sha256": "eb11fba6bfc90b27bcc4b0f3b7586320b6b79f81f270032a6b115a84dbdfde46"
     },
     {
       "path": "docs/platform-v1/application-sample-api-verification.json",
-      "sha256": "bcfbe4bd02656f20586b9f33fc82eb2a5ea4048a5678a3f9a410350bc255ddcf"
+      "sha256": "39b88058c22e2af3e7bc35d491d1c5c973cfaa5d0927118901e7b6e6ddc305e3"
     },
     {
       "path": "docs/platform-v1/application-sample-build-browser-verification.json",
@@ -1548,7 +1681,7 @@
     },
     {
       "path": "docs/platform-v1/public-route-verification.json",
-      "sha256": "577d2fd1c150dd93c6d38236db86619a3c00add13dd304241b0a9bae14661153"
+      "sha256": "58f18f9024f7539095c8ea0b0fe86e336a617ea3d1df2480d8ae360b30440c72"
     },
     {
       "path": "docs/platform-v1/public-shell-research-verification.json",
@@ -1676,12 +1809,40 @@
     },
     {
       "path": "docs/platform-v1/design-frame-checkpoint-ci-verification.json",
-      "sha256": "0b03c24bd1872640375f6a8465d7e1b21520d485f46067a35906ceae75dca981"
+      "sha256": "0c9fdd8a833a800059fa4b913d857c11b2f7db1c818b54254a89a94ac1e4a827"
+    },
+    {
+      "path": "docs/platform-v1/remaining-application-overview-frames-verification.json",
+      "sha256": "69e8c2c713d0856eb119051af6a3ce50558c4be3e9a40e9637b7e0025492f108"
+    },
+    {
+      "path": "docs/platform-v1/application-editing-api-verification.json",
+      "sha256": "402b52badff9a0b1123097b0ec9ae0322a21c1e29459c50d240a1eb975d6edf2"
+    },
+    {
+      "path": "docs/platform-v1/workspace-restrictions-api-verification.json",
+      "sha256": "aa2d6793f34a144bd814c9a6686b2cc331bc9a5d00df7de9c01042ed3773f3bb"
+    },
+    {
+      "path": "docs/platform-v1/application-browser-fixture-cleanup-verification.json",
+      "sha256": "64a9df3f3b04e1b5d2261a486246f0921367cb9a78908466ce402a905fd4042f"
+    },
+    {
+      "path": "docs/platform-v1/overview-browser-fixture-cleanup-verification.json",
+      "sha256": "1b5bcbd6770c236a44b8324f57b31e15e98bd411fb4718e3da2253cd331579f3"
+    },
+    {
+      "path": "docs/platform-v1/application-overview-checkpoint-verification.json",
+      "sha256": "1bad2d0c811c23151448fd0c958e494ac7468b89a33637bf958f22ce2f657db4"
+    },
+    {
+      "path": "docs/platform-v1/application-previous-side-effects-cleanup-verification.json",
+      "sha256": "62597385b4f4eb65f8c02be52d35604ac9b739315f7520032b94de86f8b76819"
     }
   ],
   "privacy": "No credentials, raw tokens, identities, raw request URLs or runtime telemetry. No new collection, external service, cost or retention.",
   "freshnessRule": "Expired or source-mismatched evidence is unknown. This static manifest is not a scheduled monitor.",
   "bindingMeaning": "Digest detects source/claim drift; it is not an authenticity signature. Trusted review, actual CI and production gates are separate.",
   "updatedAt": "2026-10-20T05:57:49.719839+00:00",
-  "reviewedDigest": "1270845a8120037b658d6ab8ca4305483c9e478e2551dc773f25f427fbcedbc3"
+  "reviewedDigest": "3d0b8bdbb9408b48af0548ad3d10f57e126cfe15969c218b10216109b3d13da3"
 }

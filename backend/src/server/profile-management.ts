@@ -38,7 +38,7 @@ export async function saveProfile(tx:AccountTransaction,user:User,access:Profile
  if(input.bio&&input.bio.length>current.bioMax)throw bad(`The biography must be ${current.bioMax} characters or fewer.`,'bio');
  if((input.firstName===undefined)!==(input.lastName===undefined))throw bad('Provide both first and last names.','firstName');
  if(input.name!==undefined&&input.firstName!==undefined&&input.name!==input.firstName+' '+input.lastName)throw bad('The full name must match the first and last names.','name');
- if(input.expertise){const active=new Set((await activeTopics()).flatMap(t=>[t.slug,...t.subtopics.map(s=>t.slug+'/'+s.slug)]));if(new Set(input.expertise).size!==input.expertise.length||input.expertise.some(e=>!active.has(e)&&!current.profile?.expertise.includes(e)))throw bad('Choose 1 to 5 active topics or subtopics.','expertise');}
+ if(input.expertise){const active=new Set((await activeTopics(tx)).flatMap(t=>[t.slug,...t.subtopics.map(s=>t.slug+'/'+s.slug)]));if(new Set(input.expertise).size!==input.expertise.length||input.expertise.some(e=>!active.has(e)&&!current.profile?.expertise.includes(e)))throw bad('Choose 1 to 5 active topics or subtopics.','expertise');}
  const merged={...current.profile,...input},graduation=merged.graduationStatus;
  if(graduation&&graduation!=='professional'&&!merged.graduationYear)throw bad('Enter your graduation or expected graduation year.','graduationYear');
  if(graduation==='graduated'&&merged.graduationYear&&merged.graduationYear>new Date().getFullYear())throw bad('Graduation year cannot be in the future.','graduationYear');
@@ -61,4 +61,10 @@ export async function saveProfile(tx:AccountTransaction,user:User,access:Profile
  const patch={...Object.fromEntries(Object.entries(fields).map(([k,v])=>[k,typeof v==='string'?(v||null):v])),...(input.name!==undefined&&input.firstName===undefined?{firstName:null,lastName:null}:{}),...(graduation==='professional'?{graduationYear:null}:{}),...(publicListingApproved!==undefined?{publicListingApproved:publicListingApproved&&current.canApprovePublicListing}:{}),slug,usernameChangedAt:changed,updatedAt:now};
  await tx.insert(schema.profiles).values({...patch,userId:user.id}).onConflictDoUpdate({target:schema.profiles.userId,set:patch});
  return profileView({...user,name:name||user.name},access,tx);
+}
+
+/** Capture declared name components; legacy full names are a fallback, never a replacement for saved components. */
+export function applicationProfileSnapshot(user:Pick<User,'name'>,profile:Profile|null|undefined,track:'article'|'research'){
+ const [first,...last]=user.name.trim().split(/\s+/),named=!!(profile?.firstName&&profile?.lastName);
+ return {firstName:named?profile!.firstName!:first,lastName:named?profile!.lastName!:last.join(' '),institution:profile?.affiliation||'',designation:profile?.title||'',expertise:profile?.expertise||[],track,photoId:profile?.photoId||null};
 }

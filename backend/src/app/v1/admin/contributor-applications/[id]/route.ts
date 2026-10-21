@@ -9,6 +9,8 @@ import { db,schema } from "@/db/client";
 import { api } from "@/server/route";
 import { requireUser } from "@/server/session";
 import { body,clientIp,conflict,forbidden,notFound,ok } from "@/server/http";
+import {accessFor} from "@/server/access";
+import {accountIsAvailable} from "@/server/account-state";
 import { targetUser } from "@/server/guard";
 import {notify} from "@/server/notifications";
 import { permanentlyRestrictAccount } from "@/server/account-ban";
@@ -27,9 +29,11 @@ export const PATCH=api<{id:string}>(async(req,{params})=>{
     const [before]=await tx.select().from(schema.contributorApplications).where(eq(schema.contributorApplications.id,id)).for("update");
     if(!before)throw notFound();if(before.status!=="pending"||before.version!==d.version)throw conflict("This application has changed or already been decided. Reload it.");
     if(before.kind==="role_upgrade"&&d.action==="reject_permanent")throw forbidden("Additional-role applications can be approved or returned for changes. Manage any account restriction separately.");
-    const {user}=await targetUser(actor,before.userId,false,tx);
+    const {user,roles}=await targetUser(actor,before.userId,false,tx);
     const now=new Date(),status=d.action==="approve"?"approved":d.action==="return"?"returned":"permanently_rejected";
     if(d.action==="approve"){
+      if(!accountIsAvailable(user)||!user.emailVerifiedAt)throw conflict('This account must be active and email-verified before an application can be approved.');
+      if(before.kind==='role_upgrade'&&!(await accessFor(user.id,roles,tx)).permissions.has(before.track==='research'?'articles.submit':'research.submit'))throw conflict('The applicant’s previous contributor access is no longer active. Review that access before approving an additional role.');
       const [role]=await tx.select().from(schema.platformRoles).where(eq(schema.platformRoles.key,before.track==="research"?"research_writer":"article_writer"));
       if(!role)throw conflict("The contributor role is not configured.");
       await tx.insert(schema.platformRoleGrants).values({userId:user.id,roleId:role.id,grantedBy:actor.id}).onConflictDoNothing();

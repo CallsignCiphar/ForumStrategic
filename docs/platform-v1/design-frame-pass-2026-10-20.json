@@ -13,9 +13,11 @@
     {
       "id": "F-cca5b023",
       "name": "Admin · /admin/applications/APP-001 · Application review",
-      "status": "queued",
-      "evidence": [],
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01."
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-application-overview-frames-verification.json"
+      ],
+      "remaining": "This exact source state passes four-viewport/native/API checks. Native credential/legally binding/security-sensitive actions, providers, physical device/assistive/staging/release gates remain separate."
     },
     {
       "id": "F-6437b64d",
@@ -83,9 +85,11 @@
     {
       "id": "F-df3f5fa7",
       "name": "Admin · overview · Overview",
-      "status": "queued",
-      "evidence": [],
-      "remaining": "Scoped chart/geography/KPI/table, export/permission/recovery and exact action-card/mobile-date evidence is recorded. Full exact frame/state acceptance remains Q01; no blanket approval."
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-application-overview-frames-verification.json"
+      ],
+      "remaining": "This exact source state passes four-viewport/native/API checks. Native credential/legally binding/security-sensitive actions, providers, physical device/assistive/staging/release gates remain separate."
     },
     {
       "id": "F-4ebc39fd",
@@ -349,30 +353,38 @@
     {
       "id": "F-6c832796",
       "name": "Portal · application-pending · Application status",
-      "status": "queued",
-      "evidence": [],
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01."
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-application-overview-frames-verification.json"
+      ],
+      "remaining": "This exact source state passes four-viewport/native/API checks. Native credential/legally binding/security-sensitive actions, providers, physical device/assistive/staging/release gates remain separate."
     },
     {
       "id": "F-96a43496",
       "name": "Portal · application-returned · Application status",
-      "status": "queued",
-      "evidence": [],
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01."
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-application-overview-frames-verification.json"
+      ],
+      "remaining": "This exact source state passes four-viewport/native/API checks. Native credential/legally binding/security-sensitive actions, providers, physical device/assistive/staging/release gates remain separate."
     },
     {
       "id": "F-1dd68ac5",
       "name": "Portal · apply-article · Apply for another role",
-      "status": "queued",
-      "evidence": [],
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01."
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-application-overview-frames-verification.json"
+      ],
+      "remaining": "This exact source state passes four-viewport/native/API checks. Native credential/legally binding/security-sensitive actions, providers, physical device/assistive/staging/release gates remain separate."
     },
     {
       "id": "F-4928aef0",
       "name": "Portal · apply-research · Apply for another role",
-      "status": "queued",
-      "evidence": [],
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01."
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-application-overview-frames-verification.json"
+      ],
+      "remaining": "This exact source state passes four-viewport/native/API checks. Native credential/legally binding/security-sensitive actions, providers, physical device/assistive/staging/release gates remain separate."
     },
     {
       "id": "F-7f147d20",
@@ -1359,10 +1371,80 @@
       "id": "DF88",
       "description": "Keep notification email controls ahead of the secondary explanation card when the desktop sidebar stacks at tablet width, matching the phone reading/action order.",
       "status": "Verified in349 native four-viewport preference captures; actual768px settings precede the secondary card, with zero root overflow and no small phone controls"
+    },
+    {
+      "id": "DF89",
+      "description": "Enforce FR-RBAC-10 on notification pages and APIs for accounts without an approved workspace permission, hide the restricted account-page shortcut, and recheck current authority under the notification read/write transaction. Additional-role applicants retain their existing workspace.",
+      "status": "139 real production-mode API/HTML/direct-URL/revocation assertions,86 notification regressions and native pending-account URL/account-page checks pass; no approved-user layout change"
+    },
+    {
+      "id": "DF90",
+      "description": "Complete the own application summary and returned profile/details flow from FRD9.9: preserve captured pending data, allow validated own profile corrections only on editable signup applications, bind profile revision, recheck current recorded agreements on submission and keep role-upgrade profile fields locked.",
+      "status": "Verified:167 editing and71 role checks plus exact source/four-size/native stories; remaining-application-overview-frames-verification.json"
+    },
+    {
+      "id": "DF91",
+      "description": "Read-only Admin fields use source borders/account order and44px decision actions.",
+      "status": "Verified locally by scoped API/native/four-viewport/source evidence in remaining-application-overview-frames-verification.json"
+    },
+    {
+      "id": "DF92",
+      "description": "Short-phone application footer holds only Save/Submit with safe-area padding; Account link moves above the heading.",
+      "status": "Verified locally by scoped API/native/four-viewport/source evidence in remaining-application-overview-frames-verification.json"
+    },
+    {
+      "id": "DF93",
+      "description": "Additional-role forms use the full shared column and grouped source fields without duplicate draft warnings.",
+      "status": "Verified locally by scoped API/native/four-viewport/source evidence in remaining-application-overview-frames-verification.json"
+    },
+    {
+      "id": "DF94",
+      "description": "Overview refresh targets44px and presets expose the visible/accessible current selection.",
+      "status": "Verified locally by scoped API/native/four-viewport/source evidence in remaining-application-overview-frames-verification.json"
+    },
+    {
+      "id": "DF95",
+      "description": "Additional-role save/submit/approval recheck original active contributor rights, active account and verified email; lost access remains read-only with explicit reload.",
+      "status": "Verified locally by scoped API/native/four-viewport/source evidence in remaining-application-overview-frames-verification.json"
+    },
+    {
+      "id": "DF96",
+      "description": "Additional-role submissions open protected status; confirmed reload and withdrawal refresh current workspace authority.",
+      "status": "Verified locally by scoped API/native/four-viewport/source evidence in remaining-application-overview-frames-verification.json"
+    },
+    {
+      "id": "DF97",
+      "description": "Processing-file409 remains retryable; only actual stale record/profile/access conflicts offer saved-record reload.",
+      "status": "Verified locally by scoped API/native/four-viewport/source evidence in remaining-application-overview-frames-verification.json"
+    },
+    {
+      "id": "DF98",
+      "description": "Mutations recheck current verified email after locking the account; concurrent verification removal prevents all writes.",
+      "status": "Verified locally by scoped API/native/four-viewport/source evidence in remaining-application-overview-frames-verification.json"
+    },
+    {
+      "id": "DF99",
+      "description": "Policy recovery appears only for an existing application; Save draft never accepts or dismisses an unchecked required agreement.",
+      "status": "Verified locally by scoped API/native/four-viewport/source evidence in remaining-application-overview-frames-verification.json"
+    },
+    {
+      "id": "DF100",
+      "description": "Overview date fields lock with presets while a request is pending, preventing late date overwrite.",
+      "status": "Verified locally by scoped API/native/four-viewport/source evidence in remaining-application-overview-frames-verification.json"
+    },
+    {
+      "id": "DF101",
+      "description": "Measured850px own/centred additional and950px Admin columns,24/36px titles, stacked names, source profile metadata and true stored agreement receipts; phone16px/48px inputs.",
+      "status": "Verified locally by scoped API/native/four-viewport/source evidence in remaining-application-overview-frames-verification.json"
+    },
+    {
+      "id": "DF102",
+      "description": "Preserve multipart first/last names and use current saved additional-role profile; atomic save/submit snapshot and explicit stale-profile reload.",
+      "status": "Verified locally by scoped API/native/four-viewport/source evidence in remaining-application-overview-frames-verification.json"
     }
   ],
   "blockers": [],
-  "updatedAt": "2026-10-21T01:06:19.929968+00:00",
+  "updatedAt": "2026-10-21T03:48:09.147367+00:00",
   "verification": {
     "rankingScope": 37,
     "existingReadership": 266,
@@ -1379,7 +1461,7 @@
     "profiles": 166,
     "profilePreviewProjection": 30,
     "allFourTypes": true,
-    "currentAcceptance": "98 accepted/1 override/32 Open",
+    "currentAcceptance": "104 accepted/1 override/26 Open",
     "productionChanged": false,
     "analyticsDesignApi": 71,
     "analyticsSummary": 62,
@@ -1392,7 +1474,7 @@
     "privateReaderHttp": 45,
     "securityHeaders": 269,
     "combinedRegression": "design-checkpoint-regression-verification.json",
-    "fixtureCleanup": "research-public-fixture-cleanup-verification.json; notification fixture generations also removed; application fixtures remain active",
+    "fixtureCleanup": "application-browser-fixture-cleanup-verification.json; overview snapshot restored; earlier research/public/notification groups already removed",
     "lifecycleApi": 720,
     "reviewerOverviewAndListApi": 190,
     "privateDocumentsApi": 144,
@@ -1408,11 +1490,14 @@
     "nativeCitationCopyDownload": true,
     "realOutageRetry": true,
     "realGoneHttp": 410,
-    "currentCheckpoint": "research-public-notification-checkpoint-verification.json"
+    "currentCheckpoint": "application-overview-checkpoint-verification.json",
+    "applicationEditingApi": 167,
+    "additionalRoleApi": 71,
+    "applicationSourceReceipt": "remaining-application-overview-frames-verification.json"
   },
   "current": {
-    "accepted": 98,
+    "accepted": 104,
     "intentionalOverride": 1,
-    "open": 32
+    "open": 26
   }
 }

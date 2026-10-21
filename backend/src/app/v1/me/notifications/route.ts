@@ -1,7 +1,10 @@
+import {db} from "@/db/client";
+import {lockRoleManagement} from "@/server/role-management";
+import {assertWorkspaceAccess} from "@/server/workspace-access";
 import {api} from "@/server/route";
 import {requireUser} from "@/server/session";
 import {body,ok} from "@/server/http";
 import {limit} from "@/server/rate-limit";
 import {notificationList,changeRead,ReadInput} from "@/server/notifications";
-export const GET=api(async req=>ok(await notificationList(await requireUser(req,"account.self"),new URL(req.url).searchParams)));
+export const GET=api(async req=>{const actor=await requireUser(req,"account.self");return db.transaction(async tx=>{const current=await lockRoleManagement(tx,actor,"account.self");assertWorkspaceAccess(current);const data=await notificationList(current,new URL(req.url).searchParams,tx);assertWorkspaceAccess(await lockRoleManagement(tx,actor,"account.self"));return ok(data);});});
 export const PATCH=api(async req=>{const u=await requireUser(req,"account.self");await limit("notifications:read:"+u.id,120,60);return ok(await changeRead(req,u,await body(req,ReadInput)));});

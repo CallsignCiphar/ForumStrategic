@@ -18,3 +18,11 @@ export async function checkLegalAcceptance(tx:Tx,provided:LegalVersionSet|undefi
  if(keys.some(key=>(provided?.[key]??baseline[key])!==current[key]))throw conflict('The policies have changed. Review the current policies and confirm again.','legalVersions');
  return current;
 }
+
+/** The account terms identifier includes the published privacy revision, so these two stored identifiers cover all account policies. */
+export async function checkRecordedAccountAcceptance(tx:Tx,recorded:{termsVersion:string;agreementVersion:string}){
+ await tx.execute(sql`select pg_advisory_xact_lock_shared(hashtext('psf-legal-publication'))`);
+ const current=await currentLegalVersions(tx);
+ if(recorded.termsVersion!==current.terms||recorded.agreementVersion!==current.agreement)throw conflict('The policies have changed. Review the current policies and confirm again.','legalVersions');
+ return current;
+}

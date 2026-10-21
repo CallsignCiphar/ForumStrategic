@@ -446,7 +446,7 @@
     },
     {
       "path": "docs/platform-v1/auth-media-checkpoint-verification.json",
-      "sha256": "25e32a4cfcdf0a17b7707007a435a1537ad55218669b02a293085534b1ffc9ef"
+      "sha256": "c739de4824966f92121b19e8b20c032e0eb84521fac6ff6396a5f5d4175e130a"
     },
     {
       "path": "docs/platform-v1/remaining-source-input-gates.json",

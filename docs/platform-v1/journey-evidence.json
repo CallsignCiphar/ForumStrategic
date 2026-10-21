@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "projectId": "psf",
   "environment": "isolated-local",
-  "baseRevision": "5d3a696e5bd330fd48ae70d17d631d1dabd53a9e",
+  "baseRevision": "d1cfc04c3e1121bf69f461b87c3794c358128590",
   "observedAt": "2026-10-21T04:41:10.594614+00:00",
   "freshUntil": "2026-10-22T04:41:10.594614+00:00",
   "authority": "recorded-executable-and-real-browser-evidence",
@@ -1857,7 +1857,7 @@
     },
     {
       "path": "docs/platform-v1/design-frame-checkpoint-ci-verification.json",
-      "sha256": "50a0d901b2cbf31bbcedaf7247bf96d849f274fd6b1497317d5fec01a0131324"
+      "sha256": "068e408df1ea15547323bdd405254bab179dcb55cbcf33897d5fae8b32e5799f"
     },
     {
       "path": "docs/platform-v1/remaining-application-overview-frames-verification.json",
@@ -1889,7 +1889,7 @@
     },
     {
       "path": "docs/platform-v1/remaining-auth-media-frames-verification.json",
-      "sha256": "35cff8e5381b58f0b4fcee4240da565429c5ab061192a45178238699bfe9cb9f"
+      "sha256": "5b078e305d4622c2b19147bc2b7283a149c0210850ec46c4fbb4fec544bed521"
     },
     {
       "path": "docs/platform-v1/auth-media-browser-cleanup-verification.json",
@@ -1897,7 +1897,7 @@
     },
     {
       "path": "docs/platform-v1/auth-media-checkpoint-verification.json",
-      "sha256": "25e32a4cfcdf0a17b7707007a435a1537ad55218669b02a293085534b1ffc9ef"
+      "sha256": "c739de4824966f92121b19e8b20c032e0eb84521fac6ff6396a5f5d4175e130a"
     },
     {
       "path": "docs/platform-v1/remaining-source-input-gates.json",
@@ -1912,5 +1912,5 @@
   "freshnessRule": "Expired or source-mismatched evidence is unknown. This static manifest is not a scheduled monitor.",
   "bindingMeaning": "Digest detects source/claim drift; it is not an authenticity signature. Trusted review, actual CI and production gates are separate.",
   "updatedAt": "2026-10-20T05:57:49.719839+00:00",
-  "reviewedDigest": "68147d0cd1b5b59aa01c5340f557c79d807e940cdb3656435dfcdf94cc71c49c"
+  "reviewedDigest": "5ac8bcd177674a8029dec6a8ea215cdc64871995df88f012e941a6ab01764523"
 }

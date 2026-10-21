@@ -1544,7 +1544,7 @@
     "privateReaderHttp": 45,
     "securityHeaders": 269,
     "combinedRegression": "design-checkpoint-regression-verification.json",
-    "fixtureCleanup": "application-browser-fixture-cleanup-verification.json; overview snapshot restored; earlier research/public/notification groups already removed",
+    "fixtureCleanup": "auth-media-browser-cleanup-verification.json; previous application/research/public/notification exact cleanup receipts retained",
     "lifecycleApi": 720,
     "reviewerOverviewAndListApi": 190,
     "privateDocumentsApi": 144,
@@ -1560,13 +1560,15 @@
     "nativeCitationCopyDownload": true,
     "realOutageRetry": true,
     "realGoneHttp": 410,
-    "currentCheckpoint": "application-overview-checkpoint-verification.json",
+    "currentCheckpoint": "auth-media-checkpoint-verification.json",
     "applicationEditingApi": 167,
     "additionalRoleApi": 71,
     "applicationSourceReceipt": "remaining-application-overview-frames-verification.json",
     "authMediaSourceReceipt": "remaining-auth-media-frames-verification.json",
     "authMediaApiAssertions": 708,
-    "workflowTests": 11
+    "workflowTests": 11,
+    "featureCiImplementation": "d1cfc04c3e1121bf69f461b87c3794c358128590",
+    "featureCi": "design-frame-checkpoint-ci-verification.json"
   },
   "current": {
     "accepted": 114,

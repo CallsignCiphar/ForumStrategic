@@ -47,7 +47,9 @@
         "advertising-api-verification.json:262 production API/direct-website assertions, including separate ads.export permission.",
         "advertising-browser-verification.json:responsive campaign/calendar/public placement, consent, expiry, image recovery and enquiry conversion.",
         "advertising-build-verification.json:fresh API/website builds, all four typechecks; notifications86, consent180 and public visibility198 regressions.",
-        "document-intake-ui-verification.json"
+        "document-intake-ui-verification.json",
+        "remaining-auth-media-frames-verification.json",
+        "auth-media-browser-cleanup-verification.json"
       ],
       "releaseGate": "O17 topic-targeting activation, licensed GeoIP/proxy configuration, whole-platform cross-browser/visual/staging gates; lost-success-response browser simulation remains Q02. No production change."
     },
@@ -115,7 +117,9 @@
         "video-social-api-verification.json:249 production checks, archive checksum unchanged.",
         "video-social-browser-verification.json:responsive public/CMS flows, permissions/MFA, stale saves, consent/fallback, actual YouTube sample playback and measurement.",
         "Additive0046, guarded thumbnail proxy, six-hour atomic channel sync, retained editorial controls and channel CMS; all four typechecks and fresh builds pass.",
-        "public-shell-research-verification.json"
+        "public-shell-research-verification.json",
+        "remaining-auth-media-frames-verification.json",
+        "auth-media-browser-cleanup-verification.json"
       ],
       "remaining": "Official YouTube profile and channel ID are owner-confirmed and configured locally. API-key/provider activation, other owner-supplied social profiles and Q01–Q08 release gates remain."
     },
@@ -182,7 +186,9 @@
         "remaining-core-frames-verification.json",
         "remaining-application-overview-frames-verification.json",
         "application-editing-api-verification.json",
-        "workspace-restrictions-api-verification.json"
+        "workspace-restrictions-api-verification.json",
+        "remaining-auth-media-frames-verification.json",
+        "auth-media-browser-cleanup-verification.json"
       ],
       "remaining": "Writing sample and application/confirmation stories pass109 real-scanner/API checks plus desktop/320/375px save/remove/reload/submit/status checks. Graduated/professional source variants and human reset now pass within their recorded scope. Signup credential/OTP/terms, actual OS upload selection and whole-platform Q01–Q08 remain."
     },
@@ -195,7 +201,9 @@
         "invitation-api-verification.json:146 production assertions; copy/resend/revoke, renewal, role/rank/MFA/receipt, race and public-profile boundaries.",
         "invitation-browser-verification.json:responsive retained drafts, upload, URL errors, uncertain retry, private copy, expiry/renewal and recovery direct-URL routing.",
         "invitation-build-verification.json:four typechecks, API/website builds, profiles157/administration114/security113/developmentIdentity86 regressions.",
-        "Fixtures removed;421 original archive records unchanged. Privacy/email/register updated at version2026-10-18.6."
+        "Fixtures removed;421 original archive records unchanged. Privacy/email/register updated at version2026-10-18.6.",
+        "remaining-auth-media-frames-verification.json",
+        "auth-media-browser-cleanup-verification.json"
       ],
       "remaining": "Manual new-credential browser steps and complete Figma/cross-browser/provider/release acceptance remain Q01-Q08. Final stale copy-field clearing is included in the I03 website build."
     },
@@ -220,7 +228,9 @@
         "user-directory-api-verification.json:144 production assertions; original421 archive checksum unchanged.",
         "user-directory-browser-verification.json:desktop/375/320x500, stale/outage/receipt, permission-filtered columns, individual sessions and direct URL restrictions.",
         "user-directory-build-verification.json:four app typechecks, API/website production builds and affected regressions.",
-        "remaining-core-frames-verification.json"
+        "remaining-core-frames-verification.json",
+        "remaining-auth-media-frames-verification.json",
+        "auth-media-browser-cleanup-verification.json"
       ],
       "remaining": "Q01–Q03 full Figma/cross-browser and Q04–Q08 release gates."
     },
@@ -636,9 +646,11 @@
         "remaining-notification-frames-verification.json",
         "remaining-application-overview-frames-verification.json",
         "application-editing-api-verification.json",
-        "workspace-restrictions-api-verification.json"
+        "workspace-restrictions-api-verification.json",
+        "remaining-auth-media-frames-verification.json",
+        "auth-media-browser-cleanup-verification.json"
       ],
-      "remaining": "104 source frames individually accepted locally with documented exceptions,1 intentional override,26 Open.82 of the original108 states are closed. Remaining auth/provider/video/coverage/shared-shell states and broader device/assistive checks continue."
+      "remaining": "114 reference entries accepted locally with documented exceptions,1 intentional override,16 Open (12 auth states and4 public enquiries).92 of108 baseline checks closed. Remaining exact states depend on real verification/email and human credential/terms/MFA actions; broader device/assistive/staging acceptance remains."
     },
     {
       "id": "Q02",
@@ -667,7 +679,9 @@
         "design-checkpoint-cleanup-verification.json",
         "remaining-application-overview-frames-verification.json",
         "application-editing-api-verification.json",
-        "workspace-restrictions-api-verification.json"
+        "workspace-restrictions-api-verification.json",
+        "remaining-auth-media-frames-verification.json",
+        "auth-media-browser-cleanup-verification.json"
       ],
       "remaining": "Scoped native profile image chooser/crop/scan/save/remove, dirty-preview/outage/retry, search/filter, auth lock-expiry/MFA and account-card stories now pass. Other new-credential/OTP/terms/provider states, named Open frames, document/file variants and whole-platform/staging/device stories remain."
     },
@@ -715,7 +729,9 @@
         "design-checkpoint-cleanup-verification.json",
         "remaining-research-review-frames-verification.json",
         "remaining-public-frames-verification.json",
-        "remaining-notification-frames-verification.json"
+        "remaining-notification-frames-verification.json",
+        "remaining-auth-media-frames-verification.json",
+        "auth-media-browser-cleanup-verification.json"
       ],
       "remaining": "Current local source checkpoint passes14 serial HTTP suites,43 private-reader/authority-lock cases,269 cross-app headers and shared unit/type/build checks. Live HTTPS/challenge/contact verification and release acceptance remain."
     },
@@ -775,7 +791,9 @@
         "design-checkpoint-cleanup-verification.json",
         "remaining-research-review-frames-verification.json",
         "remaining-public-frames-verification.json",
-        "remaining-notification-frames-verification.json"
+        "remaining-notification-frames-verification.json",
+        "remaining-auth-media-frames-verification.json",
+        "auth-media-browser-cleanup-verification.json"
       ],
       "remaining": "Current architecture,93 requirement mappings and131-frame/105-board ledger reconciled; source-boundary and four fresh builds/typechecks pass. Final cutover-specific retirement checks remain."
     },
@@ -792,6 +810,6 @@
       "remaining": "Field/control completion is accepted locally. Exact full-frame visual/state comparison, current final build receipt and whole-platform Q01–Q08 remain; no production rollout."
     }
   ],
-  "lastCheckpoint": "21 October2026 local:104 accepted/1 override/26 Open;82 of108 original checks closed;102 tracked corrections. Remaining source/provider/native human/staging/release checks continue; no production change.",
-  "updatedAt": "2026-10-21T03:48:09.147367+00:00"
+  "lastCheckpoint": "21 October2026 local:114 accepted/1 override/16 Open;92 of108 original checks closed;112 tracked corrections. Remaining source states require configured providers or human credential/legal/MFA actions. Physical-device/assistive/HTTPS/staging/release acceptance remains separate; no production change.",
+  "updatedAt": "2026-10-21T04:39:27.377561+00:00"
 }

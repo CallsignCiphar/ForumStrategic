@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "projectId": "psf",
   "environment": "isolated-local",
-  "baseRevision": "323a9e356a03ab7c8a45982b90c61fe371beb381",
-  "observedAt": "2026-10-21T03:52:47.405716+00:00",
-  "freshUntil": "2026-10-22T03:52:47.405716+00:00",
+  "baseRevision": "5d3a696e5bd330fd48ae70d17d631d1dabd53a9e",
+  "observedAt": "2026-10-21T04:41:10.594614+00:00",
+  "freshUntil": "2026-10-22T04:41:10.594614+00:00",
   "authority": "recorded-executable-and-real-browser-evidence",
   "confidence": "high_for_stated_local_scope",
   "scope": "Reviewed local source/evidence binding. Only the stated per-journey scope is accepted; older per-journey freshness and unaccepted human/provider/release states remain explicit. Not a production monitor.",
@@ -110,11 +110,16 @@
       "implementation": "implemented",
       "localVerification": {
         "status": "degraded",
-        "reasonCode": "scoped_unavailable_state_and_api_acceptance",
+        "reasonCode": "current_valid_expired_renewal_and_neutral_signin_source_states_verified_native_final_credentials_terms_and_mfa_remain",
         "evidence": [
           "invitation-api-verification.json",
-          "auth-links-browser-verification.json"
-        ]
+          "auth-links-browser-verification.json",
+          "remaining-auth-media-frames-verification.json",
+          "auth-media-checkpoint-verification.json",
+          "auth-media-browser-cleanup-verification.json"
+        ],
+        "observedAt": "2026-10-21T04:41:10.594614+00:00",
+        "freshUntil": "2026-10-22T04:41:10.594614+00:00"
       },
       "production": {
         "status": "blocked",
@@ -476,13 +481,17 @@
         "/portal",
         "/v1/portal/readership",
         "/global-watch",
-        "/v1/most-read"
+        "/v1/most-read",
+        "/videos",
+        "/where-we-are",
+        "/v1/videos",
+        "/v1/social"
       ],
       "localVerification": {
         "status": "healthy",
-        "reasonCode": "scoped_public_collections_readers_newsroom_home_ranking_and_private_notification_native_states_verified",
-        "observedAt": "2026-10-21T01:06:19.929968+00:00",
-        "freshUntil": "2026-10-22T01:06:19.929968+00:00",
+        "reasonCode": "scoped_public_media_directory_consent_real_provider_ready_and_native_paging_outage_retry_verified",
+        "observedAt": "2026-10-21T04:41:10.594614+00:00",
+        "freshUntil": "2026-10-22T04:41:10.594614+00:00",
         "evidence": [
           "public-shell-research-verification.json",
           "research-catalogue-ui-verification.json",
@@ -494,7 +503,10 @@
           "remaining-notification-frames-verification.json",
           "most-read-scope-verification.json",
           "publication-reading-http-verification.json",
-          "research-public-fixture-cleanup-verification.json"
+          "research-public-fixture-cleanup-verification.json",
+          "remaining-auth-media-frames-verification.json",
+          "auth-media-checkpoint-verification.json",
+          "auth-media-browser-cleanup-verification.json"
         ]
       },
       "production": {
@@ -671,7 +683,7 @@
     },
     {
       "path": "frontend/src/app/(auth)/join/[track]/page.tsx",
-      "sha256": "1e1e9da23ac305aaf7f6377c5374741279ecb1d7ae3778847398e1feec52441f"
+      "sha256": "28d17295dc7f1565f15c97459884c47791c68807c80f7eed95efc7ef4719668d"
     },
     {
       "path": "frontend/src/app/(auth)/join/page.tsx",
@@ -775,11 +787,11 @@
     },
     {
       "path": "frontend/src/components/SocialLinks.tsx",
-      "sha256": "dac5215b06d1a5df731884b5f33151d118be9dbf52dacaa80dd22995045b04f9"
+      "sha256": "784b9cf80ae0c32c361919d9eeefcb5faa08e46c2fd6901aaad0688774fb2014"
     },
     {
       "path": "frontend/src/components/VideoGallery.tsx",
-      "sha256": "873168c34fa47aef9e237dac5a40861aea0448f5bfcee073df95c4fe1c336e2c"
+      "sha256": "1b6be0570772b1c0f061cebb9a6fef7eee0131aacc91ed3c3c298f5de1c5679a"
     },
     {
       "path": "frontend/src/components/auth/AuthFrame.tsx",
@@ -787,7 +799,7 @@
     },
     {
       "path": "frontend/src/components/auth/InvitationForm.tsx",
-      "sha256": "a4adee9f6c531201d9fb2e6ba885a4bd7a284347a05a7be6aa992756757fe66e"
+      "sha256": "22bde573dd9e5493818d7ae14267a492ebbb716370c6dc01d72132bab4da0b52"
     },
     {
       "path": "frontend/src/components/auth/PasswordField.tsx",
@@ -795,15 +807,15 @@
     },
     {
       "path": "frontend/src/components/auth/PasswordRecoveryForm.tsx",
-      "sha256": "c7da0a36b737f91de966f1023aabe84a7afb7fbd40b7376f99c608fc2eb1b53c"
+      "sha256": "ad6b642b4d792abba7aab63edb9d00c2192c493e09fce4b27f4e988808e0c9db"
     },
     {
       "path": "frontend/src/components/auth/SignupForm.tsx",
-      "sha256": "96afdccf0556ba499745c904601b6be95886b3ef3ac6cea383e971bf05346f53"
+      "sha256": "609d81e09c0763f0f027fb94a7029100d168b07569ef532dffdf6348082b1375"
     },
     {
       "path": "frontend/src/components/enquiries/EnquiryForm.tsx",
-      "sha256": "3b5cc6fd7b901c1c40b95cdc5807ab988475008612a43b32994c346af9a50267"
+      "sha256": "e6364afcfc8fe25020816114aad46b585cf18eea82751efd25a9c79710789608"
     },
     {
       "path": "frontend/src/components/enquiries/EnquiryPages.tsx",
@@ -883,7 +895,7 @@
     },
     {
       "path": "frontend/src/styles/auth.css",
-      "sha256": "9ef691ca0769e7de783b571c0def46fd8fe45555a7dc21ce2f8507cb1ae09f56"
+      "sha256": "60ef4984491ab9ba09311053d9ba755466e506b12097de73d645135d35d0fad7"
     },
     {
       "path": "frontend/src/styles/card-verification.css",
@@ -907,7 +919,7 @@
     },
     {
       "path": "frontend/src/styles/videos-social.css",
-      "sha256": "5dbaa411615d3f06c5d415d1debad4866e4072eb24a484c8be20627bee97782c"
+      "sha256": "078863717ee11da614dec55d73dd6484a20554566f86066fa957da5cfe110542"
     },
     {
       "path": "frontend/src/styles/workspace-modal.css",
@@ -979,7 +991,7 @@
     },
     {
       "path": "tests/ui-workflows.test.ts",
-      "sha256": "be4f894f10d912e0a0fc822e74bbb7401ec1d08cc035540afe223cea1aa7140f"
+      "sha256": "5fcacf4730858ef24170896cadd9b5172e02570777ba1268a3233cdd36fb757b"
     },
     {
       "path": "backend/src/app/v1/admin/analytics/export/route.ts",
@@ -1600,6 +1612,42 @@
     {
       "path": "tests/test-legal-versions.mts",
       "sha256": "cd067d6cb885d3fc7da42bace0cb3f7a4575e975347710e0ddfdd3751c2b4d52"
+    },
+    {
+      "path": "frontend/src/components/CookieConsent.tsx",
+      "sha256": "6091ea92da7ee9349117b32a7de3e586a0753e5a6416fef21cfc347b3002e4ff"
+    },
+    {
+      "path": "frontend/src/components/auth/Challenge.tsx",
+      "sha256": "0856599bd7c47b2007f0c8f5aaa4c271c814e0fa373cf7951aa984859fed7161"
+    },
+    {
+      "path": "frontend/src/components/workspace/AdPlacementDialog.tsx",
+      "sha256": "cad496b257890171063d78af1a98223ad21124f16a0dfc2ceab4e3aba6ac8d3b"
+    },
+    {
+      "path": "frontend/src/lib/advertising.ts",
+      "sha256": "eb722fecbccbda8b05af98aa2f3c1659c19cf0041d8591d98a6a98b2829460f8"
+    },
+    {
+      "path": "frontend/src/styles/advertising.css",
+      "sha256": "c6abe1748ae18509a12d1d0bd0a07e421569c6f605738aac730dcca6866b5432"
+    },
+    {
+      "path": "tests/platform-invitations-api.mts",
+      "sha256": "7065c788406ad2b1e4db0e9ea2f5c5fb3b639a6a192241868ca20836853cc227"
+    },
+    {
+      "path": "tests/platform-login-api.mts",
+      "sha256": "ffa4c3c382d9bc8c66482c97d803cacd5646b55e2947701867cdbc5d3bf6e7a7"
+    },
+    {
+      "path": "tests/platform-videos-browser-fixture.mts",
+      "sha256": "73656441d3eaa6f9d07d150e7c1b7828e055a1300b973ef9a35c6e7d817ec715"
+    },
+    {
+      "path": "tests/platform-invitation-state-browser-fixture.mts",
+      "sha256": "1521d9b8a9bb3a96913db8d336dfea48733984f78d21d1a89da436d920408bdd"
     }
   ],
   "evidence": [
@@ -1681,7 +1729,7 @@
     },
     {
       "path": "docs/platform-v1/public-route-verification.json",
-      "sha256": "58f18f9024f7539095c8ea0b0fe86e336a617ea3d1df2480d8ae360b30440c72"
+      "sha256": "9b4ba2519172606ae66cec3a01b5fcb4bceaaaba8ac179818c9b5ab88a0b9d25"
     },
     {
       "path": "docs/platform-v1/public-shell-research-verification.json",
@@ -1809,7 +1857,7 @@
     },
     {
       "path": "docs/platform-v1/design-frame-checkpoint-ci-verification.json",
-      "sha256": "0c9fdd8a833a800059fa4b913d857c11b2f7db1c818b54254a89a94ac1e4a827"
+      "sha256": "50a0d901b2cbf31bbcedaf7247bf96d849f274fd6b1497317d5fec01a0131324"
     },
     {
       "path": "docs/platform-v1/remaining-application-overview-frames-verification.json",
@@ -1838,11 +1886,31 @@
     {
       "path": "docs/platform-v1/application-previous-side-effects-cleanup-verification.json",
       "sha256": "62597385b4f4eb65f8c02be52d35604ac9b739315f7520032b94de86f8b76819"
+    },
+    {
+      "path": "docs/platform-v1/remaining-auth-media-frames-verification.json",
+      "sha256": "35cff8e5381b58f0b4fcee4240da565429c5ab061192a45178238699bfe9cb9f"
+    },
+    {
+      "path": "docs/platform-v1/auth-media-browser-cleanup-verification.json",
+      "sha256": "27356e046452435690183e9aae09bec25dd86f75de987037abf82c4ba539976e"
+    },
+    {
+      "path": "docs/platform-v1/auth-media-checkpoint-verification.json",
+      "sha256": "25e32a4cfcdf0a17b7707007a435a1537ad55218669b02a293085534b1ffc9ef"
+    },
+    {
+      "path": "docs/platform-v1/remaining-source-input-gates.json",
+      "sha256": "9d67b704b8e9f9e55bf924d67a04174e1490643109a437eade8e9837709486ab"
+    },
+    {
+      "path": "docs/platform-v1/OWNER-INPUTS-2026-10-21.md",
+      "sha256": "5ed3479f501724ea8e31a536c14ce8efaccc024691119b3a7790a80bed9e7b3b"
     }
   ],
   "privacy": "No credentials, raw tokens, identities, raw request URLs or runtime telemetry. No new collection, external service, cost or retention.",
   "freshnessRule": "Expired or source-mismatched evidence is unknown. This static manifest is not a scheduled monitor.",
   "bindingMeaning": "Digest detects source/claim drift; it is not an authenticity signature. Trusted review, actual CI and production gates are separate.",
   "updatedAt": "2026-10-20T05:57:49.719839+00:00",
-  "reviewedDigest": "3d0b8bdbb9408b48af0548ad3d10f57e126cfe15969c218b10216109b3d13da3"
+  "reviewedDigest": "68147d0cd1b5b59aa01c5340f557c79d807e940cdb3656435dfcdf94cc71c49c"
 }

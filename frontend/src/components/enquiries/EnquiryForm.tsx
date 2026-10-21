@@ -7,7 +7,7 @@ import {readerEvent} from "@/lib/reader-events";
 import Link from "next/link";
 import {useEffect,useRef,useState,type ReactNode} from "react";
 import type {FormOptions,InboxSource} from "@psf/contracts";
-import {Challenge} from "@/components/auth/Challenge";
+import {Challenge,challengeUnavailable} from "@/components/auth/Challenge";
 import {AccountError} from "@/lib/auth-client";
 const TITLES={contact:"Send a message",corrections:"Request a correction",advertise:"Enquiry form",copyright:"Submit a takedown request"};
 const BUTTONS={contact:"Send message",corrections:"Send correction request",advertise:"Send enquiry",copyright:"Submit request"};
@@ -69,7 +69,7 @@ export function EnquiryForm({source,options,itemUrl="",reason=""}:{source:InboxS
    <div className="enquiry-trap" aria-hidden="true"><label>Leave this empty<input name="websiteTrap" tabIndex={-1} autoComplete="off"/></label></div>
    {!preview&&<Challenge attempt={attempt} action={`form-${source}`}/>}
    </fieldset>
-   <div className="enquiry-actions"><button className="btn btn-primary" disabled={preview||!ready||busy||conflict||source==="advertise"&&!options.placements.length}>{busy?"Sending…":BUTTONS[source]}</button></div>
+   <div className="enquiry-actions"><button className="btn btn-primary" disabled={preview||!ready||busy||conflict||challengeUnavailable||source==="advertise"&&!options.placements.length}>{busy?"Sending…":BUTTONS[source]}</button></div>
   </form></>}
  </section></>;
 }

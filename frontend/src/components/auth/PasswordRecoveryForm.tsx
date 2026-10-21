@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { accountApi, AccountError } from "@/lib/auth-client";
 import { isPasswordResetLinkToken, resetLinkUnavailable } from "../../../../shared/auth-links";
-import { Challenge } from "./Challenge";
+import { Challenge,challengeUnavailable } from "./Challenge";
 import { PasswordField } from "./PasswordField";
 
 type Inspection = "checking" | "ready" | "unavailable" | "error";
@@ -81,7 +81,7 @@ export function PasswordRecoveryForm({ token }: { token?: string }) {
           <PasswordField name="confirmPassword" label="Confirm password" autoComplete="new-password" error={field === "confirmPassword" ? error : undefined}/>
         </> : <label>Email<input name="email" type="email" autoComplete="email" required maxLength={254}/></label>}
         {!reset && <Challenge attempt={attempt} action="forgot-password"/>}
-        <button className="btn btn-primary" disabled={busy}>{busy ? "Please wait…" : reset ? "Reset password" : "Send reset link"}</button>
+        <button className="btn btn-primary" disabled={busy||!reset&&challengeUnavailable}>{busy ? "Please wait…" : reset ? "Reset password" : "Send reset link"}</button>
       </form>
       <p className="auth-link-note"><Link href="/sign-in">Back to sign in</Link>{reset && <> · <Link href="/forgot-password">Request a new link</Link></>}</p>
     </>}

@@ -1,0 +1,521 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "checkedAt": "2026-10-21T04:39:27.377561+00:00",
+  "freshUntil": "2026-10-22T04:39:27.377561+00:00",
+  "baseRevision": "5d3a696e5bd330fd48ae70d17d631d1dabd53a9e",
+  "environment": "isolated-local production builds; exact disposed invitation/video/advertising fixtures",
+  "acceptedFrames": [
+    "F-bbde61e8",
+    "F-b45334b8",
+    "F-ca143c59",
+    "F-1a2bb81e",
+    "F-877a6edf",
+    "F-ab21da6c",
+    "F-05c940ae",
+    "F-799c0eab",
+    "F-cfdaf1c2",
+    "F-b679b208"
+  ],
+  "runtimeFrames": 8,
+  "referenceBoards": 2,
+  "frames": [
+    {
+      "id": "F-bbde61e8",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Auth ·__sign-in · failed.svg",
+        "sha256": "7ed222b98e5052782fe24a7d7bc9ec13856e895cc7d0ccb99b5d1036b5c36a76"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/432-sign-in-neutral-error-accepted-1440.png",
+          "sha256": "96ba83015db3a9441be8f3ee51bb4cd97c9b5b227ca3b0b613ab479f3849a2c4",
+          "width": 1440,
+          "height": 1024,
+          "actualFormat": "JPEG"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/432-sign-in-neutral-error-accepted-768.png",
+          "sha256": "f14b7285fba7ae769bb8744df5cbc5af10081cbab738390baf68162ab68142ce",
+          "width": 768,
+          "height": 1024,
+          "actualFormat": "JPEG"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/432-sign-in-neutral-error-accepted-375.png",
+          "sha256": "e28e22901df978e68320d4f794858a43da93f8e761715f041040cfbe6fffce82",
+          "width": 375,
+          "height": 844,
+          "actualFormat": "JPEG"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/432-sign-in-neutral-error-accepted-320.png",
+          "sha256": "ba3e4d1e0edbc8e7fe1a340345ec698df2af567359a4290ec58efaa542c41820",
+          "width": 320,
+          "height": 500,
+          "actualFormat": "JPEG"
+        }
+      ],
+      "story": "Actual failed sign-in gives focused neutral guidance; malformed/unknown credentials do not disclose account state.",
+      "verdict": "accepted_locally_with_documented_exceptions"
+    },
+    {
+      "id": "F-b45334b8",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Auth ·__sign-in · invited.svg",
+        "sha256": "d51bf9d495aef0c58b476106d3080da4068053ade7f33c41cd49d98a026cc0a8"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/432-sign-in-neutral-error-accepted-1440.png",
+          "sha256": "96ba83015db3a9441be8f3ee51bb4cd97c9b5b227ca3b0b613ab479f3849a2c4",
+          "width": 1440,
+          "height": 1024,
+          "actualFormat": "JPEG"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/432-sign-in-neutral-error-accepted-768.png",
+          "sha256": "f14b7285fba7ae769bb8744df5cbc5af10081cbab738390baf68162ab68142ce",
+          "width": 768,
+          "height": 1024,
+          "actualFormat": "JPEG"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/432-sign-in-neutral-error-accepted-375.png",
+          "sha256": "e28e22901df978e68320d4f794858a43da93f8e761715f041040cfbe6fffce82",
+          "width": 375,
+          "height": 844,
+          "actualFormat": "JPEG"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/432-sign-in-neutral-error-accepted-320.png",
+          "sha256": "ba3e4d1e0edbc8e7fe1a340345ec698df2af567359a4290ec58efaa542c41820",
+          "width": 320,
+          "height": 500,
+          "actualFormat": "JPEG"
+        }
+      ],
+      "story": "Actual invited-account failure uses the same neutral guidance. A dedicated account-enumerating resend link from the sample is intentionally omitted; the valid/expired token flow provides renewal.",
+      "verdict": "accepted_locally_with_documented_exceptions"
+    },
+    {
+      "id": "F-ca143c59",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Auth ·__set-password_token= · Set your password.svg",
+        "sha256": "d2a2953f90e4fc008523a467158f198fb778e65f0891aab49b58cb86fc743ceb"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/430-invitation-default-accepted-1440.png",
+          "sha256": "dd18bab7c1146ccc767318da16fd9ff0c371a727468ff9dbdc74def4a1c44b2a",
+          "width": 1440,
+          "height": 1024,
+          "actualFormat": "JPEG"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/430-invitation-default-accepted-768.png",
+          "sha256": "db9b0d8979046c9da7ce3d02eabe065e81b64fed6c4c4c3a99af136552177e19",
+          "width": 768,
+          "height": 1024,
+          "actualFormat": "JPEG"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/430-invitation-default-accepted-375.png",
+          "sha256": "d497017f809d279f22ff0deb7abbdd1d1827a05b8516124e52e1c2f526c7a548",
+          "width": 375,
+          "height": 844,
+          "actualFormat": "JPEG"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/430-invitation-default-accepted-320.png",
+          "sha256": "96ece2b73d38bae6126df2cb07e4044d231118ac54a03ea8e30a80e781f4e728",
+          "width": 320,
+          "height": 500,
+          "actualFormat": "JPEG"
+        }
+      ],
+      "story": "Real valid unaccepted staff invitation: source640px card, bordered name summary, password guidance, agreement grouping, mandatory-MFA callout and responsive primary action. Password and agreements remain untouched.",
+      "verdict": "accepted_locally_with_documented_exceptions"
+    },
+    {
+      "id": "F-1a2bb81e",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Auth ·__set-password_token= · expired.svg",
+        "sha256": "0f8351605c1a1746b1b8dce68fd6f83929e06ea15a9daf22ffcdd9050e811124"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/431-invitation-expired-accepted-1440.png",
+          "sha256": "f4d9c49860c8e1b4f99b1d619c846033f34dc7f2bebc9f132f0948ccc080c786",
+          "width": 1440,
+          "height": 1024,
+          "actualFormat": "JPEG"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/431-invitation-expired-accepted-768.png",
+          "sha256": "964bd2dd67ae003c664c201e6891a94d3577480c0507fb00ba9c610a17efa667",
+          "width": 768,
+          "height": 1024,
+          "actualFormat": "JPEG"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/431-invitation-expired-accepted-375.png",
+          "sha256": "27b2fc0193dc94319206a9c40ceb6e183963095369b8693b868a3bf02ed1a351",
+          "width": 375,
+          "height": 844,
+          "actualFormat": "JPEG"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/431-invitation-expired-accepted-320.png",
+          "sha256": "ebf01af3bc652fa7f6e2b163982990f404de6afe1a78d08355608e0987c3ae23",
+          "width": 320,
+          "height": 500,
+          "actualFormat": "JPEG"
+        }
+      ],
+      "story": "Real expired token reaches the neutral unavailable state; actual renewal gives focused non-enumerating staff-review acknowledgement. Retry/contact remain available.",
+      "verdict": "accepted_locally_with_documented_exceptions"
+    },
+    {
+      "id": "F-877a6edf",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Overlay · Add ad placement · booked · Step 2.svg",
+        "sha256": "d4533cc3a2dcbd04cf5783f790f1ddad4fae0773c9ca13fc436f31cadf526462"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/428-ad-booked-accepted-1440.png",
+          "sha256": "2d50aac3b69e6267659d3b21c8ab0655326a0deca500a4691d9d9af53d0431ce",
+          "width": 1440,
+          "height": 1024,
+          "actualFormat": "JPEG"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/428-ad-booked-accepted-768.png",
+          "sha256": "440021beeb0153cace51ae6ecc23fdd0005b2e32d3ab3286d94b535dc597a8da",
+          "width": 768,
+          "height": 1024,
+          "actualFormat": "JPEG"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/428-ad-booked-accepted-375.png",
+          "sha256": "a5267bcf534bc4f44c73cd1b093aed3b5acfc5060499cedc3b222bc596e5dbde",
+          "width": 375,
+          "height": 844,
+          "actualFormat": "JPEG"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/428-ad-booked-accepted-320.png",
+          "sha256": "ba7da2c1109868264c726755487b0d89dc285cfe2cd87cd902419032a1cf0086",
+          "width": 320,
+          "height": 500,
+          "actualFormat": "JPEG"
+        }
+      ],
+      "story": "Actual scanned local campaign is paused and reserves its window. Continue is disabled; recovery action works, selects the first safe whole minute after a sub-minute end and advances to creatives. Cancel/discard restores Add placement focus.",
+      "verdict": "accepted_locally_with_documented_exceptions"
+    },
+    {
+      "id": "F-ab21da6c",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Public ·__videos · Videos.svg",
+        "sha256": "185e78f1314f08889b14d1e4beae78a2d15590f2c2bb337917e4dd32149d3df4"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/438-videos-final-consent-source-1440.png",
+          "sha256": "f279da70d23dfb3c1e5f99b47857b7d1f242cc779965c414615a0bdbcbf56abf",
+          "width": 1440,
+          "height": 1024,
+          "actualFormat": "JPEG"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/438-videos-final-consent-source-768.png",
+          "sha256": "b347a384a1d1c3a4d597d615e3614ec9361570dbd8e9c83dc9064c5ecc9592a9",
+          "width": 768,
+          "height": 1024,
+          "actualFormat": "JPEG"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/438-videos-final-consent-source-375.png",
+          "sha256": "b906481af49715fd3eb1351d56d5190d45ced1ea94c2ac463d0d86f4aeee1864",
+          "width": 375,
+          "height": 844,
+          "actualFormat": "JPEG"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/438-videos-final-consent-source-320.png",
+          "sha256": "fcd143f294f5c0f31e1a417e70dbba04695fd703f585bae1cb7aa6c3467af895",
+          "width": 320,
+          "height": 500,
+          "actualFormat": "JPEG"
+        }
+      ],
+      "story": "Source inline full-width consent-gated featured player, title/description, real filtered playlist state and12/24 pagination. Real outage preserves12 cards; Retry adds a unique batch and restores focus.",
+      "verdict": "accepted_locally_with_documented_exceptions"
+    },
+    {
+      "id": "F-05c940ae",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Public ·__videos · Video player lightbox.svg",
+        "sha256": "5bde55c2901bc461b2750a2f37e2b770401659906bca3970421f1f7130f91ca2"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/439-video-modal-final-consent-source-1440.png",
+          "sha256": "125f224e528e2f9740d5fff47f5d4d2a34ff8c2bc3b2ab3dbbad5eac76d6b00e",
+          "width": 1440,
+          "height": 1024,
+          "actualFormat": "JPEG"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/439-video-modal-final-consent-source-768.png",
+          "sha256": "7a693faab8be051c502211a9fe91a09dea591eef300fe6d2317fb377827ecdab",
+          "width": 768,
+          "height": 1024,
+          "actualFormat": "JPEG"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/439-video-modal-final-consent-source-375.png",
+          "sha256": "fedf4914869e9b834883c844f4447cbed0f2535eb155233ee034b2b37e75cb67",
+          "width": 375,
+          "height": 844,
+          "actualFormat": "JPEG"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/439-video-modal-final-consent-source-320.png",
+          "sha256": "71def9475cec0e319e833b31f790bbb31d6d60ba0b29ca2b73d9ab089a43d867",
+          "width": 320,
+          "height": 500,
+          "actualFormat": "JPEG"
+        }
+      ],
+      "story": "Measured1120px video lightbox, player-sized consent facade, native modal focus, bottom Watch/Copy/Close actions and actual YouTube ready event. No iframe before consent; opt-out removes both embeds.",
+      "verdict": "accepted_locally_with_documented_exceptions"
+    },
+    {
+      "id": "F-799c0eab",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Public ·__where-we-are · Where we are.svg",
+        "sha256": "c74703a01483f39a37eb5abc58a1adac1977917dbda49565963da530b5f8cc9f"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/437-channels-accepted-1440.png",
+          "sha256": "77ba54536161c772fa9771217b13834d062a6376173fb9f75f259427b9d663cb",
+          "width": 1440,
+          "height": 1024,
+          "actualFormat": "JPEG"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/437-channels-accepted-768.png",
+          "sha256": "e26e565fe158c2d93cd3b74eaae7f031e88fb0b50d6c8432790f885c4aedb911",
+          "width": 768,
+          "height": 1024,
+          "actualFormat": "JPEG"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/437-channels-accepted-375.png",
+          "sha256": "e093804123f2ed48cfea5d460208a44768ef50285bc8e51db657ce85c6d961a8",
+          "width": 375,
+          "height": 844,
+          "actualFormat": "JPEG"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/437-channels-accepted-320.png",
+          "sha256": "074880bc7c1cdb58f3bd6206ae03f0b41e0104b0b3746e099a698c73eb010a71",
+          "width": 320,
+          "height": 500,
+          "actualFormat": "JPEG"
+        }
+      ],
+      "story": "Source two-column320px directory cards with source icon/title row. Only the owner-confirmed official YouTube account is shown; no invented accounts or follower counts.",
+      "verdict": "accepted_locally_with_documented_exceptions"
+    },
+    {
+      "id": "F-cfdaf1c2",
+      "reference": {
+        "path": "reviews/figma-reference-exports/PSF · Route and state coverage index.svg",
+        "sha256": "aadd74092f4c9013b43f82dd8d3d7df7fa199a867202fe1cdabc76fb5d20753f"
+      },
+      "kind": "source_reference_board",
+      "story": "Design handoff route/state index reconciled with131 stable named frames,105 prototype boards,93 requirement mappings and473 current public routes including421 originals. Its historic UNDELIVERED/source annotation is preserved as source provenance, not product copy.",
+      "evidence": [
+        "remaining-core-frames-verification.json",
+        "remaining-application-overview-frames-verification.json",
+        "public-shell-research-verification.json",
+        "document-intake-ui-verification.json"
+      ],
+      "verdict": "accepted_reference_reconciliation_with_documented_exceptions"
+    },
+    {
+      "id": "F-b679b208",
+      "reference": {
+        "path": "reviews/figma-reference-exports/PSF · Shared shells and component states.svg",
+        "sha256": "8c9e589592a6c9057d952d138be8bfb89283e023dca8844906c174ccc513ec4b"
+      },
+      "kind": "source_reference_board",
+      "story": "Shared design board reconciled with exact palette/type/spacing/dialog tokens and accepted public/auth/Portal/Admin component receipts. Remaining16 provider/human states and broader device/assistive/staging gates are retained separately; no claim of a dedicated runtime route.",
+      "evidence": [
+        "remaining-core-frames-verification.json",
+        "remaining-application-overview-frames-verification.json",
+        "public-shell-research-verification.json",
+        "document-intake-ui-verification.json"
+      ],
+      "verdict": "accepted_reference_reconciliation_with_documented_exceptions"
+    }
+  ],
+  "sourceFiles": [
+    {
+      "path": "frontend/src/app/(auth)/join/[track]/page.tsx",
+      "sha256": "28d17295dc7f1565f15c97459884c47791c68807c80f7eed95efc7ef4719668d"
+    },
+    {
+      "path": "frontend/src/components/auth/SignupForm.tsx",
+      "sha256": "609d81e09c0763f0f027fb94a7029100d168b07569ef532dffdf6348082b1375"
+    },
+    {
+      "path": "frontend/src/components/auth/InvitationForm.tsx",
+      "sha256": "22bde573dd9e5493818d7ae14267a492ebbb716370c6dc01d72132bab4da0b52"
+    },
+    {
+      "path": "frontend/src/components/auth/Challenge.tsx",
+      "sha256": "0856599bd7c47b2007f0c8f5aaa4c271c814e0fa373cf7951aa984859fed7161"
+    },
+    {
+      "path": "frontend/src/components/auth/PasswordRecoveryForm.tsx",
+      "sha256": "ad6b642b4d792abba7aab63edb9d00c2192c493e09fce4b27f4e988808e0c9db"
+    },
+    {
+      "path": "frontend/src/components/CookieConsent.tsx",
+      "sha256": "6091ea92da7ee9349117b32a7de3e586a0753e5a6416fef21cfc347b3002e4ff"
+    },
+    {
+      "path": "frontend/src/components/VideoGallery.tsx",
+      "sha256": "1b6be0570772b1c0f061cebb9a6fef7eee0131aacc91ed3c3c298f5de1c5679a"
+    },
+    {
+      "path": "frontend/src/components/SocialLinks.tsx",
+      "sha256": "784b9cf80ae0c32c361919d9eeefcb5faa08e46c2fd6901aaad0688774fb2014"
+    },
+    {
+      "path": "frontend/src/components/workspace/AdPlacementDialog.tsx",
+      "sha256": "cad496b257890171063d78af1a98223ad21124f16a0dfc2ceab4e3aba6ac8d3b"
+    },
+    {
+      "path": "frontend/src/components/enquiries/EnquiryForm.tsx",
+      "sha256": "e6364afcfc8fe25020816114aad46b585cf18eea82751efd25a9c79710789608"
+    },
+    {
+      "path": "frontend/src/lib/advertising.ts",
+      "sha256": "eb722fecbccbda8b05af98aa2f3c1659c19cf0041d8591d98a6a98b2829460f8"
+    },
+    {
+      "path": "frontend/src/styles/tokens.css",
+      "sha256": "d369c009bb6e811077ff6cad14c7d1f3d42944748bf2e79d420ab59e62ac20f7"
+    },
+    {
+      "path": "frontend/src/styles/auth.css",
+      "sha256": "60ef4984491ab9ba09311053d9ba755466e506b12097de73d645135d35d0fad7"
+    },
+    {
+      "path": "frontend/src/styles/videos-social.css",
+      "sha256": "078863717ee11da614dec55d73dd6484a20554566f86066fa957da5cfe110542"
+    },
+    {
+      "path": "frontend/src/styles/advertising.css",
+      "sha256": "c6abe1748ae18509a12d1d0bd0a07e421569c6f605738aac730dcca6866b5432"
+    },
+    {
+      "path": "tests/ui-workflows.test.ts",
+      "sha256": "5fcacf4730858ef24170896cadd9b5172e02570777ba1268a3233cdd36fb757b"
+    }
+  ],
+  "additionalProof": [
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/auth-media-booking-native-proof.json",
+      "sha256": "ddb61d9f7bafdb3a5318ec37e2a0977935ee67cef717a7d5d3eebb2171ee3284"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/441-player-ready-accepted-320.png",
+      "sha256": "90726311f11721f3cf7103866ae6a56723955783bf23bb22ff097d773b9d6cc1"
+    },
+    {
+      "path": "docs/platform-v1/auth-media-browser-cleanup-verification.json",
+      "sha256": "27356e046452435690183e9aae09bec25dd86f75de987037abf82c4ba539976e"
+    },
+    {
+      "path": "docs/platform-v1/auth-media-checkpoint-verification.json",
+      "sha256": "25e32a4cfcdf0a17b7707007a435a1537ad55218669b02a293085534b1ffc9ef"
+    },
+    {
+      "path": "docs/platform-v1/remaining-source-input-gates.json",
+      "sha256": "9d67b704b8e9f9e55bf924d67a04174e1490643109a437eade8e9837709486ab"
+    }
+  ],
+  "suites": [
+    {
+      "suite": "login-production-vendor-contract",
+      "checks": 56,
+      "passed": true,
+      "localLog": "/tmp/psf-media-final-login-production-api.log",
+      "logSha256": "edaa6b556c3e3934e5e3796a7b0e701257ffdaa818f387cf150816970726b5e3"
+    },
+    {
+      "suite": "invitations",
+      "checks": 146,
+      "passed": true,
+      "localLog": "/tmp/psf-media-final-invitations-api.log",
+      "logSha256": "bdc285c0cffabae45ea8485ea8327b3eca4024b12c4fd908ba1794ff0138bebc"
+    },
+    {
+      "suite": "videos-social",
+      "checks": 249,
+      "passed": true,
+      "localLog": "/tmp/psf-media-final-videos-api.log",
+      "logSha256": "40f3dedaedee7bfacd998ee071bff5c97356862fd9087d51ac60f5fb7a648b51"
+    },
+    {
+      "suite": "advertising",
+      "checks": 257,
+      "passed": true,
+      "localLog": "/tmp/psf-media-final-advertising-api.log",
+      "logSha256": "34cae6809e01b5a0e6d8871448dfeceecb6cd9faa2dec59c3d03cf3bb4a415e6"
+    }
+  ],
+  "verification": {
+    "apiAssertions": 708,
+    "workflowUnits": 11,
+    "allFourAppTypes": true,
+    "websiteProductionBuild": true,
+    "currentPublicRoutes": 473,
+    "originalArticleUrls": 421,
+    "independentlyCheckedDistinctViewportImages": 28,
+    "rootOverflow": 0,
+    "palette": {
+      "green-700": "#04411F",
+      "green-900": "#022C15",
+      "paper": "#FFFFFF",
+      "ivory-50": "#FBF9F4",
+      "ivory-100": "#F5F1E8",
+      "ink-900": "#14171A"
+    },
+    "privateFixtureCleanup": true
+  },
+  "exceptions": [
+    "Actual names, dates, references, permissions and private local fixtures replace fictional source records. Source demonstration banners never enter product UI.",
+    "Failed and invited sign-in states share neutral recovery guidance; expired invitation does not require exposing an email/account. Renewal is staff-reviewed, not automatic reactivation.",
+    "The source consent facades become real conditional YouTube embeds. Actual16:9 playback, explicit Cookie settings, semantic title, bottom Close/Watch/Copy and real URL sharing remain; no autoplay or actual played-duration claim is made.",
+    "Source large lightbox is1120px. On phones its actions remain reachable; before/after actual provider-ready load the short-phone modal stays476px and footer bottom487px.",
+    "Only the confirmed YouTube channel is public; missing accounts/counts are hidden. Local catalogue transport and public provider demonstration do not prove production PSF synchronization.",
+    "Pausing preserves actual bookings; source exclusive-end semantics remain enforced. Minute-precision recovery rounds forward for sub-minute ends and keeps duration; exact-minute ends remain exactly adjacent.",
+    "Institution suggestions reuse only current public catalogue facets and retain free text. Current local public facets are empty; no private affiliation is exposed or invented. Production verification remains explicitly unavailable/closed until configured.",
+    "Two entries are design reference boards, not runtime screens. Palette/shell/component evidence is reconciled; broader physical device/assistive/HTTPS/staging acceptance remains separate.",
+    "Incorrect-dimension, scrolled-default and loading-only screenshots are rejected. Final accepted state images have independently validated1440×1024,768×1024,375×844 and320×500 dimensions.440 is loading-only;441 proves actual provider readiness.",
+    "No final new password/MFA enrolment, binding agreement/COI, security-sensitive grant, real email delivery or production CAPTCHA action is claimed.",
+    "One login regression was initially invoked without its required challenge-contract server and correctly stopped at two failures; the separate loopback production server with a local vendor response passes56 checks. Browser-facing4000 remained fail-closed."
+  ],
+  "productionChanged": false,
+  "indexingEnabled": false,
+  "previewEnabled": false
+}

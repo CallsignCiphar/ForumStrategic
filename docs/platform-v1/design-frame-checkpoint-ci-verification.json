@@ -1,95 +1,95 @@
 {
-  "checkedAt": "2026-10-21T01:25:59.347136+00:00",
+  "checkedAt": "2026-10-21T04:39:27.377561+00:00",
   "passed": true,
-  "implementationCommit": "323a9e356a03ab7c8a45982b90c61fe371beb381",
+  "implementationCommit": "5d3a696e5bd330fd48ae70d17d631d1dabd53a9e",
   "branch": "Yaseen/platform-v1",
   "pullRequest": "https://github.com/yaseenayub97/ForumStrategic/pull/1",
   "runs": [
     {
       "event": "push",
-      "runId": 39525504411,
-      "url": "https://github.com/yaseenayub97/ForumStrategic/actions/runs/39525504411",
+      "runId": 39541018560,
+      "url": "https://github.com/yaseenayub97/ForumStrategic/actions/runs/39541018560",
       "conclusion": "success",
       "jobs": [
         {
-          "conclusion": "success",
-          "name": "verify",
-          "status": "completed",
-          "url": "https://github.com/yaseenayub97/ForumStrategic/actions/runs/39525504411/job/118979048299"
-        },
-        {
-          "conclusion": "success",
           "name": "containers (frontend)",
           "status": "completed",
-          "url": "https://github.com/yaseenayub97/ForumStrategic/actions/runs/39525504411/job/118979048565"
+          "conclusion": "success",
+          "url": "https://github.com/yaseenayub97/ForumStrategic/actions/runs/39541018560/job/119028521613"
         },
         {
-          "conclusion": "success",
-          "name": "containers (backend)",
+          "name": "verify",
           "status": "completed",
-          "url": "https://github.com/yaseenayub97/ForumStrategic/actions/runs/39525504411/job/118979048608"
+          "conclusion": "success",
+          "url": "https://github.com/yaseenayub97/ForumStrategic/actions/runs/39541018560/job/119028521787"
         },
         {
-          "conclusion": "success",
           "name": "containers (portal)",
           "status": "completed",
-          "url": "https://github.com/yaseenayub97/ForumStrategic/actions/runs/39525504411/job/118979048625"
+          "conclusion": "success",
+          "url": "https://github.com/yaseenayub97/ForumStrategic/actions/runs/39541018560/job/119028521806"
         },
         {
+          "name": "containers (backend)",
+          "status": "completed",
           "conclusion": "success",
+          "url": "https://github.com/yaseenayub97/ForumStrategic/actions/runs/39541018560/job/119028521833"
+        },
+        {
           "name": "containers (cms)",
           "status": "completed",
-          "url": "https://github.com/yaseenayub97/ForumStrategic/actions/runs/39525504411/job/118979048629"
+          "conclusion": "success",
+          "url": "https://github.com/yaseenayub97/ForumStrategic/actions/runs/39541018560/job/119028521882"
         },
         {
-          "conclusion": "success",
           "name": "PSF required checks",
           "status": "completed",
-          "url": "https://github.com/yaseenayub97/ForumStrategic/actions/runs/39525504411/job/118980347758"
+          "conclusion": "success",
+          "url": "https://github.com/yaseenayub97/ForumStrategic/actions/runs/39541018560/job/119029698073"
         }
       ]
     },
     {
       "event": "pull_request",
-      "runId": 39525511690,
-      "url": "https://github.com/yaseenayub97/ForumStrategic/actions/runs/39525511690",
+      "runId": 39541023005,
+      "url": "https://github.com/yaseenayub97/ForumStrategic/actions/runs/39541023005",
       "conclusion": "success",
       "jobs": [
         {
-          "conclusion": "success",
-          "name": "containers (backend)",
-          "status": "completed",
-          "url": "https://github.com/yaseenayub97/ForumStrategic/actions/runs/39525511690/job/118979071743"
-        },
-        {
-          "conclusion": "success",
           "name": "containers (portal)",
           "status": "completed",
-          "url": "https://github.com/yaseenayub97/ForumStrategic/actions/runs/39525511690/job/118979071945"
+          "conclusion": "success",
+          "url": "https://github.com/yaseenayub97/ForumStrategic/actions/runs/39541023005/job/119028535191"
         },
         {
-          "conclusion": "success",
-          "name": "containers (cms)",
-          "status": "completed",
-          "url": "https://github.com/yaseenayub97/ForumStrategic/actions/runs/39525511690/job/118979072039"
-        },
-        {
-          "conclusion": "success",
           "name": "containers (frontend)",
           "status": "completed",
-          "url": "https://github.com/yaseenayub97/ForumStrategic/actions/runs/39525511690/job/118979072092"
+          "conclusion": "success",
+          "url": "https://github.com/yaseenayub97/ForumStrategic/actions/runs/39541023005/job/119028535374"
         },
         {
+          "name": "containers (backend)",
+          "status": "completed",
           "conclusion": "success",
+          "url": "https://github.com/yaseenayub97/ForumStrategic/actions/runs/39541023005/job/119028535386"
+        },
+        {
           "name": "verify",
           "status": "completed",
-          "url": "https://github.com/yaseenayub97/ForumStrategic/actions/runs/39525511690/job/118979072217"
+          "conclusion": "success",
+          "url": "https://github.com/yaseenayub97/ForumStrategic/actions/runs/39541023005/job/119028535536"
         },
         {
+          "name": "containers (cms)",
+          "status": "completed",
           "conclusion": "success",
+          "url": "https://github.com/yaseenayub97/ForumStrategic/actions/runs/39541023005/job/119028535582"
+        },
+        {
           "name": "PSF required checks",
           "status": "completed",
-          "url": "https://github.com/yaseenayub97/ForumStrategic/actions/runs/39525511690/job/118980450726"
+          "conclusion": "success",
+          "url": "https://github.com/yaseenayub97/ForumStrategic/actions/runs/39541023005/job/119029704487"
         }
       ]
     }
@@ -187,5 +187,6 @@
   "productionChanged": false,
   "merged": false,
   "indexingEnabled": false,
-  "previewEnabled": false
+  "previewEnabled": false,
+  "scopeNote": "Application/overview implementation5d3a696 passes both six-job runs. Subsequent auth/media/source changes need their own feature CI; no staging/main merge or deployment."
 }

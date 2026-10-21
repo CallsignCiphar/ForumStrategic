@@ -1,3 +1,4 @@
+import {cleanupTestMailpit} from './test-mailpit-cleanup.mts';
 /** Isolated sign-in lockout and production challenge contract tests; never against production. */
 import assert from 'node:assert/strict';
 import {randomBytes,createHash} from 'node:crypto';
@@ -65,6 +66,7 @@ try{
  await writeFile('/tmp/psf-login-results.json',JSON.stringify(receipt,null,2)+'\n');console.log(JSON.stringify(receipt));
 }finally{
  globalThis.fetch=originalFetch;if(originalEnv===undefined)delete process.env.NODE_ENV;else process.env.NODE_ENV=originalEnv;if(originalKey===undefined)delete process.env.TURNSTILE_SECRET_KEY;else process.env.TURNSTILE_SECRET_KEY=originalKey;
+ await cleanupTestMailpit(users.map(u=>u.email));
  for(const u of users){await db.query('delete from users where id=$1',[u.id]);await db.query('delete from email_outbox where "to"=$1',[u.email]);}
  await db.end();await pool.end();
 }

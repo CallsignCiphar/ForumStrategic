@@ -59,3 +59,16 @@ test('notification date groups use the API PKT day across UTC midnight and retai
  assert.deepEqual(groups.map(g=>g.key),['today','earlier']);assert.equal(groups[0].label,'Today · 1 January 2027');assert.deepEqual(groups.map(g=>g.items.map(x=>x.id)),[['utc-next','current'],['prior']]);
  assert.deepEqual(notificationGroups([],a.createdAt),[]);assert.deepEqual(notificationGroups([b],a.createdAt).map(g=>g.key),['earlier']);
 });
+
+test('booking recovery preserves duration and never rounds a sub-minute end back into a paused reservation',async()=>{
+ const {nextWindowAfter,pktDate,overlap}=await import('../frontend/src/lib/advertising');
+ const duration=7*86400000;
+ for(const end of ['2026-11-01T18:59:00.000Z','2026-11-01T18:59:00.001Z','2026-11-01T18:59:59.999Z']){
+  const next=nextWindowAfter(end,duration),start=pktDate(next.start),finish=pktDate(next.end);
+  assert.equal(new Date(finish).getTime()-new Date(start).getTime(),duration);
+  assert.equal(overlap({startsAt:'2026-10-25T00:00:00.000Z',endsAt:end},{startsAt:start,endsAt:finish}),false);
+  assert.ok(new Date(start).getTime()-new Date(end).getTime()>=0&&new Date(start).getTime()-new Date(end).getTime()<60000);
+ }
+ assert.equal(nextWindowAfter('2026-11-01T18:59:00.000Z',duration).start,'2026-11-01T23:59');
+ assert.equal(nextWindowAfter('2026-11-01T18:59:00.001Z',duration).start,'2026-11-02T00:00');
+});

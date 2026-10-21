@@ -193,9 +193,11 @@
     {
       "id": "F-ca143c59",
       "name": "Auth · /set-password?token= · Set your password",
-      "status": "queued",
-      "evidence": [],
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01. New credential entry/submission requires human browser handoff; API equivalents are verified."
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-auth-media-frames-verification.json"
+      ],
+      "remaining": "This exact source state/reference board passes its scoped local evidence. Final credential/verification/provider and broader device/assistive/staging/release gates remain separate."
     },
     {
       "id": "F-04e89f3b",
@@ -207,9 +209,11 @@
     {
       "id": "F-1a2bb81e",
       "name": "Auth · /set-password?token= · expired",
-      "status": "queued",
-      "evidence": [],
-      "remaining": "Unavailable/default link states and responsive controls checked. Browser completion of new credential entry requires user handoff; success-state browser acceptance remains open. API reset160 is verified."
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-auth-media-frames-verification.json"
+      ],
+      "remaining": "This exact source state/reference board passes its scoped local evidence. Final credential/verification/provider and broader device/assistive/staging/release gates remain separate."
     },
     {
       "id": "F-a21fb405",
@@ -246,16 +250,20 @@
     {
       "id": "F-bbde61e8",
       "name": "Auth · /sign-in · failed",
-      "status": "queued",
-      "evidence": [],
-      "remaining": "Scoped desktop/real375/320px controls, neutral failed-login focus and recovery navigation/action alignment verified. Full source-state acceptance and configured Turnstile remain open; see auth-entry-browser-verification.json."
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-auth-media-frames-verification.json"
+      ],
+      "remaining": "This exact source state/reference board passes its scoped local evidence. Final credential/verification/provider and broader device/assistive/staging/release gates remain separate."
     },
     {
       "id": "F-b45334b8",
       "name": "Auth · /sign-in · invited",
-      "status": "queued",
-      "evidence": [],
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01."
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-auth-media-frames-verification.json"
+      ],
+      "remaining": "This exact source state/reference board passes its scoped local evidence. Final credential/verification/provider and broader device/assistive/staging/release gates remain separate."
     },
     {
       "id": "F-6527a5e8",
@@ -296,23 +304,29 @@
     {
       "id": "F-877a6edf",
       "name": "Overlay · Add ad placement · booked · Step 2",
-      "status": "queued",
-      "evidence": [],
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01."
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-auth-media-frames-verification.json"
+      ],
+      "remaining": "This exact source state/reference board passes its scoped local evidence. Final credential/verification/provider and broader device/assistive/staging/release gates remain separate."
     },
     {
       "id": "F-cfdaf1c2",
       "name": "PSF · Route and state coverage index",
-      "status": "queued",
-      "evidence": [],
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01."
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-auth-media-frames-verification.json"
+      ],
+      "remaining": "This exact source state/reference board passes its scoped local evidence. Final credential/verification/provider and broader device/assistive/staging/release gates remain separate."
     },
     {
       "id": "F-b679b208",
       "name": "PSF · Shared shells and component states",
-      "status": "queued",
-      "evidence": [],
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01."
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-auth-media-frames-verification.json"
+      ],
+      "remaining": "This exact source state/reference board passes its scoped local evidence. Final credential/verification/provider and broader device/assistive/staging/release gates remain separate."
     },
     {
       "id": "F-cc3fb953",
@@ -876,23 +890,29 @@
     {
       "id": "F-05c940ae",
       "name": "Public · /videos · Video player lightbox",
-      "status": "queued",
-      "evidence": [],
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01."
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-auth-media-frames-verification.json"
+      ],
+      "remaining": "This exact source state/reference board passes its scoped local evidence. Final credential/verification/provider and broader device/assistive/staging/release gates remain separate."
     },
     {
       "id": "F-ab21da6c",
       "name": "Public · /videos · Videos",
-      "status": "queued",
-      "evidence": [],
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01."
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-auth-media-frames-verification.json"
+      ],
+      "remaining": "This exact source state/reference board passes its scoped local evidence. Final credential/verification/provider and broader device/assistive/staging/release gates remain separate."
     },
     {
       "id": "F-799c0eab",
       "name": "Public · /where-we-are · Where we are",
-      "status": "queued",
-      "evidence": [],
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01."
+      "status": "accepted_locally_with_documented_exceptions",
+      "evidence": [
+        "remaining-auth-media-frames-verification.json"
+      ],
+      "remaining": "This exact source state/reference board passes its scoped local evidence. Final credential/verification/provider and broader device/assistive/staging/release gates remain separate."
     },
     {
       "id": "F-9ce6edba",
@@ -1441,10 +1461,60 @@
       "id": "DF102",
       "description": "Preserve multipart first/last names and use current saved additional-role profile; atomic save/submit snapshot and explicit stale-profile reload.",
       "status": "Verified locally by scoped API/native/four-viewport/source evidence in remaining-application-overview-frames-verification.json"
+    },
+    {
+      "id": "DF103",
+      "description": "Institution suggestions use already-public catalogue facets, with120-character free text and optional suggestion failure fallback.",
+      "status": "Scoped local source/native/types/build acceptance in remaining-auth-media-frames-verification.json; provider/final credential branches remain gated"
+    },
+    {
+      "id": "DF104",
+      "description": "Missing production verification configuration is explicit and blocks protected signup/reset-request/enquiry submission.",
+      "status": "Scoped local source/native/types/build acceptance in remaining-auth-media-frames-verification.json; provider/final credential branches remain gated"
+    },
+    {
+      "id": "DF105",
+      "description": "Invitation source heading, password rules and Agreements grouping.",
+      "status": "Scoped local source/native/types/build acceptance in remaining-auth-media-frames-verification.json; provider/final credential branches remain gated"
+    },
+    {
+      "id": "DF106",
+      "description": "Inline full-width consent-gated featured video replaces the retired thumbnail/two-column feature card.",
+      "status": "Scoped local source/native/types/build acceptance in remaining-auth-media-frames-verification.json; provider/final credential branches remain gated"
+    },
+    {
+      "id": "DF107",
+      "description": "Dedicated1120px video lightbox keeps native modal focus and reachable bottom actions.",
+      "status": "Scoped local source/native/types/build acceptance in remaining-auth-media-frames-verification.json; provider/final credential branches remain gated"
+    },
+    {
+      "id": "DF108",
+      "description": "Two-column320px official-channel cards use source icon/title rows; unknown channels/counts stay hidden.",
+      "status": "Scoped local source/native/types/build acceptance in remaining-auth-media-frames-verification.json; provider/final credential branches remain gated"
+    },
+    {
+      "id": "DF109",
+      "description": "Remove inherited disabled semantics from booked-window recovery and compact schedule/creative phone actions to73px.",
+      "status": "Scoped local source/native/types/build acceptance in remaining-auth-media-frames-verification.json; provider/final credential branches remain gated"
+    },
+    {
+      "id": "DF110",
+      "description": "Safe whole-minute booking recovery preserves duration and does not round sub-minute ends into occupied windows; PKT midnight/millisecond regression.",
+      "status": "Scoped local source/native/types/build acceptance in remaining-auth-media-frames-verification.json; provider/final credential branches remain gated"
+    },
+    {
+      "id": "DF111",
+      "description": "Source consent headline/explanation and player-sized facade; real embeds remain conditional and bottom actions stay fixed during load.",
+      "status": "Scoped local source/native/types/build acceptance in remaining-auth-media-frames-verification.json; provider/final credential branches remain gated"
+    },
+    {
+      "id": "DF112",
+      "description": "Invitation bordered24px-name summary, warning MFA callout and content-width desktop/full-width phone action.",
+      "status": "Scoped local source/native/types/build acceptance in remaining-auth-media-frames-verification.json; provider/final credential branches remain gated"
     }
   ],
   "blockers": [],
-  "updatedAt": "2026-10-21T03:48:09.147367+00:00",
+  "updatedAt": "2026-10-21T04:39:27.377561+00:00",
   "verification": {
     "rankingScope": 37,
     "existingReadership": 266,
@@ -1461,7 +1531,7 @@
     "profiles": 166,
     "profilePreviewProjection": 30,
     "allFourTypes": true,
-    "currentAcceptance": "104 accepted/1 override/26 Open",
+    "currentAcceptance": "114 accepted/1 override/16 Open",
     "productionChanged": false,
     "analyticsDesignApi": 71,
     "analyticsSummary": 62,
@@ -1493,11 +1563,14 @@
     "currentCheckpoint": "application-overview-checkpoint-verification.json",
     "applicationEditingApi": 167,
     "additionalRoleApi": 71,
-    "applicationSourceReceipt": "remaining-application-overview-frames-verification.json"
+    "applicationSourceReceipt": "remaining-application-overview-frames-verification.json",
+    "authMediaSourceReceipt": "remaining-auth-media-frames-verification.json",
+    "authMediaApiAssertions": 708,
+    "workflowTests": 11
   },
   "current": {
-    "accepted": 104,
+    "accepted": 114,
     "intentionalOverride": 1,
-    "open": 26
+    "open": 16
   }
 }

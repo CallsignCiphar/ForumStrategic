@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "checkedAt": "2026-10-21T04:34:14.115Z",
+  "environment": "isolated-local production DB and Mailpit",
+  "knownOwnedUsers": 8,
+  "remaining": {
+    "users": 0,
+    "sessions": 0,
+    "roles": 0,
+    "grants": 0,
+    "invitations": 0,
+    "videoCache": 0,
+    "playlists": 0,
+    "sync": 0,
+    "campaigns": 0,
+    "creatives": 0,
+    "outbox": 0,
+    "staffRenewalNotices": 0
+  },
+  "settingsRestoredExactly": true,
+  "settingsSha256": "4650703be0a73072daf5a35a8b070196cc1e9e51838aedc389c5b8b0fc914959",
+  "capturedMessagesRemoved": 17,
+  "apiMailCleanup": [
+    {
+      "suite": "invite",
+      "syntheticRecipients": 5,
+      "exactMarkerAndFileTimeBound": true
+    },
+    {
+      "suite": "login",
+      "syntheticRecipients": 3,
+      "exactMarkerAndFileTimeBound": true
+    }
+  ],
+  "privateCredentialBlocksRemoved": true,
+  "auditTrail": "append-only retained",
+  "archiveRows": 421,
+  "archiveChecksum": "21dcaaaa3dc99f3940f35f8deb3b2297",
+  "productionChanged": false
+}

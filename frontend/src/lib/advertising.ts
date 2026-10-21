@@ -4,3 +4,6 @@ export const pktInput=(value:string)=>new Date(new Date(value).getTime()+5*36000
 export const pktDate=(value:string)=>new Date(value+"+05:00").toISOString();
 export const adDate=(value:string|null)=>value?new Intl.DateTimeFormat("en-GB",{dateStyle:"medium",timeStyle:"short",timeZone:"Asia/Karachi"}).format(new Date(value)):"—";
 export const overlap=(a:Pick<AdPlacement,"startsAt"|"endsAt">,b:Pick<AdPlacement,"startsAt"|"endsAt">)=>new Date(a.startsAt)<new Date(b.endsAt)&&new Date(b.startsAt)<new Date(a.endsAt);
+
+/** datetime-local controls use minutes; never round a booking's end back into its reserved window. */
+export function nextWindowAfter(endsAt:string,durationMs:number){const start=Math.ceil(new Date(endsAt).getTime()/60_000)*60_000;return {start:pktInput(new Date(start).toISOString()),end:pktInput(new Date(start+durationMs).toISOString())};}

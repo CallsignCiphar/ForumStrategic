@@ -381,3 +381,9 @@ The overview exports reuse the existing authorized aggregate, public-content and
 
 ### 21 October2026 — application/source review follow-up
 Existing name, affiliation, expertise, photo, private application documents and stored agreement receipts are displayed/edited only within current ownership and permission gates. Additional-role drafts use the current saved profile and snapshot it atomically; submitted records stay captured. No new provider, personal-data column, retention period or public policy promise is introduced. Synthetic test cleanup removes exact owned files, notices and local captured mail; append-only audit records remain. P15 now describes the existing reviewed erasure gate truthfully; O9 is not decided here.
+
+### 21 October2026 — optional signup suggestions and challenge availability
+Institution suggestions reuse only already-public catalogue author metadata. No private application/profile directory is queried or exposed. Optional suggestion failure retains free text. Missing challenge keys show an unavailable state and keep protected submission closed; no provider connection, consent, retention, cookie or policy wording changes.
+
+### 21 October2026 — source consent and QA cleanup completion
+The real YouTube facade retains the existing optional video-consent boundary; no iframe loads before consent and revocation removes both inline/modal players. Source heading/spacing changes add no provider, cookie, retention rule or policy promise. Public institution suggestions stay within already-public catalogue metadata. Independent local cleanup removes exact known synthetic actors, cache/campaign data and captured Mailpit messages, restores integration/social settings exactly and retains append-only audit records. No real provider delivery or production-policy acceptance is claimed.

@@ -6,7 +6,7 @@ Updated 21 October 2026. Companion to [REQUIREMENTS.md](REQUIREMENTS.md) and [IM
 
 **Implementation and visual acceptance are separate.** The prior missing-module labels are replaced with current functional evidence. A module receipt covers only the listed states/viewports; it does not automatically approve each Figma variant. Default/empty/loading/invalid/denied/error/retry/success/read-only states, desktop/phone/short-screen behaviour and keyboard/focus require specific evidence. The owner’s archive-label and globe overrides remain binding.
 
-Current individual verdict: **104 accepted with documented exceptions, 1 intentional override, 26 open**. The four enquiry frames have additional scoped evidence but stay open for their real challenge/provider states.
+Current individual verdict: **114 accepted with documented exceptions, 1 intentional override, 16 open**. The four enquiry frames have additional scoped evidence but stay open for their real challenge/provider states.
 Full evidence filenames and remaining conditions are retained per row in [screen-coverage.json](screen-coverage.json). Whole-platform browser/performance/staging gates remain open.
 
 ## Figma frames
@@ -41,22 +41,22 @@ Full evidence filenames and remaining conditions are retained per row in [screen
 | F-1df87659 | Auth · /reset-password?token= · default | I06 | Implemented locally; module evidence | Accepted locally with documented content/accessibility exceptions |
 | F-7ba13452 | Auth · /reset-password?token= · expired | I06 | Implemented locally; module evidence | Accepted locally with documented content/accessibility exceptions |
 | F-19348e6e | Auth · /reset-password?token= · success | I06 | Implemented locally; module evidence | Open |
-| F-ca143c59 | Auth · /set-password?token= · Set your password | I02 | Implemented locally; module evidence | Open |
+| F-ca143c59 | Auth · /set-password?token= · Set your password | I02 | Implemented locally; module evidence | Accepted locally with documented data/accessibility exceptions |
 | F-04e89f3b | Auth · /set-password?token= · backup | I02 | Implemented locally; module evidence | Open |
-| F-1a2bb81e | Auth · /set-password?token= · expired | I02 | Implemented locally; module evidence | Open |
+| F-1a2bb81e | Auth · /set-password?token= · expired | I02 | Implemented locally; module evidence | Accepted locally with documented data/accessibility exceptions |
 | F-a21fb405 | Auth · /set-password?token= · qr | I02 | Implemented locally; module evidence | Open |
 | F-09b9bc0c | Auth · /set-password?token= · verify | I02 | Implemented locally; module evidence | Open |
 | F-2082544b | Auth · /sign-in · deactivated | I06 | Implemented locally; module evidence | Accepted locally with documented content/accessibility exceptions |
 | F-3e649a52 | Auth · /sign-in · default | I06 | Implemented locally; module evidence | Accepted locally with documented content/accessibility exceptions |
-| F-bbde61e8 | Auth · /sign-in · failed | I06 | Implemented locally; module evidence | Open |
-| F-b45334b8 | Auth · /sign-in · invited | I06 | Implemented locally; module evidence | Open |
+| F-bbde61e8 | Auth · /sign-in · failed | I06 | Implemented locally; module evidence | Accepted locally with documented data/accessibility exceptions |
+| F-b45334b8 | Auth · /sign-in · invited | I06 | Implemented locally; module evidence | Accepted locally with documented data/accessibility exceptions |
 | F-6527a5e8 | Auth · /sign-in · lockout | I06 | Implemented locally; module evidence | Accepted locally with documented content/accessibility exceptions |
 | F-e631d354 | Auth · /sign-in · unavailable | I06 | Implemented locally; module evidence | Accepted locally with documented content/accessibility exceptions |
 | F-05f07c65 | Auth · /two-factor · Enter your code | I06 | Implemented locally; module evidence | Accepted locally with documented content/accessibility exceptions |
 | F-b9a81086 | Auth · /two-factor · backup | I06 | Implemented locally; module evidence | Accepted locally with documented content/accessibility exceptions |
-| F-877a6edf | Overlay · Add ad placement · booked · Step 2 | M03 | Implemented locally; module evidence | Open |
-| F-cfdaf1c2 | PSF · Route and state coverage index | M11, M07 | Implemented locally; module evidence | Open |
-| F-b679b208 | PSF · Shared shells and component states | M11, M07 | Implemented locally; module evidence | Open |
+| F-877a6edf | Overlay · Add ad placement · booked · Step 2 | M03 | Implemented locally; module evidence | Accepted locally with documented data/accessibility exceptions |
+| F-cfdaf1c2 | PSF · Route and state coverage index | M11, M07 | Implemented locally; module evidence | Accepted locally with documented data/accessibility exceptions |
+| F-b679b208 | PSF · Shared shells and component states | M11, M07 | Implemented locally; module evidence | Accepted locally with documented data/accessibility exceptions |
 | F-cc3fb953 | Portal · /portal/articles/new · article | E01, E03, E09, E10 | Implemented locally; module evidence | Accepted locally with documented data/accessibility exceptions |
 | F-b8f0f1ce | Portal · /portal/research/new · details | R01, R02, E12, E01 | Implemented locally; module evidence | Accepted locally with documented data/accessibility exceptions |
 | F-d1f86af0 | Portal · /portal/reviews/assignment · paper | R03, R04 | Implemented locally; module evidence | Accepted locally with documented data/accessibility exceptions |
@@ -136,9 +136,9 @@ Full evidence filenames and remaining conditions are retained per row in [screen
 | F-c15782d2 | Public · /verify/[token] · inactive · Responsive | M04 | Implemented locally; module evidence | Accepted locally with documented content/accessibility exceptions |
 | F-9965165b | Public · /verify/[token] · unknown | M04 | Implemented locally; module evidence | Accepted locally with documented content/accessibility exceptions |
 | F-a7fb0af0 | Public · /verify/[token] · unknown · Responsive | M04 | Implemented locally; module evidence | Accepted locally with documented content/accessibility exceptions |
-| F-05c940ae | Public · /videos · Video player lightbox | M08 | Implemented locally; module evidence | Open |
-| F-ab21da6c | Public · /videos · Videos | M08 | Implemented locally; module evidence | Open |
-| F-799c0eab | Public · /where-we-are · Where we are | M08 | Implemented locally; module evidence | Open |
+| F-05c940ae | Public · /videos · Video player lightbox | M08 | Implemented locally; module evidence | Accepted locally with documented data/accessibility exceptions |
+| F-ab21da6c | Public · /videos · Videos | M08 | Implemented locally; module evidence | Accepted locally with documented data/accessibility exceptions |
+| F-799c0eab | Public · /where-we-are · Where we are | M08 | Implemented locally; module evidence | Accepted locally with documented data/accessibility exceptions |
 | F-bc9c6ff4 | Public · article-archive · From the archive | P04, E08 | Intentional owner override | Intentional override |
 | F-9ce6edba | Public · article-correction · Corrected article | P04, E08 | Implemented locally; module evidence | Accepted locally with documented data/accessibility exceptions |
 | F-f2d69781 | Public · global-empty · No coverage in period | K6 | Implemented locally; module evidence | Accepted locally with documented globe/data/accessibility exceptions |

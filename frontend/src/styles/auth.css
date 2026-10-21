@@ -106,3 +106,6 @@ body:has(.auth-page){background:var(--ivory-50)}
 .auth-error .auth-invitation-help{display:block;margin-top:8px;font:400 13px/1.6 var(--sans)}
 
 .auth-code-help{font:400 13px/1.6 var(--sans);color:var(--ink-500);margin:0}.auth-error .auth-feedback-action{display:flex;align-items:center;min-height:44px;width:fit-content;margin-top:4px;color:inherit;text-decoration:underline;text-underline-offset:3px}
+
+.auth-panel:has(.auth-invitation-form)>.auth-summary{background:var(--paper);border:1px solid var(--line);padding:24px}.auth-panel:has(.auth-invitation-form)>.auth-summary>strong{font:600 24px/1.3 var(--serif)}.auth-panel:has(.auth-invitation-form)>.auth-summary p{margin-top:12px}.auth-invitation-form>.auth-invitation-mfa{margin:0;font:400 14px/1.65 var(--sans)}.auth-invitation-form>.btn{justify-self:start}
+@media(max-width:639px){.auth-invitation-form>.btn{justify-self:stretch;width:100%}}

@@ -699,8 +699,8 @@
       "name": "Auth · /set-password?token= · Set your password",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01. New credential entry/submission requires human browser handoff; API equivalents are verified.",
+      "visualAcceptance": "Accepted locally with documented data/accessibility exceptions",
+      "remaining": "This exact source state/reference board passes its scoped local evidence. Final credential/verification/provider and broader device/assistive/staging/release gates remain separate.",
       "packages": [
         "I02"
       ],
@@ -711,7 +711,11 @@
         "identity-verification.json",
         "login-verification.json",
         "account-security-verification.json",
-        "qa-verification-2026-10-18.json"
+        "qa-verification-2026-10-18.json",
+        "remaining-auth-media-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-auth-media-frames-verification.json"
       ]
     },
     {
@@ -739,8 +743,8 @@
       "name": "Auth · /set-password?token= · expired",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Unavailable/default link states and responsive controls checked. Browser completion of new credential entry requires user handoff; success-state browser acceptance remains open. API reset160 is verified.",
+      "visualAcceptance": "Accepted locally with documented data/accessibility exceptions",
+      "remaining": "This exact source state/reference board passes its scoped local evidence. Final credential/verification/provider and broader device/assistive/staging/release gates remain separate.",
       "packages": [
         "I02"
       ],
@@ -754,7 +758,11 @@
         "qa-verification-2026-10-18.json",
         "auth-links-api-verification.json",
         "auth-links-browser-verification.json",
-        "recovery-guidance-build-verification.json"
+        "recovery-guidance-build-verification.json",
+        "remaining-auth-media-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-auth-media-frames-verification.json"
       ]
     },
     {
@@ -851,8 +859,8 @@
       "name": "Auth · /sign-in · failed",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Scoped desktop/real375/320px controls, neutral failed-login focus and recovery navigation/action alignment verified. Full source-state acceptance and configured Turnstile remain open; see auth-entry-browser-verification.json.",
+      "visualAcceptance": "Accepted locally with documented data/accessibility exceptions",
+      "remaining": "This exact source state/reference board passes its scoped local evidence. Final credential/verification/provider and broader device/assistive/staging/release gates remain separate.",
       "packages": [
         "I06"
       ],
@@ -864,7 +872,11 @@
         "login-verification.json",
         "account-security-verification.json",
         "qa-verification-2026-10-18.json",
-        "auth-entry-browser-verification.json"
+        "auth-entry-browser-verification.json",
+        "remaining-auth-media-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-auth-media-frames-verification.json"
       ]
     },
     {
@@ -872,8 +884,8 @@
       "name": "Auth · /sign-in · invited",
       "module": "K4",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented data/accessibility exceptions",
+      "remaining": "This exact source state/reference board passes its scoped local evidence. Final credential/verification/provider and broader device/assistive/staging/release gates remain separate.",
       "packages": [
         "I06"
       ],
@@ -884,7 +896,11 @@
         "identity-verification.json",
         "login-verification.json",
         "account-security-verification.json",
-        "qa-verification-2026-10-18.json"
+        "qa-verification-2026-10-18.json",
+        "remaining-auth-media-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-auth-media-frames-verification.json"
       ]
     },
     {
@@ -988,15 +1004,19 @@
       "name": "Overlay · Add ad placement · booked · Step 2",
       "module": "K7",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented data/accessibility exceptions",
+      "remaining": "This exact source state/reference board passes its scoped local evidence. Final credential/verification/provider and broader device/assistive/staging/release gates remain separate.",
       "packages": [
         "M03"
       ],
       "evidence": [
         "advertising-api-verification.json",
         "advertising-browser-verification.json",
-        "advertising-build-verification.json"
+        "advertising-build-verification.json",
+        "remaining-auth-media-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-auth-media-frames-verification.json"
       ]
     },
     {
@@ -1004,8 +1024,8 @@
       "name": "PSF · Route and state coverage index",
       "module": "K1/K2",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented data/accessibility exceptions",
+      "remaining": "This exact source state/reference board passes its scoped local evidence. Final credential/verification/provider and broader device/assistive/staging/release gates remain separate.",
       "packages": [
         "M11",
         "M07"
@@ -1020,7 +1040,11 @@
         "editorial-management-build-verification.json",
         "consent-boundary-verification.json",
         "consent-browser-verification.json",
-        "figma-reference-inspection.json"
+        "figma-reference-inspection.json",
+        "remaining-auth-media-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-auth-media-frames-verification.json"
       ]
     },
     {
@@ -1028,8 +1052,8 @@
       "name": "PSF · Shared shells and component states",
       "module": "K1/K2",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented data/accessibility exceptions",
+      "remaining": "This exact source state/reference board passes its scoped local evidence. Final credential/verification/provider and broader device/assistive/staging/release gates remain separate.",
       "packages": [
         "M11",
         "M07"
@@ -1044,7 +1068,11 @@
         "editorial-management-build-verification.json",
         "consent-boundary-verification.json",
         "consent-browser-verification.json",
-        "figma-reference-inspection.json"
+        "figma-reference-inspection.json",
+        "remaining-auth-media-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-auth-media-frames-verification.json"
       ]
     },
     {
@@ -3051,14 +3079,18 @@
       "name": "Public · /videos · Video player lightbox",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented data/accessibility exceptions",
+      "remaining": "This exact source state/reference board passes its scoped local evidence. Final credential/verification/provider and broader device/assistive/staging/release gates remain separate.",
       "packages": [
         "M08"
       ],
       "evidence": [
         "video-social-api-verification.json",
-        "video-social-browser-verification.json"
+        "video-social-browser-verification.json",
+        "remaining-auth-media-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-auth-media-frames-verification.json"
       ]
     },
     {
@@ -3066,14 +3098,18 @@
       "name": "Public · /videos · Videos",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented data/accessibility exceptions",
+      "remaining": "This exact source state/reference board passes its scoped local evidence. Final credential/verification/provider and broader device/assistive/staging/release gates remain separate.",
       "packages": [
         "M08"
       ],
       "evidence": [
         "video-social-api-verification.json",
-        "video-social-browser-verification.json"
+        "video-social-browser-verification.json",
+        "remaining-auth-media-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-auth-media-frames-verification.json"
       ]
     },
     {
@@ -3081,14 +3117,18 @@
       "name": "Public · /where-we-are · Where we are",
       "module": "K3",
       "implementation": "Implemented locally; module evidence",
-      "visualAcceptance": "Open",
-      "remaining": "Module receipts below establish implementation and scoped state/viewport tests. They do not constitute individual acceptance of this exact Figma frame; full reference comparison remains Q01.",
+      "visualAcceptance": "Accepted locally with documented data/accessibility exceptions",
+      "remaining": "This exact source state/reference board passes its scoped local evidence. Final credential/verification/provider and broader device/assistive/staging/release gates remain separate.",
       "packages": [
         "M08"
       ],
       "evidence": [
         "video-social-api-verification.json",
-        "video-social-browser-verification.json"
+        "video-social-browser-verification.json",
+        "remaining-auth-media-frames-verification.json"
+      ],
+      "visualEvidence": [
+        "remaining-auth-media-frames-verification.json"
       ]
     },
     {
@@ -4989,5 +5029,5 @@
     }
   ],
   "remainingWorkAudit": "REMAINING-WORK-2026-10-18.md",
-  "updatedAt": "2026-10-21T03:48:09.147367+00:00"
+  "updatedAt": "2026-10-21T04:39:27.377561+00:00"
 }

@@ -1,3 +1,4 @@
+import {cleanupTestMailpit} from './test-mailpit-cleanup.mts';
 import assert from 'node:assert/strict';
 import {createHash,randomBytes,randomUUID} from 'node:crypto';
 import {createRequire} from 'node:module';
@@ -72,6 +73,7 @@ try{
  await req('/admin/invitations',403,admin.token,'POST',payload([role('article_writer').id]),'https://evil.example');assert.deepEqual(await digest(),before);checks++;
  const receipt={passed:true,checks,archiveRowsUnchanged:before.n,archiveChecksumUnchanged:true,productionChanged:false,coverage:['scoped invite options without roles.view','fresh rank/grant/MFA/CSRF and in-flight revocation','role union fields, private education, professional URLs, expertise','atomic account/queue and idempotent retry','private scanned photo ownership, stage cleanup and attachment','hashed 72h single-use links, audited copy/resend/revocation','neutral deduplicated renewal without reactivation','required MFA and latest recovery receipt confirmation','recipient public opt-out and audit redaction']};await fs.writeFile('../docs/platform-v1/invitation-api-verification.json',JSON.stringify(receipt,null,2)+'\n');console.log(JSON.stringify(receipt));
 }finally{
+ const ownedEmails=(await db.query('select email from users where id=any($1::uuid[])',[ids])).rows.map((row:any)=>row.email);await cleanupTestMailpit(ownedEmails);
  const files=(await db.query('select file_key from profile_photos where id=any($1::uuid[]) or user_id=any($2::uuid[])',[photos,ids])).rows;await db.query('delete from profile_photos where id=any($1::uuid[]) or user_id=any($2::uuid[])',[photos,ids]);for(const row of files)await fs.unlink(path.resolve(process.env.MEDIA_DIR||'../media',row.file_key)).catch(()=>{});
  await db.query('delete from notifications where dedupe_key like any($1::text[])',[inviteIds.map(id=>'invitation-renewal:'+id+':%')]);await db.query('delete from email_outbox where recipient_id=any($1::uuid[]) or "to" like $2',[ids,marker+'%']);for(const id of ids)await db.query('delete from users where id=$1',[id]);for(const id of roles)await db.query('delete from platform_roles where id=$1',[id]);await db.end();const {pool}=await import('../backend/src/db/client.ts');await pool.end();
 }

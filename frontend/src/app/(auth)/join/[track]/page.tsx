@@ -22,5 +22,6 @@ export default async function Signup({params}:{params:Promise<{track:string}>}){
    return <AuthFrame><h1>You’re already signed in</h1><p>Continue with your existing PSF account. For contributor access, contact the editorial team.</p><div className="btn-row application-actions auth-confirmation-actions"><Link className="btn btn-outline" href="/portal/account">Your account</Link><Link className="btn btn-primary" href="/contact?reason=Editorial#message">Contact PSF</Link></div></AuthFrame>;
   }
  }
- return <AuthFrame panel={false}><SignupForm key={track} track={track} topics={await api.topics()}/></AuthFrame>;
+ const [topics,institutions]=await Promise.all([api.topics(),api.browse({pageSize:1}).then(feed=>feed.facets.institutions.filter(value=>value.length<=120).slice(0,200)).catch(()=>[])]);
+ return <AuthFrame panel={false}><SignupForm key={track} track={track} topics={topics} institutions={institutions}/></AuthFrame>;
 }

@@ -22,7 +22,7 @@
     "@node-rs/argon2": "^2.2.2",
     "@psf/contracts": "workspace:*",
     "drizzle-orm": "^0.45.3",
-    "next": "16.4.0",
+    "next": "16.4.1",
     "nodemailer": "^10.1.7",
     "otplib": "^13.5.0",
     "pg": "^8.23.1",

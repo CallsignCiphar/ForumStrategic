@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "projectId": "psf",
   "environment": "isolated-local",
-  "baseRevision": "4524767580d25741f7665d141f397526c57a74f4",
-  "observedAt": "2026-10-22T19:46:51.429807+00:00",
-  "freshUntil": "2026-10-23T19:46:51.429807+00:00",
-  "authority": "recorded-executable-and-real-browser-evidence",
+  "baseRevision": "c740208d971a5694b3eb3e3088c7fd1fc132d19a",
+  "observedAt": "2026-10-22T19:56:49.101502+00:00",
+  "freshUntil": "2026-10-23T19:56:49.101502+00:00",
+  "authority": "Current reviewed source/evidence binding, scoped local executable/native checks and exact implementation GitHub CI",
   "confidence": "high_for_stated_local_scope",
-  "scope": "23October reviewed source/evidence binding and scoped local browser/API/navigation results. Per-journey older timestamps stay unchanged unless retested. Local LCP failure and Safari HTTPS acceptance remain explicit; no production monitor or rollout approval.",
+  "scope": "23October exact implementation CI c740208 and current source/evidence binding. Per-journey timestamps are unchanged unless actually retested; LCP failure and Safari HTTPS acceptance remain explicit. No production monitor, full compliance or rollout approval.",
   "components": [
     {
       "id": "website",
@@ -1784,11 +1784,11 @@
     },
     {
       "path": "docs/RELEASE.md",
-      "sha256": "06dce2e3ddd302b34c677b2f19e98e85a726aeda5edd482a01f417a25575bef6"
+      "sha256": "910aa05b45cc0bec38c35d4662042d872f7d94e40a876177b49997d75dca2e83"
     },
     {
       "path": "docs/STATUS.md",
-      "sha256": "90e5c09874476e7dbbab0dd0a13a4bb30aa10fd0b80871c53ce3192546508a24"
+      "sha256": "3067ab73cac416942b5544d50e449b812a7fa70687972d83ca2cc81e306c4bcd"
     },
     {
       "path": "frontend/src/app/(auth)/layout.tsx",
@@ -2150,7 +2150,7 @@
     },
     {
       "path": "docs/platform-v1/IMPLEMENTATION-PROGRESS.json",
-      "sha256": "3c6af11fa384cb85063f98bcc49adb6c420b433ed36de63ec689a985a90c180d"
+      "sha256": "5f7f2e583be0f0d9c7af5155dc4e56330f8987e1ec8bfa8ac4be298b2db39dcd"
     },
     {
       "path": "docs/platform-v1/LAUNCH-READINESS-2026-10-19.md",
@@ -2178,11 +2178,11 @@
     },
     {
       "path": "docs/platform-v1/independent-browser-performance-verification.json",
-      "sha256": "886d9746287e1709c7d189a0c6c3c955e896168568d3466d0eb7f5b6347970e9"
+      "sha256": "43441f52109f1593e0cb5b269b9f97b486e364a7d3d0acf1f44db8f3201cdfb0"
     },
     {
       "path": "docs/platform-v1/PERFORMANCE-BROWSER-2026-10-22.md",
-      "sha256": "264ba080d6040d07c729f7daeb74e17c41c401ef93ff611c33861bfbb1587f97"
+      "sha256": "d93f7d325c1ebc40d3db5de75471c31fea1c431b72bbf82ffdc558fb3257a984"
     },
     {
       "path": "docs/platform-v1/performance-checkpoint.json",
@@ -2198,16 +2198,20 @@
     },
     {
       "path": "docs/STATUS.md",
-      "sha256": "90e5c09874476e7dbbab0dd0a13a4bb30aa10fd0b80871c53ce3192546508a24"
+      "sha256": "3067ab73cac416942b5544d50e449b812a7fa70687972d83ca2cc81e306c4bcd"
     },
     {
       "path": "docs/RELEASE.md",
-      "sha256": "06dce2e3ddd302b34c677b2f19e98e85a726aeda5edd482a01f417a25575bef6"
+      "sha256": "910aa05b45cc0bec38c35d4662042d872f7d94e40a876177b49997d75dca2e83"
+    },
+    {
+      "path": "docs/platform-v1/independent-ci-verification.json",
+      "sha256": "a634a90f82b6a4b285543064aba67ae70fe2852c079d9737ec19a4c79091b1b3"
     }
   ],
   "privacy": "No credentials, raw tokens, identities, raw request URLs or runtime telemetry. No new collection, external service, cost or retention.",
   "freshnessRule": "Expired or source-mismatched evidence is unknown. This static manifest is not a scheduled monitor.",
   "bindingMeaning": "Digest detects source/claim drift; it is not an authenticity signature. Trusted review, actual CI and production gates are separate.",
-  "updatedAt": "2026-10-22T19:46:51.429807+00:00",
-  "reviewedDigest": "ca3367c4f49a61a489c489ee421e6feebeb7cc2a1b148950d19b3a4e85626153"
+  "updatedAt": "2026-10-22T19:56:49.101502+00:00",
+  "reviewedDigest": "7cb183b69649b303f805885d62e22e1c49c5c0c39ed1b4c1b66c44fc0ff2bfc1"
 }

@@ -785,9 +785,10 @@
         "github-release-verification.json",
         "public-ui-ci-verification.json",
         "seo-ci-verification.json",
-        "independent-browser-performance-verification.json"
+        "independent-browser-performance-verification.json",
+        "independent-ci-verification.json"
       ],
-      "remaining": "23October current feature source needs fresh push/PR CI. Separate bootstrap security checkpoint48e0a9a patches Next and the retired-loader esbuild path; push39842590672 and PR39842600295 pass all six jobs each. Independent review, plan-supported production approval, isolated staging/TLS/data and provider/operations/browser acceptance remain; automation off."
+      "remaining": "23October implementation c740208 passes push39843572611 and PR39843581744, all six jobs each, including four Docker builds and fresh migrations/API boundaries. Receipt-only/later changes retain their own checks. Separate bootstrap security checkpoint48e0a9a patches Next and the retired-loader esbuild path; push39842590672 and PR39842600295 pass all six jobs each. Independent review, plan-supported production approval, isolated staging/TLS/data and provider/operations/browser acceptance remain; automation off."
     },
     {
       "id": "Q08",

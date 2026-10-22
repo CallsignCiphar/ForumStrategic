@@ -253,7 +253,11 @@
       }
     },
     "releaseEvidenceControls": 13,
-    "featureCI": "pending new source"
+    "featureCI": {
+      "sourceRevision": "c740208d971a5694b3eb3e3088c7fd1fc132d19a",
+      "passed": true,
+      "receipt": "independent-ci-verification.json"
+    }
   },
   "faultTestIsolation": "Initial full API run correctly rejected a booking overlapping the still-saved browser draft. Exact browser targets were removed; the serial rerun passes. Temporary loopback fault proxy is stopped and normal API4000 is restored.",
   "committedBrowserRowProof": {

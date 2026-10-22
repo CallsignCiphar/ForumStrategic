@@ -1,91 +1,134 @@
 {
-  "checkedAt": "2026-10-19T02:04:00.468012+00:00",
+  "checkedAt": "2026-10-22T19:45:15.448522+00:00",
   "passed": false,
-  "mode": "Real Chrome Incognito DevTools navigation; mobile simulated4G/4x CPU; local production Next servers over HTTP",
+  "mode": "Native Chrome Incognito DevTools full navigation; mobile simulated Slow4G; local production Next16.4.1 over HTTP",
   "samplesPerPage": 1,
   "audits": [
     {
       "page": "home",
       "url": "http://www.localhost:3001/",
+      "observedAt": "2026-10-22T19:42:02.137Z",
       "lighthouseVersion": "13.4.1",
-      "performance": 92,
+      "performance": 93,
       "accessibility": 100,
-      "bestPractices": 100,
-      "fcpMs": 1121.08465,
-      "lcpMs": 3305.1692999999996,
-      "tbtMs": 78.50000000000045,
+      "best-practices": 100,
+      "seo": 69,
+      "fcpMs": 964.1608000000001,
+      "lcpMs": 3237.2411999999995,
+      "tbtMs": 8,
       "cls": 0,
-      "sourceSha256": "d21859f28313b8e6a393ef4d29604f1a1002ed49b0b1a54d1474df195524d13d",
-      "privateReport": "/tmp/psf-lighthouse-home-direct.json"
+      "actionableSeo": {
+        "document-title": 1,
+        "meta-description": 1,
+        "http-status-code": 1,
+        "link-text": 1,
+        "crawlable-anchors": 1,
+        "robots-txt": 1,
+        "hreflang": 1,
+        "canonical": 1,
+        "image-alt": 1
+      },
+      "intentionalNoindex": true,
+      "sourceSha256": "5701b31929e4fd595d8929d26733694aa8a30babb8f1336918ea910f1339933e",
+      "privateReport": "/Users/yaseenayub/Documents/ChatGPT/Forumstrategic.com/reviews/performance-browser-2026-10-23/psf-independent-home-final.json"
     },
     {
       "page": "article",
       "url": "http://www.localhost:3001/articles/the-story-of-the-blown-up-generation-2",
+      "observedAt": "2026-10-22T19:27:06.279Z",
       "lighthouseVersion": "13.4.1",
-      "performance": 91,
+      "performance": 95,
       "accessibility": 100,
-      "bestPractices": 100,
-      "fcpMs": 1053.2469999999998,
-      "lcpMs": 3380.7410000000004,
-      "tbtMs": 111,
+      "best-practices": 100,
+      "seo": 69,
+      "fcpMs": 913.992,
+      "lcpMs": 2934.988,
+      "tbtMs": 7,
       "cls": 0,
-      "sourceSha256": "1ab83bb2f377e77a2fc8a54d29fc397334ca8490fba8cbfeec33e59bfc5ddee7",
-      "privateReport": "/tmp/psf-lighthouse-article-direct.json"
+      "actionableSeo": {
+        "document-title": 1,
+        "meta-description": 1,
+        "http-status-code": 1,
+        "link-text": 1,
+        "crawlable-anchors": 1,
+        "robots-txt": 1,
+        "hreflang": 1,
+        "canonical": 1,
+        "image-alt": 1
+      },
+      "intentionalNoindex": true,
+      "sourceSha256": "968e5bcd2cbfa8289ec7a092444b66632d75803aad615f306335954469958f65",
+      "privateReport": "/Users/yaseenayub/Documents/ChatGPT/Forumstrategic.com/reviews/performance-browser-2026-10-23/psf-independent-article-final.json"
     },
     {
       "page": "topic",
       "url": "http://www.localhost:3001/topics/defence",
+      "observedAt": "2026-10-22T19:27:54.230Z",
       "lighthouseVersion": "13.4.1",
-      "performance": 88,
+      "performance": 91,
       "accessibility": 100,
-      "bestPractices": 100,
-      "fcpMs": 1065.10985,
-      "lcpMs": 3640.3295499999995,
-      "tbtMs": 149.49999999999955,
+      "best-practices": 100,
+      "seo": 69,
+      "fcpMs": 962.0219999999999,
+      "lcpMs": 3480.533,
+      "tbtMs": 15,
       "cls": 0,
-      "sourceSha256": "c482b60189e4658858d652eb73d7dbaf23d51eca876ee9f8e74cd87297f676e0",
-      "privateReport": "/tmp/psf-lighthouse-topic-direct.json"
+      "actionableSeo": {
+        "document-title": 1,
+        "meta-description": 1,
+        "http-status-code": 1,
+        "link-text": 1,
+        "crawlable-anchors": 1,
+        "robots-txt": 1,
+        "hreflang": 1,
+        "canonical": 1,
+        "image-alt": 1
+      },
+      "intentionalNoindex": true,
+      "sourceSha256": "b368f2850c3735e9958878d927b451044ff6e4c21f8e7e294cd598d9805e046a",
+      "privateReport": "/Users/yaseenayub/Documents/ChatGPT/Forumstrategic.com/reviews/performance-browser-2026-10-23/psf-independent-topic-final.json"
     },
     {
-      "page": "coverage",
+      "page": "global-watch",
       "url": "http://www.localhost:3001/global-watch",
+      "observedAt": "2026-10-22T19:29:03.542Z",
       "lighthouseVersion": "13.4.1",
-      "performance": 88,
+      "performance": 93,
       "accessibility": 100,
-      "bestPractices": 100,
-      "fcpMs": 1246.5965,
-      "lcpMs": 3751.087750000001,
-      "tbtMs": 117,
+      "best-practices": 100,
+      "seo": 69,
+      "fcpMs": 1213.25,
+      "lcpMs": 3246.875,
+      "tbtMs": 33,
       "cls": 0,
-      "sourceSha256": "c855153b805e846755deac2fb6af46519e683e136fcf0b6594c007097a912c98",
-      "privateReport": "/tmp/psf-lighthouse-coverage-direct.json"
+      "actionableSeo": {
+        "document-title": 1,
+        "meta-description": 1,
+        "http-status-code": 1,
+        "link-text": 1,
+        "crawlable-anchors": 1,
+        "robots-txt": 1,
+        "hreflang": 1,
+        "canonical": 1,
+        "image-alt": 1
+      },
+      "intentionalNoindex": true,
+      "sourceSha256": "964296fd513d2b134d44e3aacd50352c67c49b1cb6694cd785c7cbc135d37080",
+      "privateReport": "/Users/yaseenayub/Documents/ChatGPT/Forumstrategic.com/reviews/performance-browser-2026-10-23/psf-independent-global-watch-final.json"
     }
   ],
   "limits": {
-    "performanceMin": 90,
-    "accessibilityMin": 100,
     "fcpMsMax": 1800,
     "lcpMsMax": 2500,
     "tbtMsMax": 200,
-    "clsMax": 0.1
+    "clsMax": 0.1,
+    "accessibilityMin": 100
   },
-  "passedGates": [
-    "All four pages have zero measured CLS and100 automated accessibility/best-practice scores",
-    "FCP and TBT meet limits",
-    "Separate initial article JavaScript and deferred geometry budgets pass"
+  "remaining": [
+    "LCP exceeds the local target on all four samples",
+    "Three-run HTTPS staging median, physical-device/assistive acceptance and field measurements remain unverified"
   ],
-  "open": [
-    "All four single-run LCP values exceed2.5s; topic/coverage performance score below90. Further optimization and isolated HTTPS staging3-run median acceptance required.",
-    "Manual keyboard/zoom/reduced motion and cross-browser checks continue; automated accessibility scores are not a complete WCAG audit."
-  ],
-  "changes": [
-    "Deferred homepage globe component and geometry until near viewport",
-    "Preserved all boundary vertices/rings while reducing display-only numeric precision",
-    "Removed editor CSS from public routes; consolidated and inlined shared CSS",
-    "Server-rendered responsive optimized images reduce hydration cost",
-    "Analytics and external media code loaded only when current consent permits",
-    "Route-specific catalogue loading boundaries retain loading UX without a universal hidden publication root"
-  ],
-  "seoNote": "69 is expected with intentional noindex; ALLOW_INDEXING remainsfalse.",
-  "productionChanged": false
+  "productionChanged": false,
+  "indexingEnabled": false,
+  "privacy": "Full reports and selected screenshots retained privately, never uploaded to public Lighthouse storage."
 }

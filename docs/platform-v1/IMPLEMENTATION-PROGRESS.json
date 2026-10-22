@@ -49,9 +49,10 @@
         "advertising-build-verification.json:fresh API/website builds, all four typechecks; notifications86, consent180 and public visibility198 regressions.",
         "document-intake-ui-verification.json",
         "remaining-auth-media-frames-verification.json",
-        "auth-media-browser-cleanup-verification.json"
+        "auth-media-browser-cleanup-verification.json",
+        "independent-browser-performance-verification.json"
       ],
-      "releaseGate": "O17 topic-targeting activation, licensed GeoIP/proxy configuration, whole-platform cross-browser/visual/staging gates; lost-success-response browser simulation remains Q02. No production change."
+      "releaseGate": "Lost-success-response recovery, later-edit preservation, native invalid/valid creative selection and read-only Firefox denial accepted locally23October. O17 targeting, licensed GeoIP/proxy configuration and whole-platform HTTPS staging/release gates remain; no production change."
     },
     {
       "id": "M04",
@@ -652,7 +653,8 @@
         "application-editing-api-verification.json",
         "workspace-restrictions-api-verification.json",
         "remaining-auth-media-frames-verification.json",
-        "auth-media-browser-cleanup-verification.json"
+        "auth-media-browser-cleanup-verification.json",
+        "independent-browser-performance-verification.json"
       ],
       "remaining": "114 reference entries accepted locally with documented exceptions,1 intentional override,16 Open (12 auth states and4 public enquiries).92 of108 baseline checks closed. Remaining exact states depend on real verification/email and human credential/terms/MFA actions; broader device/assistive/staging acceptance remains."
     },
@@ -685,9 +687,10 @@
         "application-editing-api-verification.json",
         "workspace-restrictions-api-verification.json",
         "remaining-auth-media-frames-verification.json",
-        "auth-media-browser-cleanup-verification.json"
+        "auth-media-browser-cleanup-verification.json",
+        "independent-browser-performance-verification.json"
       ],
-      "remaining": "Scoped native profile image chooser/crop/scan/save/remove, dirty-preview/outage/retry, search/filter, auth lock-expiry/MFA and account-card stories now pass. Other new-credential/OTP/terms/provider states, named Open frames, document/file variants and whole-platform/staging/device stories remain."
+      "remaining": "23October adds real dropped-success recovery twice, later edits, native scanned creative validation and private draft save; Firefox existing-password/MFA and copied manager URL denial. Additional human new-credential/agreement/MFA, real challenge/mail states and full HTTPS/device journeys remain. Exact Safari session success remains blocked on HTTPS verification."
     },
     {
       "id": "Q03",
@@ -701,9 +704,10 @@
         "seo-verification.json",
         "seo-http-verification.json",
         "seo-lighthouse-snapshot.json",
-        "seo-ci-verification.json"
+        "seo-ci-verification.json",
+        "independent-browser-performance-verification.json"
       ],
-      "remaining": "Mobile local LCP exceeds2.5s. Public Safari/Firefox/Chrome motion, short-phone and Safari200 percent zoom checks pass. Finish authenticated cross-browser/state checks and require3-run HTTPS staging median; physical-device acceptance remains."
+      "remaining": "23October current production-build full navigation passes automated accessibility100/best practices100/CLS0 on all four routes. Single local mobile LCP remains2.9–3.5s, above2.5s. Three-run HTTPS staging median, full Safari authenticated states and physical-device/assistive acceptance remain. Native reduced motion and Firefox200 percent zoom pass for the stated scope."
     },
     {
       "id": "Q04",
@@ -739,9 +743,10 @@
         "remaining-public-frames-verification.json",
         "remaining-notification-frames-verification.json",
         "remaining-auth-media-frames-verification.json",
-        "auth-media-browser-cleanup-verification.json"
+        "auth-media-browser-cleanup-verification.json",
+        "independent-browser-performance-verification.json"
       ],
-      "remaining": "Current local source checkpoint passes14 serial HTTP suites,43 private-reader/authority-lock cases,269 cross-app headers and shared unit/type/build checks. Live HTTPS/challenge/contact verification and release acceptance remain."
+      "remaining": "23October patches all four Next apps to16.4.1; final registry report has zero known advisories.257 advertising,65 account-security,269 strict-header and180 consent checks pass. Live HTTPS/challenge/disclosure contact, owner policy and release acceptance remain."
     },
     {
       "id": "Q05",
@@ -779,9 +784,10 @@
         "vps-readiness-checkpoint.json",
         "github-release-verification.json",
         "public-ui-ci-verification.json",
-        "seo-ci-verification.json"
+        "seo-ci-verification.json",
+        "independent-browser-performance-verification.json"
       ],
-      "remaining": "Technical SEO/recovery implementation eea17a0 passes both actual six-job push/PR CI runs, including all four Docker builds. Bootstrap5d8364a remains separately accepted by CI. Receipt-only/later changes retain required checks. Independent review, plan-supported production approval(422), isolated staging/TLS/data, provider/operations/browser acceptance and rollout remain; automation off."
+      "remaining": "23October current feature source needs fresh push/PR CI. Separate bootstrap security checkpoint48e0a9a patches Next and the retired-loader esbuild path; push39842590672 and PR39842600295 pass all six jobs each. Independent review, plan-supported production approval, isolated staging/TLS/data and provider/operations/browser acceptance remain; automation off."
     },
     {
       "id": "Q08",
@@ -802,9 +808,10 @@
         "remaining-public-frames-verification.json",
         "remaining-notification-frames-verification.json",
         "remaining-auth-media-frames-verification.json",
-        "auth-media-browser-cleanup-verification.json"
+        "auth-media-browser-cleanup-verification.json",
+        "independent-browser-performance-verification.json"
       ],
-      "remaining": "Current architecture,93 requirement mappings and131-frame/105-board ledger reconciled; source-boundary and four fresh builds/typechecks pass. Final cutover-specific retirement checks remain."
+      "remaining": "Current architecture,93 requirement mappings and131-frame/105-board ledger retained. Exact temporary QA accounts/campaigns/creatives/files and loopback fault proxy removed;421 full-row checksum unchanged. Legacy Portal/CMS and archive/import utilities remain required until verified cutover; final cutover-specific retirement is still gated."
     },
     {
       "id": "E13",
@@ -820,5 +827,5 @@
     }
   ],
   "lastCheckpoint": "22 October 2026 local SEO/recovery:12 blank descriptions repaired;9,456 HTTP checks/487 URLs,21 unit tests,1,483 API/security assertions and current types/builds pass. Home snapshot6/6 applicable SEO only; navigation/HTTPS staging and production gates remain.114 accepted/1 override/16 Open unchanged; indexing/preview disabled. Implementation eea17a0 passes both six-job push/PR CI runs; receipt-only/later changes still require CI. No merge/deploy; independent launch gates remain.",
-  "updatedAt": "2026-10-21T19:50:46.360938+00:00"
+  "updatedAt": "2026-10-22T19:45:15.448522+00:00"
 }

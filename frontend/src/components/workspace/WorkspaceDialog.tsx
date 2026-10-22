@@ -12,10 +12,10 @@ export function WorkspaceDialog({title,onClose,trigger,fallbackFocus,restoreFocu
    if(e.key==='Escape'){e.preventDefault();e.stopPropagation();dismiss.current();return;}
    if(e.key!=='Tab'||e.altKey||e.ctrlKey||e.metaKey)return;
    const items=Array.from(dialog.querySelectorAll<HTMLElement>('a[href],button,input,select,textarea,[tabindex],[contenteditable="true"]')).filter(el=>el.tabIndex>=0&&!el.matches(':disabled')&&!el.closest('[inert]')&&el.getClientRects().length>0&&getComputedStyle(el).visibility!=='hidden');
-   const first=items[0],last=items.at(-1),active=document.activeElement;
+   const first=items[0],last=items.at(-1),active=document.activeElement,atStop=items.includes(active as HTMLElement);
    if(!first){e.preventDefault();dialog.focus();return;}
-   if(e.shiftKey&&(active===first||!dialog.contains(active))){e.preventDefault();last?.focus();}
-   else if(!e.shiftKey&&(active===last||!dialog.contains(active))){e.preventDefault();first.focus();}
+   if(e.shiftKey&&(active===first||!atStop)){e.preventDefault();last?.focus();}
+   else if(!e.shiftKey&&(active===last||!atStop)){e.preventDefault();first.focus();}
   };
   const closed=()=>{if(dialog.open)return;dialog.showModal();dismiss.current();};
   dialog.addEventListener('cancel',cancel);dialog.addEventListener('keydown',key);dialog.addEventListener('close',closed);

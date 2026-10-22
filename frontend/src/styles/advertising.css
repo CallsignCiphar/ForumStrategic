@@ -7,3 +7,12 @@
 .ad-report-panel>h2{font:600 15px/1.5 var(--sans)}
 
 @media(max-width:767px){.ad-placement-body:is([data-step="2"],[data-step="3"])+.workspace-modal-actions .btn-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.ad-placement-body:is([data-step="2"],[data-step="3"])+.workspace-modal-actions .btn{font-size:14px;padding-inline:4px}}
+
+/* Recovery copy and actions must remain separate, readable rows. */
+.workspace-heading+.ad-campaign-feedback{margin-bottom:24px}
+.ad-campaign-feedback .auth-error{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.ad-campaign-feedback .auth-error p{margin:0}
+.ad-campaign-feedback .auth-error .btn{max-width:100%;white-space:normal;text-align:left}
+
+/* A short viewport cannot fit the campaign heading and sticky action bar. */
+@media(max-height:600px){.ad-save-bar{position:static}}

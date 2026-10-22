@@ -32,7 +32,8 @@ export function SignInForm({ next }: { next: string | null }) {
       const form = new FormData(e.currentTarget); setBusy(true); setError(""); setErrorField(undefined); setErrorCode("");
       try {
         await accountApi("/auth/login", "POST", { email: form.get("email"), password: form.get("password"), code: needsCode ? code.trim() || undefined : undefined, remember: form.get("remember") === "on", challengeToken: form.get("cf-turnstile-response") || undefined });
-        const { user } = await accountApi<{ user: AccountUser }>("/auth/me");
+        const { user } = await accountApi<{ user: AccountUser | null }>("/auth/me");
+        if (!user) throw new AccountError("session_unavailable", "We couldn’t keep you signed in. Allow cookies for PSF, then try again.");
         const fallback = user.mfaRecoveryPending || user.mfaRequired && !user.mfaEnabled ? "/portal/account?setup=2fa" : "/portal";
         let destination=user.mfaRecoveryPending || user.mfaRequired && !user.mfaEnabled ? fallback : safeAccountDestination(next, fallback);
         // Export tokens stay in the fragment throughout sign-in, away from request URLs and server logs.

@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "authority": "executable read-only production HTTP crawl and current public API",
-  "observedAt": "2026-10-21T19:37:55.704373+00:00",
-  "freshUntil": "2026-10-22T19:37:55.704373+00:00",
+  "observedAt": "2026-10-22T19:39:18.906772+00:00",
+  "freshUntil": "2026-10-23T19:39:18.906772+00:00",
   "confidence": "high for local HTTP scope; no Lighthouse or production/staging acceptance implied",
   "environment": "isolated-local",
   "base": "http://www.localhost:3001",

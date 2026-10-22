@@ -1,4 +1,6 @@
-# PSF launch readiness — 22 October 2026
+# PSF launch readiness — 23 October 2026
+
+Latest performance/browser evidence: [23October independent pass](PERFORMANCE-BROWSER-2026-10-22.md) and [receipt](independent-browser-performance-verification.json). Historical checkpoints below keep their own dates.
 
 The replacement is implemented locally but **not launch ready**. The original database and articles remain intact. `ALLOW_INDEXING=false` and `NEXT_PUBLIC_SHOW_PREVIEW=false`. No v1 VPS rollout or merge to main/staging is claimed.
 
@@ -34,7 +36,7 @@ The replacement is implemented locally but **not launch ready**. The original da
 
 ## Acceptance work still required
 
-The 131-frame ledger has **114 accepted entries with documented exceptions, one intentional override and16 open frames**. All 105 prototype boards remain inventoried. Scoped component verification does not approve an entire frame. The reset handler is functionally accepted; its changed completion styling still needs exact visual acceptance. Configured signup/OTP/terms, actual OS upload selection, remaining source states, physical-device and assistive-technology checks remain open.
+The 131-frame ledger has **114 accepted entries with documented exceptions, one intentional override and16 open frames**. All 105 prototype boards remain inventoried. Scoped component verification does not approve an entire frame. The reset handler is functionally accepted; its changed completion styling still needs exact visual acceptance. Configured signup/OTP/terms, remaining source states, physical-device and assistive-technology checks remain open. Native profile-photo and advertising image selection/scan/save now have scoped receipts; do not treat those completed chooser checks as a general blocker.
 
 Performance requires three mobile samples per page on real HTTPS staging, the enforced JavaScript/LCP/FCP/TBT/CLS/accessibility budgets and device checks. Current local observations do not close that gate. Keep legacy Portal/CMS until the new routes, data, migrations and recovery path pass cutover acceptance.
 

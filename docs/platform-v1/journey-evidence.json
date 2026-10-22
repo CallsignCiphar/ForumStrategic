@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "projectId": "psf",
   "environment": "isolated-local",
-  "baseRevision": "eea17a0f2a92bd7e84549aed8b13007964fdf925",
-  "observedAt": "2026-10-21T19:50:46.360938+00:00",
-  "freshUntil": "2026-10-22T19:50:46.360938+00:00",
+  "baseRevision": "4524767580d25741f7665d141f397526c57a74f4",
+  "observedAt": "2026-10-22T19:46:51.429807+00:00",
+  "freshUntil": "2026-10-23T19:46:51.429807+00:00",
   "authority": "recorded-executable-and-real-browser-evidence",
   "confidence": "high_for_stated_local_scope",
-  "scope": "Reviewed current source/evidence binding plus exact implementation GitHub CI. Only the stated per-journey local scope is accepted; older per-journey freshness and unaccepted human/provider/release states remain explicit. Not a production monitor.",
+  "scope": "23October reviewed source/evidence binding and scoped local browser/API/navigation results. Per-journey older timestamps stay unchanged unless retested. Local LCP failure and Safari HTTPS acceptance remain explicit; no production monitor or rollout approval.",
   "components": [
     {
       "id": "website",
@@ -488,10 +488,10 @@
         "/v1/social"
       ],
       "localVerification": {
-        "status": "healthy",
-        "reasonCode": "scoped_public_media_directory_consent_real_provider_ready_and_native_paging_outage_retry_verified",
-        "observedAt": "2026-10-21T04:41:10.594614+00:00",
-        "freshUntil": "2026-10-22T04:41:10.594614+00:00",
+        "status": "failing",
+        "reasonCode": "local_navigation_lcp_budget_exceeded",
+        "observedAt": "2026-10-22T19:46:51.429807+00:00",
+        "freshUntil": "2026-10-23T19:46:51.429807+00:00",
         "evidence": [
           "public-shell-research-verification.json",
           "research-catalogue-ui-verification.json",
@@ -509,8 +509,12 @@
           "auth-media-browser-cleanup-verification.json",
           "seo-verification.json",
           "seo-http-verification.json",
-          "seo-lighthouse-snapshot.json"
-        ]
+          "seo-lighthouse-snapshot.json",
+          "independent-browser-performance-verification.json",
+          "performance-checkpoint.json"
+        ],
+        "scope": "Four current local mobile navigation samples pass automated accessibility/best practices but exceed2.5s LCP; HTTPS staging and Safari retained-session acceptance remain open. Older unrelated story evidence retains its own dates.",
+        "firstBreak": "unknown"
       },
       "production": {
         "status": "unknown",
@@ -520,13 +524,43 @@
         {
           "id": "public-seo-and-disabled-indexing",
           "localStatus": "healthy",
-          "observedAt": "2026-10-21T19:37:55.704373+00:00",
-          "freshUntil": "2026-10-22T19:37:55.704373+00:00",
+          "observedAt": "2026-10-22T19:45:15.448522+00:00",
+          "freshUntil": "2026-10-23T19:45:15.448522+00:00",
           "evidence": [
-            "seo-verification.json",
-            "seo-http-verification.json"
+            "seo-http-verification.json",
+            "independent-browser-performance-verification.json"
           ],
-          "scope": "Local HTTP metadata/recovery only; no provider/navigation/staging approval"
+          "scope": "Current487-URL HTTP metadata/noindex and four navigation SEO samples only"
+        },
+        {
+          "id": "public-mobile-navigation-lcp",
+          "localStatus": "failing",
+          "observedAt": "2026-10-22T19:46:51.429807+00:00",
+          "freshUntil": "2026-10-23T19:46:51.429807+00:00",
+          "evidence": [
+            "performance-checkpoint.json"
+          ],
+          "scope": "All four single local samples exceed2500ms; three-run HTTPS staging is not yet available"
+        },
+        {
+          "id": "public-automated-accessibility",
+          "localStatus": "healthy",
+          "observedAt": "2026-10-22T19:46:51.429807+00:00",
+          "freshUntil": "2026-10-23T19:46:51.429807+00:00",
+          "evidence": [
+            "independent-browser-performance-verification.json"
+          ],
+          "scope": "Automated score100 on four routes plus explicitly scoped manual phone/dialog/zoom/motion checks; not full WCAG compliance"
+        },
+        {
+          "id": "safari-retained-session-https",
+          "localStatus": "blocked",
+          "observedAt": "2026-10-22T19:46:51.429807+00:00",
+          "freshUntil": "2026-10-23T19:46:51.429807+00:00",
+          "evidence": [
+            "independent-browser-performance-verification.json"
+          ],
+          "scope": "Local HTTP MFA has no retained secure session; friendly recovery verified, full sign-in awaits HTTPS"
         }
       ]
     },
@@ -584,6 +618,69 @@
         {
           "id": "confirmed-external-delivery",
           "localStatus": "not_reached"
+        }
+      ]
+    },
+    {
+      "id": "administration.advertising-campaign",
+      "implementation": "implemented",
+      "routeTemplates": [
+        "/admin/ads/campaigns",
+        "/admin/ads/campaigns/new",
+        "/admin/ads/campaigns/[id]",
+        "/v1/admin/ads/campaigns",
+        "/v1/admin/ads/campaigns/[id]",
+        "/v1/admin/ads/creatives"
+      ],
+      "localVerification": {
+        "status": "healthy",
+        "reasonCode": "scoped_saved_response_loss_edit_preservation_uploads_denial_keyboard_and_cleanup_verified",
+        "observedAt": "2026-10-22T19:46:51.429807+00:00",
+        "freshUntil": "2026-10-23T19:46:51.429807+00:00",
+        "scope": "Disposable Chrome manager and Firefox viewer plus257 API assertions; fixture removed after acceptance, not a scheduled live probe",
+        "evidence": [
+          "independent-browser-performance-verification.json",
+          "advertising-api-verification.json"
+        ]
+      },
+      "production": {
+        "status": "blocked",
+        "reasonCode": "replacement_and_isolated_https_release_gates_not_accepted",
+        "firstBreak": "unknown",
+        "downstream": "not_reached"
+      },
+      "steps": [
+        {
+          "id": "current_mfa_and_permissions",
+          "localStatus": "healthy"
+        },
+        {
+          "id": "private_draft_create",
+          "localStatus": "healthy"
+        },
+        {
+          "id": "committed_success_response_lost",
+          "localStatus": "healthy"
+        },
+        {
+          "id": "recover_same_row_keep_later_edits",
+          "localStatus": "healthy"
+        },
+        {
+          "id": "scan_validate_creatives_and_save_draft",
+          "localStatus": "healthy"
+        },
+        {
+          "id": "viewer_and_copied_url_denial",
+          "localStatus": "healthy"
+        },
+        {
+          "id": "short_screen_and_dialog_keyboard",
+          "localStatus": "healthy"
+        },
+        {
+          "id": "exact_fixture_cleanup",
+          "localStatus": "healthy"
         }
       ]
     }
@@ -895,7 +992,7 @@
     },
     {
       "path": "frontend/src/components/workspace/WorkspaceDialog.tsx",
-      "sha256": "963e3eb27ead5a363ebd75bd779df16cf2df46efd93e74668ba0dc37b6fcee2e"
+      "sha256": "76812d326565489ed5d3136cba7e2dbc40ff0d438b39b09d82841803ea1fce4e"
     },
     {
       "path": "frontend/src/components/workspace/admin-overview.css",
@@ -983,7 +1080,7 @@
     },
     {
       "path": "tests/platform-evidence.test.mjs",
-      "sha256": "8c0311153dee3f4a8130021d7b32d9a92bae212c76d49c5d3adc3191afe2bbe0"
+      "sha256": "73e8b06c60919d1cad2b8e585a65a708d0f6847a8515a7a4cf0795dde95d2070"
     },
     {
       "path": "tests/platform-id-cards-api.mts",
@@ -1111,7 +1208,7 @@
     },
     {
       "path": "frontend/src/components/auth/SignInForm.tsx",
-      "sha256": "684647d0af3f4e5d310152a596578189c68551685b0c5a566b5a276bb3b57348"
+      "sha256": "4e517ff3ca40779d1088a27c65b4bb76f9c4b5a565a6656c4a38dc82aa7cdc98"
     },
     {
       "path": "frontend/src/components/coverage/CoverageExplorer.tsx",
@@ -1211,7 +1308,7 @@
     },
     {
       "path": "frontend/src/styles/coverage.css",
-      "sha256": "f9017f9e4a48fa5cfb167bd6f40d2cb2b192d34ead17e0fab5d10bc3c7f00584"
+      "sha256": "a6b0ed8b6d5bcac8902eb8b1d1907acfa7f16e6cf712eb613ad847b98c8ecfa8"
     },
     {
       "path": "frontend/src/styles/editor.css",
@@ -1647,7 +1744,7 @@
     },
     {
       "path": "frontend/src/styles/advertising.css",
-      "sha256": "c6abe1748ae18509a12d1d0bd0a07e421569c6f605738aac730dcca6866b5432"
+      "sha256": "f24796582c81404743c7ba1c70191a98ac320be092c4701c2ec1a201e5d90bd6"
     },
     {
       "path": "tests/platform-invitations-api.mts",
@@ -1683,15 +1780,15 @@
     },
     {
       "path": "docs/LEGAL-COMPLIANCE.md",
-      "sha256": "27aa50d9232e6604459681531f60b35f4971287d4751d1fda5800a985da2a6f2"
+      "sha256": "49d9b841f63ac7f59a91e8b0283a007c78f7388b95bc38ca8e8e289327dca081"
     },
     {
       "path": "docs/RELEASE.md",
-      "sha256": "8dae357cffa773ca51f0780ca273b8d30d2f75339a71b14f098e81aa49e17c6c"
+      "sha256": "06dce2e3ddd302b34c677b2f19e98e85a726aeda5edd482a01f417a25575bef6"
     },
     {
       "path": "docs/STATUS.md",
-      "sha256": "735683e5eb33572fa7f1c71285597c63e3153de50f3b27f8833116f739c3becb"
+      "sha256": "90e5c09874476e7dbbab0dd0a13a4bb30aa10fd0b80871c53ce3192546508a24"
     },
     {
       "path": "frontend/src/app/(auth)/layout.tsx",
@@ -1748,6 +1845,50 @@
     {
       "path": "tests/platform-settings-api.mts",
       "sha256": "4b8f51ed59612c82b367de220948521142d07c36cfdb90dd640c983090312447"
+    },
+    {
+      "path": "backend/package.json",
+      "sha256": "e3e20324ca2e91d9a4cfa88a3c6f8b2841f16eed74dd2fa808ddd868268a8757"
+    },
+    {
+      "path": "frontend/package.json",
+      "sha256": "d1f2acb1f61e090ccabf5cb91ee174002e21a140e6844ce7936b69ce3dafbfea"
+    },
+    {
+      "path": "portal/package.json",
+      "sha256": "cd1bc4a328443728e7cb26ce9b673b5c30c5d8324f9eb668f3c805bc232d02bf"
+    },
+    {
+      "path": "cms/package.json",
+      "sha256": "2d49cd57579c3f6646637f888194987e2f01027553d6d00283d758632058c9e3"
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "sha256": "09d23efa17d22508be596be5d3475e46ce414f0f1fa4c9ff143f3220720ee1ea"
+    },
+    {
+      "path": "pnpm-workspace.yaml",
+      "sha256": "8d194b112f3cb4cb9087d28b81ebb064b331cb4c612f7b5024c3d2c09c0d5525"
+    },
+    {
+      "path": "frontend/src/app/(publication)/page.tsx",
+      "sha256": "77da6eee758837f0840823dc88e055f8390fcb555c12e552dac65ce05511c92c"
+    },
+    {
+      "path": "frontend/src/components/coverage/CoverageGlobe.tsx",
+      "sha256": "9610c51953d32d0d054a73d6359583983fd4e027183d2b14378b6e2552d95bb1"
+    },
+    {
+      "path": "frontend/src/components/workspace/AdCampaignEditor.tsx",
+      "sha256": "d03c43d42f48ab272637eccaa45c0d6a2e2c251bd0953cd41580a206d5088aa6"
+    },
+    {
+      "path": "frontend/src/styles/home.css",
+      "sha256": "3e256192b49ca372de062dc5d920e7e3b6e4fbb969db2fbc92b700c957e72c47"
+    },
+    {
+      "path": "tests/platform-advertising-api.mts",
+      "sha256": "f704abc0f6fa50c39e3f29516150c72c978d9a24f26b0a5e8ef0727e54639b50"
     }
   ],
   "evidence": [
@@ -1861,7 +2002,7 @@
     },
     {
       "path": "docs/platform-v1/security-headers-verification.json",
-      "sha256": "33f15190c98a848656c5d8f8196c2764cfcc219613d3a893dcabb606c0ddbb45"
+      "sha256": "9f225aeacb4231d9c3fb753fee7d2e7c68af491b7ccd1944c415bc8fa576cd5e"
     },
     {
       "path": "docs/platform-v1/signup-layout-verification.json",
@@ -2009,11 +2150,11 @@
     },
     {
       "path": "docs/platform-v1/IMPLEMENTATION-PROGRESS.json",
-      "sha256": "60f19eed1df6ca0c360f8ad34d539f5feb475da368a81c5fb26d3a612f1668ef"
+      "sha256": "3c6af11fa384cb85063f98bcc49adb6c420b433ed36de63ec689a985a90c180d"
     },
     {
       "path": "docs/platform-v1/LAUNCH-READINESS-2026-10-19.md",
-      "sha256": "f0a7476275f55a1399040734e8175e70dbcb8fa3b3c282a9d061a527789da05d"
+      "sha256": "9fccffa7eca18dd65ecdef8b1fec68311ddd625a7e09a52fc6601835b3c9d207"
     },
     {
       "path": "docs/platform-v1/SEO-2026-10-22.md",
@@ -2021,7 +2162,7 @@
     },
     {
       "path": "docs/platform-v1/seo-http-verification.json",
-      "sha256": "cbc07e7a8ab4efbcec5e71964cb813101fc4028fa7ea56fb27efaaa8bd9efb02"
+      "sha256": "20bb21dc60986e332a08fb7a57398cf21f149893d65acf286d1ed9f457a06355"
     },
     {
       "path": "docs/platform-v1/seo-lighthouse-snapshot.json",
@@ -2034,11 +2175,39 @@
     {
       "path": "docs/platform-v1/seo-ci-verification.json",
       "sha256": "1af3e9992f692deeab66ff89deaee697a0f7b39322291cef15d644c81cc8f8b0"
+    },
+    {
+      "path": "docs/platform-v1/independent-browser-performance-verification.json",
+      "sha256": "886d9746287e1709c7d189a0c6c3c955e896168568d3466d0eb7f5b6347970e9"
+    },
+    {
+      "path": "docs/platform-v1/PERFORMANCE-BROWSER-2026-10-22.md",
+      "sha256": "264ba080d6040d07c729f7daeb74e17c41c401ef93ff611c33861bfbb1587f97"
+    },
+    {
+      "path": "docs/platform-v1/performance-checkpoint.json",
+      "sha256": "73f3b65511f25aec2cafc684ee24d714a8c31ec95ddda131a19ea1525bcba71e"
+    },
+    {
+      "path": "docs/platform-v1/payload-budget-verification.json",
+      "sha256": "3594b0cfc9a80a1eb7b4748a91b7d68c5d0e2541c0153795b18e5fc81ed6af19"
+    },
+    {
+      "path": "docs/LEGAL-COMPLIANCE.md",
+      "sha256": "49d9b841f63ac7f59a91e8b0283a007c78f7388b95bc38ca8e8e289327dca081"
+    },
+    {
+      "path": "docs/STATUS.md",
+      "sha256": "90e5c09874476e7dbbab0dd0a13a4bb30aa10fd0b80871c53ce3192546508a24"
+    },
+    {
+      "path": "docs/RELEASE.md",
+      "sha256": "06dce2e3ddd302b34c677b2f19e98e85a726aeda5edd482a01f417a25575bef6"
     }
   ],
   "privacy": "No credentials, raw tokens, identities, raw request URLs or runtime telemetry. No new collection, external service, cost or retention.",
   "freshnessRule": "Expired or source-mismatched evidence is unknown. This static manifest is not a scheduled monitor.",
   "bindingMeaning": "Digest detects source/claim drift; it is not an authenticity signature. Trusted review, actual CI and production gates are separate.",
-  "updatedAt": "2026-10-21T19:50:46.360938+00:00",
-  "reviewedDigest": "e6353940b5b395f454bfd9a8c57e8fc0d0a8717365472aa9bff8f4ed11fa2fee"
+  "updatedAt": "2026-10-22T19:46:51.429807+00:00",
+  "reviewedDigest": "ca3367c4f49a61a489c489ee421e6feebeb7cc2a1b148950d19b3a4e85626153"
 }

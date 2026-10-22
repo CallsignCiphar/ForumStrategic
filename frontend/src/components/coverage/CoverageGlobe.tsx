@@ -5,6 +5,7 @@ import {Globe,type GlobeHandle} from "@/components/atlas/Globe";
 import {coverageRegions,globePlace,type GlobeLayers} from "@/lib/coverage";
 import type {GlobeShapes,GlobeBoundaries} from "@/lib/world-map";
 import "@/components/atlas/globe.css";
+import "@/styles/coverage.css";
 export function CoverageGlobe({data,shapes,selected,onSelect,onHover,countries=[],layers,selectedStatus,onStatus}:{data:CoverageData;shapes:GlobeShapes;selected?:string;onSelect:(id:string)=>void;onHover?:(point:CoveragePoint|null)=>void;countries?:CoverageLocation[];layers?:GlobeLayers;selectedStatus?:string;onStatus?:(id:string)=>void}){
  const globe=useRef<GlobeHandle>(null),places=useMemo(()=>data.points.map(globePlace),[data.points]),[boundaries,setBoundaries]=useState<GlobeBoundaries>(),[error,setError]=useState(false),[attempt,setAttempt]=useState(0);
  const visible=layers||{coverage:data.config.settings.coverageOn,status:data.config.settings.statusOn,borders:data.config.settings.bordersOn},needsBoundaries=visible.borders||visible.status&&data.config.entries.length>0;

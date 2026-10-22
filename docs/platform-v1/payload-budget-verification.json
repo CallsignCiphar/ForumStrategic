@@ -1,10 +1,10 @@
 {
-  "checkedAt": "2026-10-19T01:46:10.241Z",
+  "checkedAt": "2026-10-22T19:38:12.438Z",
   "passed": true,
   "origin": "http://www.localhost:3001",
   "checks": {
     "articleJavaScript": {
-      "bytes": 165256,
+      "bytes": 162817,
       "limitBytes": 170000,
       "passed": true,
       "legacyNomoduleExcluded": true,

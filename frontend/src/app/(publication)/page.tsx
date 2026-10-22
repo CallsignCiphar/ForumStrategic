@@ -4,7 +4,7 @@ import {VideoCards} from "@/components/VideoGallery";
 import {SocialFeed} from "@/components/SocialChannels";
 import {PublicationDate} from '@/components/PublicationSettings';
 import {PublicAd} from "@/components/PublicAd";
-import type { ArticleSummary, HomeFeed, Topic } from "@psf/contracts";
+import type { ArticleSummary, Topic } from "@psf/contracts";
 import {StaticImage as Image} from "@/components/StaticImage";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -19,19 +19,17 @@ import { api } from "@/lib/api";
 import { graph, homeSchema } from "@/lib/schema";
 import { contentHref, topicHref } from "@/lib/site";
 
-import "@/styles/coverage.css";
-
 export const revalidate = 120;
 export const generateMetadata=()=>pageMetadata('home');
 
 export default async function HomePage() {
-  const page=await sitePage('home'),v=pageValues(page);
-  const feed: HomeFeed = await api.home();
-  const [coverage, newsroom, videos, social] = await Promise.all([
-    api.coverage().catch(()=>null),
+  // Load independent public reads together to avoid a server waterfall.
+  const [page, feed, coverage, newsroom, videos, social] = await Promise.all([
+    sitePage('home'), api.home(), api.coverage().catch(()=>null),
     api.newsroom({ pageSize: 12, active: "true" }).then((r) => ({ ...r, unavailable: false })).catch(() => ({ items: [], unavailable: true })),
     api.videos().catch(()=>null),api.social().catch(()=>({channels:[]})),
   ]);
+  const v=pageValues(page);
   const {topics,desks,reports,justPublished}=feed;
   const top=feed.secondary,latest=feed.latest,research=feed.featured.home_research_featured;
   const lead = feed.lead;

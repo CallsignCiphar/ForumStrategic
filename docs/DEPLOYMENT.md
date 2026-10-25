@@ -698,3 +698,9 @@ Apply0064 additively and set API-only `RESEND_WEBHOOK_SECRET` from the PSF Resen
 Use [OPERATIONS.md](OPERATIONS.md) for authenticated job health, encrypted capture, new-database restore and incident handover. Local66-migration recovery passed; offsite storage, continuous WAL/PITR, external alert delivery and production pause supervision remain release gates. Do not equate a successful database backup job with verified recovery.
 
 Platform v1 CI/staging/promotion preparation: [RELEASE.md](RELEASE.md). Both automation flags remain disabled. The current local rebuild must complete its acceptance gates before any merge/deployment.
+
+## 19. Isolated live platform testing (H21, in progress)
+
+The owner requested a live Admin and full platform for testing on25October. Use the separately isolated staging resources from RELEASE.md before production promotion. SSH identity is pinned to the owner-confirmed ED25519 fingerprint. The installed Coolify management host is HTTPS, but its external API is disabled; use its installed local administration helpers over verified SSH rather than enabling a public API or adding a broad permanent token. Preserve the exact-source, all-resource preflight and ordered deployment checks and record native deployment IDs. No automatic release flag or indexing setting changes.
+
+The website Dockerfile now explicitly accepts `NEXT_PUBLIC_TURNSTILE_SITE_KEY` as a build argument, matching the documented client requirement. Keep it at build time as well as runtime when configuring a real environment. This does not supply keys, waive challenge verification, or approve registration/provider acceptance.

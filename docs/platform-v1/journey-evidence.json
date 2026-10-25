@@ -7,7 +7,7 @@
   "freshUntil": "2026-10-23T19:56:49.101502+00:00",
   "authority": "Current reviewed source/evidence binding, scoped local executable/native checks and exact implementation GitHub CI",
   "confidence": "high_for_stated_local_scope",
-  "scope": "23October exact implementation CI c740208 and current source/evidence binding. Per-journey timestamps are unchanged unless actually retested; LCP failure and Safari HTTPS acceptance remain explicit. No production monitor, full compliance or rollout approval. 25October documentation/provider checkpoint: the separate legacy-production email receipt does not accept or refresh any v1 journey. Historical local timestamps and blocked production statuses remain unchanged. The25October Zod patch is a source-only dependency follow-up with its own receipt; it does not refresh older browser/performance evidence.",
+  "scope": "23October exact implementation CI c740208 and current source/evidence binding. Per-journey timestamps are unchanged unless actually retested; LCP failure and Safari HTTPS acceptance remain explicit. No production monitor, full compliance or rollout approval. 25October documentation/provider checkpoint: the separate legacy-production email receipt does not accept or refresh any v1 journey. Historical local timestamps and blocked production statuses remain unchanged. The25October Zod patch is a source-only dependency follow-up with its own receipt; it does not refresh older browser/performance evidence. H20 records a separately verified GitHub review-policy change only; no historical local journey timestamp or production acceptance is refreshed.",
   "components": [
     {
       "id": "website",
@@ -1784,11 +1784,11 @@
     },
     {
       "path": "docs/RELEASE.md",
-      "sha256": "910aa05b45cc0bec38c35d4662042d872f7d94e40a876177b49997d75dca2e83"
+      "sha256": "8f59a07ef33e9d49b889ba1720457d548eb89ffa577e87c1caa6750a543f512b"
     },
     {
       "path": "docs/STATUS.md",
-      "sha256": "632ad875d69cbb316220ccbb1ac167e120b6f19b2434003883cee26546afd585"
+      "sha256": "2767ea08109bf7838df31c621ea30699474f359d7f9919957a37f8ce468a6a9c"
     },
     {
       "path": "frontend/src/app/(auth)/layout.tsx",
@@ -1889,6 +1889,18 @@
     {
       "path": "tests/platform-advertising-api.mts",
       "sha256": "f704abc0f6fa50c39e3f29516150c72c978d9a24f26b0a5e8ef0727e54639b50"
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "b7b2bea676814a02ad732eff42f2bdabbff96a93aefba974f43f0cb824050616"
+    },
+    {
+      "path": "docs/DEPLOYMENT.md",
+      "sha256": "7881f6418e2ffdf752f2209a410733d3d2223d0746d419debbbe2998348d7e1a"
+    },
+    {
+      "path": "docs/platform-v1/OWNER-DECISIONS.md",
+      "sha256": "535aaa05030e789b753c1b34bf3a6ade47c52c51a950491ef35763cc3ae2eb8b"
     }
   ],
   "evidence": [
@@ -2150,7 +2162,7 @@
     },
     {
       "path": "docs/platform-v1/IMPLEMENTATION-PROGRESS.json",
-      "sha256": "5f7f2e583be0f0d9c7af5155dc4e56330f8987e1ec8bfa8ac4be298b2db39dcd"
+      "sha256": "ae25e5cd58206a42e8727ae15681ed93212942761d0c2bd89a637672967eb3d9"
     },
     {
       "path": "docs/platform-v1/LAUNCH-READINESS-2026-10-19.md",
@@ -2198,11 +2210,11 @@
     },
     {
       "path": "docs/STATUS.md",
-      "sha256": "632ad875d69cbb316220ccbb1ac167e120b6f19b2434003883cee26546afd585"
+      "sha256": "2767ea08109bf7838df31c621ea30699474f359d7f9919957a37f8ce468a6a9c"
     },
     {
       "path": "docs/RELEASE.md",
-      "sha256": "910aa05b45cc0bec38c35d4662042d872f7d94e40a876177b49997d75dca2e83"
+      "sha256": "8f59a07ef33e9d49b889ba1720457d548eb89ffa577e87c1caa6750a543f512b"
     },
     {
       "path": "docs/platform-v1/independent-ci-verification.json",
@@ -2215,11 +2227,15 @@
     {
       "path": "docs/platform-v1/dependency-security-verification-2026-10-25.json",
       "sha256": "7d8a9511cbc217c0017e28ce02a61062b82f053778bb26b4a10f691c85b5068d"
+    },
+    {
+      "path": "docs/solo-maintainer-verification-2026-10-25.json",
+      "sha256": "f56e291c427aa67e6a6d8b4356e90cf7271bfc699563a80c881185ce45735522"
     }
   ],
   "privacy": "Historical local journey evidence contains no credentials, personal identities or raw telemetry. The separate legacy-production email checkpoint includes only public PSF mailbox addresses, configuration booleans and hashes of private proof; no recipient address, email content, key or raw headers. No new observatory collection or schedule.",
   "freshnessRule": "Expired or source-mismatched evidence is unknown. This static manifest is not a scheduled monitor.",
   "bindingMeaning": "Digest detects source/claim drift; it is not an authenticity signature. Trusted review, actual CI and production gates are separate.",
-  "updatedAt": "2026-10-25T17:25:55.225486+00:00",
-  "reviewedDigest": "5d36dba47dd04802140bb68e3878cdd7b314ca6c89a83196fb3bb7dbbe4702c1"
+  "updatedAt": "2026-10-25T17:59:08.433417+00:00",
+  "reviewedDigest": "ebe9626f4d6bf75d6a9ca31dfb94328ccae879b97d44b656a320cfe2002fb558"
 }

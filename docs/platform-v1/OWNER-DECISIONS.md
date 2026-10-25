@@ -28,3 +28,7 @@
 Direct owner overrides also remain binding: no public archive/recovery/migration labels; retain the working globe and pause at its current angle; phone actions within easy reach; indexing and preview content remain off; no screenshots shared in chat; release only after the replacement passes its checks. These overrides are detailed in IMPLEMENTATION.md.
 
 18 October 2026: owner supplied the official YouTube channel, https://www.youtube.com/@pakistanstrategicforum. Its channel ID is UCRsv6A7VkcqZwUJZoha7R1Q, verified from the public channel’s Posts link. No API key is configured yet; metadata synchronization remains an activation dependency. Other social accounts remain unconfirmed.
+
+## Repository maintenance decision — 25 October 2026
+
+The owner confirmed sole maintenance and explicitly authorised the H20 GitHub PR policy: zero required second-person approvals and no separate latest-push approval on main/staging. Protected pull requests, strict required CI, admin enforcement, resolved conversations and force-push/deletion blocks remain. No collaborator was invited. This repository-maintenance decision does not resolve the20 product/legal/editorial decisions above or waive application/editorial separation of duties. See `../solo-maintainer-verification-2026-10-25.json` and current `../RELEASE.md`.

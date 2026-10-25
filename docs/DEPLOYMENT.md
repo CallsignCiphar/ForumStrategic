@@ -1,5 +1,7 @@
 # Deploying PSF on Coolify
 
+**25 October repository policy:** the sole owner explicitly approved removing second-person GitHub PR review while retaining protected PRs and required CI. H20 and the current `RELEASE.md` govern merges. Staging/production acceptance, disabled automation and indexing-off remain required; older dated deployment notes are historical.
+
 This document retains the existing infrastructure and October 8–9 deployment procedure. **Platform v1 must first follow [RELEASE.md](RELEASE.md)**: separate staging, exact-commit deployment, protected promotion and the replacement acceptance gates. Do not apply an old branch-push instruction to the unfinished replacement.
 
 **25 October email checkpoint:** Resend is verified and connected to the existing production API; the approved outbox test reached Gmail Inbox with SPF/DKIM/DMARC PASS. The PSF Editorial inbox receives through one Namecheap forward. This supersedes historical “no email provider” notes below; no v1 rollout occurred. See §18 and `production-email-verification-2026-10-25.json`.

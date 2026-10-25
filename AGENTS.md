@@ -1,5 +1,7 @@
 # AGENTS.md: start here
 
+**Repository release policy — 25 October 2026:** the owner is the sole maintainer and explicitly approved zero required external PR reviews and no separate latest-push approval on `main`/`staging`. Pull requests, strict required CI, administrator enforcement, resolved discussions and force-push/deletion blocks remain required. Read the current release guide before merging; staging/production acceptance and indexing-off still apply. This changes GitHub PR approval only, not application/editorial permissions or peer-review separation. Never claim an independent approving review where only owner sign-off exists.
+
 Instructions for any AI agent (or developer) working on the **Pakistan Strategic Forum (PSF)** platform. Read this file fully, then read **[`docs/STATUS.md`](docs/STATUS.md)** before doing anything else.
 
 ## What this is

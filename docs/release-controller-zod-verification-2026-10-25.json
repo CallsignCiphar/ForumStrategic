@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "projectId": "psf",
+  "environment": "isolated-local",
+  "baseRevision": "48e0a9a662b294aa665fb4602a70a4ebbd3251da",
+  "observedAt": "2026-10-25T17:27:36.685732+00:00",
+  "freshUntil": "2026-10-26T17:35:00Z",
+  "authority": "Official reviewed advisory and executed local audit/types/existing regressions",
+  "confidence": "high_for_stated_source_scope",
+  "scope": "Dependency-only release-controller bootstrap follow-up. No redesign routes/components/schema, provider configuration or VPS change. No merge/deploy or approval bypass.",
+  "advisory": {
+    "id": "GHSA-mrhx-c7xc-m3w5",
+    "url": "https://github.com/advisories/GHSA-mrhx-c7xc-m3w5",
+    "previousLocked": "4.6.5",
+    "patchedLocked": "4.6.6"
+  },
+  "validation": {
+    "frozenInstall": true,
+    "appTypechecks": [
+      "backend",
+      "frontend",
+      "portal",
+      "cms"
+    ],
+    "releaseControlTests": 8,
+    "workflowTests": 6,
+    "sourceBoundaryPassed": true,
+    "registryAudit": "No known vulnerabilities found",
+    "freshRemoteCi": "Required after push"
+  },
+  "sourceFiles": [
+    {
+      "path": "backend/package.json",
+      "sha256": "c9cf8af5378385030c648d3f3233ff0d3400e2e2560c6ba1537a1568aa13ea63"
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "sha256": "bbc46491fef158ac991c87f7b76e328606ee8e0ad3d1b04778bd3af90710dc7e"
+    }
+  ],
+  "privacy": "No credentials or personal/runtime data; no new provider, cost or retention. Source-only checkpoint, not monitoring."
+}

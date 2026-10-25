@@ -1,6 +1,6 @@
 # Platform v1 CI, staging and release
 
-Current state: the owner-approved solo-maintainer policy below applies to protected `main` and `staging`; PR1/PR2 are ready with owner sign-off. Their25October implementation checkpoints6714194 and3e9d54f pass both push/PR CI, six jobs each including all four images. Later documentation commits retain their own required checks. Neither automatic release flag is enabled. Isolated staging, resource preflight and browser/performance/provider/operations acceptance remain gates; no v1 production deployment is claimed.
+Current state: release-controls PR2 is merged to `main` at `0acd11b`; the platform follows the protected staging path under owner sign-off. The bootstrap and platform policy checkpoints passed both push/PR CI, six jobs each. Reconciliation retains byte-identical application/build/CI/test/dependency/article files and brings the bootstrap history/documents into the platform before staged acceptance. Each later commit retains its own required checks. Neither automatic-release flag is enabled. Isolated staging, resource preflight and browser/performance/provider/operations acceptance remain gates; no v1 production deployment is claimed.
 
 ## Owner-approved solo-maintainer GitHub policy — 25 October 2026
 

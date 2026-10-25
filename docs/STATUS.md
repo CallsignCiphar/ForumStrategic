@@ -14,7 +14,7 @@
 - ❌ **Not implemented.**
 - 👤 **Needs the owner:** a decision, an account, money or content only the owner can provide.
 
-Last updated: **23 Oct 2026** (release-control preparation only; application rows remain the deployed legacy state).
+Last updated: **25 Oct 2026** (release-control preparation only; application/operations rows below retain their historical legacy checkpoints. The separate platform branch records the25October live email setup).
 
 ---
 
@@ -168,7 +168,7 @@ See `docs/LEGAL-COMPLIANCE.md` for every promise and its evidence. Open items fr
 | H15 | Deploy thumb-reachable mobile menu refinement | ✅ | 9 Oct 2026: website source 5e7f345, Coolify hfqvncqalikxqyjl0u5ixfto finished/healthy. Bottom 48 px Subscribe/Close, safe-area padding, separate scrolling, 44 px secondary links and matching tablet breakpoint. Safari phone/landscape/tablet/desktop checks, all app typechecks and website build passed. 48 live checks and 14 script/style requests passed. Five healthy services, all posts unchanged, launch flags false. Evidence: docs/mobile-menu-verification-2026-10-09.json; DEPLOYMENT §15. | Layout, actions, release health and content-preservation checks passed |
 | H16 | Deploy reader interaction refinement | ✅ | 9 Oct 2026: website 8357b7d, Coolify junxixeguqs3larkhgv6zmhl finished/healthy. All app typechecks and website build pass. Safari local/live interaction checks, 48 live route/security checks and 14 static asset requests passed. Five healthy services, all 421 posts and named volumes unchanged, 13 other workloads unaffected. Evidence: docs/reader-detail-verification-2026-10-09.json; DEPLOYMENT §16. | Website healthy; original data and disabled indexing/preview flags verified |
 | H17 | Deploy broader public design and globe detail fixes | ✅ | 9 Oct 2026: website 5aadc24, Coolify rive0spr22yaorlnpbmabzzv finished/healthy. All app typechecks, final production build, projection regression, 15 local and 54 live checks plus 14 static assets passed. Safari final 320 px homepage, mobile Research/Atlas/article and desktop verified. Five services healthy; all 421 posts, both volumes and 13 other workloads unchanged; launch flags false. Evidence: docs/globe-spacing-verification-2026-10-09.json; DEPLOYMENT §17. | Running image, responsive correction and preservation checks passed |
-| H18 | Protected CI/release-controller bootstrap | 🟡 | 19 Oct2026: code checkpoint4ba7be3 passes both push39279852313 and PR39279858181, all six jobs including required checks and four Docker builds. Eight controller tests, four local builds/types, high audit and real captured SMTP compatibility also pass. Current mail security dependency and isolated compile fixture are covered. Draft PR2 targets main; neither automatic-release flag is enabled. 23October: Next16.4.1 in all four apps and the existing-platform targeted esbuild override remove all known registry advisories. Four local builds/types,6 workflow units and8 controller controls pass; current remote CI is pending. Evidence: docs/release-controller-bootstrap-verification.json, docs/release-controller-security-verification.json and RELEASE-CONTROLLER.md. | Independent authorized review, supported production approval, isolated staging/TLS/resources and all platform release gates remain; no merge/deployment |
+| H18 | Protected CI/release-controller bootstrap | 🟡 | 19 Oct2026: code checkpoint4ba7be3 passes both push39279852313 and PR39279858181, all six jobs including required checks and four Docker builds. Eight controller tests, four local builds/types, high audit and real captured SMTP compatibility also pass. Current mail security dependency and isolated compile fixture are covered. Draft PR2 targets main; neither automatic-release flag is enabled. 23October: Next16.4.1 in all four apps and the existing-platform targeted esbuild override remove all known registry advisories. Four local builds/types,6 workflow units and8 controller controls pass; current remote CI is pending. Evidence: docs/release-controller-bootstrap-verification.json, docs/release-controller-security-verification.json and RELEASE-CONTROLLER.md.  25Oct: patched Zod4.6.5→4.6.6 for GHSA-mrhx-c7xc-m3w5 without weakening the high-audit gate. Frozen install, zero-advisory audit, four app types,8 controller/6 workflow tests and source-boundary scan pass. Fresh remote CI remains required; `release-controller-zod-verification-2026-10-25.json`. | Independent authorized review, supported production approval, isolated staging/TLS/resources and all platform release gates remain; no merge/deployment |
 
 ## I. Owner decisions and inputs
 
@@ -185,6 +185,8 @@ See `docs/LEGAL-COMPLIANCE.md` for every promise and its evidence. Open items fr
 ---
 
 ## Change log
+
+- **25October2026 — H18:** targeted Zod4.6.6 patch resolves the newly observed resource-exhaustion audit failure. Four app types, frozen install,14 existing regression tests and zero-advisory audit pass. No redesign source, deployment credential, automatic-release flag, merge or VPS change; required remote CI and independent review remain.
 
 | Date | Change |
 |---|---|

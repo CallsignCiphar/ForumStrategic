@@ -1,0 +1,7 @@
+{
+  "migration": "0016_account_email_change",
+  "database": "isolated local psf_platform_v1",
+  "archiveRowsUnchanged": 421,
+  "archiveChecksumUnchanged": true,
+  "checkedAt": "2026-10-17T12:45:51.146Z"
+}

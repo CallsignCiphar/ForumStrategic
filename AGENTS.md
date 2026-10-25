@@ -1,21 +1,25 @@
 # AGENTS.md: start here
 
+**Repository release policy — 25 October 2026:** the owner is the sole maintainer and explicitly approved zero required external PR reviews and no separate latest-push approval on `main`/`staging`. Pull requests, strict required CI, administrator enforcement, resolved discussions and force-push/deletion blocks remain required. Read the current release guide before merging; staging/production acceptance and indexing-off still apply. This changes GitHub PR approval only, not application/editorial permissions or peer-review separation. Never claim an independent approving review where only owner sign-off exists.
+
 Instructions for any AI agent (or developer) working on the **Pakistan Strategic Forum (PSF)** platform. Read this file fully, then read **[`docs/STATUS.md`](docs/STATUS.md)** before doing anything else.
 
 ## What this is
 
-A pnpm monorepo with three Next.js 16 apps, PostgreSQL 17 and a file-based article archive:
+A pnpm monorepo with four Next.js 16 apps, PostgreSQL 17 and a file-based article archive:
 
 | Folder | App | Local URL | Production |
 |---|---|---|---|
-| `frontend/` | Public website **and** PSF Research (same app, host-based routing in `frontend/src/proxy.ts`) | http://www.localhost:3001, http://research.localhost:3001 | `www.forumstrategic.com`, `research.forumstrategic.com` |
-| `portal/` | PSF Portal: accounts, submissions, peer review, moderation, admin | http://localhost:3002 | `portal.forumstrategic.com` |
-| `cms/` | PSF CMS: staff write, edit and publish; media library (Tiptap editor) | http://localhost:3003 | `cms.forumstrategic.com` |
+| `frontend/` | Platform v1: public website, `/research`, `/portal` and `/admin`; research hostname is a compatibility redirect | http://www.localhost:3001, http://research.localhost:3001 | `www.forumstrategic.com`, `research.forumstrategic.com` |
+| `portal/` | Legacy PSF Portal: retained during the verified v1 cutover | http://localhost:3002 | `portal.forumstrategic.com` |
+| `cms/` | Legacy PSF CMS: retained during the verified v1 cutover | http://localhost:3003 | `cms.forumstrategic.com` |
 | `backend/` | API (Next.js route handlers) + Drizzle schema and migrations | http://localhost:4000 | `api.forumstrategic.com` |
 | `backend/contracts/` | Shared TypeScript types (type-only; no runtime code) | — | — |
 | `articles/` | Archive data written by the recovery scraper. **Data only.** `scraped_articles/` is not in git | — | API volume `/app/articles` |
 | `deploy/` | Dockerfiles, DB roles SQL, archive packaging script | — | — |
 | `videos/` | Launch film (HyperFrames). Renders are not in git | — | — |
+
+The current replacement is tracked in section K of STATUS and `docs/platform-v1/IMPLEMENTATION-PROGRESS.json`. Sections A–J and the October 8–9 deployment receipts describe the earlier generation. Read `docs/RELEASE.md` before any push or rollout; the unfinished replacement must not reach the auto-deployed branch.
 
 ## Document map
 
@@ -54,7 +58,7 @@ A pnpm monorepo with three Next.js 16 apps, PostgreSQL 17 and a file-based artic
 10. Schema changes: edit `backend/src/db/schema.ts` → `pnpm --filter @psf/backend db:generate --name <what>` → commit the new SQL file. **Never edit a migration that has been applied.** Production applies migrations on start (`RUN_MIGRATIONS=true`).
 11. **Never run `db:seed` or `db:reset` against production.** The seed creates fictional preview content and test accounts.
 12. `articles/` is the recovery scraper's output: never restructure or rewrite it. Change how it's *read* in `backend/src/lib/content.ts`.
-13. Preview content (fictional people, papers and trackers in `frontend/src/mock/*` and the seed) must not be labelled "demo" on the site (owner's choice), but must be replaced or hidden before launch (STATUS B1–B13, H9).
+13. Preview content (fictional people, papers and trackers in development fixtures and the seed) must not be labelled "demo" on the site (owner's choice), but must be replaced or hidden before launch (STATUS B1–B13, H9).
 
 ### Next.js 16 specifics
 14. `params` and `searchParams` are Promises. Middleware is `proxy.ts`. Use `revalidateTag(tag, { expire: 0 })`. Folders starting with `_` are private (not routed).
@@ -69,7 +73,7 @@ pnpm --filter @psf/backend db:migrate                   # apply migrations
 pnpm --filter @psf/backend db:seed                      # preview content + test accounts (dev only)
 pnpm dev                                                # API :4000, site :3001, Portal :3002, CMS :3003
 ```
-- Open the site at http://www.localhost:3001 and research at http://research.localhost:3001. `localhost:3001` redirects to `www.`, as in production.
+- Open the site at http://www.localhost:3001 and research at http://www.localhost:3001/research. The legacy research hostname redirects to the main-site research routes. `localhost:3001` redirects to `www.`, as in production.
 - Emails sent in development appear at http://localhost:8025.
 - To load the full archive locally: `ARTICLES_DIR=../articles/scraped_articles pnpm --filter @psf/backend dev`.
 
@@ -84,4 +88,4 @@ pnpm dev                                                # API :4000, site :3001,
 
 ## If you are the deployment agent
 
-Follow `docs/DEPLOYMENT.md` top to bottom. Record progress in the **H rows** of `docs/STATUS.md` (H1–H11): mark each ✅ with the date when its check passes, and write down anything you had to do differently in DEPLOYMENT.md itself. Then follow `docs/ARCHIVE-IMPORT.md` for the archive (C2 / H8). Don't switch on indexing (H9) without the owner's go-ahead.
+Read `docs/RELEASE.md` first, then use `docs/DEPLOYMENT.md` for the existing infrastructure. For v1, satisfy all replacement gates and the isolated staging procedure before any rollout. Record progress in the **H rows** of `docs/STATUS.md` (H1–H11): mark each ✅ with the date when its check passes, and write down anything you had to do differently in DEPLOYMENT.md itself. Then follow `docs/ARCHIVE-IMPORT.md` for the archive (C2 / H8). Don't switch on indexing (H9) without the owner's go-ahead.

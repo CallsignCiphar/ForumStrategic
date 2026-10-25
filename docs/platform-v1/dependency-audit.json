@@ -1,0 +1,19 @@
+{
+  "checkedAt": "2026-10-19T02:04:00.468012+00:00",
+  "command": "pnpm audit --prod --json",
+  "exitCode": 0,
+  "metadata": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0
+    },
+    "dependencies": 213,
+    "devDependencies": 0,
+    "optionalDependencies": 0,
+    "totalDependencies": 213
+  },
+  "scope": "Registry-reported advisories for the installed production lockfile; not a full source-security guarantee"
+}

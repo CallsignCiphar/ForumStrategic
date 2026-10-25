@@ -1,0 +1,4 @@
+import { privateApi,requireWorkspaceUser } from "@/lib/account-server";
+import { RoleEditor } from "@/components/workspace/RoleEditor";
+import { accountRank,type PlatformRole } from "@/lib/roles";
+export default async function Page({searchParams}:{searchParams:Promise<{copy?:string}>}){const user=await requireWorkspaceUser("roles.manage");const q=await searchParams,data=await privateApi<{items:PlatformRole[];permissions:string[]}>("/admin/roles/options");return <RoleEditor role={data.items.find(r=>r.id===q.copy)} permissions={data.permissions} actorRank={accountRank(user)} grantable={user.roles.includes("super_admin")||user.platformRoles.some(r=>r.key==="super_admin")?data.permissions:user.permissions.filter(p=>!["roles.manage","logs.view","logs.export","settings.manage"].includes(p))} editable duplicate/>;}

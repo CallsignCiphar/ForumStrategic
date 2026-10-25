@@ -1,0 +1,31 @@
+{
+  "at": "2026-10-18T22:15:00.292447+00:00",
+  "environment": "local isolated psf_platform_v1",
+  "viewports": [
+    "1440 desktop",
+    "1280x720",
+    "375x500",
+    "320x500"
+  ],
+  "checks": [
+    "Publication save, private preview, independent publish and revision restore retain original URL/date",
+    "Manuscript attributed save, field-level metadata/source comparison and retained author declarations",
+    "History pagination, repeated-success focus and cancellation focus from direct row-action URLs",
+    "Stale revision preserves entered text; actual API outage and retry recover without losing working text",
+    "Atomic two-record bulk actions: retained reason, stale denial without partial changes and successful reviewed action",
+    "Contributor duplicate makes an editable draft with declarations unchecked and retains active filters",
+    "Admin and contributor reads/date filters, pinned row actions and bottom-close menu at 320x500",
+    "Touch/keyboard title summary remains open, Escape returns focus to its trigger",
+    "Single Sources editor after removing duplicate form",
+    "City search and selection update the reference map; country-wide selection resets coordinates",
+    "Map and location controls fit the 375x500 sidebar; bottom actions remain reachable"
+  ],
+  "limits": [
+    "Whole-platform 131-frame/state comparison is Q01",
+    "Cross-browser, 200% zoom and full release gates remain Q03-Q08"
+  ],
+  "productionChanged": false,
+  "fixturesRemoved": true,
+  "archiveRows": 421,
+  "archiveChecksumUnchanged": true
+}

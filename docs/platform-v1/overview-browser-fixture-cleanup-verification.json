@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "checkedAt": "2026-10-21T03:34:01.829Z",
+  "eventRowsRemoved": 303,
+  "viewRowsRemoved": 8,
+  "originalDailyTotalsRestored": true,
+  "remainingOwnedRows": 0,
+  "archiveRows": 421,
+  "archiveChecksum": "21dcaaaa3dc99f3940f35f8deb3b2297",
+  "productionChanged": false
+}

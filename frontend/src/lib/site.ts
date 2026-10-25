@@ -24,26 +24,13 @@ export const articleHref = (slug: string) => `/articles/${slug}`;
 export const topicHref = (topic: string, sub?: string) => (sub ? `/topics/${topic}/${sub}` : `/topics/${topic}`);
 export const authorHref = (slug: string) => `/authors/${slug}`;
 
-/**
- * PSF Research lives on its own host in production (NEXT_PUBLIC_RESEARCH_URL, e.g. https://research.forumstrategic.com).
- * Unset (local development without the host): it stays under /research on the main site.
- */
+/** Legacy host retained only for permanent redirects; public research now lives under /research. */
 export const RESEARCH_ORIGIN = (process.env.NEXT_PUBLIC_RESEARCH_URL || "").replace(/\/+$/, "");
-const rTail = (p: string) => (p === "/" ? "" : p);
-/** A research page, linked from the main site. */
-export const researchHref = (p = "/") => (RESEARCH_ORIGIN ? RESEARCH_ORIGIN + (p === "/" ? "/" : p) : "/research" + rTail(p));
-/** A link between research pages (root-relative on the research host). */
-export const rPath = (p = "/") => (RESEARCH_ORIGIN ? p : "/research" + rTail(p) || "/research");
-/** Absolute research URL (canonical links, citations, structured data). `base` is the main site origin. */
-export const researchAbs = (base: string, p = "/") => (RESEARCH_ORIGIN ? RESEARCH_ORIGIN + p : base.replace(/\/+$/, "") + "/research" + rTail(p));
-export const researchUrl = (p = "/") => researchAbs(siteUrl("/"), p);
-
-/**
- * Sections still backed by fictional preview content (docs/STATUS.md B1–B13): research papers, trackers,
- * OSINT, knowledge base, editorial board, design concepts, app preview. OFF unless explicitly enabled, so a
- * production build never shows them. Local development sets NEXT_PUBLIC_SHOW_PREVIEW=true.
- */
-export const SHOW_PREVIEW = process.env.NEXT_PUBLIC_SHOW_PREVIEW === "true";
+const rTail = (p: string) => p === "/" ? "" : p;
+export const researchHref = (p = "/") => "/research" + rTail(p);
+export const rPath = researchHref;
+export const researchAbs = (base: string, p = "/") => base.replace(/\/+$/, "") + researchHref(p);
+export const researchUrl = (p = "/") => siteUrl(researchHref(p));
 
 /**
  * A main-site link that also works from research.forumstrategic.com: absolute when a separate research host
@@ -51,3 +38,5 @@ export const SHOW_PREVIEW = process.env.NEXT_PUBLIC_SHOW_PREVIEW === "true";
  * Same-origin absolute links still navigate client-side on www.
  */
 export const siteHref = (path: string) => (RESEARCH_ORIGIN && path.startsWith("/") ? siteUrl(path) : path);
+
+export const contentHref=(a:{slug:string;publicationKind?:string})=>`/${a.publicationKind==="research"?"research":a.publicationKind==="report"?"reports":"articles"}/${a.slug}`;

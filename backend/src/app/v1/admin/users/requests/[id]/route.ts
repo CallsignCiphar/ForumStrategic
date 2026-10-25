@@ -1,0 +1,3 @@
+import {z} from 'zod';import {api} from '@/server/route';import {requireUser} from '@/server/session';import {body,ok} from '@/server/http';import {ReviewDeletion,deletionReview,reviewDeletion} from '@/server/account-requests';import {limit} from '@/server/rate-limit';
+export const GET=api<{id:string}>(async(req,{params})=>ok(await deletionReview(await requireUser(req,'users.edit'),z.uuid().parse(params.id))));
+export const POST=api<{id:string}>(async(req,{params})=>{const u=await requireUser(req,'users.edit');await limit('deletion-review:'+u.id,30,3600);return ok(await reviewDeletion(req,u,z.uuid().parse(params.id),await body(req,ReviewDeletion)));});

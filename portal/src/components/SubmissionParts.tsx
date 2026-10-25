@@ -4,7 +4,7 @@ import { fmtDateTime, SITE_URL } from "@/lib/api";
 
 export type SubView = {
   id: string; code: string; type: string; title: string; abstract: string; areaTopic: string; areaSub: string | null; keywords: string[];
-  status: string; currentVersion: number; submittedAt: string | null; createdAt: string; access: string;
+  status: string; currentVersion: number; editRevision:number; submittedAt: string | null; createdAt: string; access: string;
   author: { name: string; email: string } | null; editor: { name: string } | null; editorId?: string | null;
   versions: { version: number; body: string; coverNote?: string | null; createdAt: string }[];
   reviews: { label?: string; id?: string; reviewerName?: string; reviewerEmail?: string; reviewerId?: string; status?: string; version: number; recommendation: string | null; commentsToAuthor: string | null; commentsToEditor?: string | null; submittedAt: string | null; dueAt?: string | null }[];

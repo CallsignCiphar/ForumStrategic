@@ -1,0 +1,21 @@
+{
+  "at": "2026-10-18T07:39:08.679804+00:00",
+  "environment": "isolated local clone",
+  "viewports": [
+    "1440x1000",
+    "375x500"
+  ],
+  "coverage": [
+    "sign in plus MFA",
+    "invalid title blocks confirmation and focuses error summary",
+    "complete manuscript submits through preview",
+    "missing withdrawal reason blocked and field focused",
+    "valid article withdrawal returns to editable draft",
+    "phone editor actions remain within bottom viewport with 44px targets",
+    "no horizontal overflow at375px"
+  ],
+  "fixtureCleaned": true,
+  "archiveRows": 421,
+  "archiveChecksumUnchanged": true,
+  "productionChanged": false
+}

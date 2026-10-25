@@ -1,0 +1,8 @@
+{
+  "at": "2026-10-20T21:39:42.776Z",
+  "passed": 62,
+  "archiveRows": 421,
+  "archiveChecksumUnchanged": true,
+  "productionChanged": false,
+  "scope": "Real uploads, private/exact-version denial, rich CMS save/preview/publication, frozen public snapshot, source-linked citations, image downloads, contributor submission and missing-source rejection."
+}

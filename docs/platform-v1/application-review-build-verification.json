@@ -1,0 +1,25 @@
+{
+  "checkedAt": "2026-10-18T12:36:52.636549+00:00",
+  "productionChanged": false,
+  "builds": {
+    "backend": "passed",
+    "frontend": "passed"
+  },
+  "typechecks": [
+    "backend",
+    "frontend",
+    "portal",
+    "cms"
+  ],
+  "suites": {
+    "applicationReview": 93,
+    "applicationFiles": 50,
+    "roleApplications": 60,
+    "editorial": 92,
+    "readership": 257
+  },
+  "archiveUnchanged": 421,
+  "browserFixtureCleaned": true,
+  "allowIndexing": false,
+  "showPreview": false
+}

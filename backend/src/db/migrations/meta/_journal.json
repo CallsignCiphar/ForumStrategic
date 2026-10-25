@@ -57,6 +57,412 @@
       "when": 1791476194538,
       "tag": "0007_post_presence",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1792234468142,
+      "tag": "0008_newsroom_locations",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1792235090415,
+      "tag": "0009_platform_identity",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1792235486953,
+      "tag": "0010_invitations_mfa_recovery",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1792236812396,
+      "tag": "0011_submission_documents",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1792237113037,
+      "tag": "0012_contributor_media_privacy",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1792238147830,
+      "tag": "0013_private_documents",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1792238428963,
+      "tag": "0014_location_search_context",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "7",
+      "when": 1792240001175,
+      "tag": "0015_published_editorial_metadata",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1792241104794,
+      "tag": "0016_account_email_change",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1792241320672,
+      "tag": "0017_login_failure_window",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1792241494383,
+      "tag": "0018_application_id_retention",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1792241846338,
+      "tag": "0019_role_upgrade_applications",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1792242307007,
+      "tag": "0020_account_availability",
+      "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1792243110376,
+      "tag": "0021_permanent_account_bans",
+      "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "7",
+      "when": 1792249367409,
+      "tag": "0022_featured_placements",
+      "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1792252724828,
+      "tag": "0023_globe_editorial_settings",
+      "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1792254247539,
+      "tag": "0024_newsroom_editorial_tools",
+      "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1792256612229,
+      "tag": "0025_dynamic_taxonomy",
+      "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1792258190270,
+      "tag": "0026_taxonomy_tags",
+      "breakpoints": true
+    },
+    {
+      "idx": 27,
+      "version": "7",
+      "when": 1792258943608,
+      "tag": "0027_account_administration",
+      "breakpoints": true
+    },
+    {
+      "idx": 28,
+      "version": "7",
+      "when": 1792305549809,
+      "tag": "0028_submission_lifecycle",
+      "breakpoints": true
+    },
+    {
+      "idx": 29,
+      "version": "7",
+      "when": 1792306255583,
+      "tag": "0029_research_review_controls",
+      "breakpoints": true
+    },
+    {
+      "idx": 30,
+      "version": "7",
+      "when": 1792307434415,
+      "tag": "0030_workspace_notifications",
+      "breakpoints": true
+    },
+    {
+      "idx": 31,
+      "version": "7",
+      "when": 1792309246182,
+      "tag": "0031_research_publication_metadata",
+      "breakpoints": true
+    },
+    {
+      "idx": 32,
+      "version": "7",
+      "when": 1792310996462,
+      "tag": "0032_research_retractions",
+      "breakpoints": true
+    },
+    {
+      "idx": 33,
+      "version": "7",
+      "when": 1792311821709,
+      "tag": "0033_coauthor_consent",
+      "breakpoints": true
+    },
+    {
+      "idx": 34,
+      "version": "7",
+      "when": 1792314280744,
+      "tag": "0034_id_verification_cards",
+      "breakpoints": true
+    },
+    {
+      "idx": 35,
+      "version": "7",
+      "when": 1792315716968,
+      "tag": "0035_browser_security_notices",
+      "breakpoints": true
+    },
+    {
+      "idx": 36,
+      "version": "7",
+      "when": 1792316692113,
+      "tag": "0036_unified_inbox",
+      "breakpoints": true
+    },
+    {
+      "idx": 37,
+      "version": "7",
+      "when": 1792317295753,
+      "tag": "0037_inbox_delivery_state",
+      "breakpoints": true
+    },
+    {
+      "idx": 38,
+      "version": "7",
+      "when": 1792318527871,
+      "tag": "0038_advertising_bookings",
+      "breakpoints": true
+    },
+    {
+      "idx": 39,
+      "version": "7",
+      "when": 1792320059814,
+      "tag": "0039_advertising_measurement",
+      "breakpoints": true
+    },
+    {
+      "idx": 40,
+      "version": "7",
+      "when": 1792322496704,
+      "tag": "0040_readership_analytics",
+      "breakpoints": true
+    },
+    {
+      "idx": 41,
+      "version": "7",
+      "when": 1792323807734,
+      "tag": "0041_readership_session_starts",
+      "breakpoints": true
+    },
+    {
+      "idx": 42,
+      "version": "7",
+      "when": 1792324917996,
+      "tag": "0042_readership_exact_first_week",
+      "breakpoints": true
+    },
+    {
+      "idx": 43,
+      "version": "7",
+      "when": 1792325818253,
+      "tag": "0043_application_review_context",
+      "breakpoints": true
+    },
+    {
+      "idx": 44,
+      "version": "7",
+      "when": 1792327069933,
+      "tag": "0044_activity_log_context",
+      "breakpoints": true
+    },
+    {
+      "idx": 45,
+      "version": "7",
+      "when": 1792329147284,
+      "tag": "0045_email_template_context",
+      "breakpoints": true
+    },
+    {
+      "idx": 46,
+      "version": "7",
+      "when": 1792330893383,
+      "tag": "0046_video_catalogue",
+      "breakpoints": true
+    },
+    {
+      "idx": 47,
+      "version": "7",
+      "when": 1792334621219,
+      "tag": "0047_page_cms",
+      "breakpoints": true
+    },
+    {
+      "idx": 48,
+      "version": "7",
+      "when": 1792340464613,
+      "tag": "0048_workspace_views",
+      "breakpoints": true
+    },
+    {
+      "idx": 49,
+      "version": "7",
+      "when": 1792344001831,
+      "tag": "0049_media_versions",
+      "breakpoints": true
+    },
+    {
+      "idx": 50,
+      "version": "7",
+      "when": 1792347198892,
+      "tag": "0050_profile_details",
+      "breakpoints": true
+    },
+    {
+      "idx": 51,
+      "version": "7",
+      "when": 1792348920089,
+      "tag": "0051_invitation_completion",
+      "breakpoints": true
+    },
+    {
+      "idx": 52,
+      "version": "7",
+      "when": 1792350207919,
+      "tag": "0052_role_colors",
+      "breakpoints": true
+    },
+    {
+      "idx": 53,
+      "version": "7",
+      "when": 1792352508554,
+      "tag": "0053_account_data_requests",
+      "breakpoints": true
+    },
+    {
+      "idx": 54,
+      "version": "7",
+      "when": 1792355806176,
+      "tag": "0054_content_recovery",
+      "breakpoints": true
+    },
+    {
+      "idx": 55,
+      "version": "7",
+      "when": 1792356199433,
+      "tag": "0055_newsroom_recovery",
+      "breakpoints": true
+    },
+    {
+      "idx": 56,
+      "version": "7",
+      "when": 1792356623089,
+      "tag": "0056_publication_updates",
+      "breakpoints": true
+    },
+    {
+      "idx": 57,
+      "version": "7",
+      "when": 1792357374382,
+      "tag": "0057_publication_editing",
+      "breakpoints": true
+    },
+    {
+      "idx": 58,
+      "version": "7",
+      "when": 1792358156519,
+      "tag": "0058_manuscript_editor_history",
+      "breakpoints": true
+    },
+    {
+      "idx": 59,
+      "version": "7",
+      "when": 1792361107216,
+      "tag": "0059_report_numbers",
+      "breakpoints": true
+    },
+    {
+      "idx": 60,
+      "version": "7",
+      "when": 1792363445094,
+      "tag": "0060_public_search",
+      "breakpoints": true
+    },
+    {
+      "idx": 61,
+      "version": "7",
+      "when": 1792364722820,
+      "tag": "0061_publication_share_images",
+      "breakpoints": true
+    },
+    {
+      "idx": 62,
+      "version": "7",
+      "when": 1792365598779,
+      "tag": "0062_public_redirects",
+      "breakpoints": true
+    },
+    {
+      "idx": 63,
+      "version": "7",
+      "when": 1792367266020,
+      "tag": "0063_staff_session_limit",
+      "breakpoints": true
+    },
+    {
+      "idx": 64,
+      "version": "7",
+      "when": 1792368185918,
+      "tag": "0064_email_delivery_feedback",
+      "breakpoints": true
+    },
+    {
+      "idx": 65,
+      "version": "7",
+      "when": 1792368881560,
+      "tag": "0065_background_job_health",
+      "breakpoints": true
     }
   ]
 }

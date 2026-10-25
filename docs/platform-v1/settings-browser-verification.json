@@ -1,0 +1,161 @@
+{
+  "checkedAt": "2026-10-18T13:26:26.208Z",
+  "phone": [
+    {
+      "group": "general",
+      "h1": "Settings",
+      "smallButtons": [],
+      "sw": 360,
+      "w": 375
+    },
+    {
+      "group": "research",
+      "h1": "Settings",
+      "smallButtons": [],
+      "sw": 360,
+      "w": 375
+    },
+    {
+      "group": "integrations",
+      "h1": "Settings",
+      "smallButtons": [],
+      "sw": 360,
+      "w": 375
+    },
+    {
+      "group": "security",
+      "h1": "Settings",
+      "smallButtons": [],
+      "sw": 360,
+      "w": 375
+    },
+    {
+      "group": "retention",
+      "h1": "Settings",
+      "smallButtons": [],
+      "sw": 360,
+      "w": 375
+    },
+    {
+      "group": "maintenance",
+      "h1": "Settings",
+      "smallButtons": [],
+      "sw": 360,
+      "w": 375
+    },
+    {
+      "group": "consent",
+      "h1": "Settings",
+      "smallButtons": [],
+      "sw": 360,
+      "w": 375
+    },
+    {
+      "group": "institution_domains",
+      "h1": "Settings",
+      "smallButtons": [],
+      "sw": 360,
+      "w": 375
+    },
+    {
+      "group": "email",
+      "h1": "Settings",
+      "smallButtons": [],
+      "sw": 375,
+      "w": 375
+    }
+  ],
+  "narrow": [
+    {
+      "group": "general",
+      "activeVisible": true,
+      "scrollWidth": 305,
+      "smallControls": 0,
+      "width": 320
+    },
+    {
+      "group": "research",
+      "activeVisible": true,
+      "scrollWidth": 305,
+      "smallControls": 0,
+      "width": 320
+    },
+    {
+      "group": "integrations",
+      "activeVisible": true,
+      "scrollWidth": 305,
+      "smallControls": 0,
+      "width": 320
+    },
+    {
+      "group": "security",
+      "activeVisible": true,
+      "scrollWidth": 305,
+      "smallControls": 0,
+      "width": 320
+    },
+    {
+      "group": "retention",
+      "activeVisible": true,
+      "scrollWidth": 305,
+      "smallControls": 0,
+      "width": 320
+    },
+    {
+      "group": "maintenance",
+      "activeVisible": true,
+      "scrollWidth": 305,
+      "smallControls": 0,
+      "width": 320
+    },
+    {
+      "group": "consent",
+      "activeVisible": true,
+      "scrollWidth": 305,
+      "smallControls": 0,
+      "width": 320
+    },
+    {
+      "group": "institution_domains",
+      "activeVisible": true,
+      "scrollWidth": 305,
+      "smallControls": 0,
+      "width": 320
+    },
+    {
+      "group": "email",
+      "activeVisible": true,
+      "scrollWidth": 305,
+      "smallControls": 0,
+      "width": 320
+    }
+  ],
+  "checks": [
+    "Anonymous direct URL preserves query through sign-in and MFA",
+    "Unsaved navigation opens confirmation; Escape preserves draft and restores trigger",
+    "Template validation, preview, save and own-account test delivery",
+    "Competing save rejected; unsaved text preserved; reload recovery",
+    "Multiline institution-domain save",
+    "Cookie version bump re-prompts an open public page",
+    "Maintenance shown publicly; admin remains usable; restoring mode restores public latest",
+    "Local API outage preserves template and retry succeeds",
+    "Non-super account with settings.manage completes MFA but direct settings returns404 and settings navigation is absent"
+  ],
+  "figma": "Existing Figma tab reports debugger unattached; maintenance frame comparison pending",
+  "productionFollowup": {
+    "checkedAt": "2026-10-18T13:45:36.981556+00:00",
+    "signInAndMfa": true,
+    "narrowSettingsTabs": true,
+    "maximum100CharacterBrand": {
+      "width": 320,
+      "headerHeight": 60,
+      "nameHeight": 30.78125,
+      "horizontalOverflow": false
+    },
+    "fixturesRemoved": true
+  },
+  "remaining": [
+    "Direct Figma maintenance-frame comparison: existing Chrome design tab could not be inspected.",
+    "Browser Back unsaved-navigation behavior remains a whole-platform Q02 gate; in-app links and reload protection tested."
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "checks": 102,
+  "archiveRowsUnchanged": 421,
+  "archiveChecksumUnchanged": true,
+  "coverage": [
+    "permission/MFA/rank/self/CSRF denial",
+    "read-only impact preview",
+    "impact changes and concurrent bans",
+    "session and token invalidation",
+    "Gmail dots/plus/googlemail aliases blocked",
+    "default no notification and explicit notification",
+    "sole-author removal and scheduling cancellation",
+    "co-author preservation and subsequent last-author removal",
+    "original publication snapshot retained",
+    "private reassignment flags",
+    "legacy publish/edit/restore bypass denied",
+    "removed records restricted to Super Admin",
+    "public HTML/API 410 and original content absent",
+    "unrelated publication and all archive rows unchanged"
+  ],
+  "checkedAt": "2026-10-18T18:37:29.454225+00:00",
+  "mode": "isolated local development API4011",
+  "productionChanged": false
+}

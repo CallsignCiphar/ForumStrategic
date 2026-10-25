@@ -1,0 +1,25 @@
+{
+  "date": "2026-10-19",
+  "environment": "Local production builds; disposable fixtures only",
+  "checks": [
+    "Shared contributor/CMS editor: pull quotes, callouts, stable source IDs and renumbering, safe external/internal links, galleries with per-image caption and credit, infographic upload/download and consent-aware YouTube/X blocks.",
+    "Semantic Word/Docs HTML paste preserves emphasis/lists/headings, removes unsafe styling and remote images. Native clipboard PNG invokes protected upload and alt-text focus.",
+    "Narrow 320x500 dialogs: scrollable content, visible bottom actions, keyboard Tab/Shift-Tab wrap, unsaved image dismissal and editor focus restoration.",
+    "Saved publication preview uses real publication layout, private images, citations, desktop/mobile document modes and 1200x630 share artwork.",
+    "Submit preview keeps legal confirmation mandatory; failed/unauthorized/stale preview cannot enable submission. Legal acceptance was tested through isolated API fixtures.",
+    "After asynchronous save, closing preview returns focus to Preview; final rebuilt browser recheck passed.",
+    "Public reader phone layout, gallery/source links and consent withdrawal; source bold paragraph remains a paragraph in new publications.",
+    "Existing CMS shared editor and block preview compatibility verified; standalone CMS password login is not claimed by this receipt."
+  ],
+  "archive": {
+    "rows": 421,
+    "checksumUnchanged": true
+  },
+  "fixtureCleanup": "Completed, including uploaded fixture media and private credential section",
+  "remaining": [
+    "Native OS drag/drop, physical/cross-browser, complete Figma state comparisons and whole-platform user stories remain Q01-Q03.",
+    "P06 replaces the existing public/share artwork design; preview deliberately uses the same renderer as publication.",
+    "Actual first-draft-create then preview route transition and provider-outage retry remain whole-platform Q02 checks."
+  ],
+  "productionChanged": false
+}

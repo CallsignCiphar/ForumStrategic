@@ -1,0 +1,13 @@
+{
+  "at": "2026-10-22T19:37:07.314Z",
+  "passed": 180,
+  "productionChanged": false,
+  "coverage": [
+    "all optional categories default off",
+    "boolean-only strict cookie schema, malformed and duplicate cookie denial",
+    "12-calendar-month expiry including leap years",
+    "version changes and expired records require a new choice",
+    "no identifiers, HTTPS Secure, SameSite=Lax, root path",
+    "frontend consent version matches legal version"
+  ]
+}

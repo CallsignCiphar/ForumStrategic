@@ -1,3 +1,4 @@
+import { readablePost } from "@/server/post-access";
 import { and, eq, gt, ne, sql } from "drizzle-orm";
 import { z } from "zod";
 import { db, schema } from "@/db/client";
@@ -13,6 +14,7 @@ const PRESENCE_TTL_MS = 45_000;
 export const POST = api<P>(async (req, { params }) => {
   const u = await requireUser(req, "cms.access");
   const postId = z.string().uuid().parse(params.id);
+  await readablePost(u,postId);
   const pp = schema.postPresence;
   // A heartbeat after a gap counts as a fresh arrival (so someone who left and came back queues behind current editors).
   const [me] = await db.insert(pp).values({ postId, userId: u.id })

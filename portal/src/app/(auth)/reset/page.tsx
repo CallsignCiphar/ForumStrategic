@@ -19,7 +19,7 @@ function ResetForm() {
   return (
     <>
       <h2>Choose a new password</h2>
-      <form className="form" onSubmit={submit}>
+      <form method="post" className="form" onSubmit={submit}>
         {err && <p className="alert alert-error" role="alert">{err}</p>}
         <label>New password<input type="password" name="password" autoComplete="new-password" minLength={10} maxLength={128} required /></label>
         <button className="btn btn-primary btn-block" type="submit" disabled={!token}>Set password</button>

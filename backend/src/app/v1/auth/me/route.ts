@@ -9,5 +9,6 @@ export const GET = api(async (req) => {
   const u = await getUser(req);
   if (!u) return ok({ user: null });
   const [profile] = await db.select().from(schema.profiles).where(eq(schema.profiles.userId, u.id)).limit(1);
-  return ok({ user: { ...publicUser(u), mfaPending: u.mfaEnabled && !u.mfaPassed }, profile: profile ?? null });
+  const applications = await db.select({id:schema.contributorApplications.id,track:schema.contributorApplications.track,status:schema.contributorApplications.status}).from(schema.contributorApplications).where(eq(schema.contributorApplications.userId,u.id));
+  return ok({ user: { ...publicUser(u), mfaPending: u.mfaEnabled && !u.mfaPassed }, profile: profile ?? null, applications });
 });

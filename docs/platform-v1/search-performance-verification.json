@@ -1,0 +1,73 @@
+{
+  "passed": true,
+  "indexDocuments": 50000,
+  "measured": "Full localhost API response including SQL ranking/facets and JSON; warm query index, 450-word synthetic public documents; excludes rebuilding the projection.",
+  "samples": 100,
+  "p50Ms": 159.67,
+  "p95Ms": 232.04,
+  "maxMs": 241.71,
+  "byScenario": [
+    {
+      "scenario": "broad relevance",
+      "p50": 196.46,
+      "p95": 210.88,
+      "max": 210.88
+    },
+    {
+      "scenario": "multi-term relevance",
+      "p50": 203.01,
+      "p95": 217.6,
+      "max": 217.6
+    },
+    {
+      "scenario": "newest",
+      "p50": 182.94,
+      "p95": 194.53,
+      "max": 194.53
+    },
+    {
+      "scenario": "most-read",
+      "p50": 232.04,
+      "p95": 241.71,
+      "max": 241.71
+    },
+    {
+      "scenario": "filtered year",
+      "p50": 142.54,
+      "p95": 149.68,
+      "max": 149.68
+    },
+    {
+      "scenario": "filtered author",
+      "p50": 152.98,
+      "p95": 159.67,
+      "max": 159.67
+    },
+    {
+      "scenario": "single match",
+      "p50": 16.13,
+      "p95": 20.56,
+      "max": 20.56
+    },
+    {
+      "scenario": "zero results",
+      "p50": 16.24,
+      "p95": 20.88,
+      "max": 20.88
+    },
+    {
+      "scenario": "spelling recovery",
+      "p50": 206.44,
+      "p95": 209.96,
+      "max": 209.96
+    },
+    {
+      "scenario": "grouped overlay",
+      "p50": 137.66,
+      "p95": 142.17,
+      "max": 142.17
+    }
+  ],
+  "archiveUnchanged": true,
+  "productionChanged": false
+}

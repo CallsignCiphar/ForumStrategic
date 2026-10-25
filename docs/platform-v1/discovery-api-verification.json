@@ -1,0 +1,8 @@
+{
+  "checkedAt": "2026-10-21T19:23:28.547Z",
+  "checks": 330,
+  "archiveRows": 421,
+  "archiveChecksumUnchanged": true,
+  "productionChanged": false,
+  "scope": "Sitemap index/per-type/current-public XML;48-hour News bounds;RSS summaries/original dates/retractions;Scholar institutions/DOI/ISSN;pagination/filter canonicals;disabled indexing/private robots rules;Super Admin/MFA/CSRF/strict redirect validation/CAS/retries/concurrency/fresh revocation/current-public destination guards."
+}

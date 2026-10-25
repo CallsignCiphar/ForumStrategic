@@ -1,3 +1,5 @@
+import {headers} from "next/headers";
+import "@psf/editor/styles.css";
 import type { Metadata, Viewport } from "next";
 import { Inter, Source_Serif_4 } from "next/font/google";
 import { ToastProvider } from "@/components/Toast";
@@ -15,7 +17,8 @@ export const metadata: Metadata = {
 };
 export const viewport: Viewport = { themeColor: "#1c2c59" };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  await headers(); // Every HTML document must receive a fresh CSP nonce.
   return (
     <html lang="en-GB" className={`${serif.variable} ${sans.variable}`}>
       <body>

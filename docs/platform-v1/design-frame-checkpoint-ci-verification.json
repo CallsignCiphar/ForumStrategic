@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-10-21T04:51:50.538482+00:00",
+  "passed": true,
+  "implementationCommit": "d1cfc04c3e1121bf69f461b87c3794c358128590",
+  "branch": "Yaseen/platform-v1",
+  "pullRequest": "https://github.com/yaseenayub97/ForumStrategic/pull/1",
+  "runs": [
+    {
+      "event": "push",
+      "runId": 39545618109,
+      "url": "https://github.com/yaseenayub97/ForumStrategic/actions/runs/39545618109",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "name": "verify",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/yaseenayub97/ForumStrategic/actions/runs/39545618109/job/119043004443"
+        },
+        {
+          "name": "containers (portal)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/yaseenayub97/ForumStrategic/actions/runs/39545618109/job/119043004562"
+        },
+        {
+          "name": "containers (frontend)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/yaseenayub97/ForumStrategic/actions/runs/39545618109/job/119043004592"
+        },
+        {
+          "name": "containers (backend)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/yaseenayub97/ForumStrategic/actions/runs/39545618109/job/119043004722"
+        },
+        {
+          "name": "containers (cms)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/yaseenayub97/ForumStrategic/actions/runs/39545618109/job/119043004726"
+        },
+        {
+          "name": "PSF required checks",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/yaseenayub97/ForumStrategic/actions/runs/39545618109/job/119043967191"
+        }
+      ]
+    },
+    {
+      "event": "pull_request",
+      "runId": 39545622589,
+      "url": "https://github.com/yaseenayub97/ForumStrategic/actions/runs/39545622589",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "name": "containers (frontend)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/yaseenayub97/ForumStrategic/actions/runs/39545622589/job/119043018806"
+        },
+        {
+          "name": "containers (cms)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/yaseenayub97/ForumStrategic/actions/runs/39545622589/job/119043019081"
+        },
+        {
+          "name": "containers (backend)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/yaseenayub97/ForumStrategic/actions/runs/39545622589/job/119043019148"
+        },
+        {
+          "name": "containers (portal)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/yaseenayub97/ForumStrategic/actions/runs/39545622589/job/119043019295"
+        },
+        {
+          "name": "verify",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/yaseenayub97/ForumStrategic/actions/runs/39545622589/job/119043019455"
+        },
+        {
+          "name": "PSF required checks",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/yaseenayub97/ForumStrategic/actions/runs/39545622589/job/119044164301"
+        }
+      ]
+    }
+  ],
+  "acceptedSourceEntries": 114,
+  "intentionalOverride": 1,
+  "openSourceEntries": 16,
+  "scopeNote": "The exact auth/media implementation passes both six-job CI runs. The follow-up changes only evidence/receipts and keeps product source identical. No main/staging merge or VPS rollout.",
+  "previousVerifiedCheckpoints": [
+    {
+      "commit": "5d3a696e5bd330fd48ae70d17d631d1dabd53a9e",
+      "pushRun": 39541018560,
+      "pullRequestRun": 39541023005,
+      "scope": "application/overview implementation;104 accepted/1 override/26 Open at that checkpoint"
+    },
+    {
+      "commit": "323a9e356a03ab7c8a45982b90c61fe371beb381",
+      "pushRun": 39525504411,
+      "pullRequestRun": 39525511690,
+      "scope": "research/public/notification implementation;98 accepted/1 override/32 Open at that checkpoint"
+    }
+  ],
+  "productionChanged": false,
+  "indexingEnabled": false,
+  "previewEnabled": false
+}

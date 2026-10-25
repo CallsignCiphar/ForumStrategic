@@ -1,0 +1,1 @@
+import {api} from '@/server/route';import {ok,body} from '@/server/http';import {requireUser} from '@/server/session';import {orderVideos,VideoOrder} from '@/server/videos';export const POST=api(async req=>{const actor=await requireUser(req,'cms.publish');await orderVideos(req,actor,await body(req,VideoOrder));return ok({ok:true});});

@@ -1,0 +1,32 @@
+{
+  "at": "2026-10-18T22:21:40.664445+00:00",
+  "environment": "isolated local production builds; psf_platform_v1, Mailpit, ClamAV",
+  "viewports": [
+    "1280x720 in-app browser",
+    "375px real preview iframe",
+    "375x500 Chrome",
+    "320x500 Chrome"
+  ],
+  "checks": [
+    "Actual password/MFA sign-in; contributor direct Admin URL denied",
+    "Real replacement PDF chosen through browser file picker, uploaded and scanned; page count derives from PDF",
+    "Save creates a private edition; public file remains unchanged until reviewed publication",
+    "Publication retains original date/number/address and exposes the replacement PDF",
+    "Version comparison offers protected original and working PDF links with correct singular/plural page counts",
+    "Restore creates private version4 with original1-page PDF while approved public3-page PDF stays live",
+    "First-page cover loads at1240x1754; desktop content width matches1280px viewport",
+    "Metadata, download/cite/share controls and cover fit375/320px phone layouts",
+    "Citation APA/RIS includes report number; copy feedback and close-focus restoration pass",
+    "Short500px citation sheet keeps copy and close controls visible",
+    "Full executive summary appears in its ivory box without duplicate report header text",
+    "Final private preview shows restored1-page metadata and disabled citation control"
+  ],
+  "fixturesRemoved": true,
+  "archiveRows": 421,
+  "archiveChecksumUnchanged": true,
+  "productionChanged": false,
+  "screenshotsShared": false,
+  "limits": [
+    "Full Figma state matrix, cross-browser and release gates remain Q01-Q08."
+  ]
+}

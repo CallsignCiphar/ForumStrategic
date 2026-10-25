@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-10-19T16:57:04.768408+00:00",
+  "freshUntil": "2026-10-20T16:57:04.768408+00:00",
+  "environment": "isolated-local-production-builds",
+  "authority": "supplied-Figma-vector-real-browser-and-builds",
+  "status": "scoped-layout-verified-functional-handoff-pending",
+  "accepted": [
+    "850px chooser, source19px serif descriptions and both44px green actions; desktop and real Firefox375x500 bottom-action checks.",
+    "640px signup card, progress rules outside the card in stable loading markup, correct heading/category order, full-width name fields and described2–50-character hints.",
+    "Desktop normal inputs are14px/44px; phone inputs16px; error/OTP-specific selectors can override the shared base.",
+    "Grouped expertise disclosure supports five selections, disables other unselected items at the limit, retains readable selected labels and allows keyboard continuation to Institution.",
+    "375-to320px phone reflow and short-screen scrolling remain readable. Final phone step numbers/labels align evenly and native meter is normalized.",
+    "Shared valid reset frame retains explicit labels, described hint and640px/44px field dimensions without any browser credential entry."
+  ],
+  "implementedNotYetBrowserAccepted": [
+    "After a successful OTP, application-load failure retries the verified application instead of posting the consumed code again; pending photo is retained.",
+    "OTP invalid-state borders and64px desktop/48px phone cells corrected; actual OTP variants still need credential/terms handoff."
+  ],
+  "manualStep": {
+    "status": "signup_credential_otp_terms_pending_reset_completed",
+    "reason": "Human password reset completed and independently verified; see auth-links-browser-verification.json. Separate signup credential entry/OTP/terms acceptance has not been completed in the browser."
+  },
+  "builds": {
+    "websiteProduction": true,
+    "fourAppTypechecks": true,
+    "privateLogs": [
+      {
+        "path": "/tmp/psf-signup-final-build.log",
+        "sha256": "efbd1c13bd0916968555a499ac18198a8163694f6aecbf5424e73ccd2d436367"
+      },
+      {
+        "path": "/tmp/psf-signup-final-types.log",
+        "sha256": "ceed44b4d673d7c09d4857c0861fa7607befbb94d67f0cdd6e636b21723382e4"
+      }
+    ]
+  },
+  "captures": [
+    {
+      "privatePath": "/tmp/psf-auth-join-aligned-desktop.png",
+      "sha256": "bd56f905765d5c5b9014796b12266eddb05c735623c933bec788e2f0fdf8dfc2"
+    },
+    {
+      "privatePath": "/tmp/psf-auth-join-aligned-firefox375.png",
+      "sha256": "f06bfa09bfa68e56fa27fd3ec7d91e8f1d93393d0fa940005a852786f7aea081"
+    },
+    {
+      "privatePath": "/tmp/psf-auth-join-actions-firefox375.png",
+      "sha256": "c42aed1a70175398150484ef3708232e33c88391a82a2fd35c79ded4672955be"
+    },
+    {
+      "privatePath": "/tmp/psf-auth-account-aligned-desktop.png",
+      "sha256": "56495cc5e6c03468e6b93211df834e7f7b51808b7c367509c573216e5c9b6968"
+    },
+    {
+      "privatePath": "/tmp/psf-auth-expertise-limit-desktop.png",
+      "sha256": "6b0760acd585a93c16d4ba334d4a286f79ccc7c5a921fd1cd8e0d6393c11da56"
+    },
+    {
+      "privatePath": "/tmp/psf-auth-expertise-selected-firefox320.png",
+      "sha256": "6487fa01b7863cffe16a8a45e680dbe10f3c265cd266ecf650c0e5c4a80c2297"
+    },
+    {
+      "privatePath": "/tmp/psf-auth-signup-final-firefox320.png",
+      "sha256": "b59b15382691441429032b3af9ea4fa3de30837709987a8bb02b0bb0242ce06c"
+    },
+    {
+      "privatePath": "/tmp/psf-auth-signup-keyboard-firefox320.png",
+      "sha256": "387ba674fa0097e7d6fe650277390bcf9f2630802ce4a4d230de4daf1847f293"
+    },
+    {
+      "privatePath": "/tmp/psf-auth-shared-reset-final-desktop.png",
+      "sha256": "31843b20fa15339d38d0ed6166db12b09e044a7e479ae59be4edb827bf48d6c0"
+    }
+  ],
+  "remaining": [
+    "Complete real signup new-credential/OTP/terms browser story with required human handoff. The separate human reset story has passed and its disposable fixture is removed.",
+    "Actual OS selection of a local upload, dedicated unaccepted Figma variants and whole-platform physical-device/assistive-technology/performance/provider/staging/operations acceptance."
+  ],
+  "productionChanged": false,
+  "indexingEnabled": false,
+  "followup": {
+    "evidence": "application-sample-build-browser-verification.json",
+    "writingSample": "Implemented;109 production API/scanner checks plus desktop/real320/375px application stories pass. Graduated/professional reference variants accepted with exceptions in research-application-variants-verification.json. Fixtures removed;421 archive checksum unchanged. Human reset passed; signup/OTP/terms and OS file selection remain."
+  }
+}

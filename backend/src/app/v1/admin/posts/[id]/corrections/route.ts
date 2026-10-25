@@ -1,32 +1,24 @@
-import { eq, sql } from "drizzle-orm";
 import { z } from "zod";
-import { db, schema } from "@/db/client";
-import { bustLive } from "@/lib/live";
-import { audit } from "@/server/audit";
-import { body, notFound, ok } from "@/server/http";
+import { db } from "@/db/client";
 import { api } from "@/server/route";
-import { revalidateSite } from "@/server/revalidate";
+import { body, ok } from "@/server/http";
 import { requireUser } from "@/server/session";
+import { lockRoleManagement } from "@/server/role-management";
+import { mutablePost } from "@/server/post-access";
+import { assertPublicationAccess } from "@/server/publication-access";
+import { managePublicationInTransaction } from "@/server/publication-management";
+import { bustLive } from "@/lib/live";
+import { revalidateSite } from "@/server/revalidate";
 
-const Input = z.object({
-  kind: z.enum(["correction", "clarification", "update"]),
-  text: z.string().trim().min(10, "Describe what changed (at least 10 characters).").max(1500),
-});
-
-/**
- * Append a public, dated correction note to a post (Corrections policy). Notes are append-only:
- * there is deliberately no edit or delete, so the public record can't be quietly rewritten.
- */
-export const POST = api<{ id: string }>(async (req, { params }) => {
-  const u = await requireUser(req, "posts.edit");
-  const note = { at: new Date().toISOString(), ...(await body(req, Input)) };
-  const [p] = await db.update(schema.posts)
-    .set({ corrections: sql`${schema.posts.corrections} || ${JSON.stringify([note])}::jsonb`, updatedAt: new Date() })
-    .where(eq(schema.posts.id, z.string().uuid().parse(params.id)))
-    .returning({ slug: schema.posts.slug, corrections: schema.posts.corrections });
-  if (!p) throw notFound("Post not found.");
-  await audit(req, u, "post.correction_added", { type: "post", id: p.slug }, null, note);
-  bustLive();
-  await revalidateSite(["articles", `article:${p.slug}`]);
-  return ok({ corrections: p.corrections });
+/** Append-only public notes share the current-family, independent-editor and stale-version guards. */
+export const POST = api<{id:string}>(async(req,{params})=>{
+ const actor=await requireUser(req),id=z.uuid().parse(params.id);
+ const saved=await db.transaction(async tx=>{
+  const current=await lockRoleManagement(tx,actor,'account.self'),post=await mutablePost(tx,id,current);
+  await assertPublicationAccess(tx,current,post,'correct');
+  const input=await body(req,z.object({version:z.number().int().positive(),kind:z.enum(['correction','clarification','update']),text:z.string().trim().min(10).max(1500)}).strict());
+  return managePublicationInTransaction(tx,req,current,id,{action:'correct',version:input.version,kind:input.kind,note:input.text});
+ });
+ bustLive();await revalidateSite(['articles','home','topics','research',`article:${saved.slug}`]);
+ return ok({corrections:saved.corrections,version:saved.version});
 });

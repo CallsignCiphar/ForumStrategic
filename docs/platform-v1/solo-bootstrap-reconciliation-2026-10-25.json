@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "projectId": "psf",
+  "environment": "source-reconciliation",
+  "observedAt": "2026-10-25T18:10:43.976118+00:00",
+  "freshUntil": "2026-10-26T18:10:43.976118+00:00",
+  "authority": "Exact Git parent/blob comparisons, inspected conflicts and preserved dependency versions",
+  "confidence": "high_for_stated_source_scope",
+  "status": "healthy",
+  "scope": "Reconcile the owner-approved release bootstrap into v1 before staging. No application, build, CI, test, dependency or article file changed; no runtime deployment or launch acceptance.",
+  "featureParent": "b2eb6101eeda8d378b88b4d9e8f32d426c640362",
+  "mergedBootstrapMain": "0acd11bd5494d848b001b218f830e26d0a91639b",
+  "bootstrapPullRequest": 2,
+  "resolvedConflicts": 10,
+  "resolution": "Retained tested v1 overlap files after proving bootstrap security versions already match; imported four historical bootstrap documents. Expanded fresh-schema/API/performance/SEO CI retained.",
+  "unchangedPathSets": [
+    "backend",
+    "frontend",
+    "portal",
+    "cms",
+    "packages",
+    "shared",
+    "deploy",
+    ".github",
+    "tests",
+    "package.json",
+    "pnpm-lock.yaml",
+    "pnpm-workspace.yaml",
+    "articles"
+  ],
+  "bootstrapSecurityVersionsPreserved": true,
+  "importedHistoricalDocs": [
+    "docs/RELEASE-CONTROLLER.md",
+    "docs/release-controller-bootstrap-verification.json",
+    "docs/release-controller-security-verification.json",
+    "docs/release-controller-zod-verification-2026-10-25.json"
+  ],
+  "retainedGateFiles": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "sha256": "066bf81d417023937ba9b5b30e6eb0e91e3cc93737ede4a4145bd0a698ac5a6f"
+    },
+    {
+      "path": ".github/workflows/release.yml",
+      "sha256": "cf23af2085423cec59b04e3f9c1c408195d6f3d2a6de596196a40de8dd68beca"
+    },
+    {
+      "path": "deploy/coolify/release.mjs",
+      "sha256": "6ec68f9c2d4d9c6a504b4ff49bf855f1522ba656b6924d7f79d873aa843bf344"
+    },
+    {
+      "path": "deploy/coolify/staging-gate.mjs",
+      "sha256": "7df423bcfadf5c297175c51047ae813cd64e6004e7790ed3a19ab9e3bd191f73"
+    },
+    {
+      "path": "deploy/lighthouse/lighthouserc.cjs",
+      "sha256": "d5c4d2feaa4b33e43ed8dab7e862ee1732c0e387bfea6a5aa54ac0769f710bb6"
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "sha256": "1bf62d80ab7c2d3f13ba2e0e4aa42610b20bb39a90d09aadf97c425a176b575b"
+    }
+  ],
+  "localValidation": {
+    "frozenInstall": "passed",
+    "fourAppTypechecks": "passed",
+    "releaseControlTestsPassed": 8,
+    "evidenceTestsPassed": 5,
+    "sourceBoundary": "passed",
+    "newExactHeadCi": "Required after push before staging merge"
+  },
+  "productionChanged": false,
+  "automaticDeploymentEnabled": false,
+  "indexingEnabled": false,
+  "privacy": "Git/source metadata only; no credentials, prompts, private account records or runtime telemetry."
+}

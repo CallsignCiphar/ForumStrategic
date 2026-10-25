@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "checkedAt": "2026-10-18T14:22:56.208Z",
+  "checks": 249,
+  "archiveRowsUnchanged": 421,
+  "archiveChecksumUnchanged": true,
+  "productionChanged": false,
+  "coverage": [
+    "direct API/MFA/permission/CSRF denial",
+    "playlist pagination, featured order and compare-and-swap",
+    "hidden/future/unavailable/stale thumbnail denial",
+    "provider cache expiry retains independent staff visibility choices",
+    "strict social URL/handle/ownership validation and integration gates",
+    "fresh role after lock",
+    "actual provider parser with paginated transport fixtures and failure responses",
+    "public page has no pre-consent iframe"
+  ],
+  "pending": [
+    "Official account/key activation and real channel synchronization",
+    "Full Figma/cross-browser/staging gates"
+  ],
+  "scope": "API and direct HTTP checks; browser acceptance recorded separately."
+}

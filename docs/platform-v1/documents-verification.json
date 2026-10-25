@@ -1,0 +1,9 @@
+{
+  "at": "2026-10-17T12:54:40.415Z",
+  "passed": 100,
+  "scanner": "real local ClamAV; clean and EICAR paths",
+  "archiveRows": 421,
+  "archiveChecksumUnchanged": true,
+  "scope": "isolated psf_platform_v1",
+  "productionChanged": false
+}

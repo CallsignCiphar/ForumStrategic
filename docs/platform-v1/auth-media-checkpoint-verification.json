@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "checkedAt": "2026-10-21T04:41:10.594614+00:00",
+  "freshUntil": "2026-10-22T04:41:10.594614+00:00",
+  "baseRevision": "5d3a696e5bd330fd48ae70d17d631d1dabd53a9e",
+  "environment": "isolated-local production builds; loopback4010 vendor contract only for production login lockout",
+  "suites": [
+    {
+      "suite": "login-production-vendor-contract",
+      "checks": 56,
+      "passed": true,
+      "localLog": "/tmp/psf-media-final-login-production-api.log",
+      "logSha256": "edaa6b556c3e3934e5e3796a7b0e701257ffdaa818f387cf150816970726b5e3"
+    },
+    {
+      "suite": "invitations",
+      "checks": 146,
+      "passed": true,
+      "localLog": "/tmp/psf-media-final-invitations-api.log",
+      "logSha256": "bdc285c0cffabae45ea8485ea8327b3eca4024b12c4fd908ba1794ff0138bebc"
+    },
+    {
+      "suite": "videos-social",
+      "checks": 249,
+      "passed": true,
+      "localLog": "/tmp/psf-media-final-videos-api.log",
+      "logSha256": "40f3dedaedee7bfacd998ee071bff5c97356862fd9087d51ac60f5fb7a648b51"
+    },
+    {
+      "suite": "advertising",
+      "checks": 257,
+      "passed": true,
+      "localLog": "/tmp/psf-media-final-advertising-api.log",
+      "logSha256": "34cae6809e01b5a0e6d8871448dfeceecb6cd9faa2dec59c3d03cf3bb4a415e6"
+    }
+  ],
+  "apiAssertions": 708,
+  "workflowUnits": 11,
+  "allFourAppTypes": true,
+  "websiteProductionBuild": true,
+  "apiProductionBuild": true,
+  "currentPublicRoutes": {
+    "passed": true,
+    "checkedAt": "2026-10-21T04:34:19.232388+00:00",
+    "pages": 473,
+    "originalArticleUrls": 421,
+    "evidence": {
+      "path": "docs/platform-v1/public-route-verification.json",
+      "sha256": "9b4ba2519172606ae66cec3a01b5fcb4bceaaaba8ac179818c9b5ab88a0b9d25"
+    }
+  },
+  "cleanup": "auth-media-browser-cleanup-verification.json",
+  "knownOwnedBrowserUsers": 8,
+  "capturedMailRemoved": 17,
+  "design": {
+    "accepted": 114,
+    "intentionalOverride": 1,
+    "open": 16,
+    "original108Closed": 92
+  },
+  "remaining": "OWNER-INPUTS-2026-10-21.md",
+  "sourceArtifactBoundary": "Checked separately before commit",
+  "productionChanged": false,
+  "indexingEnabled": false,
+  "previewEnabled": false,
+  "apiBuildScope": "API source/build unchanged from the verified application checkpoint; production4000 remained fail-closed throughout the separate loopback4010 vendor-contract test.",
+  "implementationCi": {
+    "path": "docs/platform-v1/design-frame-checkpoint-ci-verification.json",
+    "sha256": "068e408df1ea15547323bdd405254bab179dcb55cbcf33897d5fae8b32e5799f"
+  }
+}

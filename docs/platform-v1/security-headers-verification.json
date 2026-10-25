@@ -1,0 +1,23 @@
+{
+  "checkedAt": "2026-10-22T19:37:07.156Z",
+  "passed": true,
+  "checks": 269,
+  "mode": "local production builds",
+  "productionChanged": false,
+  "coverage": [
+    "all three HTML apps hydrate with unique server-issued script nonces",
+    "request header spoofing cannot choose the nonce or policy",
+    "public, auth, real article and true404 documents carry security headers",
+    "protected previews preserve same-origin framing only",
+    "legacy content route redirects to a real guarded workspace",
+    "API/file policy uses runtime configured application origins",
+    "production policy has no unsafe-eval or inline script handlers",
+    "security.txt refuses absent or unsafe contacts; valid expiry and canonical format",
+    "indexing remains disabled"
+  ],
+  "externalGates": [
+    "owner-confirmed security disclosure contact",
+    "staging HTTPS/TLS/HSTS and domain preload checks",
+    "configured Turnstile and optional provider acceptance"
+  ]
+}

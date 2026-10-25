@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "checks": 150,
+  "productionChanged": false,
+  "archiveRowsUnchanged": 421,
+  "archiveChecksumUnchanged": true,
+  "coverage": [
+    "scoped role options, MFA, direct API, self/peer/rank and CSRF",
+    "atomic complete selection and newly required role-union profile fields",
+    "stale revision, simultaneous writes, identical retry and audit",
+    "legacy endpoints share union/freshness safeguards",
+    "six role colors, case-insensitive name uniqueness, system-role warning and self/last-admin guards",
+    "shared-role mutation validates every holder and revokes sessions",
+    "all-or-nothing deletion/reassignment with stable unrelated grants",
+    "private-safe previews, replacement version and holder/profile changes",
+    "permission revocation during waiting reads/assign/create/edit/delete/legacy actions"
+  ]
+}

@@ -20,16 +20,22 @@
   },
   "dependencies": {
     "@node-rs/argon2": "^2.2.2",
+    "@pdf-lib/fontkit": "1.1.1",
     "@psf/contracts": "workspace:*",
+    "@psf/site-content": "workspace:*",
     "drizzle-orm": "^0.45.3",
-    "next": "16.4.0",
-    "nodemailer": "^7.0.13",
+    "fflate": "0.8.3",
+    "maxmind": "5.0.7",
+    "next": "16.4.1",
+    "nodemailer": "^10.1.7",
     "otplib": "^13.5.0",
+    "pdf-lib": "1.17.1",
     "pg": "^8.23.1",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "sharp": "0.35.5",
-    "zod": "^4.6.5"
+    "svix": "^2.8.0",
+    "zod": "^4.6.6"
   },
   "devDependencies": {
     "@types/node": "^22",

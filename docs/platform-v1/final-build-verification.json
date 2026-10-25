@@ -1,0 +1,39 @@
+{
+  "checkedAt": "2026-10-19T02:38:51.488256+00:00",
+  "passed": true,
+  "environment": "Local production builds",
+  "applications": [
+    "backend",
+    "frontend",
+    "portal",
+    "cms"
+  ],
+  "checks": [
+    "Fresh production builds all four apps",
+    "Typechecks all four apps",
+    "Frontend rebuilt and typechecked again after runtime reduced-motion and entrance animation fixes"
+  ],
+  "logs": [
+    {
+      "path": "/tmp/psf-final-four-builds.log",
+      "sha256": "62368e3395244010a6d6f18609830c9c3cf172ada08c19b1b4662828f3af28e1",
+      "bytes": 16145
+    },
+    {
+      "path": "/tmp/psf-final-four-types.log",
+      "sha256": "c618c77d9969a81972208c5ccea22d6b10e88c84b27d9e3e175d520536a94d5b",
+      "bytes": 423
+    },
+    {
+      "path": "/tmp/psf-final-motion-build.log",
+      "sha256": "d4d7b418ec5bf1b35cbd4e8c7a5497c7d0713fdd922295aaf403b81b0c54db75",
+      "bytes": 4256
+    },
+    {
+      "path": "/tmp/psf-final-motion-types.log",
+      "sha256": "9b0a2e4d80b9685c9350efa02098d3657529e9caddd96b17488eb13d9af09e63",
+      "bytes": 100
+    }
+  ],
+  "productionChanged": false
+}

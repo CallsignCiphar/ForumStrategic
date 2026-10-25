@@ -1,293 +1,187 @@
 "use client";
+import {SocialLinks} from "./SocialLinks";
+import type {SocialChannel} from "@psf/contracts";
 
-import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowRight, ChevronDown, CloseIcon, MenuIcon, SearchIcon } from "./Icons";
-import { NavIcon } from "./NavIcon";
+import { ArrowRight, ChevronDown, Globe2, Menu, Search, X } from "lucide-react";
 import { openSearch } from "./SearchLauncher";
+import { ReaderTextSize } from "./ReaderTextSize";
 
-export type NavGroup = {
-  label: string;
-  href: string;
-  intro?: string;
-  count?: number;
-  featured?: { kicker: string; title: string; href: string; image: string | null; meta?: string; art?: "map" | "pulse" | "paper" };
-  children?: { label: string; href: string; description?: string; icon?: string; count?: number }[];
-  /** Multi-column mega panel (e.g. all topics with their sections). */
-  columns?: { label: string; href: string; count?: number; children: { label: string; href: string; icon?: string; count?: number }[] }[];
-  /** Extra path prefixes that count as "in this section". */
+type NavFeature = { kicker: string; title: string; href: string; image: string | null; imageSrcSet?:string; meta?: string; art?: "map" | "pulse" | "paper" };
+type NavItem = { label: string; href: string; description?: string; icon?: string; count?: number };
+export type NavGroup = NavItem & {
+  intro?: string; featured?: NavFeature; children?: NavItem[];
+  columns?: (NavItem & { children: NavItem[]; featured?: NavFeature })[];
   match?: string[];
 };
+const pathOf = (href: string) => href.startsWith("http") ? new URL(href).pathname.replace(/\/$/, "") || "/" : href;
+const isCurrent = (path: string, href: string) => { const p = pathOf(href); return path === p || (p !== "/" && path.startsWith(p + "/")); };
+const inGroup = (path: string, g: NavGroup) => (g.match || [g.href]).some((p) => isCurrent(path, p));
 
-const PORTAL = (process.env.NEXT_PUBLIC_PORTAL_URL || "http://localhost:3002").replace(/\/+$/, "");
-/** Compare by path only: menu links may be absolute (see siteHref) while usePathname() is relative. */
-const pathOf = (href: string) => (href.startsWith("http") ? new URL(href).pathname.replace(/\/$/, "") || "/" : href);
-const isCurrent = (pathname: string, href: string) => { const p = pathOf(href); return pathname === p || (p !== "/" && pathname.startsWith(p + "/")); };
-const inGroup = (pathname: string, g: NavGroup) => (g.match ? g.match.some((m) => isCurrent(pathname, m)) : isCurrent(pathname, g.href));
-const OPEN_DELAY = 110;
-const CLOSE_DELAY = 220;
-
-/** Slim header with hover mega-panels: each section shows its parts, their size, and a story to start with. */
-/** `home` is the main site's absolute address, so the logo leads home from research.forumstrategic.com too. */
-export function Header({ nav, home = "/" }: { nav: NavGroup[]; editionLabel?: string; home?: string }) {
-  const pathname = usePathname() ?? "/";
+export type HeaderCopy={utilityLeft:{label:string;href:string}[];utilityRight:{label:string;href:string}[];writeLabel:string;signInLabel:string;dashboardLabel:string};
+export function Header({ logo,logoSrcSet,copy,nav, home = "/", date,siteName="Pakistan Strategic Forum",social=[] }: { logo?:string;logoSrcSet?:string;copy?:HeaderCopy;nav: NavGroup[]; home?: string; date?: string;siteName?:string;social?:SocialChannel[] }) {
+  const pathname = usePathname() || "/";
+  const query = useSearchParams()?.toString() || "";
   const [open, setOpen] = useState<string | null>(null);
-  const [dir, setDir] = useState(0);
-  const [ind, setInd] = useState<{ x: number; w: number } | null>(null);
+  const [topic, setTopic] = useState<string | null>(null);
   const [mobile, setMobile] = useState(false);
+  const [mobileTop, setMobileTop] = useState(0);
   const [mobileGroup, setMobileGroup] = useState<string | null>(null);
-  const [scrolled, setScrolled] = useState(false);
-  const hdrRef = useRef<HTMLElement>(null);
-  const navRef = useRef<HTMLElement>(null);
-  const toggleRef = useRef<HTMLButtonElement>(null);
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const openRef = useRef<string | null>(null);
-  openRef.current = open;
-  const [returnTo, setReturnTo] = useState(pathname);
-  useEffect(() => { setReturnTo(window.location.href); }, [pathname]);
+  const [returnTo, setReturnTo] = useState(pathname + (query ? "?" + query : ""));
   const [me, setMe] = useState<{ name: string } | null>(null);
-
-  // Signed-in state comes from the same-origin API proxy (first-party session cookie).
-  useEffect(() => {
-    fetch("/api/v1/auth/me", { credentials: "same-origin" }).then((r) => r.json()).then((d) => setMe(d.user ?? null)).catch(() => undefined);
-  }, []);
-
-  const groups = nav.filter((g) => g.children);
-  const current = groups.find((g) => g.label === open);
-
-  const show = useCallback((label: string | null) => {
-    const prev = openRef.current;
-    setDir(label && prev && label !== prev ? (nav.findIndex((g) => g.label === label) > nav.findIndex((g) => g.label === prev) ? 1 : -1) : 0);
-    setOpen(label);
-    if (label) {
-      const btn = navRef.current?.querySelector<HTMLElement>(`[data-menu="${label}"]`);
-      if (btn) setInd({ x: btn.offsetLeft, w: btn.offsetWidth });
-    }
-  }, [nav]);
-
-  const schedule = useCallback((label: string | null, delay: number) => {
-    if (timer.current) clearTimeout(timer.current);
-    timer.current = setTimeout(() => show(label), delay);
-  }, [show]);
-  const cancel = () => { if (timer.current) clearTimeout(timer.current); };
-
-  const close = useCallback((focus: boolean) => {
-    cancel();
-    const cur = openRef.current;
-    if (cur && focus) navRef.current?.querySelector<HTMLButtonElement>(`[data-menu="${cur}"]`)?.focus();
-    setOpen(null);
-  }, []);
+  const headerRef = useRef<HTMLElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const searchRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const measureMobileTop = useCallback(() => Math.max(0, Math.ceil(headerRef.current?.getBoundingClientRect().bottom || 0)), []);
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
+  const current = nav.find((g) => g.label === open);
+  const selected = current?.columns?.find((c) => c.href === topic) || current?.columns?.[0];
+  const destination = (path: string) => home.replace(/\/$/, "") + path;
+  const login = destination("/sign-in") + "?next=" + encodeURIComponent(returnTo);
+  const cancelTimer = useCallback(() => { if (timer.current) clearTimeout(timer.current); }, []);
+  const close = useCallback((restore = false) => {
+    cancelTimer(); setOpen(null);
+    if (restore) triggerRef.current?.focus();
+  }, [cancelTimer]);
+  const show = (label: string) => { cancelTimer(); setOpen(label); };
+  const schedule = (label: string | null, delay: number) => {
+    cancelTimer(); timer.current = setTimeout(() => setOpen(label), delay);
+  };
+  const closeMobile = () => { setMobile(false); toggleRef.current?.focus(); };
+  const mouse = (e: React.PointerEvent) => e.pointerType === "mouse";
 
   useEffect(() => {
-    setOpen(null);
-    setMobile(false);
-  }, [pathname]);
-
+    const updateReturnTo = () => setReturnTo(window.location.href);
+    updateReturnTo(); cancelTimer(); setOpen(null); setMobile(false);
+    window.addEventListener("hashchange", updateReturnTo);
+    return () => window.removeEventListener("hashchange", updateReturnTo);
+  }, [pathname, query, cancelTimer]);
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 4);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    const abort = new AbortController();
+    fetch("/api/v1/auth/me", { credentials: "same-origin", signal: abort.signal })
+      .then((r) => r.ok ? r.json() : { user: null }).then((d) => setMe(d.user || null)).catch(() => undefined);
+    return () => abort.abort();
   }, []);
-
+  useEffect(() => cancelTimer, [cancelTimer]);
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && close(true);
-    const outside = (e: Event) => {
-      if (hdrRef.current && !hdrRef.current.contains(e.target as Node)) close(false);
-    };
-    document.addEventListener("keydown", onKey);
-    document.addEventListener("pointerdown", outside);
-    document.addEventListener("focusin", outside);
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.removeEventListener("pointerdown", outside);
-      document.removeEventListener("focusin", outside);
-    };
+    const key = (e: KeyboardEvent) => { if (e.key === "Escape") { e.preventDefault(); close(true); } };
+    const outside = (e: Event) => { if (!headerRef.current?.contains(e.target as Node)) close(); };
+    document.addEventListener("keydown", key); document.addEventListener("pointerdown", outside); document.addEventListener("focusin", outside);
+    return () => { document.removeEventListener("keydown", key); document.removeEventListener("pointerdown", outside); document.removeEventListener("focusin", outside); };
   }, [open, close]);
-
   useEffect(() => {
     if (!mobile) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Tab") {
-        const items = Array.from(hdrRef.current?.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), input') ?? [])
-          .filter((el) => el.getClientRects().length && !el.closest('[inert]'));
-        const first = items[0], last = items.at(-1);
-        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last?.focus(); }
-        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first?.focus(); }
-      }
-      if (e.key === "Escape") {
-        setMobile(false);
-        toggleRef.current?.focus();
-      }
-    };
-    document.addEventListener("keydown", onKey);
+    const main = document.querySelector("main"), footer = document.querySelector<HTMLElement>(".site-footer");
+    const oldMain = main?.inert, oldFooter = footer?.inert;
+    if (main) main.inert = true; if (footer) footer.inert = true;
     document.documentElement.classList.add("menu-locked");
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.documentElement.classList.remove("menu-locked");
+    // The utility bar is still visible at tablet widths, so the menu must follow
+    // the actual sticky header edge rather than an assumed row height.
+    const positionMenu = () => setMobileTop(measureMobileTop());
+    positionMenu();
+    const observer = new ResizeObserver(positionMenu);
+    if (headerRef.current) observer.observe(headerRef.current);
+    window.addEventListener("resize", positionMenu);
+    window.addEventListener("scroll", positionMenu, {passive:true});
+    window.visualViewport?.addEventListener("resize", positionMenu);
+    const frame = requestAnimationFrame(() => menuRef.current?.querySelector<HTMLButtonElement>(".mnav-search")?.focus());
+    const key = (e: KeyboardEvent) => {
+      if (e.key === "Escape") { e.preventDefault(); setMobile(false); toggleRef.current?.focus(); }
+      if (e.key !== "Tab") return;
+      const items = Array.from(headerRef.current?.querySelectorAll<HTMLElement>('a[href],button:not([disabled]),summary,input') || []).filter((el) => el.getClientRects().length && !el.closest("[inert]"));
+      const first = items[0], last = items.at(-1);
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last?.focus(); }
+      if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first?.focus(); }
     };
-  }, [mobile]);
-
+    document.addEventListener("keydown", key);
+    return () => {
+      cancelAnimationFrame(frame); observer.disconnect();
+      window.removeEventListener("resize", positionMenu); window.removeEventListener("scroll", positionMenu);
+      window.visualViewport?.removeEventListener("resize", positionMenu);
+      document.removeEventListener("keydown", key); document.documentElement.classList.remove("menu-locked");
+      if (main) main.inert = !!oldMain; if (footer) footer.inert = !!oldFooter;
+    };
+  }, [mobile, measureMobileTop]);
   useEffect(() => {
     const media = matchMedia("(min-width: 1200px)");
-    const resize = () => { if (media.matches) { setMobile(false); setMobileGroup(null); } };
-    media.addEventListener("change", resize);
-    return () => media.removeEventListener("change", resize);
+    const resize = () => { setOpen(null); if (media.matches) { setMobile(false); setMobileGroup(null); } };
+    media.addEventListener("change", resize); return () => media.removeEventListener("change", resize);
   }, []);
+  const openKeyboardMenu = (e: React.KeyboardEvent<HTMLButtonElement>, g: NavGroup) => {
+    if (e.key !== "ArrowDown") return;
+    e.preventDefault(); triggerRef.current = e.currentTarget; show(g.label);
+    requestAnimationFrame(() => headerRef.current?.querySelector<HTMLElement>("#mega button,#mega a")?.focus());
+  };
 
-  const hover = (e: React.PointerEvent) => e.pointerType === "mouse";
-
-  return (
-    <header className="hdr" ref={hdrRef} data-scrolled={scrolled} data-menu-open={mobile} data-mega={open ? "open" : undefined}
-      onPointerLeave={(e) => hover(e) && open && schedule(null, CLOSE_DELAY)} onPointerEnter={(e) => hover(e) && open && cancel()}>
+  return <>
+    <div className="utility-bar">
+      <div className="container utility-inner">
+        <div className="utility-group"><span>{date}</span>{(copy?.utilityLeft||[{label:'Global Watch',href:'/global-watch'}]).map((a,i)=><Link key={i} href={a.href}>{a.label}</Link>)}</div>
+        <div className="utility-group"><ReaderTextSize /><SocialLinks channels={social} placement="utility"/>{(copy?.utilityRight||[{label:'Advertise',href:'/advertise'}]).map((a,i)=><Link key={i} href={a.href}>{a.label}</Link>)}</div>
+      </div>
+    </div>
+    <header ref={headerRef} className="hdr" data-menu-open={mobile}
+      onPointerLeave={(e) => { if (mouse(e)) schedule(null, 180); }} onPointerEnter={(e) => { if (mouse(e)) cancelTimer(); }}>
       <div className="container hdr-row">
-        <Link href={home} className="hdr-brand">
-          <span className="hdr-seal"><Image src="/brand/psf-emblem-300.png" alt="" width={300} height={300} loading="eager" sizes="44px" /></span>
-          <span className="hdr-name">Pakistan Strategic Forum<span className="sr-only">, home</span></span>
-        </Link>
-
-        <nav className="hdr-nav" aria-label="Main" ref={navRef}>
-          <ul role="list">
-            {nav.map((g) => {
-              const cur = inGroup(pathname, g);
-              if (!g.children) {
-                return (
-                  <li key={g.label} onPointerEnter={(e) => hover(e) && schedule(null, open ? 60 : 0)}>
-                    <Link href={g.href} className="hdr-link" aria-current={cur ? "page" : undefined}>{g.label}</Link>
-                  </li>
-                );
-              }
-              const isOpen = open === g.label;
-              return (
-                <li key={g.label} onPointerEnter={(e) => hover(e) && schedule(g.label, open ? 40 : OPEN_DELAY)}>
-                  <button type="button" className="hdr-link" data-menu={g.label} data-current={cur || undefined} aria-expanded={isOpen} aria-controls="mega"
-                    onClick={() => (isOpen ? close(false) : show(g.label))}>
-                    {g.label} <ChevronDown size={14} />
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-          <span className="hdr-ind" aria-hidden="true" data-on={!!open} style={ind ? { transform: `translateX(${ind.x}px)`, width: ind.w } : undefined} />
-        </nav>
-
+        <Link className="hdr-brand" href={home} aria-label={siteName+", home"}><span className="hdr-seal"><img src={logo||"/brand/psf-emblem-300.png"} srcSet={logoSrcSet} alt="" width={48} height={48} fetchPriority="high" sizes="48px" /></span><span className="hdr-name">{siteName==="Pakistan Strategic Forum"?<><span>Pakistan</span>{" "}<span>Strategic Forum</span></>:<span>{siteName}</span>}</span></Link>
+        <nav className="hdr-nav" aria-label="Main"><ul role="list">{nav.map((g) => <li key={g.label} onPointerEnter={(e) => { if (mouse(e)) schedule(g.children ? g.label : null, 120); }}>
+          {g.children ? <button type="button" className="hdr-link" aria-expanded={open === g.label} aria-controls="mega" data-current={inGroup(pathname, g) || undefined}
+            onClick={(e) => { triggerRef.current = e.currentTarget; open === g.label ? close() : show(g.label); }} onKeyDown={(e) => openKeyboardMenu(e, g)}>
+            {g.label}<ChevronDown size={14} strokeWidth={1.5} aria-hidden="true" />
+          </button> : <Link className="hdr-link" href={g.href} aria-current={inGroup(pathname, g) ? "page" : undefined}>{g.label}</Link>}
+        </li>)}</ul></nav>
         <div className="hdr-actions">
-          <button type="button" className="icon-btn" onClick={openSearch} aria-label="Search">
-            <SearchIcon size={19} />
-          </button>
-          {me ? (
-            <a href={`${PORTAL}/dashboard`} className="hdr-signin hdr-me" title="Your PSF workspace"><span className="hdr-avatar" aria-hidden="true">{me.name.replace(/^(Dr\.|Prof\.)\s+/, "").split(/\s+/).map((w) => w[0]).slice(0, 2).join("")}</span>My account</a>
-          ) : <a href={`${PORTAL}/login?next=${encodeURIComponent(returnTo)}`} className="hdr-signin">Sign in</a>}
-          <Link href="/#newsletter" className="btn btn-primary btn-sm hdr-sub">Subscribe</Link>
-          <button ref={toggleRef} type="button" className="icon-btn hdr-toggle" aria-expanded={mobile} aria-controls="mobile-menu" onClick={() => setMobile((v) => !v)}>
-            {mobile ? <CloseIcon /> : <MenuIcon />}
-            <span className="sr-only">{mobile ? "Close menu" : "Open menu"}</span>
+          <button ref={searchRef} className="icon-btn" type="button" aria-label="Search" onClick={() => { close(); setMobile(false); searchRef.current?.focus(); openSearch(); }}><Search size={20} strokeWidth={1.5} aria-hidden="true" /></button>
+          {me ? <a className="hdr-signin hdr-me" href={destination("/portal")}><span className="hdr-avatar" aria-hidden="true">{me.name.split(/\s+/).map((n) => n[0]).slice(0, 2).join("")}</span>{copy?.dashboardLabel||'Dashboard'}</a> : <Link href={login} className="hdr-signin">{copy?.signInLabel||'Sign in'}</Link>}
+          <Link href={destination("/join")} className="btn btn-primary hdr-sub">{copy?.writeLabel||'Write for PSF'}</Link>
+          <button ref={toggleRef} type="button" className="icon-btn hdr-toggle" aria-expanded={mobile} aria-controls="mobile-menu" aria-label={mobile ? "Close menu" : "Open menu"} onClick={() => { close(); if (!mobile) setMobileTop(measureMobileTop()); setMobile((v) => !v); }}>
+            {mobile ? <X size={22} strokeWidth={1.5} /> : <Menu size={22} strokeWidth={1.5} />}
           </button>
         </div>
       </div>
-
-      {/* Mega panel — one shared surface; content slides between sections */}
-      <div id="mega" className="mega" data-open={!!current} inert={!current} role="region" aria-label={current ? `${current.label} menu` : undefined}>
-        {current && (
-          <div className="container mega-grid" key={current.label} data-dir={dir}>
-            <div className="mega-intro">
-              <p className="mega-eyebrow">{current.count ? `${current.count} articles` : current.label === "Research" ? "PSF Research" : "Explore"}</p>
-              <h2 className="mega-title">{current.label}</h2>
-              {current.intro && <p className="mega-lede">{current.intro}</p>}
-              <Link href={current.href} className="mega-all">{current.label === "Topics" ? "Browse all topics" : `Explore all ${current.label}`} <ArrowRight size={15} /></Link>
+      <div id="mega" className={"mega" + (current?.columns ? "" : " mega-dropdown")} data-open={!!current} inert={!current} role="region" aria-label={current ? current.label + " menu" : undefined}>
+        {current && (current.columns && selected ? <>
+          <div className="container mega-grid">
+            <div className="mega-topics" role="group" aria-label="Choose topic">
+              {current.columns.map((c, i) => <button type="button" className="mega-topic" key={c.href} aria-pressed={selected.href === c.href} onPointerEnter={(e) => { if (mouse(e)) setTopic(c.href); }} onFocus={() => setTopic(c.href)} onClick={() => setTopic(c.href)}
+                onKeyDown={(e) => {
+                  if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); const buttons = e.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>("button"); buttons?.[(i + (e.key === "ArrowDown" ? 1 : -1) + current.columns!.length) % current.columns!.length]?.focus(); }
+                  if (e.key === "ArrowRight") { e.preventDefault(); headerRef.current?.querySelector<HTMLElement>(".mega-section-title")?.focus(); }
+                }}>{c.label}<span>{c.count}</span></button>)}
             </div>
-            {current.columns ? (
-              <div className="mega-cols">
-                {current.columns.map((col, ci) => (
-                  <div key={col.href} className="mega-col" style={{ "--i": ci } as React.CSSProperties}>
-                    <Link href={col.href} className="mega-col-head" title={col.label}><span className="mega-col-label">{col.label}</span>{typeof col.count === "number" && <em>{col.count}</em>}</Link>
-                    <ul role="list">
-                      {col.children.map((c) => (
-                        <li key={c.href}>
-                          <Link href={c.href} aria-current={pathname === pathOf(c.href) ? "page" : undefined}>
-                            <span className="mega-col-ico"><NavIcon name={c.icon} size={16} /></span>{c.label}
-                            {!!c.count && <span className="mega-col-n">{c.count}</span>}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
-            ) : (
-            <ul role="list" className={`mega-links${(current.children?.length ?? 0) > 4 ? " many" : ""}`}>
-              {current.children!.map((c, i) => (
-                <li key={c.href} style={{ "--i": i } as React.CSSProperties}>
-                  <Link href={c.href} aria-current={pathname === pathOf(c.href) ? "page" : undefined}>
-                    <span className="mega-ico"><NavIcon name={c.icon} /></span>
-                    <span className="mega-txt">
-                      <strong>{c.label}{typeof c.count === "number" && <em>{c.count}</em>}</strong>
-                      {c.description && <span>{c.description}</span>}
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            )}
-            {current.featured && (
-              <Link href={current.featured.href} className="mega-feat">
-                <span className={`mega-feat-img${current.featured.image ? "" : ` art art-${current.featured.art ?? "paper"}`}`}>
-                  {current.featured.image?.endsWith(".svg") ? <img src={current.featured.image} alt="" className="mega-feat-svg" /> /* eslint-disable-line @next/next/no-img-element */ : current.featured.image ? <Image src={current.featured.image} alt="" fill sizes="300px" /> : <NavIcon name={current.featured.art === "map" ? "globe" : current.featured.art === "pulse" ? "live" : "paper"} size={40} />}
-                </span>
-                <span className="mega-feat-kicker">{current.featured.kicker}</span>
-                <strong>{current.featured.title}</strong>
-                {current.featured.meta && <span className="mega-feat-meta">{current.featured.meta}</span>}
-              </Link>
-            )}
+            <div><Link className="mega-section-title" href={selected.href}>{selected.label}<ArrowRight size={18} strokeWidth={1.5} aria-hidden="true" /></Link>
+              <ul className="mega-sublinks" role="list">{selected.children.map((c) => <li key={c.href}><Link href={c.href} aria-current={pathname === pathOf(c.href) ? "page" : undefined}>{c.label}{typeof c.count === "number" && <em>{c.count}</em>}</Link></li>)}</ul>
+            </div>
+            {selected.featured && <Link className="mega-feature" href={selected.featured.href}>
+              {selected.featured.image && <span className="mega-feature-image"><img src={selected.featured.image} srcSet={selected.featured.imageSrcSet} alt="" width={300} height={200} style={{width:"100%",height:"100%"}} sizes="300px" loading="lazy" /></span>}
+              <span className="label">{selected.featured.kicker}</span><strong>{selected.featured.title}</strong><small>{selected.featured.meta}</small>
+            </Link>}
           </div>
-        )}
+          <div className="mega-bottom"><div className="container"><Link href={current.href}>Browse all topics<ArrowRight size={16} strokeWidth={1.5} /></Link><Link href={destination("/global-watch")}>See coverage on Global Watch<Globe2 size={16} strokeWidth={1.5} /></Link></div></div>
+        </> : <div className="container mega-grid"><ul className="mega-dropdown-list" role="list">{current.children?.map((c) => <li key={c.href}><Link href={c.href}><strong>{c.label}</strong>{c.description && <span>{c.description}</span>}</Link></li>)}</ul></div>)}
       </div>
-      <div className="mega-scrim" data-open={!!current} aria-hidden="true" onClick={() => close(false)} />
-
-      <div id="mobile-menu" className="mnav" data-open={mobile} inert={!mobile} onClick={(e) => { if ((e.target as HTMLElement).closest("a")) setMobile(false); }}>
-        <nav className="container" aria-label="Main">
-          <button type="button" className="mnav-search" onClick={() => { setMobile(false); openSearch(); }}>
-            <SearchIcon size={18} /> Search articles
-          </button>
-          <ul role="list">
-            {nav.map((g) => (
-              <li key={g.label} className="mnav-group">
-                <div className="mnav-row">
-                  <Link href={g.href} aria-current={inGroup(pathname, g) ? "page" : undefined}>{g.label}</Link>
-                  {g.children && (
-                    <button type="button" aria-expanded={mobileGroup === g.label} onClick={() => setMobileGroup((c) => (c === g.label ? null : g.label))}>
-                      <ChevronDown size={20} /><span className="sr-only">{g.label} sections</span>
-                    </button>
-                  )}
-                </div>
-                {g.children && mobileGroup === g.label && (
-                  <ul role="list" className="mnav-sub">
-                    {(g.columns ? g.columns.map((c) => ({ label: c.label, href: c.href, icon: c.children[0]?.icon })) : g.children).map((c) => (
-                      <li key={c.href}><Link href={c.href}><span className="mnav-ico"><NavIcon name={c.icon} size={18} /></span>{c.label}</Link></li>
-                    ))}
-                  </ul>
-                )}
-              </li>
-            ))}
-          </ul>
-          <div className="mnav-foot">
-            <Link href={`${home.replace(/\/$/, "")}/about`}>About</Link>
-            <Link href={`${home.replace(/\/$/, "")}/write`}>Write for PSF</Link>
-            <a href={`${PORTAL}/login?next=${encodeURIComponent(returnTo)}`}>Sign in</a>
-          </div>
+      <div className="mega-scrim" aria-hidden="true" data-open={!!current} onClick={() => close()} />
+      <div id="mobile-menu" ref={menuRef} className="mnav" data-open={mobile} style={{"--mobile-menu-top":mobileTop+"px"} as React.CSSProperties} inert={!mobile} onClick={(e) => { if ((e.target as HTMLElement).closest("a")) setMobile(false); }}>
+        <nav className="container" aria-label="Mobile main">
+          <button type="button" className="mnav-search" onClick={() => { setMobile(false); searchRef.current?.focus(); openSearch(); }}><Search size={20} strokeWidth={1.5} aria-hidden="true" />Search PSF</button>
+          <ul role="list">{nav.map((g) => <li className="mnav-group" key={g.label}>
+            <div className="mnav-row"><Link href={g.href} aria-current={inGroup(pathname, g) ? "page" : undefined}>{g.label}</Link>{g.children && <button type="button" aria-label={g.label + " sections"} aria-expanded={mobileGroup === g.label} aria-controls={"mobile-" + g.label.toLowerCase().replaceAll(" ", "-")} onClick={() => setMobileGroup((v) => v === g.label ? null : g.label)}><ChevronDown size={20} strokeWidth={1.5} /></button>}</div>
+            {g.children && mobileGroup === g.label && <ul className="mnav-sub" id={"mobile-" + g.label.toLowerCase().replaceAll(" ", "-")} role="list">
+              {g.columns ? g.columns.map((c) => <li key={c.href}><details><summary>{c.label}</summary><ul role="list"><li><Link href={c.href}>All {c.label}</Link></li>{c.children.map((s) => <li key={s.href}><Link href={s.href}>{s.label}</Link></li>)}</ul></details></li>) : g.children.map((c) => <li key={c.href}><Link href={c.href}>{c.label}</Link></li>)}
+            </ul>}
+          </li>)}</ul>
+          <div className="mnav-foot"><span>{date}</span><ReaderTextSize /></div>
         </nav>
-        <div className="mnav-actions">
-          <div className="container mnav-actions-inner">
-            <button type="button" className="btn btn-outline mnav-close" aria-label="Close menu" onClick={() => { setMobile(false); toggleRef.current?.focus(); }}>
-              <CloseIcon size={18} /> Close
-            </button>
-            <Link href={`${home}#newsletter`} className="btn btn-primary mnav-sub-btn">Subscribe</Link>
-          </div>
-        </div>
+        <div className="mnav-actions"><div className="mnav-actions-inner" style={{ gridTemplateColumns: "44px 1fr 1.35fr" }}>
+          <button className="icon-btn" type="button" aria-label="Close navigation" onClick={closeMobile}><X size={20} strokeWidth={1.5} /></button>
+          <Link href={me ? destination("/portal") : login} className="btn btn-outline">{me ? copy?.dashboardLabel||'Dashboard' : copy?.signInLabel||'Sign in'}</Link><Link href={destination("/join")} className="btn btn-primary">{copy?.writeLabel||'Write for PSF'}</Link>
+        </div></div>
       </div>
     </header>
-  );
+  </>;
 }

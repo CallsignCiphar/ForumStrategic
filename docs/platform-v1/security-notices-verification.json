@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "checks": 120,
+  "mode": "production",
+  "checkedAt": "2026-10-21T01:01:26.305Z",
+  "archiveRowsUnchanged": 421,
+  "archiveChecksumUnchanged": true,
+  "productionChanged": false,
+  "coverage": [
+    "successful authentication only; failed password/MFA cannot recognise browser",
+    "Secure/HttpOnly notice-only cookie; account-bound hash; no authentication bypass",
+    "same-browser suppression; expired/changed security/untrusted cookies re-notify",
+    "concurrent first recognition queues one notice",
+    "mandatory email delivery verified in Mailpit despite all preferences off",
+    "MFA enabling ends other sessions; repeated enable no extra codes/notices",
+    "recovery-code replacement transaction, single-use codes and CSRF denial",
+    "revoked session and changed password during lock wait deny regeneration",
+    "no marker hash, codes, passwords or raw browser injection in mail/export",
+    "all original archive records unchanged"
+  ]
+}

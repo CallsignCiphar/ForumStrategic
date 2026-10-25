@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-10-19T12:39:33.606076+00:00",
+  "freshUntil": "2026-10-20T12:39:33.606076+00:00",
+  "environment": "isolated-local-production-builds",
+  "authority": "actual-supplied-Figma-SVG-real-browser-and-executable-checks",
+  "status": "verified_for_stated_scope_with_documented_exceptions",
+  "reference": [
+    "F-b0980429 Public privacy",
+    "F-ac6f3231 Public peer-review",
+    "F-4b4293cb Public404"
+  ],
+  "accepted": [
+    "Policy/review44px desktop title, serif reading column, right contents rail and plain rules aligned to supplied source; actual desktop and Firefox375/320px reflow checked.",
+    "Native mobile contents disclosure, section navigation and labelled responsive policy tables remain readable on short screens.",
+    "Real404 uses the publication header/footer; search recovers to actual results. API outage returns503 and Try again recovers to the normal404 after API restoration.",
+    "Actual state-page CMS previews use the normal frame with exactly one private draft notice; guarded direct preview URLs remain404.",
+    "Existing policy paragraphs, summaries, effective/updated dates and agreement versions are retained; optional peer-review fields still render in private drafts."
+  ],
+  "automated": {
+    "renderedPublicTemplates": 22,
+    "documentTextMetadataAndAnchorChecks": 538,
+    "freshDatabaseChecks": 69,
+    "immutableMigrations": 66,
+    "cmsPreviewChecks": 429,
+    "cmsTemplates": 31,
+    "actualCmsPagePreviews": 22,
+    "legalVersionChecks": 132,
+    "researchGuidanceChecks": 37,
+    "crawledPublicPaths": 473,
+    "originalArticleUrls": 421,
+    "archiveChecksumUnchanged": true,
+    "fourAppTypechecks": true,
+    "apiAndWebsiteProductionBuilds": true,
+    "renderedErrorFallbacks": 0,
+    "noindex": true
+  },
+  "exceptions": [
+    "Policy wording is retained rather than replaced with Figma illustrative copy; category is described as metadata in CMS and emitted as structured page genre.",
+    "No unapproved licence, fixed review timetable, COPE adoption or new appeals promise.",
+    "Gone/500 shared frame is implemented and410 exercised with a disposable fresh-database fixture, but full individual visual variant acceptance remains open.",
+    "Public-intake/invitation positive legal cases use isolated development verification; production without configured Turnstile remains fail-closed.",
+    "Offline SVG raster may use fallback fonts; typography/geometry are checked against explicit source metadata."
+  ],
+  "privateCaptures": [
+    {
+      "privatePath": "/tmp/psf-document-final-policy-desktop.png",
+      "sha256": "0a3ab782459bccdec120c93c2d062569a49aa1507cd794373c02187af8e30ab3"
+    },
+    {
+      "privatePath": "/tmp/psf-document-final-review-desktop.png",
+      "sha256": "13a80a65d8ccffb2e1eb626fb39433816c2419da9d91ae62feae790c33202db2"
+    },
+    {
+      "privatePath": "/tmp/psf-policy-aligned-firefox320-top.png",
+      "sha256": "ef2617aec43fa3cd8ff482a26ba6cc48a509e6cbcbbb377fbf18d0db8117fdff"
+    },
+    {
+      "privatePath": "/tmp/psf-policy-aligned-firefox320-contents.png",
+      "sha256": "574c11394b19fc76028fce7ac5a011b3c16829c9053c03384bead1117eabed41"
+    },
+    {
+      "privatePath": "/tmp/psf-policy-aligned-firefox320-table-final.png",
+      "sha256": "a63beb9f8157dfc4074bccc08d37e5ff9bf979ac2bb42ff4cbcb7b1461f01cf3"
+    },
+    {
+      "privatePath": "/tmp/psf-peer-review-aligned-firefox375.png",
+      "sha256": "004796dcba7130f6275bed20c9655c3e9870fb8d12be8724115bd85b8806eadc"
+    },
+    {
+      "privatePath": "/tmp/psf-peer-review-aligned-firefox375-contents.png",
+      "sha256": "e54f7ae5d0b8a4bafce1c0a212a82edcc5c4ab253a69185954f46920543d0e2b"
+    },
+    {
+      "privatePath": "/tmp/psf-not-found-aligned-desktop.png",
+      "sha256": "01f3cff77586b1a934cca5cc88eea34f68d1bd62c9e3bf4d1e81447609a73517"
+    },
+    {
+      "privatePath": "/tmp/psf-not-found-aligned-firefox320.png",
+      "sha256": "9912f3670151aaedc0bf98121de09006c2af4129d6ccbe07df396b3fa944b50e"
+    },
+    {
+      "privatePath": "/tmp/psf-not-found-search-recovery.png",
+      "sha256": "054542cd68818b561913aa70924d340931346f5bac2b25c7afbfaf84ec9d95c9"
+    },
+    {
+      "privatePath": "/tmp/psf-document-failure-real-outage.png",
+      "sha256": "33581fa41c3d5e89828ee499b6b14402962d332f28e6a36a5931e319ccbf4878"
+    },
+    {
+      "privatePath": "/tmp/psf-document-failure-outage-recovered.png",
+      "sha256": "01f3cff77586b1a934cca5cc88eea34f68d1bd62c9e3bf4d1e81447609a73517"
+    }
+  ],
+  "localLogs": [
+    {
+      "kind": "freshCi",
+      "privatePath": "/tmp/psf-document-final-fresh-ci.log",
+      "sha256": "8115d1c1a7b25e56f197c97d8473f002ca0b552698f5398f346acd9cefb2917d"
+    },
+    {
+      "kind": "cmsPreviews",
+      "privatePath": "/tmp/psf-document-final-cms-expanded.log",
+      "sha256": "46080931dc158ecd40875510ab9d3e28b5d1fe0bebe4672104eba8bd828f238c"
+    },
+    {
+      "kind": "legalVersions",
+      "privatePath": "/tmp/psf-document-final-cms-legal.log",
+      "sha256": "e092c4aeac235cf633f49375ab2fff04854accba68891ddf3a995e8c95d9a930"
+    },
+    {
+      "kind": "guidance",
+      "privatePath": "/tmp/psf-document-final-guidance.log",
+      "sha256": "a4d1ed8b5baf3061ca8b9b4beb788dda2e2c7a1645eda395e045e37981d3fdcf"
+    },
+    {
+      "kind": "renderedPages",
+      "privatePath": "/tmp/psf-document-final-local-pages.log",
+      "sha256": "7868595394a9cfbf7ed48d959783493c7632c889ab1899d3ec9744bb5f503bd7"
+    },
+    {
+      "kind": "archiveCrawl",
+      "privatePath": "/tmp/psf-document-final-archive-crawl.log",
+      "sha256": "ed2811c35e0990a34d017ac7dee9a05faca857f9480da7158f063754e2c7114b"
+    },
+    {
+      "kind": "typechecks",
+      "privatePath": "/tmp/psf-document-preview-frame-types.log",
+      "sha256": "34d7118587b0b3a4cd7364e22105756979b0767bed76726f35033a3b69adda3e"
+    },
+    {
+      "kind": "websiteBuild",
+      "privatePath": "/tmp/psf-document-preview-frame-build.log",
+      "sha256": "21d9abb84c2b9e2a7b357ae6657eda8a4e43c1d7e55a56949f6a3201d02a7a5a"
+    },
+    {
+      "kind": "apiAndWebsiteBuilds",
+      "privatePath": "/tmp/psf-document-cms-final-builds.log",
+      "sha256": "54c515034fad8fe865d08ae0b36084e80076e16ddf76eca2738dabca837986ef"
+    }
+  ],
+  "remaining": [
+    "Other individual Figma frames and component states Q01",
+    "Remaining authenticated/cross-browser stories Q02",
+    "HTTPS staging performance/provider/operations/release gates Q03–Q08"
+  ],
+  "productionChanged": false,
+  "databaseRewritten": false
+}

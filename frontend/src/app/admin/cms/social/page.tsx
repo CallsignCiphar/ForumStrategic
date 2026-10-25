@@ -1,0 +1,1 @@
+import {privateApi,requireWorkspaceUser} from '@/lib/account-server';import type {SocialConfiguration} from '@psf/contracts';import {SocialManagement} from '@/components/workspace/SocialManagement';export default async function Page(){await requireWorkspaceUser('navigation.manage');return <SocialManagement initial={await privateApi<SocialConfiguration>('/admin/cms/social')}/>;}

@@ -1,0 +1,20 @@
+{
+  "checkedAt": "2026-10-20T21:39:25.346Z",
+  "passed": true,
+  "checks": 73,
+  "scope": "Real production HTTP, isolated local psf_platform_v1",
+  "verified": [
+    "30/90 complete PKT dates and zero days",
+    "actual previous30 comparison and zero baseline",
+    "daily/raw deduplication",
+    "period top-content counts and published dates",
+    "country estimates and explicit unknown without IP/visitor IDs",
+    "unpublished/future/foreign and revoked coauthor exclusion",
+    "anonymous and permission denial",
+    "strict duplicate/unknown/invalid URL query denial",
+    "no-store",
+    "421 archive checksum unchanged"
+  ],
+  "productionChanged": false,
+  "cleanup": "finally removes exact fixture rows"
+}

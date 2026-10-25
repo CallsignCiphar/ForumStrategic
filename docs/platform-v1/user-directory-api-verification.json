@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "checks": 144,
+  "archiveRowsUnchanged": 421,
+  "archiveChecksumUnchanged": true,
+  "coverage": [
+    "explicit account projection and credential exclusion",
+    "draft count-only privacy and anonymous-review boundaries",
+    "actual session activity and PKT ranges",
+    "role/country/subview filters and permission-scoped CSV",
+    "attached profile-photo URL authorization",
+    "individual session ownership and safe retries",
+    "bulk rank/self/MFA/CSRF/eligibility denial",
+    "whole-selection stale checks and concurrent duplicate receipts",
+    "publication/draft preservation and private review reassignment",
+    "fixed-recipient email queue, validation and current delivery authority",
+    "in-flight permission revocation",
+    "filtered full activity log"
+  ]
+}

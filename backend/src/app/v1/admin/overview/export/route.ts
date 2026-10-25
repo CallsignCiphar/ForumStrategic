@@ -1,0 +1,21 @@
+import {z} from 'zod';
+import {api} from '@/server/route';
+import {requireUser} from '@/server/session';
+import {bad,forbidden} from '@/server/http';
+import {limit} from '@/server/rate-limit';
+import {audit} from '@/server/audit';
+import {OverviewQuery,adminOverview,freshAdmin} from '@/server/admin-overview';
+import {overviewExport,overviewExportPng} from '@/server/admin-overview-export';
+import {analyticsCsv} from '@/server/analytics-report';
+const Input=z.object({section:z.enum(['traffic','heatmap','countries','cities','country-map','top-content','recent-submissions','live']),format:z.enum(['csv','png']).default('csv'),from:z.string().optional(),to:z.string().optional()}).strict();
+export const GET=api(async req=>{
+ const actor=await requireUser(req,'dashboard.view');if(!actor.permissions.has('analytics.export'))throw forbidden();
+ const q=Input.parse(Object.fromEntries(new URL(req.url).searchParams));
+ if(q.format==='png'&&!['traffic','heatmap','country-map'].includes(q.section))throw bad('This overview table can be exported as CSV.');
+ await limit('overview:export:'+actor.id,10,60);
+ const data=await adminOverview(actor,OverviewQuery.parse({from:q.from,to:q.to})),{section,from,to}=overviewExport(data,q.section);
+ const bytes=q.format==='csv'?Buffer.from(analyticsCsv(section)):await overviewExportPng(data,q.section);
+ const fresh=await freshAdmin(req,actor,'dashboard.view');if(!fresh.permissions.has('analytics.export'))throw forbidden();
+ await audit(req,fresh,'analytics.exported',{type:'overview',id:q.section},undefined,{format:q.format,from,to,rows:section.rows.length});
+ return new Response(new Uint8Array(bytes),{headers:{'Content-Type':q.format==='csv'?'text/csv; charset=utf-8':'image/png','Content-Disposition':`attachment; filename="PSF-overview-${q.section}-${from}-${to}.${q.format}"`,'Content-Length':String(bytes.length),'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','Content-Security-Policy':"sandbox; default-src 'none'",'Referrer-Policy':'no-referrer','X-Robots-Tag':'noindex, nofollow'}});
+});

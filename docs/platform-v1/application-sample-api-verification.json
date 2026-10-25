@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "journeyId": "identity.application-writing-sample",
+  "observedAt": "2026-10-21T03:46:47.074Z",
+  "passed": true,
+  "checks": 109,
+  "environment": "isolated-local-production-api",
+  "scanner": "real local ClamAV",
+  "archiveRowsUnchanged": 421,
+  "archiveChecksumUnchanged": true,
+  "productionChanged": false,
+  "coverage": [
+    "verified editable article application only",
+    "PDF/DOCX5MB and content-signature limits",
+    "owner/purpose/deleted/expiry checks",
+    "processing permits save and blocks submit",
+    "rejected/malicious Office and EICAR denial",
+    "unattached/foreign/public/raw/media-catalogue denial",
+    "application staff MFA and peer-review/mixed-role denial",
+    "processed PDF/Office metadata removal",
+    "legacy omitted field preserves reference and explicit null removes it",
+    "read-only submitted applications",
+    "owner export without storage paths",
+    "attached reference survives7-day cleanup",
+    "detachment immediately revokes staff fetch",
+    "unattached original/processed bytes are purged",
+    "confirmation requires current own pending application and rejects signed-out/draft/invalid-track URLs",
+    "logged-in signup respects MFA, existing applications and current/extra contributor access",
+    "future completed graduation year denied; enrolled ID/year remain conditional",
+    "all421 original records unchanged"
+  ]
+}

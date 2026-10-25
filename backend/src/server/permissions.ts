@@ -1,3 +1,4 @@
+import type { PlatformPermission } from "./platform-permissions";
 export const ROLES = ["reader", "contributor", "reviewer", "editor", "moderator", "admin", "super_admin"] as const;
 export type Role = (typeof ROLES)[number];
 
@@ -5,7 +6,7 @@ export type Role = (typeof ROLES)[number];
 export const RANK: Record<Role, number> = { reader: 0, contributor: 1, reviewer: 1, editor: 2, moderator: 3, admin: 4, super_admin: 5 };
 export const STAFF: Role[] = ["editor", "moderator", "admin", "super_admin"];
 
-export type Permission =
+export type Permission = PlatformPermission
   | "account.self" | "content.report" | "library.save"
   | "submission.create" | "submission.own"
   | "review.perform"
@@ -15,7 +16,7 @@ export type Permission =
   | "cms.access" | "posts.create" | "posts.publish" | "media.manage"
   | "reports.handle"
   | "applications.review"
-  | "atlas.edit"
+  | "atlas.edit" | "newsroom.create" | "newsroom.edit" | "newsroom.publish" | "newsroom.delete"
   | "users.view" | "users.suspend" | "users.ban" | "users.roles" | "users.delete" | "users.sessions"
   | "audit.view" | "stats.view";
 
@@ -24,14 +25,14 @@ const GRANTS: Record<Role, Permission[]> = {
   reader: READER,
   contributor: [...READER, "submission.create", "submission.own"],
   reviewer: [...READER, "review.perform"],
-  editor: [...READER, "submission.create", "submission.own", "pipeline.view", "pipeline.desk", "pipeline.assign", "pipeline.recommend", "posts.edit", "atlas.edit", "stats.view", "users.view",
+  editor: [...READER, "submission.create", "submission.own", "pipeline.view", "pipeline.desk", "pipeline.assign", "pipeline.recommend", "posts.edit", "atlas.edit", "newsroom.create", "newsroom.edit", "newsroom.publish", "stats.view", "users.view",
     "cms.access", "posts.create", "posts.publish", "media.manage"],
   moderator: [...READER, "pipeline.view", "pipeline.approve", "pipeline.publish", "posts.edit", "posts.moderate", "posts.delete", "reports.handle",
     "cms.access", "posts.create", "posts.publish", "media.manage", "applications.review", "users.view", "users.suspend", "users.sessions", "stats.view", "audit.view"],
   admin: [], // filled below
   super_admin: [],
 };
-GRANTS.admin = [...new Set<Permission>([...GRANTS.editor, ...GRANTS.moderator, "users.ban", "users.roles", "audit.view"])];
+GRANTS.admin = [...new Set<Permission>([...GRANTS.editor, ...GRANTS.moderator, "newsroom.delete", "users.ban", "users.roles", "audit.view"])];
 GRANTS.super_admin = [...new Set<Permission>([...GRANTS.admin, "posts.purge", "users.delete"])];
 
 export function permissionsFor(roles: Role[]): Set<Permission> {

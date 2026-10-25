@@ -1,0 +1,2 @@
+import {api} from "@/server/route";import {ok} from "@/server/http";import {requireUser} from "@/server/session";import {limit} from "@/server/rate-limit";import {advertisingAvailability,AvailabilityQuery} from "@/server/ads";
+export const GET=api(async req=>{const u=await requireUser(req,"ads.view");await limit("ads:read:"+u.id,120,60);return ok(await advertisingAvailability(AvailabilityQuery.parse(Object.fromEntries(new URL(req.url).searchParams))));});

@@ -1,0 +1,18 @@
+{
+  "checkedAt": "2026-10-20T22:45:25.374Z",
+  "passed": true,
+  "checks": 144,
+  "scope": "isolated psf_platform_v1 production API",
+  "coverage": [
+    "first-party real PNG raster previews with bounded page/dimensions/no-store",
+    "current user and frozen assignment authorization",
+    "title-page and unrelated-version denial",
+    "cancelled/expired and revoked-review denial",
+    "source scan readiness and rejected/unsupported file handling",
+    "author access to submitted anonymous review annotations",
+    "existing document processing/publication/export/cleanup regressions"
+  ],
+  "archiveRowsUnchanged": 421,
+  "archiveChecksumUnchanged": true,
+  "productionChanged": false
+}

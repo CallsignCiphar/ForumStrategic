@@ -25,5 +25,18 @@ services:
     ports:
       - "127.0.0.1:1025:1025"
       - "127.0.0.1:8025:8025"
+  # Opt-in local document scanner. Keep its socket private in production too.
+  clamav:
+    image: clamav/clamav:stable@sha256:638d90201ee7ee6a82d249a2fc23b132e578673b5f1f2766852b127676ca1ef6
+    platform: linux/amd64
+    profiles: [documents]
+    restart: unless-stopped
+    mem_limit: 3g
+    ports:
+      - "127.0.0.1:3311:3310"
+    volumes:
+      - psf-clamav:/var/lib/clamav
+      - ./deploy/clamd.conf:/etc/clamav/clamd.conf:ro
 volumes:
+  psf-clamav:
   psf-pg:

@@ -20,7 +20,7 @@ export default function ForgotPage() {
       <h2>Reset your password</h2>
       <p className="muted">Enter your email and we’ll send a link to choose a new password.</p>
       {done ? <p className="alert alert-ok" role="status">{done}</p> : (
-        <form className="form" onSubmit={submit}>
+        <form method="post" className="form" onSubmit={submit}>
           {err && <p className="alert alert-error" role="alert">{err}</p>}
           <label>Email<input type="email" name="email" autoComplete="email" required maxLength={254} /></label>
           <button className="btn btn-primary btn-block" type="submit">Send reset link</button>

@@ -1,0 +1,1 @@
+import {api} from '@/server/route';import {ok} from '@/server/http';import {readPagePreview} from '@/server/page-content';export const GET=api(async req=>ok(await readPagePreview(req,new URL(req.url).searchParams.get('token')||''),{headers:{'X-Robots-Tag':'noindex, nofollow, noarchive'}}));

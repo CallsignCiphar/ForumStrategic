@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "checkedAt": "2026-10-21T00:34:48.702258+00:00",
+  "checks": 98,
+  "environment": "isolated local production website/API with owned synthetic publication fixtures",
+  "results": [
+    {
+      "path": "/articles/independent-assessment-and-source-quality",
+      "renderedIds": 14,
+      "publicationTargets": 2
+    },
+    {
+      "path": "/reports/strategic-assessment-methods-and-evidence",
+      "renderedIds": 24,
+      "publicationTargets": 5
+    },
+    {
+      "path": "/research/final-wording-acceptance-check",
+      "renderedIds": 25,
+      "publicationTargets": 8
+    }
+  ],
+  "coverage": [
+    "actual rendered IDs and every publication contents target",
+    "desktop and mobile contents for structured papers/reports",
+    "bounded research standfirst and full abstract",
+    "optional research cover absent without listing-image substitution",
+    "specific citation controls, real review chronology, keywords/statements/peer-review",
+    "report hero/labels and complete latest list",
+    "family-scoped measured research ranking and coverage link",
+    "anonymous output excludes private account/session/reviewer data",
+    "noindex retained"
+  ],
+  "productionChanged": false,
+  "fixtureCleanup": "pending exact owned fixture cleanup"
+}

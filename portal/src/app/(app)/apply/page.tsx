@@ -30,7 +30,7 @@ export default function ApplyPage() {
       <PageHeader eyebrow="Get involved" title="Apply for a role" sub="Contributors submit papers and analysis. Reviewers assess manuscripts in their field, anonymously." />
       <div className="grid-main">
         <Card title="Your application">
-          <form className="form" onSubmit={submit}>
+          <form method="post" className="form" onSubmit={submit}>
             <ErrorNote error={err} />
             <div className="seg" role="group" aria-label="Role">
               {(["contributor", "reviewer"] as const).map((k) => (

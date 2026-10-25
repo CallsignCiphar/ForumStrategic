@@ -1,0 +1,5 @@
+"use client";
+type Reference={id?:string;text:string;url?:string};
+export function ReferenceFields({value,onChange}:{value:Reference[];onChange:(value:Reference[])=>void}){
+ return <section className="workspace-panel auth-form"><h2>Sources</h2><p>Edit reference details here. Use the editor’s footnote button to cite a source within the text.</p>{value.map((r,i)=><fieldset key={r.id||i} className="reference-fields"><legend>Source {i+1}</legend><label>Reference text<textarea maxLength={2000} value={r.text} onChange={e=>onChange(value.map((v,n)=>n===i?{...v,text:e.target.value}:v))}/></label><label>Source URL (optional)<input type="url" maxLength={1000} value={r.url||''} onChange={e=>onChange(value.map((v,n)=>n===i?{...v,url:e.target.value||undefined}:v))}/></label><button type="button" className="btn btn-ghost" onClick={()=>onChange(value.filter((_,n)=>n!==i))}>Remove source {i+1}</button></fieldset>)}<button type="button" className="btn btn-outline" disabled={value.length>=200} onClick={()=>onChange([...value,{id:crypto.randomUUID(),text:''}])}>Add source</button></section>;
+}

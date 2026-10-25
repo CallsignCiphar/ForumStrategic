@@ -1,0 +1,28 @@
+{
+  "checkedAt": "2026-10-18",
+  "passed": true,
+  "productionChanged": false,
+  "typechecks": [
+    "backend",
+    "frontend",
+    "portal",
+    "cms"
+  ],
+  "productionBuilds": [
+    "backend final permission/brand build",
+    "frontend refined controls and navigation build"
+  ],
+  "apiChecks": {
+    "foundation": 272,
+    "expanded": 418,
+    "policyIntakes": 132,
+    "consent": 180
+  },
+  "preservedArchiveRows": 421,
+  "indexing": false,
+  "previewContent": false,
+  "remaining": [
+    "Whole-platform implementation and release gates",
+    "Provider activation and owner decisions"
+  ]
+}

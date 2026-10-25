@@ -1,0 +1,36 @@
+{
+  "at": "2026-10-18T07:29:04.877253+00:00",
+  "scope": "Local browser checks only",
+  "viewports": [
+    "1440x1000",
+    "375x500",
+    "320x500"
+  ],
+  "verified": [
+    "Author and editor sign-in with MFA",
+    "Bell shows five recent updates; Escape restores trigger focus",
+    "Individual read status updates badge and focuses confirmation",
+    "Pagination exposes remaining notifications; mark all covers every page",
+    "Unread empty state",
+    "Optional preference save and reload",
+    "Stale preference edit rejected and Reload restores saved state",
+    "Editorial digest save",
+    "Research settings save with required audit reason",
+    "Controlled local API outage shows focused error; retry succeeds after recovery",
+    "Mobile save controls remain near viewport bottom",
+    "No horizontal page overflow; phone notification tabs fixed and active tab visible after resize"
+  ],
+  "privateCaptures": "reviews/platform-qa-2026-10-18 under task workspace; not shared in chat",
+  "cleanup": {
+    "fixtureUsersRemoved": true,
+    "settingsRestored": true,
+    "archiveRows": 421,
+    "archiveChecksumUnchanged": true
+  },
+  "notClaimed": [
+    "All Figma frames verified",
+    "Full system acceptance",
+    "Production deployment",
+    "External email delivery"
+  ]
+}

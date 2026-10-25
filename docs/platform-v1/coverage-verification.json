@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "checks": 96,
+  "archiveRowsUnchanged": 421,
+  "archiveChecksumUnchanged": true,
+  "coverage": [
+    "all four publication families",
+    "confirmed standard locations and multi-location deduplication",
+    "public-only projection and research approval guard",
+    "date/topic/subtopic/region/country/type filters",
+    "PKT custom dates and input validation",
+    "paginated location content",
+    "breaking and recency states",
+    "immediate unpublish/ban/expiry exclusion",
+    "atomic due newsroom publication",
+    "newsroom CSRF/MFA/permission/version denials and atomic audit history",
+    "scheduled newsroom exclusion until committed publication",
+    "newsroom removal and banned-author exclusion with public410",
+    "expired newsroom remains readable until removed",
+    "compact payload below150KB with fixture data",
+    "Separate append-only deleted audit event for newsroom removal"
+  ]
+}

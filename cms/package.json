@@ -10,17 +10,11 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@tiptap/extension-image": "3.31.4",
-    "@tiptap/extension-subscript": "3.31.4",
-    "@tiptap/extension-superscript": "3.31.4",
-    "@tiptap/extension-table": "3.31.4",
-    "@tiptap/extensions": "3.31.4",
-    "@tiptap/pm": "3.31.4",
     "@tiptap/react": "3.31.4",
-    "@tiptap/starter-kit": "3.31.4",
-    "next": "16.4.0",
+    "next": "16.4.1",
     "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "react-dom": "19.3.0",
+    "@psf/editor": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "^22",

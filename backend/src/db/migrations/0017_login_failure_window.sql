@@ -1,0 +1,1 @@
+ALTER TABLE "users" ADD COLUMN "login_failure_window_at" timestamp with time zone;

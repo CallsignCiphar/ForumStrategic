@@ -1,0 +1,4 @@
+import {freshAdmin} from "@/server/admin-overview";
+import {api} from "@/server/route";import {ok,body,forbidden} from "@/server/http";import {requireUser} from "@/server/session";import {limit} from "@/server/rate-limit";import {CampaignCreate,CampaignQuery,listCampaigns,saveCampaign} from "@/server/ads";
+export const GET=api(async req=>{const u=await requireUser(req,"ads.view");await limit("ads:read:"+u.id,120,60);const data=await listCampaigns(CampaignQuery.parse(Object.fromEntries(new URL(req.url).searchParams)));await freshAdmin(req,u);return ok(data);});
+export const POST=api(async req=>{const u=await requireUser(req,"ads.manage");if(!u.permissions.has("ads.view"))throw forbidden();await limit("ads:write:"+u.id,60,60);return ok(await saveCampaign(req,u,await body(req,CampaignCreate,100000)),{status:201});});

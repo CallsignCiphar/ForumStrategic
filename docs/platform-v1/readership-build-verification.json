@@ -1,0 +1,33 @@
+{
+  "at": "2026-10-18T12:15:25.438899+00:00",
+  "mode": "local production build",
+  "productionChanged": false,
+  "allowIndexing": false,
+  "showPreview": false,
+  "builds": {
+    "backend": "passed",
+    "frontend": "passed, including final event-queue correction"
+  },
+  "typechecks": [
+    "backend",
+    "frontend",
+    "portal",
+    "cms"
+  ],
+  "suites": {
+    "readership": 257,
+    "advertising": 262,
+    "newsroom": 155,
+    "consent": 180,
+    "notifications": 86,
+    "publicFreshness": 198,
+    "readerEventLifecycle": 11
+  },
+  "archiveUnchanged": 421,
+  "browserFixtureCleaned": true,
+  "remaining": [
+    "M08 video integration",
+    "Q01\u2013Q03 complete design/browser/accessibility/performance acceptance"
+  ],
+  "applicationGeographyFollowUp": "2026-10-18T12:36:52.636549+00:00"
+}

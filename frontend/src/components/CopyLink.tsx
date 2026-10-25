@@ -1,5 +1,6 @@
 "use client";
 
+import {readerEvent} from "@/lib/reader-events";
 import { useEffect, useRef, useState } from "react";
 import { CheckIcon, LinkIcon } from "./Icons";
 
@@ -13,7 +14,7 @@ export function CopyLink({ url }: { url: string }) {
     if (timer.current) clearTimeout(timer.current);
     try {
       await navigator.clipboard.writeText(url);
-      setState("copied");
+      setState("copied");readerEvent("share_click","copy");
       timer.current = setTimeout(() => setState("idle"), 2400);
     } catch {
       setState("failed");

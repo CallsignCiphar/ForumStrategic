@@ -32,7 +32,7 @@ export default function AccountPage() {
       <div className="grid-2">
         <Card title="Public profile">
           {!prof.data ? <Loading /> : (
-            <form className="form" onSubmit={run("profile", async () => {
+            <form method="post" className="form" onSubmit={run("profile", async () => {
               const f = new FormData(document.getElementById("pf") as HTMLFormElement);
               await api("/me/profile", { method: "PATCH", body: {
                 name: f.get("name"), title: f.get("title") || null, affiliation: f.get("affiliation") || null, bio: f.get("bio") || null,
@@ -63,7 +63,7 @@ export default function AccountPage() {
           )}
 
           <Card title="Password">
-            <form className="form" onSubmit={run("pw", async () => {
+            <form method="post" className="form" onSubmit={run("pw", async () => {
               const el = document.getElementById("pwf") as HTMLFormElement;
               const f = new FormData(el);
               await api("/auth/password", { body: { current: f.get("current"), next: f.get("next") } });
@@ -80,7 +80,7 @@ export default function AccountPage() {
             <div id="security" />
             <ErrorNote error={err.mfa ?? null} />
             {me.mfaEnabled ? (
-              <form className="form" onSubmit={run("mfa", async () => {
+              <form method="post" className="form" onSubmit={run("mfa", async () => {
                 const f = new FormData(document.getElementById("mfaoff") as HTMLFormElement);
                 await api("/auth/mfa/disable", { body: { password: f.get("password"), code: f.get("code") } });
                 await refresh(); toast("Two-factor sign-in turned off");
@@ -91,7 +91,7 @@ export default function AccountPage() {
                 <button className="btn btn-warn" type="submit">Turn off</button>
               </form>
             ) : mfa ? (
-              <form className="form" onSubmit={run("mfa", async () => {
+              <form method="post" className="form" onSubmit={run("mfa", async () => {
                 const f = new FormData(document.getElementById("mfaon") as HTMLFormElement);
                 await api("/auth/mfa/enable", { body: { code: f.get("code") } });
                 setMfa(null); await refresh(); toast("Two-factor sign-in is on");

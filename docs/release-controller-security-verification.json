@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "baseRevision": "5d8364a94ce87a5510068816f5bfafdbbc9669a0",
+  "observedAt": "2026-10-22T19:42:39.151865+00:00",
+  "freshUntil": "2026-10-23T19:42:39.151865+00:00",
+  "authority": "frozen install, registry audit, executable local builds/types/tests",
+  "environment": "isolated-local-worktree",
+  "passed": true,
+  "scope": "Security dependencies only on the existing release-controller draft; no application routes, schema, source archive, settings, credentials or VPS change",
+  "nextVersion": "16.4.1",
+  "advisoriesResolved": [
+    "GHSA-2464-fhr4-w9xw",
+    "GHSA-673q-mjm6-r5xr",
+    "GHSA-p3m5-59mp-jv5r",
+    "GHSA-67mh-4wv8-2f99"
+  ],
+  "primaryReferences": [
+    "https://nextjs.org/blog/nextjs-security-update-october-14-2026",
+    "https://github.com/evanw/esbuild/security/advisories/GHSA-67mh-4wv8-2f99"
+  ],
+  "vulnerabilities": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0
+  },
+  "checks": {
+    "frozenInstall": true,
+    "fourLegacyAppBuilds": true,
+    "fourAppTypechecks": true,
+    "workflowUnits": 6,
+    "releaseControls": 8,
+    "privateCompileFixturePort": 4055
+  },
+  "sourceFiles": [
+    {
+      "path": "backend/package.json",
+      "sha256": "a258b70fef1c1a58ae13607412e4238483b614f63162fe5a9dcafcf788a5c9f6"
+    },
+    {
+      "path": "frontend/package.json",
+      "sha256": "4fe6e071f7c1e6f28c0e649aefe4d09124e496b9afefa700f07fc12321bfcfdd"
+    },
+    {
+      "path": "portal/package.json",
+      "sha256": "cd1bc4a328443728e7cb26ce9b673b5c30c5d8324f9eb668f3c805bc232d02bf"
+    },
+    {
+      "path": "cms/package.json",
+      "sha256": "7ac4abd95341835f9e3a4569bd10a58a5b15ff1630ab3da50fd02c86e381d4a0"
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "sha256": "f7d806b7d8171699724dd18ccd262133e95dfe2ea2db9c44aa19ce820385952f"
+    },
+    {
+      "path": "pnpm-workspace.yaml",
+      "sha256": "91b5cfc42cf945ac6d68f031a012c07558e998bdf26d4809a387269bc98f99a1"
+    }
+  ],
+  "privateLogs": [
+    {
+      "name": "frozenInstall",
+      "sha256": "b89bb8b084dc85ca99bb4203fa4b5e2dde0bb51a0023dde94fc2dd7ca1884d77"
+    },
+    {
+      "name": "fourAppBuilds",
+      "sha256": "d046bf5a904c2062524f3b18c279125669339c80e67036a9e9f1daeeabdcfa1b"
+    },
+    {
+      "name": "fourAppTypes",
+      "sha256": "1d077083dfec2a22fd8f6359313c7d7b15f73e4f42d08b391bfeb0a90199388e"
+    },
+    {
+      "name": "workflowUnits",
+      "sha256": "d8883bf65d6cd0fc4d7e5d52b86f0de66d7cb34af443a9817b9fac41af84cc54"
+    },
+    {
+      "name": "releaseControls",
+      "sha256": "34c33d7b2c63a2461889787e1da84237c8f1607c1a1d1e84aa15cb08af80e63b"
+    },
+    {
+      "name": "registryAudit",
+      "sha256": "d62f1d70ae84b8381c77ba44e9fa5e59b69d81493dc148ed226c683bd1ba32c7"
+    }
+  ],
+  "remoteCI": "pending for this new source",
+  "indexingEnabled": false,
+  "previewEnabled": false,
+  "productionChanged": false,
+  "automationEnabled": false,
+  "remaining": [
+    "Independent latest-push review",
+    "Supported production approval protection",
+    "Isolated HTTPS staging, provider, operations and full platform acceptance"
+  ]
+}

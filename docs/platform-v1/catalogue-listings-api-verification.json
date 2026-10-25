@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "checks": 177,
+  "checkedAt": "2026-10-18T17:09:50.714Z",
+  "scope": [
+    "pages/videos25/50/100 paging, real filter and sort validation",
+    "navigation-only page listing, saved views and CSV boundaries",
+    "selected-page membership and denied cross-page export",
+    "video visibility/featured filters and 200-character saved search",
+    "direct production website rendering and current permission revocation"
+  ],
+  "archiveRowsUnchanged": 421,
+  "productionChanged": false
+}

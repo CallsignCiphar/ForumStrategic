@@ -1,0 +1,53 @@
+{
+  "observedAt": "2026-10-19T16:28:05.461514+00:00",
+  "scope": "Default-branch release-control bootstrap only; runtime application routes/components remain unchanged",
+  "sourceBase": "d41b1b5",
+  "local": {
+    "releaseControlTests": 8,
+    "fourAppBuilds": true,
+    "fourAppTypechecks": true,
+    "auditHighPassed": true,
+    "remainingModerateAdvisories": 1,
+    "nodemailer": "10.1.7",
+    "legacyQueueRealLocalSMTP": true,
+    "disposableMailCleaned": true,
+    "archiveUnchanged": 421
+  },
+  "ci": {
+    "initialRun": 39277819762,
+    "conclusion": "success",
+    "reason": "four high Nodemailer advisories and absent API during legacy static build",
+    "fix": "patched dependency; empty local public compile fixture only, no VPS API access",
+    "correctedRun": 39279852313,
+    "initialConclusion": "failure",
+    "correctedCheckpoint": "4ba7be30c9588009eca9e72f6149bcd0f3306ec4",
+    "correctedPrRun": 39279858181,
+    "jobsPerRun": 6,
+    "fourDockerBuilds": true,
+    "requiredCheckPassed": true
+  },
+  "productionChanged": false,
+  "automaticReleaseEnabled": false,
+  "privateLogs": [
+    {
+      "path": "/tmp/psf-bootstrap-release-tests.log",
+      "sha256": "58b552cab23629b01879960046b2dac5d4ebc1f18f9fdc60fe70fc32aafdae09"
+    },
+    {
+      "path": "/tmp/psf-bootstrap-four-builds.log",
+      "sha256": "a6bab5cc679ad511ea913d3a81143d278d342587b2f2e71afb5d56262738fec7"
+    },
+    {
+      "path": "/tmp/psf-bootstrap-four-types.log",
+      "sha256": "27cb414175a6acae9d85294be215756ade666feb0b20fa366bbd92bd5527effa"
+    },
+    {
+      "path": "/tmp/psf-bootstrap-audit.log",
+      "sha256": "a05691eb6be454a073b1b30feddcb70f12cb1fcedab97b1ccfeb3284f34f50f8"
+    },
+    {
+      "path": "/tmp/psf-bootstrap-mail-compatibility.log",
+      "sha256": "833dcfadd88101a6c1efb2ab62bda29b4725671c4bd36581b962adcd75a376ca"
+    }
+  ]
+}

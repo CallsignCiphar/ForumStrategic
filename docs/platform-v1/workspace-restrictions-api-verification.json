@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "checkedAt": "2026-10-21T03:46:53.489Z",
+  "checks": 139,
+  "environment": "isolated-local production website/API",
+  "coverage": [
+    "Pending/returned/account-only direct notification pages redirect to their own application",
+    "Notification list/compact/preferences/read/read-all/save denied without active workspace permission",
+    "Own account/application remains available and inaccessible notification shortcut is absent",
+    "Article/Research Writer, Approver and application staff retain current own centre access",
+    "Existing contributor applying for another role keeps current access",
+    "Role revoked while a read waits is denied at its current authority check",
+    "No rejected API/HTML response discloses private notification/application content",
+    "All original421 archive rows unchanged"
+  ],
+  "archiveRows": 421,
+  "archiveChecksum": "21dcaaaa3dc99f3940f35f8deb3b2297",
+  "productionChanged": false
+}

@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "checkedAt": "2026-10-20T21:39:25.014Z",
+  "checks": 71,
+  "productionChanged": false,
+  "scope": [
+    "36 canonical summaries and existing report permission boundary",
+    "zero-read inventory excludes items younger than 30 days",
+    "full 502-item/501-creator counts despite 500-row display caps",
+    "submitted cohorts exclude drafts and use submission timestamps; real approval event dates",
+    "all six primary time-series and 35 real prior-period summaries",
+    "deduplicated per-region readers across multiple cities; unknown cities excluded from city count",
+    "25/50/100 server visitor pages, invalid size and full filtered CSV independent of page size",
+    "full date coverage/comparison in CSV and PNG; confidential research identity masking",
+    "real scoped summary CSV and donut CSV/PNG; anonymous/revoked/export denials"
+  ],
+  "archiveRows": 421,
+  "archiveChecksumUnchanged": true
+}

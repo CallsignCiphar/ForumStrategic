@@ -1,0 +1,69 @@
+{
+  "checkedAt": "2026-10-19T03:42:58.598007+00:00",
+  "scope": "Completion of actual Figma editor field/control gaps; this is scoped functional and responsive acceptance, not acceptance of every full Figma frame.",
+  "source": "figma-export-reference.json; report-editor node17:71786 and article-editor node11:14213; FRD10.4\u201310.6",
+  "environments": [
+    "Production Next.js website and API on isolated local PostgreSQL",
+    "In-app browser1280\u00d7720",
+    "Firefox responsive375\u00d7500 and320\u00d7500"
+  ],
+  "accepted": [
+    "Initial draft save preserves editor focus/URL and creates exactly one record; lost-response/outage retry and first-preview flow checked",
+    "Per-use card/cover alt fields, share-image override, SEO defaults/search preview and tag suggestions exercised",
+    "Optional report portrait removal preserves focus and falls back to the real scanned PDF first page",
+    "Separate report wide cover selection, alt/caption/credit, save, reload in Firefox and private public-layout preview",
+    "Report summary numbered-list toggle, undo, redo and saved ordered-list rendering",
+    "Finding reordering preserves entered text and follows moved textarea focus; edges disabled;320px controls wrap without overflow",
+    "Report PDF and portrait-cover controls grouped in sidebar; landscape cover and card controls remain distinct",
+    "Conflict declaration toggles preserve text until an explicit save changes the selected declaration",
+    "Research programme/prior-presentation/reviewer controls; add/remove focus; malformed reviewer email links to exact field; saved value verified in Firefox",
+    "Phone input remains visible above sticky bottom Preview/Save/Submit controls",
+    "Real independently published report: formatted summary saved privately, comparison inspected at1280 and320px; saved/working text uses formatted content instead of JSON",
+    "Phone keyboard navigation reaches the restore reason; restore creates version3 with a clear success notice and retains the public publication",
+    "Final rebuilt revision dialog keeps24px heading separation,12px content gap and a fixed reachable footer; comparison closed without changing the manuscript."
+  ],
+  "apiEvidence": [
+    "editor-metadata-api-verification.json",
+    "report-publication-api-verification.json",
+    "report-artwork-regressions.json"
+  ],
+  "privateCaptures": [
+    {
+      "path": "/tmp/psf-report-findings-controls-320.png",
+      "sha256": "6930e8f98b088593bf3a3ffbf6c09d16b8e418b8981706a9f78be07f349a39fe"
+    },
+    {
+      "path": "/tmp/psf-report-wide-cover-320.png",
+      "sha256": "6a3df120054786d4502939c4575f6c43b2f23b8a5b836e2534c47eb11e85d998"
+    },
+    {
+      "path": "/tmp/psf-report-pdf-cover-phone-visible.png",
+      "sha256": "51263c17a0ae36e95cdd549448705a294cfb174e77f9e223fd2d9926ea0a08a0"
+    },
+    {
+      "path": "/tmp/psf-research-reviewer-email-320-final.png",
+      "sha256": "f6f0229c0e2cc82e85c21d6a8a28e9bf1ca6246691b6e705ce89e126b18b9a6b"
+    },
+    {
+      "path": "/tmp/psf-report-formatted-comparison-desktop.png",
+      "sha256": "98cc71ccba6fd1dcb92a405d94741f1eeb4db9732b6952dcecff3354cdb8be70"
+    },
+    {
+      "path": "/tmp/psf-report-summary-comparison-content-320.png",
+      "sha256": "5447000de4b5c1078076efb160e3fa888052aa1b4a28c5d822b0cc764217f590"
+    },
+    {
+      "path": "/tmp/psf-final-comparison-spacing.png",
+      "sha256": "d705a23c67fca4551dada908c6dc8577df2eafc29dd4869cd85d3f6c9ae4bdaf"
+    }
+  ],
+  "remaining": [
+    "Whole-platform Q01\u2013Q08; real HTTPS performance and production activation"
+  ],
+  "archiveOriginals": 421,
+  "productionChanged": false,
+  "cleanup": {
+    "disposableEditorFixtureRemoved": true,
+    "archive421Unchanged": true
+  }
+}

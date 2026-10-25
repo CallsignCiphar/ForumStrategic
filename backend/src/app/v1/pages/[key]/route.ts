@@ -1,0 +1,1 @@
+import {api} from '@/server/route';import {ok} from '@/server/http';import {publicPage} from '@/server/page-content';export const GET=api<{key:string}>(async(req,{params})=>ok(await publicPage(params.key)));

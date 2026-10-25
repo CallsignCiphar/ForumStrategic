@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "checkedAt": "2026-10-21T19:27:30.882Z",
+  "checks": 430,
+  "templates": 31,
+  "realPagePreviews": 22,
+  "archiveRowsUnchanged": 421,
+  "archiveChecksumUnchanged": true,
+  "productionChanged": false,
+  "coverage": [
+    "all registered default schemas",
+    "real page draft previews across public and shared templates",
+    "published navigation/footer/home/research/contact/ad refresh",
+    "private preview and malformed-token denial",
+    "editable state pages preserve real HTTP404 and card verification",
+    "scanned inert SVG/raster assets, dimensions, permissions and reference retention",
+    "older revision pagination without gaps"
+  ],
+  "remaining": [
+    "full browser acceptance and shared navigation guard",
+    "linked E02 media lifecycle and whole-platform release gates"
+  ]
+}

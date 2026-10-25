@@ -1,27 +1,17 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { geoEquirectangular, geoPath } from "d3-geo";
-import type { Feature, FeatureCollection, Geometry } from "geojson";
-import { feature } from "topojson-client";
+import type { Feature, FeatureCollection, Geometry, MultiLineString } from "geojson";
+import { feature, mesh } from "topojson-client";
+import numericCodes from "../../public/data/country-numeric-codes.json";
 
 /**
  * Geometry for the Atlas globe. Shapes are sent as equirectangular paths on a
  * MASK_W × MASK_H plate; the client rasterises them once into a land mask and
- * samples it to place dots on the sphere. No borders are ever drawn.
+ * samples it to place dots on the sphere. Optional country outlines are loaded separately.
  */
 export const MASK_W = 2048;
 export const MASK_H = 1024;
-
-export const REGIONS = [
-  { id: "world", name: "World", center: [62, 18], zoom: 1 },
-  { id: "south-asia", name: "South Asia", center: [71, 29], zoom: 3.4 },
-  { id: "middle-east", name: "Middle East", center: [44, 27], zoom: 2.6 },
-  { id: "europe", name: "Europe", center: [24, 49], zoom: 2.5 },
-  { id: "africa", name: "Africa", center: [17, 4], zoom: 1.7 },
-  { id: "east-asia", name: "East Asia", center: [113, 26], zoom: 2.3 },
-  { id: "americas", name: "Americas", center: [-82, 16], zoom: 1.35 },
-] as const;
-export type RegionId = (typeof REGIONS)[number]["id"];
 
 export type GlobeShapes = { land: string; pakistan: string; india: string; disputed: [number, number, number, number] };
 
@@ -44,4 +34,18 @@ export function globeShapes(): GlobeShapes {
   const [x1, y1] = plate()([80.2, 32.3])!;
   cache = { land, pakistan, india, disputed: [x0, y0, x1 - x0, y1 - y0] };
   return cache;
+}
+
+export type GlobeBoundaries={countries:{code:string;name:string;geometry:Geometry}[];borders:MultiLineString};
+let boundaryCache:GlobeBoundaries|null=null;
+/** Display outlines need four decimals (~11m), not floating-point conversion noise.
+ * Keep every vertex and topology; editorial location coordinates are never rounded here. */
+function displayGeometry<T>(value:T):T{return JSON.parse(JSON.stringify(value,(_key,item)=>typeof item==='number'?Math.round(item*10000)/10000:item));}
+/** Low-resolution Natural Earth outlines; editorial regional entries do not invent polygons. */
+export function globeBoundaries():GlobeBoundaries{
+ if(boundaryCache)return boundaryCache;
+ const topo=read("countries-110m.json"),fc=feature(topo,topo.objects.countries) as unknown as FeatureCollection<Geometry,{name:string}>;
+ const codes=numericCodes as Record<string,string>;
+ boundaryCache={countries:fc.features.flatMap(f=>{const code=codes[String(f.id).padStart(3,"0")];return code?[{code,name:f.properties.name,geometry:displayGeometry(f.geometry)}]:[]}),borders:displayGeometry(mesh(topo,topo.objects.countries,(a,b)=>a!==b))};
+ return boundaryCache;
 }

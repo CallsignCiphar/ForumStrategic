@@ -1,0 +1,8 @@
+{
+  "at": "2026-10-21T03:48:31.167Z",
+  "passed": 86,
+  "archiveRows": 421,
+  "archiveChecksumUnchanged": true,
+  "productionChanged": false,
+  "scope": "Local notifications, preferences, PKT digest, recipient isolation, revoked access, anonymous-review conflict/expiry, mandatory account mail, CSRF and research settings/default deadlines."
+}

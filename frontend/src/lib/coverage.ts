@@ -1,0 +1,20 @@
+import type {CoverageFilters,CoverageKind,CoveragePoint} from "@psf/contracts";
+export type GlobePlace={id:string;name:string;theatre:string;coord:[number,number];label:"right"|"left"|"above";stories:{slug:string;title:string;topic:string;format:string;date:string;image:string|null;href?:string}[];count?:number;countryCode?:string;countryName?:string;recency?:"breaking"|"week"|"month"|"older"};
+export const coverageKinds:Record<CoverageKind,string>={article:"Articles",report:"Reports",research:"Research",newsroom:"Newsroom"};
+export const coverageRegions=[
+ {id:"south-asia",name:"South Asia",center:[71,29],zoom:3},
+ {id:"middle-east",name:"Middle East",center:[44,27],zoom:2.5},
+ {id:"central-asia",name:"Central Asia",center:[65,42],zoom:2.6},
+ {id:"east-asia",name:"East Asia",center:[113,32],zoom:2.1},
+ {id:"southeast-asia",name:"Southeast Asia",center:[110,10],zoom:2.6},
+ {id:"europe",name:"Europe",center:[24,49],zoom:2.5},
+ {id:"africa",name:"Africa",center:[17,4],zoom:1.7},
+ {id:"north-america",name:"North America",center:[-103,42],zoom:1.6},
+ {id:"latin-america",name:"Latin America and the Caribbean",center:[-67,-14],zoom:1.6},
+ {id:"oceania",name:"Oceania",center:[145,-25],zoom:1.8},
+];
+export function coverageQuery(filters:CoverageFilters){const q=new URLSearchParams({range:filters.range,types:filters.types.join(",")});for(const field of ["topic","subtopic","region","country","from","to"] as const)if(filters[field])q.set(field,filters[field]);return q;}
+export function globePlace(point:CoveragePoint):GlobePlace{return {id:point.id,name:point.name,countryName:point.countryName,countryCode:point.countryCode,theatre:coverageRegions.find(r=>r.id===point.region)?.name||point.region,coord:[point.lon,point.lat],label:"right",count:point.count,recency:point.recency,stories:[{slug:point.latest.slug,title:point.latest.title,topic:point.latest.topic.name,format:point.latest.format,date:point.latest.publishedAt,image:point.latest.image?.url||null,href:point.latest.href}]};}
+
+export const globeStatusLabels={active_conflict:"Active conflict",high_tension:"High tension",watch:"Watch"} as const;
+export type GlobeLayers={coverage:boolean;status:boolean;borders:boolean};

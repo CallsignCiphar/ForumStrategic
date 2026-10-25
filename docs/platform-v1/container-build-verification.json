@@ -1,0 +1,39 @@
+{
+  "checkedAt": "2026-10-19T03:20:54.790642+00:00",
+  "environment": "Local Docker; independent disposable BuildKit per image",
+  "passed": true,
+  "builds": [
+    {
+      "app": "backend",
+      "passed": true,
+      "seconds": 121,
+      "log": "/tmp/psf-final-container-backend.log",
+      "sha256": "d1d74dfa076531dc7f1566aba61d3147623bdcd323ef96ed7de587540909f68d"
+    },
+    {
+      "app": "portal",
+      "passed": true,
+      "seconds": 49,
+      "log": "/tmp/psf-final-container-portal.log",
+      "sha256": "7d71e96dcd72fd6980648a8eda14046bb8f629889ebcd4ad4dcce40a1590a0ac"
+    },
+    {
+      "app": "cms",
+      "passed": true,
+      "seconds": 49,
+      "log": "/tmp/psf-final-container-cms.log",
+      "sha256": "9ceb42cf2f442e2d0d6c0eee42bd5380ec0368d8d7177aa51aca02e31627507e"
+    },
+    {
+      "app": "frontend",
+      "passed": true,
+      "seconds": 63,
+      "log": "/tmp/psf-final-container-frontend.log",
+      "sha256": "d7753baf6b98451daad5b9f01cc347d69bab33177c41a3f15c3a26ba3a5ff125"
+    }
+  ],
+  "imagesPushed": false,
+  "productionChanged": false,
+  "runtimeAcceptance": "Separate staging gate",
+  "cleanup": "Each named temporary builder and its build cache removed; existing images/containers/volumes untouched"
+}

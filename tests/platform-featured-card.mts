@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import {writeFile} from 'node:fs/promises';
+import {FeaturedBand} from '../frontend/src/components/PageParts';
+const require=createRequire(import.meta.url),React=require('../frontend/node_modules/react'),{renderToStaticMarkup}=require('../frontend/node_modules/react-dom/server');
+const base:any={slug:'local-card-test',title:'Local card verification',summary:'Testing the correct publication family and action label.',format:'Report',topic:{slug:'defence',name:'Defence'},author:{slug:'psf-desk',name:'PSF Desk',kind:'desk'},publishedAt:'2026-01-01T00:00:00Z',modifiedAt:'2026-01-01T00:00:00Z',readingMinutes:3,tags:[],image:null};
+const render=(kind?:string)=>renderToStaticMarkup(React.createElement(FeaturedBand,{article:{...base,publicationKind:kind}}));
+let html=render('research');assert.match(html,/href="\/research\/local-card-test"/);assert.match(html,/the paper/);assert.doesNotMatch(html,/Featured report|Read report|report-card/);
+html=render('report');assert.match(html,/href="\/reports\/local-card-test"/);assert.match(html,/Read report/);
+html=render();assert.match(html,/report-card/);
+html=render('article');assert.doesNotMatch(html,/report-card/);
+const receipt={passed:true,checks:7,coverage:['explicit research family wins over legacy Report format','report and legacy report cards retain their download layout','explicit article family does not become a report'],checkedAt:new Date().toISOString()};
+await writeFile('/tmp/psf-featured-card-results.json',JSON.stringify(receipt,null,2)+'\n');console.log(JSON.stringify(receipt));

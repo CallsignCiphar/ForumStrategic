@@ -1,0 +1,2 @@
+import {pageEditPermission} from '@psf/site-content';
+import {api} from '@/server/route';import {ok,body} from '@/server/http';import {requireUser} from '@/server/session';import {adminPage,savePage,PageChange} from '@/server/page-content';export const GET=api<{key:string}>(async(req,{params})=>ok(await adminPage(req,params.key)));export const PUT=api<{key:string}>(async(req,{params})=>ok(await savePage(req,await requireUser(req,pageEditPermission(params.key)),params.key,await body(req,PageChange))));

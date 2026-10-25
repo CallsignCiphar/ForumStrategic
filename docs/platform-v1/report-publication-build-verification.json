@@ -1,0 +1,40 @@
+{
+  "at": "2026-10-18T22:21:40.664445+00:00",
+  "typechecks": [
+    "backend",
+    "frontend",
+    "portal",
+    "cms"
+  ],
+  "apiBuild": "/tmp/psf-e11-api-final-build.log",
+  "siteBuild": "/tmp/psf-e11-site-polish-build.log",
+  "regressions": [
+    {
+      "suite": "platform-documents-api",
+      "exit": 0,
+      "log": "/tmp/platform-documents-api-e11-final.log"
+    },
+    {
+      "suite": "platform-publication-api",
+      "exit": 0,
+      "log": "/tmp/platform-publication-api-e11-final.log"
+    },
+    {
+      "suite": "platform-lifecycle-api",
+      "exit": 0,
+      "log": "/tmp/platform-lifecycle-api-e11-final.log"
+    },
+    {
+      "suite": "platform-submission-validation-api",
+      "exit": 0,
+      "log": "/tmp/platform-submission-validation-api-e11-final.log"
+    },
+    {
+      "suite": "platform-scheduling-api",
+      "exit": 0,
+      "log": "/tmp/platform-scheduling-api-e11-final.log"
+    }
+  ],
+  "reportAssertions": 117,
+  "productionChanged": false
+}

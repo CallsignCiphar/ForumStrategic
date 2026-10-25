@@ -1,0 +1,8 @@
+{
+  "at": "2026-10-18T23:57:54.035Z",
+  "passed": 179,
+  "archiveRows": 421,
+  "archiveChecksumUnchanged": true,
+  "scope": "Independent family permissions, owner/co-author/MFA/CSRF denial, legacy bypass restrictions, preserved live snapshots and original dates, linked workflows, schedule recovery, ban/retraction retention, stale and concurrent transitions, blocked-request access revocation, 30-day cleanup, private file cleanup and permanent410 tombstones.",
+  "productionChanged": false
+}

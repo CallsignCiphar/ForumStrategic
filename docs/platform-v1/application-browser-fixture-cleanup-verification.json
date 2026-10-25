@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "checkedAt": "2026-10-21T03:49:37.164Z",
+  "environment": "isolated-local production database/media/Mailpit",
+  "ownedUsers": 6,
+  "ownedApplications": 3,
+  "ownedDocuments": 3,
+  "ownedPhotos": 1,
+  "remainingRows": {
+    "users": 0,
+    "sessions": 0,
+    "grants": 0,
+    "roles": 0,
+    "applications": 0,
+    "documents": 0,
+    "photos": 0,
+    "staffNotices": 0,
+    "outbox": 0
+  },
+  "knownMediaAbsent": 4,
+  "privateCredentialBlocksRemoved": true,
+  "exactCapturedMailCleanup": "Both guarded fixture helpers verified exact synthetic recipients and application-reference staff copies",
+  "auditTrail": "Append-only audit records retained",
+  "overviewFaultLocksRemaining": 0,
+  "archiveRows": 421,
+  "archiveChecksum": "21dcaaaa3dc99f3940f35f8deb3b2297",
+  "productionChanged": false
+}

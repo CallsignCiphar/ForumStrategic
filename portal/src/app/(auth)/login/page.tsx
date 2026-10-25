@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Suspense, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { api, ApiError, SITE_URL } from "@/lib/api";
 import { safeReturnTo } from "@/lib/navigation";
 import { useSession } from "@/lib/session";
@@ -14,6 +14,8 @@ function LoginForm() {
   const { refresh } = useSession();
   const [err, setErr] = useState<ApiError | null>(null);
   const [busy, setBusy] = useState(false);
+  const [ready, setReady] = useState(false);
+  useEffect(() => { setReady(true); }, []);
   const [mfa, setMfa] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
 
@@ -39,7 +41,7 @@ function LoginForm() {
     <>
       <h2>Sign in</h2>
       <p className="muted">Welcome back to Pakistan Strategic Forum.</p>
-      <form className="form" onSubmit={submit}>
+      <form method="post" className="form" onSubmit={submit}>
         {err && <p className="alert alert-error" role="alert">{err.message}</p>}
         <label>Email<input type="email" name="email" autoComplete="username" required maxLength={254} /></label>
         <label>Password<span className="password-field"><input type={showPassword ? "text" : "password"} name="password" autoComplete="current-password" required maxLength={128} /><button type="button" aria-pressed={showPassword} onClick={() => setShowPassword((v) => !v)}>{showPassword ? "Hide" : "Show"}</button></span></label>
@@ -48,7 +50,7 @@ function LoginForm() {
             <input name="code" inputMode="numeric" autoComplete="one-time-code" pattern="\d{6}" maxLength={6} placeholder="6-digit code" autoFocus required />
           </label>
         )}
-        <button className="btn btn-primary btn-block" type="submit" disabled={busy}>{busy ? "Signing in…" : mfa ? "Verify and sign in" : "Sign in"}</button>
+        <button className="btn btn-primary btn-block" type="submit" disabled={!ready || busy}>{busy ? "Signing in…" : mfa ? "Verify and sign in" : "Sign in"}</button>
       </form>
       <div className="auth-links"><Link href="/forgot">Forgot password?</Link><Link href={`/signup${next ? `?next=${encodeURIComponent(next)}` : ""}`}>Create an account</Link></div>
     </>

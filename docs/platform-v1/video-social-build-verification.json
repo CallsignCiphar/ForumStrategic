@@ -1,0 +1,35 @@
+{
+  "checkedAt": "2026-10-18T14:33:10.679831+00:00",
+  "environment": "Local production Next builds on3001/4000; psf_platform_v1 only",
+  "typechecks": {
+    "backend": true,
+    "frontend": true,
+    "portal": true,
+    "cms": true
+  },
+  "productionBuilds": {
+    "backend": true,
+    "frontend": true
+  },
+  "acceptance": {
+    "videosSocial": 249,
+    "settings": 260,
+    "readership": 257,
+    "publicFreshness": 206,
+    "advertising": 252,
+    "consent": 180,
+    "readerEventLifecycle": 13
+  },
+  "corrections": [
+    "Readership/advertising tests now read current consent version instead of hardcoding an obsolete cookie",
+    "Freshness suite explicitly targeted port3001",
+    "Video route registered for analytics; actual playback-to-event browser receipt retained"
+  ],
+  "archiveRowsUnchanged": 421,
+  "archiveChecksumUnchanged": true,
+  "productionChanged": false,
+  "remaining": [
+    "Official PSF channel/key activation",
+    "Q01\u2013Q08 full platform release gates"
+  ]
+}

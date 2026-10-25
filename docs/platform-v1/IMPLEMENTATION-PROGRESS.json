@@ -1,0 +1,834 @@
+{
+  "started": "2026-10-18",
+  "source": "REMAINING-WORK-2026-10-18.md",
+  "guardrails": [
+    "Preserve original421 archive records",
+    "No production reset/seed",
+    "Keep indexing and preview disabled",
+    "Validate authorization on every API/data read and mutation",
+    "Complete implementation, test, browser and deployment gates separately"
+  ],
+  "packages": [
+    {
+      "id": "M01",
+      "scope": "**Page CMS:** locked page templates, typed fields/images, draft/preview/publish/discard, version restore; navigation, footer and social/global content management. FRD 12.16; brief 76/91.",
+      "status": "implemented_locally",
+      "evidence": [
+        "0047 fixed-template drafts, publications, immutable revisions and retained media;31 public/shared/state templates.",
+        "page-cms-api-verification.json:272 checks; page-cms-expanded-verification.json:430 production API/real-preview/permission/media assertions.",
+        "page-cms-legal-verification.json:132 policy-intake and concurrent-publication assertions;180 consent regression checks.",
+        "page-cms-browser-verification.json:desktop/375/320x500; editor/navigation permission separation, save/preview/publish/conflict/restore, uploads, history focus and Back/Forward preservation.",
+        "page-cms-build-verification.json:all four app typechecks and fresh API/website production builds;421 original rows unchanged.",
+        "document-failure-verification.json",
+        "public-shell-research-verification.json",
+        "document-intake-ui-verification.json"
+      ],
+      "remaining": "Media lifecycle is accepted through E02. Full frame/state and browser/release gates Q01–Q08 remain."
+    },
+    {
+      "id": "M02",
+      "scope": "**Public forms and unified inbox:** Contact, Corrections, Advertise and Copyright/Takedown; attachments, consent, spam protection, acknowledgement, assignment/status, private notes/replies, correction links and campaign conversion. FRD 7.18/7.21–23/12.14; 70/71/82/89.",
+      "status": "implemented_locally",
+      "evidence": [
+        "inbox-api-verification.json:252 checks, including real Mailpit acknowledgements/replies and ClamAV attachments.",
+        "inbox-production-verification.json:21 fail-closed verification/auth/CSRF checks.",
+        "inbox-browser-verification.json:1440/375/320 layouts, short-screen actions, draft preservation, stale changes, staff restrictions and production login.",
+        "inbox-build-verification.json:all four app typechecks and fresh API/website builds; notification86 and production security117 regressions.",
+        "M03 campaign conversion passed API permission checks and browser prefill/save/linked-enquiry acceptance.",
+        "document-intake-ui-verification.json"
+      ],
+      "remaining": "Configured production Turnstile and verified source mailboxes/provider (O5); whole-platform design/release gates."
+    },
+    {
+      "id": "M03",
+      "scope": "**Advertising:** campaign CRUD, eight-slot registry, booking calendar, atomic overlap prevention, responsive creatives, scheduled/pause/expiry/carousel behavior, click/impression measurement and branded CSV/PDF reports. FRD 12.13/15; 65–68.",
+      "status": "implemented_locally",
+      "evidence": [
+        "advertising-api-verification.json:262 production API/direct-website assertions, including separate ads.export permission.",
+        "advertising-browser-verification.json:responsive campaign/calendar/public placement, consent, expiry, image recovery and enquiry conversion.",
+        "advertising-build-verification.json:fresh API/website builds, all four typechecks; notifications86, consent180 and public visibility198 regressions.",
+        "document-intake-ui-verification.json",
+        "remaining-auth-media-frames-verification.json",
+        "auth-media-browser-cleanup-verification.json",
+        "independent-browser-performance-verification.json"
+      ],
+      "releaseGate": "Lost-success-response recovery, later-edit preservation, native invalid/valid creative selection and read-only Firefox denial accepted locally23October. O17 targeting, licensed GeoIP/proxy configuration and whole-platform HTTPS staging/release gates remain; no production change."
+    },
+    {
+      "id": "M04",
+      "scope": "**ID verification cards:** admin create/activate/deactivate, random token/QR, active/inactive/unknown public states and responsive versions, noindex, rate limits and scan audit; no deletion and ID locking after first scan. FRD 7.24/12.15; 85.",
+      "status": "implemented_locally",
+      "evidence": [
+        "id-cards-api-verification.json:278 production-mode checks; prior synthetic MMDB country lookup passed.",
+        "id-cards-browser-verification.json:desktop1440,phone375,narrow320,QR file decoding,first-scan locks and unavailable state.",
+        "Four typechecks and fresh API/website production builds pass; production public-freshness198 and consent180 regressions pass.",
+        "id-cards-layout-verification.json"
+      ],
+      "releaseGate": "Licensed local country MMDB and production proxy/backup/release checks remain deployment inputs. No production change."
+    },
+    {
+      "id": "M05",
+      "scope": "**Analytics/read counts/visitor log:** events, deduplication and exclusions, GeoIP, retention/aggregation, six Admin tabs, filters/exports, contributor charts and Most read. FRD 12.3/17; 50/51/63/73.",
+      "status": "implemented_locally",
+      "evidence": [
+        "Additive0040–0042 applied locally; consent-gated ingestion, atomic reads, session starts, exact168-hour cohorts, retained aggregates and privacy boundaries implemented.",
+        "readership-api-verification.json:257 production assertions; read/export and contributor-ownership revocation while blocked are denied.",
+        "readership-browser-verification.json:desktop/phone/narrow Admin/contributor checks plus production PDF/globe/search events and direct URL/MFA.",
+        "readership-build-verification.json:four typechecks, fresh API/website builds; ads262/newsroom155/consent180/notifications86/freshness198 regressions; reader event lifecycle11.",
+        "I05 applicant/submitter country/region aggregates completed with private identity-free projection.",
+        "M08 actual YouTube PLAYING integration accepted:0 events before play,1 after, unchanged after replay or Analytics rejection.",
+        "admin-overview-export-api-verification.json",
+        "admin-overview-export-verification.json",
+        "remaining-analytics-frames-verification.json"
+      ],
+      "remaining": "Overview downloads, metrics, source component layouts, current permissions and desktop/320/375px recovery stories accepted locally. Full individual Figma/state and whole-platform Q01–Q08 launch gates remain."
+    },
+    {
+      "id": "M06",
+      "scope": "**Notifications:** persistent bell/unread list, filters/preferences, mandatory security notifications, admin digests, review reminders/overdue alerts, expired invitations and feature/globe review reminders. FRD 10.9/19.",
+      "status": "implemented_locally",
+      "evidence": [
+        "0030 notifications API/preferences, bell/list, editorial PKT digests and workflow/review/publication hooks implemented.86 local API assertions include real Mailpit delivery/suppression; desktop/phone/conflict/outage browser receipt retained. New-device/MFA-enabled security notices and triggers for pending modules remain open.",
+        "security-notices-verification.json:117 production-mode acceptance checks, including both Secure cookies through the website proxy; browser receipt; account-security65/login56/notifications86 regressions; four typechecks and fresh API/website builds pass.",
+        "M02 inbox receipt/assignment hooks now integrated;252 inbox and86 notification regressions pass locally.",
+        "I06 export delivery and account-request receipt/response/withdrawal hooks accepted locally;171 account-data and86 notification assertions.",
+        "NOTIFICATION-COVERAGE.md: N1–N34 source/recipient/channel coverage",
+        "advertising-api-verification.json:267 including campaign ending/ended dedupe",
+        "publication-updates-api-verification.json:147",
+        "email-delivery-acceptance.json",
+        "remaining-notification-frames-verification.json"
+      ],
+      "remaining": "Q05 production provider/DNS/real message acceptance and whole-platform Q01–Q03/Q07 gates."
+    },
+    {
+      "id": "M07",
+      "scope": "**Consent:** Accept/Reject/Settings, categories, consent version/expiry, footer reopening, third-party loading gates. FRD 6.6/25.",
+      "status": "implemented_locally",
+      "evidence": [
+        "consent-boundary-verification.json:180 assertions",
+        "consent-browser-verification.json:desktop,phone,landscape,keyboard,withdrawal,expiry,blocked storage",
+        "Four app typechecks and fresh website production build pass; production-mode settings save/focus return checked. M08 provider integrations and M09 editable settings remain separate."
+      ]
+    },
+    {
+      "id": "M08",
+      "scope": "**Videos and Where We Are:** YouTube sync/playlists/pin/hide/lightbox, real social directory and home feeds, lazy consent-gated embeds and fallback cards. FRD 7.14/7.15/25; 88/90.",
+      "status": "implemented_locally",
+      "evidence": [
+        "video-social-api-verification.json:249 production checks, archive checksum unchanged.",
+        "video-social-browser-verification.json:responsive public/CMS flows, permissions/MFA, stale saves, consent/fallback, actual YouTube sample playback and measurement.",
+        "Additive0046, guarded thumbnail proxy, six-hour atomic channel sync, retained editorial controls and channel CMS; all four typechecks and fresh builds pass.",
+        "public-shell-research-verification.json",
+        "remaining-auth-media-frames-verification.json",
+        "auth-media-browser-cleanup-verification.json"
+      ],
+      "remaining": "Official YouTube profile and channel ID are owner-confirmed and configured locally. API-key/provider activation, other owner-supplied social profiles and Q01–Q08 release gates remain."
+    },
+    {
+      "id": "M09",
+      "scope": "**Settings and maintenance:** general/research settings, editable email templates, integrations status, security/retention configuration, maintenance page/toggle and cookie-policy version. FRD 12.18.",
+      "status": "implemented_locally",
+      "evidence": [
+        "settings-api-verification.json:260 production-mode assertions.",
+        "settings-browser-verification.json:desktop1440,phone375,narrow320,save/conflict,permission/MFA,consent,maintenance,outage and maximum-length brand.",
+        "settings-build-verification.json:all four typechecks,fresh API/website builds,affected regressions. Cross-process publication116/freshness206 pass."
+      ],
+      "remaining": "E07 recovery handling is accepted; owner approval still gates destructive purge. Whole-platform Q01–Q08 and verified production configuration remain."
+    },
+    {
+      "id": "M10",
+      "scope": "**New activity-log screen and expanded audit fields:** filters, before/after details, URL/method/result/actor-role/geography fields and guarded CSV export. FRD 12.17/21; 72.",
+      "status": "implemented_locally",
+      "evidence": [
+        "0044 append-only role/request snapshots and durable security aggregation.",
+        "activity-log-api-verification.json:114 production checks, including in-flight permission revocation and database mutation denial.",
+        "activity-log-browser-verification.json:1440/375/320, keyboard/filter/pagination/CSV/outage/MFA/direct-URL checks.",
+        "activity-log-build-verification.json:four typechecks, fresh API/website builds and affected regressions."
+      ],
+      "remaining": "CMS, video/social and settings event hooks are implemented and exercised in their module tests. Whole-platform release gates and O18 audit retention remain; no audit purge."
+    },
+    {
+      "id": "M11",
+      "scope": "**Dashboard/shared Admin controls:** complete action centre, traffic/time/geography/live/recent sections, global search, notification bell, quick-create, badges; shared saved views/column chooser/export/bulk patterns. FRD 12.1/12.2/3.7.",
+      "status": "implemented_locally",
+      "evidence": [
+        "admin-overview-api-verification.json:195 production-mode assertions, original421 archive records unchanged.",
+        "workspace-views-api-verification.json:570 assertions; twelve guarded record listings, real25/50/100paging, private saved views, CAS/idempotency/capacity, fresh permissions, research anonymity, private geography and transient log IP filters.",
+        "catalogue-listings-api-verification.json:177 assertions; page/video catalogues add strict filtering/pagination/columns/saved views/CSV while retaining navigation-only page access.",
+        "Shared selected/all-filtered CSV exports enforce the current page and5000-row bound, neutralize spreadsheet formula cells and record safe export audit metadata.",
+        "Latest affected production regressions pass:content127/users70/applications93/cards278/newsroom155/tags74/activity114/videos249/pageCMS272/expanded418. All four app typechecks pass; final browser/build checks continue.",
+        "admin-overview-browser-verification.json and admin-overview-build-verification.json:desktop/phone/short-screen, direct URL, drawer/focus, saved-view conflict/outage, real CSV cancellation/retry, keyboard scrolling and fresh four-app/build acceptance. Disposable fixtures removed.",
+        "user-directory-build-verification.json",
+        "editorial-management-build-verification.json",
+        "admin-overview-export-api-verification.json",
+        "admin-overview-export-verification.json",
+        "admin-action-card-layout-verification.json",
+        "remaining-analytics-frames-verification.json",
+        "remaining-application-overview-frames-verification.json",
+        "application-editing-api-verification.json",
+        "workspace-restrictions-api-verification.json"
+      ],
+      "remaining": "Shared controls and overview exports/tables/metrics have current local API/build/browser evidence. Individual source-frame/state and whole-platform Q01–Q08 remain open."
+    },
+    {
+      "id": "I01",
+      "scope": "Optional profile photo/crop across signup/invites/profile; remaining department/programme/graduation, external profile links and public-preview fields; approved username/name change rules.",
+      "status": "implemented_locally",
+      "evidence": [
+        "Additive migration0050 adds separate private profile photos, professional/education fields, one-time username aliases and eligible staff listing approval.",
+        "profile-api-verification.json:157 checks; strict values, permission/MFA/rank/ownership/copy URL, privacy, CAS, concurrent revocation, applicant photo scope and14-publication paging/counts.",
+        "profile-browser-verification.json:responsive crop/form/preview/staff/application views; dirty/cancel/conflict/error/outage/retry and copied private URL denial.",
+        "profile-build-verification.json:four app typechecks and API/website builds; related administration112/application93/freshness206/coauthors230; development signup-photo83/ban102 assertions.",
+        "Separate photos remain outside editorial media. Retention/export/privacy text and version2026-10-18.5 updated.421 archive records/checksum unchanged; fixtures removed.",
+        "signup-layout-verification.json",
+        "application-sample-api-verification.json",
+        "application-sample-build-browser-verification.json",
+        "research-application-variants-verification.json",
+        "remaining-core-frames-verification.json",
+        "remaining-application-overview-frames-verification.json",
+        "application-editing-api-verification.json",
+        "workspace-restrictions-api-verification.json",
+        "remaining-auth-media-frames-verification.json",
+        "auth-media-browser-cleanup-verification.json"
+      ],
+      "remaining": "Writing sample and application/confirmation stories pass109 real-scanner/API checks plus desktop/320/375px save/remove/reload/submit/status checks. Graduated/professional source variants and human reset now pass within their recorded scope. Signup credential/OTP/terms, actual OS upload selection and whole-platform Q01–Q08 remain."
+    },
+    {
+      "id": "I02",
+      "scope": "Complete the existing invitation wizard: optional photo, researcher-specific details, configured public-profile/2FA options and invite-link handling; full step/state comparison.",
+      "status": "implemented_locally",
+      "evidence": [
+        "Additive0051; role-union fields/photos, scoped users.create options, atomic account/outbox and idempotent invitation requests.",
+        "invitation-api-verification.json:146 production assertions; copy/resend/revoke, renewal, role/rank/MFA/receipt, race and public-profile boundaries.",
+        "invitation-browser-verification.json:responsive retained drafts, upload, URL errors, uncertain retry, private copy, expiry/renewal and recovery direct-URL routing.",
+        "invitation-build-verification.json:four typechecks, API/website builds, profiles157/administration114/security113/developmentIdentity86 regressions.",
+        "Fixtures removed;421 original archive records unchanged. Privacy/email/register updated at version2026-10-18.6.",
+        "remaining-auth-media-frames-verification.json",
+        "auth-media-browser-cleanup-verification.json"
+      ],
+      "remaining": "Manual new-credential browser steps and complete Figma/cross-browser/provider/release acceptance remain Q01-Q08. Final stale copy-field clearing is included in the I03 website build."
+    },
+    {
+      "id": "I03",
+      "scope": "Specified Edit roles modal with reason/effective-permission summary and newly required profile fields; role-editor group actions/color/permission summary and reassignment on deletion.",
+      "status": "implemented_locally",
+      "evidence": [
+        "Additive0052 fixes six role colors; fresh transaction services unify modern and legacy role assignment and role catalogue mutations.",
+        "role-management-api-verification.json:150 production assertions covering unions/profile requirements, idempotency, rank/self/MFA/CSRF, system guard, concurrent revocation and atomic reassignment.",
+        "role-management-browser-verification.json:1440/375/320x500, retained drafts, stale reload, outage/check-change, focus, native dialog keyboard, duplicate and safe removal preview.",
+        "role-management-build-verification.json:four typechecks, API/website builds and invitations146/profiles157/administration114/directory70 regressions.",
+        "Disposable fixtures removed;421 original archive rows/checksum unchanged."
+      ],
+      "remaining": "Sensitive permission expansion/permanent deletion browser signoff and whole-platform Figma/cross-browser/provider/release gates remain Q01-Q08; API success and denial paths are covered locally."
+    },
+    {
+      "id": "I04",
+      "scope": "User-directory country/geography and multi-role controls, approver workload, inline public-profile controls, bulk actions/export and complete designed details.",
+      "status": "implemented_locally",
+      "evidence": [
+        "user-directory-api-verification.json:144 production assertions; original421 archive checksum unchanged.",
+        "user-directory-browser-verification.json:desktop/375/320x500, stale/outage/receipt, permission-filtered columns, individual sessions and direct URL restrictions.",
+        "user-directory-build-verification.json:four app typechecks, API/website production builds and affected regressions.",
+        "remaining-core-frames-verification.json",
+        "remaining-auth-media-frames-verification.json",
+        "auth-media-browser-cleanup-verification.json"
+      ],
+      "remaining": "Q01–Q03 full Figma/cross-browser and Q04–Q08 release gates."
+    },
+    {
+      "id": "I05",
+      "scope": "Application completion-time/duplicate/IP/domain flags, GeoIP/device details, and richer guarded ID viewer with zoom/rotate/download permissions.",
+      "status": "implemented_locally",
+      "evidence": [
+        "0043 private application/submission context and elapsed attempt time; guarded review/list/history and local PNG identity viewer.",
+        "application-review-verification.json:93 production assertions, including real two-page preview, current permission revocation, private projections and source-download restriction.",
+        "application-review-browser-verification.json:1440/375/320/short500, stale/retry/expiry/focus and production direct-URL/MFA checks.",
+        "application-review-build-verification.json:four typechecks, fresh API/website builds and applicationFiles50/roleApplications60/editorial92/readership257 regressions.",
+        "signup-layout-verification.json",
+        "application-sample-api-verification.json",
+        "application-sample-build-browser-verification.json",
+        "research-application-variants-verification.json",
+        "remaining-application-overview-frames-verification.json",
+        "application-editing-api-verification.json",
+        "workspace-restrictions-api-verification.json"
+      ],
+      "remaining": "Writing sample and application/confirmation stories pass109 real-scanner/API checks plus desktop/320/375px save/remove/reload/submit/status checks. Graduated/professional source variants and human reset now pass within their recorded scope. Signup credential/OTP/terms, actual OS upload selection and whole-platform Q01–Q08 remain."
+    },
+    {
+      "id": "I06",
+      "scope": "Account deletion-request workflow, asynchronous export with expiring delivery, notification preferences, parsed device/geolocation/first-seen presentation; contributor first-login checklist.",
+      "status": "implemented_locally",
+      "evidence": [
+        "Additive0053: encrypted owner-bound24-hour exports; request correspondence and separate onboarding read acknowledgement.",
+        "account-data-api-verification.json:171 production assertions including live Mailpit delivery, current role/email/MFA checks, in-flight revocation, retries and retention.",
+        "account-data-browser-verification.json:desktop/375/320x500, copied-URL denials, private fragment sign-in, stale/outage recovery, draft and focus checks.",
+        "account-data-build-verification.json:four typechecks, API/website builds and affected regressions; fixtures removed and421 archive checksum unchanged.",
+        "auth-links-api-verification.json:160 production API checks for non-consuming inspection, current eligibility, expiry/replay, CSRF, rate limits and concurrent final reset.",
+        "auth-links-browser-verification.json:neutral unavailable states, actual outage/retry/focus, exact labels and phone layouts.",
+        "recovery-guidance-build-verification.json:four builds/types and46 fresh66-migration CI assertions.",
+        "remaining-core-frames-verification.json"
+      ],
+      "remaining": "O9 published-work retention decision gates erasure; whole-platform Figma/cross-browser/provider/release gates remain Q01–Q08."
+    },
+    {
+      "id": "E01",
+      "scope": "Advanced editor blocks: pull quotes, callouts, footnotes, infographics/gallery, safe consent-gated embeds, internal PSF-link search, clear formatting and richer image/link controls.",
+      "status": "implemented_locally",
+      "evidence": [
+        "Canonical rich-text validator, all FRD toolbar blocks and shared website/CMS editor implemented.",
+        "rich-editor-unit-verification.json:88 validation, safe-URL, structure, citation and sanitized rendering checks.",
+        "rich-editor-api-verification.json:61 real local API checks; private/exact-version media denial, draft vs live snapshots and contributor source validation;421 archive records unchanged.",
+        "editorial-browser-verification.json: shared editor/reader/private preview, semantic and native image paste, source links, consent, short-screen actions and focus restoration.",
+        "editorial-build-verification.json: all four typechecks, API/site/CMS production builds, rich editor88+61, protected preview130, submission257/publication93 regressions;421 originals unchanged and fixtures removed.",
+        "editor-metadata-api-verification.json:134 checks",
+        "report-publication-api-verification.json:149 checks",
+        "report-artwork-regressions.json:12 current affected suites",
+        "editor-metadata-browser-verification.json:desktop,320/375px,save/reload/preview/formatting/restore/field validation"
+      ],
+      "remaining": "Field/control completion is accepted locally. Exact full-frame visual/state comparison, current final build receipt and whole-platform Q01–Q08 remain; no production rollout."
+    },
+    {
+      "id": "E02",
+      "scope": "Image crop/focal-point UI, per-image widths/credits and safe drag/drop upload; complete shared media library with usage/filter/replace behavior.",
+      "status": "implemented_locally",
+      "evidence": [
+        "0049 immutable media file/metadata versions, stable aliases and guarded catalogue/replace/delete.",
+        "media-library-api-verification.json:250 production-mode assertions;421 original archive records unchanged.",
+        "image-rules-verification.json:347 real-scanner, dimension, crop, metadata and format checks.",
+        "Shared image uploader now used in unified workspace and existing CMS; historical restore pins old images; catalogue identity boundaries and filtered contributor paging verified.",
+        "media-library-browser-verification.json:responsive crop/upload/replace/history/conflict/outage/cancellation, contributor filtering and legacy CMS compatibility; fixture cleanup and421 archive checksum unchanged.",
+        "media-library-build-verification.json:all four typechecks, API/website/CMS builds and affected editorial/page/publication/scheduling/freshness regressions pass."
+      ],
+      "remaining": "Native OS drag/drop and full cross-browser/physical-phone/Figma-state acceptance remain Q01-Q03. Profile/invitation integrations I01/I02 and advanced editor blocks E01 use the shared image controls. No production release."
+    },
+    {
+      "id": "E03",
+      "scope": "Full public-layout preview with desktop/phone modes and share-card preview.",
+      "status": "implemented_locally",
+      "evidence": [
+        "Protected saved-revision projection and full public-layout desktop/mobile preview implemented; authenticated share-card and submit-readiness boundaries under acceptance.",
+        "editorial-browser-verification.json: shared editor/reader/private preview, semantic and native image paste, source links, consent, short-screen actions and focus restoration.",
+        "editorial-build-verification.json: all four typechecks, API/site/CMS production builds, rich editor88+61, protected preview130, submission257/publication93 regressions;421 originals unchanged and fixtures removed.",
+        "Saved-revision/owner/staff/MFA guarded real reader and private artwork; copied URLs, stale revisions and access revoked during blocked requests denied.",
+        "editor-metadata-api-verification.json:134 checks",
+        "report-publication-api-verification.json:149 checks",
+        "report-artwork-regressions.json:12 current affected suites",
+        "editor-metadata-browser-verification.json:desktop,320/375px,save/reload/preview/formatting/restore/field validation"
+      ],
+      "remaining": "Field/control completion is accepted locally. Exact full-frame visual/state comparison, current final build receipt and whole-platform Q01–Q08 remain; no production rollout."
+    },
+    {
+      "id": "E04",
+      "scope": "Article/report co-author invitation, acceptance/decline and submit-time checks.",
+      "status": "implemented",
+      "evidence": [
+        "coauthors-verification.json (230)",
+        "coauthors-browser-verification.json",
+        "coauthors-regressions.json",
+        "editorial-production-build-verification.json"
+      ],
+      "releaseGate": "Local API/browser and production-build acceptance passed. Whole-platform staging/release gates remain open."
+    },
+    {
+      "id": "E05",
+      "scope": "Contributor restore of an earlier version and readable version diff.",
+      "status": "implemented",
+      "evidence": [
+        "lifecycle-verification.json (454)",
+        "submission-validation-verification.json (257)",
+        "portal-overview-verification.json (93)",
+        "research-browser-verification.json",
+        "submission-browser-verification.json"
+      ],
+      "releaseGate": "Local API/browser acceptance passed. Whole-platform staging/release gates remain open."
+    },
+    {
+      "id": "E06",
+      "scope": "Correct article/report Withdraw → Draft while keeping research withdrawal terminal.",
+      "status": "implemented",
+      "evidence": [
+        "lifecycle-verification.json (454)",
+        "submission-validation-verification.json (257)",
+        "portal-overview-verification.json (93)",
+        "research-browser-verification.json",
+        "submission-browser-verification.json"
+      ],
+      "releaseGate": "Local API/browser acceptance passed. Whole-platform staging/release gates remain open."
+    },
+    {
+      "id": "E07",
+      "scope": "Soft deletion/restoration and approved purge/retention handling, including contributor drafts.",
+      "status": "implemented_locally",
+      "evidence": [
+        "Additive0054–0055: exact prior-state recovery, 30-day deadline, bounded daily purge and unavailable-URL tombstones.",
+        "content-recovery-api-verification.json:179 real API/website assertions, including access revoked while waiting and legacy newsroom/status bypass denials.",
+        "content-recovery-browser-verification.json:1440/375/320x500, stale/outage/retry/focus, original date and expired schedule controls.",
+        "content-recovery-build-verification.json:four typechecks, API/site builds and affected regressions;421 originals unchanged and fixtures removed."
+      ],
+      "remaining": "Legacy deletions without reliable recovery metadata require pre-release operational review. Whole-platform Q01–Q08 gates remain open."
+    },
+    {
+      "id": "E08",
+      "scope": "Author Request update on live content with message/attachments and editorial task tracking.",
+      "status": "implemented_locally",
+      "evidence": [
+        "publication-updates-api-verification.json:147 assertions.",
+        "publication-updates-browser-verification.json:real sign-in/MFA, stale/outage/retry, responsive form and request→review→publish→resolve.",
+        "publication-updates-build-verification.json:builds, four typechecks and affected regressions;421 originals unchanged."
+      ],
+      "remaining": "Whole-platform Q01–Q08 and production mail/deployment remain open."
+    },
+    {
+      "id": "E09",
+      "scope": "Complete new Admin edit-any manuscript/metadata workflow and revision management; bulk content actions.",
+      "status": "implemented_locally",
+      "evidence": [
+        "0057 public content timestamps and full publication snapshots;0058 immutable attributed manuscript versions applied locally.",
+        "publication-editing-api-verification.json:173;manuscript-editing-api-verification.json:106;content-bulk-api-verification.json:83; expanded scheduling130 includes private-image first publication and atomic rollback.",
+        "editorial-management-browser-verification.json:desktop/375/320x500 save, preview, restore, bulk, metadata, stale/outage and focus acceptance.",
+        "editorial-management-build-verification.json:four typechecks, API/site builds and affected regressions;421 originals unchanged."
+      ],
+      "remaining": "Full Figma/cross-browser and production release gates remain Q01-Q08. Disposable fixtures removed with421 originals unchanged."
+    },
+    {
+      "id": "E10",
+      "scope": "Contributor topic/subtopic/date/reads sorting and complete row actions; Admin geo/author-role/read/featured/update filters, hover details, columns/saved views/CSV.",
+      "status": "implemented_locally",
+      "evidence": [
+        "content-listings-api-verification.json:139 checks include filtering, permissions, role/session/verification revocation, duplicate retries and archive preservation.",
+        "editorial-management-browser-verification.json:contributor/Admin filters, row actions, phone bottom-close menu, title preview and correct focus.",
+        "editorial-management-build-verification.json:all four typechecks and fresh API/site builds.",
+        "remaining-core-frames-verification.json"
+      ],
+      "remaining": "Full Figma/cross-browser and production release gates remain Q01-Q08. Disposable fixtures removed with421 originals unchanged."
+    },
+    {
+      "id": "E11",
+      "scope": "Report-number generation, complete public report metadata/cover behavior, final PDF/cover fallback and advanced sourced figures/charts.",
+      "status": "implemented_locally",
+      "evidence": [
+        "Additive0059: serialized report-number reservations and publication-time assignment in PKT.",
+        "report-publication-api-verification.json:117 checks; real scan/raster, independent editing, MFA/CSRF/current permissions, private/live/retained editions, unique concurrency, restore and original date preservation.",
+        "report-publication-browser-verification.json:real upload/save/publish/restore, public cover and citation checks at1280/375/320, short-screen controls and corrected comparison focus/content.",
+        "report-publication-build-verification.json:four typechecks, fresh API/site builds; document106, publication93, lifecycle454, submission257 and scheduling130 regressions. All421 originals preserved and fixtures removed.",
+        "editor-metadata-api-verification.json:134 checks",
+        "report-publication-api-verification.json:149 checks",
+        "report-artwork-regressions.json:12 current affected suites",
+        "editor-metadata-browser-verification.json:desktop,320/375px,save/reload/preview/formatting/restore/field validation",
+        "remaining-public-frames-verification.json"
+      ],
+      "remaining": "Field/control completion is accepted locally. Exact full-frame visual/state comparison, current final build receipt and whole-platform Q01–Q08 remain; no production rollout."
+    },
+    {
+      "id": "E12",
+      "scope": "Research publication editing/storage/display for DOI, ISSN, volume/issue/pages/licence; locked programme information and complete citation metadata.",
+      "status": "implemented",
+      "evidence": [
+        "research-publication-verification.json (93 fresh API assertions)",
+        "publication-browser-verification.json (desktop/phone, conflict recovery, PDF render/extraction/retention)",
+        "publication-regressions.json; documents106/editorial92/lifecycle454/overview93/featured101/coverage96 and public freshness198 passed locally.",
+        "editorial-production-build-verification.json; fresh API/website production builds and production coauthors230/public-freshness198 pass.",
+        "research-catalogue-ui-verification.json",
+        "remaining-public-frames-verification.json"
+      ],
+      "releaseGate": "Local API/browser and production-build acceptance passed. Whole-platform staging/release gates remain open."
+    },
+    {
+      "id": "R01",
+      "scope": "Recommendation aggregation and explicit editor-decision/formatting/minor-edit branches. Reconcile the FRD one-or-two-review option with existing two-review/independent-approval protections.",
+      "status": "implemented_locally",
+      "evidence": [
+        "lifecycle-verification.json (707)",
+        "submission-validation-verification.json (257)",
+        "portal-overview-verification.json (93)",
+        "research-browser-verification.json",
+        "submission-browser-verification.json",
+        "research-browser-verification.json finalAcceptance; research-build-verification.json: four typechecks, fresh API/website builds and responsive final branches."
+      ]
+    },
+    {
+      "id": "R02",
+      "scope": "Revised research round: response-to-reviewers text/PDF, default eligible reviewer reassignment, numbered rounds and appropriate deadlines.",
+      "status": "implemented_locally",
+      "evidence": [
+        "lifecycle-verification.json (707)",
+        "submission-validation-verification.json (257)",
+        "portal-overview-verification.json (93)",
+        "research-browser-verification.json",
+        "submission-browser-verification.json",
+        "research-browser-verification.json finalAcceptance; research-build-verification.json: four typechecks, fresh API/website builds and responsive final branches."
+      ]
+    },
+    {
+      "id": "R03",
+      "scope": "Previous round tab/diff, anchored manuscript comments, richer review feedback and structured decline reason/suggested replacement.",
+      "status": "implemented_locally",
+      "evidence": [
+        "lifecycle-verification.json (707)",
+        "submission-validation-verification.json (257)",
+        "portal-overview-verification.json (93)",
+        "research-browser-verification.json",
+        "submission-browser-verification.json",
+        "research-browser-verification.json finalAcceptance; research-build-verification.json: four typechecks, fresh API/website builds and responsive final branches."
+      ]
+    },
+    {
+      "id": "R04",
+      "scope": "Research screening/assignment tools: reviewer expertise/workload summary, settings/defaults, screening checklist, decision letters and manual reminder actions.",
+      "status": "implemented_locally",
+      "evidence": [
+        "lifecycle-verification.json (707)",
+        "submission-validation-verification.json (257)",
+        "portal-overview-verification.json (93)",
+        "research-browser-verification.json",
+        "submission-browser-verification.json",
+        "research-browser-verification.json finalAcceptance; research-build-verification.json: four typechecks, fresh API/website builds and responsive final branches."
+      ]
+    },
+    {
+      "id": "R05",
+      "scope": "Approved publisher PDF generation/final-file workflow.",
+      "status": "implemented",
+      "evidence": [
+        "research-publication-verification.json (93 fresh API assertions)",
+        "publication-browser-verification.json (desktop/phone, conflict recovery, PDF render/extraction/retention)",
+        "publication-regressions.json; documents106/editorial92/lifecycle454/overview93/featured101/coverage96 and public freshness198 passed locally.",
+        "editorial-production-build-verification.json; fresh API/website production builds and production coauthors230/public-freshness198 pass.",
+        "research-catalogue-ui-verification.json",
+        "remaining-public-frames-verification.json"
+      ],
+      "releaseGate": "Local API/browser and production-build acceptance passed. Whole-platform staging/release gates remain open."
+    },
+    {
+      "id": "R06",
+      "scope": "Retraction workflow, persistent public notice and watermarked/replaced PDF behavior.",
+      "status": "implemented",
+      "evidence": [
+        "retraction-verification.json (79)",
+        "Desktop1440, phone375/narrow320 consent/notice/citation checks; every-page PDF raster/text verified; fixtures removed.",
+        "editorial-production-build-verification.json; fresh API/website production builds and production coauthors230/public-freshness198 pass.",
+        "research-catalogue-ui-verification.json",
+        "remaining-public-frames-verification.json"
+      ],
+      "releaseGate": "Local API/browser and production-build acceptance passed. Whole-platform staging/release gates remain open."
+    },
+    {
+      "id": "P01",
+      "scope": "Complete homepage section variants and feature framing; Most read, video/social/ad sections and truthful research/readership statistics.",
+      "status": "implemented_locally",
+      "evidence": [
+        "home-acceptance.json",
+        "home-composition-verification.json",
+        "archive-author-verification.json",
+        "remaining-public-frames-verification.json"
+      ],
+      "remaining": "Whole-platform Q01-Q08 and verified production integrations remain."
+    },
+    {
+      "id": "P02",
+      "scope": "About, Contact, Advertise, Publish With Us and policy-page composition/copy; Corrections form and public log.",
+      "status": "implemented_locally",
+      "evidence": [
+        "institutional-acceptance.json",
+        "institutional-verification.json",
+        "page-cms-expanded-verification.json",
+        "page-cms-legal-verification.json",
+        "research-guidance-verification.json:37 CMS/default/history/file-rule/HTML checks; research-guidance-browser-verification.json:direct reference comparison and actual375/320px reflow/FAQ/signup.",
+        "document-failure-verification.json",
+        "public-shell-research-verification.json",
+        "document-intake-ui-verification.json",
+        "remaining-core-frames-verification.json",
+        "remaining-public-frames-verification.json"
+      ],
+      "remaining": "Whole-platform Q01-Q08; optional funding/timeline/length/statistics require approved facts."
+    },
+    {
+      "id": "P03",
+      "scope": "Full public author profile: photo/bio/designation/institution/expertise/links/badges, content-family tabs/counts, consenting Experts/Approvers without publications and private-profile states.",
+      "status": "implemented_locally",
+      "evidence": [
+        "Shared public/preview AuthorProfile consumes an explicit private-safe API projection with real author identity, retained approved bylines, opt-in details and role-eligible staff listings.",
+        "Profile API157 assertions cover family counts, newest ordering,12-item pages, future/ban/private states, aliases, frozen names and approved unpublished listings.",
+        "Desktop1440 and phone375/320 browser checks verify160/120avatar,3/1-column cards, tab/empty state, private preview, actual byline navigation and privacy updates.",
+        "No archive rows rewritten; photos, account email, education and applicant files do not leak through public responses.",
+        "remaining-core-frames-verification.json"
+      ],
+      "remaining": "Reviewer badge wording O7 remains hidden pending approval. Whole-platform design, accessibility, cross-browser and release gates Q01-Q08 still apply."
+    },
+    {
+      "id": "P04",
+      "scope": "Reader detail: linked location chips, complete author card, Most read rail, precise tag browsing, active contents indication and correction notice placement/log integration.",
+      "status": "implemented_locally",
+      "evidence": [
+        "reader-api-verification.json: browse95, coverage111, profiles166, publication-editing177 and related13;421 original rows unchanged.",
+        "reader-browser-verification.json: desktop1280 and phone320/375; author privacy, original bylines/date, active contents, exact tag, confirmed city and correction links.",
+        "reader-build-verification.json: four typechecks and clean API/website builds; disposable fixtures removed."
+      ],
+      "remaining": "Whole-platform Figma, cross-browser/accessibility/performance and production gates remain Q01-Q08."
+    },
+    {
+      "id": "P05",
+      "scope": "Indexed search/typo tolerance, complete per-query facets and Most read sort; grouped overlay results including authors/topics, five recent searches and clear history; zero-result reporting.",
+      "status": "implemented_locally",
+      "evidence": [
+        "search-acceptance.json:297 API assertions; four typechecks; fresh API/site builds; desktop and short phones;421 originals unchanged.",
+        "search-performance-verification.json:50,000 indexed450-word documents,100 API samples,p95 232.04ms,p50 159.67ms. Warm projection; no rebuild included.",
+        "search-regressions.json: browse95,coverage111,profiles166,publication-editing177,related13 and public freshness206 pass.",
+        "remaining-core-frames-verification.json"
+      ],
+      "remaining": "Whole-platform Figma, cross-browser/accessibility/performance and production gates Q01-Q08 remain open."
+    },
+    {
+      "id": "P06",
+      "scope": "Complete family-specific share images, author cards, editor override and external preview acceptance.",
+      "status": "implemented_locally",
+      "evidence": [
+        "Additive0061: version-pinned share artwork with current-family/independent-editor/MFA/CSRF/CAS protections.",
+        "share-api-verification.json:186 API/rendering/permission assertions.",
+        "share-acceptance.json:desktop1280 and phone320/375x500, real upload/scan/save, stale conflict, real outage/retry, focus and bottom actions.",
+        "Four typechecks and API/website builds; protected-preview124/publication-editing177/media250/freshness206/search297 regressions pass;421 archive rows unchanged; disposable fixtures removed.",
+        "editor-metadata-api-verification.json:134 checks",
+        "report-publication-api-verification.json:149 checks",
+        "report-artwork-regressions.json:12 current affected suites",
+        "editor-metadata-browser-verification.json:desktop,320/375px,save/reload/preview/formatting/restore/field validation"
+      ],
+      "remaining": "Field/control completion is accepted locally. Exact full-frame visual/state comparison, current final build receipt and whole-platform Q01–Q08 remain; no production rollout."
+    },
+    {
+      "id": "P07",
+      "scope": "Per-type sitemap index, Google News 48-hour sitemap, per-topic RSS, remaining Scholar/schema fields and Admin-managed redirects.",
+      "status": "implemented_locally",
+      "evidence": [
+        "discovery-acceptance.json",
+        "discovery-api-verification.json:330 assertions",
+        "archive-redirect-crawl.json:421 full pages and metadata",
+        "archive-redirect-import.json:421 additive local mappings",
+        "seo-verification.json",
+        "seo-http-verification.json",
+        "seo-lighthouse-snapshot.json",
+        "seo-ci-verification.json"
+      ],
+      "releaseGate": "External legacy-domain routing and whole-platform release gates remain open."
+    },
+    {
+      "id": "P08",
+      "scope": "Editorial classification/location coverage of old articles and verified missing-image/credit follow-up.",
+      "status": "implemented_locally",
+      "evidence": [
+        "archive-editorial-inventory.json",
+        "archive-editorial-acceptance.json",
+        "security-boundaries-acceptance.json"
+      ],
+      "remaining": "Editorial source follow-up:158 missing card images,211 unmapped categories,421 unconfirmed locations,461 rendered placements without explicit credit. Safe designed fallbacks remain; no attribution/geography invented."
+    },
+    {
+      "id": "Q01",
+      "scope": "Complete visual/state acceptance",
+      "status": "in_progress",
+      "evidence": [
+        "screen-coverage.json",
+        "SCREEN-COVERAGE.md",
+        "requirements-coverage.json",
+        "document-failure-verification.json",
+        "signup-layout-verification.json",
+        "application-sample-api-verification.json",
+        "application-sample-build-browser-verification.json",
+        "id-cards-layout-verification.json",
+        "research-application-variants-verification.json",
+        "auth-links-browser-verification.json",
+        "auth-entry-browser-verification.json",
+        "public-shell-research-verification.json",
+        "research-catalogue-ui-verification.json",
+        "document-intake-ui-verification.json",
+        "remaining-core-frames-verification.json",
+        "remaining-analytics-frames-verification.json",
+        "remaining-coverage-frames-verification.json",
+        "remaining-contributor-reader-frames-verification.json",
+        "design-checkpoint-regression-verification.json",
+        "design-checkpoint-cleanup-verification.json",
+        "remaining-research-review-frames-verification.json",
+        "remaining-public-frames-verification.json",
+        "remaining-notification-frames-verification.json",
+        "remaining-application-overview-frames-verification.json",
+        "application-editing-api-verification.json",
+        "workspace-restrictions-api-verification.json",
+        "remaining-auth-media-frames-verification.json",
+        "auth-media-browser-cleanup-verification.json",
+        "independent-browser-performance-verification.json"
+      ],
+      "remaining": "114 reference entries accepted locally with documented exceptions,1 intentional override,16 Open (12 auth states and4 public enquiries).92 of108 baseline checks closed. Remaining exact states depend on real verification/email and human credential/terms/MFA actions; broader device/assistive/staging acceptance remains."
+    },
+    {
+      "id": "Q02",
+      "scope": "Complete browser user stories",
+      "status": "in_progress",
+      "evidence": [
+        "lifecycle-verification.json (454)",
+        "submission-validation-verification.json (257)",
+        "portal-overview-verification.json (93)",
+        "research-browser-verification.json",
+        "submission-browser-verification.json",
+        "document-failure-verification.json",
+        "signup-layout-verification.json",
+        "application-sample-api-verification.json",
+        "application-sample-build-browser-verification.json",
+        "id-cards-layout-verification.json",
+        "research-application-variants-verification.json",
+        "auth-links-browser-verification.json",
+        "auth-entry-browser-verification.json",
+        "document-intake-ui-verification.json",
+        "remaining-core-frames-verification.json",
+        "remaining-analytics-frames-verification.json",
+        "remaining-coverage-frames-verification.json",
+        "remaining-contributor-reader-frames-verification.json",
+        "design-checkpoint-regression-verification.json",
+        "design-checkpoint-cleanup-verification.json",
+        "remaining-application-overview-frames-verification.json",
+        "application-editing-api-verification.json",
+        "workspace-restrictions-api-verification.json",
+        "remaining-auth-media-frames-verification.json",
+        "auth-media-browser-cleanup-verification.json",
+        "independent-browser-performance-verification.json"
+      ],
+      "remaining": "23October adds real dropped-success recovery twice, later edits, native scanned creative validation and private draft save; Firefox existing-password/MFA and copied manager URL denial. Additional human new-credential/agreement/MFA, real challenge/mail states and full HTTPS/device journeys remain. Exact Safari session success remains blocked on HTTPS verification."
+    },
+    {
+      "id": "Q03",
+      "scope": "Performance/accessibility/cross-browser gates",
+      "status": "in_progress",
+      "evidence": [
+        "performance-checkpoint.json",
+        "payload-budget-verification.json",
+        "map-geometry-verification.json",
+        "cross-browser-final-checkpoint.json",
+        "seo-verification.json",
+        "seo-http-verification.json",
+        "seo-lighthouse-snapshot.json",
+        "seo-ci-verification.json",
+        "independent-browser-performance-verification.json"
+      ],
+      "remaining": "23October current production-build full navigation passes automated accessibility100/best practices100/CLS0 on all four routes. Single local mobile LCP remains2.9–3.5s, above2.5s. Three-run HTTPS staging median, full Safari authenticated states and physical-device/assistive acceptance remain. Native reduced motion and Firefox200 percent zoom pass for the stated scope."
+    },
+    {
+      "id": "Q04",
+      "scope": "Remaining security/policy alignment",
+      "status": "in_progress",
+      "evidence": [
+        "lifecycle-verification.json (454)",
+        "submission-validation-verification.json (257)",
+        "portal-overview-verification.json (93)",
+        "research-browser-verification.json",
+        "submission-browser-verification.json",
+        "Explicit information-page routes replace the catch-all; real unknown-page404 verified in production mode.",
+        "security-boundaries-acceptance.json",
+        "security-headers-verification.json",
+        "legacy-boundaries-verification.json",
+        "route-denial-verification.json:474 checks across265 protected route methods",
+        "legacy-asset-verification.json:34 checks",
+        "image-cache-verification.json:32 warmed-cache/visibility checks",
+        "workspace-views-api-verification.json:743 checks",
+        "public-media-crawl.json:421 originals and885 image/PDF URLs",
+        "security-headers-verification.json:242 current-document checks",
+        "public-freshness-final-verification.json:206",
+        "consent-boundary-verification.json:180; shared policy default removes version drift",
+        "dependency-audit.json:0 reported production advisories",
+        "final-build-verification.json",
+        "document-failure-verification.json",
+        "auth-entry-browser-verification.json",
+        "document-intake-ui-verification.json",
+        "remaining-contributor-reader-frames-verification.json",
+        "design-checkpoint-regression-verification.json",
+        "design-checkpoint-cleanup-verification.json",
+        "remaining-research-review-frames-verification.json",
+        "remaining-public-frames-verification.json",
+        "remaining-notification-frames-verification.json",
+        "remaining-auth-media-frames-verification.json",
+        "auth-media-browser-cleanup-verification.json",
+        "independent-browser-performance-verification.json"
+      ],
+      "remaining": "23October patches all four Next apps to16.4.1; final registry report has zero known advisories.257 advertising,65 account-security,269 strict-header and180 consent checks pass. Live HTTPS/challenge/disclosure contact, owner policy and release acceptance remain."
+    },
+    {
+      "id": "Q05",
+      "scope": "Production email",
+      "status": "in_progress",
+      "evidence": [
+        "Existing private outbox/retries,26 templates and Mailpit delivery acceptance",
+        "email-delivery-verification.json:104 signed-provider/Mailpit assertions",
+        "email-delivery-acceptance.json"
+      ],
+      "remaining": "Local implementation accepted. Configure verified production sender/domain, signing secret and monitored reply addresses; test real bounce/complaint/removal events and Gmail SPF/DKIM/DMARC before release."
+    },
+    {
+      "id": "Q06",
+      "scope": "Operational reliability",
+      "status": "in_progress",
+      "evidence": [
+        "operations-api-verification.json:50 checks",
+        "operations-acceptance.json",
+        "backup-restore-verification.json:16 capture/restore and6 API checks",
+        "../OPERATIONS.md",
+        "capture-guard-verification.json:31 actual Docker/PostgreSQL fault checks"
+      ],
+      "remaining": "Local independent capture watchdog and repeated encrypted restore accepted. Production maintenance/drain rehearsal, offsite storage/retention, continuous WAL/PITR and external monitored alerts remain."
+    },
+    {
+      "id": "Q07",
+      "scope": "CI, staging and release",
+      "status": "in_progress",
+      "evidence": [
+        "release-preparation-verification.json",
+        "../RELEASE.md",
+        "../RELEASE.md:isolated staging Lighthouse and payload gates, private reports, failed-gate promotion denial",
+        "staging-bootstrap-verification.json",
+        "vps-readiness-checkpoint.json",
+        "github-release-verification.json",
+        "public-ui-ci-verification.json",
+        "seo-ci-verification.json",
+        "independent-browser-performance-verification.json",
+        "independent-ci-verification.json",
+        "../solo-maintainer-verification-2026-10-25.json",
+        "solo-bootstrap-reconciliation-2026-10-25.json"
+      ],
+      "remaining": "25October: solo GitHub policy H20 verified; bootstrap PR2 merged to main at0acd11b after12 exact-head checks. Platform/bootstrap reconciliation preserves every application/build/CI/test/dependency/article file and imports four historical documents. Each new commit must pass its own required CI before staged acceptance. Isolated HTTPS staging/data, supported owner-controlled production approval and provider/operations/browser/performance acceptance remain; automation and indexing off."
+    },
+    {
+      "id": "Q08",
+      "scope": "Safe retirement and documentation reconciliation",
+      "status": "in_progress",
+      "evidence": [
+        "retirement-source-review.json",
+        "requirements-coverage.json",
+        "final-build-verification.json",
+        "screen-coverage.json",
+        "IMPLEMENTATION.md",
+        "document-failure-verification.json",
+        "document-intake-ui-verification.json",
+        "remaining-contributor-reader-frames-verification.json",
+        "design-checkpoint-regression-verification.json",
+        "design-checkpoint-cleanup-verification.json",
+        "remaining-research-review-frames-verification.json",
+        "remaining-public-frames-verification.json",
+        "remaining-notification-frames-verification.json",
+        "remaining-auth-media-frames-verification.json",
+        "auth-media-browser-cleanup-verification.json",
+        "independent-browser-performance-verification.json"
+      ],
+      "remaining": "Current architecture,93 requirement mappings and131-frame/105-board ledger retained. Exact temporary QA accounts/campaigns/creatives/files and loopback fault proxy removed;421 full-row checksum unchanged. Legacy Portal/CMS and archive/import utilities remain required until verified cutover; final cutover-specific retirement is still gated."
+    },
+    {
+      "id": "E13",
+      "scope": "Complete contributor research controls from FRD10.6: prior presentation, optional reviewer suggestions/exclusions, read-only programme, automatic figures/tables list and all related privacy/validation states.",
+      "status": "implemented_locally",
+      "evidence": [
+        "editor-metadata-api-verification.json:134 checks",
+        "report-publication-api-verification.json:149 checks",
+        "report-artwork-regressions.json:12 current affected suites",
+        "editor-metadata-browser-verification.json:desktop,320/375px,save/reload/preview/formatting/restore/field validation"
+      ],
+      "remaining": "Field/control completion is accepted locally. Exact full-frame visual/state comparison, current final build receipt and whole-platform Q01–Q08 remain; no production rollout."
+    }
+  ],
+  "lastCheckpoint": "22 October 2026 local SEO/recovery:12 blank descriptions repaired;9,456 HTTP checks/487 URLs,21 unit tests,1,483 API/security assertions and current types/builds pass. Home snapshot6/6 applicable SEO only; navigation/HTTPS staging and production gates remain.114 accepted/1 override/16 Open unchanged; indexing/preview disabled. Implementation eea17a0 passes both six-job push/PR CI runs; receipt-only/later changes still require CI. No merge/deploy; independent launch gates remain. 25October repository-only checkpoint: owner-approved solo PR policy verified under H20; no v1 runtime/browser acceptance is refreshed.",
+  "updatedAt": "2026-10-25T18:10:43.976118+00:00"
+}

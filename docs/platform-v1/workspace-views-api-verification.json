@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "checks": 743,
+  "checkedAt": "2026-10-19T01:28:55.451Z",
+  "scope": [
+    "per-account ownership; no super-admin read of other saved filters",
+    "fresh module permission and research anonymity",
+    "strict filters, columns, row count and field allowlists",
+    "idempotent creation and case-insensitive unique names",
+    "concurrent version conflict and ten-view capacity",
+    "safe audit projection and own data export",
+    "real25/50/100pagination across all twelve modules and invalid-size denial",
+    "application search AND status; private geography and revoked saved filters",
+    "activity-log Super Admin gate and transient IP searches",
+    "staff permission filter and direct website integration",
+    "CSV same-filter projection, selection, scope, current permissions, anonymity, formula neutralisation and 5000-row bound"
+  ],
+  "archiveRowsUnchanged": 421,
+  "archiveChecksumUnchanged": true,
+  "productionChanged": false,
+  "remaining": [
+    "Whole-platform Q01-Q08; browser acceptance is recorded separately."
+  ]
+}

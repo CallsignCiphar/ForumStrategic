@@ -1,0 +1,17 @@
+{
+  "checkedAt": "2026-10-21T03:46:44.446Z",
+  "passed": 93,
+  "archiveUnchanged": 421,
+  "productionChanged": false,
+  "coverage": [
+    "current permission/MFA/ownership/role restrictions",
+    "private context projections and date/country/institution list filters",
+    "server elapsed attempt timing and resubmit history",
+    "manual duplicate-name/shared-IP and verified-domain indicators",
+    "source-download permission and real two-page PNG previews",
+    "reviewer isolation, expiry and guessed URL denial",
+    "applicant/submitter geography without identities",
+    "data export contains own context only",
+    "permission revoked while review is blocked"
+  ]
+}

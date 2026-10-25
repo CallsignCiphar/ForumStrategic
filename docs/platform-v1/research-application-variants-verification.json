@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-10-19T16:57:04.768408+00:00",
+  "freshUntil": "2026-10-20T16:57:04.768408+00:00",
+  "environment": "isolated-local-production-build",
+  "authority": "exact-exported-Figma-vector-and-real-browser-observation",
+  "status": "accepted_locally_with_recorded_exceptions",
+  "frames": [
+    "F-64c72d63",
+    "F-8489ec3e"
+  ],
+  "sourceReferences": [
+    {
+      "path": "reviews/figma-reference-exports/Auth ·__join__research__about · graduated · research.svg",
+      "sha256": "b69ed1aa972254953ba48180d1daad0a93e54dc15ce197e7b04dd0e946770035"
+    },
+    {
+      "path": "reviews/figma-reference-exports/Auth ·__join__research__about · professional · research.svg",
+      "sha256": "8e1d760a71929f8f0e931c84ff03d69e18afd6a2feccc156790dbd12d253d0a1"
+    }
+  ],
+  "accepted": [
+    "Exact graduated/professional exported labels, hierarchy and conditional education fields compared with the working research form.",
+    "640px desktop panel, separate progress, serif heading/name card, institution/designation, optional department, programme, ORCID/profile links, three textareas and bottom actions checked.",
+    "Graduated selection, completed year and optional registration persist through real Save draft and reload; native year options exclude future completed years.",
+    "Professional selection persists through real Save draft and reload; year and registration inputs are absent while programme remains.",
+    "Native Firefox1440x1024 and375x500 graduated state;375x500 and320x500 professional state checked. Full professional label wraps and upload zone retains its boundaries.",
+    "Radio label hit targets measure44px. Desktop panel measures640px with no root horizontal overflow. Existing application submit/confirmation checks remain in application-sample-build-browser-verification.json."
+  ],
+  "referenceExceptions": [
+    "FRD9.6 specifies all three graduation radio choices; the exported per-state vector depicts only the current choice. All three remain visible and usable.",
+    "Native bounded year picker and state-specific graduation-year labels preserve keyboard access and clearer meaning.",
+    "Save draft retained for recoverability; live synthetic values and natural wrapping differ from illustrative source values.",
+    "Private ID copy states the implemented30-day post-decision access/cleanup rule, rather than the static reference’s unspecified deletion promise."
+  ],
+  "captures": [
+    {
+      "privatePath": "/tmp/psf-research-graduated-production-1440-top.png",
+      "sha256": "6a1137219e7963d2a22a8bcd2f1b40d6d0ff9487c0650e3461b191149b242c3e"
+    },
+    {
+      "privatePath": "/tmp/psf-research-graduated-production-375-fields.png",
+      "sha256": "9e334bf0a247faff0026b08c5e767c4397413eb60aa40f425f7579c712403b93"
+    },
+    {
+      "privatePath": "/tmp/psf-research-graduated-production-desktop-actions.png",
+      "sha256": "f3403cc7c96be762fe190736014662c28af25f704493d99a59779e10207e6da3"
+    },
+    {
+      "privatePath": "/tmp/psf-research-graduated-production-desktop-fields.png",
+      "sha256": "a3d2d485660fb144c37ae9034ab3727db1618f39e9d8633f8c7bef14a66baa98"
+    },
+    {
+      "privatePath": "/tmp/psf-research-graduated-production-desktop-top.png",
+      "sha256": "7904dbbee8c4d2201ca082748c051c2d189112809c3a7f4524b139c06ae094e3"
+    },
+    {
+      "privatePath": "/tmp/psf-research-professional-production-320-fields.png",
+      "sha256": "7c1d045e98326c811a726e4a52a80f4485ff38012110a84d578b824128521564"
+    },
+    {
+      "privatePath": "/tmp/psf-research-professional-production-375-fields.png",
+      "sha256": "0e69f8af515ca0ba86cad81c22f76f09d02a12e20c75cee8c4629363247aecbf"
+    },
+    {
+      "privatePath": "/tmp/psf-research-professional-production-desktop-actions.png",
+      "sha256": "3efc50966f78f41332ff95b8bc3e1e49de8c26ce54cc367e0b74f99c25bf4ab9"
+    },
+    {
+      "privatePath": "/tmp/psf-research-professional-production-desktop-fields.png",
+      "sha256": "7767d3872eec1af984c0cfa59ceaa0cbe6a42244a8cacb928c4d8731d7402b38"
+    },
+    {
+      "privatePath": "/tmp/psf-research-professional-production-desktop-top.png",
+      "sha256": "82a0d5a00ec7267a769cb5991c8ea499b9f60a08ae515487e8e03572c15fe667"
+    }
+  ],
+  "fixtures": {
+    "onlyOwnedDisposableUsersAndFilesRemoved": true,
+    "archiveRowsUnchanged": 421,
+    "archiveChecksumUnchanged": true
+  },
+  "privateCleanupLog": {
+    "path": "/tmp/psf-research-variant-fixture-cleanup.log",
+    "sha256": "06172844f28fadc2295fe5a202be4c8849ccf39918b041b72430fa66c450fa0b"
+  },
+  "productionChanged": false,
+  "indexingEnabled": false,
+  "previewEnabled": false
+}

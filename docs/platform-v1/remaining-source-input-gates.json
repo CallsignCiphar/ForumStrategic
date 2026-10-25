@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "authority": "Current source/reference inventory, actual local production-mode tests and browser-tool credential/agreement handoff rules",
+  "observedAt": "2026-10-21T04:41:10.594614+00:00",
+  "freshUntil": "2026-10-22T04:41:10.594614+00:00",
+  "confidence": "high for listed local states; no production acceptance",
+  "referenceEntries": 131,
+  "accepted": 114,
+  "intentionalOverride": 1,
+  "open": 16,
+  "closedFromOriginal108": 92,
+  "states": [
+    {
+      "id": "F-2de114c9",
+      "name": "Auth · /forgot-password · confirmation",
+      "implementation": "implemented; scoped API/preparatory browser evidence",
+      "acceptance": "blocked_pending_provider_or_human_action",
+      "needed": "Configured verification and human account-password/agreement start; then real OTP/error/resend/source checks"
+    },
+    {
+      "id": "F-fafc28a9",
+      "name": "Auth · /join/article · account · article",
+      "implementation": "implemented; scoped API/preparatory browser evidence",
+      "acceptance": "blocked_pending_provider_or_human_action",
+      "needed": "Configured verification and human account-password/agreement start; then real OTP/error/resend/source checks"
+    },
+    {
+      "id": "F-02669eaf",
+      "name": "Auth · /join/article · validation · article",
+      "implementation": "implemented; scoped API/preparatory browser evidence",
+      "acceptance": "blocked_pending_provider_or_human_action",
+      "needed": "Configured verification and human account-password/agreement start; then real OTP/error/resend/source checks"
+    },
+    {
+      "id": "F-cad347d8",
+      "name": "Auth · /join/research · account · research",
+      "implementation": "implemented; scoped API/preparatory browser evidence",
+      "acceptance": "blocked_pending_provider_or_human_action",
+      "needed": "Configured verification and human account-password/agreement start; then real OTP/error/resend/source checks"
+    },
+    {
+      "id": "F-6e6c99d3",
+      "name": "Auth · /join/verify · default",
+      "implementation": "implemented; scoped API/preparatory browser evidence",
+      "acceptance": "blocked_pending_provider_or_human_action",
+      "needed": "Configured verification and human account-password/agreement start; then real OTP/error/resend/source checks"
+    },
+    {
+      "id": "F-6deba035",
+      "name": "Auth · /join/verify · error",
+      "implementation": "implemented; scoped API/preparatory browser evidence",
+      "acceptance": "blocked_pending_provider_or_human_action",
+      "needed": "Configured verification and human account-password/agreement start; then real OTP/error/resend/source checks"
+    },
+    {
+      "id": "F-4726ca9c",
+      "name": "Auth · /join/verify · expired",
+      "implementation": "implemented; scoped API/preparatory browser evidence",
+      "acceptance": "blocked_pending_provider_or_human_action",
+      "needed": "Configured verification and human account-password/agreement start; then real OTP/error/resend/source checks"
+    },
+    {
+      "id": "F-93b89c66",
+      "name": "Auth · /join/verify · resend",
+      "implementation": "implemented; scoped API/preparatory browser evidence",
+      "acceptance": "blocked_pending_provider_or_human_action",
+      "needed": "Configured verification and human account-password/agreement start; then real OTP/error/resend/source checks"
+    },
+    {
+      "id": "F-19348e6e",
+      "name": "Auth · /reset-password?token= · success",
+      "implementation": "implemented; scoped API/preparatory browser evidence",
+      "acceptance": "blocked_pending_provider_or_human_action",
+      "needed": "Human password/authenticator step required for final browser/source acceptance"
+    },
+    {
+      "id": "F-04e89f3b",
+      "name": "Auth · /set-password?token= · backup",
+      "implementation": "implemented; scoped API/preparatory browser evidence",
+      "acceptance": "blocked_pending_provider_or_human_action",
+      "needed": "Human password/authenticator step required for final browser/source acceptance"
+    },
+    {
+      "id": "F-a21fb405",
+      "name": "Auth · /set-password?token= · qr",
+      "implementation": "implemented; scoped API/preparatory browser evidence",
+      "acceptance": "blocked_pending_provider_or_human_action",
+      "needed": "Human password/authenticator step required for final browser/source acceptance"
+    },
+    {
+      "id": "F-09b9bc0c",
+      "name": "Auth · /set-password?token= · verify",
+      "implementation": "implemented; scoped API/preparatory browser evidence",
+      "acceptance": "blocked_pending_provider_or_human_action",
+      "needed": "Human password/authenticator step required for final browser/source acceptance"
+    },
+    {
+      "id": "F-9d5f363b",
+      "name": "Public · /advertise · Advertise With Us",
+      "implementation": "implemented; scoped API/preparatory browser evidence",
+      "acceptance": "blocked_pending_provider_or_human_action",
+      "needed": "Configured real verification and delivery; then complete the actual form flow"
+    },
+    {
+      "id": "F-49d67c3a",
+      "name": "Public · /contact · Contact PSF",
+      "implementation": "implemented; scoped API/preparatory browser evidence",
+      "acceptance": "blocked_pending_provider_or_human_action",
+      "needed": "Configured real verification and delivery; then complete the actual form flow"
+    },
+    {
+      "id": "F-28be1d22",
+      "name": "Public · /copyright · Copyright and Takedown",
+      "implementation": "implemented; scoped API/preparatory browser evidence",
+      "acceptance": "blocked_pending_provider_or_human_action",
+      "needed": "Configured real verification and delivery; then complete the actual form flow"
+    },
+    {
+      "id": "F-bb9be7c2",
+      "name": "Public · /corrections · Corrections",
+      "implementation": "implemented; scoped API/preparatory browser evidence",
+      "acceptance": "blocked_pending_provider_or_human_action",
+      "needed": "Configured real verification and delivery; then complete the actual form flow"
+    }
+  ],
+  "evidence": [
+    "remaining-auth-media-frames-verification.json",
+    "remaining-application-overview-frames-verification.json",
+    "auth-media-browser-cleanup-verification.json"
+  ],
+  "productionChanged": false,
+  "indexingEnabled": false
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "checkedAt": "2026-10-21T00:46:49.557Z",
+  "scope": "Independent verification after exact owned research/publication fixture cleanup; notification fixture remains for its separate tests",
+  "ownedUsers": 5,
+  "zeroRows": {
+    "users": 0,
+    "sessions": 0,
+    "platform_role_grants": 0,
+    "submissions": 0,
+    "private_files": 0,
+    "media": 0,
+    "posts": 0,
+    "platform_roles": 0,
+    "taxonomy_categories": 0,
+    "email_outbox": 0
+  },
+  "removedKnownMediaKeys": 22,
+  "archiveRows": 421,
+  "archiveChecksum": "21dcaaaa3dc99f3940f35f8deb3b2297",
+  "productionChanged": false
+}

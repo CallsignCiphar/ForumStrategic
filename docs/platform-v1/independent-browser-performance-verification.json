@@ -1,0 +1,459 @@
+{
+  "schemaVersion": 1,
+  "baseRevision": "4524767580d25741f7665d141f397526c57a74f4",
+  "observedAt": "2026-10-22T19:45:15.448522+00:00",
+  "freshUntil": "2026-10-23T19:45:15.448522+00:00",
+  "authority": "Native CUA browser screenshots/keyboard stories plus independent SQL/filesystem, full navigation Lighthouse and executable regressions",
+  "confidence": "high only for stated isolated-local scope",
+  "environment": "isolated-local",
+  "implementedFixesVerified": true,
+  "releaseReady": false,
+  "productionChanged": false,
+  "indexingEnabled": false,
+  "previewEnabled": false,
+  "frameworkSecurity": {
+    "from": "16.4.0",
+    "to": "16.4.1",
+    "apps": [
+      "api",
+      "website",
+      "legacy-portal",
+      "legacy-cms"
+    ],
+    "advisoriesResolved": [
+      "GHSA-2464-fhr4-w9xw",
+      "GHSA-673q-mjm6-r5xr",
+      "GHSA-p3m5-59mp-jv5r"
+    ],
+    "primaryReference": "https://nextjs.org/blog/nextjs-security-update-october-14-2026",
+    "registryCounts": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0
+    },
+    "rawAuditSha256": "3e8d843697f03a96e88c782014a2764426d9dad26e03c3227e979d660e33ad71"
+  },
+  "initialLoad": {
+    "initialHomeStyleRequests": 1,
+    "deferredMapStyles": true,
+    "noindexHeader": true,
+    "previewEnabled": false
+  },
+  "browserStories": [
+    {
+      "id": "campaign.lost-success-response",
+      "engine": "Chromium",
+      "result": "passed",
+      "scope": "Two real commits each lost exactly one201 response; keyboard recovery retained later edits and updated the original row; independent SQL found exactly two rows."
+    },
+    {
+      "id": "campaign.compound-feedback",
+      "engine": "Chromium",
+      "result": "passed",
+      "scope": "Reproduced cramped horizontal error; vertical recovery copy/button and24px following-panel gap verified at375x844."
+    },
+    {
+      "id": "campaign.short-save",
+      "engine": "Chromium",
+      "result": "passed",
+      "scope": "320x500 footer no longer clips or covers fields; Tab reveals the complete Save changes control and save succeeds.375x844 retains complete bottom action bar."
+    },
+    {
+      "id": "dialog.heading-tab-cycle",
+      "engine": "Chromium",
+      "result": "passed",
+      "scope": "Reproduced Shift+Tab escape twice from the negative-tabindex step heading. Fixed cycle reaches Continue, Tab wraps to slot selector, Escape returns to Add placement."
+    },
+    {
+      "id": "campaign.native-image-validation",
+      "engine": "Chromium",
+      "result": "passed",
+      "scope": "Native picker rejects800x600; valid970x250 and320x100 images are scanned, previewed and saved as a private draft placement. Missing alt text blocks progression."
+    },
+    {
+      "id": "identity.read-only-browser",
+      "engine": "Firefox",
+      "result": "passed",
+      "scope": "Existing password/MFA sign-in succeeds. Viewer has disabled campaign fields and no write controls; copied new-campaign URL returns to permitted/admin workspace. Actual200 percent zoom verified and reset."
+    },
+    {
+      "id": "identity.no-retained-session",
+      "engine": "Safari",
+      "result": "passed_for_recovery_only",
+      "scope": "MFA step reaches a null current-user response on local HTTP. Friendly focused cookie guidance replaces raw TypeError; no secure-cookie relaxation. HTTPS sign-in remains unaccepted; secure-cookie refusal is an inference to verify there."
+    },
+    {
+      "id": "coverage.deferred-style-and-motion",
+      "engine": "Chromium",
+      "result": "passed",
+      "scope": "Home globe styles and controls load on scroll at desktop and375x844; live reduced-motion emulation disables rotation; current Americas view remains paused across captures. Settings restored."
+    },
+    {
+      "id": "coverage.list-alternative",
+      "engine": "Safari",
+      "result": "passed",
+      "scope": "Public Global Watch list/filter/empty recovery renders; no invented archive geography added."
+    },
+    {
+      "id": "publication.phone-navigation",
+      "engine": "Chromium",
+      "result": "passed_for_scoped_visual_and_dismissal",
+      "scope": "375x844 menu retains bottom reachable actions and spaced controls; Escape dismisses. No new full assistive-technology acceptance claimed."
+    }
+  ],
+  "navigationAudits": [
+    {
+      "page": "home",
+      "url": "http://www.localhost:3001/",
+      "observedAt": "2026-10-22T19:42:02.137Z",
+      "lighthouseVersion": "13.4.1",
+      "performance": 93,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 69,
+      "fcpMs": 964.1608000000001,
+      "lcpMs": 3237.2411999999995,
+      "tbtMs": 8,
+      "cls": 0,
+      "actionableSeo": {
+        "document-title": 1,
+        "meta-description": 1,
+        "http-status-code": 1,
+        "link-text": 1,
+        "crawlable-anchors": 1,
+        "robots-txt": 1,
+        "hreflang": 1,
+        "canonical": 1,
+        "image-alt": 1
+      },
+      "intentionalNoindex": true,
+      "sourceSha256": "5701b31929e4fd595d8929d26733694aa8a30babb8f1336918ea910f1339933e",
+      "privateReport": "/Users/yaseenayub/Documents/ChatGPT/Forumstrategic.com/reviews/performance-browser-2026-10-23/psf-independent-home-final.json"
+    },
+    {
+      "page": "article",
+      "url": "http://www.localhost:3001/articles/the-story-of-the-blown-up-generation-2",
+      "observedAt": "2026-10-22T19:27:06.279Z",
+      "lighthouseVersion": "13.4.1",
+      "performance": 95,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 69,
+      "fcpMs": 913.992,
+      "lcpMs": 2934.988,
+      "tbtMs": 7,
+      "cls": 0,
+      "actionableSeo": {
+        "document-title": 1,
+        "meta-description": 1,
+        "http-status-code": 1,
+        "link-text": 1,
+        "crawlable-anchors": 1,
+        "robots-txt": 1,
+        "hreflang": 1,
+        "canonical": 1,
+        "image-alt": 1
+      },
+      "intentionalNoindex": true,
+      "sourceSha256": "968e5bcd2cbfa8289ec7a092444b66632d75803aad615f306335954469958f65",
+      "privateReport": "/Users/yaseenayub/Documents/ChatGPT/Forumstrategic.com/reviews/performance-browser-2026-10-23/psf-independent-article-final.json"
+    },
+    {
+      "page": "topic",
+      "url": "http://www.localhost:3001/topics/defence",
+      "observedAt": "2026-10-22T19:27:54.230Z",
+      "lighthouseVersion": "13.4.1",
+      "performance": 91,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 69,
+      "fcpMs": 962.0219999999999,
+      "lcpMs": 3480.533,
+      "tbtMs": 15,
+      "cls": 0,
+      "actionableSeo": {
+        "document-title": 1,
+        "meta-description": 1,
+        "http-status-code": 1,
+        "link-text": 1,
+        "crawlable-anchors": 1,
+        "robots-txt": 1,
+        "hreflang": 1,
+        "canonical": 1,
+        "image-alt": 1
+      },
+      "intentionalNoindex": true,
+      "sourceSha256": "b368f2850c3735e9958878d927b451044ff6e4c21f8e7e294cd598d9805e046a",
+      "privateReport": "/Users/yaseenayub/Documents/ChatGPT/Forumstrategic.com/reviews/performance-browser-2026-10-23/psf-independent-topic-final.json"
+    },
+    {
+      "page": "global-watch",
+      "url": "http://www.localhost:3001/global-watch",
+      "observedAt": "2026-10-22T19:29:03.542Z",
+      "lighthouseVersion": "13.4.1",
+      "performance": 93,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 69,
+      "fcpMs": 1213.25,
+      "lcpMs": 3246.875,
+      "tbtMs": 33,
+      "cls": 0,
+      "actionableSeo": {
+        "document-title": 1,
+        "meta-description": 1,
+        "http-status-code": 1,
+        "link-text": 1,
+        "crawlable-anchors": 1,
+        "robots-txt": 1,
+        "hreflang": 1,
+        "canonical": 1,
+        "image-alt": 1
+      },
+      "intentionalNoindex": true,
+      "sourceSha256": "964296fd513d2b134d44e3aacd50352c67c49b1cb6694cd785c7cbc135d37080",
+      "privateReport": "/Users/yaseenayub/Documents/ChatGPT/Forumstrategic.com/reviews/performance-browser-2026-10-23/psf-independent-global-watch-final.json"
+    }
+  ],
+  "performanceReleaseGatePassed": false,
+  "performanceLimit": "Local scores91–95, LCP2.9–3.5seconds; one sample per page is not a three-run HTTPS staging acceptance. Optimized Home varied93–94, so no statistically proven score gain is claimed.",
+  "rejectedExperiments": [
+    "Next generated inline CSS lacked the CSP nonce and doubled HTML; reverted without weakening CSP",
+    "Removing Inter preload increased FCP and did not improve LCP; reverted, design fonts unchanged"
+  ],
+  "regressions": {
+    "workflowAndSeoUnits": 21,
+    "advertisingAssertions": 257,
+    "accountSecurityAssertions": 65,
+    "securityHeaderAssertions": 269,
+    "consentAssertions": 180,
+    "seoHttpAssertions": 9456,
+    "seoHttpUrls": 487,
+    "originalArticles": 421,
+    "allFourAppBuilds": true,
+    "allFourAppTypes": true,
+    "payloadBudgets": {
+      "articleJavaScript": {
+        "bytes": 162817,
+        "limitBytes": 170000,
+        "passed": true,
+        "legacyNomoduleExcluded": true,
+        "basis": "Document script references before interaction"
+      },
+      "globeGeometry": {
+        "bytes": 125919,
+        "limitBytes": 150000,
+        "passed": true
+      },
+      "initialHome": {
+        "geometryInlined": false,
+        "passed": true
+      }
+    },
+    "releaseEvidenceControls": 13,
+    "featureCI": {
+      "sourceRevision": "c740208d971a5694b3eb3e3088c7fd1fc132d19a",
+      "passed": true,
+      "receipt": "independent-ci-verification.json"
+    }
+  },
+  "faultTestIsolation": "Initial full API run correctly rejected a booking overlapping the still-saved browser draft. Exact browser targets were removed; the serial rerun passes. Temporary loopback fault proxy is stopped and normal API4000 is restored.",
+  "committedBrowserRowProof": {
+    "rows": 2,
+    "laterEditsRetained": true,
+    "savedPhonePlacements": 1,
+    "draftsNeverActivated": true
+  },
+  "fixtureCleanup": {
+    "observedAt": "2026-10-22T19:36:06.250Z",
+    "passed": true,
+    "scope": "Independent exact-ownership post-cleanup SQL and filesystem checks",
+    "removed": {
+      "users": 2,
+      "campaigns": 2,
+      "creatives": 2,
+      "files": 2
+    },
+    "sessionsAndGrantsRemoved": true,
+    "capturedOutboxRemoved": true,
+    "privateCredentialBlockRemoved": true,
+    "archive": {
+      "n": 421,
+      "digest": "21dcaaaa3dc99f3940f35f8deb3b2297"
+    },
+    "productionChanged": false
+  },
+  "privateEvidenceDirectory": "/Users/yaseenayub/Documents/ChatGPT/Forumstrategic.com/reviews/performance-browser-2026-10-23",
+  "selectedScreenshots": [
+    {
+      "file": "01-home-baseline.png",
+      "sha256": "e9e23187deb0698cfd7dd0330b8de33c361152971ebb262daaf9ffad07e98963",
+      "bytes": 473015
+    },
+    {
+      "file": "02-campaign-create-desktop.png",
+      "sha256": "8e6a92abde1007ece976703201072cddfacf975fadad207cc76385ad83dc38e1",
+      "bytes": 441305
+    },
+    {
+      "file": "03-campaign-response-loss.png",
+      "sha256": "7a4b701b92bbf749f89070a5d3a9beda07ef90ef23894cee3d2b8bd507e276e5",
+      "bytes": 497676
+    },
+    {
+      "file": "04-campaign-response-loss-fixed-375.png",
+      "sha256": "a99db3ff3e90976dbbc502ddd7593e790c003bc9fc154dabea9bec5b221a8a87",
+      "bytes": 428437
+    },
+    {
+      "file": "05-campaign-saved-320x500.png",
+      "sha256": "c43ddd9cd89686b8b6c9a5dcd0b408bfdb152b95100ae26d18afd479c19c7902",
+      "bytes": 358986
+    },
+    {
+      "file": "06-campaign-save-fixed-320x500.png",
+      "sha256": "4f397bc47c2aa31004bc960186e25e16a6fca5de88e3d0e91cc7bc96d60f9152",
+      "bytes": 362893
+    },
+    {
+      "file": "07-placement-dialog-320x500.png",
+      "sha256": "190b69abc21da26f4451c8cdbef8500000c1662026267875e6a5fee75dd1760f",
+      "bytes": 355595
+    },
+    {
+      "file": "08-placement-wrong-dimensions.png",
+      "sha256": "5d782aa23fe04640911b5f34e12e4e7bb360a589c7efc7c4c8a5ed10344673dd",
+      "bytes": 385043
+    },
+    {
+      "file": "09-campaign-tall-phone-sticky-save.png",
+      "sha256": "bc53f31a8789cdcbbdca2a5c3fde51a8b4515a892dc98fa524d44a34d050fb51",
+      "bytes": 419434
+    },
+    {
+      "file": "10-safari-blocked-cookie-friendly.png",
+      "sha256": "f8af9e9ccad5b6b59213230492db8fc423bc788dbaf4fc144e845f705cf71365",
+      "bytes": 271370
+    },
+    {
+      "file": "11-firefox-read-only-200zoom.png",
+      "sha256": "212aa6647405ed92a82706b5354a857d17abc7f66f2d067a3f56fd73581f169e",
+      "bytes": 477561
+    },
+    {
+      "file": "12-firefox-copied-create-url-denied.png",
+      "sha256": "3cf4f126a1b0383d6352aeb1e6caaff412d0ec9b882063f6a2c2b24d935180f2",
+      "bytes": 428020
+    },
+    {
+      "file": "13-global-watch-paused.png",
+      "sha256": "4ccd800bd1e35dbb5d4dc2f9263ab1a467b1d1479235a7de1ff38fbed647c4b8",
+      "bytes": 522298
+    },
+    {
+      "file": "14-global-watch-still-paused.png",
+      "sha256": "bba1cb1d3fad99181eed631519b66fc03c5abc429ea8705de4841f51d53f0862",
+      "bytes": 522307
+    },
+    {
+      "file": "15-home-deferred-globe-desktop.png",
+      "sha256": "1dff5bcf5631e4b0c6a67c56b79676e5723480c03d87884b93b3328d1074e61a",
+      "bytes": 622736
+    },
+    {
+      "file": "16-home-globe-reduced-motion-phone.png",
+      "sha256": "0e98f30e319f6169b22a71c6cd5f7837fa4d0a021f3c3e81d8e3610b23ebe60c",
+      "bytes": 463005
+    },
+    {
+      "file": "17-phone-navigation.png",
+      "sha256": "4833d394dd5d7cde3010e25dc0fe74363e97c6fc14e9a2e8e159af6e2f885bc2",
+      "bytes": 356839
+    }
+  ],
+  "remaining": [
+    "Current LCP threshold and three-run HTTPS staging/device acceptance",
+    "Safari retained-session success on HTTPS; browser-rejected-cookie recovery is the only new Safari auth acceptance",
+    "Configured provider/Turnstile and final human new-password/agreement/MFA states",
+    "Independent review, supported production approval, isolated staging and operations",
+    "Owner/legal/editorial decisions;131-frame ledger remains114 accepted/1 override/16 Open"
+  ],
+  "releaseControllerCI": {
+    "observedAt": "2026-10-22T19:49:40.730313+00:00",
+    "sourceRevision": "48e0a9a662b294aa665fb4602a70a4ebbd3251da",
+    "branch": "Yaseen/release-controller-bootstrap",
+    "passed": true,
+    "runs": [
+      {
+        "id": 39842590672,
+        "event": "push",
+        "url": "https://github.com/yaseenayub97/ForumStrategic/actions/runs/39842590672",
+        "status": "completed",
+        "conclusion": "success",
+        "jobs": [
+          {
+            "name": "verify",
+            "conclusion": "success"
+          },
+          {
+            "name": "containers (portal)",
+            "conclusion": "success"
+          },
+          {
+            "name": "containers (frontend)",
+            "conclusion": "success"
+          },
+          {
+            "name": "containers (cms)",
+            "conclusion": "success"
+          },
+          {
+            "name": "containers (backend)",
+            "conclusion": "success"
+          },
+          {
+            "name": "PSF required checks",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "id": 39842600295,
+        "event": "pull_request",
+        "url": "https://github.com/yaseenayub97/ForumStrategic/actions/runs/39842600295",
+        "status": "completed",
+        "conclusion": "success",
+        "jobs": [
+          {
+            "name": "verify",
+            "conclusion": "success"
+          },
+          {
+            "name": "containers (cms)",
+            "conclusion": "success"
+          },
+          {
+            "name": "containers (frontend)",
+            "conclusion": "success"
+          },
+          {
+            "name": "containers (portal)",
+            "conclusion": "success"
+          },
+          {
+            "name": "containers (backend)",
+            "conclusion": "success"
+          },
+          {
+            "name": "PSF required checks",
+            "conclusion": "success"
+          }
+        ]
+      }
+    ],
+    "merged": false,
+    "productionChanged": false
+  }
+}

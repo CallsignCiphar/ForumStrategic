@@ -12,7 +12,7 @@ export const POST = api<{ id: string }>(async (req, { params }) => {
   const p = await loadPost(z.string().uuid().parse(params.id));
   const { version, at } = await body(req, Input);
   if (version !== p.version) throw conflict("This article changed since you opened it. Reload before publishing.");
-  if (["deleted", "under_review"].includes(p.status)) throw conflict("This article is hidden or deleted by moderation. Restore it in the Portal first.");
+  if (["deleted", "under_review", "removed_ban"].includes(p.status)) throw conflict("This article is hidden or deleted by moderation. Restore it in the Portal first.");
   const after = at ? await schedule(req, p, u, new Date(at)) : await publishNow(req, p, u);
   return ok({ post: after });
 });

@@ -1,0 +1,8 @@
+{
+  "checkedAt": "2026-10-18T23:33:29.550Z",
+  "scope": "All recovered original URL paths, on the local replacement host. External legacy-domain DNS/TLS remains a release check.",
+  "count": 421,
+  "passed": 421,
+  "failures": [],
+  "productionChanged": false
+}

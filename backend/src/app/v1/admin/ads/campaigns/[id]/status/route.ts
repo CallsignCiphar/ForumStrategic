@@ -1,0 +1,2 @@
+import {z} from "zod";import {api} from "@/server/route";import {ok,body,forbidden} from "@/server/http";import {requireUser} from "@/server/session";import {limit} from "@/server/rate-limit";import {CampaignAction,actOnCampaign} from "@/server/ads";
+export const POST=api<{id:string}>(async(req,{params})=>{const u=await requireUser(req,"ads.manage");if(!u.permissions.has("ads.view"))throw forbidden();await limit("ads:write:"+u.id,60,60);return ok(await actOnCampaign(req,u,z.uuid().parse(params.id),await body(req,CampaignAction)));});

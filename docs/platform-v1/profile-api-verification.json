@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "checks": 166,
+  "archiveRowsUnchanged": 421,
+  "archiveChecksumUnchanged": true,
+  "productionChanged": false,
+  "coverage": [
+    "strict profile fields and URLs, education privacy, bio limits",
+    "one-time username and reserved public aliases",
+    "separate photo crop, scan, ownership, rank, MFA, copied URL, expiry and replay guards",
+    "public consent/eligible role/staff listing approval and invited/suspended/banned account behavior",
+    "private previews, frozen publication names, live family counts and original links",
+    "CAS conflicts, concurrent edits, CSRF and in-flight staff revocation",
+    "staged photo cleanup without removing attached photos",
+    "self export omits internal storage keys",
+    "application-scoped current photo and reviewer/MFA/copy URL restrictions",
+    "14 publications across families: 12-item paging, ordering, filters and future-date exclusion"
+  ]
+}

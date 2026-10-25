@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-10-19T17:09:14.628400+00:00",
+  "freshUntil": "2026-10-20T17:09:14.628400+00:00",
+  "environment": "isolated-local-production-build",
+  "status": "scoped-browser-checks-pass-provider-and-individual-frame-gates-open",
+  "authority": "exact-Figma-export-and-real-browser",
+  "sourceReferences": [
+    {
+      "path": "reviews/figma-reference-exports/Auth ·__sign-in · default.svg",
+      "sha256": "0c8a241b93cf1a0f6abb2e7bd19d961cf5c502db8da3f50e57f1d83eb369cc81"
+    },
+    {
+      "path": "reviews/figma-reference-exports/Auth ·__sign-in · failed.svg",
+      "sha256": "7ed222b98e5052782fe24a7d7bc9ec13856e895cc7d0ccb99b5d1036b5c36a76"
+    },
+    {
+      "path": "reviews/figma-reference-exports/Auth ·__forgot-password · Reset your password.svg",
+      "sha256": "597ddae51af4a1d49ccf5029481937aa87da9f97b47f8234893f4f7c5efe8886"
+    }
+  ],
+  "recoveryActionFix": {
+    "desktop": "Compact primary button and left-aligned return link; links retain44px focus targets.",
+    "phone": "Primary button stretches at375px and320px; heading/copy wrap,16px gutters and short-screen scrolling remain readable.",
+    "securityLogicChanged": false
+  },
+  "accepted": [
+    "Sign-in default640px card, visible Email/Password/Session group, responsive full-width action and footer/navigation inspected at desktop and real375/320x500.",
+    "One incorrect login for a synthetic nonexistent local identity returns neutral Email or password is incorrect and focuses the error without disclosing an account.",
+    "Empty password visibility control changes its accessible Show/Hide name and pressed state without entering or reading a credential.",
+    "Forgot-password navigation reaches the real form. Corrected production layout inspected at desktop,375x500 and320x500. Keyboard order reaches Email, Send reset link and Back to sign in with visible focus.",
+    "Unconfigured production verification fails closed in the real browser with a focused Verification is temporarily unavailable message; no fake success or verification bypass introduced.",
+    "Public homepage inspected at desktop and375x500. Mobile menu independently scrolls while bottom Close/Sign in/Write actions remain visible at375px and320px. Topics expansion and Escape restoring focus to Open menu verified."
+  ],
+  "referenceExceptions": [
+    "Lucide visibility/error glyphs replace illustrative text icons;44px accessible hit targets and responsive full-width phone actions retained.",
+    "An unconfigured third-party verification widget is not replaced by a decorative placeholder or reserved blank block; actual configured Turnstile and individual full-frame acceptance remain open.",
+    "Recovery helper copy remains descriptive; human reset success was verified before cosmetic completion changes and is not rerun here."
+  ],
+  "remaining": [
+    "Configured Turnstile browser states, signup new-credential/OTP/terms and production mail delivery.",
+    "Exact post-cosmetic reset success and other unaccepted Figma variants, broad device/assistive-technology and staging/performance/operations acceptance."
+  ],
+  "captures": [
+    {
+      "privatePath": "/tmp/psf-signin-current-desktop.png",
+      "sha256": "5d07d10a16fe72c461c4e076bd580b7559f96d72e814dc5d0b325a51df700f53"
+    },
+    {
+      "privatePath": "/tmp/psf-signin-current-failed-desktop.png",
+      "sha256": "2a3a26f2b48af090fec5ccf1d1cad73decd7e113ce8abf337ea6ec69001272c8"
+    },
+    {
+      "privatePath": "/tmp/psf-signin-current-320.png",
+      "sha256": "0914a09911b3a771b9a73663ce4f2c8afe7fd7396a1d51ae17c183de34603bc9"
+    },
+    {
+      "privatePath": "/tmp/psf-signin-current-375.png",
+      "sha256": "37a2a0b462aa272ad2109ffd12f08d9b3d715298ea2874483b1db6d2721c23d3"
+    },
+    {
+      "privatePath": "/tmp/psf-forgot-aligned-desktop.png",
+      "sha256": "2f646bf4727af6e8c6ddbd397138bb091fd733d30f521b1b5342fea2c4c7ba4b"
+    },
+    {
+      "privatePath": "/tmp/psf-forgot-aligned-375.png",
+      "sha256": "f0e2d1dc7df6ccf8aabebdbd8aaf6b8f8a66ab41e6520bf0cd160da136b4112a"
+    },
+    {
+      "privatePath": "/tmp/psf-forgot-aligned-320.png",
+      "sha256": "843635a297870c15a7b4217f1cc472192f4722be09489ce38ac31fb3aadcb41b"
+    },
+    {
+      "privatePath": "/tmp/psf-forgot-keyboard-back-375.png",
+      "sha256": "7cf4787d4bdfabf5ad9764a2bc94b367c5ed2c0ed6d71b2a25e998c6f50bd87f"
+    },
+    {
+      "privatePath": "/tmp/psf-forgot-unconfigured-provider-desktop.png",
+      "sha256": "1f61deaf753be5e3a96be0db9d9bad09fd6e48ca9ac21e92577196f216184616"
+    },
+    {
+      "privatePath": "/tmp/psf-public-home-current-desktop.png",
+      "sha256": "b2e5e94cd632203967d69b7c8337f6eb4019ebbdda737631ab891ee096f7ffcb"
+    },
+    {
+      "privatePath": "/tmp/psf-public-home-current-375.png",
+      "sha256": "6f3f24f124b22407773f642a2c6938fa8b8d4c80c00bfbfff25575d00c087f56"
+    },
+    {
+      "privatePath": "/tmp/psf-public-menu-current-375.png",
+      "sha256": "3ebfbc7be59df59495280730b8f02361c4b2c994729c8d33f07e8ae8231d762d"
+    },
+    {
+      "privatePath": "/tmp/psf-public-menu-expanded-375.png",
+      "sha256": "73cc60ee31dccaf6de9f3f870e50d03c8777e597fca4176de80b565c481430e4"
+    },
+    {
+      "privatePath": "/tmp/psf-public-menu-current-320.png",
+      "sha256": "6dbe86aba528757d69999770e9ade8a57aec4ec8fbbae57bec64e4ef9b6e59b3"
+    },
+    {
+      "privatePath": "/tmp/psf-recovery-safari-desktop.png",
+      "sha256": "f56b8add12d99f12d2069e9e718e99961d21d9eb9a1fcfc068b2267a983515c4"
+    },
+    {
+      "privatePath": "/tmp/psf-recovery-safari-375.png",
+      "sha256": "dc084c10cb4e0ed789394871666ab17c706ecee30b29d1d327c16972016701f9"
+    },
+    {
+      "privatePath": "/tmp/psf-recovery-safari-320.png",
+      "sha256": "c730d98ec6c98ce04223c854295082ab4949225cb53cf494046107c62e6fd33e"
+    }
+  ],
+  "builds": {
+    "websiteProduction": true,
+    "fourAppTypechecks": true,
+    "privateLogs": [
+      {
+        "privatePath": "/tmp/psf-recovery-actions-production-build.log",
+        "sha256": "31476f5f2705969e8f5f447055a4edec5aaf98ca979fe4dcc24007cbdf125478"
+      },
+      {
+        "privatePath": "/tmp/psf-recovery-actions-four-types.log",
+        "sha256": "818f861eefd03e6d1568c4328c7c05a6f0e2b41d00db111bcf3aed56eb504973"
+      }
+    ]
+  },
+  "noNewFixtureAccounts": true,
+  "noExternalMailSent": true,
+  "productionChanged": false,
+  "indexingEnabled": false,
+  "previewEnabled": false,
+  "safariFollowup": {
+    "observedAt": "2026-10-19T17:15:55.914506+00:00",
+    "scope": "Separate owned Safari tab; desktop,375x500 and320x500 responsive mode. Real native rendering and accessible Width/Height controls verified.",
+    "accepted": [
+      "Compact desktop recovery button and left return link match the corrected production build.",
+      "375px and320px form, heading wrapping,16px gutters and full-width action render without horizontal clipping. Short screens scroll normally."
+    ],
+    "newCredentialEntered": false,
+    "providerChallengeSolved": false,
+    "cleanup": "Restored original375x500 responsive dimensions, exited responsive mode, closed only the temporary QA tab; original tabs preserved."
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "at": "2026-10-19T03:39:36.131Z",
+  "passed": 106,
+  "archiveRows": 421,
+  "archiveChecksumUnchanged": true,
+  "productionChanged": false,
+  "scope": "Staff and owner separation, strict protected fields, immutable attributed versions, approval invalidation, metadata restore, real private preview, author notice, stale/concurrent writes and revoked sessions."
+}

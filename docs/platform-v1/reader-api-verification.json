@@ -1,0 +1,20 @@
+{
+  "at": "2026-10-18T22:43:12.560442+00:00",
+  "productionChanged": false,
+  "archiveRows": 421,
+  "archiveChecksumUnchanged": true,
+  "suites": {
+    "publicBrowse": 95,
+    "coverage": 111,
+    "profiles": 166,
+    "publicationEditing": 177,
+    "relatedCoverage": 13
+  },
+  "sources": [
+    "/tmp/psf-reader-browse-test.log",
+    "/tmp/psf-reader-coverage-test.log",
+    "profile-api-verification.json",
+    "publication-editing-api-verification.json",
+    "reader-related-api-verification.json"
+  ]
+}

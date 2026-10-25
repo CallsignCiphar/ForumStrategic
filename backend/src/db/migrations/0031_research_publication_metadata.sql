@@ -1,0 +1,1 @@
+ALTER TABLE "submissions" ADD COLUMN "publication_metadata" jsonb DEFAULT '{}'::jsonb NOT NULL;

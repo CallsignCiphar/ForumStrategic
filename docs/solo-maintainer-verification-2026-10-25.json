@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "projectId": "psf",
+  "environment": "github-repository",
+  "observedAt": "2026-10-25T17:53:24.836287+00:00",
+  "freshUntil": "2026-10-26T17:53:24.836287+00:00",
+  "authority": "Explicit owner-authorised solo-maintainer policy; actual GitHub REST PATCH and full before/after GET comparison",
+  "confidence": "high_for_verified_settings",
+  "scope": "Only second-person PR approval requirements on main/staging. No source, VPS, indexing, deployment flag or data mutation.",
+  "ownerConsentVerified": true,
+  "status": "verified_for_policy_scope",
+  "branches": [
+    {
+      "branch": "main",
+      "reviewProtectionPresent": true,
+      "requiredApprovingReviews": 0,
+      "latestPushApprovalRequired": false,
+      "changedFields": [
+        "required_pull_request_reviews.require_last_push_approval",
+        "required_pull_request_reviews.required_approving_review_count"
+      ],
+      "otherProtectionFieldsUnchanged": true,
+      "beforeSha256": "caeae3164037cdad4c9aa9b42ee3e8667482a7907d81207ccac9c69800884b79",
+      "afterSha256": "02487288f94ab6642d61026edf85faec640292306dd7f53b40b73bcf5157d332"
+    },
+    {
+      "branch": "staging",
+      "reviewProtectionPresent": true,
+      "requiredApprovingReviews": 0,
+      "latestPushApprovalRequired": false,
+      "changedFields": [
+        "required_pull_request_reviews.require_last_push_approval",
+        "required_pull_request_reviews.required_approving_review_count"
+      ],
+      "otherProtectionFieldsUnchanged": true,
+      "beforeSha256": "77ae7573f271df6a58e010826fd225626b52af8f67003d77c893c22e1b6dac23",
+      "afterSha256": "6a45aed3f35b524dadb877716f5c30998942cbaef3bd2dc44b722dfea4fda916"
+    }
+  ],
+  "automaticReleaseVariables": [],
+  "automaticReleaseEnabled": false,
+  "sourceMerged": false,
+  "productionChanged": false,
+  "independentGithubApprovalClaimed": false,
+  "retainedGates": [
+    "Pull requests",
+    "PSF required checks with strict up-to-date checks",
+    "Administrator enforcement",
+    "Resolved conversations",
+    "No force pushes or branch deletion",
+    "Staging acceptance and same-tree promotion",
+    "Owner-controlled production approval and remaining launch prerequisites",
+    "ALLOW_INDEXING=false; NEXT_PUBLIC_SHOW_PREVIEW=false"
+  ],
+  "privacy": "Only branch-policy fields and hashes; no credentials, prompts, private addresses or runtime data. Point-in-time repository-policy receipt."
+}

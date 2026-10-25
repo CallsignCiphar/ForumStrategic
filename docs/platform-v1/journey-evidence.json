@@ -7,7 +7,7 @@
   "freshUntil": "2026-10-23T19:56:49.101502+00:00",
   "authority": "Current reviewed source/evidence binding, scoped local executable/native checks and exact implementation GitHub CI",
   "confidence": "high_for_stated_local_scope",
-  "scope": "23October exact implementation CI c740208 and current source/evidence binding. Per-journey timestamps are unchanged unless actually retested; LCP failure and Safari HTTPS acceptance remain explicit. No production monitor, full compliance or rollout approval. 25October documentation/provider checkpoint: the separate legacy-production email receipt does not accept or refresh any v1 journey. Historical local timestamps and blocked production statuses remain unchanged.",
+  "scope": "23October exact implementation CI c740208 and current source/evidence binding. Per-journey timestamps are unchanged unless actually retested; LCP failure and Safari HTTPS acceptance remain explicit. No production monitor, full compliance or rollout approval. 25October documentation/provider checkpoint: the separate legacy-production email receipt does not accept or refresh any v1 journey. Historical local timestamps and blocked production statuses remain unchanged. The25October Zod patch is a source-only dependency follow-up with its own receipt; it does not refresh older browser/performance evidence.",
   "components": [
     {
       "id": "website",
@@ -1788,7 +1788,7 @@
     },
     {
       "path": "docs/STATUS.md",
-      "sha256": "f77ced7ffde67cd76daf31270b4bfa2714d003170ffe8296f2b22554e326b329"
+      "sha256": "632ad875d69cbb316220ccbb1ac167e120b6f19b2434003883cee26546afd585"
     },
     {
       "path": "frontend/src/app/(auth)/layout.tsx",
@@ -1848,7 +1848,7 @@
     },
     {
       "path": "backend/package.json",
-      "sha256": "e3e20324ca2e91d9a4cfa88a3c6f8b2841f16eed74dd2fa808ddd868268a8757"
+      "sha256": "b6217c373295cf608549121fa8fe398587515158e869e417e01ade76fd57308a"
     },
     {
       "path": "frontend/package.json",
@@ -1864,7 +1864,7 @@
     },
     {
       "path": "pnpm-lock.yaml",
-      "sha256": "09d23efa17d22508be596be5d3475e46ce414f0f1fa4c9ff143f3220720ee1ea"
+      "sha256": "1bf62d80ab7c2d3f13ba2e0e4aa42610b20bb39a90d09aadf97c425a176b575b"
     },
     {
       "path": "pnpm-workspace.yaml",
@@ -2198,7 +2198,7 @@
     },
     {
       "path": "docs/STATUS.md",
-      "sha256": "f77ced7ffde67cd76daf31270b4bfa2714d003170ffe8296f2b22554e326b329"
+      "sha256": "632ad875d69cbb316220ccbb1ac167e120b6f19b2434003883cee26546afd585"
     },
     {
       "path": "docs/RELEASE.md",
@@ -2211,11 +2211,15 @@
     {
       "path": "docs/production-email-verification-2026-10-25.json",
       "sha256": "9d0c689459752f146596f58bed67bcafbab88f0bc056d701fffd3f1eb64ecd06"
+    },
+    {
+      "path": "docs/platform-v1/dependency-security-verification-2026-10-25.json",
+      "sha256": "7d8a9511cbc217c0017e28ce02a61062b82f053778bb26b4a10f691c85b5068d"
     }
   ],
   "privacy": "Historical local journey evidence contains no credentials, personal identities or raw telemetry. The separate legacy-production email checkpoint includes only public PSF mailbox addresses, configuration booleans and hashes of private proof; no recipient address, email content, key or raw headers. No new observatory collection or schedule.",
   "freshnessRule": "Expired or source-mismatched evidence is unknown. This static manifest is not a scheduled monitor.",
   "bindingMeaning": "Digest detects source/claim drift; it is not an authenticity signature. Trusted review, actual CI and production gates are separate.",
-  "updatedAt": "2026-10-25T17:19:29.942948+00:00",
-  "reviewedDigest": "c78423a2c7567fa4e2dfb9b169a94b1a0c3997530d6a23fcf0318b35da142123"
+  "updatedAt": "2026-10-25T17:25:55.225486+00:00",
+  "reviewedDigest": "5d36dba47dd04802140bb68e3878cdd7b314ca6c89a83196fb3bb7dbbe4702c1"
 }

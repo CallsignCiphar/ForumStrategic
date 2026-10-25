@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "projectId": "psf",
+  "environment": "isolated-local",
+  "observedAt": "2026-10-25T17:25:55.225486+00:00",
+  "freshUntil": "2026-10-26T17:30:00Z",
+  "authority": "Actual failed required GitHub audit, official reviewed advisory, targeted pnpm patch and executed local regressions",
+  "confidence": "high_for_stated_source_scope",
+  "baseRevision": "599ad0878448bc4c6bf4b641e6e7894c99fd718d",
+  "scope": "Dependency-only feature-branch security follow-up. No runtime configuration, schema, source validation policy, data or VPS change. Existing production email receipt remains separate.",
+  "advisory": {
+    "id": "GHSA-mrhx-c7xc-m3w5",
+    "url": "https://github.com/advisories/GHSA-mrhx-c7xc-m3w5",
+    "affected": "<4.6.6",
+    "patched": "4.6.6",
+    "previousLocked": "4.6.5"
+  },
+  "trigger": {
+    "commit": "599ad0878448bc4c6bf4b641e6e7894c99fd718d",
+    "prRun": 40216074001,
+    "requiredAudit": "failure",
+    "fourDockerBuilds": "success"
+  },
+  "validation": {
+    "lockedVersion": "4.6.6",
+    "registryAudit": "No known vulnerabilities found",
+    "appTypechecks": [
+      "backend",
+      "frontend",
+      "portal",
+      "cms"
+    ],
+    "workflowSeoTests": 21,
+    "requestBodyChecks": 12,
+    "profileProjectionChecks": 30,
+    "analyticsSummaryChecks": 62,
+    "newRemoteCi": "Required after this follow-up is pushed"
+  },
+  "dependencyFiles": [
+    {
+      "path": "backend/package.json",
+      "sha256": "b6217c373295cf608549121fa8fe398587515158e869e417e01ade76fd57308a"
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "sha256": "1bf62d80ab7c2d3f13ba2e0e4aa42610b20bb39a90d09aadf97c425a176b575b"
+    }
+  ],
+  "productionDeployed": false,
+  "launchReady": false,
+  "privacy": "No credentials, personal data, provider messages or telemetry. No new provider, cost or retention. Point-in-time source receipt only."
+}

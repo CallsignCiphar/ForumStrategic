@@ -1,5 +1,7 @@
 # AGENTS.md: start here
 
+**Repository release policy — 25 October 2026:** the owner is the sole maintainer and explicitly approved zero required external PR reviews and no separate latest-push approval on `main`/`staging`. Pull requests, strict required CI, administrator enforcement, resolved discussions and force-push/deletion blocks remain required. Read the current release guide before merging; staging/production acceptance and indexing-off still apply. This changes GitHub PR approval only, not application/editorial permissions or peer-review separation. Never claim an independent approving review where only owner sign-off exists.
+
 Instructions for any AI agent (or developer) working on the **Pakistan Strategic Forum (PSF)** platform. Read this file fully, then read **[`docs/STATUS.md`](docs/STATUS.md)** before doing anything else.
 
 ## What this is
@@ -83,5 +85,7 @@ pnpm dev                                                # API :4000, site :3001,
 - [ ] Commit messages explain *why*.
 
 ## If you are the deployment agent
+
+Read `docs/RELEASE-CONTROLLER.md` before any push or rollout. The platform replacement stays on its feature branch until its separate acceptance and isolated staging gates pass. This bootstrap does not authorize activation of automatic deployment.
 
 Follow `docs/DEPLOYMENT.md` top to bottom. Record progress in the **H rows** of `docs/STATUS.md` (H1–H11): mark each ✅ with the date when its check passes, and write down anything you had to do differently in DEPLOYMENT.md itself. Then follow `docs/ARCHIVE-IMPORT.md` for the archive (C2 / H8). Don't switch on indexing (H9) without the owner's go-ahead.

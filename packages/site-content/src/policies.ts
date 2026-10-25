@@ -27,7 +27,7 @@ const privacy: Policy = {
   kicker: "Legal",
   summary: "What personal data Pakistan Strategic Forum collects, why, who it is shared with, how long it is kept, and your rights.",
   effective: EFFECTIVE,
-  updated: "2026-10-19",
+  updated: "2026-10-25",
   inShort: [
     "You can read public PSF content without an account. Optional analytics and external media stay off unless you allow them.",
     "We never sell or rent personal data. You can reject optional cookies as easily as accepting them.",
@@ -132,7 +132,7 @@ const privacy: Policy = {
         {
           list: [
             "**Hosting** — the servers and database we rent from our hosting provider;",
-            "**Email delivery** — a transactional email provider that sends our service emails and the briefing (it receives your email address and the message);",
+            "**Email and correspondence** — Resend sends our service emails and briefing and hosts our PSF Editorial inbox. It processes sender and recipient addresses, message content and delivery information. Namecheap forwards mail addressed to our configured PSF mailbox into that inbox; it also handles the address and message during forwarding;",
             "**Backups** — an object-storage provider that holds copies of our database for recovery.",
           ],
         },
@@ -167,6 +167,7 @@ const privacy: Policy = {
               ["Notification preferences", "Until you change them or your account is deleted"],
               ["Email delivery feedback", "Minimal signed events removed after 90 days; keyed suppression records remain to prevent repeat mail and stale replay"],
               ["Email-delivery queue copies", "Deleted after 90 days; correspondence saved in an editorial enquiry remains with that record"],
+              ["Direct PSF mailbox correspondence", "Kept separately in our staff inbox; the website’s 90-day email-queue cleanup does not delete these messages. You may request review or deletion through the contact form. Records needed for editorial accountability or legal claims may be retained."],
               ["Unconfirmed briefing sign-ups", "Deleted after 30 days"],
               ["Briefing unsubscribes", "Kept only as a do-not-email record, so we never email you by mistake"],
               ["Unused private newsroom thumbnails", "Removed after seven days by the next daily retention run; images referenced by drafts or saved editorial versions are retained"],

@@ -7,7 +7,7 @@
   "freshUntil": "2026-10-23T19:56:49.101502+00:00",
   "authority": "Current reviewed source/evidence binding, scoped local executable/native checks and exact implementation GitHub CI",
   "confidence": "high_for_stated_local_scope",
-  "scope": "23October exact implementation CI c740208 and current source/evidence binding. Per-journey timestamps are unchanged unless actually retested; LCP failure and Safari HTTPS acceptance remain explicit. No production monitor, full compliance or rollout approval.",
+  "scope": "23October exact implementation CI c740208 and current source/evidence binding. Per-journey timestamps are unchanged unless actually retested; LCP failure and Safari HTTPS acceptance remain explicit. No production monitor, full compliance or rollout approval. 25October documentation/provider checkpoint: the separate legacy-production email receipt does not accept or refresh any v1 journey. Historical local timestamps and blocked production statuses remain unchanged.",
   "components": [
     {
       "id": "website",
@@ -736,7 +736,7 @@
     },
     {
       "path": "backend/src/lib/legal.ts",
-      "sha256": "f086b3535e4086571108e0aa7f1f98ffb531a4011c04d6a8aac091aa0b849764"
+      "sha256": "b38cdd1541bf6bdf1b53e4c7a47403faecaf0475a9353fb3d34a3a7a7a953f57"
     },
     {
       "path": "backend/src/proxy.ts",
@@ -1044,7 +1044,7 @@
     },
     {
       "path": "packages/site-content/src/policies.ts",
-      "sha256": "b06471b164baf29347dc83be1dc00b5828da42e39d1eb8046822b3438092bf26"
+      "sha256": "1f4223ab52a6010863889aae626f2c192552dc944473b466928751cab0e5bb42"
     },
     {
       "path": "packages/site-content/src/research-guidance.ts",
@@ -1780,7 +1780,7 @@
     },
     {
       "path": "docs/LEGAL-COMPLIANCE.md",
-      "sha256": "49d9b841f63ac7f59a91e8b0283a007c78f7388b95bc38ca8e8e289327dca081"
+      "sha256": "27672c14502be016d5c40df6f646cf8fc9be62bd673b5514a64e0e3a091857da"
     },
     {
       "path": "docs/RELEASE.md",
@@ -1788,7 +1788,7 @@
     },
     {
       "path": "docs/STATUS.md",
-      "sha256": "3067ab73cac416942b5544d50e449b812a7fa70687972d83ca2cc81e306c4bcd"
+      "sha256": "f77ced7ffde67cd76daf31270b4bfa2714d003170ffe8296f2b22554e326b329"
     },
     {
       "path": "frontend/src/app/(auth)/layout.tsx",
@@ -2194,11 +2194,11 @@
     },
     {
       "path": "docs/LEGAL-COMPLIANCE.md",
-      "sha256": "49d9b841f63ac7f59a91e8b0283a007c78f7388b95bc38ca8e8e289327dca081"
+      "sha256": "27672c14502be016d5c40df6f646cf8fc9be62bd673b5514a64e0e3a091857da"
     },
     {
       "path": "docs/STATUS.md",
-      "sha256": "3067ab73cac416942b5544d50e449b812a7fa70687972d83ca2cc81e306c4bcd"
+      "sha256": "f77ced7ffde67cd76daf31270b4bfa2714d003170ffe8296f2b22554e326b329"
     },
     {
       "path": "docs/RELEASE.md",
@@ -2207,11 +2207,15 @@
     {
       "path": "docs/platform-v1/independent-ci-verification.json",
       "sha256": "a634a90f82b6a4b285543064aba67ae70fe2852c079d9737ec19a4c79091b1b3"
+    },
+    {
+      "path": "docs/production-email-verification-2026-10-25.json",
+      "sha256": "9d0c689459752f146596f58bed67bcafbab88f0bc056d701fffd3f1eb64ecd06"
     }
   ],
-  "privacy": "No credentials, raw tokens, identities, raw request URLs or runtime telemetry. No new collection, external service, cost or retention.",
+  "privacy": "Historical local journey evidence contains no credentials, personal identities or raw telemetry. The separate legacy-production email checkpoint includes only public PSF mailbox addresses, configuration booleans and hashes of private proof; no recipient address, email content, key or raw headers. No new observatory collection or schedule.",
   "freshnessRule": "Expired or source-mismatched evidence is unknown. This static manifest is not a scheduled monitor.",
   "bindingMeaning": "Digest detects source/claim drift; it is not an authenticity signature. Trusted review, actual CI and production gates are separate.",
-  "updatedAt": "2026-10-22T19:56:49.101502+00:00",
-  "reviewedDigest": "7cb183b69649b303f805885d62e22e1c49c5c0c39ed1b4c1b66c44fc0ff2bfc1"
+  "updatedAt": "2026-10-25T17:19:29.942948+00:00",
+  "reviewedDigest": "c78423a2c7567fa4e2dfb9b169a94b1a0c3997530d6a23fcf0318b35da142123"
 }

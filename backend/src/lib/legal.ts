@@ -3,7 +3,7 @@
  * or the Contributor Agreement changes materially (frontend/src/lib/policies.ts → `updated`),
  * so every acceptance record says exactly which text was agreed to.
  */
-export const TERMS_VERSION = "2026-10-19.8";
+export const TERMS_VERSION = "2026-10-25.1";
 export const CONTRIBUTOR_AGREEMENT_VERSION = "2026-10-08";
 
 /** Public editorial policy; not an account acceptance agreement. */

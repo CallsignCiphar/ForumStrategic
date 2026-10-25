@@ -2,6 +2,8 @@
 
 This document retains the existing infrastructure and October 8–9 deployment procedure. **Platform v1 must first follow [RELEASE.md](RELEASE.md)**: separate staging, exact-commit deployment, protected promotion and the replacement acceptance gates. Do not apply an old branch-push instruction to the unfinished replacement.
 
+**25 October email checkpoint:** Resend is verified and connected to the existing production API; the approved outbox test reached Gmail Inbox with SPF/DKIM/DMARC PASS. The PSF Editorial inbox receives through one Namecheap forward. This supersedes historical “no email provider” notes below; no v1 rollout occurred. See §18 and `production-email-verification-2026-10-25.json`.
+
 The new website contains `/research`, `/portal` and `/admin`; the legacy research hostname redirects to `/research`. The separate Portal and CMS apps stay available until compatibility and cutover are verified. The old host/account descriptions below explain the currently deployed generation, not a requirement to rebuild those screens twice. Keep `ALLOW_INDEXING=false` and `NEXT_PUBLIC_SHOW_PREVIEW=false`.
 
 > **Agents:** read [`AGENTS.md`](../AGENTS.md) first. Record your progress in the **H rows** of [`docs/STATUS.md`](STATUS.md) (✅ Implemented / 🟡 Partial / ❌ Not implemented / 👤 Needs owner) as each step's check passes. If a step here turns out to be wrong, fix this document too.
@@ -450,7 +452,7 @@ Only after the preview content is replaced or hidden and counsel has reviewed th
 
 ## 11. Known limits at deployment time
 
-- **Email needs its provider key.** Until `RESEND_API_KEY` (or `SMTP_URL`) is set, emails are queued but **not sent**. Unverified users can sign in but cannot submit. Setup: `docs/EMAIL-SETUP.md`.
+- **Email connection enabled25October2026 on the existing API.** Domain-restricted Resend runtime key and one real outbox/Gmail authentication test passed (§18). Platform-v1 source-form identities, signed feedback and complete production account journeys remain unaccepted. See `docs/EMAIL-SETUP.md`.
 - **Research, trackers, OSINT, knowledge base and editorial board still use bundled preview content.** Fix this before indexing (`docs/STATUS.md` B1–B13).
 - **Eight policy pages are live** (`/privacy`, `/cookies`, `/terms`, `/disclaimer`, `/copyright`, `/contributor-agreement`, `/editorial-policy`, `/corrections`). Have Pakistani counsel review them before launch (STATUS I3). Their promises depend on deployment steps here: log rotation (§1) and 30-day backups (§5). See `docs/LEGAL-COMPLIANCE.md`.
 - **Security hardening still pending** (`docs/STATUS.md` F2–F5): CSP/HSTS headers, a neutral sign-up response, lockout abuse protection and mandatory staff 2FA. The retention job is implemented (F6).
@@ -553,6 +555,18 @@ API/Portal/CMS/deploy sources are unchanged from 5fde382; only the website was r
 All four application typechecks, the final website build, numeric globe projection regression and 15 local HTTP checks passed. Final live verification passed 54 route/content/security/launch-guard checks and all 14 homepage script/style requests. Safari desktop and phone Research, Atlas and a complete article were inspected privately; final 320 px production homepage has one h1, no broken loaded images and no sampled standalone targets below 44 px. Cached/previous-page captures were excluded from accepted evidence. Full physical-device, cross-browser, Core Web Vitals and multi-editor workflow testing remain outside this pass.
 
 Git revision is restored to HEAD. **ALLOW_INDEXING=false** and **NEXT_PUBLIC_SHOW_PREVIEW=false** remain in build/runtime, with robots disallowing all and noindex headers. Auto-deploy remains off; the existing internal deployment helper removes its temporary token after each request and external Coolify API access remains disabled. Evidence: [globe-spacing-verification-2026-10-09.json](globe-spacing-verification-2026-10-09.json). H17 is complete; the documentation-only follow-up needs no application rebuild.
+
+## 18. Production email connection — 25 October 2026
+
+This changed only email configuration of the existing live API `ctj9wg3yas0wrrlvdzswzk6y`, image source `5fde3829c56512c83964147d65074e7d2805b892`, image ID `sha256:f683f0e4ff9005934d0d43c3c7d9b0900c4c7593c685db95b6d94cad025cb4f1`. Website source remains `5aadc24`. It is **not a platform-v1 deployment**.
+
+Resend domain/DNS and the sending-only domain key were owner-authorised and verified. `RESEND_API_KEY` is encrypted in Coolify, runtime only, not buildtime or preview. Existing `MAIL_FROM` and `MAIL_REPLY_TO` were already correct. The private persisted runtime `.env` is mode0600. Temporary credential handoffs were removed from Mac and VPS; no credential appears in Git or this receipt.
+
+The installed Coolify4.3.23 external API remains disabled. Scoped application-model access preserved encryption. New variable creation normally mirrors to preview; production-only `saveQuietly()` avoided this and no preview key was verified. The installed Dockerfile deployment job can force `restart_only` false and fetch/build source. To avoid deploying unreviewed source, maintenance used the existing persisted Compose file, `config --quiet`, then `up -d --no-deps --no-build --pull never` for only the API service. The exact image, non-mail environment, mounts and ports were compared before/after; no queue/deployment was active. This is an exceptional configuration-only receipt, not a substitute for the protected release path.
+
+All five PSF resources were healthy after reload. The complete421-row posts checksum stayed `96e6fcf8ee0266609455249e75acbc96`, using `md5(string_agg(row_to_json(p)::text, '|' order by p.id))`; article/media volumes were unchanged. Two expired pending emails were not sent. Exactly one explicitly approved `provider_connection_check_20261025` row was created and sent at16:59:31UTC. Gmail placed that message in Inbox with SPF/DKIM/DMARC PASS. The first separate manual editorial reply went to Spam despite authentication PASS; no placement guarantee is claimed.
+
+At17:09UTC, API health, website, robots and legacy Portal/CMS `/login` returned200; robots retains `Disallow: /`, noindex headers remain and both launch flags are false. The new `/admin/id-cards` returns404 because v1 is undeployed. PR1/PR2 independent reviews, supported protected promotion, HTTPS staging and outstanding browser/provider/operations gates remain. No protections or automatic-release flags were changed. Evidence: `production-email-verification-2026-10-25.json`; inbox/DNS routing: `EMAIL-SETUP.md`.
 
 ## Files referenced
 

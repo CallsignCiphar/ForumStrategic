@@ -14,9 +14,17 @@ The public policies (`frontend/src/lib/policies.ts`, shown at `/privacy`, `/cook
 - ❌ **Not implemented:** must be built or reworded.
 - 👤 **Process:** an operating commitment that a person (the owner or editors) must carry out. Code can't make it true.
 
-Base register audited 8 October2026; local platform-v1 changes are recorded below through **18 October2026**. This is not production or counsel sign-off.
+Base register audited8October2026; subsequent local implementation notes are historical checkpoints. **25October2026:** Resend now sends from the existing production API and hosts the editorial inbox; the limited live evidence is recorded below. The v1 replacement and updated public policy remain unreleased. This is not counsel or whole-platform launch sign-off.
 
 ---
+
+## Email provider and direct correspondence — 25 October 2026
+
+The owner authorised connecting automated email and creating a Resend inbox. The verified domain key permits sending only for `forumstrategic.com`; it is API runtime only and encrypted in Coolify, with no build/preview copy. Temporary credential handoffs were removed. The approved production outbox test used an owner-controlled mailbox, changed no account/password and reached Gmail Inbox with SPF/DKIM/DMARC PASS. Its private queue copy follows the existing retention job. Public evidence omits the personal recipient, body and raw headers.
+
+`editor@forumstrategic.com` is a Resend staff inbox, reached through one Namecheap alias to its provider-generated receiving address. Root MX/SPF and existing website DNS were preserved. Staff correspondence is held separately at Resend; neither the website's90-day queue cleanup nor its account export automatically removes/exports these threads. No automatic mailbox retention interval, Gmail synchronization, inbox agent or whole-domain migration was activated. Other privacy/legal/corrections/contact/advertising recipients and staffing are not configured; owner decisions remain required. The first manual reply went to Gmail Spam despite authentication PASS, so no universal deliverability claim is made.
+
+Privacy disclosure now names Resend and Namecheap and describes separate mailbox retention; shared acceptance version2026-10-25.1 records the material wording for the next release. This code/policy change is not yet live. Contributor Agreement acceptance history and version are unchanged. Provider DPA, exact international storage/processing details, staff access, mailbox retention process and any required advance policy notice still require owner/counsel acceptance. No agreement was accepted on the owner's behalf. Signed delivery-feedback handling exists only on the unreleased v1 branch; no live callback/real bounce or suppression-removal acceptance is claimed.
 
 ## Privacy Policy (`/privacy`)
 
@@ -33,7 +41,7 @@ Base register audited 8 October2026; local platform-v1 changes are recorded belo
 | P9 | Problems can be reported without an account | ✅ | `POST /v1/reports` uses optional `getUser` |
 | P10 | Previously saved research stays on the device until the reader clears site data | ✅ | New v1 retires the unused saved-library UI and storage reader/writer; existing `psf:saved-papers` values are not erased or transmitted. Cookie disclosure dated18Oct2026. Legacy services/data remain intact |
 | P11 | Staff audit trail with IP and browser, which the application cannot alter | ✅ | `audit_log`; `REVOKE UPDATE, DELETE, TRUNCATE` in `backend/src/db/migrations/0001_hardening.sql` |
-| P12 | Data shared only with hosting, email delivery and backup providers | 🟡 | True in code (no other integrations). The email provider and backup storage are chosen at deployment (`docs/EMAIL-SETUP.md`, `docs/DEPLOYMENT.md` §5). **Adding any other service means updating the policy** |
+| P12 | Provider processing disclosed for hosting, email, staff correspondence and backups | 🟡 | 25Oct: Resend verified and connected to legacy production sending; `editor@` hosted in Resend through individual Namecheap forwarding. Shared policy now names both processors and separates provider mailbox threads from90-day queue cleanup; Privacy updated25Oct, acceptance version2026-10-25.1. v1 deployment, mailbox operating retention, provider DPA/transfer review and other role recipients remain open. `production-email-verification-2026-10-25.json`; EMAIL-SETUP.md. |
 | P13 | Retention: sessions deleted 30 days after expiry; tokens 7 days after expiry; rate-limit rows within a day; sent-email copies after 90 days; unconfirmed sign-ups after 30 days | ✅ | Daily job `backend/src/server/cleanup.ts`, scheduled in `backend/src/instrumentation.ts`. Logs `[retention] {...}` once a day |
 | P13b | Staff “who is editing” presence records deleted within a day | ✅ | `post_presence`, purged by `runRetention()` in `backend/src/server/cleanup.ts` |
 | P14 | Unsubscribed addresses kept only as a do-not-email record | ✅ | Status `unsubscribed` is kept; the retention job only deletes `pending` |

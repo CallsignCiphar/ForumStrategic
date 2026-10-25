@@ -1,0 +1,218 @@
+{
+  "schemaVersion": 1,
+  "projectId": "psf",
+  "environment": "legacy-production",
+  "observedAt": "2026-10-25T17:09:46.360967Z",
+  "freshUntil": "2026-10-26T17:09:46.360967Z",
+  "authority": "Owner-authorised setup; actual DNS, Coolify runtime, database read-only queries, backend outbox test and native Gmail/Resend UI",
+  "confidence": "high_for_the_specific_observations",
+  "scope": "Existing production API email configuration only. No platform-v1 rollout or complete account-journey acceptance.",
+  "deployment": {
+    "sourceChanged": false,
+    "platformV1Deployed": false,
+    "apiCommit": "5fde3829c56512c83964147d65074e7d2805b892",
+    "websiteCommit": "5aadc24df9036efe2c4c083c6c25d0d3b3a09591",
+    "apiImageId": "sha256:f683f0e4ff9005934d0d43c3c7d9b0900c4c7593c685db95b6d94cad025cb4f1",
+    "allFivePsfResourcesHealthy": true,
+    "activeDeployments": 0,
+    "nonMailEnvironmentMountsPortsUnchanged": true
+  },
+  "provider": {
+    "name": "Resend",
+    "domain": "forumstrategic.com",
+    "domainVerified": true,
+    "sendingRegion": "ap-northeast-1",
+    "forgeEnabled": true,
+    "sendingKey": {
+      "name": "PSF production transactional",
+      "permissions": "sending_access",
+      "domainRestricted": true,
+      "runtimeOnly": true,
+      "encryptedInCoolify": true,
+      "buildtime": false,
+      "preview": false,
+      "plaintextIncludedInEvidence": false
+    },
+    "temporaryCredentialHandoffsRemoved": true,
+    "smtpConfigured": false,
+    "from": "Pakistan Strategic Forum <noreply@forumstrategic.com>",
+    "replyTo": "editor@forumstrategic.com",
+    "runtimeEnvMode": "0600"
+  },
+  "dns": {
+    "authority": "dns1.registrar-servers.com",
+    "verifiedRecords": [
+      {
+        "type": "TXT",
+        "host": "resend._domainkey",
+        "present": true,
+        "valueOmitted": "Public DKIM value verified against provider UI"
+      },
+      {
+        "type": "CNAME",
+        "host": "rsend",
+        "value": "rsend-apne1.forge.rmta.net"
+      },
+      {
+        "type": "CNAME",
+        "host": "send",
+        "value": "send.forge.rmta.net"
+      },
+      {
+        "type": "TXT",
+        "host": "_dmarc",
+        "value": "v=DMARC1; p=none;"
+      }
+    ],
+    "existingWebsiteRecordsRootMxAndSpfPreserved": true,
+    "dmarcReportDestinationConfigured": false
+  },
+  "inbox": {
+    "address": "editor@forumstrategic.com",
+    "nickname": "PSF Editorial",
+    "replyAs": "Pakistan Strategic Forum",
+    "provider": "Resend Inboxes",
+    "url": "https://resend.com/inboxes/editor@forumstrategic.com",
+    "receivingMode": "Individual Namecheap alias forwarding to provider-generated receiving address",
+    "wholeDomainMxMigration": false,
+    "incomingMessageObserved": true,
+    "replyObserved": true,
+    "gmailSyncConfigured": false,
+    "otherRoleAddressesConfigured": false,
+    "agentEnabled": false,
+    "retentionAutomationVerified": false
+  },
+  "applicationTest": {
+    "ownerApproved": true,
+    "recipientClass": "owner-controlled Gmail account",
+    "recipientAddressOmitted": true,
+    "queueKind": "provider_connection_check_20261025",
+    "queuedRows": 1,
+    "sentAt": "2026-10-25T16:59:31.033Z",
+    "providerAccepted": true,
+    "gmailPlacement": "Inbox",
+    "spf": "PASS",
+    "dkim": "PASS",
+    "dmarc": "PASS",
+    "noAccountOrPasswordChanges": true
+  },
+  "manualInboxReplyTest": {
+    "recipientClass": "same owner-controlled Gmail account",
+    "gmailPlacement": "Spam",
+    "spf": "PASS",
+    "dkim": "PASS",
+    "dmarc": "PASS",
+    "classificationUnchanged": true,
+    "limitation": "The first editorial reply landed in Spam despite authentication passing. One successful application email does not guarantee future placement."
+  },
+  "preservation": {
+    "posts": 421,
+    "postsChecksumBefore": "96e6fcf8ee0266609455249e75acbc96",
+    "postsChecksumAfter": "96e6fcf8ee0266609455249e75acbc96",
+    "checksumAlgorithm": "PostgreSQL md5(string_agg(row_to_json(p)::text, '|' order by p.id))",
+    "archiveMediaVolumesPreserved": true,
+    "outboxTotal": 3,
+    "oldExpiredRowsSent": 0,
+    "ALLOW_INDEXING": "false",
+    "NEXT_PUBLIC_SHOW_PREVIEW": "false",
+    "robotsDisallowAll": true
+  },
+  "http": {
+    "observedAt": "2026-10-25T17:09:14.162726+00:00",
+    "scope": "Public HTTP after the legacy API email-only reload. The v1 platform was not deployed.",
+    "checks": [
+      {
+        "role": "api",
+        "url": "https://api.forumstrategic.com/v1/health",
+        "response": "200 https://api.forumstrategic.com/v1/health",
+        "noindexHeader": true,
+        "requestSucceeded": true,
+        "health": {
+          "ok": true,
+          "articles": 421,
+          "full": 421
+        }
+      },
+      {
+        "role": "website",
+        "url": "https://www.forumstrategic.com/",
+        "response": "200 https://www.forumstrategic.com/",
+        "noindexHeader": true,
+        "requestSucceeded": true
+      },
+      {
+        "role": "robots",
+        "url": "https://www.forumstrategic.com/robots.txt",
+        "response": "200 https://www.forumstrategic.com/robots.txt",
+        "noindexHeader": true,
+        "requestSucceeded": true,
+        "disallowAll": true
+      },
+      {
+        "role": "portal",
+        "url": "https://portal.forumstrategic.com/login",
+        "response": "200 https://portal.forumstrategic.com/login",
+        "noindexHeader": true,
+        "requestSucceeded": true
+      },
+      {
+        "role": "cms",
+        "url": "https://cms.forumstrategic.com/login",
+        "response": "200 https://cms.forumstrategic.com/login",
+        "noindexHeader": true,
+        "requestSucceeded": true
+      },
+      {
+        "role": "new-card-admin",
+        "url": "https://www.forumstrategic.com/admin/id-cards",
+        "response": "404 https://www.forumstrategic.com/admin/id-cards",
+        "noindexHeader": true,
+        "requestSucceeded": true
+      }
+    ]
+  },
+  "remaining": [
+    "Independent reviewer and protected release/bootstrap approvals",
+    "Isolated HTTPS staging and same-tree platform promotion",
+    "Real platform-v1 signup/reset/invitation and source-form acceptance",
+    "Versioned Resend signed-feedback endpoint not yet deployed or registered",
+    "Provider bounce/complaint/suppression-removal acceptance",
+    "Remaining role-mailbox routing and staffing",
+    "Editorial Spam placement follow-up; Outlook and mail-tester not tested",
+    "Mailbox retention, provider DPA and owner/counsel process acceptance",
+    "Existing performance, security-provider, operations and device/assistive release gates"
+  ],
+  "privateEvidence": [
+    {
+      "label": "automated-mail-authentication.png",
+      "sha256": "8a2658e00b762cc2dcf8127529d12d447e5334d1af4cbba1b831aef804ae2870",
+      "committed": false
+    },
+    {
+      "label": "automated-mail-inbox.jpg",
+      "sha256": "b6b7305254ecdf735d982233521763ccb86dedaf3a668d592a72834b80705f86",
+      "committed": false
+    },
+    {
+      "label": "public-http.json",
+      "sha256": "25deb1443d3d75d5c9279c129b470127956b79d034b1195e5e7a8891c92cbefa",
+      "committed": false
+    }
+  ],
+  "privacy": "No credentials, personal recipient address, raw email headers/body or private account records. This is a point-in-time receipt, not scheduled monitoring or approval of the replacement.",
+  "localChangeValidation": {
+    "observedAt": "2026-10-25T17:19:29.942948+00:00",
+    "authority": "Executed repository commands after policy/version and documentation edits",
+    "scope": "Feature branch only; not a new production rollout",
+    "appTypechecks": [
+      "backend",
+      "frontend",
+      "portal",
+      "cms"
+    ],
+    "releaseAndEvidenceTestsPassed": 13,
+    "workflowAndSeoTestsPassed": 21,
+    "sourceBoundaryPassed": true,
+    "remoteCi": "Not yet run for this uncommitted checkpoint"
+  }
+}

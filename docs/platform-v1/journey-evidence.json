@@ -1788,7 +1788,7 @@
     },
     {
       "path": "docs/STATUS.md",
-      "sha256": "ba80e41168afae5200e68cd3e579ceb4c984efede54cf3ec00fd6ada674e5d4e"
+      "sha256": "b5dc6a2a5c0c4c292288b689b45f179fb6ab5103eb3c5a2a61be49d95a579ebb"
     },
     {
       "path": "frontend/src/app/(auth)/layout.tsx",
@@ -1896,7 +1896,7 @@
     },
     {
       "path": "docs/DEPLOYMENT.md",
-      "sha256": "7881f6418e2ffdf752f2209a410733d3d2223d0746d419debbbe2998348d7e1a"
+      "sha256": "1f06b0e1f2546178332f84ad0b108ac15276bfc5f097ae73afbb617bb6ee343a"
     },
     {
       "path": "docs/platform-v1/OWNER-DECISIONS.md",
@@ -2210,7 +2210,7 @@
     },
     {
       "path": "docs/STATUS.md",
-      "sha256": "ba80e41168afae5200e68cd3e579ceb4c984efede54cf3ec00fd6ada674e5d4e"
+      "sha256": "b5dc6a2a5c0c4c292288b689b45f179fb6ab5103eb3c5a2a61be49d95a579ebb"
     },
     {
       "path": "docs/RELEASE.md",
@@ -2241,5 +2241,5 @@
   "freshnessRule": "Expired or source-mismatched evidence is unknown. This static manifest is not a scheduled monitor.",
   "bindingMeaning": "Digest detects source/claim drift; it is not an authenticity signature. Trusted review, actual CI and production gates are separate.",
   "updatedAt": "2026-10-25T18:10:43.976118+00:00",
-  "reviewedDigest": "61fb5a7a4b58870e7405d36685d1248c94afd7ccf5a35cb6e4eff5926735ae82"
+  "reviewedDigest": "0be050d25a8ae78f3678551bb28f3e104fcb582c91ada8fae6e0a29ff83e17ec"
 }

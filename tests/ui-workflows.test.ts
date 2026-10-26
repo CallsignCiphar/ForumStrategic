@@ -72,3 +72,20 @@ test('booking recovery preserves duration and never rounds a sub-minute end back
  assert.equal(nextWindowAfter('2026-11-01T18:59:00.000Z',duration).start,'2026-11-01T23:59');
  assert.equal(nextWindowAfter('2026-11-01T18:59:00.001Z',duration).start,'2026-11-02T00:00');
 });
+
+
+test('durable worker schedules tolerate startup offsets and DB timestamp latency without missing a full interval',async()=>{
+ const {scheduleBackgroundJob}=await import('../backend/src/server/job-schedule');
+ const {JOB_SPECS}=await import('../backend/src/server/job-specs');
+ for(const spec of JOB_SPECS){
+  let now=0,sequence=0,unrefs=0,lastDurableStart=-Infinity;
+  const queue:{at:number;repeat:number;run:()=>void;sequence:number}[]=[],runs:number[]=[];
+  const add=(run:()=>void,ms:number,repeat:number)=>{queue.push({at:now+ms,repeat,run,sequence:sequence++});return {unref(){unrefs++;}};};
+  scheduleBackgroundJob(spec,()=>{if(now-lastDurableStart<spec.intervalMs)return;lastDurableStart=now+100;runs.push(now);},{setTimeout:(run,ms)=>add(run,ms,0),setInterval:(run,ms)=>add(run,ms,ms)});
+  const end=spec.startAfterMs+spec.intervalMs*3+60000;
+  while(queue.length){queue.sort((a,b)=>a.at-b.at||a.sequence-b.sequence);const next=queue.shift()!;if(next.at>end)break;now=next.at;next.run();if(next.repeat)queue.push({...next,at:now+next.repeat});}
+  assert.equal(runs[0],spec.startAfterMs,spec.key+' preserves its initial stagger');assert.ok(runs.length>=3,spec.key+' repeats');
+  for(let i=1;i<runs.length;i++)assert.ok(runs[i]-runs[i-1]<=spec.intervalMs+30000,spec.key+' cannot wait an extra full interval after a not-due poll');
+  assert.equal(unrefs,2,spec.key+' timers must not keep a terminating API process alive');
+ }
+});

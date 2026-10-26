@@ -1104,7 +1104,7 @@
     },
     {
       "path": "tests/ui-workflows.test.ts",
-      "sha256": "5fcacf4730858ef24170896cadd9b5172e02570777ba1268a3233cdd36fb757b"
+      "sha256": "ee9d58d2ed00591fbb137a0ea1aca97042b53cedd02a4e6cb94b6528f8677347"
     },
     {
       "path": "backend/src/app/v1/admin/analytics/export/route.ts",
@@ -1788,7 +1788,7 @@
     },
     {
       "path": "docs/STATUS.md",
-      "sha256": "b5dc6a2a5c0c4c292288b689b45f179fb6ab5103eb3c5a2a61be49d95a579ebb"
+      "sha256": "9fd7cc583cd7b5b54d7cf9d8603e13d8c6e6b477dccefaa6b5863a2e5da72b4a"
     },
     {
       "path": "frontend/src/app/(auth)/layout.tsx",
@@ -1901,6 +1901,10 @@
     {
       "path": "docs/platform-v1/OWNER-DECISIONS.md",
       "sha256": "535aaa05030e789b753c1b34bf3a6ade47c52c51a950491ef35763cc3ae2eb8b"
+    },
+    {
+      "path": "backend/src/server/job-schedule.ts",
+      "sha256": "d2ad4db1e215f9b205c464e5e89e9e8ea74001dcf5188a844e7295331eb0a662"
     }
   ],
   "evidence": [
@@ -2210,7 +2214,7 @@
     },
     {
       "path": "docs/STATUS.md",
-      "sha256": "b5dc6a2a5c0c4c292288b689b45f179fb6ab5103eb3c5a2a61be49d95a579ebb"
+      "sha256": "9fd7cc583cd7b5b54d7cf9d8603e13d8c6e6b477dccefaa6b5863a2e5da72b4a"
     },
     {
       "path": "docs/RELEASE.md",
@@ -2241,5 +2245,5 @@
   "freshnessRule": "Expired or source-mismatched evidence is unknown. This static manifest is not a scheduled monitor.",
   "bindingMeaning": "Digest detects source/claim drift; it is not an authenticity signature. Trusted review, actual CI and production gates are separate.",
   "updatedAt": "2026-10-25T18:10:43.976118+00:00",
-  "reviewedDigest": "0be050d25a8ae78f3678551bb28f3e104fcb582c91ada8fae6e0a29ff83e17ec"
+  "reviewedDigest": "da452d9d63b7cdbee52a0eaaf9ac9170d258e25f95454a9b037454918ba1f181"
 }

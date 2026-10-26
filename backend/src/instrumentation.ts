@@ -1,7 +1,7 @@
 /** Durable, non-overlapping work. Business operations retain their own transaction/idempotency guards. */
 export async function register(){
  if(process.env.NEXT_RUNTIME!=='nodejs'||process.env.NEXT_PHASE==='phase-production-build')return;
- const {JOB_SPECS,jobEnabled}=await import('@/server/job-specs'),{runBackgroundJob}=await import('@/server/background-jobs');
+ const {JOB_SPECS,jobEnabled}=await import('@/server/job-specs'),{runBackgroundJob}=await import('@/server/background-jobs'),{scheduleBackgroundJob}=await import('@/server/job-schedule');
  const tasks:Record<string,()=>Promise<unknown>>={
   public_search:async()=>(await import('@/server/public-search-index')).ensurePublicSearchIndex(),
   private_files:async()=>(await import('@/server/private-files')).processPrivateFiles(),
@@ -19,5 +19,5 @@ export async function register(){
   card_scan_aggregation:async()=>(await import('@/server/id-cards')).auditCardScanDays(),
   retention:async()=>(await import('@/server/cleanup')).runRetention(),
  };
- for(const spec of JOB_SPECS){if(!jobEnabled(spec))continue;const run=()=>{void runBackgroundJob(spec,tasks[spec.key]);};setTimeout(run,spec.startAfterMs).unref();setInterval(run,spec.intervalMs).unref();}
+ for(const spec of JOB_SPECS){if(!jobEnabled(spec))continue;const run=()=>{void runBackgroundJob(spec,tasks[spec.key]);};scheduleBackgroundJob(spec,run);}
 }

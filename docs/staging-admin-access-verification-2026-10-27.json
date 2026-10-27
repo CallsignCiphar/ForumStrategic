@@ -1,0 +1,41 @@
+{
+  "scope": "isolated-staging-existing-owner-through-website-proxy",
+  "source": "4a88e5a0160d5f49ebca3d00658742577e631043",
+  "observedAt": "2026-10-27T12:55:52.736715+00:00",
+  "dnsMode": "request-only known VPS address; valid hostname TLS required; public DNS/browser checked separately",
+  "ownerPasswordChanged": false,
+  "ownerMfaChanged": false,
+  "extraAccountCreated": false,
+  "checks": [
+    {
+      "login": 200,
+      "ownerIdentityMatched": true
+    },
+    {
+      "session": 200,
+      "superAdmin": true,
+      "mfaRequired": true,
+      "mfaEnabled": false,
+      "permissionCount": 84
+    },
+    {
+      "path": "/v1/admin/users",
+      "httpStatus": 403,
+      "errorCode": "mfa_setup_required"
+    },
+    {
+      "path": "/v1/admin/id-cards",
+      "httpStatus": 403,
+      "errorCode": "mfa_setup_required"
+    },
+    {
+      "untrustedOriginRejected": true,
+      "httpStatus": 403
+    }
+  ],
+  "temporarySessionRevoked": true,
+  "evidenceType": "existing owner authentication through the deployed website proxy",
+  "authority": "live valid-TLS website login, session, MFA-denial, CSRF and logout responses",
+  "freshUntil": "2026-10-27T13:05:52.736715+00:00",
+  "browserAcceptance": "Owner must complete the private testing gate and enrol their own authenticator. Browser Admin/ID-card UI acceptance remains pending; no extra QA identity was created."
+}

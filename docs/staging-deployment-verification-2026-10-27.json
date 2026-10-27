@@ -1,0 +1,245 @@
+{
+  "observedAt": "2026-10-27T12:50:32.562355+00:00",
+  "environmentId": 8,
+  "source": "4a88e5a0160d5f49ebca3d00658742577e631043",
+  "apps": {
+    "api": {
+      "uuid": "rnv5ewtujkr7qihjgdkfz0kw",
+      "url": "https://psf-api-test.103.73.102.158.sslip.io",
+      "status": "running:healthy",
+      "commit": "4a88e5a0160d5f49ebca3d00658742577e631043",
+      "job": {
+        "deployment_uuid": "zoxkwkj76jmqetozrimwe2zi",
+        "status": "finished",
+        "commit": "4a88e5a0160d5f49ebca3d00658742577e631043"
+      },
+      "buildPhase": "health verification"
+    },
+    "portal": {
+      "uuid": "cf3bhjr5tkcrbshs9ftsxpe2",
+      "url": "https://psf-portal-test.103.73.102.158.sslip.io",
+      "status": "running:healthy",
+      "commit": "4a88e5a0160d5f49ebca3d00658742577e631043",
+      "job": {
+        "deployment_uuid": "9ycthgwdztsdymgfstsouxv6",
+        "status": "finished",
+        "commit": "4a88e5a0160d5f49ebca3d00658742577e631043"
+      },
+      "buildPhase": "health verification"
+    },
+    "cms": {
+      "uuid": "upbuhgs707wjovfi9eojh8vh",
+      "url": "https://psf-cms-test.103.73.102.158.sslip.io",
+      "status": "running:healthy",
+      "commit": "4a88e5a0160d5f49ebca3d00658742577e631043",
+      "job": {
+        "deployment_uuid": "ievrj6i8svba8prdgagdmmgd",
+        "status": "finished",
+        "commit": "4a88e5a0160d5f49ebca3d00658742577e631043"
+      },
+      "buildPhase": "health verification"
+    },
+    "website": {
+      "uuid": "7qf1rk5i9vz96ir8bfczpf0n",
+      "url": "https://psf-website-test.103.73.102.158.sslip.io",
+      "status": "running:healthy",
+      "commit": "4a88e5a0160d5f49ebca3d00658742577e631043",
+      "job": {
+        "deployment_uuid": "gjijorldo14vpgqofs9effhm",
+        "status": "finished",
+        "commit": "4a88e5a0160d5f49ebca3d00658742577e631043"
+      },
+      "buildPhase": "health verification"
+    }
+  },
+  "checks": [
+    {
+      "path": "API /v1/health",
+      "status": 200,
+      "articles": 421,
+      "full": 421
+    },
+    {
+      "kind": "portal",
+      "loginOrHome": 200,
+      "unauthenticatedTestingGate": 401,
+      "noindex": true
+    },
+    {
+      "kind": "portal",
+      "realApiProxy": "/api/v1/auth/me",
+      "status": 200,
+      "anonymousUser": true
+    },
+    {
+      "kind": "cms",
+      "loginOrHome": 200,
+      "unauthenticatedTestingGate": 401,
+      "noindex": true
+    },
+    {
+      "kind": "cms",
+      "realApiProxy": "/api/v1/auth/me",
+      "status": 200,
+      "anonymousUser": true
+    },
+    {
+      "kind": "website",
+      "loginOrHome": 200,
+      "unauthenticatedTestingGate": 401,
+      "noindex": true
+    },
+    {
+      "kind": "website",
+      "realApiProxy": "/api/v1/auth/me",
+      "status": 200,
+      "anonymousUser": true
+    },
+    {
+      "robots": "Disallow: /",
+      "status": 200
+    },
+    {
+      "anonymousIdCardsDenied": true,
+      "status": 401
+    },
+    {
+      "path": "/admin",
+      "status": 307,
+      "location": "/sign-in?next=%2Fadmin"
+    },
+    {
+      "path": "/admin/id-cards",
+      "status": 307,
+      "location": "/sign-in?next=%2Fadmin%2Fid-cards"
+    },
+    {
+      "path": "/portal/account",
+      "status": 307,
+      "location": "/sign-in?next=%2Fportal%2Faccount"
+    }
+  ],
+  "productionCutover": false,
+  "indexingEnabled": false,
+  "workers": {
+    "status": 200,
+    "ok": true,
+    "jobs": [
+      {
+        "key": "public_search",
+        "state": "healthy"
+      },
+      {
+        "key": "private_files",
+        "state": "healthy"
+      },
+      {
+        "key": "account_exports",
+        "state": "healthy"
+      },
+      {
+        "key": "email_outbox",
+        "state": "healthy"
+      },
+      {
+        "key": "scheduled_publications",
+        "state": "healthy"
+      },
+      {
+        "key": "scheduled_newsroom",
+        "state": "healthy"
+      },
+      {
+        "key": "featured",
+        "state": "healthy"
+      },
+      {
+        "key": "security_audit",
+        "state": "healthy"
+      },
+      {
+        "key": "research_deadlines",
+        "state": "healthy"
+      },
+      {
+        "key": "campaign_notices",
+        "state": "healthy"
+      },
+      {
+        "key": "notification_digests",
+        "state": "healthy"
+      },
+      {
+        "key": "editorial_reminders",
+        "state": "healthy"
+      },
+      {
+        "key": "videos",
+        "state": "healthy"
+      },
+      {
+        "key": "card_scan_aggregation",
+        "state": "healthy"
+      },
+      {
+        "key": "retention",
+        "state": "healthy"
+      }
+    ],
+    "queues": {
+      "failed_mail": 0,
+      "delayed_mail": 0,
+      "delayed_scans": 0,
+      "late_publications": 0
+    }
+  },
+  "evidenceType": "point-in-time staging deployment and HTTP acceptance",
+  "authority": [
+    "installed Coolify deployment records",
+    "valid-TLS live HTTP responses"
+  ],
+  "freshUntil": "2026-10-27T13:00:32.562355+00:00",
+  "scope": "Isolated staging runtime, original archive counts, anonymous/protected routes and workers; not full browser/provider/performance or production-launch acceptance.",
+  "privateDnsFix": {
+    "coolifyVersion": "4.3.23",
+    "apiAlias": "rnv5ewtujkr7qihjgdkfz0kw",
+    "websiteAlias": "7qf1rk5i9vz96ir8bfczpf0n",
+    "before": {
+      "privateApiError": "EAI_AGAIN",
+      "home": 503,
+      "apiProxy": 500
+    },
+    "afterExactImageProbe": {
+      "privateApi": 200,
+      "home": 200,
+      "robots": 200,
+      "apiProxy": 200
+    },
+    "setting": "custom_network_aliases"
+  },
+  "preservation": {
+    "productionPostCount": 421,
+    "productionPostRowChecksum": "96e6fcf8ee0266609455249e75acbc96",
+    "unchanged": true,
+    "appRole": "psf_app",
+    "database": "psf_staging",
+    "schemaCreateDenied": true,
+    "auditHistoryUpdateDeleteTruncateDenied": true,
+    "archiveDates": [
+      "2020-06-10T15:30:13.000Z",
+      "2024-05-30T03:24:32.000Z"
+    ],
+    "draftFlashpoints": 17,
+    "publishedFlashpoints": 0,
+    "locations": 183363,
+    "cleanScannerTest": "clean",
+    "eicarScannerTest": "infected",
+    "privateSmtpConnectionVerified": true,
+    "realEmailSent": false
+  },
+  "remaining": [
+    "owner MFA enrolment and authenticated Admin/ID-card browser acceptance",
+    "full staging visual/provider/performance/operations acceptance",
+    "gated production promotion"
+  ]
+}

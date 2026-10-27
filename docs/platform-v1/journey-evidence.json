@@ -1788,7 +1788,7 @@
     },
     {
       "path": "docs/STATUS.md",
-      "sha256": "9fd7cc583cd7b5b54d7cf9d8603e13d8c6e6b477dccefaa6b5863a2e5da72b4a"
+      "sha256": "a181a2f079e578ef9230e299558c56b87e99fd872a22a68b00f69064c6b6326a"
     },
     {
       "path": "frontend/src/app/(auth)/layout.tsx",
@@ -1896,7 +1896,7 @@
     },
     {
       "path": "docs/DEPLOYMENT.md",
-      "sha256": "1f06b0e1f2546178332f84ad0b108ac15276bfc5f097ae73afbb617bb6ee343a"
+      "sha256": "a1f11dccaaf8f4c39c000cbc4031d9f3c4339415015059267d98ba2bbc2c50c1"
     },
     {
       "path": "docs/platform-v1/OWNER-DECISIONS.md",
@@ -2214,7 +2214,7 @@
     },
     {
       "path": "docs/STATUS.md",
-      "sha256": "9fd7cc583cd7b5b54d7cf9d8603e13d8c6e6b477dccefaa6b5863a2e5da72b4a"
+      "sha256": "a181a2f079e578ef9230e299558c56b87e99fd872a22a68b00f69064c6b6326a"
     },
     {
       "path": "docs/RELEASE.md",
@@ -2239,11 +2239,19 @@
     {
       "path": "docs/platform-v1/solo-bootstrap-reconciliation-2026-10-25.json",
       "sha256": "2bee332fead85238bbbce25f5a03014f26f228347d1f8ba3b0062a84485fe6b1"
+    },
+    {
+      "path": "docs/staging-deployment-verification-2026-10-27.json",
+      "sha256": "e4cbece99eca6afce215bfdf2894e6ebea359e3d4285fedfd0c06b4ae2fca0e6"
+    },
+    {
+      "path": "docs/staging-admin-access-verification-2026-10-27.json",
+      "sha256": "54a5e3e9ebf9aadf219ba8c22f3ee722b48faba8d82fbd742322a2997b2182f0"
     }
   ],
   "privacy": "Historical local journey evidence contains no credentials, personal identities or raw telemetry. The separate legacy-production email checkpoint includes only public PSF mailbox addresses, configuration booleans and hashes of private proof; no recipient address, email content, key or raw headers. No new observatory collection or schedule.",
   "freshnessRule": "Expired or source-mismatched evidence is unknown. This static manifest is not a scheduled monitor.",
   "bindingMeaning": "Digest detects source/claim drift; it is not an authenticity signature. Trusted review, actual CI and production gates are separate.",
   "updatedAt": "2026-10-25T18:10:43.976118+00:00",
-  "reviewedDigest": "da452d9d63b7cdbee52a0eaaf9ac9170d258e25f95454a9b037454918ba1f181"
+  "reviewedDigest": "ebbb5e9a2291475eb2d8a40d3dc597590ed83a8a9cb005c608abe5c11ec8e887"
 }

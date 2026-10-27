@@ -1,0 +1,25 @@
+{
+  "date": "2026-10-19",
+  "apiBuild": "passed",
+  "websiteBuild": "passed",
+  "typechecks": {
+    "backend": "passed",
+    "frontend": "passed",
+    "portal": "passed",
+    "cms": "passed"
+  },
+  "regressions": {
+    "publicationUpdates": 147,
+    "contentManagement": 127,
+    "adminOverview": 188,
+    "coauthors": 230,
+    "accountData": 171,
+    "notifications": 86,
+    "documents": 106,
+    "contentRecovery": 179
+  },
+  "notes": [
+    "Button-group and workspace-label polish follows in next frontend build.",
+    "Production and whole-platform release acceptance remain open."
+  ]
+}

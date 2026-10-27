@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "checks": 8,
+  "checkedAt": "2026-10-18T05:01:28.647Z",
+  "coverage": [
+    "healthy API readiness",
+    "archive count retained",
+    "no-store on success and failure",
+    "failed database returns 503 without credentials or driver details"
+  ],
+  "databaseMutated": false
+}

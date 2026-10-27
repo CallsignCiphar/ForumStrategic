@@ -12,13 +12,17 @@ COPY backend/contracts/package.json backend/contracts/
 COPY frontend/package.json frontend/
 COPY portal/package.json portal/
 COPY cms/package.json cms/
+COPY packages/editor/package.json packages/editor/
+COPY packages/site-content/package.json packages/site-content/
 RUN pnpm install --frozen-lockfile --filter "@psf/portal..."
 COPY backend/contracts backend/contracts
 COPY portal portal
+COPY shared shared
 ARG API_URL
 ARG NEXT_PUBLIC_SITE_URL
 ARG NEXT_PUBLIC_CMS_URL
 ENV API_URL=$API_URL NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL NEXT_PUBLIC_CMS_URL=$NEXT_PUBLIC_CMS_URL
+COPY packages/site-content packages/site-content
 RUN pnpm --filter @psf/portal build
 
 FROM node:22-slim AS run

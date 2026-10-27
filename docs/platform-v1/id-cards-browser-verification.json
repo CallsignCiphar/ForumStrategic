@@ -1,0 +1,77 @@
+{
+  "date": "2026-10-18",
+  "status": "passed_locally",
+  "environment": "isolated local database, real browser, synthetic cards only",
+  "frames": {
+    "figmaFile": "AUi0jj4vAQonsR3jD7vA7a",
+    "publicActive": "15:9147",
+    "publicInactive": "15:9160",
+    "publicUnknown": "15:9172",
+    "phoneActive": "15:9180",
+    "measurements": "420px desktop panel, 32px panel padding, 24px gaps, 32px heading; 24px phone outer gutter (16px at <=350px). No admin-ID-card frame was supplied; shared approved workspace patterns used."
+  },
+  "viewports": [
+    "1440x1024",
+    "375x844",
+    "375x500",
+    "320x500"
+  ],
+  "checks": [
+    "Password plus MFA into cards.manage workspace; required card ID focus; dirty-close warning; successful creation opens QR controls.",
+    "Edit conflict retains values, focuses explanation and blocks stale save; a first scan while edit dialog is open permanently prevents identity changes; refresh disables Edit.",
+    "Deactivate and reactivate use explicit confirmation; same URL and scan history retained; internal reason never exposed on public page.",
+    "Active, inactive and unknown public views have no navigation, footer or consent tracking. Inactive hides designation; unknown reveals no card fields.",
+    "Actual API shutdown renders unavailable state and HTTP503 rather than Not valid.",
+    "Search and clear recover results; filtered empty state now directs user to adjust filters.",
+    "QR modal Tab/Shift+Tab loop and Escape trigger return; 48px actions and sticky bottom Done on short phone.",
+    "40-character unbroken ID and long designation wrap at320px without horizontal overflow; content remains vertically scrollable.",
+    "Browser PNG and SVG downloads both decoded to the exact card URL at1024x1024 using isolated jsqr/sharp check; neither generation nor downloads count as a scan.",
+    "Browser runtime error log empty on active verification."
+  ],
+  "fixesDuringAcceptance": [
+    "Native QR download links replace unreliable detached async anchor.",
+    "Correct existing badge classes for card and taxonomy states.",
+    "Accessible explicit field labels/descriptions; concise server-side validation messages.",
+    "Filtered-empty guidance and normalized field-length validation.",
+    "Production catch-all info route caused soft404; replaced with explicit existing information URLs and retested real404."
+  ],
+  "captureDirectory": "/Users/yaseenayub/Documents/ChatGPT/Forumstrategic.com/reviews/platform-qa-2026-10-18",
+  "captures": [
+    "cards-edit-phone.png",
+    "cards-first-scan-lock-phone.png",
+    "cards-qr-narrow.png",
+    "card-active-desktop.png",
+    "card-active-phone.png",
+    "card-active-long-narrow.png",
+    "card-inactive-desktop.png",
+    "card-inactive-phone.png",
+    "card-unknown-phone.png",
+    "card-unavailable-phone.png"
+  ],
+  "productionGate": "Not deployed. Licensed country database and production backup/release checks remain deployment requirements; synthetic MMDB must never be deployed.",
+  "builds": {
+    "api": "passed",
+    "website": "passed",
+    "typechecks": [
+      "backend",
+      "frontend",
+      "portal",
+      "cms"
+    ],
+    "productionRegressions": {
+      "cards": 278,
+      "publicFreshness": 198,
+      "consent": 180
+    }
+  },
+  "cleanup": {
+    "fixtureAccountsAndCardsRemoved": true,
+    "archiveRowsUnchanged": 421,
+    "originalArchiveChecksumUnchanged": true
+  },
+  "followup": {
+    "date": "2026-10-19",
+    "evidence": "id-cards-layout-verification.json",
+    "scope": "Current production build corrects unknown status-band collapse, wordmark and inclusive panel padding; all six specific reference variants now recorded."
+  }
+}

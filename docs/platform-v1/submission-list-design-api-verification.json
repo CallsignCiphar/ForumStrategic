@@ -1,0 +1,19 @@
+{
+  "checkedAt": "2026-10-20T21:39:26.236Z",
+  "passed": true,
+  "checks": 94,
+  "scope": "Actual production HTTP with101 owned article drafts, isolated local psf_platform_v1",
+  "verified": [
+    "25/50/100 stable pages and exact last-row boundaries",
+    "filters and family isolation",
+    "legacy200 limit retained only for unpaged callers",
+    "bounded/duplicate/scope validation",
+    "anonymous/foreign/reviewer staff-queue denial",
+    "in-flight staff permission loss denies listing payload",
+    "in-flight research-identity loss denies detail payload",
+    "in-flight reviewer cancellation denies detail and subsequent URL",
+    "no-store and421 original archive checksum unchanged"
+  ],
+  "productionChanged": false,
+  "cleanup": "Exact actors/submissions removed in finally"
+}

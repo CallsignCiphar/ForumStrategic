@@ -1,0 +1,29 @@
+{
+  "checkedAt": "2026-10-18T12:55:57.333302+00:00",
+  "passed": true,
+  "scope": "isolated local database and local production build",
+  "productionChanged": false,
+  "viewports": [
+    "1440x1000",
+    "375x844",
+    "320x500"
+  ],
+  "checks": [
+    "pasted anonymous URL requires sign-in and MFA, preserving filters",
+    "restricted staff redirected and activity nav absent",
+    "immutable before/after details with credential redaction and PKT seconds",
+    "keyboard disclosure open/close",
+    "11 failed records and actual12-line filtered CSV download",
+    "empty-result guidance, invalid-IP alert focus and valid retry",
+    "50 then6 record keyset pages preserve filter and focus heading",
+    "collapsible filters and cleared stale notices",
+    "local API outage clears data, displays retry, restores50 records",
+    "no horizontal overflow or visible controls below44px"
+  ],
+  "fixtureCleaned": true,
+  "archiveRowsUnchanged": 421,
+  "limitations": [
+    "M10 has no delivered named Figma frame; shared design tokens and FRD applied",
+    "whole-platform cross-browser and visual gates remain open"
+  ]
+}

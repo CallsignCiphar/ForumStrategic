@@ -1,0 +1,722 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "checkedAt": "2026-10-20T23:47:27.994838+00:00",
+  "freshUntil": "2026-10-21T23:47:27.994838+00:00",
+  "environment": "isolated-local production builds",
+  "baseRevision": "0c1def67cdb1ee7b5709fd964af1bfd572e3ad98",
+  "acceptedFrames": [
+    "F-23606152",
+    "F-5d934d66",
+    "F-accae92a",
+    "F-0a7b02b0",
+    "F-d1f86af0",
+    "F-777fc434",
+    "F-206a6333",
+    "F-296a471a",
+    "F-43c0d593",
+    "F-204a2d33",
+    "F-8df53abf",
+    "F-7e25bb37"
+  ],
+  "frames": [
+    {
+      "id": "F-23606152",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Portal · overview-approver · Approver overview.svg",
+        "sha256": "7aa38da4ecbdacbcffcc8f76838fd2e6d9f9d41936e1f23381363490b0ff3412"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/268-approver-overview-final-1440.png",
+          "sha256": "24fadd1502707998ae2f4a829766fd58cc11eda2e1e7ec7a2a6b2180e3281fc2"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/268-approver-overview-final-768.png",
+          "sha256": "ddf791d14855852522542b4fbc95f2b53b74fab0057d8e9ac147de1de4599f8f"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/268-approver-overview-final-375.png",
+          "sha256": "76bc234f5b1db437b8dfc5e7e5b6f466ffb0e6d3430a5fd56381e8b2b2b5fdb2"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/268-approver-overview-final-320.png",
+          "sha256": "555881d69b954ccb3cb452df3e940501338b1f9a97d7119cea7cda5513c845df"
+        }
+      ],
+      "verdict": "accepted_locally_with_documented_exceptions",
+      "story": "Real Approver permissions and five own-assignment KPI cards, measured turnaround, complete totals/PKT week and anonymous activity; responsive last card spans the phone grid."
+    },
+    {
+      "id": "F-5d934d66",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Portal · overview-research · Research Writer overview.svg",
+        "sha256": "e31a703b6336b8f37ff40e61e538562cc3412df076c75b2cc26941d65e37b201"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/269-research-writer-overview-final-1440.png",
+          "sha256": "76175b6391438a22853594a84e62af6d9c15a556e553ef3b10a8457a2d085807"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/269-research-writer-overview-final-768.png",
+          "sha256": "8909bc50c8dcfd6838e7c2cf5c06f770e386686516408903f76cee9ed6e6025a"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/269-research-writer-overview-final-375.png",
+          "sha256": "1c3db52f9af17f56d34f4accf8151c2f1ff54a5d9b995b9deab0e700617c2989"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/269-research-writer-overview-final-320.png",
+          "sha256": "e1aa1fc8edbb9f18bcf2299988e57dda9904b8c52c474a6bc738f901d0163b09"
+        }
+      ],
+      "verdict": "accepted_locally_with_documented_exceptions",
+      "story": "Real Research Writer permissions, primary Submit research action, six truthful owned-paper status columns and anonymous activity; no private editor/reviewer identity data."
+    },
+    {
+      "id": "F-accae92a",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Portal · research-status · Research status.svg",
+        "sha256": "6af60cd1b6fb748caecfb8c4828cb9c5bed097d2710cdeb1a1df43165601bce9"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/282-research-status-accepted-1440.png",
+          "sha256": "865ca51dc0612e5f233200400d003390f0bc749724fc4e96c97cb975f5b3a934"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/282-research-status-accepted-768.png",
+          "sha256": "0bb8662679f01d8cc7c08e99d4155abdf6517ac403f5bfe8fef151e10eae2515"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/282-research-status-accepted-375.png",
+          "sha256": "23134dc38027f98aaedd8b2276182cbbede8ca7efb9210a4b0b43425e8f8da31"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/282-research-status-accepted-320.png",
+          "sha256": "f3f33c485899f5669bf2b3007fbe36dbbec1f85e1fe7e059c4de4207867f6a48"
+        }
+      ],
+      "verdict": "accepted_locally_with_documented_exceptions",
+      "story": "Actual two-round revisions-requested paper, causal recorded timeline and pending approval/publication; stable anonymous reviewer labels, current letter/annotation and protected version-history recovery."
+    },
+    {
+      "id": "F-0a7b02b0",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Portal · research-editor-revision · Submit research.svg",
+        "sha256": "f2a239385e239b1624d339623535fed53e80e65fbffd511b1250794d65e1cf03"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/279-research-revision-accepted-1440.png",
+          "sha256": "1e806ae2f508bfb30bd8b0c552a2faeee8e0307e0e7b476fc6f564030820f5cb"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/279-research-revision-accepted-768.png",
+          "sha256": "cff3a485b451879e51772b71bb18e06f28a2e6d73c8d26ca222b58aa4f66a44c"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/279-research-revision-accepted-375.png",
+          "sha256": "a77a75f3dd8369148d92082682c7bf5289c2099f186279dcfbfc0ff62e21bfd6"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/279-research-revision-accepted-320.png",
+          "sha256": "04e57df10485a4127dca47934e723c31dfc025ecd4de6e8cc397edb6bcf0da30"
+        }
+      ],
+      "verdict": "accepted_locally_with_documented_exceptions",
+      "story": "Revision editor begins with source decision letter and current response/PDF, compact notice and separately padded white cards; actual response save/reload, validation step URL/reload and footer-clear input focus."
+    },
+    {
+      "id": "F-d1f86af0",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Portal ·__portal__reviews__assignment · paper.svg",
+        "sha256": "7c7a907aa40b7b117e72f68523d3edcea8ce06fd6f5b8b23d8854802ffd07a3c"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/290-review-paper-accepted-1440.png",
+          "sha256": "05fe9dade8be947521d8f429e91c2d5ba3637e12d50f73e1c16892db694af93c"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/290-review-paper-accepted-768.png",
+          "sha256": "21e29e9529d9883c50b2e2f6bd9ee21343735fc23a8433e39aab99837ddde69b"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/290-review-paper-accepted-375.png",
+          "sha256": "eb31eb40f41ac5d8c74d6258baf7202d6017a59f1bf29793449f43373fcb1e77"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/290-review-paper-accepted-320.png",
+          "sha256": "0de6a8bb7fae1208ffe6e694c13c11c617281ddd746acd2561442814f4c64dd5"
+        }
+      ],
+      "verdict": "accepted_locally_with_documented_exceptions",
+      "story": "Anonymised paper with source split review panels, scores/compact author feedback/confidential editor feedback/annotation and bottom actions; native save race, newest-change preservation, outage/retry, leave guard and passage-edit persistence."
+    },
+    {
+      "id": "F-777fc434",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Portal · review-files · Review workspace — Files.svg",
+        "sha256": "97d7ac41b71b54d6c0731371063b3211255ffd5dcbc5e9dea52b1aeaaaf429e3"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/292-review-files-accepted-1440.png",
+          "sha256": "309e86ba35a3de4b68c577ce9988cb659986d382a64c17f182898b1182d86913"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/292-review-files-accepted-768.png",
+          "sha256": "c2481865190a9a1220e1755c3f9cd70a154a771ab07bad0aa78dcf328b1bcbfb"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/292-review-files-accepted-375.png",
+          "sha256": "aa6bdbc189a99b1203e01b34f81bb22db8ffb65d1d6bf30af40c9a2a7aac5939"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/292-review-files-accepted-320.png",
+          "sha256": "7fceefa278934aad7623eac1f3c90886655159c477f16d3eebaa3dc6a466359d"
+        }
+      ],
+      "verdict": "accepted_locally_with_documented_exceptions",
+      "story": "Complete authorised version-specific manuscript/supplements/response file choices and genuine selected first-party preview; no title page or author identities."
+    },
+    {
+      "id": "F-206a6333",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Portal · review-pdf · Review workspace — PDF.svg",
+        "sha256": "3be68354e7e983e88831ef734ed266fd8aec46940766de3848ef384e37d06b9a"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/291-review-pdf-accepted-1440.png",
+          "sha256": "677e059e0455dc6d04e90ec40a104366aad550258c30fac3d3531a5d2d19eb12"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/291-review-pdf-accepted-768.png",
+          "sha256": "9b95e0f1d336b5b0f7630f8c482e1ad105c6de7fc7ac4baceba0a430c54607dc"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/291-review-pdf-accepted-375.png",
+          "sha256": "9d6d79dce98b7b207baec9d3e9b9497d08223a7cc24df67354cdc427580169c7"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/291-review-pdf-accepted-320.png",
+          "sha256": "45dcbe788070654db5e6c769a7152548bc7c29119ce16f07f6e0d7bf04b65452"
+        }
+      ],
+      "verdict": "accepted_locally_with_documented_exceptions",
+      "story": "Real scanned PDF raster page, original-document link, accessible two-row controls, three-page navigation, zoom/fit, private retry/recovery; native fullscreen DOM enter/exit verified, physical fullscreen screenshot not accepted."
+    },
+    {
+      "id": "F-296a471a",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Portal · review-previous · Review workspace — Previous round.svg",
+        "sha256": "ff980b988f56b69b09380a35358fb53fd75eed2c1210534c405c0ef1ddf36ad3"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/293-review-previous-accepted-1440.png",
+          "sha256": "aa7cfe17605d8c984204933a657b7faf768e7017b58c0578266fcdd742fa2eb9"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/293-review-previous-accepted-768.png",
+          "sha256": "3c7faad577dfd1f5e7cc2c4a341eaccbca4814f4b948f02628ee6d3ebe64b40d"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/293-review-previous-accepted-375.png",
+          "sha256": "860d9c500cf68fd3aea7e15c63cefd1e272a5691350b48932f8e8dbace33be3d"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/293-review-previous-accepted-320.png",
+          "sha256": "915000884c2f937a56c6f05eda204dc52d04527f9d0b2dcc792bed9e0f212b47"
+        }
+      ],
+      "verdict": "accepted_locally_with_documented_exceptions",
+      "story": "Real round3 response and previous round2 feedback/scores/passage/annotation, text comparison and explicit previous version; supplemental round2 capture includes an actual changed manuscript."
+    },
+    {
+      "id": "F-43c0d593",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Portal · reviews · Reviews.svg",
+        "sha256": "d260bbb27e875167596491580468c42e4891b211f5aa63541711dc3e3d408546"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/295-review-list-accepted-1440.png",
+          "sha256": "eab8ef27d3c8e5367d56cbf7bf451be8f516ba3d90eb08664d17d9a75fae1602"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/295-review-list-accepted-768.png",
+          "sha256": "3cbc6f812988de51e45d27843ab2bcee81d5128259876b4611ab6b35194bf525"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/295-review-list-accepted-375.png",
+          "sha256": "6885b768cf4f844bf0a6305d70bf5e7a23ffd770588d590fd6f3d389792b1233"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/295-review-list-accepted-320.png",
+          "sha256": "a00be259f8a1911358ddcd088e06f4bf70581484b4a67a7409fc2117567d4657"
+        }
+      ],
+      "verdict": "accepted_locally_with_documented_exceptions",
+      "story": "Own minimal metadata table, full status totals, title/reference search/topic/PKT deadline/status filters, 25/50/100 pagination and guidance; real27-row native paging and phone title activation without horizontal scrolling."
+    },
+    {
+      "id": "F-204a2d33",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Portal · submitted-article · Submission received.svg",
+        "sha256": "126ac8cb6a8b63567efd84aa5f5dde7fd7273608a231ed9c3660f8f2543e6133"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/289-article-receipt-final-1440.png",
+          "sha256": "52f0d8073b6e288c01204f77402b95d660a7d3942d44a705bc61ffa51e38e8af"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/289-article-receipt-final-768.png",
+          "sha256": "1bfcadca6424035da6c934f1bf47a0f283dacef4c48f95f620ed5af82fa7c3e4"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/289-article-receipt-final-375.png",
+          "sha256": "759dab0ac23d8ce81c4cadc04c5ff07f3d907b2228c5cb67bf062a5b5eae9f14"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/289-article-receipt-final-320.png",
+          "sha256": "bdf785e6f5afc5680919f0fb613c675f87c99e69130bd3510572fef59fb33870"
+        }
+      ],
+      "verdict": "accepted_locally_with_documented_exceptions",
+      "story": "Actual submitted article confirmation with title/classification/reference/PKT date, truthful next steps, full44px status action and author-only direct URL guards."
+    },
+    {
+      "id": "F-8df53abf",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Portal · submitted-report · Submission received.svg",
+        "sha256": "7e789d8b305b3b1fea18b54e642cca446f66d802b7f23510a713e2a285de7a7d"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/286-report-receipt-final-1440.png",
+          "sha256": "469d82a78f320706e2897eb806b331300816109369a5d876198f7e67cbcc9d32"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/286-report-receipt-final-768.png",
+          "sha256": "ee3c0e92e0fa09c51d03fe24b58336c41ec06798779ebc7a914216ac1b34c13f"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/286-report-receipt-final-375.png",
+          "sha256": "e9fa84c945899da890f94a58a07b46214f5af04452e8d64411a62d84b01e3016"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/286-report-receipt-final-320.png",
+          "sha256": "ba1fb0f2e634f26b97abca341d851d5b8cfd73133b97afac67708ed36d1846eb"
+        }
+      ],
+      "verdict": "accepted_locally_with_documented_exceptions",
+      "story": "Actual report confirmation; reference belongs to submission and report number is assigned at publication; metadata and full owner-only status navigation without an invented delivery promise."
+    },
+    {
+      "id": "F-7e25bb37",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Portal · submitted-research · Submission received.svg",
+        "sha256": "1fd445ac20bd48c3461104dae6f40fa6e6cdd6853362b84cee734be1320e9dff"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/287-research-receipt-final-1440.png",
+          "sha256": "8991cb6599e2acfd0e09ae284a639691ef5c81ea0582ec59b5cb522e3d72fd7b"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/287-research-receipt-final-768.png",
+          "sha256": "bb86eabfb39934a3ddd5500c3c0bf58e1644157c40aa7273e46a2f2b27612f18"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/287-research-receipt-final-375.png",
+          "sha256": "17c80e81d06a121bfe9b96f7318bba1ca3278491aa889befe0d99b50ad5a8431"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/287-research-receipt-final-320.png",
+          "sha256": "0fd4c92ac3eeced04c9b526dfbb1fac40db874f1d29447d50eba996ad0cc1667"
+        }
+      ],
+      "verdict": "accepted_locally_with_documented_exceptions",
+      "story": "Actual initial research confirmation and separate automatic re-review revision receipt; recorded state/date, next-stage guidance and anonymous progress links; no unconfirmed review-time promise."
+    }
+  ],
+  "sourceFiles": [
+    {
+      "path": "backend/contracts/src/index.ts",
+      "sha256": "f0ff1137e788da595836ea38b9d56fa01e724d03f18990a435562801b14ccaea"
+    },
+    {
+      "path": "backend/next.config.ts",
+      "sha256": "670556e3f351aa5b4f32aba08d8e84cd150938084f86ebd40330c225a86d9d61"
+    },
+    {
+      "path": "portal/next.config.ts",
+      "sha256": "c9ca8134b3cd41df67128be6b73823aa00d2e8561fe5b9bede279e4b3d0ee97d"
+    },
+    {
+      "path": "cms/next.config.ts",
+      "sha256": "c1b82cfb8304a3dc07ed2183ea1961434acd3de1aa2c1032c07087f29ddd4312"
+    },
+    {
+      "path": "backend/src/app/v1/portal/overview/route.ts",
+      "sha256": "97a63f29474d1d9df9981bea5e0b1e00527c0b676f55b0364e9d0e591f1daba2"
+    },
+    {
+      "path": "backend/src/app/v1/reviews/route.ts",
+      "sha256": "1ade0d0dd2225df419b7e192a6272aadeeef2fcc35dfe1be462aee15607958a1"
+    },
+    {
+      "path": "backend/src/app/v1/reviews/[id]/route.ts",
+      "sha256": "ab5fe4aa3af855dcd1ef53b358571fa6f1d4668720d633a6ef3c1c2989d2a098"
+    },
+    {
+      "path": "backend/src/app/v1/files/[id]/preview/route.ts",
+      "sha256": "ee7a1d81929ba7c3d55eb04b13595a8792336bb02f8c8e41830979a9cf598f6a"
+    },
+    {
+      "path": "backend/src/server/reviewer-overview.ts",
+      "sha256": "24e227bbc86f3ebb98a4b020d7244d96a9967f0ea15487f86350c685e84fb7fd"
+    },
+    {
+      "path": "backend/src/server/review-list.ts",
+      "sha256": "ba0f54405aac4be9b2f4f0b7de1549e1ada85b35ed8207ad8747711ba7205974"
+    },
+    {
+      "path": "backend/src/server/private-document-preview.ts",
+      "sha256": "5f19315e16084f3f30393eeb6869b8f733c2a724617ad192bf3a61b3779d718a"
+    },
+    {
+      "path": "backend/src/server/private-files.ts",
+      "sha256": "b66c7ac544df25cd2a72ad2624f7a0cbeebd685980c419794f38c7fc4c8f4719"
+    },
+    {
+      "path": "backend/src/server/workflow.ts",
+      "sha256": "4cafceb17b716323fcf5bff2ca2ca43681521837567eebfdfe74f1adf2c56937"
+    },
+    {
+      "path": "frontend/src/app/portal/page.tsx",
+      "sha256": "7fc2b8057b223c5a8a9d231cd4ee610a29e472f53b58ae2394473fb055e52d38"
+    },
+    {
+      "path": "frontend/src/app/portal/reviews/page.tsx",
+      "sha256": "13b14bb57185e197929b76ae388d4c8bf02579b6e276d141684589166c3a9eb7"
+    },
+    {
+      "path": "frontend/src/app/portal/reviews/[id]/page.tsx",
+      "sha256": "2d4f7b48c2180b6800dab4c122dcb48b7feb06f8560183dfa18f40819108142d"
+    },
+    {
+      "path": "frontend/src/app/portal/[family]/[id]/page.tsx",
+      "sha256": "7f61f6b2475e5e22cacbbd7c9daaf08f384837ce246f27b6e6c698e91c05ce29"
+    },
+    {
+      "path": "frontend/src/app/portal/[family]/[id]/submitted/page.tsx",
+      "sha256": "dbb14ea2632b0e49e6832d8152bde6bb77663f2c38340b4bccc049aab56f4512"
+    },
+    {
+      "path": "frontend/src/components/workspace/ReviewerSummary.tsx",
+      "sha256": "78588cc6fdb58e210c27518b19d6ba8588c7a08f6e3ad70664893003aff9d39f"
+    },
+    {
+      "path": "frontend/src/components/workspace/ResearchStatusBoard.tsx",
+      "sha256": "d21b2f3589608fba3b43dc1de85f4d867525e08d6944f9a0903880532fd7f877"
+    },
+    {
+      "path": "frontend/src/components/workspace/ResearchSubmissionStatus.tsx",
+      "sha256": "788f662dd51e40d470ab8438d247410c0ac8f9d9c8a81ec6380d6924f02d1aee"
+    },
+    {
+      "path": "frontend/src/components/workspace/ResearchRevisionPanel.tsx",
+      "sha256": "4f91e395681c79d929679f39faef0c2e249d2c02771cb0c3308c1cd944a75445"
+    },
+    {
+      "path": "frontend/src/components/workspace/SubmissionReceived.tsx",
+      "sha256": "7843e441d1489659df82538df74f1a5547c67432817f611534e2fcde77843a13"
+    },
+    {
+      "path": "frontend/src/components/workspace/ReviewWorkspace.tsx",
+      "sha256": "6bae0d6358282d5944fe9b83b71e38f09b430decb440a145fe5c8313ef8276ff"
+    },
+    {
+      "path": "frontend/src/components/workspace/PrivateDocumentViewer.tsx",
+      "sha256": "e96f8a9b30cb4b4d3bf3496ae5cbfbe21eaf32ede7b411629586a0612e6bc36a"
+    },
+    {
+      "path": "frontend/src/components/workspace/PrivateFileField.tsx",
+      "sha256": "6ce94d75c6474a519886ec7c3acca3516457ed968accbcde0697734fa5cc407f"
+    },
+    {
+      "path": "frontend/src/components/workspace/PrivateUploadBoundary.tsx",
+      "sha256": "641bfe9da293fc908d702e2908a4259ec37e5cd02e5e05fa2cf80a187f550ed3"
+    },
+    {
+      "path": "frontend/src/components/workspace/SubmissionActions.tsx",
+      "sha256": "c675d9b10e7a7a48c0ecb35d185801c6bdda608015d0ecac8c3c523ab60671fe"
+    },
+    {
+      "path": "frontend/src/components/workspace/SubmissionEditor.tsx",
+      "sha256": "41cb7c8a9ab2cd148c0e649c840a1c2f7b16e8724402d5e2ed5cf8c29c3a341f"
+    },
+    {
+      "path": "frontend/src/components/workspace/ContributorTools.tsx",
+      "sha256": "73c87b4ee138bdb93effceca1ee5e82325223744d38b8491736ef864502ffdf3"
+    },
+    {
+      "path": "frontend/src/components/workspace/WorkspaceShell.tsx",
+      "sha256": "a8b7135e6a0f3820aefb03eb91f47cac34f91d05e5f40707845d691b96233bd8"
+    },
+    {
+      "path": "frontend/src/lib/submissions.ts",
+      "sha256": "1ffed6ed99ba0652f864d613efcc1ebf32e087c9770d175bfdb13a12c1898267"
+    },
+    {
+      "path": "frontend/src/lib/workspace.ts",
+      "sha256": "4893461c1547b0f1128b80a1795f7d71e9082b7cd1a79712859bab651461c0e5"
+    },
+    {
+      "path": "frontend/src/styles/editor.css",
+      "sha256": "706d7542a71f7faded64e47359afb30d3066beb2b52dc1d10c4474c23b59bbaf"
+    },
+    {
+      "path": "frontend/src/styles/workspace.css",
+      "sha256": "030f23a4e9d4f41a0b750a61ec26238656ec08bcf21cf8a14c91a5c461838c0d"
+    },
+    {
+      "path": "shared/research-dashboard.ts",
+      "sha256": "bb0f67706f9a35bb8bb36066afb0272718abe6172f2a11a687779793b3a03422"
+    },
+    {
+      "path": "shared/review-list.ts",
+      "sha256": "998f3b47ed8f5adb955220aeacf7232537f831fe1ddf679b9bf85ac5b6f9de80"
+    }
+  ],
+  "additionalProof": [
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/review-pending-save-proof.json",
+      "sha256": "0325cc218c854f946c4d519fd0fde109fc7cb580ea4fc603f54226e4e5974952"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/review-pending-save-server-proof.json",
+      "sha256": "d35d57abfe61bf165db43aceb45afc7ad2893ea4874d1c8b01fc89fc98a55d93"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/review-unsaved-navigation-proof.json",
+      "sha256": "8d6465f66be6d0463bebb783db950e64520878421c357d22210ba1eb35799b89"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/review-latest-reload-proof.json",
+      "sha256": "1355f171d5a54b63cee9e3c4ef6f08c65da9fcee786c3239c42817546e32d0e7"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/review-save-outage-proof.json",
+      "sha256": "e3d8c17a39bd81a42d5265c87dd033588c2a0f599103f8c20e0d3c39e0b4ba50"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/review-save-recovery-proof.json",
+      "sha256": "94fa6b4ddb78c1bc227eda17c22f3a473af31e4fb1be886ac8cea76a64b346e3"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/review-native-annotation-proof.json",
+      "sha256": "48e7312d0b0d609e80923b19b5169c0fbcadb7fc52b84ddfd6a262f21436f421"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/review-mobile-jump-proof.json",
+      "sha256": "f9cda2c0f6bac72b95574b6885e3d6da9187d14c09521e450af833f18326331c"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/review-passage-reload-proof.json",
+      "sha256": "1809bc5c9509becac6734bafccce0b6031a30f77f524930723d0aa74d40f23a3"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/review-passage-edit-proof.json",
+      "sha256": "b2756e1e20231c37fe01b37bcf08751c706c55e1c86653c914ddea19a7b07259"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/review-edit-passage-change-proof.json",
+      "sha256": "326436ed5e64dbabe621f5bf5029fa9dbf61b9b33f4773c73ef944e55027c3db"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/review-tab-resize-final-proof.json",
+      "sha256": "11f8dd88d3666e4d0e58f466ab242fc1083c940b48bf710659c54dc4dd0af73b"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/review-document-controls-proof.json",
+      "sha256": "517868d9ebe4afad6ee52d7dabc00827d07720ef35e83210ac4a777e4c287690"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/review-preview-outage-proof.json",
+      "sha256": "64a4e16f3d02ea9eee6bbbd8f1766b5fec6edcb1168fea0bf4c6fdd16c2e305d"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/review-preview-recovery-proof.json",
+      "sha256": "c8b2d99846cbbf801f90b1dcb0aeb1430c8c2af88f31baf67122262fa470b17e"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/version-file-loading-outage-proof.json",
+      "sha256": "198eccd9b7a3adbc9dd164e87f993019c812b42a998032bc6713b657c6538948"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/version-file-loading-recovery-proof.json",
+      "sha256": "58112d3e10cad11452661262a80ef0ef9cabb90ebadbda84eaa23b170d61b1e7"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/research-author-feedback-privacy-proof.json",
+      "sha256": "744f9ffde2718a89f71857df0ce208328d52d0ccc10c62a22b7bf6f779e31088"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/research-revision-response-save-proof.json",
+      "sha256": "c47ed2d7ab25b88ea04f8c8d2ca7500ea116ef4f4ab6576e6bf3744f81f7e899"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/research-validation-step-reload-proof.json",
+      "sha256": "f2e9e106bb159c9ceaf78d6b3560fd18198019e61165a6208ae021a50f8d01fc"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/research-validation-clear-footer-proof.json",
+      "sha256": "946a084b0ab8f7c7edf73ba618a6be0015b1f595fc980f83d87703f5ed1f0632"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/research-preview-legal-gate-proof.json",
+      "sha256": "456604a533020355cb8699371fb91a6c0f2aa6fda3bdc17ce612943e3b02d6d3"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/receipt-native-navigation-proof.json",
+      "sha256": "3cd116093ca80461f1024f18b3f24ffd7a1d39c580ea1835f8a8178f362e85f6"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/research-rereview-receipt-proof.json",
+      "sha256": "3abe14ce58a4d29c6711c342e6a8bec9c70a082255e6cd23c19901de51cfd829"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/review-list-phone-title-proof.json",
+      "sha256": "305cc585f8f5ceb8142a10672edc823cfa95cfa43f38d148ee7a153bb2b19f85"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/257-review-previous-content-1440.png",
+      "sha256": "375ea6775693233de594c804fa1ca5fd0fe6bda1d1dc5c2da306575fbdb918fe"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/257-review-previous-content-320.png",
+      "sha256": "cc3124640e9123ab3c9d1bc0d08f7aabb11748bc7f13bc7e8ad00314d2aafdef"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/257-review-previous-content-375.png",
+      "sha256": "2771b49eb890415450ed7bfbab57eefa058d34424b3e8f9bc69ad1d07eed47e6"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/257-review-previous-content-768.png",
+      "sha256": "24c47b78badae9995ef543d0796b4eadc45bd977c937bd8089ffc10701ef5f23"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/285-revision-validation-clear-footer-320.png",
+      "sha256": "6630e618d733ffa0fd5d7ca2bb700ea6b5c98edba6f8fdfdd96e348aa728ba52"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/288-research-rereview-receipt-320.png",
+      "sha256": "9fbd266e48662df33fca767eadcafd3509c148333323a69aad53d76276c44571"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/294-review-feedback-accepted-1440.png",
+      "sha256": "1a8469f4d94e5d309b5d34f7c2433b6af8f4c127e6b3e8d8d8706b526cd1c29e"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/294-review-feedback-accepted-320.png",
+      "sha256": "5cfe5d1d11ea33e747be77b57b1908e64e8a4b0f317d315759566fe75a18e401"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/294-review-feedback-accepted-375.png",
+      "sha256": "0e848cf91f5006e52b61a1cfeb7aced00c73c97aca4a121b9bef1e7e4f73ffd7"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/294-review-feedback-accepted-768.png",
+      "sha256": "dac528c7b44429df8cb76ee9640c1bba4b7f8930d09339074631594618d77f22"
+    },
+    {
+      "path": "docs/platform-v1/lifecycle-verification.json",
+      "sha256": "085492302c617fcbff349a1711fddedfd78d38011f31aeb3212b0f91e32fe6e3"
+    },
+    {
+      "path": "docs/platform-v1/portal-overview-verification.json",
+      "sha256": "3f591ea58d58f32a8452e8c092d7e443f709fc010399905b8d8b23e16a2652d4"
+    },
+    {
+      "path": "docs/platform-v1/private-document-preview-verification.json",
+      "sha256": "9e4af3ac4560dd42409708e95b71cd4e3d6aa7fa5b26adb0adba4e2595ff31be"
+    },
+    {
+      "path": "docs/platform-v1/application-review-verification.json",
+      "sha256": "3ea911946a3b525daf7f650fbce46974b131da9fabbea6121827dfdbc4bbf199"
+    },
+    {
+      "path": "docs/platform-v1/upload-ingress-verification.json",
+      "sha256": "7a40ab89187da4a7f731cd6901be1e385b28eba533bc821a26cced5713a8d60c"
+    },
+    {
+      "path": "docs/platform-v1/submission-receipts-api-verification.json",
+      "sha256": "d4b51edc67581678671b7ffcf2a14a7e18ad7b0507bd15c3b4cd49ef0485c65c"
+    },
+    {
+      "path": "docs/platform-v1/private-reader-design-api-verification.json",
+      "sha256": "820838f9494e4bc734f8f8f40381913279cb51e06a33c70c38a7cb2727b3d093"
+    },
+    {
+      "path": "docs/platform-v1/research-public-fixture-cleanup-verification.json",
+      "sha256": "8ff67fb4b911c409bc6ae191992b70586481d5e7c069e69c37a5de91f1a6788b"
+    }
+  ],
+  "viewports": [
+    [
+      1440,
+      1024
+    ],
+    [
+      768,
+      1024
+    ],
+    [
+      375,
+      844
+    ],
+    [
+      320,
+      500
+    ]
+  ],
+  "browser": "in-app WebKit; actual viewport/native input and privately inspected screenshots",
+  "exceptions": [
+    "Use actual owned/current content, role permissions, recorded workflow and measured counts rather than fictional Figma people and data. Existing S- references are immutable; future references are separately being verified.",
+    "Do not claim an email was delivered or a review duration confirmed without real evidence. Source sample promises are omitted truthfully.",
+    "Keep accessible44px phone targets, horizontally scrollable complete tables, bottom actions and explicit protected manuscript/version history.",
+    "Use a real first-party raster preview because the embedded browser rendered its PDF iframe blank. Original protected document remains available for selectable text. Fullscreen enter/exit and DOM geometry pass; the browser screenshot tool produced an invalid tiny fullscreen image, which was rejected. Physical fullscreen appearance remains a device/engine check.",
+    "Previous-round readout truthfully reports no text change when only a response changed; actual changed-text evidence is supplemental. Anonymous labels remain stable across rounds; editor decisions are not assigned an invented round.",
+    "Native final legal/confidentiality/COI confirmation was not automated. CLI synthetic workflow transitions do not claim native legal completion."
+  ],
+  "verification": {
+    "lifecycleApi": 720,
+    "reviewerOverviewAndListApi": 190,
+    "privateDocumentsApi": 144,
+    "identityReviewRegression": 93,
+    "largeUploadIngressApi": 24,
+    "protectedReceiptHttp": 82,
+    "privateReaderHttp": 45,
+    "websiteProductionBuild": true,
+    "apiProductionBuild": true,
+    "archiveRows": 421,
+    "archiveChecksum": "21dcaaaa3dc99f3940f35f8deb3b2297",
+    "fixtureCleanup": "research-public-fixture-cleanup-verification.json;5 owned users/sessions/roles/submissions/files/posts/media cleared;22 known media keys absent;421 full rows unchanged"
+  },
+  "productionChanged": false,
+  "indexingEnabled": false,
+  "previewEnabled": false,
+  "followUps": [
+    {
+      "at": "2026-10-21T01:06:19.929968+00:00",
+      "scope": "DF77 in-flight attachment guard and DF78 future references pass separately; current normal source layout remains accepted. Private-upload guard native cancellation/retry proofs and27 reference API checks are in remaining-public-frames-verification.json. Research/public fixture and the two exact notification fixture generations have been removed; application fixtures remain for the next scoped checks."
+    }
+  ]
+}

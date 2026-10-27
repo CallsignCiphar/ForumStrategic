@@ -1,0 +1,2 @@
+export type DeletionCase={id:string;userId:string;state:string;reason:string;version:number;createdAt:string;updatedAt:string;events:{id:string;kind:string;message:string;byAccount:boolean;createdAt:string}[]};
+export const REQUEST_LABELS:Record<string,string>={pending:'Awaiting review',in_review:'Under review',waiting_owner:'Awaiting policy review',closed:'Closed',withdrawn:'Withdrawn',requested:'Request received'};

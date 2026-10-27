@@ -1,0 +1,1 @@
+ALTER TABLE "contributor_applications" ADD COLUMN "kind" text DEFAULT 'signup' NOT NULL;

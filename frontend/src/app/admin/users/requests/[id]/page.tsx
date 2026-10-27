@@ -1,0 +1,2 @@
+import {notFound} from 'next/navigation';import {requireWorkspaceUser,privateApi} from '@/lib/account-server';import {AccountDeletionReview} from '@/components/workspace/AccountDeletionReview';
+export default async function Page({params}:{params:Promise<{id:string}>}){await requireWorkspaceUser('users.edit');await requireWorkspaceUser('users.view');const {id}=await params;if(!/^[a-f0-9-]{36}$/i.test(id))notFound();return <AccountDeletionReview initial={await privateApi('/admin/users/requests/'+id)}/>;}

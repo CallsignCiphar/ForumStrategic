@@ -1,0 +1,16 @@
+{
+  "checkedAt": "2026-10-18T10:11:41.337Z",
+  "passed": true,
+  "checks": 21,
+  "archiveRowsUnchanged": 421,
+  "productionChanged": false,
+  "mode": "local production builds",
+  "coverage": [
+    "unconfigured production verification fails closed without storing enquiries",
+    "no direct URL/API authentication or permission bypass",
+    "read-only staff cannot write or enumerate assignees",
+    "production Secure-cookie name, CSRF denial and authorized note write",
+    "human-readable placement labels and archive preservation"
+  ],
+  "providerAcceptance": "Pending actual configured Turnstile and external email provider"
+}

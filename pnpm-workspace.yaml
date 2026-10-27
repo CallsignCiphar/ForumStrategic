@@ -4,7 +4,9 @@ packages:
   - "portal"
   - "cms"
   - "backend/contracts"
+  - "packages/*"
 
-# Keep the retired Drizzle loader on its already-supported esbuild version.
+# Drizzle Kit still pulls an obsolete esbuild through its retired loader.
+# Keep the tooling path on the supported version already used by Drizzle itself.
 overrides:
   "@esbuild-kit/core-utils>esbuild": 0.25.12

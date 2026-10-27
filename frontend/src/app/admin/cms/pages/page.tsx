@@ -1,0 +1,4 @@
+import {privateApi,requireWorkspaceUser} from '@/lib/account-server';
+import {PageCMSIndex,type PageListData} from '@/components/workspace/PageCMSIndex';
+import '@/components/workspace/page-cms.css';
+export default async function Page({searchParams}:{searchParams:Promise<Record<string,string|string[]|undefined>>}){await requireWorkspaceUser();const values=await searchParams,p=new URLSearchParams();for(const [k,v] of Object.entries(values)){if(Array.isArray(v))v.forEach(x=>p.append(k,x));else if(v!==undefined)p.set(k,v);}const data=await privateApi<PageListData>('/admin/cms/pages?'+p);return <><header className="workspace-heading"><div><p className="eyebrow">Content management</p><h1>Pages</h1><p>Edit page content within its approved layout. Saved drafts stay private until published.</p></div></header><PageCMSIndex data={data} query={p.toString()}/></>;}

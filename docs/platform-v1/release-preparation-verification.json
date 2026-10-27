@@ -1,0 +1,45 @@
+{
+  "checkedAt": "2026-10-19T00:41:39.745476+00:00",
+  "status": "local_implementation_verified_external_execution_pending",
+  "productionChanged": false,
+  "ci": {
+    "freshDatabaseChecks": 39,
+    "migrations": 66,
+    "appliedTwice": true,
+    "archiveCopied": false,
+    "roleBoundaryAndHttp": "passed",
+    "scratchDatabaseRemoved": true
+  },
+  "releaseController": {
+    "tests": 7,
+    "workflowActionlint": "passed",
+    "exactCommitOrder": [
+      "API",
+      "Portal",
+      "CMS",
+      "website"
+    ],
+    "preflight": "resource/environment/repository/domain/database/volume/noindex/preview/mail/cookie guards",
+    "productionPromotion": "successful explicit staging deployment of identical git tree"
+  },
+  "dependencies": {
+    "audit": "No known vulnerabilities",
+    "nodemailer": "10.1.7",
+    "fflate": "0.8.3",
+    "scopedEsbuildOverride": "0.25.12",
+    "regressions": {
+      "mail": 104,
+      "documents": 106,
+      "boundedRequestBody": 12
+    },
+    "drizzleMigrationCheck": "passed"
+  },
+  "remaining": [
+    "Real GitHub CI and four container builds",
+    "Installed Coolify read-only preflight/schema verification",
+    "Separate staging resources, data/media restore and TLS",
+    "Protected GitHub environment configuration and branch protections",
+    "Staging user-story acceptance and production cutover rehearsal"
+  ],
+  "automationActivated": false
+}

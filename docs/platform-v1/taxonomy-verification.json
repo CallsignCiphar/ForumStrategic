@@ -1,0 +1,100 @@
+{
+  "passed": true,
+  "checks": 184,
+  "archiveRowsUnchanged": 421,
+  "archiveChecksumUnchanged": true,
+  "coverage": [
+    "permission/MFA/CSRF",
+    "type, hierarchy, uniqueness, activation and artwork validation",
+    "real ClamAV clean/infected files and inert SVG-to-PNG conversion",
+    "metadata stripping and shared artwork deletion protection",
+    "all-sibling versioned reordering",
+    "parent/child URL aliases and 301 query retention",
+    "inactive categories retain published pages and disappear from navigation/forms/slots",
+    "merge previews reject stale content and destination edits",
+    "concurrent changes are version guarded",
+    "canonical classification leaves original post rows/dates/text unchanged",
+    "dynamic report/research categories and featured slots",
+    "80-character slugs, canonical contributor drafts and staff queue filters",
+    "newsroom-only inactive categories remain readable",
+    "retained manuscript/revision data and deletion guards",
+    "empty deletion reserves URLs and responds 410/noindex"
+  ],
+  "productionChanged": false,
+  "scope": "isolated psf_platform_v1",
+  "migrations": [
+    "0025_dynamic_taxonomy.sql",
+    "0026_taxonomy_tags.sql"
+  ],
+  "regressions": {
+    "editorial": 91,
+    "contentManagement": 127,
+    "featured": 101,
+    "newsroom": 155,
+    "coverage": 96
+  },
+  "browser": {
+    "viewports": [
+      "1440x1000",
+      "375x844",
+      "375x500"
+    ],
+    "verified": [
+      "category create/save/reopen",
+      "SVG and hero file selection/upload",
+      "unuploaded-file save guard",
+      "dirty Escape and explicit discard",
+      "409 retains edits and close/reopen refreshes saved state",
+      "success notice and Cancel focus",
+      "pinned48px footer controls and independent form scrolling",
+      "public hero loaded without horizontal overflow",
+      "tag search, rename and merge with deduplicated usage",
+      "rename success notice receives focus",
+      "merge review focuses impact and removal starts on Cancel",
+      "Escape restores trigger focus",
+      "48px bottom actions at375x500 without overflow"
+    ],
+    "fixturesRemoved": {
+      "categories": 1,
+      "uploadedImages": 2,
+      "tagDrafts": 1,
+      "managedTags": 2,
+      "tagAliases": 4
+    }
+  },
+  "builds": {
+    "backend": "passed after category and tag implementation",
+    "frontend": "passed after category and tag implementation"
+  },
+  "tagAcceptance": {
+    "passed": true,
+    "checks": 74,
+    "archiveRowsUnchanged": 421,
+    "archiveChecksumUnchanged": true,
+    "coverage": [
+      "permission, MFA and CSRF",
+      "read-only inventory, counts, literal search and bounded pagination",
+      "versioned rename and concurrent edit protection",
+      "previewed merge with stale-destination rejection and deduplicated counts",
+      "previewed removal rejects changed usage",
+      "live public and current-draft labels without editing retained manuscripts",
+      "original article text, dates and all421 archive rows unchanged",
+      "append-only actor audit"
+    ]
+  },
+  "remaining": [
+    "artwork/activation for supplied research collections",
+    "owner report category seed decision",
+    "broader platform acceptance and deployment"
+  ],
+  "typechecks": {
+    "backend": "passed",
+    "frontend": "passed",
+    "portal": "passed",
+    "cms": "passed"
+  },
+  "regressionsAfterTags": {
+    "editorial": 91,
+    "contentManagement": 127
+  }
+}

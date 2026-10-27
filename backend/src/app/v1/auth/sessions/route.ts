@@ -1,25 +1,31 @@
-import { and, desc, eq, gt, isNull } from "drizzle-orm";
-import { z } from "zod";
-import { db, schema } from "@/db/client";
-import { audit } from "@/server/audit";
-import { body, ok } from "@/server/http";
-import { api } from "@/server/route";
-import { requireUser, revokeAllSessions } from "@/server/session";
-
-/** Devices signed in to this account. */
-export const GET = api(async (req) => {
-  const u = await requireUser(req);
-  const rows = await db.select({ id: schema.sessions.id, createdAt: schema.sessions.createdAt, lastSeenAt: schema.sessions.lastSeenAt, ip: schema.sessions.ip, userAgent: schema.sessions.userAgent })
-    .from(schema.sessions).where(and(eq(schema.sessions.userId, u.id), isNull(schema.sessions.revokedAt), gt(schema.sessions.expiresAt, new Date()))).orderBy(desc(schema.sessions.lastSeenAt));
-  return ok({ sessions: rows.map((r) => ({ ...r, current: r.id === u.sessionId })) });
+import {and,desc,eq,gt,isNull,ne} from 'drizzle-orm';
+import {isIP} from 'node:net';
+import {z} from 'zod';
+import {db,schema} from '@/db/client';
+import {audit} from '@/server/audit';
+import {body,notFound,ok} from '@/server/http';
+import {api} from '@/server/route';
+import {requireUser} from '@/server/session';
+import {lockAccount} from '@/server/account-security';
+import {describeClient} from '@/server/security-context';
+import {geographyForIp} from '@/server/geoip';
+/** Own devices remain available during mandatory authenticator setup. */
+export const GET=api(async req=>{
+ const u=await requireUser(req);
+ const sessions=await db.transaction(async tx=>{
+  await lockAccount(tx,u);
+  const rows=await tx.select({id:schema.sessions.id,createdAt:schema.sessions.createdAt,lastSeenAt:schema.sessions.lastSeenAt,ip:schema.sessions.ip,userAgent:schema.sessions.userAgent}).from(schema.sessions).where(and(eq(schema.sessions.userId,u.id),isNull(schema.sessions.revokedAt),gt(schema.sessions.expiresAt,new Date()),gt(schema.sessions.idleExpiresAt,new Date()))).orderBy(desc(schema.sessions.lastSeenAt));
+  return Promise.all(rows.map(async r=>({...r,ip:r.ip&&isIP(r.ip)?r.ip:null,...describeClient(r.userAgent),...r.ip?await geographyForIp(r.ip):{country:null,region:null,city:null},current:r.id===u.sessionId})));
+ });await requireUser(req);return ok({sessions});
 });
-
-/** POST { id } signs out one device; { all: true } signs out all others. */
-export const POST = api(async (req) => {
-  const u = await requireUser(req);
-  const { id, all } = await body(req, z.object({ id: z.string().uuid().optional(), all: z.boolean().optional() }));
-  if (all) await revokeAllSessions(u.id, u.sessionId);
-  else if (id) await db.update(schema.sessions).set({ revokedAt: new Date() }).where(and(eq(schema.sessions.id, id), eq(schema.sessions.userId, u.id)));
-  await audit(req, u, "auth.sessions_revoked", { type: "user", id: u.id }, undefined, { id, all });
-  return ok({ ok: true });
+const Input=z.union([z.object({id:z.uuid()}).strict(),z.object({all:z.literal(true)}).strict()]);
+export const POST=api(async req=>{
+ const u=await requireUser(req),input=await body(req,Input);
+ return ok(await db.transaction(async tx=>{
+  await lockAccount(tx,u);
+  if('id'in input){const [row]=await tx.select().from(schema.sessions).where(and(eq(schema.sessions.id,input.id),eq(schema.sessions.userId,u.id)));if(!row)throw notFound('Session not found.');}
+  const rows=await tx.update(schema.sessions).set({revokedAt:new Date()}).where(and(eq(schema.sessions.userId,u.id),isNull(schema.sessions.revokedAt),'all'in input?ne(schema.sessions.id,u.sessionId):eq(schema.sessions.id,input.id))).returning({id:schema.sessions.id});
+  if(rows.length)await audit(req,u,'auth.sessions_revoked',{type:'user',id:u.id},undefined,{...input,count:rows.length},tx);
+  return {ok:true};
+ }));
 });

@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {publicProfileDraft} from '../shared/profile-preview.ts';
+let checks=0;const eq=(a:unknown,b:unknown)=>{assert.deepEqual(a,b);checks++;};
+const input={firstName:' Sara ',lastName:' Haider ',displayName:' Dr. S. Haider ',title:'Researcher',affiliation:'PSF',department:'Public research',bio:'Evidence and policy.',isPublic:'on',email:'private@example.invalid',programme:'PRIVATE_EDUCATION',graduationYear:2025,password:'PRIVATE_PASSWORD',mfaSecret:'PRIVATE_AUTHENTICATOR',internalNotes:'PRIVATE_NOTES',photo:{fileKey:'PRIVATE_STORAGE_KEY'}};
+const before=structuredClone(input),draft=publicProfileDraft(input);
+eq(draft,{name:'Dr. S. Haider',title:'Researcher',affiliation:'PSF',department:'Public research',bio:'Evidence and policy.',isPublic:true});eq(input,before);
+eq(Object.keys(draft).sort(),['name','title','affiliation','department','bio','isPublic'].sort());
+for(const secret of ['private@example.invalid','PRIVATE_EDUCATION','PRIVATE_PASSWORD','PRIVATE_AUTHENTICATOR','PRIVATE_NOTES','PRIVATE_STORAGE_KEY'])eq(JSON.stringify(draft).includes(secret),false);
+eq(publicProfileDraft({firstName:'Sara',lastName:'Haider',displayName:' '}).name,'Sara Haider');
+eq(publicProfileDraft({},'Sara Haider').name,'Sara Haider');
+eq(publicProfileDraft({firstName:null,lastName:null},'Sara Haider').name,'Sara Haider');
+eq(publicProfileDraft({firstName:'',lastName:''},'Sara Haider').name,'Your name');
+eq(publicProfileDraft({displayName:'<script>plain text</script>'}).name,'<script>plain text</script>');
+for(const value of [undefined,null,false,0,1,'true','false','checked',{},[]])eq(publicProfileDraft({isPublic:value}).isPublic,false);
+for(const value of [true,'on'])eq(publicProfileDraft({isPublic:value}).isPublic,true);
+for(const key of ['title','affiliation','department','bio'])eq(publicProfileDraft({[key]:{private:'never coerce records'}})[key as 'title'],'');
+console.log(JSON.stringify({passed:true,checks,coverage:['explicit public allow-list; private credentials, education, storage and notes excluded','stable display-name precedence and empty draft handling','strict unsaved visibility checkbox semantics','no mutation or object coercion; JSX receives plain text only']}));

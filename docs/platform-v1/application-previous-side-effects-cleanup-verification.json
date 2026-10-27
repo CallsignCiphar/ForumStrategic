@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-10-21T02:20:03.569Z",
+  "passed": true,
+  "scope": "Only recent application API fixture actors proven by reserved example.invalid test markers and append-only audit history; already deleted accounts/applications; live browser fixtures excluded",
+  "applicationReferences": 30,
+  "syntheticRecipients": 37,
+  "staffNotificationsRemoved": 63,
+  "staffCapturedMessagesRemoved": 63,
+  "ownCapturedMessagesRemoved": 0,
+  "remainingStaffReferences": 0,
+  "productionChanged": false
+}

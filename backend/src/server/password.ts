@@ -17,6 +17,7 @@ const COMMON = new Set([
 export function passwordProblem(pw: string, email?: string, name?: string): string | null {
   if (pw.length < 10) return "Use at least 10 characters.";
   if (pw.length > 128) return "Use at most 128 characters.";
+  if (!/\p{L}/u.test(pw) || !/[0-9]/.test(pw)) return "Use at least one letter and one number.";
   const low = pw.toLowerCase();
   if (COMMON.has(low)) return "That password is too common.";
   if (/^(.)\1+$/.test(pw)) return "That password is too easy to guess.";

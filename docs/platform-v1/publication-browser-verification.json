@@ -1,0 +1,26 @@
+{
+  "at": "2026-10-18T08:08:24.687468+00:00",
+  "environment": "local isolated psf_platform_v1",
+  "viewports": [
+    "1440x1000",
+    "375x500",
+    "320x568"
+  ],
+  "checks": [
+    "Registered DOI and ascending page validation focus",
+    "Save/reload persists publication metadata",
+    "Concurrent save rejected; reload clears reason and focuses success",
+    "Unsaved metadata disables proof link",
+    "Phone controls 48px save / 44px proof with no horizontal overflow",
+    "Authenticated proof download succeeded"
+  ],
+  "pdfChecks": [
+    "Publisher cover rendered with complete Inter/Source Serif glyphs and zero Poppler warnings",
+    "Long title, nine accented author names, 300-word abstract and long licence URL fit across three cover pages",
+    "Author identity blocks kept together at page boundaries",
+    "PDF text extraction includes branding and accented author names",
+    "Derived-cache 30-day expiry removes old cache and retains recent cache"
+  ],
+  "fixtureCleaned": true,
+  "productionChanged": false
+}

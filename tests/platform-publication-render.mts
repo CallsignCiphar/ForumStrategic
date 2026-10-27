@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import {publicationPdfRecord,purgePublisherPdfCache} from '../backend/src/server/publisher-pdf.ts';
+import {db,pool} from '../backend/src/db/client.ts';
+const address=new URL(process.env.DATABASE_URL!);assert.equal(address.hostname,'127.0.0.1');assert.equal(address.port,'5433');assert.equal(address.pathname,'/psf_platform_v1');
+const text=await fs.readFile('dev-accounts.local.md','utf8'),state=JSON.parse(text.split('<!-- PSF-PUBLICATION-QA-START -->')[1].split('<!-- PSF-PUBLICATION-QA-END -->')[0].trim().slice(8,-3).trim());
+const {rows:[post]}=await pool.query('select * from posts where id=$1',[state.post]);assert.ok(post);
+const record=post.live.publication,canonical='http://www.localhost:3001/research/'+post.slug;
+try{for(const proof of [false,true]){const result=await publicationPdfRecord(db,record,post.title,post.published_at,canonical,proof);await fs.writeFile('../reviews/publication-qa-2026-10-18/research-'+(proof?'proof':'published')+'.pdf',result.bytes);console.log(JSON.stringify({proof,pages:result.pageCount,bytes:result.bytes.length}));}
+ const longRecord={...record,abstract:Array.from({length:300},(_,i)=>['Evidence','methods','context','assessment','limitations'][i%5]).join(' '),authors:Array.from({length:9},(_,i)=>({name:'Dr. José Example Researcher '+(i+1),institution:'Institute for Strategic Studies and International Relations, Department of Evidence and Methods',orcid:'0000-0002-1825-0097',corresponding:i===0})),licence:{label:'Synthetic licence used solely to verify layout',url:'https://example.invalid/licence/'+ 'x'.repeat(280)}};
+ const longResult=await publicationPdfRecord(db,longRecord,'A detailed independent assessment of evidence, methods and uncertainty across regional strategic systems: limitations, competing explanations and implications for sustained research',post.published_at,canonical,true);assert.ok(longResult.pageCount>=4);await fs.writeFile('../reviews/publication-qa-2026-10-18/research-long-proof.pdf',longResult.bytes);
+ const dir=(process.env.MEDIA_DIR||'../media')+'/documents/'+state.manuscript,oldCache=dir+'/publisher-'+ '0'.repeat(64)+'.pdf',recentCache=dir+'/publisher-'+ '1'.repeat(64)+'.pdf';await fs.writeFile(oldCache,'old derived fixture');await fs.writeFile(recentCache,'recent derived fixture');const ago=new Date(Date.now()-31*86400000);await fs.utimes(oldCache,ago,ago);await purgePublisherPdfCache();assert.equal(await fs.stat(oldCache).catch(()=>null),null);assert.ok(await fs.stat(recentCache));await fs.unlink(recentCache);console.log(JSON.stringify({longProofPages:longResult.pageCount,retentionPassed:true}));}
+finally{await pool.end();}

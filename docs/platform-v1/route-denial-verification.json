@@ -1,0 +1,3309 @@
+{
+  "checkedAt": "2026-10-19T01:19:59.789Z",
+  "passed": true,
+  "checks": 474,
+  "productionChanged": false,
+  "archiveRowsUnchanged": 421,
+  "routeMethods": 265,
+  "denialRequests": 471,
+  "scope": "All source-enumerated private API method exports anonymous; administrative/CMS/staff methods also a signed-in reader.400/404 validation-first denials are recorded, not treated as authorization proof for valid inputs; module tests cover real-resource ownership/MFA/permission paths.",
+  "results": [
+    {
+      "path": "/v1/admin/actions",
+      "source": "backend/src/app/v1/admin/actions/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/actions",
+      "source": "backend/src/app/v1/admin/actions/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/activity-logs/export",
+      "source": "backend/src/app/v1/admin/activity-logs/export/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/activity-logs/export",
+      "source": "backend/src/app/v1/admin/activity-logs/export/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/activity-logs",
+      "source": "backend/src/app/v1/admin/activity-logs/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/activity-logs",
+      "source": "backend/src/app/v1/admin/activity-logs/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/ads/availability",
+      "source": "backend/src/app/v1/admin/ads/availability/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/ads/availability",
+      "source": "backend/src/app/v1/admin/ads/availability/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/ads/calendar",
+      "source": "backend/src/app/v1/admin/ads/calendar/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/ads/calendar",
+      "source": "backend/src/app/v1/admin/ads/calendar/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/ads/campaigns/[id]/analytics",
+      "source": "backend/src/app/v1/admin/ads/campaigns/[id]/analytics/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/ads/campaigns/[id]/analytics",
+      "source": "backend/src/app/v1/admin/ads/campaigns/[id]/analytics/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/ads/campaigns/[id]/report",
+      "source": "backend/src/app/v1/admin/ads/campaigns/[id]/report/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/ads/campaigns/[id]/report",
+      "source": "backend/src/app/v1/admin/ads/campaigns/[id]/report/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/ads/campaigns/[id]/status",
+      "source": "backend/src/app/v1/admin/ads/campaigns/[id]/status/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/ads/campaigns/[id]/status",
+      "source": "backend/src/app/v1/admin/ads/campaigns/[id]/status/route.ts",
+      "method": "POST",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/ads/campaigns/[id]",
+      "source": "backend/src/app/v1/admin/ads/campaigns/[id]/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/ads/campaigns/[id]",
+      "source": "backend/src/app/v1/admin/ads/campaigns/[id]/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/ads/campaigns/[id]",
+      "source": "backend/src/app/v1/admin/ads/campaigns/[id]/route.ts",
+      "method": "PUT",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/ads/campaigns/[id]",
+      "source": "backend/src/app/v1/admin/ads/campaigns/[id]/route.ts",
+      "method": "PUT",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/ads/campaigns",
+      "source": "backend/src/app/v1/admin/ads/campaigns/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/ads/campaigns",
+      "source": "backend/src/app/v1/admin/ads/campaigns/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/ads/campaigns",
+      "source": "backend/src/app/v1/admin/ads/campaigns/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/ads/campaigns",
+      "source": "backend/src/app/v1/admin/ads/campaigns/route.ts",
+      "method": "POST",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/ads/creatives/[id]",
+      "source": "backend/src/app/v1/admin/ads/creatives/[id]/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/ads/creatives/[id]",
+      "source": "backend/src/app/v1/admin/ads/creatives/[id]/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/ads/creatives",
+      "source": "backend/src/app/v1/admin/ads/creatives/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/ads/creatives",
+      "source": "backend/src/app/v1/admin/ads/creatives/route.ts",
+      "method": "POST",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/ads/from-enquiry/[id]",
+      "source": "backend/src/app/v1/admin/ads/from-enquiry/[id]/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/ads/from-enquiry/[id]",
+      "source": "backend/src/app/v1/admin/ads/from-enquiry/[id]/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/ads/options",
+      "source": "backend/src/app/v1/admin/ads/options/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/ads/options",
+      "source": "backend/src/app/v1/admin/ads/options/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/analytics/export",
+      "source": "backend/src/app/v1/admin/analytics/export/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/analytics/export",
+      "source": "backend/src/app/v1/admin/analytics/export/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/analytics/visitors",
+      "source": "backend/src/app/v1/admin/analytics/visitors/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/analytics/visitors",
+      "source": "backend/src/app/v1/admin/analytics/visitors/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/analytics",
+      "source": "backend/src/app/v1/admin/analytics/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/analytics",
+      "source": "backend/src/app/v1/admin/analytics/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/applications/[id]",
+      "source": "backend/src/app/v1/admin/applications/[id]/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/applications/[id]",
+      "source": "backend/src/app/v1/admin/applications/[id]/route.ts",
+      "method": "POST",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/applications",
+      "source": "backend/src/app/v1/admin/applications/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/applications",
+      "source": "backend/src/app/v1/admin/applications/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/audit",
+      "source": "backend/src/app/v1/admin/audit/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/audit",
+      "source": "backend/src/app/v1/admin/audit/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/cms/media/[id]/file",
+      "source": "backend/src/app/v1/admin/cms/media/[id]/file/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/cms/media/[id]/file",
+      "source": "backend/src/app/v1/admin/cms/media/[id]/file/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/cms/media/[id]/replace",
+      "source": "backend/src/app/v1/admin/cms/media/[id]/replace/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/cms/media/[id]/replace",
+      "source": "backend/src/app/v1/admin/cms/media/[id]/replace/route.ts",
+      "method": "POST",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/cms/media/[id]",
+      "source": "backend/src/app/v1/admin/cms/media/[id]/route.ts",
+      "method": "DELETE",
+      "actor": "anonymous",
+      "status": 400
+    },
+    {
+      "path": "/v1/admin/cms/media/[id]",
+      "source": "backend/src/app/v1/admin/cms/media/[id]/route.ts",
+      "method": "DELETE",
+      "actor": "reader",
+      "status": 400
+    },
+    {
+      "path": "/v1/admin/cms/media/[id]",
+      "source": "backend/src/app/v1/admin/cms/media/[id]/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/cms/media/[id]",
+      "source": "backend/src/app/v1/admin/cms/media/[id]/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/cms/media/[id]",
+      "source": "backend/src/app/v1/admin/cms/media/[id]/route.ts",
+      "method": "PATCH",
+      "actor": "anonymous",
+      "status": 400
+    },
+    {
+      "path": "/v1/admin/cms/media/[id]",
+      "source": "backend/src/app/v1/admin/cms/media/[id]/route.ts",
+      "method": "PATCH",
+      "actor": "reader",
+      "status": 400
+    },
+    {
+      "path": "/v1/admin/cms/media",
+      "source": "backend/src/app/v1/admin/cms/media/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/cms/media",
+      "source": "backend/src/app/v1/admin/cms/media/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/cms/media",
+      "source": "backend/src/app/v1/admin/cms/media/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/cms/media",
+      "source": "backend/src/app/v1/admin/cms/media/route.ts",
+      "method": "POST",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/cms/pages/[key]/discard",
+      "source": "backend/src/app/v1/admin/cms/pages/[key]/discard/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/cms/pages/[key]/discard",
+      "source": "backend/src/app/v1/admin/cms/pages/[key]/discard/route.ts",
+      "method": "POST",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/cms/pages/[key]/preview",
+      "source": "backend/src/app/v1/admin/cms/pages/[key]/preview/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 400
+    },
+    {
+      "path": "/v1/admin/cms/pages/[key]/preview",
+      "source": "backend/src/app/v1/admin/cms/pages/[key]/preview/route.ts",
+      "method": "POST",
+      "actor": "reader",
+      "status": 400
+    },
+    {
+      "path": "/v1/admin/cms/pages/[key]/publish",
+      "source": "backend/src/app/v1/admin/cms/pages/[key]/publish/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/cms/pages/[key]/publish",
+      "source": "backend/src/app/v1/admin/cms/pages/[key]/publish/route.ts",
+      "method": "POST",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/cms/pages/[key]/restore",
+      "source": "backend/src/app/v1/admin/cms/pages/[key]/restore/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/cms/pages/[key]/restore",
+      "source": "backend/src/app/v1/admin/cms/pages/[key]/restore/route.ts",
+      "method": "POST",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/cms/pages/[key]/revisions",
+      "source": "backend/src/app/v1/admin/cms/pages/[key]/revisions/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/cms/pages/[key]/revisions",
+      "source": "backend/src/app/v1/admin/cms/pages/[key]/revisions/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/cms/pages/[key]",
+      "source": "backend/src/app/v1/admin/cms/pages/[key]/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/cms/pages/[key]",
+      "source": "backend/src/app/v1/admin/cms/pages/[key]/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/cms/pages/[key]",
+      "source": "backend/src/app/v1/admin/cms/pages/[key]/route.ts",
+      "method": "PUT",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/cms/pages/[key]",
+      "source": "backend/src/app/v1/admin/cms/pages/[key]/route.ts",
+      "method": "PUT",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/cms/pages/assets",
+      "source": "backend/src/app/v1/admin/cms/pages/assets/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/cms/pages/assets",
+      "source": "backend/src/app/v1/admin/cms/pages/assets/route.ts",
+      "method": "POST",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/cms/pages/media",
+      "source": "backend/src/app/v1/admin/cms/pages/media/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/cms/pages/media",
+      "source": "backend/src/app/v1/admin/cms/pages/media/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/cms/pages",
+      "source": "backend/src/app/v1/admin/cms/pages/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/cms/pages",
+      "source": "backend/src/app/v1/admin/cms/pages/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/cms/social",
+      "source": "backend/src/app/v1/admin/cms/social/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/cms/social",
+      "source": "backend/src/app/v1/admin/cms/social/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/cms/social",
+      "source": "backend/src/app/v1/admin/cms/social/route.ts",
+      "method": "PUT",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/cms/social",
+      "source": "backend/src/app/v1/admin/cms/social/route.ts",
+      "method": "PUT",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/cms/videos/[id]",
+      "source": "backend/src/app/v1/admin/cms/videos/[id]/route.ts",
+      "method": "PATCH",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/cms/videos/[id]",
+      "source": "backend/src/app/v1/admin/cms/videos/[id]/route.ts",
+      "method": "PATCH",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/cms/videos/order",
+      "source": "backend/src/app/v1/admin/cms/videos/order/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/cms/videos/order",
+      "source": "backend/src/app/v1/admin/cms/videos/order/route.ts",
+      "method": "POST",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/cms/videos/sync",
+      "source": "backend/src/app/v1/admin/cms/videos/sync/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/cms/videos/sync",
+      "source": "backend/src/app/v1/admin/cms/videos/sync/route.ts",
+      "method": "POST",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/cms/videos",
+      "source": "backend/src/app/v1/admin/cms/videos/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/cms/videos",
+      "source": "backend/src/app/v1/admin/cms/videos/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/content/[kind]/[id]/authors/[author]/photo",
+      "source": "backend/src/app/v1/admin/content/[kind]/[id]/authors/[author]/photo/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 400
+    },
+    {
+      "path": "/v1/admin/content/[kind]/[id]/authors/[author]/photo",
+      "source": "backend/src/app/v1/admin/content/[kind]/[id]/authors/[author]/photo/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 400
+    },
+    {
+      "path": "/v1/admin/content/[kind]/[id]/lifecycle",
+      "source": "backend/src/app/v1/admin/content/[kind]/[id]/lifecycle/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/content/[kind]/[id]/lifecycle",
+      "source": "backend/src/app/v1/admin/content/[kind]/[id]/lifecycle/route.ts",
+      "method": "POST",
+      "actor": "reader",
+      "status": 400
+    },
+    {
+      "path": "/v1/admin/content/bulk/preview",
+      "source": "backend/src/app/v1/admin/content/bulk/preview/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/content/bulk/preview",
+      "source": "backend/src/app/v1/admin/content/bulk/preview/route.ts",
+      "method": "POST",
+      "actor": "reader",
+      "status": 400
+    },
+    {
+      "path": "/v1/admin/content/bulk",
+      "source": "backend/src/app/v1/admin/content/bulk/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/content/bulk",
+      "source": "backend/src/app/v1/admin/content/bulk/route.ts",
+      "method": "POST",
+      "actor": "reader",
+      "status": 400
+    },
+    {
+      "path": "/v1/admin/content",
+      "source": "backend/src/app/v1/admin/content/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/content",
+      "source": "backend/src/app/v1/admin/content/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 400
+    },
+    {
+      "path": "/v1/admin/contributor-applications/[id]/photo",
+      "source": "backend/src/app/v1/admin/contributor-applications/[id]/photo/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/contributor-applications/[id]/photo",
+      "source": "backend/src/app/v1/admin/contributor-applications/[id]/photo/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/contributor-applications/[id]",
+      "source": "backend/src/app/v1/admin/contributor-applications/[id]/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/contributor-applications/[id]",
+      "source": "backend/src/app/v1/admin/contributor-applications/[id]/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/contributor-applications/[id]",
+      "source": "backend/src/app/v1/admin/contributor-applications/[id]/route.ts",
+      "method": "PATCH",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/contributor-applications/[id]",
+      "source": "backend/src/app/v1/admin/contributor-applications/[id]/route.ts",
+      "method": "PATCH",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/contributor-applications",
+      "source": "backend/src/app/v1/admin/contributor-applications/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/contributor-applications",
+      "source": "backend/src/app/v1/admin/contributor-applications/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/coverage/[kind]/[id]",
+      "source": "backend/src/app/v1/admin/coverage/[kind]/[id]/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/coverage/[kind]/[id]",
+      "source": "backend/src/app/v1/admin/coverage/[kind]/[id]/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/coverage/[kind]/[id]",
+      "source": "backend/src/app/v1/admin/coverage/[kind]/[id]/route.ts",
+      "method": "PUT",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/coverage/[kind]/[id]",
+      "source": "backend/src/app/v1/admin/coverage/[kind]/[id]/route.ts",
+      "method": "PUT",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/coverage",
+      "source": "backend/src/app/v1/admin/coverage/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/coverage",
+      "source": "backend/src/app/v1/admin/coverage/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/featured",
+      "source": "backend/src/app/v1/admin/featured/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/featured",
+      "source": "backend/src/app/v1/admin/featured/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/featured",
+      "source": "backend/src/app/v1/admin/featured/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/featured",
+      "source": "backend/src/app/v1/admin/featured/route.ts",
+      "method": "POST",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/flashpoints/[id]",
+      "source": "backend/src/app/v1/admin/flashpoints/[id]/route.ts",
+      "method": "PATCH",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/flashpoints/[id]",
+      "source": "backend/src/app/v1/admin/flashpoints/[id]/route.ts",
+      "method": "PATCH",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/flashpoints",
+      "source": "backend/src/app/v1/admin/flashpoints/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/flashpoints",
+      "source": "backend/src/app/v1/admin/flashpoints/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/flashpoints",
+      "source": "backend/src/app/v1/admin/flashpoints/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/flashpoints",
+      "source": "backend/src/app/v1/admin/flashpoints/route.ts",
+      "method": "POST",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/globe/settings",
+      "source": "backend/src/app/v1/admin/globe/settings/route.ts",
+      "method": "PUT",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/globe/settings",
+      "source": "backend/src/app/v1/admin/globe/settings/route.ts",
+      "method": "PUT",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/globe/status/[id]/end",
+      "source": "backend/src/app/v1/admin/globe/status/[id]/end/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/globe/status/[id]/end",
+      "source": "backend/src/app/v1/admin/globe/status/[id]/end/route.ts",
+      "method": "POST",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/globe/status/[id]",
+      "source": "backend/src/app/v1/admin/globe/status/[id]/route.ts",
+      "method": "PUT",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/globe/status/[id]",
+      "source": "backend/src/app/v1/admin/globe/status/[id]/route.ts",
+      "method": "PUT",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/globe/status",
+      "source": "backend/src/app/v1/admin/globe/status/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/globe/status",
+      "source": "backend/src/app/v1/admin/globe/status/route.ts",
+      "method": "POST",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/globe",
+      "source": "backend/src/app/v1/admin/globe/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/globe",
+      "source": "backend/src/app/v1/admin/globe/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/id-cards/[id]/status",
+      "source": "backend/src/app/v1/admin/id-cards/[id]/status/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/id-cards/[id]/status",
+      "source": "backend/src/app/v1/admin/id-cards/[id]/status/route.ts",
+      "method": "POST",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/id-cards/[id]",
+      "source": "backend/src/app/v1/admin/id-cards/[id]/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/id-cards/[id]",
+      "source": "backend/src/app/v1/admin/id-cards/[id]/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/id-cards/[id]",
+      "source": "backend/src/app/v1/admin/id-cards/[id]/route.ts",
+      "method": "PATCH",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/id-cards/[id]",
+      "source": "backend/src/app/v1/admin/id-cards/[id]/route.ts",
+      "method": "PATCH",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/id-cards",
+      "source": "backend/src/app/v1/admin/id-cards/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/id-cards",
+      "source": "backend/src/app/v1/admin/id-cards/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/id-cards",
+      "source": "backend/src/app/v1/admin/id-cards/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/id-cards",
+      "source": "backend/src/app/v1/admin/id-cards/route.ts",
+      "method": "POST",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/inbox/[id]/attachment",
+      "source": "backend/src/app/v1/admin/inbox/[id]/attachment/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/inbox/[id]/attachment",
+      "source": "backend/src/app/v1/admin/inbox/[id]/attachment/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/inbox/[id]",
+      "source": "backend/src/app/v1/admin/inbox/[id]/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/inbox/[id]",
+      "source": "backend/src/app/v1/admin/inbox/[id]/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/inbox/[id]",
+      "source": "backend/src/app/v1/admin/inbox/[id]/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/inbox/[id]",
+      "source": "backend/src/app/v1/admin/inbox/[id]/route.ts",
+      "method": "POST",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/inbox/staff",
+      "source": "backend/src/app/v1/admin/inbox/staff/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/inbox/staff",
+      "source": "backend/src/app/v1/admin/inbox/staff/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/inbox",
+      "source": "backend/src/app/v1/admin/inbox/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/inbox",
+      "source": "backend/src/app/v1/admin/inbox/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/invitations/[id]",
+      "source": "backend/src/app/v1/admin/invitations/[id]/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/invitations/[id]",
+      "source": "backend/src/app/v1/admin/invitations/[id]/route.ts",
+      "method": "POST",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/invitations/photo",
+      "source": "backend/src/app/v1/admin/invitations/photo/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/invitations/photo",
+      "source": "backend/src/app/v1/admin/invitations/photo/route.ts",
+      "method": "POST",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/invitations/photos/[id]",
+      "source": "backend/src/app/v1/admin/invitations/photos/[id]/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/invitations/photos/[id]",
+      "source": "backend/src/app/v1/admin/invitations/photos/[id]/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/invitations",
+      "source": "backend/src/app/v1/admin/invitations/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/invitations",
+      "source": "backend/src/app/v1/admin/invitations/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/invitations",
+      "source": "backend/src/app/v1/admin/invitations/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/invitations",
+      "source": "backend/src/app/v1/admin/invitations/route.ts",
+      "method": "POST",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/listings/export",
+      "source": "backend/src/app/v1/admin/listings/export/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 400
+    },
+    {
+      "path": "/v1/admin/listings/export",
+      "source": "backend/src/app/v1/admin/listings/export/route.ts",
+      "method": "POST",
+      "actor": "reader",
+      "status": 400
+    },
+    {
+      "path": "/v1/admin/locations",
+      "source": "backend/src/app/v1/admin/locations/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/locations",
+      "source": "backend/src/app/v1/admin/locations/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/newsroom/[id]/duplicate",
+      "source": "backend/src/app/v1/admin/newsroom/[id]/duplicate/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/newsroom/[id]/duplicate",
+      "source": "backend/src/app/v1/admin/newsroom/[id]/duplicate/route.ts",
+      "method": "POST",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/newsroom/[id]/share",
+      "source": "backend/src/app/v1/admin/newsroom/[id]/share/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/newsroom/[id]/share",
+      "source": "backend/src/app/v1/admin/newsroom/[id]/share/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/newsroom/[id]/share",
+      "source": "backend/src/app/v1/admin/newsroom/[id]/share/route.ts",
+      "method": "PUT",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/newsroom/[id]/share",
+      "source": "backend/src/app/v1/admin/newsroom/[id]/share/route.ts",
+      "method": "PUT",
+      "actor": "reader",
+      "status": 400
+    },
+    {
+      "path": "/v1/admin/newsroom/[id]",
+      "source": "backend/src/app/v1/admin/newsroom/[id]/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/newsroom/[id]",
+      "source": "backend/src/app/v1/admin/newsroom/[id]/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/newsroom/[id]",
+      "source": "backend/src/app/v1/admin/newsroom/[id]/route.ts",
+      "method": "PATCH",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/newsroom/[id]",
+      "source": "backend/src/app/v1/admin/newsroom/[id]/route.ts",
+      "method": "PATCH",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/newsroom/media/[id]",
+      "source": "backend/src/app/v1/admin/newsroom/media/[id]/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/newsroom/media/[id]",
+      "source": "backend/src/app/v1/admin/newsroom/media/[id]/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/newsroom/media",
+      "source": "backend/src/app/v1/admin/newsroom/media/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/newsroom/media",
+      "source": "backend/src/app/v1/admin/newsroom/media/route.ts",
+      "method": "POST",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/newsroom/pin-plan",
+      "source": "backend/src/app/v1/admin/newsroom/pin-plan/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/newsroom/pin-plan",
+      "source": "backend/src/app/v1/admin/newsroom/pin-plan/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/newsroom",
+      "source": "backend/src/app/v1/admin/newsroom/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/newsroom",
+      "source": "backend/src/app/v1/admin/newsroom/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/newsroom",
+      "source": "backend/src/app/v1/admin/newsroom/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/newsroom",
+      "source": "backend/src/app/v1/admin/newsroom/route.ts",
+      "method": "POST",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/overview/live",
+      "source": "backend/src/app/v1/admin/overview/live/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/overview/live",
+      "source": "backend/src/app/v1/admin/overview/live/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/overview",
+      "source": "backend/src/app/v1/admin/overview/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/overview",
+      "source": "backend/src/app/v1/admin/overview/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/posts/[id]/corrections",
+      "source": "backend/src/app/v1/admin/posts/[id]/corrections/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/posts/[id]/corrections",
+      "source": "backend/src/app/v1/admin/posts/[id]/corrections/route.ts",
+      "method": "POST",
+      "actor": "reader",
+      "status": 404
+    },
+    {
+      "path": "/v1/admin/posts/[id]/status",
+      "source": "backend/src/app/v1/admin/posts/[id]/status/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/posts/[id]/status",
+      "source": "backend/src/app/v1/admin/posts/[id]/status/route.ts",
+      "method": "POST",
+      "actor": "reader",
+      "status": 400
+    },
+    {
+      "path": "/v1/admin/posts/[id]",
+      "source": "backend/src/app/v1/admin/posts/[id]/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/posts/[id]",
+      "source": "backend/src/app/v1/admin/posts/[id]/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 404
+    },
+    {
+      "path": "/v1/admin/posts/[id]",
+      "source": "backend/src/app/v1/admin/posts/[id]/route.ts",
+      "method": "PATCH",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/posts/[id]",
+      "source": "backend/src/app/v1/admin/posts/[id]/route.ts",
+      "method": "PATCH",
+      "actor": "reader",
+      "status": 404
+    },
+    {
+      "path": "/v1/admin/posts",
+      "source": "backend/src/app/v1/admin/posts/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/posts",
+      "source": "backend/src/app/v1/admin/posts/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/publications/[id]/editor/revisions/[rid]",
+      "source": "backend/src/app/v1/admin/publications/[id]/editor/revisions/[rid]/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/publications/[id]/editor/revisions/[rid]",
+      "source": "backend/src/app/v1/admin/publications/[id]/editor/revisions/[rid]/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 404
+    },
+    {
+      "path": "/v1/admin/publications/[id]/editor/revisions",
+      "source": "backend/src/app/v1/admin/publications/[id]/editor/revisions/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/publications/[id]/editor/revisions",
+      "source": "backend/src/app/v1/admin/publications/[id]/editor/revisions/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 404
+    },
+    {
+      "path": "/v1/admin/publications/[id]/editor",
+      "source": "backend/src/app/v1/admin/publications/[id]/editor/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/publications/[id]/editor",
+      "source": "backend/src/app/v1/admin/publications/[id]/editor/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 404
+    },
+    {
+      "path": "/v1/admin/publications/[id]/editor",
+      "source": "backend/src/app/v1/admin/publications/[id]/editor/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/publications/[id]/editor",
+      "source": "backend/src/app/v1/admin/publications/[id]/editor/route.ts",
+      "method": "POST",
+      "actor": "reader",
+      "status": 400
+    },
+    {
+      "path": "/v1/admin/publications/[id]/metadata",
+      "source": "backend/src/app/v1/admin/publications/[id]/metadata/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/publications/[id]/metadata",
+      "source": "backend/src/app/v1/admin/publications/[id]/metadata/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/publications/[id]/metadata",
+      "source": "backend/src/app/v1/admin/publications/[id]/metadata/route.ts",
+      "method": "PUT",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/publications/[id]/metadata",
+      "source": "backend/src/app/v1/admin/publications/[id]/metadata/route.ts",
+      "method": "PUT",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/publications/[id]/pdf",
+      "source": "backend/src/app/v1/admin/publications/[id]/pdf/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/publications/[id]/pdf",
+      "source": "backend/src/app/v1/admin/publications/[id]/pdf/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/publications/[id]/preview",
+      "source": "backend/src/app/v1/admin/publications/[id]/preview/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/publications/[id]/preview",
+      "source": "backend/src/app/v1/admin/publications/[id]/preview/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 400
+    },
+    {
+      "path": "/v1/admin/publications/[id]/report-file",
+      "source": "backend/src/app/v1/admin/publications/[id]/report-file/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/publications/[id]/report-file",
+      "source": "backend/src/app/v1/admin/publications/[id]/report-file/route.ts",
+      "method": "POST",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/publications/[id]/share",
+      "source": "backend/src/app/v1/admin/publications/[id]/share/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/publications/[id]/share",
+      "source": "backend/src/app/v1/admin/publications/[id]/share/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 404
+    },
+    {
+      "path": "/v1/admin/publications/[id]/share",
+      "source": "backend/src/app/v1/admin/publications/[id]/share/route.ts",
+      "method": "PUT",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/publications/[id]/share",
+      "source": "backend/src/app/v1/admin/publications/[id]/share/route.ts",
+      "method": "PUT",
+      "actor": "reader",
+      "status": 400
+    },
+    {
+      "path": "/v1/admin/publications/[id]/updates",
+      "source": "backend/src/app/v1/admin/publications/[id]/updates/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/publications/[id]/updates",
+      "source": "backend/src/app/v1/admin/publications/[id]/updates/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 404
+    },
+    {
+      "path": "/v1/admin/publications/[id]/updates",
+      "source": "backend/src/app/v1/admin/publications/[id]/updates/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/publications/[id]/updates",
+      "source": "backend/src/app/v1/admin/publications/[id]/updates/route.ts",
+      "method": "POST",
+      "actor": "reader",
+      "status": 400
+    },
+    {
+      "path": "/v1/admin/publications/[id]",
+      "source": "backend/src/app/v1/admin/publications/[id]/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/publications/[id]",
+      "source": "backend/src/app/v1/admin/publications/[id]/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 404
+    },
+    {
+      "path": "/v1/admin/publications/[id]",
+      "source": "backend/src/app/v1/admin/publications/[id]/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/publications/[id]",
+      "source": "backend/src/app/v1/admin/publications/[id]/route.ts",
+      "method": "POST",
+      "actor": "reader",
+      "status": 400
+    },
+    {
+      "path": "/v1/admin/reports/[id]",
+      "source": "backend/src/app/v1/admin/reports/[id]/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/reports/[id]",
+      "source": "backend/src/app/v1/admin/reports/[id]/route.ts",
+      "method": "POST",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/reports",
+      "source": "backend/src/app/v1/admin/reports/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/reports",
+      "source": "backend/src/app/v1/admin/reports/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/roles/[id]",
+      "source": "backend/src/app/v1/admin/roles/[id]/route.ts",
+      "method": "DELETE",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/roles/[id]",
+      "source": "backend/src/app/v1/admin/roles/[id]/route.ts",
+      "method": "DELETE",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/roles/[id]",
+      "source": "backend/src/app/v1/admin/roles/[id]/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/roles/[id]",
+      "source": "backend/src/app/v1/admin/roles/[id]/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/roles/[id]",
+      "source": "backend/src/app/v1/admin/roles/[id]/route.ts",
+      "method": "PATCH",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/roles/[id]",
+      "source": "backend/src/app/v1/admin/roles/[id]/route.ts",
+      "method": "PATCH",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/roles/options",
+      "source": "backend/src/app/v1/admin/roles/options/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/roles/options",
+      "source": "backend/src/app/v1/admin/roles/options/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/roles",
+      "source": "backend/src/app/v1/admin/roles/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/roles",
+      "source": "backend/src/app/v1/admin/roles/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/roles",
+      "source": "backend/src/app/v1/admin/roles/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/roles",
+      "source": "backend/src/app/v1/admin/roles/route.ts",
+      "method": "POST",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/search",
+      "source": "backend/src/app/v1/admin/search/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/search",
+      "source": "backend/src/app/v1/admin/search/route.ts",
+      "method": "POST",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/settings/[key]",
+      "source": "backend/src/app/v1/admin/settings/[key]/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/settings/[key]",
+      "source": "backend/src/app/v1/admin/settings/[key]/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/settings/[key]",
+      "source": "backend/src/app/v1/admin/settings/[key]/route.ts",
+      "method": "PUT",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/settings/[key]",
+      "source": "backend/src/app/v1/admin/settings/[key]/route.ts",
+      "method": "PUT",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/settings/consent",
+      "source": "backend/src/app/v1/admin/settings/consent/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/settings/consent",
+      "source": "backend/src/app/v1/admin/settings/consent/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/settings/consent",
+      "source": "backend/src/app/v1/admin/settings/consent/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/settings/consent",
+      "source": "backend/src/app/v1/admin/settings/consent/route.ts",
+      "method": "POST",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/settings/email/[key]/preview",
+      "source": "backend/src/app/v1/admin/settings/email/[key]/preview/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/settings/email/[key]/preview",
+      "source": "backend/src/app/v1/admin/settings/email/[key]/preview/route.ts",
+      "method": "POST",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/settings/email/[key]/test",
+      "source": "backend/src/app/v1/admin/settings/email/[key]/test/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/settings/email/[key]/test",
+      "source": "backend/src/app/v1/admin/settings/email/[key]/test/route.ts",
+      "method": "POST",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/settings/email/[key]",
+      "source": "backend/src/app/v1/admin/settings/email/[key]/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/settings/email/[key]",
+      "source": "backend/src/app/v1/admin/settings/email/[key]/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/settings/email/[key]",
+      "source": "backend/src/app/v1/admin/settings/email/[key]/route.ts",
+      "method": "PUT",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/settings/email/[key]",
+      "source": "backend/src/app/v1/admin/settings/email/[key]/route.ts",
+      "method": "PUT",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/settings/email/delivery",
+      "source": "backend/src/app/v1/admin/settings/email/delivery/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/settings/email/delivery",
+      "source": "backend/src/app/v1/admin/settings/email/delivery/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/settings/email",
+      "source": "backend/src/app/v1/admin/settings/email/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/settings/email",
+      "source": "backend/src/app/v1/admin/settings/email/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/settings/operations",
+      "source": "backend/src/app/v1/admin/settings/operations/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/settings/operations",
+      "source": "backend/src/app/v1/admin/settings/operations/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/settings/redirects/[id]",
+      "source": "backend/src/app/v1/admin/settings/redirects/[id]/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/settings/redirects/[id]",
+      "source": "backend/src/app/v1/admin/settings/redirects/[id]/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/settings/redirects",
+      "source": "backend/src/app/v1/admin/settings/redirects/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/settings/redirects",
+      "source": "backend/src/app/v1/admin/settings/redirects/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/settings/redirects",
+      "source": "backend/src/app/v1/admin/settings/redirects/route.ts",
+      "method": "PUT",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/settings/redirects",
+      "source": "backend/src/app/v1/admin/settings/redirects/route.ts",
+      "method": "PUT",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/settings/research",
+      "source": "backend/src/app/v1/admin/settings/research/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/settings/research",
+      "source": "backend/src/app/v1/admin/settings/research/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/settings/research",
+      "source": "backend/src/app/v1/admin/settings/research/route.ts",
+      "method": "PUT",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/settings/research",
+      "source": "backend/src/app/v1/admin/settings/research/route.ts",
+      "method": "PUT",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/settings",
+      "source": "backend/src/app/v1/admin/settings/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/settings",
+      "source": "backend/src/app/v1/admin/settings/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/stats",
+      "source": "backend/src/app/v1/admin/stats/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/stats",
+      "source": "backend/src/app/v1/admin/stats/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/submissions/[id]/editor",
+      "source": "backend/src/app/v1/admin/submissions/[id]/editor/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/submissions/[id]/editor",
+      "source": "backend/src/app/v1/admin/submissions/[id]/editor/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 404
+    },
+    {
+      "path": "/v1/admin/submissions/[id]/editor",
+      "source": "backend/src/app/v1/admin/submissions/[id]/editor/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/submissions/[id]/editor",
+      "source": "backend/src/app/v1/admin/submissions/[id]/editor/route.ts",
+      "method": "POST",
+      "actor": "reader",
+      "status": 400
+    },
+    {
+      "path": "/v1/admin/submissions/[id]/inspection/links",
+      "source": "backend/src/app/v1/admin/submissions/[id]/inspection/links/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/submissions/[id]/inspection/links",
+      "source": "backend/src/app/v1/admin/submissions/[id]/inspection/links/route.ts",
+      "method": "POST",
+      "actor": "reader",
+      "status": 400
+    },
+    {
+      "path": "/v1/admin/submissions/[id]/inspection",
+      "source": "backend/src/app/v1/admin/submissions/[id]/inspection/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/submissions/[id]/inspection",
+      "source": "backend/src/app/v1/admin/submissions/[id]/inspection/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 404
+    },
+    {
+      "path": "/v1/admin/taxonomy/[id]/merge",
+      "source": "backend/src/app/v1/admin/taxonomy/[id]/merge/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/taxonomy/[id]/merge",
+      "source": "backend/src/app/v1/admin/taxonomy/[id]/merge/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/taxonomy/[id]/merge",
+      "source": "backend/src/app/v1/admin/taxonomy/[id]/merge/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/taxonomy/[id]/merge",
+      "source": "backend/src/app/v1/admin/taxonomy/[id]/merge/route.ts",
+      "method": "POST",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/taxonomy/[id]",
+      "source": "backend/src/app/v1/admin/taxonomy/[id]/route.ts",
+      "method": "DELETE",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/taxonomy/[id]",
+      "source": "backend/src/app/v1/admin/taxonomy/[id]/route.ts",
+      "method": "DELETE",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/taxonomy/[id]",
+      "source": "backend/src/app/v1/admin/taxonomy/[id]/route.ts",
+      "method": "PATCH",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/taxonomy/[id]",
+      "source": "backend/src/app/v1/admin/taxonomy/[id]/route.ts",
+      "method": "PATCH",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/taxonomy/media",
+      "source": "backend/src/app/v1/admin/taxonomy/media/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/taxonomy/media",
+      "source": "backend/src/app/v1/admin/taxonomy/media/route.ts",
+      "method": "POST",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/taxonomy/reorder",
+      "source": "backend/src/app/v1/admin/taxonomy/reorder/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/taxonomy/reorder",
+      "source": "backend/src/app/v1/admin/taxonomy/reorder/route.ts",
+      "method": "POST",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/taxonomy/tags/[id]",
+      "source": "backend/src/app/v1/admin/taxonomy/tags/[id]/route.ts",
+      "method": "DELETE",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/taxonomy/tags/[id]",
+      "source": "backend/src/app/v1/admin/taxonomy/tags/[id]/route.ts",
+      "method": "DELETE",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/taxonomy/tags/[id]",
+      "source": "backend/src/app/v1/admin/taxonomy/tags/[id]/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/taxonomy/tags/[id]",
+      "source": "backend/src/app/v1/admin/taxonomy/tags/[id]/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/taxonomy/tags/[id]",
+      "source": "backend/src/app/v1/admin/taxonomy/tags/[id]/route.ts",
+      "method": "PATCH",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/taxonomy/tags/[id]",
+      "source": "backend/src/app/v1/admin/taxonomy/tags/[id]/route.ts",
+      "method": "PATCH",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/taxonomy/tags/[id]",
+      "source": "backend/src/app/v1/admin/taxonomy/tags/[id]/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/taxonomy/tags/[id]",
+      "source": "backend/src/app/v1/admin/taxonomy/tags/[id]/route.ts",
+      "method": "POST",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/taxonomy/tags",
+      "source": "backend/src/app/v1/admin/taxonomy/tags/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/taxonomy/tags",
+      "source": "backend/src/app/v1/admin/taxonomy/tags/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/taxonomy",
+      "source": "backend/src/app/v1/admin/taxonomy/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/taxonomy",
+      "source": "backend/src/app/v1/admin/taxonomy/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/taxonomy",
+      "source": "backend/src/app/v1/admin/taxonomy/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/taxonomy",
+      "source": "backend/src/app/v1/admin/taxonomy/route.ts",
+      "method": "POST",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/users/[id]/availability",
+      "source": "backend/src/app/v1/admin/users/[id]/availability/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/users/[id]/availability",
+      "source": "backend/src/app/v1/admin/users/[id]/availability/route.ts",
+      "method": "POST",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/users/[id]/ban",
+      "source": "backend/src/app/v1/admin/users/[id]/ban/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/users/[id]/ban",
+      "source": "backend/src/app/v1/admin/users/[id]/ban/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/users/[id]/ban",
+      "source": "backend/src/app/v1/admin/users/[id]/ban/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/users/[id]/ban",
+      "source": "backend/src/app/v1/admin/users/[id]/ban/route.ts",
+      "method": "POST",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/users/[id]/mfa-reset",
+      "source": "backend/src/app/v1/admin/users/[id]/mfa-reset/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/users/[id]/mfa-reset",
+      "source": "backend/src/app/v1/admin/users/[id]/mfa-reset/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/users/[id]/mfa-reset",
+      "source": "backend/src/app/v1/admin/users/[id]/mfa-reset/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/users/[id]/mfa-reset",
+      "source": "backend/src/app/v1/admin/users/[id]/mfa-reset/route.ts",
+      "method": "POST",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/users/[id]/notes",
+      "source": "backend/src/app/v1/admin/users/[id]/notes/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/users/[id]/notes",
+      "source": "backend/src/app/v1/admin/users/[id]/notes/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/users/[id]/notes",
+      "source": "backend/src/app/v1/admin/users/[id]/notes/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/users/[id]/notes",
+      "source": "backend/src/app/v1/admin/users/[id]/notes/route.ts",
+      "method": "POST",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/users/[id]/photo",
+      "source": "backend/src/app/v1/admin/users/[id]/photo/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/users/[id]/photo",
+      "source": "backend/src/app/v1/admin/users/[id]/photo/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/users/[id]/platform-roles",
+      "source": "backend/src/app/v1/admin/users/[id]/platform-roles/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/users/[id]/platform-roles",
+      "source": "backend/src/app/v1/admin/users/[id]/platform-roles/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/users/[id]/platform-roles",
+      "source": "backend/src/app/v1/admin/users/[id]/platform-roles/route.ts",
+      "method": "PATCH",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/users/[id]/platform-roles",
+      "source": "backend/src/app/v1/admin/users/[id]/platform-roles/route.ts",
+      "method": "PATCH",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/users/[id]/platform-roles",
+      "source": "backend/src/app/v1/admin/users/[id]/platform-roles/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/users/[id]/platform-roles",
+      "source": "backend/src/app/v1/admin/users/[id]/platform-roles/route.ts",
+      "method": "POST",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/users/[id]/profile/photo",
+      "source": "backend/src/app/v1/admin/users/[id]/profile/photo/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/users/[id]/profile/photo",
+      "source": "backend/src/app/v1/admin/users/[id]/profile/photo/route.ts",
+      "method": "POST",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/users/[id]/profile",
+      "source": "backend/src/app/v1/admin/users/[id]/profile/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/users/[id]/profile",
+      "source": "backend/src/app/v1/admin/users/[id]/profile/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/users/[id]/profile",
+      "source": "backend/src/app/v1/admin/users/[id]/profile/route.ts",
+      "method": "PATCH",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/users/[id]/profile",
+      "source": "backend/src/app/v1/admin/users/[id]/profile/route.ts",
+      "method": "PATCH",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/users/[id]/roles",
+      "source": "backend/src/app/v1/admin/users/[id]/roles/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/users/[id]/roles",
+      "source": "backend/src/app/v1/admin/users/[id]/roles/route.ts",
+      "method": "POST",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/users/[id]/sessions",
+      "source": "backend/src/app/v1/admin/users/[id]/sessions/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/users/[id]/sessions",
+      "source": "backend/src/app/v1/admin/users/[id]/sessions/route.ts",
+      "method": "POST",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/users/[id]/status",
+      "source": "backend/src/app/v1/admin/users/[id]/status/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 400
+    },
+    {
+      "path": "/v1/admin/users/[id]/status",
+      "source": "backend/src/app/v1/admin/users/[id]/status/route.ts",
+      "method": "POST",
+      "actor": "reader",
+      "status": 400
+    },
+    {
+      "path": "/v1/admin/users/[id]",
+      "source": "backend/src/app/v1/admin/users/[id]/route.ts",
+      "method": "DELETE",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/users/[id]",
+      "source": "backend/src/app/v1/admin/users/[id]/route.ts",
+      "method": "DELETE",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/users/[id]",
+      "source": "backend/src/app/v1/admin/users/[id]/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/users/[id]",
+      "source": "backend/src/app/v1/admin/users/[id]/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/users/bulk/preview",
+      "source": "backend/src/app/v1/admin/users/bulk/preview/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/users/bulk/preview",
+      "source": "backend/src/app/v1/admin/users/bulk/preview/route.ts",
+      "method": "POST",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/users/bulk",
+      "source": "backend/src/app/v1/admin/users/bulk/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/users/bulk",
+      "source": "backend/src/app/v1/admin/users/bulk/route.ts",
+      "method": "POST",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/users/requests/[id]",
+      "source": "backend/src/app/v1/admin/users/requests/[id]/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/users/requests/[id]",
+      "source": "backend/src/app/v1/admin/users/requests/[id]/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/users/requests/[id]",
+      "source": "backend/src/app/v1/admin/users/requests/[id]/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/users/requests/[id]",
+      "source": "backend/src/app/v1/admin/users/requests/[id]/route.ts",
+      "method": "POST",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/users/requests",
+      "source": "backend/src/app/v1/admin/users/requests/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/users/requests",
+      "source": "backend/src/app/v1/admin/users/requests/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/users",
+      "source": "backend/src/app/v1/admin/users/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/users",
+      "source": "backend/src/app/v1/admin/users/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/views/[id]",
+      "source": "backend/src/app/v1/admin/views/[id]/route.ts",
+      "method": "DELETE",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/views/[id]",
+      "source": "backend/src/app/v1/admin/views/[id]/route.ts",
+      "method": "DELETE",
+      "actor": "reader",
+      "status": 400
+    },
+    {
+      "path": "/v1/admin/views/[id]",
+      "source": "backend/src/app/v1/admin/views/[id]/route.ts",
+      "method": "PUT",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/views/[id]",
+      "source": "backend/src/app/v1/admin/views/[id]/route.ts",
+      "method": "PUT",
+      "actor": "reader",
+      "status": 400
+    },
+    {
+      "path": "/v1/admin/views",
+      "source": "backend/src/app/v1/admin/views/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/views",
+      "source": "backend/src/app/v1/admin/views/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/admin/views",
+      "source": "backend/src/app/v1/admin/views/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/admin/views",
+      "source": "backend/src/app/v1/admin/views/route.ts",
+      "method": "POST",
+      "actor": "reader",
+      "status": 400
+    },
+    {
+      "path": "/v1/cms/media/[id]",
+      "source": "backend/src/app/v1/cms/media/[id]/route.ts",
+      "method": "DELETE",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/cms/media/[id]",
+      "source": "backend/src/app/v1/cms/media/[id]/route.ts",
+      "method": "DELETE",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/cms/media/[id]",
+      "source": "backend/src/app/v1/cms/media/[id]/route.ts",
+      "method": "PATCH",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/cms/media/[id]",
+      "source": "backend/src/app/v1/cms/media/[id]/route.ts",
+      "method": "PATCH",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/cms/media",
+      "source": "backend/src/app/v1/cms/media/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/cms/media",
+      "source": "backend/src/app/v1/cms/media/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/cms/media",
+      "source": "backend/src/app/v1/cms/media/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/cms/media",
+      "source": "backend/src/app/v1/cms/media/route.ts",
+      "method": "POST",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/cms/posts/[id]/presence",
+      "source": "backend/src/app/v1/cms/posts/[id]/presence/route.ts",
+      "method": "DELETE",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/cms/posts/[id]/presence",
+      "source": "backend/src/app/v1/cms/posts/[id]/presence/route.ts",
+      "method": "DELETE",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/cms/posts/[id]/presence",
+      "source": "backend/src/app/v1/cms/posts/[id]/presence/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/cms/posts/[id]/presence",
+      "source": "backend/src/app/v1/cms/posts/[id]/presence/route.ts",
+      "method": "POST",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/cms/posts/[id]/preview",
+      "source": "backend/src/app/v1/cms/posts/[id]/preview/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/cms/posts/[id]/preview",
+      "source": "backend/src/app/v1/cms/posts/[id]/preview/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/cms/posts/[id]/publish",
+      "source": "backend/src/app/v1/cms/posts/[id]/publish/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/cms/posts/[id]/publish",
+      "source": "backend/src/app/v1/cms/posts/[id]/publish/route.ts",
+      "method": "POST",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/cms/posts/[id]/revisions/[rid]",
+      "source": "backend/src/app/v1/cms/posts/[id]/revisions/[rid]/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/cms/posts/[id]/revisions/[rid]",
+      "source": "backend/src/app/v1/cms/posts/[id]/revisions/[rid]/route.ts",
+      "method": "POST",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/cms/posts/[id]/revisions",
+      "source": "backend/src/app/v1/cms/posts/[id]/revisions/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/cms/posts/[id]/revisions",
+      "source": "backend/src/app/v1/cms/posts/[id]/revisions/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/cms/posts/[id]/unpublish",
+      "source": "backend/src/app/v1/cms/posts/[id]/unpublish/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/cms/posts/[id]/unpublish",
+      "source": "backend/src/app/v1/cms/posts/[id]/unpublish/route.ts",
+      "method": "POST",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/cms/posts/[id]",
+      "source": "backend/src/app/v1/cms/posts/[id]/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/cms/posts/[id]",
+      "source": "backend/src/app/v1/cms/posts/[id]/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/cms/posts/[id]",
+      "source": "backend/src/app/v1/cms/posts/[id]/route.ts",
+      "method": "PATCH",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/cms/posts/[id]",
+      "source": "backend/src/app/v1/cms/posts/[id]/route.ts",
+      "method": "PATCH",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/cms/posts",
+      "source": "backend/src/app/v1/cms/posts/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/cms/posts",
+      "source": "backend/src/app/v1/cms/posts/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/cms/posts",
+      "source": "backend/src/app/v1/cms/posts/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/cms/posts",
+      "source": "backend/src/app/v1/cms/posts/route.ts",
+      "method": "POST",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/cms/stats",
+      "source": "backend/src/app/v1/cms/stats/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/cms/stats",
+      "source": "backend/src/app/v1/cms/stats/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/files/[id]/content",
+      "source": "backend/src/app/v1/files/[id]/content/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/files/[id]/cover",
+      "source": "backend/src/app/v1/files/[id]/cover/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/files/[id]/preview",
+      "source": "backend/src/app/v1/files/[id]/preview/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/files/[id]",
+      "source": "backend/src/app/v1/files/[id]/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/me/applications/[track]",
+      "source": "backend/src/app/v1/me/applications/[track]/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/me/applications/[track]",
+      "source": "backend/src/app/v1/me/applications/[track]/route.ts",
+      "method": "PATCH",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/me/applications/[track]",
+      "source": "backend/src/app/v1/me/applications/[track]/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/me/coauthors/[id]",
+      "source": "backend/src/app/v1/me/coauthors/[id]/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/me/coauthors/[id]",
+      "source": "backend/src/app/v1/me/coauthors/[id]/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/me/coauthors",
+      "source": "backend/src/app/v1/me/coauthors/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/me/deletion-requests/[id]",
+      "source": "backend/src/app/v1/me/deletion-requests/[id]/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/me/deletion-requests",
+      "source": "backend/src/app/v1/me/deletion-requests/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/me/deletion-requests",
+      "source": "backend/src/app/v1/me/deletion-requests/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/me/export",
+      "source": "backend/src/app/v1/me/export/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/me/exports/[id]/download",
+      "source": "backend/src/app/v1/me/exports/[id]/download/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/me/exports",
+      "source": "backend/src/app/v1/me/exports/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/me/exports",
+      "source": "backend/src/app/v1/me/exports/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/me/files",
+      "source": "backend/src/app/v1/me/files/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/me/media/[id]/file",
+      "source": "backend/src/app/v1/me/media/[id]/file/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/me/media",
+      "source": "backend/src/app/v1/me/media/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/me/media",
+      "source": "backend/src/app/v1/me/media/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/me/notifications/preferences",
+      "source": "backend/src/app/v1/me/notifications/preferences/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/me/notifications/preferences",
+      "source": "backend/src/app/v1/me/notifications/preferences/route.ts",
+      "method": "PUT",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/me/notifications",
+      "source": "backend/src/app/v1/me/notifications/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/me/notifications",
+      "source": "backend/src/app/v1/me/notifications/route.ts",
+      "method": "PATCH",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/me/onboarding",
+      "source": "backend/src/app/v1/me/onboarding/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/me/onboarding",
+      "source": "backend/src/app/v1/me/onboarding/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/me/profile/photo",
+      "source": "backend/src/app/v1/me/profile/photo/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/me/profile/preview",
+      "source": "backend/src/app/v1/me/profile/preview/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/me/profile",
+      "source": "backend/src/app/v1/me/profile/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/me/profile",
+      "source": "backend/src/app/v1/me/profile/route.ts",
+      "method": "PATCH",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/me/publications/[id]/updates/files",
+      "source": "backend/src/app/v1/me/publications/[id]/updates/files/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/me/publications/[id]/updates",
+      "source": "backend/src/app/v1/me/publications/[id]/updates/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/me/publications/[id]/updates",
+      "source": "backend/src/app/v1/me/publications/[id]/updates/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/me/saved",
+      "source": "backend/src/app/v1/me/saved/route.ts",
+      "method": "DELETE",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/me/saved",
+      "source": "backend/src/app/v1/me/saved/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/me/saved",
+      "source": "backend/src/app/v1/me/saved/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/portal/overview",
+      "source": "backend/src/app/v1/portal/overview/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/portal/readership",
+      "source": "backend/src/app/v1/portal/readership/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/reviews/[id]",
+      "source": "backend/src/app/v1/reviews/[id]/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/reviews/[id]",
+      "source": "backend/src/app/v1/reviews/[id]/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/reviews",
+      "source": "backend/src/app/v1/reviews/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/staff/reviewers",
+      "source": "backend/src/app/v1/staff/reviewers/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/staff/reviewers",
+      "source": "backend/src/app/v1/staff/reviewers/route.ts",
+      "method": "GET",
+      "actor": "reader",
+      "status": 403
+    },
+    {
+      "path": "/v1/submissions/[id]/actions",
+      "source": "backend/src/app/v1/submissions/[id]/actions/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/submissions/[id]/coauthors",
+      "source": "backend/src/app/v1/submissions/[id]/coauthors/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/submissions/[id]/coauthors",
+      "source": "backend/src/app/v1/submissions/[id]/coauthors/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/submissions/[id]/duplicate",
+      "source": "backend/src/app/v1/submissions/[id]/duplicate/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 400
+    },
+    {
+      "path": "/v1/submissions/[id]/preview",
+      "source": "backend/src/app/v1/submissions/[id]/preview/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/submissions/[id]/publication/pdf",
+      "source": "backend/src/app/v1/submissions/[id]/publication/pdf/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/submissions/[id]/publication",
+      "source": "backend/src/app/v1/submissions/[id]/publication/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/submissions/[id]/publication",
+      "source": "backend/src/app/v1/submissions/[id]/publication/route.ts",
+      "method": "PUT",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/submissions/[id]/restore",
+      "source": "backend/src/app/v1/submissions/[id]/restore/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/submissions/[id]/reviewers/[review]/remind",
+      "source": "backend/src/app/v1/submissions/[id]/reviewers/[review]/remind/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/submissions/[id]/reviewers",
+      "source": "backend/src/app/v1/submissions/[id]/reviewers/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/submissions/[id]/versions/[version]/restore",
+      "source": "backend/src/app/v1/submissions/[id]/versions/[version]/restore/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/submissions/[id]",
+      "source": "backend/src/app/v1/submissions/[id]/route.ts",
+      "method": "DELETE",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/submissions/[id]",
+      "source": "backend/src/app/v1/submissions/[id]/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/submissions/[id]",
+      "source": "backend/src/app/v1/submissions/[id]/route.ts",
+      "method": "PATCH",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/submissions",
+      "source": "backend/src/app/v1/submissions/route.ts",
+      "method": "GET",
+      "actor": "anonymous",
+      "status": 401
+    },
+    {
+      "path": "/v1/submissions",
+      "source": "backend/src/app/v1/submissions/route.ts",
+      "method": "POST",
+      "actor": "anonymous",
+      "status": 401
+    }
+  ]
+}

@@ -1,0 +1,284 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "observedAt": "2026-10-20T05:57:49.719839+00:00",
+  "freshUntil": "2026-10-21T05:57:49.719839+00:00",
+  "localDate": "2026-10-20",
+  "environment": "isolated-local-production-builds",
+  "authority": "supplied-vector-reference-comparison-real-browser-observations-and-executable-regressions",
+  "baseRevision": "135947f10bfc1a6114d102a17a5b132560c63559",
+  "scope": "Eleven public document/enquiry screens; five new individual policy-frame verdicts. Four form frames deliberately stay Open for missing configured challenge/provider states.",
+  "acceptedFrames": [
+    "F-0ac581ba",
+    "F-50d9c587",
+    "F-60d9644b",
+    "F-8016e3b8",
+    "F-8b04dc00"
+  ],
+  "partialFrames": [
+    "F-28be1d22",
+    "F-49d67c3a",
+    "F-9d5f363b",
+    "F-bb9be7c2"
+  ],
+  "regressionFrames": [
+    "F-ac6f3231",
+    "F-b0980429"
+  ],
+  "ledgerCounts": {
+    "accepted": 22,
+    "override": 1,
+    "open": 108
+  },
+  "sourceReferences": [
+    {
+      "path": "reviews/figma-reference-exports/Public ·__cookies · Cookie Policy.svg",
+      "sha256": "e6821380624b5479449a82124e4149cc42bb0d6ba47ce0f4bce4063db7139b16"
+    },
+    {
+      "path": "reviews/figma-reference-exports/Public ·__terms · Terms of Use.svg",
+      "sha256": "f34a7579f09e6045de6df6be08874830f3547faf5d8ed0dab1d96932b1748279"
+    },
+    {
+      "path": "reviews/figma-reference-exports/Public ·__contributor-agreement · Contributor Agreement.svg",
+      "sha256": "f7d1aae6812b61a02a0f9ad65ebe5fb3cee39a485ac5f61e0e8b61e1e8f316c8"
+    },
+    {
+      "path": "reviews/figma-reference-exports/Public ·__disclaimer · Disclaimer.svg",
+      "sha256": "741a58aa95fe9ca150cac71f34a8b946f7d3536dc19c5513b150342e6efe6e19"
+    },
+    {
+      "path": "reviews/figma-reference-exports/Public ·__editorial-policy · Editorial Policy.svg",
+      "sha256": "e61a739fd50c0cac6eab24ed44cfbade25a8a3ea97525744bb5297e021e23ffd"
+    },
+    {
+      "path": "reviews/figma-reference-exports/Public ·__copyright · Copyright and Takedown.svg",
+      "sha256": "216c977b028ce035e23c521202fd51454be76dd95e6248fa269161ef871606e9"
+    },
+    {
+      "path": "reviews/figma-reference-exports/Public ·__corrections · Corrections.svg",
+      "sha256": "403c822cac73d45b013481cb42b19c5c6a7b515a30597c9e6affcd368f51519e"
+    },
+    {
+      "path": "reviews/figma-reference-exports/Public ·__contact · Contact PSF.svg",
+      "sha256": "ad324b013163eb4a558ee808988979c767a2a653afdbc50ccfd6becbfe3fff01"
+    },
+    {
+      "path": "reviews/figma-reference-exports/Public ·__advertise · Advertise With Us.svg",
+      "sha256": "a2c01a87bf4bc0090fae3fa9f60258648f4a8f7feb599c8cadf3b37b555a6225"
+    },
+    {
+      "path": "reviews/figma-reference-exports/Public ·__privacy · Privacy Policy.svg",
+      "sha256": "d640ab43c3ab6b6ffa07b9b7a8ccd321260d4a8ecf83fed70c931cecc1ac8de6"
+    },
+    {
+      "path": "reviews/figma-reference-exports/Public ·__research__peer-review · How peer review works.svg",
+      "sha256": "4a51ba0df46128b075d0aa9e3ddea20bead8cb7b6d73e0510a29e44aa735b151"
+    }
+  ],
+  "sourceFiles": [
+    {
+      "path": "backend/src/server/inbox-publication-url.ts",
+      "sha256": "6f1d383a6e9f5ca13cdf0e6692834a4a7dfdccc25fca9e1c8eb5fda5d61582e0"
+    },
+    {
+      "path": "backend/src/server/inbox.ts",
+      "sha256": "1ff6592713fe75aa59cf21bace8db88882d9707dfc5f97f8eb82fc79c8d19725"
+    },
+    {
+      "path": "frontend/src/app/(publication)/(info)/copyright/page.tsx",
+      "sha256": "2825ce4263de2fc97259cf30bff012872da9c627dd0d08b656448c147e335af3"
+    },
+    {
+      "path": "frontend/src/app/(publication)/(info)/corrections/page.tsx",
+      "sha256": "97c4aecb41e10574ef3850a4f275489e48b8f38d5ffe314db19558297d6bf6fe"
+    },
+    {
+      "path": "frontend/src/components/LegalAcknowledgement.tsx",
+      "sha256": "aeb3f7940be01931b0eb1ef4eb9e3ea7f06de39ef66f384f46600d4df4035eb4"
+    },
+    {
+      "path": "frontend/src/components/ReportButton.tsx",
+      "sha256": "471ade95d40be67f36593e35d9475983696f6527dc7d155d547dd8ed93336c2a"
+    },
+    {
+      "path": "frontend/src/components/enquiries/EnquiryForm.tsx",
+      "sha256": "3b5cc6fd7b901c1c40b95cdc5807ab988475008612a43b32994c346af9a50267"
+    },
+    {
+      "path": "frontend/src/components/enquiries/EnquiryPages.tsx",
+      "sha256": "33fcd6f5145d5c452f93240aaa7f78874009655d68c9d93811da262833d133ed"
+    },
+    {
+      "path": "frontend/src/components/enquiries/forms.css",
+      "sha256": "7cb8b6877b36aab9f20f851b4f033faabc395ec9788101d8e181222f141610cf"
+    },
+    {
+      "path": "frontend/src/components/policy/DocumentPage.tsx",
+      "sha256": "81d45365d4ed8ef7f64cde487f7f3bcd2b4c0117d60eb9212e86555df772bb61"
+    },
+    {
+      "path": "frontend/src/components/policy/PolicyToc.tsx",
+      "sha256": "ef15c5511a6773ce5d468d75cc2b205fd2cb75b69fd3f894326bc047c51a078a"
+    },
+    {
+      "path": "frontend/src/components/policy/PolicyView.tsx",
+      "sha256": "bdbe11f7ee8dfed36b77a58f0ab4194374b4eefdcc7706ec4472712f2ab0d76a"
+    },
+    {
+      "path": "frontend/src/components/policy/policy.css",
+      "sha256": "e40141f311e60050a5d2f6615f404f1099b6fa346e1da2d3d56a74de08f47a0d"
+    },
+    {
+      "path": "frontend/src/components/workspace/SettingsLeaveGuard.tsx",
+      "sha256": "999ab37a86eaae44c069e61cfdced5439443324604b4f63ecf7e6d2a02baa420"
+    },
+    {
+      "path": "frontend/src/components/workspace/WorkspaceDialog.tsx",
+      "sha256": "963e3eb27ead5a363ebd75bd779df16cf2df46efd93e74668ba0dc37b6fcee2e"
+    },
+    {
+      "path": "frontend/src/lib/navigation-guard.ts",
+      "sha256": "070e4d1618c3e95e5d971fbb5824a66f4013157e21b1f473bf8f23fbd1ebf14d"
+    },
+    {
+      "path": "frontend/src/styles/workspace-modal.css",
+      "sha256": "76a74236a32e27177ae595e90cdad863a2f3a49e2ddd3db180c8830d176ea324"
+    },
+    {
+      "path": "tests/ui-workflows.test.ts",
+      "sha256": "2b584a66f1cd0440b77c8372a6a83907dbacec757ef12c70a85c9b9153ec2ea4"
+    }
+  ],
+  "changes": [
+    "Cookie settings action has a24px prose gap,44px desktop target and48px full-width phone target",
+    "Four-column cookie table allocates readable widths, keeping labelled mobile cards and complete truthful storage inventory",
+    "Remove duplicate anchor margins; one root sticky-header allowance controls the landing position",
+    "Contents highlight follows that actual allowance and updates on resize/hash changes with listener cleanup",
+    "Long desktop contents rail is bounded and keyboard-scrollable on600px-tall screens",
+    "Policy text-link colour no longer overrides the white primary-action label",
+    "Shared enquiry labels/fields/help/errors/success use Inter without inheriting legal prose typography",
+    "Explicit form line height and48px controls align native date/select fields with all other inputs",
+    "Source32px form/section headings and26px phone headings replace viewport-dependent intermediate sizes",
+    "Correction-log empty/pagination controls use explicit interface type",
+    "Enquiry heroes use the full source width, editorial lede typography and44/48px primary targets",
+    "Contact routing-card prose uses source18px editorial type",
+    "Advertise audience/placement/process/policy/FAQ typography matches the supplied editorial scale",
+    "Placement previews use the real registry dimensions at1:5 where space permits, retain proportions when narrower, and preserve Not shown availability text",
+    "Privacy checkbox has a20px control,44px-or-larger label and linked invalid/help/error state",
+    "Public enquiries reuse the existing navigation guard for links and history instead of an incomplete unload-only duplicate listener",
+    "Shared departure dialog has an explicit action row and12px gutters on desktop/short phones",
+    "Intake accepts the exact configured PSF staging/local origin while rejecting credentials, malformed URLs, lookalikes, unrelated hosts and mismatched scheme/port"
+  ],
+  "browser": {
+    "viewports": [
+      [
+        1440,
+        1000
+      ],
+      [
+        768,
+        1024
+      ],
+      [
+        375,
+        844
+      ],
+      [
+        320,
+        500
+      ],
+      [
+        1440,
+        600
+      ]
+    ],
+    "screens": 11,
+    "checks": [
+      "No document overflow in all eleven screens at1440/768/375/320px",
+      "All four forms have48px native controls and readable phone actions; source fields and consent remain required",
+      "All four empty forms identify and focus their first invalid field with aria-invalid and linked descriptions",
+      "A filled disposable contact form left consent unchecked; submission focused the20px checkbox with red outline and its specific linked error, with no request sent",
+      "Editorial/Technical issue/Partnerships links select the correct reason and land at83.9px under the phone header",
+      "Seven settled mobile contents destinations have the matching active link at83.8–84.3px; cookie controls verified separately",
+      "Cookie dialog opens/closes with focus restoration;320x500 body scrolls independently and both bottom actions remain reachable",
+      "All13 Terms contents links reachable by keyboard in1440x600; final focused last link bottom600.09px is within pixel-rounding tolerance",
+      "FAQ keyboard expand/collapse shows19px editorial body copy",
+      "Keep editing preserves the unsent text and restores its trigger; deliberate departure navigates home; modal gutter12px and both actions fit320x500",
+      "Populated corrections log orders dated notes, links to the exact article correction record, retains12June2023 publication date, and prefills the report form",
+      "Independent Firefox desktop and320x500/touch check verifies correction-log navigation and article/report prefill; original tabs and responsive-mode state restored",
+      "Fixture cleanup leaves the honest empty log with14px Inter and no synthetic links",
+      "After cleanup a real original archive article, The Unyielding Valor: Minhas, retains26July2023 publication date; Report an error opens the correctly prefilled current form at#message with48px field"
+    ],
+    "captureDiscipline": "Mid-scroll/intermediate or stale-client observations were rejected. Settled targets and final frozen-build form/modal checks are recorded separately; unchanged reader templates retain their earlier source comparison.",
+    "incomplete": [
+      "Real configured Turnstile widget/human success",
+      "Successful configured-provider browser delivery",
+      "Full remaining108 source frames, physical devices and assistive technology",
+      "HTTPS staging performance and protected rollout"
+    ]
+  },
+  "checks": {
+    "publicTemplates": 22,
+    "documentBodyChecks": 539,
+    "publicFailureStates": [
+      {
+        "path": "/__psf_qa_missing_route__",
+        "status": 404
+      },
+      {
+        "path": "/articles/psf-qa-missing-article",
+        "status": 404
+      },
+      {
+        "path": "/cms-state/gone",
+        "status": 404,
+        "kind": "guarded-route-denial"
+      },
+      {
+        "path": "/maintenance",
+        "status": 404,
+        "kind": "guarded-route-denial"
+      }
+    ],
+    "institutionalAssertions": 91,
+    "proxyProtocolAssertions": 35,
+    "proxyRequests": 23,
+    "uiWorkflowTests": 9,
+    "sourceBoundaryPassed": true,
+    "fourAppTypechecksPassed": true,
+    "apiProductionBuildPassed": true,
+    "websiteProductionBuildPassed": true,
+    "releaseAndEvidenceControls": 13
+  },
+  "providerAcceptance": {
+    "challenge": "blocked_missing_domain_keys",
+    "successfulIntakeBrowser": "not_reached",
+    "externalDelivery": "not_reached",
+    "anonymousPrivateInbox": "denied_on_all_three_exercised_routes"
+  },
+  "referenceExceptions": [
+    "Current complete policies, In short summaries and real update/effective dates retained instead of simplified draft copy or CONFIRM placeholders",
+    "No blanket research licence, invented contacts/statistics/funding/turnaround promise, or public archive/recovery labels added",
+    "Only verified official social accounts display; current CMS copy/routes and actual registry dimensions remain authoritative",
+    "48px native inputs/phone actions and larger keyboard/touch targets intentionally exceed compact mockup controls; redundant placeholder text is not required for accessible persistent labels",
+    "Four enquiry frames remain Open because the real challenge and delivery states cannot be verified without provider setup"
+  ],
+  "fixturesCleaned": true,
+  "archiveRowsUnchanged": 421,
+  "archiveChecksumUnchanged": true,
+  "syntheticEnquiriesStored": 0,
+  "syntheticEmailStored": 0,
+  "productionChanged": false,
+  "flags": {
+    "ALLOW_INDEXING": false,
+    "NEXT_PUBLIC_SHOW_PREVIEW": false
+  },
+  "privateArtifacts": {
+    "root": "reviews/ui-audit-2026-10-20/document-intake-pass",
+    "imageCount": 84,
+    "inventorySha256": "3ff1634594acbde1256d00f148404e6c876497424872648748f8f8d864635f99",
+    "sharedInChat": false
+  },
+  "ci": "Pending this commit’s actual feature push/PR runs; no merge or deployment permitted by this receipt."
+}

@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import {publicLinkAddress,reviewLinkURL,checkEditorialLink} from '../backend/src/server/editorial-links.ts';
+let passed=0;const eq=(a:unknown,b:unknown)=>{assert.deepEqual(a,b);passed++;};
+for(const ip of ['127.0.0.1','0.0.0.0','10.3.4.5','172.16.2.1','192.168.1.2','169.254.169.254','100.100.100.200','192.0.0.7','192.0.2.1','192.88.99.1','198.18.1.1','198.51.100.1','203.0.113.2','224.0.0.1','255.255.255.255','::1','::','::ffff:127.0.0.1','fe80::1','fc00::1','2001:db8::1','2001::1','2002:7f00:1::1','3fff::1','invalid'])eq(publicLinkAddress(ip),false);
+for(const ip of ['1.1.1.1','8.8.8.8','2606:4700:4700::1111','2001:4860:4860::8888'])eq(publicLinkAddress(ip),true);
+for(const value of ['file:///etc/passwd','ftp://example.com','javascript:alert(1)','https://user:password@example.com','https://example.com:8000','https://example.com/'+ 'a'.repeat(2000),'malformed'])eq(reviewLinkURL(value),null);
+eq(reviewLinkURL('https://example.com/source#section')?.href,'https://example.com/source');
+for(const url of ['http://127.0.0.1','http://2130706433','http://0x7f000001','http://[::1]','http://[::ffff:127.0.0.1]','http://169.254.169.254','http://10.0.0.1','http://user:password@example.com'])eq((await checkEditorialLink(url)).state,'blocked');
+const receipt={at:new Date().toISOString(),passed,scope:'Private/reserved/link-local/mapped/tunnel address denial, public IPv4/IPv6, safe protocols/ports/credentials, no local network requests, bounded explicit source checks.'};await fs.writeFile('../docs/platform-v1/editorial-link-verification.json',JSON.stringify(receipt,null,2)+'\n');console.log(JSON.stringify(receipt));

@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "checks": 83,
+  "archiveRowsUnchanged": 421,
+  "archiveChecksumUnchanged": true,
+  "coverage": [
+    "55 permissions",
+    "anonymous / reader denial",
+    "mandatory MFA",
+    "stale role version",
+    "role separation",
+    "self privilege guard",
+    "session revocation",
+    "OTP pre-account / attempts / resend / replay",
+    "application return and resubmission",
+    "approval grants only selected track",
+    "personal data export",
+    "contributor type restrictions",
+    "invitation resend and single-use",
+    "MFA enrolment and recovery replay denial",
+    "incomplete application draft",
+    "invitation reset bypass denial",
+    "reset validation preserves token",
+    "concurrent reset single-use and session revocation",
+    "archive full-row checksum"
+  ],
+  "checkedAt": "2026-10-18T18:37:29.454225+00:00",
+  "mode": "isolated local development API4011",
+  "productionChanged": false
+}

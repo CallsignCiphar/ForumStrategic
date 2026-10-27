@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "checkedAt": "2026-10-21T01:06:19.929968+00:00",
+  "environment": "isolated-local production builds",
+  "baseRevision": "0c1def67cdb1ee7b5709fd964af1bfd572e3ad98",
+  "suites": [
+    {
+      "suite": "lifecycle",
+      "checks": 720,
+      "passed": true,
+      "localLog": "/tmp/psf-research-stable-labels-lifecycle-api.log",
+      "logSha256": "085492302c617fcbff349a1711fddedfd78d38011f31aeb3212b0f91e32fe6e3"
+    },
+    {
+      "suite": "reviewer-overview-list",
+      "checks": 190,
+      "passed": true,
+      "localLog": "/tmp/psf-research-final-overview-api.log",
+      "logSha256": "1f301caa78bb1c8f5d349198768eeac9d14d77bb8beacbc52e98ba05a126e907"
+    },
+    {
+      "suite": "private-documents",
+      "checks": 144,
+      "passed": true,
+      "localLog": "/tmp/psf-private-preview-documents-api.log",
+      "logSha256": "6a27fa1cb63ce4140a59eccd45e95f59860f66c3f06fc3e8cd6a45bffed90b2e"
+    },
+    {
+      "suite": "identity-preview-regression",
+      "checks": 93,
+      "passed": true,
+      "localLog": "/tmp/psf-private-preview-identity-regression.log",
+      "logSha256": "3076db1a821708d743bf24aa5000fa202dbd757bc3fca771343ef3b08557db37"
+    },
+    {
+      "suite": "large-upload-ingress",
+      "checks": 24,
+      "passed": true,
+      "localLog": "/tmp/psf-upload-ingress-api.log",
+      "logSha256": "8d0c3dcd599036419b4c1e2868a6b4c0a61098a43379b6e49c61bb39ac3fb53c"
+    },
+    {
+      "suite": "submission-reference",
+      "checks": 27,
+      "passed": true,
+      "localLog": "/tmp/psf-submission-reference-api.log",
+      "logSha256": "bdc474a4bcff5ab45e7af2a2d8d916f07caf7ab1870d5219dade369de71b29fe"
+    },
+    {
+      "suite": "scoped-ranking",
+      "checks": 77,
+      "passed": true,
+      "localLog": "/tmp/psf-library-ranking-api.log",
+      "logSha256": "7e9d99675e3a8fc396520afc1e325489a3c319a8ba54c21e031f7cab8f2b5479"
+    },
+    {
+      "suite": "rendered-publications",
+      "checks": 98,
+      "passed": true,
+      "localLog": "/tmp/psf-publication-reading-http-final.log",
+      "logSha256": "43217d76519f79a7fa75b17ac2089c37d730cfdf1238722809624b15f5676534"
+    },
+    {
+      "suite": "private-readers",
+      "checks": 45,
+      "passed": true,
+      "localLog": "/tmp/psf-reader-final-private-api.log",
+      "logSha256": "37160e40639e7c79c2faa82d6c43c8876d6ece8120eacad2f94b9555dfb2b461"
+    },
+    {
+      "suite": "protected-receipts",
+      "checks": 82,
+      "passed": true,
+      "localLog": "/tmp/psf-reader-final-receipts-api.log",
+      "logSha256": "2cf9b0bd0a33bcba9814f25b28555a38f1c2e0e16a4b0747d85df9f75e1baf46"
+    },
+    {
+      "suite": "notifications",
+      "checks": 86,
+      "passed": true,
+      "localLog": "/tmp/psf-notifications-source-api.log",
+      "logSha256": "6f2df223146d6533c1b975f76cccc206bd155eeb2ab02fbb3e4c8b4b45881102"
+    },
+    {
+      "suite": "security-notices",
+      "checks": 120,
+      "passed": true,
+      "localLog": "/tmp/psf-security-notices-cleanup-final-api.log",
+      "logSha256": "aefb478c704f045bc1debb01d34f4cbd6586b4580dd9848e1c67f03faaba62bb"
+    }
+  ],
+  "sharedChecks": {
+    "workflowTests": 10,
+    "requestBody": 12,
+    "profileProjection": 30,
+    "analyticsSummaryGeometry": 62
+  },
+  "archiveRoutes": {
+    "pages": 473,
+    "originalArticleUrls": 421,
+    "passed": true,
+    "localLog": "/tmp/psf-public-source-final-routes.log"
+  },
+  "allFourAppTypes": true,
+  "websiteProductionBuild": true,
+  "apiProductionBuild": true,
+  "legacyPortalAndCmsBuilds": "Previously verified in the same source phase after52MB ingress change; no later legacy source change",
+  "sourceArtifactBoundary": true,
+  "fixtureCleanup": {
+    "researchPublic": "research-public-fixture-cleanup-verification.json",
+    "notificationGenerations": 2,
+    "exactCurrentSecurityTestMessagesRemoved": 13,
+    "applicationFixtures": "Two owned groups remain active solely for the next implementation/QA phase"
+  },
+  "designFrames": {
+    "accepted": 98,
+    "intentionalOverride": 1,
+    "open": 32
+  },
+  "productionChanged": false,
+  "indexingEnabled": false,
+  "previewEnabled": false,
+  "limitations": [
+    "These are scoped local code/API/native checks, not whole-platform production acceptance.",
+    "Real provider delivery, remaining32 individual frames, native final credential/legal actions, device/assistive/engine/performance/staging/release controls remain separate.",
+    "Old security-test run without QA_WEB_MODE failed because it requested development cookie names against a production build; the correctly configured current120-check suite passes and its messages are removed."
+  ]
+}

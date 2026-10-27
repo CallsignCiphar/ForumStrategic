@@ -1,8 +1,10 @@
+import {securityPolicy,sessionPolicyActive,networkPolicyAllows} from "./platform-config";
 import { and, eq, gt, isNull, sql } from "drizzle-orm";
 import { db, schema } from "@/db/client";
 import { randomToken, sha256 } from "./crypto";
-import { clientIp, forbidden, unauthorized } from "./http";
-import { isStaff, type Permission, permissionsFor, type Role } from "./permissions";
+import { clientIp, forbidden, unauthorized, HttpError } from "./http";
+import { isStaff, type Permission, type Role } from "./permissions";
+import { accessFor } from "./access";
 
 const PROD = process.env.NODE_ENV === "production";
 /**
@@ -15,8 +17,10 @@ export const COOKIE = !PROD ? "psf_session" : COOKIE_DOMAIN ? "__Secure-psf_sess
 const DAY = 86_400_000;
 
 export type AuthUser = {
-  id: string; email: string; name: string; status: string; emailVerified: boolean; mfaEnabled: boolean;
+  requestIp?:string; adminRequest?:boolean;
+  id: string; email: string; name: string; status: string; emailVerified: boolean; emailDeliveryIssue?:string|null; mfaEnabled: boolean; mfaResetRequired: boolean; mfaRecoveryPending?: boolean;
   roles: Role[]; permissions: Set<Permission>; sessionId: string; mfaPassed: boolean;
+  platformRoles: { id: string; key: string; name: string; rank: number; color?:string }[]; rank: number; mfaRequired: boolean;
 };
 
 function cookieHeader(value: string, maxAgeSec: number) {
@@ -24,14 +28,16 @@ function cookieHeader(value: string, maxAgeSec: number) {
 }
 export const clearCookie = () => cookieHeader("", 0);
 
-/** Staff sessions are short (12h, 1h idle); readers stay signed in for 30 days (7d idle). */
-export async function createSession(req: Request, userId: string, roles: Role[], mfaPassed: boolean) {
+/** Staff sessions are short (8h, 1h idle); readers stay signed in for 30 days (7d idle). */
+export async function createSession(req: Request, userId: string, roles: Role[], mfaPassed: boolean, remember = false, executor: Pick<typeof db, "select" | "insert"> = db, browserKeyHash?: string) {
   const token = randomToken();
-  const staff = isStaff(roles);
-  const life = staff ? DAY / 2 : 30 * DAY;
-  const idle = staff ? 3_600_000 : 7 * DAY;
-  await db.insert(schema.sessions).values({
-    userId, tokenHash: sha256(token), mfaPassed,
+  const access = await accessFor(userId, roles, executor);
+  const staff = isStaff(roles) || access.staff;
+  const policy=await securityPolicy(executor);
+  const life=staff?policy.staffSessionHours*3_600_000:Math.min(remember?policy.readerSessionDays*DAY:DAY/2,policy.readerSessionDays*DAY);
+  const idle=Math.min(life,staff?policy.staffIdleMinutes*60_000:policy.readerIdleDays*DAY);
+  await executor.insert(schema.sessions).values({
+    userId, tokenHash: sha256(token), mfaPassed, browserKeyHash,
     expiresAt: new Date(Date.now() + life), idleExpiresAt: new Date(Date.now() + idle),
     ip: clientIp(req), userAgent: req.headers.get("user-agent")?.slice(0, 300) ?? null,
   });
@@ -41,12 +47,9 @@ export async function createSession(req: Request, userId: string, roles: Role[],
 function tokenFrom(req: Request) {
   const auth = req.headers.get("authorization");
   if (auth?.startsWith("Bearer ")) return auth.slice(7).trim();
-  const raw = req.headers.get("cookie") ?? "";
-  for (const part of raw.split(";")) {
-    const [k, ...v] = part.trim().split("=");
-    if (k === COOKIE) return decodeURIComponent(v.join("="));
-  }
-  return null;
+  const parts=(req.headers.get("cookie")||"").split(";").map(v=>v.trim()).filter(v=>v.split("=")[0]===COOKIE);
+  if(parts.length!==1)return null;
+  try{return decodeURIComponent(parts[0].slice(COOKIE.length+1));}catch{return null;}
 }
 
 export async function getUser(req: Request): Promise<AuthUser | null> {
@@ -65,14 +68,19 @@ export async function getUser(req: Request): Promise<AuthUser | null> {
   if (u.status === "suspended" && (!u.suspendedUntil || u.suspendedUntil > now)) return null;
   const roleRows = await db.select({ role: schema.userRoles.role }).from(schema.userRoles).where(eq(schema.userRoles.userId, u.id));
   const roles = (["reader", ...roleRows.map((r) => r.role)] as Role[]).filter((r, i, a) => a.indexOf(r) === i);
+  const access = await accessFor(u.id, roles);
+  const policy=await securityPolicy(),staff=isStaff(roles)||access.staff;
+  const maxIdle=staff?policy.staffIdleMinutes*60_000:policy.readerIdleDays*DAY;
+  if(!sessionPolicyActive(s,staff,policy,now.getTime()))return null;
   // Slide the idle window at most once a minute.
   if (now.getTime() - s.lastSeenAt.getTime() > 60_000) {
-    const idle = isStaff(roles) ? 3_600_000 : 7 * DAY;
-    await db.update(schema.sessions).set({ lastSeenAt: now, idleExpiresAt: new Date(now.getTime() + idle) }).where(eq(schema.sessions.id, s.id));
+    const idle = maxIdle;
+    await db.update(schema.sessions).set({ lastSeenAt: now, idleExpiresAt: new Date(Math.min(s.expiresAt.getTime(),now.getTime() + idle)) }).where(eq(schema.sessions.id, s.id));
   }
   return {
-    id: u.id, email: u.email, name: u.name, status: u.status, emailVerified: !!u.emailVerifiedAt, mfaEnabled: u.mfaEnabled,
-    roles, permissions: permissionsFor(roles), sessionId: s.id, mfaPassed: s.mfaPassed,
+    requestIp:clientIp(req),adminRequest:/^\/v1\/(admin|cms)(\/|$)/.test(new URL(req.url).pathname),
+    id: u.id, email: u.email, name: u.name, status: u.status, emailVerified: !!u.emailVerifiedAt,emailDeliveryIssue:u.emailDeliveryIssue, mfaEnabled: u.mfaEnabled, mfaResetRequired:u.mfaResetRequired, mfaRecoveryPending:!!u.mfaRecoveryReceiptHash,
+    roles, permissions: access.permissions, platformRoles: access.platformRoles, rank: access.rank, mfaRequired: access.mfaRequired, sessionId: s.id, mfaPassed: s.mfaPassed,
   };
 }
 
@@ -80,8 +88,13 @@ export async function getUser(req: Request): Promise<AuthUser | null> {
 export async function requireUser(req: Request, perm?: Permission): Promise<AuthUser> {
   const u = await getUser(req);
   if (!u) throw unauthorized();
+  if(!networkPolicyAllows(u.requestIp||"unknown",!!u.adminRequest,await securityPolicy()))throw forbidden("This network is not permitted for this request.");
   if (u.mfaEnabled && !u.mfaPassed) throw unauthorized("Two-factor verification required.");
+  if(u.mfaRecoveryPending&&!new Set(["/v1/auth/me","/v1/auth/mfa/recovery-codes","/v1/auth/mfa/recovery-codes/confirm","/v1/auth/sessions","/v1/auth/logout"]).has(new URL(req.url).pathname))throw new HttpError(403,"mfa_setup_required","Save and confirm your recovery codes in Account before continuing.");
+  if(u.mfaResetRequired&&!u.mfaEnabled&&!new Set(["/v1/auth/mfa/setup","/v1/auth/mfa/enable","/v1/auth/sessions","/v1/auth/logout"]).has(new URL(req.url).pathname))throw new HttpError(403,"mfa_setup_required","Enrol a new authenticator in Account before continuing.");
+  if (u.mfaRequired && !u.mfaEnabled && /^\/v1\/(admin|cms|submissions|reviews|staff|portal|files|me\/(?:media|files|notifications|exports?|deletion-requests|onboarding|coauthors))(\/|$)/.test(new URL(req.url).pathname)) throw new HttpError(403,"mfa_setup_required","Set up two-factor authentication in Account before opening this workspace.");
   if (perm && !u.permissions.has(perm)) throw forbidden();
+  if (perm && !["account.self", "content.report", "library.save"].includes(perm) && u.mfaRequired && !u.mfaEnabled) throw new HttpError(403, "mfa_setup_required", "Set up two-factor authentication in Account before using staff or reviewer tools.");
   return u;
 }
 
@@ -94,5 +107,5 @@ export async function revokeAllSessions(userId: string, exceptId?: string) {
 }
 
 export function publicUser(u: AuthUser) {
-  return { id: u.id, email: u.email, name: u.name, emailVerified: u.emailVerified, mfaEnabled: u.mfaEnabled, roles: u.roles, permissions: [...u.permissions] };
+  return { id: u.id, email: u.email, name: u.name, emailVerified: u.emailVerified,emailDeliveryIssue:u.emailDeliveryIssue??null, mfaEnabled: u.mfaEnabled, mfaResetRequired:u.mfaResetRequired,mfaRecoveryPending:!!u.mfaRecoveryPending, mfaRequired: u.mfaRequired, platformRoles: u.platformRoles, roles: u.roles, permissions: [...u.permissions] };
 }

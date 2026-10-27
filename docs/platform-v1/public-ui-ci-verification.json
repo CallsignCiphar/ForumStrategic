@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-10-19T21:17:17.134437+00:00",
+  "sourceRevision": "f7cf79015bec8b1058d0b4a9e503a5c89247bf3f",
+  "scope": "Actual push/PR CI of the public-shell/research checkpoint; later catalogue changes need their own CI",
+  "passed": true,
+  "productionChanged": false,
+  "runs": [
+    {
+      "id": 39324641766,
+      "event": "push",
+      "conclusion": "success",
+      "url": "https://github.com/yaseenayub97/ForumStrategic/actions/runs/39324641766",
+      "jobs": [
+        {
+          "id": 118307191856,
+          "name": "containers (cms)",
+          "conclusion": "success"
+        },
+        {
+          "id": 118307192103,
+          "name": "containers (backend)",
+          "conclusion": "success"
+        },
+        {
+          "id": 118307192162,
+          "name": "verify",
+          "conclusion": "success"
+        },
+        {
+          "id": 118307192203,
+          "name": "containers (portal)",
+          "conclusion": "success"
+        },
+        {
+          "id": 118307192267,
+          "name": "containers (frontend)",
+          "conclusion": "success"
+        },
+        {
+          "id": 118309178110,
+          "name": "PSF required checks",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 39324653709,
+      "event": "pull_request",
+      "conclusion": "success",
+      "url": "https://github.com/yaseenayub97/ForumStrategic/actions/runs/39324653709",
+      "jobs": [
+        {
+          "id": 118307229678,
+          "name": "verify",
+          "conclusion": "success"
+        },
+        {
+          "id": 118307229742,
+          "name": "containers (portal)",
+          "conclusion": "success"
+        },
+        {
+          "id": 118307229821,
+          "name": "containers (frontend)",
+          "conclusion": "success"
+        },
+        {
+          "id": 118307229824,
+          "name": "containers (cms)",
+          "conclusion": "success"
+        },
+        {
+          "id": 118307229879,
+          "name": "containers (backend)",
+          "conclusion": "success"
+        },
+        {
+          "id": 118309275450,
+          "name": "PSF required checks",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ]
+}

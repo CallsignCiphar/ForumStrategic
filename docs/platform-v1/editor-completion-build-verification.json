@@ -1,0 +1,15 @@
+{
+  "checkedAt": "2026-10-19T03:52:08.995383+00:00",
+  "typecheck": {
+    "allFourApps": "passed",
+    "log": "/tmp/psf-editor-completion-types.log"
+  },
+  "build": {
+    "allFourApps": "passed",
+    "log": "/tmp/psf-editor-completion-all-builds.log"
+  },
+  "sourceBoundary": "passed",
+  "browser": "editor-metadata-browser-verification.json",
+  "productionChanged": false,
+  "indexingEnabled": false
+}

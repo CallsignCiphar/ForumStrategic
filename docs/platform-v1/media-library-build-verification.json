@@ -1,0 +1,38 @@
+{
+  "date": "2026-10-18",
+  "typechecks": {
+    "backend": "passed",
+    "frontend": "passed",
+    "portal": "passed",
+    "cms": "passed"
+  },
+  "builds": {
+    "backend": "passed",
+    "frontend": "passed",
+    "cms": "passed"
+  },
+  "flags": {
+    "ALLOW_INDEXING": false,
+    "NEXT_PUBLIC_SHOW_PREVIEW": false
+  },
+  "suites": {
+    "imageProcessing": 347,
+    "mediaLibrary": 250,
+    "newsroom": 155,
+    "pageCms": 272,
+    "expandedPages": 418,
+    "taxonomy": 184,
+    "submissionValidation": 257,
+    "editorial": 92,
+    "lifecycle": 454,
+    "researchPublication": 93,
+    "scheduling": 116,
+    "publicFreshness": 206
+  },
+  "notes": [
+    "Affected test fixtures now supply independently valid card/cover images and credits; existing validation was not weakened.",
+    "Final website and CMS builds include the shared uploader and mobile footer correction.",
+    "Browser fixtures cleaned;421 archive rows and checksum unchanged."
+  ],
+  "productionChanged": false
+}

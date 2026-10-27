@@ -1,0 +1,91 @@
+{
+  "at": "2026-10-19T03:40:58.339869+00:00",
+  "passed": true,
+  "suites": [
+    {
+      "suite": "editor-metadata-api",
+      "exitCode": 0,
+      "seconds": 4.9,
+      "privateLog": "/tmp/psf-artwork-final-editor-metadata-api.log",
+      "checks": 134
+    },
+    {
+      "suite": "submission-validation-api",
+      "exitCode": 0,
+      "seconds": 6.8,
+      "privateLog": "/tmp/psf-artwork-final-submission-validation-api.log",
+      "checks": 257
+    },
+    {
+      "suite": "manuscript-editing-api",
+      "exitCode": 0,
+      "seconds": 2.7,
+      "privateLog": "/tmp/psf-artwork-final-manuscript-editing-api.log",
+      "checks": 106
+    },
+    {
+      "suite": "publication-editing-api",
+      "exitCode": 0,
+      "seconds": 4.9,
+      "privateLog": "/tmp/psf-artwork-final-publication-editing-api.log",
+      "checks": 185
+    },
+    {
+      "suite": "media-library-api",
+      "exitCode": 0,
+      "seconds": 4.4,
+      "privateLog": "/tmp/psf-artwork-final-media-library-api.log",
+      "checks": 263
+    },
+    {
+      "suite": "scheduling-api",
+      "exitCode": 0,
+      "seconds": 9.1,
+      "privateLog": "/tmp/psf-artwork-final-scheduling-api.log",
+      "checks": 130
+    },
+    {
+      "suite": "newsroom-api",
+      "exitCode": 0,
+      "seconds": 32.8,
+      "privateLog": "/tmp/psf-artwork-final-newsroom-api.log",
+      "checks": 155
+    },
+    {
+      "suite": "lifecycle-api",
+      "exitCode": 0,
+      "seconds": 19.4,
+      "privateLog": "/tmp/psf-artwork-final-lifecycle-api.log",
+      "checks": 707
+    },
+    {
+      "suite": "editorial-preview-api",
+      "exitCode": 0,
+      "seconds": 2.6,
+      "privateLog": "/tmp/psf-artwork-final-editorial-preview-api.log",
+      "checks": 124
+    },
+    {
+      "suite": "share-api",
+      "exitCode": 0,
+      "seconds": 6.5,
+      "privateLog": "/tmp/psf-artwork-final-share-api.log",
+      "checks": 186
+    },
+    {
+      "suite": "image-cache",
+      "exitCode": 0,
+      "seconds": 0.6,
+      "privateLog": "/tmp/psf-artwork-final-image-cache.log",
+      "checks": 32
+    },
+    {
+      "suite": "security-headers",
+      "exitCode": 0,
+      "seconds": 1.8,
+      "privateLog": "/tmp/psf-artwork-final-security-headers.log",
+      "checks": 242
+    }
+  ],
+  "productionChanged": false
+}

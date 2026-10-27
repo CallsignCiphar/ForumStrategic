@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "checks": 19,
+  "authors": 3,
+  "archiveRowsUnchanged": 421,
+  "productionChanged": false,
+  "coverage": [
+    "all original archive byline pages resolve",
+    "same-slug account without publication ownership cannot claim archive identity/details",
+    "original bibliography and publication counts preserved"
+  ]
+}

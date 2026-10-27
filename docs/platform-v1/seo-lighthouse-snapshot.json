@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "authority": "Native Chrome DevTools Lighthouse report inspected through CUA accessibility text",
+  "observedAt": "2026-10-21T19:29:38+00:00",
+  "freshUntil": "2026-10-22T19:29:38+00:00",
+  "confidence": "high for the observed point-in-time counts only",
+  "environment": "isolated-local",
+  "page": "Home at http://www.localhost:3001/",
+  "lighthouseVersion": "13.4.1",
+  "chromiumVersion": "155.0.0.0",
+  "mode": "snapshot",
+  "deviceLabel": "Emulated Moto G Power",
+  "capturedLocal": "22 October 2026, 00:29 (Asia/Karachi)",
+  "results": {
+    "accessibility": {
+      "passed": 30,
+      "applicable": 30
+    },
+    "bestPractices": {
+      "passed": 4,
+      "applicable": 4
+    },
+    "seo": {
+      "passed": 6,
+      "applicable": 6
+    }
+  },
+  "seoChecks": [
+    "Document has a title element",
+    "Document has a meta description",
+    "Links have descriptive text",
+    "Links are crawlable",
+    "robots.txt is valid",
+    "Image elements have alt attributes"
+  ],
+  "scope": "Home with default public settings. A point-in-time rendered-page snapshot, not an overall navigation SEO score or whole-platform accessibility/performance acceptance. A later branding propagation refinement is covered separately by the final settings/HTTP regressions.",
+  "navigationAttempt": {
+    "accepted": false,
+    "reason": "NO_FCP",
+    "message": "The page did not paint any content; Lighthouse requested keeping the browser window in the foreground. Native capture also reported SCStreamErrorDomain -3812 and timeouts."
+  },
+  "manualStructuredDataValidationAccepted": false,
+  "fullNavigationScore": null,
+  "indexingEnabled": false,
+  "productionChanged": false
+}

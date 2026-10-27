@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "checks": 146,
+  "archiveRowsUnchanged": 421,
+  "archiveChecksumUnchanged": true,
+  "productionChanged": false,
+  "coverage": [
+    "scoped invite options without roles.view",
+    "fresh rank/grant/MFA/CSRF and in-flight revocation",
+    "role union fields, private education, professional URLs, expertise",
+    "atomic account/queue and idempotent retry",
+    "private scanned photo ownership, stage cleanup and attachment",
+    "hashed 72h single-use links, audited copy/resend/revocation",
+    "neutral deduplicated renewal without reactivation",
+    "required MFA and latest recovery receipt confirmation",
+    "recipient public opt-out and audit redaction"
+  ]
+}

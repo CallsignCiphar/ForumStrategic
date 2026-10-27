@@ -1,0 +1,34 @@
+{
+  "checkedAt": "2026-10-18T18:37:29.454225+00:00",
+  "environment": "Isolated local database; local production API4000 and website3001; in-app Chromium browser",
+  "productionChanged": false,
+  "archiveRowsUnchanged": 421,
+  "viewports": [
+    "1440x1000",
+    "375x844",
+    "320x500"
+  ],
+  "passed": [
+    "Self profile photo selects, square-crops, uploads, attaches on Save and restores focus to Change photo.",
+    "320x500 photo dialog actions remain at bottom475 with48px controls; main profile footer has equal57px controls at bottom483. No horizontal overflow.",
+    "Professional fields, expertise, private education and conditional graduation year save; invalid professional URL retains input and associates its focused error via aria-invalid/aria-describedby.",
+    "Cancel changes prompts; keep/edit and discard restoration checked; discard restores focus to first name.",
+    "Stale revision preserves typed department, disables overwriting and requires confirmation before loading the newer saved record.",
+    "A real local API outage preserves edits, focuses the error and allows a successful retry after restart.",
+    "Cancelled photo cropping leaves no false parent dirty state or lingering beforeunload warning; actual reload succeeds.",
+    "Saved preview shows public details, excludes account email and private education, uses160px desktop/120px phone avatar and3/1-column publication grid.",
+    "Publication family tabs, zero-result state and return to all work operate in browser.",
+    "Publication byline follows actual account identity while displaying approved name; a one-time username change keeps the prior URL working.",
+    "Public visibility off immediately removes photo/bio/links and preserves approved byline and published work.",
+    "Staff profile modal fits320x500 with48px actions and focuses Profile updated after save.",
+    "Application review loads current protected96px photo with24px separation and no narrow-screen overflow.",
+    "Signed-out copied private preview and application URLs redirect to sign-in without private content.",
+    "Signup optional photo is cropped into an in-memory data URL while signed out; no account needed to prepare it. Navigation guard keeps the photo; removing it permits clean navigation."
+  ],
+  "limitations": [
+    "Complete browser signup with production anti-bot/email configuration remains Q02; OTP and post-verification photo attachment were exercised by the isolated development API suite.",
+    "Cross-browser/physical-device and full live-Figma state comparison remain Q01-Q03.",
+    "Invitation photo/options integration is I02; approver badge wording remains owner decision O7."
+  ],
+  "fixtureCleanup": "All disposable users, role, article, application and photo files removed;421 archive checksum unchanged."
+}

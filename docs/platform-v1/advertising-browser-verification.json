@@ -1,0 +1,34 @@
+{
+  "checkedAt": "2026-10-18T11:25:14.935928+00:00",
+  "environment": "isolated local database; Chrome engine in-app browser; final API/website production builds",
+  "archiveRows": 421,
+  "archiveChecksumUnchanged": true,
+  "productionChanged": false,
+  "viewports": [
+    "1440x1000",
+    "375x844",
+    "320x500"
+  ],
+  "verified": [
+    "Password and MFA sign-in; viewer read-only campaign and direct-create denial",
+    "Four-step placement editing, duplicate-window prevention and bottom 48px actions",
+    "Stale-save recovery preserves edits, requires explicit discard and restores focus",
+    "Campaign list reports correct placement count and windows; calendar does not overflow its container",
+    "Analytics report empty and populated states; readable 12px phone chart labels and contained tables",
+    "Responsive creatives, mobile carousel pause/next persistence and first-party click destination",
+    "Analytics rejected: no events; accepted: visible impressions and click; withdrawn: no further events",
+    "Inline article placement after four paragraphs; wide-only sidebar; report/coverage placement",
+    "Newsroom mobile insertion after fifth displayed update including pinned records",
+    "Unavailable creative collapses; later polling restores image; scheduled expiry removes it",
+    "Advertising enquiry conversion prefills private fields and retains original enquiry link after save",
+    "Private PDF download, rendered two-page report, repeated table headers and readable extracted text",
+    "Final production SSR confirms ads.view-only controls exclude downloads; ads.export plus ads.view permits them; outsider and signed-out copied URLs denied"
+  ],
+  "evidenceDirectory": "/Users/yaseenayub/Documents/ChatGPT/Forumstrategic.com/reviews/platform-qa-2026-10-18",
+  "limitations": [
+    "Figma advertising staff frames listed UNDELIVERED; comparison uses FRD12.13/15 and supplied shared tokens",
+    "Lost-response recovery API/idempotency tested; a browser-level dropped-success-response simulation remains part of Q02",
+    "Physical-device, Safari/Firefox, full reduced-motion browser suite and whole-platform release gates remain Q01-Q03",
+    "PDF uses the supplied English design typeface; unsupported glyphs produce a clear error with CSV alternative rather than missing text"
+  ]
+}

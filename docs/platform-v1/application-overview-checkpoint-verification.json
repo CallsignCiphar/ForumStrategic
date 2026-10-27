@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "checkedAt": "2026-10-21T03:52:47.405716+00:00",
+  "freshUntil": "2026-10-22T03:52:47.405716+00:00",
+  "baseRevision": "323a9e356a03ab7c8a45982b90c61fe371beb381",
+  "environment": "isolated-local production builds",
+  "suites": [
+    {
+      "suite": "editing",
+      "checks": 167,
+      "passed": true,
+      "localLog": "/tmp/psf-application-final-editing.log",
+      "logSha256": "d0749eb3ef919ba05ba70577384cfb51c60197d483266e783825442838afa040"
+    },
+    {
+      "suite": "review",
+      "checks": 93,
+      "passed": true,
+      "localLog": "/tmp/psf-application-final-review.log",
+      "logSha256": "c68abdf576d48bb6847a954911400142209226591bc416833c607e83d0741e95"
+    },
+    {
+      "suite": "sample",
+      "checks": 109,
+      "passed": true,
+      "localLog": "/tmp/psf-application-final-sample.log",
+      "logSha256": "1e54e2b9ae9b637fe197fee8b817da10ef7f3d7e319131049474f5dfa3fa0566"
+    },
+    {
+      "suite": "files",
+      "checks": 49,
+      "passed": true,
+      "localLog": "/tmp/psf-application-final-files.log",
+      "logSha256": "8c6fa973f2fb31c0685e77b84b490e9e748f361980424ee2a00425bd62fcd334"
+    },
+    {
+      "suite": "roles",
+      "checks": 71,
+      "passed": true,
+      "localLog": "/tmp/psf-application-final-roles.log",
+      "logSha256": "46baae0e8808712fc0d04ccf0bc21179f71ecfc972a2b272dcb1a791a4b56e80"
+    },
+    {
+      "suite": "profiles",
+      "checks": 166,
+      "passed": true,
+      "localLog": "/tmp/psf-application-final-profiles.log",
+      "logSha256": "05d3fc8d1d0120c97f8dfae4d7dfb7b4f600515ef633db2f3da55ed01d9c7ac4"
+    },
+    {
+      "suite": "restrictions",
+      "checks": 139,
+      "passed": true,
+      "localLog": "/tmp/psf-application-final-restrictions.log",
+      "logSha256": "abc6f2e5edbf5ab9a85e9ba3fe50eeb0cce3dae128d63cbdaf8d026733ba8e55"
+    },
+    {
+      "suite": "overview",
+      "checks": 195,
+      "passed": true,
+      "localLog": "/tmp/psf-application-final-overview.log",
+      "logSha256": "4ad43837522910e77eaa7b12db6bf19ad6adc77fc302e1d9c6b7a2b0c13d2078"
+    },
+    {
+      "suite": "notifications",
+      "checks": 86,
+      "passed": true,
+      "localLog": "/tmp/psf-application-final-notifications.log",
+      "logSha256": "cecabccf22cae30c5224eb7ece83f97a614a9d09b21f394d9cba5fe418f796ac"
+    }
+  ],
+  "totalAssertions": 1075,
+  "allFourAppTypes": true,
+  "websiteProductionBuild": true,
+  "apiProductionBuild": true,
+  "publicRoutes": {
+    "checkedAt": "2026-10-21T03:50:52.029928+00:00",
+    "mode": "local production build",
+    "source": "recursive sitemap index, current CMS template registry and all original article URLs",
+    "pages": 473,
+    "originalArticleUrls": 421,
+    "passed": true,
+    "failures": [],
+    "productionChanged": false
+  },
+  "ownedCleanup": "application-browser-fixture-cleanup-verification.json",
+  "overviewCleanup": "overview-browser-fixture-cleanup-verification.json",
+  "designFrames": {
+    "accepted": 104,
+    "intentionalOverride": 1,
+    "open": 26
+  },
+  "limitations": [
+    "No final native credential/MFA enrolment, binding policy/COI, new security-sensitive grant or permanent-ban browser action is claimed.",
+    "Remaining26 individual states, real providers, physical devices/assistive/other engine/HTTPS performance and staging/release remain separate.",
+    "One final runner used a nonexistent overview test filename and stopped after seven passing suites; the correct overview195 and notifications86 ran separately and pass.",
+    "One read-only cleanup verifier passed row/file checks then used an extra SQL parameter on its fault-lock query; the corrected complete independent receipt passes. No data change resulted from the failed query."
+  ],
+  "productionChanged": false,
+  "indexingEnabled": false,
+  "previewEnabled": false
+}

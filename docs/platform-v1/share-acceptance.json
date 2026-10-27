@@ -1,0 +1,32 @@
+{
+  "checkedAt": "2026-10-18T23:18:41.716048+00:00",
+  "scope": "P06 share cards, editor artwork, current-public visibility and responsive workflow",
+  "localOnly": true,
+  "apiAssertions": 186,
+  "regressions": {
+    "protectedPreview": 124,
+    "publicationEditing": 177,
+    "mediaLibrary": 250,
+    "publicFreshness": 206,
+    "search": 297
+  },
+  "builds": {
+    "fourTypechecks": "passed",
+    "api": "passed",
+    "website": "passed"
+  },
+  "browser": {
+    "desktop": "1280x720: actual upload/scan/select/save; automatic restore; stale version retained and focused reload; real API outage and successful retry; Close restores trigger",
+    "phones": "320x500 and375x500: current artwork, scrolling dialog body,48px bottom actions separated by12px, no horizontal content overflow",
+    "finalRecheck": "Rebuilt desktop conflict reload focuses its status; desktop footer gap12px;375px final screenshot confirms padded bottom controls"
+  },
+  "rendering": "All families, author, static/default and approved overrides are1200x630 JPEG under300000bytes; actual image pixels, scrim and long headlines checked",
+  "archiveRows": 421,
+  "archiveChecksumUnchanged": true,
+  "disposableFixturesRemoved": true,
+  "remaining": [
+    "Staging/external social crawler previews after deployment",
+    "Whole-platform Figma/cross-browser/performance gates"
+  ],
+  "productionChanged": false
+}

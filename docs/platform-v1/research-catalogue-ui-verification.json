@@ -1,0 +1,206 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "observedAt": "2026-10-19T21:17:17.134437+00:00",
+  "freshUntil": "2026-10-20T21:17:17.134437+00:00",
+  "authority": "exact-supplied-vector-and-real-browser-observation-plus-production-API-regression",
+  "environment": "isolated-local-production-builds",
+  "baseRevision": "f7cf79015bec8b1058d0b4a9e503a5c89247bf3f",
+  "scope": "Research catalogue and shared responsive filter disclosure; not full catalogue frame acceptance",
+  "sourceFiles": [
+    {
+      "path": "frontend/src/app/(publication)/research/papers/page.tsx",
+      "sha256": "cff708bafd2f47fd4620561a476654a10201430a3f97ef4d03c60176570303aa"
+    },
+    {
+      "path": "frontend/src/app/(publication)/research/research.css",
+      "sha256": "ba175a2fd1df0c30bf374e84814dce570ab44709b41b15b85c45fde34034c357"
+    },
+    {
+      "path": "frontend/src/components/BrowseFilters.tsx",
+      "sha256": "1d7e656fc29d17aeec4ecb74d659de3f1f4216cce37b8bb2134ea8cdc2be4f90"
+    },
+    {
+      "path": "frontend/src/components/PublicBrowse.tsx",
+      "sha256": "c9af639753ad672bd9f53d03f426d684780eda7f5f4a3d3a56061a348e631cd9"
+    },
+    {
+      "path": "frontend/src/styles/publication.css",
+      "sha256": "d10a00b28333fab448ef3475a684c1a5ed5215c7c01ae46638272feeb0c0fb8a"
+    }
+  ],
+  "reference": {
+    "frame": "F-e2de96e4",
+    "path": "reviews/figma-reference-exports/Public ·__research__papers · research.svg",
+    "sha256": "2b07beba78f8dbe789ad923ede41b4713a2dc9fd68f38775c047fbb2278574fe"
+  },
+  "changes": [
+    "Desktop catalogue filters expand after hydration and when crossing into desktop width; native disclosure and listener cleanup retained",
+    "Phone disclosure remains collapsible; unsent or applied values are not reset by resizing",
+    "Research-specific search/category/type labels, result headings and honest empty-state submission guidance",
+    "Existing guarded research featured source used on unfiltered page1 only; duplicates excluded from the grid",
+    "One shared editorial research-card style serves the hub and catalogue; old card variant remains used by home/author surfaces"
+  ],
+  "browser": {
+    "nativeViewports": [
+      [
+        1440,
+        900
+      ],
+      [
+        375,
+        900
+      ],
+      [
+        320,
+        500
+      ]
+    ],
+    "webKitViewport": [
+      1280,
+      720
+    ],
+    "checks": [
+      "Desktop filters visible, paper-type selector correctly labelled and6 grid cards plus1 featured item from7 disposable linked research records",
+      "Actual Policy brief form returns exactly2 policy briefs, no featured duplicate and no other type",
+      "No-match search keeps the selected type and shows research-specific recovery; Clear filters restores the featured item and6 grid cards",
+      "Result section is keyboard-focused and settles96.1px below a73px sticky header; existing scroll-padding is retained",
+      "Native320x500 disclosure,44px native fields,48px sticky full-width Apply action, native select and actual submission verified",
+      "After native submission the collapsed phone disclosure shows Filters applied,2 publications and readable matching cards",
+      "Resizing phone to1440 expands the existing form and retains Policy brief;375px editorial metadata/author/date/abstract inspected",
+      "375px research hub rechecked after relocating shared CSS; presentation unchanged",
+      "Direct malformed year shows its linked aria-invalid field description, no cards and a working clear recovery",
+      "General Latest route retains its own labels and open desktop controls; no1280px document overflow or console warnings/errors",
+      "After cleanup there are no synthetic cards; empty state links to/research/submit and noindex/nofollow remains",
+      "Native320x500/touch settings restored and only the owned native/in-app tabs closed"
+    ]
+  },
+  "apiRegression": {
+    "passed": true,
+    "checks": 95,
+    "archiveRowsUnchanged": 421,
+    "archiveChecksumUnchanged": true,
+    "productionChanged": false,
+    "coverage": [
+      "mixed public streams and real original dates",
+      "private/scheduled/future content and private institutions excluded",
+      "confirmed countries without dropping unlocated items by default",
+      "PKT day/year boundaries and leap-day validation",
+      "category descendants and aliases",
+      "literal search, public institutions, labels and topic/subtopic filters",
+      "stable bounded pagination, no duplicates and empty/error states",
+      "fresh unpublication and deleted-row guards",
+      "exact tag identity, alias/case matching, deletion, filter combinations and input bounds"
+    ]
+  },
+  "builds": {
+    "website": "passed",
+    "frontendTypes": "passed",
+    "otherThreeApps": "unchanged from accepted f7cf790 CI",
+    "logs": [
+      {
+        "privatePath": "/tmp/psf-catalogue-site-build.log",
+        "sha256": "a6e1f76d3ea3c1c582d55b792b59a55412b26bbcfd3da1fe05b0e6380064ed5f"
+      },
+      {
+        "privatePath": "/tmp/psf-catalogue-types.log",
+        "sha256": "9b0a2e4d80b9685c9350efa02098d3657529e9caddd96b17488eb13d9af09e63"
+      },
+      {
+        "privatePath": "/tmp/psf-catalogue-browse-api.log",
+        "sha256": "142cef43ce9af8eee628b09fae76695c0d1f05207a3421e850aa58a632c6c490"
+      },
+      {
+        "privatePath": "/tmp/psf-catalogue-fixture-cleanup.log",
+        "sha256": "30665b25005632868dca62bf019413298c47b6e01ce23091790f74b43f9ecbf7"
+      }
+    ]
+  },
+  "privateArtifacts": [
+    {
+      "privatePath": "reviews/ui-audit-2026-10-20/52-research-library-before.png",
+      "sha256": "076948d6754157329c661f78462d0ddc08c3ca3c0f746bb2af604d68a0c0edd0"
+    },
+    {
+      "privatePath": "reviews/ui-audit-2026-10-20/53-library-desktop-candidate.png",
+      "sha256": "6116fc683eb14b94675ea95b6f55abe8cdb58682b55fbb87a79d4baaa1429de9"
+    },
+    {
+      "privatePath": "reviews/ui-audit-2026-10-20/54-library-policy-filter.png",
+      "sha256": "acc03c3a0fa030f7017a355c81cd5821a2eb4889ebe232e652509f706f8a1b63"
+    },
+    {
+      "privatePath": "reviews/ui-audit-2026-10-20/55-library-no-matches.png",
+      "sha256": "de5f34726126637fcaa1688894b280e4fba1b94d55b7eb7600908c8febe746ce"
+    },
+    {
+      "privatePath": "reviews/ui-audit-2026-10-20/56-library-cleared-desktop.png",
+      "sha256": "011aee95da9daa5f993a689ce22250fa1cc4a89a6bbf5b61958bd5bef2506112"
+    },
+    {
+      "privatePath": "reviews/ui-audit-2026-10-20/57-library-320-hero-viewport.png",
+      "sha256": "cf1ab33976377d6142b6a5b191b638a56988832c06d13346527ffed5762aee45"
+    },
+    {
+      "privatePath": "reviews/ui-audit-2026-10-20/58-library-320-preserved-open-viewport.png",
+      "sha256": "a57e333edee85a83749e782936ee3f0c215f9c13462e007728de0fc31eb3f59c"
+    },
+    {
+      "privatePath": "reviews/ui-audit-2026-10-20/59-library-320-closed-viewport.png",
+      "sha256": "b2f6bc6a0f8d5c3d6a4ab2043ad8877da8b66a20823140ea548dfdf629d5d0b0"
+    },
+    {
+      "privatePath": "reviews/ui-audit-2026-10-20/60-library-320-open-viewport.png",
+      "sha256": "4785b5a48f9223016fa002b601d9e93f51ebb84a50f958408ea566d51dde6589"
+    },
+    {
+      "privatePath": "reviews/ui-audit-2026-10-20/61-library-320-fields-viewport.png",
+      "sha256": "db60509144b7b26ebd924c2412f2f72407d9dff3fb5a8f68ea8c5268f89caeb8"
+    },
+    {
+      "privatePath": "reviews/ui-audit-2026-10-20/63-library-320-filter-settled-viewport.png",
+      "sha256": "e779f26f0c3d035e0b05c08817c9724c9a81befed512ccdd325d0ee281b72754"
+    },
+    {
+      "privatePath": "reviews/ui-audit-2026-10-20/64-library-1440-filter-resize-viewport.png",
+      "sha256": "a3140199748e3a34e3e5798ee050274f2cb27ca577fd3a85dbf2d1be10a0c491"
+    },
+    {
+      "privatePath": "reviews/ui-audit-2026-10-20/65-library-375-editorial-card-viewport.png",
+      "sha256": "24817b0481113e51fe786226ce61b1f17317c15db4761739d3919066e423fe3f"
+    },
+    {
+      "privatePath": "reviews/ui-audit-2026-10-20/66-research-375-shared-style-regression-viewport.png",
+      "sha256": "4bf41aad19af959e2672656b2ed84244bed9a1a3aba35be75e5ba065195d14fd"
+    },
+    {
+      "privatePath": "reviews/ui-audit-2026-10-20/catalogue-filter-proof.json",
+      "sha256": "70859bc94c3dc9ca998d400c07fd6569b533eb32474e6f2f8e7fb9a753ff34fa"
+    },
+    {
+      "privatePath": "reviews/ui-audit-2026-10-20/catalogue-invalid-proof.json",
+      "sha256": "847befc91c78d7becc961f5161d079ec36b7b7c7c12f531d4e1e9fe043c5526b"
+    },
+    {
+      "privatePath": "reviews/ui-audit-2026-10-20/latest-catalogue-regression-proof.json",
+      "sha256": "3e1179369a12224020b6c387db627fca96863a6261d4b5e31826b1a340e9e227"
+    },
+    {
+      "privatePath": "reviews/ui-audit-2026-10-20/catalogue-clean-proof.json",
+      "sha256": "cffd671f85518044addcc5b229c241d3793781a2c73ceacad13f0a662b9e10eb"
+    }
+  ],
+  "fixturesCleaned": true,
+  "archiveRowsUnchanged": 421,
+  "archiveChecksumUnchanged": true,
+  "productionChanged": false,
+  "flags": {
+    "ALLOW_INDEXING": false,
+    "NEXT_PUBLIC_SHOW_PREVIEW": false
+  },
+  "remaining": [
+    "Full exact catalogue/featured/sidebar/source-state acceptance remains Open",
+    "Real HTTPS staging performance must assess hydration/CLS, including responsive disclosure",
+    "Remaining Q01–Q08 and owner/provider/review/staging/operations gates"
+  ]
+}

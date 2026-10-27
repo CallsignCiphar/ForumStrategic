@@ -1,12 +1,13 @@
 "use client";
 
-import type { ArticleSummary, SearchResponse } from "@psf/contracts";
+import type { SearchOverlay } from "@psf/contracts";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { ArrowRight, CloseIcon, SearchIcon } from "./Icons";
 
+import {recentSearches,rememberSearch,clearSearches} from "@/lib/search-history";
 import { SEARCH_EVENT as EVENT } from "./SearchLauncher";
 
 const SUGGESTIONS = ["Pakistan Navy", "JF-17", "Missiles", "Afghanistan", "Chawinda"];
@@ -15,17 +16,19 @@ const dateFmt = new Intl.DateTimeFormat("en-GB", { month: "short", year: "numeri
 type State =
   | { kind: "idle" }
   | { kind: "loading" }
-  | { kind: "done"; data: SearchResponse }
-  | { kind: "error" };
+  | { kind: "done"; data: SearchOverlay }
+  | { kind: "error"; message:string };
 
 export default function SearchDialog({ apiBase, autoOpen = false }: { apiBase: string; autoOpen?: boolean }) {
   const router = useRouter();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const opener = useRef<HTMLElement|null>(null);
   const listId = useId();
   const [q, setQ] = useState("");
   const [state, setState] = useState<State>({ kind: "idle" });
   const [active, setActive] = useState(-1);
+  const [recent,setRecent]=useState<string[]>([]);
   const [retry, setRetry] = useState(0);
 
   function updateQuery(value: string) {
@@ -43,6 +46,8 @@ export default function SearchDialog({ apiBase, autoOpen = false }: { apiBase: s
     const d = dialogRef.current;
     if (!d || d.open) return;
     setActive(-1);
+    setRecent(recentSearches());
+    opener.current=document.activeElement instanceof HTMLElement?document.activeElement:null;
     d.showModal();
     document.documentElement.classList.add("search-open");
     requestAnimationFrame(() => inputRef.current?.select());
@@ -51,14 +56,10 @@ export default function SearchDialog({ apiBase, autoOpen = false }: { apiBase: s
   const close = useCallback(() => {
     const d = dialogRef.current;
     if (!d?.open) return;
-    d.dataset.closing = "true";
-    const done = () => {
-      delete d.dataset.closing;
-      d.close();
-      document.documentElement.classList.remove("search-open");
-    };
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) done();
-    else setTimeout(done, 160);
+    d.close();
+    document.documentElement.classList.remove("search-open");
+    const target=opener.current?.isConnected&&opener.current.getClientRects().length?opener.current:document.querySelector<HTMLElement>('.hdr button[aria-label="Search"]');
+    target?.focus({preventScroll:true});
   }, []);
 
   useEffect(() => {
@@ -95,28 +96,30 @@ export default function SearchDialog({ apiBase, autoOpen = false }: { apiBase: s
     setState({ kind: "loading" });
     const t = setTimeout(async () => {
       try {
-        const res = await fetch(`${apiBase}/v1/search?q=${encodeURIComponent(term)}&pageSize=6`, { signal: ctl.signal });
-        if (!res.ok) throw new Error(String(res.status));
-        const data = (await res.json()) as SearchResponse;
+        const res = await fetch(`${apiBase}/v1/search?mode=overlay&q=${encodeURIComponent(term)}`, { signal: ctl.signal, cache:"no-store" });
+        if (!res.ok) throw new Error(res.status===429?"Search limit reached. Please wait a minute before trying again.":"We couldn’t load your results. Check your connection and try again.");
+        const data = (await res.json()) as SearchOverlay;
         if (!ctl.signal.aborted) { setState({ kind: "done", data }); setActive(-1); }
       } catch (err) {
-        if (!ctl.signal.aborted && (err as Error).name !== "AbortError") setState({ kind: "error" });
+        if (!ctl.signal.aborted && (err as Error).name !== "AbortError") setState({ kind: "error",message:(err as Error).message.startsWith("Search limit reached")?(err as Error).message:"We couldn’t load your results. Check your connection and try again." });
       }
-    }, 160);
+    }, 200);
     return () => {
       clearTimeout(t);
       ctl.abort();
     };
   }, [q, apiBase, retry]);
 
-  const results: ArticleSummary[] = state.kind === "done" ? state.data.items : [];
+  const results = state.kind === "done" ? state.data.groups.flatMap(group=>group.items) : [];
 
   function go(href: string) {
+    rememberSearch(q);
     close();
     router.push(href);
   }
 
   function onKeyDown(e: React.KeyboardEvent) {
+    if(e.key==="Escape"){e.preventDefault();e.stopPropagation();close();return;}
     if (e.key === "ArrowDown" && results.length) {
       e.preventDefault();
       setActive((i) => (i + 1) % results.length);
@@ -125,8 +128,8 @@ export default function SearchDialog({ apiBase, autoOpen = false }: { apiBase: s
       setActive((i) => i <= 0 ? results.length - 1 : i - 1);
     } else if (e.key === "Enter") {
       e.preventDefault();
-      if (results[active]) go(`/articles/${results[active].slug}`);
-      else if (q.trim()) go(`/search?q=${encodeURIComponent(q.trim())}`);
+      if (results[active]) go(results[active].href);
+      else if (q.trim().length>=2) go(`/search?q=${encodeURIComponent(q.trim())}`);
     }
   }
 
@@ -139,6 +142,7 @@ export default function SearchDialog({ apiBase, autoOpen = false }: { apiBase: s
         e.preventDefault();
         close();
       }}
+      onClose={()=>document.documentElement.classList.remove("search-open")}
       onClick={(e) => e.target === dialogRef.current && close()}
     >
       <div className="search-panel">
@@ -148,10 +152,11 @@ export default function SearchDialog({ apiBase, autoOpen = false }: { apiBase: s
             ref={inputRef}
             type="search"
             className="search-field"
-            placeholder="Search defence, geopolitics, history…"
+            placeholder="Search articles, reports, research, newsroom"
             value={q}
             onChange={(e) => updateQuery(e.target.value)}
-            aria-label="Search articles"
+            aria-label="Search PSF"
+            maxLength={120}
             onKeyDown={onKeyDown}
             role="combobox"
             aria-expanded={results.length > 0}
@@ -163,6 +168,7 @@ export default function SearchDialog({ apiBase, autoOpen = false }: { apiBase: s
             enterKeyHint="search"
           />
           {state.kind === "loading" && <span className="spinner" aria-hidden="true" />}
+          {q&&<button type="button" className="search-clear" aria-label="Clear search" onClick={()=>{updateQuery('');setRecent(recentSearches());inputRef.current?.focus();}}>Clear</button>}
           <button type="button" className="icon-btn search-close" onClick={close}>
             <CloseIcon size={20} />
             <span className="sr-only">Close search</span>
@@ -172,6 +178,7 @@ export default function SearchDialog({ apiBase, autoOpen = false }: { apiBase: s
         <div className="search-body">
           {state.kind === "idle" && (
             <div className="search-hint">
+              {recent.length>0&&<div className="search-recent"><div className="search-group-heading"><h2>Recent searches</h2><button type="button" onClick={()=>{clearSearches();setRecent([]);inputRef.current?.focus();}}>Clear history</button></div><ul role="list">{recent.map(term=><li key={term}><button type="button" onClick={()=>{updateQuery(term);inputRef.current?.focus();}}>{term}<ArrowRight size={16}/></button></li>)}</ul></div>}
               <p className="search-hint-title">Try searching for</p>
               <ul className="chips" role="list">
                 {SUGGESTIONS.map((s) => (
@@ -183,38 +190,27 @@ export default function SearchDialog({ apiBase, autoOpen = false }: { apiBase: s
             </div>
           )}
 
-          {state.kind === "error" && <div className="search-empty" role="alert"><p>We couldn’t load your results. Check your connection and try again.</p><button type="button" className="btn btn-outline" onClick={() => setRetry((n) => n + 1)}>Try again</button></div>}
+          {state.kind === "error" && <div className="search-empty" role="alert"><p>{state.message}</p><button type="button" className="btn btn-outline" onClick={() => {setRetry((n) => n + 1);inputRef.current?.focus();}}>Try again</button></div>}
 
           {state.kind === "done" && results.length === 0 && (
             <p className="search-empty">
-              No articles match “{state.data.query}”. Try a broader term, such as a service, region or platform.
+              No results match “{state.data.query}”. Try a broader term, such as a service, region or platform.
             </p>
           )}
 
           <p className="sr-only" role="status" aria-live="polite">{state.kind === "loading" ? "Searching…" : state.kind === "done" ? `${state.data.total} results` : ""}</p>
           <ul id={listId} className="search-results" role="listbox" aria-label="Results" hidden={!results.length}>
-            {results.map((a, i) => (
-              <li key={a.slug} id={`${listId}-${i}`} role="option" aria-selected={i === active} className="search-result">
-                <Link href={`/articles/${a.slug}`} onClick={(e) => { e.preventDefault(); go(`/articles/${a.slug}`); }} tabIndex={-1}>
-                  <span className="search-thumb">
-                    {a.image ? <Image src={a.image.url} alt="" width={96} height={64} sizes="96px" /> : <Image src="/brand/psf-emblem-64.png" alt="" width={32} height={32} />}
-                  </span>
-                  <span className="search-meta">
-                    <span className="search-kicker">{a.topic.subtopic ? `${a.topic.name} · ${a.topic.subtopic.name}` : a.topic.name} · {a.format}</span>
-                    <span className="search-title">{a.title}</span>
-                    <span className="search-date">{dateFmt.format(new Date(a.publishedAt))} · {a.author.name}</span>
-                  </span>
-                  <ArrowRight className="search-go" />
-                </Link>
-              </li>
-            ))}
+            {state.kind==='done'&&state.data.groups.map(group=><li key={group.kind} role="group" aria-labelledby={listId+'-'+group.kind}><div className="search-group-heading" id={listId+'-'+group.kind}><span>{group.label}</span><span>{group.total}</span></div><ul role="presentation">{group.items.map(a=>{const i=results.findIndex(result=>result.key===a.key);return <li key={a.key} id={`${listId}-${i}`} role="option" aria-selected={i===active} className="search-result"><Link href={a.href} prefetch={false} onClick={e=>{e.preventDefault();go(a.href);}} tabIndex={-1}>
+             <span className="search-thumb">{a.image?<Image src={a.image.url} alt="" width={96} height={64} sizes="72px"/>:<Image src="/brand/psf-emblem-64.png" alt="" width={32} height={32}/>}</span>
+             <span className="search-meta">{a.label&&<span className="search-kicker">{a.label}</span>}<span className="search-title">{a.title}</span><span className="search-date">{a.publishedAt&&<>{dateFmt.format(new Date(a.publishedAt))} · </>}{a.description}</span></span><ArrowRight className="search-go"/>
+            </Link></li>;})}</ul></li>)}
           </ul>
         </div>
 
         <div className="search-actions">
         <button type="button" className="search-dismiss" onClick={close}><CloseIcon size={18} /> Close</button>
         {q.trim().length >= 2 && <button className="search-all" type="button" onClick={() => go(`/search?q=${encodeURIComponent(q.trim())}`)}>
-          {state.kind === "done" ? `View all ${state.data.total} results` : "Search all articles"}<ArrowRight size={16} />
+          {state.kind === "done" ? `See all ${state.data.publicationTotal} publications` : "Search all publications"}<ArrowRight size={16} />
         </button>}
         </div>
         <div className="search-foot" aria-hidden="true">

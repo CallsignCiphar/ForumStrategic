@@ -1,0 +1,36 @@
+{
+  "date": "2026-10-19",
+  "environment": "local production builds",
+  "passed": true,
+  "viewports": [
+    [
+      1440,
+      900
+    ],
+    [
+      375,
+      812
+    ],
+    [
+      320,
+      500
+    ]
+  ],
+  "checks": [
+    "Author password login and existing publication\u2192update request route",
+    "Cancel dirty form offers Keep editing with initial focus",
+    "Stale publication returns conflict; entered text retained and current-record reload focused",
+    "Actual API outage retains text, freezes original payload and offers safe retry",
+    "Restarted API safe retry creates one request and focuses success",
+    "Independent editor password and TOTP sign-in",
+    "Start review records response; resolve disabled before published change",
+    "Real CMS update and publish enables resolve; original date retained",
+    "Resolved request shows immutable review and final responses; action controls removed",
+    "48px dialog footer controls remain visible at375 and320\u00d7500; no horizontal overflow",
+    "1440 desktop detail has no horizontal overflow"
+  ],
+  "archiveRows": 421,
+  "archiveChecksumUnchanged": true,
+  "fixturesRemoved": true,
+  "productionChanged": false
+}

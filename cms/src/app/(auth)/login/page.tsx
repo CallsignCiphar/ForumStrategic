@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Suspense, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { api, ApiError, PORTAL_URL } from "@/lib/api";
 import { useSession } from "@/lib/session";
 
@@ -12,6 +12,8 @@ function LoginForm() {
   const { refresh } = useSession();
   const [err, setErr] = useState<ApiError | null>(null);
   const [busy, setBusy] = useState(false);
+  const [ready, setReady] = useState(false);
+  useEffect(() => { setReady(true); }, []);
   const [mfa, setMfa] = useState(false);
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
@@ -32,12 +34,12 @@ function LoginForm() {
   }
 
   return (
-    <form className="form" onSubmit={submit} noValidate>
+    <form method="post" className="form" onSubmit={submit} noValidate>
       {err && <p className="alert alert-error" role="alert">{err.message}</p>}
       <label>Email<input type="email" name="email" autoComplete="username" required maxLength={254} /></label>
       <label>Password<input type="password" name="password" autoComplete="current-password" required maxLength={128} /></label>
       {mfa && <label>Authenticator code<input name="code" inputMode="numeric" autoComplete="one-time-code" pattern="\d{6}" maxLength={6} placeholder="6-digit code" autoFocus required /></label>}
-      <button className="btn btn-primary btn-block" type="submit" disabled={busy}>{busy ? "Signing in…" : mfa ? "Verify and sign in" : "Sign in"}</button>
+      <button className="btn btn-primary btn-block" type="submit" disabled={!ready || busy}>{busy ? "Signing in…" : mfa ? "Verify and sign in" : "Sign in"}</button>
     </form>
   );
 }

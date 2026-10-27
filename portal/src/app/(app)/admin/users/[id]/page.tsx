@@ -6,11 +6,11 @@ import { useState } from "react";
 import { ActionDialog, ErrorNote, Loading, StatusBadge } from "@/components/kit";
 import { useToast } from "@/components/Toast";
 import { Avatar, Card, PageHeader } from "@/components/ui";
-import { api, fmtDate, fmtDateTime, initials } from "@/lib/api";
+import { api, fmtDate, fmtDateTime, initials, SITE_URL } from "@/lib/api";
 import { useApi, useSession } from "@/lib/session";
 
 type Detail = {
-  user: { id: string; email: string; name: string; status: string; statusReason: string | null; suspendedUntil: string | null; emailVerifiedAt: string | null; mfaEnabled: boolean; lastLoginAt: string | null; createdAt: string; failedLogins: number; lockedUntil: string | null; roles: string[] };
+  user: { id: string; email: string; name: string; status: string; statusVersion:number; statusReason: string | null; suspendedUntil: string | null; emailVerifiedAt: string | null; mfaEnabled: boolean; lastLoginAt: string | null; createdAt: string; failedLogins: number; lockedUntil: string | null; roles: string[] };
   profile: { title: string | null; affiliation: string | null } | null;
   sessions: { id: string; lastSeenAt: string; ip: string | null; userAgent: string | null }[];
   submissions: { id: string; code: string; title: string; status: string }[];
@@ -25,7 +25,7 @@ export default function UserDetail() {
   const router = useRouter();
   const toast = useToast();
   const { data, error, reload } = useApi<Detail>(`/admin/users/${id}`);
-  const [dlg, setDlg] = useState<null | "suspend" | "ban" | "activate" | "signout" | "delete">(null);
+  const [dlg, setDlg] = useState<null | "suspend" | "activate" | "signout" | "delete">(null);
   const [days, setDays] = useState(7);
   const [err, setErr] = useState<string | null>(null);
   if (error) return <ErrorNote error={error} />;
@@ -60,9 +60,9 @@ export default function UserDetail() {
           </Card>
           <Card title="Account controls">
             <div className="actions-inline">
-              {u.status !== "active" && <button className="btn btn-primary" disabled={!outranks} onClick={() => setDlg("activate")}>Reactivate</button>}
+              {u.status === "suspended" && <button className="btn btn-primary" disabled={!outranks} onClick={() => setDlg("activate")}>Reactivate</button>}
               {u.status === "active" && <button className="btn btn-warn" disabled={!outranks || !can("users.suspend")} onClick={() => setDlg("suspend")}>Suspend</button>}
-              {u.status !== "banned" && <button className="btn btn-danger" disabled={!outranks || !can("users.ban")} onClick={() => setDlg("ban")}>Ban</button>}
+              {u.status !== "banned" && outranks && can("users.ban") && <a className="btn btn-danger" href={SITE_URL+"/admin/users/"+u.id+"#user-ban"}>Review permanent ban</a>}
               <button className="btn btn-ghost" disabled={!outranks || !can("users.sessions")} onClick={() => setDlg("signout")}>Sign out everywhere</button>
               {can("users.delete") && <button className="btn btn-text" style={{ color: "var(--red)" }} disabled={!outranks} onClick={() => setDlg("delete")}>Delete account</button>}
             </div>
@@ -98,11 +98,11 @@ export default function UserDetail() {
       </div>
 
       {dlg === "suspend" && <ActionDialog title={`Suspend ${u.name}?`} text="They’re signed out everywhere and can’t sign in until the suspension ends or you reactivate them. They receive an email with your reason." confirm="Suspend" tone="warn" needNote onClose={() => setDlg(null)}
-        onConfirm={async (reason) => { await api(`/admin/users/${u.id}/status`, { body: { status: "suspended", reason, days } }); await reload(); toast("Suspended"); }}>
+        onConfirm={async (reason) => { await api(`/admin/users/${u.id}/status`, { body: { status: "suspended",version:u.statusVersion, reason, days } }); await reload(); toast("Suspended"); }}>
         <label className="field-label">Length<select value={days} onChange={(e) => setDays(Number(e.target.value))}>{[1, 3, 7, 14, 30, 90].map((d) => <option key={d} value={d}>{d} days</option>)}</select></label>
       </ActionDialog>}
-      {dlg === "ban" && <ActionDialog title={`Ban ${u.name}?`} text="Permanent until an admin reactivates the account. Signed out everywhere." confirm="Ban account" tone="danger" needNote onClose={() => setDlg(null)} onConfirm={async (reason) => { await api(`/admin/users/${u.id}/status`, { body: { status: "banned", reason } }); await reload(); toast("Banned"); }} />}
-      {dlg === "activate" && <ActionDialog title="Reactivate this account?" confirm="Reactivate" needNote="optional" onClose={() => setDlg(null)} onConfirm={async (reason) => { await api(`/admin/users/${u.id}/status`, { body: { status: "active", reason: reason || undefined } }); await reload(); toast("Reactivated"); }} />}
+
+      {dlg === "activate" && <ActionDialog title="Reactivate this account?" confirm="Reactivate" needNote="optional" onClose={() => setDlg(null)} onConfirm={async (reason) => { await api(`/admin/users/${u.id}/status`, { body: { status: "active",version:u.statusVersion, reason: reason || undefined } }); await reload(); toast("Reactivated"); }} />}
       {dlg === "signout" && <ActionDialog title="Sign out on every device?" text="Use this if the account may be compromised." confirm="Sign out everywhere" tone="warn" onClose={() => setDlg(null)} onConfirm={async () => { await api(`/admin/users/${u.id}/sessions`, { body: {} }); await reload(); toast("Signed out everywhere"); }} />}
       {dlg === "delete" && <ActionDialog title={`Delete ${u.name}’s account?`} text="Personal data is erased. If they authored submissions, the account is anonymised instead so the editorial record stays intact. This cannot be undone." confirm="Delete permanently" tone="danger" onClose={() => setDlg(null)} onConfirm={async () => { await api(`/admin/users/${u.id}`, { method: "DELETE" }); toast("Account deleted"); router.push("/admin/users"); }} />}
     </>

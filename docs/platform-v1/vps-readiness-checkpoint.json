@@ -1,0 +1,50 @@
+{
+  "checkedAt": "2026-10-19T02:38:51.488256+00:00",
+  "scope": "Read-only SSH and installed Coolify inspection",
+  "productionChanged": false,
+  "ssh": {
+    "authenticated": true,
+    "hostKey": "User-confirmed ED25519 SHA256:G76mQBHlR+FnHqueM7SUkq9eNWbJgtQRazYwTmwwDzc",
+    "globalKnownHostsChanged": false
+  },
+  "server": {
+    "uptimeDays": 30,
+    "diskPercentUsed": 6,
+    "memoryAvailableGiB": 7.1,
+    "psfResourcesHealthy": [
+      "PostgreSQL",
+      "API",
+      "Portal",
+      "CMS",
+      "website"
+    ]
+  },
+  "coolify": {
+    "psfEnvironments": [
+      "production"
+    ],
+    "stagingProvisioned": false,
+    "contractsChecked": [
+      "Application update supports pinned commit and disabling push deployment",
+      "Application storage endpoint returns persistent_storages and file_storages arrays",
+      "Database metadata names bootstrap postgres; actual application database is psf"
+    ],
+    "controllerFixes": [
+      "Staging uses independent cluster/credentials with immutable migration role names",
+      "Database resource UUID/environment/private-health and exact connection-host guards",
+      "Installed storage response validated before deployment"
+    ],
+    "localTests": {
+      "releaseAndEvidence": 12,
+      "stagingBootstrap": 17,
+      "immutableMigrationsAppliedTwice": 66,
+      "workflowActionlint": "passed"
+    }
+  },
+  "remaining": [
+    "Actual authenticated read-only API preflight",
+    "Isolated staging resources/TLS/archive and mail catcher",
+    "GitHub protected branches/environments and actual CI container execution",
+    "Staging acceptance and cutover rehearsal"
+  ]
+}

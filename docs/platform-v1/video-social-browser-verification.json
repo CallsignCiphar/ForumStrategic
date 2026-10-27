@@ -1,0 +1,108 @@
+{
+  "checkedAt": "2026-10-18T14:29:06.646481+00:00",
+  "environment": "Local production builds, isolated psf_platform_v1 database",
+  "passed": true,
+  "observations": [
+    {
+      "check": "public channel links",
+      "icons": 2,
+      "sameAs": true
+    },
+    {
+      "check": "social before consent",
+      "embeds": 0
+    },
+    {
+      "check": "social after consent",
+      "focused": "X content",
+      "sandbox": "allow-scripts allow-popups"
+    },
+    {
+      "check": "social timeout fallback",
+      "fallback": "The post could not be loaded.Follow PSF on X ",
+      "iframes": 0
+    },
+    {
+      "check": "social withdrawn",
+      "gate": "false",
+      "iframes": 0
+    },
+    {
+      "check": "player API consent and focus",
+      "focus": "YouTube content",
+      "footer": {
+        "bottom": 487,
+        "height": 133,
+        "left": 13,
+        "right": 362,
+        "top": 354,
+        "width": 349,
+        "x": 13,
+        "y": 354
+      },
+      "overflow": false,
+      "scripts": [
+        "https://www.youtube.com/iframe_api"
+      ]
+    },
+    {
+      "canEdit": false,
+      "canSync": false,
+      "check": "restricted video staff",
+      "title": "Videos"
+    },
+    {
+      "channelInputs": 0,
+      "check": "restricted social URL",
+      "path": "/admin"
+    },
+    {
+      "check": "official Google sample playback",
+      "result": "Player loaded, playback and captions observed; no event recorded before playback. New-route analytics registration corrected for final retest."
+    },
+    {
+      "bodyOverflow": false,
+      "check": "final short player layout",
+      "viewport": [
+        375,
+        500
+      ]
+    },
+    {
+      "check": "actual playback measurement",
+      "before": 0,
+      "after": 1,
+      "source": "official Google documentation sample played in consented lightbox; captions observed"
+    },
+    {
+      "check": "replay deduplication and analytics rejection",
+      "events": 1,
+      "result": "No additional event after replay in the same lightbox or playback with Analytics declined."
+    }
+  ],
+  "additionalObservedFlows": [
+    "12\u219224\u219226 gallery pagination, appended group focus and playlist navigation",
+    "Anonymous direct admin URL redirects to sign-in; authenticated MFA required",
+    "Read-only cms.edit account sees catalogue without edit/sync controls; direct social URL redirects out",
+    "Visibility save immediately hides a video; featured order saves and changes the lead",
+    "Dirty visibility Cancel presents discard confirmation; stale revision disables save and offers refresh",
+    "Official social channel save appears on public directory, utility/footer and Organization sameAs",
+    "New channel focuses its Platform field; channel removal and unsaved navigation require explicit choice",
+    "Video/Social consent is separate; missing content times out to external provider links",
+    "375px/320px no document horizontal overflow;375x500 video actions remain at bottom; player has no inner horizontal overflow after correction",
+    "Official YouTube documentation sample actually played with captions; event count0 before play,1 after play,1 after replay and Analytics rejection"
+  ],
+  "fixtureCleanup": {
+    "usersRemoved": true,
+    "videosRemoved": 27,
+    "settingsRestored": true,
+    "archiveRows": 421,
+    "archiveChecksumUnchanged": true
+  },
+  "screenshots": "Private review workspace only; not shared in chat",
+  "remaining": [
+    "Real configured PSF channel synchronization and official X/Instagram post success require owner account/key inputs",
+    "Complete matching against signed-in Figma frames, cross-browser and 200% zoom remain Q01/Q03",
+    "Final generic browser Back/unsaved-change behavior remains Q02"
+  ]
+}

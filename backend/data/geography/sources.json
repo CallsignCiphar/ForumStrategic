@@ -1,0 +1,58 @@
+{
+  "preparedAt": "2026-10-17T12:00:40.853323+00:00",
+  "countries": 245,
+  "cities": 183118,
+  "pakistanPlaces": 149326,
+  "excludedUnmappedCountries": [
+    "Antarctica",
+    "French Southern and Antarctic Lands",
+    "Bouvet Island",
+    "Heard Island and McDonald Islands",
+    "South Georgia"
+  ],
+  "datasetSha256": "0d32651729a7682ff02196dfccd3776abda9e1e07bca8fe026cdf4a69118ccd3",
+  "sources": [
+    {
+      "file": "countries.json",
+      "source": "https://raw.githubusercontent.com/mledoze/countries/master/countries.json",
+      "bytes": 1398155,
+      "sha256": "913e5d716f9dc6b59881ee23488d47f5fda52070d1a34cac5fa327c9e61d8f7c"
+    },
+    {
+      "file": "countries-LICENSE.txt",
+      "source": "https://raw.githubusercontent.com/mledoze/countries/master/LICENSE",
+      "bytes": 25313,
+      "sha256": "a221a27af5e4ef5a9cecce097c718c28f1aaf7d368cb57c994aa447c68d9defc"
+    },
+    {
+      "file": "cities15000.zip",
+      "source": "https://download.geonames.org/export/dump/cities15000.zip",
+      "bytes": 3361818,
+      "sha256": "3068649d544bacddb18f7d80ebceb20a6970c0948c9a3553c830047f72ae6618"
+    },
+    {
+      "file": "PK.zip",
+      "source": "https://download.geonames.org/export/dump/PK.zip",
+      "bytes": 6238013,
+      "sha256": "0a28b90076b0d03d49f9605681bd6564a62986a87b74e75512e698d8752a2ab0"
+    },
+    {
+      "file": "geonames-readme.txt",
+      "source": "https://download.geonames.org/export/dump/readme.txt",
+      "bytes": 8843,
+      "sha256": "b1957379b6c1242c700c98ac9a8aa0a09f56c3c0a50ee72175527005f48ef2c5"
+    },
+    {
+      "url": "https://download.geonames.org/export/dump/admin1CodesASCII.txt",
+      "file": "admin1CodesASCII.txt",
+      "sha256": "1da92a6323a5fec3176f3f743bf4cf4040fd56a876da55e46fbca23c863aa60a",
+      "downloadedAt": "2026-10-17T12:00:25.996397+00:00"
+    },
+    {
+      "url": "https://download.geonames.org/export/dump/admin2Codes.txt",
+      "file": "admin2Codes.txt",
+      "sha256": "985b37390cad51f51b03897e503748db5acddfd9442438532cfab1ac9fd1cbcd",
+      "downloadedAt": "2026-10-17T12:00:26.004349+00:00"
+    }
+  ]
+}

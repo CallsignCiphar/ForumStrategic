@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "authority": "GitHub Actions API through authenticated gh; exact run and job conclusions",
+  "observedAt": "2026-10-21T19:50:36.401355+00:00",
+  "environment": "github-actions-isolated-ci",
+  "sourceRevision": "eea17a0f2a92bd7e84549aed8b13007964fdf925",
+  "sourceTree": "18c88995b9bd21b48facf850d166b0d2a0ed1d19",
+  "scope": "Both push and pull-request CI on the technical SEO/recovery implementation. This is not a staging rollout, a navigation Lighthouse score or launch approval. Later changes require their own CI.",
+  "passed": true,
+  "productionChanged": false,
+  "indexingEnabled": false,
+  "previewEnabled": false,
+  "runs": [
+    {
+      "id": 39664475123,
+      "event": "push",
+      "conclusion": "success",
+      "url": "https://github.com/yaseenayub97/ForumStrategic/actions/runs/39664475123",
+      "jobs": [
+        {
+          "id": 119445736880,
+          "name": "verify",
+          "conclusion": "success",
+          "completedAt": "2026-10-21T19:49:45Z",
+          "url": "https://github.com/yaseenayub97/ForumStrategic/actions/runs/39664475123/job/119445736880"
+        },
+        {
+          "id": 119445737228,
+          "name": "containers (backend)",
+          "conclusion": "success",
+          "completedAt": "2026-10-21T19:47:37Z",
+          "url": "https://github.com/yaseenayub97/ForumStrategic/actions/runs/39664475123/job/119445737228"
+        },
+        {
+          "id": 119445737337,
+          "name": "containers (cms)",
+          "conclusion": "success",
+          "completedAt": "2026-10-21T19:46:53Z",
+          "url": "https://github.com/yaseenayub97/ForumStrategic/actions/runs/39664475123/job/119445737337"
+        },
+        {
+          "id": 119445737339,
+          "name": "containers (frontend)",
+          "conclusion": "success",
+          "completedAt": "2026-10-21T19:47:23Z",
+          "url": "https://github.com/yaseenayub97/ForumStrategic/actions/runs/39664475123/job/119445737339"
+        },
+        {
+          "id": 119445737349,
+          "name": "containers (portal)",
+          "conclusion": "success",
+          "completedAt": "2026-10-21T19:47:01Z",
+          "url": "https://github.com/yaseenayub97/ForumStrategic/actions/runs/39664475123/job/119445737349"
+        },
+        {
+          "id": 119447632643,
+          "name": "PSF required checks",
+          "conclusion": "success",
+          "completedAt": "2026-10-21T19:49:50Z",
+          "url": "https://github.com/yaseenayub97/ForumStrategic/actions/runs/39664475123/job/119447632643"
+        }
+      ]
+    },
+    {
+      "id": 39664481098,
+      "event": "pull_request",
+      "conclusion": "success",
+      "url": "https://github.com/yaseenayub97/ForumStrategic/actions/runs/39664481098",
+      "jobs": [
+        {
+          "id": 119445758401,
+          "name": "verify",
+          "conclusion": "success",
+          "completedAt": "2026-10-21T19:50:11Z",
+          "url": "https://github.com/yaseenayub97/ForumStrategic/actions/runs/39664481098/job/119445758401"
+        },
+        {
+          "id": 119445758453,
+          "name": "containers (backend)",
+          "conclusion": "success",
+          "completedAt": "2026-10-21T19:47:39Z",
+          "url": "https://github.com/yaseenayub97/ForumStrategic/actions/runs/39664481098/job/119445758453"
+        },
+        {
+          "id": 119445758559,
+          "name": "containers (cms)",
+          "conclusion": "success",
+          "completedAt": "2026-10-21T19:46:51Z",
+          "url": "https://github.com/yaseenayub97/ForumStrategic/actions/runs/39664481098/job/119445758559"
+        },
+        {
+          "id": 119445758808,
+          "name": "containers (frontend)",
+          "conclusion": "success",
+          "completedAt": "2026-10-21T19:47:26Z",
+          "url": "https://github.com/yaseenayub97/ForumStrategic/actions/runs/39664481098/job/119445758808"
+        },
+        {
+          "id": 119445758854,
+          "name": "containers (portal)",
+          "conclusion": "success",
+          "completedAt": "2026-10-21T19:46:52Z",
+          "url": "https://github.com/yaseenayub97/ForumStrategic/actions/runs/39664481098/job/119445758854"
+        },
+        {
+          "id": 119447852879,
+          "name": "PSF required checks",
+          "conclusion": "success",
+          "completedAt": "2026-10-21T19:50:17Z",
+          "url": "https://github.com/yaseenayub97/ForumStrategic/actions/runs/39664481098/job/119447852879"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1576 @@
+{
+  "checkedAt": "2026-10-20T21:45:18.340401+00:00",
+  "meaning": "Implementation and module evidence only. Release acceptance is tracked separately; no blanket frame or production sign-off.",
+  "requirements": [
+    {
+      "id": 1,
+      "requirement": "White and ivory theme with logo green, no yellow",
+      "frd": "3.3, D4",
+      "packages": [],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "frontend/src/styles/tokens.css",
+        "docs/platform-v1/figma-reference-inspection.json",
+        "docs/platform-v1/remaining-contributor-reader-frames-verification.json"
+      ],
+      "remaining": "Shared token implementation; full frame/state and cross-browser acceptance remains Q01/Q03."
+    },
+    {
+      "id": 2,
+      "requirement": "Professional reading fonts recommended",
+      "frd": "3.4, D21",
+      "packages": [],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "frontend/src/lib/fonts.ts",
+        "docs/platform-v1/performance-checkpoint.json",
+        "docs/platform-v1/remaining-contributor-reader-frames-verification.json"
+      ],
+      "remaining": "Source Serif 4 and Inter self-host through Next/font; measured mobile LCP remains Q03."
+    },
+    {
+      "id": 3,
+      "requirement": "Professional header: logo, name, nav, sign in, sign up, no subscribe, extra elements",
+      "frd": "6.1, 6.2",
+      "packages": [],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "frontend/src/components/Header.tsx",
+        "docs/platform-v1/FIGMA-QA-2026-10-18.md"
+      ],
+      "remaining": "Specified public navigation and mobile bottom-close actions; no newsletter/reader-account onboarding."
+    },
+    {
+      "id": 4,
+      "requirement": "Home hero with latest article and background image",
+      "frd": "7.1 H1",
+      "packages": [
+        "P01"
+      ],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/home-acceptance.json",
+        "docs/platform-v1/home-composition-verification.json",
+        "docs/platform-v1/archive-author-verification.json"
+      ],
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system."
+    },
+    {
+      "id": 5,
+      "requirement": "Quick access to Defence, Geopolitics, National Affairs, History from hero",
+      "frd": "7.1 H2",
+      "packages": [
+        "P01"
+      ],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/home-acceptance.json",
+        "docs/platform-v1/home-composition-verification.json",
+        "docs/platform-v1/archive-author-verification.json"
+      ],
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system."
+    },
+    {
+      "id": 6,
+      "requirement": "Newsroom ticker in hero with cards, date and time, scroll up/down, link to newsroom",
+      "frd": "7.1 H1, 7.2",
+      "packages": [
+        "P01"
+      ],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/home-acceptance.json",
+        "docs/platform-v1/home-composition-verification.json",
+        "docs/platform-v1/archive-author-verification.json"
+      ],
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system."
+    },
+    {
+      "id": 7,
+      "requirement": "Latest coverage section with admin-featured top four",
+      "frd": "7.1 H5, 14.1",
+      "packages": [
+        "P01"
+      ],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/home-acceptance.json",
+        "docs/platform-v1/home-composition-verification.json",
+        "docs/platform-v1/archive-author-verification.json"
+      ],
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system."
+    },
+    {
+      "id": 8,
+      "requirement": "Globe on home: location from posts, highlight, hover shows content, click through",
+      "frd": "7.1 H6, 8",
+      "packages": [],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/coverage-verification.json",
+        "docs/platform-v1/map-geometry-verification.json",
+        "docs/platform-v1/remaining-coverage-frames-verification.json"
+      ],
+      "remaining": "Real confirmed publication locations; no geography invented for the421 originals."
+    },
+    {
+      "id": 9,
+      "requirement": "Dynamic topic sections on home (Defence, Geopolitics, National Affairs, History)",
+      "frd": "7.1 H7",
+      "packages": [
+        "P01"
+      ],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/home-acceptance.json",
+        "docs/platform-v1/home-composition-verification.json",
+        "docs/platform-v1/archive-author-verification.json"
+      ],
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system."
+    },
+    {
+      "id": 10,
+      "requirement": "Research and academic section on home",
+      "frd": "7.1 H9",
+      "packages": [
+        "P01"
+      ],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/home-acceptance.json",
+        "docs/platform-v1/home-composition-verification.json",
+        "docs/platform-v1/archive-author-verification.json"
+      ],
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system."
+    },
+    {
+      "id": 11,
+      "requirement": "Additional home elements at designer's discretion",
+      "frd": "7.1 H3, H8, H11 to H14",
+      "packages": [
+        "P01"
+      ],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/home-acceptance.json",
+        "docs/platform-v1/home-composition-verification.json",
+        "docs/platform-v1/archive-author-verification.json"
+      ],
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system."
+    },
+    {
+      "id": 12,
+      "requirement": "Dedicated listing per topic and subtopic",
+      "frd": "7.4, 7.5",
+      "packages": [
+        "P05"
+      ],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/search-acceptance.json",
+        "docs/platform-v1/search-performance-verification.json",
+        "docs/platform-v1/search-regressions.json"
+      ],
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system."
+    },
+    {
+      "id": 13,
+      "requirement": "Global Watch page: map first, region-wise cards below, more features",
+      "frd": "8.4",
+      "packages": [],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/coverage-verification.json",
+        "docs/platform-v1/globe-management-verification.json"
+      ],
+      "remaining": "Map/list/filter/location and status controls implemented; Q03 performance and final cross-browser checks remain."
+    },
+    {
+      "id": 14,
+      "requirement": "Reports page with dynamic admin-created categories, richer than articles",
+      "frd": "7.7, 7.8, 10.5, 12.11",
+      "packages": [
+        "E11"
+      ],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/report-publication-api-verification.json",
+        "docs/platform-v1/report-publication-browser-verification.json",
+        "docs/platform-v1/report-publication-build-verification.json",
+        "docs/platform-v1/editor-metadata-browser-verification.json",
+        "docs/platform-v1/editor-metadata-api-verification.json",
+        "docs/platform-v1/editor-completion-build-verification.json",
+        "docs/platform-v1/remaining-contributor-reader-frames-verification.json"
+      ],
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system."
+    },
+    {
+      "id": 15,
+      "requirement": "Research page: hero, latest research, how to submit",
+      "frd": "7.9",
+      "packages": [
+        "E12"
+      ],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/research-publication-verification.json",
+        "docs/platform-v1/publication-browser-verification.json",
+        "docs/platform-v1/publication-regressions.json",
+        "docs/platform-v1/editorial-production-build-verification.json",
+        "docs/platform-v1/research-guidance-verification.json",
+        "docs/platform-v1/research-guidance-browser-verification.json"
+      ],
+      "remaining": "Research workflow and anonymity verified locally. Approved licence/registrations (O3/O4), live mail and whole-platform release gates remain."
+    },
+    {
+      "id": 16,
+      "requirement": "Two-step signup, shared step 1 (name, email, expertise from topics, optional institution, designation/student, password, confirm)",
+      "frd": "9.4",
+      "packages": [
+        "I01"
+      ],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/profile-api-verification.json",
+        "docs/platform-v1/profile-browser-verification.json",
+        "docs/platform-v1/profile-build-verification.json"
+      ],
+      "remaining": "Form, profile and invitation API/module checks passed. Browser entry/submission of new passwords or MFA credentials requires human handoff; real-provider delivery remains Q05."
+    },
+    {
+      "id": 17,
+      "requirement": "Email OTP between step 1 and step 2",
+      "frd": "9.5",
+      "packages": [
+        "M09"
+      ],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/settings-api-verification.json",
+        "docs/platform-v1/settings-browser-verification.json",
+        "docs/platform-v1/settings-build-verification.json",
+        "docs/platform-v1/identity-verification.json"
+      ],
+      "remaining": "OTP expiry/attempts/resend/replay covered by API. Full credential-creation browser journey requires human completion; live email remains Q05."
+    },
+    {
+      "id": 18,
+      "requirement": "Research step 2: auto-filled institution and designation, programme/degree, purpose, registration number, graduate checkbox, optional ID upload with helper note",
+      "frd": "9.6",
+      "packages": [
+        "I01"
+      ],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/profile-api-verification.json",
+        "docs/platform-v1/profile-browser-verification.json",
+        "docs/platform-v1/profile-build-verification.json"
+      ],
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system."
+    },
+    {
+      "id": 19,
+      "requirement": "Article step 2: tell us more (required), reference link (optional)",
+      "frd": "9.7",
+      "packages": [
+        "I01"
+      ],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/profile-api-verification.json",
+        "docs/platform-v1/profile-browser-verification.json",
+        "docs/platform-v1/profile-build-verification.json"
+      ],
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system."
+    },
+    {
+      "id": 20,
+      "requirement": "Submitted screen and admin-review notice",
+      "frd": "9.8",
+      "packages": [
+        "I05",
+        "M09"
+      ],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/application-review-verification.json",
+        "docs/platform-v1/application-review-browser-verification.json",
+        "docs/platform-v1/application-review-build-verification.json",
+        "docs/platform-v1/settings-api-verification.json",
+        "docs/platform-v1/settings-browser-verification.json",
+        "docs/platform-v1/settings-build-verification.json"
+      ],
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system. Production sender, reply addresses and anti-bot verification remain Q05/Q04."
+    },
+    {
+      "id": 21,
+      "requirement": "Articles approved by admin; research approved by certified approvers",
+      "frd": "10.4, 11, 12.7, 12.8",
+      "packages": [
+        "R01"
+      ],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/lifecycle-verification.json",
+        "docs/platform-v1/submission-validation-verification.json",
+        "docs/platform-v1/portal-overview-verification.json",
+        "docs/platform-v1/research-browser-verification.json",
+        "docs/platform-v1/submission-browser-verification.json",
+        "docs/platform-v1/research-build-verification.json"
+      ],
+      "remaining": "Research workflow and anonymity verified locally. Approved licence/registrations (O3/O4), live mail and whole-platform release gates remain."
+    },
+    {
+      "id": 22,
+      "requirement": "Approvers created only by admin",
+      "frd": "9.1, 12.4.4",
+      "packages": [
+        "I02"
+      ],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/invitation-api-verification.json",
+        "docs/platform-v1/invitation-browser-verification.json",
+        "docs/platform-v1/invitation-build-verification.json"
+      ],
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system."
+    },
+    {
+      "id": 23,
+      "requirement": "Admin user management sections: article writers, research writers, approvers",
+      "frd": "12.4.1",
+      "packages": [
+        "I04"
+      ],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/user-directory-api-verification.json",
+        "docs/platform-v1/user-directory-browser-verification.json",
+        "docs/platform-v1/user-directory-build-verification.json"
+      ],
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system."
+    },
+    {
+      "id": 24,
+      "requirement": "Admin can create profiles directly; invite link to set password; then sign in",
+      "frd": "9.10, 12.4.4",
+      "packages": [
+        "I02"
+      ],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/invitation-api-verification.json",
+        "docs/platform-v1/invitation-browser-verification.json",
+        "docs/platform-v1/invitation-build-verification.json"
+      ],
+      "remaining": "Form, profile and invitation API/module checks passed. Browser entry/submission of new passwords or MFA credentials requires human handoff; real-provider delivery remains Q05."
+    },
+    {
+      "id": 25,
+      "requirement": "Approver fields: name, institution, designation, two-line description, optional photo",
+      "frd": "12.4.4",
+      "packages": [
+        "I01"
+      ],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/profile-api-verification.json",
+        "docs/platform-v1/profile-browser-verification.json",
+        "docs/platform-v1/profile-build-verification.json"
+      ],
+      "remaining": "Form, profile and invitation API/module checks passed. Browser entry/submission of new passwords or MFA credentials requires human handoff; real-provider delivery remains Q05."
+    },
+    {
+      "id": 26,
+      "requirement": "Profile picture optional on all signup forms",
+      "frd": "9.4",
+      "packages": [
+        "I01"
+      ],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/profile-api-verification.json",
+        "docs/platform-v1/profile-browser-verification.json",
+        "docs/platform-v1/profile-build-verification.json"
+      ],
+      "remaining": "Form, profile and invitation API/module checks passed. Browser entry/submission of new passwords or MFA credentials requires human handoff; real-provider delivery remains Q05."
+    },
+    {
+      "id": 27,
+      "requirement": "Pending applications in side nav; full application view including ID; no editing",
+      "frd": "12.5",
+      "packages": [
+        "I05"
+      ],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/application-review-verification.json",
+        "docs/platform-v1/application-review-browser-verification.json",
+        "docs/platform-v1/application-review-build-verification.json"
+      ],
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system. Production sender, reply addresses and anti-bot verification remain Q05/Q04."
+    },
+    {
+      "id": 28,
+      "requirement": "Reject with comment, email, user resubmits same form",
+      "frd": "12.5, 9.9",
+      "packages": [
+        "I05"
+      ],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/application-review-verification.json",
+        "docs/platform-v1/application-review-browser-verification.json",
+        "docs/platform-v1/application-review-build-verification.json"
+      ],
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system. Production sender, reply addresses and anti-bot verification remain Q05/Q04."
+    },
+    {
+      "id": 29,
+      "requirement": "Reject permanently with reason; email can never be reused",
+      "frd": "12.5, 13.1",
+      "packages": [
+        "I05"
+      ],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/application-review-verification.json",
+        "docs/platform-v1/application-review-browser-verification.json",
+        "docs/platform-v1/application-review-build-verification.json"
+      ],
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system. Production sender, reply addresses and anti-bot verification remain Q05/Q04."
+    },
+    {
+      "id": 30,
+      "requirement": "User listing with three-dot menu: view, deactivate, ban",
+      "frd": "12.4.1",
+      "packages": [
+        "I04"
+      ],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/user-directory-api-verification.json",
+        "docs/platform-v1/user-directory-browser-verification.json",
+        "docs/platform-v1/user-directory-build-verification.json"
+      ],
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system."
+    },
+    {
+      "id": 31,
+      "requirement": "Ban removes all posted content immediately and moves to banned list",
+      "frd": "12.4.6",
+      "packages": [
+        "I04"
+      ],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/user-directory-api-verification.json",
+        "docs/platform-v1/user-directory-browser-verification.json",
+        "docs/platform-v1/user-directory-build-verification.json"
+      ],
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system."
+    },
+    {
+      "id": 32,
+      "requirement": "Deactivated tab with reactivation",
+      "frd": "12.4.5",
+      "packages": [
+        "I04"
+      ],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/user-directory-api-verification.json",
+        "docs/platform-v1/user-directory-browser-verification.json",
+        "docs/platform-v1/user-directory-build-verification.json"
+      ],
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system."
+    },
+    {
+      "id": 33,
+      "requirement": "User detail with counts (posted, pending, rejected) and simple submissions list",
+      "frd": "12.4.2",
+      "packages": [
+        "I04"
+      ],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/user-directory-api-verification.json",
+        "docs/platform-v1/user-directory-browser-verification.json",
+        "docs/platform-v1/user-directory-build-verification.json"
+      ],
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system."
+    },
+    {
+      "id": 34,
+      "requirement": "User management filters",
+      "frd": "12.4.1",
+      "packages": [
+        "I04"
+      ],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/user-directory-api-verification.json",
+        "docs/platform-v1/user-directory-browser-verification.json",
+        "docs/platform-v1/user-directory-build-verification.json"
+      ],
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system."
+    },
+    {
+      "id": 35,
+      "requirement": "User dashboard overview with infographics and tracking",
+      "frd": "10.2",
+      "packages": [
+        "I06",
+        "M06"
+      ],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/account-data-api-verification.json",
+        "docs/platform-v1/account-data-browser-verification.json",
+        "docs/platform-v1/account-data-build-verification.json",
+        "docs/platform-v1/security-notices-verification.json",
+        "docs/platform-v1/NOTIFICATION-COVERAGE.md",
+        "docs/platform-v1/advertising-api-verification.json",
+        "docs/platform-v1/publication-updates-api-verification.json",
+        "docs/platform-v1/email-delivery-acceptance.json"
+      ],
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system."
+    },
+    {
+      "id": 36,
+      "requirement": "My Articles tabs: all, live, in review, drafts, rejected",
+      "frd": "10.3",
+      "packages": [
+        "E10"
+      ],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/content-listings-api-verification.json",
+        "docs/platform-v1/editorial-management-browser-verification.json",
+        "docs/platform-v1/editorial-management-build-verification.json"
+      ],
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system."
+    },
+    {
+      "id": 37,
+      "requirement": "Separate Write Article and Write Research buttons",
+      "frd": "10.1",
+      "packages": [],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "frontend/src/components/workspace/WorkspaceShell.tsx",
+        "docs/platform-v1/submission-browser-verification.json"
+      ],
+      "remaining": "Permission-aware creation and direct URL restrictions; reviewer self-decision is forbidden."
+    },
+    {
+      "id": 38,
+      "requirement": "Article editor with all fields, rich editor, images and infographics",
+      "frd": "10.4",
+      "packages": [
+        "E01"
+      ],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/rich-editor-unit-verification.json",
+        "docs/platform-v1/rich-editor-api-verification.json",
+        "docs/platform-v1/editorial-browser-verification.json",
+        "docs/platform-v1/editorial-build-verification.json",
+        "docs/platform-v1/editor-metadata-browser-verification.json",
+        "docs/platform-v1/editor-metadata-api-verification.json",
+        "docs/platform-v1/editor-completion-build-verification.json",
+        "docs/platform-v1/remaining-contributor-reader-frames-verification.json"
+      ],
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system."
+    },
+    {
+      "id": 39,
+      "requirement": "SEO title and description on submission",
+      "frd": "10.4",
+      "packages": [
+        "E01"
+      ],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/rich-editor-unit-verification.json",
+        "docs/platform-v1/rich-editor-api-verification.json",
+        "docs/platform-v1/editorial-browser-verification.json",
+        "docs/platform-v1/editorial-build-verification.json",
+        "docs/platform-v1/editor-metadata-browser-verification.json",
+        "docs/platform-v1/editor-metadata-api-verification.json",
+        "docs/platform-v1/editor-completion-build-verification.json"
+      ],
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system."
+    },
+    {
+      "id": 40,
+      "requirement": "Preview before submit, then admin approval",
+      "frd": "10.4",
+      "packages": [
+        "P04",
+        "E03"
+      ],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/reader-api-verification.json",
+        "docs/platform-v1/reader-browser-verification.json",
+        "docs/platform-v1/reader-build-verification.json",
+        "docs/platform-v1/editorial-browser-verification.json",
+        "docs/platform-v1/editorial-build-verification.json",
+        "docs/platform-v1/editor-metadata-browser-verification.json",
+        "docs/platform-v1/editor-metadata-api-verification.json",
+        "docs/platform-v1/editor-completion-build-verification.json",
+        "docs/platform-v1/remaining-contributor-reader-frames-verification.json"
+      ],
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system."
+    },
+    {
+      "id": 41,
+      "requirement": "Category, subcategory, region > country > city cascade on submission",
+      "frd": "10.4, 16.4",
+      "packages": [],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/submission-validation-verification.json",
+        "docs/platform-v1/coverage-health-verification.json"
+      ],
+      "remaining": "Location cascade and required confirmation are implemented; source names and territorial disclaimer retained (O10)."
+    },
+    {
+      "id": 42,
+      "requirement": "Research basic info with locked institution, designation, programme",
+      "frd": "10.6",
+      "packages": [
+        "I01",
+        "E13"
+      ],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/profile-api-verification.json",
+        "docs/platform-v1/profile-browser-verification.json",
+        "docs/platform-v1/profile-build-verification.json",
+        "docs/platform-v1/editor-metadata-browser-verification.json",
+        "docs/platform-v1/editor-metadata-api-verification.json",
+        "docs/platform-v1/editor-completion-build-verification.json",
+        "docs/platform-v1/research-guidance-verification.json",
+        "docs/platform-v1/research-guidance-browser-verification.json"
+      ],
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system."
+    },
+    {
+      "id": 43,
+      "requirement": "Research editor with PDF and image uploads, standard research fields",
+      "frd": "10.6",
+      "packages": [
+        "R02",
+        "E13"
+      ],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/lifecycle-verification.json",
+        "docs/platform-v1/submission-validation-verification.json",
+        "docs/platform-v1/portal-overview-verification.json",
+        "docs/platform-v1/research-browser-verification.json",
+        "docs/platform-v1/submission-browser-verification.json",
+        "docs/platform-v1/research-build-verification.json",
+        "docs/platform-v1/editor-metadata-browser-verification.json",
+        "docs/platform-v1/editor-metadata-api-verification.json",
+        "docs/platform-v1/editor-completion-build-verification.json",
+        "docs/platform-v1/research-guidance-verification.json",
+        "docs/platform-v1/research-guidance-browser-verification.json",
+        "docs/platform-v1/remaining-contributor-reader-frames-verification.json"
+      ],
+      "remaining": "Research workflow and anonymity verified locally. Approved licence/registrations (O3/O4), live mail and whole-platform release gates remain."
+    },
+    {
+      "id": 44,
+      "requirement": "Research approver choice left to system",
+      "frd": "10.6, 12.8",
+      "packages": [
+        "R01"
+      ],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/lifecycle-verification.json",
+        "docs/platform-v1/submission-validation-verification.json",
+        "docs/platform-v1/portal-overview-verification.json",
+        "docs/platform-v1/research-browser-verification.json",
+        "docs/platform-v1/submission-browser-verification.json",
+        "docs/platform-v1/research-build-verification.json"
+      ],
+      "remaining": "Research workflow and anonymity verified locally. Approved licence/registrations (O3/O4), live mail and whole-platform release gates remain."
+    },
+    {
+      "id": 45,
+      "requirement": "Approver dashboard with research tabs: pending, approved, rejected, comments",
+      "frd": "11.1",
+      "packages": [
+        "R01"
+      ],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/lifecycle-verification.json",
+        "docs/platform-v1/submission-validation-verification.json",
+        "docs/platform-v1/portal-overview-verification.json",
+        "docs/platform-v1/research-browser-verification.json",
+        "docs/platform-v1/submission-browser-verification.json",
+        "docs/platform-v1/research-build-verification.json"
+      ],
+      "remaining": "Research workflow and anonymity verified locally. Approved licence/registrations (O3/O4), live mail and whole-platform release gates remain."
+    },
+    {
+      "id": 46,
+      "requirement": "Approver full view, reject with comments, author edits and resubmits",
+      "frd": "11.3, 11.4, 10.7",
+      "packages": [
+        "R01"
+      ],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/lifecycle-verification.json",
+        "docs/platform-v1/submission-validation-verification.json",
+        "docs/platform-v1/portal-overview-verification.json",
+        "docs/platform-v1/research-browser-verification.json",
+        "docs/platform-v1/submission-browser-verification.json",
+        "docs/platform-v1/research-build-verification.json",
+        "docs/platform-v1/remaining-contributor-reader-frames-verification.json"
+      ],
+      "remaining": "Research workflow and anonymity verified locally. Approved licence/registrations (O3/O4), live mail and whole-platform release gates remain."
+    },
+    {
+      "id": 47,
+      "requirement": "Approved research moves to admin for final approve or reject with comment",
+      "frd": "12.8",
+      "packages": [
+        "R01"
+      ],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/lifecycle-verification.json",
+        "docs/platform-v1/submission-validation-verification.json",
+        "docs/platform-v1/portal-overview-verification.json",
+        "docs/platform-v1/research-browser-verification.json",
+        "docs/platform-v1/submission-browser-verification.json",
+        "docs/platform-v1/research-build-verification.json"
+      ],
+      "remaining": "Research workflow and anonymity verified locally. Approved licence/registrations (O3/O4), live mail and whole-platform release gates remain."
+    },
+    {
+      "id": 48,
+      "requirement": "Approvers can also write articles (admin-approved)",
+      "frd": "11, 5.4",
+      "packages": [
+        "R01"
+      ],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/lifecycle-verification.json",
+        "docs/platform-v1/submission-validation-verification.json",
+        "docs/platform-v1/portal-overview-verification.json",
+        "docs/platform-v1/research-browser-verification.json",
+        "docs/platform-v1/submission-browser-verification.json",
+        "docs/platform-v1/research-build-verification.json"
+      ],
+      "remaining": "Research workflow and anonymity verified locally. Approved licence/registrations (O3/O4), live mail and whole-platform release gates remain."
+    },
+    {
+      "id": 49,
+      "requirement": "Reports submitted like articles but separate",
+      "frd": "10.5, 12.7",
+      "packages": [
+        "E11"
+      ],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/report-publication-api-verification.json",
+        "docs/platform-v1/report-publication-browser-verification.json",
+        "docs/platform-v1/report-publication-build-verification.json",
+        "docs/platform-v1/editor-metadata-browser-verification.json",
+        "docs/platform-v1/editor-metadata-api-verification.json",
+        "docs/platform-v1/editor-completion-build-verification.json",
+        "docs/platform-v1/remaining-contributor-reader-frames-verification.json"
+      ],
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system."
+    },
+    {
+      "id": 50,
+      "requirement": "Admin overview with analytics, pending counts, visitor flow by time (PKT), region",
+      "frd": "12.2",
+      "packages": [
+        "M05",
+        "M11"
+      ],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/readership-api-verification.json",
+        "docs/platform-v1/readership-browser-verification.json",
+        "docs/platform-v1/readership-build-verification.json",
+        "docs/platform-v1/admin-overview-api-verification.json",
+        "docs/platform-v1/workspace-views-api-verification.json",
+        "docs/platform-v1/catalogue-listings-api-verification.json",
+        "docs/platform-v1/admin-overview-browser-verification.json",
+        "docs/platform-v1/admin-overview-build-verification.json",
+        "docs/platform-v1/user-directory-build-verification.json",
+        "docs/platform-v1/editorial-management-build-verification.json",
+        "docs/platform-v1/remaining-analytics-frames-verification.json"
+      ],
+      "remaining": "Real consent-gated measurement, private IP controls and reports implemented. Verified GeoIP/production proxy remain; public read totals/historical backfill are not invented (O6/O20)."
+    },
+    {
+      "id": 51,
+      "requirement": "Visitor IP capture for analytics",
+      "frd": "17.2",
+      "packages": [
+        "M05"
+      ],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/readership-api-verification.json",
+        "docs/platform-v1/readership-browser-verification.json",
+        "docs/platform-v1/readership-build-verification.json",
+        "docs/platform-v1/remaining-analytics-frames-verification.json"
+      ],
+      "remaining": "Real consent-gated measurement, private IP controls and reports implemented. Verified GeoIP/production proxy remain; public read totals/historical backfill are not invented (O6/O20)."
+    },
+    {
+      "id": 52,
+      "requirement": "IP shown on submissions to admin",
+      "frd": "12.5, 12.7, 17.4",
+      "packages": [
+        "I05"
+      ],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/application-review-verification.json",
+        "docs/platform-v1/application-review-browser-verification.json",
+        "docs/platform-v1/application-review-build-verification.json"
+      ],
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system."
+    },
+    {
+      "id": 53,
+      "requirement": "Admin creates Expert profiles (name, photo, designation, one-line bio) who submit reports and articles with admin approval",
+      "frd": "12.4.4, 5.2",
+      "packages": [
+        "P03"
+      ],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/profile-api-verification.json",
+        "docs/platform-v1/profile-browser-verification.json",
+        "docs/platform-v1/invitation-api-verification.json"
+      ],
+      "remaining": "Consenting role-eligible Expert profiles and independent approval are implemented. Public badge wording remains O7; full release gates remain."
+    },
+    {
+      "id": 54,
+      "requirement": "Dynamic roles with permission checkboxes; sub-admins",
+      "frd": "5, 12.6",
+      "packages": [
+        "I03"
+      ],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/role-management-api-verification.json",
+        "docs/platform-v1/role-management-browser-verification.json",
+        "docs/platform-v1/role-management-build-verification.json"
+      ],
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system."
+    },
+    {
+      "id": 55,
+      "requirement": "Create user stepper with role first",
+      "frd": "12.4.4",
+      "packages": [
+        "I02"
+      ],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/invitation-api-verification.json",
+        "docs/platform-v1/invitation-browser-verification.json",
+        "docs/platform-v1/invitation-build-verification.json"
+      ],
+      "remaining": "Form, profile and invitation API/module checks passed. Browser entry/submission of new passwords or MFA credentials requires human handoff; real-provider delivery remains Q05."
+    },
+    {
+      "id": 56,
+      "requirement": "Assign or edit any user's role from three-dot menu",
+      "frd": "12.4.3",
+      "packages": [
+        "I03"
+      ],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/role-management-api-verification.json",
+        "docs/platform-v1/role-management-browser-verification.json",
+        "docs/platform-v1/role-management-build-verification.json"
+      ],
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system."
+    },
+    {
+      "id": 57,
+      "requirement": "Articles admin: all, live, rejected, deleted, drafts; filters; truncated titles with hover; view, approve, reject with comment",
+      "frd": "12.7",
+      "packages": [
+        "E09",
+        "M11"
+      ],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/publication-editing-api-verification.json",
+        "docs/platform-v1/manuscript-editing-api-verification.json",
+        "docs/platform-v1/content-bulk-api-verification.json",
+        "docs/platform-v1/editorial-management-browser-verification.json",
+        "docs/platform-v1/editorial-management-build-verification.json",
+        "docs/platform-v1/admin-overview-api-verification.json",
+        "docs/platform-v1/workspace-views-api-verification.json",
+        "docs/platform-v1/catalogue-listings-api-verification.json",
+        "docs/platform-v1/admin-overview-browser-verification.json",
+        "docs/platform-v1/admin-overview-build-verification.json",
+        "docs/platform-v1/user-directory-build-verification.json"
+      ],
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system."
+    },
+    {
+      "id": 58,
+      "requirement": "Reports admin same as articles, separate",
+      "frd": "12.7",
+      "packages": [
+        "E09",
+        "M11"
+      ],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/publication-editing-api-verification.json",
+        "docs/platform-v1/manuscript-editing-api-verification.json",
+        "docs/platform-v1/content-bulk-api-verification.json",
+        "docs/platform-v1/editorial-management-browser-verification.json",
+        "docs/platform-v1/editorial-management-build-verification.json",
+        "docs/platform-v1/admin-overview-api-verification.json",
+        "docs/platform-v1/workspace-views-api-verification.json",
+        "docs/platform-v1/catalogue-listings-api-verification.json",
+        "docs/platform-v1/admin-overview-browser-verification.json",
+        "docs/platform-v1/admin-overview-build-verification.json",
+        "docs/platform-v1/user-directory-build-verification.json"
+      ],
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system."
+    },
+    {
+      "id": 59,
+      "requirement": "Research admin listing with approver info and actions",
+      "frd": "12.8",
+      "packages": [
+        "R01"
+      ],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/lifecycle-verification.json",
+        "docs/platform-v1/submission-validation-verification.json",
+        "docs/platform-v1/portal-overview-verification.json",
+        "docs/platform-v1/research-browser-verification.json",
+        "docs/platform-v1/submission-browser-verification.json",
+        "docs/platform-v1/research-build-verification.json"
+      ],
+      "remaining": "Research workflow and anonymity verified locally. Approved licence/registrations (O3/O4), live mail and whole-platform release gates remain."
+    },
+    {
+      "id": 60,
+      "requirement": "Featured tab: page, topic, section, position, post picker, start and end dates",
+      "frd": "12.10",
+      "packages": [],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/featured-verification.json"
+      ],
+      "remaining": "Four-step versioned placement workflow, conflict/holding/deduplication and browser controls verified."
+    },
+    {
+      "id": 61,
+      "requirement": "Featured expiry: keep current until replaced; scheduled replaces",
+      "frd": "14.3",
+      "packages": [
+        "M06"
+      ],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/security-notices-verification.json",
+        "docs/platform-v1/NOTIFICATION-COVERAGE.md",
+        "docs/platform-v1/advertising-api-verification.json",
+        "docs/platform-v1/publication-updates-api-verification.json",
+        "docs/platform-v1/email-delivery-acceptance.json",
+        "docs/platform-v1/featured-verification.json",
+        "docs/platform-v1/scheduling-verification.json"
+      ],
+      "remaining": "Atomic scheduling and holding implemented. Actual production minute-job and delivery verification remain Q05/Q06."
+    },
+    {
+      "id": 62,
+      "requirement": "Top stories featuring",
+      "frd": "14.1, 7.1 H3",
+      "packages": [
+        "P01"
+      ],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/home-acceptance.json",
+        "docs/platform-v1/home-composition-verification.json",
+        "docs/platform-v1/archive-author-verification.json"
+      ],
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system."
+    },
+    {
+      "id": 63,
+      "requirement": "Read counts on all listings, per visitor IP",
+      "frd": "17.1",
+      "packages": [
+        "M05"
+      ],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/readership-api-verification.json",
+        "docs/platform-v1/readership-browser-verification.json",
+        "docs/platform-v1/readership-build-verification.json",
+        "docs/platform-v1/remaining-contributor-reader-frames-verification.json",
+        "docs/platform-v1/remaining-analytics-frames-verification.json"
+      ],
+      "remaining": "Real consent-gated measurement, private IP controls and reports implemented. Verified GeoIP/production proxy remain; public read totals/historical backfill are not invented (O6/O20)."
+    },
+    {
+      "id": 64,
+      "requirement": "Newsroom: short posts with title, description, hyperlinks, region/country/city; home carousel; dedicated page; admin listing with modal edit, add, delete",
+      "frd": "7.2, 12.9",
+      "packages": [],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/newsroom-verification.json",
+        "docs/platform-v1/readership-build-verification.json"
+      ],
+      "remaining": "Full newsroom editing, scheduled/expired visibility, pin conflicts, real click analytics and phone controls are implemented; staging scheduler/provider and cross-browser gates remain."
+    },
+    {
+      "id": 65,
+      "requirement": "Ad management: campaigns, predefined sections, carousel and banners, resolution shown per section",
+      "frd": "12.13, 15",
+      "packages": [
+        "M03"
+      ],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/advertising-api-verification.json",
+        "docs/platform-v1/advertising-browser-verification.json",
+        "docs/platform-v1/advertising-build-verification.json"
+      ],
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system. Campaign activation retains O17 topic-targeting decision; no invented pricing/audience kit (O13)."
+    },
+    {
+      "id": 66,
+      "requirement": "Ad booking by section, date and time; no conflicts; occupied slots disabled",
+      "frd": "12.13, FR-ADS-01/02",
+      "packages": [
+        "M03"
+      ],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/advertising-api-verification.json",
+        "docs/platform-v1/advertising-browser-verification.json",
+        "docs/platform-v1/advertising-build-verification.json"
+      ],
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system. Campaign activation retains O17 topic-targeting decision; no invented pricing/audience kit (O13)."
+    },
+    {
+      "id": 67,
+      "requirement": "Campaign listing, edit, analytics (visitors, clicks, chart, countdown), PDF download with campaign ID and brand",
+      "frd": "12.13",
+      "packages": [
+        "M03"
+      ],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/advertising-api-verification.json",
+        "docs/platform-v1/advertising-browser-verification.json",
+        "docs/platform-v1/advertising-build-verification.json"
+      ],
+      "remaining": "Real consent-gated measurement, private IP controls and reports implemented. Verified GeoIP/production proxy remain; public read totals/historical backfill are not invented (O6/O20). Campaign activation retains O17 topic-targeting decision; no invented pricing/audience kit (O13)."
+    },
+    {
+      "id": 68,
+      "requirement": "Campaign internal fields: brand name, campaign number, description",
+      "frd": "12.13",
+      "packages": [
+        "M03"
+      ],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/advertising-api-verification.json",
+        "docs/platform-v1/advertising-browser-verification.json",
+        "docs/platform-v1/advertising-build-verification.json"
+      ],
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system. Campaign activation retains O17 topic-targeting decision; no invented pricing/audience kit (O13)."
+    },
+    {
+      "id": 69,
+      "requirement": "Separate card image and cover image uploads",
+      "frd": "10.4, 18",
+      "packages": [
+        "E02"
+      ],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/media-library-api-verification.json",
+        "docs/platform-v1/image-rules-verification.json",
+        "docs/platform-v1/media-library-browser-verification.json",
+        "docs/platform-v1/media-library-build-verification.json"
+      ],
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system."
+    },
+    {
+      "id": 70,
+      "requirement": "Contact form submissions listing with separate Advertise section",
+      "frd": "12.14",
+      "packages": [
+        "M02"
+      ],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/inbox-api-verification.json",
+        "docs/platform-v1/inbox-production-verification.json",
+        "docs/platform-v1/inbox-browser-verification.json",
+        "docs/platform-v1/inbox-build-verification.json",
+        "docs/platform-v1/document-intake-ui-verification.json"
+      ],
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system. Production sender, reply addresses and anti-bot verification remain Q05/Q04."
+    },
+    {
+      "id": 71,
+      "requirement": "Corrections form submissions in same inbox with source",
+      "frd": "7.18, 12.14",
+      "packages": [
+        "M02"
+      ],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/inbox-api-verification.json",
+        "docs/platform-v1/inbox-production-verification.json",
+        "docs/platform-v1/inbox-browser-verification.json",
+        "docs/platform-v1/inbox-build-verification.json",
+        "docs/platform-v1/document-intake-ui-verification.json"
+      ],
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system. Production sender, reply addresses and anti-bot verification remain Q05/Q04."
+    },
+    {
+      "id": 72,
+      "requirement": "Activity logs: every action, ID, date time, URL, activity; Super Admin only",
+      "frd": "12.17, 21",
+      "packages": [
+        "M10"
+      ],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/activity-log-api-verification.json",
+        "docs/platform-v1/activity-log-browser-verification.json",
+        "docs/platform-v1/activity-log-build-verification.json"
+      ],
+      "remaining": "Append-only audit and Super Admin filtering/export implemented. O18 retention approval is still required before any destructive retention change."
+    },
+    {
+      "id": 73,
+      "requirement": "Analytics tab with visitors, content, topic-wise counts, charts, most viewed, filters",
+      "frd": "12.3",
+      "packages": [
+        "M05"
+      ],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/readership-api-verification.json",
+        "docs/platform-v1/readership-browser-verification.json",
+        "docs/platform-v1/readership-build-verification.json",
+        "docs/platform-v1/remaining-analytics-frames-verification.json"
+      ],
+      "remaining": "Real consent-gated measurement, private IP controls and reports implemented. Verified GeoIP/production proxy remain; public read totals/historical backfill are not invented (O6/O20)."
+    },
+    {
+      "id": 74,
+      "requirement": "About page with who we are, what we do, images, 2019 to present timeline, no team",
+      "frd": "7.16, A.1",
+      "packages": [
+        "P02"
+      ],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/institutional-acceptance.json",
+        "docs/platform-v1/institutional-verification.json",
+        "docs/platform-v1/page-cms-expanded-verification.json",
+        "docs/platform-v1/page-cms-legal-verification.json"
+      ],
+      "remaining": "CMS/template and truthful public copy implemented; owner-approved timeline/funding facts and licensed institutional images remain O11/O12."
+    },
+    {
+      "id": 75,
+      "requirement": "Topics page with hero and sections per category",
+      "frd": "7.3",
+      "packages": [],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/taxonomy-verification.json"
+      ],
+      "remaining": "Database taxonomy, artwork, aliases and public hub implemented."
+    },
+    {
+      "id": 76,
+      "requirement": "CMS: edit all text and images within locked templates",
+      "frd": "12.16",
+      "packages": [
+        "M01"
+      ],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/page-cms-api-verification.json",
+        "docs/platform-v1/page-cms-expanded-verification.json",
+        "docs/platform-v1/page-cms-legal-verification.json",
+        "docs/platform-v1/page-cms-browser-verification.json",
+        "docs/platform-v1/page-cms-build-verification.json"
+      ],
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system."
+    },
+    {
+      "id": 77,
+      "requirement": "Dynamic categories: name, slug, hero image, description, subcategories with icons; auto in nav",
+      "frd": "12.11, FR-NAV-01",
+      "packages": [],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/taxonomy-verification.json"
+      ],
+      "remaining": "Versioned categories and retained redirects/merge history, protected artwork and current navigation."
+    },
+    {
+      "id": 78,
+      "requirement": "Category page template: hero, description, subcategory CTAs, featured, date-wise articles",
+      "frd": "7.4",
+      "packages": [],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/public-browse-verification.json",
+        "docs/platform-v1/reader-browser-verification.json"
+      ],
+      "remaining": "Real catalogue templates and date/filter/paging states implemented; final shared gates remain."
+    },
+    {
+      "id": 79,
+      "requirement": "Recommended size shown on every upload field",
+      "frd": "18, FR-UP-01",
+      "packages": [
+        "E01"
+      ],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/rich-editor-unit-verification.json",
+        "docs/platform-v1/rich-editor-api-verification.json",
+        "docs/platform-v1/editorial-browser-verification.json",
+        "docs/platform-v1/editorial-build-verification.json",
+        "docs/platform-v1/editor-metadata-browser-verification.json",
+        "docs/platform-v1/editor-metadata-api-verification.json",
+        "docs/platform-v1/editor-completion-build-verification.json"
+      ],
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system."
+    },
+    {
+      "id": 80,
+      "requirement": "Dynamic categories also for reports and research",
+      "frd": "12.11",
+      "packages": [],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/taxonomy-verification.json",
+        "docs/platform-v1/remaining-contributor-reader-frames-verification.json"
+      ],
+      "remaining": "Shared taxonomy covers report/research families. Placeholder category activation stays pending O14."
+    },
+    {
+      "id": 81,
+      "requirement": "Current-site style multi-level dropdown nav",
+      "frd": "4.1, 6.2",
+      "packages": [],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "frontend/src/components/Header.tsx",
+        "docs/platform-v1/FIGMA-QA-2026-10-18.md"
+      ],
+      "remaining": "Responsive nested menus and keyboard/focus/bottom-close controls implemented."
+    },
+    {
+      "id": 82,
+      "requirement": "Editorial Policy, Corrections (with form), Contributor Agreement, Publish With Us, Contact, Advertise With Us (hero, sections, form)",
+      "frd": "7.17 to 7.22",
+      "packages": [
+        "P02"
+      ],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/institutional-acceptance.json",
+        "docs/platform-v1/institutional-verification.json",
+        "docs/platform-v1/page-cms-expanded-verification.json",
+        "docs/platform-v1/page-cms-legal-verification.json",
+        "docs/platform-v1/document-intake-ui-verification.json"
+      ],
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system. Production sender, reply addresses and anti-bot verification remain Q05/Q04."
+    },
+    {
+      "id": 83,
+      "requirement": "Privacy, Cookies, Disclaimer, Copyright & Takedown, Terms",
+      "frd": "7.23, A.10 to A.14",
+      "packages": [
+        "P02",
+        "M07"
+      ],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/institutional-acceptance.json",
+        "docs/platform-v1/institutional-verification.json",
+        "docs/platform-v1/page-cms-expanded-verification.json",
+        "docs/platform-v1/page-cms-legal-verification.json",
+        "docs/platform-v1/consent-boundary-verification.json",
+        "docs/platform-v1/consent-browser-verification.json",
+        "docs/platform-v1/document-intake-ui-verification.json"
+      ],
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system."
+    },
+    {
+      "id": 84,
+      "requirement": "Globe: rotating, highlights posted cities, click shows related content on the right; called PSF Coverage; on home and own page",
+      "frd": "8",
+      "packages": [],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/coverage-verification.json",
+        "docs/platform-v1/globe-management-verification.json",
+        "frontend/tests/globe-basis.test.ts"
+      ],
+      "remaining": "Existing renderer retained; pause keeps the current angle; confirmed locations only. Q03 still open."
+    },
+    {
+      "id": 85,
+      "requirement": "ID cards: create card ID and designation, unique URL, verified page, noindex, activate/deactivate, no delete",
+      "frd": "7.24, 12.15",
+      "packages": [
+        "M04"
+      ],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/id-cards-api-verification.json",
+        "docs/platform-v1/id-cards-browser-verification.json"
+      ],
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system."
+    },
+    {
+      "id": 86,
+      "requirement": "Professional, non-AI look, smooth, clear, easy navigation, not cluttered",
+      "frd": "3.1, 3.2",
+      "packages": [],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/screen-coverage.json",
+        "docs/platform-v1/figma-reference-inspection.json"
+      ],
+      "remaining": "Shared style and module reviews are evidenced;131 individual frame/state sign-offs are not implied."
+    },
+    {
+      "id": 87,
+      "requirement": "Long professional footer with all links",
+      "frd": "6.5",
+      "packages": [
+        "M08"
+      ],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/video-social-api-verification.json",
+        "docs/platform-v1/video-social-browser-verification.json"
+      ],
+      "remaining": "Public/CMS sections and consented fallback/player verified. Official YouTube channel is configured; API key and any other official social URLs remain owner inputs."
+    },
+    {
+      "id": 88,
+      "requirement": "Videos page from YouTube",
+      "frd": "7.14, 25.1",
+      "packages": [
+        "M08"
+      ],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/video-social-api-verification.json",
+        "docs/platform-v1/video-social-browser-verification.json"
+      ],
+      "remaining": "Public/CMS sections and consented fallback/player verified. Official YouTube channel is configured; API key and any other official social URLs remain owner inputs."
+    },
+    {
+      "id": 89,
+      "requirement": "Contact page with form, no address",
+      "frd": "7.21",
+      "packages": [
+        "M02"
+      ],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/inbox-api-verification.json",
+        "docs/platform-v1/inbox-production-verification.json",
+        "docs/platform-v1/inbox-browser-verification.json",
+        "docs/platform-v1/inbox-build-verification.json",
+        "docs/platform-v1/document-intake-ui-verification.json"
+      ],
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system. Production sender, reply addresses and anti-bot verification remain Q05/Q04."
+    },
+    {
+      "id": 90,
+      "requirement": "Where We Are page with social URLs; icons in footer; social feed on home",
+      "frd": "7.15, 6.5, 7.1 H13",
+      "packages": [
+        "M08"
+      ],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/video-social-api-verification.json",
+        "docs/platform-v1/video-social-browser-verification.json"
+      ],
+      "remaining": "Public/CMS sections and consented fallback/player verified. Official YouTube channel is configured; API key and any other official social URLs remain owner inputs."
+    },
+    {
+      "id": 91,
+      "requirement": "All public pages editable from CMS",
+      "frd": "12.16",
+      "packages": [
+        "M01"
+      ],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/page-cms-api-verification.json",
+        "docs/platform-v1/page-cms-expanded-verification.json",
+        "docs/platform-v1/page-cms-legal-verification.json",
+        "docs/platform-v1/page-cms-browser-verification.json",
+        "docs/platform-v1/page-cms-build-verification.json"
+      ],
+      "remaining": "Whole-platform visual, browser, security, operations and staging gates Q01–Q08; module receipts do not certify the deployed system."
+    },
+    {
+      "id": 92,
+      "requirement": "Next.js front and back end, Vercel, CDN for uploads",
+      "frd": "2.1",
+      "packages": [
+        "P07"
+      ],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "open",
+      "evidence": [
+        "docs/platform-v1/discovery-acceptance.json",
+        "docs/platform-v1/discovery-api-verification.json",
+        "docs/platform-v1/archive-redirect-crawl.json",
+        "docs/platform-v1/archive-redirect-import.json"
+      ],
+      "remaining": "Owner override O16 retains existing Next.js/Coolify/PostgreSQL/Drizzle. Isolated staging, TLS, backup/restore and release execution remain Q06/Q07; old services retire after cutover verification."
+    },
+    {
+      "id": 93,
+      "requirement": "Detailed user flow doc for development and design, plus flow diagrams",
+      "frd": "This document + diagrams file",
+      "packages": [],
+      "implementation": "implemented_locally",
+      "releaseAcceptance": "source_mapping_verified",
+      "evidence": [
+        "docs/platform-v1/source-reconciliation.json",
+        "docs/platform-v1/sources.json"
+      ],
+      "remaining": "Five immutable supplied originals,93 requirement mappings and20 owner decisions retained."
+    }
+  ],
+  "updatedAt": "2026-10-20T05:57:49.719839+00:00"
+}

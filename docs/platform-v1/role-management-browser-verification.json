@@ -1,0 +1,44 @@
+{
+  "checkedAt": "2026-10-18T19:18:59.672426+00:00",
+  "passed": true,
+  "productionChanged": false,
+  "viewports": [
+    {
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "width": 375,
+      "height": 812
+    },
+    {
+      "width": 320,
+      "height": 500
+    }
+  ],
+  "coverage": [
+    "Direct user-list Edit roles modal; local selection and new role-required fields, effective summary and discard/keep editing",
+    "Stale profile revision rejects save, retains fields, requires explicit discard to reload and restores checkbox focus",
+    "Actual local API outage freezes pending payload, Check change retries same operation and restores action-menu focus",
+    "Role editor create/duplicate, six colors, filtered group action, permission summary, stale version and focused reload",
+    "Deletion preview exposes count without private identities, removal disabled until confirmation; cancel retains role",
+    "48px actions remain visible above phone bottom safe area; compact color controls and chip widths; no document horizontal overflow",
+    "Native modal keyboard trap, Escape and action-trigger focus restoration"
+  ],
+  "apiOnly": [
+    "Permanent deletion/reassignment, sensitive permission expansion and system role mutation covered by 150-assertion API suite; no irreversible browser action performed"
+  ],
+  "fixes": [
+    "Compact badges sized to text",
+    "Role-color radios use horizontal 48px labels",
+    "Role editor footer buttons at least48px",
+    "Conflict reload and post-refresh menu focus",
+    "Generic proxy failure uses idempotent uncertain retry"
+  ],
+  "fixturesRemoved": true,
+  "archiveRowsUnchanged": 421,
+  "archiveChecksumUnchanged": true,
+  "remaining": [
+    "Whole-platform Figma, cross-browser, release/provider gates Q01-Q08"
+  ]
+}

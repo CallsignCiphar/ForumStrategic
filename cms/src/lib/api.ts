@@ -24,17 +24,8 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3
 export const PORTAL_URL = (process.env.NEXT_PUBLIC_PORTAL_URL || "http://localhost:3002").replace(/\/+$/, "");
 
 /** Multipart upload to the media library. */
-export async function uploadImage(file: File) {
-  const form = new FormData();
-  form.append("file", file);
-  const res = await fetch("/api/v1/cms/media", { method: "POST", body: form, credentials: "same-origin" });
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new ApiError(res.status, data?.error?.code ?? "error", data?.error?.message ?? "Upload failed.");
-  return (data as { media: Media }).media;
-}
-
-export type Media = { id: string; url: string; originalName: string; mime: string; bytes: number; width: number; height: number; alt: string; caption: string; credit: string; createdAt: string };
-export const FORMATS = ["News", "Analysis", "Explainer", "Report", "Opinion", "Profile"] as const;
+export type Media = { id: string;version:number; url: string; originalName: string; mime: string; bytes: number; width: number; height: number; alt: string; caption: string; credit: string; createdAt: string };
+export const FORMATS = ["News", "Analysis", "Explainer", "Report", "Opinion", "Profile", "Interview", "Investigation", "Book Review", "News Analysis"] as const;
 
 export const fmtDate = (d?: string | Date | null) => (d ? new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric" }).format(new Date(d)) : "—");
 export const fmtDateTime = (d?: string | Date | null) => (d ? new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(new Date(d)) : "—");

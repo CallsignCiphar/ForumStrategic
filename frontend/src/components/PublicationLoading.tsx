@@ -1,0 +1,1 @@
+export default function PublicationLoading(){return <section className="container public-loading" aria-busy="true"><p role="status">Loading coverage…</p><div className="public-loading-heading" aria-hidden="true"/><div className="card-grid" aria-hidden="true">{[1,2,3].map(i=><div className="public-loading-card" key={i}><span/><span/><span/></div>)}</div></section>;}

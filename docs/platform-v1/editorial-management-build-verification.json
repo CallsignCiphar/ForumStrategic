@@ -1,0 +1,35 @@
+{
+  "at": "2026-10-18T22:15:00.292447+00:00",
+  "typechecks": [
+    "backend",
+    "frontend",
+    "portal",
+    "cms"
+  ],
+  "builds": [
+    "backend",
+    "frontend"
+  ],
+  "apiAssertions": {
+    "publicationEditing": 173,
+    "manuscriptEditing": 106,
+    "atomicBulk": 83,
+    "contentListings": 139,
+    "scheduledPublication": 130,
+    "content": 127,
+    "recovery": 179,
+    "coverage": 96,
+    "researchPublication": 93,
+    "roles": 150,
+    "invitations": 146,
+    "sourceLinks": 45
+  },
+  "logs": [
+    "/tmp/psf-e09-final-typechecks.log",
+    "/tmp/psf-e09-clean-api-build.log",
+    "/tmp/psf-e09-clean-site-build.log"
+  ],
+  "archiveRows": 421,
+  "archiveChecksumUnchanged": true,
+  "productionChanged": false
+}

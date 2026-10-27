@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "checks": 206,
+  "checkedAt": "2026-10-19T01:53:40.544Z",
+  "mode": "local website (mode not declared)",
+  "archiveRowsUnchanged": 421,
+  "archiveChecksumUnchanged": true,
+  "coverage": [
+    "cross-process insertion and published title updates without TTL waits",
+    "warmed homepage and filtered topic/latest listings",
+    "immediate unpublication without revalidation webhook",
+    "deleted studio row cannot survive cached manuscript",
+    "future publication is excluded even with a cached manuscript",
+    "coauthor directory shows the correct identity and publication",
+    "API feeds send no-store",
+    "hidden article denied and noindex retained",
+    "unknown URLs return HTTP404 before streaming",
+    "future-dated article detail cannot pass the publication gate"
+  ],
+  "productionChanged": false
+}

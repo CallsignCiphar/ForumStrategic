@@ -1,0 +1,59 @@
+{
+  "checkedAt": "2026-10-19T01:55:39.163254+00:00",
+  "removed": [
+    {
+      "path": "frontend/src/components/Atmosphere.tsx",
+      "sha256": "c7e794d98a6d927a4dc86d945cf3eed0ba463480c071e428b62db20a16f09920",
+      "reason": "No application, script or test import; obsolete design, demo-only control, hard-coded unused geography or empty helper."
+    },
+    {
+      "path": "frontend/src/components/DefenceTheatre.tsx",
+      "sha256": "5cf79c85fd7a885e29e80928be5b2ba99f9ff7192701091d23ead0c3efe8bdf1",
+      "reason": "No application, script or test import; obsolete design, demo-only control, hard-coded unused geography or empty helper."
+    },
+    {
+      "path": "frontend/src/components/FollowButton.tsx",
+      "sha256": "cec75e0394792a14bbf52d8deb1ecbebaf41ed868ffac6a59bac9569b504b2be",
+      "reason": "No application, script or test import; obsolete design, demo-only control, hard-coded unused geography or empty helper."
+    },
+    {
+      "path": "frontend/src/components/NavIcon.tsx",
+      "sha256": "810ee5a6e41a345f7114c3a3c92def58dc578fa710f8a0a6eb3e8dbb658ead42",
+      "reason": "No application, script or test import; obsolete design, demo-only control, hard-coded unused geography or empty helper."
+    },
+    {
+      "path": "frontend/src/components/Reveal.tsx",
+      "sha256": "59f753c355441483df36b3e6a47f401d061484ea9002d3079107117191467f72",
+      "reason": "No application, script or test import; obsolete design, demo-only control, hard-coded unused geography or empty helper."
+    },
+    {
+      "path": "frontend/src/lib/fallback.ts",
+      "sha256": "4a58bc0d96bfa6ecefcc9df71c5d22ee0b460f30eb246defc8cf3b3e4018728a",
+      "reason": "No application, script or test import; obsolete design, demo-only control, hard-coded unused geography or empty helper."
+    },
+    {
+      "path": "frontend/src/lib/strategic-map.ts",
+      "sha256": "9f5ba286ac39ba84a760bd1563a134dd2bfa968aae65c0af1a017292f9fa1203",
+      "reason": "No application, script or test import; obsolete design, demo-only control, hard-coded unused geography or empty helper."
+    },
+    {
+      "path": "portal/src/lib/fake.ts",
+      "sha256": "962648c17d21a7299b2ce2cf0ab46bbc6c355e760390eac669fe02af1e7cee8b",
+      "reason": "No application, script or test import; obsolete design, demo-only control, hard-coded unused geography or empty helper."
+    }
+  ],
+  "relocated": {
+    "from": "frontend/src/mock/flashpoints.ts",
+    "to": "backend/src/db/fixtures/flashpoints.ts",
+    "sha256": "0199726f059f08600738430b8291bd0bf5dfc05d99c1b334d03a75f0175edd13",
+    "bytesUnchanged": true,
+    "reason": "Historical one-time import and development seed still depend on these unpublished draft fixtures. They are not public application data."
+  },
+  "retained": [
+    "Existing API/Portal/CMS routes until staging and cutover acceptance",
+    "All original archive source files and applied migrations",
+    "All DB maintenance/import commands and archive-sync dependency"
+  ],
+  "privateBackup": "/tmp/psf-retirement-2026-10-19",
+  "productionChanged": false
+}

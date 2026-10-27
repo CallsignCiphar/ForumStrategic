@@ -1,0 +1,53 @@
+{
+  "at": "2026-10-18T07:07:00Z",
+  "environment": "isolated local psf_platform_v1 + Mailpit + ClamAV",
+  "productionChanged": false,
+  "archiveRows": 421,
+  "archiveChecksumUnchanged": true,
+  "fixturesRemoved": true,
+  "screenshotsShared": false,
+  "browser": "Codex in-app browser",
+  "viewports": [
+    "1440x1000",
+    "375x500"
+  ],
+  "passed": [
+    "Reviewer password + MFA sign-in",
+    "Previous round response, own previous feedback and text differences",
+    "Rich feedback and passage comment save/reload persistence",
+    "Passage picker keyboard/focus and short-screen footer",
+    "Show passage moves focus, selects exact excerpt and scrolls to it",
+    "Save feedback focuses status message",
+    "Submit confirmation makes review read-only; other outstanding review keeps paper in review",
+    "Screening with unchecked requirements blocked by native validation",
+    "Editor returns manuscript for formatting with required explanation",
+    "Author version comparison and restore creates version 3 without removing versions 1 or 2",
+    "Author soft deletion removes active-list entry; retained own record is read-only",
+    "Authorized editor Deleted filter and restore to draft",
+    "No horizontal page overflow at 375px"
+  ],
+  "limitations": [
+    "Native keyboard text selection can cross paragraph boundaries; accessible passage picker covers this workflow.",
+    "Whole-platform Figma and release gates remain separate."
+  ],
+  "finalAcceptance": {
+    "at": "2026-10-18T22:32:43.882584+00:00",
+    "browsers": [
+      "Codex in-app browser at 1280\u00d7720",
+      "Chrome responsive at 375\u00d7500 and 320\u00d7500"
+    ],
+    "passed": [
+      "Structured decline enforces required reason/details and returns to the Declined listing; explanation remains private",
+      "Independent final editor requests minor edits; revised version 2 returns to final approval retaining both original reviews; approval remains private",
+      "Manual reminder confirms delivery queue, disables repeats and displays the next permitted time",
+      "Expired invitation displays accurate closure reason and no reminder action",
+      "Shared form modal reserves header/footer space; final field is fully visible on keyboard focus at 320\u00d7500",
+      "Native validation scrolls back to the required select; Escape/Go back restore the trigger",
+      "Reviewer picker shows expertise, workload, due-day limits and disables already-assigned reviewers"
+    ],
+    "fixturesRemoved": true,
+    "archiveRows": 421,
+    "archiveChecksumUnchanged": true,
+    "productionChanged": false
+  }
+}

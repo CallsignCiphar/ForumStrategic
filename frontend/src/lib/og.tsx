@@ -1,71 +1,77 @@
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
-import { ImageResponse } from "next/og";
+import {readFile} from 'node:fs/promises';
+import {join} from 'node:path';
+import {createHash} from 'node:crypto';
+import sharp from 'sharp';
+import {ImageResponse} from 'next/og';
 
-export const OG_SIZE = { width: 1200, height: 630 };
-
-const fontDir = join(process.cwd(), "src/assets/fonts");
-const assets = Promise.all([
-  readFile(join(fontDir, "SourceSerif4-Semibold.ttf")),
-  readFile(join(fontDir, "Inter-SemiBold.otf")),
-  readFile(join(process.cwd(), "public/brand/psf-emblem-300.png")),
+export const OG_SIZE={width:1200,height:630};
+const green='#022C15',pale='#DCE5E0',accent='#198348';
+const assets=Promise.all([
+ readFile(join(process.cwd(),'src/assets/fonts/SourceSerif4-Semibold.ttf')),
+ readFile(join(process.cwd(),'src/assets/fonts/Inter-SemiBold.otf')),
+ readFile(join(process.cwd(),'public/brand/psf-emblem-300.png')),
 ]);
-
-/** Branded 1200×630 share card: navy, gold rule, emblem, serif headline, optional photo. */
-async function inlineImage(url?: string | null): Promise<string | null> {
-  if (!url) return null;
-  try {
-    const res = await fetch(url, { signal: AbortSignal.timeout(8000) });
-    if (!res.ok) return null;
-    const type = res.headers.get("content-type") ?? "image/jpeg";
-    if (!/^image\/(jpeg|png)$/.test(type)) return null;
-    return `data:${type};base64,${Buffer.from(await res.arrayBuffer()).toString("base64")}`;
-  } catch {
-    return null;
-  }
+const maxSourceBytes=20*1024*1024,maxOutputBytes=300_000;
+/** Only configured PSF media paths are fetched. A submitted source URL can never become an SSRF request. */
+export function shareAssetUrl(raw:string):URL|null{
+ try{
+  const api=new URL(process.env.API_URL||'http://localhost:4000');
+  if(/^\/api\/v1\/profile-photos\/[0-9a-f-]{36}(?:\?v=[0-9]+)?$/.test(raw))return new URL(raw.slice(4),api);
+  const allowed=[api,process.env.NEXT_PUBLIC_API_URL?new URL(process.env.NEXT_PUBLIC_API_URL):api];
+  const url=new URL(raw);
+  if(url.username||url.password||url.hash||!['http:','https:'].includes(url.protocol))return null;
+  if(!allowed.some(a=>a.origin===url.origin)||!/^\/(?:media\/(?:uploads|posts|articles|images|publications)\/|v1\/profile-photos\/)/.test(url.pathname))return null;
+  return url;
+ }catch{return null;}
 }
-
-export async function renderOg({ kicker, title, meta, imageUrl: remoteImage }: { kicker: string; title: string; meta: string; imageUrl?: string | null }) {
-  const [[serif, sans, emblem], imageUrl] = await Promise.all([assets, inlineImage(remoteImage)]);
-  const emblemSrc = `data:image/png;base64,${emblem.toString("base64")}`;
-  const size = imageUrl ? (title.length > 80 ? 40 : title.length > 50 ? 46 : 54) : title.length > 80 ? 54 : 64;
-  const textWidth = imageUrl ? 700 : 1200;
-  return new ImageResponse(
-    (
-      <div style={{ width: 1200, height: 630, display: "flex", background: "#0f1a36", color: "#fff", fontFamily: "Inter" }}>
-        <div style={{ width: 10, height: 630, background: "#f1bb3e", display: "flex" }} />
-        <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "56px 48px 52px 64px", width: textWidth - 10, height: 630 }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-            <div style={{ display: "flex", width: 76, height: 76, borderRadius: 76, background: "#fff", padding: 5, border: "2px solid #f1bb3e" }}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={emblemSrc} alt="" width={62} height={62} />
-            </div>
-            <div style={{ display: "flex", flexDirection: "column" }}>
-              <span style={{ fontFamily: "Source Serif", fontSize: 30 }}>Pakistan Strategic Forum</span>
-              <span style={{ fontSize: 13, letterSpacing: 3, color: "#b8c4d6", marginTop: 4 }}>DEFENCE · GEOPOLITICS · NATIONAL SECURITY</span>
-            </div>
-          </div>
-          <div style={{ display: "flex", flexDirection: "column" }}>
-            <span style={{ fontSize: 17, letterSpacing: 3, color: "#f1bb3e", marginBottom: 18 }}>{kicker.toUpperCase()}</span>
-            <span style={{ fontFamily: "Source Serif", fontSize: size, lineHeight: 1.05, letterSpacing: -1.2 }}>{title}</span>
-          </div>
-          <span style={{ fontSize: 19, color: "#b8c4d6" }}>{meta}</span>
-        </div>
-        {imageUrl && (
-          <div style={{ display: "flex", position: "relative", width: 500, height: 630 }}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={imageUrl} alt="" width={500} height={630} style={{ width: 500, height: 630, objectFit: "cover" }} />
-            <div style={{ position: "absolute", top: 0, left: 0, width: 160, height: 630, display: "flex", backgroundImage: "linear-gradient(90deg, #0f1a36 0%, rgba(15,26,54,0) 100%)" }} />
-          </div>
-        )}
-      </div>
-    ),
-    {
-      ...OG_SIZE,
-      fonts: [
-        { name: "Source Serif", data: serif, style: "normal", weight: 600 },
-        { name: "Inter", data: sans, style: "normal", weight: 600 },
-      ],
-    },
-  );
+export async function boundedImage(response:Response):Promise<Buffer|null>{
+ if(!response.ok||!response.body||Number(response.headers.get('content-length')||0)>maxSourceBytes||!/^image\/(jpeg|png|webp|gif|svg\+xml)(?:;|$)/.test(response.headers.get('content-type')||''))return null;
+ const reader=response.body.getReader(),chunks:Uint8Array[]=[];let size=0;
+ try{while(true){const part=await reader.read();if(part.done)break;size+=part.value.length;if(size>maxSourceBytes){await reader.cancel();return null;}chunks.push(part.value);}return Buffer.concat(chunks);}finally{reader.releaseLock();}
 }
+async function inlineImage(raw?:string|null){
+ const url=raw&&shareAssetUrl(raw);if(!url)return null;
+ try{const response=await fetch(url,{cache:'no-store',redirect:'error',signal:AbortSignal.timeout(8000)}),bytes=await boundedImage(response);if(!bytes)return null;
+ const image=await sharp(bytes,{limitInputPixels:40_000_000}).rotate().resize({width:1400,height:1400,fit:'inside',withoutEnlargement:true}).png().toBuffer();return 'data:image/png;base64,'+image.toString('base64');}catch{return null;}
+}
+async function jpeg(bytes:Buffer){
+ for(const quality of [88,78,66,52,40,28]){const out=await sharp(bytes,{limitInputPixels:40_000_000}).rotate().resize(1200,630,{fit:'cover'}).flatten({background:green}).jpeg({quality,mozjpeg:true}).toBuffer();if(out.length<maxOutputBytes)return out;}
+ throw Error('Share image could not meet the output size limit.');
+}
+export type OgInput={kicker:string;title:string;meta:string;imageUrl?:string|null;imageData?:string|null;overrideUrl?:string|null;overrideData?:string|null;badge?:string;kind?:'article'|'report'|'research'|'newsroom'|'author'|'static';brandName?:string;logoUrl?:string|null;revision?:string};
+// Local cache holds rendered bytes only. Route callers recheck public availability even on a hit.
+const rendered=new Map<string,Buffer>();
+export async function renderOg(input:OgInput):Promise<Response>{
+ const key=createHash('sha256').update(JSON.stringify(input)).digest('hex'),cached=rendered.get(key);
+ if(cached){rendered.delete(key);rendered.set(key,cached);return imageResponse(cached);}
+ const [{kicker,title,meta,kind='article',brandName='Pakistan Strategic Forum',badge},[serif,sans,emblem],image,override,logo]=await Promise.all([
+  Promise.resolve(input),assets,input.imageData??inlineImage(input.imageUrl),input.overrideData??inlineImage(input.overrideUrl),inlineImage(input.logoUrl),
+ ]);
+ if(input.overrideUrl&&!override)throw Error('Approved share artwork is temporarily unavailable.');
+ let bytes:Buffer;
+ if(override)bytes=await jpeg(Buffer.from(override.split(',')[1],'base64'));
+ else{
+ const emblemSrc=logo||'data:image/png;base64,'+emblem.toString('base64'),portrait=kind==='author',staticCard=kind==='static';
+ const card=new ImageResponse(<div style={{display:'flex',width:1200,height:630,position:'relative',background:green,color:'#fff',fontFamily:'Inter',overflow:'hidden'}}>
+  {image&&!portrait&&<div style={{display:'flex',position:'absolute',right:0,top:0,width:660,height:630}}><img src={image} alt="" width={660} height={630} style={{objectFit:'cover'}}/><div style={{display:'flex',position:'absolute',top:0,left:0,width:660,height:630,backgroundImage:'linear-gradient(90deg, #022C15 0%, rgba(2,44,21,.76) 25%, rgba(2,44,21,0) 78%)'}}/></div>}
+  {portrait&&image&&<img src={image} alt="" width={280} height={280} style={{position:'absolute',right:64,top:184,borderRadius:140,objectFit:'cover',border:'4px solid '+accent}}/>}
+  <div style={{display:'flex',position:'relative',flexDirection:'column',width:1200,height:630,padding:'44px 56px 36px',justifyContent:staticCard?'center':'space-between'}}>
+   <div style={{display:'flex',alignItems:'center',gap:16,...staticCard?{flexDirection:'column',gap:28}: {}}}>
+    <img src={emblemSrc} alt="" width={staticCard?150:64} height={staticCard?150:64} style={{objectFit:'contain'}}/>
+    <span style={{fontFamily:'Source Serif',fontSize:staticCard?54:30,fontWeight:600,maxWidth:staticCard?1088:740,lineHeight:1.15}}>{brandName}</span>
+   </div>
+   {!staticCard&&<div style={{display:'flex',flexDirection:'column',gap:18,width:image?portrait?690:790:1088}}>
+    <div style={{display:'flex',alignItems:'center',gap:14}}><span style={{fontSize:18,color:pale,letterSpacing:1.3,maxWidth:650,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{kicker}</span>{badge&&<span style={{fontSize:14,background:pale,color:green,borderRadius:4,padding:'8px 12px'}}>{badge}</span>}</div>
+    <div style={{fontFamily:'Source Serif',fontWeight:600,fontSize:56,lineHeight:1.1,letterSpacing:-.5,display:'-webkit-box',WebkitBoxOrient:'vertical',WebkitLineClamp:3,overflow:'hidden',textOverflow:'ellipsis'}}>{title}</div>
+    <div style={{fontSize:24,color:'rgba(255,255,255,.8)',lineHeight:1.35,display:'-webkit-box',WebkitBoxOrient:'vertical',WebkitLineClamp:2,overflow:'hidden',textOverflow:'ellipsis'}}>{meta}</div>
+   </div>}
+   {!staticCard&&<span style={{fontSize:18,color:pale,alignSelf:'flex-end'}}>forumstrategic.com</span>}
+   {staticCard&&<span style={{fontSize:24,color:pale,alignSelf:'center',marginTop:28}}>forumstrategic.com</span>}
+  </div><div style={{display:'flex',position:'absolute',left:0,bottom:0,width:1200,height:4,background:accent}}/>
+ </div>,{...OG_SIZE,fonts:[{name:'Source Serif',data:serif,weight:600,style:'normal'},{name:'Inter',data:sans,weight:600,style:'normal'}]});
+ bytes=await jpeg(Buffer.from(await card.arrayBuffer()));
+ }
+ if(!input.imageUrl||image){if(rendered.size>=48)rendered.delete(rendered.keys().next().value!);rendered.set(key,bytes);}
+ return imageResponse(bytes);
+}
+function imageResponse(bytes:Buffer){return new Response(new Uint8Array(bytes),{headers:{'Content-Type':'image/jpeg','Content-Length':String(bytes.length),'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});}

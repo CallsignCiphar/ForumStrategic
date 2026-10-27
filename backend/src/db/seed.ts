@@ -15,7 +15,7 @@ import { Pool } from "pg";
 import { paragraphsToHtml } from "../lib/paragraphs";
 import { hashPassword } from "../server/password";
 import * as schema from "./schema";
-import { FLASHPOINTS } from "../../../frontend/src/mock/flashpoints";
+import { FLASHPOINTS } from "./fixtures/flashpoints";
 
 if (process.env.NODE_ENV === "production") throw new Error("Refusing to seed production.");
 const pool = new Pool({ connectionString: process.env.DATABASE_URL });

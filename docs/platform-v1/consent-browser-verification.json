@@ -1,0 +1,40 @@
+{
+  "at": "2026-10-18T08:54:37.802602+00:00",
+  "environment": "isolated local website, IAB browser",
+  "prototype": "https://psf-prototype.vercel.app/CookieBanner",
+  "sizes": [
+    "1440x1000",
+    "375x500",
+    "320x600",
+    "568x320"
+  ],
+  "checks": [
+    "equal first-visit Accept/Reject/Settings controls; 44px targets",
+    "non-modal content remains readable and scrollable",
+    "settings categories default off; Essential always on",
+    "phone footer actions remain visible while categories scroll",
+    "320px and landscape have no horizontal overflow; landscape choices all visible",
+    "native modal inert background, explicit forward/backward focus wrapping, Escape/trigger restoration",
+    "reject and individual choices persist across reload",
+    "footer and Cookie Policy reopen settings",
+    "SSR contains zero optional iframes; missing/expired/old-policy choices mount none",
+    "Allow and load enables only selected category",
+    "offscreen accepted fixture remains unmounted until near viewport",
+    "withdrawing in another tab unmounts loaded media and refreshes open settings",
+    "automatic expiry unloads media and re-prompts",
+    "blocked cookie writes show focused error, unmount media and cannot restore previous acceptance on refresh",
+    "successful retry recovers after storage is restored",
+    "mobile menu hides the consent bar to prevent overlap"
+  ],
+  "fixture": "Local-only consent-qa and consent-probe routes removed after verification; no external providers contacted",
+  "visualEvidence": "Private captures in task workspace reviews/platform-qa-2026-10-18; no screenshots shared in chat",
+  "productionChanged": false,
+  "remaining": "Actual provider integrations under M08 and editable policy version under M09.",
+  "productionBuild": {
+    "passed": true,
+    "log": "/tmp/psf-web-build-consent.log",
+    "fourAppTypechecks": true,
+    "browser": "Settings reopen/save and trigger focus return passed with next start. SSR no optional iframe."
+  },
+  "testRoutes": "No consent-qa/consent-probe handlers in build. Unmatched routes expose existing generic soft-404; tracked and being corrected under Q04."
+}

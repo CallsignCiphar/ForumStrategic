@@ -1,0 +1,66 @@
+{
+  "passed": true,
+  "checks": 112,
+  "archiveRowsUnchanged": 421,
+  "archiveChecksumUnchanged": true,
+  "productionChanged": false,
+  "coverage": [
+    "permission/rank/self/MFA/CSRF denials",
+    "shared professional field validation and stable author URLs",
+    "stale and concurrent profile edits including self-service",
+    "private notes, safe text, retry idempotency and pagination",
+    "notes excluded from self-service export and view-only detail",
+    "reviewed authenticator reset and stale security token rejection",
+    "all devices, recovery codes and prior security links revoked",
+    "mandatory enrolment before workspace or private data access",
+    "security outbox notice, audit and unchanged password",
+    "original421 article rows unchanged"
+  ],
+  "scope": "isolated psf_platform_v1",
+  "migration": "0027_account_administration.sql",
+  "regressions": {
+    "accountSecurity": 65,
+    "login": 56,
+    "userManagement": 70,
+    "roleApplications": 60,
+    "identity": 76
+  },
+  "browser": {
+    "viewports": [
+      "1440x1000",
+      "375x844",
+      "375x500"
+    ],
+    "verified": [
+      "profile save and focused success announcement",
+      "dirty Escape protection and trigger focus restoration",
+      "conflicting save retains input and focuses error",
+      "explicit reload replaces stale form and restores input focus",
+      "initial Cancel focus on reopening",
+      "minimum48px bottom actions with independently scrolling form",
+      "recovery review is disabled without reason and email confirmation",
+      "private note creation, visible history and focused success"
+    ],
+    "horizontalOverflow": false,
+    "fixturesRemoved": {
+      "accounts": 1,
+      "profiles": 1,
+      "notes": 1
+    }
+  },
+  "typechecks": {
+    "backend": "passed",
+    "frontend": "passed",
+    "portal": "passed",
+    "cms": "passed"
+  },
+  "builds": {
+    "backend": "passed",
+    "frontend": "passed after final focus refinement"
+  },
+  "remaining": [
+    "complete profile fields, photo/crop and public-author integration",
+    "remaining K4 acceptance",
+    "whole-platform QA and deployment"
+  ]
+}

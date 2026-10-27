@@ -1,0 +1,8 @@
+{
+  "at": "2026-10-18T21:54:49.426Z",
+  "passed": 139,
+  "archiveRows": 421,
+  "archiveChecksumUnchanged": true,
+  "productionChanged": false,
+  "scope": "Contributor PKT dates/read sorting/ownership; Admin geography, author roles, feature/read/archive filters; protected author photos and blind research; saved-view/CSV parity; stale, duplicate and concurrent copy requests with reset review/consent state."
+}

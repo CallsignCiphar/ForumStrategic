@@ -1,0 +1,371 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "checkedAt": "2026-10-20T17:00:04.133032+00:00",
+  "freshUntil": "2026-10-21T17:00:04.133032+00:00",
+  "environment": "isolated-local-production-builds",
+  "baseRevision": "ef2967e9367706a2c39934e5a9f51c10d0d8a6ea",
+  "authority": "supplied-Figma-exports-plus-real-browser-and-production-HTTP-observation",
+  "acceptedFrames": [
+    "F-687b8e1f",
+    "F-c06a7b81",
+    "F-9c370070",
+    "F-d6445ef5",
+    "F-03b1eaa3",
+    "F-aa51ed7b",
+    "F-4ebc39fd"
+  ],
+  "frames": [
+    {
+      "id": "F-687b8e1f",
+      "tab": "Audience",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Admin \u00b7 analytics-Audience \u00b7 Analytics \u2014 Audience.svg",
+        "sha256": "2448db0d761670a1e71a3457ba84a57b101ba4651c878b07ae082d372a5722b3"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/146-recorded-analytics-audience-1440.png",
+          "sha256": "b197dc73061abec8f22a0f31b6913b3dde1fe52594fd07a168f0f2904bbcb132"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/146-recorded-analytics-audience-768.png",
+          "sha256": "4c3a8272e8f162d820e158ea18ba8cb3f656ec62b0c32af65af5a484608c314b"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/146-recorded-analytics-audience-375.png",
+          "sha256": "64893e5bcdad3a6523aa7996d1aeb8a5a5688f1c0c07dc8ace227464322645f0"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/146-recorded-analytics-audience-320.png",
+          "sha256": "7db08e99e37b4f9dbf4061bb49b37ff472dbde3df4e692c8e4cec4def264b680"
+        }
+      ],
+      "verdict": "accepted_locally_with_documented_data_accessibility_exceptions"
+    },
+    {
+      "id": "F-c06a7b81",
+      "tab": "Content",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Admin \u00b7 analytics-Content \u00b7 Analytics \u2014 Content.svg",
+        "sha256": "d1b79ef282bbc2a42cb65597fa1d96981217233830f20aedcb977bae53530459"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/146-recorded-analytics-content-1440.png",
+          "sha256": "4263fd632702d346918a1792a82d5603119007fb7e5dc3ae132f72ebb93a3d5a"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/146-recorded-analytics-content-768.png",
+          "sha256": "608a90ba9d5d7ac909f4ad0029a96a70aaec68ad7afe6872dcc7c93371217ae5"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/146-recorded-analytics-content-375.png",
+          "sha256": "18af73f89807173b2355a41b5d869184675ea3a4ff96e821d0c7ac925a05e5b5"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/146-recorded-analytics-content-320.png",
+          "sha256": "2e55f5347f84a3cdfcb080a595bc06ed1dc7bb71ed46d3da66d4051a950b6667"
+        }
+      ],
+      "verdict": "accepted_locally_with_documented_data_accessibility_exceptions"
+    },
+    {
+      "id": "F-9c370070",
+      "tab": "Acquisition",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Admin \u00b7 analytics-Acquisition \u00b7 Analytics \u2014 Acquisition.svg",
+        "sha256": "d04b0effca38e1092c5454a44a713fc76cb013add0ad423d87bef20450653b52"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/146-recorded-analytics-acquisition-1440.png",
+          "sha256": "6e881744faac90af0a61c217132cc217f3aff81969273ac9b3927d7041736f4d"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/146-recorded-analytics-acquisition-768.png",
+          "sha256": "1cf2df294d7a4f059ac0bc75202b9a773779c7dbc31b724617a5df20cfe35aeb"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/146-recorded-analytics-acquisition-375.png",
+          "sha256": "960afedfe704d81d1b37ee8b9d70208b0ba11b01d68b08cbcc0b4d59c18b27bd"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/146-recorded-analytics-acquisition-320.png",
+          "sha256": "012df177e007b3b72ba21134544c6d54f586d7b6e9d01f23082bae9b9d336075"
+        }
+      ],
+      "verdict": "accepted_locally_with_documented_data_accessibility_exceptions"
+    },
+    {
+      "id": "F-d6445ef5",
+      "tab": "Geography",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Admin \u00b7 analytics-Geography \u00b7 Analytics \u2014 Geography.svg",
+        "sha256": "332c739ecb8081a35d05ebcc47898c47f1d3f98124ed45d41d2ce4c9823c6f65"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/146-recorded-analytics-geography-1440.png",
+          "sha256": "d80d46024e97488e816c1c795822a625edb5afca0d0392cb2f373f3b4f6699e6"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/146-recorded-analytics-geography-768.png",
+          "sha256": "2430eb103aaf9127f69c54cb42be44cc2308266830d1b0d8ce4db17e5a147e25"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/146-recorded-analytics-geography-375.png",
+          "sha256": "5d0794968759e11bc90176ea49ebe482eeb1c8fff6e37e782b32b40b730c4be4"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/146-recorded-analytics-geography-320.png",
+          "sha256": "88ed7457815147d9fde23c93dbee9b5c6123658dc349d5452878b5767c96c54c"
+        }
+      ],
+      "verdict": "accepted_locally_with_documented_data_accessibility_exceptions"
+    },
+    {
+      "id": "F-03b1eaa3",
+      "tab": "Contributors",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Admin \u00b7 analytics-Contributors \u00b7 Analytics \u2014 Contributors.svg",
+        "sha256": "0a2458be4cd4b290b336c8f7b4c3bb2b8608ecd518c75f352829209011e15ae8"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/146-recorded-analytics-contributors-1440.png",
+          "sha256": "94e583f9a5189c793527673941dfe0444b02153920a9dbafc4700882456c34c3"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/146-recorded-analytics-contributors-768.png",
+          "sha256": "d7dd8bf292d19509b6317d64d742891a0ee43e3ed7688b2424a26e3fe61b5138"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/146-recorded-analytics-contributors-375.png",
+          "sha256": "424959703d685252a66bb12e71e50d01c9c8575d103677c4f3cbe0230d52abde"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/146-recorded-analytics-contributors-320.png",
+          "sha256": "24ad7df39d00b7b495d81f2d86899a72bd080463d0acf9f77f482b543db14f0b"
+        }
+      ],
+      "verdict": "accepted_locally_with_documented_data_accessibility_exceptions"
+    },
+    {
+      "id": "F-aa51ed7b",
+      "tab": "Engagement",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Admin \u00b7 analytics-Engagement \u00b7 Analytics \u2014 Engagement.svg",
+        "sha256": "88ce7711a86ee7c093a76021c74f655051600d6512e9da865ee6cf113cfb7d5f"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/146-recorded-analytics-engagement-1440.png",
+          "sha256": "b41c1413ecd508cfff3ae288c07714d4899ff42f5ff51165883233d6ad1e6a5d"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/146-recorded-analytics-engagement-768.png",
+          "sha256": "affda9ccdc75838af847de1048cd36afe7c4a7c5baca7ea849afb267f70dfd28"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/146-recorded-analytics-engagement-375.png",
+          "sha256": "c286b46fe9b687f409029e39b7d4866bac0d136cbb2f90a91fdeae33ff11c2a8"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/146-recorded-analytics-engagement-320.png",
+          "sha256": "d067e4c16947f9ab9d62066dece68cef36b6e411d0fe5b13e8b1edcb75c762dc"
+        }
+      ],
+      "verdict": "accepted_locally_with_documented_data_accessibility_exceptions"
+    },
+    {
+      "id": "F-4ebc39fd",
+      "tab": "Visitors log",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Admin \u00b7 visitor-log \u00b7 Visitors log.svg",
+        "sha256": "c162f664736f3e0da051dbe4633beb27fcd0111343c7d73a78222155cf760cc6"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/146-recorded-analytics-visitors-log-1440.png",
+          "sha256": "ac79bc0ba8e4abbb99d192cd58b9d755f61cb0faa84cedfe1d9d5ea748134ef8"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/146-recorded-analytics-visitors-log-768.png",
+          "sha256": "0bda051a1e513a302c8e71ae30dbb173c8fecc0760dac09dbecb6870103c4ad4"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/146-recorded-analytics-visitors-log-375.png",
+          "sha256": "1618ad268b6d697d1b746c2f9d8bddbbb01d8fca5132a193d5e95facbab14d85"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/146-recorded-analytics-visitors-log-320.png",
+          "sha256": "47c061c623cdc4021c66cd7fd8240949b7ec3949764fdd18225ee4669a9ef38b"
+        }
+      ],
+      "verdict": "accepted_locally_with_documented_data_accessibility_exceptions"
+    }
+  ],
+  "sourceFiles": [
+    {
+      "path": "backend/contracts/src/index.ts",
+      "sha256": "ef807379fbc88a502e7c2e94c819b59f41ff78cac3c13bbd050a6dc3c7705f71"
+    },
+    {
+      "path": "backend/src/app/v1/admin/analytics/route.ts",
+      "sha256": "1151912cc7b9d54bc56730660c56cf94dbafc5aa7a27f074b4f5a340e351dd61"
+    },
+    {
+      "path": "backend/src/app/v1/admin/analytics/export/route.ts",
+      "sha256": "b4db52828678bc809347326e3cd7395f3b2a20569daff150fb76c18939d22aa0"
+    },
+    {
+      "path": "backend/src/app/v1/admin/analytics/visitors/route.ts",
+      "sha256": "bd9d797ab5ba403a1eb23bd55726fc446311e89a3d522629010026a1892cb78e"
+    },
+    {
+      "path": "backend/src/server/analytics-report.ts",
+      "sha256": "c56bc325ef2d8bb70b8b2f6afa35735f95951f4f6259b88ce7b6410d65501ac9"
+    },
+    {
+      "path": "backend/src/server/analytics-aggregate.ts",
+      "sha256": "adc01437596952761876343e323ff70e8d4e3c281173143e2cf4143dec884cbd"
+    },
+    {
+      "path": "backend/src/server/analytics-chart.ts",
+      "sha256": "7788b68515e93336de13f1c58446270f183646ffc0d3138304b816488bbf59ba"
+    },
+    {
+      "path": "frontend/src/components/workspace/AnalyticsDashboard.tsx",
+      "sha256": "87f592c83a5b8c32d1e0605a0868e2937d7f99dab88e16ed3e59877286f4f9ae"
+    },
+    {
+      "path": "frontend/src/components/workspace/ReportChart.tsx",
+      "sha256": "0cb4923dd2046b9cb31fc1f7750f2156c79c36c15fddb12d180c7c3d4711654b"
+    },
+    {
+      "path": "frontend/src/components/workspace/WorkspaceTabs.tsx",
+      "sha256": "f9c950cb6f22c6cecdaefe03edf3cc74cb31cedf23d26b03b2f307eee6eb5b0f"
+    },
+    {
+      "path": "frontend/src/styles/analytics.css",
+      "sha256": "eebad746dd4581e59f88d8fad13d6de16925198900707ee82925c96dfffe0001"
+    },
+    {
+      "path": "frontend/src/lib/auth-client.ts",
+      "sha256": "17897f1c792f4727618bb9ef43a5c81bcb858b3427e86d38674917f4907f6597"
+    },
+    {
+      "path": "shared/analytics-donut.ts",
+      "sha256": "a4d88360e17af715b15c3cc5247e073096862f4721dcf54e387f47e8eeadef81"
+    },
+    {
+      "path": "shared/analytics-kpis.ts",
+      "sha256": "8fdc19170b22cf87e0ffa5e11c973d225f658dbae99384a9bcbd674749d67915"
+    },
+    {
+      "path": "shared/analytics-trends.ts",
+      "sha256": "70ee19e1d0e5a55984555dc29a5e86ccfaef828dc7f4aa7b4868c70aed76bd40"
+    },
+    {
+      "path": "shared/analytics-plot.ts",
+      "sha256": "aeccf6f63084e0c623300428986d4719764d517e6e2a081010ea89b3a2ba7329"
+    },
+    {
+      "path": "tests/platform-analytics-summary.mts",
+      "sha256": "2d9ab7cc6ba2757b5c60b4434ee4a5559de7971e1a2a515241413d565cc1f73a"
+    },
+    {
+      "path": "tests/platform-analytics-design-api.mts",
+      "sha256": "10d27875564e82848d4b9713b432131a99d8e9a10608b533adb508fb35b61fa7"
+    }
+  ],
+  "additionalProof": [
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/analytics-final-source-proof.json",
+      "sha256": "e6c2e99d8e555bfe95dc2558ae53051c932db96d2d4921cd53b317147f8024fd"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/analytics-recorded-source-matrix.json",
+      "sha256": "27b0a7f587e3b303368a3b117375f3410a0562134fca22dd7e078a721d6faf0e"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/analytics-final-recovery-proof.json",
+      "sha256": "56dca0ed729429282afc4072ebb7c0b68806afa292b0ea9a58dd427533e2155f"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/analytics-pagination-final-proof.json",
+      "sha256": "24759791ee56ef0d4043985399590aec512e57a4727e945f9cb96ecca3e88050"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/visitors-state-final-proof.json",
+      "sha256": "f3eba7b9e86cd5f7e5e7aec15d9e9633261578ac72da63fa558110e80ccbfc78"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/visitors-reset-final-proof.json",
+      "sha256": "ed647070b3f609ac604853fa36ca1c5667915d166d0c11c3aa1ff5b7de4c2ac1"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/analytics-download-proof.json",
+      "sha256": "a8e090193fa3d7399354826edec12811e1a95fdb1da9fd29e946bf9dad31dc88"
+    }
+  ],
+  "viewports": [
+    [
+      1440,
+      1024
+    ],
+    [
+      768,
+      1024
+    ],
+    [
+      375,
+      844
+    ],
+    [
+      320,
+      500
+    ]
+  ],
+  "browser": "in-app WebKit with actual measured viewport and native pointer/keyboard controls",
+  "verification": {
+    "analyticsProductionHttp": 71,
+    "sharedSummaryPlot": 62,
+    "readershipRegression": 266,
+    "apiProductionBuild": true,
+    "websiteProductionBuild": true,
+    "apiFrontendTypes": true,
+    "privateArchiveRows": 421,
+    "archiveChecksumUnchanged": true
+  },
+  "stories": [
+    "All six tabs show six canonical measured summaries, correct source three-column density, compact filters and paired chart/summary hierarchy; phone/tablet stacks without root overflow.",
+    "All six primary time-series, grouped publication counts,24 hourly bins and seven weekdays use real recorded buckets. Unknown cities are excluded from the known-city count.",
+    "Daily region readers are deduplicated across cities. Complete recent raw days refresh old aggregates once; the oldest partially retained day and unavailable older history remain intact.",
+    "Real501-contributor/502-mature-item counts exceed500 display caps correctly. Unsubmitted drafts are excluded and actual submission/approval dates drive counts and comparison cohorts.",
+    "All35 period-bound summaries and six primary charts receive actual prior-period values; current zero-read inventory is explicitly not a historical comparison.",
+    "Shared plot geometry includes the entire366-day supported range and previous series in screen/PNG; phone labels do not collide.",
+    "Actual summary CSV has36 metric rows and scope/period columns; actual PNG is1100x620. Real modal CSV/PNG selection, disabled unsupported format, failure/focused retry, Escape/cancel and trigger focus pass.",
+    "Actual controlled API outage no longer exposes the JSON parser message; professional alert receives focus. Retry retains the IP investigation filter and restores focus to analytics-panel.",
+    "Real archive inventory table changes from rows1\u201325 to26\u201350;50-row selection resets to page1, focuses the data region and stops clear of the sticky header.",
+    "Visitor log has one server pager and one rows selector. Real25/17 session page boundary,50-row selection, date-change filter retention and no IP in the browser URL pass. Reset clears filters, preserves the selected tab and retains row-size preference.",
+    "HTTP101-session fixtures verify25/50/100 pages, invalid-size denial, independent users.view_ip permission and complete101-row filtered CSV regardless of selected page size. Export audit/filename use the actual default PKT dates.",
+    "Anonymous, revoked and missing export/IP permissions remain denied; confidential research identities are masked without research.see_identities."
+  ],
+  "exceptions": [
+    "The supplied analytics records, identities, counts, dates and locations are fictional examples. Tests use clearly scoped synthetic local database fixtures; no actual PSF traffic or production health is claimed.",
+    "Definitions are explicit: visitor totals add daily uniques, approval rates use submitted cohorts and current states, unsubmitted drafts are excluded, and country/device filters do not silently describe editorial or advertising cohorts.",
+    "Unknown geography remains visible and old unmeasured region history is not invented. The licensed production GeoIP datasets remain an operational dependency.",
+    "Native controls retain44px targets, stronger input contrast, legible table type and private horizontal scrolling. Data under visual charts is available through an accessible disclosure; tables page at25/50/100 rows.",
+    "Useful Refresh data and complete scoped export controls are retained alongside source utility export styling. The period labels and clock values use the source editorial hierarchy."
+  ],
+  "productionChanged": false,
+  "indexingEnabled": false,
+  "previewEnabled": false,
+  "fixtureCleanup": "Dedicated HTTP fixtures cleaned in finally; owned browser fixtures retained temporarily for remaining workspace QA.421 original archive checksum remains unchanged.",
+  "remaining": [
+    "Other131-frame variants and105 prototype boards retain individual verdicts.",
+    "Actual production providers, staged HTTPS/device/assistive acceptance, current feature CI, independent release review and operations remain separate launch gates."
+  ]
+}

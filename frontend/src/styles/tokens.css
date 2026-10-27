@@ -1,0 +1,32 @@
+/* Final PSF Tokens board, supplied 16 October 2026. */
+:root {
+  --green-900:#022C15; --green-800:#03361A; --green-700:#04411F; --green-600:#0D6634;
+  --green-500:#198348; --green-200:#BBD3C5; --green-100:#DCE5E0; --green-50:#F2F5F3;
+  --paper:#FFFFFF; --ivory-50:#FBF9F4; --ivory-100:#F5F1E8; --ivory-200:#E9E3D5;
+  --ink-900:#14171A; --ink-700:#2E3338; --ink-500:#5A6169; --ink-400:#7A8189; --line:#E4E2DC;
+  --danger-700:#A4231A; --danger-50:#FBEDEB; --warning-700:#9A4A0B; --warning-50:#FBF1E6;
+  --info-700:#1F4A7A; --info-50:#EAF1F8; --success-700:var(--green-600);
+  --serif:var(--font-serif),"Source Serif 4",Georgia,serif;
+  --serif-italic:var(--font-serif-italic),var(--serif);
+  --sans:var(--font-sans),Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:20px;
+  --space-6:24px; --space-8:32px; --space-10:40px; --space-12:48px; --space-16:64px;
+  --space-20:80px; --space-24:96px; --space-32:128px;
+  --container:1280px; --gutter:32px; --reading-width:720px; --section-gap:80px;
+  --modal-backdrop:rgba(20,23,26,.48); --dialog-standard:560px; --dialog-large:880px; --drawer-width:480px;
+  --radius-control:2px; --radius:4px; --radius-sm:4px; --hdr-h:72px; --nav-h:72px;
+  --fast:150ms; --base:200ms; --slow:400ms; --ease:ease-out; --ease-out:ease-out;
+  --shadow-menu:0 8px 24px rgba(20,23,26,.08); --shadow-modal:0 24px 64px rgba(20,23,26,.16);
+  --reader-scale:1;
+  /* Semantic bridge for maintained article, research and atlas components. */
+  --canvas:var(--ivory-50); --surface:var(--paper); --ink:var(--ink-900); --ink-soft:var(--ink-700);
+  --muted:var(--ink-500); --rule:var(--line); --rule-soft:var(--line); --control-border:var(--ink-400);
+  --heritage-navy:var(--green-700); --editorial-blue:var(--green-700); --signal-blue:var(--green-500);
+  --emblem-green:var(--green-700); --laurel-green:var(--green-600); --emblem-gold:var(--green-200); --deep-gold:var(--green-600);
+  --blue-tint:var(--green-50); --action-hover:var(--green-800); --night:var(--green-900);
+  --dark-canvas:var(--green-900); --dark-surface:var(--green-800); --dark-muted:#DCE5E0;
+  --dark-line:rgba(255,255,255,.2); --dark-control:var(--green-200); --on-dark-link:var(--green-100);
+  --success:var(--success-700); --warning:var(--warning-700); --error:var(--danger-700);
+  --shadow-sm:none; --shadow-md:var(--shadow-menu); --shadow-lg:var(--shadow-modal);
+}
+@media(max-width:767px){:root{--gutter:16px;--section-gap:48px;--hdr-h:60px;--nav-h:60px}}

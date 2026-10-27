@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "checks": 179,
+  "checkedAt": "2026-10-19T18:05:39.170Z",
+  "coverage": [
+    "all eight permission-filtered CSV sections",
+    "three real PNG reports",
+    "full two-series traffic and168-cell PKT heatmap",
+    "fixed block periods match exported filenames",
+    "formula neutralization and private field exclusion",
+    "anonymous/MFA/dashboard/export/analytics/family/IP/reviewer guards",
+    "current permission revocation while data query waits",
+    "per-user export rate limit and audit",
+    "frontend proxy authorization"
+  ],
+  "archiveRowsUnchanged": 421,
+  "archiveChecksumUnchanged": true,
+  "productionChanged": false,
+  "authority": "real-local-production-API-with-disposable-fixtures",
+  "confidence": "high_for_stated_scope",
+  "observedAt": "2026-10-19T18:05:39.170Z",
+  "freshUntil": "2026-10-20T18:05:39.170000+00:00"
+}

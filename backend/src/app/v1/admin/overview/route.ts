@@ -1,0 +1,2 @@
+import {api} from '@/server/route';import {requireUser} from '@/server/session';import {ok} from '@/server/http';import {limit} from '@/server/rate-limit';import {OverviewQuery,adminOverview,freshAdmin} from '@/server/admin-overview';
+export const GET=api(async req=>{const actor=await requireUser(req,'dashboard.view');await limit('admin:overview:'+actor.id,20,60);const data=await adminOverview(actor,OverviewQuery.parse(Object.fromEntries(new URL(req.url).searchParams)));await freshAdmin(req,actor,'dashboard.view');return ok(data);});

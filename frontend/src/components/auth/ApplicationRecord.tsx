@@ -1,0 +1,33 @@
+"use client";
+import type {Topic} from '@psf/contracts';
+import type {ApplicationRecord as Record,ApplicationView} from '@/lib/applications';
+import type {ProfilePhoto} from '@/components/workspace/ProfileFields';
+import {ApplicationFields} from '@/components/workspace/ApplicationFields';
+import {PrivateFileList} from '@/components/workspace/PrivateFileField';
+import {StatusBadge} from '@/components/workspace/StatusBadge';
+import {workspaceDate} from '@/lib/workspace';
+export function applicationExpertise(topics:Topic[],values:string[]){const names=new Map(topics.flatMap(topic=>[[topic.slug,topic.name],...topic.subtopics.map(sub=>[topic.slug+'/'+sub.slug,topic.name+' / '+sub.name])] as [string,string][]));return values.map(value=>names.get(value)||value.split('/').map(part=>part.replaceAll('-',' ').replace(/^./,letter=>letter.toUpperCase())).join(' / '));}
+export function ApplicationRecordHeader({item,user,topics,photo,showStatus=true,mayEdit=true,currentTrack=null,profileMode=false}:{item:Record;user:ApplicationView['user']|null;topics:Topic[];photo?:ProfilePhoto|null;showStatus?:boolean;mayEdit?:boolean;currentTrack?:'article'|'research'|null;profileMode?:boolean}){
+ const name=[item.profile.firstName,item.profile.lastName].filter(Boolean).join(' ')||user?.name,label=item.track==='research'?'Research Writer':'Article Writer';
+ const email=user&&<span className="application-record-email">{user.email}</span>,verification=user?.emailVerified!==undefined&&<span className={'application-verification'+(profileMode?' application-verification-badge':'')} data-verified={user.emailVerified}>{user.emailVerified?'Email verified':'Email not verified'}</span>;
+ return <>
+  {showStatus&&<p className="application-status-banner" role="status" data-status={item.status}>{item.status==='pending'?'Your application is under review.':item.status==='returned'?'Your application needs changes.':item.status==='withdrawn'?mayEdit?'Your application has been withdrawn. You can edit it before resubmitting.':'Your application has been withdrawn.':item.status==='approved'?'Your application has been approved.':item.status==='permanently_rejected'?'This application has not been accepted and cannot be resubmitted.':'Your application is a saved draft.'}</p>}
+  {profileMode&&<h2 className="application-track-heading">{label} application</h2>}
+  <section className="workspace-panel application-panel application-record-card">
+   <div className="application-record-title"><h2>{profileMode?'Your profile':label+' application'}</h2><StatusBadge status={item.status}/></div>
+   <p className="application-reference">Application reference: <span>{item.id}</span>{item.attempt>0&&<> · Attempt {item.attempt}</>}</p>
+   {item.submittedAt&&<p className="application-record-date">Submitted <time dateTime={item.submittedAt}>{workspaceDate(item.submittedAt)}</time></p>}
+   <div className="application-record-person">
+    {photo?<img src={photo.url} alt={photo.alt} width={64} height={64}/>:profileMode?<span className="application-person-initials" aria-hidden>{name?.trim().split(/\s+/).map(part=>[...part][0]).slice(0,2).join('').toUpperCase()||'PSF'}</span>:null}
+    <div>{profileMode?<><strong>{name}</strong><div className="application-record-contact">{email}{verification}</div></>:<><div className="application-record-contact"><strong>{name}</strong>{email}</div>{verification}</>}{currentTrack&&<span className="application-current-track">Current role: {currentTrack==='research'?'Research Writer':'Article Writer'}</span>}</div>
+   </div>
+   <p>{[item.profile.designation,item.profile.institution].filter(Boolean).join(' · ')}</p>
+   <p className="application-record-expertise">Expertise: {applicationExpertise(topics,Array.isArray(item.profile.expertise)?item.profile.expertise:[]).join(' · ')||'Not supplied'}</p>
+  </section>
+ </>;
+}
+export function ApplicationDecisionFeedback({item}:{item:Record}){return item.decisionNote?<section className="workspace-panel application-panel"><h2>Editor’s comments</h2>{item.decidedAt&&<p className="application-record-date">{workspaceDate(item.decidedAt)}</p>}<blockquote className="application-decision-feedback">{item.decisionNote}</blockquote></section>:null;}
+export function ApplicationReadSummary({item}:{item:Record}){
+ const sample=typeof item.details.writingSampleFileId==='string'?item.details.writingSampleFileId:null,identity=typeof item.details.idFileId==='string'?item.details.idFileId:null;
+ return <section className="workspace-panel application-panel application-read-summary"><h2>Application summary</h2>{item.track==='article'?<><p className="application-writing-summary">{String(item.details.statement||'No writing background supplied.')}</p><ApplicationFields data={{publications:item.details.publications||[],profileUrl:item.details.profileUrl||''}}/><div><h3>Writing sample</h3>{sample?<PrivateFileList ids={[sample]}/>:<p>Not supplied.</p>}</div></>:<><ApplicationFields data={item.details}/><div><h3>Student or institutional ID</h3>{identity?<PrivateFileList ids={[identity]}/>:<p>{item.details.idDocumentRemovedAt?'The document was removed under the retention policy.':'Not supplied. This document is optional.'}</p>}</div></>}</section>;
+}

@@ -1,0 +1,2 @@
+import {api} from '@/server/route';import {requireUser} from '@/server/session';import {ok} from '@/server/http';import {limit} from '@/server/rate-limit';import {adminActions,freshAdmin,assertAdmin} from '@/server/admin-overview';
+export const GET=api(async req=>{const actor=await requireUser(req);assertAdmin(actor);await limit('admin:actions:'+actor.id,30,60);const items=await adminActions(actor);await freshAdmin(req,actor);return ok({items});});

@@ -1,0 +1,70 @@
+{
+  "passed": true,
+  "checks": 155,
+  "archiveRowsUnchanged": 421,
+  "archiveChecksumUnchanged": true,
+  "coverage": [
+    "permission/MFA/CSRF and current actor validation",
+    "restricted summary formatting and HTML safety",
+    "private scanned thumbnails, dimensions/bytes, metadata stripping, and publication promotion",
+    "concurrent edits, fixed publication dates and permanent URLs",
+    "pin limit and exact oldest replacement with audit",
+    "private duplicate drafts",
+    "scheduled publication and expiry behavior",
+    "filtered pagination and date validation",
+    "unpublish/delete410 and retained published media",
+    "restricted-creator read-only protection",
+    "Pakistan calendar-day filters, exact boundaries and expired listing retention",
+    "six-hour breaking toggle and retained original label deadline",
+    "unused image cleanup preserves working submission references"
+  ],
+  "verifiedAt": "2026-10-17",
+  "scope": "isolated local psf_platform_v1 only",
+  "regressions": {
+    "coverage": 96,
+    "editorial": 91,
+    "privateDocuments": 100
+  },
+  "typechecks": [
+    "backend",
+    "frontend",
+    "portal",
+    "cms"
+  ],
+  "productionBuilds": [
+    "backend webpack",
+    "frontend webpack"
+  ],
+  "browser": {
+    "viewports": [
+      "1440x1000",
+      "375x844",
+      "375x500"
+    ],
+    "checks": [
+      "Real file chooser upload and private preview; published image alt/credit retained",
+      "Draft save/reload and restricted rich formatting",
+      "Bottom 48px action controls at regular and short phone heights",
+      "PKT custom date validation, dependent region/country filters and URL state",
+      "20 to 22 unique results; first appended heading receives visible focus",
+      "Public share control and canonical URL match server/client",
+      "Fourth pin confirms and unpins the exact oldest placement",
+      "409 preserves edits until explicit reload",
+      "Repeated Escape retains dirty draft; explicit discard restores focus and scrolling",
+      "Clean Escape closes and restores trigger focus",
+      "Keyboard focus stops ticker for more than 26 seconds; manual next pauses rotation",
+      "NewsArticle JSON-LD has original date and correct canonical URL",
+      "Noindex/nofollow remains enabled"
+    ],
+    "cleanup": {
+      "editorAndListPostsRemoved": 23,
+      "uploadedImagesRemoved": 1,
+      "tickerPostsRemoved": 6
+    }
+  },
+  "remaining": [
+    "Newsroom click analytics belongs to K7",
+    "Full platform reference/zoom/motion and release gates remain open"
+  ],
+  "productionUntouched": true
+}

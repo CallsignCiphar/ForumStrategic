@@ -11,7 +11,8 @@ export function PolicyToc({ items }: { items: { id: string; label: string }[] })
     let frame = 0;
     const update = () => {
       frame = 0;
-      const line = 140;
+      // The root already reserves space for the sticky header on anchor navigation.
+      const line = (Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0) + 2;
       const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
       const current = atEnd ? els.at(-1) : els.filter((e) => e.getBoundingClientRect().top <= line).at(-1);
       setActive((current ?? els[0])?.id);
@@ -19,7 +20,14 @@ export function PolicyToc({ items }: { items: { id: string; label: string }[] })
     const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
     update();
     addEventListener("scroll", onScroll, { passive: true });
-    return () => { removeEventListener("scroll", onScroll); cancelAnimationFrame(frame); };
+    addEventListener("resize", onScroll);
+    addEventListener("hashchange", onScroll);
+    return () => {
+      removeEventListener("scroll", onScroll);
+      removeEventListener("resize", onScroll);
+      removeEventListener("hashchange", onScroll);
+      cancelAnimationFrame(frame);
+    };
   }, [items]);
   const list = (
     <ol role="list">

@@ -1,0 +1,26 @@
+{
+  "date": "2026-10-19",
+  "environment": "Local production API/website builds; disposable fixtures only",
+  "viewports": [
+    "1440x900",
+    "375x812",
+    "320x500"
+  ],
+  "checks": [
+    "Independent delete controls and restricted-role omission; real password/MFA sign-in.",
+    "Delete confirmation starts on Cancel; cancellation restores focus.",
+    "Stale version preserves the reason, disables mutation and focuses the reloaded record.",
+    "Actual API outage preserves entered reason; restart/retry succeeds once and focuses the status notice.",
+    "Restoration preserves the original 1 February 2023 publication date and approved snapshot; private working changes remain private.",
+    "Keyboard wrap and visible bottom actions: 48px at 375px, 57px at 320x500; no horizontal overflow.",
+    "Newsroom deletion renders a read-only recovery screen. Schedule and expiry inputs have PKT labels and distinct helper text; pins/Breaking labels remain off.",
+    "Final rebuilt desktop and phone wording/spacing rechecked. Public restore mutation tested through the API fixture; browser restoration confirmation and cancel checked."
+  ],
+  "fixtureCleanup": "Completed; private credential section removed",
+  "archiveRows": 421,
+  "archiveChecksumUnchanged": true,
+  "productionChanged": false,
+  "remaining": [
+    "Whole-platform Q01\u2013Q03 Figma/cross-browser and Q04\u2013Q08 release gates."
+  ]
+}

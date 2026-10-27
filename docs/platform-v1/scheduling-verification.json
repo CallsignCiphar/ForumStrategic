@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "checks": 130,
+  "archiveRowsUnchanged": 421,
+  "archiveChecksumUnchanged": true,
+  "coverage": [
+    "future schedule with approved frozen snapshot",
+    "CSRF/MFA/family/self/co-author/reviewer denials",
+    "single-row scheduling and stable publication identity after cancellation",
+    "private images and authenticated previews before first publication",
+    "author/list state and schedule time",
+    "cancellation returns to review and requires approval again",
+    "legacy status routes cannot bypass initial workflow",
+    "due/manual publish synchronise post and research workflow atomically",
+    "frozen publication revision and public image alt text",
+    "one author publication email and complete timeline",
+    "stale approval cannot publish",
+    "removed private image references limited to Super Admin"
+  ]
+}

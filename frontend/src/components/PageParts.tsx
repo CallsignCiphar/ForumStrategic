@@ -1,20 +1,21 @@
+import { ReportCard } from "./ReportCard";
 import type { ArticleSummary } from "@psf/contracts";
-import Image from "next/image";
+import {StaticImage as Image} from "./StaticImage";
 import Link from "next/link";
 import { formatDate } from "@/lib/format";
-import { articleHref } from "@/lib/site";
+import { contentHref } from "@/lib/site";
 import { ArrowRight } from "./Icons";
 import { Byline, Headline, Kicker, StoryImage } from "./Story";
 
 export type Crumb = { name: string; href: string };
 
-export function Breadcrumbs({ items, dark = false }: { items: Crumb[]; dark?: boolean }) {
+export function Breadcrumbs({ items, dark = false, ancestors = false }: { items: Crumb[]; dark?: boolean; ancestors?: boolean }) {
   return (
     <nav aria-label="Breadcrumb" className={`breadcrumbs${dark ? " on-dark" : ""}`}>
       <ol role="list">
         {items.map((c, i) => (
           <li key={c.href}>
-            {i < items.length - 1 ? <Link href={c.href}>{c.name}</Link> : <span aria-current="page">{c.name}</span>}
+            {ancestors || i < items.length - 1 ? <Link href={c.href}>{c.name}</Link> : <span aria-current="page">{c.name}</span>}
           </li>
         ))}
       </ol>
@@ -22,26 +23,47 @@ export function Breadcrumbs({ items, dark = false }: { items: Crumb[]; dark?: bo
   );
 }
 
-/** Dark editorial band used at the top of section, author and utility pages. */
+/** Shared editorial header for section, author and utility pages. */
 export function PageHero({
   crumbs,
+  collection = false,
+  narrow = false,
+  plain = false,
   eyebrow,
   title,
   accent,
   lede,
+  metadata,
+  actions,
   children,
 }: {
   crumbs: Crumb[];
+  collection?: boolean;
+  narrow?: boolean;
+  plain?: boolean;
   eyebrow?: string;
   title: string;
   accent?: string;
   lede?: string;
+  metadata?: React.ReactNode;
+  actions?: React.ReactNode;
   children?: React.ReactNode;
 }) {
+  if (collection) return <section className="container collection-hero">
+    <Breadcrumbs items={crumbs}/>
+    <div className="collection-hero-panel">
+      {eyebrow && <p className="page-eyebrow">{eyebrow}</p>}
+      <h1 className="page-title">{title}{accent && <> <em>{accent}</em></>}</h1>
+      {lede && <p className="page-lede">{lede}</p>}
+      {metadata && <p className="collection-hero-meta">{metadata}</p>}
+      {actions&&<div className="collection-hero-actions btn-row">{actions}</div>}
+    </div>
+    {children && <div className="collection-hero-access">{children}</div>}
+  </section>;
   return (
-    <section className="page-hero grain">
-      <div className="container page-hero-inner">
-        <Breadcrumbs items={crumbs} dark />
+    <section className={"page-hero grain"+(plain?" page-hero-plain":"")}>
+      <div className="container page-hero-inner" data-narrow={narrow||undefined}>
+        {crumbs.length>0&&<Breadcrumbs items={crumbs} dark />}
         {eyebrow && <p className="page-eyebrow intro" style={{ "--d": 0 } as React.CSSProperties}>{eyebrow}</p>}
         <h1 className="page-title intro-solid" style={{ "--d": 1 } as React.CSSProperties}>
           {title} {accent && <em>{accent}</em>}
@@ -73,13 +95,13 @@ export function RiverItem({ article, highlight, priority = false }: { article: A
   return (
     <li className="river-item story" data-reveal-item>
       <div className="river-date" aria-hidden="true">
-        <span>{new Date(article.publishedAt).getUTCDate()}</span>
+        <span>{new Intl.DateTimeFormat("en-GB", { day: "numeric", timeZone: "Asia/Karachi" }).format(new Date(article.publishedAt))}</span>
         <span>{new Intl.DateTimeFormat("en-GB", { month: "short", year: "numeric", timeZone: "Asia/Karachi" }).format(new Date(article.publishedAt))}</span>
       </div>
       <div className="river-body">
         <Kicker article={article} compact />
         <h2 className="headline headline-md">
-          <Link href={articleHref(article.slug)}>
+          <Link href={contentHref(article)}>
             <span className="headline-text">{highlight ? highlight(article.title) : article.title}</span>
           </Link>
         </h2>
@@ -111,18 +133,20 @@ export function Pagination({ page, pageCount, hrefFor }: { page: number; pageCou
   );
 }
 
-export function FeaturedBand({ article }: { article: ArticleSummary }) {
+export function FeaturedBand({ article,headingLevel="h2" }: { article: ArticleSummary;headingLevel?:"h2"|"h3" }) {
+  if(article.publicationKind==="report"||!article.publicationKind&&article.format==="Report") return <ReportCard article={article} featured headingLevel={headingLevel}/>;
+  const readLabel=article.publicationKind==="research"?"the paper":article.format==="News"?"the story":`the ${article.format.toLowerCase()}`;
   return (
     <article className="featured-band story" data-reveal-item>
       <StoryImage article={article} ratio="16x9" sizes="(max-width: 1023px) 100vw, 760px" priority />
       <div className="featured-band-body">
         <p className="featured-label">Featured</p>
         <Kicker article={article} compact />
-        <Headline article={article} as="h2" size="lg" />
+        <Headline article={article} as={headingLevel} size="lg" />
         <p className="dek">{article.summary}</p>
         <Byline article={article} />
-        <Link href={articleHref(article.slug)} className="btn btn-primary arrow-link featured-cta">
-          Read {article.format === "News" ? "the story" : `the ${article.format.toLowerCase()}`} <ArrowRight />
+        <Link href={contentHref(article)} className="btn btn-primary arrow-link featured-cta">
+          Read {readLabel} <ArrowRight />
         </Link>
       </div>
     </article>

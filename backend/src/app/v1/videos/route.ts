@@ -1,0 +1,1 @@
+import {api} from '@/server/route';import {ok} from '@/server/http';import {publicVideos} from '@/server/videos';export const GET=api(async req=>ok(await publicVideos(new URL(req.url).searchParams)));

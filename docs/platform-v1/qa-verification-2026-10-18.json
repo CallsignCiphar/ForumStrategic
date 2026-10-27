@@ -1,0 +1,474 @@
+{
+  "date": "2026-10-18",
+  "scope": "Local QA of implemented platform-v1 surfaces; not whole-platform release approval",
+  "branch": "Yaseen/platform-v1",
+  "reference": {
+    "figma": "https://www.figma.com/design/AUi0jj4vAQonsR3jD7vA7a/Untitled?node-id=0-1&p=f",
+    "prototype": "https://psf-prototype.vercel.app/",
+    "savedPrototypeBoards": 105,
+    "individualFigmaFrameInspection": "Signed-in reference inspected: shared tokens, homepage, article, collection, authentication and Admin shell. Individual acceptance of all131 named frames and the logo asset remains open; screen-coverage.json preserves the complete inventory.",
+    "figmaReceipt": "figma-reference-inspection.json"
+  },
+  "api": {
+    "suites": {
+      "account-ban": 102,
+      "account-security": 65,
+      "application-files": 50,
+      "content-management": 127,
+      "coverage": 96,
+      "coverage-health": 127,
+      "documents": 100,
+      "editorial": 91,
+      "featured": 101,
+      "globe-management": 108,
+      "identity": 76,
+      "login": 56,
+      "newsroom": 155,
+      "public-browse": 80,
+      "role-applications": 60,
+      "scheduling": 111,
+      "search": 166,
+      "tags": 74,
+      "taxonomy": 184,
+      "user-administration": 112,
+      "user-management": 70
+    },
+    "suiteCount": 21,
+    "checks": 2111,
+    "passed": true,
+    "searchReceipt": "search-verification.json"
+  },
+  "assets": {
+    "articleResponses": 421,
+    "uniqueMediaAndPdfUrls": 885,
+    "failures": [],
+    "productionChanged": false
+  },
+  "fixtureCleanup": {
+    "passed": true,
+    "localDatabase": "psf_platform_v1",
+    "disposablePostsRemoved": 2,
+    "disposableSubmissionsRemoved": 4,
+    "disposableReviewerRemoved": 1,
+    "disposableReportsRemoved": 1,
+    "disposablePrivateFilesRemoved": 1,
+    "reportBrowserStoredExactlyOnce": true,
+    "reportCsrfDenied": 403,
+    "reportInvalidPayload": 400,
+    "archiveRowsUnchanged": 421,
+    "archiveChecksumUnchanged": true,
+    "auditRetained": true,
+    "existingAdminFixtureRetained": true,
+    "productionChanged": false
+  },
+  "browser": {
+    "viewports": [
+      "1440x1000",
+      "768x1024",
+      "375x844",
+      "375x500",
+      "320x740"
+    ],
+    "recordedLayoutObservations": 52,
+    "latestRecordedLayoutsFitViewport": true,
+    "search320BeforeFix": 338,
+    "search320AfterFix": 320,
+    "reviewerAnonymityAndDraftPersistence": "passed with disposable local fixtures",
+    "editorSaveReload": "passed",
+    "readingSizeReload": "19px -> 21.85px, persisted after hydration, restored to default",
+    "compactBrandAccessibleName": "Pakistan Strategic Forum, home",
+    "citationAndShareShortViewport": "copy success, visible footer, Escape/focus restoration passed",
+    "readerReport": "one stored record, focused confirmation, Cancel restored focus; fixture removed",
+    "globePauseAndLayer": "longitude -94 unchanged",
+    "screenshots": "retained privately; not shared in chat",
+    "mfa": {
+      "focusedCodeStep": true,
+      "incorrectCodeFocus": "alert",
+      "recoverySwitchAndBack": "passed; Back focuses email",
+      "validCodeSignInAndPublicDashboard": "passed",
+      "credentialsInResultUrl": false,
+      "standardPanelDesktopWidth": 640,
+      "standardPanelDesktopPadding": 48,
+      "narrow320Overflow": 0,
+      "invalidFieldCount": 1
+    },
+    "productionMobileMenu": {
+      "viewport": "375x844",
+      "closeActionBottom": 828,
+      "closeActionHeight": 44,
+      "closeRestores": "Open menu",
+      "scrollLockReleased": true,
+      "consoleWarningsAndErrors": 0
+    },
+    "priorRecordedConsoleWarningsAndErrors": 0,
+    "consoleNote": "Baseline healthy-page checks; subsequent intentional outage produced expected failed-network errors. Not a global zero-error claim."
+  },
+  "builds": {
+    "backend": "passed",
+    "frontend": "passed",
+    "portal": "passed",
+    "cms": "passed"
+  },
+  "typechecks": {
+    "backend": "passed",
+    "frontend": "passed",
+    "portal": "passed",
+    "cms": "passed"
+  },
+  "cleanup": {
+    "unusedSourceFilesRemoved": 38,
+    "redirectOnlyPagesConsolidated": 9,
+    "backups": "private review directory/cleanup-safety",
+    "legacyServicesRetained": true,
+    "sourceArchiveChanged": false
+  },
+  "releaseReady": false,
+  "productionChanged": false,
+  "indexingEnabled": false,
+  "previewEnabled": false,
+  "publicRoutes": {
+    "mode": "local production build",
+    "pages": 475,
+    "archivePages": 421,
+    "passed": true,
+    "failures": []
+  },
+  "legacyRedirects": {
+    "passed": true,
+    "redirects": [
+      {
+        "source": "/write",
+        "destination": "/publish-with-us",
+        "status": 301,
+        "queryPreserved": true,
+        "noindex": true
+      },
+      {
+        "source": "/advertising",
+        "destination": "/advertise",
+        "status": 301,
+        "queryPreserved": true,
+        "noindex": true
+      },
+      {
+        "source": "/research/saved",
+        "destination": "/research/papers",
+        "status": 301,
+        "queryPreserved": true,
+        "noindex": true
+      },
+      {
+        "source": "/research/library",
+        "destination": "/research/papers",
+        "status": 301,
+        "queryPreserved": true,
+        "noindex": true
+      },
+      {
+        "source": "/research/calls",
+        "destination": "/research/submit",
+        "status": 301,
+        "queryPreserved": true,
+        "noindex": true
+      },
+      {
+        "source": "/research/guidelines",
+        "destination": "/research/submit",
+        "status": 301,
+        "queryPreserved": true,
+        "noindex": true
+      },
+      {
+        "source": "/research/scholars",
+        "destination": "/research",
+        "status": 301,
+        "queryPreserved": true,
+        "noindex": true
+      },
+      {
+        "source": "/research/papers/local-layout-research-1792240607193",
+        "destination": "/research/local-layout-research-1792240607193",
+        "status": 301,
+        "queryPreserved": true,
+        "noindex": true
+      },
+      {
+        "source": "/research/scholars/psf-desk",
+        "destination": "/authors/psf-desk",
+        "status": 301,
+        "queryPreserved": true,
+        "noindex": true
+      },
+      {
+        "source": "/atlas",
+        "destination": "/global-watch",
+        "status": 301,
+        "queryPreserved": true,
+        "noindex": true
+      }
+    ],
+    "atlasExplicitRangePreserved": true
+  },
+  "formSafety": {
+    "clientHandledFormsWithPostFallback": 57,
+    "sourceFiles": 42,
+    "noJavaScriptHttp": {
+      "passed": true,
+      "mode": "production HTML without JavaScript execution",
+      "routes": [
+        {
+          "app": "frontend",
+          "path": "/sign-in",
+          "status": 200,
+          "serverRenderedForms": 1,
+          "methods": [
+            "post"
+          ],
+          "passwordForms": [
+            {
+              "method": "post",
+              "password": true,
+              "submitDisabled": [
+                true
+              ]
+            }
+          ]
+        },
+        {
+          "app": "frontend",
+          "path": "/forgot-password",
+          "status": 200,
+          "serverRenderedForms": 1,
+          "methods": [
+            "post"
+          ],
+          "passwordForms": []
+        },
+        {
+          "app": "frontend",
+          "path": "/reset-password?token=invalid-qa-token",
+          "status": 200,
+          "serverRenderedForms": 1,
+          "methods": [
+            "post"
+          ],
+          "passwordForms": [
+            {
+              "method": "post",
+              "password": true,
+              "submitDisabled": [
+                false
+              ]
+            }
+          ]
+        },
+        {
+          "app": "portal",
+          "path": "/login",
+          "status": 200,
+          "serverRenderedForms": 0,
+          "methods": [],
+          "passwordForms": []
+        },
+        {
+          "app": "portal",
+          "path": "/forgot",
+          "status": 200,
+          "serverRenderedForms": 1,
+          "methods": [
+            "post"
+          ],
+          "passwordForms": []
+        },
+        {
+          "app": "portal",
+          "path": "/reset?token=invalid-qa-token",
+          "status": 200,
+          "serverRenderedForms": 0,
+          "methods": [],
+          "passwordForms": []
+        },
+        {
+          "app": "cms",
+          "path": "/login",
+          "status": 200,
+          "serverRenderedForms": 0,
+          "methods": [],
+          "passwordForms": []
+        }
+      ],
+      "frontendLoginDisabledBeforeHydration": true,
+      "nativeGetMutationForms": 0,
+      "credentialsSubmitted": false,
+      "note": "Legacy login pages render their forms client-side; their initial client buttons also wait for hydration."
+    },
+    "allThreeLoginButtonsWaitForHydration": true,
+    "disposableCredentialRotated": true,
+    "humanAccountsChanged": false
+  },
+  "followUp": {
+    "date": "2026-10-18",
+    "signedInFigma": "FIGMA-QA-2026-10-18.md",
+    "health": {
+      "passed": true,
+      "checks": 8,
+      "checkedAt": "2026-10-18T05:01:28.647Z",
+      "coverage": [
+        "healthy API readiness",
+        "archive count retained",
+        "no-store on success and failure",
+        "failed database returns 503 without credentials or driver details"
+      ],
+      "databaseMutated": false
+    },
+    "featuredCard": {
+      "passed": true,
+      "checks": 7,
+      "coverage": [
+        "explicit research family wins over legacy Report format",
+        "report and legacy report cards retain their download layout",
+        "explicit article family does not become a report"
+      ],
+      "checkedAt": "2026-10-18T05:28:18.367Z"
+    },
+    "affectedApiSuitesRerun": {
+      "featured": 101,
+      "public-browse": 80,
+      "search": 166
+    },
+    "publicationFreshness": {
+      "passed": true,
+      "checks": 198,
+      "checkedAt": "2026-10-18T05:56:29.359Z",
+      "mode": "local production website",
+      "archiveRowsUnchanged": 421,
+      "archiveChecksumUnchanged": true,
+      "coverage": [
+        "warmed homepage and filtered topic/latest listings",
+        "immediate unpublication without revalidation webhook",
+        "deleted studio row cannot survive cached manuscript",
+        "future publication is excluded even with a cached manuscript",
+        "coauthor directory shows the correct identity and publication",
+        "API feeds send no-store",
+        "hidden article denied and noindex retained",
+        "unknown URLs return HTTP404 before streaming",
+        "future-dated article detail cannot pass the publication gate"
+      ],
+      "productionChanged": false
+    },
+    "finalRouteCrawl": {
+      "checkedAt": "2026-10-18T05:58:47.662048+00:00",
+      "mode": "local production build",
+      "pages": 471,
+      "originalArticleUrls": 421,
+      "passed": true,
+      "failures": [],
+      "productionChanged": false
+    },
+    "builds": {
+      "frontend": "passed after dashboard and review-state corrections",
+      "backend": "passed after dashboard and review-state corrections",
+      "cms": "passed after shared-editor correction",
+      "portal": "previous successful build; current TypeScript passed"
+    },
+    "editorialBrowser": {
+      "checkedAt": "2026-10-18T05:54:46.851Z",
+      "passed": true,
+      "scope": "One synthetic article journey in isolated local psf_platform_v1",
+      "browserSteps": [
+        "author signs in with MFA",
+        "draft preview and submit at375x500",
+        "editor claims and requests revisions",
+        "short decision note rejected with HTTP400",
+        "author sees task and note, edits, saves and resubmits",
+        "handling editor recommends; own final approval disabled",
+        "independent editor approves then explicitly publishes",
+        "author sees published status and opens public article",
+        "revised text, image credit and loaded cover verified on375px page"
+      ],
+      "fixesVerified": [
+        "submission and revision confirmations receive focus",
+        "staff-only login leads to Admin",
+        "author has a public publication link",
+        "read-only manuscript semantics",
+        "unpublished URL returns404 with no content"
+      ],
+      "archiveRowsUnchanged": 421,
+      "archiveChecksumUnchanged": true,
+      "separateApprovalActors": true,
+      "singlePublicationEvent": true,
+      "originalVersionPreserved": true,
+      "currentVersion": 3,
+      "privateEmailsExcluded": true,
+      "privateImagePromotedOnPublication": true,
+      "productionChanged": false,
+      "cleanup": {
+        "cleaned": true,
+        "users": 3,
+        "articles": 1,
+        "archiveRowsUnchanged": 421,
+        "auditRetained": true,
+        "productionChanged": false
+      }
+    },
+    "portalOverview": {
+      "passed": true,
+      "checks": 85,
+      "checkedAt": "2026-10-18T06:06:40.803Z",
+      "coverage": [
+        "old revision requests survive newer drafts",
+        "bounded oldest-first tasks with complete family counts",
+        "actual published/unpublished/scheduled statuses",
+        "all five review stages included in article/report In review",
+        "other authors and invisible events excluded",
+        "MFA and permission denial",
+        "current active review tasks only, earliest deadline first",
+        "reviewer author identity remains private",
+        "expired invitations are closed and cannot be opened or accepted",
+        "old rounds retain feedback and scores without offering write actions",
+        "closed-round mutation remains denied"
+      ],
+      "archiveRowsUnchanged": 421,
+      "archiveChecksumUnchanged": true,
+      "productionChanged": false,
+      "browser": {
+        "desktop": 1440,
+        "phone": 375,
+        "narrow": 320,
+        "shortHeight": 500,
+        "verified": [
+          "old revision tasks absent from recent work remain visible",
+          "view-all revision link opens all9 article tasks",
+          "In review includes all5 pipeline stages",
+          "clear search retains selected status",
+          "active tab visible after route change and resize",
+          "revision links are44px tall with12px separation on short phone",
+          "reviewer-only guidance is permission appropriate",
+          "closed historical review has no edit/submit controls"
+        ],
+        "capturesPrivate": true
+      },
+      "cleanup": {
+        "syntheticUsersRemoved": true,
+        "syntheticSubmissionsAndPostsRemoved": true,
+        "archiveChecksumVerifiedAfterCleanup": true
+      }
+    },
+    "editorialRegression": {
+      "at": "2026-10-18T06:07:03.286Z",
+      "passed": 91,
+      "archiveRows": 421,
+      "archiveChecksumUnchanged": true,
+      "scope": "isolated psf_platform_v1",
+      "productionChanged": false
+    },
+    "allFourCurrentTypechecks": "passed",
+    "screenInventory": {
+      "figmaNamedFrames": 131,
+      "logoAssets": 1,
+      "prototypeBoards": 105,
+      "individualVisualAcceptance": false,
+      "ledger": "SCREEN-COVERAGE.md"
+    }
+  }
+}

@@ -54,7 +54,7 @@ export const TOPICS: Topic[] = [
   },
 ];
 
-export const FORMATS = ["News", "Analysis", "Explainer", "Report", "Opinion", "Profile"] as const;
+export const FORMATS = ["News", "Analysis", "Explainer", "Report", "Opinion", "Profile", "Interview", "Investigation", "Book Review", "News Analysis"] as const;
 export type Format = (typeof FORMATS)[number];
 
 export function getTopic(slug: string): Topic | undefined {

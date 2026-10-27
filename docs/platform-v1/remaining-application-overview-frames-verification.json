@@ -1,0 +1,488 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "checkedAt": "2026-10-21T03:48:09.147367+00:00",
+  "freshUntil": "2026-10-22T03:48:09.147367+00:00",
+  "baseRevision": "323a9e356a03ab7c8a45982b90c61fe371beb381",
+  "environment": "isolated-local production builds; exact disposable application accounts and restored anonymous overview fixture",
+  "acceptedFrames": [
+    "F-cca5b023",
+    "F-df3f5fa7",
+    "F-6c832796",
+    "F-96a43496",
+    "F-1dd68ac5",
+    "F-4928aef0"
+  ],
+  "frames": [
+    {
+      "id": "F-cca5b023",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Admin ·__admin__applications__APP-001 · Application review.svg",
+        "sha256": "a3475f7a99ed7034dce13999c26ca231f8aa9dd3023d4fb8d77ab5ab27d2146f"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/400-admin-application-review-source-final-1440.png",
+          "sha256": "406e501ef62f53e7de5a42a9bfa2da7f92fbd4eafa12c4ca93dbbaabe64e9a6e",
+          "width": 1440,
+          "height": 1024,
+          "actualFormat": "JPEG"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/400-admin-application-review-source-final-768.png",
+          "sha256": "95f7b7bd5e5c2fd8d1a5bb03cd682c4e7ebc27b96373149dab4d2de9e5ac1fa4",
+          "width": 768,
+          "height": 1024,
+          "actualFormat": "JPEG"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/400-admin-application-review-source-final-375.png",
+          "sha256": "c8b603c6abd679532c1722107fbb5b3b5f61491834bdf5c584f4eb20a98c0eae",
+          "width": 375,
+          "height": 844,
+          "actualFormat": "JPEG"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/400-admin-application-review-source-final-320.png",
+          "sha256": "0104bdf923a10d6ac688c2c945a3189c398e851bcd04f498bdf40480afdab95d",
+          "width": 320,
+          "height": 500,
+          "actualFormat": "JPEG"
+        }
+      ],
+      "fullPageEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/400-admin-application-review-source-final-full-1440.png",
+          "sha256": "02f182965910aa21aafa8f019485d412d3a842914c668e452900ae7f71bd74f5"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/400-admin-application-review-source-final-full-768.png",
+          "sha256": "85109077975426ac8528bbed067faa963096d1a14c7e82d61777160deb945e68"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/400-admin-application-review-source-final-full-375.png",
+          "sha256": "216ee9559a72a14cdb5260bbb100994b4606f6108db0082110ebecc6b06d7a84"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/400-admin-application-review-source-final-full-320.png",
+          "sha256": "55943024b185541e25dccaa4b521e84cf9ef8a7fe60c3083c11b7d224c69b4fc"
+        }
+      ],
+      "story": "Actual pending Research application: safe read-only account/background fields, stored receipt status, contextual history and permission-gated decisions. Request changes requires feedback; actual returned/save/resubmit and private viewer stories pass.",
+      "verdict": "accepted_locally_with_documented_exceptions"
+    },
+    {
+      "id": "F-df3f5fa7",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Admin · overview · Overview.svg",
+        "sha256": "588ec1dcaace286800058878c2e8f77838ce1ed99cd3197179d9bb967b0248ab"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/392-admin-overview-accepted-1440.png",
+          "sha256": "5517fe5f84a91445ab1232a0bb1ea0b79da820dd1e417e609432d17908558623",
+          "width": 1440,
+          "height": 1024,
+          "actualFormat": "JPEG"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/392-admin-overview-accepted-768.png",
+          "sha256": "cb37ad5de9071a701595745352d19c9ed832898f49c849e908839b74acdc749e",
+          "width": 768,
+          "height": 1024,
+          "actualFormat": "JPEG"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/392-admin-overview-accepted-375.png",
+          "sha256": "b0c18d53908c4271c5aa734d0ad1bdb57812fa10a2ed7dedcde5b7a46044fe63",
+          "width": 375,
+          "height": 844,
+          "actualFormat": "JPEG"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/392-admin-overview-accepted-320.png",
+          "sha256": "2be7fb23a60012a8cf55dc9a2d308fe7930308726a11ca0155eb2b37885883a1",
+          "width": 320,
+          "height": 500,
+          "actualFormat": "JPEG"
+        }
+      ],
+      "fullPageEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/392-admin-overview-accepted-full-1440.png",
+          "sha256": "fe0c8a2116663a36dbcc8b4667960d48b93e52e2bf570a819e27f1aad4254929"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/392-admin-overview-accepted-full-768.png",
+          "sha256": "118365123982d4cdf66ebc79ecac4ec4b54bc9c18024b17f33e757565f2f2231"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/392-admin-overview-accepted-full-375.png",
+          "sha256": "368142f75184dde7ef78cb5bd1693b24d6c870c797a4e25c9d4c3ec5b9c8064c"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/392-admin-overview-accepted-full-320.png",
+          "sha256": "335bfa45ea263f4b6862ac1ce3e67f331f979280119ff818c220b4d77935417c"
+        }
+      ],
+      "story": "Actual source overview with 303 owned local anonymous events and eight live views; ten-row geography/content,168-cell heatmap, genuine CSV/PNG exports, period selection, invalid dates, real pending lock and real outage/retry.",
+      "verdict": "accepted_locally_with_documented_exceptions"
+    },
+    {
+      "id": "F-6c832796",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Portal · application-pending · Application status.svg",
+        "sha256": "bc049a95aa04edd1d99e00796120e968b40296d61f1e8f5b8a6d64eed4653bb5"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/398-application-pending-source-final-1440.png",
+          "sha256": "9537777d43f3a6b5a27f783c9576eb522d30bc09ab172f3ea4db6961cb0a044a",
+          "width": 1440,
+          "height": 1024,
+          "actualFormat": "JPEG"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/398-application-pending-source-final-768.png",
+          "sha256": "14463b01694358de3d32b2bbbccf32d660666728b6d5664838469c11cb3e4639",
+          "width": 768,
+          "height": 1024,
+          "actualFormat": "JPEG"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/398-application-pending-source-final-375.png",
+          "sha256": "a08e0af3566691479cfc22f397f89e85cde759a6108b0a43ea1692382b6022c9",
+          "width": 375,
+          "height": 844,
+          "actualFormat": "JPEG"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/398-application-pending-source-final-320.png",
+          "sha256": "75c370b752153472ba87559feca352fde8200564ef6727f21fe13efa54a2f12c",
+          "width": 320,
+          "height": 500,
+          "actualFormat": "JPEG"
+        }
+      ],
+      "fullPageEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/398-application-pending-source-final-full-1440.png",
+          "sha256": "42ed9f9d0925590f898a99586c71888aae24a53cfc7199803047fbab9b9071b3"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/398-application-pending-source-final-full-768.png",
+          "sha256": "ae99551837ce523f2fbbceb5f456d5083d302ab5600336ff3bef4dfa9a7140a5"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/398-application-pending-source-final-full-375.png",
+          "sha256": "54f4144d991a8d34809c924b7f121030503cea7b9bdded2cecd7d1322b2365bc"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/398-application-pending-source-final-full-320.png",
+          "sha256": "bfebf5b3daae1d0dc0af081f6e148e0674fe428c1ea743bd8eff649793d49047"
+        }
+      ],
+      "story": "Own pending Article application: captured profile/photo/expertise, complete writing summary/private sample, actual attempt/reference/PKT date. No editing while pending; withdrawal followed by save/reload/resubmit passes.",
+      "verdict": "accepted_locally_with_documented_exceptions"
+    },
+    {
+      "id": "F-96a43496",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Portal · application-returned · Application status.svg",
+        "sha256": "5332f889906fbbe7f10d7a810a8583a93b31722fede62f0e9ec98687655f94f7"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/397-application-returned-source-final-1440.png",
+          "sha256": "dc5455e3c3345b10d46a0969d21861b7aa6675ab839e4f3a1ccfa55f6ce1913b",
+          "width": 1440,
+          "height": 1024,
+          "actualFormat": "JPEG"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/397-application-returned-source-final-768.png",
+          "sha256": "b1b0bc7e99bcb172f23b14c187dc9c7706e84cfeaad23e2ada60fa51bbffd928",
+          "width": 768,
+          "height": 1024,
+          "actualFormat": "JPEG"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/397-application-returned-source-final-375.png",
+          "sha256": "0d77fcebceb7f220e1f049ebe4445727f5cc5a2267f622c29469c01e3768ce9b",
+          "width": 375,
+          "height": 844,
+          "actualFormat": "JPEG"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/397-application-returned-source-final-320.png",
+          "sha256": "3dfc23a92652890b68320b3601982e31f9b081c93250ca0b2f0ad4d8d611c780",
+          "width": 320,
+          "height": 500,
+          "actualFormat": "JPEG"
+        }
+      ],
+      "fullPageEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/397-application-returned-source-final-full-1440.png",
+          "sha256": "6025e0155fcb925dbe119ba21f1cc45a88f70e2ec90e9133619295002777797a"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/397-application-returned-source-final-full-768.png",
+          "sha256": "375bfa21d556466fe43cadbbb7513e36d856bc188e01667178dd7a89b9e1f52e"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/397-application-returned-source-final-full-375.png",
+          "sha256": "50a768e8a7a34d638c95794bbd5953402d5498f007c9733e0f6e98463ab613ba"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/397-application-returned-source-final-full-320.png",
+          "sha256": "b66c086b9bbcba492f7fab0d17371e3d06d3b21a93d1e6de899482bad53c1b68"
+        }
+      ],
+      "story": "Own returned Article application: actual editor feedback, editable own profile/background/photo,120/80 institution/designation limits, Save/Submit safe-area actions and restricted workspace. Stale/outage errors keep edits until explicit reload.",
+      "verdict": "accepted_locally_with_documented_exceptions"
+    },
+    {
+      "id": "F-1dd68ac5",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Portal · apply-article · Apply for another role.svg",
+        "sha256": "79e76e08581b52db8531add81226f02654503b1ffc12f68d3763efde12997eb3"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/396-apply-article-source-final-1440.png",
+          "sha256": "b4886eb2a44823065e98639f23d9620de94724e4d6d251ff27bf505225f490f8",
+          "width": 1440,
+          "height": 1024,
+          "actualFormat": "JPEG"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/396-apply-article-source-final-768.png",
+          "sha256": "824ac06f789658e3f9db6a99f2d947cd3fc4f9672d5b83e16042f4fba349a611",
+          "width": 768,
+          "height": 1024,
+          "actualFormat": "JPEG"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/396-apply-article-source-final-375.png",
+          "sha256": "89e99bb4a8b7ba9ebc9e911a389acea07dc6ae244cd3841e0df4e7113131124f",
+          "width": 375,
+          "height": 844,
+          "actualFormat": "JPEG"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/396-apply-article-source-final-320.png",
+          "sha256": "d0e4e24742017a4339a5d5797e7b98e7c140fb2c8b669bab69652fadf435c877",
+          "width": 320,
+          "height": 500,
+          "actualFormat": "JPEG"
+        }
+      ],
+      "fullPageEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/396-apply-article-source-final-full-1440.png",
+          "sha256": "57287d20f9d2807f2107546949e2439e2cb3de33e239aaa95f7a2db05b5de76a"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/396-apply-article-source-final-full-768.png",
+          "sha256": "fa15f0d44b4fbfbb9e17db735852e7ae7ef73afb9db8718a124e1d35eebb9e27"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/396-apply-article-source-final-full-375.png",
+          "sha256": "c1a1b0f6b7decc64a0755ea6eca43ad3f45bd9d918cb0984c33538d686a2f09a"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/396-apply-article-source-final-full-320.png",
+          "sha256": "e83d62851fea30f00a9e2179b78d9556b7a8cc3184f54a7e4f08cdf136948723"
+        }
+      ],
+      "story": "Existing Research contributor additional Article role: current read-only profile, grouped writing fields, publication links and private writing sample. Save/reload/submit opens protected status while existing workspace access remains.",
+      "verdict": "accepted_locally_with_documented_exceptions"
+    },
+    {
+      "id": "F-4928aef0",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Portal · apply-research · Apply for another role.svg",
+        "sha256": "33c9fec33596cd4afcce4dd2c1403cc37d08d0d401907d206a9788ad9f4db346"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/395-apply-research-source-final-1440.png",
+          "sha256": "bdb3d9abb77d994ea6f890072222a74d407abe5abe9931dc365bd529ec54e855",
+          "width": 1440,
+          "height": 1024,
+          "actualFormat": "JPEG"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/395-apply-research-source-final-768.png",
+          "sha256": "768a7d7f1124ca8fc907d012c43e5ffb92d82aee5055f8c8ecd9c713c316a0d6",
+          "width": 768,
+          "height": 1024,
+          "actualFormat": "JPEG"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/395-apply-research-source-final-375.png",
+          "sha256": "b0d35bcd57b00973fc39888d55babd730898d68349a688ee2286fb453a940733",
+          "width": 375,
+          "height": 844,
+          "actualFormat": "JPEG"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/395-apply-research-source-final-320.png",
+          "sha256": "ae11488c7e998f709b07a9454cae6233ca838c80dbd2753969577c46c8fbcec4",
+          "width": 320,
+          "height": 500,
+          "actualFormat": "JPEG"
+        }
+      ],
+      "fullPageEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/395-apply-research-source-final-full-1440.png",
+          "sha256": "3cbb9aa9a9512c2ad33c5b8ebe86dadadf5b89caf9a0ee173c1475f4c02664da"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/395-apply-research-source-final-full-768.png",
+          "sha256": "12a1303d4e45fa2dd7ccd17a25eee38d2e52108adb6a3773bdee8ec2249f9521"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/395-apply-research-source-final-full-375.png",
+          "sha256": "2cd2afe759b9e9234fb49af3fcf3dacccf0dc1f8403bb59175b5694c18094b7d"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/395-apply-research-source-final-full-320.png",
+          "sha256": "7f202891ca73f82240c2616a965a96279a60b27606796e0eb6931b465a3e9faa"
+        }
+      ],
+      "story": "Existing Article contributor additional Research role: current multipart name/institution/designation, qualification/registration/graduation/research fields and optional scanned ID. Save/reload/submit and processing/ready/revocation/stale-profile recovery pass.",
+      "verdict": "accepted_locally_with_documented_exceptions"
+    }
+  ],
+  "sourceFiles": [
+    {
+      "path": "frontend/src/styles/applications.css",
+      "sha256": "90b5a6dd6ef6974cc6cbe758bc8de48bae3bf2c93207aaddab6da425f0c1292c"
+    },
+    {
+      "path": "frontend/src/components/auth/ApplicationRecord.tsx",
+      "sha256": "34f4e13fc38bed18b286883664deac28073725e6d0fd49cd0f35cc4088ccdd94"
+    },
+    {
+      "path": "frontend/src/components/auth/ApplicationBackgroundFields.tsx",
+      "sha256": "67f15eb9b58ab90fb7c2d60cfa22bd9727ff5dec3d1e7cb20d9096442da38259"
+    },
+    {
+      "path": "frontend/src/components/auth/ApplicationProfileEditor.tsx",
+      "sha256": "e102a4a89cbbfecdb6848981f740a15e6b0009ebfdcb6edefa20b3ae4ea2fc92"
+    },
+    {
+      "path": "frontend/src/components/auth/SignupForm.tsx",
+      "sha256": "96afdccf0556ba499745c904601b6be95886b3ef3ac6cea383e971bf05346f53"
+    },
+    {
+      "path": "frontend/src/components/workspace/ApplicationFields.tsx",
+      "sha256": "c14cd18b12f048c0f8b9b5db8a38ab59abfbc5041a2ed57919e109c93a80a278"
+    },
+    {
+      "path": "frontend/src/components/workspace/AdminOverview.tsx",
+      "sha256": "809f143f8bc619efb25229deeb64ca8c70f35c949f876d1c9d243818c0051a24"
+    },
+    {
+      "path": "frontend/src/components/workspace/admin-overview.css",
+      "sha256": "1126653619998e8ddb6f27bf14eef3540712e0777521b71b9fe64be4d326238d"
+    },
+    {
+      "path": "frontend/src/lib/applications.ts",
+      "sha256": "8ba85b5a65556ac87e16b18e6c541ca80363dde72383fc1ec34182683eb7d0cf"
+    },
+    {
+      "path": "frontend/src/app/portal/application/page.tsx",
+      "sha256": "52c86eb5423013944285f63f9239b28c5df2195afb0e44e259901a108473d137"
+    },
+    {
+      "path": "frontend/src/app/portal/apply-role/page.tsx",
+      "sha256": "f16bb11585b64b3bd12e2f28ab832560eb4a3102924784c40acba12238da2e61"
+    },
+    {
+      "path": "frontend/src/app/admin/applications/[id]/page.tsx",
+      "sha256": "c6aeef8d16c3cdd7691ac0ff9d22e084386dfc348ea1419ca6dba3ad6d95e663"
+    },
+    {
+      "path": "backend/src/app/v1/me/applications/[track]/route.ts",
+      "sha256": "a4a4069ee93ee53f328da197e0c664324389a318d9592f280ca6b6517acaba36"
+    },
+    {
+      "path": "backend/src/app/v1/admin/contributor-applications/[id]/route.ts",
+      "sha256": "f0e275f57427e13af0b63716c4a6bed97ce5a32aeed8c33b8dd735d5a37fc767"
+    },
+    {
+      "path": "backend/src/server/profile-management.ts",
+      "sha256": "4faa079c4532808dafcac053bb5af24528371f2e4c74de9f33d332b2376b7bc2"
+    },
+    {
+      "path": "shared/workspace-access.ts",
+      "sha256": "c258ffc3cefbf438467ce240c3ec837f87ed46eb33dec050f5db8719e3da5f8a"
+    },
+    {
+      "path": "backend/src/server/workspace-access.ts",
+      "sha256": "ca6ab6e4a37ed70e59d033e77530a643501c80f34d4b3450ba88f4b509f52b52"
+    }
+  ],
+  "additionalProof": [
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/application-native-flow-proof.json",
+      "sha256": "d7fb76b39020cb1c55e672bc39ec252210a86bfa2bb85d61e1ceaf486e5e12bf"
+    },
+    {
+      "path": "docs/platform-v1/application-editing-api-verification.json",
+      "sha256": "402b52badff9a0b1123097b0ec9ae0322a21c1e29459c50d240a1eb975d6edf2"
+    },
+    {
+      "path": "docs/platform-v1/workspace-restrictions-api-verification.json",
+      "sha256": "aa2d6793f34a144bd814c9a6686b2cc331bc9a5d00df7de9c01042ed3773f3bb"
+    },
+    {
+      "path": "docs/platform-v1/overview-browser-fixture-cleanup-verification.json",
+      "sha256": "1b5bcbd6770c236a44b8324f57b31e15e98bd411fb4718e3da2253cd331579f3"
+    },
+    {
+      "path": "docs/platform-v1/application-browser-fixture-cleanup-verification.json",
+      "sha256": "64a9df3f3b04e1b5d2261a486246f0921367cb9a78908466ce402a905fd4042f"
+    },
+    {
+      "path": "docs/platform-v1/application-overview-checkpoint-verification.json",
+      "sha256": "1bad2d0c811c23151448fd0c958e494ac7468b89a33637bf958f22ce2f657db4"
+    }
+  ],
+  "verification": {
+    "applicationEditingApi": 167,
+    "roleApplicationsApi": 71,
+    "workspaceRestrictionApi": 139,
+    "nativeStories": 27,
+    "overviewFixtureRestored": true,
+    "desktopOwnColumn": 850,
+    "desktopAdditionalColumn": 850,
+    "desktopAdminColumn": 950,
+    "cardHeadingPx": 24,
+    "trackHeadingPx": 36,
+    "desktopInputHeight": 44,
+    "phoneInputHeight": 48,
+    "rootOverflow": 0,
+    "archiveRows": 421,
+    "archiveChecksum": "21dcaaaa3dc99f3940f35f8deb3b2297",
+    "combinedAssertions": 1075,
+    "browserFixtureCleaned": true
+  },
+  "exceptions": [
+    "Synthetic source names, references, counters and dates are replaced by actual local records; no demonstration banner or invented APP serial is published. Source layouts start after their non-product review banners.",
+    "Real data and actual permission gates determine available admin actions and dashboard cards; reviewed account deletion and content update requests are retained. The preset/date controls use explicit labelled native controls and lock during refresh.",
+    "Mobile targets remain at least44px, input text16px, sticky bottom actions include safe-area spacing, and private viewer content scrolls independently. Source850/950px columns and24/36px titles are measured explicitly.",
+    "A saved profile can change while an additional-role draft is open. Current read-only data is projected on editable reads and atomically captured on save/submit; the current client rejects a stale revision until explicit reload. Pending captured records do not change.",
+    "No final browser acceptance of new credentials/MFA enrolment, binding agreements, a new security-sensitive grant or permanent restriction is claimed. API guards and preparatory browser states are tested.",
+    "399 review captures show the real404 for an undefined helper path and are excluded.380 processing capture had already completed scanning and is excluded as negative evidence;381/382/383 record actual processing,ready and submission.",
+    "Application fixture cleanup and final combined regressions are recorded separately; overview303 events/eight views are already removed with exact daily-total restoration.",
+    "Acceptance covers these exact local source states, not whole-platform production readiness or successful external delivery."
+  ],
+  "productionChanged": false,
+  "indexingEnabled": false,
+  "previewEnabled": false
+}

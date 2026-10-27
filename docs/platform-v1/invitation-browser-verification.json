@@ -1,0 +1,29 @@
+{
+  "checkedAt": "2026-10-18T19:02:15.984125+00:00",
+  "environment": "Local production API4000/website3001, isolated psf_platform_v1 database, in-app Chromium",
+  "productionChanged": false,
+  "archiveRowsUnchanged": 421,
+  "viewports": [
+    "1440x1000",
+    "375x844",
+    "320x500"
+  ],
+  "passed": [
+    "Role-union wizard retains details, selected topics, education and scanned/cropped photo across Back navigation.",
+    "Invalid professional URL returns field-associated error without losing the draft; leave confirmation preserves or discards intentionally.",
+    "Actual API outage leaves an uncertain invitation; Check invitation safely retries the same request and creates exactly one account.",
+    "Sticky footer remains visible at 320x500 with 57px controls and no horizontal overflow.",
+    "Private manual-copy fallback works; successful copy and expired-link error receive focus.",
+    "Expired recipient request returns a neutral focused confirmation; eligible staff receive the renewal notice.",
+    "Valid recipient form has borderless fieldsets, readable spacing, required-MFA guidance and working public-profile opt-out.",
+    "Existing invited credentials route to Account while recovery confirmation is pending, including a copied /portal/profile URL.",
+    "Pending setup mobile navigation exposes Account only; workspace links and unrelated account forms are hidden.",
+    "No unexpected browser console errors."
+  ],
+  "limitations": [
+    "Browser password creation and authenticator/recovery setup require a user handoff; complete acceptance is covered by 146 API assertions and remains in Q02 for manual browser sign-off.",
+    "Full Figma/cross-browser/physical-device gates remain Q01-Q03.",
+    "One-line stale manual-link clearing after copy failure is included in the upcoming role-work build."
+  ],
+  "fixtureCleanup": "All invitation browser users, private photos, staged files, renewal notices and outbox fixtures removed. Original 421 article checksum unchanged."
+}

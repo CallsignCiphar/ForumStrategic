@@ -1,0 +1,9 @@
+{
+  "at": "2026-10-17T12:26:52.555Z",
+  "migration": "0015_published_editorial_metadata",
+  "archiveRows": 421,
+  "allExistingArchiveColumnsUnchanged": true,
+  "digest": "1d4f84d6eb0ba6e37dcfc75c871e6d00",
+  "scope": "isolated psf_platform_v1",
+  "productionChanged": false
+}

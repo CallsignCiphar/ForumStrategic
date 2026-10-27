@@ -1,0 +1,2 @@
+import {api} from "@/server/route";import {ok,forbidden} from "@/server/http";import {requireUser} from "@/server/session";import {limit} from "@/server/rate-limit";import {uploadAdCreative} from "@/server/ad-creatives";
+export const POST=api(async req=>{const u=await requireUser(req,"ads.manage");if(!u.permissions.has("ads.view"))throw forbidden();await limit("ads:upload:"+u.id,60,3600);return ok(await uploadAdCreative(req,u),{status:201});});

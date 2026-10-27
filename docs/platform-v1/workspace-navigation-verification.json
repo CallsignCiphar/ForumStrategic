@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "checks": 6,
+  "coverage": [
+    "workspace destination and query retained",
+    "client-supplied return header overwritten"
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "checkedAt": "2026-10-18T23:38:24.213315+00:00",
+  "scope": "Local P07 acceptance; production unchanged",
+  "apiAssertions": 330,
+  "archiveRedirects": 421,
+  "allArchiveDestinationsAndMetadataPassed": true,
+  "regressions": {
+    "search": 348,
+    "browse": 95,
+    "coverage": 111,
+    "profiles": 166,
+    "featured": 101,
+    "readership": 257,
+    "share": 186
+  },
+  "browser": {
+    "viewports": [
+      "1280x720",
+      "375x500",
+      "320x500"
+    ],
+    "verified": [
+      "Create with invalid private destination rejected",
+      "Create and edit approved public target",
+      "Stale version preserves inputs; reload focuses current-version notice",
+      "Actual API outage preserves all inputs; recovered retry saves once",
+      "Visible 48px bottom actions with gap and padding",
+      "Keyboard final field scrolls above footer",
+      "Dirty cancellation requires keep/discard and returns focus"
+    ]
+  },
+  "builds": [
+    "API production build",
+    "Website production build",
+    "Four-app TypeScript checks"
+  ],
+  "archiveChecksumUnchanged": true,
+  "indexing": false,
+  "previewContent": false,
+  "releaseGates": [
+    "External old-domain DNS/TLS and redirect acceptance",
+    "Live social crawler unfurls",
+    "Global Figma/browser/operations/security acceptance"
+  ]
+}

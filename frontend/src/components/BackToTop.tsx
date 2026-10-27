@@ -6,16 +6,28 @@ export function BackToTop() {
   const [show, setShow] = useState(false);
   useEffect(() => {
     let frame = 0;
+    const footer = document.querySelector(".site-footer");
+    const footerRect = footer?.getBoundingClientRect();
+    let footerVisible = !!footerRect && footerRect.top < window.innerHeight && footerRect.bottom > 0;
     const onScroll = () => {
       if (frame) return;
       frame = requestAnimationFrame(() => {
-        setShow(window.scrollY > window.innerHeight * 1.5);
+        setShow(window.scrollY > window.innerHeight * 1.5 && !footerVisible);
         frame = 0;
       });
     };
+    const observer = new IntersectionObserver(([entry]) => {
+      footerVisible = entry.isIntersecting;
+      onScroll();
+    });
+    if (footer) observer.observe(footer);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => { window.removeEventListener("scroll", onScroll); cancelAnimationFrame(frame); };
+    window.addEventListener("resize", onScroll);
+    return () => {
+      observer.disconnect(); window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll); cancelAnimationFrame(frame);
+    };
   }, []);
   return (
     <button

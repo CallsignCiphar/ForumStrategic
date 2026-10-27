@@ -1,0 +1,26 @@
+{
+  "at": "2026-10-18T08:46:29.028190+00:00",
+  "environment": "isolated local Postgres5433; both apps next start production on4000/3001",
+  "apiBuild": {
+    "passed": true,
+    "log": "/tmp/psf-api-build-coauthors.log"
+  },
+  "websiteBuild": {
+    "passed": true,
+    "log": "/tmp/psf-web-build-coauthors.log"
+  },
+  "checks": {
+    "coauthorsProduction": 230,
+    "publicFreshnessProduction": 198,
+    "schedulingRegression": 116,
+    "contentManagementRegression": 127,
+    "publicationRegression": 93
+  },
+  "publicFreshnessNote": "The old test receipt inferred dev mode from port3001; both processes were explicitly next start after successful fresh production builds. Assertion results are unchanged. Runner mode label corrected for future runs.",
+  "archiveRows": 421,
+  "archiveChecksumUnchanged": true,
+  "productionChanged": false,
+  "indexing": false,
+  "preview": false,
+  "fixturesRemoved": true
+}

@@ -1,0 +1,1 @@
+import {z} from 'zod';import {api} from '@/server/route';import {ok} from '@/server/http';import {libraryImageFile} from '@/server/media-library';export const GET=api<{id:string}>(async(req,{params})=>libraryImageFile(req,z.uuid().parse(params.id)));

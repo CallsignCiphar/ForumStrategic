@@ -1,0 +1,8 @@
+{
+  "at": "2026-10-20T23:00:22.133Z",
+  "passed": 720,
+  "archiveRows": 421,
+  "archiveChecksumUnchanged": true,
+  "productionChanged": false,
+  "scope": "Local lifecycle/access API checks: withdrawal, soft delete/restore, immutable versions, MFA/ownership, automatic research decisions, formatting/final minor edits, screening, rich and anchored feedback, review reminders, resubmission and anonymous previous-round access."
+}

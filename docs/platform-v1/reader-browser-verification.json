@@ -1,0 +1,31 @@
+{
+  "at": "2026-10-18T22:43:12.560442+00:00",
+  "passed": true,
+  "productionChanged": false,
+  "viewports": [
+    "IAB1280x720",
+    "Chrome320x500",
+    "Chrome375x500"
+  ],
+  "checks": [
+    "Original frozen publication names and PKT time retained.",
+    "Private profile bio/title/employer absent; consenting expert biography and verified badge present.",
+    "Correction notice links to the full correction/update record below the body.",
+    "Exact Reader QA tag opens one matching result and preserves the tag filter.",
+    "Confirmed Islamabad chip opens Global Watch with Pakistan, all time and the selected city; publication is listed.",
+    "Desktop contents link highlights the correct section after native anchor scrolling; heading top96px stays below the61px sticky header.",
+    "Phone collapsed contents opens with Enter; Tab/Enter selects the second heading below the sticky header.",
+    "Responsive headline, byline, author cards, correction box and body checked at320/375; no clipping seen.",
+    "No JavaScript errors in rebuilt IAB reader."
+  ],
+  "fixes": [
+    "Separate reader projections from existing geography publishing helpers.",
+    "Remove doubled heading scroll offset and redundant article author list."
+  ],
+  "fixtureCleanup": {
+    "removed": true,
+    "archiveRows": 421,
+    "archiveChecksumUnchanged": true
+  },
+  "remaining": "Whole-platform Figma, physical-device, accessibility and performance gates remain Q01-Q03."
+}

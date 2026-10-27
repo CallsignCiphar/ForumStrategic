@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "checks": 31,
+  "checkedAt": "2026-10-19T01:12:17.397789+00:00",
+  "productionChanged": false,
+  "existingContainersPaused": false,
+  "coverage": [
+    "exact disposable container only; no mounted data",
+    "normal release and application exception",
+    "bounded deadline invalidates capture and resumes API",
+    "refuses existing pauses and non-immutable container identifiers",
+    "SIGKILL parent recovery with capture lock held by detached guard",
+    "guard TERM cleanup",
+    "active and idle-in-transaction database rejection; drained connection acceptance"
+  ],
+  "remaining": [
+    "production-shaped maintenance/drain rehearsal",
+    "host or Docker daemon failure still needs external operator/monitor"
+  ]
+}

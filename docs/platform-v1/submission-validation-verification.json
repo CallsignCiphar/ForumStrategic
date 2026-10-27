@@ -1,0 +1,8 @@
+{
+  "at": "2026-10-19T03:39:33.406Z",
+  "passed": 257,
+  "archiveRows": 421,
+  "archiveChecksumUnchanged": true,
+  "productionChanged": false,
+  "scope": "Same required-field and word-limit enforcement for plain-text/rich submissions; ownership, research/report documents, selected brief type, declarations, unique keywords and fail-closed scanning. Positive fixtures use real uploads and local ClamAV."
+}

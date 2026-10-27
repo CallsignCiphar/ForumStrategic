@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-10-21T00:15:45.681Z",
+  "passed": true,
+  "checks": 82,
+  "environment": "isolated local production website + API, psf_platform_v1",
+  "coverage": [
+    "three complete source confirmation screens with recorded metadata",
+    "owner-only and direct wrong-family/foreign/anonymous URL denial",
+    "draft and non-resubmitted in-review URLs cannot claim a receipt",
+    "automatic research re-review resubmissions supported",
+    "legacy submitted query links redirect only after server state validation",
+    "minimal client projection excludes manuscript/abstract/private review details",
+    "no invented delivery or unconfirmed time promises",
+    "private noindex/no-public-cache responses"
+  ],
+  "archiveRowsUnchanged": 421,
+  "archiveChecksumUnchanged": true,
+  "productionChanged": false
+}

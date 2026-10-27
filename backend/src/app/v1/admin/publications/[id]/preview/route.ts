@@ -1,0 +1,2 @@
+import {z} from 'zod';import {ok} from '@/server/http';import {api} from '@/server/route';import {requireUser} from '@/server/session';import {publicationDraftPreview} from '@/server/publication-editing';
+export const GET=api<{id:string}>(async(req,{params})=>ok(await publicationDraftPreview(await requireUser(req),z.uuid().parse(params.id),z.coerce.number().int().positive().parse(new URL(req.url).searchParams.get('revision')))));

@@ -1,0 +1,2 @@
+import {pageEditPermission} from '@psf/site-content';
+import {api} from '@/server/route';import {ok,body} from '@/server/http';import {requireUser} from '@/server/session';import {actOnPage,PageAction} from '@/server/page-content';export const POST=api<{key:string}>(async(req,{params})=>ok(await actOnPage(req,await requireUser(req,pageEditPermission(params.key)),params.key,'restore',await body(req,PageAction))));

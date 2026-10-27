@@ -1,8 +1,10 @@
+import {PublicationDate} from '@/components/PublicationSettings';
+import { Fragment } from "react";
 import type { ArticleSummary } from "@psf/contracts";
-import Image from "next/image";
+import {StaticImage as Image} from "./StaticImage";
 import Link from "next/link";
 import { formatDate, formatShortDate } from "@/lib/format";
-import { articleHref, authorHref, topicHref } from "@/lib/site";
+import { contentHref, authorHref, topicHref } from "@/lib/site";
 
 export function Kicker({
   article,
@@ -21,8 +23,9 @@ export function Kicker({
   const label = sub ? (compact ? sub.name : `${topic.name} · ${sub.name}`) : topic.name;
   return (
     <p className="kicker">
+      {article.retraction&&<span className="retracted-label">Retracted</span>}
+      {showFormat && <span className="format">{article.publicationLabel || (article.publicationKind === "research" ? "Research" : article.format)}</span>}
       <Link href={topicHref(topic.slug, sub?.slug)} title={sub ? `${topic.name} · ${sub.name}` : undefined}>{label}</Link>
-      {showFormat && <span className="format">{article.format}</span>}
     </p>
   );
 }
@@ -32,10 +35,10 @@ export function Byline({ article, short = false, readTime = true, author = true 
     <p className="byline">
       {author && (
         <span>
-          By <Link href={authorHref(article.author.slug)}>{article.author.name}</Link>
+          By {article.publicationAuthors?.length ? article.publicationAuthors.map((a,i)=><Fragment key={i}>{i>0&&", "}{a.profileSlug?<Link href={authorHref(a.profileSlug)}>{a.name}</Link>:a.name}</Fragment>) : <Link href={authorHref(article.author.slug)}>{article.author.name}</Link>}
         </span>
       )}
-      <time dateTime={article.publishedAt}>{short ? formatShortDate(article.publishedAt) : formatDate(article.publishedAt)}</time>
+      <time dateTime={article.publishedAt}><PublicationDate value={article.publishedAt} compact={short}/></time>
       {readTime && <span>{article.readingMinutes} min read</span>}
     </p>
   );
@@ -49,7 +52,7 @@ export function StoryImage({
   sizes,
   priority = false,
   className = "",
-  tone = "duo",
+  tone = "none",
 }: {
   article: ArticleSummary;
   ratio?: Ratio;
@@ -61,7 +64,7 @@ export function StoryImage({
 }) {
   return (
     <Link
-      href={articleHref(article.slug)}
+      href={contentHref(article)}
       className={`media ratio-${ratio} ${tone === "none" || !article.image ? "" : tone} ${className}`}
       tabIndex={-1}
       aria-hidden="true"
@@ -70,6 +73,7 @@ export function StoryImage({
       {article.image ? (
         <Image
           src={article.image.url}
+          style={article.image.focalPoint?{objectPosition:`${article.image.focalPoint.x*100}% ${article.image.focalPoint.y*100}%`}:undefined}
           alt=""
           fill
           sizes={sizes}
@@ -79,7 +83,7 @@ export function StoryImage({
         />
       ) : (
         <span className="media-fallback">
-          <Image src="/brand/psf-emblem-300.png" alt="" width={120} height={120} />
+          <strong>{article.topic.name.slice(0, 1)}</strong><small>{article.topic.name}</small>
         </span>
       )}
     </Link>
@@ -97,7 +101,7 @@ export function Headline({
 }) {
   return (
     <Tag className={`headline headline-${size}`}>
-      <Link href={articleHref(article.slug)}>
+      <Link href={contentHref(article)}>
         <span className="headline-text">{article.title}</span>
       </Link>
     </Tag>

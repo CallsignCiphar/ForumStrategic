@@ -1,6 +1,12 @@
 # Deploying PSF on Coolify
 
-This is a runbook for the person or AI agent doing the deployment. Follow it top to bottom. Every step says what to do and how to check it worked.
+**25 October repository policy:** the sole owner explicitly approved removing second-person GitHub PR review while retaining protected PRs and required CI. H20 and the current `RELEASE.md` govern merges. Staging/production acceptance, disabled automation and indexing-off remain required; older dated deployment notes are historical.
+
+This document retains the existing infrastructure and October 8–9 deployment procedure. **Platform v1 must first follow [RELEASE.md](RELEASE.md)**: separate staging, exact-commit deployment, protected promotion and the replacement acceptance gates. Do not apply an old branch-push instruction to the unfinished replacement.
+
+**25 October email checkpoint:** Resend is verified and connected to the existing production API; the approved outbox test reached Gmail Inbox with SPF/DKIM/DMARC PASS. The PSF Editorial inbox receives through one Namecheap forward. This supersedes historical “no email provider” notes below; no v1 rollout occurred. See §18 and `production-email-verification-2026-10-25.json`.
+
+The new website contains `/research`, `/portal` and `/admin`; the legacy research hostname redirects to `/research`. The separate Portal and CMS apps stay available until compatibility and cutover are verified. The old host/account descriptions below explain the currently deployed generation, not a requirement to rebuild those screens twice. Keep `ALLOW_INDEXING=false` and `NEXT_PUBLIC_SHOW_PREVIEW=false`.
 
 > **Agents:** read [`AGENTS.md`](../AGENTS.md) first. Record your progress in the **H rows** of [`docs/STATUS.md`](STATUS.md) (✅ Implemented / 🟡 Partial / ❌ Not implemented / 👤 Needs owner) as each step's check passes. If a step here turns out to be wrong, fix this document too.
 
@@ -448,7 +454,7 @@ Only after the preview content is replaced or hidden and counsel has reviewed th
 
 ## 11. Known limits at deployment time
 
-- **Email needs its provider key.** Until `RESEND_API_KEY` (or `SMTP_URL`) is set, emails are queued but **not sent**. Unverified users can sign in but cannot submit. Setup: `docs/EMAIL-SETUP.md`.
+- **Email connection enabled25October2026 on the existing API.** Domain-restricted Resend runtime key and one real outbox/Gmail authentication test passed (§18). Platform-v1 source-form identities, signed feedback and complete production account journeys remain unaccepted. See `docs/EMAIL-SETUP.md`.
 - **Research, trackers, OSINT, knowledge base and editorial board still use bundled preview content.** Fix this before indexing (`docs/STATUS.md` B1–B13).
 - **Eight policy pages are live** (`/privacy`, `/cookies`, `/terms`, `/disclaimer`, `/copyright`, `/contributor-agreement`, `/editorial-policy`, `/corrections`). Have Pakistani counsel review them before launch (STATUS I3). Their promises depend on deployment steps here: log rotation (§1) and 30-day backups (§5). See `docs/LEGAL-COMPLIANCE.md`.
 - **Security hardening still pending** (`docs/STATUS.md` F2–F5): CSP/HSTS headers, a neutral sign-up response, lockout abuse protection and mandatory staff 2FA. The retention job is implemented (F6).
@@ -552,6 +558,18 @@ All four application typechecks, the final website build, numeric globe projecti
 
 Git revision is restored to HEAD. **ALLOW_INDEXING=false** and **NEXT_PUBLIC_SHOW_PREVIEW=false** remain in build/runtime, with robots disallowing all and noindex headers. Auto-deploy remains off; the existing internal deployment helper removes its temporary token after each request and external Coolify API access remains disabled. Evidence: [globe-spacing-verification-2026-10-09.json](globe-spacing-verification-2026-10-09.json). H17 is complete; the documentation-only follow-up needs no application rebuild.
 
+## 18. Production email connection — 25 October 2026
+
+This changed only email configuration of the existing live API `ctj9wg3yas0wrrlvdzswzk6y`, image source `5fde3829c56512c83964147d65074e7d2805b892`, image ID `sha256:f683f0e4ff9005934d0d43c3c7d9b0900c4c7593c685db95b6d94cad025cb4f1`. Website source remains `5aadc24`. It is **not a platform-v1 deployment**.
+
+Resend domain/DNS and the sending-only domain key were owner-authorised and verified. `RESEND_API_KEY` is encrypted in Coolify, runtime only, not buildtime or preview. Existing `MAIL_FROM` and `MAIL_REPLY_TO` were already correct. The private persisted runtime `.env` is mode0600. Temporary credential handoffs were removed from Mac and VPS; no credential appears in Git or this receipt.
+
+The installed Coolify4.3.23 external API remains disabled. Scoped application-model access preserved encryption. New variable creation normally mirrors to preview; production-only `saveQuietly()` avoided this and no preview key was verified. The installed Dockerfile deployment job can force `restart_only` false and fetch/build source. To avoid deploying unreviewed source, maintenance used the existing persisted Compose file, `config --quiet`, then `up -d --no-deps --no-build --pull never` for only the API service. The exact image, non-mail environment, mounts and ports were compared before/after; no queue/deployment was active. This is an exceptional configuration-only receipt, not a substitute for the protected release path.
+
+All five PSF resources were healthy after reload. The complete421-row posts checksum stayed `96e6fcf8ee0266609455249e75acbc96`, using `md5(string_agg(row_to_json(p)::text, '|' order by p.id))`; article/media volumes were unchanged. Two expired pending emails were not sent. Exactly one explicitly approved `provider_connection_check_20261025` row was created and sent at16:59:31UTC. Gmail placed that message in Inbox with SPF/DKIM/DMARC PASS. The first separate manual editorial reply went to Spam despite authentication PASS; no placement guarantee is claimed.
+
+At17:09UTC, API health, website, robots and legacy Portal/CMS `/login` returned200; robots retains `Disallow: /`, noindex headers remain and both launch flags are false. The new `/admin/id-cards` returns404 because v1 is undeployed. PR1/PR2 independent reviews, supported protected promotion, HTTPS staging and outstanding browser/provider/operations gates remain. No protections or automatic-release flags were changed. Evidence: `production-email-verification-2026-10-25.json`; inbox/DNS routing: `EMAIL-SETUP.md`.
+
 ## Files referenced
 
 | Path | Purpose |
@@ -568,3 +586,129 @@ Git revision is restored to HEAD. **ALLOW_INDEXING=false** and **NEXT_PUBLIC_SHO
 | `docs/STATUS.md` | Master work list: what's implemented, partial or missing (update it as you go) |
 | `docs/LEGAL-COMPLIANCE.md` | Every promise in the public policies and what makes it true |
 | `AGENTS.md` | Rules for AI agents working on this repo |
+
+
+## Platform v1 branch prerequisites (not deployed)
+
+The `Yaseen/platform-v1` rebuild is in progress. Do not deploy it until K1–K8 acceptance is complete. The existing production database, article/media volumes and site remain intact. Migrations 0008–0021 are additive and have been applied only to the isolated local clone. Preserve the existing migration history.
+
+- API: configure `TURNSTILE_SECRET_KEY`; production signup, forgot-password and repeated-failure sign-in verification fail closed when missing. `APP_ORIGINS` must include the actual main-site hostname used for Turnstile. `CHECK_BREACHED_PASSWORDS=true` is an opt-in for local testing only; production always performs the padded HIBP prefix check.
+- Website: configure `NEXT_PUBLIC_TURNSTILE_SITE_KEY` at build time. Use matching keys and registered production hostnames. Retain `API_URL`, shared cookie/domain settings and the main `SITE_URL` so invitation/reset links work.
+- Verify real email delivery before opening registration/invitations. Mailpit is local only; provider activation is still an owner prerequisite.
+- Public routes now live under the source-only `(publication)` route group; their URLs do not change. Main-site `/sign-in`, `/join`, `/portal` and `/admin` share the existing API. Portal and CMS services remain available until their replacement and compatibility gates pass.
+- Keep `ALLOW_INDEXING=false` and `NEXT_PUBLIC_SHOW_PREVIEW=false` throughout testing and deployment.
+
+### Private document scanner and geography (branch prerequisites)
+
+- Run a ClamAV service on the private Coolify application network before enabling document uploads. The tested image is pinned in `docker-compose.yml`; use `deploy/clamd.conf`, a persistent definitions volume, and sufficient RAM (the local test uses a 3 GB limit). Never publish port 3310 to the Internet. Definitions must update successfully and the scanner must report ready before rollout.
+- Set API `CLAMD_HOST` to the private service name and `CLAMD_PORT=3310`. Locally the optional `documents` compose profile binds 3311 on loopback only. Missing or unavailable scanner leaves uploads unreadable, retries with backoff and ultimately rejects; do not disable scanning to clear a queue.
+- Private originals and processed files are under `/app/media/documents/<id>/`; retain the `psf-media` volume and include it in the existing private backup/retention policy. Do not proxy this folder as public static files. `/v1/files/:id/content` performs authentication and version/identity checks.
+- Website proxies permit up to 52 MB; API enforces purpose-specific limits (50 MB reports, 20 MB manuscripts/supplements/annotations, 10 MB title pages). Verify the reverse proxy permits this request size and sufficient upload time without exposing the scanner.
+- Docker builds now include the shared `packages/editor` workspace manifest. Do not build a single app from a subdirectory context; use repository root as before.
+- Import the checked-in public geography dataset with `backend/src/db/import-locations.ts` after the additive migrations; it upserts standard location IDs without touching archive content. Source checksums/licences live in `backend/data/geography/`. Verify expected country/city counts and API search before exposing new forms.
+- Local evidence: 100 document checks, 91 editorial checks and 25 publication HTTP checks, all archive checksums unchanged. Production scanner, migrations and these flows are not deployed. K1–K8 and deployment prerequisites remain open.
+
+- Public document downloads must pass through `/media/documents/:id`; this resolves the published snapshot and purpose allowlist. Never expose the underlying directory. Smoke-test unpublish revocation and denial for private working files after deployment. Verify `/api/revalidate` accepts the configured secret without a canonical-host redirect, rejects unauthenticated requests, and refreshes article/research/newsroom tags.
+
+- Email changes require working delivery to the new address and an old-address security notification. Verify OTP expiry/replay denial and other-session/reset-link revocation. Migration 0016 is local only; account-security-verification.json records 65 checks. Include the new pending-email-change table in existing private DB backups and daily cleanup.
+
+- Migration0017 adds the login attempt window; migration0018 adds identity-document deletion deadlines. Before launch, verify a real production login challenge (local tests mock vendor responses), optional application-ID processing, reviewer denial, 30-day access expiry and physical cleanup. Application IDs share the private media volume and must never be served statically. Scanner outage must keep them unreadable. Identity76, account-security65, login56, application-file50 and manuscript-document100 checks currently pass locally.
+
+- Migration0021 adds account-ban states and a private authorship index. Keep removed records out of public feeds and preserve their tombstones. All publishing/moderation workers must use the shared account/post locks. Check permanent restrictions, repeated co-author bans, legacy restore denial and the public410 page in staging; the frontend's uncached availability gate requires a reachable internal `API_URL` and fails with503 when publication state cannot be verified. No new external provider or production configuration was activated.
+
+Research workflow additions (local, not deployed): migrations0028–0029 add reversible draft deletion, explicit editorial return states, screening and structured review records. Apply additively after backup/restore rehearsal. The single API process runs an idempotent five-minute research deadline job. Keep indexing and previews false.
+
+Local0030 adds notification/preferences/outbox linkage and versioned platform settings. Apply it only after the same backup/restore rehearsal as0028–0029. The legacy Portal authoring screens now redirect/link to the unified website editor; deploy the matching website before enabling those Portal links. Portal/CMS services are not yet retired. Notifications and review jobs run in the single API worker; local Mailpit evidence is not production delivery acceptance.
+
+Local0031 adds research publication metadata only. The backend bundle now includes `backend/assets/pdf` (existing PSF logo, licensed Inter/Source Serif fonts) and PDF-LIB font support. Keep those assets with the backend Docker context. Derived publisher editions live under the existing media volume, beside their private source documents, and are regenerated after30day cache cleanup. This migration and PDF path are not deployed until the whole-platform release gates pass.
+
+- Local0032 adds a nullable research-retraction notice and an UPDATE trigger that prevents changing or clearing an existing notice. Rehearse on staging before deployment; preserve this notice when importing/restoring data. Runtime watermarking uses the same PDF assets and media volume as0031. Indexing remains disabled.
+
+- Local0033 adds article/report co-author invitations and authenticated byline consent. Deploy matching API and website together after acceptance. Old Portal authoring links must continue to resolve to the unified editor; direct API submissions with invitations require the current byline state token. Existing published/archive records are not rewritten. Verify private invitation/media routes, N17 delivery and current-role checks on staging. No new service or volume.
+
+- Local0034 adds staff ID cards, country-only scans and daily scan totals. Apply this additive migration with the matching API/website; never rewrite archive rows. Public `/verify/[token]` is unlinked, noindex/nofollow/noarchive, uncached, and has no public navigation or cookie provider. GET counts one verification; HEAD probes do not. Verify30requests/minute/IP through the actual public proxy, not only direct API. Both services must use the same `CLIENT_IP_HEADER`; do not expose an API bypass that accepts forged forwarding headers. Traefik must overwrite those headers, or Cloudflare must be the sole source of its named header.
+- Optional `GEOIP_COUNTRY_DB` on API points to a **licensed local Country MMDB**, mounted read-only outside the application image and updated by the operator. The reader checks for file updates every30seconds. It sends no visitor IP to a third party. Missing/unreadable lookup is shown to cards staff and records `unknown`; this remains an explicit country-reporting deployment gate. Never deploy the synthetic MaxMind test database. No owner service credentials or paid licence is fabricated.
+- Card scan details expire after90days only once represented in daily country/count audit totals. Daily aggregation is idempotent and checks every15minutes; retention runs daily. Total counts and append-only audit remain intact (O18). Back up card tokens with the database, exclude verification paths from access-log exports/third-party telemetry, and never regenerate tokens or reuse card IDs during migration. Admin edits/activation require current permission and MFA; ID/designation lock in both API and database after first scan.
+
+### M06 security-notice release checks
+
+- Apply additive0035 (`sessions.browser_key_hash` and its lookup index) before the updated API. The marker cookie uses the session cookie's domain and Secure-prefix rules. Preserve **both** Set-Cookie headers through the website/Coolify proxy. It is not an authentication credential, has no analytics use and must never exempt a login from password/MFA/CSRF or rate checks. Existing sessions remain compatible.
+- Verify a successful new-browser sign-in, same-browser re-sign-in, MFA enabling and recovery-code regeneration deliver mandatory security mail. Enabling MFA must end every other session. Test the local Country MMDB only if licensed/configured; unavailable country remains explicit. Production email delivery remains Q05 and needs the owner's provider.
+
+### Public forms and staff inbox release checks (M02)
+
+Apply additive migrations0036–0037; preserve the original421 archive rows. Confirm all four source mailboxes and the configured outbound provider, and verify Reply-To reaches the staffed inbox. Set the four `MAIL_FORM_*_FROM` variables from approved real identities, never the local test addresses. Check Turnstile site/secret keys together, allowed hostnames and actions `form-contact`, `form-corrections`, `form-advertise`, `form-copyright`. Production fails closed if verification is unavailable. Existing ClamAV private-document worker and persistent media volume are required for supporting files; no attachment is readable before scanning. The proxy must overwrite trusted client-IP headers; network/email block keys are HMACs. Licensed local country MMDB is optional; absence displays country unavailable.
+
+Test anonymous, viewer-only, manager, MFA-pending, revoked-role and copied attachment-link access. Signed attachment links are session-bound and expire in five minutes. Verify real provider outage/retry, visible queued/failed states, scan rejection, staff assignment and published-only correction history. Confirm originals remain immutable and staff history is append-only for `psf_app`; only delivery-state updates are granted on entries. Source enquiry/notes/replies have no automatic destructive purge until retention is approved. Source mailboxes (O5), budget ranges/media kit (O13), campaign conversion (M03) and final cross-browser/release acceptance remain separately tracked.
+
+### Advertising foundation release checks (M03, in progress)
+
+Apply additive0038–0039 after0037. Keep `MEDIA_DIR` on the existing private persistent volume and ClamAV reachable; do not publish `advertising/` as a static directory. API public creative routes check the current booking on each uncached request. Leave `ADS_TOPIC_TARGETING` blank until owner decisionO17 is approved; only explicit `all_topics` enables topic placements. Test two concurrent overlapping bookings, paused/expired public revocation and private contact isolation before release. Draft and paused campaigns reserve their windows; only archiving frees them. Unreferenced uploads expire after7 days while saved references are retained. Campaign reporting, public rendering and release acceptance remain in progress.
+
+
+Advertising measurement (0039): preserve the monthly-partitioned analytics_events, analytics_receipts and ad_daily_stats tables. The narrowly scoped psf_ensure_analytics_partitions function is owned by psf_owner and executable by psf_app only; it maintains the previous/current/next two PKT months and can move fallback rows transactionally. The application still has no general DDL permission. Daily cleanup first aggregates older event days idempotently, then truncates IPs older than90days and removes raw events older than13months. Keep daily aggregates and append-only staff audit records. The single-instance API retention scheduler also maintains future partitions. Confirm the production proxy overwrites forwarded-IP headers; unknown/unparseable addresses are not measured. Only current Analytics consent permits ad collection; no new persistent visitor cookie is set. Private campaign exports require ads.view and MFA; raw reader IPs/hashes are excluded. Reports show measured consenting traffic only. Geography stays Unknown unless a licensed local country MMDB is configured. Verify consent rejection, actual visible impressions, pause/expiry, CSV/PDF exports and fail-closed permissions in staging before release.
+
+### Readership measurement (M05)
+
+Mount a licensed GeoLite2 City database read-only and set GEOIP_CITY_DB to its absolute path. Country/region/city stay unknown when unavailable; no visitor IP is sent to an external lookup. Refresh licensed files atomically at least weekly through the operator’s configured job. Optionally set ANALYTICS_CRAWLER_CIDRS_FILE to an operator-maintained JSON array of verified crawler CIDRs; user-agent/prefetch exclusions remain active without it. The existing daily retention worker rolls reader aggregates up before90-day IP masking and13-month raw deletion. Verify the worker and optional-cookie behaviour in staging. Analytics consent is mandatory; do not invent historical counts or expose raw public counts. Keep ALLOW_INDEXING=false and NEXT_PUBLIC_SHOW_PREVIEW=false.
+
+
+### Private application document previews (platform v1)
+The API image installs `poppler-utils`; `pdftoppm` rasterises one requested page of an already scanned application ID PDF. `PDFTOPPM_BIN` optionally selects an absolute local executable path. No external rendering service is used. The route requires current file/application access before and after rendering, limits each user to60 requests/minute and the process to2 concurrent renders, with20second/1800px bounds. Source downloads additionally require `users.edit` for staff. Check an image and a multipage PDF in staging before release. Institution-domain review indicators use the owner-curated `platform_settings` record `institution_domains` (array of `{institution, domains}`); an absent mapping stays explicitly unknown. The full settings editor is tracked under M09.
+
+### Platform v1 optional video integration
+
+Configure `YOUTUBE_API_KEY` only in the API environment, restricted to YouTube Data API v3 and the API server as appropriate. Enter the owner's verified UC channel ID in Settings → Integrations. CMS → Videos reports the actual sync state; empty configuration performs no provider requests. Synchronization runs every6hours with a cross-process advisory lock; recent good data survives failures. Check successful sync, channel ownership, quota and provider playback before launch. Optional official social accounts and post URLs are managed under Social channels, with a separate per-provider embed enablement in Integrations and per-reader consent. Credentials never belong in frontend build args.
+
+### Owner-confirmed official YouTube channel (platform v1, not deployed)
+
+The verified, non-secret channel record is `backend/src/db/official-channels.json`. After platform-v1 migrations and before public verification, run `tsx src/db/configure-official-channels.ts --apply` in the API environment. It adds the owner-approved YouTube channel/profile only when absent, retains unrelated settings, audits changes and refuses to replace a different channel. Repeating it is a no-op. Configure the YouTube Data API key privately using the existing `YOUTUBE_API_KEY` server variable, then synchronize and verify the real catalogue; never place the key in the browser. Local configuration is complete, but production activation is still pending.
+
+- 19 October2026 — I06 worker: API instrumentation prepares queued account exports every minute and clears expired encrypted snapshots/link hashes. Downloads always enforce24-hour expiry and current owner/account access. Export metadata expires after90days. Uses existing SESSION_SECRET field encryption and existing outbox; no new volume/provider. Production email provider and O9 remain gates.
+
+### Platform v1 content recovery (0054–0055; not deployed)
+
+Apply the additive migrations before the new API. Preserve the existing archive and media volumes. The daily retention job now purges editorial payloads after the fixed 30-day recovery period; it keeps URL tombstones so archive imports cannot resurrect removed publications. It never purges bans/retractions, immutable audit, the original archive source folders or reusable library media. Unreferenced private attachments retain their existing cleanup.
+
+Before release, inspect legacy deleted records that lack `deleted_at` or `deleted_from_status`. They intentionally remain excluded from automatic purge/recovery: do not invent deletion dates or previous states. Reconcile those records against reliable audit history, with an explicit migration only when evidence supports it. Verify the retention schedule, backup restore and public410 checks in staging. Keep `ALLOW_INDEXING=false` and `NEXT_PUBLIC_SHOW_PREVIEW=false`.
+
+### Platform v1 update-request migration (not deployed)
+
+Apply additive0056 with the other pending migrations. Publication update requests and append-only response history use existingPostgres; private evidence uses the API media volume and existing scanner. Request evidence is excluded from the general library and cleaned only by editorial retention. No new external provider is required. Mail delivery still requires verified production configuration.
+
+### Platform v1 release additions — discovery and redirects
+
+Apply additive migration0062 after the existing migrations. After archive import, dry-run/review/apply `src/db/import-redirects.ts` using the API's configured article volume. Review conflicts without overwriting source rows. Run `src/db/audit-archive.ts` and retain its report with release evidence. Sitemaps are indexed by family at `/sitemap.xml`, with `/sitemaps/news.xml` limited to recent original publication dates; RSS is available at `/rss.xml` and `/rss/<topic>.xml`. Private/unpublished records are excluded at request time. Keep `ALLOW_INDEXING=false` and `NEXT_PUBLIC_SHOW_PREVIEW=false`; generating feeds does not authorize indexing. Test legacy-host TLS, canonical301 destinations, archived article dates/media, disabled redirects and new-publication source protection in staging before release.
+
+### Platform v1 security release gates (Q04/Q07; local implementation)
+
+Apply additive migration0063 before deploying the new API. It caps existing staff session settings at8hours; existing sessions are rechecked on every request. Nonce-bearing HTML is dynamically rendered and must not be cached at an upstream CDN. Keep API/HTML private routes uncached and preserve CSP headers through Traefik.
+
+All four Docker build contexts must include `shared/`. The main site's `SITE_URL`, browser API origin and legacy apps' public site URL must be the real HTTPS origins. They enable HSTS (`max-age=63072000; includeSubDomains; preload`); verify all subdomains use valid TLS before release. Header support does not mean the domain has been submitted to a preload list. TLS policy, old-domain routing and external header checks remain staging gates.
+
+Set website `SECURITY_CONTACT` only to an owner-confirmed monitored `mailto:` inbox or HTTPS disclosure form. The RFC9116 route `/.well-known/security.txt` returns503 while unconfigured, including during maintenance. Verify contact receipt before launch. Reference: https://www.rfc-editor.org/rfc/rfc9116 . No domain/mailbox is fabricated.
+
+Indexing and preview content remain disabled: `ALLOW_INDEXING=false`, `NEXT_PUBLIC_SHOW_PREVIEW=false`.
+
+### Platform v1 mail feedback (0064; not deployed)
+Apply0064 additively and set API-only `RESEND_WEBHOOK_SECRET` from the PSF Resend webhook. Keep the session secret stable: suppression identifiers use a purpose-separated keyed hash. Coordinate any session-secret rotation with suppression migration/provider reconciliation. See EMAIL-SETUP.md for exact endpoint/events and live validation. Never install the local synthetic test secret on staging or production. Do not replay old verification links. Provider feedback and queue summaries are private to current Super Admin settings access; account holders see only their own issue.
+
+## Platform v1 operations gate (19 October2026)
+
+Use [OPERATIONS.md](OPERATIONS.md) for authenticated job health, encrypted capture, new-database restore and incident handover. Local66-migration recovery passed; offsite storage, continuous WAL/PITR, external alert delivery and production pause supervision remain release gates. Do not equate a successful database backup job with verified recovery.
+
+Platform v1 CI/staging/promotion preparation: [RELEASE.md](RELEASE.md). Both automation flags remain disabled. The current local rebuild must complete its acceptance gates before any merge/deployment.
+
+## 19. Isolated live platform testing (H21, in progress)
+
+The owner requested a live Admin and full platform for testing on25October. Use the separately isolated staging resources from RELEASE.md before production promotion. SSH identity is pinned to the owner-confirmed ED25519 fingerprint. The installed Coolify management host is HTTPS, but its external API is disabled; use its installed local administration helpers over verified SSH rather than enabling a public API or adding a broad permanent token. Preserve the exact-source, all-resource preflight and ordered deployment checks and record native deployment IDs. No automatic release flag or indexing setting changes.
+
+The website Dockerfile now explicitly accepts `NEXT_PUBLIC_TURNSTILE_SITE_KEY` as a build argument, matching the documented client requirement. Keep it at build time as well as runtime when configuring a real environment. This does not supply keys, waive challenge verification, or approve registration/provider acceptance.
+
+### H21 private DNS correction (27October2026)
+
+Installed Coolify4.3.23 puts timestamped container names on the destination network. When using `API_URL=http://<api-resource-uuid>:4000`, explicitly configure that API resource UUID in its `custom_network_aliases` field. Likewise, configure the website UUID when `FRONTEND_INTERNAL_URL` uses it for authenticated cache revalidation. `connect_to_docker_network=true` alone does not supply these stable names. Apply the setting through a normal pinned deployment, then inspect the real network aliases and test the API from the actual website image/network. Do not change API URLs to another environment or disable the homepage health check.
+
+The27October probe reproduced the failed website with the accepted4a88e5a image: missing API DNS gave EAI_AGAIN, homepage503 and API proxy500; the same API over valid public HTTPS returned200. Only isolated environment8 API/website alias settings were changed. Verify actual anonymous API proxy responses from legacy Portal/CMS too: their login-page health checks alone do not prove backend connectivity. This is staging acceptance; full production promotion remains gated by RELEASE.md.
+
+H21 technical acceptance completed27October: source4a88e5a is live on all four isolated testing apps. API deployment `zoxkwkj76jmqetozrimwe2zi`, Portal `9ycthgwdztsdymgfstsouxv6`, CMS `ievrj6i8svba8prdgagdmmgd`, website `gjijorldo14vpgqofs9effhm`. All real API proxies and website homepage/robots pass, and owner sign-in through the website preserves cookies and MFA/CSRF boundaries. Testing entry: https://psf-website-test.103.73.102.158.sslip.io/admin/id-cards . The testing access gate and app Admin are separate logins; private credentials stay in the ignored access file. The owner must enrol their authenticator and save recovery codes before staff tools open. No new production rollout, automatic-release flag or indexing change. Receipts: `staging-deployment-verification-2026-10-27.json`, `staging-admin-access-verification-2026-10-27.json`.

@@ -1,7 +1,11 @@
+import {researchPublicSql} from '@/server/public-visibility';
+import {publicationLocations} from '@/server/public-reader-locations';
+import { eq } from "drizzle-orm";
+import { db,schema } from "@/db/client";
 import { ensureLive } from "@/lib/live";
 import { findArticle, toDetail } from "@/lib/content";
 import { error, json, preflight } from "@/lib/http";
-import { sanitizeInline } from "@/lib/sanitize";
+import { sanitizeBlocks } from "@/lib/sanitize";
 
 export const dynamic = "force-dynamic";
 
@@ -10,16 +14,17 @@ export function OPTIONS(req: Request) {
 }
 
 export async function GET(req: Request, ctx: { params: Promise<{ slug: string }> }) {
-  await ensureLive();
   const { slug } = await ctx.params;
+  const [post]=await db.select({status:schema.posts.status,retraction:schema.posts.retraction,publishedAt:schema.posts.publishedAt,researchPublic:researchPublicSql()}).from(schema.posts).where(eq(schema.posts.slug,slug));
+  if(post&&post.status!=="published")return error(req,["removed_ban","deleted","archived"].includes(post.status)||post.publishedAt?410:404,"unavailable","This publication is no longer available.");
+  if(post?.researchPublic===false)return error(req,404,"unavailable","This publication is not available.");
+  if(post?.publishedAt && post.publishedAt > new Date())return error(req,404,"unavailable","This publication is not available.");
+  await ensureLive();
   const a = findArticle(slug);
-  if (!a) return error(req, 404, "not_found", "No article with that slug.");
-  const detail = toDetail(a);
+  if (!a || !post && a.provenance.source !== "pakstrategic-archive") return error(req, 404, "not_found", "No article with that slug.");
+  const detail = {...toDetail(a),retraction:post?.retraction||undefined};
   // Inline HTML is sanitised server-side so every client receives safe markup.
-  detail.blocks = detail.blocks.map((b) => {
-    if (b.type === "paragraph" || b.type === "quote") return { ...b, html: sanitizeInline(b.html) };
-    if (b.type === "list") return { ...b, items: b.items.map((it) => ({ ...it, html: sanitizeInline(it.html) })) };
-    return b;
-  });
-  return json(req, detail);
+  detail.blocks = sanitizeBlocks(detail.blocks);
+  detail.locations=await publicationLocations(a.slug,a.publicationKind||(a.format==="Report"?"report":"article"));
+  return json(req, detail, {maxAge:0});
 }

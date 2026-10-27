@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "checks": 127,
+  "archiveRowsUnchanged": 421,
+  "archiveChecksumUnchanged": true,
+  "coverage": [
+    "all421 archive records discoverable with original preview dates/text",
+    "one item per linked submission/publication",
+    "family/MFA/reviewer/CSRF/self/co-author denial",
+    "research identity suppression in views and search",
+    "PKT inclusive dates and pending-first stable pagination",
+    "version conflict and concurrent unpublish",
+    "public HTML/API410 with preserved record",
+    "author dashboard reflects unpublish/scheduled states without changing workflow approval",
+    "approved snapshot retained across republication and scheduler",
+    "JSONB key order does not falsely flag unpublished changes",
+    "publish revisions record the approved snapshot",
+    "corrections append once with audit history"
+  ]
+}

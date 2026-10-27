@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "authority": "executable read-only production HTTP crawl and current public API",
+  "observedAt": "2026-10-22T19:39:18.906772+00:00",
+  "freshUntil": "2026-10-23T19:39:18.906772+00:00",
+  "confidence": "high for local HTTP scope; no Lighthouse or production/staging acceptance implied",
+  "environment": "isolated-local",
+  "base": "http://www.localhost:3001",
+  "passed": true,
+  "checks": 9456,
+  "pages": 487,
+  "originalArticleUrls": 421,
+  "repairedDescriptions": 12,
+  "failures": [],
+  "coverage": [
+    "titles/descriptions/canonicals across the retained route inventory",
+    "all421 original headlines, timestamps and article structured data",
+    "collection/social metadata and pagination identity",
+    "all image alternatives and single main/primary heading",
+    "permanent auth metadata plus live launch noindex headers/robots"
+  ],
+  "productionChanged": false,
+  "indexingEnabled": false
+}

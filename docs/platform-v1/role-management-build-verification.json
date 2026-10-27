@@ -1,0 +1,29 @@
+{
+  "checkedAt": "2026-10-18T19:18:59.672426+00:00",
+  "passed": true,
+  "productionChanged": false,
+  "typechecks": [
+    "backend",
+    "frontend",
+    "portal",
+    "cms"
+  ],
+  "builds": [
+    "backend",
+    "frontend"
+  ],
+  "assertions": {
+    "roles": 150,
+    "invitations": 146,
+    "profiles": 157,
+    "userAdministration": 114,
+    "userDirectory": 70
+  },
+  "notes": [
+    "All final frontend focus/mobile/uncertain retry corrections included in the successful website build.",
+    "I02 final stale invitation copy-field clearing is included.",
+    "ALLOW_INDEXING=false and NEXT_PUBLIC_SHOW_PREVIEW=false unchanged."
+  ],
+  "archiveRowsUnchanged": 421,
+  "archiveChecksumUnchanged": true
+}

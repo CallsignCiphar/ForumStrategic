@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "checkedAt": "2026-10-21T00:59:29.515209+00:00",
+  "freshUntil": "2026-10-22T00:59:29.515209+00:00",
+  "baseRevision": "0c1def67cdb1ee7b5709fd964af1bfd572e3ad98",
+  "environment": "isolated-local production builds; disposable notification accounts and synthetic current/older notices",
+  "acceptedFrames": [
+    "F-d7fc0215",
+    "F-8a2119b6"
+  ],
+  "frames": [
+    {
+      "id": "F-d7fc0215",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Portal · notifications · Notifications.svg",
+        "sha256": "aa577f5a68bd46683732f4424f3268633d8ed535d56bb19028e70a305702d6d1"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/347-notifications-accepted-1440.png",
+          "sha256": "56dfbc2148dbb503e7e24047372285bdbe190564fb94bdbcc0bd6e8710d8f4de"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/347-notifications-accepted-768.png",
+          "sha256": "82a151d7c406ff2c8f3487d3599992cd6a8de5b61ee1cef989ee38d3aad90dad"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/347-notifications-accepted-375.png",
+          "sha256": "8957b6080bcffcdfef03a7efe448cc22a3ef7dc5c2f7049c3c2c51435b0caade"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/347-notifications-accepted-320.png",
+          "sha256": "eddeb29383cff467dd597417298dc11e23cc48faed7b2b0853e5a0d20eb559d2"
+        }
+      ],
+      "story": "Actual own28-notice list with PKT Today/Earlier groups, mixed read states, complete filters and25-row paging; individual/read-all/unread-empty stories and successful in-flight mutation across a filter change preserve the selected view.",
+      "verdict": "accepted_locally_with_documented_exceptions"
+    },
+    {
+      "id": "F-8a2119b6",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Portal · notification-preferences · Notification preferences.svg",
+        "sha256": "2926c158314363b7309e2ccf63958484a3502e7d3a2376267191afb2e6e9c58c"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/349-notification-preferences-accepted-1440.png",
+          "sha256": "aef52c6f35ece739de6e506c7e4e4d81d33a28265fd08be6d13da09d350cd84f"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/349-notification-preferences-accepted-768.png",
+          "sha256": "141bcc96c66b247348ca816e677f6dd35075292c4b56c3d4a6c0f87685f942ca"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/349-notification-preferences-accepted-375.png",
+          "sha256": "a18890d6a85b13c840c81b48e6ca8b459bd42f61c74d0f43db6a948af95b22ab"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/349-notification-preferences-accepted-320.png",
+          "sha256": "686b79a0b0f89fd081a585f262b7ac7cd263933198818ed8e885854ec3f69b31"
+        }
+      ],
+      "story": "Source two-column preferences, actual protected delivery address and locked mandatory email switches; phone bottom actions, real save/reload, explicit keep/discard, stale overwrite denial/focused reload and API-outage retry.",
+      "verdict": "accepted_locally_with_documented_exceptions"
+    }
+  ],
+  "sourceFiles": [
+    {
+      "path": "frontend/src/components/workspace/Notifications.tsx",
+      "sha256": "dc0bafb068a1261b7a44c76fdcc95cfbc7c0c45f9ce4df7f2a1706828efbf172"
+    },
+    {
+      "path": "frontend/src/components/workspace/SettingsLeaveGuard.tsx",
+      "sha256": "999ab37a86eaae44c069e61cfdced5439443324604b4f63ecf7e6d2a02baa420"
+    },
+    {
+      "path": "frontend/src/app/portal/notifications/preferences/page.tsx",
+      "sha256": "b6c78ef2b73059c57f78f39f2111fc0e13cbd96cba0e9bb8a7bf392f1bc88fc1"
+    },
+    {
+      "path": "frontend/src/app/admin/notifications/preferences/page.tsx",
+      "sha256": "8e2ace62a0e79c72453760c4091ca6fcedd15e9478b711c5bb13fccc5836ba19"
+    },
+    {
+      "path": "frontend/src/styles/workspace.css",
+      "sha256": "030f23a4e9d4f41a0b750a61ec26238656ec08bcf21cf8a14c91a5c461838c0d"
+    },
+    {
+      "path": "shared/notification-groups.ts",
+      "sha256": "d4e88e3221f13ec2f5da71bc9423a0e352b05118270dc853436bb32eb2b1afc6"
+    },
+    {
+      "path": "tests/ui-workflows.test.ts",
+      "sha256": "be4f894f10d912e0a0fc822e74bbb7401ec1d08cc035540afe223cea1aa7140f"
+    }
+  ],
+  "additionalProof": [
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/notification-save-reload-proof.json",
+      "sha256": "edc9ee57b4c25bb677befd035eaa0a0e72b19d3f51441494a6d595ad324f2bd2"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/notification-pagination-proof.json",
+      "sha256": "04c448ee264c92f977d9704675de4e9288b0968718814caeaf1829df614618bb"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/notification-mark-all-filter-proof.json",
+      "sha256": "7fb2971951580fe1676abfb46eaa7c6c13961e494a63bda04fbf97945b2301ab"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/notification-stale-save-proof.json",
+      "sha256": "55a13a49e484ae36cf12ca4bdfddab8ecbd430c8ce33342ef49262b155582358"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/notification-stale-reload-focus-proof.json",
+      "sha256": "9c6b71d492e750211ccc9230bc4a45bcd228bea3d37ac9d14ee52d8419ed3ac9"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/notification-outage-proof.json",
+      "sha256": "85971254dc2cee19b9cd5cdc4e711ea0be2e1bcfbc9c3b3197f167ac1d1fabe0"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/notification-outage-recovery-proof.json",
+      "sha256": "2e124c911b8ebcc8a19d9e8b38ffb530ce47ff5ccefebe10cc5a27a544ace491"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/notification-race-pending-final-proof.json",
+      "sha256": "ac44ffa41c8b5cf97bdc2e409fcd568050c010d977eb2b6232e55899e5c0bcf5"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/notification-race-final-proof.json",
+      "sha256": "1799d96ed44aab4e4d1fe1d436f7dca3e2598584831f7b5d7b946bd20963c91c"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/346-notification-leave-guard-320.png",
+      "sha256": "8a153be2e648da0683fd9a69f934f6947226f4da5f6ef261c866f7ef5c6a930f"
+    },
+    {
+      "path": "docs/platform-v1/security-notices-verification.json",
+      "sha256": "31ccc9c2450873d2d8e22f7fcc24304aa8c6276f143d12f87605610407ace8af"
+    },
+    {
+      "path": "docs/platform-v1/research-public-fixture-cleanup-verification.json",
+      "sha256": "8ff67fb4b911c409bc6ae191992b70586481d5e7c069e69c37a5de91f1a6788b"
+    }
+  ],
+  "verification": {
+    "notificationApi": 86,
+    "securityNoticesProductionCookieApi": 120,
+    "sharedWorkflowUnitTests": 10,
+    "websiteProductionBuild": true,
+    "nativeInFlightSuccessfulMutation": true,
+    "nativeSaveReloadDiscardStaleOutageRetry": true,
+    "archiveRows": 421,
+    "archiveChecksum": "21dcaaaa3dc99f3940f35f8deb3b2297"
+  },
+  "exceptions": [
+    "Actual permissions, identity, notice totals, timestamps and delivery address replace fictional design data. Existing Article Writer access is retained.",
+    "The supplied FRD reserves08:00PKT digests for editorial decision-makers (N3/N12/N24); a demonstration writer toggle is not made available without those permissions. Account/security emails are always mandatory.",
+    "44px phone/tablet targets and bottom safe-area actions are retained. Scrollable tabs keep the active selection visible rather than compressing text.",
+    "Today/Earlier groups describe the actual paginated records using the server snapshot PKT day; they do not invent unseen records or period-distinct reader statistics.",
+    "Two earlier manually released race attempts exceeded normal database timeouts, and the eight-second attempt completed before navigation; they are excluded as successful pending evidence. The bounded fifteen-second fixture records25 disabled controls, then an actual successful mutation with Reviews still selected, nine correct rows, matching bell/global counts and no unrelated row.",
+    "No native credential creation, legal agreement acceptance, external delivery or production deployment is claimed. Exact owned cleanup is recorded separately; application fixtures remain active for their own checks."
+  ],
+  "productionChanged": false,
+  "indexingEnabled": false,
+  "previewEnabled": false,
+  "followUps": [
+    {
+      "at": "2026-10-21T01:06:19.929968+00:00",
+      "scope": "DF77 in-flight attachment guard and DF78 future references pass separately; current normal source layout remains accepted. Private-upload guard native cancellation/retry proofs and27 reference API checks are in remaining-public-frames-verification.json. Research/public fixture and the two exact notification fixture generations have been removed; application fixtures remain for the next scoped checks."
+    },
+    {
+      "at": "2026-10-21T01:06:19.929968+00:00",
+      "scope": "DF88 final stacked-tablet reading order uses349 four-size captures from a fresh disposable generation; normal mobile/desktop behavior and earlier native stories are unchanged. Both notification fixture generations and exact messages were cleaned."
+    }
+  ]
+}

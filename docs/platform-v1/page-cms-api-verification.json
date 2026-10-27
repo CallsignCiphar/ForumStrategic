@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "checkedAt": "2026-10-18T15:04:08.188Z",
+  "checks": 252,
+  "archiveRowsUnchanged": 421,
+  "archiveChecksumUnchanged": true,
+  "productionChanged": false,
+  "scope": "M01 first 11 templates and security foundation",
+  "remaining": [
+    "remaining FRD page templates/navigation/footer/global artwork",
+    "responsive editor/preview browser acceptance",
+    "full policy-intake regressions and whole-platform release gates"
+  ]
+}

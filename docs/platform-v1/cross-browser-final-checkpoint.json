@@ -1,0 +1,80 @@
+{
+  "checkedAt": "2026-10-19T02:38:51.488256+00:00",
+  "productionChanged": false,
+  "screenshotsShared": false,
+  "scope": "Public reader/navigation and coverage at desktop/short phone; not complete authenticated cross-browser acceptance",
+  "browsers": {
+    "Safari 26.5.2": [
+      "Home lead, original publication date and truthful empty newsroom",
+      "Topics opens; Escape restores trigger focus",
+      "Search security:165 results; Down/Enter opens original article",
+      "Article and scrollable mobile menu at375x500; bottom actions reachable",
+      "Coverage pause/resume, filter Escape returns trigger, list alternative",
+      "200 percent page zoom reflows content; restored100 percent"
+    ],
+    "Firefox 155.0.1": [
+      "Search security:165 results; keyboard selection opens original article",
+      "Desktop reading layout",
+      "Actual375x500 menu viewport applied with native input/Return; bottom actions reachable",
+      "Topics expansion; Escape closes and restores Open menu"
+    ],
+    "Chrome": [
+      "375x500 runtime prefers-reduced-motion stops automatic motion and disables Resume",
+      "Returning to No emulation immediately enables Resume but remains paused",
+      "Removed canvas-only entrance animation that replayed on preference change and misaligned borders",
+      "Final paused captures have identical map pixels over time; preference-change comparison differs only in an8x8 cursor area, with no geographic movement"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "/tmp/psf-final-safari-home-desktop.png",
+      "sha256": "b1fbc1d422438977204638ef053f57b0d115d98c37371a13d8b3024b9f07eed7",
+      "bytes": 478560
+    },
+    {
+      "path": "/tmp/psf-final-safari-article-phone.png",
+      "sha256": "37b82e2da0d50c1d0608c14a925bb19158620f8f63a406314eda1cb5f3e411c6",
+      "bytes": 326192
+    },
+    {
+      "path": "/tmp/psf-final-safari-mobile-menu.png",
+      "sha256": "f0e3e73f1783dd4a908e01da73605d95cf7c3ab36a5cb10c66d31fb0894d5035",
+      "bytes": 258251
+    },
+    {
+      "path": "/tmp/psf-final-safari-coverage-200.png",
+      "sha256": "13eb0ec809fa8b31beb08007573ae97826f2e2ae8ff5f01ad98b781ee61c3750",
+      "bytes": 383301
+    },
+    {
+      "path": "/tmp/psf-final-firefox-article-desktop.png",
+      "sha256": "18eab10c949ca11860e135a54fc32c32c564c118d6f263ab6dade2a88871a722",
+      "bytes": 527257
+    },
+    {
+      "path": "/tmp/psf-final-firefox-mobile-menu-short.png",
+      "sha256": "361578d713909bd832b6be6100b5f5dc4dc4b1fb8e16af64a605e8a26fae54d6",
+      "bytes": 265458
+    },
+    {
+      "path": "/tmp/psf-motion-final-reduce.png",
+      "sha256": "65297827534f8325e8fc2e880fe2f020cd818b6e2576f63f2de72ef0484fd595",
+      "bytes": 457683
+    },
+    {
+      "path": "/tmp/psf-motion-final-reduce-later.png",
+      "sha256": "f0b11d442ea84505607c973dc15d482abd7f16727c7def043cf1941e097806b6",
+      "bytes": 457693
+    },
+    {
+      "path": "/tmp/psf-motion-final-restored.png",
+      "sha256": "baa1156fc85dc32aa86ce36420a9f88c80b56a385ecb299c4e828c436bc3735a",
+      "bytes": 454397
+    }
+  ],
+  "remaining": [
+    "Authenticated workspace/browser stories",
+    "Full individual Figma-state acceptance",
+    "Physical-device/assistive-technology checks and staged performance medians"
+  ]
+}

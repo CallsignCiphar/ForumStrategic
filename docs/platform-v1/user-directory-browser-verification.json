@@ -1,0 +1,26 @@
+{
+  "date": "2026-10-19",
+  "localProductionBuild": true,
+  "viewports": [
+    "1440x1000",
+    "375x812",
+    "320x500"
+  ],
+  "passed": [
+    "Permission-aware columns; workload hidden outside intended subview",
+    "Multi-role filters and protected detail/application snapshots",
+    "Bulk email draft/template/leave confirmation; no external recipient used",
+    "Stale selection blocked; reload retains draft, clears confirmation and focuses review",
+    "API outage followed by exact retry deactivates once and clears selection",
+    "Individual session revoke; success focus preserved on Security and sessions",
+    "Draft count-only in account detail; scoped activity link",
+    "Anonymous copied URL requires sign-in; restricted account copied URL returns to permitted dashboard",
+    "No horizontal page overflow; persistent mobile modal action buttons"
+  ],
+  "remaining": [
+    "Complete Figma/cross-browser states remain Q01\u2013Q03",
+    "Public visibility mutation and email delivery covered by API acceptance; no browser public-access expansion or external send"
+  ],
+  "fixtureCleanup": true,
+  "archiveRowsUnchanged": 421
+}

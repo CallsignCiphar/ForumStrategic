@@ -1,0 +1,2116 @@
+{
+  "checkedAt": "2026-10-18T23:25:20.821Z",
+  "mode": "dry-run",
+  "planned": 421,
+  "added": 0,
+  "retained": 0,
+  "skipped": [],
+  "conflicts": [],
+  "mappings": [
+    {
+      "legacyUrl": "https://pakstrategic.com/the-story-of-the-blown-up-generation-2/",
+      "fromPath": "/the-story-of-the-blown-up-generation-2",
+      "toPath": "/articles/the-story-of-the-blown-up-generation-2"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/al-qaeda-resurfaces-in-afghanistan-a-return-to-dark-days-a-looming-threat/",
+      "fromPath": "/al-qaeda-resurfaces-in-afghanistan-a-return-to-dark-days-a-looming-threat",
+      "toPath": "/articles/al-qaeda-resurfaces-in-afghanistan-a-return-to-dark-days-a-looming-threat"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/the-story-of-the-blown-up-generation/",
+      "fromPath": "/the-story-of-the-blown-up-generation",
+      "toPath": "/articles/the-story-of-the-blown-up-generation"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/karachi-shipyard-launches-the-fourth-final-babur-class-corvette-pns-tariq/",
+      "fromPath": "/karachi-shipyard-launches-the-fourth-final-babur-class-corvette-pns-tariq",
+      "toPath": "/articles/karachi-shipyard-launches-the-fourth-final-babur-class-corvette-pns-tariq"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/pakistans-blue-economy-unleashing-marine-resources-for-sustainable-growth/",
+      "fromPath": "/pakistans-blue-economy-unleashing-marine-resources-for-sustainable-growth",
+      "toPath": "/articles/pakistans-blue-economy-unleashing-marine-resources-for-sustainable-growth"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/adnan-afridi-a-heros-sacrifice/",
+      "fromPath": "/adnan-afridi-a-heros-sacrifice",
+      "toPath": "/articles/adnan-afridi-a-heros-sacrifice"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/the-unyielding-valor-minhas/",
+      "fromPath": "/the-unyielding-valor-minhas",
+      "toPath": "/articles/the-unyielding-valor-minhas"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/streamlining-smes-in-pakistan-a-path-to-success/",
+      "fromPath": "/streamlining-smes-in-pakistan-a-path-to-success",
+      "toPath": "/articles/streamlining-smes-in-pakistan-a-path-to-success"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/the-nexus-between-education-and-pakistans-national-security/",
+      "fromPath": "/the-nexus-between-education-and-pakistans-national-security",
+      "toPath": "/articles/the-nexus-between-education-and-pakistans-national-security"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/alternative-perspective-of-kpk-security/",
+      "fromPath": "/alternative-perspective-of-kpk-security",
+      "toPath": "/articles/alternative-perspective-of-kpk-security"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/ethiopian-airlines-entry-into-pakistan/",
+      "fromPath": "/ethiopian-airlines-entry-into-pakistan",
+      "toPath": "/articles/ethiopian-airlines-entry-into-pakistan"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/ksew-expansion-and-its-role-in-pakistan-navy-modernization/",
+      "fromPath": "/ksew-expansion-and-its-role-in-pakistan-navy-modernization",
+      "toPath": "/articles/ksew-expansion-and-its-role-in-pakistan-navy-modernization"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/a-detailed-look-at-turkish-drones-inducted-by-pakistan/",
+      "fromPath": "/a-detailed-look-at-turkish-drones-inducted-by-pakistan",
+      "toPath": "/articles/a-detailed-look-at-turkish-drones-inducted-by-pakistan"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/pakistan-armed-forces-at-glance-in-2022/",
+      "fromPath": "/pakistan-armed-forces-at-glance-in-2022",
+      "toPath": "/articles/pakistan-armed-forces-at-glance-in-2022"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/cyberattack-on-indian-defense-company-solar-industries-india-limited/",
+      "fromPath": "/cyberattack-on-indian-defense-company-solar-industries-india-limited",
+      "toPath": "/articles/cyberattack-on-indian-defense-company-solar-industries-india-limited"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/demographic-indian-occupation-of-kashmir/",
+      "fromPath": "/demographic-indian-occupation-of-kashmir",
+      "toPath": "/articles/demographic-indian-occupation-of-kashmir"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/the-saffron-threat-to-south-asian-strategic-stability/",
+      "fromPath": "/the-saffron-threat-to-south-asian-strategic-stability",
+      "toPath": "/articles/the-saffron-threat-to-south-asian-strategic-stability"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/the-grim-fate-210-million-muslims-in-neo-fascist-india/",
+      "fromPath": "/the-grim-fate-210-million-muslims-in-neo-fascist-india",
+      "toPath": "/articles/the-grim-fate-210-million-muslims-in-neo-fascist-india"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/general-asim-munir-an-overview/",
+      "fromPath": "/general-asim-munir-an-overview",
+      "toPath": "/articles/general-asim-munir-an-overview"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/reko-diq-opportunities-for-pakistan/",
+      "fromPath": "/reko-diq-opportunities-for-pakistan",
+      "toPath": "/articles/reko-diq-opportunities-for-pakistan"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/counter-insurgency-air-strike-on-india-by-myanmar/",
+      "fromPath": "/counter-insurgency-air-strike-on-india-by-myanmar",
+      "toPath": "/articles/counter-insurgency-air-strike-on-india-by-myanmar"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/exposing-the-print-bahawalpur-mosque/",
+      "fromPath": "/exposing-the-print-bahawalpur-mosque",
+      "toPath": "/articles/exposing-the-print-bahawalpur-mosque"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/the-unknown-protectors-dd-naveed-sadiq-inspector-nasir-abbas/",
+      "fromPath": "/the-unknown-protectors-dd-naveed-sadiq-inspector-nasir-abbas",
+      "toPath": "/articles/the-unknown-protectors-dd-naveed-sadiq-inspector-nasir-abbas"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/mbda-meteor-vs-aim-120-amraam/",
+      "fromPath": "/mbda-meteor-vs-aim-120-amraam",
+      "toPath": "/articles/mbda-meteor-vs-aim-120-amraam"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/indias-indigenous-weapons-cursed-with-delays-operational-failure/",
+      "fromPath": "/indias-indigenous-weapons-cursed-with-delays-operational-failure",
+      "toPath": "/articles/indias-indigenous-weapons-cursed-with-delays-operational-failure"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/its-a-suicide-mission-sir-indian-air-force-squadron-disbanded-due-to-refusal-by-pilots-to-get-airborne/",
+      "fromPath": "/its-a-suicide-mission-sir-indian-air-force-squadron-disbanded-due-to-refusal-by-pilots-to-get-airborne",
+      "toPath": "/articles/its-a-suicide-mission-sir-indian-air-force-squadron-disbanded-due-to-refusal-by-pilots-to-get-airbor"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/how-an-indian-state-sponsored-terrorist-ring-works-in-pakistan/",
+      "fromPath": "/how-an-indian-state-sponsored-terrorist-ring-works-in-pakistan",
+      "toPath": "/articles/how-an-indian-state-sponsored-terrorist-ring-works-in-pakistan"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/details-of-chinese-drones-acquired-by-pak-armed-forces/",
+      "fromPath": "/details-of-chinese-drones-acquired-by-pak-armed-forces",
+      "toPath": "/articles/details-of-chinese-drones-acquired-by-pak-armed-forces"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/10/25/mak-one-for-pakistan-air-force/",
+      "fromPath": "/2022/10/25/mak-one-for-pakistan-air-force",
+      "toPath": "/articles/mak-one-for-pakistan-air-force"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/philippine-navy-provides-medical-assistance/",
+      "fromPath": "/philippine-navy-provides-medical-assistance",
+      "toPath": "/articles/philippine-navy-provides-medical-assistance"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/10/14/batch-ii-of-yarmook-class-corvette/",
+      "fromPath": "/2022/10/14/batch-ii-of-yarmook-class-corvette",
+      "toPath": "/articles/batch-ii-of-yarmook-class-corvette"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/pakistan-army-under-the-leadership-of-general-bajwa/",
+      "fromPath": "/pakistan-army-under-the-leadership-of-general-bajwa",
+      "toPath": "/articles/pakistan-army-under-the-leadership-of-general-bajwa"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/10/12/minehunter-ships-for-pakistan-navy/",
+      "fromPath": "/2022/10/12/minehunter-ships-for-pakistan-navy",
+      "toPath": "/articles/minehunter-ships-for-pakistan-navy"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/10/12/indigenous-production-of-vt-4-mbt-at-hit-with-tot/",
+      "fromPath": "/2022/10/12/indigenous-production-of-vt-4-mbt-at-hit-with-tot",
+      "toPath": "/articles/indigenous-production-of-vt-4-mbt-at-hit-with-tot"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/building-sustainable-tourism-in-ajk/",
+      "fromPath": "/building-sustainable-tourism-in-ajk",
+      "toPath": "/articles/building-sustainable-tourism-in-ajk"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/10/02/digital-islamophobia/",
+      "fromPath": "/2022/10/02/digital-islamophobia",
+      "toPath": "/articles/digital-islamophobia"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/rss-ideology-its-rise-in-uk/",
+      "fromPath": "/rss-ideology-its-rise-in-uk",
+      "toPath": "/articles/rss-ideology-its-rise-in-uk"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/09/25/77th-unga-session-afghanistan/",
+      "fromPath": "/2022/09/25/77th-unga-session-afghanistan",
+      "toPath": "/articles/77th-unga-session-afghanistan"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/09/19/j-10c-2nd-batch-delivery-to-pakistan/",
+      "fromPath": "/2022/09/19/j-10c-2nd-batch-delivery-to-pakistan",
+      "toPath": "/articles/j-10c-2nd-batch-delivery-to-pakistan"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/09/19/indias-road-to-fascism/",
+      "fromPath": "/2022/09/19/indias-road-to-fascism",
+      "toPath": "/articles/indias-road-to-fascism"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/09/19/77th-unga-session-and-kashmir-issue/",
+      "fromPath": "/2022/09/19/77th-unga-session-and-kashmir-issue",
+      "toPath": "/articles/77th-unga-session-and-kashmir-issue"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/09/18/pakistans-investment-in-afghanistan/",
+      "fromPath": "/2022/09/18/pakistans-investment-in-afghanistan",
+      "toPath": "/articles/pakistans-investment-in-afghanistan"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/09/10/impacts-of-dragging-military-into-politics/",
+      "fromPath": "/2022/09/10/impacts-of-dragging-military-into-politics",
+      "toPath": "/articles/impacts-of-dragging-military-into-politics"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/09/06/pakistan-army-inducts-the-dongfeng-mengshi-gen-iii-csk-182-apc/",
+      "fromPath": "/2022/09/06/pakistan-army-inducts-the-dongfeng-mengshi-gen-iii-csk-182-apc",
+      "toPath": "/articles/pakistan-army-inducts-the-dongfeng-mengshi-gen-iii-csk-182-apc"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/09/06/pakistani-military-aviation-support-to-mountain-rescue-operations-and-peacekeeping-missions/",
+      "fromPath": "/2022/09/06/pakistani-military-aviation-support-to-mountain-rescue-operations-and-peacekeeping-missions",
+      "toPath": "/articles/pakistani-military-aviation-support-to-mountain-rescue-operations-and-peacekeeping-missions"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/09/05/how-the-pakistani-military-plans-to-beat-a-numerically-larger-indian-military/",
+      "fromPath": "/2022/09/05/how-the-pakistani-military-plans-to-beat-a-numerically-larger-indian-military",
+      "toPath": "/articles/how-the-pakistani-military-plans-to-beat-a-numerically-larger-indian-military"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/08/29/pcl-191-gmlrs-chinas-iron-hands-extends-to-new-delhi/",
+      "fromPath": "/2022/08/29/pcl-191-gmlrs-chinas-iron-hands-extends-to-new-delhi",
+      "toPath": "/articles/pcl-191-gmlrs-chinas-iron-hands-extends-to-new-delhi"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/08/29/new-camouflage-for-pafs-j-10c/",
+      "fromPath": "/2022/08/29/new-camouflage-for-pafs-j-10c",
+      "toPath": "/articles/new-camouflage-for-pafs-j-10c"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/08/24/support-your-troops-how-civilian-support-of-military-is-crucial-to-pakistans-national-security/",
+      "fromPath": "/2022/08/24/support-your-troops-how-civilian-support-of-military-is-crucial-to-pakistans-national-security",
+      "toPath": "/articles/support-your-troops-how-civilian-support-of-military-is-crucial-to-pakistans-national-security"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/08/12/213-regular-commissioning-course-at-royal-military-academy-sandhurst/",
+      "fromPath": "/2022/08/12/213-regular-commissioning-course-at-royal-military-academy-sandhurst",
+      "toPath": "/articles/213-regular-commissioning-course-at-royal-military-academy-sandhurst"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/08/09/pakistan-armys-cyber-command/",
+      "fromPath": "/2022/08/09/pakistan-armys-cyber-command",
+      "toPath": "/articles/pakistan-armys-cyber-command"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/08/09/the-next-mig-21-of-indian-air-force/",
+      "fromPath": "/2022/08/09/the-next-mig-21-of-indian-air-force",
+      "toPath": "/articles/the-next-mig-21-of-indian-air-force"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/08/07/major-tufail-muhammad-shaheed-nh/",
+      "fromPath": "/2022/08/07/major-tufail-muhammad-shaheed-nh",
+      "toPath": "/articles/major-tufail-muhammad-shaheed-nh"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/08/04/kf-51-panther-mbt/",
+      "fromPath": "/2022/08/04/kf-51-panther-mbt",
+      "toPath": "/articles/kf-51-panther-mbt"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/08/03/debunking-propaganda-pakistan-army-aviation/",
+      "fromPath": "/2022/08/03/debunking-propaganda-pakistan-army-aviation",
+      "toPath": "/articles/debunking-propaganda-pakistan-army-aviation"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/08/02/analysis-us-drone-strike-on-al-zawahiri/",
+      "fromPath": "/2022/08/02/analysis-us-drone-strike-on-al-zawahiri",
+      "toPath": "/articles/analysis-us-drone-strike-on-al-zawahiri"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/08/02/lieutenant-general-sarfraz-ali-soomro/",
+      "fromPath": "/2022/08/02/lieutenant-general-sarfraz-ali-soomro",
+      "toPath": "/articles/lieutenant-general-sarfraz-ali-soomro"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/08/01/demographic-change-in-occupied-kashmir-iiojk/",
+      "fromPath": "/2022/08/01/demographic-change-in-occupied-kashmir-iiojk",
+      "toPath": "/articles/demographic-change-in-occupied-kashmir-iiojk"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/08/01/inside-occupied-kashmir-iiojk-worlds-largest-open-air-prison/",
+      "fromPath": "/2022/08/01/inside-occupied-kashmir-iiojk-worlds-largest-open-air-prison",
+      "toPath": "/articles/inside-occupied-kashmir-iiojk-worlds-largest-open-air-prison"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/08/01/search-rescue-operations-during-floods-by-pakistan-armed-force/",
+      "fromPath": "/2022/08/01/search-rescue-operations-during-floods-by-pakistan-armed-force",
+      "toPath": "/articles/search-rescue-operations-during-floods-by-pakistan-armed-force"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/08/01/plas-95th-anniversary/",
+      "fromPath": "/2022/08/01/plas-95th-anniversary",
+      "toPath": "/articles/plas-95th-anniversary"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/07/30/free-fair-elections-and-pakistan/",
+      "fromPath": "/2022/07/30/free-fair-elections-and-pakistan",
+      "toPath": "/articles/free-fair-elections-and-pakistan"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/07/27/tunneling-institute-of-pakistan-tip/",
+      "fromPath": "/2022/07/27/tunneling-institute-of-pakistan-tip",
+      "toPath": "/articles/tunneling-institute-of-pakistan-tip"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/07/27/captain-muhammad-sarwar-shaheed-nh/",
+      "fromPath": "/2022/07/27/captain-muhammad-sarwar-shaheed-nh",
+      "toPath": "/articles/captain-muhammad-sarwar-shaheed-nh"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/07/27/pakistan-international-maritime-expo-conference-2023/",
+      "fromPath": "/2022/07/27/pakistan-international-maritime-expo-conference-2023",
+      "toPath": "/articles/pakistan-international-maritime-expo-conference-2023"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/07/24/political-instability-fall-of-rupee/",
+      "fromPath": "/2022/07/24/political-instability-fall-of-rupee",
+      "toPath": "/articles/political-instability-fall-of-rupee"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/07/24/expanding-cpec-to-afghanistan/",
+      "fromPath": "/2022/07/24/expanding-cpec-to-afghanistan",
+      "toPath": "/articles/expanding-cpec-to-afghanistan"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/07/23/ripudaman-singh-malik/",
+      "fromPath": "/2022/07/23/ripudaman-singh-malik",
+      "toPath": "/articles/ripudaman-singh-malik"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/07/22/pakistan-navys-zulfiquar-class-frigates-debunking-propaganda/",
+      "fromPath": "/2022/07/22/pakistan-navys-zulfiquar-class-frigates-debunking-propaganda",
+      "toPath": "/articles/pakistan-navys-zulfiquar-class-frigates-debunking-propaganda"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/07/21/fire-onboard-ins-vikramaditya/",
+      "fromPath": "/2022/07/21/fire-onboard-ins-vikramaditya",
+      "toPath": "/articles/fire-onboard-ins-vikramaditya"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/07/19/indias-madras-atomic-power-station/",
+      "fromPath": "/2022/07/19/indias-madras-atomic-power-station",
+      "toPath": "/articles/indias-madras-atomic-power-station"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/07/19/varsha-naval-base-brief-overview/",
+      "fromPath": "/2022/07/19/varsha-naval-base-brief-overview",
+      "toPath": "/articles/varsha-naval-base-brief-overview"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/07/19/pakistan-air-force-acquires-airbus-319/",
+      "fromPath": "/2022/07/19/pakistan-air-force-acquires-airbus-319",
+      "toPath": "/articles/pakistan-air-force-acquires-airbus-319"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/07/19/kashmir-accession-to-pakistan-day/",
+      "fromPath": "/2022/07/19/kashmir-accession-to-pakistan-day",
+      "toPath": "/articles/kashmir-accession-to-pakistan-day"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/07/18/indias-gamble-in-afghanistan/",
+      "fromPath": "/2022/07/18/indias-gamble-in-afghanistan",
+      "toPath": "/articles/indias-gamble-in-afghanistan"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/07/18/balochistan-pakistans-prosperity/",
+      "fromPath": "/2022/07/18/balochistan-pakistans-prosperity",
+      "toPath": "/articles/balochistan-pakistans-prosperity"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/07/16/indian-religious-diversity-unacceptable-to-the-rss/",
+      "fromPath": "/2022/07/16/indian-religious-diversity-unacceptable-to-the-rss",
+      "toPath": "/articles/indian-religious-diversity-unacceptable-to-the-rss"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/07/16/sea-guardians-pakistan-chinese-navy/",
+      "fromPath": "/2022/07/16/sea-guardians-pakistan-chinese-navy",
+      "toPath": "/articles/sea-guardians-pakistan-chinese-navy"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/07/16/j-10d-cy-a-new-j-10-variant/",
+      "fromPath": "/2022/07/16/j-10d-cy-a-new-j-10-variant",
+      "toPath": "/articles/j-10d-cy-a-new-j-10-variant"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/07/16/possible-new-variant-of-j-10-fighter-jet/",
+      "fromPath": "/2022/07/16/possible-new-variant-of-j-10-fighter-jet",
+      "toPath": "/articles/possible-new-variant-of-j-10-fighter-jet"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/07/16/pakistan-to-procure-two-more-upgraded-damen-yarmook-class-corvettes/",
+      "fromPath": "/2022/07/16/pakistan-to-procure-two-more-upgraded-damen-yarmook-class-corvettes",
+      "toPath": "/articles/pakistan-to-procure-two-more-upgraded-damen-yarmook-class-corvettes"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/07/16/pakistan-to-procure-two-more-upgraded-yarmook-class-corvettes/",
+      "fromPath": "/2022/07/16/pakistan-to-procure-two-more-upgraded-yarmook-class-corvettes",
+      "toPath": "/articles/pakistan-to-procure-two-more-upgraded-yarmook-class-corvettes"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/07/16/national-contributions-of-pakistan-army/",
+      "fromPath": "/2022/07/16/national-contributions-of-pakistan-army",
+      "toPath": "/articles/national-contributions-of-pakistan-army"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/07/16/national-level-contributions-of-pakistan-army/",
+      "fromPath": "/2022/07/16/national-level-contributions-of-pakistan-army",
+      "toPath": "/articles/national-level-contributions-of-pakistan-army"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/07/14/lieutenant-colonel-laeeq-mirza/",
+      "fromPath": "/2022/07/14/lieutenant-colonel-laeeq-mirza",
+      "toPath": "/articles/lieutenant-colonel-laeeq-mirza"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/07/14/rescue-operations-during-karachi-floods/",
+      "fromPath": "/2022/07/14/rescue-operations-during-karachi-floods",
+      "toPath": "/articles/rescue-operations-during-karachi-floods"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/07/10/the-martyrdom-of-burhan-wani/",
+      "fromPath": "/2022/07/10/the-martyrdom-of-burhan-wani",
+      "toPath": "/articles/the-martyrdom-of-burhan-wani"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/07/09/challenges-for-pakistan/",
+      "fromPath": "/2022/07/09/challenges-for-pakistan",
+      "toPath": "/articles/challenges-for-pakistan"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/07/09/barter-trade-pakistan-afghanistan/",
+      "fromPath": "/2022/07/09/barter-trade-pakistan-afghanistan",
+      "toPath": "/articles/barter-trade-pakistan-afghanistan"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/07/09/importance-of-barter-trade-between-pakistan-afghanistan/",
+      "fromPath": "/2022/07/09/importance-of-barter-trade-between-pakistan-afghanistan",
+      "toPath": "/articles/importance-of-barter-trade-between-pakistan-afghanistan"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/07/03/paf-procures-super-king-air-350i/",
+      "fromPath": "/2022/07/03/paf-procures-super-king-air-350i",
+      "toPath": "/articles/paf-procures-super-king-air-350i"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/07/03/pakistan-air-force-procures-two-beechcraft-super-king-air-350i-aircraft/",
+      "fromPath": "/2022/07/03/pakistan-air-force-procures-two-beechcraft-super-king-air-350i-aircraft",
+      "toPath": "/articles/pakistan-air-force-procures-two-beechcraft-super-king-air-350i-aircraft"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/07/02/two-more-embraer-lineage-1000-procured-for-sea-sultan/",
+      "fromPath": "/2022/07/02/two-more-embraer-lineage-1000-procured-for-sea-sultan",
+      "toPath": "/articles/two-more-embraer-lineage-1000-procured-for-sea-sultan"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/06/30/is-sidhu-moose-wala-a-victim-of-hindutva/",
+      "fromPath": "/2022/06/30/is-sidhu-moose-wala-a-victim-of-hindutva",
+      "toPath": "/articles/is-sidhu-moose-wala-a-victim-of-hindutva"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/06/30/sidhu-moose-wala-a-victim-of-hindutva/",
+      "fromPath": "/2022/06/30/sidhu-moose-wala-a-victim-of-hindutva",
+      "toPath": "/articles/sidhu-moose-wala-a-victim-of-hindutva"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/06/30/digital-propaganda/",
+      "fromPath": "/2022/06/30/digital-propaganda",
+      "toPath": "/articles/digital-propaganda"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/06/28/ttp-peace-negotiation/",
+      "fromPath": "/2022/06/28/ttp-peace-negotiation",
+      "toPath": "/articles/ttp-peace-negotiation"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/06/28/ttp-the-peace-negotiation-saga/",
+      "fromPath": "/2022/06/28/ttp-the-peace-negotiation-saga",
+      "toPath": "/articles/ttp-the-peace-negotiation-saga"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/06/25/pakistan-dispatches-relief-goods-to-afghan-brothers-after-deadly-earthquake/",
+      "fromPath": "/2022/06/25/pakistan-dispatches-relief-goods-to-afghan-brothers-after-deadly-earthquake",
+      "toPath": "/articles/pakistan-dispatches-relief-goods-to-afghan-brothers-after-deadly-earthquake"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/06/24/type-055-destroyer/",
+      "fromPath": "/2022/06/24/type-055-destroyer",
+      "toPath": "/articles/type-055-destroyer"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/06/23/second-tughril-class-warship-pns-taimur-commissioned-into-pakistan-navy/",
+      "fromPath": "/2022/06/23/second-tughril-class-warship-pns-taimur-commissioned-into-pakistan-navy",
+      "toPath": "/articles/second-tughril-class-warship-pns-taimur-commissioned-into-pakistan-navy"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/06/22/fatf-history-and-objectives/",
+      "fromPath": "/2022/06/22/fatf-history-and-objectives",
+      "toPath": "/articles/fatf-history-and-objectives"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/06/22/canadian-mp-his-anti-pakistan-narrative/",
+      "fromPath": "/2022/06/22/canadian-mp-his-anti-pakistan-narrative",
+      "toPath": "/articles/canadian-mp-his-anti-pakistan-narrative"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/06/21/radar-modes-in-modern-fighter-jets/",
+      "fromPath": "/2022/06/21/radar-modes-in-modern-fighter-jets",
+      "toPath": "/articles/radar-modes-in-modern-fighter-jets"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/06/21/military-diplomacy-joint-military-exercises-their-advantages-for-pakistan/",
+      "fromPath": "/2022/06/21/military-diplomacy-joint-military-exercises-their-advantages-for-pakistan",
+      "toPath": "/articles/military-diplomacy-joint-military-exercises-their-advantages-for-pakistan"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/06/20/agnipath-crisis-in-india/",
+      "fromPath": "/2022/06/20/agnipath-crisis-in-india",
+      "toPath": "/articles/agnipath-crisis-in-india"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/06/20/pakistan-air-force-to-procure-belgian-c-130-transport-aircraft/",
+      "fromPath": "/2022/06/20/pakistan-air-force-to-procure-belgian-c-130-transport-aircraft",
+      "toPath": "/articles/pakistan-air-force-to-procure-belgian-c-130-transport-aircraft"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/06/20/antonov-an-225-mriya/",
+      "fromPath": "/2022/06/20/antonov-an-225-mriya",
+      "toPath": "/articles/antonov-an-225-mriya"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/06/20/the-shining-stars-of-russian-ukraine-conflict/",
+      "fromPath": "/2022/06/20/the-shining-stars-of-russian-ukraine-conflict",
+      "toPath": "/articles/the-shining-stars-of-russian-ukraine-conflict"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/06/18/dassault-rafale-burst-of-fire/",
+      "fromPath": "/2022/06/18/dassault-rafale-burst-of-fire",
+      "toPath": "/articles/dassault-rafale-burst-of-fire"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/06/18/are-irsts-stealth-busters/",
+      "fromPath": "/2022/06/18/are-irsts-stealth-busters",
+      "toPath": "/articles/are-irsts-stealth-busters"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/06/18/pakistans-removal-from-fatfs-grey-list/",
+      "fromPath": "/2022/06/18/pakistans-removal-from-fatfs-grey-list",
+      "toPath": "/articles/pakistans-removal-from-fatfs-grey-list"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/06/14/vt-4-mbt-deadliest-horse-of-pakistan-army-armoured-corps/",
+      "fromPath": "/2022/06/14/vt-4-mbt-deadliest-horse-of-pakistan-army-armoured-corps",
+      "toPath": "/articles/vt-4-mbt-deadliest-horse-of-pakistan-army-armoured-corps"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/06/14/force-multipliers-of-pakistan-air-force/",
+      "fromPath": "/2022/06/14/force-multipliers-of-pakistan-air-force",
+      "toPath": "/articles/force-multipliers-of-pakistan-air-force"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/06/13/akeron-family-mbdas-fifth-generation-tactical-combat-missiles/",
+      "fromPath": "/2022/06/13/akeron-family-mbdas-fifth-generation-tactical-combat-missiles",
+      "toPath": "/articles/akeron-family-mbdas-fifth-generation-tactical-combat-missiles"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/06/09/pakistan-militarys-defense-budget-major-procurements-2018-2022/",
+      "fromPath": "/2022/06/09/pakistan-militarys-defense-budget-major-procurements-2018-2022",
+      "toPath": "/articles/pakistan-militarys-defense-budget-major-procurements-2018-2022"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/06/08/lessons-from-ukraine-russian-conflict/",
+      "fromPath": "/2022/06/08/lessons-from-ukraine-russian-conflict",
+      "toPath": "/articles/lessons-from-ukraine-russian-conflict"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/06/08/pakistan-defense-budget-actual-realities-negative-drop/",
+      "fromPath": "/2022/06/08/pakistan-defense-budget-actual-realities-negative-drop",
+      "toPath": "/articles/pakistan-defense-budget-actual-realities-negative-drop"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/06/03/is-cope-cage-armor-really-effective/",
+      "fromPath": "/2022/06/03/is-cope-cage-armor-really-effective",
+      "toPath": "/articles/is-cope-cage-armor-really-effective"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/06/03/local-body-elections-an-historic-victory-for-balochistan-unity-of-pakistan/",
+      "fromPath": "/2022/06/03/local-body-elections-an-historic-victory-for-balochistan-unity-of-pakistan",
+      "toPath": "/articles/local-body-elections-an-historic-victory-for-balochistan-unity-of-pakistan"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/06/02/peace-talks-or-thunder-pakistans-message-to-the-ttp/",
+      "fromPath": "/2022/06/02/peace-talks-or-thunder-pakistans-message-to-the-ttp",
+      "toPath": "/articles/peace-talks-or-thunder-pakistans-message-to-the-ttp"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/05/29/pakistan-navys-future-plans-destroyer-options/",
+      "fromPath": "/2022/05/29/pakistan-navys-future-plans-destroyer-options",
+      "toPath": "/articles/pakistan-navys-future-plans-destroyer-options"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/05/29/pakistan-army-air-defense/",
+      "fromPath": "/2022/05/29/pakistan-army-air-defense",
+      "toPath": "/articles/pakistan-army-air-defense"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/05/28/pakistans-nuclear-test-reaction-of-muslim-world/",
+      "fromPath": "/2022/05/28/pakistans-nuclear-test-reaction-of-muslim-world",
+      "toPath": "/articles/pakistans-nuclear-test-reaction-of-muslim-world"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/05/28/when-the-mountains-moved-how-pakistan-built-a-nuclear-bomb/",
+      "fromPath": "/2022/05/28/when-the-mountains-moved-how-pakistan-built-a-nuclear-bomb",
+      "toPath": "/articles/when-the-mountains-moved-how-pakistan-built-a-nuclear-bomb"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/05/23/flying-a-myth-the-su-30mki/",
+      "fromPath": "/2022/05/23/flying-a-myth-the-su-30mki",
+      "toPath": "/articles/flying-a-myth-the-su-30mki"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/05/23/pakistans-naval-air-arm/",
+      "fromPath": "/2022/05/23/pakistans-naval-air-arm",
+      "toPath": "/articles/pakistans-naval-air-arm"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/05/23/coas-general-bajwass-44-years-of-service-to-pakistans-defence/",
+      "fromPath": "/2022/05/23/coas-general-bajwass-44-years-of-service-to-pakistans-defence",
+      "toPath": "/articles/coas-general-bajwass-44-years-of-service-to-pakistans-defence"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/05/23/pakistan-navys-lrmpa-a-nightmare-for-indian-navy-submarines/",
+      "fromPath": "/2022/05/23/pakistan-navys-lrmpa-a-nightmare-for-indian-navy-submarines",
+      "toPath": "/articles/pakistan-navys-lrmpa-a-nightmare-for-indian-navy-submarines"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/04/21/paksitan-ttp-and-iea/",
+      "fromPath": "/2022/04/21/paksitan-ttp-and-iea",
+      "toPath": "/articles/paksitan-ttp-and-iea"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/02/16/russian-invasion-of-ukraine/",
+      "fromPath": "/2022/02/16/russian-invasion-of-ukraine",
+      "toPath": "/articles/russian-invasion-of-ukraine"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/02/03/ukraine-upgrades-paf-ilyushin-il-78mp-aerial-refueling-tanker-military-transport-aircraft/",
+      "fromPath": "/2022/02/03/ukraine-upgrades-paf-ilyushin-il-78mp-aerial-refueling-tanker-military-transport-aircraft",
+      "toPath": "/articles/ukraine-upgrades-paf-ilyushin-il-78mp-aerial-refueling-tanker-military-transport-aircraft"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/02/02/indias-first-ssbn-arihant-class-submarine-a-cheap-russian-copy/",
+      "fromPath": "/2022/02/02/indias-first-ssbn-arihant-class-submarine-a-cheap-russian-copy",
+      "toPath": "/articles/indias-first-ssbn-arihant-class-submarine-a-cheap-russian-copy"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/02/01/modifications-in-z-10me-pakistan-army-aviation/",
+      "fromPath": "/2022/02/01/modifications-in-z-10me-pakistan-army-aviation",
+      "toPath": "/articles/modifications-in-z-10me-pakistan-army-aviation"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2022/01/08/pakistan-procures-bayraktar-tb-2-drone/",
+      "fromPath": "/2022/01/08/pakistan-procures-bayraktar-tb-2-drone",
+      "toPath": "/articles/pakistan-procures-bayraktar-tb-2-drone"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2021/12/30/procurement-of-z-9d-helicopter-for-pakistan-navy/",
+      "fromPath": "/2021/12/30/procurement-of-z-9d-helicopter-for-pakistan-navy",
+      "toPath": "/articles/procurement-of-z-9d-helicopter-for-pakistan-navy"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2021/12/21/pakistan-successfully-test-fires-babur-1b-mrcm/",
+      "fromPath": "/2021/12/21/pakistan-successfully-test-fires-babur-1b-mrcm",
+      "toPath": "/articles/pakistan-successfully-test-fires-babur-1b-mrcm"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2021/12/19/differences-between-pakistan-navys-type-054a-p-plans-type-054a/",
+      "fromPath": "/2021/12/19/differences-between-pakistan-navys-type-054a-p-plans-type-054a",
+      "toPath": "/articles/differences-between-pakistan-navys-type-054a-p-plans-type-054a"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2021/12/11/timeline-of-indian-information-operations-against-pakistan-2005-present/",
+      "fromPath": "/2021/12/11/timeline-of-indian-information-operations-against-pakistan-2005-present",
+      "toPath": "/articles/timeline-of-indian-information-operations-against-pakistan-2005-present"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2021/12/10/pakistan-starts-construction-of-hangor-class-submarines/",
+      "fromPath": "/2021/12/10/pakistan-starts-construction-of-hangor-class-submarines",
+      "toPath": "/articles/pakistan-starts-construction-of-hangor-class-submarines"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2021/12/10/cds-general-bipin-rawat-mi-17v5-helicopter-crash-technical-failure-or-sabotage/",
+      "fromPath": "/2021/12/10/cds-general-bipin-rawat-mi-17v5-helicopter-crash-technical-failure-or-sabotage",
+      "toPath": "/articles/cds-general-bipin-rawat-mi-17v5-helicopter-crash-technical-failure-or-sabotage"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2021/11/29/pakistans-gids-unveils-male-uav/",
+      "fromPath": "/2021/11/29/pakistans-gids-unveils-male-uav",
+      "toPath": "/articles/pakistans-gids-unveils-male-uav"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2021/11/02/why-indias-agni-p-does-not-provide-a2-ad-anti-ship-capabilities/",
+      "fromPath": "/2021/11/02/why-indias-agni-p-does-not-provide-a2-ad-anti-ship-capabilities",
+      "toPath": "/articles/why-indias-agni-p-does-not-provide-a2-ad-anti-ship-capabilities"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2021/10/21/pakistan-navy-detects-indian-navy-submarine/",
+      "fromPath": "/2021/10/21/pakistan-navy-detects-indian-navy-submarine",
+      "toPath": "/articles/pakistan-navy-detects-indian-navy-submarine"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2021/10/21/pakistan-to-commission-first-tughril-class-frigate/",
+      "fromPath": "/2021/10/21/pakistan-to-commission-first-tughril-class-frigate",
+      "toPath": "/articles/pakistan-to-commission-first-tughril-class-frigate"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2021/10/14/project-p-282-pakistan-navys-hypersonic-weapons-program/",
+      "fromPath": "/2021/10/14/project-p-282-pakistan-navys-hypersonic-weapons-program",
+      "toPath": "/articles/project-p-282-pakistan-navys-hypersonic-weapons-program"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2021/10/14/baktar-shikan-anti-tank-guided-missile-weapon-system/",
+      "fromPath": "/2021/10/14/baktar-shikan-anti-tank-guided-missile-weapon-system",
+      "toPath": "/articles/baktar-shikan-anti-tank-guided-missile-weapon-system"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2021/10/14/pakistan-inducts-hq-9p-himads/",
+      "fromPath": "/2021/10/14/pakistan-inducts-hq-9p-himads",
+      "toPath": "/articles/pakistan-inducts-hq-9p-himads"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2021/10/09/effect-on-children-due-to-armed-conflict/",
+      "fromPath": "/2021/10/09/effect-on-children-due-to-armed-conflict",
+      "toPath": "/articles/effect-on-children-due-to-armed-conflict"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2021/09/19/argentina-selects-pakistans-jf-17-thunder-block-3/",
+      "fromPath": "/2021/09/19/argentina-selects-pakistans-jf-17-thunder-block-3",
+      "toPath": "/articles/argentina-selects-pakistans-jf-17-thunder-block-3"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2021/09/19/captain-hameed-ullah-khan-sumbal-shaheed-the-lion-of-mianwali/",
+      "fromPath": "/2021/09/19/captain-hameed-ullah-khan-sumbal-shaheed-the-lion-of-mianwali",
+      "toPath": "/articles/captain-hameed-ullah-khan-sumbal-shaheed-the-lion-of-mianwali"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2021/09/19/major-jahanzeb-adnan-shaheed-lion-from-multan/",
+      "fromPath": "/2021/09/19/major-jahanzeb-adnan-shaheed-lion-from-multan",
+      "toPath": "/articles/major-jahanzeb-adnan-shaheed-lion-from-multan"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2021/09/13/cpec-a-boon-for-pakistan/",
+      "fromPath": "/2021/09/13/cpec-a-boon-for-pakistan",
+      "toPath": "/articles/cpec-a-boon-for-pakistan"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2021/09/07/remembering-vital-role-played-by-silent-service-in-1965-pakistan-india-war/",
+      "fromPath": "/2021/09/07/remembering-vital-role-played-by-silent-service-in-1965-pakistan-india-war",
+      "toPath": "/articles/remembering-vital-role-played-by-silent-service-in-1965-pakistan-india-war"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2021/09/07/pakistan-navy-from-dwarka-to-gwadar/",
+      "fromPath": "/2021/09/07/pakistan-navy-from-dwarka-to-gwadar",
+      "toPath": "/articles/pakistan-navy-from-dwarka-to-gwadar"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2021/09/07/battle-of-chawinda-heroics-of-25th-cavalry/",
+      "fromPath": "/2021/09/07/battle-of-chawinda-heroics-of-25th-cavalry",
+      "toPath": "/articles/battle-of-chawinda-heroics-of-25th-cavalry"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/1965-pakistan-india-war-three-aaas-that-saved-pakistan-allah-artillery-and-the-air-force/",
+      "fromPath": "/1965-pakistan-india-war-three-aaas-that-saved-pakistan-allah-artillery-and-the-air-force",
+      "toPath": "/articles/1965-pakistan-india-war-three-aaas-that-saved-pakistan-allah-artillery-and-the-air-force"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/1965-war-battle-of-batapur/",
+      "fromPath": "/1965-war-battle-of-batapur",
+      "toPath": "/articles/1965-war-battle-of-batapur"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2021/09/06/major-raja-aziz-bhatti-shaheed/",
+      "fromPath": "/2021/09/06/major-raja-aziz-bhatti-shaheed",
+      "toPath": "/articles/major-raja-aziz-bhatti-shaheed"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2021/08/28/exclusive-report-on-islamic-state-khorasan-province/",
+      "fromPath": "/2021/08/28/exclusive-report-on-islamic-state-khorasan-province",
+      "toPath": "/articles/exclusive-report-on-islamic-state-khorasan-province"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2021/08/23/pakistan-navys-babur-class-corvettes/",
+      "fromPath": "/2021/08/23/pakistan-navys-babur-class-corvettes",
+      "toPath": "/articles/pakistan-navys-babur-class-corvettes"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2021/08/23/return-of-taliban-what-lies-ahead-for-pakistan/",
+      "fromPath": "/2021/08/23/return-of-taliban-what-lies-ahead-for-pakistan",
+      "toPath": "/articles/return-of-taliban-what-lies-ahead-for-pakistan"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2021/08/22/pakistan-acquires-rights-to-anka-drone-from-turkey-joint-production-technology-transfer/",
+      "fromPath": "/2021/08/22/pakistan-acquires-rights-to-anka-drone-from-turkey-joint-production-technology-transfer",
+      "toPath": "/articles/pakistan-acquires-rights-to-anka-drone-from-turkey-joint-production-technology-transfer"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2021/08/18/pakistans-carrier-killer-cm-400akg/",
+      "fromPath": "/2021/08/18/pakistans-carrier-killer-cm-400akg",
+      "toPath": "/articles/pakistans-carrier-killer-cm-400akg"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2021/08/18/pakistan-armys-t-80ud-mbt-modernization-program/",
+      "fromPath": "/2021/08/18/pakistan-armys-t-80ud-mbt-modernization-program",
+      "toPath": "/articles/pakistan-armys-t-80ud-mbt-modernization-program"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2021/08/05/police-martyrs-day/",
+      "fromPath": "/2021/08/05/police-martyrs-day",
+      "toPath": "/articles/police-martyrs-day"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2021/08/02/pakistan-navy-procures-ws-61-sea-king-helicopters-from-qatar/",
+      "fromPath": "/2021/08/02/pakistan-navy-procures-ws-61-sea-king-helicopters-from-qatar",
+      "toPath": "/articles/pakistan-navy-procures-ws-61-sea-king-helicopters-from-qatar"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2021/08/02/third-pakistan-navys-type-054ap-guided-missile-frigate-launched/",
+      "fromPath": "/2021/08/02/third-pakistan-navys-type-054ap-guided-missile-frigate-launched",
+      "toPath": "/articles/third-pakistan-navys-type-054ap-guided-missile-frigate-launched"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2021/08/02/unfolding-afghan-crisis-impact-on-pakistan/",
+      "fromPath": "/2021/08/02/unfolding-afghan-crisis-impact-on-pakistan",
+      "toPath": "/articles/unfolding-afghan-crisis-impact-on-pakistan"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2021/07/29/psfs-exclusive-comedian-debugged/",
+      "fromPath": "/2021/07/29/psfs-exclusive-comedian-debugged",
+      "toPath": "/articles/psfs-exclusive-comedian-debugged"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2021/07/08/hafr-runway-penetration-bombs/",
+      "fromPath": "/2021/07/08/hafr-runway-penetration-bombs",
+      "toPath": "/articles/hafr-runway-penetration-bombs"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2021/07/05/pakistan-signs-contract-with-ukraine-to-overhaul-its-il-78mp-fleet/",
+      "fromPath": "/2021/07/05/pakistan-signs-contract-with-ukraine-to-overhaul-its-il-78mp-fleet",
+      "toPath": "/articles/pakistan-signs-contract-with-ukraine-to-overhaul-its-il-78mp-fleet"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2021/06/28/bangladesh-air-force-mig-29s-bvr-capable/",
+      "fromPath": "/2021/06/28/bangladesh-air-force-mig-29s-bvr-capable",
+      "toPath": "/articles/bangladesh-air-force-mig-29s-bvr-capable"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2021/06/28/indias-nuclear-ballistic-missile-agni-i-its-implications/",
+      "fromPath": "/2021/06/28/indias-nuclear-ballistic-missile-agni-i-its-implications",
+      "toPath": "/articles/indias-nuclear-ballistic-missile-agni-i-its-implications"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2021/06/28/from-do-more-to-absolutely-not/",
+      "fromPath": "/2021/06/28/from-do-more-to-absolutely-not",
+      "toPath": "/articles/from-do-more-to-absolutely-not"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2021/05/06/turkish-kamikaze-drone-pakistan-aeronautical-complex/",
+      "fromPath": "/2021/05/06/turkish-kamikaze-drone-pakistan-aeronautical-complex",
+      "toPath": "/articles/turkish-kamikaze-drone-pakistan-aeronautical-complex"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2021/04/26/end-game-of-us-endless-war-in-afghanistan/",
+      "fromPath": "/2021/04/26/end-game-of-us-endless-war-in-afghanistan",
+      "toPath": "/articles/end-game-of-us-endless-war-in-afghanistan"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2021/04/11/tribute-to-shaheeds-of-gayari-sector-avalanche-incident-2012/",
+      "fromPath": "/2021/04/11/tribute-to-shaheeds-of-gayari-sector-avalanche-incident-2012",
+      "toPath": "/articles/tribute-to-shaheeds-of-gayari-sector-avalanche-incident-2012"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2021/04/07/pakistans-second-chance/",
+      "fromPath": "/2021/04/07/pakistans-second-chance",
+      "toPath": "/articles/pakistans-second-chance"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2021/04/04/specifications-of-pakistan-armys-type-85ug-main-battle-tank/",
+      "fromPath": "/2021/04/04/specifications-of-pakistan-armys-type-85ug-main-battle-tank",
+      "toPath": "/articles/specifications-of-pakistan-armys-type-85ug-main-battle-tank"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2021/03/27/predominant-weapons-systems-of-pakistan-armed-forces-at-pakistan-day-parade/",
+      "fromPath": "/2021/03/27/predominant-weapons-systems-of-pakistan-armed-forces-at-pakistan-day-parade",
+      "toPath": "/articles/predominant-weapons-systems-of-pakistan-armed-forces-at-pakistan-day-parade"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2021/03/21/fatf-pakistan/",
+      "fromPath": "/2021/03/21/fatf-pakistan",
+      "toPath": "/articles/fatf-pakistan"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2021/03/13/gids-shahpar-ii-male-uav/",
+      "fromPath": "/2021/03/13/gids-shahpar-ii-male-uav",
+      "toPath": "/articles/gids-shahpar-ii-male-uav"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2021/03/11/space-warfare-as-new-domain-of-war/",
+      "fromPath": "/2021/03/11/space-warfare-as-new-domain-of-war",
+      "toPath": "/articles/space-warfare-as-new-domain-of-war"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2021/03/06/effects-of-caatsa-on-india-in-terms-of-tejas-amca-program-mmrca-2-0-naval-fighter-procurement-spares/",
+      "fromPath": "/2021/03/06/effects-of-caatsa-on-india-in-terms-of-tejas-amca-program-mmrca-2-0-naval-fighter-procurement-spares",
+      "toPath": "/articles/effects-of-caatsa-on-india-in-terms-of-tejas-amca-program-mmrca-2-0-naval-fighter-procurement-spares"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2021/03/03/secular-india-under-modi/",
+      "fromPath": "/2021/03/03/secular-india-under-modi",
+      "toPath": "/articles/secular-india-under-modi"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2021/02/23/samurai-era-japanese-infantry/",
+      "fromPath": "/2021/02/23/samurai-era-japanese-infantry",
+      "toPath": "/articles/samurai-era-japanese-infantry"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2021/02/19/exclusive-fatah-1-guided-multi-launch-rocket-system/",
+      "fromPath": "/2021/02/19/exclusive-fatah-1-guided-multi-launch-rocket-system",
+      "toPath": "/articles/exclusive-fatah-1-guided-multi-launch-rocket-system"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2021/02/18/explained-pakistans-missiles-why-we-test-them/",
+      "fromPath": "/2021/02/18/explained-pakistans-missiles-why-we-test-them",
+      "toPath": "/articles/explained-pakistans-missiles-why-we-test-them"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2021/02/17/american-taliban-the-footprints-of-us-special-forces-in-war-against-terror/",
+      "fromPath": "/2021/02/17/american-taliban-the-footprints-of-us-special-forces-in-war-against-terror",
+      "toPath": "/articles/american-taliban-the-footprints-of-us-special-forces-in-war-against-terror"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2021/02/16/hal-lca-tejas-shocking-report-60-fleet-grounded/",
+      "fromPath": "/2021/02/16/hal-lca-tejas-shocking-report-60-fleet-grounded",
+      "toPath": "/articles/hal-lca-tejas-shocking-report-60-fleet-grounded"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2021/02/16/ayodhya-verdict-its-implications/",
+      "fromPath": "/2021/02/16/ayodhya-verdict-its-implications",
+      "toPath": "/articles/ayodhya-verdict-its-implications"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2021/02/09/chief-of-naval-staff-discloses-new-procurements-shallow-water-attack-submarines-male-uavs-a-new-helicopter-fleet/",
+      "fromPath": "/2021/02/09/chief-of-naval-staff-discloses-new-procurements-shallow-water-attack-submarines-male-uavs-a-new-helicopter-fleet",
+      "toPath": "/articles/chief-of-naval-staff-discloses-new-procurements-shallow-water-attack-submarines-male-uavs-a-new-heli"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2021/02/06/pakistan-turkey-bilateral-military-exercise-ataturk-2021/",
+      "fromPath": "/2021/02/06/pakistan-turkey-bilateral-military-exercise-ataturk-2021",
+      "toPath": "/articles/pakistan-turkey-bilateral-military-exercise-ataturk-2021"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2021/02/06/the-role-of-social-media-in-pakistans-politics/",
+      "fromPath": "/2021/02/06/the-role-of-social-media-in-pakistans-politics",
+      "toPath": "/articles/the-role-of-social-media-in-pakistans-politics"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2021/01/31/pakistan-us-relations-during-trumps-era/",
+      "fromPath": "/2021/01/31/pakistan-us-relations-during-trumps-era",
+      "toPath": "/articles/pakistan-us-relations-during-trumps-era"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2021/01/31/shaheen-3-missile-test-why-did-we-test/",
+      "fromPath": "/2021/01/31/shaheen-3-missile-test-why-did-we-test",
+      "toPath": "/articles/shaheen-3-missile-test-why-did-we-test"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2021/01/30/chinas-hudong-zhonghua-shipyard-launches-2nd-type-54a-p-guided-missile-frigate-for-pakistan-navy/",
+      "fromPath": "/2021/01/30/chinas-hudong-zhonghua-shipyard-launches-2nd-type-54a-p-guided-missile-frigate-for-pakistan-navy",
+      "toPath": "/articles/chinas-hudong-zhonghua-shipyard-launches-2nd-type-54a-p-guided-missile-frigate-for-pakistan-navy"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2021/01/29/pakistan-procures-casc-rainbow-cai-hong-ch-4-unmanned-aerial-vehicle-uav/",
+      "fromPath": "/2021/01/29/pakistan-procures-casc-rainbow-cai-hong-ch-4-unmanned-aerial-vehicle-uav",
+      "toPath": "/articles/pakistan-procures-casc-rainbow-cai-hong-ch-4-unmanned-aerial-vehicle-uav"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2021/01/27/pakistans-growing-relations-with-russia/",
+      "fromPath": "/2021/01/27/pakistans-growing-relations-with-russia",
+      "toPath": "/articles/pakistans-growing-relations-with-russia"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2021/01/26/importance-of-indus-water-treaty-for-pakistan/",
+      "fromPath": "/2021/01/26/importance-of-indus-water-treaty-for-pakistan",
+      "toPath": "/articles/importance-of-indus-water-treaty-for-pakistan"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2021/01/25/psychological-consequences-of-terrorism-case-study-of-pakistan-review/",
+      "fromPath": "/2021/01/25/psychological-consequences-of-terrorism-case-study-of-pakistan-review",
+      "toPath": "/articles/psychological-consequences-of-terrorism-case-study-of-pakistan-review"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2021/01/20/trumps-last-gifts-for-israel-and-implications-for-the-region/",
+      "fromPath": "/2021/01/20/trumps-last-gifts-for-israel-and-implications-for-the-region",
+      "toPath": "/articles/trumps-last-gifts-for-israel-and-implications-for-the-region"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2021/01/18/impact-of-social-media-on-national-security-review/",
+      "fromPath": "/2021/01/18/impact-of-social-media-on-national-security-review",
+      "toPath": "/articles/impact-of-social-media-on-national-security-review"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2021/01/16/sino-us-trade-war-review/",
+      "fromPath": "/2021/01/16/sino-us-trade-war-review",
+      "toPath": "/articles/sino-us-trade-war-review"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2021/01/15/indias-annexation-of-kashmir-implications-and-pakistans-options-review/",
+      "fromPath": "/2021/01/15/indias-annexation-of-kashmir-implications-and-pakistans-options-review",
+      "toPath": "/articles/indias-annexation-of-kashmir-implications-and-pakistans-options-review"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2021/01/14/space-weapons-a-rapidly-evolving-threat-to-south-asian-strategic-balance-review/",
+      "fromPath": "/2021/01/14/space-weapons-a-rapidly-evolving-threat-to-south-asian-strategic-balance-review",
+      "toPath": "/articles/space-weapons-a-rapidly-evolving-threat-to-south-asian-strategic-balance-review"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2021/01/13/pakistan-us-relations-post-donald-trump-implications-of-changed-us-presidency-on-pakistan/",
+      "fromPath": "/2021/01/13/pakistan-us-relations-post-donald-trump-implications-of-changed-us-presidency-on-pakistan",
+      "toPath": "/articles/pakistan-us-relations-post-donald-trump-implications-of-changed-us-presidency-on-pakistan"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2021/01/13/operation-brasstacks/",
+      "fromPath": "/2021/01/13/operation-brasstacks",
+      "toPath": "/articles/operation-brasstacks"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2021/01/10/fifth-generation-war-reality-or-propaganda/",
+      "fromPath": "/2021/01/10/fifth-generation-war-reality-or-propaganda",
+      "toPath": "/articles/fifth-generation-war-reality-or-propaganda"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2021/01/06/counter-terrorism-the-war-or-narratives/",
+      "fromPath": "/2021/01/06/counter-terrorism-the-war-or-narratives",
+      "toPath": "/articles/counter-terrorism-the-war-or-narratives"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2021/01/04/the-end-of-end-of-history/",
+      "fromPath": "/2021/01/04/the-end-of-end-of-history",
+      "toPath": "/articles/the-end-of-end-of-history"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/12/28/lance-naik-muhammad-mahfuz-awan-shaheed-n-h/",
+      "fromPath": "/2020/12/28/lance-naik-muhammad-mahfuz-awan-shaheed-n-h",
+      "toPath": "/articles/lance-naik-muhammad-mahfuz-awan-shaheed-n-h"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/12/22/sweet-to-die-review-of-marias-rashid-book-casts-shadow-on-martyrs-of-nation/",
+      "fromPath": "/2020/12/22/sweet-to-die-review-of-marias-rashid-book-casts-shadow-on-martyrs-of-nation",
+      "toPath": "/articles/sweet-to-die-review-of-marias-rashid-book-casts-shadow-on-martyrs-of-nation"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/12/16/aps-attack-most-brutal-day-in-history-and-its-aftermath/",
+      "fromPath": "/2020/12/16/aps-attack-most-brutal-day-in-history-and-its-aftermath",
+      "toPath": "/articles/aps-attack-most-brutal-day-in-history-and-its-aftermath"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/12/15/salala-checkpost-attack/",
+      "fromPath": "/2020/12/15/salala-checkpost-attack",
+      "toPath": "/articles/salala-checkpost-attack"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/12/08/pns-hangor-the-fate-of-ins-khukri/",
+      "fromPath": "/2020/12/08/pns-hangor-the-fate-of-ins-khukri",
+      "toPath": "/articles/pns-hangor-the-fate-of-ins-khukri"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/12/06/islamophobia-and-falling-french-secularism/",
+      "fromPath": "/2020/12/06/islamophobia-and-falling-french-secularism",
+      "toPath": "/articles/islamophobia-and-falling-french-secularism"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/12/04/sungur-shoard-system/",
+      "fromPath": "/2020/12/04/sungur-shoard-system",
+      "toPath": "/articles/sungur-shoard-system"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/12/02/modern-day-imperialism/",
+      "fromPath": "/2020/12/02/modern-day-imperialism",
+      "toPath": "/articles/modern-day-imperialism"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/11/26/acquiring-the-punch-cobra-gunship-helicopter/",
+      "fromPath": "/2020/11/26/acquiring-the-punch-cobra-gunship-helicopter",
+      "toPath": "/articles/acquiring-the-punch-cobra-gunship-helicopter"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/11/24/aitzaz-hasan-a-human-wall-of-resistance/",
+      "fromPath": "/2020/11/24/aitzaz-hasan-a-human-wall-of-resistance",
+      "toPath": "/articles/aitzaz-hasan-a-human-wall-of-resistance"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/11/24/india-successfully-test-fires-land-attack-version-of-brahmos-supersonic-cruise-missile/",
+      "fromPath": "/2020/11/24/india-successfully-test-fires-land-attack-version-of-brahmos-supersonic-cruise-missile",
+      "toPath": "/articles/india-successfully-test-fires-land-attack-version-of-brahmos-supersonic-cruise-missile"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/11/23/failure-of-indias-swathi-weapon-locating-radar-during-azerbaijan-armenia-conflict/",
+      "fromPath": "/2020/11/23/failure-of-indias-swathi-weapon-locating-radar-during-azerbaijan-armenia-conflict",
+      "toPath": "/articles/failure-of-indias-swathi-weapon-locating-radar-during-azerbaijan-armenia-conflict"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/11/23/beca-pact-increased-indo-us-cooperation-a-critical-assessment/",
+      "fromPath": "/2020/11/23/beca-pact-increased-indo-us-cooperation-a-critical-assessment",
+      "toPath": "/articles/beca-pact-increased-indo-us-cooperation-a-critical-assessment"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/11/20/pakistan-air-force-flying-higher-than-the-himalayas/",
+      "fromPath": "/2020/11/20/pakistan-air-force-flying-higher-than-the-himalayas",
+      "toPath": "/articles/pakistan-air-force-flying-higher-than-the-himalayas"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/11/20/deciding-wise-from-unwise/",
+      "fromPath": "/2020/11/20/deciding-wise-from-unwise",
+      "toPath": "/articles/deciding-wise-from-unwise"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/11/18/captain-sabih-abrar-shaheed-heroic-story-of-supreme-sacrifice/",
+      "fromPath": "/2020/11/18/captain-sabih-abrar-shaheed-heroic-story-of-supreme-sacrifice",
+      "toPath": "/articles/captain-sabih-abrar-shaheed-heroic-story-of-supreme-sacrifice"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/11/18/jinnah-antarctic-station-jas-antarctic-scientific-research-station/",
+      "fromPath": "/2020/11/18/jinnah-antarctic-station-jas-antarctic-scientific-research-station",
+      "toPath": "/articles/jinnah-antarctic-station-jas-antarctic-scientific-research-station"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/11/17/fatf-and-a-blacklist-recommendation/",
+      "fromPath": "/2020/11/17/fatf-and-a-blacklist-recommendation",
+      "toPath": "/articles/fatf-and-a-blacklist-recommendation"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/11/17/india-a-state-of-terrorism/",
+      "fromPath": "/2020/11/17/india-a-state-of-terrorism",
+      "toPath": "/articles/india-a-state-of-terrorism"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/11/11/operation-black-thunderstorm-operation-rah-e-rast/",
+      "fromPath": "/2020/11/11/operation-black-thunderstorm-operation-rah-e-rast",
+      "toPath": "/articles/operation-black-thunderstorm-operation-rah-e-rast"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/11/10/heroic-story-of-supreme-sacrifice-attack-on-ogdcl-convoy-coastal-highway-near-ormara/",
+      "fromPath": "/2020/11/10/heroic-story-of-supreme-sacrifice-attack-on-ogdcl-convoy-coastal-highway-near-ormara",
+      "toPath": "/articles/heroic-story-of-supreme-sacrifice-attack-on-ogdcl-convoy-coastal-highway-near-ormara"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/11/09/fatf-and-pakistan/",
+      "fromPath": "/2020/11/09/fatf-and-pakistan",
+      "toPath": "/articles/fatf-and-pakistan"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/11/05/korkut-self-propelled-air-defense-gun-system/",
+      "fromPath": "/2020/11/05/korkut-self-propelled-air-defense-gun-system",
+      "toPath": "/articles/korkut-self-propelled-air-defense-gun-system"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/11/03/world-after-this-pandemic/",
+      "fromPath": "/2020/11/03/world-after-this-pandemic",
+      "toPath": "/articles/world-after-this-pandemic"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/11/03/kashmir-the-way-forward/",
+      "fromPath": "/2020/11/03/kashmir-the-way-forward",
+      "toPath": "/articles/kashmir-the-way-forward"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/11/02/captain-roohullah-shaheed-heroic-story-of-supreme-sacrifice/",
+      "fromPath": "/2020/11/02/captain-roohullah-shaheed-heroic-story-of-supreme-sacrifice",
+      "toPath": "/articles/captain-roohullah-shaheed-heroic-story-of-supreme-sacrifice"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/10/29/globalization-and-new-challenges-for-international-security/",
+      "fromPath": "/2020/10/29/globalization-and-new-challenges-for-international-security",
+      "toPath": "/articles/globalization-and-new-challenges-for-international-security"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/10/27/pakistan-navy-selects-embraer-lineage-1000e-as-new-mpa-the-sea-sultan/",
+      "fromPath": "/2020/10/27/pakistan-navy-selects-embraer-lineage-1000e-as-new-mpa-the-sea-sultan",
+      "toPath": "/articles/pakistan-navy-selects-embraer-lineage-1000e-as-new-mpa-the-sea-sultan"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/10/26/keel-laying-ceremony-of-pakistan-navys-3rd-milgem-class-corvette-at-ksew-shipyard/",
+      "fromPath": "/2020/10/26/keel-laying-ceremony-of-pakistan-navys-3rd-milgem-class-corvette-at-ksew-shipyard",
+      "toPath": "/articles/keel-laying-ceremony-of-pakistan-navys-3rd-milgem-class-corvette-at-ksew-shipyard"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/10/24/evolving-security-threats-and-chinas-response/",
+      "fromPath": "/2020/10/24/evolving-security-threats-and-chinas-response",
+      "toPath": "/articles/evolving-security-threats-and-chinas-response"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/10/21/pakistan-navys-ras-atr-72-sea-eagle-mpa/",
+      "fromPath": "/2020/10/21/pakistan-navys-ras-atr-72-sea-eagle-mpa",
+      "toPath": "/articles/pakistan-navys-ras-atr-72-sea-eagle-mpa"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/10/20/azerbaijan-and-armenia-war-a-new-crisis/",
+      "fromPath": "/2020/10/20/azerbaijan-and-armenia-war-a-new-crisis",
+      "toPath": "/articles/azerbaijan-and-armenia-war-a-new-crisis"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/10/18/kashmir-land-of-human-interests/",
+      "fromPath": "/2020/10/18/kashmir-land-of-human-interests",
+      "toPath": "/articles/kashmir-land-of-human-interests"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/10/15/armenia-azerbaijan-conflict-between-history-and-future/",
+      "fromPath": "/2020/10/15/armenia-azerbaijan-conflict-between-history-and-future",
+      "toPath": "/articles/armenia-azerbaijan-conflict-between-history-and-future"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/10/12/a-26-blekinge-class-swedish-submarine-the-silent-killers/",
+      "fromPath": "/2020/10/12/a-26-blekinge-class-swedish-submarine-the-silent-killers",
+      "toPath": "/articles/a-26-blekinge-class-swedish-submarine-the-silent-killers"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/10/11/update-on-pakistan-navy-milgem-class-corvette/",
+      "fromPath": "/2020/10/11/update-on-pakistan-navy-milgem-class-corvette",
+      "toPath": "/articles/update-on-pakistan-navy-milgem-class-corvette"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/10/10/european-imperialism-in-africa/",
+      "fromPath": "/2020/10/10/european-imperialism-in-africa",
+      "toPath": "/articles/european-imperialism-in-africa"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/10/09/hisar-surface-to-air-missile-system/",
+      "fromPath": "/2020/10/09/hisar-surface-to-air-missile-system",
+      "toPath": "/articles/hisar-surface-to-air-missile-system"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/10/08/future-weapons-systems-of-pakistan-navy/",
+      "fromPath": "/2020/10/08/future-weapons-systems-of-pakistan-navy",
+      "toPath": "/articles/future-weapons-systems-of-pakistan-navy"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/10/08/english-for-business-purposes-its-current-status-in-the-field-of-business/",
+      "fromPath": "/2020/10/08/english-for-business-purposes-its-current-status-in-the-field-of-business",
+      "toPath": "/articles/english-for-business-purposes-its-current-status-in-the-field-of-business"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/10/06/75-years-of-united-nations-the-unfinished-agendas/",
+      "fromPath": "/2020/10/06/75-years-of-united-nations-the-unfinished-agendas",
+      "toPath": "/articles/75-years-of-united-nations-the-unfinished-agendas"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/10/05/comprehensive-analysis-on-azerbaijan-armenia-conflict/",
+      "fromPath": "/2020/10/05/comprehensive-analysis-on-azerbaijan-armenia-conflict",
+      "toPath": "/articles/comprehensive-analysis-on-azerbaijan-armenia-conflict"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/10/03/bayraktar-tactical-uas-uav/",
+      "fromPath": "/2020/10/03/bayraktar-tactical-uas-uav",
+      "toPath": "/articles/bayraktar-tactical-uas-uav"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/10/02/generative-adversarial-networks/",
+      "fromPath": "/2020/10/02/generative-adversarial-networks",
+      "toPath": "/articles/generative-adversarial-networks"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/09/29/nuclear-arms-race-in-south-asia/",
+      "fromPath": "/2020/09/29/nuclear-arms-race-in-south-asia",
+      "toPath": "/articles/nuclear-arms-race-in-south-asia"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/09/28/azerbaijan-armenia-the-start-of-new-cold-war/",
+      "fromPath": "/2020/09/28/azerbaijan-armenia-the-start-of-new-cold-war",
+      "toPath": "/articles/azerbaijan-armenia-the-start-of-new-cold-war"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/09/26/features-of-al-zarrar-main-battle-tank-of-pakistan-army/",
+      "fromPath": "/2020/09/26/features-of-al-zarrar-main-battle-tank-of-pakistan-army",
+      "toPath": "/articles/features-of-al-zarrar-main-battle-tank-of-pakistan-army"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/09/25/the-invisible-threat-to-chinas-military-modernization-corruption/",
+      "fromPath": "/2020/09/25/the-invisible-threat-to-chinas-military-modernization-corruption",
+      "toPath": "/articles/the-invisible-threat-to-chinas-military-modernization-corruption"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/09/23/salient-features-of-pakistan-armys-vt-4-mbt/",
+      "fromPath": "/2020/09/23/salient-features-of-pakistan-armys-vt-4-mbt",
+      "toPath": "/articles/salient-features-of-pakistan-armys-vt-4-mbt"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/09/22/india-challenging-chinese-naval-domination-indo-pacific-strategy-its-implications/",
+      "fromPath": "/2020/09/22/india-challenging-chinese-naval-domination-indo-pacific-strategy-its-implications",
+      "toPath": "/articles/india-challenging-chinese-naval-domination-indo-pacific-strategy-its-implications"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/09/20/hitlers-war-machine-the-fall-of-france-may-june-1940/",
+      "fromPath": "/2020/09/20/hitlers-war-machine-the-fall-of-france-may-june-1940",
+      "toPath": "/articles/hitlers-war-machine-the-fall-of-france-may-june-1940"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/09/20/norincos-vt-4-mbt-pakistan/",
+      "fromPath": "/2020/09/20/norincos-vt-4-mbt-pakistan",
+      "toPath": "/articles/norincos-vt-4-mbt-pakistan"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/09/19/rape-culture-in-pakistan-between-myth-and-reality/",
+      "fromPath": "/2020/09/19/rape-culture-in-pakistan-between-myth-and-reality",
+      "toPath": "/articles/rape-culture-in-pakistan-between-myth-and-reality"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/09/18/chinas-military-reforms-and-troops-reduction/",
+      "fromPath": "/2020/09/18/chinas-military-reforms-and-troops-reduction",
+      "toPath": "/articles/chinas-military-reforms-and-troops-reduction"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/09/13/pakistans-shibli-tarsier-laser-thermal-weapon-sight/",
+      "fromPath": "/2020/09/13/pakistans-shibli-tarsier-laser-thermal-weapon-sight",
+      "toPath": "/articles/pakistans-shibli-tarsier-laser-thermal-weapon-sight"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/09/11/sino-indian-crisis-in-galwan-valley-their-implications-on-south-asia/",
+      "fromPath": "/2020/09/11/sino-indian-crisis-in-galwan-valley-their-implications-on-south-asia",
+      "toPath": "/articles/sino-indian-crisis-in-galwan-valley-their-implications-on-south-asia"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/09/10/iran-china-deal-implications-for-security-of-cpec-and-region/",
+      "fromPath": "/2020/09/10/iran-china-deal-implications-for-security-of-cpec-and-region",
+      "toPath": "/articles/iran-china-deal-implications-for-security-of-cpec-and-region"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/09/08/role-of-pakistan-navy-in-1965-war-operation-dwarka/",
+      "fromPath": "/2020/09/08/role-of-pakistan-navy-in-1965-war-operation-dwarka",
+      "toPath": "/articles/role-of-pakistan-navy-in-1965-war-operation-dwarka"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/09/07/origins-of-kashmir-conflict/",
+      "fromPath": "/2020/09/07/origins-of-kashmir-conflict",
+      "toPath": "/articles/origins-of-kashmir-conflict"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/09/06/armed-forces-adoption-to-new-realities-of-covid-19-world/",
+      "fromPath": "/2020/09/06/armed-forces-adoption-to-new-realities-of-covid-19-world",
+      "toPath": "/articles/armed-forces-adoption-to-new-realities-of-covid-19-world"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/09/05/daudsons-pak-40-automatic-grenade-launcher/",
+      "fromPath": "/2020/09/05/daudsons-pak-40-automatic-grenade-launcher",
+      "toPath": "/articles/daudsons-pak-40-automatic-grenade-launcher"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/09/03/united-nation-and-falling-liberal-world-order/",
+      "fromPath": "/2020/09/03/united-nation-and-falling-liberal-world-order",
+      "toPath": "/articles/united-nation-and-falling-liberal-world-order"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/09/01/uae-israel-normalization-deal/",
+      "fromPath": "/2020/09/01/uae-israel-normalization-deal",
+      "toPath": "/articles/uae-israel-normalization-deal"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/08/28/indian-military-modernization-implications-for-pakistan/",
+      "fromPath": "/2020/08/28/indian-military-modernization-implications-for-pakistan",
+      "toPath": "/articles/indian-military-modernization-implications-for-pakistan"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/08/27/ensured-nuclear-strike-indian-ballistic-missile-defense-and-pakistani-countermeasures/",
+      "fromPath": "/2020/08/27/ensured-nuclear-strike-indian-ballistic-missile-defense-and-pakistani-countermeasures",
+      "toPath": "/articles/ensured-nuclear-strike-indian-ballistic-missile-defense-and-pakistani-countermeasures"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/08/25/why-pakistan-does-not-recognize-israel/",
+      "fromPath": "/2020/08/25/why-pakistan-does-not-recognize-israel",
+      "toPath": "/articles/why-pakistan-does-not-recognize-israel"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/08/24/exclusive-report-on-regrouping-of-ttp-a-renewed-threat/",
+      "fromPath": "/2020/08/24/exclusive-report-on-regrouping-of-ttp-a-renewed-threat",
+      "toPath": "/articles/exclusive-report-on-regrouping-of-ttp-a-renewed-threat"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/08/22/pakistan-army-aviation-its-role/",
+      "fromPath": "/2020/08/22/pakistan-army-aviation-its-role",
+      "toPath": "/articles/pakistan-army-aviation-its-role"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/08/21/pakistan-armed-forces-camouflage-patterns/",
+      "fromPath": "/2020/08/21/pakistan-armed-forces-camouflage-patterns",
+      "toPath": "/articles/pakistan-armed-forces-camouflage-patterns"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/08/20/mg3-machine-gun-pakistan-ordinance-factorys-aka-pof-mg1a3/",
+      "fromPath": "/2020/08/20/mg3-machine-gun-pakistan-ordinance-factorys-aka-pof-mg1a3",
+      "toPath": "/articles/mg3-machine-gun-pakistan-ordinance-factorys-aka-pof-mg1a3"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/08/19/exclusive-analysis-on-qasem-soleimani-how-it-is-death-will-affect-the-region-pakistan/",
+      "fromPath": "/2020/08/19/exclusive-analysis-on-qasem-soleimani-how-it-is-death-will-affect-the-region-pakistan",
+      "toPath": "/articles/exclusive-analysis-on-qasem-soleimani-how-it-is-death-will-affect-the-region-pakistan"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/08/19/the-legend-of-pafs-ace-saiful-azam-the-living-eagle/",
+      "fromPath": "/2020/08/19/the-legend-of-pafs-ace-saiful-azam-the-living-eagle",
+      "toPath": "/articles/the-legend-of-pafs-ace-saiful-azam-the-living-eagle"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/08/18/pakistan-army-aviation-pafs-agustawestland-aw139-medium-lift-sar-utility-helicopters/",
+      "fromPath": "/2020/08/18/pakistan-army-aviation-pafs-agustawestland-aw139-medium-lift-sar-utility-helicopters",
+      "toPath": "/articles/pakistan-army-aviation-pafs-agustawestland-aw139-medium-lift-sar-utility-helicopters"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/08/17/exclusive-on-mbdas-meteor-vs-chinas-pl-15-beyond-visual-range-missile/",
+      "fromPath": "/2020/08/17/exclusive-on-mbdas-meteor-vs-chinas-pl-15-beyond-visual-range-missile",
+      "toPath": "/articles/exclusive-on-mbdas-meteor-vs-chinas-pl-15-beyond-visual-range-missile"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/08/17/mi-35-m-attack-helicopters-of-pakistan-army-aviation/",
+      "fromPath": "/2020/08/17/mi-35-m-attack-helicopters-of-pakistan-army-aviation",
+      "toPath": "/articles/mi-35-m-attack-helicopters-of-pakistan-army-aviation"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/08/16/multilateralism-corona-virus-covid-19/",
+      "fromPath": "/2020/08/16/multilateralism-corona-virus-covid-19",
+      "toPath": "/articles/multilateralism-corona-virus-covid-19"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/08/16/pakistan-air-force-draws-the-first-blood/",
+      "fromPath": "/2020/08/16/pakistan-air-force-draws-the-first-blood",
+      "toPath": "/articles/pakistan-air-force-draws-the-first-blood"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/08/14/pakistan-navys-p-3c-orion-aircraft/",
+      "fromPath": "/2020/08/14/pakistan-navys-p-3c-orion-aircraft",
+      "toPath": "/articles/pakistan-navys-p-3c-orion-aircraft"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/08/14/pakistan-navys-atr-72-mpa-maritime-patrol-aircraft/",
+      "fromPath": "/2020/08/14/pakistan-navys-atr-72-mpa-maritime-patrol-aircraft",
+      "toPath": "/articles/pakistan-navys-atr-72-mpa-maritime-patrol-aircraft"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/08/14/personalities-and-factors-involved-in-formulation-of-foreign-policy/",
+      "fromPath": "/2020/08/14/personalities-and-factors-involved-in-formulation-of-foreign-policy",
+      "toPath": "/articles/personalities-and-factors-involved-in-formulation-of-foreign-policy"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/08/11/the-afghan-proxy-war-on-pakistan/",
+      "fromPath": "/2020/08/11/the-afghan-proxy-war-on-pakistan",
+      "toPath": "/articles/the-afghan-proxy-war-on-pakistan"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/08/11/ptm-and-pashtunistan-a-war-on-pakistan/",
+      "fromPath": "/2020/08/11/ptm-and-pashtunistan-a-war-on-pakistan",
+      "toPath": "/articles/ptm-and-pashtunistan-a-war-on-pakistan"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/08/10/exclusive-on-air-to-air-refueling-its-methods-importance/",
+      "fromPath": "/2020/08/10/exclusive-on-air-to-air-refueling-its-methods-importance",
+      "toPath": "/articles/exclusive-on-air-to-air-refueling-its-methods-importance"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/08/10/pafs-air-to-air-refueling-capability-2/",
+      "fromPath": "/2020/08/10/pafs-air-to-air-refueling-capability-2",
+      "toPath": "/articles/pafs-air-to-air-refueling-capability-2"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/08/09/jf-17b-thunder-bravo-carrying-fae-bombs/",
+      "fromPath": "/2020/08/09/jf-17b-thunder-bravo-carrying-fae-bombs",
+      "toPath": "/articles/jf-17b-thunder-bravo-carrying-fae-bombs"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/08/09/propaganda-war-on-pakistan-the-day-when-al-qaeda-almost-laid-its-hands-on-a-pakistani-nuclear-warhead/",
+      "fromPath": "/2020/08/09/propaganda-war-on-pakistan-the-day-when-al-qaeda-almost-laid-its-hands-on-a-pakistani-nuclear-warhead",
+      "toPath": "/articles/propaganda-war-on-pakistan-the-day-when-al-qaeda-almost-laid-its-hands-on-a-pakistani-nuclear-warhea"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/08/08/pakistan-navys-anti-ship-missiles/",
+      "fromPath": "/2020/08/08/pakistan-navys-anti-ship-missiles",
+      "toPath": "/articles/pakistan-navys-anti-ship-missiles"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/08/07/role-of-propaganda-and-information-in-hybrid-warfare/",
+      "fromPath": "/2020/08/07/role-of-propaganda-and-information-in-hybrid-warfare",
+      "toPath": "/articles/role-of-propaganda-and-information-in-hybrid-warfare"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/08/06/chinas-first-type-075-landing-helicopter-dock-lhd/",
+      "fromPath": "/2020/08/06/chinas-first-type-075-landing-helicopter-dock-lhd",
+      "toPath": "/articles/chinas-first-type-075-landing-helicopter-dock-lhd"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/08/05/exclusive-on-salient-features-of-the-updated-political-map-of-pakistan/",
+      "fromPath": "/2020/08/05/exclusive-on-salient-features-of-the-updated-political-map-of-pakistan",
+      "toPath": "/articles/exclusive-on-salient-features-of-the-updated-political-map-of-pakistan"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/08/03/pakistans-indigenously-manufactured-baktar-shikan-anti-tank-guided-missile-atgm/",
+      "fromPath": "/2020/08/03/pakistans-indigenously-manufactured-baktar-shikan-anti-tank-guided-missile-atgm",
+      "toPath": "/articles/pakistans-indigenously-manufactured-baktar-shikan-anti-tank-guided-missile-atgm"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/08/03/changing-security-dynamic-of-south-asia-after-nuclearization/",
+      "fromPath": "/2020/08/03/changing-security-dynamic-of-south-asia-after-nuclearization",
+      "toPath": "/articles/changing-security-dynamic-of-south-asia-after-nuclearization"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/08/02/ssg-diarys-afghan-embassy-hostage-crisis/",
+      "fromPath": "/2020/08/02/ssg-diarys-afghan-embassy-hostage-crisis",
+      "toPath": "/articles/ssg-diarys-afghan-embassy-hostage-crisis"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/08/02/clarification-on-ace-of-pafs-post-article-indian-air-force-rafales-are-not-combat-ready/",
+      "fromPath": "/2020/08/02/clarification-on-ace-of-pafs-post-article-indian-air-force-rafales-are-not-combat-ready",
+      "toPath": "/articles/clarification-on-ace-of-pafs-post-article-indian-air-force-rafales-are-not-combat-ready"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/07/29/exclusive-on-dassault-rafale-f-16-fighting-falcon-jf-17-thunder-block-3-way-forward-for-paf/",
+      "fromPath": "/2020/07/29/exclusive-on-dassault-rafale-f-16-fighting-falcon-jf-17-thunder-block-3-way-forward-for-paf",
+      "toPath": "/articles/exclusive-on-dassault-rafale-f-16-fighting-falcon-jf-17-thunder-block-3-way-forward-for-paf"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/07/29/exclusive-on-modifications-incorporated-in-al-khalid-1-mbt-of-pakistan-army/",
+      "fromPath": "/2020/07/29/exclusive-on-modifications-incorporated-in-al-khalid-1-mbt-of-pakistan-army",
+      "toPath": "/articles/exclusive-on-modifications-incorporated-in-al-khalid-1-mbt-of-pakistan-army"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/07/28/analysis-of-pakistans-2nd-strike-capability/",
+      "fromPath": "/2020/07/28/analysis-of-pakistans-2nd-strike-capability",
+      "toPath": "/articles/analysis-of-pakistans-2nd-strike-capability"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/07/26/psfs-exclusive-response-to-bangladeshi-english-daily-the-daily-star-report-improving-bangladesh-pakistan-ties-apology-is-a-must-to-heal-wounds/",
+      "fromPath": "/2020/07/26/psfs-exclusive-response-to-bangladeshi-english-daily-the-daily-star-report-improving-bangladesh-pakistan-ties-apology-is-a-must-to-heal-wounds",
+      "toPath": "/articles/psfs-exclusive-response-to-bangladeshi-english-daily-the-daily-star-report-improving-bangladesh-paki"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/07/26/azerbaijan-shows-interest-in-jf-17-thunder/",
+      "fromPath": "/2020/07/26/azerbaijan-shows-interest-in-jf-17-thunder",
+      "toPath": "/articles/azerbaijan-shows-interest-in-jf-17-thunder"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/07/25/how-much-populism-is-playing-in-meek-global-response-to-covid-19-pandemic/",
+      "fromPath": "/2020/07/25/how-much-populism-is-playing-in-meek-global-response-to-covid-19-pandemic",
+      "toPath": "/articles/how-much-populism-is-playing-in-meek-global-response-to-covid-19-pandemic"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/07/25/clarification-on-jf-17-thunders-kg-600-700-spj-jamming-pod/",
+      "fromPath": "/2020/07/25/clarification-on-jf-17-thunders-kg-600-700-spj-jamming-pod",
+      "toPath": "/articles/clarification-on-jf-17-thunders-kg-600-700-spj-jamming-pod"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/07/25/nasr-tactical-ballistic-missile-a-death-to-indian-cold-start-doctrine/",
+      "fromPath": "/2020/07/25/nasr-tactical-ballistic-missile-a-death-to-indian-cold-start-doctrine",
+      "toPath": "/articles/nasr-tactical-ballistic-missile-a-death-to-indian-cold-start-doctrine"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/07/24/babur-cruise-missile/",
+      "fromPath": "/2020/07/24/babur-cruise-missile",
+      "toPath": "/articles/babur-cruise-missile"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/07/23/clarification-on-world-defense-news-delivery-of-shenyang-j-15-chengdu-j-10c-to-paf/",
+      "fromPath": "/2020/07/23/clarification-on-world-defense-news-delivery-of-shenyang-j-15-chengdu-j-10c-to-paf",
+      "toPath": "/articles/clarification-on-world-defense-news-delivery-of-shenyang-j-15-chengdu-j-10c-to-paf"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/07/23/pakistan-worlds-most-improved-nation-in-nuclear-security-2020-according-to-nti-report/",
+      "fromPath": "/2020/07/23/pakistan-worlds-most-improved-nation-in-nuclear-security-2020-according-to-nti-report",
+      "toPath": "/articles/pakistan-worlds-most-improved-nation-in-nuclear-security-2020-according-to-nti-report"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/07/23/moon-sighting-science-or-tradition-mufti-muneeb-or-fawad-chaudry/",
+      "fromPath": "/2020/07/23/moon-sighting-science-or-tradition-mufti-muneeb-or-fawad-chaudry",
+      "toPath": "/articles/moon-sighting-science-or-tradition-mufti-muneeb-or-fawad-chaudry"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/07/22/fire-extinguished-on-uss-john-f-kennedy-aircraft-carrier/",
+      "fromPath": "/2020/07/22/fire-extinguished-on-uss-john-f-kennedy-aircraft-carrier",
+      "toPath": "/articles/fire-extinguished-on-uss-john-f-kennedy-aircraft-carrier"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/07/21/thunder-bravos-cockpit-wings/",
+      "fromPath": "/2020/07/21/thunder-bravos-cockpit-wings",
+      "toPath": "/articles/thunder-bravos-cockpit-wings"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/07/21/thunder-bravos-nose-ground-clearance/",
+      "fromPath": "/2020/07/21/thunder-bravos-nose-ground-clearance",
+      "toPath": "/articles/thunder-bravos-nose-ground-clearance"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/07/21/thunder-bravos-dsi-comparison-with-alphas-dsi/",
+      "fromPath": "/2020/07/21/thunder-bravos-dsi-comparison-with-alphas-dsi",
+      "toPath": "/articles/thunder-bravos-dsi-comparison-with-alphas-dsi"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/07/21/thunder-bravos-new-landing-gear-lights/",
+      "fromPath": "/2020/07/21/thunder-bravos-new-landing-gear-lights",
+      "toPath": "/articles/thunder-bravos-new-landing-gear-lights"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/07/20/impacts-of-cpec-on-economy-security-of-baluchistan/",
+      "fromPath": "/2020/07/20/impacts-of-cpec-on-economy-security-of-baluchistan",
+      "toPath": "/articles/impacts-of-cpec-on-economy-security-of-baluchistan"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/07/18/professionalism-of-paf-pilot-group-captain-azman-khaleel-the-glorious-pac-kamra/",
+      "fromPath": "/2020/07/18/professionalism-of-paf-pilot-group-captain-azman-khaleel-the-glorious-pac-kamra",
+      "toPath": "/articles/professionalism-of-paf-pilot-group-captain-azman-khaleel-the-glorious-pac-kamra"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/07/16/modernization-and-capabilities-of-pakistan-navys-submarine-fleet/",
+      "fromPath": "/2020/07/16/modernization-and-capabilities-of-pakistan-navys-submarine-fleet",
+      "toPath": "/articles/modernization-and-capabilities-of-pakistan-navys-submarine-fleet"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/07/15/climate-change-and-its-implications-for-pakistan/",
+      "fromPath": "/2020/07/15/climate-change-and-its-implications-for-pakistan",
+      "toPath": "/articles/climate-change-and-its-implications-for-pakistan"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/07/14/erdogans-neo-ottomanism-and-hagia-sophia/",
+      "fromPath": "/2020/07/14/erdogans-neo-ottomanism-and-hagia-sophia",
+      "toPath": "/articles/erdogans-neo-ottomanism-and-hagia-sophia"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/07/12/hagia-sophia-reality-propaganda-and-clash-of-civilizations/",
+      "fromPath": "/2020/07/12/hagia-sophia-reality-propaganda-and-clash-of-civilizations",
+      "toPath": "/articles/hagia-sophia-reality-propaganda-and-clash-of-civilizations"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/07/11/remembering-the-1995-srebrenica-massacre-of-bosnian-muslims-role-of-isi/",
+      "fromPath": "/2020/07/11/remembering-the-1995-srebrenica-massacre-of-bosnian-muslims-role-of-isi",
+      "toPath": "/articles/remembering-the-1995-srebrenica-massacre-of-bosnian-muslims-role-of-isi"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/07/11/group-captain-cecil-chaudhry-a-heroic-story-of-a-legend-from-pakistans-christian-community/",
+      "fromPath": "/2020/07/11/group-captain-cecil-chaudhry-a-heroic-story-of-a-legend-from-pakistans-christian-community",
+      "toPath": "/articles/group-captain-cecil-chaudhry-a-heroic-story-of-a-legend-from-pakistans-christian-community"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/07/08/trumps-peace-deal-israels-annexation-of-west-bank-and-its-implications/",
+      "fromPath": "/2020/07/08/trumps-peace-deal-israels-annexation-of-west-bank-and-its-implications",
+      "toPath": "/articles/trumps-peace-deal-israels-annexation-of-west-bank-and-its-implications"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/07/08/update-on-pakistan-jf-17-thunders-integration-with-raad-ii-alcm/",
+      "fromPath": "/2020/07/08/update-on-pakistan-jf-17-thunders-integration-with-raad-ii-alcm",
+      "toPath": "/articles/update-on-pakistan-jf-17-thunders-integration-with-raad-ii-alcm"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/07/08/update-on-pakistan-history-made-by-pakistan-atomic-energy-commission/",
+      "fromPath": "/2020/07/08/update-on-pakistan-history-made-by-pakistan-atomic-energy-commission",
+      "toPath": "/articles/update-on-pakistan-history-made-by-pakistan-atomic-energy-commission"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/07/08/update-on-pakistan-navy-six-stealth-high-speed-gun-boats-two-tugboats/",
+      "fromPath": "/2020/07/08/update-on-pakistan-navy-six-stealth-high-speed-gun-boats-two-tugboats",
+      "toPath": "/articles/update-on-pakistan-navy-six-stealth-high-speed-gun-boats-two-tugboats"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/07/07/post-pandemic-world-order/",
+      "fromPath": "/2020/07/07/post-pandemic-world-order",
+      "toPath": "/articles/post-pandemic-world-order"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/07/06/jit-report-of-lyari-gangster-uzair-balochs-confesses-to-spying-for-iranian-intelligence-irgc/",
+      "fromPath": "/2020/07/06/jit-report-of-lyari-gangster-uzair-balochs-confesses-to-spying-for-iranian-intelligence-irgc",
+      "toPath": "/articles/jit-report-of-lyari-gangster-uzair-balochs-confesses-to-spying-for-iranian-intelligence-irgc"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/07/05/construction-of-hindu-temple-propaganda-against-pakistan/",
+      "fromPath": "/2020/07/05/construction-of-hindu-temple-propaganda-against-pakistan",
+      "toPath": "/articles/construction-of-hindu-temple-propaganda-against-pakistan"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/07/01/afghanistan-peace-process-unsc-press-statement-on-the-un-assistance-mission-in-afghanistan/",
+      "fromPath": "/2020/07/01/afghanistan-peace-process-unsc-press-statement-on-the-un-assistance-mission-in-afghanistan",
+      "toPath": "/articles/afghanistan-peace-process-unsc-press-statement-on-the-un-assistance-mission-in-afghanistan"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/06/30/our-exclusive-report-on-weapons-recovered-from-bla-terrorists-pse-attack/",
+      "fromPath": "/2020/06/30/our-exclusive-report-on-weapons-recovered-from-bla-terrorists-pse-attack",
+      "toPath": "/articles/our-exclusive-report-on-weapons-recovered-from-bla-terrorists-pse-attack"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/06/30/pakistan-irans-involvement-in-pse-attack-its-support-for-bla/",
+      "fromPath": "/2020/06/30/pakistan-irans-involvement-in-pse-attack-its-support-for-bla",
+      "toPath": "/articles/pakistan-irans-involvement-in-pse-attack-its-support-for-bla"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/06/30/pakistan-navys-atr-72-500-specifications/",
+      "fromPath": "/2020/06/30/pakistan-navys-atr-72-500-specifications",
+      "toPath": "/articles/pakistan-navys-atr-72-500-specifications"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/06/30/usafs-next-generation-trainer-t-7a-red-hawk/",
+      "fromPath": "/2020/06/30/usafs-next-generation-trainer-t-7a-red-hawk",
+      "toPath": "/articles/usafs-next-generation-trainer-t-7a-red-hawk"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/06/26/why-the-islamic-economic-system-is-better/",
+      "fromPath": "/2020/06/26/why-the-islamic-economic-system-is-better",
+      "toPath": "/articles/why-the-islamic-economic-system-is-better"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/06/25/us-blocks-pakistans-move-to-designate-an-indian-as-terrorist-at-unsc/",
+      "fromPath": "/2020/06/25/us-blocks-pakistans-move-to-designate-an-indian-as-terrorist-at-unsc",
+      "toPath": "/articles/us-blocks-pakistans-move-to-designate-an-indian-as-terrorist-at-unsc"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/06/25/emotional-intelligence-military-leadership/",
+      "fromPath": "/2020/06/25/emotional-intelligence-military-leadership",
+      "toPath": "/articles/emotional-intelligence-military-leadership"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/06/23/economics-under-hazrat-umar-bin-khattab-r-a/",
+      "fromPath": "/2020/06/23/economics-under-hazrat-umar-bin-khattab-r-a",
+      "toPath": "/articles/economics-under-hazrat-umar-bin-khattab-r-a"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/06/23/rampage-mars-multi-purpose-air-launched-rocket-system/",
+      "fromPath": "/2020/06/23/rampage-mars-multi-purpose-air-launched-rocket-system",
+      "toPath": "/articles/rampage-mars-multi-purpose-air-launched-rocket-system"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/06/23/qatar-emiri-air-forcef-15qa/",
+      "fromPath": "/2020/06/23/qatar-emiri-air-forcef-15qa",
+      "toPath": "/articles/qatar-emiri-air-forcef-15qa"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/06/22/the-panic-buying-iaf-orders-12-su-30mkis-21-mig-29s-from-russia/",
+      "fromPath": "/2020/06/22/the-panic-buying-iaf-orders-12-su-30mkis-21-mig-29s-from-russia",
+      "toPath": "/articles/the-panic-buying-iaf-orders-12-su-30mkis-21-mig-29s-from-russia"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/06/21/role-of-surface-to-air-missiles-in-military-warfare/",
+      "fromPath": "/2020/06/21/role-of-surface-to-air-missiles-in-military-warfare",
+      "toPath": "/articles/role-of-surface-to-air-missiles-in-military-warfare"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/06/18/hazrat-khalid-ibn-al-walid-the-sword-of-allah-almighty/",
+      "fromPath": "/2020/06/18/hazrat-khalid-ibn-al-walid-the-sword-of-allah-almighty",
+      "toPath": "/articles/hazrat-khalid-ibn-al-walid-the-sword-of-allah-almighty"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/06/18/exclusive-on-yarmook-class-corvette-of-pakistan-navy/",
+      "fromPath": "/2020/06/18/exclusive-on-yarmook-class-corvette-of-pakistan-navy",
+      "toPath": "/articles/exclusive-on-yarmook-class-corvette-of-pakistan-navy"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/06/17/mechatronics-significance-defense-application-future-implications/",
+      "fromPath": "/2020/06/17/mechatronics-significance-defense-application-future-implications",
+      "toPath": "/articles/mechatronics-significance-defense-application-future-implications"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/06/17/corona-virus-covid-19-pandemics-impact-on-mental-health/",
+      "fromPath": "/2020/06/17/corona-virus-covid-19-pandemics-impact-on-mental-health",
+      "toPath": "/articles/corona-virus-covid-19-pandemics-impact-on-mental-health"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/06/17/artillery-guns-in-service-with-pakistan-army/",
+      "fromPath": "/2020/06/17/artillery-guns-in-service-with-pakistan-army",
+      "toPath": "/articles/artillery-guns-in-service-with-pakistan-army"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/06/17/the-glorious-ssg-flight-455-hijacking/",
+      "fromPath": "/2020/06/17/the-glorious-ssg-flight-455-hijacking",
+      "toPath": "/articles/the-glorious-ssg-flight-455-hijacking"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/06/17/pakistan-armys-9m133-kornet-anti-tank-guided-missile/",
+      "fromPath": "/2020/06/17/pakistan-armys-9m133-kornet-anti-tank-guided-missile",
+      "toPath": "/articles/pakistan-armys-9m133-kornet-anti-tank-guided-missile"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/06/17/pl-15-chinas-very-long-range-bvrm/",
+      "fromPath": "/2020/06/17/pl-15-chinas-very-long-range-bvrm",
+      "toPath": "/articles/pl-15-chinas-very-long-range-bvrm"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/06/17/pakistan-air-force-the-nations-pride/",
+      "fromPath": "/2020/06/17/pakistan-air-force-the-nations-pride",
+      "toPath": "/articles/pakistan-air-force-the-nations-pride"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/06/17/pakistans-ideology-real-motives-behind-aurat-march/",
+      "fromPath": "/2020/06/17/pakistans-ideology-real-motives-behind-aurat-march",
+      "toPath": "/articles/pakistans-ideology-real-motives-behind-aurat-march"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/06/16/egypt-ethiopia-sudan-conflict/",
+      "fromPath": "/2020/06/16/egypt-ethiopia-sudan-conflict",
+      "toPath": "/articles/egypt-ethiopia-sudan-conflict"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/06/15/pakistan-army-medical-corps/",
+      "fromPath": "/2020/06/15/pakistan-army-medical-corps",
+      "toPath": "/articles/pakistan-army-medical-corps"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/06/15/exclusive-on-raad-ii/",
+      "fromPath": "/2020/06/15/exclusive-on-raad-ii",
+      "toPath": "/articles/exclusive-on-raad-ii"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/06/15/surface-to-air-weapon-systems/",
+      "fromPath": "/2020/06/15/surface-to-air-weapon-systems",
+      "toPath": "/articles/surface-to-air-weapon-systems"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/06/15/exclusive-report-on-fatf-and-pakistan/",
+      "fromPath": "/2020/06/15/exclusive-report-on-fatf-and-pakistan",
+      "toPath": "/articles/exclusive-report-on-fatf-and-pakistan"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/06/15/anti-radiation-missile-its-role-as-sead-dead-arms-operational-with-paf/",
+      "fromPath": "/2020/06/15/anti-radiation-missile-its-role-as-sead-dead-arms-operational-with-paf",
+      "toPath": "/articles/anti-radiation-missile-its-role-as-sead-dead-arms-operational-with-paf"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/06/15/pakistan-maritime-security-agency/",
+      "fromPath": "/2020/06/15/pakistan-maritime-security-agency",
+      "toPath": "/articles/pakistan-maritime-security-agency"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/06/15/exclusive-on-us-taliban-peace-deal-afghanistan-peace-deal/",
+      "fromPath": "/2020/06/15/exclusive-on-us-taliban-peace-deal-afghanistan-peace-deal",
+      "toPath": "/articles/exclusive-on-us-taliban-peace-deal-afghanistan-peace-deal"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/06/15/rafale-spectra-ew-system/",
+      "fromPath": "/2020/06/15/rafale-spectra-ew-system",
+      "toPath": "/articles/rafale-spectra-ew-system"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/06/15/irans-proxy-war-pakistan/",
+      "fromPath": "/2020/06/15/irans-proxy-war-pakistan",
+      "toPath": "/articles/irans-proxy-war-pakistan"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/06/14/indian-nuclear-weapons-in-unsafe-hands/",
+      "fromPath": "/2020/06/14/indian-nuclear-weapons-in-unsafe-hands",
+      "toPath": "/articles/indian-nuclear-weapons-in-unsafe-hands"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/06/14/heckler-koch-g-3-its-variants-pakistan-armys-next-service-riffle/",
+      "fromPath": "/2020/06/14/heckler-koch-g-3-its-variants-pakistan-armys-next-service-riffle",
+      "toPath": "/articles/heckler-koch-g-3-its-variants-pakistan-armys-next-service-riffle"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/06/14/pafs-air-to-air-refueling-capability/",
+      "fromPath": "/2020/06/14/pafs-air-to-air-refueling-capability",
+      "toPath": "/articles/pafs-air-to-air-refueling-capability"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/06/14/radar-warning-receiver-it-is-working-purpose-rwr-systems-in-use-with-paf/",
+      "fromPath": "/2020/06/14/radar-warning-receiver-it-is-working-purpose-rwr-systems-in-use-with-paf",
+      "toPath": "/articles/radar-warning-receiver-it-is-working-purpose-rwr-systems-in-use-with-paf"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/06/14/missile-approach-warning-system-maws/",
+      "fromPath": "/2020/06/14/missile-approach-warning-system-maws",
+      "toPath": "/articles/missile-approach-warning-system-maws"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/06/14/drone-warfare/",
+      "fromPath": "/2020/06/14/drone-warfare",
+      "toPath": "/articles/drone-warfare"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/06/14/uas-global-developing-zf-1-v1-stealth-ucav/",
+      "fromPath": "/2020/06/14/uas-global-developing-zf-1-v1-stealth-ucav",
+      "toPath": "/articles/uas-global-developing-zf-1-v1-stealth-ucav"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/06/14/lockheed-martins-an-tps-77-mrr/",
+      "fromPath": "/2020/06/14/lockheed-martins-an-tps-77-mrr",
+      "toPath": "/articles/lockheed-martins-an-tps-77-mrr"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/06/14/a-tale-of-jf-17-thunders-first-air-air-kill/",
+      "fromPath": "/2020/06/14/a-tale-of-jf-17-thunders-first-air-air-kill",
+      "toPath": "/articles/a-tale-of-jf-17-thunders-first-air-air-kill"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/06/14/jf-17-thunders-first-air-air-kill/",
+      "fromPath": "/2020/06/14/jf-17-thunders-first-air-air-kill",
+      "toPath": "/articles/jf-17-thunders-first-air-air-kill"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/06/14/chernobyl-nuclear-power-plant-disaster/",
+      "fromPath": "/2020/06/14/chernobyl-nuclear-power-plant-disaster",
+      "toPath": "/articles/chernobyl-nuclear-power-plant-disaster"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/06/14/umtas-anti-tank-missile/",
+      "fromPath": "/2020/06/14/umtas-anti-tank-missile",
+      "toPath": "/articles/umtas-anti-tank-missile"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/06/14/sh-15-self-propelled-howitzer-155mm/",
+      "fromPath": "/2020/06/14/sh-15-self-propelled-howitzer-155mm",
+      "toPath": "/articles/sh-15-self-propelled-howitzer-155mm"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/06/14/som-turkish-cruise-missile-its-possible-integration-with-pafs-fleet/",
+      "fromPath": "/2020/06/14/som-turkish-cruise-missile-its-possible-integration-with-pafs-fleet",
+      "toPath": "/articles/som-turkish-cruise-missile-its-possible-integration-with-pafs-fleet"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/06/14/difference-between-mitsubishi-f-2-lockheed-martin-f-16/",
+      "fromPath": "/2020/06/14/difference-between-mitsubishi-f-2-lockheed-martin-f-16",
+      "toPath": "/articles/difference-between-mitsubishi-f-2-lockheed-martin-f-16"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/06/14/pantsir-s-1-air-defense-system/",
+      "fromPath": "/2020/06/14/pantsir-s-1-air-defense-system",
+      "toPath": "/articles/pantsir-s-1-air-defense-system"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/06/14/our-exclusive-on-j-10c-vigorous-dragon/",
+      "fromPath": "/2020/06/14/our-exclusive-on-j-10c-vigorous-dragon",
+      "toPath": "/articles/our-exclusive-on-j-10c-vigorous-dragon"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/06/13/toyota-hilux-utility-vehicle/",
+      "fromPath": "/2020/06/13/toyota-hilux-utility-vehicle",
+      "toPath": "/articles/toyota-hilux-utility-vehicle"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/06/13/muhafiz-light-armored-jeep/",
+      "fromPath": "/2020/06/13/muhafiz-light-armored-jeep",
+      "toPath": "/articles/muhafiz-light-armored-jeep"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/06/13/pakistan-armys-new-generation-main-battle-tank-vt-4-mbt/",
+      "fromPath": "/2020/06/13/pakistan-armys-new-generation-main-battle-tank-vt-4-mbt",
+      "toPath": "/articles/pakistan-armys-new-generation-main-battle-tank-vt-4-mbt"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/06/13/problems-faced-by-sukhoi-su-30mkis-of-indian-air-force/",
+      "fromPath": "/2020/06/13/problems-faced-by-sukhoi-su-30mkis-of-indian-air-force",
+      "toPath": "/articles/problems-faced-by-sukhoi-su-30mkis-of-indian-air-force"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/06/13/turkish-altay-mbt-problems-with-altay-mbt-why-pakistan-army-rejected-altay-mbt/",
+      "fromPath": "/2020/06/13/turkish-altay-mbt-problems-with-altay-mbt-why-pakistan-army-rejected-altay-mbt",
+      "toPath": "/articles/turkish-altay-mbt-problems-with-altay-mbt-why-pakistan-army-rejected-altay-mbt"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/06/13/nigerian-air-force-jf-17-thunder/",
+      "fromPath": "/2020/06/13/nigerian-air-force-jf-17-thunder",
+      "toPath": "/articles/nigerian-air-force-jf-17-thunder"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/06/13/update-on-pakistan-air-force/",
+      "fromPath": "/2020/06/13/update-on-pakistan-air-force",
+      "toPath": "/articles/update-on-pakistan-air-force"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/06/13/diamer-basha-dam-propaganda-reality/",
+      "fromPath": "/2020/06/13/diamer-basha-dam-propaganda-reality",
+      "toPath": "/articles/diamer-basha-dam-propaganda-reality"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/06/13/pakistan-navys-milgem-class-corvette/",
+      "fromPath": "/2020/06/13/pakistan-navys-milgem-class-corvette",
+      "toPath": "/articles/pakistan-navys-milgem-class-corvette"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/06/13/international-campaign-to-abolish-nuclear-weapons-ican/",
+      "fromPath": "/2020/06/13/international-campaign-to-abolish-nuclear-weapons-ican",
+      "toPath": "/articles/international-campaign-to-abolish-nuclear-weapons-ican"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/06/13/pakistans-viper-ifv/",
+      "fromPath": "/2020/06/13/pakistans-viper-ifv",
+      "toPath": "/articles/pakistans-viper-ifv"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/06/13/pakistans-indigenously-developed-viper-infantry-fighting-vehicle/",
+      "fromPath": "/2020/06/13/pakistans-indigenously-developed-viper-infantry-fighting-vehicle",
+      "toPath": "/articles/pakistans-indigenously-developed-viper-infantry-fighting-vehicle"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/06/13/maxxpro-mrap-its-role-in-pakistan-army/",
+      "fromPath": "/2020/06/13/maxxpro-mrap-its-role-in-pakistan-army",
+      "toPath": "/articles/maxxpro-mrap-its-role-in-pakistan-army"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/06/13/the-tiger-forces/",
+      "fromPath": "/2020/06/13/the-tiger-forces",
+      "toPath": "/articles/the-tiger-forces"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/06/13/pakistans-hamza-8x8-apc-6x6-mrap/",
+      "fromPath": "/2020/06/13/pakistans-hamza-8x8-apc-6x6-mrap",
+      "toPath": "/articles/pakistans-hamza-8x8-apc-6x6-mrap"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/06/13/t-80ud-mbt-of-pakistan-army/",
+      "fromPath": "/2020/06/13/t-80ud-mbt-of-pakistan-army",
+      "toPath": "/articles/t-80ud-mbt-of-pakistan-army"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/06/13/the-godfather-of-pakistans-missiles-rockets-space-program/",
+      "fromPath": "/2020/06/13/the-godfather-of-pakistans-missiles-rockets-space-program",
+      "toPath": "/articles/the-godfather-of-pakistans-missiles-rockets-space-program"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/06/13/pakistans-indigenously-manufactured-pof-eye/",
+      "fromPath": "/2020/06/13/pakistans-indigenously-manufactured-pof-eye",
+      "toPath": "/articles/pakistans-indigenously-manufactured-pof-eye"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/06/13/raytheons-lockheed-martins-atgm-the-fgm-148-javelin/",
+      "fromPath": "/2020/06/13/raytheons-lockheed-martins-atgm-the-fgm-148-javelin",
+      "toPath": "/articles/raytheons-lockheed-martins-atgm-the-fgm-148-javelin"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/06/13/iraqi-air-force-strikes-us-frigate-uss-stark/",
+      "fromPath": "/2020/06/13/iraqi-air-force-strikes-us-frigate-uss-stark",
+      "toPath": "/articles/iraqi-air-force-strikes-us-frigate-uss-stark"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/06/13/pakistans-indigenously-manufactured-assault-cum-sniper-rifle-azb-dmr-mk-1/",
+      "fromPath": "/2020/06/13/pakistans-indigenously-manufactured-assault-cum-sniper-rifle-azb-dmr-mk-1",
+      "toPath": "/articles/pakistans-indigenously-manufactured-assault-cum-sniper-rifle-azb-dmr-mk-1"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/06/13/sniper-rifles-in-service-with-pakistan-army/",
+      "fromPath": "/2020/06/13/sniper-rifles-in-service-with-pakistan-army",
+      "toPath": "/articles/sniper-rifles-in-service-with-pakistan-army"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/nur-khan-a-tale-of-a-legend/",
+      "fromPath": "/nur-khan-a-tale-of-a-legend",
+      "toPath": "/articles/nur-khan-a-tale-of-a-legend"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/06/10/nur-khan-a-tale-of-a-legend-a-warrior-a-hero-a-patriot/",
+      "fromPath": "/2020/06/10/nur-khan-a-tale-of-a-legend-a-warrior-a-hero-a-patriot",
+      "toPath": "/articles/nur-khan-a-tale-of-a-legend-a-warrior-a-hero-a-patriot"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/06/10/sikh-genocide-operation-blue-star/",
+      "fromPath": "/2020/06/10/sikh-genocide-operation-blue-star",
+      "toPath": "/articles/sikh-genocide-operation-blue-star"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/06/10/the-white-part-of-our-national-flag-a-heroic-story-of-a-legend-from-our-minority/",
+      "fromPath": "/2020/06/10/the-white-part-of-our-national-flag-a-heroic-story-of-a-legend-from-our-minority",
+      "toPath": "/articles/the-white-part-of-our-national-flag-a-heroic-story-of-a-legend-from-our-minority"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/06/10/israel-air-force-excellence-precision-at-its-best-operation-opera/",
+      "fromPath": "/2020/06/10/israel-air-force-excellence-precision-at-its-best-operation-opera",
+      "toPath": "/articles/israel-air-force-excellence-precision-at-its-best-operation-opera"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/06/10/pakistan-air-force-locked-its-horns-with-iaf/",
+      "fromPath": "/2020/06/10/pakistan-air-force-locked-its-horns-with-iaf",
+      "toPath": "/articles/pakistan-air-force-locked-its-horns-with-iaf"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/06/10/pakistan-air-force-locks-its-horns-with-israel/",
+      "fromPath": "/2020/06/10/pakistan-air-force-locks-its-horns-with-israel",
+      "toPath": "/articles/pakistan-air-force-locks-its-horns-with-israel"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/06/10/571/",
+      "fromPath": "/2020/06/10/571",
+      "toPath": "/articles/571"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/06/10/exclusive-report-on-pakistans-missile-arsenal-land-air-sea-both-conventional-nuclear/",
+      "fromPath": "/2020/06/10/exclusive-report-on-pakistans-missile-arsenal-land-air-sea-both-conventional-nuclear",
+      "toPath": "/articles/exclusive-report-on-pakistans-missile-arsenal-land-air-sea-both-conventional-nuclear"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/06/10/clarification-on-the-diplomat-magazines-article-is-the-chinese-jh-7-an-answer-to-pakistan-air-force-deep-strike-needs-or-if-pakistan-is-acquiring-100-xian-jh-7/",
+      "fromPath": "/2020/06/10/clarification-on-the-diplomat-magazines-article-is-the-chinese-jh-7-an-answer-to-pakistan-air-force-deep-strike-needs-or-if-pakistan-is-acquiring-100-xian-jh-7",
+      "toPath": "/articles/clarification-on-the-diplomat-magazines-article-is-the-chinese-jh-7-an-answer-to-pakistan-air-force-"
+    },
+    {
+      "legacyUrl": "https://pakstrategic.com/2020/06/10/hava-soj-stand-off-jammer/",
+      "fromPath": "/2020/06/10/hava-soj-stand-off-jammer",
+      "toPath": "/articles/hava-soj-stand-off-jammer"
+    }
+  ]
+}

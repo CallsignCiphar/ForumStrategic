@@ -1,0 +1,58 @@
+{
+  "checkedAt": "2026-10-18T12:04:55.240087+00:00",
+  "environment": "local Next dev, isolated psf_platform_v1",
+  "productionChanged": false,
+  "viewports": [
+    "1440x1000",
+    "375x844",
+    "320x568"
+  ],
+  "passedChecks": [
+    "All six Analytics tabs load real fixture measurements with no horizontal page overflow",
+    "Mobile date filters collapse, use 44px controls and retain focus after Apply; active tab stays visible",
+    "Filtered empty report and previous-period comparison display truthful zero values",
+    "Country map and downloaded PNG inspected; data table retains unknown countries",
+    "Signed-out pasted Admin analytics URL requires sign-in and preserves destination",
+    "Password plus MFA required before protected report",
+    "Report-viewer role has no Export controls or Visitors log tab; pasted API URLs return forbidden",
+    "Report-only role cannot open user management; contributor cannot open Admin analytics",
+    "Contributor overview contains only own 43 fixture reads, including one actual browser read, with readable responsive chart/table disclosures",
+    "Consent-off article generated no events; enabling Analytics generated one page view/read/share",
+    "Reload with Analytics enabled generated exactly one extra view across middleware/client instrumentation",
+    "Repeated same-IP/item read did not increment the read count",
+    "Withdrawal prevented a subsequent share/reload from generating further events",
+    "Chart SVG titles render without hydration mismatch; table columns have unique keys; disclosure controls are44px"
+  ],
+  "issuesFixed": [
+    "Duplicate metric columns in Content/Geography",
+    "Contributor SQL alias syntax that broke Portal loading",
+    "SVG title hydration mismatch",
+    "Cramped mobile date filters and undersized contributor disclosures"
+  ],
+  "evidenceDirectory": "reviews/platform-qa-2026-10-18",
+  "fixturesRemoved": true,
+  "archiveRowsUnchanged": 421,
+  "archiveChecksumUnchanged": true,
+  "pending": [
+    "Fresh production browser pass",
+    "Specific successful PDF download and SPA search/form/globe event stories",
+    "Full Safari/Firefox/accessibility/Figma fidelity gates remain Q01-Q03"
+  ],
+  "productionFollowUp": {
+    "at": "2026-10-18T12:15:25.438899+00:00",
+    "mode": "next start, API4000/site3001",
+    "passed": [
+      "Direct analytics URL preserves destination through password and MFA; report renders in production.",
+      "SPA original archive publication page view/read and successful first-party archived PDF download recorded against its actual article.",
+      "Global Watch filter applications recorded; empty coverage is explicit.",
+      "Initial zero-result search and SPA search with87 results recorded after fixing child/layout effect-order race.",
+      "Optional analytics disabled after verification; all fixture rows removed; archive421-row checksum unchanged."
+    ],
+    "regression": "tests/platform-reader-events.mts:11 effect-order/navigation/consent checks",
+    "pending": [
+      "Q01\u2013Q03 broader Figma/cross-browser/performance gates",
+      "I05 applicant/submitter geography",
+      "M08 video integration"
+    ]
+  }
+}

@@ -1,0 +1,2 @@
+
+.publication-download-control{display:inline-flex;flex-direction:column;gap:12px;max-width:100%}.publication-download-control>[role=alert]{font-size:14px;line-height:1.6;color:var(--danger-700);max-width:380px}.publication-download-control>a[aria-disabled=true]{opacity:.65;cursor:wait}

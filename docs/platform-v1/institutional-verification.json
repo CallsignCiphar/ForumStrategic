@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "checkedAt": "2026-10-20T13:45:35.802Z",
+  "checks": 91,
+  "productionChanged": false,
+  "coverage": [
+    "all CMS default schemas",
+    "version-compatible timeline images without historical mutation",
+    "strict numeric threshold boundaries",
+    "funding/length/manual-data publication guards",
+    "complete-period aggregate suppression",
+    "country privacy cohorts and rounded truthful labels",
+    "actual public page responses/noindex/default hidden sections"
+  ]
+}

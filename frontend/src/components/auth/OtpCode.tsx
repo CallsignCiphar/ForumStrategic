@@ -1,0 +1,8 @@
+"use client";
+import { useRef } from "react";
+/** Six visual cells with native keyboard, paste and one-time-code autofill support. */
+export function OtpCode({value,onChange,disabled,invalid=false,describedBy}:{value:string;onChange:(value:string)=>void;disabled:boolean;invalid?:boolean;describedBy?:string}){
+ const cells=useRef<(HTMLInputElement|null)[]>([]);
+ const update=(index:number,text:string)=>{const digits=text.replace(/\D/g,"").slice(0,6),next=Array.from({length:6},(_,i)=>value[i]?.trim()||"");if(!digits)next[index]="";else for(let i=0;i<digits.length&&index+i<6;i++)next[index+i]=digits[i];onChange(next.map(c=>c||" ").join(""));if(digits)cells.current[Math.min(5,index+digits.length)]?.focus();};
+ return <fieldset className="otp-cells"><legend className="sr-only">Six-digit verification code</legend>{Array.from({length:6},(_,i)=><input key={i} ref={el=>{cells.current[i]=el;}} aria-label={`Verification code digit ${i+1} of 6`} aria-invalid={invalid||undefined} aria-describedby={describedBy} inputMode="numeric" autoComplete={i===0?"one-time-code":"off"} maxLength={6} pattern="[0-9]" required disabled={disabled} value={value[i]?.trim()||""} autoFocus={i===0} onFocus={e=>e.currentTarget.select()} onChange={e=>update(i,e.target.value)} onPaste={e=>{e.preventDefault();update(i,e.clipboardData.getData("text"));}} onKeyDown={e=>{if(e.key==="Backspace"&&!value[i]?.trim()&&i>0)cells.current[i-1]?.focus();if(e.key==="ArrowLeft"&&i>0){e.preventDefault();cells.current[i-1]?.focus();}if(e.key==="ArrowRight"&&i<5){e.preventDefault();cells.current[i+1]?.focus();}}}/>)}</fieldset>;
+}

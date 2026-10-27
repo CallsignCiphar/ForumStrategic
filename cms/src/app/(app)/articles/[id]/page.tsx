@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { BlockView } from "@/components/editor/BlockView";
+import type {ImagePicker} from "@psf/editor";
 import { Modal, RichEditor } from "@/components/editor/RichEditor";
 import { I } from "@/components/Icons";
 import { ErrorNote, Loading } from "@/components/kit";
@@ -33,6 +34,7 @@ export default function ArticleEditor() {
   const [err, setErr] = useState<string | null>(null);
   const [state, setState] = useState<SaveState>("saved");
   const [tab, setTab] = useState<"write" | "preview">("write");
+  const [pickerOptions,setPickerOptions]=useState<Parameters<ImagePicker>[0]>();
   const [picker, setPicker] = useState<null | ((m: Media | null) => void)>(null);
   const { others, since } = usePresence(id);
   const [takeover, setTakeover] = useState(false);
@@ -89,7 +91,7 @@ export default function ArticleEditor() {
     return () => { removeEventListener("beforeunload", warn); document.removeEventListener("click", leave, true); if (timer.current) clearTimeout(timer.current); };
   }, []);
 
-  const pickImage = useCallback(() => new Promise<Media | null>((resolve) => setPicker(() => (m: Media | null) => { setPicker(null); resolve(m); })), []);
+  const pickImage = useCallback((options?:Parameters<ImagePicker>[0]) => {setPickerOptions(options);return new Promise<Media | null>((resolve) => setPicker(() => (m: Media | null) => { setPicker(null);setPickerOptions(undefined); resolve(m); }));}, []);
 
   if (err && !post) return <ErrorNote error={err} />;
   if (!post) return <Loading />;
@@ -166,17 +168,17 @@ export default function ArticleEditor() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={featured.url} alt={featured.alt} className="feat-thumb" />
               {!featured.alt && <p className="small" style={{ color: "var(--red)" }}>This image has no alt text yet — add it in the media library.</p>}
-              <div className="row-gap"><button className="btn btn-ghost btn-sm" onClick={async () => { const m = await pickImage(); if (m) { setFeatured(m); change({ featuredMediaId: m.id }); } }}>Change</button>
+              <div className="row-gap"><button className="btn btn-ghost btn-sm" onClick={async () => { const m = await pickImage({kind:"body"}); if (m) { setFeatured(m); change({ featuredMediaId: m.id }); } }}>Change</button>
                 <button className="btn btn-text btn-sm" onClick={() => { setFeatured(null); change({ featuredMediaId: null }); }}>Remove</button></div>
-            </> : <button className="btn btn-ghost btn-block" onClick={async () => { const m = await pickImage(); if (m) { setFeatured(m); change({ featuredMediaId: m.id }); } }}><I.Image /> Choose image</button>}
+            </> : <button className="btn btn-ghost btn-block" onClick={async () => { const m = await pickImage({kind:"body"}); if (m) { setFeatured(m); change({ featuredMediaId: m.id }); } }}><I.Image /> Choose image</button>}
           </section>
 
           <SeoPanel post={post} change={change} />
           <Revisions id={id} version={version} beforeChange={flush} onRestored={async () => { await load(); toast("Revision restored", "Publish to make it live."); }} />
-          {post.status === "published" && <Corrections post={post} beforeChange={flush} onAdded={async () => { await load(); toast("Correction published"); }} />}
+          {post.status === "published" && <Corrections post={post} version={version} beforeChange={flush} onAdded={async () => { await load(); toast("Correction published"); }} />}
         </aside>
       </fieldset>
-      {picker && <MediaPicker onPick={(m) => picker(m)} onClose={() => picker(null)} />}
+      {picker && <MediaPicker kind={pickerOptions?.kind} initialFile={pickerOptions?.file} onPick={(m) => picker(m)} onClose={() => picker(null)} />}
     </div>
   );
 }
@@ -268,7 +270,7 @@ function Revisions({ id, version, beforeChange, onRestored }: { id: string; vers
   );
 }
 
-function Corrections({ post, beforeChange, onAdded }: { post: Post; beforeChange: () => Promise<void>; onAdded: () => Promise<void> }) {
+function Corrections({ post, version, beforeChange, onAdded }: { post: Post; version: React.RefObject<number>; beforeChange: () => Promise<void>; onAdded: () => Promise<void> }) {
   const [open, setOpen] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   return (
@@ -277,11 +279,11 @@ function Corrections({ post, beforeChange, onAdded }: { post: Post; beforeChange
       {post.corrections.length ? <ul className="rev-list" role="list">{post.corrections.map((c, i) => <li key={i}><span><strong>{c.kind}</strong> · {fmtDateTime(c.at)}<br />{c.text}</span></li>)}</ul> : <p className="small muted">No correction notes.</p>}
       {!open ? <button className="btn btn-ghost btn-sm" onClick={() => setOpen(true)}>Add a correction note</button> : (
         <Modal title="Add a correction note" onClose={() => setOpen(false)}>
-          <p className="small muted">Published at the end of the article with today’s date. Notes are permanent and can’t be edited or removed. Fix the text itself as well.</p>
-          <form className="form" onSubmit={async (e) => {
+          <p className="small muted">Published with the article using today’s date. Notes are permanent and can’t be edited or removed. Fix the text itself as well.</p>
+          <form method="post" className="form" onSubmit={async (e) => {
             e.preventDefault();
             const f = new FormData(e.currentTarget);
-            try { await beforeChange(); await api(`/admin/posts/${post.id}/corrections`, { body: { kind: f.get("kind"), text: f.get("text") } }); setOpen(false); await onAdded(); } catch (ex) { setErr((ex as Error).message); }
+            try { await beforeChange(); await api(`/admin/posts/${post.id}/corrections`, { body: { version:version.current, kind: f.get("kind"), text: f.get("text") } }); setOpen(false); await onAdded(); } catch (ex) { setErr((ex as Error).message); }
           }}>
             <ErrorNote error={err} />
             <label>Type<select name="kind"><option value="correction">Correction — a factual error was fixed</option><option value="clarification">Clarification — wording could mislead</option><option value="update">Update — new information added</option></select></label>

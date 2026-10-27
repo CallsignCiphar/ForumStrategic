@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-10-19T00:01:22.931628+00:00",
+  "passed": true,
+  "scope": "Q04 legacy publication boundaries, staff session lifetime and production browser policy",
+  "productionChanged": false,
+  "archiveRowsUnchanged": 421,
+  "typechecks": [
+    "backend",
+    "frontend",
+    "portal",
+    "cms"
+  ],
+  "builds": [
+    "backend",
+    "frontend",
+    "portal",
+    "cms"
+  ],
+  "apiChecks": {
+    "headers": 251,
+    "legacyBoundaries": 76,
+    "accountBan": 104,
+    "publication": 93,
+    "retraction": 81,
+    "scheduling": 130,
+    "contentRecovery": 179,
+    "coverage": 110,
+    "coverageHealth": 126,
+    "globeManagement": 107,
+    "mediaLibrary": 263,
+    "publicationEditing": 185,
+    "settings": 264
+  },
+  "browser": [
+    "Real website editor password/MFA sign-in and return destination",
+    "Private rich-text/title save, attributed revision and disabled save state",
+    "Authenticated desktop/375px preview iframe and stable original date",
+    "Public fixture body/title unchanged while correction appeared",
+    "Legacy CMS password/MFA, editor hydration and guarded correction success",
+    "Corrected original archive Report editing to coverage-health link; inspected without saving",
+    "Chrome320x500 navigation scrolling with bottom Close/Sign in/Write controls; console0",
+    "No CSP errors in checked website, CMS or Portal pages"
+  ],
+  "remaining": [
+    "Full Q01\u2013Q08 whole-platform acceptance",
+    "Configured Turnstile/provider and owner-monitored security contact",
+    "Staging HTTPS/TLS/HSTS and external preview checks"
+  ]
+}

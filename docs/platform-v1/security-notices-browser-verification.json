@@ -1,0 +1,23 @@
+{
+  "date": "2026-10-18",
+  "status": "passed_locally",
+  "environment": "real browser, website production build with updated local development API, disposable MFA-enabled account",
+  "steps": [
+    "Password-only sign-in remains on MFA step; no workspace access.",
+    "Valid authenticator code opens the requested guarded destination.",
+    "First successful sign-in produces one delivered new_device email; session stores one account-bound browser hash.",
+    "Sign-out then password+MFA sign-in creates a second session with the same recognition hash and no duplicate security email.",
+    "Account page shows current device and MFA-enabled status.",
+    "Direct /admin/users navigation by cards-only staff redirects to permitted workspace; no user data shown."
+  ],
+  "viewports": [
+    "375x844",
+    "1440x1000"
+  ],
+  "cleanup": {
+    "syntheticAccountsRemoved": true,
+    "archiveRowsUnchanged": 421
+  },
+  "screenshot": "/Users/yaseenayub/Documents/ChatGPT/Forumstrategic.com/reviews/platform-qa-2026-10-18/security-account-desktop.png",
+  "remaining": "Production Secure-cookie/header checks and fresh builds pending. MFA enable and recovery regeneration tested through API; no browser credential changes performed."
+}

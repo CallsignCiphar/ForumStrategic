@@ -1,0 +1,30 @@
+{
+  "name": "@psf/editor",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/RichEditor.tsx",
+    "./styles.css": "./src/editor.css",
+    "./image-upload": "./src/ImageUpload.tsx",
+    "./image-upload.css": "./src/image-upload.css"
+  },
+  "dependencies": {
+    "@tiptap/extension-image": "3.31.4",
+    "@tiptap/extension-subscript": "3.31.4",
+    "@tiptap/extension-superscript": "3.31.4",
+    "@tiptap/extension-table": "3.31.4",
+    "@tiptap/extensions": "3.31.4",
+    "@tiptap/pm": "3.31.4",
+    "@tiptap/react": "3.31.4",
+    "@tiptap/starter-kit": "3.31.4"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19",
+    "@types/react-dom": "^19"
+  }
+}

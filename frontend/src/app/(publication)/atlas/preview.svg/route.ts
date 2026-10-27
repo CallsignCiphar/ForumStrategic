@@ -1,0 +1,20 @@
+import {readFileSync} from "node:fs";
+import path from "node:path";
+import {geoDistance,geoGraticule10,geoOrthographic,geoPath} from "d3-geo";
+import type {Feature,FeatureCollection,Geometry} from "geojson";
+import {feature} from "topojson-client";
+import {api} from "@/lib/api";
+import {globeBoundaries} from "@/lib/world-map";
+export const revalidate=3600;
+const read=(f:string)=>JSON.parse(readFileSync(path.join(process.cwd(),"node_modules/world-atlas",f),"utf8"));
+/** Compatible static URL for the coverage globe, generated from current public settings and data. */
+export async function GET(){
+ const data=await api.coverage(),settings=data.config.settings,S=800,R=360,C:[number,number]=[58,20];
+ const proj=geoOrthographic().rotate([-C[0],-C[1]]).scale(R).translate([S/2,S/2]).clipAngle(90).precision(.5),gp=geoPath(proj).digits(1),landTopo=read("land-110m.json"),land=gp(feature(landTopo,landTopo.objects.land) as unknown as Feature)||"",topo=read("countries-50m.json"),fc=feature(topo,topo.objects.countries) as unknown as FeatureCollection<Geometry,{name:string}>,pk=gp(fc.features.find(f=>f.properties.name==="Pakistan")!)||"",grat=gp(geoGraticule10())||"",boundaries=globeBoundaries();
+ const visible=(c:[number,number])=>geoDistance(c,C)<Math.PI/2-.05;
+ const colors={active_conflict:"#A4231A",high_tension:"#9A4A0B",watch:"url(#watch)"};
+ const statuses=settings.statusOn?data.config.entries.map(entry=>{const geometry=!entry.regionName?boundaries.countries.find(c=>c.code===entry.country.countryCode)?.geometry:undefined,fill=geometry?`<path d="${gp(geometry)||""}" fill="${colors[entry.status]}" fill-opacity="${entry.status==="watch"?1:.35}"/>`:"",coord:[number,number]=[entry.country.lon,entry.country.lat];if(!visible(coord))return fill;const [x,y]=proj(coord)!;return fill+`<circle cx="${x.toFixed(1)}" cy="${(y-16).toFixed(1)}" r="6" fill="${entry.status==="watch"?"#5A6169":colors[entry.status]}" stroke="#fff"/>`;}).join(""):"";
+ const pins=settings.coverageOn?data.points.filter(p=>visible([p.lon,p.lat])).map(p=>{const [x,y]=proj([p.lon,p.lat])!;const radius=p.count===1?4:p.count<=5?6:p.count<=20?8:10;return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${radius}" fill="#DCE5E0" stroke="#fff" stroke-width="1"/>`;}).join(""):"";
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${S} ${S}"><defs><radialGradient id="atm"><stop offset=".86" stop-color="#0096ed" stop-opacity=".3"/><stop offset="1" stop-color="#0096ed" stop-opacity="0"/></radialGradient><radialGradient id="sea" cx=".35" cy=".3"><stop offset="0" stop-color="#1a2f62"/><stop offset=".75" stop-color="#0e1b3d"/><stop offset="1" stop-color="#0a1430"/></radialGradient><radialGradient id="rim"><stop offset=".8" stop-color="#070c18" stop-opacity="0"/><stop offset="1" stop-color="#070c18" stop-opacity=".55"/></radialGradient><pattern id="d" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.7" fill="#4d66a6"/></pattern><pattern id="k" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="2" fill="#f1bb3e"/></pattern><pattern id="watch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#5A6169" fill-opacity=".35"/><path d="M0 0V6" stroke="#DCE5E0" opacity=".6"/></pattern><clipPath id="l"><path d="${land}"/></clipPath><clipPath id="pk"><path d="${pk}"/></clipPath></defs><circle cx="${S/2}" cy="${S/2}" r="${R*1.16}" fill="url(#atm)"/><circle cx="${S/2}" cy="${S/2}" r="${R}" fill="url(#sea)"/><path d="${grat}" fill="none" stroke="#8fd0ff" stroke-opacity=".07"/><rect width="${S}" height="${S}" fill="url(#d)" clip-path="url(#l)"/><rect width="${S}" height="${S}" fill="url(#k)" clip-path="url(#pk)"/>${settings.bordersOn?`<path d="${gp(boundaries.borders)||""}" fill="none" stroke="#C9C2B0" stroke-width=".5" opacity=".55"/>`:""}${statuses}${pins}<circle cx="${S/2}" cy="${S/2}" r="${R}" fill="url(#rim)"/></svg>`;
+ return new Response(svg,{headers:{"Content-Type":"image/svg+xml; charset=utf-8","Cache-Control":"public, max-age=300","X-Content-Type-Options":"nosniff"}});
+}

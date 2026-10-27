@@ -1,0 +1,1 @@
+ALTER TABLE "analytics_events" ADD COLUMN "session_start" boolean DEFAULT false NOT NULL;

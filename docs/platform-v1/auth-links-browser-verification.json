@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "journeyId": "identity.password-reset",
+  "observedAt": "2026-10-19T16:57:04.768408+00:00",
+  "environment": "isolated-local-production-builds",
+  "status": "verified_local_functional_reset_human_completed",
+  "authority": "real-browser-observation",
+  "confidence": "high",
+  "freshUntil": "2026-10-20T16:57:04.768408+00:00",
+  "accepted": [
+    "Missing/malformed reset and invitation URLs show clear unavailable states without password inputs or raw schema messages",
+    "Expired real reset token is denied before fields appear; request-new-link navigation reaches the correct form",
+    "Valid disposable reset link displays exact New password/Confirm password accessible labels and separately described hints",
+    "Empty-field visibility toggles preserve the field, label and description; no password was entered",
+    "Actual API outage shows a focused error and retry; restored API succeeds and moves focus to the new-password input",
+    "Desktop and375/320px unavailable/valid states, spacing and viewport overflow checked",
+    "Disposed private fixture and421 original rows verified unchanged",
+    "Human submitted matching new-password fields; actual success screen, consumed token, zero active fixture sessions and return-to-sign-in navigation verified. Disposable fixture and exact local mail message removed;421 archive checksum unchanged."
+  ],
+  "api": "auth-links-api-verification.json",
+  "manualStep": {
+    "status": "completed_by_user",
+    "result": "Success heading and session-revocation message independently observed in the real browser; Sign in navigation verified. No new password was read or entered by the agent.",
+    "postResetChecks": {
+      "resetTokenConsumed": true,
+      "activeFixtureSessions": 0,
+      "newPasswordNotRead": true
+    },
+    "cleanup": {
+      "ownedDisposableAccountTokensAndOutboxRemoved": true,
+      "exactOneDisposableMailpitMessageRemoved": true,
+      "archiveRowsUnchanged": 421,
+      "archiveChecksumUnchanged": true
+    },
+    "presentationBoundary": "The human success capture predates the following cosmetic change. The new primary Sign in button/plain completion copy passes production build and four app typechecks; no second human success run or final visual acceptance of that changed success frame is claimed."
+  },
+  "captures": [
+    {
+      "privatePath": "/tmp/psf-auth-reset-unavailable-desktop.png",
+      "sha256": "9da61c26e60e9998eb82848ed27f058cd88de5b0499c95bddfba2c66dc9b7180"
+    },
+    {
+      "privatePath": "/tmp/psf-auth-invite-unavailable-final-320.png",
+      "sha256": "f4538d4b98a1efbe0df0ba36f2090d51432b781a967c4ac9df4923512bf2b44b"
+    },
+    {
+      "privatePath": "/tmp/psf-auth-reset-valid-final-320.png",
+      "sha256": "0c3781a7f03b9d54160272d5108a385687672d1d750c6b4f5e2f514c5cddd794"
+    },
+    {
+      "privatePath": "/tmp/psf-auth-reset-outage-final-320.png",
+      "sha256": "b06647103ba0bce51071b20454f28503fd8a4d05ec92c85d3bea309d5f6c38ad"
+    },
+    {
+      "privatePath": "/tmp/psf-auth-reset-recovered-final-320.png",
+      "sha256": "ec9c7ecfc04b4eac427768d2d2063ba9c61b3439ec0a9f78a15a7c3e4c366cb0"
+    },
+    {
+      "privatePath": "/tmp/psf-auth-final-accessible-labels.png",
+      "sha256": "f7f27700d1350413564e3106a1648e6d15d2b723593ea8ac6cd3b944ed46f0b2"
+    },
+    {
+      "privatePath": "/tmp/psf-password-reset-human-submitted-result.png",
+      "sha256": "22b561726ba0c48b99b3ec650f5e9ee83f1d6194002d909253712b01ce46f6e4"
+    },
+    {
+      "privatePath": "/tmp/psf-password-reset-return-signin.png",
+      "sha256": "5d07d10a16fe72c461c4e076bd580b7559f96d72e814dc5d0b325a51df700f53"
+    }
+  ],
+  "productionChanged": false,
+  "followupPresentation": {
+    "scope": "Match supplied recovery completion copy and primary action; reset handler, validation and security logic unchanged.",
+    "builds": {
+      "websiteProduction": true,
+      "fourAppTypechecks": true
+    },
+    "privateLogs": [
+      {
+        "path": "/tmp/psf-recovery-completion-production-build.log",
+        "sha256": "3d7205480c69d7d283a8705cf5d13e5d6b4129b9f4c27582ac62fb8aec3be82c"
+      },
+      {
+        "path": "/tmp/psf-recovery-completion-four-types.log",
+        "sha256": "d4d1ee0ecf79b2cf7e4c92b53f40086436325c97c9aaee9313459e3898db74e9"
+      },
+      {
+        "path": "/tmp/psf-reset-human-fixture-cleanup.log",
+        "sha256": "8b5825669d3474ee130602529dcb083539ab4586d75c8329e4d23dbd319d97de"
+      }
+    ],
+    "exactSuccessFrameVisualAcceptance": "Open after cosmetic change; functional human reset already passed."
+  },
+  "recoveryActionFollowup": "auth-entry-browser-verification.json"
+}

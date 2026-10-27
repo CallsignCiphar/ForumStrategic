@@ -47,5 +47,5 @@ export async function sendVerification(userId: string, email: string, name: stri
 export async function sendReset(userId: string, email: string) {
   const token = await issueToken(userId, "reset_password", 3_600_000);
   await queueEmail(email, "reset_password", "Reset your Pakistan Strategic Forum password",
-    `Someone asked to reset the password for this account.\n\nReset it here (valid for 1 hour):\n${PORTAL()}/reset?token=${token}\n\nIf this wasn’t you, you can ignore this email — your password won’t change.`);
+    `Someone asked to reset the password for this account.\n\nReset it here (valid for 1 hour):\n${(process.env.SITE_URL || "http://www.localhost:3001").replace(/\/$/, "")}/reset-password?token=${token}\n\nIf this wasn’t you, you can ignore this email — your password won’t change.`,undefined,{key:"password_reset",variables:{actionUrl:`${(process.env.SITE_URL || "http://www.localhost:3001").replace(/\/$/, "")}/reset-password?token=${token}`}});
 }

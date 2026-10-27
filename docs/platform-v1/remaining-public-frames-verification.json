@@ -1,0 +1,627 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "checkedAt": "2026-10-21T00:41:42.942773+00:00",
+  "freshUntil": "2026-10-22T00:41:42.942773+00:00",
+  "environment": "isolated-local production website and API; original archive plus owned synthetic publication fixtures",
+  "baseRevision": "0c1def67cdb1ee7b5709fd964af1bfd572e3ad98",
+  "acceptedFrames": [
+    "F-2392535c",
+    "F-ce112c56",
+    "F-a21ea7f2",
+    "F-e2de96e4",
+    "F-2ec72860",
+    "F-8aea75d3",
+    "F-54de841d",
+    "F-0c6aa9c8",
+    "F-2a4c0a8d",
+    "F-b044178b",
+    "F-5db3d639",
+    "F-916b7a28"
+  ],
+  "frames": [
+    {
+      "id": "F-2392535c",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Public ·__· Home.svg",
+        "sha256": "6aa9ccc1a8b595651d0068f2621c3a7635214ff8b50d5ab5e9e7ef5e3eb6acb5"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/319-home-accepted-1440.png",
+          "sha256": "4f859d0d1b11a7e6265ca85793d2cbb35932a63c6bbc5e4668439242b00e9e9b"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/319-home-accepted-768.png",
+          "sha256": "5651771fd7ec5e6163878d9e80ec2490dea4dc2a381ca3431611a5f7bf5c64a1"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/319-home-accepted-375.png",
+          "sha256": "54b6807345ab0810c1d030fb4426718cc293d2280b2d087c664c2a209ba695c6"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/319-home-accepted-320.png",
+          "sha256": "aa6eee445e8a02e4cddf4ff63c410d2572b7749077ab59caf1904ce60566babb"
+        }
+      ],
+      "verdict": "accepted_locally_with_documented_exceptions",
+      "story": "Actual leading analysis, newsroom, categories, latest reporting, coverage globe, topic/report/research sections and contribution/social/footer composition. Globe native pause/camera/filters are separately accepted in coverage evidence."
+    },
+    {
+      "id": "F-ce112c56",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Public ·__reports · report.svg",
+        "sha256": "3c8853c259d51314032e1303751fb23f4ae69c344001adcca815e742b40e7ded"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/333-reports-accepted-1440.png",
+          "sha256": "962ce12c457e78dfd98821d3fb815d082a2a5a5acdc078adfec80681f2a8334f"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/333-reports-accepted-768.png",
+          "sha256": "0e5f6a11ddc8f62c5741d51d115de5f6b54b01626399eae3ce9fe928b2d81902"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/333-reports-accepted-375.png",
+          "sha256": "1f2cc52990711e574f64d790f9b40f2eb68e4c8f5fdb440f70df36118399be32"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/333-reports-accepted-320.png",
+          "sha256": "4d5f0ab09e7b37151791a109eb780b56da5610d2caab3c1f5f0f6cd9dc48b1a4"
+        }
+      ],
+      "verdict": "accepted_locally_with_documented_exceptions",
+      "story": "Report hero has real featured PDF/read actions; Featured→Categories→Latest hierarchy, report labels, portrait cards and complete newest results including the single featured item."
+    },
+    {
+      "id": "F-a21ea7f2",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Public ·__reports__category__strategic-assessments · report.svg",
+        "sha256": "228507f7c2b143016cbd1e9ee9be098ccf85b87811b7be314ce760197977b0f7"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/307-report-category-final-1440.png",
+          "sha256": "2f7096f1eeb7b220a45ab215812f64a5fe568b6e8b06ecce2aef81d604e561b5"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/307-report-category-final-768.png",
+          "sha256": "984606c93ce496a3b2187609e9368c96164ee2fec3f3859896183102f49c3a10"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/307-report-category-final-375.png",
+          "sha256": "96ebe7c551028ceac66cbb05de98b9b2ec439ee3e53495f2d34a3f3432623cd8"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/307-report-category-final-320.png",
+          "sha256": "5904b888d6016c5e88a2709465cb128844660ee374e8dc93f350740910e5bdd2"
+        }
+      ],
+      "verdict": "accepted_locally_with_documented_exceptions",
+      "story": "Actual category breadcrumb/title and portrait featured report, category-scoped complete results/filtering, preserved original metadata/PDF actions; long local category names stress wrapping."
+    },
+    {
+      "id": "F-e2de96e4",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Public ·__research__papers · research.svg",
+        "sha256": "2b07beba78f8dbe789ad923ede41b4713a2dc9fd68f38775c047fbb2278574fe"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/306-research-library-final-1440.png",
+          "sha256": "2dbd09329e8e456eed23fa153eb05734d0000f819f7ad3a2d0f6ef1c64c37d3b"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/306-research-library-final-768.png",
+          "sha256": "ab522ce03e7625cf6789c96d1dfd1938374902cfd629a322656a293b82235a48"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/306-research-library-final-375.png",
+          "sha256": "1da732cd42f756006223a058b28eedf0428b779109faf523c89dafc9595a31a4"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/306-research-library-final-320.png",
+          "sha256": "f8e472e2e33daf1f57227a2ae9d301ebcea6b4ff87ff7512cdbe91e2253b6127"
+        }
+      ],
+      "verdict": "accepted_locally_with_documented_exceptions",
+      "story": "Real research library count and bounded featured abstract, complete newest results/filter controls, measured research-only ranking and working coverage-map entry."
+    },
+    {
+      "id": "F-2ec72860",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Public ·__research__category__research-papers · Research Papers.svg",
+        "sha256": "fe5e1a85aae97145834143a1d1cacfa002ddb62a780fd9b76f3d26628db02d1f"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/308-research-category-final-1440.png",
+          "sha256": "0f015296b30d7febe1647ef21bfed95cf23e233dfeca6bf55af5ab2976e14a31"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/308-research-category-final-768.png",
+          "sha256": "8327ba09bf3c7845d688fe8591b74438f5ad897d1882dc99111a7e7b4d98868b"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/308-research-category-final-375.png",
+          "sha256": "842e9c1f170ad912ff7c152eba07b578449b655574af63650df299ef9b8064ea"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/308-research-category-final-320.png",
+          "sha256": "0b9626ad68ab3b99134c6ce792c2960cc2cb55563e4c42c6cbf5feaf70ad5d97"
+        }
+      ],
+      "verdict": "accepted_locally_with_documented_exceptions",
+      "story": "Category-scoped real paper listing, actual category ranking computed before top-N limit, complete filters and source coverage sidebar."
+    },
+    {
+      "id": "F-8aea75d3",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Public ·__reports__maritime-domain-awareness · Report detail.svg",
+        "sha256": "29773903517f0c86c8ed0f31a1389dd7dedfddf59c9eba907a2ca621385c02ee"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/318-report-reader-accepted-1440.png",
+          "sha256": "6c0c857d2f856d4fd0aade417a0e8d3a36d769ba9125c090fad3916ec9afc622"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/318-report-reader-accepted-768.png",
+          "sha256": "c18b5b10ea0edc546d7e7b1aaeca0da6ce1500593804556bff576d2c3ea1706c"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/318-report-reader-accepted-375.png",
+          "sha256": "0f4e580c9f2ad102e693347abe64102f5575b7da45403cb6e0b9ece36169f7a7"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/318-report-reader-accepted-320.png",
+          "sha256": "8a452db7e1c0380b4bd33ed9a867f5dae419a0eb603bde2099fea5b4ae1306ef"
+        }
+      ],
+      "verdict": "accepted_locally_with_documented_exceptions",
+      "story": "Actual published report, number/category/date/length/PDF metadata, separate wide artwork and executive summary, numbered findings and all structural/metadata contents targets; native PDF and contents navigation."
+    },
+    {
+      "id": "F-54de841d",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Public ·__research__comparative-security-analysis · Research paper detail.svg",
+        "sha256": "d948362f934f84b16b00838634205e52e5d83588b8c5c8c0cd6fb59e2ccd275e"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/315-research-reader-accepted-1440.png",
+          "sha256": "9a4591d0dffcb1a79395eda0243d6120ab54f4096e83a537d021306fdd58159b"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/315-research-reader-accepted-768.png",
+          "sha256": "3dfaabf0a1ecdccb5d78ed49ffa30cad2c49924c8b9a65bf85b9b351eea23f02"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/315-research-reader-accepted-375.png",
+          "sha256": "3c451757024a1659e13653c1513aca1a2f11cb878eafec42f78d81b4242e0af7"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/315-research-reader-accepted-320.png",
+          "sha256": "bfcbdc3c107696c02de5c85d134fb73219a13ea7b5d7ab4b658d3b8ac9a5eb84"
+        }
+      ],
+      "verdict": "accepted_locally_with_documented_exceptions",
+      "story": "Actual reviewed research with bounded standfirst/full abstract, optional cover truthfully absent, received/accepted dates, keywords/authors, structured manuscript, references/statements/peer-review details and complete responsive contents; specific citation/copy actions."
+    },
+    {
+      "id": "F-0c6aa9c8",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Public ·__newsroom · Newsroom.svg",
+        "sha256": "51cadea4863966f83364f3de823b4349393b2213784df1fe744fd2035ea58ee3"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/312-newsroom-final-1440.png",
+          "sha256": "7025f8cf533a892b6095f5891045245644fcf5f2108e91610dadf27eed9909b0"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/312-newsroom-final-768.png",
+          "sha256": "5f75aff3ec7a61492a40f3f3f165b2057ef1b9c70769bfec22f4fde3557fc6b2"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/312-newsroom-final-375.png",
+          "sha256": "8533edd2f95559e9fce781db88d4900532da7ccd74c577252b1eb6789fb57905"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/312-newsroom-final-320.png",
+          "sha256": "c1f662b7fdc234b636bce6433153dc581bdb5feca0aa69b75ed8f0feae4c4cb0"
+        }
+      ],
+      "verdict": "accepted_locally_with_documented_exceptions",
+      "story": "Source white heading, actual last update and stream/filter controls, measured weekly regional totals and coverage context; native empty filter/reset and real sharing."
+    },
+    {
+      "id": "F-2a4c0a8d",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Public ·__newsroom__001-evidence · How to assess open-source evidence.svg",
+        "sha256": "bc8d15c1908d6d08b0f48e64beddb44416df67f2d7f82a99557d66b619fff7cc"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/334-newsroom-detail-accepted-1440.png",
+          "sha256": "78b61e22d08964d3a8724f3a06135b60615b03a444e2aa0053964f3d558a7f4b"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/334-newsroom-detail-accepted-768.png",
+          "sha256": "eb2f9c1528f44f2ae44d2e5a91433853ebf7c5c3d96eadf7127808c9ea72d99c"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/334-newsroom-detail-accepted-375.png",
+          "sha256": "8365f43b4e8bfb006d72e2aa0807113ede68e8ad3a4b8202ea6bde48828e0851"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/334-newsroom-detail-accepted-320.png",
+          "sha256": "c20c23c2bdb30685411cf1cf062f7a77001164c89a3570865e47d61d429cc22d"
+        }
+      ],
+      "verdict": "accepted_locally_with_documented_exceptions",
+      "story": "One authoritative update, actual time/source/share, related real country coverage with correct publication-family labels and independent weekly region totals including the current update."
+    },
+    {
+      "id": "F-b044178b",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Public ·__maintenance · Maintenance.svg",
+        "sha256": "971c554c032a15fd64afce80868edfbcdad8545d6688793e36512498b105319f"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/335-maintenance-accepted-1440.png",
+          "sha256": "ec19d12e43bedf23596e125e607a5667362b717ae7d984a41b5e90fae3adc765"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/335-maintenance-accepted-768.png",
+          "sha256": "4c9f45f3ac105fd5431e3be9b297e2068760b241345dae2d54b9da46989d5cce"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/335-maintenance-accepted-375.png",
+          "sha256": "5eb45714f8e6f3a19aee8530139ff3ea28b3f4dbf08cf5b9c9582b64e8f9cfde"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/335-maintenance-accepted-320.png",
+          "sha256": "2b5b3ff0eb087e367127d63da0e913266fe4c50f0a7f85e3ea7f76f14e2b6a44"
+        }
+      ],
+      "verdict": "accepted_locally_with_documented_exceptions",
+      "story": "Real API outage yields503/noindex, shared publication shell and measured-free emergency copy; actual retry restores the originally requested page after API recovery."
+    },
+    {
+      "id": "F-5db3d639",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Public ·__500 · 500.svg",
+        "sha256": "fe1138bbdff6440c6a2efaef8250200789139b4fa7fe3fdaa5f419f47ebb1d6a"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/338-error-stable-1440.png",
+          "sha256": "be2cf3707dc452f746b7bd9be1914993cc24f649a57610fcf592151cf5cf5084"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/338-error-stable-768.png",
+          "sha256": "58d9aa28ffdb5f8545d964257cbb361cfb1f34bf16e504f206a7788a60643e78"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/338-error-stable-375.png",
+          "sha256": "00f17c965e249c79cb6303a9540a53e414d2c86ba3241be1a21823faf38edc0f"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/338-error-stable-320.png",
+          "sha256": "e3d63ad81a3b0251a7817f15ebfecec56cb17dd7745ecedebe035517e7b46ae0"
+        }
+      ],
+      "verdict": "accepted_locally_with_documented_exceptions",
+      "story": "Actual publication-read failure triggers the Next error boundary, preserves the shell, focuses a heading without clipping its eyebrow and native retry restores research. Settled screenshots are dimension-verified."
+    },
+    {
+      "id": "F-916b7a28",
+      "reference": {
+        "path": "reviews/figma-reference-exports/Public ·__410 · 410.svg",
+        "sha256": "a18b786810ac3dd743a050242ecccc0996a10beaaade4a6358099e3f2c292fb3"
+      },
+      "visualEvidence": [
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/337-gone-accepted-1440.png",
+          "sha256": "d18680dde8308dd46491de5e4c006c05e6ba1d177a19c142dd27c0bce1f0afff"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/337-gone-accepted-768.png",
+          "sha256": "e51457a383b8c8d3ca2f947eb624fa406bba7ec7d6d24cf3229ff634ecbdf2f1"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/337-gone-accepted-375.png",
+          "sha256": "0689b5a84ae738c79f4c3bec02c7786a120fa19c0301e74b42e28d5bd50fe4b8"
+        },
+        {
+          "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/337-gone-accepted-320.png",
+          "sha256": "792738711651c12c57e9c120e4b24bbafff807498a998c4123f809964018c534"
+        }
+      ],
+      "verdict": "accepted_locally_with_documented_exceptions",
+      "story": "Actually unavailable owned publication returns410/noindex, hides the original body and retains shared navigation/recovery actions; synthetic state restored afterward."
+    }
+  ],
+  "sourceFiles": [
+    {
+      "path": "backend/src/server/readership.ts",
+      "sha256": "03def8239f57d95b456d6e29401f3e403754cfbc4463ea2e312074e754ea0734"
+    },
+    {
+      "path": "backend/src/app/v1/most-read/route.ts",
+      "sha256": "aee51e3666083ecd4985163c19e00f0779be931e44561be202d21b27c7201d0d"
+    },
+    {
+      "path": "frontend/src/lib/api.ts",
+      "sha256": "7700c5301476e083a3807dc5ada1abd8ae7205adafb5821ff1e3d2be619dd850"
+    },
+    {
+      "path": "frontend/src/components/PublicBrowse.tsx",
+      "sha256": "03a4d354ce43928f1e341fa0ce7f7c868aebdc1571934774d556cbea041e349e"
+    },
+    {
+      "path": "frontend/src/components/BrowseFilters.tsx",
+      "sha256": "23ea8c6116e94e5c71916e440284dc7ee0e0ceaa29479e8c3b4988a20b343ab5"
+    },
+    {
+      "path": "frontend/src/components/CoverageMapLink.tsx",
+      "sha256": "ab0efd2776061a21823a3359686ea337e1d08597a0f78e532a36f945537c9ea9"
+    },
+    {
+      "path": "frontend/src/components/SectionCategoryView.tsx",
+      "sha256": "7db111790a479bf7711280f913201fb2e71b18eeb17159720f72297f9f3be4ca"
+    },
+    {
+      "path": "frontend/src/components/PageParts.tsx",
+      "sha256": "967b39e855dcab5c78f054ae6d9081d5990df04a07c1a12077ad594df5091b67"
+    },
+    {
+      "path": "frontend/src/components/ArticleReader.tsx",
+      "sha256": "39c942b7b23887655f8ae6a0bd3e16be724a177142c1b1566adeb1fcef986bed"
+    },
+    {
+      "path": "frontend/src/components/CitationMenu.tsx",
+      "sha256": "cc997ff7cb6d14d0a318773fd58581e5850dc00153cdd206db5b2eb3eeb440f8"
+    },
+    {
+      "path": "frontend/src/components/PublicationDetails.tsx",
+      "sha256": "78ba48b69c02a3a449cf7cedda53da2cf7e0b59285f9258474e6f0b9578239e8"
+    },
+    {
+      "path": "frontend/src/components/PublicationSources.tsx",
+      "sha256": "d61664187a448248d726c8ca68555ad936ac15cf23fc56b5156942164db1615e"
+    },
+    {
+      "path": "frontend/src/components/PublicationError.tsx",
+      "sha256": "e5a79fd603dc63c8f0ce64cfffad5a4106b54417c0a87309a6b49e137c2c402b"
+    },
+    {
+      "path": "frontend/src/components/PublicationShell.tsx",
+      "sha256": "101f9466ed167b887f6bae4dac12397b5ab6faaddf3cc8622b33399b370b300a"
+    },
+    {
+      "path": "frontend/src/components/Footer.tsx",
+      "sha256": "7aa2c849c2a9aa7e29e496ac83d093525692b96aebac0b8c40c678f307624b9a"
+    },
+    {
+      "path": "frontend/src/components/newsroom/NewsroomRegions.tsx",
+      "sha256": "be501d5286698c75fea69db3011b8947ca8bc97784a44db8da65809fd36d1a5f"
+    },
+    {
+      "path": "frontend/src/app/(publication)/reports/page.tsx",
+      "sha256": "ab71e1e8c49224ec345ca332825c108fbbfe4f12f66968e173758d7c7d3e5ce1"
+    },
+    {
+      "path": "frontend/src/app/(publication)/research/papers/page.tsx",
+      "sha256": "8f692de1e4217fe748cf0a4e6efd0343d9d1e01efd399c25fa310690a435e6a2"
+    },
+    {
+      "path": "frontend/src/app/(publication)/research/[slug]/page.tsx",
+      "sha256": "8153255ee3f98f53a09d8c5d3e51a235304f4f3008f62cd2b2913f6728ba3fed"
+    },
+    {
+      "path": "frontend/src/app/(publication)/research/research.css",
+      "sha256": "2d6a3cd05986de20d856f86ba4bd2b6ac194e85cc92873db6e976dc65c9685cb"
+    },
+    {
+      "path": "frontend/src/app/(publication)/newsroom/page.tsx",
+      "sha256": "eb02a309e736fcbd980bd6b42eaa570d0c75b48c5d62929040b92d8cd6605dde"
+    },
+    {
+      "path": "frontend/src/app/(publication)/newsroom/[slug]/page.tsx",
+      "sha256": "55adf7b98fa6cebd573acd38036be9db8fa3f02edbf9549153027346ceddc094"
+    },
+    {
+      "path": "frontend/src/app/maintenance/page.tsx",
+      "sha256": "1c176a54ac5a02607e4d889e92c387019bf0d63439582c51793b1ee446325571"
+    },
+    {
+      "path": "frontend/src/app/maintenance/maintenance.css",
+      "sha256": "0d4a3487a378f3d7694ca355555ab52366b4a6c26c3a94d421eb6226c5ca31ed"
+    },
+    {
+      "path": "frontend/src/styles/publication.css",
+      "sha256": "e7b490aba973d2b35a59ec654b5d5a14a9b2dce111a73db6bf0f7329454bc622"
+    },
+    {
+      "path": "frontend/src/styles/newsroom.css",
+      "sha256": "94c75bc73cf3d54b03d24d2435d58ee0209ab7385671ba953b8d010efc0de49a"
+    }
+  ],
+  "additionalProof": [
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/public-library-native-filter-proof.json",
+      "sha256": "d8f326cdbb724ff33a00b857ee633b3076e816f8a7b1f701731baf7e32de943a"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/report-native-download-proof.json",
+      "sha256": "69674094a9820c61eff35e65bd3b768126c0c6b99c422e9e434cf51a6b3dbd50"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/paper-native-citation-proof.json",
+      "sha256": "1a7f7e07e21eef61635916507fc0032bd9bb20c2a141a8b75198bcbec9b25a80"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/paper-contents-native-proof.json",
+      "sha256": "106fd47dc58bf306ced01f1fba10d27e0f88c91d6f0e5317a05f45982d8c2255"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/report-contents-final-proof.json",
+      "sha256": "3c14e38487ee6bc270235871c6dfc37905f191b86c1e3bb851d3603faa95173d"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/newsroom-native-copy-proof.json",
+      "sha256": "149649dbc30e0c8321d98304d77aefc4a1f4e09b267a1895d9ac1993ac7a3ade"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/maintenance-shared-shell-recovery-proof.json",
+      "sha256": "05efdf83e7e7c766448e08f19e3118da905db21637f4846d1eeb20180589a8e7"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/server-error-final-recovery-proof.json",
+      "sha256": "0afb2ab5708257dfc2358d3c85d1eb31f8948ab2deb6a18f6cffb535e0bfdbd8"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/server-error-focus-final-proof.json",
+      "sha256": "4c1cd8bcf54aaa30dc26707a65b5e9cf1cfef024def42e326cc6177639bcc9fa"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/gone-http-proof.json",
+      "sha256": "9c4b79a890aa8c8fa652ab7425de06dd8bb87c255fa63d27aa442cfb7a402d45"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/review-upload-guard-proof.json",
+      "sha256": "a83fddc1fabba207615de18377979c1b0e5089e102cc80dea6e92570309b99a4"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/review-upload-cancel-proof.json",
+      "sha256": "8ae5284755afc5dfe9832594f3e5e2b84dc45d03d7e2f77f99e3765e6fdb0575"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/research-upload-guard-proof.json",
+      "sha256": "a6dbf6a4484f9472c0f6acfc3d9021d9995d3a46c5d0afa74af898a009f42c6b"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/320-home-coverage-320.png",
+      "sha256": "2c78e76829e101fc8aee011a074f69abbe4163d8b32c1aea4545e90dcf979773"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/321-home-reports-320.png",
+      "sha256": "3ddee8a7df55807b13f9e5892466c72024caa3d5540f03f59687cdf3d3199186"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/322-home-process-320.png",
+      "sha256": "7fafa2090b0ee0972047a56073dfe1e1b2824c04a0e08f17cf0b14986f6fa6a3"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/324-home-contribute-320.png",
+      "sha256": "41dc286e0e41606c75e3571d26c96e204d1bb06d12fac5688ec4dc38d74cf309"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/325-home-footer-320.png",
+      "sha256": "a0d12a45cde4678136010533224b0a8b140fa04a7cf19792915410a1f6b67c60"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/326-home-coverage-1440.png",
+      "sha256": "8ddf6d9f8177fec47421a5ef4556437bb36746bafcb396ae872643f23566257f"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/327-home-process-1440.png",
+      "sha256": "75d81704f0c24cb9bf5b1a9fcc3ec49bdf4b2c1266dfc40fdaf99b5be1f7762a"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/316-paper-citation-320.png",
+      "sha256": "0bba5770715686c543d8431c9acf94728a5669d9ee75d99b03663f02bb1c010c"
+    },
+    {
+      "path": "reviews/ui-audit-2026-10-20/remaining-frame-pass/317-paper-keywords-anchor-320.png",
+      "sha256": "1c94865d182fd6761861fc2559351f401a7b57a6af25b3be12237f3d6c54f136"
+    },
+    {
+      "path": "docs/platform-v1/publication-reading-http-verification.json",
+      "sha256": "d3c099862ea973cbce43f7fd9f96f203fa3ae54029673789aa34c7f5b74c7fbf"
+    },
+    {
+      "path": "docs/platform-v1/most-read-scope-verification.json",
+      "sha256": "7eacde8ff2ce96ba2503aa22f95168a2da05d5bacbb57259e465462cccef15e0"
+    },
+    {
+      "path": "docs/platform-v1/submission-reference-verification.json",
+      "sha256": "52a381e98eed4462a161df8e213997d8b48d1406b3c800f425cb43699049282d"
+    },
+    {
+      "path": "docs/platform-v1/private-reader-design-api-verification.json",
+      "sha256": "820838f9494e4bc734f8f8f40381913279cb51e06a33c70c38a7cb2727b3d093"
+    },
+    {
+      "path": "docs/platform-v1/submission-receipts-api-verification.json",
+      "sha256": "d4b51edc67581678671b7ffcf2a14a7e18ad7b0507bd15c3b4cd49ef0485c65c"
+    },
+    {
+      "path": "docs/platform-v1/remaining-coverage-frames-verification.json",
+      "sha256": "ea3344b4eea97d281d10eb4d580cce60e6dce1ace38a17d41d58adc569c45ccd"
+    },
+    {
+      "path": "docs/platform-v1/research-public-fixture-cleanup-verification.json",
+      "sha256": "8ff67fb4b911c409bc6ae191992b70586481d5e7c069e69c37a5de91f1a6788b"
+    }
+  ],
+  "viewports": [
+    [
+      1440,
+      1024
+    ],
+    [
+      768,
+      1024
+    ],
+    [
+      375,
+      844
+    ],
+    [
+      320,
+      500
+    ]
+  ],
+  "browser": "Native in-app WebKit, actual DOM viewport/input; screenshots privately inspected and image dimensions verified",
+  "exceptions": [
+    "Use actual published content, original dates, available artwork, current taxonomy and measured totals; no fictional source data or unconfigured third-party accounts. Solid artwork and long category names belong only to removable local synthetic fixtures.",
+    "The existing interactive blue coverage globe is explicitly retained by the owner; library/sidebar map uses its local preview and links to the actual interactive map. No invented plotted counts.",
+    "The homepage omits unavailable statistics/ad placements rather than reproducing sample numbers. Existing verified data and explicit CMS wording remain authoritative.",
+    "Newsroom detail presents a single authoritative update plus real other/related coverage; repeated sample feed items from the design are not duplicated as factual reporting.",
+    "Failure-screen CMS emergency wording/actions are preserved truthfully; maintenance uses retry/staff access rather than links that would only repeat the outage. No unknown public manuscript/article is served from stale data.",
+    "Touch targets remain at least44px on phone/tablet; compact40px desktop actions follow the desktop source scale. Complete original report/paper content remains below the bounded standfirst.",
+    "Rejected329/331/336 resized error artifacts are excluded from visual acceptance;338 settled captures have the exact required dimensions. Browser fullscreen physical rendering remains a separate gate.",
+    "DF77 private-upload in-flight native cancellation/retry guards and DF78 future-only ART/REP/RES references are verified with their stated separate proofs; earlier stored references are not renumbered.",
+    "Owned fixtures are pending exact cleanup at receipt creation; this does not claim staging, real provider delivery, human final legal actions or production launch."
+  ],
+  "verification": {
+    "renderedPublicationHttp": 98,
+    "rankingScopeApi": 77,
+    "newReferenceApi": 27,
+    "privateReaderHttp": 45,
+    "protectedReceiptHttp": 82,
+    "allFourTypechecks": true,
+    "websiteProductionBuild": true,
+    "apiProductionBuild": true,
+    "nativeFileGuardCancelRetry": true,
+    "nativeCitationCopyDownload": true,
+    "realOutageRetry": true,
+    "realGoneHttp": 410,
+    "archiveRows": 421,
+    "archiveChecksum": "21dcaaaa3dc99f3940f35f8deb3b2297"
+  },
+  "productionChanged": false,
+  "indexingEnabled": false,
+  "previewEnabled": false,
+  "followUps": [
+    {
+      "at": "2026-10-21T01:06:19.929968+00:00",
+      "scope": "DF77 in-flight attachment guard and DF78 future references pass separately; current normal source layout remains accepted. Private-upload guard native cancellation/retry proofs and27 reference API checks are in remaining-public-frames-verification.json. Research/public fixture and the two exact notification fixture generations have been removed; application fixtures remain for the next scoped checks."
+    }
+  ]
+}

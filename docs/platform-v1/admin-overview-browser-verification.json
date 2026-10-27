@@ -1,0 +1,46 @@
+{
+  "checkedAt": "2026-10-18T17:12:08.752556+00:00",
+  "passed": true,
+  "environment": "local production builds, www.localhost:3001 + API4000",
+  "viewports": [
+    [
+      1440,
+      1000
+    ],
+    [
+      375,
+      844
+    ],
+    [
+      320,
+      500
+    ]
+  ],
+  "checks": [
+    "Desktop overview dates share an aligned row with 20px gaps and a separate explanatory line.",
+    "320px topbar controls remain44px; quick-create popup stays within viewport and focuses the first action.",
+    "ID-card quick-create opens again after cancellation on the same route; creation query is consumed.",
+    "Global search returns grouped authorized results and preserves the query on View all.",
+    "Restricted article viewer has no Create/user/traffic controls; direct users URL is denied.",
+    "Workspace/account menus wrap focus, close with Escape and restore focus; phone navigation has a reachable bottom Close action.",
+    "Saved views retain filters, visible columns and25/50/100paging; account link restores100 actual rows.",
+    "Saved-view offline retry preserves the name; conflict recovery preserves edits until explicitly reloaded.",
+    "Right filter drawer preserves presentation parameters, closes after Apply and has visible48px footer actions at320x500.",
+    "Selected CSV download returns25 filtered article rows and matches their visible columns.",
+    "Export cancellation while blocked behind a local database lock preserves selection and restores focus; retry downloads exactly one selected page record.",
+    "CSV parsing confirms Record ID/Page/Status only for the selected Privacy page.",
+    "Page/video/card/tag tables retain record actions; checkbox column is52px rather than inheriting the older record-column minimum.",
+    "Table scroll region is keyboard focusable; PageDown scrolls content295px while headers stay aligned with its top.",
+    "Body width305 at320 and360 at375; wide tables scroll within their own region.",
+    "Page filters, column controls, video hidden/unavailable filter, disabled sync explanation and empty state checked.",
+    "Activity-log IP search displays that it is excluded from saved views.",
+    "Latest browser console contains no errors."
+  ],
+  "fixturesCleaned": true,
+  "archiveChecksumUnchanged": true,
+  "productionChanged": false,
+  "remaining": [
+    "Whole-platform Figma/cross-browser/user-story acceptance Q01-Q03",
+    "Media inventory E02 and module-specific user/content bulk actions I04/E09"
+  ]
+}

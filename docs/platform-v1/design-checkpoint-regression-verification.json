@@ -1,0 +1,185 @@
+{
+  "checkedAt": "2026-10-20T21:45:18.340401+00:00",
+  "passed": true,
+  "scope": "Local production-mode API and website; serial disposable fixtures",
+  "suites": [
+    {
+      "suite": "platform-most-read-scope-api",
+      "passed": true,
+      "exitCode": 0,
+      "localLog": "/tmp/psf-checkpoint-platform-most-read-scope-api.log",
+      "result": {
+        "passed": true,
+        "checks": 37,
+        "archiveRows": 421,
+        "archiveChecksumUnchanged": true
+      }
+    },
+    {
+      "suite": "platform-analytics-design-api",
+      "passed": true,
+      "exitCode": 0,
+      "localLog": "/tmp/psf-checkpoint-platform-analytics-design-api.log",
+      "result": {
+        "passed": true,
+        "checks": 71,
+        "archiveRows": 421,
+        "archiveChecksumUnchanged": true
+      }
+    },
+    {
+      "suite": "platform-contributor-design-api",
+      "passed": true,
+      "exitCode": 0,
+      "localLog": "/tmp/psf-checkpoint-platform-contributor-design-api.log",
+      "result": {
+        "passed": true,
+        "checks": 73,
+        "archiveRows": 421,
+        "archiveChecksumUnchanged": true
+      }
+    },
+    {
+      "suite": "platform-submission-list-design-api",
+      "passed": true,
+      "exitCode": 0,
+      "localLog": "/tmp/psf-checkpoint-platform-submission-list-design-api.log",
+      "result": {
+        "passed": true,
+        "checks": 94,
+        "archiveRows": 421,
+        "archiveChecksumUnchanged": true
+      }
+    },
+    {
+      "suite": "platform-private-reader-design-api",
+      "passed": true,
+      "exitCode": 0,
+      "localLog": "/tmp/psf-private-reader-authority-final-api.log",
+      "result": {
+        "passed": true,
+        "checks": 43,
+        "archiveRows": 421,
+        "archiveChecksumUnchanged": true
+      },
+      "followUp": "Controlled authority-lock session revocation after initial author read also passes"
+    },
+    {
+      "suite": "platform-coverage-api",
+      "passed": true,
+      "exitCode": 0,
+      "localLog": "/tmp/psf-checkpoint-platform-coverage-api.log",
+      "result": {
+        "passed": true,
+        "checks": 110,
+        "archiveChecksumUnchanged": true
+      }
+    },
+    {
+      "suite": "platform-readership-api",
+      "passed": true,
+      "exitCode": 0,
+      "localLog": "/tmp/psf-checkpoint-platform-readership-api.log",
+      "result": {
+        "passed": true,
+        "checks": 266,
+        "archiveChecksumUnchanged": true
+      }
+    },
+    {
+      "suite": "platform-editorial-api",
+      "passed": true,
+      "exitCode": 0,
+      "localLog": "/tmp/psf-checkpoint-platform-editorial-api.log",
+      "result": {
+        "passed": 92,
+        "archiveRows": 421,
+        "archiveChecksumUnchanged": true
+      }
+    },
+    {
+      "suite": "platform-editorial-preview-api",
+      "passed": true,
+      "exitCode": 0,
+      "localLog": "/tmp/psf-checkpoint-platform-editorial-preview-api.log",
+      "result": {
+        "passed": 124,
+        "archiveRows": 421,
+        "archiveChecksumUnchanged": true
+      }
+    },
+    {
+      "suite": "platform-editor-metadata-api",
+      "passed": true,
+      "exitCode": 0,
+      "localLog": "/tmp/psf-checkpoint-platform-editor-metadata-api.log",
+      "result": {
+        "passed": true,
+        "checks": 134,
+        "archiveRows": 421,
+        "archiveUnchanged": true
+      }
+    },
+    {
+      "suite": "platform-rich-editor-api",
+      "passed": true,
+      "exitCode": 0,
+      "localLog": "/tmp/psf-checkpoint-platform-rich-editor-api.log",
+      "result": {
+        "passed": 62,
+        "archiveRows": 421,
+        "archiveChecksumUnchanged": true
+      }
+    },
+    {
+      "suite": "platform-publication-updates-api",
+      "passed": true,
+      "exitCode": 0,
+      "localLog": "/tmp/psf-checkpoint-platform-publication-updates-api.log",
+      "result": {
+        "checks": 147,
+        "archiveRows": 421,
+        "archiveChecksumUnchanged": true
+      }
+    },
+    {
+      "suite": "platform-public-browse-api",
+      "passed": true,
+      "exitCode": 0,
+      "localLog": "/tmp/psf-checkpoint-platform-public-browse-api.log",
+      "result": {
+        "passed": true,
+        "checks": 95,
+        "archiveChecksumUnchanged": true
+      }
+    },
+    {
+      "suite": "platform-security-headers",
+      "passed": true,
+      "exitCode": 0,
+      "localLog": "/tmp/psf-checkpoint-platform-security-headers.log",
+      "result": {
+        "passed": true,
+        "checks": 269
+      }
+    }
+  ],
+  "productionChanged": false,
+  "indexingEnabled": false,
+  "previewEnabled": false,
+  "allFourTypechecks": true,
+  "websiteProductionBuild": true,
+  "sharedUnitChecks": {
+    "analyticsSummaryAndGeometry": 62,
+    "publicProfileProjection": 30,
+    "richEditorStructures": 88
+  },
+  "cleanupReceipt": "design-checkpoint-cleanup-verification.json",
+  "staticChecks": {
+    "releaseControlAndEvidenceTests": 13,
+    "uiWorkflowTests": 9,
+    "requestBodyChecks": 12,
+    "sourceCredentialArtifactBoundary": true,
+    "gitDiffCheck": true
+  }
+}

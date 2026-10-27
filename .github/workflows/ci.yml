@@ -9,20 +9,29 @@ permissions:
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
-env:
-  # Legacy static builds require a public API. Compile against empty local data, never the VPS.
-  PSF_CI_PUBLIC_BUILD_API: >-
-    import {createServer} from 'node:http'; createServer((req,res)=>{const path=new URL(req.url,'http://localhost').pathname;if(req.method!=='GET'||!['/v1/articles','/v1/topics'].includes(path)){res.writeHead(404);res.end();return;}res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify({items:[],total:0,page:1,pageSize:50,totalPages:0}));}).listen(Number(process.env.PSF_CI_BUILD_API_PORT||4000),'127.0.0.1');
 jobs:
   verify:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: psf_owner
+          POSTGRES_PASSWORD: ci-disposable-owner-only
+          POSTGRES_DB: postgres
+        ports: ['5433:5432']
+        options: >-
+          --health-cmd "pg_isready -U psf_owner -d postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 12
     env:
       NEXT_TELEMETRY_DISABLED: '1'
       ALLOW_INDEXING: 'false'
       NEXT_PUBLIC_SHOW_PREVIEW: 'false'
       SITE_URL: http://www.localhost:3001
       API_URL: http://127.0.0.1:4000
+      DATABASE_OWNER_URL: postgres://psf_owner:ci-disposable-owner-only@127.0.0.1:5433/postgres
+      DATABASE_URL: postgres://psf_app:ci-disposable-app-only@127.0.0.1:5433/postgres
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -38,19 +47,21 @@ jobs:
         run: pnpm audit --audit-level high
       - name: Secret and artifact boundary
         run: python3 deploy/ci/source-boundary.py
-      # This default-branch bootstrap contains only the deployed legacy app and release controls.
-      # The replacement PR adds fresh-schema, archive and application acceptance; it is not merged here.
-      - name: Existing workflow and release-control checks
+      - name: Unit and release-control checks
         run: |
-          node --import ./backend/node_modules/tsx/dist/loader.mjs --test tests/ui-workflows.test.ts
-          node --test tests/coolify-release.test.mjs
-          for script in deploy/coolify/*.mjs deploy/lighthouse/*.mjs deploy/lighthouse/*.cjs; do node --check "$script"; done
-      - name: Start empty local public build fixture
-        run: node --input-type=module -e "$PSF_CI_PUBLIC_BUILD_API" > "$RUNNER_TEMP/psf-build-api.log" 2>&1 &
+          node --import ./backend/node_modules/tsx/dist/loader.mjs --test tests/ui-workflows.test.ts tests/platform-seo.test.ts
+          node --import ./backend/node_modules/tsx/dist/loader.mjs tests/platform-request-body.mts
+          node --import ./backend/node_modules/tsx/dist/loader.mjs tests/platform-profile-live-preview.mts
+          node --import ./backend/node_modules/tsx/dist/loader.mjs tests/platform-analytics-summary.mts
+          node --test tests/coolify-release.test.mjs tests/platform-evidence.test.mjs
+      - name: Isolated staging database bootstrap
+        run: node tests/platform-staging-bootstrap.mjs
       - name: Build every app
         run: pnpm build
       - name: Typecheck every app
         run: pnpm typecheck
+      - name: Fresh migrations and production API boundaries
+        run: node --import ./backend/node_modules/tsx/dist/loader.mjs tests/platform-ci.mts
   containers:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -62,17 +73,11 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
-      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
-        with:
-          node-version: '22'
-      - name: Start empty local public build fixture
-        if: matrix.app == 'frontend'
-        run: node --input-type=module -e "$PSF_CI_PUBLIC_BUILD_API" > "$RUNNER_TEMP/psf-build-api.log" 2>&1 &
       - name: Build deployable image without pushing
         env:
           APP: ${{ matrix.app }}
         run: >-
-          docker build --network host --build-arg API_URL=http://127.0.0.1:4000 --file "deploy/$APP.Dockerfile" --tag "psf-ci:$APP"
+          docker build --file "deploy/$APP.Dockerfile" --tag "psf-ci:$APP"
           --build-arg ALLOW_INDEXING=false --build-arg NEXT_PUBLIC_SHOW_PREVIEW=false
           --build-arg SITE_URL=https://www.forumstrategic.com
           --build-arg NEXT_PUBLIC_SITE_URL=https://www.forumstrategic.com

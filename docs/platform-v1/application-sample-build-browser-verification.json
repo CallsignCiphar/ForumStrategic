@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "journeyId": "identity.application-writing-sample",
+  "observedAt": "2026-10-19T16:57:04.768408+00:00",
+  "freshUntil": "2026-10-20T16:02:57.807522+00:00",
+  "environment": "isolated-local-production-builds",
+  "status": "implemented-and-scoped-desktop-phone-verified",
+  "sourceReference": "Supplied FRD9.6–9.8 and exact exported Figma article/research/submitted vectors; protected ID retention remains the implemented30-day rule, no unsupported3–5-day service promise.",
+  "apiAcceptance": {
+    "evidence": "application-sample-api-verification.json",
+    "passed": true,
+    "checks": 109,
+    "scanner": "real local ClamAV"
+  },
+  "regressions": {
+    "applicationReview": 93,
+    "documents": 106,
+    "additionalRoles": 60,
+    "securityHeaders": 268,
+    "legalAcceptanceVersions": 132,
+    "freshDatabaseChecks": 69,
+    "migrations": 66,
+    "renderedTemplates": 22,
+    "documentBodyChecks": 539
+  },
+  "desktopAccepted": [
+    "Article sample saves and reloads through the existing scanned private-file pipeline; application submit becomes read-only and reaches the dedicated confirmation.",
+    "URL add/remove controls preserve values, enforce3 entries, focus added/remaining rows, and protect unsaved navigation.",
+    "640px About/confirmation card, separate progress, green role eyebrow, white bordered24px serif name summary,124px textareas and112px accessible native upload zone.",
+    "Research graduation uses the specified3 radio choices and native year picker; each radio label has a44px target, professional hides year/registration and toggling back preserves unsaved values.",
+    "A future enrolled year is retained internally but renders an empty required picker after switching to graduated; completed-year options end at the current year. Save and real reload retain2024 and existing registration/profile URLs.",
+    "Staff review shows current readable expertise while stored keys are retained, writing sample opens in the sandboxed native PDF viewer, and a reviewer without decision permission has no decision control.",
+    "Actual invalid MFA entry receives aria-invalid, described/focused feedback and the intended error border/background; valid existing MFA completes protected staff login.",
+    "Confirmation has no stepper or withdrawal action; its status button opens the owned read-only application workspace.",
+    "Navigating a signed-in research applicant to /join/article redirects to their owned research application and exposes no new-password form."
+  ],
+  "remaining": [
+    "Actual OS/browser selection of a local upload remains blocked by extension file access. Native file-input focus/zone and remove/reload are browser verified; real PDF/DOCX upload/scan/malicious rejection/private serving are API verified.",
+    "Human reset passed; separate signup/new-credential/OTP/terms browser story remains.",
+    "Graduated/professional exact reference comparison now accepted locally with documented exceptions; see research-application-variants-verification.json. Other individual Figma states, physical-device/assistive-technology, performance and provider/staging/operations gates remain."
+  ],
+  "fixtures": {
+    "applicationBrowserFixture": "removed after final desktop/phone acceptance; owned test users/files/messages only",
+    "apiFixturesCleaned": true,
+    "originalArchiveRowsUnchanged": 421,
+    "originalArchiveChecksumUnchanged": true,
+    "applicationBrowserFixtureCleaned": true
+  },
+  "builds": {
+    "fourAppTypechecks": true,
+    "apiProductionBuild": true,
+    "websiteProductionBuild": true,
+    "noNewMigration": true
+  },
+  "privateLogs": [
+    {
+      "path": "/tmp/psf-application-context-api-build.log",
+      "sha256": "bd97ae88f7e3449327c597f6e8657e81751252e88b7bc0a16f177f0e3eb31ae1"
+    },
+    {
+      "path": "/tmp/psf-application-controls-site-build.log",
+      "sha256": "531300074d1eff95f2b0d85e7c78d3508c89437b1a412e5e4d57286b2d736624"
+    },
+    {
+      "path": "/tmp/psf-application-controls-types.log",
+      "sha256": "dc79c441d0a810994e6a518c9e51d23f668dc9d15038de4f3e16a04208def149"
+    },
+    {
+      "path": "/tmp/psf-application-controls-api-acceptance.log",
+      "sha256": "83eb379e1bfae2105a8cc67924eec13ab95f2f7f174fd780bc177ee5b4ecd3cd"
+    },
+    {
+      "path": "/tmp/psf-application-context-review-regression.log",
+      "sha256": "74f6a1cfb6a929b1b1c0591314b348530a7889975530880ec677e522da36c5e2"
+    },
+    {
+      "path": "/tmp/psf-application-context-headers-regression.log",
+      "sha256": "110b7a4693faa574b36945567c00912f44844613d4ae0f0f212797bba429658e"
+    },
+    {
+      "path": "/tmp/psf-application-context-fresh-ci.log",
+      "sha256": "d48edfe3f73e04ed3e1e743f5f8b89e038aa67e2de83cbe5c655b1088b1c7fc1"
+    },
+    {
+      "path": "/tmp/psf-application-context-legal-regression.log",
+      "sha256": "9ec6ef64bf2ad6242e3333a93e70bdc8655f13fbcca079a2215212043593c754"
+    },
+    {
+      "path": "/tmp/psf-application-browser-cleanup.log",
+      "sha256": "06172844f28fadc2295fe5a202be4c8849ccf39918b041b72430fa66c450fa0b"
+    }
+  ],
+  "captures": [
+    {
+      "path": "/tmp/psf-application-confirmation-final-desktop.png",
+      "sha256": "28ed1a5f4f2c4d373d3464770c60dbb930751f6623e906009205b9fb160d7916"
+    },
+    {
+      "path": "/tmp/psf-research-radios-saved-final-desktop.png",
+      "sha256": "db8213e3d0e6b7303b9e019fec0dc589438abfa041e250068acba0202c9fa9c7"
+    },
+    {
+      "path": "/tmp/psf-application-staff-readable-expertise-final.png",
+      "sha256": "8624018e74265d7257491bec9369e915bf163626cd1f27c6f266949c1b68fd40"
+    },
+    {
+      "path": "/tmp/psf-mfa-invalid-field-final-desktop.png",
+      "sha256": "cc11a6aa5bd3f25ae3cd4ddfe6f1ba90ebba2c6f55cfe94f1e7aa9c473027e86"
+    },
+    {
+      "path": "/tmp/psf-writing-sample-sandboxed-pdf-view.png",
+      "sha256": "b4a87cdf5d60cbac1ed3055b730b25dde0ef1d5f449aad01ae78ca3fdbad116a"
+    },
+    {
+      "path": "/tmp/psf-research-radio-professional-320-final.png",
+      "sha256": "b00ca8d607b855db99309d641493c299d223af34490b2d16cecf97b2a02d062d"
+    },
+    {
+      "path": "/tmp/psf-research-radio-professional-375-final.png",
+      "sha256": "e979bf41ff7c14675a3c1272a0720952e494fdd55a4c58673be5e6a43e1996e6"
+    },
+    {
+      "path": "/tmp/psf-research-radio-enrolled-375-final.png",
+      "sha256": "99cc417c5aecea264566751c39fca5b752f03fc879c38ec19a15b3bdcd9edc3f"
+    },
+    {
+      "path": "/tmp/psf-research-bottom-actions-375-final.png",
+      "sha256": "45c65d4d03b58fbc596362b61c4a404f85b463974b022a3b58f34f82af73ea2f"
+    },
+    {
+      "path": "/tmp/psf-application-confirmation-375-final.png",
+      "sha256": "98efbfa809cecd3b6713a48047d78ddfcae96c48ddad708513337941b6fa98ca"
+    },
+    {
+      "path": "/tmp/psf-application-confirmation-actions-375-final.png",
+      "sha256": "6f40a453d47014359cbd24fc4ab20770d2738726aab24c99bee2a46c40b126d6"
+    },
+    {
+      "path": "/tmp/psf-application-confirmation-actions-320-final.png",
+      "sha256": "f29a5fe69baa9c265fa136645d900dc8c7ce3cb595eb3dc51201dc71f525d737"
+    },
+    {
+      "path": "/tmp/psf-application-pending-320-final.png",
+      "sha256": "9dcecd54396defde8e3a028d21378f559c1cacd19902972df389852ca3e0582a"
+    },
+    {
+      "path": "/tmp/psf-article-sample-status-320-final.png",
+      "sha256": "2c338c41d52b2717aa2b808cbe25e8f43b674d1980ff05701aae624acab78f1a"
+    },
+    {
+      "path": "/tmp/psf-article-sample-upload-focus-320-final.png",
+      "sha256": "d2940806dcc5030cf93773782924c44a4177bf2ca856966e745f9870c02dcc25"
+    },
+    {
+      "path": "/tmp/psf-article-sample-removed-375-final.png",
+      "sha256": "458618870c45dbd159cc3310c5b3169ec94bd130b8cd132d27451b44ff248849"
+    },
+    {
+      "path": "/tmp/psf-article-application-actions-375-final.png",
+      "sha256": "6d81fd7f4dcd8c1241cda433d5f6cd16f622624ed6bae2ce0e235925def591ca"
+    }
+  ],
+  "productionChanged": false,
+  "indexingEnabled": false,
+  "previewEnabled": false,
+  "phoneAccepted": [
+    "Native Firefox responsive mode, actual320x500 and375x500 iPhone viewport, with16px horizontal gutters; long fixture names/email and professional radio text wrap without root clipping.",
+    "Three44px graduation radio targets; professional hides year/registration and switching back retains2024 and LOCAL-UPDATED. Enrolled/graduated selection and native year control remain readable.",
+    "Research Back/Save/Submit actions stack at full width on375x500. Keyboard from the final textarea reaches Submit and real research submission reaches the guarded confirmation.",
+    "Article sample metadata, Open and Remove remain readable at320px. Keyboard reaches the native file input with its visible zone focus outline, Open and Remove in order.",
+    "Remove sample clears metadata/link without a stuck loading state, returns focus to the file input, and unsaved-navigation confirmation permits discarding to restore the saved sample.",
+    "After withdraw/edit, saved sample and two profile URLs persist. Keyboard submission at375px with the scanned sample reaches the article confirmation.",
+    "Research confirmation checked at375px and320px: long email wraps, Home/Status buttons stack at full width with spacing, no stepper/withdrawal action, and Status opens the owned read-only workspace.",
+    "Phone account menu and sign-out verified between the two disposable applicant stories."
+  ],
+  "referenceExceptions": {
+    "F-cc40de5d": [
+      "Save draft retained for recoverability; scanned file metadata/status and accessible removal controls extend the static reference.",
+      "Private sample uses the implemented5MB PDF/DOCX scanner and retention policy; no public upload or archive-origin label."
+    ],
+    "F-e5e23019": [
+      "Native bounded year select and44px labels preserve keyboard/touch access.",
+      "Protected identity-file retention remains the implemented30-day rule; the static reference does not override actual privacy behavior.",
+      "FRD9.6 specifies all three graduation radio choices. Exported per-state vectors depict only the current choice; all three remain available with44px hit targets in the working form."
+    ],
+    "F-e732f843": [
+      "No unsupported3–5-day decision promise. Current applicant identity/status is read from the server; Home and Status are the confirmation actions."
+    ]
+  },
+  "researchVariantFollowup": "research-application-variants-verification.json",
+  "humanResetFollowup": "auth-links-browser-verification.json"
+}

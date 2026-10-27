@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "checks": 7,
+  "coverage": [
+    "explicit research family wins over legacy Report format",
+    "report and legacy report cards retain their download layout",
+    "explicit article family does not become a report"
+  ],
+  "checkedAt": "2026-10-18T05:28:18.367Z"
+}

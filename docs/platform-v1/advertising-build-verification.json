@@ -1,0 +1,29 @@
+{
+  "checkedAt": "2026-10-18T11:25:14.935928+00:00",
+  "environment": "local next start on4000/3001; isolated psf_platform_v1",
+  "apiBuild": {
+    "passed": true,
+    "log": "/tmp/psf-ads-export-api-build.log"
+  },
+  "websiteBuild": {
+    "passed": true,
+    "log": "/tmp/psf-ads-export-web-build.log"
+  },
+  "allFourTypechecks": {
+    "passed": true,
+    "log": "/tmp/psf-ads-export-types.log"
+  },
+  "checks": {
+    "productionApiAndDirectWebsite": 262,
+    "notifications": 86,
+    "consent": 180,
+    "publicFreshness": 198
+  },
+  "publicFreshnessModeNote": "The runner mode variable was not named as expected; both services were next start after fresh successful builds. No dev server ran during this check.",
+  "archiveRows": 421,
+  "archiveChecksumUnchanged": true,
+  "fixturesRemoved": true,
+  "indexing": false,
+  "preview": false,
+  "productionChanged": false
+}

@@ -1,0 +1,47 @@
+{
+  "passed": true,
+  "checks": 108,
+  "archiveRowsUnchanged": 421,
+  "archiveChecksumUnchanged": true,
+  "coverage": [
+    "country and regional status entries with explicit geography",
+    "fresh permission/MFA/CSRF checks",
+    "unique open country/region entries and concurrent updates",
+    "scheduled entries remain private until their start date",
+    "PKT start/review date boundaries and overdue reminders",
+    "all four linked publication families with immediate removal of private/unpublished links",
+    "end preserves history and atomic audit",
+    "versioned globe defaults, layers, rotation, home visibility and disclaimer",
+    "explicit visitor period overrides defaults",
+    "local country geometry and ISO-code mapping",
+    "production and421 original article records untouched"
+  ],
+  "browser": {
+    "viewports": [
+      "1440x1000",
+      "1024x900",
+      "375x844",
+      "375x500"
+    ],
+    "pauseBefore": {
+      "longitude": -104.5455,
+      "latitude": 30,
+      "zoom": 2.2
+    },
+    "pauseAfter": {
+      "longitude": -104.5455,
+      "latitude": 30,
+      "zoom": 2.2
+    },
+    "pausedCameraSurvivesLayerChange": true,
+    "shortEditor": {
+      "width": 351,
+      "top": 12,
+      "bottom": 488,
+      "footerButtonHeight": 48
+    },
+    "temporaryStatusEntriesRemoved": 2,
+    "defaultSettingsRestored": true,
+    "screenshotsShared": false
+  }
+}

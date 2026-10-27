@@ -1,0 +1,30 @@
+{
+  "at": "2026-10-18T08:35:48.418856+00:00",
+  "scope": "isolated local development only",
+  "productionChanged": false,
+  "browser": "in-app browser",
+  "viewports": [
+    "1440x1000",
+    "375x500",
+    "320x600"
+  ],
+  "verified": [
+    "MFA sign-in returns to the recipient-only invitation",
+    "accept, withdraw acceptance and accept again focus success",
+    "phone response controls remain visible, 48px high, with no overflow",
+    "approved-name search, invitation/removal, order and focused results",
+    "320px author controls at least44px with no overflow",
+    "concurrent consent withdrawal while preview is open blocks submission",
+    "refreshed warning requires a new removal acknowledgement and focuses the error",
+    "successful submission retains only the accepted co-author and focuses receipt",
+    "submitted recipient record is read-only; no accept/decline actions",
+    "desktop manuscript and locked consent record have no overflow"
+  ],
+  "internalCaptures": [
+    "coauthor-response-phone.png",
+    "coauthor-editor-narrow.png",
+    "coauthor-submit-warning-phone.png",
+    "coauthor-response-desktop.png"
+  ],
+  "limits": "Whole-platform Figma fidelity, cross-browser, staging and production release gates remain open."
+}

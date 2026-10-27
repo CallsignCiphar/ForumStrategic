@@ -1,0 +1,24 @@
+{
+  "checkedAt": "2026-10-19T00:27:53.569659+00:00",
+  "status": "local_implementation_verified_external_operations_pending",
+  "productionChanged": false,
+  "api": "operations-api-verification.json",
+  "recovery": "backup-restore-verification.json",
+  "browser": {
+    "desktop": "1280x720",
+    "phone": "375x844",
+    "verified": [
+      "15 service states and queue counts",
+      "role/MFA boundaries via API",
+      "real API outage, visible error, successful refresh after restart",
+      "independent table scrolling and full-width phone refresh",
+      "fixture cleanup;421 archive rows unchanged"
+    ]
+  },
+  "remaining": [
+    "offsite provider/repository credentials and restore",
+    "continuous WAL/PITR",
+    "external alert delivery/operator handover",
+    "production capture/pause and monitoring rehearsal"
+  ]
+}

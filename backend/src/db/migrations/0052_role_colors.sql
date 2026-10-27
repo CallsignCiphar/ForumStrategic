@@ -1,0 +1,1 @@
+ALTER TABLE "platform_roles" ADD COLUMN "color" text DEFAULT 'green' NOT NULL;

@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "checks": 347,
+  "checkedAt": "2026-10-18T17:18:15.929Z",
+  "scope": [
+    "all16 FRD field rules/format/size/minimums",
+    "fixed source-pixel crop bounds/ratio/rotation/focal validation",
+    "actual ClamAV scanning and fail-closed unavailable state",
+    "EXIF orientation before crop and metadata removal",
+    "plain inert SVG/logo versus raster-only fields",
+    "tall infographic-style image and bounded animation preservation",
+    "keyboard-crop coordinate geometry"
+  ],
+  "productionChanged": false,
+  "remaining": [
+    "Integrate shared processing into upload routes and frontend controls",
+    "Media version/reference lifecycle and all E02 acceptance gates"
+  ]
+}

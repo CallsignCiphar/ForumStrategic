@@ -11,7 +11,7 @@ import { apiUrl, archiveUrlFor, bylineDisplay } from "./site";
  *   articles/catalog/catalog.json               listing metadata for articles not yet fully scraped
  *   articles/catalog/images/                    listing images
  */
-export const ARTICLES_DIR = path.resolve(process.env.ARTICLES_DIR || path.join(process.cwd(), "..", "articles"));
+export const ARTICLES_DIR = path.resolve(/* turbopackIgnore: true */ process.env.ARTICLES_DIR || path.join(process.cwd(), "..", "articles"));
 const POSTS_DIR = path.join(ARTICLES_DIR, "posts");
 export const CATALOG_IMAGES_DIR = path.join(ARTICLES_DIR, "catalog", "images");
 const CATALOG_FILE = path.join(ARTICLES_DIR, "catalog", "catalog.json");
@@ -71,6 +71,7 @@ function readCatalog(): IndexEntry[] {
 function fromIndex(e: IndexEntry): Internal {
   return {
     slug: e.slug,
+    publicationKind: "article",
     title: e.title,
     summary: e.summary,
     format: e.format as Format,
@@ -106,7 +107,7 @@ type MigratedPost = {
   source_url: string;
   archive_url?: string;
   featured_asset_id?: string;
-  assets: { id: string; local_path: string; width: number; height: number; alt?: string; caption?: string; status?: string }[];
+  assets: { id: string; local_path: string; width: number; height: number; alt?: string; caption?: string; credit?: string; status?: string }[];
   blocks: RawBlock[];
   body_text?: string;
   word_count_whitespace?: number;
@@ -183,7 +184,7 @@ function mapLegacy(cats: { name: string }[] = []) {
 function firstPhoto(blocks: Block[]): Image | null {
   for (const b of blocks) {
     const img = b.type === "image" ? b.image : b.type === "gallery" ? b.images[0] : null;
-    if (img && img.width >= 480 && img.height >= 270) return { ...img, credit: "Original image credit unavailable" };
+    if (img && img.width >= 480 && img.height >= 270) return { ...img };
   }
   return null;
 }
@@ -192,7 +193,7 @@ function fromMigrated(folder: string, p: MigratedPost, listing: Internal | undef
   const assets = new Map(p.assets.filter((a) => a.status !== "missing").map((a) => [a.id, a]));
   const img = (id: string, caption = "", alt = ""): Image | null => {
     const a = assets.get(id);
-    return a ? { url: mediaUrl(folder, a.local_path), width: a.width, height: a.height, alt: alt || a.alt || caption || a.caption || "", caption: caption || a.caption || "" } : null;
+    return a ? { url: mediaUrl(folder, a.local_path), width: a.width, height: a.height, alt: alt || a.alt || caption || a.caption || "", caption: caption || a.caption || "", ...(a.credit?{credit:a.credit}:{}) } : null;
   };
   const blocks: Block[] = [];
   for (const b of p.blocks) {
@@ -242,12 +243,13 @@ function fromMigrated(folder: string, p: MigratedPost, listing: Internal | undef
   }
   const featured = p.featured_asset_id ? assets.get(p.featured_asset_id) : undefined;
   const image: Image | null = featured
-    ? { url: mediaUrl(folder, featured.local_path), width: featured.width, height: featured.height, alt: featured.alt || "", credit: "Original image credit unavailable" }
+    ? { url: mediaUrl(folder, featured.local_path), width: featured.width, height: featured.height, alt: featured.alt || "", ...(featured.credit?{credit:featured.credit}:{}) }
     : listing?.image ?? firstPhoto(blocks);
   const words = p.schema_word_count || p.word_count_whitespace || (p.body_text ?? "").split(/\s+/).length;
   const mapped = mapLegacy(p.categories);
   return {
     slug: p.slug,
+    publicationKind: "article",
     title: listing?.title ?? p.title,
     summary: listing?.summary ?? p.source_description ?? "",
     format: listing?.format ?? "Analysis",
@@ -338,8 +340,9 @@ export function findArticle(slug: string): Internal | undefined {
 }
 
 export function toSummary(a: Internal): ArticleSummary {
-  const { blocks: _b, hashtags: _h, bodyText: _t, ...summary } = a;
-  return summary;
+  const { blocks: _b, hashtags: _h, bodyText: _t, publication:_p, coverImage:_c, ...summary } = a;
+  const file=_p?.files.find(f=>["report","research_manuscript","research_publisher_pdf"].includes(f.purpose)&&f.url);
+  return {...summary,..._p?{publicationLabel:_p.type,reportNumber:_p.reportNumber,publicationAuthors:_p.authors,publicationAbstract:_p.abstract,publicationCover:_c,..._p.kind==="research"?{publicationReview:{receivedAt:_p.receivedAt,acceptedAt:_p.acceptedAt,reviewerCount:_p.reviewerCount}}:{}}:{},..._p?.category?{sectionCategory:_p.category}:{},...file?.url?{publicationDownload:{url:file.url,mime:file.mime,bytes:file.bytes,pageCount:file.pageCount}}:{}};
 }
 
 export function toDetail(a: Internal): ArticleDetail {

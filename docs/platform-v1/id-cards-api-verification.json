@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "checks": 278,
+  "mode": "production",
+  "at": "2026-10-19T16:18:29.790Z",
+  "archiveRowsUnchanged": 421,
+  "archiveChecksumUnchanged": true,
+  "productionChanged": false,
+  "coverage": [
+    "current permissions/MFA/CSRF and in-flight revocation",
+    "unguessable token, idempotency and case-insensitive uniqueness",
+    "field bounds, literal search, PKT dates and pagination",
+    "first-scan edit race and database identity protection",
+    "active/inactive/unknown privacy and immutable scan counters",
+    "GET counted once; HEAD/POST do not scan",
+    "30/minute/IP across valid and invalid tokens",
+    "unknown HTTP404, noindex/noarchive/no-referrer, no navigation/cookies",
+    "forged internal header rejected; direct workspace URLs guarded",
+    "country-only storage and country-header spoof rejection",
+    "idempotent daily country totals;90-day detail retention; audit preserved"
+  ]
+}

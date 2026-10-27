@@ -1,0 +1,1 @@
+import {api} from '@/server/route';import {ok} from '@/server/http';import {requireUser} from '@/server/session';import {syncVideos} from '@/server/videos';import {limit} from '@/server/rate-limit';export const POST=api(async req=>{const actor=await requireUser(req,'cms.publish');await limit('video-sync:'+actor.id,5,3600);return ok(await syncVideos(true,{req,actor}));});

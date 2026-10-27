@@ -1,0 +1,1348 @@
+{
+  "schemaVersion": 1,
+  "authority": "Owner-authorized external HTTP acceptance with system TLS validation; read-only except invalid cross-origin login denial.",
+  "observedAt": "2026-10-27T14:38:45.278310+00:00",
+  "freshUntil": "2026-10-27T14:48:45.278369+00:00",
+  "commit": "898e5e4744c595d1cdfe4cdf48348ecf271140b2",
+  "environment": "production",
+  "indexing": false,
+  "passed": true,
+  "checks": [
+    {
+      "id": "public/",
+      "passed": true,
+      "status": 200,
+      "noindex": true,
+      "milliseconds": 2506
+    },
+    {
+      "id": "document/",
+      "passed": true,
+      "titleViewportAndLanguage": true
+    },
+    {
+      "id": "headers/",
+      "passed": true,
+      "csp": true,
+      "hsts": true,
+      "frame": "DENY"
+    },
+    {
+      "id": "public/latest",
+      "passed": true,
+      "status": 200,
+      "noindex": true,
+      "milliseconds": 2069
+    },
+    {
+      "id": "document/latest",
+      "passed": true,
+      "titleViewportAndLanguage": true
+    },
+    {
+      "id": "headers/latest",
+      "passed": true,
+      "csp": true,
+      "hsts": true,
+      "frame": "DENY"
+    },
+    {
+      "id": "public/topics",
+      "passed": true,
+      "status": 200,
+      "noindex": true,
+      "milliseconds": 2650
+    },
+    {
+      "id": "document/topics",
+      "passed": true,
+      "titleViewportAndLanguage": true
+    },
+    {
+      "id": "headers/topics",
+      "passed": true,
+      "csp": true,
+      "hsts": true,
+      "frame": "DENY"
+    },
+    {
+      "id": "public/topics/defence",
+      "passed": true,
+      "status": 200,
+      "noindex": true,
+      "milliseconds": 2163
+    },
+    {
+      "id": "document/topics/defence",
+      "passed": true,
+      "titleViewportAndLanguage": true
+    },
+    {
+      "id": "headers/topics/defence",
+      "passed": true,
+      "csp": true,
+      "hsts": true,
+      "frame": "DENY"
+    },
+    {
+      "id": "public/global-watch",
+      "passed": true,
+      "status": 200,
+      "noindex": true,
+      "milliseconds": 2626
+    },
+    {
+      "id": "document/global-watch",
+      "passed": true,
+      "titleViewportAndLanguage": true
+    },
+    {
+      "id": "headers/global-watch",
+      "passed": true,
+      "csp": true,
+      "hsts": true,
+      "frame": "DENY"
+    },
+    {
+      "id": "public/where-we-are",
+      "passed": true,
+      "status": 200,
+      "noindex": true,
+      "milliseconds": 1877
+    },
+    {
+      "id": "document/where-we-are",
+      "passed": true,
+      "titleViewportAndLanguage": true
+    },
+    {
+      "id": "headers/where-we-are",
+      "passed": true,
+      "csp": true,
+      "hsts": true,
+      "frame": "DENY"
+    },
+    {
+      "id": "public/research",
+      "passed": true,
+      "status": 200,
+      "noindex": true,
+      "milliseconds": 1837
+    },
+    {
+      "id": "document/research",
+      "passed": true,
+      "titleViewportAndLanguage": true
+    },
+    {
+      "id": "headers/research",
+      "passed": true,
+      "csp": true,
+      "hsts": true,
+      "frame": "DENY"
+    },
+    {
+      "id": "public/research/submit",
+      "passed": true,
+      "status": 200,
+      "noindex": true,
+      "milliseconds": 1867
+    },
+    {
+      "id": "document/research/submit",
+      "passed": true,
+      "titleViewportAndLanguage": true
+    },
+    {
+      "id": "headers/research/submit",
+      "passed": true,
+      "csp": true,
+      "hsts": true,
+      "frame": "DENY"
+    },
+    {
+      "id": "public/research/peer-review",
+      "passed": true,
+      "status": 200,
+      "noindex": true,
+      "milliseconds": 1652
+    },
+    {
+      "id": "document/research/peer-review",
+      "passed": true,
+      "titleViewportAndLanguage": true
+    },
+    {
+      "id": "headers/research/peer-review",
+      "passed": true,
+      "csp": true,
+      "hsts": true,
+      "frame": "DENY"
+    },
+    {
+      "id": "public/reports",
+      "passed": true,
+      "status": 200,
+      "noindex": true,
+      "milliseconds": 1674
+    },
+    {
+      "id": "document/reports",
+      "passed": true,
+      "titleViewportAndLanguage": true
+    },
+    {
+      "id": "headers/reports",
+      "passed": true,
+      "csp": true,
+      "hsts": true,
+      "frame": "DENY"
+    },
+    {
+      "id": "public/videos",
+      "passed": true,
+      "status": 200,
+      "noindex": true,
+      "milliseconds": 2015
+    },
+    {
+      "id": "document/videos",
+      "passed": true,
+      "titleViewportAndLanguage": true
+    },
+    {
+      "id": "headers/videos",
+      "passed": true,
+      "csp": true,
+      "hsts": true,
+      "frame": "DENY"
+    },
+    {
+      "id": "public/about",
+      "passed": true,
+      "status": 200,
+      "noindex": true,
+      "milliseconds": 1658
+    },
+    {
+      "id": "document/about",
+      "passed": true,
+      "titleViewportAndLanguage": true
+    },
+    {
+      "id": "headers/about",
+      "passed": true,
+      "csp": true,
+      "hsts": true,
+      "frame": "DENY"
+    },
+    {
+      "id": "public/contact",
+      "passed": true,
+      "status": 200,
+      "noindex": true,
+      "milliseconds": 1650
+    },
+    {
+      "id": "document/contact",
+      "passed": true,
+      "titleViewportAndLanguage": true
+    },
+    {
+      "id": "headers/contact",
+      "passed": true,
+      "csp": true,
+      "hsts": true,
+      "frame": "DENY"
+    },
+    {
+      "id": "public/corrections",
+      "passed": true,
+      "status": 200,
+      "noindex": true,
+      "milliseconds": 1652
+    },
+    {
+      "id": "document/corrections",
+      "passed": true,
+      "titleViewportAndLanguage": true
+    },
+    {
+      "id": "headers/corrections",
+      "passed": true,
+      "csp": true,
+      "hsts": true,
+      "frame": "DENY"
+    },
+    {
+      "id": "public/privacy",
+      "passed": true,
+      "status": 200,
+      "noindex": true,
+      "milliseconds": 2498
+    },
+    {
+      "id": "document/privacy",
+      "passed": true,
+      "titleViewportAndLanguage": true
+    },
+    {
+      "id": "headers/privacy",
+      "passed": true,
+      "csp": true,
+      "hsts": true,
+      "frame": "DENY"
+    },
+    {
+      "id": "public/terms",
+      "passed": true,
+      "status": 200,
+      "noindex": true,
+      "milliseconds": 1785
+    },
+    {
+      "id": "document/terms",
+      "passed": true,
+      "titleViewportAndLanguage": true
+    },
+    {
+      "id": "headers/terms",
+      "passed": true,
+      "csp": true,
+      "hsts": true,
+      "frame": "DENY"
+    },
+    {
+      "id": "public/cookies",
+      "passed": true,
+      "status": 200,
+      "noindex": true,
+      "milliseconds": 1682
+    },
+    {
+      "id": "document/cookies",
+      "passed": true,
+      "titleViewportAndLanguage": true
+    },
+    {
+      "id": "headers/cookies",
+      "passed": true,
+      "csp": true,
+      "hsts": true,
+      "frame": "DENY"
+    },
+    {
+      "id": "public/contributor-agreement",
+      "passed": true,
+      "status": 200,
+      "noindex": true,
+      "milliseconds": 1642
+    },
+    {
+      "id": "document/contributor-agreement",
+      "passed": true,
+      "titleViewportAndLanguage": true
+    },
+    {
+      "id": "headers/contributor-agreement",
+      "passed": true,
+      "csp": true,
+      "hsts": true,
+      "frame": "DENY"
+    },
+    {
+      "id": "public/editorial-policy",
+      "passed": true,
+      "status": 200,
+      "noindex": true,
+      "milliseconds": 1638
+    },
+    {
+      "id": "document/editorial-policy",
+      "passed": true,
+      "titleViewportAndLanguage": true
+    },
+    {
+      "id": "headers/editorial-policy",
+      "passed": true,
+      "csp": true,
+      "hsts": true,
+      "frame": "DENY"
+    },
+    {
+      "id": "public/copyright",
+      "passed": true,
+      "status": 200,
+      "noindex": true,
+      "milliseconds": 1698
+    },
+    {
+      "id": "document/copyright",
+      "passed": true,
+      "titleViewportAndLanguage": true
+    },
+    {
+      "id": "headers/copyright",
+      "passed": true,
+      "csp": true,
+      "hsts": true,
+      "frame": "DENY"
+    },
+    {
+      "id": "public/disclaimer",
+      "passed": true,
+      "status": 200,
+      "noindex": true,
+      "milliseconds": 1629
+    },
+    {
+      "id": "document/disclaimer",
+      "passed": true,
+      "titleViewportAndLanguage": true
+    },
+    {
+      "id": "headers/disclaimer",
+      "passed": true,
+      "csp": true,
+      "hsts": true,
+      "frame": "DENY"
+    },
+    {
+      "id": "public/advertise",
+      "passed": true,
+      "status": 200,
+      "noindex": true,
+      "milliseconds": 1649
+    },
+    {
+      "id": "document/advertise",
+      "passed": true,
+      "titleViewportAndLanguage": true
+    },
+    {
+      "id": "headers/advertise",
+      "passed": true,
+      "csp": true,
+      "hsts": true,
+      "frame": "DENY"
+    },
+    {
+      "id": "public/search?q=pakistan",
+      "passed": true,
+      "status": 200,
+      "noindex": true,
+      "milliseconds": 1680
+    },
+    {
+      "id": "document/search?q=pakistan",
+      "passed": true,
+      "titleViewportAndLanguage": true
+    },
+    {
+      "id": "headers/search?q=pakistan",
+      "passed": true,
+      "csp": true,
+      "hsts": true,
+      "frame": "DENY"
+    },
+    {
+      "id": "public/sign-in",
+      "passed": true,
+      "status": 200,
+      "noindex": true,
+      "milliseconds": 1521
+    },
+    {
+      "id": "document/sign-in",
+      "passed": true,
+      "titleViewportAndLanguage": true
+    },
+    {
+      "id": "headers/sign-in",
+      "passed": true,
+      "csp": true,
+      "hsts": true,
+      "frame": "DENY"
+    },
+    {
+      "id": "public/forgot-password",
+      "passed": true,
+      "status": 200,
+      "noindex": true,
+      "milliseconds": 1558
+    },
+    {
+      "id": "document/forgot-password",
+      "passed": true,
+      "titleViewportAndLanguage": true
+    },
+    {
+      "id": "headers/forgot-password",
+      "passed": true,
+      "csp": true,
+      "hsts": true,
+      "frame": "DENY"
+    },
+    {
+      "id": "public/join",
+      "passed": true,
+      "status": 200,
+      "noindex": true,
+      "milliseconds": 1547
+    },
+    {
+      "id": "document/join",
+      "passed": true,
+      "titleViewportAndLanguage": true
+    },
+    {
+      "id": "headers/join",
+      "passed": true,
+      "csp": true,
+      "hsts": true,
+      "frame": "DENY"
+    },
+    {
+      "id": "public/newsletter",
+      "passed": true,
+      "status": 200,
+      "noindex": true,
+      "milliseconds": 1761
+    },
+    {
+      "id": "document/newsletter",
+      "passed": true,
+      "titleViewportAndLanguage": true
+    },
+    {
+      "id": "headers/newsletter",
+      "passed": true,
+      "csp": true,
+      "hsts": true,
+      "frame": "DENY"
+    },
+    {
+      "id": "protected/admin",
+      "passed": true,
+      "status": 307
+    },
+    {
+      "id": "protected/admin/id-cards",
+      "passed": true,
+      "status": 307
+    },
+    {
+      "id": "protected/admin/users",
+      "passed": true,
+      "status": 307
+    },
+    {
+      "id": "protected/portal/account",
+      "passed": true,
+      "status": 307
+    },
+    {
+      "id": "protected/portal/reviews",
+      "passed": true,
+      "status": 307
+    },
+    {
+      "id": "anonymousSessionhttps://www.forumstrategic.com",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "id": "anonymousSessionhttps://portal.forumstrategic.com",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "id": "anonymousSessionhttps://cms.forumstrategic.com",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "id": "denied/v1/admin/users",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "denied/v1/admin/id-cards",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "denied/v1/admin/settings/operations",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "denied/v1/files/00000000-0000-4000-8000-000000000000/content",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/actions",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/activity-logs",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/activity-logs/export",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/ads/availability",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/ads/calendar",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/ads/campaigns",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/ads/campaigns/00000000-0000-4000-8000-000000000000",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/ads/campaigns/00000000-0000-4000-8000-000000000000/analytics",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/ads/campaigns/00000000-0000-4000-8000-000000000000/report",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/ads/creatives/00000000-0000-4000-8000-000000000000",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/ads/from-enquiry/00000000-0000-4000-8000-000000000000",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/ads/options",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/analytics",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/analytics/export",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/analytics/visitors",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/applications",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/audit",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/cms/media",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/cms/media/00000000-0000-4000-8000-000000000000",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/cms/media/00000000-0000-4000-8000-000000000000/file",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/cms/pages",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/cms/pages/00000000-0000-4000-8000-000000000000",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/cms/pages/00000000-0000-4000-8000-000000000000/revisions",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/cms/pages/media",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/cms/social",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/cms/videos",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/content",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/contributor-applications",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/contributor-applications/00000000-0000-4000-8000-000000000000",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/contributor-applications/00000000-0000-4000-8000-000000000000/photo",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/coverage",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/coverage/article/00000000-0000-4000-8000-000000000000",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/featured",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/flashpoints",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/globe",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/id-cards",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/id-cards/00000000-0000-4000-8000-000000000000",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/inbox",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/inbox/00000000-0000-4000-8000-000000000000",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/inbox/00000000-0000-4000-8000-000000000000/attachment",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/inbox/staff",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/invitations",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/invitations/photos/00000000-0000-4000-8000-000000000000",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/locations",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/newsroom",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/newsroom/00000000-0000-4000-8000-000000000000",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/newsroom/00000000-0000-4000-8000-000000000000/share",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/newsroom/media/00000000-0000-4000-8000-000000000000",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/newsroom/pin-plan",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/overview",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/overview/export",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/overview/live",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/posts",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/posts/00000000-0000-4000-8000-000000000000",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/publications/00000000-0000-4000-8000-000000000000",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/publications/00000000-0000-4000-8000-000000000000/editor",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/publications/00000000-0000-4000-8000-000000000000/editor/revisions",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/publications/00000000-0000-4000-8000-000000000000/editor/revisions/00000000-0000-4000-8000-000000000000",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/publications/00000000-0000-4000-8000-000000000000/metadata",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/publications/00000000-0000-4000-8000-000000000000/pdf",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/publications/00000000-0000-4000-8000-000000000000/preview",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/publications/00000000-0000-4000-8000-000000000000/share",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/publications/00000000-0000-4000-8000-000000000000/updates",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/reports",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/roles",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/roles/00000000-0000-4000-8000-000000000000",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/roles/options",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/settings",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/settings/00000000-0000-4000-8000-000000000000",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/settings/consent",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/settings/email",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/settings/email/00000000-0000-4000-8000-000000000000",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/settings/email/delivery",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/settings/operations",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/settings/redirects",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/settings/redirects/00000000-0000-4000-8000-000000000000",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/settings/research",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/stats",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/submissions/00000000-0000-4000-8000-000000000000/editor",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/submissions/00000000-0000-4000-8000-000000000000/inspection",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/taxonomy",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/taxonomy/00000000-0000-4000-8000-000000000000/merge",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/taxonomy/tags",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/taxonomy/tags/00000000-0000-4000-8000-000000000000",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/users",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/users/00000000-0000-4000-8000-000000000000",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/users/00000000-0000-4000-8000-000000000000/ban",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/users/00000000-0000-4000-8000-000000000000/mfa-reset",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/users/00000000-0000-4000-8000-000000000000/notes",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/users/00000000-0000-4000-8000-000000000000/photo",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/users/00000000-0000-4000-8000-000000000000/platform-roles",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/users/00000000-0000-4000-8000-000000000000/profile",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/users/requests",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/users/requests/00000000-0000-4000-8000-000000000000",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/views",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "private/v1/health/jobs",
+      "passed": true,
+      "status": 404
+    },
+    {
+      "id": "private/media/documents/00000000-0000-4000-8000-000000000000/source.pdf",
+      "passed": true,
+      "status": 404
+    },
+    {
+      "id": "adminProxyDenied",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "id": "hostileOriginDenied",
+      "passed": true,
+      "status": 403
+    },
+    {
+      "id": "robotsDisallowAll",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "id": "apexRedirect",
+      "passed": true,
+      "status": 308,
+      "destination": "https://www.forumstrategic.com/"
+    },
+    {
+      "id": "researchCompatibilityRedirect",
+      "passed": true,
+      "status": 301,
+      "destination": "https://www.forumstrategic.com/research"
+    },
+    {
+      "id": "discovery/sitemap.xml",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "id": "discovery/sitemaps/news.xml",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "id": "discovery/rss.xml",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "id": "discovery/rss/defence.xml",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "id": "archivePage1",
+      "passed": true,
+      "status": 200,
+      "total": 421
+    },
+    {
+      "id": "archivePage2",
+      "passed": true,
+      "status": 200,
+      "total": 421
+    },
+    {
+      "id": "archivePage3",
+      "passed": true,
+      "status": 200,
+      "total": 421
+    },
+    {
+      "id": "archivePage4",
+      "passed": true,
+      "status": 200,
+      "total": 421
+    },
+    {
+      "id": "archivePage5",
+      "passed": true,
+      "status": 200,
+      "total": 421
+    },
+    {
+      "id": "archivePage6",
+      "passed": true,
+      "status": 200,
+      "total": 421
+    },
+    {
+      "id": "archivePage7",
+      "passed": true,
+      "status": 200,
+      "total": 421
+    },
+    {
+      "id": "archivePage8",
+      "passed": true,
+      "status": 200,
+      "total": 421
+    },
+    {
+      "id": "archivePage9",
+      "passed": true,
+      "status": 200,
+      "total": 421
+    },
+    {
+      "id": "archiveUnique421",
+      "passed": true,
+      "uniqueArticles": 421
+    },
+    {
+      "id": "articleDetailthe-story-of-the-blown-up-generation-2",
+      "passed": true,
+      "status": 200,
+      "originalDate": "2024-05-30T03:24:32+00:00"
+    },
+    {
+      "id": "archivePdfthe-story-of-the-blown-up-generation-2",
+      "passed": true,
+      "status": 200,
+      "bytes": 727291
+    },
+    {
+      "id": "articlePagethe-story-of-the-blown-up-generation-2",
+      "passed": true,
+      "status": 200,
+      "milliseconds": 2024
+    },
+    {
+      "id": "legacyArticleRedirectthe-story-of-the-blown-up-generation-2",
+      "passed": true,
+      "chain": [
+        {
+          "status": 308,
+          "from": "/the-story-of-the-blown-up-generation-2/",
+          "to": "/the-story-of-the-blown-up-generation-2"
+        },
+        {
+          "status": 301,
+          "from": "/the-story-of-the-blown-up-generation-2",
+          "to": "/articles/the-story-of-the-blown-up-generation-2"
+        }
+      ]
+    },
+    {
+      "id": "articleDetailcounter-terrorism-the-war-or-narratives",
+      "passed": true,
+      "status": 200,
+      "originalDate": "2021-01-06T16:56:14+00:00"
+    },
+    {
+      "id": "archivePdfcounter-terrorism-the-war-or-narratives",
+      "passed": true,
+      "status": 200,
+      "bytes": 97556
+    },
+    {
+      "id": "articlePagecounter-terrorism-the-war-or-narratives",
+      "passed": true,
+      "status": 200,
+      "milliseconds": 2111
+    },
+    {
+      "id": "legacyArticleRedirectcounter-terrorism-the-war-or-narratives",
+      "passed": true,
+      "chain": [
+        {
+          "status": 308,
+          "from": "/2021/01/06/counter-terrorism-the-war-or-narratives/",
+          "to": "/2021/01/06/counter-terrorism-the-war-or-narratives"
+        },
+        {
+          "status": 301,
+          "from": "/2021/01/06/counter-terrorism-the-war-or-narratives",
+          "to": "/articles/counter-terrorism-the-war-or-narratives"
+        }
+      ]
+    },
+    {
+      "id": "articleDetailhava-soj-stand-off-jammer",
+      "passed": true,
+      "status": 200,
+      "originalDate": "2020-06-10T15:30:13+00:00"
+    },
+    {
+      "id": "archivePdfhava-soj-stand-off-jammer",
+      "passed": true,
+      "status": 200,
+      "bytes": 94928
+    },
+    {
+      "id": "articlePagehava-soj-stand-off-jammer",
+      "passed": true,
+      "status": 200,
+      "milliseconds": 2085
+    },
+    {
+      "id": "legacyArticleRedirecthava-soj-stand-off-jammer",
+      "passed": true,
+      "chain": [
+        {
+          "status": 308,
+          "from": "/2020/06/10/hava-soj-stand-off-jammer/",
+          "to": "/2020/06/10/hava-soj-stand-off-jammer"
+        },
+        {
+          "status": 301,
+          "from": "/2020/06/10/hava-soj-stand-off-jammer",
+          "to": "/articles/hava-soj-stand-off-jammer"
+        }
+      ]
+    },
+    {
+      "id": "archiveImagethe-story-of-the-blown-up-generation-2",
+      "passed": true,
+      "status": 200,
+      "bytes": 99376
+    },
+    {
+      "id": "archiveImageal-qaeda-resurfaces-in-afghanistan-a-return-to-dark-days-a-looming-threat",
+      "passed": true,
+      "status": 200,
+      "bytes": 183076
+    },
+    {
+      "id": "archiveImagethe-story-of-the-blown-up-generation",
+      "passed": true,
+      "status": 200,
+      "bytes": 99376
+    },
+    {
+      "id": "archiveImagekarachi-shipyard-launches-the-fourth-final-babur-class-corvette-pns-tariq",
+      "passed": true,
+      "status": 200,
+      "bytes": 121908
+    },
+    {
+      "id": "archiveImagepakistans-blue-economy-unleashing-marine-resources-for-sustainable-growth",
+      "passed": true,
+      "status": 200,
+      "bytes": 199935
+    },
+    {
+      "id": "archiveImageadnan-afridi-a-heros-sacrifice",
+      "passed": true,
+      "status": 200,
+      "bytes": 216198
+    },
+    {
+      "id": "archiveImagethe-unyielding-valor-minhas",
+      "passed": true,
+      "status": 200,
+      "bytes": 122267
+    },
+    {
+      "id": "archiveImagestreamlining-smes-in-pakistan-a-path-to-success",
+      "passed": true,
+      "status": 200,
+      "bytes": 357267
+    },
+    {
+      "id": "adminReadBoundary/v1/admin/content/publication/00000000-0000-4000-8000-000000000000/authors/00000000-0000-4000-8000-000000000000/photo",
+      "passed": true,
+      "status": 401,
+      "observedAt": "2026-10-27T14:42:10.471869+00:00",
+      "sourceEnum": "publication | submission; requires current user before record lookup"
+    },
+    {
+      "id": "invalidContentKindRejected",
+      "passed": true,
+      "status": 400,
+      "observedAt": "2026-10-27T14:38:45.278310+00:00",
+      "kind": "article is invalid for this content-author-photo route"
+    }
+  ],
+  "failures": [],
+  "limits": [
+    "No authenticated staff publication/card/export acceptance without owner MFA.",
+    "No real outbound email or CAPTCHA action performed.",
+    "These HTTP checks do not replace responsive browser/Lighthouse or continuous monitoring."
+  ],
+  "focusedFollowupAt": "2026-10-27T14:42:10.471869+00:00",
+  "followup": "The 229 unchanged checks retain the complete preceding pass timestamp. One source-valid publication-kind denial was freshly exercised; the prior invalid-kind400 is retained separately as input-validation evidence."
+}

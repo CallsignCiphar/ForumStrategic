@@ -7,7 +7,7 @@
   "freshUntil": "2026-10-23T19:56:49.101502+00:00",
   "authority": "Current reviewed source/evidence binding, scoped local executable/native checks and exact implementation GitHub CI",
   "confidence": "high_for_stated_local_scope",
-  "scope": "23October exact implementation CI c740208 and current source/evidence binding. Per-journey timestamps are unchanged unless actually retested; LCP failure and Safari HTTPS acceptance remain explicit. No production monitor, full compliance or rollout approval. 25October documentation/provider checkpoint: the separate legacy-production email receipt does not accept or refresh any v1 journey. Historical local timestamps and blocked production statuses remain unchanged. The25October Zod patch is a source-only dependency follow-up with its own receipt; it does not refresh older browser/performance evidence. H20 records a separately verified GitHub review-policy change only; no historical local journey timestamp or production acceptance is refreshed. Bootstrap parent reconciliation is Git/source-only and retains byte-identical runtime/build/CI code; it does not refresh any local browser or production acceptance.",
+  "scope": "23October exact implementation CI c740208 and current source/evidence binding. Per-journey timestamps are unchanged unless actually retested; LCP failure and Safari HTTPS acceptance remain explicit. No production monitor, full compliance or rollout approval. 25October documentation/provider checkpoint: the separate legacy-production email receipt does not accept or refresh any v1 journey. Historical local timestamps and blocked production statuses remain unchanged. The25October Zod patch is a source-only dependency follow-up with its own receipt; it does not refresh older browser/performance evidence. H20 records a separately verified GitHub review-policy change only; no historical local journey timestamp or production acceptance is refreshed. Bootstrap parent reconciliation is Git/source-only and retains byte-identical runtime/build/CI code; it does not refresh any local browser or production acceptance. 27October owner-authorised production technical cutover is separately verified on898e5e4. Production no longer reports replacement_not_deployed; remaining provider/MFA/browser/operations reasons are explicit. Historical local verification/performance timestamps and source-frame counts are not refreshed. The production aggregate remains degraded for two expired historical outbox failures; delivery is not whole-platform launch acceptance.",
   "components": [
     {
       "id": "website",
@@ -76,9 +76,13 @@
       },
       "production": {
         "status": "blocked",
-        "reasonCode": "email_and_staging_not_configured",
+        "reasonCode": "production_challenge_and_delivery_acceptance_required",
         "firstBreak": "unknown",
-        "downstream": "not_reached"
+        "downstream": "not_reached",
+        "authority": "27October technical production cutover receipt; full journey acceptance remains separate",
+        "evidence": "docs/production-deployment-verification-2026-10-27.json",
+        "observedAt": "2026-10-27T14:48:37.442781+00:00",
+        "freshUntil": "2026-10-27T14:58:37.442797+00:00"
       },
       "routeTemplates": [
         "/v1/auth/forgot",
@@ -123,9 +127,13 @@
       },
       "production": {
         "status": "blocked",
-        "reasonCode": "email_and_staging_not_configured",
+        "reasonCode": "owner_mfa_and_invitation_delivery_acceptance_required",
         "firstBreak": "unknown",
-        "downstream": "not_reached"
+        "downstream": "not_reached",
+        "authority": "27October technical production cutover receipt; full journey acceptance remains separate",
+        "evidence": "docs/production-deployment-verification-2026-10-27.json",
+        "observedAt": "2026-10-27T14:48:37.442781+00:00",
+        "freshUntil": "2026-10-27T14:58:37.442797+00:00"
       },
       "routeTemplates": [
         "/v1/auth/invitation",
@@ -160,7 +168,11 @@
       },
       "production": {
         "status": "unknown",
-        "reasonCode": "replacement_not_deployed"
+        "reasonCode": "authenticated_research_browser_acceptance_pending",
+        "authority": "27October technical production cutover receipt; full journey acceptance remains separate",
+        "evidence": "docs/production-deployment-verification-2026-10-27.json",
+        "observedAt": "2026-10-27T14:48:37.442781+00:00",
+        "freshUntil": "2026-10-27T14:58:37.442797+00:00"
       },
       "routeTemplates": [
         "/research",
@@ -220,7 +232,11 @@
       },
       "production": {
         "status": "unknown",
-        "reasonCode": "replacement_not_deployed"
+        "reasonCode": "owner_policy_review_and_full_browser_acceptance_pending",
+        "authority": "27October technical production cutover receipt; full journey acceptance remains separate",
+        "evidence": "docs/production-deployment-verification-2026-10-27.json",
+        "observedAt": "2026-10-27T14:48:37.442781+00:00",
+        "freshUntil": "2026-10-27T14:58:37.442797+00:00"
       },
       "routeTemplates": [
         "/privacy",
@@ -249,7 +265,11 @@
       },
       "production": {
         "status": "unknown",
-        "reasonCode": "replacement_not_deployed"
+        "reasonCode": "production_fault_recovery_acceptance_pending",
+        "authority": "27October technical production cutover receipt; full journey acceptance remains separate",
+        "evidence": "docs/production-deployment-verification-2026-10-27.json",
+        "observedAt": "2026-10-27T14:48:37.442781+00:00",
+        "freshUntil": "2026-10-27T14:58:37.442797+00:00"
       },
       "routeTemplates": [
         "/__missing_route__",
@@ -279,7 +299,11 @@
       },
       "production": {
         "status": "blocked",
-        "reasonCode": "replacement_and_provider_gates_not_accepted"
+        "reasonCode": "production_challenge_and_signup_delivery_acceptance_required",
+        "authority": "27October technical production cutover receipt; full journey acceptance remains separate",
+        "evidence": "docs/production-deployment-verification-2026-10-27.json",
+        "observedAt": "2026-10-27T14:48:37.442781+00:00",
+        "freshUntil": "2026-10-27T14:58:37.442797+00:00"
       },
       "routeTemplates": [
         "/join",
@@ -307,9 +331,13 @@
       },
       "production": {
         "status": "blocked",
-        "reasonCode": "replacement_and_provider_staging_gates_not_accepted",
+        "reasonCode": "signup_and_authenticated_application_acceptance_required",
         "firstBreak": "unknown",
-        "downstream": "not_reached"
+        "downstream": "not_reached",
+        "authority": "27October technical production cutover receipt; full journey acceptance remains separate",
+        "evidence": "docs/production-deployment-verification-2026-10-27.json",
+        "observedAt": "2026-10-27T14:48:37.442781+00:00",
+        "freshUntil": "2026-10-27T14:58:37.442797+00:00"
       },
       "routeTemplates": [
         "/join/[track]",
@@ -365,9 +393,13 @@
       },
       "production": {
         "status": "blocked",
-        "reasonCode": "replacement_and_staging_release_gates_not_accepted",
+        "reasonCode": "owner_mfa_and_card_issuance_acceptance_required",
         "firstBreak": "unknown",
-        "downstream": "not_reached"
+        "downstream": "not_reached",
+        "authority": "27October technical production cutover receipt; full journey acceptance remains separate",
+        "evidence": "docs/production-deployment-verification-2026-10-27.json",
+        "observedAt": "2026-10-27T14:48:37.442781+00:00",
+        "freshUntil": "2026-10-27T14:58:37.442797+00:00"
       },
       "routeTemplates": [
         "/verify/[token]",
@@ -424,9 +456,13 @@
       },
       "production": {
         "status": "blocked",
-        "reasonCode": "replacement_and_staging_release_gates_not_accepted",
+        "reasonCode": "owner_mfa_and_admin_export_acceptance_required",
         "firstBreak": "unknown",
-        "downstream": "not_reached"
+        "downstream": "not_reached",
+        "authority": "27October technical production cutover receipt; full journey acceptance remains separate",
+        "evidence": "docs/production-deployment-verification-2026-10-27.json",
+        "observedAt": "2026-10-27T14:48:37.442781+00:00",
+        "freshUntil": "2026-10-27T14:58:37.442797+00:00"
       },
       "routeTemplates": [
         "/admin",
@@ -518,7 +554,11 @@
       },
       "production": {
         "status": "unknown",
-        "reasonCode": "replacement_not_deployed"
+        "reasonCode": "authenticated_signin_browser_acceptance_pending",
+        "authority": "27October technical production cutover receipt; full journey acceptance remains separate",
+        "evidence": "docs/production-deployment-verification-2026-10-27.json",
+        "observedAt": "2026-10-27T14:48:37.442781+00:00",
+        "freshUntil": "2026-10-27T14:58:37.442797+00:00"
       },
       "steps": [
         {
@@ -590,9 +630,14 @@
       },
       "production": {
         "status": "blocked",
-        "reasonCode": "real_challenge_email_and_staging_not_configured",
-        "firstBreak": "challenge-provider",
-        "downstream": "not_reached"
+        "reasonCode": "production_challenge_and_role_mailbox_acceptance_required",
+        "firstBreak": "unknown",
+        "downstream": "not_reached",
+        "authority": "27October technical production cutover receipt; full journey acceptance remains separate",
+        "evidence": "docs/production-deployment-verification-2026-10-27.json",
+        "observedAt": "2026-10-27T14:48:37.442781+00:00",
+        "freshUntil": "2026-10-27T14:58:37.442797+00:00",
+        "firstBreakReason": "Challenge configuration is confirmed unavailable; full predecessor story was not exercised in production."
       },
       "steps": [
         {
@@ -645,9 +690,13 @@
       },
       "production": {
         "status": "blocked",
-        "reasonCode": "replacement_and_isolated_https_release_gates_not_accepted",
+        "reasonCode": "owner_mfa_and_campaign_story_acceptance_required",
         "firstBreak": "unknown",
-        "downstream": "not_reached"
+        "downstream": "not_reached",
+        "authority": "27October technical production cutover receipt; full journey acceptance remains separate",
+        "evidence": "docs/production-deployment-verification-2026-10-27.json",
+        "observedAt": "2026-10-27T14:48:37.442781+00:00",
+        "freshUntil": "2026-10-27T14:58:37.442797+00:00"
       },
       "steps": [
         {
@@ -1780,15 +1829,15 @@
     },
     {
       "path": "docs/LEGAL-COMPLIANCE.md",
-      "sha256": "27672c14502be016d5c40df6f646cf8fc9be62bd673b5514a64e0e3a091857da"
+      "sha256": "76245c49c9a1f8a31f703b3802b05507e47ee739d50e009f2cdace27ac55af53"
     },
     {
       "path": "docs/RELEASE.md",
-      "sha256": "3fae88ad90ef49e94eb556955d224f412ece20384473c710b57ccc15e3052201"
+      "sha256": "1d7ffccf0be0ba67335a8c344186225c8e8bcb63871dec0cc090b1a3417288fa"
     },
     {
       "path": "docs/STATUS.md",
-      "sha256": "a181a2f079e578ef9230e299558c56b87e99fd872a22a68b00f69064c6b6326a"
+      "sha256": "98f5a18351a6e04bc383089cc1100f96225eedb5ea889855102a8c582463708c"
     },
     {
       "path": "frontend/src/app/(auth)/layout.tsx",
@@ -1896,7 +1945,7 @@
     },
     {
       "path": "docs/DEPLOYMENT.md",
-      "sha256": "a1f11dccaaf8f4c39c000cbc4031d9f3c4339415015059267d98ba2bbc2c50c1"
+      "sha256": "13d606ff25a3c4c7e11a00b5a6773e0dc02dc806c304f554404e6832e51eece7"
     },
     {
       "path": "docs/platform-v1/OWNER-DECISIONS.md",
@@ -1905,6 +1954,10 @@
     {
       "path": "backend/src/server/job-schedule.ts",
       "sha256": "d2ad4db1e215f9b205c464e5e89e9e8ea74001dcf5188a844e7295331eb0a662"
+    },
+    {
+      "path": "deploy/backup-volumes.sh",
+      "sha256": "2646fa063baf66068760de82c5fc4652274b4b9e0ebb299480fc6dde0675735c"
     }
   ],
   "evidence": [
@@ -2162,11 +2215,11 @@
     },
     {
       "path": "docs/platform-v1/OWNER-INPUTS-2026-10-21.md",
-      "sha256": "5ed3479f501724ea8e31a536c14ce8efaccc024691119b3a7790a80bed9e7b3b"
+      "sha256": "0ba362219dcbf0d48a21b2107e37edd7c893e04a5ce0277166ed8194b9bd2cd2"
     },
     {
       "path": "docs/platform-v1/IMPLEMENTATION-PROGRESS.json",
-      "sha256": "34ab8433212df96ced95b7f8382211ba43e5ae6e071a6c3b2b421662f2641f4b"
+      "sha256": "296c61773c93ce5f45cc5cea074371397ded661d0a70d29923ea67ba594ff2e8"
     },
     {
       "path": "docs/platform-v1/LAUNCH-READINESS-2026-10-19.md",
@@ -2210,15 +2263,15 @@
     },
     {
       "path": "docs/LEGAL-COMPLIANCE.md",
-      "sha256": "27672c14502be016d5c40df6f646cf8fc9be62bd673b5514a64e0e3a091857da"
+      "sha256": "76245c49c9a1f8a31f703b3802b05507e47ee739d50e009f2cdace27ac55af53"
     },
     {
       "path": "docs/STATUS.md",
-      "sha256": "a181a2f079e578ef9230e299558c56b87e99fd872a22a68b00f69064c6b6326a"
+      "sha256": "98f5a18351a6e04bc383089cc1100f96225eedb5ea889855102a8c582463708c"
     },
     {
       "path": "docs/RELEASE.md",
-      "sha256": "3fae88ad90ef49e94eb556955d224f412ece20384473c710b57ccc15e3052201"
+      "sha256": "1d7ffccf0be0ba67335a8c344186225c8e8bcb63871dec0cc090b1a3417288fa"
     },
     {
       "path": "docs/platform-v1/independent-ci-verification.json",
@@ -2247,11 +2300,42 @@
     {
       "path": "docs/staging-admin-access-verification-2026-10-27.json",
       "sha256": "54a5e3e9ebf9aadf219ba8c22f3ee722b48faba8d82fbd742322a2997b2182f0"
+    },
+    {
+      "path": "docs/production-deployment-verification-2026-10-27.json",
+      "sha256": "0d275806f26f3d2337ed5100c2ffdd04ec831edec1c0064d6076d474802efac4"
+    },
+    {
+      "path": "docs/production-http-verification-2026-10-27.json",
+      "sha256": "209d82689ccd31eddfcdb7d6daa7126782513016623b630b114bd0b3d33150e0"
+    },
+    {
+      "path": "docs/production-browser-verification-2026-10-27.json",
+      "sha256": "0f46f279ad03e90c7c91f5da24412f4bb44944ff376e5e7dc57f979849b75939"
+    },
+    {
+      "path": "docs/production-payload-verification-2026-10-27.json",
+      "sha256": "b1d524ec57ebd9ea031c3b265abf4d59ac50b5ee61afec8f40f9a63e355ae1f0"
+    },
+    {
+      "path": "docs/PRODUCTION-HANDOFF-2026-10-27.md",
+      "sha256": "296f9ead10b2575c1dd0c67032b3ad4809ae77fcac94037e12995b04aa6da879"
     }
   ],
   "privacy": "Historical local journey evidence contains no credentials, personal identities or raw telemetry. The separate legacy-production email checkpoint includes only public PSF mailbox addresses, configuration booleans and hashes of private proof; no recipient address, email content, key or raw headers. No new observatory collection or schedule.",
   "freshnessRule": "Expired or source-mismatched evidence is unknown. This static manifest is not a scheduled monitor.",
   "bindingMeaning": "Digest detects source/claim drift; it is not an authenticity signature. Trusted review, actual CI and production gates are separate.",
-  "updatedAt": "2026-10-25T18:10:43.976118+00:00",
-  "reviewedDigest": "ebbb5e9a2291475eb2d8a40d3dc597590ed83a8a9cb005c608abe5c11ec8e887"
+  "updatedAt": "2026-10-27T14:53:16.344346+00:00",
+  "productionTechnicalDeployment": {
+    "status": "verified",
+    "commit": "898e5e4744c595d1cdfe4cdf48348ecf271140b2",
+    "observedAt": "2026-10-27T14:48:37.442781+00:00",
+    "freshUntil": "2026-10-27T14:58:37.442797+00:00",
+    "authority": "Installed runtime/external HTTP and scoped browser evidence",
+    "evidence": "docs/production-deployment-verification-2026-10-27.json",
+    "wholePlatformLaunchAccepted": false,
+    "aggregateOperationsHealth": "degraded",
+    "reasonCode": "two_historical_expired_mail_failures"
+  },
+  "reviewedDigest": "caeec8fae598df605888ff4d94b5c7329818ba6ecd26293661df1672ff047edb"
 }

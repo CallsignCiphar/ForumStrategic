@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "environment": "production",
+  "commit": "898e5e4744c595d1cdfe4cdf48348ecf271140b2",
+  "authority": "Live Chrome screenshots, accessibility state, read-only DOM measurements and console inspection through CUA; no credential entry or authenticated data mutation.",
+  "observationWindow": {
+    "start": "2026-10-27T14:29:48.884744Z",
+    "end": "2026-10-27T14:41:05.828Z"
+  },
+  "observedAt": "2026-10-27T14:41:05.828Z",
+  "freshUntil": "2026-10-27T14:59:48.884744Z",
+  "checks": [
+    {
+      "path": "/",
+      "width": 1728,
+      "scrollWidth": 1728,
+      "brokenImages": 0,
+      "noindex": true
+    },
+    {
+      "path": "/",
+      "width": 375,
+      "scrollWidth": 375,
+      "brokenImages": 0,
+      "noindex": true
+    },
+    {
+      "path": "/",
+      "width": 375,
+      "state": "mobile menu",
+      "mainActionsAtBottom": true,
+      "scrollWidth": 375
+    },
+    {
+      "path": "/research",
+      "width": 375,
+      "scrollWidth": 375,
+      "brokenImages": 0
+    },
+    {
+      "path": "/articles/the-story-of-the-blown-up-generation-2",
+      "width": 375,
+      "scrollWidth": 375,
+      "brokenImages": 0
+    },
+    {
+      "path": "/articles/the-story-of-the-blown-up-generation-2",
+      "width": 320,
+      "scrollWidth": 320,
+      "brokenImages": 0
+    },
+    {
+      "path": "/global-watch",
+      "width": 768,
+      "scrollWidth": 768,
+      "brokenImages": 0,
+      "consoleErrors": 0,
+      "pauseControlResponse": {
+        "label": "Resume rotation",
+        "ariaPressed": "true"
+      }
+    },
+    {
+      "path": "/join/article",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "postHydrationVerificationUnavailable": true,
+      "continueDisabled": true
+    },
+    {
+      "requestedPath": "/admin/id-cards",
+      "path": "/sign-in",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "protectedRedirect": true
+    }
+  ],
+  "viewportReset": true,
+  "adminSignInLeftOpen": true,
+  "screenshotsAttachedToHandoff": false,
+  "limits": [
+    "Selected public/protected-entry states only; not all Figma frames or authenticated staff/card journeys.",
+    "Pause control response verified; no quantitative camera-pose assertion.",
+    "The initial pre-hydration signup observation was excluded; the confirmed rendered gate is unavailable with Continue disabled.",
+    "No Lighthouse, real-device or assistive-technology score is claimed."
+  ]
+}

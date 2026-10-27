@@ -1,0 +1,467 @@
+{
+  "schemaVersion": 1,
+  "environment": "production",
+  "authority": "Owner-authorized manual production cutover; protected GitHub CI, unchanged release.mjs preflight through installed native Coolify models over pinned SSH, live runtime/TLS/HTTP/browser and scratch recovery evidence.",
+  "observedAt": "2026-10-27T14:48:37.442781+00:00",
+  "freshUntil": "2026-10-27T14:58:37.442797+00:00",
+  "pointInTime": true,
+  "commit": "898e5e4744c595d1cdfe4cdf48348ecf271140b2",
+  "pullRequest": 6,
+  "mainCi": {
+    "sha": "898e5e4744c595d1cdfe4cdf48348ecf271140b2",
+    "conclusion": "success",
+    "requiredChecksPassed": true,
+    "runId": 40517217720,
+    "jobs": [
+      "verify",
+      "containers (backend)",
+      "containers (frontend)",
+      "containers (portal)",
+      "containers (cms)",
+      "PSF required checks"
+    ],
+    "observedAt": "2026-10-27T14:10:30.513402+00:00",
+    "productionPullRequest": 6
+  },
+  "applications": {
+    "api": {
+      "uuid": "ctj9wg3yas0wrrlvdzswzk6y",
+      "container": "ctj9wg3yas0wrrlvdzswzk6y-141108238332",
+      "containerId": "f4307dae2bcd00cd9f4ad5aad056c55e881d2bdff3e667c02d8c141e7be29642",
+      "image": "ctj9wg3yas0wrrlvdzswzk6y:898e5e4744c595d1cdfe4cdf48348ecf271140b2",
+      "imageId": "sha256:65bd5c5bcc6e75be96846dd9b2bd1690e50d24ce68e424b9fe3ef26db625d294",
+      "health": "healthy",
+      "stablePrivateAlias": true,
+      "deployment": "koxc3ztmquzojsirdfot5mq4",
+      "acceptedAt": "2026-10-27T14:15:08.351457+00:00"
+    },
+    "portal": {
+      "uuid": "knfnf11jvvb1zjahqvfwraoh",
+      "container": "knfnf11jvvb1zjahqvfwraoh-141636464499",
+      "containerId": "d53f913fa4a7dbd9c2162baa6aa2726c4c277c4066311db85ec416cd7a89bc97",
+      "image": "knfnf11jvvb1zjahqvfwraoh:898e5e4744c595d1cdfe4cdf48348ecf271140b2",
+      "imageId": "sha256:1a4a88e22c2bd014710d563c6092a4525b2d7e1cea674719dbda7d9e0d37c90c",
+      "health": "healthy",
+      "stablePrivateAlias": false,
+      "deployment": "yeyxesutpq9zf3ixnmvq1i54",
+      "acceptedAt": "2026-10-27T14:19:40.191210+00:00"
+    },
+    "cms": {
+      "uuid": "7q5upg6kbk7co30qwz1ufbvj",
+      "container": "7q5upg6kbk7co30qwz1ufbvj-141941291887",
+      "containerId": "f88c39d768190efa4f845cd0b0d1325a1398fbd4ca9719e1778328d4a07977a8",
+      "image": "7q5upg6kbk7co30qwz1ufbvj:898e5e4744c595d1cdfe4cdf48348ecf271140b2",
+      "imageId": "sha256:bac597bf72ddaae55f4c9bd9a0640be8717c4c6c6c64365cb80cb6f9c6fc986c",
+      "health": "healthy",
+      "stablePrivateAlias": false,
+      "deployment": "3mgcuqok5men87kkofs1astu",
+      "acceptedAt": "2026-10-27T14:23:13.399620+00:00"
+    },
+    "website": {
+      "uuid": "xmi5kr2gqlnho6cunn3antor",
+      "container": "xmi5kr2gqlnho6cunn3antor-142314481888",
+      "containerId": "aad98f52c2b8b16a7aaf05d60e4cc7b66615db479353e9e77264888e6dd2cfa0",
+      "image": "xmi5kr2gqlnho6cunn3antor:898e5e4744c595d1cdfe4cdf48348ecf271140b2",
+      "imageId": "sha256:2cf2e3598193fd55a04600fdfafe578c011ef5acde62ca0bf2d30935dfeb1b5c",
+      "health": "healthy",
+      "stablePrivateAlias": true,
+      "deployment": "rekfuobbrtxz9rnchxedfjjt",
+      "acceptedAt": "2026-10-27T14:29:48.884744+00:00"
+    }
+  },
+  "data": {
+    "databaseResource": "gjdyw0mjswzgn2ddrx7rynw2",
+    "database": "psf",
+    "originalArticleFieldsFingerprint": "421|96e6fcf8ee0266609455249e75acbc96",
+    "originalPublishedDateRange": [
+      "2020-06-10T15:30:13Z",
+      "2024-05-30T03:24:32Z"
+    ],
+    "originalUsersPreservedAtUpgrade": true,
+    "migrations": 66,
+    "runtimeRole": "psf_app",
+    "auditInsertOnlyNoSchemaCreate": true,
+    "originalVolumes": [
+      "psf-articles",
+      "psf-media"
+    ],
+    "archiveAudit": {
+      "articles": 421,
+      "registered": 421,
+      "legacyReportLabels": 1,
+      "withoutCardImage": 158,
+      "withoutConfirmedLocation": 421,
+      "classificationNeedsReview": 211,
+      "missingSourceAssets": 586,
+      "renderedImagePlacements": 464,
+      "brokenRenderedImages": 0,
+      "renderedImagesWithoutExplicitCredit": 461
+    },
+    "locations": 183363,
+    "countries": 245,
+    "flashpoints": 17,
+    "initialization": [
+      {
+        "imported": 183363,
+        "countries": 245,
+        "mode": "upsert; no deletion; no article changes"
+      },
+      {
+        "officialChannels": "Configured: integrations, social_channels"
+      },
+      {
+        "redirectDryRun": {
+          "mode": "dry-run",
+          "planned": 421,
+          "added": 0,
+          "retained": 0,
+          "skipped": 0,
+          "conflicts": 0
+        }
+      },
+      {
+        "redirectApply": {
+          "mode": "apply",
+          "planned": 421,
+          "added": 421,
+          "retained": 0,
+          "skipped": 0,
+          "conflicts": 0
+        }
+      }
+    ]
+  },
+  "recovery": {
+    "checkpoint": "pre-v1-20261027T135732Z.tar.gz.enc",
+    "sha256": "50c73160932ae9568015295502c2e318f0863e084bf29c1b465903ca77f44bf5",
+    "bytes": 358272320,
+    "files": 3223,
+    "encrypted": true,
+    "privateOwnerPasswordHandoff": true,
+    "serverAndMacEncryptedCopiesVerified": true,
+    "scratchRestoreVerified": true,
+    "scratchUpgrade8To66Repeated": true,
+    "scratchDatabaseRemoved": true,
+    "resticOffsiteAndWalPitrConfigured": false,
+    "retention": {
+      "rehearsal": {
+        "schemaVersion": 1,
+        "observedAt": "2026-10-27T14:45:13.116118+00:00",
+        "authority": "Shell syntax check and deletion rehearsal confined to a fresh disposable temporary directory",
+        "passed": true,
+        "checks": {
+          "expiredScheduledVolumeBackupRemoved": true,
+          "expiredDatedCheckpointRemoved": true,
+          "recentCheckpointRetained": true,
+          "unrelatedFilesRetained": true,
+          "symlinkNotFollowed": true,
+          "scriptSyntaxValid": true
+        },
+        "source": "deploy/backup-volumes.sh",
+        "sourceSha256": "2646fa063baf66068760de82c5fc4652274b4b9e0ebb299480fc6dde0675735c",
+        "productionPruneInvoked": false
+      },
+      "installed": {
+        "observedAt": "2026-10-27T14:48:36.058300+00:00",
+        "installedSha256": "2646fa063baf66068760de82c5fc4652274b4b9e0ebb299480fc6dde0675735c",
+        "existingDaily0330UtcPruneScheduleVerified": true,
+        "encryptedCheckpointIncludedInExistingMax30DayPolicy": true,
+        "productionPruneInvoked": false,
+        "liveDataDeleted": false
+      }
+    },
+    "previousLocalImages": [
+      {
+        "kind": "api",
+        "previousImage": "ctj9wg3yas0wrrlvdzswzk6y:5fde3829c56512c83964147d65074e7d2805b892",
+        "previousImageId": "sha256:f683f0e4ff9005934d0d43c3c7d9b0900c4c7593c685db95b6d94cad025cb4f1",
+        "retainedLocalTag": "psf-recovery-api:pre-v1-20261027",
+        "automaticRollback": false
+      },
+      {
+        "kind": "portal",
+        "previousImage": "knfnf11jvvb1zjahqvfwraoh:5fde3829c56512c83964147d65074e7d2805b892",
+        "previousImageId": "sha256:f7f6bb52862dbc1ac8d3891a2901909e08b972806acee57c724303f4c96f21bc",
+        "retainedLocalTag": "psf-recovery-portal:pre-v1-20261027",
+        "automaticRollback": false
+      },
+      {
+        "kind": "cms",
+        "previousImage": "7q5upg6kbk7co30qwz1ufbvj:5fde3829c56512c83964147d65074e7d2805b892",
+        "previousImageId": "sha256:0a4c80ef9155508e1fe5b2c00e04a1e5edf2f08c256e8838b3cd96579d28dc01",
+        "retainedLocalTag": "psf-recovery-cms:pre-v1-20261027",
+        "automaticRollback": false
+      },
+      {
+        "kind": "website",
+        "previousImage": "xmi5kr2gqlnho6cunn3antor:5aadc24df9036efe2c4c083c6c25d0d3b3a09591",
+        "previousImageId": "sha256:84f53ebd24aff14ec3c5a3ffacf7bac238fb139ccd28531e21aeb0102824c496",
+        "retainedLocalTag": "psf-recovery-website:pre-v1-20261027",
+        "automaticRollback": false
+      }
+    ],
+    "automaticRollback": false
+  },
+  "runtime": {
+    "scanner": {
+      "clean": "clean",
+      "eicar": "infected"
+    },
+    "scannerPrivate": true,
+    "scannerActualImageDigestVerified": true,
+    "backgroundJobs": [
+      {
+        "key": "public_search",
+        "label": "Public search index",
+        "required": true,
+        "state": "healthy",
+        "intervalSeconds": 60,
+        "startedAt": "2026-10-27T14:48:02.276Z",
+        "heartbeatAt": "2026-10-27T14:48:02.279Z",
+        "succeededAt": "2026-10-27T14:48:02.279Z",
+        "consecutiveFailures": 0,
+        "durationMs": 2
+      },
+      {
+        "key": "private_files",
+        "label": "Document security scans",
+        "required": true,
+        "state": "healthy",
+        "intervalSeconds": 30,
+        "startedAt": "2026-10-27T14:48:33.721Z",
+        "heartbeatAt": "2026-10-27T14:48:33.723Z",
+        "succeededAt": "2026-10-27T14:48:33.723Z",
+        "consecutiveFailures": 0,
+        "durationMs": 2
+      },
+      {
+        "key": "account_exports",
+        "label": "Account data exports",
+        "required": true,
+        "state": "healthy",
+        "intervalSeconds": 60,
+        "startedAt": "2026-10-27T14:48:19.313Z",
+        "heartbeatAt": "2026-10-27T14:48:19.315Z",
+        "succeededAt": "2026-10-27T14:48:19.315Z",
+        "consecutiveFailures": 0,
+        "durationMs": 3
+      },
+      {
+        "key": "email_outbox",
+        "label": "Email queue",
+        "required": true,
+        "state": "healthy",
+        "intervalSeconds": 60,
+        "startedAt": "2026-10-27T14:47:50.303Z",
+        "heartbeatAt": "2026-10-27T14:47:50.307Z",
+        "succeededAt": "2026-10-27T14:47:50.307Z",
+        "consecutiveFailures": 0,
+        "durationMs": 4
+      },
+      {
+        "key": "scheduled_publications",
+        "label": "Scheduled publications",
+        "required": true,
+        "state": "healthy",
+        "intervalSeconds": 60,
+        "startedAt": "2026-10-27T14:48:36.214Z",
+        "heartbeatAt": "2026-10-27T14:48:36.215Z",
+        "succeededAt": "2026-10-27T14:48:36.215Z",
+        "consecutiveFailures": 0,
+        "durationMs": 1
+      },
+      {
+        "key": "scheduled_newsroom",
+        "label": "Scheduled newsroom",
+        "required": true,
+        "state": "healthy",
+        "intervalSeconds": 60,
+        "startedAt": "2026-10-27T14:48:37.509Z",
+        "heartbeatAt": "2026-10-27T14:48:37.511Z",
+        "succeededAt": "2026-10-27T14:48:37.511Z",
+        "consecutiveFailures": 0,
+        "durationMs": 2
+      },
+      {
+        "key": "featured",
+        "label": "Featured placements",
+        "required": true,
+        "state": "healthy",
+        "intervalSeconds": 60,
+        "startedAt": "2026-10-27T14:48:08.217Z",
+        "heartbeatAt": "2026-10-27T14:48:08.220Z",
+        "succeededAt": "2026-10-27T14:48:08.220Z",
+        "consecutiveFailures": 0,
+        "durationMs": 3
+      },
+      {
+        "key": "security_audit",
+        "label": "Security event aggregation",
+        "required": true,
+        "state": "healthy",
+        "intervalSeconds": 60,
+        "startedAt": "2026-10-27T14:48:10.316Z",
+        "heartbeatAt": "2026-10-27T14:48:10.318Z",
+        "succeededAt": "2026-10-27T14:48:10.318Z",
+        "consecutiveFailures": 0,
+        "durationMs": 2
+      },
+      {
+        "key": "research_deadlines",
+        "label": "Review deadlines",
+        "required": true,
+        "state": "healthy",
+        "intervalSeconds": 300,
+        "startedAt": "2026-10-27T14:48:15.172Z",
+        "heartbeatAt": "2026-10-27T14:48:15.177Z",
+        "succeededAt": "2026-10-27T14:48:15.177Z",
+        "consecutiveFailures": 0,
+        "durationMs": 5
+      },
+      {
+        "key": "campaign_notices",
+        "label": "Campaign reminders",
+        "required": true,
+        "state": "healthy",
+        "intervalSeconds": 300,
+        "startedAt": "2026-10-27T14:48:20.295Z",
+        "heartbeatAt": "2026-10-27T14:48:20.298Z",
+        "succeededAt": "2026-10-27T14:48:20.298Z",
+        "consecutiveFailures": 0,
+        "durationMs": 3
+      },
+      {
+        "key": "notification_digests",
+        "label": "Editorial digests",
+        "required": true,
+        "state": "healthy",
+        "intervalSeconds": 300,
+        "startedAt": "2026-10-27T14:48:22.143Z",
+        "heartbeatAt": "2026-10-27T14:48:22.146Z",
+        "succeededAt": "2026-10-27T14:48:22.146Z",
+        "consecutiveFailures": 0,
+        "durationMs": 3
+      },
+      {
+        "key": "editorial_reminders",
+        "label": "Editorial reminders",
+        "required": true,
+        "state": "healthy",
+        "intervalSeconds": 300,
+        "startedAt": "2026-10-27T14:48:24.153Z",
+        "heartbeatAt": "2026-10-27T14:48:24.161Z",
+        "succeededAt": "2026-10-27T14:48:24.161Z",
+        "consecutiveFailures": 0,
+        "durationMs": 9
+      },
+      {
+        "key": "videos",
+        "label": "Video catalogue",
+        "required": false,
+        "state": "healthy",
+        "intervalSeconds": 1800,
+        "startedAt": "2026-10-27T14:43:35.118Z",
+        "heartbeatAt": "2026-10-27T14:43:35.122Z",
+        "succeededAt": "2026-10-27T14:43:35.122Z",
+        "consecutiveFailures": 0,
+        "durationMs": 4
+      },
+      {
+        "key": "card_scan_aggregation",
+        "label": "Card scan aggregation",
+        "required": true,
+        "state": "healthy",
+        "intervalSeconds": 900,
+        "startedAt": "2026-10-27T14:43:45.161Z",
+        "heartbeatAt": "2026-10-27T14:43:45.164Z",
+        "succeededAt": "2026-10-27T14:43:45.164Z",
+        "consecutiveFailures": 0,
+        "durationMs": 3
+      },
+      {
+        "key": "retention",
+        "label": "Retention and analytics aggregation",
+        "required": true,
+        "state": "healthy",
+        "intervalSeconds": 86400,
+        "startedAt": "2026-10-27T14:14:00.090Z",
+        "heartbeatAt": "2026-10-27T14:14:00.251Z",
+        "succeededAt": "2026-10-27T14:14:00.251Z",
+        "consecutiveFailures": 0,
+        "durationMs": 161
+      }
+    ],
+    "queues": {
+      "failed_mail": 2,
+      "delayed_mail": 0,
+      "delayed_scans": 0,
+      "late_publications": 0
+    },
+    "aggregateOperationsStatus": 503,
+    "aggregateOperationsReason": "Two historical expired unsent emails remain terminal failures; no resend, deletion or health-row reset.",
+    "runtimeSecretsMatchEncryptedCoolifyConfiguration": true,
+    "managedEnvPermissions": "0600",
+    "unrelatedWorkloadsObserved": 16,
+    "unrelatedWorkloadsStartedBeforeRollout": true
+  },
+  "acceptance": {
+    "httpChecks": 231,
+    "httpPassed": true,
+    "anonymousAdminReadPaths": 96,
+    "pdfSamples": 3,
+    "imageSamples": 8,
+    "browserReceipt": "docs/production-browser-verification-2026-10-27.json",
+    "payloadReceipt": "docs/production-payload-verification-2026-10-27.json",
+    "fullStagingLighthouseAndAuthenticatedStoryAcceptance": false
+  },
+  "flags": {
+    "ALLOW_INDEXING": false,
+    "NEXT_PUBLIC_SHOW_PREVIEW": false,
+    "buildAndRuntimeVerified": true,
+    "robotsDisallowAll": true,
+    "automaticStaging": false,
+    "automaticProduction": false,
+    "directCoolifyPushDeployment": false
+  },
+  "remaining": [
+    "Owner MFA and authenticated Admin/ID-card acceptance",
+    "Production Turnstile key pair and real signup/reset/enquiry verification",
+    "Signed Resend feedback, role mailboxes and full provider delivery acceptance",
+    "Historical expired email queue resolution (H24)",
+    "Legal/provider review, named operations contacts, offsite/WAL recovery and real alert delivery",
+    "Full staged Lighthouse, cross-engine/device/assistive and authenticated journey acceptance",
+    "Historical source-media credits/category/geography review; no synthetic replacements or inferred assignments"
+  ],
+  "evidence": [
+    "docs/production-http-verification-2026-10-27.json",
+    "docs/production-browser-verification-2026-10-27.json",
+    "docs/production-payload-verification-2026-10-27.json"
+  ],
+  "privacy": {
+    "secretsOrTokensIncluded": false,
+    "newProductionQaAccountsCreated": false,
+    "passwordsOrMfaChanged": false,
+    "realOutboundTestMailSent": false
+  },
+  "limits": [
+    "Technical production deployment is complete; this is not whole-platform launch acceptance or continuous monitoring.",
+    "Existing article fields were compared through the pre-migration column projection; new additive columns are not claimed byte-identical.",
+    "Archive missing-source assets and classification/geography gaps predate this rollout; all464 rendered image placements are present."
+  ],
+  "cleanup": {
+    "observedAt": "2026-10-27T14:53:59.292582+00:00",
+    "temporaryVpsHandoffFilesRemoved": 24,
+    "cleanupHelperRemovedItself": true,
+    "credentialFreeJournal": "/root/backups/psf/deployment-20261027",
+    "encryptedServerAndVerifiedMacCopiesPreserved": true,
+    "liveScannerBindConfigurationsPreserved": true,
+    "applicationDatabaseVolumesUntouched": true
+  },
+  "releaseRecordValidation": {
+    "allFourApplicationTypechecks": "passed",
+    "releaseAndEvidenceTests": 13,
+    "sourceCredentialArtifactBoundary": "passed",
+    "retentionSafetyChecks": 6,
+    "applicationSourceChangedDuringRollout": false
+  }
+}

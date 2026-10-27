@@ -6,8 +6,9 @@ mkdir -p "$backup_dir"
 
 prune() {
   # Daily pruning at 29 complete days keeps the maximum age below 30 days.
-  # Match only backups created by this script.
-  find "$backup_dir" -maxdepth 1 -type f -name 'psf-files-*.tar.gz' -mtime +28 -delete
+  # Include dated, encrypted pre-release checkpoints under the same 30-day policy.
+  # Neither live volumes nor arbitrary backup files are eligible.
+  find "$backup_dir" -maxdepth 1 -type f \( -name 'psf-files-*.tar.gz' -o -name 'pre-v1-????????T??????Z.tar.gz.enc' \) -mtime +28 -delete
 }
 if [ "${1:-}" = --prune ]; then
   [ "$#" -eq 1 ]

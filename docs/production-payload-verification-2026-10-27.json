@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "environment": "production",
+  "commit": "898e5e4744c595d1cdfe4cdf48348ecf271140b2",
+  "authority": "Read-only production HTTP resources compressed independently with gzip level9",
+  "observedAt": "2026-10-27T14:32:16.622Z",
+  "freshUntil": "2026-10-27T14:42:16.628Z",
+  "passed": true,
+  "checks": {
+    "articleInitialModernJs": {
+      "bytes": 162817,
+      "limitBytes": 170000,
+      "passed": true
+    },
+    "globeGeometry": {
+      "bytes": 125919,
+      "limitBytes": 150000,
+      "passed": true
+    },
+    "noInitialInlineGeometry": {
+      "passed": true
+    }
+  },
+  "limitations": "Payload measurement only; not the staged Lighthouse gate, field INP or a mobile-performance acceptance."
+}

@@ -1,5 +1,7 @@
 # PSF — input needed and remaining launch gates
 
+Historical21October source-state snapshot. The platform is technically deployed on the production domain as of27October; use [current production handoff](../PRODUCTION-HANDOFF-2026-10-27.md) for current URLs, provider/MFA/operations blockers and scoped acceptance. The dated source-frame counts below are not refreshed by deployment.
+
 21 October2026. Current local evidence:114 accepted reference entries,1 intentional override,16 Open.92 of the original108 checks are closed. The latest pass accepts8 further runtime states and reconciles2 source boards. These counts describe source acceptance, not production readiness. The implementation and the original421 full archive rows/checksum are preserved.
 
 ## Remaining16 source states

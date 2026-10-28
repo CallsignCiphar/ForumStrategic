@@ -76,7 +76,7 @@
       },
       "production": {
         "status": "blocked",
-        "reasonCode": "production_challenge_and_delivery_acceptance_required",
+        "reasonCode": "reset_delivery_and_account_completion_acceptance_required",
         "firstBreak": "unknown",
         "downstream": "not_reached",
         "authority": "27October technical production cutover receipt; full journey acceptance remains separate",
@@ -630,14 +630,14 @@
       },
       "production": {
         "status": "blocked",
-        "reasonCode": "production_challenge_and_role_mailbox_acceptance_required",
+        "reasonCode": "production_challenge_positive_and_role_mailbox_acceptance_required",
         "firstBreak": "unknown",
         "downstream": "not_reached",
         "authority": "27October technical production cutover receipt; full journey acceptance remains separate",
         "evidence": "docs/production-deployment-verification-2026-10-27.json",
         "observedAt": "2026-10-27T14:48:37.442781+00:00",
         "freshUntil": "2026-10-27T14:58:37.442797+00:00",
-        "firstBreakReason": "Challenge configuration is confirmed unavailable; full predecessor story was not exercised in production."
+        "firstBreakReason": "Challenge configuration is connected; positive challenge/public-intake and staffed role-mailbox delivery are not fully accepted."
       },
       "steps": [
         {
@@ -1781,7 +1781,7 @@
     },
     {
       "path": "frontend/src/components/auth/Challenge.tsx",
-      "sha256": "0856599bd7c47b2007f0c8f5aaa4c271c814e0fa373cf7951aa984859fed7161"
+      "sha256": "7b580627d204aa4b70395166fdcd5b8c27c7d8e75e3047aa25b30779f03f9381"
     },
     {
       "path": "frontend/src/components/workspace/AdPlacementDialog.tsx",
@@ -1829,7 +1829,7 @@
     },
     {
       "path": "docs/LEGAL-COMPLIANCE.md",
-      "sha256": "76245c49c9a1f8a31f703b3802b05507e47ee739d50e009f2cdace27ac55af53"
+      "sha256": "b1042163b5b96b907c1c98f143df4ae51a255dce7ed9a92462b15c1cac240217"
     },
     {
       "path": "docs/RELEASE.md",
@@ -1837,7 +1837,7 @@
     },
     {
       "path": "docs/STATUS.md",
-      "sha256": "98f5a18351a6e04bc383089cc1100f96225eedb5ea889855102a8c582463708c"
+      "sha256": "695d0f89c14c1e5321a45ee992cf9a8285732d5ce85b8c1aa9eace9751de06e6"
     },
     {
       "path": "frontend/src/app/(auth)/layout.tsx",
@@ -1945,7 +1945,7 @@
     },
     {
       "path": "docs/DEPLOYMENT.md",
-      "sha256": "13d606ff25a3c4c7e11a00b5a6773e0dc02dc806c304f554404e6832e51eece7"
+      "sha256": "a8fe7cb8d25d28e5bf80c6f5415a48c18162ca235e4d3f5b2e9ab9c467239455"
     },
     {
       "path": "docs/platform-v1/OWNER-DECISIONS.md",
@@ -2263,11 +2263,11 @@
     },
     {
       "path": "docs/LEGAL-COMPLIANCE.md",
-      "sha256": "76245c49c9a1f8a31f703b3802b05507e47ee739d50e009f2cdace27ac55af53"
+      "sha256": "b1042163b5b96b907c1c98f143df4ae51a255dce7ed9a92462b15c1cac240217"
     },
     {
       "path": "docs/STATUS.md",
-      "sha256": "98f5a18351a6e04bc383089cc1100f96225eedb5ea889855102a8c582463708c"
+      "sha256": "695d0f89c14c1e5321a45ee992cf9a8285732d5ce85b8c1aa9eace9751de06e6"
     },
     {
       "path": "docs/RELEASE.md",
@@ -2319,13 +2319,17 @@
     },
     {
       "path": "docs/PRODUCTION-HANDOFF-2026-10-27.md",
-      "sha256": "296f9ead10b2575c1dd0c67032b3ad4809ae77fcac94037e12995b04aa6da879"
+      "sha256": "257bcc4bf729a63136ee8db9c4ae5a5dbb0c4f8e8dccfa7a297bfc9532ab6606"
+    },
+    {
+      "path": "docs/turnstile-verification-2026-10-28.json",
+      "sha256": "dff38b34e7405d1e0b06b1f8273c689082777088edf022bbc6727d4fd27c4e67"
     }
   ],
   "privacy": "Historical local journey evidence contains no credentials, personal identities or raw telemetry. The separate legacy-production email checkpoint includes only public PSF mailbox addresses, configuration booleans and hashes of private proof; no recipient address, email content, key or raw headers. No new observatory collection or schedule.",
   "freshnessRule": "Expired or source-mismatched evidence is unknown. This static manifest is not a scheduled monitor.",
   "bindingMeaning": "Digest detects source/claim drift; it is not an authenticity signature. Trusted review, actual CI and production gates are separate.",
-  "updatedAt": "2026-10-27T14:53:16.344346+00:00",
+  "updatedAt": "2026-10-28T06:46:32.270513+00:00",
   "productionTechnicalDeployment": {
     "status": "verified",
     "commit": "898e5e4744c595d1cdfe4cdf48348ecf271140b2",
@@ -2337,5 +2341,16 @@
     "aggregateOperationsHealth": "degraded",
     "reasonCode": "two_historical_expired_mail_failures"
   },
-  "reviewedDigest": "caeec8fae598df605888ff4d94b5c7329818ba6ecd26293661df1672ff047edb"
+  "productionChallengeActivation": {
+    "status": "partial",
+    "configured": true,
+    "evidence": "docs/turnstile-verification-2026-10-28.json",
+    "observedAt": "2026-10-28T06:46:32.270513+00:00",
+    "freshUntil": "2026-10-28T06:56:32.270513+00:00",
+    "authority": "Native encrypted configuration/runtime plus actual browser/backend positive, negative checks and separately identified isolated contracts",
+    "positiveBackendAcceptance": true,
+    "realReplayAcceptance": false,
+    "wholeJourneyAccepted": false
+  },
+  "reviewedDigest": "d5a6b827afc154c3613081d2ebadeb88e38aacc24a0c606d515366c95bcd31a1"
 }

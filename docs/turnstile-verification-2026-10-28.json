@@ -1,0 +1,222 @@
+{
+  "schemaVersion": 1,
+  "projectId": "psf",
+  "environment": "production",
+  "observedAt": "2026-10-28T06:46:32.270513+00:00",
+  "freshUntil": "2026-10-28T06:56:32.270513+00:00",
+  "authority": "Pinned SSH native Coolify/runtime diagnostics; scoped local browser measurements; separately identified owner report",
+  "scope": "Production Turnstile provisioning, encrypted configuration, real browser/backend positive and actual negative tokens accepted; responsive source promotion and direct real-token replay acceptance remain separate",
+  "widget": {
+    "name": "PSF Production",
+    "createdOn": "2026-10-27",
+    "allowedHostnames": [
+      "www.forumstrategic.com"
+    ],
+    "mode": "Managed",
+    "preClearance": false,
+    "plan": "Free",
+    "dnsOrNameserversChanged": false
+  },
+  "configuration": {
+    "configured": true,
+    "secretEncryptedRuntimeOnly": true,
+    "noPreviewSecret": true,
+    "noFrontendSecret": true,
+    "existingSecretsPreserved": true,
+    "indexing": false,
+    "preview": false,
+    "publicSiteKeySha256": "f11b45d73f71b975e3c61f1c8e32382f67e2dc4bde81c5b28150994efcf53aaa",
+    "observedAt": "2026-10-27T15:53:59.703037+00:00",
+    "databaseArticleRowsUnchanged": true,
+    "transportPrivateKeyPersisted": false,
+    "plaintextKeysWrittenToTransferFiles": false
+  },
+  "rollout": {
+    "commit": "898e5e4744c595d1cdfe4cdf48348ecf271140b2",
+    "startedAt": "2026-10-27T15:58:03.790270+00:00",
+    "archiveBefore": "421|1ce83b2c13c3797740331803f6f62563",
+    "deployments": {
+      "api": {
+        "uuid": "ctj9wg3yas0wrrlvdzswzk6y",
+        "deployment": "8117kjgkgoc5jfwsmun5ibh3",
+        "kind": "api",
+        "commit": "898e5e4744c595d1cdfe4cdf48348ecf271140b2",
+        "previousImageId": "sha256:65bd5c5bcc6e75be96846dd9b2bd1690e50d24ce68e424b9fe3ef26db625d294",
+        "queuedAt": "2026-10-27T15:58:04.902470+00:00",
+        "forceRebuild": false,
+        "accepted": true,
+        "acceptedAt": "2026-10-27T16:00:14.246688+00:00",
+        "imageId": "sha256:65bd5c5bcc6e75be96846dd9b2bd1690e50d24ce68e424b9fe3ef26db625d294",
+        "checks": {
+          "secretMatchesEncryptedRuntime": true,
+          "publicKeyHashMatches": true,
+          "cloudflareConnection": {
+            "http": 200,
+            "success": false,
+            "errorCodes": [
+              "invalid-input-response"
+            ]
+          }
+        },
+        "archivePreserved": true
+      },
+      "website": {
+        "uuid": "xmi5kr2gqlnho6cunn3antor",
+        "deployment": "uwcetkkl1q4matb8ekitxkqd",
+        "kind": "website",
+        "commit": "898e5e4744c595d1cdfe4cdf48348ecf271140b2",
+        "previousImageId": "sha256:2cf2e3598193fd55a04600fdfafe578c011ef5acde62ca0bf2d30935dfeb1b5c",
+        "queuedAt": "2026-10-27T16:00:15.391034+00:00",
+        "forceRebuild": true,
+        "accepted": true,
+        "acceptedAt": "2026-10-27T16:04:31.976359+00:00",
+        "imageId": "sha256:b0f81f355c9c7ee74a04e7c1e35955ce19197d8e63b6e1db89fa1a29edb1b49b",
+        "checks": {
+          "newClientImage": true,
+          "publicKeyHashMatches": true,
+          "noClientSecret": true,
+          "noindexAndRobotsClosed": true
+        },
+        "archivePreserved": true
+      }
+    }
+  },
+  "actualProductionValidator": {
+    "checks": [
+      {
+        "id": "missing-token",
+        "status": 400,
+        "passed": true
+      },
+      {
+        "id": "invalid-token",
+        "status": 400,
+        "passed": true
+      },
+      {
+        "id": "production-rejects-dummy-token",
+        "status": 400,
+        "passed": true
+      }
+    ],
+    "passed": true,
+    "accountOrMailMutation": false,
+    "validatorContract": {
+      "scope": "isolated child process with mocked provider responses; not live valid-token/replay acceptance",
+      "checks": [
+        {
+          "id": "matching-action-and-host",
+          "status": 200,
+          "passed": true
+        },
+        {
+          "id": "wrong-action",
+          "status": 400,
+          "passed": true
+        },
+        {
+          "id": "wrong-hostname",
+          "status": 400,
+          "passed": true
+        },
+        {
+          "id": "missing-hostname",
+          "status": 400,
+          "passed": true
+        },
+        {
+          "id": "spent-token-response",
+          "status": 400,
+          "passed": true
+        },
+        {
+          "id": "provider-http-outage",
+          "status": 503,
+          "passed": true
+        },
+        {
+          "id": "provider-network-outage",
+          "status": 503,
+          "passed": true
+        },
+        {
+          "id": "missing-production-configuration",
+          "status": 503,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    "observedAt": "2026-10-28T06:40:35.946534+00:00"
+  },
+  "browser": {
+    "ownerReportedProductionWidget": "Success in private/incognito window with extensions disabled",
+    "ownerReportedOn": "2026-10-27",
+    "positiveBackendForm": {
+      "status": "passed",
+      "authority": "Agent native Chrome Incognito UI; widget completed automatically, reserved non-account address submitted, neutral confirmation and screenshot inspected",
+      "observedAt": "2026-10-28T06:46:32.270513+00:00",
+      "manualCaptchaSolved": false,
+      "accountPasswordOrMailChanged": false,
+      "expectedSideEffects": [
+        "rate-limit counters",
+        "append-only anonymous password-reset-request audit event"
+      ]
+    },
+    "agentProviderSession": "Blocked by challenge failures; a browser extension threw inside the challenge frame. No CAPTCHA was solved by the agent.",
+    "localResponsive": {
+      "route": "/forgot-password",
+      "providerKeyScope": "Official public test site key, loopback-only dev process; no production test keys",
+      "checks": [
+        {
+          "viewport": 320,
+          "formWidth": 254,
+          "selectedWidgetSize": "compact",
+          "documentWidth": 320
+        },
+        {
+          "viewport": 375,
+          "formWidth": 309,
+          "selectedWidgetSize": "flexible",
+          "documentWidth": 375
+        },
+        {
+          "viewport": 1440,
+          "formWidth": 542,
+          "selectedWidgetSize": "flexible",
+          "documentWidth": 1440
+        }
+      ],
+      "inputStillFilledAfterResize": true,
+      "exactInputValueInspection": "Redacted by browser tool; no exact-value preservation claim",
+      "successfulCompactProviderFrameVisualAcceptance": false,
+      "screenshotsInspectedPrivately": true,
+      "screenshotsShared": false,
+      "viewportReset": true,
+      "formSubmitted": false,
+      "otherLocalFlows": "Signup page not accepted: isolated local API was intentionally not running."
+    }
+  },
+  "sourceChange": {
+    "file": "frontend/src/components/auth/Challenge.tsx",
+    "sha256": "7b580627d204aa4b70395166fdcd5b8c27c7d8e75e3047aa25b30779f03f9381",
+    "behavior": "Measure actual container width; use compact below 300px, flexible otherwise; recreate widget only when size class/action/attempt changes; disconnect observer and remove widget on cleanup",
+    "deployment": "Pending protected CI/staging/main promotion; current production configuration rollout uses accepted 898e5e4 source"
+  },
+  "verification": {
+    "fourAppTypechecks": "passed",
+    "actionHostnameSpentTokenAndOutageChecks": "Eight isolated child-process contract checks with mocked provider responses; not a real-token replay test",
+    "validLiveTokenBackendAcceptance": true,
+    "realValidTokenReplayAcceptance": false,
+    "indexingEnabled": false,
+    "previewEnabled": false,
+    "accountOrEmailSideEffectsByAgent": false
+  },
+  "remaining": [
+    "Actual valid-token replay/provider acceptance beyond mocked contract",
+    "Responsive source CI and production promotion",
+    "Owner MFA/authenticated Admin/cards, delivery/webhook/mailboxes, legal, full device/performance and operations gates remain separate"
+  ],
+  "privacy": "No site/secret keys, challenge tokens, private identity data or raw browser diagnostic payloads retained here. A public-key digest identifies the approved configuration.",
+  "freshnessRule": "Point-in-time receipt. Refresh live configuration/HTTP evidence after deployment or provider changes; does not establish continuous monitoring or complete launch readiness."
+}

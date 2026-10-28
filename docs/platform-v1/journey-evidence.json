@@ -1942,7 +1942,7 @@
     },
     {
       "path": "docs/STATUS.md",
-      "sha256": "2f89f240aeaf6c9811f00d8fdbba322951d067b6a85b2d13fa8743289e80ab10"
+      "sha256": "40b0e24700e84d535ef85bb07c797567d1deb3d5045b6356d6ea5cf6f4980901"
     },
     {
       "path": "frontend/src/app/(auth)/layout.tsx",
@@ -2484,7 +2484,7 @@
     },
     {
       "path": "docs/STATUS.md",
-      "sha256": "2f89f240aeaf6c9811f00d8fdbba322951d067b6a85b2d13fa8743289e80ab10"
+      "sha256": "40b0e24700e84d535ef85bb07c797567d1deb3d5045b6356d6ea5cf6f4980901"
     },
     {
       "path": "docs/RELEASE.md",
@@ -2536,7 +2536,7 @@
     },
     {
       "path": "docs/PRODUCTION-HANDOFF-2026-10-27.md",
-      "sha256": "61e33c5461a1a5f3b65a8166bec9b1e303041354722184b2d161c00e4f59ecd1"
+      "sha256": "3d7c04c8cc002308309f69abc253ceb2447ec21fcf359cdb0089101bd3f2b764"
     },
     {
       "path": "docs/turnstile-verification-2026-10-28.json",
@@ -2588,7 +2588,7 @@
     },
     {
       "path": "docs/platform-v1/LAUNCH-ACCEPTANCE-2026-10-28.md",
-      "sha256": "ec92ab1f9c619c1de39b71f96a271d29baf0d885f21cfe87244af79138bc37bd"
+      "sha256": "b86a8508a01f0be8576feca9ad53e44f1a453bf5c0c75ca1fbf87e4e55d8b430"
     },
     {
       "path": "docs/platform-v1/ci-availability-2026-10-28.json",
@@ -2618,7 +2618,7 @@
   "privacy": "Historical local journey evidence contains no credentials, personal identities or raw telemetry. The separate legacy-production email checkpoint includes only public PSF mailbox addresses, configuration booleans and hashes of private proof; no recipient address, email content, key or raw headers. No new observatory collection or schedule. New mail-review evidence contains no recipients, subjects, bodies, links, provider IDs or raw errors. Existing staff reasons remain in the private append-only audit; this manifest contains only bounded metadata. No new scheduled collection.",
   "freshnessRule": "Expired or source-mismatched evidence is unknown. This static manifest is not a scheduled monitor.",
   "bindingMeaning": "Digest detects source/claim drift; it is not an authenticity signature. Trusted review, actual CI and production gates are separate.",
-  "updatedAt": "2026-10-28T18:15:20.755113+00:00",
+  "updatedAt": "2026-10-28T18:21:09.456418+00:00",
   "productionTechnicalDeployment": {
     "status": "verified",
     "commit": "fa499a86e0434ab059f93a13fc17573d081f254f",
@@ -2647,8 +2647,8 @@
       "observedAt": "2026-10-28T07:38:08.992431+00:00"
     }
   },
-  "bindingReviewedAt": "2026-10-28T18:15:20.755113+00:00",
-  "bindingFreshUntil": "2026-10-28T19:15:20.755113+00:00",
+  "bindingReviewedAt": "2026-10-28T18:21:09.456418+00:00",
+  "bindingFreshUntil": "2026-10-28T19:21:09.456418+00:00",
   "signals": [
     {
       "owner": "PSF operator",
@@ -2778,5 +2778,5 @@
       24
     ]
   },
-  "reviewedDigest": "024bedca4d9353ee8e0d4037e0cd5eb6911c01fb9890e8a0f77559337490cb19"
+  "reviewedDigest": "e456cd75b1fafb655d6de012697bf99ee6717219b03b381c2dc6d27d6aacb9dd"
 }

@@ -790,9 +790,10 @@
         "../solo-maintainer-verification-2026-10-25.json",
         "solo-bootstrap-reconciliation-2026-10-25.json",
         "self-hosted-ci-isolation-2026-10-28.json",
-        "self-hosted-ci-bootstrap-2026-10-28.json"
+        "self-hosted-ci-bootstrap-2026-10-28.json",
+        "../manual-ci-policy-2026-10-28.json"
       ],
-      "remaining": "25October: solo GitHub policy H20 verified; bootstrap PR2 merged to main at0acd11b after12 exact-head checks. Platform/bootstrap reconciliation preserves every application/build/CI/test/dependency/article file and imports four historical documents. Each new commit must pass its own required CI before staged acceptance. Isolated HTTPS staging/data, supported owner-controlled production approval and provider/operations/browser/performance acceptance remain; automation and indexing off. H30: owner-approved repo-only rootless VPS worker passes39 actual checks and staging-candidate57f37bc six-job push/PR CI. This default-branch bootstrap preserves production app bytes; its own required CI/protected merge and all separate release/provider/operations gates remain."
+      "remaining": "25October: solo GitHub policy H20 verified; bootstrap PR2 merged to main at0acd11b after12 exact-head checks. Platform/bootstrap reconciliation preserves every application/build/CI/test/dependency/article file and imports four historical documents. Each new commit must pass its own required CI before staged acceptance. Isolated HTTPS staging/data, supported owner-controlled production approval and provider/operations/browser/performance acceptance remain; automation and indexing off. H30: owner-approved repo-only rootless VPS worker passes39 actual checks and staging-candidate57f37bc six-job push/PR CI. This default-branch bootstrap preserves production app bytes; its own required CI/protected merge and all separate release/provider/operations gates remain. H31: owner-approved Free/manual process replaces unavailable private native enforcement; use the actual source/base/all-job preflight before each PR merge."
     },
     {
       "id": "Q08",

@@ -1813,7 +1813,7 @@
     },
     {
       "path": ".github/workflows/ci.yml",
-      "sha256": "882df3f31c37e8bb8f61ab3e10a00c0eec7a3b9d16e38497191edb19170a730b"
+      "sha256": "3bf5ec36bde52de29dff3e4985a76b3de7348435ec41e8c61ad2f3e4e4b328e3"
     },
     {
       "path": "backend/src/server/public-browse.ts",
@@ -1833,11 +1833,11 @@
     },
     {
       "path": "docs/RELEASE.md",
-      "sha256": "f6f5a7f1f44689e41b71d51fd6c51db226eb2f5b09ec1d43660f6f8a9c870b14"
+      "sha256": "6876e6017532108a745245ed0a7ba6af4ce021afae31fe17d9a5ddc84dc1dba4"
     },
     {
       "path": "docs/STATUS.md",
-      "sha256": "9588673ecb419b40304efc48fd9d7b251f2782f74b390b68c5216119ae854e08"
+      "sha256": "99f57158ff85499e09a0d9cbdff79dbba6847f5f53c0f80f6808fcd1f929503d"
     },
     {
       "path": "frontend/src/app/(auth)/layout.tsx",
@@ -1941,7 +1941,7 @@
     },
     {
       "path": "AGENTS.md",
-      "sha256": "b7b2bea676814a02ad732eff42f2bdabbff96a93aefba974f43f0cb824050616"
+      "sha256": "b0f8ad05396f0e7b43add66f79261a0b4558ac36e2688098f15fae5350f65fe5"
     },
     {
       "path": "docs/DEPLOYMENT.md",
@@ -1989,7 +1989,7 @@
     },
     {
       "path": "docs/SELF-HOSTED-CI-PLAN.md",
-      "sha256": "e369e9a46da142ae4e29306f6c25a923c92d032b87866eb5f517eabb57363fc8"
+      "sha256": "89f79737e40191d6b158a3c885a04fb5891994b5e65673ab2e849e5c7801bab6"
     },
     {
       "path": "docs/platform-v1/self-hosted-ci-isolation-2026-10-28.json",
@@ -1998,6 +1998,18 @@
     {
       "path": "docs/platform-v1/self-hosted-ci-bootstrap-2026-10-28.json",
       "sha256": "e8d6c3d682d3798d292a30c2d1e6b6518ba3f362fc0c435a7075b8b1e2db2c78"
+    },
+    {
+      "path": "deploy/ci/merge-guard.mjs",
+      "sha256": "df3acfa4897e8554a75884f0f1d2665d14d28347802643ab6af8382596acb8e2"
+    },
+    {
+      "path": "tests/self-hosted-merge-guard.test.mjs",
+      "sha256": "5b76c72b183090f9919be3d56e89332d6f0f89e74007d97c334c91c5624bd3fb"
+    },
+    {
+      "path": "docs/manual-ci-policy-2026-10-28.json",
+      "sha256": "923068b571df1103a1aa2d11818b61e07cfbf6d83aa3266ead4758621024df3c"
     }
   ],
   "evidence": [
@@ -2259,7 +2271,7 @@
     },
     {
       "path": "docs/platform-v1/IMPLEMENTATION-PROGRESS.json",
-      "sha256": "3462defa54db421b152d73260b7f2c0910ea33a77f4ef86b4f33a36195c675fa"
+      "sha256": "dcb030d3bbc2dc01b0962be6d299d4019502206fda4b274f2c08453ad5d84c91"
     },
     {
       "path": "docs/platform-v1/LAUNCH-READINESS-2026-10-19.md",
@@ -2307,11 +2319,11 @@
     },
     {
       "path": "docs/STATUS.md",
-      "sha256": "9588673ecb419b40304efc48fd9d7b251f2782f74b390b68c5216119ae854e08"
+      "sha256": "99f57158ff85499e09a0d9cbdff79dbba6847f5f53c0f80f6808fcd1f929503d"
     },
     {
       "path": "docs/RELEASE.md",
-      "sha256": "f6f5a7f1f44689e41b71d51fd6c51db226eb2f5b09ec1d43660f6f8a9c870b14"
+      "sha256": "6876e6017532108a745245ed0a7ba6af4ce021afae31fe17d9a5ddc84dc1dba4"
     },
     {
       "path": "docs/platform-v1/independent-ci-verification.json",
@@ -2405,5 +2417,11 @@
   },
   "bindingReviewedAt": "2026-10-28T17:34:42.277511+00:00",
   "bindingFreshUntil": "2026-10-29T17:34:42.288745+00:00",
-  "reviewedDigest": "d97ad1ab5b6daeedbfe6ead8853bca50810166f353bc5c39f07ae66ac8211a09"
+  "manualCiPolicy": {
+    "authority": "Explicit owner task reply",
+    "evidence": "docs/manual-ci-policy-2026-10-28.json",
+    "nativeEnforcement": false,
+    "operatorPreflightRequired": true
+  },
+  "reviewedDigest": "751aaf9707b7b0c018af9d30f30ef3af799cb1bdfc72fb75f2cb75076e5cf1f9"
 }

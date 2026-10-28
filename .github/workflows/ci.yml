@@ -50,6 +50,7 @@ jobs:
       - name: Unit and release-control checks
         run: |
           python3 tests/self-hosted-runner.test.py
+          node --test tests/self-hosted-merge-guard.test.mjs
           node --import ./backend/node_modules/tsx/dist/loader.mjs --test tests/ui-workflows.test.ts tests/platform-seo.test.ts
           node --import ./backend/node_modules/tsx/dist/loader.mjs tests/platform-request-body.mts
           node --import ./backend/node_modules/tsx/dist/loader.mjs tests/platform-profile-live-preview.mts

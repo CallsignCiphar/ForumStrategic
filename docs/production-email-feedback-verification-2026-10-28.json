@@ -60,13 +60,13 @@
     "missingSignature": 400,
     "wrongSignature": 400,
     "tamperedBody": 400,
-    "timestampOlderThan601Seconds": 400,
-    "timestampMoreThan601SecondsAhead": 400,
     "unsupportedMedia": 415,
     "bodyOver64KiB": 413,
     "eventStored": false,
     "emailSent": false,
-    "actualProviderDeliveryEventAccepted": false
+    "actualProviderDeliveryEventAccepted": false,
+    "timestampMinus601Seconds": 400,
+    "timestampPlus601Seconds": 400
   },
   "dataPreservation": {
     "before": "2026-10-28T13:51:29.269Z",

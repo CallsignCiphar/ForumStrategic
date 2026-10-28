@@ -2,6 +2,10 @@
 
 The new hardening code is accepted on isolated staging `79325229`, with exact-head/merge CI and the full twelve-run HTTPS lab gate. Production application code remains `fa499a86`. The separately approved signed delivery-feedback connection is live in production (H27). Indexing, preview and automatic releases remain off. This is technical acceptance for the named scope, not whole-platform business acceptance.
 
+## Current CI admission blocker
+
+The final evidence PR #21 and draft production promotion PR #22 were refused before any job ran. GitHub reports an account payment/spending-limit gate; the logged-in Actions budget shows “Usage blocked.” The owner must restore CI availability and decide any paid-usage budget. The billing page is open for that action. No paid setting changed, and required checks remain enforced. This does not relabel the earlier successful candidate CI or staging measurements as failures. Evidence: [ci-availability-2026-10-28.json](ci-availability-2026-10-28.json).
+
 ## Verified candidate
 
 PR #20 head `4be0d31` passes all six jobs in run 40706542893; merged staging `79325229` independently passes all six in run 40707497105. The merge tree matches the reviewed source. All four native Coolify deployments finished in API → Portal → CMS → website order after unchanged release.mjs all-resource preflight over pinned SSH. The external Coolify API remains disabled. All existing staging environment/storage/access settings match their original fingerprints. Deployment and preservation receipt: [staging-launch-hardening-verification-2026-10-28.json](../staging-launch-hardening-verification-2026-10-28.json).

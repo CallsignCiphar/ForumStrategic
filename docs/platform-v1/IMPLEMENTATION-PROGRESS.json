@@ -806,9 +806,10 @@
         "launch-hardening-ci-verification-2026-10-28.json",
         "LAUNCH-ACCEPTANCE-2026-10-28.md",
         "cross-engine-verification-2026-10-28.json",
-        "staging-performance-verification-2026-10-28.json"
+        "staging-performance-verification-2026-10-28.json",
+        "ci-availability-2026-10-28.json"
       ],
-      "remaining": "PR20 final4be0d31 and merged staging79325229 each pass six CI jobs; all four isolated apps,18 HTTPS boundaries, exact data/config preservation and12 configured lab runs pass (H28). Full authenticated/provider/native-device/operations acceptance and subsequent protected production promotion remain. Manual compatibility run is not an automated psf-release event; flags/indexing/preview remain off."
+      "remaining": "PR20 final4be0d31 and merged staging79325229 each pass six CI jobs; all four isolated apps,18 HTTPS boundaries, exact data/config preservation and12 configured lab runs pass (H28). Full authenticated/provider/native-device/operations acceptance and subsequent protected production promotion remain. Manual compatibility run is not an automated psf-release event; flags/indexing/preview remain off. H29: latest evidence/promotion CI is refused before job start by the account billing/spending gate; owner restores Actions availability before required checks/promotion."
     },
     {
       "id": "Q08",
@@ -851,6 +852,6 @@
       "remaining": "Field/control completion is accepted locally. Exact full-frame visual/state comparison, current final build receipt and whole-platform Q01–Q08 remain; no production rollout."
     }
   ],
-  "lastCheckpoint": "H27 production signed feedback is connected and signature-checked without sending mail. H28 finalPR20/merge CI, four-app staging79325229,18 HTTPS boundaries,12 configured performance/SEO/console audits and390 additional WebKit/Firefox assertions pass. Full421-row archive digests and original accounts/configuration match; production code remainsfa499a86. Real provider/human/native-device/operations/legal and subsequent production promotion remain. Indexing/preview/automation off.",
-  "updatedAt": "2026-10-28T15:21:43.664894+00:00"
+  "lastCheckpoint": "H27 production signed feedback is connected and signature-checked without sending mail. H28 finalPR20/merge CI, four-app staging79325229,18 HTTPS boundaries,12 configured performance/SEO/console audits and390 additional WebKit/Firefox assertions pass. Full421-row archive digests and original accounts/configuration match; production code remainsfa499a86. Real provider/human/native-device/operations/legal and subsequent production promotion remain. Indexing/preview/automation off. H29 records the new GitHub job-admission billing block; no paid setting or check bypass. Draft promotionPR22/evidencePR21 are ready.",
+  "updatedAt": "2026-10-28T15:41:24.986868+00:00"
 }

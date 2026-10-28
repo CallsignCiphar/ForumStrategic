@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "projectId": "psf",
+  "observedAt": "2026-10-28T15:41:24.986868+00:00",
+  "freshUntil": "2026-10-28T16:11:24.986868+00:00",
+  "authority": "GitHub workflow/job metadata and official run annotations; read-only logged-in billing UI",
+  "status": "blocked",
+  "reasonCode": "actions_account_billing_gate",
+  "scope": "CI job admission only; this does not invalidate the earlier completed candidate CI or staging measurements",
+  "runs": [
+    {
+      "run": 40716974302,
+      "pullRequest": 21,
+      "commit": "bb4e9c14f7387035124410639ec687386b62aef7",
+      "conclusion": "failure",
+      "jobsStarted": 0,
+      "jobSteps": 0
+    },
+    {
+      "run": 40717105669,
+      "pullRequest": 22,
+      "commit": "79325229c07c1a209d410ac272f11b86154d4b5a",
+      "conclusion": "failure",
+      "jobsStarted": 0,
+      "jobSteps": 0
+    }
+  ],
+  "providerAnnotation": "The job was not started because recent account payments have failed or your spending limit needs to be increased.",
+  "billingUiObservation": "Actions budget shows Usage blocked. No financial details retained in this repository.",
+  "ownerAction": "Review the opened GitHub Billing and licensing page and restore Actions availability; any paid-usage budget is the owner decision.",
+  "paidSettingsChanged": false,
+  "requiredChecksBypassed": false,
+  "automaticReleaseEnabled": false,
+  "indexingEnabled": false,
+  "earlierCandidateCiPassed": [
+    40706542893,
+    40707497105
+  ],
+  "promotionPullRequest": "https://github.com/yaseenayub97/ForumStrategic/pull/22",
+  "promotionDraft": true,
+  "privacy": "Public repository/run metadata and bounded reason only; no account financial amounts, payment details, usage history or credentials."
+}

@@ -1938,11 +1938,11 @@
     },
     {
       "path": "docs/RELEASE.md",
-      "sha256": "2b0ebc7316321c80151a3f42ce10d728976178c340f1d174dcf09589430ec64d"
+      "sha256": "ccb21c790b51ccbde89ea6fc126091f0d5bcd24480e92fa530de5763ba31c3db"
     },
     {
       "path": "docs/STATUS.md",
-      "sha256": "430ecfbfa90b8ff67a1ec9940f347f31f34543603155eac6682708f63dbfafe9"
+      "sha256": "27479862daeb0d52eb873cf32b9cea376f7860c66698c672cce97098f3249e5c"
     },
     {
       "path": "frontend/src/app/(auth)/layout.tsx",
@@ -2392,7 +2392,7 @@
     },
     {
       "path": "docs/platform-v1/IMPLEMENTATION-PROGRESS.json",
-      "sha256": "39f4473718c8520f036c59d4102d63e91cd0bd81760ca2bc625e59892ead223d"
+      "sha256": "10569bb29ec8e6e34f9bf378e1ca77ff9e199644b6d3990f1ee13b88ce2a25f7"
     },
     {
       "path": "docs/platform-v1/LAUNCH-READINESS-2026-10-19.md",
@@ -2440,11 +2440,11 @@
     },
     {
       "path": "docs/STATUS.md",
-      "sha256": "430ecfbfa90b8ff67a1ec9940f347f31f34543603155eac6682708f63dbfafe9"
+      "sha256": "27479862daeb0d52eb873cf32b9cea376f7860c66698c672cce97098f3249e5c"
     },
     {
       "path": "docs/RELEASE.md",
-      "sha256": "2b0ebc7316321c80151a3f42ce10d728976178c340f1d174dcf09589430ec64d"
+      "sha256": "ccb21c790b51ccbde89ea6fc126091f0d5bcd24480e92fa530de5763ba31c3db"
     },
     {
       "path": "docs/platform-v1/independent-ci-verification.json",
@@ -2492,7 +2492,7 @@
     },
     {
       "path": "docs/PRODUCTION-HANDOFF-2026-10-27.md",
-      "sha256": "b60b42a8a89f4a1a2fd633a1e877fa6db42012b56e046b81a587bdd07bba36d4"
+      "sha256": "5efb6901c618828c5ca5a8246327d43219bb85dcae6f31b5670387ec2d99a5ba"
     },
     {
       "path": "docs/turnstile-verification-2026-10-28.json",
@@ -2544,13 +2544,17 @@
     },
     {
       "path": "docs/platform-v1/LAUNCH-ACCEPTANCE-2026-10-28.md",
-      "sha256": "19be637e05bbe2bd5d9ac07608c8e3c22c89176bc8662d0e5f26125ca2406db6"
+      "sha256": "58f1047acb93a1461c5638472fb62b5db0496f46644f9b07e043193055b38a09"
+    },
+    {
+      "path": "docs/platform-v1/ci-availability-2026-10-28.json",
+      "sha256": "04e918dda4b3df9306088d736ac7359c07190e181b199cd52882c1a574b032e7"
     }
   ],
   "privacy": "Historical local journey evidence contains no credentials, personal identities or raw telemetry. The separate legacy-production email checkpoint includes only public PSF mailbox addresses, configuration booleans and hashes of private proof; no recipient address, email content, key or raw headers. No new observatory collection or schedule. New mail-review evidence contains no recipients, subjects, bodies, links, provider IDs or raw errors. Existing staff reasons remain in the private append-only audit; this manifest contains only bounded metadata. No new scheduled collection.",
   "freshnessRule": "Expired or source-mismatched evidence is unknown. This static manifest is not a scheduled monitor.",
   "bindingMeaning": "Digest detects source/claim drift; it is not an authenticity signature. Trusted review, actual CI and production gates are separate.",
-  "updatedAt": "2026-10-28T15:21:43.664894+00:00",
+  "updatedAt": "2026-10-28T15:41:24.986868+00:00",
   "productionTechnicalDeployment": {
     "status": "verified",
     "commit": "fa499a86e0434ab059f93a13fc17573d081f254f",
@@ -2579,8 +2583,8 @@
       "observedAt": "2026-10-28T07:38:08.992431+00:00"
     }
   },
-  "bindingReviewedAt": "2026-10-28T15:21:43.664894+00:00",
-  "bindingFreshUntil": "2026-10-29T15:21:43.664894+00:00",
+  "bindingReviewedAt": "2026-10-28T15:41:24.986868+00:00",
+  "bindingFreshUntil": "2026-10-29T15:41:24.986868+00:00",
   "signals": [
     {
       "owner": "PSF operator",
@@ -2674,5 +2678,14 @@
     "automaticReleaseEventAccepted": false,
     "fieldOrPhysicalDeviceAcceptance": false
   },
-  "reviewedDigest": "fe711d80e2f1ae4cdfdbcfda379e3ac77fa66ee92f144f7cc83931365765d476"
+  "ciAvailability": {
+    "status": "blocked",
+    "reasonCode": "actions_account_billing_gate",
+    "observedAt": "2026-10-28T15:41:24.986868+00:00",
+    "freshUntil": "2026-10-28T16:11:24.986868+00:00",
+    "authority": "GitHub workflow/job metadata and official run annotations; read-only logged-in billing UI",
+    "evidence": "docs/platform-v1/ci-availability-2026-10-28.json",
+    "earlierCandidateAcceptanceRevoked": false
+  },
+  "reviewedDigest": "67e7044cb35dc077648fe7cf6064128596821b02658eaf7c745f5dfb7115eeac"
 }

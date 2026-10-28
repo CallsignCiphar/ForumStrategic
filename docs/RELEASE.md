@@ -2,6 +2,8 @@
 
 Current state —28October2026: the owner-authorised production cutover and subsequent Turnstile/layout release are complete. All four existing production apps run exact-mainfa499a86 after six-job CI40649578485 and same-tree four-app staging40546520 acceptance (PR17/18). Provider activation and real request/replay checks are scoped in H25; full business-email, invited-staff/card, legal/performance/offsite/operations acceptance remain separate. The owner confirmed production MFA/login on28October; it is no longer an owner-enrolment blocker. Automatic release flags/direct Coolify auto-deploy and indexing/preview remain off. See the production handoff and `turnstile-source-deployment-2026-10-28.json`.
 
+H29 update: final evidence/promotion CI is currently blocked before execution by GitHub’s account billing/spending gate. The owner must restore Actions availability; no paid setting or required-check bypass is authorised by the staging receipt. Prepared draft production promotion: PR22. `platform-v1/ci-availability-2026-10-28.json`.
+
 ## Owner-approved solo-maintainer GitHub policy — 25 October 2026
 
 The owner confirmed sole maintenance and explicitly authorised removing the second-person PR approval requirement on `main` and `staging`. Both now retain pull-request protection with zero required approving reviews and no separate latest-push approval. Strict `PSF required checks`, administrator enforcement, resolved conversations and the force-push/deletion blocks remain unchanged. Full before/after comparisons verified exactly those two review-field changes on each branch. Evidence: `docs/solo-maintainer-verification-2026-10-25.json`.

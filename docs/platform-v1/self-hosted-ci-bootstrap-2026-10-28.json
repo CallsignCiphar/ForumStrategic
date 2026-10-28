@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "projectId": "psf",
+  "baseRevision": "fa499a86e0434ab059f93a13fc17573d081f254f",
+  "observedAt": "2026-10-28T17:34:42.277511+00:00",
+  "freshUntil": "2026-10-29T17:34:42.288745+00:00",
+  "authority": "Local Git object-tree equality and bounded allowlist; actual source CI remains required",
+  "scope": "CI-only default-branch bootstrap; no application rollout or inherited staging hardening",
+  "runtimePathsUnchanged": {
+    "frontend": "57f58a29976e211307a61191ef44013ff684849a",
+    "backend": "3b51dae0e091bc002ddde066b94cdb32154cf22d",
+    "portal": "e75c991e686e5a4a2e4d154bcc21a0af5acfa97c",
+    "cms": "1ec52feb1812c3fba2b8f0bfb41157e9bd1d8336",
+    "packages": "66ae53a856b59a5fd326d79a660bbd9967d8cfbf",
+    "shared": "f49cdcd6baed56b6135c7a695ed0ae07f03e88e6",
+    "articles": "8039b188b00eddb6fedc2f753809b08c86883661",
+    "pnpm-lock.yaml": "4162be6e3606e7f3fee2a863f10d3650d224a03b",
+    "package.json": "8c90b242bc0c246dc313c68b440e5246e91d25e3",
+    "deploy/backend.Dockerfile": "112d2e16ed887afb0ae2c455b36b3454e45082c5",
+    "deploy/frontend.Dockerfile": "82fc75092c86e8494724bd19f87cff472a816982",
+    "deploy/portal.Dockerfile": "86062896d20b2b4cc4c6d2fb2eaae937e25f4ab4",
+    "deploy/cms.Dockerfile": "08ec212a6761622351e3f1c539fe79d4aed14357",
+    ".github/workflows/release.yml": "b680f91330dbc747f8ecff07577eae52f0ed30fc"
+  },
+  "ownerApprovedVpsCiRouting": true,
+  "actualWorkerEvidence": "docs/platform-v1/self-hosted-ci-isolation-2026-10-28.json",
+  "newSourceCiAccepted": false,
+  "indexingEnabled": false,
+  "automaticReleaseEnabled": false,
+  "paidSettingsChanged": false
+}

@@ -7,7 +7,7 @@
   "freshUntil": "2026-10-23T19:56:49.101502+00:00",
   "authority": "Current reviewed source/evidence binding, scoped local executable/native checks and exact implementation GitHub CI",
   "confidence": "high_for_stated_local_scope",
-  "scope": "23October exact implementation CI c740208 and current source/evidence binding. Per-journey timestamps are unchanged unless actually retested; LCP failure and Safari HTTPS acceptance remain explicit. No production monitor, full compliance or rollout approval. 25October documentation/provider checkpoint: the separate legacy-production email receipt does not accept or refresh any v1 journey. Historical local timestamps and blocked production statuses remain unchanged. The25October Zod patch is a source-only dependency follow-up with its own receipt; it does not refresh older browser/performance evidence. H20 records a separately verified GitHub review-policy change only; no historical local journey timestamp or production acceptance is refreshed. Bootstrap parent reconciliation is Git/source-only and retains byte-identical runtime/build/CI code; it does not refresh any local browser or production acceptance. 27October owner-authorised production technical cutover is separately verified on898e5e4. Production no longer reports replacement_not_deployed; remaining provider/MFA/browser/operations reasons are explicit. Historical local verification/performance timestamps and source-frame counts are not refreshed. The production aggregate remains degraded for two expired historical outbox failures; delivery is not whole-platform launch acceptance. 28October launch hardening rebinds reviewed current files and actual scoped local tests for compact navigation/Topics and expired-mail review. This does not refresh historical per-journey native/provider/production timestamps or approve a release. The owner directly confirmed production MFA/Admin access; full staff/card flows remain separately unaccepted. H27 adds separate production signed-feedback configuration/signature-canary evidence on existingfa499a86. It does not refresh or accept real-message/provider journeys, and no email was sent. H28 independently accepts PR20 final/merge CI and the exact four-app staging79325229 rollout,12 manual configured HTTPS lab audits and390 additional public WebKit/Firefox assertions. This does not refresh older native/provider/human production states or create an automated deployment event. H30 records the owner-selected existing-VPS CI preparation only. Local guard tests and host prerequisite installation do not establish configured isolation, actual self-hosted CI, release authority or refreshed production journey health. H30 exact approval is now received;39 live isolated worker checks and runner registration are verified. This does not accept real required CI or any protected release.",
+  "scope": "23October exact implementation CI c740208 and current source/evidence binding. Per-journey timestamps are unchanged unless actually retested; LCP failure and Safari HTTPS acceptance remain explicit. No production monitor, full compliance or rollout approval. 25October documentation/provider checkpoint: the separate legacy-production email receipt does not accept or refresh any v1 journey. Historical local timestamps and blocked production statuses remain unchanged. The25October Zod patch is a source-only dependency follow-up with its own receipt; it does not refresh older browser/performance evidence. H20 records a separately verified GitHub review-policy change only; no historical local journey timestamp or production acceptance is refreshed. Bootstrap parent reconciliation is Git/source-only and retains byte-identical runtime/build/CI code; it does not refresh any local browser or production acceptance. 27October owner-authorised production technical cutover is separately verified on898e5e4. Production no longer reports replacement_not_deployed; remaining provider/MFA/browser/operations reasons are explicit. Historical local verification/performance timestamps and source-frame counts are not refreshed. The production aggregate remains degraded for two expired historical outbox failures; delivery is not whole-platform launch acceptance. 28October launch hardening rebinds reviewed current files and actual scoped local tests for compact navigation/Topics and expired-mail review. This does not refresh historical per-journey native/provider/production timestamps or approve a release. The owner directly confirmed production MFA/Admin access; full staff/card flows remain separately unaccepted. H27 adds separate production signed-feedback configuration/signature-canary evidence on existingfa499a86. It does not refresh or accept real-message/provider journeys, and no email was sent. H28 independently accepts PR20 final/merge CI and the exact four-app staging79325229 rollout,12 manual configured HTTPS lab audits and390 additional public WebKit/Firefox assertions. This does not refresh older native/provider/human production states or create an automated deployment event. H30 records the owner-selected existing-VPS CI preparation only. Local guard tests and host prerequisite installation do not establish configured isolation, actual self-hosted CI, release authority or refreshed production journey health. H30 exact approval is now received;39 live isolated worker checks and runner registration are verified. This does not accept real required CI or any protected release. H29–H31 now separately accept39 real worker checks, all six jobs for both push/PR events on final staging1161251/main-bootstrap83a1e86, actual manual merge preflights and branch routing merges. The CI-only main parent is reconciled without changing staging application/tests. Current/later commits still require their own CI. No historical journey/provider/browser timestamp or application deployment is refreshed.",
   "components": [
     {
       "id": "website",
@@ -1934,15 +1934,15 @@
     },
     {
       "path": "docs/LEGAL-COMPLIANCE.md",
-      "sha256": "c4553a4bf1c90018e74bb48b53b486a2b561de0db330d66e2490e62ae890c887"
+      "sha256": "c868da4802647e58a1ee4641a6d0d908b29076445d373437b8c50c0151666053"
     },
     {
       "path": "docs/RELEASE.md",
-      "sha256": "d0351abffb7601e7153eb2e4c83b24d150f5ab6e53ca336c19ae1a918b2c6d92"
+      "sha256": "643fdf9df376bb985c88b47591da2a22edeb8174f2ea9df6abf3b6aa94c563d8"
     },
     {
       "path": "docs/STATUS.md",
-      "sha256": "77dc2230bc25f4197b8254896b652e9807ba4c49e558c2ae3f11d69880004bfb"
+      "sha256": "2f89f240aeaf6c9811f00d8fdbba322951d067b6a85b2d13fa8743289e80ab10"
     },
     {
       "path": "frontend/src/app/(auth)/layout.tsx",
@@ -2050,7 +2050,7 @@
     },
     {
       "path": "docs/DEPLOYMENT.md",
-      "sha256": "c386528d8ad3b217375eaf5f4c6f0360690f679be28c2185d5c64ab3ede7bc3a"
+      "sha256": "2a3ce2b9a98aa254b00d3075c21d51c212a368e8c0e87881af23e4258e560b63"
     },
     {
       "path": "docs/platform-v1/OWNER-DECISIONS.md",
@@ -2154,7 +2154,7 @@
     },
     {
       "path": "docs/SELF-HOSTED-CI-PLAN.md",
-      "sha256": "89f79737e40191d6b158a3c885a04fb5891994b5e65673ab2e849e5c7801bab6"
+      "sha256": "1946c28711c1df81331a92a3f781cb3ee83418af26369a50e936f57c1bd92385"
     },
     {
       "path": "deploy/ci/register-vps-runner.py",
@@ -2174,7 +2174,7 @@
     },
     {
       "path": "docs/manual-ci-policy-2026-10-28.json",
-      "sha256": "923068b571df1103a1aa2d11818b61e07cfbf6d83aa3266ead4758621024df3c"
+      "sha256": "3019545f5a24b7b467d254b3677c631d8268a813efd912019013b626b31e3e44"
     }
   ],
   "evidence": [
@@ -2436,7 +2436,7 @@
     },
     {
       "path": "docs/platform-v1/IMPLEMENTATION-PROGRESS.json",
-      "sha256": "a78f1fb2fc34571cad56c64255e1ee21986d6a4a1061080e4212d2adaee92f40"
+      "sha256": "24ae650f6646d14544dc3c182d2978877ecf5e4994347f9b0edf8320633fc7ce"
     },
     {
       "path": "docs/platform-v1/LAUNCH-READINESS-2026-10-19.md",
@@ -2480,15 +2480,15 @@
     },
     {
       "path": "docs/LEGAL-COMPLIANCE.md",
-      "sha256": "c4553a4bf1c90018e74bb48b53b486a2b561de0db330d66e2490e62ae890c887"
+      "sha256": "c868da4802647e58a1ee4641a6d0d908b29076445d373437b8c50c0151666053"
     },
     {
       "path": "docs/STATUS.md",
-      "sha256": "77dc2230bc25f4197b8254896b652e9807ba4c49e558c2ae3f11d69880004bfb"
+      "sha256": "2f89f240aeaf6c9811f00d8fdbba322951d067b6a85b2d13fa8743289e80ab10"
     },
     {
       "path": "docs/RELEASE.md",
-      "sha256": "d0351abffb7601e7153eb2e4c83b24d150f5ab6e53ca336c19ae1a918b2c6d92"
+      "sha256": "643fdf9df376bb985c88b47591da2a22edeb8174f2ea9df6abf3b6aa94c563d8"
     },
     {
       "path": "docs/platform-v1/independent-ci-verification.json",
@@ -2601,12 +2601,24 @@
     {
       "path": "docs/platform-v1/self-hosted-ci-isolation-2026-10-28.json",
       "sha256": "66cfd048446a5ceed0b00fce8a4a9e12bd65af2be15de6787b91aaeba122393a"
+    },
+    {
+      "path": "docs/manual-ci-policy-2026-10-28.json",
+      "sha256": "3019545f5a24b7b467d254b3677c631d8268a813efd912019013b626b31e3e44"
+    },
+    {
+      "path": "docs/platform-v1/self-hosted-ci-bootstrap-2026-10-28.json",
+      "sha256": "e8d6c3d682d3798d292a30c2d1e6b6518ba3f362fc0c435a7075b8b1e2db2c78"
+    },
+    {
+      "path": "docs/platform-v1/self-hosted-ci-verification-2026-10-28.json",
+      "sha256": "3eaa63ff5cca32fa824cffdc2b2e792b687d1edc0bd1b96e1fbe51b50a9face1"
     }
   ],
   "privacy": "Historical local journey evidence contains no credentials, personal identities or raw telemetry. The separate legacy-production email checkpoint includes only public PSF mailbox addresses, configuration booleans and hashes of private proof; no recipient address, email content, key or raw headers. No new observatory collection or schedule. New mail-review evidence contains no recipients, subjects, bodies, links, provider IDs or raw errors. Existing staff reasons remain in the private append-only audit; this manifest contains only bounded metadata. No new scheduled collection.",
   "freshnessRule": "Expired or source-mismatched evidence is unknown. This static manifest is not a scheduled monitor.",
   "bindingMeaning": "Digest detects source/claim drift; it is not an authenticity signature. Trusted review, actual CI and production gates are separate.",
-  "updatedAt": "2026-10-28T15:41:24.986868+00:00",
+  "updatedAt": "2026-10-28T18:15:20.755113+00:00",
   "productionTechnicalDeployment": {
     "status": "verified",
     "commit": "fa499a86e0434ab059f93a13fc17573d081f254f",
@@ -2635,8 +2647,8 @@
       "observedAt": "2026-10-28T07:38:08.992431+00:00"
     }
   },
-  "bindingReviewedAt": "2026-10-28T16:48:53.843287+00:00",
-  "bindingFreshUntil": "2026-10-28T17:03:53.843462+00:00",
+  "bindingReviewedAt": "2026-10-28T18:15:20.755113+00:00",
+  "bindingFreshUntil": "2026-10-28T19:15:20.755113+00:00",
   "signals": [
     {
       "owner": "PSF operator",
@@ -2731,34 +2743,40 @@
     "fieldOrPhysicalDeviceAcceptance": false
   },
   "ciAvailability": {
-    "status": "blocked",
-    "reasonCode": "actions_account_billing_gate",
-    "observedAt": "2026-10-28T15:41:24.986868+00:00",
-    "freshUntil": "2026-10-28T16:11:24.986868+00:00",
-    "authority": "GitHub workflow/job metadata and official run annotations; read-only logged-in billing UI",
-    "evidence": "docs/platform-v1/ci-availability-2026-10-28.json",
-    "earlierCandidateAcceptanceRevoked": false
+    "status": "accepted",
+    "reasonCode": "self_hosted_job_admission_verified",
+    "observedAt": "2026-10-28T18:15:20.755113+00:00",
+    "freshUntil": "2026-10-28T19:15:20.755113+00:00",
+    "authority": "Actual executed source-bound GitHub job/step metadata and merge preflights",
+    "evidence": "docs/platform-v1/self-hosted-ci-verification-2026-10-28.json",
+    "historicalHostedAdmissionFailure": "docs/platform-v1/ci-availability-2026-10-28.json",
+    "paidSettingsChanged": false,
+    "wholePlatformAccepted": false
   },
   "ciMigrationPreparation": {
-    "status": "partial",
-    "reasonCode": "required_self_hosted_ci_pending",
-    "observedAt": "2026-10-28T16:48:53.843287+00:00",
-    "freshUntil": "2026-10-28T17:03:53.843462+00:00",
-    "authority": "Owner-specific approval; pinned SSH;39 actual worker boundary/build checks; GitHub runner metadata",
-    "evidence": "docs/platform-v1/self-hosted-ci-isolation-2026-10-28.json",
+    "status": "accepted_source_ci_and_branch_routing",
+    "reasonCode": "six_jobs_passed_and_routing_merged",
+    "observedAt": "2026-10-28T18:15:20.755113+00:00",
+    "freshUntil": "2026-10-28T19:15:20.755113+00:00",
+    "authority": "39 live boundary checks, actual final-source six-job runs and expected-head merge responses",
+    "evidence": "docs/platform-v1/self-hosted-ci-verification-2026-10-28.json",
     "configured": true,
-    "runtimeVerified": false,
+    "runtimeVerified": true,
     "wholeJourneyAccepted": false,
     "hostIsolationVerified": true,
     "registered": true,
-    "ciAccepted": false
+    "ciAccepted": true
   },
   "manualCiPolicy": {
     "authority": "Explicit owner task reply",
     "approvedAt": "2026-10-28T17:49:18.867695+00:00",
     "evidence": "docs/manual-ci-policy-2026-10-28.json",
     "nativeEnforcement": false,
-    "operatorPreflightRequired": true
+    "operatorPreflightRequired": true,
+    "runtimePreflightsAccepted": [
+      23,
+      24
+    ]
   },
-  "reviewedDigest": "1193c8a176c1bfe26ec63c462cab45df91e150ce9e0d25e685871afde45e4e38"
+  "reviewedDigest": "024bedca4d9353ee8e0d4037e0cd5eb6911c01fb9890e8a0f77559337490cb19"
 }

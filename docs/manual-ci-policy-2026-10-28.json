@@ -30,9 +30,19 @@
     "passed": 4,
     "includes": "missing/failed/skipped jobs or substantive steps, wrong runner/fork/public repo, draft/moved head/base and stale runs"
   },
-  "runtimeCiForNewGuard": "pending",
+  "runtimeCiForNewGuard": {
+    "status": "passed",
+    "stagingHead": "116125187187bdca617dc0c63cf20a8eb0295a6b",
+    "mainBootstrapHead": "83a1e867714ef9350b1ad70225ec4496d3f37d58",
+    "actualMergePreflightsAccepted": [
+      23,
+      24
+    ],
+    "evidence": "docs/platform-v1/self-hosted-ci-verification-2026-10-28.json"
+  },
   "paidSettingsChanged": false,
   "repositoryMadePublic": false,
   "indexingEnabled": false,
-  "automaticReleaseEnabled": false
+  "automaticReleaseEnabled": false,
+  "verifiedAt": "2026-10-28T18:15:20.755113+00:00"
 }

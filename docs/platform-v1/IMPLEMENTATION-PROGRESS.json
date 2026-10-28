@@ -810,9 +810,11 @@
         "ci-availability-2026-10-28.json",
         "self-hosted-ci-preparation-2026-10-28.json",
         "self-hosted-ci-isolation-2026-10-28.json",
-        "../manual-ci-policy-2026-10-28.json"
+        "../manual-ci-policy-2026-10-28.json",
+        "self-hosted-ci-bootstrap-2026-10-28.json",
+        "self-hosted-ci-verification-2026-10-28.json"
       ],
-      "remaining": "PR20/head4be0d31 and staging79325229 retain their scoped six-job and four-app/HTTPS lab acceptance (H28). The owner-approved existing-VPS rootless worker now passes39 real isolation/build checks and10 guard tests, and repository-only runner21 is online. The new routing must pass all six actual required jobs and land through protected staging/main PRs before the hosted-minute bottleneck is resolved. Full authenticated/provider/native-device/operations, supported production approval and any production promotion remain separate; indexing/preview/automatic releases stay off. H31: owner chose GitHub Free/private with manual all-job/source/base verification because native private protections are unavailable. New guard/policy source must pass actual CI before PR merges."
+      "remaining": "H29–H31 CI routing is accepted: restricted repo-only runner21 passes39 live boundary/build checks and both six-job push/PR events for final staging1161251/main-bootstrap83a1e86, before manual source/base verification and PR23/24 merges. The existing-VPS workflow uses no hosted build minutes; GitHub Free native enforcement remains unavailable under the explicit owner-approved manual policy. This reconciliation and later target/source commits retain their own actual CI. Full authenticated staff/card, provider/native-device/operations/offsite recovery and supported production approval/promotion remain separate. Apps remain on accepted productionfa499a86/staging79325229; indexing/preview/automatic releases stay off."
     },
     {
       "id": "Q08",
@@ -855,6 +857,6 @@
       "remaining": "Field/control completion is accepted locally. Exact full-frame visual/state comparison, current final build receipt and whole-platform Q01–Q08 remain; no production rollout."
     }
   ],
-  "lastCheckpoint": "Production app sourcefa499a86 and all421 original articles remain live; H27 signed feedback is connected. Staging79325229 retains H28 exact-source/public/12-run lab acceptance. H30 owner-approved rootless VPS worker is installed and registered only to this repository;39 real isolation/build and10 local guard tests pass. Feature routing retains every required job; actual new CI/protected staging/main landing remain pending. No paid usage, production database, application deployment, indexing or automatic-release change. H31 records explicit Free/manual policy and the read-only merge guard; native enforcement is not claimed.",
-  "updatedAt": "2026-10-28T17:49:18.867695+00:00"
+  "lastCheckpoint": "H29–H31: restricted VPS runner21 passes39 real isolation/build checks and both final-candidate six-job push/PR events. Source/base/manual preflights accepted before CI routing merged to staging0d0ad18/main e7e88bf. Main/bootstrap ancestry and receipt are reconciled without application/test/build/data changes; this and later commits require their own CI. Production remainsfa499a86, staging apps79325229,421 full archive articles preserved, all29 original containers running and noindex/robots closed. GitHub Free is manual rather than natively enforced. Full authenticated/provider/device/operations and draft production app promotion remain separate; no paid usage, database, indexing or automatic-release change.",
+  "updatedAt": "2026-10-28T18:15:20.755113+00:00"
 }

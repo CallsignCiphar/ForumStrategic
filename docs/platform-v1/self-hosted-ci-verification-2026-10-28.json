@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 1,
+  "projectId": "psf",
+  "observedAt": "2026-10-28T18:15:20.755113+00:00",
+  "freshUntil": "2026-10-28T19:15:20.755113+00:00",
+  "authority": "Explicit owner approval; actual GitHub workflow/job/step metadata; unchanged read-only manual merge verifier; expected-head merge responses; pinned-SSH host reads and public HTTPS probes",
+  "status": "accepted_source_ci_and_branch_routing",
+  "scope": "Restricted worker and required CI routing only. No application deployment, full-platform/provider/browser acceptance or automated release is inferred.",
+  "worker": {
+    "id": 21,
+    "name": "psf-vps-rootless-01",
+    "repository": "yaseenayub97/ForumStrategic",
+    "rootless": true,
+    "cpuCores": 2,
+    "memoryMaxBytes": 4294967296,
+    "swapMaxBytes": 0,
+    "concurrentJobs": 1,
+    "sharedKernel": true,
+    "isolationChecksPassed": 39,
+    "isolationEvidence": "docs/platform-v1/self-hosted-ci-isolation-2026-10-28.json"
+  },
+  "sourceMergePreflights": [
+    {
+      "schemaVersion": 1,
+      "mergePermitted": true,
+      "repository": "yaseenayub97/ForumStrategic",
+      "pullRequest": 24,
+      "head": "83a1e867714ef9350b1ad70225ec4496d3f37d58",
+      "base": "fa499a86e0434ab059f93a13fc17573d081f254f",
+      "baseBranch": "main",
+      "ciRuns": [
+        {
+          "event": "push",
+          "run": 40739706047,
+          "conclusion": "success",
+          "jobs": 6,
+          "runner": 21
+        },
+        {
+          "event": "pull_request",
+          "run": 40739712784,
+          "conclusion": "success",
+          "jobs": 6,
+          "runner": 21
+        }
+      ],
+      "observedAt": "2026-10-28T18:11:07.869Z",
+      "nativeBranchProtection": false,
+      "scope": "Read-only manual preflight. Caller must pass this expected head to the merge API and review the diff. GitHub Free does not enforce this process."
+    },
+    {
+      "schemaVersion": 1,
+      "mergePermitted": true,
+      "repository": "yaseenayub97/ForumStrategic",
+      "pullRequest": 23,
+      "head": "116125187187bdca617dc0c63cf20a8eb0295a6b",
+      "base": "79325229c07c1a209d410ac272f11b86154d4b5a",
+      "baseBranch": "staging",
+      "ciRuns": [
+        {
+          "event": "push",
+          "run": 40739706965,
+          "conclusion": "success",
+          "jobs": 6,
+          "runner": 21
+        },
+        {
+          "event": "pull_request",
+          "run": 40739715731,
+          "conclusion": "success",
+          "jobs": 6,
+          "runner": 21
+        }
+      ],
+      "observedAt": "2026-10-28T18:11:46.122Z",
+      "nativeBranchProtection": false,
+      "scope": "Read-only manual preflight. Caller must pass this expected head to the merge API and review the diff. GitHub Free does not enforce this process."
+    }
+  ],
+  "mergedPullRequests": [
+    {
+      "number": 24,
+      "target": "main",
+      "acceptedHead": "83a1e867714ef9350b1ad70225ec4496d3f37d58",
+      "mergedCommit": "e7e88bf90c93a10f5dddfd95bd17a97f06426cbc",
+      "runtimeBytesPreservedFrom": "fa499a86e0434ab059f93a13fc17573d081f254f"
+    },
+    {
+      "number": 23,
+      "target": "staging",
+      "acceptedHead": "116125187187bdca617dc0c63cf20a8eb0295a6b",
+      "mergedCommit": "0d0ad18a078c8415abd3a191fd1d9fbd5d2cc7ad",
+      "runtimeBytesPreservedFrom": "79325229c07c1a209d410ac272f11b86154d4b5a"
+    }
+  ],
+  "postMergeCi": {
+    "main": 40742940021,
+    "staging": 40742971001,
+    "acceptanceAtThisCheckpoint": "Pending; no result is borrowed from the accepted PR heads. Every later source still needs its own actual CI."
+  },
+  "hostedComputeTiming": {
+    "run": 40739706047,
+    "billable": {},
+    "runDurationMs": 1018000
+  },
+  "hostObservation": {
+    "existingContainers": 29,
+    "running": 29,
+    "healthy": 28,
+    "withoutHealthcheck": 1,
+    "unhealthy": 0,
+    "ciMemoryPeakBytes": 3222532096,
+    "ciMemoryMaxEvents": 0,
+    "ciOomEvents": 0,
+    "ciOomKills": 0,
+    "ciSwapCurrentBytes": 0
+  },
+  "publicObservation": {
+    "apiStatus": 200,
+    "articles": 421,
+    "fullArticles": 421,
+    "websiteStatus": 200,
+    "robotsStatus": 200,
+    "disallowAll": true,
+    "noindexHeader": true,
+    "websiteNoindexMeta": true
+  },
+  "coolifyReadback": {
+    "productionApplicationCount": 4,
+    "stagingApplicationCount": 4,
+    "productionSource": "fa499a86e0434ab059f93a13fc17573d081f254f",
+    "stagingSource": "79325229c07c1a209d410ac272f11b86154d4b5a",
+    "allDirectAutoDeployDisabled": true,
+    "automaticReleaseVariablesAbsent": true
+  },
+  "ownerPolicy": {
+    "decision": "Approve GitHub Free with manual CI verification",
+    "repositoryPrivate": true,
+    "nativeBranchEnforcement": false,
+    "manualPreflightBeforeEveryMerge": true
+  },
+  "reconciliation": {
+    "base": "0d0ad18a078c8415abd3a191fd1d9fbd5d2cc7ad",
+    "mainParent": "e7e88bf90c93a10f5dddfd95bd17a97f06426cbc",
+    "runtimeChanges": false,
+    "preserveStagingLaunchHardeningTests": true,
+    "ownCiRequired": true
+  },
+  "privacy": "Bounded CI/system/source metadata only; no credentials, application environment, recipient identities, raw logs or production records copied to CI.",
+  "paidSettingsChanged": false,
+  "productionDatabaseChanged": false,
+  "applicationDeploymentChanged": false,
+  "indexingEnabled": false,
+  "previewEnabled": false,
+  "automaticReleaseEnabled": false,
+  "retainedInstallerBundle": "Private owner-approved installation artifacts are retained; active services use installed files. No credentials are in the bundle."
+}

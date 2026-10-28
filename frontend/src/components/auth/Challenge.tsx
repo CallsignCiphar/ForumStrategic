@@ -8,8 +8,15 @@ export const challengeUnavailable=process.env.NODE_ENV==="production"&&!process.
 export function Challenge({attempt=0,action="signup"}:{attempt?:number;action?:"signup"|"login"|"forgot-password"|"form-contact"|"form-corrections"|"form-advertise"|"form-copyright"}){
  const nonce=useSecurityNonce();
  const ref=useRef<HTMLDivElement>(null),[ready,setReady]=useState(false);const [error,setError]=useState(false);
+ const [size,setSize]=useState<"compact"|"flexible"|null>(null);
  const key=process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
- useEffect(()=>{if(!ready||!key||!ref.current||!window.turnstile)return;const id=window.turnstile.render(ref.current,{sitekey:key,action,theme:"light",size:"flexible","error-callback":()=>setError(true),callback:()=>setError(false)});return()=>window.turnstile?.remove(id);},[ready,key,attempt,action]);
+ useEffect(()=>{
+  const element=ref.current;if(!key||!element)return;
+  // The flexible widget has a 300px minimum; padded mobile forms can be narrower.
+  const measure=()=>{const width=element.getBoundingClientRect().width;if(width>0)setSize(width<300?"compact":"flexible");};
+  measure();const observer=new ResizeObserver(measure);observer.observe(element);return()=>observer.disconnect();
+ },[key]);
+ useEffect(()=>{if(!ready||!key||!size||!ref.current||!window.turnstile)return;const id=window.turnstile.render(ref.current,{sitekey:key,action,theme:"light",size,"error-callback":()=>setError(true),callback:()=>setError(false)});return()=>window.turnstile?.remove(id);},[ready,key,size,attempt,action]);
  if(!key)return challengeUnavailable?<p className="field-error" role="status">Verification is temporarily unavailable. Please try again later.</p>:null;
- return <><Script nonce={nonce} src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" onReady={()=>setReady(true)} onError={()=>setError(true)}/><div ref={ref}/>{error&&<p className="field-error" role="alert">The verification check couldn’t load. Check your connection and try again.</p>}</>;
+ return <><Script nonce={nonce} src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" onReady={()=>setReady(true)} onError={()=>setError(true)}/><div ref={ref} data-size={size||undefined} style={{minWidth:0,width:"100%"}}/>{error&&<p className="field-error" role="alert">The verification check couldn’t load. Check your connection and try again.</p>}</>;
 }

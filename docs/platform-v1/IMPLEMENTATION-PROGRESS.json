@@ -829,6 +829,6 @@
       "remaining": "Field/control completion is accepted locally. Exact full-frame visual/state comparison, current final build receipt and whole-platform Q01–Q08 remain; no production rollout."
     }
   ],
-  "lastCheckpoint": "22 October 2026 local SEO/recovery:12 blank descriptions repaired;9,456 HTTP checks/487 URLs,21 unit tests,1,483 API/security assertions and current types/builds pass. Home snapshot6/6 applicable SEO only; navigation/HTTPS staging and production gates remain.114 accepted/1 override/16 Open unchanged; indexing/preview disabled. Implementation eea17a0 passes both six-job push/PR CI runs; receipt-only/later changes still require CI. No merge/deploy; independent launch gates remain. 25October repository-only checkpoint: owner-approved solo PR policy verified under H20; no v1 runtime/browser acceptance is refreshed.",
-  "updatedAt": "2026-10-25T18:10:43.976118+00:00"
+  "lastCheckpoint": "27 October2026 production technical cutover complete on exact-main898e5e4 after all six CI jobs. All four existing apps healthy;421 original article fields/dates/users and volumes preserved,66 migrations rehearsed twice on scratch.231 HTTP checks,96 anonymous Admin read boundaries, selected responsive browser states and payload budgets pass. All15 workers healthy; aggregate operations503 for2 retained expired historical mail rows (H24). Owner MFA, production challenge/provider, full browser/Lighthouse, legal/offsite/PITR/alerts acceptance remain separate. Indexing/preview and automatic releases stay off.",
+  "updatedAt": "2026-10-27T14:50:31.981043+00:00"
 }

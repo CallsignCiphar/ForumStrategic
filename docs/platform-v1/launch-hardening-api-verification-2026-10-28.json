@@ -1,0 +1,23 @@
+{
+  "checkedAt": "2026-10-28T12:59:01.693Z",
+  "passed": true,
+  "checks": 149,
+  "archive": {
+    "n": 421,
+    "digest": "21dcaaaa3dc99f3940f35f8deb3b2297"
+  },
+  "productionChanged": false,
+  "mail": {
+    "originalRecordsPreserved": true,
+    "reviewIsAppendOnly": true,
+    "noResend": true,
+    "concurrency": "one review per expired state",
+    "ownerOnly": true
+  },
+  "navigation": {
+    "catalogueJsonBytes": 578642,
+    "summaryJsonBytes": 5547,
+    "parity": true,
+    "freshVisibility": true
+  }
+}

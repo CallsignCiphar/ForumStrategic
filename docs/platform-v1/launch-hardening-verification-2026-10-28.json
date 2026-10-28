@@ -1,0 +1,1036 @@
+{
+  "schemaVersion": 1,
+  "projectId": "psf",
+  "environment": "isolated-local",
+  "observedAt": "2026-10-28T13:19:04.257915+00:00",
+  "freshUntil": "2026-10-29T13:19:04.257915+00:00",
+  "authority": "Executable local production-build HTTP/browser checks; agent source review; historical live deployment receipt and separate pinned-SSH observation",
+  "baseRevision": "f1e856671cec1e20fa3379ace2d88d14fe4fddf0",
+  "status": "local_scope_verified_release_pending",
+  "api": {
+    "checkedAt": "2026-10-28T12:59:01.693Z",
+    "passed": true,
+    "checks": 149,
+    "archive": {
+      "n": 421,
+      "digest": "21dcaaaa3dc99f3940f35f8deb3b2297"
+    },
+    "productionChanged": false,
+    "mail": {
+      "originalRecordsPreserved": true,
+      "reviewIsAppendOnly": true,
+      "noResend": true,
+      "concurrency": "one review per expired state",
+      "ownerOnly": true
+    },
+    "navigation": {
+      "catalogueJsonBytes": 578642,
+      "summaryJsonBytes": 5547,
+      "parity": true,
+      "freshVisibility": true
+    }
+  },
+  "regressions": [
+    {
+      "suite": "platform-public-freshness-http",
+      "passed": true,
+      "durationSeconds": 3.1,
+      "result": {
+        "passed": true,
+        "checks": 206,
+        "checkedAt": "2026-10-28T12:44:18.115Z",
+        "mode": "production",
+        "archiveRowsUnchanged": 421,
+        "archiveChecksumUnchanged": true,
+        "coverage": [
+          "cross-process insertion and published title updates without TTL waits",
+          "warmed homepage and filtered topic/latest listings",
+          "immediate unpublication without revalidation webhook",
+          "deleted studio row cannot survive cached manuscript",
+          "future publication is excluded even with a cached manuscript",
+          "coauthor directory shows the correct identity and publication",
+          "API feeds send no-store",
+          "hidden article denied and noindex retained",
+          "unknown URLs return HTTP404 before streaming",
+          "future-dated article detail cannot pass the publication gate"
+        ],
+        "productionChanged": false
+      }
+    },
+    {
+      "suite": "platform-public-browse-api",
+      "passed": true,
+      "durationSeconds": 0.82,
+      "result": {
+        "passed": true,
+        "checks": 95,
+        "archiveRowsUnchanged": 421,
+        "archiveChecksumUnchanged": true,
+        "productionChanged": false,
+        "coverage": [
+          "mixed public streams and real original dates",
+          "private/scheduled/future content and private institutions excluded",
+          "confirmed countries without dropping unlocated items by default",
+          "PKT day/year boundaries and leap-day validation",
+          "category descendants and aliases",
+          "literal search, public institutions, labels and topic/subtopic filters",
+          "stable bounded pagination, no duplicates and empty/error states",
+          "fresh unpublication and deleted-row guards",
+          "exact tag identity, alias/case matching, deletion, filter combinations and input bounds"
+        ]
+      }
+    },
+    {
+      "suite": "platform-featured-api",
+      "passed": true,
+      "durationSeconds": 1.72,
+      "result": {
+        "passed": true,
+        "checks": 101,
+        "archiveRowsUnchanged": 421,
+        "archiveChecksumUnchanged": true,
+        "coverage": [
+          "permission/MFA/CSRF and private scheduled-content limits",
+          "position/type/topic/time validation",
+          "read-only conflict preview and exact-version replacement",
+          "no overlap under concurrent requests",
+          "active/holding/replacement/cancellation transitions",
+          "reserved positions and within-section deduplication",
+          "scheduled content stays private until publication",
+          "ended placements do not revive",
+          "live homepage, report, research and topic fallbacks",
+          "atomic unpublish/ban removal and restricted history titles",
+          "all421 archive rows unchanged"
+        ]
+      }
+    },
+    {
+      "suite": "platform-id-cards-api",
+      "passed": true,
+      "durationSeconds": 2.46,
+      "result": {
+        "passed": true,
+        "checks": 278,
+        "mode": "production",
+        "at": "2026-10-28T12:46:32.640Z",
+        "archiveRowsUnchanged": 421,
+        "archiveChecksumUnchanged": true,
+        "productionChanged": false,
+        "coverage": [
+          "current permissions/MFA/CSRF and in-flight revocation",
+          "unguessable token, idempotency and case-insensitive uniqueness",
+          "field bounds, literal search, PKT dates and pagination",
+          "first-scan edit race and database identity protection",
+          "active/inactive/unknown privacy and immutable scan counters",
+          "GET counted once; HEAD/POST do not scan",
+          "30/minute/IP across valid and invalid tokens",
+          "unknown HTTP404, noindex/noarchive/no-referrer, no navigation/cookies",
+          "forged internal header rejected; direct workspace URLs guarded",
+          "country-only storage and country-header spoof rejection",
+          "idempotent daily country totals;90-day detail retention; audit preserved"
+        ]
+      }
+    },
+    {
+      "suite": "platform-operations-api",
+      "passed": true,
+      "durationSeconds": 0.35,
+      "result": {
+        "checkedAt": "2026-10-28T12:46:33.019Z",
+        "passed": true,
+        "checks": 50,
+        "archiveRowsUnchanged": 421,
+        "productionChanged": false,
+        "scope": [
+          "same-process and cross-connection exclusion",
+          "due interval, crashed-run recovery and success reset",
+          "failed, stalled, overdue, pending and unconfigured states",
+          "no task error contents retained",
+          "private monitor, MFA, current permissions and maintenance boundaries"
+        ],
+        "remaining": [
+          "external uptime/alert delivery",
+          "new-schema restore rehearsal",
+          "production job observation and provider readiness"
+        ]
+      }
+    },
+    {
+      "suite": "platform-workspace-navigation",
+      "passed": true,
+      "durationSeconds": 0.19,
+      "result": {
+        "passed": true,
+        "checks": 6,
+        "coverage": [
+          "workspace destination and query retained",
+          "client-supplied return header overwritten"
+        ]
+      }
+    }
+  ],
+  "browser": {
+    "public": {
+      "checkedAt": "2026-10-28T12:33:16.452Z",
+      "environment": "local-production-build",
+      "checks": 181,
+      "pages": [
+        {
+          "name": "home",
+          "path": "/",
+          "width": 1440,
+          "height": 1000,
+          "overflow": 0,
+          "h1": 1,
+          "robots": "noindex, nofollow",
+          "unnamedButtons": 0
+        },
+        {
+          "name": "home",
+          "path": "/",
+          "width": 768,
+          "height": 1024,
+          "overflow": 0,
+          "h1": 1,
+          "robots": "noindex, nofollow",
+          "unnamedButtons": 0
+        },
+        {
+          "name": "home",
+          "path": "/",
+          "width": 375,
+          "height": 812,
+          "overflow": 0,
+          "h1": 1,
+          "robots": "noindex, nofollow",
+          "unnamedButtons": 0
+        },
+        {
+          "name": "home",
+          "path": "/",
+          "width": 320,
+          "height": 568,
+          "overflow": 0,
+          "h1": 1,
+          "robots": "noindex, nofollow",
+          "unnamedButtons": 0
+        },
+        {
+          "name": "article",
+          "path": "/articles/the-story-of-the-blown-up-generation-2",
+          "width": 1440,
+          "height": 1000,
+          "overflow": 0,
+          "h1": 1,
+          "robots": "noindex, follow",
+          "unnamedButtons": 0
+        },
+        {
+          "name": "article",
+          "path": "/articles/the-story-of-the-blown-up-generation-2",
+          "width": 768,
+          "height": 1024,
+          "overflow": 0,
+          "h1": 1,
+          "robots": "noindex, follow",
+          "unnamedButtons": 0
+        },
+        {
+          "name": "article",
+          "path": "/articles/the-story-of-the-blown-up-generation-2",
+          "width": 375,
+          "height": 812,
+          "overflow": 0,
+          "h1": 1,
+          "robots": "noindex, follow",
+          "unnamedButtons": 0
+        },
+        {
+          "name": "article",
+          "path": "/articles/the-story-of-the-blown-up-generation-2",
+          "width": 320,
+          "height": 568,
+          "overflow": 0,
+          "h1": 1,
+          "robots": "noindex, follow",
+          "unnamedButtons": 0
+        },
+        {
+          "name": "topic",
+          "path": "/topics/defence",
+          "width": 1440,
+          "height": 1000,
+          "overflow": 0,
+          "h1": 1,
+          "robots": "noindex, nofollow",
+          "unnamedButtons": 0
+        },
+        {
+          "name": "topic",
+          "path": "/topics/defence",
+          "width": 768,
+          "height": 1024,
+          "overflow": 0,
+          "h1": 1,
+          "robots": "noindex, nofollow",
+          "unnamedButtons": 0
+        },
+        {
+          "name": "topic",
+          "path": "/topics/defence",
+          "width": 375,
+          "height": 812,
+          "overflow": 0,
+          "h1": 1,
+          "robots": "noindex, nofollow",
+          "unnamedButtons": 0
+        },
+        {
+          "name": "topic",
+          "path": "/topics/defence",
+          "width": 320,
+          "height": 568,
+          "overflow": 0,
+          "h1": 1,
+          "robots": "noindex, nofollow",
+          "unnamedButtons": 0
+        },
+        {
+          "name": "research",
+          "path": "/research",
+          "width": 1440,
+          "height": 1000,
+          "overflow": 0,
+          "h1": 1,
+          "robots": "noindex, nofollow",
+          "unnamedButtons": 0
+        },
+        {
+          "name": "research",
+          "path": "/research",
+          "width": 768,
+          "height": 1024,
+          "overflow": 0,
+          "h1": 1,
+          "robots": "noindex, nofollow",
+          "unnamedButtons": 0
+        },
+        {
+          "name": "research",
+          "path": "/research",
+          "width": 375,
+          "height": 812,
+          "overflow": 0,
+          "h1": 1,
+          "robots": "noindex, nofollow",
+          "unnamedButtons": 0
+        },
+        {
+          "name": "research",
+          "path": "/research",
+          "width": 320,
+          "height": 568,
+          "overflow": 0,
+          "h1": 1,
+          "robots": "noindex, nofollow",
+          "unnamedButtons": 0
+        },
+        {
+          "name": "reports",
+          "path": "/reports",
+          "width": 1440,
+          "height": 1000,
+          "overflow": 0,
+          "h1": 1,
+          "robots": "noindex, nofollow",
+          "unnamedButtons": 0
+        },
+        {
+          "name": "reports",
+          "path": "/reports",
+          "width": 768,
+          "height": 1024,
+          "overflow": 0,
+          "h1": 1,
+          "robots": "noindex, nofollow",
+          "unnamedButtons": 0
+        },
+        {
+          "name": "reports",
+          "path": "/reports",
+          "width": 375,
+          "height": 812,
+          "overflow": 0,
+          "h1": 1,
+          "robots": "noindex, nofollow",
+          "unnamedButtons": 0
+        },
+        {
+          "name": "reports",
+          "path": "/reports",
+          "width": 320,
+          "height": 568,
+          "overflow": 0,
+          "h1": 1,
+          "robots": "noindex, nofollow",
+          "unnamedButtons": 0
+        },
+        {
+          "name": "global-watch",
+          "path": "/global-watch",
+          "width": 1440,
+          "height": 1000,
+          "overflow": 0,
+          "h1": 1,
+          "robots": "noindex, nofollow",
+          "unnamedButtons": 0
+        },
+        {
+          "name": "global-watch",
+          "path": "/global-watch",
+          "width": 768,
+          "height": 1024,
+          "overflow": 0,
+          "h1": 1,
+          "robots": "noindex, nofollow",
+          "unnamedButtons": 0
+        },
+        {
+          "name": "global-watch",
+          "path": "/global-watch",
+          "width": 375,
+          "height": 812,
+          "overflow": 0,
+          "h1": 1,
+          "robots": "noindex, nofollow",
+          "unnamedButtons": 0
+        },
+        {
+          "name": "global-watch",
+          "path": "/global-watch",
+          "width": 320,
+          "height": 568,
+          "overflow": 0,
+          "h1": 1,
+          "robots": "noindex, nofollow",
+          "unnamedButtons": 0
+        },
+        {
+          "name": "join",
+          "path": "/join",
+          "width": 1440,
+          "height": 1000,
+          "overflow": 0,
+          "h1": 1,
+          "robots": "noindex, nofollow",
+          "unnamedButtons": 0
+        },
+        {
+          "name": "join",
+          "path": "/join",
+          "width": 768,
+          "height": 1024,
+          "overflow": 0,
+          "h1": 1,
+          "robots": "noindex, nofollow",
+          "unnamedButtons": 0
+        },
+        {
+          "name": "join",
+          "path": "/join",
+          "width": 375,
+          "height": 812,
+          "overflow": 0,
+          "h1": 1,
+          "robots": "noindex, nofollow",
+          "unnamedButtons": 0
+        },
+        {
+          "name": "join",
+          "path": "/join",
+          "width": 320,
+          "height": 568,
+          "overflow": 0,
+          "h1": 1,
+          "robots": "noindex, nofollow",
+          "unnamedButtons": 0
+        },
+        {
+          "name": "contact",
+          "path": "/contact",
+          "width": 1440,
+          "height": 1000,
+          "overflow": 0,
+          "h1": 1,
+          "robots": "noindex, nofollow",
+          "unnamedButtons": 0
+        },
+        {
+          "name": "contact",
+          "path": "/contact",
+          "width": 768,
+          "height": 1024,
+          "overflow": 0,
+          "h1": 1,
+          "robots": "noindex, nofollow",
+          "unnamedButtons": 0
+        },
+        {
+          "name": "contact",
+          "path": "/contact",
+          "width": 375,
+          "height": 812,
+          "overflow": 0,
+          "h1": 1,
+          "robots": "noindex, nofollow",
+          "unnamedButtons": 0
+        },
+        {
+          "name": "contact",
+          "path": "/contact",
+          "width": 320,
+          "height": 568,
+          "overflow": 0,
+          "h1": 1,
+          "robots": "noindex, nofollow",
+          "unnamedButtons": 0
+        },
+        {
+          "name": "privacy",
+          "path": "/privacy",
+          "width": 1440,
+          "height": 1000,
+          "overflow": 0,
+          "h1": 1,
+          "robots": "noindex, nofollow",
+          "unnamedButtons": 0
+        },
+        {
+          "name": "privacy",
+          "path": "/privacy",
+          "width": 768,
+          "height": 1024,
+          "overflow": 0,
+          "h1": 1,
+          "robots": "noindex, nofollow",
+          "unnamedButtons": 0
+        },
+        {
+          "name": "privacy",
+          "path": "/privacy",
+          "width": 375,
+          "height": 812,
+          "overflow": 0,
+          "h1": 1,
+          "robots": "noindex, nofollow",
+          "unnamedButtons": 0
+        },
+        {
+          "name": "privacy",
+          "path": "/privacy",
+          "width": 320,
+          "height": 568,
+          "overflow": 0,
+          "h1": 1,
+          "robots": "noindex, nofollow",
+          "unnamedButtons": 0
+        },
+        {
+          "name": "videos",
+          "path": "/videos",
+          "width": 1440,
+          "height": 1000,
+          "overflow": 0,
+          "h1": 1,
+          "robots": "noindex, nofollow",
+          "unnamedButtons": 0
+        },
+        {
+          "name": "videos",
+          "path": "/videos",
+          "width": 768,
+          "height": 1024,
+          "overflow": 0,
+          "h1": 1,
+          "robots": "noindex, nofollow",
+          "unnamedButtons": 0
+        },
+        {
+          "name": "videos",
+          "path": "/videos",
+          "width": 375,
+          "height": 812,
+          "overflow": 0,
+          "h1": 1,
+          "robots": "noindex, nofollow",
+          "unnamedButtons": 0
+        },
+        {
+          "name": "videos",
+          "path": "/videos",
+          "width": 320,
+          "height": 568,
+          "overflow": 0,
+          "h1": 1,
+          "robots": "noindex, nofollow",
+          "unnamedButtons": 0
+        }
+      ],
+      "accessibility": [
+        {
+          "name": "home",
+          "width": 320,
+          "violations": [],
+          "passes": 28
+        },
+        {
+          "name": "article",
+          "width": 320,
+          "violations": [],
+          "passes": 26
+        },
+        {
+          "name": "topic",
+          "width": 320,
+          "violations": [],
+          "passes": 30
+        },
+        {
+          "name": "research",
+          "width": 320,
+          "violations": [],
+          "passes": 26
+        },
+        {
+          "name": "reports",
+          "width": 320,
+          "violations": [],
+          "passes": 29
+        },
+        {
+          "name": "global-watch",
+          "width": 320,
+          "violations": [],
+          "passes": 28
+        },
+        {
+          "name": "join",
+          "width": 320,
+          "violations": [],
+          "passes": 19
+        },
+        {
+          "name": "contact",
+          "width": 320,
+          "violations": [],
+          "passes": 29
+        },
+        {
+          "name": "privacy",
+          "width": 320,
+          "violations": [],
+          "passes": 28
+        },
+        {
+          "name": "videos",
+          "width": 320,
+          "violations": [],
+          "passes": 24
+        }
+      ],
+      "stories": [
+        "Mobile menu and Escape return focus"
+      ],
+      "passed": true
+    },
+    "operations": {
+      "checkedAt": "2026-10-28T12:37:30.325Z",
+      "environment": "local-production-build",
+      "checks": 21,
+      "steps": [
+        "Responsive tables and page containment",
+        "Dialog initial focus, Escape, short-screen action reach and focus return",
+        "Real HTTP resolution and focused success receipt",
+        "Reviewed history retained",
+        "Explicit simulated 503 and successful real retry",
+        "Actual pagination forward/back"
+      ],
+      "sizes": [
+        {
+          "width": 1440,
+          "height": 1000,
+          "overflow": 0,
+          "tableContained": true
+        },
+        {
+          "width": 768,
+          "height": 1024,
+          "overflow": 0,
+          "tableContained": true
+        },
+        {
+          "width": 375,
+          "height": 812,
+          "overflow": 0,
+          "tableContained": true
+        },
+        {
+          "width": 320,
+          "height": 568,
+          "overflow": 0,
+          "tableContained": true
+        }
+      ],
+      "accessibility": [
+        {
+          "label": "review-320",
+          "violations": [],
+          "passes": 28
+        },
+        {
+          "label": "review-dialog-320-short",
+          "violations": [],
+          "passes": 16
+        },
+        {
+          "label": "reviewed-history-375",
+          "violations": [],
+          "passes": 28
+        }
+      ],
+      "passed": true
+    },
+    "topicsDirectory": {
+      "checkedAt": "2026-10-28T13:03:49.158Z",
+      "checks": 10,
+      "sizes": [
+        {
+          "width": 1440,
+          "height": 1000
+        },
+        {
+          "width": 768,
+          "height": 1024
+        },
+        {
+          "width": 375,
+          "height": 812
+        },
+        {
+          "width": 320,
+          "height": 568
+        }
+      ],
+      "steps": [
+        "Mobile Topics → Defence → Air actual link"
+      ],
+      "accessibility": {
+        "passes": 26,
+        "violations": []
+      },
+      "passed": true
+    },
+    "search": {
+      "checkedAt": "2026-10-28T13:08:58.588Z",
+      "passed": true,
+      "checks": 4,
+      "scope": [
+        "real search query returns current catalogue results",
+        "result navigates to matching published article",
+        "dialog closes on navigation",
+        "Escape restores Search trigger focus"
+      ]
+    },
+    "manualVisualInspection": [
+      "home320",
+      "article768",
+      "topic320",
+      "research375",
+      "reports1440",
+      "globalWatch375",
+      "join320",
+      "contact375",
+      "privacy320",
+      "videos768",
+      "operations1440",
+      "review375",
+      "dialog320x500"
+    ],
+    "screenshots": "Private ignored output/playwright/launch-hardening-2026-10-28; no screenshots, raw console logs or session state committed"
+  },
+  "performance": {
+    "checkedAt": "2026-10-28T12:09:48Z",
+    "base": "http://www.localhost:3001",
+    "baseline": {
+      "/": {
+        "totalHttpMs": [
+          218,
+          176,
+          188
+        ],
+        "medianMs": 188,
+        "htmlBytes": 301115,
+        "status": 200
+      },
+      "/topics/defence": {
+        "totalHttpMs": [
+          172,
+          170,
+          168
+        ],
+        "medianMs": 170,
+        "htmlBytes": 190274,
+        "status": 200
+      },
+      "/research": {
+        "totalHttpMs": [
+          154,
+          147,
+          146
+        ],
+        "medianMs": 147,
+        "htmlBytes": 97173,
+        "status": 200
+      },
+      "/global-watch": {
+        "totalHttpMs": [
+          161,
+          152,
+          145
+        ],
+        "medianMs": 152,
+        "htmlBytes": 245210,
+        "status": 200
+      },
+      "headerCatalogue": {
+        "requests": 9,
+        "jsonBytes": 578642,
+        "articles": 421,
+        "separateFeaturedRequest": true
+      }
+    },
+    "after": {
+      "/": {
+        "totalHttpMs": [
+          438,
+          97,
+          98
+        ],
+        "medianMs": 98,
+        "htmlBytes": 301413,
+        "status": 200
+      },
+      "/topics/defence": {
+        "totalHttpMs": [
+          87,
+          78,
+          84
+        ],
+        "medianMs": 84,
+        "htmlBytes": 190272,
+        "status": 200
+      },
+      "/research": {
+        "totalHttpMs": [
+          85,
+          76,
+          78
+        ],
+        "medianMs": 78,
+        "htmlBytes": 97471,
+        "status": 200
+      },
+      "/global-watch": {
+        "totalHttpMs": [
+          100,
+          66,
+          67
+        ],
+        "medianMs": 67,
+        "htmlBytes": 245508,
+        "status": 200
+      },
+      "/topics": {
+        "totalHttpMs": [
+          68,
+          64,
+          65
+        ],
+        "medianMs": 65,
+        "htmlBytes": 195056,
+        "status": 200
+      },
+      "headerCatalogue": {
+        "requests": 1,
+        "jsonBytes": 5547,
+        "articles": 421,
+        "separateFeaturedRequest": false
+      },
+      "topicDirectory": {
+        "requests": 1,
+        "jsonBytes": 20428,
+        "articles": 421,
+        "separateFeaturedRequest": false
+      }
+    },
+    "afterCheckedAt": "2026-10-28T13:16:10Z",
+    "limits": "Local three-sample full HTTP response times on a shared Mac; no browser LCP, throttled Lighthouse, field INP or staging SLO claim.",
+    "intermediateAfterHeaderOnly": {
+      "/": {
+        "totalHttpMs": [
+          143,
+          95,
+          87
+        ],
+        "medianMs": 95,
+        "htmlBytes": 301413,
+        "status": 200
+      },
+      "/topics/defence": {
+        "totalHttpMs": [
+          88,
+          78,
+          74
+        ],
+        "medianMs": 78,
+        "htmlBytes": 190272,
+        "status": 200
+      },
+      "/research": {
+        "totalHttpMs": [
+          68,
+          63,
+          62
+        ],
+        "medianMs": 63,
+        "htmlBytes": 97471,
+        "status": 200
+      },
+      "/global-watch": {
+        "totalHttpMs": [
+          87,
+          60,
+          59
+        ],
+        "medianMs": 60,
+        "htmlBytes": 245208,
+        "status": 200
+      },
+      "headerCatalogue": {
+        "requests": 1,
+        "jsonBytes": 5547,
+        "articles": 421,
+        "separateFeaturedRequest": false
+      }
+    }
+  },
+  "payloadBudget": {
+    "checkedAt": "2026-10-28T13:16:10.800Z",
+    "passed": true,
+    "origin": "http://www.localhost:3001",
+    "checks": {
+      "articleJavaScript": {
+        "bytes": 162817,
+        "limitBytes": 170000,
+        "passed": true,
+        "legacyNomoduleExcluded": true,
+        "basis": "Document script references before interaction"
+      },
+      "globeGeometry": {
+        "bytes": 125919,
+        "limitBytes": 150000,
+        "passed": true
+      },
+      "initialHome": {
+        "geometryInlined": false,
+        "passed": true
+      }
+    },
+    "measurement": "Production HTTP resources compressed independently with gzip level9; initial modern-browser scripts. Local lab, not field INP/p75."
+  },
+  "builds": {
+    "api": "passed",
+    "website": "passed",
+    "legacyPortal": "passed",
+    "legacyCms": "passed",
+    "allFourTypechecks": "passed",
+    "dependencyAudit": "no known vulnerabilities",
+    "workflowSeoNavigationUnitCases": 26,
+    "boundedRequestChecks": 12,
+    "privatePreviewChecks": 30,
+    "analyticsChecks": 62
+  },
+  "cleanup": {
+    "checkedAt": "2026-10-28T12:49:05.333Z",
+    "environment": "isolated-local",
+    "passed": true,
+    "archive": {
+      "n": 421,
+      "digest": "21dcaaaa3dc99f3940f35f8deb3b2297"
+    },
+    "baseline": {
+      "users": 45,
+      "posts": 425,
+      "fingerprint": "7a089e85879b3910e1de3cd5adbfa684"
+    },
+    "ownedUsersRemoved": 5,
+    "ownedMessagesRemoved": 34,
+    "ownedPostsRemoved": 1,
+    "productionChanged": false,
+    "scope": "Only exact owned fixture IDs; pre-existing data preserved"
+  },
+  "production": {
+    "changed": false,
+    "latestKnownApplicationRevision": "fa499a86e0434ab059f93a13fc17573d081f254f",
+    "sourceOfRevision": "docs/turnstile-source-deployment-2026-10-28.json",
+    "ownerMfa": "Owner directly confirmed successful MFA/Admin login in this task; not inferred from a synthetic account",
+    "sshObservation": {
+      "observedAt": "2026-10-28T12:37:50Z",
+      "freshUntil": "2026-10-28T12:47:50Z",
+      "authority": "Pinned SSH host key previously confirmed by owner; read-only uptime/free/df and sudo docker ps",
+      "psfFourAppContainers": "healthy at observation",
+      "psfProductionScanner": "healthy at observation",
+      "rootDiskUsedPercent": 9,
+      "availableMemoryGiB": 5.8,
+      "oneMinuteLoad": 0.06,
+      "currentInterpretation": "Point-in-time receipt; expired health is unknown until rechecked"
+    },
+    "unsignedFeedbackProbe": {
+      "observedAt": "2026-10-28T13:12:23.303Z",
+      "status": 503,
+      "reasonCode": "email_feedback_unavailable",
+      "scope": "Unsigned empty JSON; no message or account changed"
+    },
+    "resendWebhookDraft": "Logged-in PSF team showed no webhooks. Correct production endpoint and nine supported delivery/suppression events are prepared; credential creation awaits action-time confirmation. No opens/click tracking and no test email."
+  },
+  "flags": {
+    "indexingEnabled": false,
+    "previewEnabled": false,
+    "automaticReleaseEnabled": false
+  },
+  "sourceFrameAcceptance": {
+    "accepted": 114,
+    "intentionalOverride": 1,
+    "open": 16,
+    "changedByThisPass": false
+  },
+  "limitations": [
+    "No current Lighthouse score, field INP, full WCAG conformance, physical-device or whole-platform launch claim",
+    "The recorded local HTTP improvement is not the three-run HTTPS staging performance gate",
+    "New application changes have not been deployed; production H24 failures were not cleared",
+    "Real signup/password/invitation/email/legal/mailbox/offsite/PITR/alert acceptance remains separately tracked"
+  ],
+  "pendingOwnerInputs": [
+    "Action-time confirmation for new Resend webhook signing credential",
+    "Monitored privacy/legal/corrections/contact/advertising role inboxes and provider/DPA/mailbox-retention decisions",
+    "Approved legal/research/account-erasure/audit-retention/advertising activation choices for the modules being launched",
+    "Approved recovery destination, retention/region/budget and real alert contacts",
+    "Human new-password/terms/authenticator steps and real staff/card acceptance; no owner credential was reset"
+  ],
+  "pendingEngineering": [
+    "Protected CI and same-source HTTPS staging acceptance for this branch",
+    "Fresh staging three-run performance and remaining real-browser/device/assistive acceptance",
+    "Any production promotion and deliberate review of actual expired failures after accepted rollout"
+  ],
+  "privacy": "Only aggregate counts, route templates, source hashes, public PSF URLs and synthetic local scope. No credentials, recipient emails, message bodies, raw provider payloads, auth tokens or identity files."
+}

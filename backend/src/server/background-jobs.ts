@@ -1,5 +1,6 @@
 import {Pool,type PoolClient} from 'pg';
 import {pool} from '@/db/client';
+import {RESOLVED_MAIL_PREDICATE} from './mail-failure-state';
 import {JOB_SPECS,jobEnabled,type JobSpec} from './job-specs';
 
 // Dedicated lock connections never consume the application pool while a task waits for it.
@@ -50,10 +51,12 @@ export function jobState(spec:JobSpec,row:any,now=Date.now()){
 export async function operationsStatus(){
  const rows=(await pool.query('select * from background_jobs')).rows;
  const jobs=JOB_SPECS.map(spec=>{const row=rows.find(r=>r.key===spec.key);return {key:spec.key,label:spec.label,required:spec.required,state:jobState(spec,row),intervalSeconds:spec.intervalMs/1000,startedAt:row?.started_at??null,heartbeatAt:row?.heartbeat_at??null,succeededAt:row?.succeeded_at??null,consecutiveFailures:row?.consecutive_failures??0,durationMs:row?.duration_ms??null};});
- const counts=(await pool.query(`select
- (select count(*)::int from email_outbox where sent_at is null and attempts>=8) failed_mail,
+ const countsWithHistory=(await pool.query(`select
+ (select count(*)::int from email_outbox m where sent_at is null and attempts>=8 and not ${RESOLVED_MAIL_PREDICATE}) failed_mail,
  (select count(*)::int from email_outbox where sent_at is null and attempts<8 and created_at<now()-interval '15 minutes' and next_attempt_at<now()) delayed_mail,
  (select count(*)::int from private_files where status='processing' and deleted_at is null and created_at<now()-interval '10 minutes') delayed_scans,
+ (select count(*)::int from email_outbox m where ${RESOLVED_MAIL_PREDICATE}) reviewed_expired_mail,
  (select count(*)::int from posts where status='scheduled' and scheduled_at<now()-interval '5 minutes') late_publications`).then(r=>r.rows[0]));
- return {ok:jobs.every(j=>!j.required||['healthy','running'].includes(j.state))&&Object.values(counts).every(n=>n===0),checkedAt:new Date().toISOString(),jobs,queues:counts,monitorConfigured:!!process.env.OPS_HEALTH_TOKEN};
+ const {reviewed_expired_mail:reviewedExpiredMail,...counts}=countsWithHistory;
+ return {ok:jobs.every(j=>!j.required||['healthy','running'].includes(j.state))&&Object.values(counts).every(n=>n===0),checkedAt:new Date().toISOString(),jobs,queues:counts,history:{reviewedExpiredMail},monitorConfigured:!!process.env.OPS_HEALTH_TOKEN};
 }

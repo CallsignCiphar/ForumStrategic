@@ -1,6 +1,6 @@
 # Platform v1 CI, staging and release
 
-Current state —28October2026: the owner-authorised production cutover and subsequent Turnstile/layout release are complete. All four existing production apps run exact-mainfa499a86 after six-job CI40649578485 and same-tree four-app staging40546520 acceptance (PR17/18). Provider activation and real request/replay checks are scoped in H25; full business-email, owner MFA, legal/performance/offsite/operations acceptance remain separate. Automatic release flags/direct Coolify auto-deploy and indexing/preview remain off. See the production handoff and `turnstile-source-deployment-2026-10-28.json`.
+Current state —28October2026: the owner-authorised production cutover and subsequent Turnstile/layout release are complete. All four existing production apps run exact-mainfa499a86 after six-job CI40649578485 and same-tree four-app staging40546520 acceptance (PR17/18). Provider activation and real request/replay checks are scoped in H25; full business-email, invited-staff/card, legal/performance/offsite/operations acceptance remain separate. The owner confirmed production MFA/login on28October; it is no longer an owner-enrolment blocker. Automatic release flags/direct Coolify auto-deploy and indexing/preview remain off. See the production handoff and `turnstile-source-deployment-2026-10-28.json`.
 
 ## Owner-approved solo-maintainer GitHub policy — 25 October 2026
 
@@ -110,3 +110,5 @@ GitHub environment cleanup: its failed production protection request partially c
 ## Owner-authorised manual production cutover —27October2026
 
 The explicit owner request authorised a manual production deployment after technical staging, required PR/main CI, scratch restore/migration and all-resource preflight. The installed external Coolify API remains disabled; native helpers over pinned SSH preserved the unchanged release.mjs preflight, exact commit pin, ordered API→Portal→CMS→website checks and native deployment IDs. This is not a successful automated psf-release staging-performance event and cannot enable either automation flag. H22/H24 and provider/performance/legal/offsite gates remain tracked. Existing30day local backup pruning now includes dated encrypted pre-release checkpoints; the six-case disposable safety rehearsal and installed-script digest are in the production receipt. No current production prune was invoked.
+
+28October local launch-hardening follow-up: see `platform-v1/LAUNCH-HARDENING-2026-10-28.md`. Native browser checks and the local compact-projection timing comparison do not replace the three-run HTTPS staging/LCP gate. Production remains on the source recorded above until a separately accepted release.

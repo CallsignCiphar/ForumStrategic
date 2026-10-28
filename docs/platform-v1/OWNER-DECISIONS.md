@@ -8,7 +8,7 @@
 | O2 | Logo assets | Existing supplied PSF crest retained, as requested. A new white/SVG variant is not fabricated. |
 | O3 | Research licence | Pending owner/legal approval. Preserve existing agreement commitments; do not introduce a new licence on the basis of draft CC BY wording. |
 | O4 | ISSN and DOI registration | Pending. Fields may exist; display only verified values. |
-| O5 | Form inbox/reply-to addresses and email provider | Pending. Owner confirmed no provider is set up. Local Mailpit verifies delivery flow only; production email is not ready. |
+| O5 | Form inbox/reply-to addresses and email provider | Partly resolved. Resend is verified and connected to production sending; editor@ receives in the Resend staff inbox. Owner must confirm who monitors the other published role addresses and provider/legal mailbox arrangements. Signed feedback and actual signup/reset/invite/form acceptance remain. See `../EMAIL-SETUP.md` and H19/H25. |
 | O6 | Public read counts | Pending. Keep public totals hidden; analytics groundwork must not fabricate historical counts. |
 | O7 | Approver badge wording | Pending. The draft suggests “PSF Reviewer”; no claim of certification beyond actual assigned role. |
 | O8 | Profile name changes after approval | Pending. Existing allowed, audited edits are retained; additional restrictions need a decision. |

@@ -1,8 +1,12 @@
 # PSF email: setup, evidence and remaining acceptance
 
-> Tracked as **A1, A3, A5, D3, H7 and H19** in [STATUS.md](STATUS.md). Read [AGENTS.md](../AGENTS.md). This guide distinguishes the existing live platform from the unreleased v1 replacement.
+> Tracked as **A1, A3, A5, D3, H7 and H19** in [STATUS.md](STATUS.md). Read [AGENTS.md](../AGENTS.md). Platform v1 is technically deployed; the dated provider setup evidence and the remaining real-flow acceptance are tracked separately.
 
-## Current checkpoint — 25 October 2026
+## Current checkpoint — 28 October 2026
+
+The27–28October production cutover retains the verified Resend sending configuration on the deployed v1 API. Owner MFA/login is confirmed. Real signup/reset/invitation/form delivery, signed provider feedback and monitored role inboxes are still separate acceptance items. The local expired-mail review described in OPERATIONS.md records review without resending or changing original delivery rows; it is not yet deployed. No additional live test email was sent during launch hardening.
+
+## Provider setup checkpoint — 25 October 2026
 
 **Sending is connected to the existing live API.** The verified Resend domain is `forumstrategic.com`, with sending region Tokyo (`ap-northeast-1`) and Resend Forge. A domain-restricted **Sending access** key named **PSF production transactional** is saved encrypted in Coolify, API runtime only. No key is in Git, build arguments, browser storage, preview environments or this guide. Temporary handoff files were removed.
 
@@ -102,9 +106,9 @@ Authorised staff with users.view and users.edit can review up to100 active, veri
 
 Platform v1 E08 (local): publication-update responses use existing optional submissions notices/outbox with current recipient preferences. New requests create a generic permission-scoped staff bell notice. No author request text or attachment is copied into staff mail. Provider activation remains a separate release gate.
 
-## Platform v1 delivery feedback (Q05; local branch)
+## Platform v1 delivery feedback (Q05; code deployed, registration pending)
 Configure one HTTPS Resend endpoint at `https://api.forumstrategic.com/v1/webhooks/resend`. Set its signing secret as `RESEND_WEBHOOK_SECRET` only in the API runtime. Subscribe to `email.sent`, `email.delivered`, `email.delivery_delayed`, `email.failed`, `email.bounced`, `email.complained`, `email.suppressed`, `suppression.added`, and `suppression.removed`. Leave opens/click tracking disabled. Apply additive0064 before the new API starts. Feedback remains available during public maintenance and authenticates by signature, independently of browser cookies/CSRF.
 
 The Admin Settings → Email templates delivery panel shows accepted versus delivered outcomes without showing message bodies. Use a dedicated PSF sender/provider scope; callbacks only affect matching queue recipients or known suppression addresses. Hard bounces/complaints pause future mail, including security notices. After verifying the correct address and the recipient’s request, resolve the provider suppression; a newer signed `suppression.removed` event clears the current flag. Old/duplicate events cannot override newer state, and suppressions do not affect sign-in. A verified new address has its own status. Do not mass-retry old verification/reset messages.
 
-Local tests use Mailpit and signed synthetic provider events. Launch still requires a real verified sender/domain, monitored reply mailboxes, registered webhook, provider test bounce/complaint/removal and a Gmail delivery with SPF/DKIM/DMARC results. A successful API send means accepted, not delivered. Sources: [Resend signature verification](https://resend.com/docs/webhooks/verify-webhooks-requests), [events](https://resend.com/docs/webhooks/event-types), [bounce payload](https://resend.com/docs/webhooks/emails/bounced).
+Local tests use Mailpit and signed synthetic provider events. The verified sender/domain and one authenticated Gmail sample are already recorded. Remaining acceptance covers monitored role mailboxes, the registered webhook, provider bounce/complaint/removal and actual signup/reset/invitation/public-form delivery. On28October the logged-in Resend account showed no webhook; the nine-event production endpoint form is prepared, pending action-time confirmation for its new signing credential. A successful API send means accepted, not delivered. Sources: [Resend signature verification](https://resend.com/docs/webhooks/verify-webhooks-requests), [events](https://resend.com/docs/webhooks/event-types), [bounce payload](https://resend.com/docs/webhooks/emails/bounced).

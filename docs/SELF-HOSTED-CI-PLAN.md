@@ -1,0 +1,143 @@
+# VPS self-hosted CI change plan — 28 October 2026
+
+Status: owner specifically approved the persistent VPS setup and CI routing. The rootless worker is installed and registered only to this private repository (runner21, psf-vps-rootless-01). All39 live isolation/scratch/image-build checks and10 local guard tests pass. The workflow change is applied on the feature branch; actual required CI and protected-branch landing remain unaccepted. This is not production deployment approval.
+
+## Scope and current observations
+
+The existing VPS has 6 logical CPUs, about 12 GB RAM, about 6 GB available RAM at inspection, and about 592 GB free disk. It runs Coolify and multiple projects. All 29 existing containers were running at inspection; the existing backup container without a Docker health check has no invented health status. Existing Docker is 29.8.1 on Ubuntu 24.04, with cgroup v2. Production apps remain on fa499a86 and isolated staging on 79325229.
+
+Five missing Ubuntu packages were installed: uidmap, libsubid4, slirp4netns, libslirp0 and fuse-overlayfs. Apt reported no existing service/container restart. After specific owner approval, the scoped account, user-manager limits/sandbox, account/subordinate-UID firewall table and independent rootless Docker were installed. Only the new CI user manager/daemon was restarted during sandbox compatibility verification. No production Docker service/container was restarted.
+
+The private GitHub repository now has one repository-only self-hosted runner. Fork-PR workflows, fork write tokens and fork secret sharing are disabled. Default workflow permissions are read-only and Actions cannot approve PRs. These fork/token settings were read, not changed.
+
+## Proposed host changes
+
+Run the reviewed deploy/ci/provision-vps-runner.py once with scoped sudo, not a persistent root shell. It creates only:
+
+- A locked, non-login psf-ci account with private home /srv/psf-ci and its own subordinate user/group IDs. It receives no sudo, docker, lxd or administrative group.
+- An independent rootless Docker engine under that account, with its own Unix socket/data. The existing Coolify Docker daemon/socket/network/volumes are unchanged.
+- Account-specific systemd cgroup limits: two CPU equivalents, 4 GiB maximum RAM, 3 GiB memory pressure threshold, zero CI swap and low CPU/I/O weights. One runner means one job at a time; the image matrix also becomes serial.
+- An account/subordinate-container-UID-only nftables egress table. It blocks private/link-local networks, the VPS public IP and local management ports; it allows DNS and the explicit local test ports/ephemeral database ports. It does not flush or replace existing firewall rules. The account's user manager requires this boundary.
+- A root-owned user-manager read-only filesystem sandbox, inherited by every CI descendant, excluding /data, /var/lib/docker, /root, /home and the production Docker socket. ProtectHome=tmpfs hides other user runtimes; an explicit BindPaths exception exposes only this account’s own /run/user/<uid> directory. Only the private CI home/runtime and its private temporary directory are writable. The runner separately retains NoNewPrivileges. This avoids the incompatible nested user-service filesystem namespace while extending the same read-only boundary to Docker as well.
+- Root-owned, time-bounded pre/post-job guards. Jobs fail if identity, rootless engine, production-file denial, cgroup limits, free disk, repository, event or secret boundary is wrong. Cleanup addresses unused objects only in the new rootless engine and retains bounded build cache.
+
+Rootless user isolation shares the production host's kernel. It is not VM isolation and does not make arbitrary hostile code safe. The worker is limited to this private repository and its trusted maintainers, with fork execution still disabled. A kernel/runtime vulnerability remains a shared-host risk; a separate machine provides a stronger boundary.
+
+## Registration and workflow change
+
+After the rootless worker passes the host tests below, download official actions/runner v2.338.2 and verify its release digest:
+baebf204307bac6193480852732f0aba2ae97b6c5597c244f4d5558390147c40.
+
+Create a short-lived registration token through the existing authorised GitHub connection. Transfer it privately into the psf-ci configuration process environment (ACTIONS_RUNNER_INPUT_TOKEN), never an argument, log, Git file or shell history. The runner retains its repository-specific identity in its private home; no personal GitHub token, production SSH key, Coolify token or application secret is given to it. Register only to yaseenayub97/ForumStrategic with label psf-ci. Use the official runner's automatic updates.
+
+The proposed CI diff is limited to:
+
+1. Change all three job definitions (verify, four-image matrix and unchanged required rollup) from ubuntu-24.04 to [self-hosted, Linux, X64, psf-ci].
+2. Serialise the image matrix and increase the existing bounded build timeouts from 30 to 60 minutes for the two-CPU worker.
+3. Bind the disposable Postgres service to 127.0.0.1:5433 and remove the GitHub-hosted pnpm cache setting.
+4. Add the ten runner boundary tests to the existing unit/release-control step and explicit same-repository/fork denial on each job.
+5. Retain all current push/PR/manual triggers, dependency audit, source boundary, unit/release tests, all four builds/typechecks, twice-applied fresh migrations, privilege/API-denial tests, four Docker builds and the exact PSF required checks rollup. Retain all branch protections and pinned actions.
+
+No paid GitHub budget changes, public repository exposure, production app deployments, database/volume changes or new inbound ports are included. No check is removed or replaced with a fabricated status.
+
+## Verification before routing CI
+
+1. Confirm the new account has no privileged group, sudo access or usable login.
+2. Confirm production Docker socket/private files are inaccessible from the actual worker sandbox.
+3. Confirm the new Docker daemon reports rootless, cgroup v2/systemd, a different engine ID and zero production containers/volumes.
+4. Read the effective parent memory/CPU/swap cgroups and test a bounded disposable container. Never deliberately exhaust production resources.
+5. Prove outbound GitHub/package/registry access, DNS and allowed local scratch-DB traffic; prove denial to production host/management and representative private networks.
+6. Check existing container IDs, source labels, health and public noindex responses against the pre-change snapshot.
+7. Register the runner, observe it idle in GitHub, then apply the reviewed CI-only diff on the feature branch. Run actual required CI and inspect every job/rollup. Registration or local tests alone do not establish CI success.
+8. Stop the worker if public health degrades, resources hit unsafe pressure, a boundary fails or jobs reach the wrong engine. Preserve logs and fix before retrying.
+
+## Rollback and stop path
+
+Keep the network boundary in place while stopping the psf-ci-runner user service and rootless Docker for the new account. Remove only this newly registered runner ID from GitHub. Stop only the new account's user manager and disable its lingering setting. Disable psf-ci-network and remove only the new psf_ci nftables table and the named PSF CI systemd drop-ins/hooks. Preserve the worker directory for inspection until the owner approves removal. Do not stop the production Docker service, remove existing networks, delete production volumes or uninstall packages that other services may have begun using.
+
+If the feature workflow was activated, revert its reviewed routing commit through a protected PR; never bypass PSF required checks. Keep automation disabled while the trusted check path is unavailable. Required CI stays pending/failed rather than being marked successful.
+
+## Deployment remains a separate trust boundary
+
+PSF apps continue to run under Coolify. This unprivileged build worker receives no deployment authority. Current automatic-release variables and direct Coolify auto-deploy remain off, as do ALLOW_INDEXING and NEXT_PUBLIC_SHOW_PREVIEW. The existing release controller/ordered manual deployment remains unchanged. Privileged deployment automation, same-tree staged acceptance and the supported production approval path still need their own configuration and acceptance; a self-hosted CI connection does not silently enable them.
+
+Self-hosted compute does not consume GitHub-hosted minutes. The VPS's existing CPU/RAM/disk are used. GitHub artifact/cache storage remains subject to separate quotas. No extra VPS or paid budget is purchased.
+
+References: https://docs.github.com/en/actions/concepts/runners/self-hosted-runners ; https://docs.docker.com/engine/security/rootless/ ; https://docs.docker.com/engine/security/rootless/tips/ ; https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/run-scripts .
+
+## Reviewed workflow diff (applied only on the feature branch)
+
+```diff
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -11,8 +11,9 @@
+   cancel-in-progress: true
+ jobs:
+   verify:
+-    runs-on: ubuntu-24.04
+-    timeout-minutes: 30
++    if: github.repository == 'yaseenayub97/ForumStrategic' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
++    runs-on: [self-hosted, Linux, X64, psf-ci]
++    timeout-minutes: 60
+     services:
+       postgres:
+         image: postgres:17
+@@ -20,7 +21,7 @@
+           POSTGRES_USER: psf_owner
+           POSTGRES_PASSWORD: ci-disposable-owner-only
+           POSTGRES_DB: postgres
+-        ports: ['5433:5432']
++        ports: ['127.0.0.1:5433:5432']
+         options: >-
+           --health-cmd "pg_isready -U psf_owner -d postgres"
+           --health-interval 5s --health-timeout 5s --health-retries 12
+@@ -41,7 +42,6 @@
+       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+         with:
+           node-version: '22'
+-          cache: pnpm
+       - run: pnpm install --frozen-lockfile
+       - name: Dependency vulnerabilities
+         run: pnpm audit --audit-level high
+@@ -49,6 +49,7 @@
+         run: python3 deploy/ci/source-boundary.py
+       - name: Unit and release-control checks
+         run: |
++          python3 tests/self-hosted-runner.test.py
+           node --import ./backend/node_modules/tsx/dist/loader.mjs --test tests/ui-workflows.test.ts tests/platform-seo.test.ts tests/platform-launch-hardening.test.ts
+           node --import ./backend/node_modules/tsx/dist/loader.mjs tests/platform-request-body.mts
+           node --import ./backend/node_modules/tsx/dist/loader.mjs tests/platform-profile-live-preview.mts
+@@ -63,10 +64,12 @@
+       - name: Fresh migrations and production API boundaries
+         run: node --import ./backend/node_modules/tsx/dist/loader.mjs tests/platform-ci.mts
+   containers:
+-    runs-on: ubuntu-24.04
+-    timeout-minutes: 30
++    if: github.repository == 'yaseenayub97/ForumStrategic' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
++    runs-on: [self-hosted, Linux, X64, psf-ci]
++    timeout-minutes: 60
+     strategy:
+       fail-fast: false
++      max-parallel: 1
+       matrix:
+         app: [backend, portal, cms, frontend]
+     steps:
+@@ -84,9 +87,9 @@
+           --build-arg NEXT_PUBLIC_API_URL=https://api.forumstrategic.com .
+   acceptance:
+     name: PSF required checks
+-    if: always()
++    if: always() && github.repository == 'yaseenayub97/ForumStrategic' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+     needs: [verify, containers]
+-    runs-on: ubuntu-24.04
++    runs-on: [self-hosted, Linux, X64, psf-ci]
+     steps:
+       - name: Require every gate
+         env:
+```
+
+Live verification checkpoint: self-hosted-ci-isolation-2026-10-28.json records39 actual checks after the final sandbox correction. Runner21 was observed online/idle in GitHub before routing. No paid setting, branch protection, app image, database, production Docker socket or release automation flag changed. All real required jobs and protected merges remain the next acceptance steps.
+
+## Owner-approved Free/manual policy after live provider inspection
+
+GitHub reports both branches protected:false and refuses private protection reads with403. The owner explicitly chose Free/private and manual CI verification. H31/AGENTS.md supersede the old native-enforcement wording. The read-only merge guard requires both actual source-matched CI events, all six jobs/substantive steps on runner21 and fresh/current head/base evidence; it cannot supply native GitHub enforcement and never merges. All references above to protected landing now mean the owner-approved verified PR process. No account billing or repository visibility changed.

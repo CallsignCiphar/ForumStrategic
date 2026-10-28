@@ -7,7 +7,7 @@
   "freshUntil": "2026-10-23T19:56:49.101502+00:00",
   "authority": "Current reviewed source/evidence binding, scoped local executable/native checks and exact implementation GitHub CI",
   "confidence": "high_for_stated_local_scope",
-  "scope": "23October exact implementation CI c740208 and current source/evidence binding. Per-journey timestamps are unchanged unless actually retested; LCP failure and Safari HTTPS acceptance remain explicit. No production monitor, full compliance or rollout approval. 25October documentation/provider checkpoint: the separate legacy-production email receipt does not accept or refresh any v1 journey. Historical local timestamps and blocked production statuses remain unchanged. The25October Zod patch is a source-only dependency follow-up with its own receipt; it does not refresh older browser/performance evidence. H20 records a separately verified GitHub review-policy change only; no historical local journey timestamp or production acceptance is refreshed. Bootstrap parent reconciliation is Git/source-only and retains byte-identical runtime/build/CI code; it does not refresh any local browser or production acceptance. 27October owner-authorised production technical cutover is separately verified on898e5e4. Production no longer reports replacement_not_deployed; remaining provider/MFA/browser/operations reasons are explicit. Historical local verification/performance timestamps and source-frame counts are not refreshed. The production aggregate remains degraded for two expired historical outbox failures; delivery is not whole-platform launch acceptance.",
+  "scope": "23October exact implementation CI c740208 and current source/evidence binding. Per-journey timestamps are unchanged unless actually retested; LCP failure and Safari HTTPS acceptance remain explicit. No production monitor, full compliance or rollout approval. 25October documentation/provider checkpoint: the separate legacy-production email receipt does not accept or refresh any v1 journey. Historical local timestamps and blocked production statuses remain unchanged. The25October Zod patch is a source-only dependency follow-up with its own receipt; it does not refresh older browser/performance evidence. H20 records a separately verified GitHub review-policy change only; no historical local journey timestamp or production acceptance is refreshed. Bootstrap parent reconciliation is Git/source-only and retains byte-identical runtime/build/CI code; it does not refresh any local browser or production acceptance. 27October owner-authorised production technical cutover is separately verified on898e5e4. Production no longer reports replacement_not_deployed; remaining provider/MFA/browser/operations reasons are explicit. Historical local verification/performance timestamps and source-frame counts are not refreshed. The production aggregate remains degraded for two expired historical outbox failures; delivery is not whole-platform launch acceptance. H30 adds the separately approved rootless CI/default-branch bootstrap. Host checks and accepted staging-candidate57f37bc CI do not refresh any application/provider/browser journey or accept this new source before its own required checks.",
   "components": [
     {
       "id": "website",
@@ -1813,7 +1813,7 @@
     },
     {
       "path": ".github/workflows/ci.yml",
-      "sha256": "066bf81d417023937ba9b5b30e6eb0e91e3cc93737ede4a4145bd0a698ac5a6f"
+      "sha256": "3bf5ec36bde52de29dff3e4985a76b3de7348435ec41e8c61ad2f3e4e4b328e3"
     },
     {
       "path": "backend/src/server/public-browse.ts",
@@ -1829,15 +1829,15 @@
     },
     {
       "path": "docs/LEGAL-COMPLIANCE.md",
-      "sha256": "7eb64eac3e2bdbfcd4fe77aacc7a879387ff89c7c3d54fbad34b18a510f63a61"
+      "sha256": "ece309b4e83c4cba423708d67c9d58bb22d1769128bf5940c06eca011d879469"
     },
     {
       "path": "docs/RELEASE.md",
-      "sha256": "1d7ffccf0be0ba67335a8c344186225c8e8bcb63871dec0cc090b1a3417288fa"
+      "sha256": "6876e6017532108a745245ed0a7ba6af4ce021afae31fe17d9a5ddc84dc1dba4"
     },
     {
       "path": "docs/STATUS.md",
-      "sha256": "a9845661b489db7ce44bdcd45de9c6a61a336f87dd359e6ae3df20299fb7b98b"
+      "sha256": "99f57158ff85499e09a0d9cbdff79dbba6847f5f53c0f80f6808fcd1f929503d"
     },
     {
       "path": "frontend/src/app/(auth)/layout.tsx",
@@ -1941,11 +1941,11 @@
     },
     {
       "path": "AGENTS.md",
-      "sha256": "b7b2bea676814a02ad732eff42f2bdabbff96a93aefba974f43f0cb824050616"
+      "sha256": "b0f8ad05396f0e7b43add66f79261a0b4558ac36e2688098f15fae5350f65fe5"
     },
     {
       "path": "docs/DEPLOYMENT.md",
-      "sha256": "fe33a124dc5519c55d4f7438b70f1c9959c31e801f5340a48c28f365c2c2697d"
+      "sha256": "62d281eebb09427c3cf1f35160b14eca6bf24e19c22f147cb302cedefa69ea1e"
     },
     {
       "path": "docs/platform-v1/OWNER-DECISIONS.md",
@@ -1958,6 +1958,58 @@
     {
       "path": "deploy/backup-volumes.sh",
       "sha256": "2646fa063baf66068760de82c5fc4652274b4b9e0ebb299480fc6dde0675735c"
+    },
+    {
+      "path": "deploy/ci/job-start.sh",
+      "sha256": "9461b41d93764dcaa33ba856367f2577bc3f542d33319487ca523502b4a45adb"
+    },
+    {
+      "path": "deploy/ci/job-completed.sh",
+      "sha256": "21fff2af56ecfdff26beedd712e5fdd8bb95c2106c09cc2e55de6231e9fb0620"
+    },
+    {
+      "path": "deploy/ci/provision-vps-runner.py",
+      "sha256": "4f2fc1017e46e827721245a1f41e61eed3b848603624cd270538cdb7ea8eb0c4"
+    },
+    {
+      "path": "deploy/ci/register-vps-runner.py",
+      "sha256": "1c91849040d23802b24fb469ecc3e6db4b40bffc71502d4fc1bcca6187db6ca8"
+    },
+    {
+      "path": "deploy/ci/runner-guard.py",
+      "sha256": "4b1b975ca66ebeec81ecb10c90c59144444e5200f87a493a47190005275de84e"
+    },
+    {
+      "path": "tests/self-hosted-runner.test.py",
+      "sha256": "3db129428b9c8c16e09f5e47d3c6df36bfa701496607c5e589d2050e95cb7415"
+    },
+    {
+      "path": "tests/self-hosted-runner-vps.py",
+      "sha256": "d0072901daaca94b90f23165b440fb44a06571db16e14725a4ab6e7587ba305a"
+    },
+    {
+      "path": "docs/SELF-HOSTED-CI-PLAN.md",
+      "sha256": "89f79737e40191d6b158a3c885a04fb5891994b5e65673ab2e849e5c7801bab6"
+    },
+    {
+      "path": "docs/platform-v1/self-hosted-ci-isolation-2026-10-28.json",
+      "sha256": "66cfd048446a5ceed0b00fce8a4a9e12bd65af2be15de6787b91aaeba122393a"
+    },
+    {
+      "path": "docs/platform-v1/self-hosted-ci-bootstrap-2026-10-28.json",
+      "sha256": "e8d6c3d682d3798d292a30c2d1e6b6518ba3f362fc0c435a7075b8b1e2db2c78"
+    },
+    {
+      "path": "deploy/ci/merge-guard.mjs",
+      "sha256": "df3acfa4897e8554a75884f0f1d2665d14d28347802643ab6af8382596acb8e2"
+    },
+    {
+      "path": "tests/self-hosted-merge-guard.test.mjs",
+      "sha256": "5b76c72b183090f9919be3d56e89332d6f0f89e74007d97c334c91c5624bd3fb"
+    },
+    {
+      "path": "docs/manual-ci-policy-2026-10-28.json",
+      "sha256": "923068b571df1103a1aa2d11818b61e07cfbf6d83aa3266ead4758621024df3c"
     }
   ],
   "evidence": [
@@ -2219,7 +2271,7 @@
     },
     {
       "path": "docs/platform-v1/IMPLEMENTATION-PROGRESS.json",
-      "sha256": "296c61773c93ce5f45cc5cea074371397ded661d0a70d29923ea67ba594ff2e8"
+      "sha256": "dcb030d3bbc2dc01b0962be6d299d4019502206fda4b274f2c08453ad5d84c91"
     },
     {
       "path": "docs/platform-v1/LAUNCH-READINESS-2026-10-19.md",
@@ -2263,15 +2315,15 @@
     },
     {
       "path": "docs/LEGAL-COMPLIANCE.md",
-      "sha256": "7eb64eac3e2bdbfcd4fe77aacc7a879387ff89c7c3d54fbad34b18a510f63a61"
+      "sha256": "ece309b4e83c4cba423708d67c9d58bb22d1769128bf5940c06eca011d879469"
     },
     {
       "path": "docs/STATUS.md",
-      "sha256": "a9845661b489db7ce44bdcd45de9c6a61a336f87dd359e6ae3df20299fb7b98b"
+      "sha256": "99f57158ff85499e09a0d9cbdff79dbba6847f5f53c0f80f6808fcd1f929503d"
     },
     {
       "path": "docs/RELEASE.md",
-      "sha256": "1d7ffccf0be0ba67335a8c344186225c8e8bcb63871dec0cc090b1a3417288fa"
+      "sha256": "6876e6017532108a745245ed0a7ba6af4ce021afae31fe17d9a5ddc84dc1dba4"
     },
     {
       "path": "docs/platform-v1/independent-ci-verification.json",
@@ -2352,5 +2404,24 @@
     "realReplayAcceptance": true,
     "wholeJourneyAccepted": false
   },
-  "reviewedDigest": "5c2ea367df83e432b7c1b934948405bb3f314b6e06ddeaf14717c9a94c41c0e4"
+  "ciWorkerBootstrap": {
+    "status": "partial",
+    "observedAt": "2026-10-28T17:34:42.277511+00:00",
+    "freshUntil": "2026-10-29T17:34:42.288745+00:00",
+    "authority": "Owner-specific approval,39 actual host probes, source57f37bc GitHub job metadata and local immutable Git app-tree equality",
+    "configured": true,
+    "hostIsolationVerified": true,
+    "thisSourceCiAccepted": false,
+    "evidence": "docs/platform-v1/self-hosted-ci-bootstrap-2026-10-28.json",
+    "applicationDeployment": false
+  },
+  "bindingReviewedAt": "2026-10-28T17:34:42.277511+00:00",
+  "bindingFreshUntil": "2026-10-29T17:34:42.288745+00:00",
+  "manualCiPolicy": {
+    "authority": "Explicit owner task reply",
+    "evidence": "docs/manual-ci-policy-2026-10-28.json",
+    "nativeEnforcement": false,
+    "operatorPreflightRequired": true
+  },
+  "reviewedDigest": "751aaf9707b7b0c018af9d30f30ef3af799cb1bdfc72fb75f2cb75076e5cf1f9"
 }

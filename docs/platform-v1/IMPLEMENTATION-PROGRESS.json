@@ -788,9 +788,12 @@
         "independent-browser-performance-verification.json",
         "independent-ci-verification.json",
         "../solo-maintainer-verification-2026-10-25.json",
-        "solo-bootstrap-reconciliation-2026-10-25.json"
+        "solo-bootstrap-reconciliation-2026-10-25.json",
+        "self-hosted-ci-isolation-2026-10-28.json",
+        "self-hosted-ci-bootstrap-2026-10-28.json",
+        "../manual-ci-policy-2026-10-28.json"
       ],
-      "remaining": "25October: solo GitHub policy H20 verified; bootstrap PR2 merged to main at0acd11b after12 exact-head checks. Platform/bootstrap reconciliation preserves every application/build/CI/test/dependency/article file and imports four historical documents. Each new commit must pass its own required CI before staged acceptance. Isolated HTTPS staging/data, supported owner-controlled production approval and provider/operations/browser/performance acceptance remain; automation and indexing off."
+      "remaining": "25October: solo GitHub policy H20 verified; bootstrap PR2 merged to main at0acd11b after12 exact-head checks. Platform/bootstrap reconciliation preserves every application/build/CI/test/dependency/article file and imports four historical documents. Each new commit must pass its own required CI before staged acceptance. Isolated HTTPS staging/data, supported owner-controlled production approval and provider/operations/browser/performance acceptance remain; automation and indexing off. H30: owner-approved repo-only rootless VPS worker passes39 actual checks and staging-candidate57f37bc six-job push/PR CI. This default-branch bootstrap preserves production app bytes; its own required CI/protected merge and all separate release/provider/operations gates remain. H31: owner-approved Free/manual process replaces unavailable private native enforcement; use the actual source/base/all-job preflight before each PR merge."
     },
     {
       "id": "Q08",
@@ -829,6 +832,6 @@
       "remaining": "Field/control completion is accepted locally. Exact full-frame visual/state comparison, current final build receipt and whole-platform Q01–Q08 remain; no production rollout."
     }
   ],
-  "lastCheckpoint": "27 October2026 production technical cutover complete on exact-main898e5e4 after all six CI jobs. All four existing apps healthy;421 original article fields/dates/users and volumes preserved,66 migrations rehearsed twice on scratch.231 HTTP checks,96 anonymous Admin read boundaries, selected responsive browser states and payload budgets pass. All15 workers healthy; aggregate operations503 for2 retained expired historical mail rows (H24). Owner MFA, production challenge/provider, full browser/Lighthouse, legal/offsite/PITR/alerts acceptance remain separate. Indexing/preview and automatic releases stay off.",
-  "updatedAt": "2026-10-27T14:50:31.981043+00:00"
+  "lastCheckpoint": "27 October2026 production technical cutover complete on exact-main898e5e4 after all six CI jobs. All four existing apps healthy;421 original article fields/dates/users and volumes preserved,66 migrations rehearsed twice on scratch.231 HTTP checks,96 anonymous Admin read boundaries, selected responsive browser states and payload budgets pass. All15 workers healthy; aggregate operations503 for2 retained expired historical mail rows (H24). Owner MFA, production challenge/provider, full browser/Lighthouse, legal/offsite/PITR/alerts acceptance remain separate. Indexing/preview and automatic releases stay off. H30 rootless-worker source is accepted on57f37bc; this CI-only default-branch bootstrap retains fa499a86 app bytes and requires its own CI. No app deployment/indexing/automation.",
+  "updatedAt": "2026-10-28T17:34:42.277511+00:00"
 }

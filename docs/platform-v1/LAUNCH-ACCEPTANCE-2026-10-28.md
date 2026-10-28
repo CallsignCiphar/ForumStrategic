@@ -4,7 +4,7 @@ The new hardening code is accepted on isolated staging `79325229`, with exact-he
 
 ## Current CI admission blocker
 
-The final evidence PR #21 and draft production promotion PR #22 were refused before any job ran. GitHub reports an account payment/spending-limit gate; the logged-in Actions budget shows “Usage blocked.” The owner must restore CI availability and decide any paid-usage budget. The billing page is open for that action. No paid setting changed, and required checks remain enforced. This does not relabel the earlier successful candidate CI or staging measurements as failures. Evidence: [ci-availability-2026-10-28.json](ci-availability-2026-10-28.json).
+The final evidence PR #21 and draft production promotion PR #22 were refused before any job ran. GitHub reports an account payment/spending-limit gate; the logged-in Actions budget shows “Usage blocked.” The owner chose a restricted self-hosted worker on the existing VPS. H30 prepares its exact plan/rollback; specific owner approval is received and the installed worker passes39 live checks. Feature-branch CI routing is prepared; real required CI and protected-branch landing remain pending. Paid hosted usage is not being enabled. No paid setting changed, and required checks remain enforced. This does not relabel the earlier successful candidate CI or staging measurements as failures. Evidence: [ci-availability-2026-10-28.json](ci-availability-2026-10-28.json).
 
 ## Verified candidate
 

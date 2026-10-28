@@ -11,8 +11,9 @@ concurrency:
   cancel-in-progress: true
 jobs:
   verify:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    if: github.repository == 'yaseenayub97/ForumStrategic' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: [self-hosted, Linux, X64, psf-ci]
+    timeout-minutes: 60
     services:
       postgres:
         image: postgres:17
@@ -20,7 +21,7 @@ jobs:
           POSTGRES_USER: psf_owner
           POSTGRES_PASSWORD: ci-disposable-owner-only
           POSTGRES_DB: postgres
-        ports: ['5433:5432']
+        ports: ['127.0.0.1:5433:5432']
         options: >-
           --health-cmd "pg_isready -U psf_owner -d postgres"
           --health-interval 5s --health-timeout 5s --health-retries 12
@@ -41,7 +42,6 @@ jobs:
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: '22'
-          cache: pnpm
       - run: pnpm install --frozen-lockfile
       - name: Dependency vulnerabilities
         run: pnpm audit --audit-level high
@@ -49,6 +49,7 @@ jobs:
         run: python3 deploy/ci/source-boundary.py
       - name: Unit and release-control checks
         run: |
+          python3 tests/self-hosted-runner.test.py
           node --import ./backend/node_modules/tsx/dist/loader.mjs --test tests/ui-workflows.test.ts tests/platform-seo.test.ts tests/platform-launch-hardening.test.ts
           node --import ./backend/node_modules/tsx/dist/loader.mjs tests/platform-request-body.mts
           node --import ./backend/node_modules/tsx/dist/loader.mjs tests/platform-profile-live-preview.mts
@@ -63,10 +64,12 @@ jobs:
       - name: Fresh migrations and production API boundaries
         run: node --import ./backend/node_modules/tsx/dist/loader.mjs tests/platform-ci.mts
   containers:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    if: github.repository == 'yaseenayub97/ForumStrategic' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: [self-hosted, Linux, X64, psf-ci]
+    timeout-minutes: 60
     strategy:
       fail-fast: false
+      max-parallel: 1
       matrix:
         app: [backend, portal, cms, frontend]
     steps:
@@ -84,9 +87,9 @@ jobs:
           --build-arg NEXT_PUBLIC_API_URL=https://api.forumstrategic.com .
   acceptance:
     name: PSF required checks
-    if: always()
+    if: always() && github.repository == 'yaseenayub97/ForumStrategic' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
     needs: [verify, containers]
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, Linux, X64, psf-ci]
     steps:
       - name: Require every gate
         env:

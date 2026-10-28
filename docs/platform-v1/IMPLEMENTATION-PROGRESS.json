@@ -807,9 +807,11 @@
         "LAUNCH-ACCEPTANCE-2026-10-28.md",
         "cross-engine-verification-2026-10-28.json",
         "staging-performance-verification-2026-10-28.json",
-        "ci-availability-2026-10-28.json"
+        "ci-availability-2026-10-28.json",
+        "self-hosted-ci-preparation-2026-10-28.json",
+        "self-hosted-ci-isolation-2026-10-28.json"
       ],
-      "remaining": "PR20 final4be0d31 and merged staging79325229 each pass six CI jobs; all four isolated apps,18 HTTPS boundaries, exact data/config preservation and12 configured lab runs pass (H28). Full authenticated/provider/native-device/operations acceptance and subsequent protected production promotion remain. Manual compatibility run is not an automated psf-release event; flags/indexing/preview remain off. H29: latest evidence/promotion CI is refused before job start by the account billing/spending gate; owner restores Actions availability before required checks/promotion."
+      "remaining": "PR20/head4be0d31 and staging79325229 retain their scoped six-job and four-app/HTTPS lab acceptance (H28). The owner-approved existing-VPS rootless worker now passes39 real isolation/build checks and10 guard tests, and repository-only runner21 is online. The new routing must pass all six actual required jobs and land through protected staging/main PRs before the hosted-minute bottleneck is resolved. Full authenticated/provider/native-device/operations, supported production approval and any production promotion remain separate; indexing/preview/automatic releases stay off."
     },
     {
       "id": "Q08",
@@ -852,6 +854,6 @@
       "remaining": "Field/control completion is accepted locally. Exact full-frame visual/state comparison, current final build receipt and whole-platform Q01–Q08 remain; no production rollout."
     }
   ],
-  "lastCheckpoint": "H27 production signed feedback is connected and signature-checked without sending mail. H28 finalPR20/merge CI, four-app staging79325229,18 HTTPS boundaries,12 configured performance/SEO/console audits and390 additional WebKit/Firefox assertions pass. Full421-row archive digests and original accounts/configuration match; production code remainsfa499a86. Real provider/human/native-device/operations/legal and subsequent production promotion remain. Indexing/preview/automation off. H29 records the new GitHub job-admission billing block; no paid setting or check bypass. Draft promotionPR22/evidencePR21 are ready.",
-  "updatedAt": "2026-10-28T15:41:24.986868+00:00"
+  "lastCheckpoint": "Production app sourcefa499a86 and all421 original articles remain live; H27 signed feedback is connected. Staging79325229 retains H28 exact-source/public/12-run lab acceptance. H30 owner-approved rootless VPS worker is installed and registered only to this repository;39 real isolation/build and10 local guard tests pass. Feature routing retains every required job; actual new CI/protected staging/main landing remain pending. No paid usage, production database, application deployment, indexing or automatic-release change.",
+  "updatedAt": "2026-10-28T16:54:13.244914+00:00"
 }

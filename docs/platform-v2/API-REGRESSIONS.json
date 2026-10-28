@@ -1,0 +1,587 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-10-28T23:29:05.256332+00:00",
+  "environment": "127.0.0.1:5433/psf_platform_v1, local API, Mailpit, actual ClamAV",
+  "productionChanged": false,
+  "passed": true,
+  "suiteCount": 81,
+  "backendSourceDigest": "e154d5e36ef4e4ae58e53cb495e443ac40f8d0e7936ed02dfead84e583c8c866",
+  "suites": [
+    {
+      "suite": "platform-account-ban-api.mts",
+      "passed": true,
+      "mode": "development",
+      "durationMs": 16823,
+      "privateLogSha256": "a7fc6a84a0996196d4e5baf70b7c6bbf55f7f20aa72b88a6778593a87b9cbca0"
+    },
+    {
+      "suite": "platform-account-data-api.mts",
+      "passed": true,
+      "mode": "production",
+      "durationMs": 2654,
+      "privateLogSha256": "a81e38fe54007ed36b203e44a4a36787ef7054c01cda31f987135f38f54cdab3"
+    },
+    {
+      "suite": "platform-account-security-api.mts",
+      "passed": true,
+      "mode": "production",
+      "durationMs": 1788,
+      "privateLogSha256": "c11724d45016c2a4711ba65240ebf9126622e7d9e1d6a730807b2f795eda8ed0"
+    },
+    {
+      "suite": "platform-activity-log-api.mts",
+      "passed": true,
+      "mode": "production",
+      "durationMs": 7562,
+      "privateLogSha256": "12b9a0bf6a18b594d1de7b87db17f0bb013ae3ba7b176155fe6a7c50b58df57a"
+    },
+    {
+      "suite": "platform-admin-overview-api.mts",
+      "passed": true,
+      "mode": "production",
+      "durationMs": 1999,
+      "privateLogSha256": "b53b111f6f0cbc8975dccf20fb333bfaaab0f047a190ad4a5ad2d04d12d16028"
+    },
+    {
+      "suite": "platform-admin-overview-export-api.mts",
+      "passed": true,
+      "mode": "production",
+      "durationMs": 1732,
+      "privateLogSha256": "ccad5b17629761f8b47802602affe9586386175add2012de694f70df4498305c"
+    },
+    {
+      "suite": "platform-advertising-api.mts",
+      "passed": true,
+      "mode": "production",
+      "durationMs": 8562,
+      "privateLogSha256": "e1bcfa01f6d82c586dc7716ce0d25a286b4f1d2026bb350a284a1b2ce2214e46"
+    },
+    {
+      "suite": "platform-analytics-design-api.mts",
+      "passed": true,
+      "mode": "production",
+      "durationMs": 1145,
+      "privateLogSha256": "51cdfe51010148d40e0a157272e5a49b87735e060deb728766496a00dfde040a"
+    },
+    {
+      "suite": "platform-application-editing-api.mts",
+      "passed": true,
+      "mode": "production",
+      "durationMs": 1789,
+      "privateLogSha256": "032ad8edc152568a3093ae12e072939739e5705925e6f035de9c8001c6509d49"
+    },
+    {
+      "suite": "platform-application-files-api.mts",
+      "passed": true,
+      "mode": "production",
+      "durationMs": 1168,
+      "privateLogSha256": "4d81b6232e762cda84db7260c1c4ee4048bdb0d481fe13d7806743267bdcdd49"
+    },
+    {
+      "suite": "platform-application-review-api.mts",
+      "passed": true,
+      "mode": "production",
+      "durationMs": 4704,
+      "privateLogSha256": "19fa573144d9b0d9eb419d99cc171c904aaa1b886f050ece0b1eeee242a030f7"
+    },
+    {
+      "suite": "platform-application-sample-api.mts",
+      "passed": true,
+      "mode": "production",
+      "durationMs": 2340,
+      "privateLogSha256": "2ac92ed60d00a27a26f92507a7d30c1d56898b8ab963f84009064293f3b51040"
+    },
+    {
+      "suite": "platform-auth-links-api.mts",
+      "passed": true,
+      "mode": "production",
+      "durationMs": 1293,
+      "privateLogSha256": "c5dfecae035e5f70062ae2a52c6dc40c1308f62d81e42786493515b522b773b0"
+    },
+    {
+      "suite": "platform-catalogue-listings-api.mts",
+      "passed": true,
+      "mode": "production",
+      "durationMs": 1307,
+      "privateLogSha256": "32270cabfe788629260bbc189d8d9beb0221fa0371ada4f18342712aeea5b23f"
+    },
+    {
+      "suite": "platform-coauthors-api.mts",
+      "passed": true,
+      "mode": "production",
+      "durationMs": 3948,
+      "privateLogSha256": "8dc630a9463ca2faefcc37dbf434ad80a5c3ef30fbe5a1b551a455ab581cd7e4"
+    },
+    {
+      "suite": "platform-content-bulk-api.mts",
+      "passed": true,
+      "mode": "production",
+      "durationMs": 1603,
+      "privateLogSha256": "de12642a2b5bf93b5ae1135578571ec6d2110375ba6612555bff4eb5dab47b9c"
+    },
+    {
+      "suite": "platform-content-listings-api.mts",
+      "passed": true,
+      "mode": "production",
+      "durationMs": 2723,
+      "privateLogSha256": "ecc5a80cec7031c23284f50f6b4eb0811afdccbf4ed9051b929da8106385309c"
+    },
+    {
+      "suite": "platform-content-management-api.mts",
+      "passed": true,
+      "mode": "production",
+      "durationMs": 4435,
+      "privateLogSha256": "28758659ab287d26b7d09a2587bcd5df265205966caef0445f0b448e24edfe20"
+    },
+    {
+      "suite": "platform-content-recovery-api.mts",
+      "passed": true,
+      "mode": "production",
+      "durationMs": 3366,
+      "privateLogSha256": "b4457d4971180f55448b32c3e25b1c73445bde0b4723da883979f51d01c5ad30"
+    },
+    {
+      "suite": "platform-contributor-design-api.mts",
+      "passed": true,
+      "mode": "production",
+      "durationMs": 372,
+      "privateLogSha256": "c03992c803930ba4e8fe866bf7674d0b603da64b043ba4341c47d733b485655c"
+    },
+    {
+      "suite": "platform-coverage-api.mts",
+      "passed": true,
+      "mode": "production",
+      "durationMs": 1171,
+      "privateLogSha256": "dee5151f548ae1c69374d04bf0397f31f52df36b8a8cbc90d686d7b97cd58731"
+    },
+    {
+      "suite": "platform-coverage-health-api.mts",
+      "passed": true,
+      "mode": "production",
+      "durationMs": 1637,
+      "privateLogSha256": "6e0b917381a8063e948f1520bc720b0416fa0595796ee61c799b7996ce964688"
+    },
+    {
+      "suite": "platform-discovery-api.mts",
+      "passed": true,
+      "mode": "production",
+      "durationMs": 3322,
+      "privateLogSha256": "db14d16377a15664950f345c0199a12f555c46c4a90af49d33625efc30878e43"
+    },
+    {
+      "suite": "platform-documents-api.mts",
+      "passed": true,
+      "mode": "production",
+      "durationMs": 6612,
+      "privateLogSha256": "ace57b04ef22b1d67e4b87ae04fd6c4c5d107737ef4cd5d2b7af2794cc171f1a"
+    },
+    {
+      "suite": "platform-editor-metadata-api.mts",
+      "passed": true,
+      "mode": "production",
+      "durationMs": 3652,
+      "privateLogSha256": "e620697d24194734d76c4a03e2391622cd08bb2c62692aa0af2dc2838a337fd3"
+    },
+    {
+      "suite": "platform-editorial-api.mts",
+      "passed": true,
+      "mode": "production",
+      "durationMs": 7341,
+      "privateLogSha256": "76c5bed159c46a0b1aa49055c10fb24cea629f5fd3210c271fc1483944a31be1"
+    },
+    {
+      "suite": "platform-editorial-preview-api.mts",
+      "passed": true,
+      "mode": "production",
+      "durationMs": 1642,
+      "privateLogSha256": "68deda94739a2ab61bf41fd0e70a42687ebeab8d454cbc784ad554fffbba4f40"
+    },
+    {
+      "suite": "platform-email-delivery-api.mts",
+      "passed": true,
+      "mode": "production",
+      "durationMs": 756,
+      "privateLogSha256": "e2170499ae327ebd6ecb71df971bc68958b0000f00c6a39bf5cdb00cfc121b14"
+    },
+    {
+      "suite": "platform-featured-api.mts",
+      "passed": true,
+      "mode": "production",
+      "durationMs": 1508,
+      "privateLogSha256": "127ac6dc2ee70af0970b4fd71e099d3c925163add5fa6b339e8e349a63b255f6"
+    },
+    {
+      "suite": "platform-globe-management-api.mts",
+      "passed": true,
+      "mode": "production",
+      "durationMs": 1118,
+      "privateLogSha256": "92cc7c3c28d067c7a06ea4b828d3aeadaee43f2e08377d399cdc0813ea412a10"
+    },
+    {
+      "suite": "platform-health-api.mts",
+      "passed": true,
+      "mode": "production",
+      "durationMs": 243,
+      "privateLogSha256": "31b6c11aad6bee546d9b136a80173016e4ad595e4211c33e034a5c13a5f63f94"
+    },
+    {
+      "suite": "platform-home-api.mts",
+      "passed": true,
+      "mode": "production",
+      "durationMs": 384,
+      "privateLogSha256": "b7f8117efcaf753258f24496eff260d6edd69d2cfa8dd1718a85eeb3b68a42a8"
+    },
+    {
+      "suite": "platform-id-cards-api.mts",
+      "passed": true,
+      "mode": "production",
+      "durationMs": 2238,
+      "privateLogSha256": "8e1142aa9fec2a71fd13b115f80c3524304d970ed0ef4fed4fcc1b5fb5f51fcf"
+    },
+    {
+      "suite": "platform-identity-api.mts",
+      "passed": true,
+      "mode": "development",
+      "durationMs": 7291,
+      "privateLogSha256": "0dbfbedc364a5c529af10226c47a70b80c81a83e2b85d085e7aa7b2023e92b50"
+    },
+    {
+      "suite": "platform-inbox-api.mts",
+      "passed": true,
+      "mode": "development-with-Mailpit-and-real-scanner",
+      "durationMs": 10042,
+      "privateLogSha256": "bd0e3b74870e38d8f9e1320c1f72ceb5f7e161d47244cc1789687acb3048293b"
+    },
+    {
+      "suite": "platform-invitations-api.mts",
+      "passed": true,
+      "mode": "production",
+      "durationMs": 3634,
+      "privateLogSha256": "bdc285c0cffabae45ea8485ea8327b3eca4024b12c4fd908ba1794ff0138bebc"
+    },
+    {
+      "suite": "platform-launch-hardening-api.mts",
+      "passed": true,
+      "mode": "production",
+      "durationMs": 1103,
+      "privateLogSha256": "d804db74c718773e0c06d04df817c9d254e276751714e32a81d3a977405f4ffe"
+    },
+    {
+      "suite": "platform-legacy-boundaries-api.mts",
+      "passed": true,
+      "mode": "production",
+      "durationMs": 1107,
+      "privateLogSha256": "4f793eab50a755fdf374a4b26f37e352a2a1ffcaa8f07820b38fe3da5e07e8d4"
+    },
+    {
+      "suite": "platform-lifecycle-api.mts",
+      "passed": true,
+      "mode": "production",
+      "durationMs": 12522,
+      "privateLogSha256": "7d7cf893e5bb1361355868dee52096ec7c160beccce692513a2377a9d8cf20ec"
+    },
+    {
+      "suite": "platform-login-api.mts",
+      "passed": true,
+      "mode": "development",
+      "durationMs": 1814,
+      "privateLogSha256": "1c6972c6b64867b3745992d64a5772b86b5dd16741137e2c5abeed054c4a858f"
+    },
+    {
+      "suite": "platform-manuscript-editing-api.mts",
+      "passed": true,
+      "mode": "production",
+      "durationMs": 1915,
+      "privateLogSha256": "28901fcea3a4edc69fc42ed7fde83876bfeed0200bd3ea4613d85b1f5725ec23"
+    },
+    {
+      "suite": "platform-media-library-api.mts",
+      "passed": true,
+      "mode": "production",
+      "durationMs": 2663,
+      "privateLogSha256": "1a64fa5ecb3dc225e919c96d192a88a02790c1a136e3687af77a6db12e34167f"
+    },
+    {
+      "suite": "platform-most-read-scope-api.mts",
+      "passed": true,
+      "mode": "production",
+      "durationMs": 829,
+      "privateLogSha256": "5e11007022ba0f414e108b9287067d60a185c523f3d9eccdaae07c806c9a746c"
+    },
+    {
+      "suite": "platform-newsroom-api.mts",
+      "passed": true,
+      "mode": "production",
+      "durationMs": 32022,
+      "privateLogSha256": "6851fae5d059b6dc868f499bb68601e9b4614427ad4ab9340ec69756d0bad4eb"
+    },
+    {
+      "suite": "platform-notifications-api.mts",
+      "passed": true,
+      "mode": "production",
+      "durationMs": 2168,
+      "privateLogSha256": "bcbc816b8a2d877920b0afee2e387baed06889d85c0a66c0493fbb62bce22ad3"
+    },
+    {
+      "suite": "platform-operations-api.mts",
+      "passed": true,
+      "mode": "production",
+      "durationMs": 383,
+      "privateLogSha256": "f83aa3ad7784573401863761c8dda0b41fd62a93fb58a1c997cbb34ff5b986a3"
+    },
+    {
+      "suite": "platform-page-cms-api.mts",
+      "passed": true,
+      "mode": "production",
+      "durationMs": 1992,
+      "privateLogSha256": "7b3c63e362ed13316d97134aaca4047a1884c22bd817c3dbb5c94d8aa4792db9"
+    },
+    {
+      "suite": "platform-page-cms-expanded-api.mts",
+      "passed": true,
+      "mode": "production",
+      "durationMs": 5636,
+      "privateLogSha256": "b8edeeb16cfe3b326605419bc0e898dbcd23b6f3ec52a998bc9e1ff2bbd3eab4"
+    },
+    {
+      "suite": "platform-page-cms-legal-api.mts",
+      "passed": true,
+      "mode": "mixed-isolated-production-and-development",
+      "checks": 132,
+      "evidence": "docs/platform-v2/page-cms-legal-verification.json",
+      "checkedAt": "2026-10-28T22:49:04.437Z"
+    },
+    {
+      "suite": "platform-portal-overview-api.mts",
+      "passed": true,
+      "mode": "production",
+      "checks": 190,
+      "evidence": "docs/platform-v2/portal-overview-verification.json",
+      "checkedAt": "2026-10-28T21:36:53.224Z"
+    },
+    {
+      "suite": "platform-private-reader-design-api.mts",
+      "passed": true,
+      "mode": "production",
+      "durationMs": 715,
+      "privateLogSha256": "37160e40639e7c79c2faa82d6c43c8876d6ece8120eacad2f94b9555dfb2b461"
+    },
+    {
+      "suite": "platform-profiles-api.mts",
+      "passed": true,
+      "mode": "production",
+      "durationMs": 2370,
+      "privateLogSha256": "05d3fc8d1d0120c97f8dfae4d7dfb7b4f600515ef633db2f3da55ed01d9c7ac4"
+    },
+    {
+      "suite": "platform-public-browse-api.mts",
+      "passed": true,
+      "mode": "production",
+      "durationMs": 820,
+      "privateLogSha256": "142cef43ce9af8eee628b09fae76695c0d1f05207a3421e850aa58a632c6c490"
+    },
+    {
+      "suite": "platform-publication-api.mts",
+      "passed": true,
+      "mode": "production",
+      "durationMs": 3189,
+      "privateLogSha256": "1b2ebfb18f81d0a2f5ede230da5995e0a1dd9ddf61d380fbc62dbe7bc2c63d59"
+    },
+    {
+      "suite": "platform-publication-editing-api.mts",
+      "passed": true,
+      "mode": "production",
+      "durationMs": 2776,
+      "privateLogSha256": "33ba8b6e9ef6bc387e0df544f0a19d3557d83161c0be5158ae987297f637201e"
+    },
+    {
+      "suite": "platform-publication-updates-api.mts",
+      "passed": true,
+      "mode": "production",
+      "durationMs": 2491,
+      "privateLogSha256": "db8bbc88e9a91929b2263dec81fcd870ad2beab4490f017d9b9b70887ec9e59d"
+    },
+    {
+      "suite": "platform-readership-api.mts",
+      "passed": true,
+      "mode": "production",
+      "durationMs": 2277,
+      "privateLogSha256": "953dd9094a7bdbf057f7dfee8b1184d363a8570a394523fe861907577166faeb"
+    },
+    {
+      "suite": "platform-related-api.mts",
+      "passed": true,
+      "mode": "production",
+      "durationMs": 297,
+      "privateLogSha256": "152c90a34bf26017119ffeacc42ede0c5552b76a5f341cda440761147e921540"
+    },
+    {
+      "suite": "platform-report-publication-api.mts",
+      "passed": true,
+      "mode": "production",
+      "durationMs": 5619,
+      "privateLogSha256": "8d77b95e138d2ec65ce3b0b4bab671161dd69967bfcac8533dcade103a834dff"
+    },
+    {
+      "suite": "platform-retraction-api.mts",
+      "passed": true,
+      "mode": "production",
+      "durationMs": 2561,
+      "privateLogSha256": "782da237b3e169e5032b8098216409ae270f8a98f121216e9376ee944de3fdac"
+    },
+    {
+      "suite": "platform-rich-editor-api.mts",
+      "passed": true,
+      "mode": "production",
+      "durationMs": 1278,
+      "privateLogSha256": "90a6d6e81158211adad5d55cdd2675f72e876a34ce26cdf2fdb5a807cfc0d4f9"
+    },
+    {
+      "suite": "platform-role-applications-api.mts",
+      "passed": true,
+      "mode": "production",
+      "durationMs": 1070,
+      "privateLogSha256": "46baae0e8808712fc0d04ccf0bc21179f71ecfc972a2b272dcb1a791a4b56e80"
+    },
+    {
+      "suite": "platform-roles-api.mts",
+      "passed": true,
+      "mode": "production",
+      "durationMs": 2895,
+      "privateLogSha256": "35ba0e8e6853f723028b55a14235742566216c61f504b69bcf756b22016b8283"
+    },
+    {
+      "suite": "platform-scheduling-api.mts",
+      "passed": true,
+      "mode": "production",
+      "durationMs": 3629,
+      "privateLogSha256": "14d9eb0da085f30a42f6c8aa63abd6ca032e43b9f68fddba3a4c138a3c40ec82"
+    },
+    {
+      "suite": "platform-search-api.mts",
+      "passed": true,
+      "mode": "production",
+      "durationMs": 9023,
+      "privateLogSha256": "57f1b9be9a84e4eb683240a6e8a77cd23e92fa278d4c524c2808551b5704b838"
+    },
+    {
+      "suite": "platform-security-notices-api.mts",
+      "passed": true,
+      "mode": "production",
+      "durationMs": 2005,
+      "privateLogSha256": "efa94173c5141cc41b534081ab721aea1c517fe6f7a9315b6614cc0967837bc3"
+    },
+    {
+      "suite": "platform-settings-api.mts",
+      "passed": true,
+      "mode": "production",
+      "durationMs": 2549,
+      "privateLogSha256": "a287ce48af0281f2383c98e4279186c43f14992fe394e4aab38952d102b466ce"
+    },
+    {
+      "suite": "platform-share-api.mts",
+      "passed": true,
+      "mode": "production",
+      "durationMs": 3962,
+      "privateLogSha256": "86c41d5d6f7ac949f6350cbe3be9bc173909a7232137553785d741f85ab231fb"
+    },
+    {
+      "suite": "platform-submission-list-design-api.mts",
+      "passed": true,
+      "mode": "production",
+      "durationMs": 838,
+      "privateLogSha256": "597da1c7530d496d3bf31c040ec5e1d98783de55be57f1c4d5344bfc41965818"
+    },
+    {
+      "suite": "platform-submission-receipts-api.mts",
+      "passed": true,
+      "mode": "production",
+      "durationMs": 1239,
+      "privateLogSha256": "1b26a92ab61be6eaa2759e26c77825a5af62208aadbc97618300109a3e41c116"
+    },
+    {
+      "suite": "platform-submission-reference-api.mts",
+      "passed": true,
+      "mode": "production",
+      "durationMs": 308,
+      "privateLogSha256": "e654b4852ff9e13bf3f98421e6fac817409ec9e93d2adbd7d25f6f55d1717610"
+    },
+    {
+      "suite": "platform-submission-validation-api.mts",
+      "passed": true,
+      "mode": "production",
+      "durationMs": 4407,
+      "privateLogSha256": "f9bf1a5025215174e0cf8eba94a90eb9e2d7bc11deec082a0477dc7d610a2a55"
+    },
+    {
+      "suite": "platform-tags-api.mts",
+      "passed": true,
+      "mode": "production",
+      "durationMs": 986,
+      "privateLogSha256": "79d247c55ef22f5eded0bed5f7ab1ac29671084e8bb4eb19fc861de1f5e7e66d"
+    },
+    {
+      "suite": "platform-taxonomy-api.mts",
+      "passed": true,
+      "mode": "production",
+      "durationMs": 2863,
+      "privateLogSha256": "d4fe1b35e0bd802df2928cf647157227a6515eeb8a6dd40829af639dd270b2d0"
+    },
+    {
+      "suite": "platform-upload-ingress-api.mts",
+      "passed": true,
+      "mode": "production",
+      "durationMs": 2770,
+      "privateLogSha256": "e4c8751bca967fdc5a055bc4a32bf2b59b93f2d6664d5002b78dd70b923e27bf"
+    },
+    {
+      "suite": "platform-user-administration-api.mts",
+      "passed": true,
+      "mode": "production",
+      "durationMs": 1326,
+      "privateLogSha256": "31920ecc9fbda85e70cc38123d7dcd8fd3ea2ae8304c8fcf21081e04c2715d6f"
+    },
+    {
+      "suite": "platform-user-directory-api.mts",
+      "passed": true,
+      "mode": "production",
+      "durationMs": 1878,
+      "privateLogSha256": "463697cb5705003448ec8b76ca3e32236c0ac3dff573b646729f0a0efaaaaf1a"
+    },
+    {
+      "suite": "platform-user-management-api.mts",
+      "passed": true,
+      "mode": "production",
+      "durationMs": 1035,
+      "privateLogSha256": "6c9b4bdfc2588c0531e5fc511d029c9763c371a5e79b17c0feffd4259f70bd21"
+    },
+    {
+      "suite": "platform-videos-api.mts",
+      "passed": true,
+      "mode": "production",
+      "durationMs": 1588,
+      "privateLogSha256": "6d4644d21ebdc0edd01fb10eec371689e1825575c0e84238e1411195f983df04"
+    },
+    {
+      "suite": "platform-workspace-restrictions-api.mts",
+      "passed": true,
+      "mode": "production",
+      "durationMs": 1232,
+      "privateLogSha256": "3f18f9d660506007ed443e65a3d88a2b7344b13835aa772971bd3019d277f0ec"
+    },
+    {
+      "suite": "platform-workspace-views-api.mts",
+      "passed": true,
+      "mode": "production",
+      "durationMs": 4828,
+      "privateLogSha256": "f819f3ad01fbb9dfbd094b74362cb04e8eb163f42f46b19703f7def2ec6a66f4"
+    }
+  ],
+  "interpretation": [
+    "81 distinct existing API suites passed in the mode appropriate to their contracts; this is not a claim that every suite passes in production mode without configured Turnstile.",
+    "Production signup/recovery/intake continue to fail closed without local challenge keys; positive public-intake tests run in the separate local development API.",
+    "Earlier failing harness attempts remain in private logs. The final inbox run uses matching local media paths and Mailpit sender configuration; policy tests use the normal development compiler.",
+    "Two accidentally named nonexistent suites in an intermediate harness are excluded from the inventory and from all pass counts.",
+    "The only backend source change is the current-authority export recheck, separately verified with114 race/boundary checks."
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-10-28T23:24:17.332Z",
+  "environment": "guarded local psf_platform_v1 only",
+  "productionChanged": false,
+  "originalArchive": {
+    "n": 421,
+    "digest": "21dcaaaa3dc99f3940f35f8deb3b2297"
+  },
+  "nativeDraftRemoved": true,
+  "steps": [
+    {
+      "fixture": "platform-reader-browser-fixture.mts",
+      "action": "cleanup",
+      "exitCode": 0
+    },
+    {
+      "fixture": "platform-report-browser-fixture.mts",
+      "action": "cleanup",
+      "exitCode": 0
+    },
+    {
+      "fixture": "platform-publication-updates-browser-fixture.mts",
+      "action": "cleanup",
+      "exitCode": 0
+    },
+    {
+      "fixture": "platform-publication-api.mts",
+      "action": "cleanup",
+      "exitCode": 0
+    },
+    {
+      "fixture": "platform-research-browser-fixture.mts",
+      "action": "cleanup",
+      "exitCode": 0
+    },
+    {
+      "fixture": "platform-application-review-browser-fixture.mts",
+      "action": "cleanup",
+      "exitCode": 0
+    },
+    {
+      "fixture": "platform-advertising-browser-fixture.mts",
+      "action": "cleanup",
+      "exitCode": 0
+    },
+    {
+      "fixture": "platform-content-recovery-browser-fixture.mts",
+      "action": "cleanup",
+      "exitCode": 0
+    },
+    {
+      "fixture": "platform-editorial-browser-fixture.mts",
+      "action": "cleanup",
+      "exitCode": 0
+    },
+    {
+      "fixture": "platform-cards-browser-fixture.mts",
+      "action": "cleanup",
+      "exitCode": 0
+    },
+    {
+      "fixture": "platform-portal-overview-api.mts",
+      "action": "cleanup",
+      "exitCode": 0
+    },
+    {
+      "fixture": "platform-admin-browser-fixture.mts",
+      "action": "cleanup",
+      "exitCode": 0
+    }
+  ],
+  "archive": {
+    "n": 421,
+    "digest": "21dcaaaa3dc99f3940f35f8deb3b2297"
+  },
+  "ownedFixtureMarkersRemaining": 0,
+  "passed": true,
+  "finishedAt": "2026-10-28T23:24:21.024Z",
+  "auditRetained": true
+}

@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 
 /** Sticky contents list that follows the section in view; a collapsible list on small screens. */
-export function PolicyToc({ items }: { items: { id: string; label: string }[] }) {
+export function PolicyToc({ items,otherPolicies=[] }: { items: { id: string; label: string }[];otherPolicies?:{href:string;label:string}[] }) {
   const [active, setActive] = useState(items[0]?.id);
   useEffect(() => {
     // The current section is the last one whose heading has scrolled past the sticky header.
@@ -34,10 +35,11 @@ export function PolicyToc({ items }: { items: { id: string; label: string }[] })
       {items.map((i) => <li key={i.id}><a href={`#${i.id}`} aria-current={active === i.id ? "location" : undefined}>{i.label}</a></li>)}
     </ol>
   );
+  const related=otherPolicies.length>0&&<div className="pol-related"><p>Other policies</p><ul role="list">{otherPolicies.map(p=><li key={p.href}><Link href={p.href}>{p.label}</Link></li>)}</ul></div>;
   return (
     <>
-      <nav className="pol-toc pol-toc-wide" aria-label="Contents"><p>On this page</p>{list}</nav>
-      <details className="pol-toc pol-toc-narrow"><summary>On this page</summary>{list}</details>
+      <nav className="pol-toc pol-toc-wide" aria-label="Contents"><p>On this page</p>{list}{related}</nav>
+      <details className="pol-toc pol-toc-narrow"><summary>On this page</summary>{list}{related}</details>
     </>
   );
 }

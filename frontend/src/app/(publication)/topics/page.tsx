@@ -16,7 +16,7 @@ export default async function TopicsPage() {
   return (
     <>
       <PageHero crumbs={[{ name: "Home", href: "/" }, { name: "Topics", href: "/topics" }]} collection title={v.text('title')} accent={v.text('accent')} eyebrow={v.text('eyebrow')}
-        lede={v.text('lede')} />
+        lede={v.text('lede')} illustration={<div className="collection-statistics"><p>Publications by topic</p><dl>{topics.map(t=><div key={t.slug}><dt>{t.name}</dt><dd>{catalogue.topics[t.slug]?.count||0}</dd><meter aria-label={t.name+' publications'} min={0} max={Math.max(1,...topics.map(x=>catalogue.topics[x.slug]?.count||0))} value={catalogue.topics[t.slug]?.count||0}/></div>)}</dl></div>} />
       <div className="container page-body">
         <div className="topics-index" data-reveal>
           {topics.map((t) => {
@@ -40,7 +40,7 @@ export default async function TopicsPage() {
                   ))}
                 </ul>
                 <Link className="btn btn-outline" href={topicHref(t.slug)}>Go to {t.name} <ArrowRight size={15}/></Link>
-                {count>0&&<div className="card-grid ti-stories">{inTopic.slice(0,3).map(article=><ArticleCard article={article} key={article.slug}/>)}</div>}
+                {count>0&&<details className="ti-recent"><summary>Recent {t.name.toLowerCase()} coverage</summary><div className="card-grid ti-stories">{inTopic.slice(0,3).map(article=><ArticleCard article={article} key={article.slug}/>)}</div></details>}
               </section>
             );
           })}

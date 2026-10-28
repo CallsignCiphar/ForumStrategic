@@ -1,4 +1,4 @@
-.newsroom-editor-dialog{position:fixed;inset:16px;margin:auto;width:min(1080px,calc(100% - 32px));height:calc(100dvh - 32px);max-width:none;max-height:none;padding:0;border:1px solid var(--line);border-radius:4px;background:var(--paper);color:var(--ink);overflow:clip}
+.newsroom-editor-dialog{position:fixed;inset:16px;margin:auto;width:min(1080px,calc(100% - 32px));height:calc(100dvh - 32px);max-width:none;max-height:none;padding:0;border:1px solid var(--line);border-radius:var(--radius);background:var(--paper);color:var(--ink);overflow:clip}
 .newsroom-editor-dialog::backdrop{background:var(--modal-backdrop,rgba(20,23,26,.48))}
 .newsroom-edit-form{min-width:0}.newsroom-edit-modal{height:100%;display:flex;flex-direction:column;min-height:0}
 .newsroom-edit-header{padding:28px 32px;border-bottom:1px solid var(--line);background:var(--ivory-50);flex:none}.newsroom-edit-header h1{font:600 30px/1.2 var(--serif);margin-block:12px 16px}.newsroom-edit-header>p:last-child{font-size:14px;line-height:1.6;color:var(--ink-500)}
@@ -11,3 +11,5 @@
 @media(max-height:600px){.newsroom-edit-modal .newsroom-edit-header{padding:16px 20px}.newsroom-edit-modal .newsroom-edit-header>p:last-child{display:none}.newsroom-edit-modal .newsroom-edit-header h1{font-size:22px;margin:8px 0 0}.newsroom-edit-actions{padding-block:12px}.newsroom-edit-actions>p{font-size:12px;margin-bottom:8px}}
 
 .newsroom-back-button{border:0;background:none;padding:10px 0;min-height:44px;color:var(--green-700);font:500 14px var(--sans);cursor:pointer}
+
+@media(max-width:767px){.workspace-has-mobile-nav .newsroom-edit-form:not(.newsroom-edit-modal) .newsroom-edit-actions{bottom:var(--workspace-mobile-bar)}}

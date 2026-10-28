@@ -1,0 +1,5391 @@
+{
+  "schemaVersion": 1,
+  "source": "https://psf-prototype-git-next-redesign-ciphar1337.vercel.app/prototype",
+  "baselineRevision": "276b07a2fa9c7a1f25bc1351e0b5d75e3a9c3b5c",
+  "branch": "Yaseen/v2-ui",
+  "scope": "Local V2 implementation and QA. No deployment or production changes.",
+  "screens": [
+    {
+      "id": "V2-001",
+      "label": "Home/",
+      "module": "public",
+      "path": "/",
+      "localRoute": "/",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 7038,
+            "width": 1280
+          },
+          "routeTemplate": "/",
+          "capturedAt": "2026-10-28T23:25:57.375Z",
+          "captureSha256": "6c42efc00a5f3a6bd6d974c23aa977f308c9cc369a8ddfcc97ff98a72df3a6b6",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 12506,
+            "width": 390
+          },
+          "routeTemplate": "/",
+          "capturedAt": "2026-10-28T23:25:58.482Z",
+          "captureSha256": "e1e159a9d6c5b1b8a6b27da1353e0aa1c513ac3abc6fe2d1242a5e46870ef515",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-002",
+      "label": "Ads off",
+      "module": "public",
+      "path": "/?ads=off",
+      "localRoute": "/",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "shared-template-reviewed; no-separate-native-state-capture",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "Prototype query-state controls are references only; real server state and permissions remain authoritative.",
+      "localTemplate": "/",
+      "localFrames": []
+    },
+    {
+      "id": "V2-003",
+      "label": "About us/about",
+      "module": "public",
+      "path": "/about",
+      "localRoute": "/about",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/about",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 3654,
+            "width": 1280
+          },
+          "routeTemplate": "/about",
+          "capturedAt": "2026-10-28T21:25:36.328Z",
+          "captureSha256": "db7e9ae6bfb83b23e06edb185937def43856efb2b421014aa74b4da265c98d15",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 6359,
+            "width": 390
+          },
+          "routeTemplate": "/about",
+          "capturedAt": "2026-10-28T21:25:47.802Z",
+          "captureSha256": "ebf03dd16043896292f28c8c8cf5ef905300b4f5a7a7928c6c1a5362d58eda40",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-004",
+      "label": "Newsroom/newsroom",
+      "module": "public",
+      "path": "/newsroom",
+      "localRoute": "/newsroom",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/newsroom",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 2184,
+            "width": 1280
+          },
+          "routeTemplate": "/newsroom",
+          "capturedAt": "2026-10-28T21:25:37.585Z",
+          "captureSha256": "38e6a384bfdd5e0b1764fd349dd4a4aae3271d54d3486f4cd6d59c37114e2244",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 3319,
+            "width": 390
+          },
+          "routeTemplate": "/newsroom",
+          "capturedAt": "2026-10-28T21:25:48.879Z",
+          "captureSha256": "7370781db451d6db199c547dda8c9dac68b75b277634874c4e0956e5529305cd",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-005",
+      "label": "Newsroom post/newsroom/n6",
+      "module": "public",
+      "path": "/newsroom/n6",
+      "localRoute": "/newsroom/n6",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/newsroom/[slug]",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 1977,
+            "width": 1280
+          },
+          "routeTemplate": "/newsroom/[slug]",
+          "capturedAt": "2026-10-28T23:10:14.060Z",
+          "captureSha256": "8b82ea058c87c0c1a665ff117b836ae9d71cc609254a91e23878a952d8ecd736",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 3374,
+            "width": 390
+          },
+          "routeTemplate": "/newsroom/[slug]",
+          "capturedAt": "2026-10-28T23:10:14.803Z",
+          "captureSha256": "819404e1f32da9a9c70e1a28159760f0bdd45e4b1ee140a4844e8903f14f6e15",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-006",
+      "label": "Topics hub/topics",
+      "module": "public",
+      "path": "/topics",
+      "localRoute": "/topics",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/topics",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 3206,
+            "width": 1280
+          },
+          "routeTemplate": "/topics",
+          "capturedAt": "2026-10-28T21:25:38.711Z",
+          "captureSha256": "a382798684d2fac7ca22709dc3ce8c75794244c1ee6ab4ac31b3035ff8c66550",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 6031,
+            "width": 390
+          },
+          "routeTemplate": "/topics",
+          "capturedAt": "2026-10-28T21:25:49.942Z",
+          "captureSha256": "16a756fe8cf7bf0fd524db18a901a31de1167e929fe393f192f2f38ed5c4e23d",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-007",
+      "label": "Topic page/topics/defence",
+      "module": "public",
+      "path": "/topics/defence",
+      "localRoute": "/topics/defence",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/topics/[topic]",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 4279,
+            "width": 1280
+          },
+          "routeTemplate": "/topics/[topic]",
+          "capturedAt": "2026-10-28T21:25:40.821Z",
+          "captureSha256": "9f5cbca693393918ebd790f9f4acea742d25a03d6833309835386f03acc16c68",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 9446,
+            "width": 390
+          },
+          "routeTemplate": "/topics/[topic]",
+          "capturedAt": "2026-10-28T21:26:08.192Z",
+          "captureSha256": "c894477381c025f9a869339c5881901517ddbdf602c4a1bfb39524cedf6068c1",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-008",
+      "label": "Subtopic page/topics/defence/air",
+      "module": "public",
+      "path": "/topics/defence/air",
+      "localRoute": "/topics/defence/air",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/topics/[topic]/[sub]",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 4279,
+            "width": 1280
+          },
+          "routeTemplate": "/topics/[topic]/[sub]",
+          "capturedAt": "2026-10-28T21:25:56.491Z",
+          "captureSha256": "ed04e8898f8658c7b4df16fa9a0017501f46e1e9765dd3e04d8931692cb91b3b",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 9307,
+            "width": 390
+          },
+          "routeTemplate": "/topics/[topic]/[sub]",
+          "capturedAt": "2026-10-28T21:26:09.641Z",
+          "captureSha256": "4c83e3c0930899108370e123cdb640f079ccc40ef9a3bee40144894a7920081d",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-009",
+      "label": "Article page/articles/air-defence-in-depth",
+      "module": "public",
+      "path": "/articles/air-defence-in-depth",
+      "localRoute": "/articles/air-defence-in-depth",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/articles/[slug]",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 7176,
+            "width": 1280
+          },
+          "routeTemplate": "/articles/[slug]",
+          "capturedAt": "2026-10-28T22:49:17.819Z",
+          "captureSha256": "4495f0f34c75f6f3a6d3e373d0e7a4593c97fd6df56f77f4a53eb1181042b4b5",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 11172,
+            "width": 390
+          },
+          "routeTemplate": "/articles/[slug]",
+          "capturedAt": "2026-10-28T22:49:18.871Z",
+          "captureSha256": "821b10dda6f3b650302739fab44065d3140e04738c2908431817c284302cef9b",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-010",
+      "label": "Corrected",
+      "module": "public",
+      "path": "/articles/air-defence-in-depth?state=correction",
+      "localRoute": "/articles/air-defence-in-depth",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "Prototype query-state controls are references only; real server state and permissions remain authoritative.",
+      "localTemplate": "/articles/[slug]",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 11172,
+            "width": 390
+          },
+          "routeTemplate": "/articles/[slug]",
+          "capturedAt": "2026-10-28T23:04:33.469Z",
+          "captureSha256": "5e86bb2eebb4f37cba0b1a844514dcb4fdf67106989ff4caaed284fc1d82726b",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-011",
+      "label": "Archive",
+      "module": "public",
+      "path": "/articles/air-defence-in-depth?state=archive",
+      "localRoute": "/articles/air-defence-in-depth",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "Prototype query-state controls are references only; real server state and permissions remain authoritative.",
+      "localTemplate": "/articles/[slug]",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 8854,
+            "width": 390
+          },
+          "routeTemplate": "/articles/[slug]",
+          "capturedAt": "2026-10-28T23:04:34.202Z",
+          "captureSha256": "d9eb275069fcf02718ad437036be58b5bd9243c6de6f07dc7c9bc6e327dc131b",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-012",
+      "label": "Reports hub/reports",
+      "module": "public",
+      "path": "/reports",
+      "localRoute": "/reports",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/reports",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 1847,
+            "width": 1280
+          },
+          "routeTemplate": "/reports",
+          "capturedAt": "2026-10-28T21:26:01.506Z",
+          "captureSha256": "03f223f1765cf947dc0e59fee5013dc55ad9591545270c581931b1afc10039fb",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 2390,
+            "width": 390
+          },
+          "routeTemplate": "/reports",
+          "capturedAt": "2026-10-28T21:26:12.486Z",
+          "captureSha256": "d40c6558463edb5d26f777b062fcac07ac0e321360d3ade582a702ac31a6f282",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-013",
+      "label": "Report category/reports/category/conference",
+      "module": "public",
+      "path": "/reports/category/conference",
+      "localRoute": "/reports/category/conference",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/reports/category/[...category]",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 2584,
+            "width": 1280
+          },
+          "routeTemplate": "/reports/category/[...category]",
+          "capturedAt": "2026-10-28T23:10:16.707Z",
+          "captureSha256": "ff9cf5f765d85533c191217a046279cd2b8643f603f2666c3f43628238ed209c",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 3380,
+            "width": 390
+          },
+          "routeTemplate": "/reports/category/[...category]",
+          "capturedAt": "2026-10-28T23:10:17.918Z",
+          "captureSha256": "34f571c028c269e59510416ada3f0d98f55d75534823d2515eba82fc75ecbdda",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-014",
+      "label": "Report page/reports/annual-outlook-2027",
+      "module": "public",
+      "path": "/reports/annual-outlook-2027",
+      "localRoute": "/reports/annual-outlook-2027",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/reports/[slug]",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 10303,
+            "width": 1280
+          },
+          "routeTemplate": "/reports/[slug]",
+          "capturedAt": "2026-10-28T22:48:42.002Z",
+          "captureSha256": "6030e09297009a7b38f20f1c4c518aaa2a7c2bbdc2b354f5ce8716b1c16af19a",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 17943,
+            "width": 390
+          },
+          "routeTemplate": "/reports/[slug]",
+          "capturedAt": "2026-10-28T22:48:43.765Z",
+          "captureSha256": "8aca1e1aa712d3308909519c99a24518aa3e7ef448000d2ee74d5b8a8fc0b2c1",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-015",
+      "label": "Research hub/research",
+      "module": "public",
+      "path": "/research",
+      "localRoute": "/research",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/research",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 2900,
+            "width": 1280
+          },
+          "routeTemplate": "/research",
+          "capturedAt": "2026-10-28T21:26:02.891Z",
+          "captureSha256": "2562e7741a234686868eedddeb3d56d19877b32e10bdb7c63538f221487a6dfe",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 5160,
+            "width": 390
+          },
+          "routeTemplate": "/research",
+          "capturedAt": "2026-10-28T21:29:06.961Z",
+          "captureSha256": "80837f7b7275fecccd30880d59445f02e87813db6d9d8926997268442ed9d04b",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-016",
+      "label": "All research/research/all",
+      "module": "public",
+      "path": "/research/all",
+      "localRoute": "/research/papers",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/research/papers",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 1652,
+            "width": 1280
+          },
+          "routeTemplate": "/research/papers",
+          "capturedAt": "2026-10-28T21:28:56.819Z",
+          "captureSha256": "48969e84980c33fab71371566dd68527642ee79224bebe17389041bcf83c0fe2",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 2926,
+            "width": 390
+          },
+          "routeTemplate": "/research/papers",
+          "capturedAt": "2026-10-28T21:29:08.403Z",
+          "captureSha256": "762c02b796f1b4fdcee0fed1490838c4217d1cc727b20ee20e5d88b870c34cdc",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-017",
+      "label": "Submit a paper/research/submit",
+      "module": "public",
+      "path": "/research/submit",
+      "localRoute": "/research/submit",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/research/submit",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 4299,
+            "width": 1280
+          },
+          "routeTemplate": "/research/submit",
+          "capturedAt": "2026-10-28T21:28:58.090Z",
+          "captureSha256": "031ad6ccb2b79d0c4fec1d57aaf877d4eb6d0ee984b91100ff798f0f15268aa8",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 6320,
+            "width": 390
+          },
+          "routeTemplate": "/research/submit",
+          "capturedAt": "2026-10-28T21:29:09.519Z",
+          "captureSha256": "d515a7faf8a9607a6ac6b9ac5be7028913ba886b8117e5753d1cb2c245c8d63c",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-018",
+      "label": "Research paper/research/deterrence-hypersonics",
+      "module": "public",
+      "path": "/research/deterrence-hypersonics",
+      "localRoute": "/research/deterrence-hypersonics",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/research/[slug]",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 17627,
+            "width": 1280
+          },
+          "routeTemplate": "/research/[slug]",
+          "capturedAt": "2026-10-28T22:48:17.159Z",
+          "captureSha256": "e598fcd40b82ca8da4cafc01a90b58384d283b9635d8b5fdbde38ce1341b1838",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 30421,
+            "width": 390
+          },
+          "routeTemplate": "/research/[slug]",
+          "capturedAt": "2026-10-28T22:48:19.768Z",
+          "captureSha256": "43248161b7dcffd3bb1348cb63209539a4965abbbd6d4be330d26c5d168307ed",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-019",
+      "label": "Retracted",
+      "module": "public",
+      "path": "/research/deterrence-hypersonics?state=retracted",
+      "localRoute": "/research/deterrence-hypersonics",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "Prototype query-state controls are references only; real server state and permissions remain authoritative.",
+      "localTemplate": "/research/[slug]",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 18240,
+            "width": 1280
+          },
+          "routeTemplate": "/research/[slug]",
+          "capturedAt": "2026-10-28T22:51:01.968Z",
+          "captureSha256": "2619874fd5846f5028ca04440255e00b0bf3f58cb940bf94e94caf005a4e25bd",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 31191,
+            "width": 390
+          },
+          "routeTemplate": "/research/[slug]",
+          "capturedAt": "2026-10-28T22:51:04.361Z",
+          "captureSha256": "901c9cf03f781f7986e3ec2fb30b4d0e6a7f93095a22e868910ce285026184ac",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-020",
+      "label": "Global Watch/global-watch",
+      "module": "public",
+      "path": "/global-watch",
+      "localRoute": "/global-watch",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/global-watch",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 2591,
+            "width": 1280
+          },
+          "routeTemplate": "/global-watch",
+          "capturedAt": "2026-10-28T21:28:59.454Z",
+          "captureSha256": "680f053b3bf8e7f2f9bd65394d801ec3ec21c342f42f8f427bb0d26d21b3b708",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 3579,
+            "width": 390
+          },
+          "routeTemplate": "/global-watch",
+          "capturedAt": "2026-10-28T21:29:10.731Z",
+          "captureSha256": "be54fb801961eb9e3ebc46ea190bbed3d8f6c72c592cebe30026a5cfbccb147a",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-021",
+      "label": "Author page/authors/sara-haider",
+      "module": "public",
+      "path": "/authors/sara-haider",
+      "localRoute": "/authors/sara-haider",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/authors/[slug]",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 2021,
+            "width": 1280
+          },
+          "routeTemplate": "/authors/[slug]",
+          "capturedAt": "2026-10-28T23:02:46.314Z",
+          "captureSha256": "f95e3099610d634f55dfddc5feafec3fe36a16e135bdfb64cfbb959666e049f8",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 3053,
+            "width": 390
+          },
+          "routeTemplate": "/authors/[slug]",
+          "capturedAt": "2026-10-28T23:02:47.238Z",
+          "captureSha256": "50cd283f3f1584a5f7b603844f24736fd3bb7869db16048ab2d5d934688fe41e",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-022",
+      "label": "Search/search",
+      "module": "public",
+      "path": "/search",
+      "localRoute": "/search",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/search",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 1355,
+            "width": 1280
+          },
+          "routeTemplate": "/search",
+          "capturedAt": "2026-10-28T21:29:16.254Z",
+          "captureSha256": "f2352dd8eedf1a52505ad2043aca3d9ad6487648b24eb41f714cdaaf70048db0",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 5448,
+            "width": 390
+          },
+          "routeTemplate": "/search",
+          "capturedAt": "2026-10-28T21:29:30.011Z",
+          "captureSha256": "4783259695fa83ce6c211de1170d04bbd469e94b7809fe04a57542090ba94f7e",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-023",
+      "label": "Results",
+      "module": "public",
+      "path": "/search?q=defence",
+      "localRoute": "/search?q=defence",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "Prototype query-state controls are references only; real server state and permissions remain authoritative.",
+      "localTemplate": "/search",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 4267,
+            "width": 1280
+          },
+          "routeTemplate": "/search",
+          "capturedAt": "2026-10-28T21:29:17.320Z",
+          "captureSha256": "1cfcdfde2e76a391bb3d7514295b3da05cf8913adf41148b6fb7d207874fb6b6",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 5627,
+            "width": 390
+          },
+          "routeTemplate": "/search",
+          "capturedAt": "2026-10-28T21:29:31.081Z",
+          "captureSha256": "62f132849c70a7b76d473108736b87e9e996a147443ef7832d3a1f523517e6c6",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-024",
+      "label": "No results",
+      "module": "public",
+      "path": "/search?q=unicorn",
+      "localRoute": "/search?q=unicorn",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "Prototype query-state controls are references only; real server state and permissions remain authoritative.",
+      "localTemplate": "/search",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 2083,
+            "width": 1280
+          },
+          "routeTemplate": "/search",
+          "capturedAt": "2026-10-28T21:29:18.399Z",
+          "captureSha256": "fd6ddb04a4883d7eac86ddf2e0677aeaa514aa67f90040acf30812be78fdf126",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 2393,
+            "width": 390
+          },
+          "routeTemplate": "/search",
+          "capturedAt": "2026-10-28T21:29:32.982Z",
+          "captureSha256": "4d9023e6f7880ab241edb1cdd23f303893fd1bb1107a2b1ad15fd48d30f52f0d",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-025",
+      "label": "Videos/videos",
+      "module": "public",
+      "path": "/videos",
+      "localRoute": "/videos",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/videos",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 1454,
+            "width": 1280
+          },
+          "routeTemplate": "/videos",
+          "capturedAt": "2026-10-28T21:29:19.540Z",
+          "captureSha256": "e5374300e9af575d0651793898213d50be0df2f692629c3cafe8b9a62940f0f8",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 2199,
+            "width": 390
+          },
+          "routeTemplate": "/videos",
+          "capturedAt": "2026-10-28T21:29:34.657Z",
+          "captureSha256": "41ca4d26678eb6f8cd899c37554e636ee1109d0323203eb38383f0590a758f42",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-026",
+      "label": "Where we are/where-we-are",
+      "module": "public",
+      "path": "/where-we-are",
+      "localRoute": "/where-we-are",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/where-we-are",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 1550,
+            "width": 1280
+          },
+          "routeTemplate": "/where-we-are",
+          "capturedAt": "2026-10-28T21:29:20.722Z",
+          "captureSha256": "2be1b700bf665335c19b3ec42c96f5bc0577bd88d1cd9c733181c29d6bc44d7a",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 2218,
+            "width": 390
+          },
+          "routeTemplate": "/where-we-are",
+          "capturedAt": "2026-10-28T21:29:41.665Z",
+          "captureSha256": "827f8b86b881606d97a1be9041cfe8c71f1c9c5aa1861328d4e6f5d6dd1f878f",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-027",
+      "label": "Editorial policy/policies/editorial",
+      "module": "public",
+      "path": "/policies/editorial",
+      "localRoute": "/editorial-policy",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/editorial-policy",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 4933,
+            "width": 1280
+          },
+          "routeTemplate": "/editorial-policy",
+          "capturedAt": "2026-10-28T21:31:04.617Z",
+          "captureSha256": "87ceff2854a89035658ab3caaf41f0c6f5cf46a0430419d1ef17ab0df17158c1",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 8186,
+            "width": 390
+          },
+          "routeTemplate": "/editorial-policy",
+          "capturedAt": "2026-10-28T21:31:18.999Z",
+          "captureSha256": "77629f6f983332fe74af62a1acfaccc851c8bdbec92ff618aa16e38f7c8e0fa1",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-028",
+      "label": "Contributor agreement/policies/contributor-agreement",
+      "module": "public",
+      "path": "/policies/contributor-agreement",
+      "localRoute": "/contributor-agreement",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/contributor-agreement",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 4788,
+            "width": 1280
+          },
+          "routeTemplate": "/contributor-agreement",
+          "capturedAt": "2026-10-28T21:31:06.665Z",
+          "captureSha256": "3533291a9d21b87f893d5d7cacb667cd396892dd0996604a25975dc5a821a1d0",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 7669,
+            "width": 390
+          },
+          "routeTemplate": "/contributor-agreement",
+          "capturedAt": "2026-10-28T21:31:20.938Z",
+          "captureSha256": "2d8529b3010886a1afbc677aea1e18a3062ef7a9f91b935e5d12f4f99263500c",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-029",
+      "label": "Privacy policy/policies/privacy",
+      "module": "public",
+      "path": "/policies/privacy",
+      "localRoute": "/privacy",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/privacy",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 24916,
+            "width": 1280
+          },
+          "routeTemplate": "/privacy",
+          "capturedAt": "2026-10-28T21:31:08.278Z",
+          "captureSha256": "2af2c18d56379c19cada18bb080828d117b335572a491e0fdb89141785a0be2f",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 44982,
+            "width": 390
+          },
+          "routeTemplate": "/privacy",
+          "capturedAt": "2026-10-28T21:32:08.427Z",
+          "captureSha256": "09bb972b1dce9a6295e7066d5908955bc6456ba33c7a55876625657bfe5b2458",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-030",
+      "label": "Terms of use/policies/terms",
+      "module": "public",
+      "path": "/policies/terms",
+      "localRoute": "/terms",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/terms",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 7984,
+            "width": 1280
+          },
+          "routeTemplate": "/terms",
+          "capturedAt": "2026-10-28T21:31:09.389Z",
+          "captureSha256": "98b25a83639691ff676a5b270e6649d5eff48a73f52405374d2347fe471ef812",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 12803,
+            "width": 390
+          },
+          "routeTemplate": "/terms",
+          "capturedAt": "2026-10-28T21:31:26.298Z",
+          "captureSha256": "9560d91b6a8465f842f501b67e0869b3f1ff8c5cbea5689787c2760d9823d341",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-031",
+      "label": "Disclaimer/policies/disclaimer",
+      "module": "public",
+      "path": "/policies/disclaimer",
+      "localRoute": "/disclaimer",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/disclaimer",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 4198,
+            "width": 1280
+          },
+          "routeTemplate": "/disclaimer",
+          "capturedAt": "2026-10-28T21:32:12.329Z",
+          "captureSha256": "21c1b3fe9b37774339b3cb9ec36c08b432fea1b717c7caaca1a578d122dd1661",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 6634,
+            "width": 390
+          },
+          "routeTemplate": "/disclaimer",
+          "capturedAt": "2026-10-28T21:31:44.002Z",
+          "captureSha256": "fa69c16379917bda6d2a894858345ec42166950e4e5c84734f6af81811e900a9",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-032",
+      "label": "Copyright and takedown/policies/copyright",
+      "module": "public",
+      "path": "/policies/copyright",
+      "localRoute": "/copyright",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/copyright",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 4892,
+            "width": 1280
+          },
+          "routeTemplate": "/copyright",
+          "capturedAt": "2026-10-28T21:32:13.865Z",
+          "captureSha256": "a5af22170a5aceebd5a65a65fef7e68bc91105a9d814424f4f53f26d3c948f3a",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 6719,
+            "width": 390
+          },
+          "routeTemplate": "/copyright",
+          "capturedAt": "2026-10-28T21:31:49.560Z",
+          "captureSha256": "a8aa42f4fc7bd5d7ea9281dfc393bba3760150b0b8b5ac1fa3e08bbd25cf7470",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-033",
+      "label": "How peer review works/policies/peer-review",
+      "module": "public",
+      "path": "/policies/peer-review",
+      "localRoute": "/research/peer-review",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/research/peer-review",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 2806,
+            "width": 1280
+          },
+          "routeTemplate": "/research/peer-review",
+          "capturedAt": "2026-10-28T21:32:15.176Z",
+          "captureSha256": "3b464313a7e4eb966a1e5631c832f5bef757e4b460fe2e12dee2eb799875b02c",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 4501,
+            "width": 390
+          },
+          "routeTemplate": "/research/peer-review",
+          "capturedAt": "2026-10-28T21:31:51.372Z",
+          "captureSha256": "9610be66fcbd808928ea7051e5c600789b07d48441227d2130032484657aaeae",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-034",
+      "label": "Corrections/corrections",
+      "module": "public",
+      "path": "/corrections",
+      "localRoute": "/corrections",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/corrections",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 4817,
+            "width": 1280
+          },
+          "routeTemplate": "/corrections",
+          "capturedAt": "2026-10-28T21:32:21.096Z",
+          "captureSha256": "4e9f8913584e9d192f2e24a11e0f58cf6a955b6699a98cef52c27dbbfb15091d",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 6949,
+            "width": 390
+          },
+          "routeTemplate": "/corrections",
+          "capturedAt": "2026-10-28T21:32:32.369Z",
+          "captureSha256": "4b6601e526c070761ce88b6c46dd0d71419c2063e3b85c57d3f46879cfcc1c72",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-035",
+      "label": "Cookie policy/cookies",
+      "module": "public",
+      "path": "/cookies",
+      "localRoute": "/cookies",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/cookies",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 4979,
+            "width": 1280
+          },
+          "routeTemplate": "/cookies",
+          "capturedAt": "2026-10-28T21:32:22.672Z",
+          "captureSha256": "abb64111fabeabf753cd05f2bc315ea891e06193a954f89e18fb538c86d6eca9",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 8410,
+            "width": 390
+          },
+          "routeTemplate": "/cookies",
+          "capturedAt": "2026-10-28T21:32:34.466Z",
+          "captureSha256": "feba585c0df079b409cdf530af244aa5e40958dcbd1ed233e577b98568a9707a",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-036",
+      "label": "Publish with us/publish-with-us",
+      "module": "public",
+      "path": "/publish-with-us",
+      "localRoute": "/publish-with-us",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/publish-with-us",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 3500,
+            "width": 1280
+          },
+          "routeTemplate": "/publish-with-us",
+          "capturedAt": "2026-10-28T21:32:24.076Z",
+          "captureSha256": "74210c780f577a5f43a1d642f8c0cd00014dc0b8c67f246314ae89837ddecbda",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 6234,
+            "width": 390
+          },
+          "routeTemplate": "/publish-with-us",
+          "capturedAt": "2026-10-28T21:32:35.698Z",
+          "captureSha256": "ffb6697cfd8bd871da31d3aec58472d031b32494455f934f27aede5ab6d6c8d9",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-037",
+      "label": "Contact/contact",
+      "module": "public",
+      "path": "/contact",
+      "localRoute": "/contact",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/contact",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 2746,
+            "width": 1280
+          },
+          "routeTemplate": "/contact",
+          "capturedAt": "2026-10-28T21:32:25.427Z",
+          "captureSha256": "263263ef23c3d7c8434de5d82f53c5c86aec88d644d8f425071f800bc3ad5d6b",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 4410,
+            "width": 390
+          },
+          "routeTemplate": "/contact",
+          "capturedAt": "2026-10-28T23:19:41.531Z",
+          "captureSha256": "904f51c7571c2d1bc492c8a8d72207857e5aa26485a5c845b05a9c03068a03f2",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-038",
+      "label": "Advertise/advertise",
+      "module": "public",
+      "path": "/advertise",
+      "localRoute": "/advertise",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/advertise",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 5470,
+            "width": 1280
+          },
+          "routeTemplate": "/advertise",
+          "capturedAt": "2026-10-28T21:32:26.585Z",
+          "captureSha256": "5a79ef9b5caa327eba47bfe1630ea5944f26b36048efda0e88bf54ecad94f9d3",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 10122,
+            "width": 390
+          },
+          "routeTemplate": "/advertise",
+          "capturedAt": "2026-10-28T21:32:41.886Z",
+          "captureSha256": "c81557651028be336c22257aabdb3fd2c58d8ab06bbac6959a02d9104331cfaf",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-039",
+      "label": "ID card verification/verify",
+      "module": "public",
+      "path": "/verify",
+      "localRoute": "/verify/[token]",
+      "implementation": "adapted-existing-secure-card-contract",
+      "visualVerification": "shared-template-reviewed; no-separate-native-state-capture",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "V2-D01: retain opaque QR token verification and the existing card fields; holder/profile association, expiry and printed-number lookup are separate product/data changes.",
+      "localTemplate": "/verify/[token]",
+      "localFrames": []
+    },
+    {
+      "id": "V2-040",
+      "label": "Active",
+      "module": "public",
+      "path": "/verify?state=active&id=PSF-SH-019",
+      "localRoute": "/verify/[token]",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "Prototype query-state controls are references only; real server state and permissions remain authoritative.",
+      "localTemplate": "/verify/[token]",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 720,
+            "width": 1280
+          },
+          "routeTemplate": "/verify/[token]",
+          "capturedAt": "2026-10-28T22:15:48.723Z",
+          "captureSha256": "fea2257f91ab5a3af4500d314c2c9cc675c984e872e60c7804eb3630a06e0a8d",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 844,
+            "width": 390
+          },
+          "routeTemplate": "/verify/[token]",
+          "capturedAt": "2026-10-28T22:23:13.249Z",
+          "captureSha256": "5e2163231d7850f4d3f66c077a82fc98045ba5290692fb2f10b337a5d02377a9",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-041",
+      "label": "Inactive",
+      "module": "public",
+      "path": "/verify?state=inactive&id=PSF-RK-008",
+      "localRoute": "/verify/[token]",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "Prototype query-state controls are references only; real server state and permissions remain authoritative.",
+      "localTemplate": "/verify/[token]",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 720,
+            "width": 1280
+          },
+          "routeTemplate": "/verify/[token]",
+          "capturedAt": "2026-10-28T22:16:55.811Z",
+          "captureSha256": "880614b42778b07a63b9a7a63bc5f5afe07e7f52d4bc05349a4613bcc5f483aa",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 844,
+            "width": 390
+          },
+          "routeTemplate": "/verify/[token]",
+          "capturedAt": "2026-10-28T22:23:09.162Z",
+          "captureSha256": "a03d0f29fd5c9c2b08521aa3d359f0c886a46053e49c4a29552d3cb3ba384924",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-042",
+      "label": "Not found",
+      "module": "public",
+      "path": "/verify?state=unknown&id=PSF-XX-000",
+      "localRoute": "/verify/[token]",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "Prototype query-state controls are references only; real server state and permissions remain authoritative.",
+      "localTemplate": "/verify/[token]",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 720,
+            "width": 1280
+          },
+          "routeTemplate": "/verify/[token]",
+          "capturedAt": "2026-10-28T22:23:10.870Z",
+          "captureSha256": "759afd19fd906515d0e620c68edd38aa25280cf12177b99ee2e3021dd5151d17",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 844,
+            "width": 390
+          },
+          "routeTemplate": "/verify/[token]",
+          "capturedAt": "2026-10-28T22:23:10.059Z",
+          "captureSha256": "4d5eccbd80f6cf4b29923396c8fbc2ebb2dd26c3ddbf38c8558922c9f8fc028e",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-043",
+      "label": "Page not found (404)/error/404",
+      "module": "public",
+      "path": "/error/404",
+      "localRoute": "not-found",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "boundary:not-found",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 1453,
+            "width": 1280
+          },
+          "routeTemplate": null,
+          "capturedAt": "2026-10-28T23:14:24.443Z",
+          "captureSha256": "d5ca4ef85be357168da71458f7ea891b7d45abac8921a1601bfce10f67c6d016",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 2273,
+            "width": 390
+          },
+          "routeTemplate": null,
+          "capturedAt": "2026-10-28T23:14:25.075Z",
+          "captureSha256": "b76aefa8b77e218d2e58f01d5f5f4bdfa21c1bdf63fe269e35d361b189eab69b",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-044",
+      "label": "Content removed (410)/error/410",
+      "module": "public",
+      "path": "/error/410",
+      "localRoute": "/content-unavailable",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/content-unavailable",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 1395,
+            "width": 1280
+          },
+          "routeTemplate": "/articles/[slug]",
+          "capturedAt": "2026-10-28T23:13:49.404Z",
+          "captureSha256": "eaf0239f648b90a49ab21a2f7297d92c6ba0bc360147f1db912852798914eda9",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 2107,
+            "width": 390
+          },
+          "routeTemplate": "/articles/[slug]",
+          "capturedAt": "2026-10-28T23:13:42.545Z",
+          "captureSha256": "1f0f9113760b9ea3dfbc973fd84b1fdf7f15e7fd0c6d020ce9e00326dece3048",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-045",
+      "label": "Server error (500)/error/500",
+      "module": "public",
+      "path": "/error/500",
+      "localRoute": "error",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "shared-template-reviewed; no-separate-native-state-capture",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "boundary:error",
+      "localFrames": []
+    },
+    {
+      "id": "V2-046",
+      "label": "Maintenance/error/maintenance",
+      "module": "public",
+      "path": "/error/maintenance",
+      "localRoute": "/maintenance",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/maintenance",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 1259,
+            "width": 1280
+          },
+          "routeTemplate": "/search",
+          "capturedAt": "2026-10-28T23:14:53.169Z",
+          "captureSha256": "9c255f98ea0ac533aeec959c21cc4a4c9dc515924ac0ef46119cf572add2bb4d",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 2023,
+            "width": 390
+          },
+          "routeTemplate": "/search",
+          "capturedAt": "2026-10-28T23:14:51.687Z",
+          "captureSha256": "2e7af567714ac7ce8db23324cb821c214477db1e683f6de25ed0869e781ceea0",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-047",
+      "label": "Sign in/sign-in",
+      "module": "auth",
+      "path": "/sign-in",
+      "localRoute": "/sign-in",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/sign-in",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 791,
+            "width": 1280
+          },
+          "routeTemplate": "/sign-in",
+          "capturedAt": "2026-10-28T22:27:57.241Z",
+          "captureSha256": "78ec4231baf3551b40f9b651e8b6c4faf972002488e39c20ed15414b5a724edf",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 848,
+            "width": 390
+          },
+          "routeTemplate": "/sign-in",
+          "capturedAt": "2026-10-28T22:27:05.799Z",
+          "captureSha256": "3a3b2b546d8bb7c883c3e1debf598a40dd51dd652984aeece9852da55ff56e01",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-048",
+      "label": "error",
+      "module": "auth",
+      "path": "/sign-in?state=error",
+      "localRoute": "/sign-in",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "Prototype query-state controls are references only; real server state and permissions remain authoritative.",
+      "localTemplate": "/sign-in",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 986,
+            "width": 390
+          },
+          "routeTemplate": "/sign-in",
+          "capturedAt": "2026-10-28T22:27:23.149Z",
+          "captureSha256": "fbc4f960fc775252a68a3a65f228518ea4406c2c483f9ca6522dad0af9a82362",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-049",
+      "label": "locked",
+      "module": "auth",
+      "path": "/sign-in?state=locked",
+      "localRoute": "/sign-in",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "shared-template-reviewed; no-separate-native-state-capture",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "Prototype query-state controls are references only; real server state and permissions remain authoritative.",
+      "localTemplate": "/sign-in",
+      "localFrames": []
+    },
+    {
+      "id": "V2-050",
+      "label": "invited",
+      "module": "auth",
+      "path": "/sign-in?state=invited",
+      "localRoute": "/sign-in",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "shared-template-reviewed; no-separate-native-state-capture",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "Prototype query-state controls are references only; real server state and permissions remain authoritative.",
+      "localTemplate": "/sign-in",
+      "localFrames": []
+    },
+    {
+      "id": "V2-051",
+      "label": "deactivated",
+      "module": "auth",
+      "path": "/sign-in?state=deactivated",
+      "localRoute": "/sign-in",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "shared-template-reviewed; no-separate-native-state-capture",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "Prototype query-state controls are references only; real server state and permissions remain authoritative.",
+      "localTemplate": "/sign-in",
+      "localFrames": []
+    },
+    {
+      "id": "V2-052",
+      "label": "unavailable",
+      "module": "auth",
+      "path": "/sign-in?state=unavailable",
+      "localRoute": "/sign-in",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "shared-template-reviewed; no-separate-native-state-capture",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "Prototype query-state controls are references only; real server state and permissions remain authoritative.",
+      "localTemplate": "/sign-in",
+      "localFrames": []
+    },
+    {
+      "id": "V2-053",
+      "label": "ready",
+      "module": "auth",
+      "path": "/sign-in?state=ready",
+      "localRoute": "/sign-in",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "shared-template-reviewed; no-separate-native-state-capture",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "Prototype query-state controls are references only; real server state and permissions remain authoritative.",
+      "localTemplate": "/sign-in",
+      "localFrames": []
+    },
+    {
+      "id": "V2-054",
+      "label": "Two-factor check/sign-in/two-factor",
+      "module": "auth",
+      "path": "/sign-in/two-factor",
+      "localRoute": "/sign-in",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "shared-template-reviewed; no-separate-native-state-capture",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/sign-in",
+      "localFrames": []
+    },
+    {
+      "id": "V2-055",
+      "label": "Backup code",
+      "module": "auth",
+      "path": "/sign-in/two-factor?mode=backup",
+      "localRoute": "/sign-in",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "shared-template-reviewed; no-separate-native-state-capture",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "Prototype query-state controls are references only; real server state and permissions remain authoritative.",
+      "localTemplate": "/sign-in",
+      "localFrames": []
+    },
+    {
+      "id": "V2-056",
+      "label": "Join: choose a track/join",
+      "module": "auth",
+      "path": "/join",
+      "localRoute": "/join",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/join",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 720,
+            "width": 1280
+          },
+          "routeTemplate": "/join",
+          "capturedAt": "2026-10-28T22:27:58.054Z",
+          "captureSha256": "9d4781dfdb633af6ad48f6a334e440fedfcb0c098814a47f0b70b569f079ce3b",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 1038,
+            "width": 390
+          },
+          "routeTemplate": "/join",
+          "capturedAt": "2026-10-28T22:27:24.014Z",
+          "captureSha256": "8b501c7abb89635a48541e5cdfee1bd6c5b00f7c1bac6818b3a6c8c204b8e64b",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-057",
+      "label": "Signup step 1: account/join/details?track=research",
+      "module": "auth",
+      "path": "/join/details?track=research",
+      "localRoute": "/join/[track]",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "Prototype query-state controls are references only; real server state and permissions remain authoritative.",
+      "localTemplate": "/join/[track]",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 1855,
+            "width": 1280
+          },
+          "routeTemplate": "/join/[track]",
+          "capturedAt": "2026-10-28T22:52:52.705Z",
+          "captureSha256": "3f1cc133f3876d6638b683cf153a4ca5cb71c4a8a2a591f75feba3b575cec865",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 2097,
+            "width": 390
+          },
+          "routeTemplate": "/join/[track]",
+          "capturedAt": "2026-10-28T22:27:24.863Z",
+          "captureSha256": "6f073b4cd00aeebc938e7ec866cabdcf6c4a5df4cac0c74741a340af71a9abd5",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-058",
+      "label": "Signup step 1: article track/join/details?track=article",
+      "module": "auth",
+      "path": "/join/details?track=article",
+      "localRoute": "/join/[track]",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "Prototype query-state controls are references only; real server state and permissions remain authoritative.",
+      "localTemplate": "/join/[track]",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 1855,
+            "width": 1280
+          },
+          "routeTemplate": "/join/[track]",
+          "capturedAt": "2026-10-28T22:52:53.430Z",
+          "captureSha256": "dadfb6e50c324487de61ed57111e720c02836f55e8270d4e78900c77845e4ab8",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 2097,
+            "width": 390
+          },
+          "routeTemplate": "/join/[track]",
+          "capturedAt": "2026-10-28T22:27:25.983Z",
+          "captureSha256": "ae53379a29c733bf93ad4c82427208d4637c23ecacf1a95f772d26d3ac9d460e",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-059",
+      "label": "Signup step 2: verify email/join/verify-email?track=research",
+      "module": "auth",
+      "path": "/join/verify-email?track=research",
+      "localRoute": "/join/[track]",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "shared-template-reviewed; no-separate-native-state-capture",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "Prototype query-state controls are references only; real server state and permissions remain authoritative.",
+      "localTemplate": "/join/[track]",
+      "localFrames": []
+    },
+    {
+      "id": "V2-060",
+      "label": "Wrong code",
+      "module": "auth",
+      "path": "/join/verify-email?track=research&error=true",
+      "localRoute": "/join/[track]",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "shared-template-reviewed; no-separate-native-state-capture",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "Prototype query-state controls are references only; real server state and permissions remain authoritative.",
+      "localTemplate": "/join/[track]",
+      "localFrames": []
+    },
+    {
+      "id": "V2-061",
+      "label": "Signup step 3: research profile/join/profile?track=research",
+      "module": "auth",
+      "path": "/join/profile?track=research",
+      "localRoute": "/join/[track]",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "shared-template-reviewed; no-separate-native-state-capture",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "Prototype query-state controls are references only; real server state and permissions remain authoritative.",
+      "localTemplate": "/join/[track]",
+      "localFrames": []
+    },
+    {
+      "id": "V2-062",
+      "label": "Signup step 3: article writer/join/profile?track=article",
+      "module": "auth",
+      "path": "/join/profile?track=article",
+      "localRoute": "/join/[track]",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "shared-template-reviewed; no-separate-native-state-capture",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "Prototype query-state controls are references only; real server state and permissions remain authoritative.",
+      "localTemplate": "/join/[track]",
+      "localFrames": []
+    },
+    {
+      "id": "V2-063",
+      "label": "Application submitted/join/submitted",
+      "module": "auth",
+      "path": "/join/submitted",
+      "localRoute": "/join/submitted",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "shared-template-reviewed; no-separate-native-state-capture",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/join/submitted",
+      "localFrames": []
+    },
+    {
+      "id": "V2-064",
+      "label": "Application status/application-status",
+      "module": "auth",
+      "path": "/application-status",
+      "localRoute": "/portal/application",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/portal/application",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 1973,
+            "width": 1280
+          },
+          "routeTemplate": "/portal/application",
+          "capturedAt": "2026-10-28T22:45:47.391Z",
+          "captureSha256": "b8a54cfd4a0ff555e67d25ffae0120f5125ebd90fbcc828b781e2dca8f26e92f",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-065",
+      "label": "info",
+      "module": "auth",
+      "path": "/application-status?state=info",
+      "localRoute": "/portal/application",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "Prototype query-state controls are references only; real server state and permissions remain authoritative.",
+      "localTemplate": "/portal/application",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 5564,
+            "width": 390
+          },
+          "routeTemplate": "/portal/application",
+          "capturedAt": "2026-10-28T22:47:34.376Z",
+          "captureSha256": "3caafcdd837473e0d9cc604f18a28841a73bcedcc9fed1136afab079e84f6293",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-066",
+      "label": "approved",
+      "module": "auth",
+      "path": "/application-status?state=approved",
+      "localRoute": "/portal/application",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "shared-template-reviewed; no-separate-native-state-capture",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "Prototype query-state controls are references only; real server state and permissions remain authoritative.",
+      "localTemplate": "/portal/application",
+      "localFrames": []
+    },
+    {
+      "id": "V2-067",
+      "label": "rejected",
+      "module": "auth",
+      "path": "/application-status?state=rejected",
+      "localRoute": "/portal/application",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "shared-template-reviewed; no-separate-native-state-capture",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "Prototype query-state controls are references only; real server state and permissions remain authoritative.",
+      "localTemplate": "/portal/application",
+      "localFrames": []
+    },
+    {
+      "id": "V2-068",
+      "label": "Invited user: set password/set-password",
+      "module": "auth",
+      "path": "/set-password",
+      "localRoute": "/set-password",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "shared-template-reviewed; no-separate-native-state-capture",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/set-password",
+      "localFrames": []
+    },
+    {
+      "id": "V2-069",
+      "label": "Two-factor setup",
+      "module": "auth",
+      "path": "/set-password?step=twofa",
+      "localRoute": "/set-password",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "shared-template-reviewed; no-separate-native-state-capture",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "Prototype query-state controls are references only; real server state and permissions remain authoritative.",
+      "localTemplate": "/set-password",
+      "localFrames": []
+    },
+    {
+      "id": "V2-070",
+      "label": "Link expired",
+      "module": "auth",
+      "path": "/set-password?step=expired",
+      "localRoute": "/set-password",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "shared-template-reviewed; no-separate-native-state-capture",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "Prototype query-state controls are references only; real server state and permissions remain authoritative.",
+      "localTemplate": "/set-password",
+      "localFrames": []
+    },
+    {
+      "id": "V2-071",
+      "label": "Forgot password/forgot-password",
+      "module": "auth",
+      "path": "/forgot-password",
+      "localRoute": "/forgot-password",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "shared-template-reviewed; no-separate-native-state-capture",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/forgot-password",
+      "localFrames": []
+    },
+    {
+      "id": "V2-072",
+      "label": "Link sent",
+      "module": "auth",
+      "path": "/forgot-password?sent=true",
+      "localRoute": "/forgot-password",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "shared-template-reviewed; no-separate-native-state-capture",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "Prototype query-state controls are references only; real server state and permissions remain authoritative.",
+      "localTemplate": "/forgot-password",
+      "localFrames": []
+    },
+    {
+      "id": "V2-073",
+      "label": "Reset password/reset-password",
+      "module": "auth",
+      "path": "/reset-password",
+      "localRoute": "/reset-password",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "shared-template-reviewed; no-separate-native-state-capture",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/reset-password",
+      "localFrames": []
+    },
+    {
+      "id": "V2-074",
+      "label": "Overview/portal",
+      "module": "portal",
+      "path": "/portal",
+      "localRoute": "/portal",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/portal",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 2764,
+            "width": 1280
+          },
+          "routeTemplate": "/portal",
+          "capturedAt": "2026-10-28T22:05:23.240Z",
+          "captureSha256": "39721bd34fb724bf27128f49a3bfc68f09bab5eb9bf1a3ba05c2945c12c0f653",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 4950,
+            "width": 390
+          },
+          "routeTemplate": "/portal",
+          "capturedAt": "2026-10-28T22:08:43.574Z",
+          "captureSha256": "3c7bf4a2fab2ed34f9f60a5d4bef3e31b2f74343cb2b4d76d924eb1514874b67",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-075",
+      "label": "Co-author invite",
+      "module": "portal",
+      "path": "/portal?invite=1",
+      "localRoute": "/portal",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "shared-template-reviewed; no-separate-native-state-capture",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "Prototype query-state controls are references only; real server state and permissions remain authoritative.",
+      "localTemplate": "/portal",
+      "localFrames": []
+    },
+    {
+      "id": "V2-076",
+      "label": "My Articles/portal/articles",
+      "module": "portal",
+      "path": "/portal/articles",
+      "localRoute": "/portal/articles",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/portal/[family]",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 2688,
+            "width": 1280
+          },
+          "routeTemplate": "/portal/[family]",
+          "capturedAt": "2026-10-28T22:08:12.033Z",
+          "captureSha256": "ee38472f999fbdca22b7c90d3f860c1b837745f81651a17acc74889f2511e9a0",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 2963,
+            "width": 390
+          },
+          "routeTemplate": "/portal/[family]",
+          "capturedAt": "2026-10-28T22:08:56.113Z",
+          "captureSha256": "0bd2e6f37a29579cec05692a4ce25d1b3263efb95a833934c9d08f5fa4494256",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-077",
+      "label": "Empty",
+      "module": "portal",
+      "path": "/portal/articles?empty=true",
+      "localRoute": "/portal/articles",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "shared-template-reviewed; no-separate-native-state-capture",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "Prototype query-state controls are references only; real server state and permissions remain authoritative.",
+      "localTemplate": "/portal/[family]",
+      "localFrames": []
+    },
+    {
+      "id": "V2-078",
+      "label": "Article editor/portal/articles/new",
+      "module": "portal",
+      "path": "/portal/articles/new",
+      "localRoute": "/portal/articles/new",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/portal/[family]/new",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 1623,
+            "width": 1280
+          },
+          "routeTemplate": "/portal/[family]/new",
+          "capturedAt": "2026-10-28T22:08:13.471Z",
+          "captureSha256": "a4689a599a076f48209e8273cfbec8f37b299e5a39a2f21a41a3897535e4f99a",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 4308,
+            "width": 390
+          },
+          "routeTemplate": "/portal/[family]/new",
+          "capturedAt": "2026-10-28T22:08:57.025Z",
+          "captureSha256": "3c4bdfbe4bceef73ab5dba47b6133d5e148fb63863b3e109e6b5c3f156516734",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-079",
+      "label": "Changes requested",
+      "module": "portal",
+      "path": "/portal/articles/new?state=changes",
+      "localRoute": "/portal/articles/new",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "shared-template-reviewed; no-separate-native-state-capture",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "Prototype query-state controls are references only; real server state and permissions remain authoritative.",
+      "localTemplate": "/portal/[family]/new",
+      "localFrames": []
+    },
+    {
+      "id": "V2-080",
+      "label": "Article view/portal/articles/water-security",
+      "module": "portal",
+      "path": "/portal/articles/water-security",
+      "localRoute": "/portal/articles/water-security",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "shared-template-reviewed; no-separate-native-state-capture",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/portal/[family]/[id]",
+      "localFrames": []
+    },
+    {
+      "id": "V2-081",
+      "label": "Changes requested",
+      "module": "portal",
+      "path": "/portal/articles/water-security?status=changes",
+      "localRoute": "/portal/articles/water-security",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "shared-template-reviewed; no-separate-native-state-capture",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "Prototype query-state controls are references only; real server state and permissions remain authoritative.",
+      "localTemplate": "/portal/[family]/[id]",
+      "localFrames": []
+    },
+    {
+      "id": "V2-082",
+      "label": "Live",
+      "module": "portal",
+      "path": "/portal/articles/water-security?status=live",
+      "localRoute": "/portal/articles/water-security",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "shared-template-reviewed; no-separate-native-state-capture",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "Prototype query-state controls are references only; real server state and permissions remain authoritative.",
+      "localTemplate": "/portal/[family]/[id]",
+      "localFrames": []
+    },
+    {
+      "id": "V2-083",
+      "label": "Rejected",
+      "module": "portal",
+      "path": "/portal/articles/water-security?status=rejected",
+      "localRoute": "/portal/articles/water-security",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "shared-template-reviewed; no-separate-native-state-capture",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "Prototype query-state controls are references only; real server state and permissions remain authoritative.",
+      "localTemplate": "/portal/[family]/[id]",
+      "localFrames": []
+    },
+    {
+      "id": "V2-084",
+      "label": "My Reports/portal/reports",
+      "module": "portal",
+      "path": "/portal/reports",
+      "localRoute": "/portal/reports",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/portal/[family]",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 720,
+            "width": 1280
+          },
+          "routeTemplate": "/portal/[family]",
+          "capturedAt": "2026-10-28T22:08:14.262Z",
+          "captureSha256": "fa3fef3b73d4c1d8e205ae4a46155b63322d0dcb0c292e9fc6cd97ce3fee97de",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 870,
+            "width": 390
+          },
+          "routeTemplate": "/portal/[family]",
+          "capturedAt": "2026-10-28T22:08:57.970Z",
+          "captureSha256": "50b41df71c0ea1285319f8db4ec640f0bba7b9eccd48834e9ea36aa626da851a",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-085",
+      "label": "Empty",
+      "module": "portal",
+      "path": "/portal/reports?empty=true",
+      "localRoute": "/portal/reports",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "shared-template-reviewed; no-separate-native-state-capture",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "Prototype query-state controls are references only; real server state and permissions remain authoritative.",
+      "localTemplate": "/portal/[family]",
+      "localFrames": []
+    },
+    {
+      "id": "V2-086",
+      "label": "Report editor/portal/reports/new",
+      "module": "portal",
+      "path": "/portal/reports/new",
+      "localRoute": "/portal/reports/new",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/portal/[family]/new",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 1826,
+            "width": 1280
+          },
+          "routeTemplate": "/portal/[family]/new",
+          "capturedAt": "2026-10-28T22:08:16.241Z",
+          "captureSha256": "10dd7741862dba4c39fe3c55966f6cbbb2da25c07f7c749c078098d15aef8691",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 5648,
+            "width": 390
+          },
+          "routeTemplate": "/portal/[family]/new",
+          "capturedAt": "2026-10-28T22:08:59.308Z",
+          "captureSha256": "5d81351f75d194694c6d99e60463334b758334bd838c22db7160e7b86b7662ab",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-087",
+      "label": "Report view/portal/reports/climate-finance-seminar",
+      "module": "portal",
+      "path": "/portal/reports/climate-finance-seminar",
+      "localRoute": "/portal/reports/climate-finance-seminar",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "shared-template-reviewed; no-separate-native-state-capture",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/portal/[family]/[id]",
+      "localFrames": []
+    },
+    {
+      "id": "V2-088",
+      "label": "Changes requested",
+      "module": "portal",
+      "path": "/portal/reports/climate-finance-seminar?status=changes",
+      "localRoute": "/portal/reports/climate-finance-seminar",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "shared-template-reviewed; no-separate-native-state-capture",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "Prototype query-state controls are references only; real server state and permissions remain authoritative.",
+      "localTemplate": "/portal/[family]/[id]",
+      "localFrames": []
+    },
+    {
+      "id": "V2-089",
+      "label": "Live",
+      "module": "portal",
+      "path": "/portal/reports/climate-finance-seminar?status=live",
+      "localRoute": "/portal/reports/climate-finance-seminar",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "shared-template-reviewed; no-separate-native-state-capture",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "Prototype query-state controls are references only; real server state and permissions remain authoritative.",
+      "localTemplate": "/portal/[family]/[id]",
+      "localFrames": []
+    },
+    {
+      "id": "V2-090",
+      "label": "Rejected",
+      "module": "portal",
+      "path": "/portal/reports/climate-finance-seminar?status=rejected",
+      "localRoute": "/portal/reports/climate-finance-seminar",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "shared-template-reviewed; no-separate-native-state-capture",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "Prototype query-state controls are references only; real server state and permissions remain authoritative.",
+      "localTemplate": "/portal/[family]/[id]",
+      "localFrames": []
+    },
+    {
+      "id": "V2-091",
+      "label": "My Research/portal/research",
+      "module": "portal",
+      "path": "/portal/research",
+      "localRoute": "/portal/research",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/portal/[family]",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 720,
+            "width": 1280
+          },
+          "routeTemplate": "/portal/[family]",
+          "capturedAt": "2026-10-28T22:08:21.845Z",
+          "captureSha256": "a6af6995b49a4f2b403f8edf005458af33bb7973e116557cbb6fa49f759470dd",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 844,
+            "width": 390
+          },
+          "routeTemplate": "/portal/[family]",
+          "capturedAt": "2026-10-28T22:09:12.628Z",
+          "captureSha256": "a506c0d863c7ac2f0e22dda23d73c91a11daeb5c5e10b6f31a828cb64300c7c1",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-092",
+      "label": "Research submission, step 1/portal/research/new",
+      "module": "portal",
+      "path": "/portal/research/new",
+      "localRoute": "/portal/research/new",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/portal/[family]/new",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 3164,
+            "width": 1280
+          },
+          "routeTemplate": "/portal/[family]/new",
+          "capturedAt": "2026-10-28T22:43:31.338Z",
+          "captureSha256": "0e2c979c5133d0ef5bba7562237f3a179b2964af9895411d866cf9afbc785e0e",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 3343,
+            "width": 390
+          },
+          "routeTemplate": "/portal/[family]/new",
+          "capturedAt": "2026-10-28T22:43:50.714Z",
+          "captureSha256": "040c87813ea8e49752f01443e8ed09307ccbb979b9218496b5f14b4ae8721dcc",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-093",
+      "label": "Step 2",
+      "module": "portal",
+      "path": "/portal/research/new?step=2",
+      "localRoute": "/portal/research/new",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "Prototype query-state controls are references only; real server state and permissions remain authoritative.",
+      "localTemplate": "/portal/[family]/new",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 1382,
+            "width": 1280
+          },
+          "routeTemplate": "/portal/[family]/new",
+          "capturedAt": "2026-10-28T22:43:38.638Z",
+          "captureSha256": "08a842faad60e1bd0ab784c0637719d1569ff86150f93b70a1335d972a1ac0d3",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 1445,
+            "width": 390
+          },
+          "routeTemplate": "/portal/[family]/new",
+          "capturedAt": "2026-10-28T22:43:59.163Z",
+          "captureSha256": "62c68be1d7a00b09abdf81e131f1b292c557d10331063190d6b540c7024179ba",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-094",
+      "label": "Step 3",
+      "module": "portal",
+      "path": "/portal/research/new?step=3",
+      "localRoute": "/portal/research/new",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "Prototype query-state controls are references only; real server state and permissions remain authoritative.",
+      "localTemplate": "/portal/[family]/new",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 3013,
+            "width": 1280
+          },
+          "routeTemplate": "/portal/[family]/new",
+          "capturedAt": "2026-10-28T22:43:39.739Z",
+          "captureSha256": "53dc92cc3e2b19bcf1d9b542f3b6be89f39a41ab3c7fe7510c5af21343fa14b3",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 3236,
+            "width": 390
+          },
+          "routeTemplate": "/portal/[family]/new",
+          "capturedAt": "2026-10-28T22:43:59.706Z",
+          "captureSha256": "9de8c7f88c91ecc32221db7b9f55828fb198b5e98cbbd303eeabab7e9a9b9e1c",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-095",
+      "label": "Submission success/portal/submitted",
+      "module": "portal",
+      "path": "/portal/submitted",
+      "localRoute": "/portal/articles/[id]/submitted",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/portal/[family]/[id]/submitted",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 1406,
+            "width": 1280
+          },
+          "routeTemplate": "/portal/[family]/[id]/submitted",
+          "capturedAt": "2026-10-28T23:19:50.481Z",
+          "captureSha256": "329d148cebaf3648581a7868ebeb022c05f5fbcadbbfa670a3f645dfce85b5b5",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 1820,
+            "width": 390
+          },
+          "routeTemplate": "/portal/[family]/[id]/submitted",
+          "capturedAt": "2026-10-28T23:21:06.318Z",
+          "captureSha256": "5e24a3dae609be748c32e6d6f5d38e0a8e797945385481309380cb53526f3e27",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-096",
+      "label": "Article",
+      "module": "portal",
+      "path": "/portal/submitted?kind=article",
+      "localRoute": "/portal/articles/[id]/submitted",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "shared-template-reviewed; no-separate-native-state-capture",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "Prototype query-state controls are references only; real server state and permissions remain authoritative.",
+      "localTemplate": "/portal/[family]/[id]/submitted",
+      "localFrames": []
+    },
+    {
+      "id": "V2-097",
+      "label": "Research detail/portal/research/RES-2026-00041",
+      "module": "portal",
+      "path": "/portal/research/RES-2026-00041",
+      "localRoute": "/portal/research/RES-2026-00041",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/portal/[family]/[id]",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 2864,
+            "width": 1280
+          },
+          "routeTemplate": "/portal/[family]/[id]",
+          "capturedAt": "2026-10-28T23:22:27.116Z",
+          "captureSha256": "427076fe220256ec4cbb1f8611aaad31586d82f68d1657179ec0da6ac1e490e6",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 5100,
+            "width": 390
+          },
+          "routeTemplate": "/portal/[family]/[id]",
+          "capturedAt": "2026-10-28T23:22:27.992Z",
+          "captureSha256": "76b6ec9ea47d7e2ac46932c28411a1dcf7caa62bce0c57f5332c3e81f17afb04",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-098",
+      "label": "Under review",
+      "module": "portal",
+      "path": "/portal/research/RES-2026-00041?stage=review",
+      "localRoute": "/portal/research/RES-2026-00041",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "Prototype query-state controls are references only; real server state and permissions remain authoritative.",
+      "localTemplate": "/portal/[family]/[id]",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 2486,
+            "width": 1280
+          },
+          "routeTemplate": "/portal/[family]/[id]",
+          "capturedAt": "2026-10-28T23:20:54.966Z",
+          "captureSha256": "41abf49532602b4610c09700be1435abf8c1e1dfe9243b8acd1b8b5e31127afd",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 3845,
+            "width": 390
+          },
+          "routeTemplate": "/portal/[family]/[id]",
+          "capturedAt": "2026-10-28T23:21:05.406Z",
+          "captureSha256": "45fbfa1ba097c090d78a4db7f8ff938948b2f653f6526e3d1d38c5a7fbccf63d",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-099",
+      "label": "Published",
+      "module": "portal",
+      "path": "/portal/research/RES-2026-00041?stage=published",
+      "localRoute": "/portal/research/RES-2026-00041",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "shared-template-reviewed; no-separate-native-state-capture",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "Prototype query-state controls are references only; real server state and permissions remain authoritative.",
+      "localTemplate": "/portal/[family]/[id]",
+      "localFrames": []
+    },
+    {
+      "id": "V2-100",
+      "label": "Rejected",
+      "module": "portal",
+      "path": "/portal/research/RES-2026-00041?stage=rejected",
+      "localRoute": "/portal/research/RES-2026-00041",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "shared-template-reviewed; no-separate-native-state-capture",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "Prototype query-state controls are references only; real server state and permissions remain authoritative.",
+      "localTemplate": "/portal/[family]/[id]",
+      "localFrames": []
+    },
+    {
+      "id": "V2-101",
+      "label": "Reviews queue/portal/reviews",
+      "module": "portal",
+      "path": "/portal/reviews",
+      "localRoute": "/portal/reviews",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "shared-template-reviewed; no-separate-native-state-capture",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/portal/reviews",
+      "localFrames": []
+    },
+    {
+      "id": "V2-102",
+      "label": "Review workspace/portal/reviews/RES-2026-00045",
+      "module": "portal",
+      "path": "/portal/reviews/RES-2026-00045",
+      "localRoute": "/portal/reviews/RES-2026-00045",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/portal/reviews/[id]",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 23988,
+            "width": 1280
+          },
+          "routeTemplate": "/portal/reviews/[id]",
+          "capturedAt": "2026-10-28T22:44:13.510Z",
+          "captureSha256": "5ddd92ecd0561de6dfc072c1f9d35fa23ea846114c2274b3563ba4f44b40f7fa",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 38573,
+            "width": 390
+          },
+          "routeTemplate": "/portal/reviews/[id]",
+          "capturedAt": "2026-10-28T22:44:44.076Z",
+          "captureSha256": "a09627013ee831b59f52ee1219aa82568edb8268ca6a1e43b9d8aaab272135fe",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-103",
+      "label": "Notifications/portal/notifications",
+      "module": "portal",
+      "path": "/portal/notifications",
+      "localRoute": "/portal/notifications",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/portal/notifications",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 720,
+            "width": 1280
+          },
+          "routeTemplate": "/portal/notifications",
+          "capturedAt": "2026-10-28T22:08:24.436Z",
+          "captureSha256": "cbb6aca66bcc46e55e05030e868f6f0512a7b41f596baa58fbed6ff6c47618f8",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 844,
+            "width": 390
+          },
+          "routeTemplate": "/portal/notifications",
+          "capturedAt": "2026-10-28T22:09:15.137Z",
+          "captureSha256": "3047533536cfdc0950f779239437ac7e73d0ad4fc9aba5fc227d5a851081d791",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-104",
+      "label": "Profile/portal/profile",
+      "module": "portal",
+      "path": "/portal/profile",
+      "localRoute": "/portal/profile",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/portal/profile",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 4022,
+            "width": 1280
+          },
+          "routeTemplate": "/portal/profile",
+          "capturedAt": "2026-10-28T22:08:26.434Z",
+          "captureSha256": "018a69f72ce10f73f6ec7fa0a5c79e1266fd277dc0fb632edaded14e77d0f7eb",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 4968,
+            "width": 390
+          },
+          "routeTemplate": "/portal/profile",
+          "capturedAt": "2026-10-28T22:09:15.970Z",
+          "captureSha256": "135600584d0401ad1d3ab274ebe667c231653ac795c5a96b4a16979292134a6f",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-105",
+      "label": "Account and security/portal/account",
+      "module": "portal",
+      "path": "/portal/account",
+      "localRoute": "/portal/account",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/portal/account",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 2733,
+            "width": 1280
+          },
+          "routeTemplate": "/portal/account",
+          "capturedAt": "2026-10-28T22:08:34.348Z",
+          "captureSha256": "7b3daa517f44d997cbf61f630cb2550201bcb218e6e13734f8af82805641ccb3",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 3343,
+            "width": 390
+          },
+          "routeTemplate": "/portal/account",
+          "capturedAt": "2026-10-28T22:09:22.204Z",
+          "captureSha256": "43bc6d0f4c674a19e4ef96ebd0a5f654d01528a5e1f55177c09b76cc65e17a59",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-106",
+      "label": "Apply for another role/portal/apply-role",
+      "module": "portal",
+      "path": "/portal/apply-role",
+      "localRoute": "/portal/apply-role",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/portal/apply-role",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 720,
+            "width": 1280
+          },
+          "routeTemplate": "/portal/apply-role",
+          "capturedAt": "2026-10-28T22:08:35.056Z",
+          "captureSha256": "971052c7ab8b1f38ec9d489b8ecd9047449386bab2520339086928a14f25a89a",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 844,
+            "width": 390
+          },
+          "routeTemplate": "/portal/apply-role",
+          "capturedAt": "2026-10-28T22:09:22.899Z",
+          "captureSha256": "b82c2c809dcf366f059cdc125fb3c401ba7a25af295cdadd080f7f0c44450b19",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-107",
+      "label": "Overview/admin",
+      "module": "admin",
+      "path": "/admin",
+      "localRoute": "/admin",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/admin",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 4318,
+            "width": 1280
+          },
+          "routeTemplate": "/admin",
+          "capturedAt": "2026-10-28T21:35:55.556Z",
+          "captureSha256": "be31f07c759f0ef7b9a582f23bf647f56fbf1840374d9c996010920747788e51",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 6627,
+            "width": 390
+          },
+          "routeTemplate": "/admin",
+          "capturedAt": "2026-10-28T21:53:31.585Z",
+          "captureSha256": "c7b5aefc7a0ee437a3f99bd998c5ebdb0f529d6766ddcb4c3842fe5c01229271",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-108",
+      "label": "Analytics/admin/analytics",
+      "module": "admin",
+      "path": "/admin/analytics",
+      "localRoute": "/admin/analytics",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/admin/analytics",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 3294,
+            "width": 1280
+          },
+          "routeTemplate": "/admin/analytics",
+          "capturedAt": "2026-10-28T21:37:27.187Z",
+          "captureSha256": "a098fc3bf80476efc13968fd67b6e710260f4280ecaa373837306c9510130be6",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 5877,
+            "width": 390
+          },
+          "routeTemplate": "/admin/analytics",
+          "capturedAt": "2026-10-28T21:43:26.962Z",
+          "captureSha256": "cd16fba03790ea72f77c07289794ba1abc55a243d39b3e6131bd19209c3cf6b4",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-109",
+      "label": "Users/admin/users",
+      "module": "admin",
+      "path": "/admin/users",
+      "localRoute": "/admin/users",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/admin/users",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 1094,
+            "width": 1280
+          },
+          "routeTemplate": "/admin/users",
+          "capturedAt": "2026-10-28T21:37:28.646Z",
+          "captureSha256": "5cd123924e6a8563d08016f27f19151acb756fead6f42ddf376df59167f5be8f",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 1323,
+            "width": 390
+          },
+          "routeTemplate": "/admin/users",
+          "capturedAt": "2026-10-28T21:54:14.315Z",
+          "captureSha256": "0a9cacdb4dae7cdf838c135af6ece2628ac22cc49a957c929dcff3d14e541dcc",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-110",
+      "label": "User detail/admin/users/bilal-ahmed",
+      "module": "admin",
+      "path": "/admin/users/bilal-ahmed",
+      "localRoute": "/admin/users/bilal-ahmed",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/admin/users/[id]",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 4390,
+            "width": 390
+          },
+          "routeTemplate": "/admin/users/[id]",
+          "capturedAt": "2026-10-28T21:43:31.766Z",
+          "captureSha256": "e6a2c489138851ba174e12a9f5743f73933ec61f9b3cc6d70c5ad04a23220847",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-111",
+      "label": "Invite user/admin/users/invite",
+      "module": "admin",
+      "path": "/admin/users/invite",
+      "localRoute": "/admin/users/new",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/admin/users/new",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 2466,
+            "width": 1280
+          },
+          "routeTemplate": "/admin/users/new",
+          "capturedAt": "2026-10-28T21:37:29.564Z",
+          "captureSha256": "39afa277d0087c7153cb7ac7cb8e4694385dd10e414771927366fd0af3a23482",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 5386,
+            "width": 390
+          },
+          "routeTemplate": "/admin/users/new",
+          "capturedAt": "2026-10-28T21:43:32.843Z",
+          "captureSha256": "eaa5e394ce53e9b4ca1854fd9bdf7d9d331bca42e9ea7fcac858047cabb2aadf",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-112",
+      "label": "Pending applications/admin/applications",
+      "module": "admin",
+      "path": "/admin/applications",
+      "localRoute": "/admin/applications",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/admin/applications",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 798,
+            "width": 1280
+          },
+          "routeTemplate": "/admin/applications",
+          "capturedAt": "2026-10-28T21:37:31.008Z",
+          "captureSha256": "c8d49fa83c98d8930f1858592cc1a53fc21ca641672c77d17e4cc272b8c66780",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 975,
+            "width": 390
+          },
+          "routeTemplate": "/admin/applications",
+          "capturedAt": "2026-10-28T21:43:33.751Z",
+          "captureSha256": "16b619f22cabbb4728e10790b26c5474abe058141b1f13ea059f37dfa32e52a8",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-113",
+      "label": "Application review/admin/applications/APP-2026-0318",
+      "module": "admin",
+      "path": "/admin/applications/APP-2026-0318",
+      "localRoute": "/admin/applications/APP-2026-0318",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/admin/applications/[id]",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 4423,
+            "width": 1280
+          },
+          "routeTemplate": "/admin/applications/[id]",
+          "capturedAt": "2026-10-28T22:47:05.114Z",
+          "captureSha256": "fbccf325360a9c61e424974705ff1346ea02a5c62a8bd81e3698fda84c1f76ad",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-114",
+      "label": "Roles and permissions/admin/roles",
+      "module": "admin",
+      "path": "/admin/roles",
+      "localRoute": "/admin/roles",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/admin/roles",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 1084,
+            "width": 1280
+          },
+          "routeTemplate": "/admin/roles",
+          "capturedAt": "2026-10-28T21:37:36.958Z",
+          "captureSha256": "8a7fb4e67cadca5ecebe5820b5587b3ceabb281d74ad1c6a43872d4ee8598d02",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 1439,
+            "width": 390
+          },
+          "routeTemplate": "/admin/roles",
+          "capturedAt": "2026-10-28T21:43:40.953Z",
+          "captureSha256": "700d33f9b348645bccaf44c6e7af7226d7dad8e7cd517830419494ad9638c6bc",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-115",
+      "label": "Role editor/admin/roles/research-editor",
+      "module": "admin",
+      "path": "/admin/roles/research-editor",
+      "localRoute": "/admin/roles/research-editor",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/admin/roles/[id]",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 6936,
+            "width": 390
+          },
+          "routeTemplate": "/admin/roles/[id]",
+          "capturedAt": "2026-10-28T21:43:42.369Z",
+          "captureSha256": "e318153a52caf53e15043bea33b9180c0bb729b1162303c45d9b7451a627e107",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-116",
+      "label": "Articles and reports/admin/articles",
+      "module": "admin",
+      "path": "/admin/articles",
+      "localRoute": "/admin/articles",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/admin/[family]",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 1331,
+            "width": 1280
+          },
+          "routeTemplate": "/admin/[family]",
+          "capturedAt": "2026-10-28T21:37:38.080Z",
+          "captureSha256": "7dbfe38012f51ab609967df3add3254de72969eacb3adf1ef3571a868c3a9e24",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 1635,
+            "width": 390
+          },
+          "routeTemplate": "/admin/[family]",
+          "capturedAt": "2026-10-28T21:43:43.679Z",
+          "captureSha256": "7e85e7b93b5af8eb0ebba6d9e17ec177af96cb4d27ed997216dc8c24b5f0d33f",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-117",
+      "label": "Reports/admin/reports",
+      "module": "admin",
+      "path": "/admin/reports",
+      "localRoute": "/admin/reports",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/admin/[family]",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 925,
+            "width": 1280
+          },
+          "routeTemplate": "/admin/[family]",
+          "capturedAt": "2026-10-28T21:37:39.208Z",
+          "captureSha256": "7c207b0d016d394396a243fc3712d0a73fe9d3b3da60ab1c6393905546b36ef1",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 1178,
+            "width": 390
+          },
+          "routeTemplate": "/admin/[family]",
+          "capturedAt": "2026-10-28T21:43:44.791Z",
+          "captureSha256": "633f5efbafd7f10e29ed6616b82fdd7e641732f328be79afd39e5e9c60e428ff",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-118",
+      "label": "Article review/admin/articles/water-security",
+      "module": "admin",
+      "path": "/admin/articles/water-security",
+      "localRoute": "/admin/articles/water-security",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/admin/[family]/[id]",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 2945,
+            "width": 1280
+          },
+          "routeTemplate": "/admin/[family]/[id]",
+          "capturedAt": "2026-10-28T23:08:10.854Z",
+          "captureSha256": "64950d3e6dc026f5be954804836aae49c13200364458cbd161be7494206df57d",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 6677,
+            "width": 390
+          },
+          "routeTemplate": "/admin/[family]/[id]",
+          "capturedAt": "2026-10-28T23:09:52.881Z",
+          "captureSha256": "73660f9557a501bbfd940a43d4440d81335866c20b8a4654cc2129a216d13b7a",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-119",
+      "label": "Research papers/admin/research",
+      "module": "admin",
+      "path": "/admin/research",
+      "localRoute": "/admin/research",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/admin/[family]",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 1263,
+            "width": 1280
+          },
+          "routeTemplate": "/admin/[family]",
+          "capturedAt": "2026-10-28T21:37:40.635Z",
+          "captureSha256": "bfccbbe1c15ed01fe03be37e062dd2a79c596c755aa427136436e99ff6efc09e",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 1550,
+            "width": 390
+          },
+          "routeTemplate": "/admin/[family]",
+          "capturedAt": "2026-10-28T21:43:46.844Z",
+          "captureSha256": "5055c987f724a5b8c9d9a0c09eeb52d4ff25fd5930c5a2e6b052318c51bfa448",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-120",
+      "label": "Research paper, editor view/admin/research/RES-2026-00048",
+      "module": "admin",
+      "path": "/admin/research/RES-2026-00048",
+      "localRoute": "/admin/research/RES-2026-00048",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/admin/[family]/[id]",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 20783,
+            "width": 1280
+          },
+          "routeTemplate": "/admin/[family]/[id]",
+          "capturedAt": "2026-10-28T23:09:05.592Z",
+          "captureSha256": "40371677b6a2acabfafe3a33d7ba6cc8136b26574699c0cd8ffd5f786aa92b3b",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 36417,
+            "width": 390
+          },
+          "routeTemplate": "/admin/[family]/[id]",
+          "capturedAt": "2026-10-28T23:09:51.377Z",
+          "captureSha256": "bc6eca4bfee9d51cbab94bbf1f639cfdc3e8f1fb60444874e8dbee52a4b1d5aa",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-121",
+      "label": "Newsroom/admin/newsroom",
+      "module": "admin",
+      "path": "/admin/newsroom",
+      "localRoute": "/admin/newsroom",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/admin/newsroom",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 720,
+            "width": 1280
+          },
+          "routeTemplate": "/admin/newsroom",
+          "capturedAt": "2026-10-28T21:37:47.512Z",
+          "captureSha256": "a2a82c520161b46bad13ef0871fd8e0be6dcdefa5c6fde6a8631f3774ddc689d",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 929,
+            "width": 390
+          },
+          "routeTemplate": "/admin/newsroom",
+          "capturedAt": "2026-10-28T21:43:52.688Z",
+          "captureSha256": "f4c2508398f61a32860a3ad429138cb7580fdebcb8fcd08d9ed64175f83e3131",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-122",
+      "label": "New post",
+      "module": "admin",
+      "path": "/admin/newsroom?new=1",
+      "localRoute": "/admin/newsroom",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "Prototype query-state controls are references only; real server state and permissions remain authoritative.",
+      "localTemplate": "/admin/newsroom",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 1836,
+            "width": 1280
+          },
+          "routeTemplate": "/admin/newsroom/new",
+          "capturedAt": "2026-10-28T21:37:48.430Z",
+          "captureSha256": "1678625e08ab4540c2bf749574d4465894a02695e0a28388ea1baaa576b66a86",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 2397,
+            "width": 390
+          },
+          "routeTemplate": "/admin/newsroom/new",
+          "capturedAt": "2026-10-28T21:43:53.297Z",
+          "captureSha256": "ec1b34130911914f6f56bcb24c07198aea6c00f4a510d5ff7fda54aa18a47446",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-123",
+      "label": "Featured and Top Stories/admin/featured",
+      "module": "admin",
+      "path": "/admin/featured",
+      "localRoute": "/admin/featured",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/admin/featured",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 4481,
+            "width": 1280
+          },
+          "routeTemplate": "/admin/featured",
+          "capturedAt": "2026-10-28T21:37:49.863Z",
+          "captureSha256": "e8d970693cec5138a7963d5476ad8d3ba32b85b8bec03de030689c2a27e8fb6d",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 6134,
+            "width": 390
+          },
+          "routeTemplate": "/admin/featured",
+          "capturedAt": "2026-10-28T21:43:54.349Z",
+          "captureSha256": "ad90a579a024fb5b56b48907f6d536d6b9c1f7282014d3c9e8d34e3da1f22ad5",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-124",
+      "label": "Slot timeline/admin/featured/timeline",
+      "module": "admin",
+      "path": "/admin/featured/timeline",
+      "localRoute": "/admin/featured",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/admin/featured",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 4804,
+            "width": 1280
+          },
+          "routeTemplate": "/admin/featured",
+          "capturedAt": "2026-10-28T23:11:09.367Z",
+          "captureSha256": "92b3b5c00ed9f15ad653b5c49bf7cb95788f73b77db3fe8e4d8bc620c64f6e7a",
+          "overflow": false,
+          "clippedButtonCandidates": 1,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 6546,
+            "width": 390
+          },
+          "routeTemplate": "/admin/featured",
+          "capturedAt": "2026-10-28T23:11:38.040Z",
+          "captureSha256": "8cdad630cf9ab999ce3ed5daa18f2a73c77d42f1a8f2ff0922fcc49cf4ec0691",
+          "overflow": false,
+          "clippedButtonCandidates": 1,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-125",
+      "label": "Taxonomy/admin/taxonomy",
+      "module": "admin",
+      "path": "/admin/taxonomy",
+      "localRoute": "/admin/taxonomy",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/admin/[family]",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 2829,
+            "width": 1280
+          },
+          "routeTemplate": "/admin/taxonomy/[section]",
+          "capturedAt": "2026-10-28T21:37:51.306Z",
+          "captureSha256": "ce2d85311c6892b8e28a7fdd145ca66cd48e536f1410d37f61bca1cad24bdeba",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 3818,
+            "width": 390
+          },
+          "routeTemplate": "/admin/taxonomy/[section]",
+          "capturedAt": "2026-10-28T21:43:55.433Z",
+          "captureSha256": "8e6a6c805ac02d38abab1ff2bc1f20210a7801ed1eceb68ac0787ca33c6ad510",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-126",
+      "label": "Tags/admin/taxonomy/tags",
+      "module": "admin",
+      "path": "/admin/taxonomy/tags",
+      "localRoute": "/admin/taxonomy/tags",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/admin/taxonomy/[section]",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 1303,
+            "width": 1280
+          },
+          "routeTemplate": "/admin/taxonomy/[section]",
+          "capturedAt": "2026-10-28T21:37:52.661Z",
+          "captureSha256": "8bfa306e826fb210c82227bd6be71e1eb1e323a01a995c42d627d35975c057b6",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 1614,
+            "width": 390
+          },
+          "routeTemplate": "/admin/taxonomy/[section]",
+          "capturedAt": "2026-10-28T21:43:56.449Z",
+          "captureSha256": "e84a3a9ef59d70852191d3bc978d1bd18e1e7c71c8202807c3f5300c90c7bc70",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-127",
+      "label": "Global Watch/admin/global-watch",
+      "module": "admin",
+      "path": "/admin/global-watch",
+      "localRoute": "/admin/global-watch",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/admin/global-watch",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 6795,
+            "width": 1280
+          },
+          "routeTemplate": "/admin/global-watch",
+          "capturedAt": "2026-10-28T21:37:59.022Z",
+          "captureSha256": "7f7f67462dd046185623decc0267b1972fc36cf698b4c0d511d69b0892ba941b",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 7677,
+            "width": 390
+          },
+          "routeTemplate": "/admin/global-watch",
+          "capturedAt": "2026-10-28T21:44:29.597Z",
+          "captureSha256": "88109f0739f4db3d1627525d284ce088ea245b372cbf749f33d2de0c4308f82e",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-128",
+      "label": "Campaigns/admin/ads",
+      "module": "admin",
+      "path": "/admin/ads",
+      "localRoute": "/admin/ads",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/admin/ads",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 854,
+            "width": 1280
+          },
+          "routeTemplate": "/admin/ads/campaigns",
+          "capturedAt": "2026-10-28T21:38:00.436Z",
+          "captureSha256": "8c50817a8ec9b70541bd5f964eec8b3c7e4784071463b83b500a30ac0fb1367d",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 1114,
+            "width": 390
+          },
+          "routeTemplate": "/admin/ads/campaigns",
+          "capturedAt": "2026-10-28T21:44:31.549Z",
+          "captureSha256": "5a518343dea4ac46519e49e67675694b2cec3b77d1033b0e3a46d6cfcd299946",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-129",
+      "label": "New campaign/admin/ads/new",
+      "module": "admin",
+      "path": "/admin/ads/new",
+      "localRoute": "/admin/ads/campaigns/new",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/admin/ads/campaigns/new",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 1313,
+            "width": 1280
+          },
+          "routeTemplate": "/admin/ads/campaigns/new",
+          "capturedAt": "2026-10-28T21:38:01.741Z",
+          "captureSha256": "538237a5dbc4669b9f35de49ae00535b1d46351aac166c214ce8835a56fd778d",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 1302,
+            "width": 390
+          },
+          "routeTemplate": "/admin/ads/campaigns/new",
+          "capturedAt": "2026-10-28T21:44:32.245Z",
+          "captureSha256": "6afc7d3afb670cee4c7034bda12b5be6514e7def063085448eba22a489675ed0",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-130",
+      "label": "Campaign analytics/admin/ads/hbl",
+      "module": "admin",
+      "path": "/admin/ads/hbl",
+      "localRoute": "/admin/ads/campaigns/[id]/analytics",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/admin/ads/campaigns/[id]/analytics",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 2628,
+            "width": 1280
+          },
+          "routeTemplate": "/admin/ads/campaigns/[id]/analytics",
+          "capturedAt": "2026-10-28T23:10:45.644Z",
+          "captureSha256": "9fab62a61245515e1eb4f65c0d8337cacc90370744c63ce634afea94878ad20f",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 3317,
+            "width": 390
+          },
+          "routeTemplate": "/admin/ads/campaigns/[id]/analytics",
+          "capturedAt": "2026-10-28T23:10:46.554Z",
+          "captureSha256": "af1b542c8c1c31932764a66fdf92ea9b172315cf0cffb5485f39a2455ee9f164",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-131",
+      "label": "Slot calendar/admin/ads/calendar",
+      "module": "admin",
+      "path": "/admin/ads/calendar",
+      "localRoute": "/admin/ads/calendar",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/admin/ads/calendar",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 1471,
+            "width": 1280
+          },
+          "routeTemplate": "/admin/ads/calendar",
+          "capturedAt": "2026-10-28T21:38:03.044Z",
+          "captureSha256": "cfcaa8805dc9c2a3eceea933e78b757eefe6246a11883709b1b05d9fc5943338",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 1671,
+            "width": 390
+          },
+          "routeTemplate": "/admin/ads/calendar",
+          "capturedAt": "2026-10-28T21:44:34.349Z",
+          "captureSha256": "c3e3af6abe6bb865b3ea4c8700c604cb50ba9e1088fd6092d7a26625bdcba4c5",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-132",
+      "label": "Inbox/admin/inbox",
+      "module": "admin",
+      "path": "/admin/inbox",
+      "localRoute": "/admin/inbox",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/admin/inbox",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 877,
+            "width": 1280
+          },
+          "routeTemplate": "/admin/inbox",
+          "capturedAt": "2026-10-28T21:38:04.380Z",
+          "captureSha256": "f546a15877363436c9f0f3fadec4f365f47db3fb33c0a1a175767026b5e54bcc",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 1117,
+            "width": 390
+          },
+          "routeTemplate": "/admin/inbox",
+          "capturedAt": "2026-10-28T21:44:35.674Z",
+          "captureSha256": "b6885b28be1f1ef7a2984bed4774d226919264ae5bc88a8697f77c57170ce33e",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-133",
+      "label": "ID cards/admin/id-cards",
+      "module": "admin",
+      "path": "/admin/id-cards",
+      "localRoute": "/admin/id-cards",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/admin/id-cards",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 807,
+            "width": 1280
+          },
+          "routeTemplate": "/admin/id-cards",
+          "capturedAt": "2026-10-28T21:38:12.217Z",
+          "captureSha256": "bb4862f138b3dfbdf94b728892051afe7fa402d3269b162f9745a9195801e5fe",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 1315,
+            "width": 390
+          },
+          "routeTemplate": "/admin/id-cards",
+          "capturedAt": "2026-10-28T21:44:42.447Z",
+          "captureSha256": "4a9f1c2b8e8b0d60c99ed5553f0cad02273c3e14ffe370891a69ffea90c56eb9",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-134",
+      "label": "Issue card",
+      "module": "admin",
+      "path": "/admin/id-cards?issue=1",
+      "localRoute": "/admin/id-cards",
+      "implementation": "adapted-existing-secure-card-contract",
+      "visualVerification": "shared-template-reviewed; no-separate-native-state-capture",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "V2-D01: retain opaque QR token verification and the existing card fields; holder/profile association, expiry and printed-number lookup are separate product/data changes.",
+      "localTemplate": "/admin/id-cards",
+      "localFrames": []
+    },
+    {
+      "id": "V2-135",
+      "label": "CMS pages/admin/cms",
+      "module": "admin",
+      "path": "/admin/cms",
+      "localRoute": "/admin/cms/pages",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/admin/cms/pages",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 1174,
+            "width": 1280
+          },
+          "routeTemplate": "/admin/cms/pages",
+          "capturedAt": "2026-10-28T21:38:13.429Z",
+          "captureSha256": "d393f97c92f789f1fc521118f06042c519ea9e92ec069dedb1b163cf08397cc3",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 1461,
+            "width": 390
+          },
+          "routeTemplate": "/admin/cms/pages",
+          "capturedAt": "2026-10-28T21:44:44.885Z",
+          "captureSha256": "7f3b5bbfd28163744a28cef2a8db6cb45bc73fd88e67570d3fe0a65e5493cec5",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-136",
+      "label": "CMS page editor/admin/cms/about",
+      "module": "admin",
+      "path": "/admin/cms/about",
+      "localRoute": "/admin/cms/pages/about",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/admin/cms/pages/[key]",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 7404,
+            "width": 1280
+          },
+          "routeTemplate": "/admin/cms/pages/[key]",
+          "capturedAt": "2026-10-28T21:38:14.926Z",
+          "captureSha256": "474d8b324d3814ae1f0bab21d17811816522d0146ff3256432c4aff5f75ee3be",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 7664,
+            "width": 390
+          },
+          "routeTemplate": "/admin/cms/pages/[key]",
+          "capturedAt": "2026-10-28T21:44:47.353Z",
+          "captureSha256": "0834f3aac35c70f0f9c420ab519a55d3a46f614b2619f8a6062f634c762a0135",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-137",
+      "label": "CMS settings/admin/cms/settings",
+      "module": "admin",
+      "path": "/admin/cms/settings",
+      "localRoute": "/admin/cms/pages/navigation",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/admin/cms/pages/[key]",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 3463,
+            "width": 1280
+          },
+          "routeTemplate": "/admin/cms/pages/[key]",
+          "capturedAt": "2026-10-28T21:38:16.348Z",
+          "captureSha256": "30c1a54c04f787adf867bbf45df279347a824302a4d3fd6b89c4b5e4a9e04812",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 3795,
+            "width": 390
+          },
+          "routeTemplate": "/admin/cms/pages/[key]",
+          "capturedAt": "2026-10-28T21:44:51.937Z",
+          "captureSha256": "ae59a04305e3ef6207cc632dfac69767d4e18e63523598e3429bb6cebaa911ee",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-138",
+      "label": "Footer",
+      "module": "admin",
+      "path": "/admin/cms/settings?tab=footer",
+      "localRoute": "/admin/cms/pages/footer",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "Prototype query-state controls are references only; real server state and permissions remain authoritative.",
+      "localTemplate": "/admin/cms/pages/[key]",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 2563,
+            "width": 1280
+          },
+          "routeTemplate": "/admin/cms/pages/[key]",
+          "capturedAt": "2026-10-28T21:38:17.582Z",
+          "captureSha256": "69def7f0639635531821a38733732cc7b52b81c8f3525ca95c201d99040fc4c5",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 2807,
+            "width": 390
+          },
+          "routeTemplate": "/admin/cms/pages/[key]",
+          "capturedAt": "2026-10-28T21:44:59.259Z",
+          "captureSha256": "abc3ba7ac533d909ca31cd3db251baded51a0cd0ab175b3edfd97eaec185b9c1",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-139",
+      "label": "Social",
+      "module": "admin",
+      "path": "/admin/cms/settings?tab=social",
+      "localRoute": "/admin/cms/social",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "Prototype query-state controls are references only; real server state and permissions remain authoritative.",
+      "localTemplate": "/admin/cms/social",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 1401,
+            "width": 1280
+          },
+          "routeTemplate": "/admin/cms/social",
+          "capturedAt": "2026-10-28T21:38:24.501Z",
+          "captureSha256": "519e12585c5a3ff2d0ecd5bc49b4ea4ba2f3338ebad288ddc4b1795607eaee8d",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 1686,
+            "width": 390
+          },
+          "routeTemplate": "/admin/cms/social",
+          "capturedAt": "2026-10-28T21:44:59.922Z",
+          "captureSha256": "53710905a804e05e6d47d2eec9cfcfab70fd00ba50ae05fc0e09c8ca524ed9aa",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-140",
+      "label": "Media",
+      "module": "admin",
+      "path": "/admin/cms/settings?tab=media",
+      "localRoute": "/admin/cms/media",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "Prototype query-state controls are references only; real server state and permissions remain authoritative.",
+      "localTemplate": "/admin/cms/media",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 1124,
+            "width": 1280
+          },
+          "routeTemplate": "/admin/cms/media",
+          "capturedAt": "2026-10-28T21:38:25.733Z",
+          "captureSha256": "e11864015a7d5f6e32b1ca0a8427e4ab2763bc15915d1e9f7923ca5913217e3a",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 1459,
+            "width": 390
+          },
+          "routeTemplate": "/admin/cms/media",
+          "capturedAt": "2026-10-28T21:45:13.154Z",
+          "captureSha256": "c54ce66f97abe9039defa9185220e4681a4b12ea267d8d5e526bf8e2f9bc6790",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-141",
+      "label": "Global",
+      "module": "admin",
+      "path": "/admin/cms/settings?tab=global",
+      "localRoute": "/admin/cms/pages/branding",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "Prototype query-state controls are references only; real server state and permissions remain authoritative.",
+      "localTemplate": "/admin/cms/pages/[key]",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 1527,
+            "width": 1280
+          },
+          "routeTemplate": "/admin/cms/pages/[key]",
+          "capturedAt": "2026-10-28T21:38:26.983Z",
+          "captureSha256": "4c4c27995d79c3205c57914a8f78cfd74fb56a549c5ce0ac88f5b88b11f166f2",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 1838,
+            "width": 390
+          },
+          "routeTemplate": "/admin/cms/pages/[key]",
+          "capturedAt": "2026-10-28T21:45:21.425Z",
+          "captureSha256": "463741e873956b42418370d2e67af63022612d791cd9ef4078cfc90ef45b98e4",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-142",
+      "label": "Activity logs/admin/logs",
+      "module": "admin",
+      "path": "/admin/logs",
+      "localRoute": "/admin/activity-logs",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/admin/activity-logs",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 4569,
+            "width": 1280
+          },
+          "routeTemplate": "/admin/activity-logs",
+          "capturedAt": "2026-10-28T21:38:28.605Z",
+          "captureSha256": "87476a0a548cd0b0a4d308835862f7510042dbd2b1ccaa01ac8501849c663157",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 7295,
+            "width": 390
+          },
+          "routeTemplate": "/admin/activity-logs",
+          "capturedAt": "2026-10-28T21:45:24.979Z",
+          "captureSha256": "ec9ea6b79839a408ba88a9fae1257f907d6bf81834d6610483b817fd914142a0",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-143",
+      "label": "Settings/admin/settings",
+      "module": "admin",
+      "path": "/admin/settings",
+      "localRoute": "/admin/settings",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/admin/settings",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 1235,
+            "width": 1280
+          },
+          "routeTemplate": "/admin/settings",
+          "capturedAt": "2026-10-28T21:38:30.618Z",
+          "captureSha256": "b4dfb74e9b8ea7b5fc54a3e2976109b37338608c505ceb93320fb014b3bdb9ac",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 1642,
+            "width": 390
+          },
+          "routeTemplate": "/admin/settings",
+          "capturedAt": "2026-10-28T21:45:25.976Z",
+          "captureSha256": "39520fab9c1e50ac37a46d718fa5f4c7d5d2862b299fa93ec5fbb9ead337bfa4",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    },
+    {
+      "id": "V2-144",
+      "label": "My account/admin/account",
+      "module": "admin",
+      "path": "/admin/account",
+      "localRoute": "/admin/account",
+      "implementation": "implemented-with-secure-v1-parity",
+      "visualVerification": "native-capture-recorded; owner-review-pending",
+      "flowVerification": "covered-by-existing-api-state-regressions; native scope in BROWSER-VERIFICATION.json",
+      "notes": "",
+      "localTemplate": "/admin/account",
+      "localFrames": [
+        {
+          "viewport": {
+            "height": 720,
+            "width": 1280
+          },
+          "document": {
+            "height": 2958,
+            "width": 1280
+          },
+          "routeTemplate": "/admin/account",
+          "capturedAt": "2026-10-28T21:39:00.611Z",
+          "captureSha256": "a16a8877c616f2d1e319ef1079c20fa4e46f0ff38bb76ee1a9675d092c94e4d9",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        },
+        {
+          "viewport": {
+            "height": 844,
+            "width": 390
+          },
+          "document": {
+            "height": 3512,
+            "width": 390
+          },
+          "routeTemplate": "/admin/account",
+          "capturedAt": "2026-10-28T21:45:26.702Z",
+          "captureSha256": "2cd92c982e4e5a47f78b7d53fca8dda5ed26770e2cd1187edb015b68aff181ca",
+          "overflow": false,
+          "clippedButtonCandidates": 0,
+          "nativeFrameCaptured": true,
+          "visualAcceptance": "pending-final-comparison"
+        }
+      ]
+    }
+  ],
+  "referenceCaptureCounts": {
+    "1280": 144,
+    "390": 144
+  },
+  "updatedAt": "2026-10-28T23:29:05.405876+00:00",
+  "acceptanceMeaning": "Implementation, API coverage, native capture and owner acceptance remain separate. No production or all-144-native sign-off is implied."
+}

@@ -1,3 +1,4 @@
+import {House} from "lucide-react";
 import { ReportCard } from "./ReportCard";
 import type { ArticleSummary } from "@psf/contracts";
 import {StaticImage as Image} from "./StaticImage";
@@ -15,7 +16,7 @@ export function Breadcrumbs({ items, dark = false, ancestors = false }: { items:
       <ol role="list">
         {items.map((c, i) => (
           <li key={c.href}>
-            {ancestors || i < items.length - 1 ? <Link href={c.href}>{c.name}</Link> : <span aria-current="page">{c.name}</span>}
+            {ancestors || i < items.length - 1 ? <Link href={c.href} aria-label={c.name==='Home'?'Home':undefined}>{c.name==='Home'?<House size={14} aria-hidden/>:c.name}</Link> : <span aria-current="page">{c.name}</span>}
           </li>
         ))}
       </ol>
@@ -29,6 +30,8 @@ export function PageHero({
   collection = false,
   narrow = false,
   plain = false,
+  tone = "dark",
+  illustration,
   eyebrow,
   title,
   accent,
@@ -41,6 +44,8 @@ export function PageHero({
   collection?: boolean;
   narrow?: boolean;
   plain?: boolean;
+  tone?: "dark" | "mint" | "paper";
+  illustration?: React.ReactNode;
   eyebrow?: string;
   title: string;
   accent?: string;
@@ -50,20 +55,21 @@ export function PageHero({
   children?: React.ReactNode;
 }) {
   if (collection) return <section className="container collection-hero">
-    <Breadcrumbs items={crumbs}/>
-    <div className="collection-hero-panel">
+    <div className={"collection-hero-panel hero-tone-"+tone}>
+    <Breadcrumbs items={crumbs} dark={tone==="dark"}/>
+    <div className="collection-hero-layout"><div className="collection-hero-copy">
       {eyebrow && <p className="page-eyebrow">{eyebrow}</p>}
       <h1 className="page-title">{title}{accent && <> <em>{accent}</em></>}</h1>
       {lede && <p className="page-lede">{lede}</p>}
       {metadata && <p className="collection-hero-meta">{metadata}</p>}
       {actions&&<div className="collection-hero-actions btn-row">{actions}</div>}
-    </div>
+    </div>{illustration&&<div className="collection-hero-illustration">{illustration}</div>}</div></div>
     {children && <div className="collection-hero-access">{children}</div>}
   </section>;
   return (
-    <section className={"page-hero grain"+(plain?" page-hero-plain":"")}>
+    <section className={"page-hero hero-tone-"+tone+(plain?" page-hero-plain":"")}>
       <div className="container page-hero-inner" data-narrow={narrow||undefined}>
-        {crumbs.length>0&&<Breadcrumbs items={crumbs} dark />}
+        {crumbs.length>0&&<Breadcrumbs items={crumbs} dark={tone==="dark"} />}
         {eyebrow && <p className="page-eyebrow intro" style={{ "--d": 0 } as React.CSSProperties}>{eyebrow}</p>}
         <h1 className="page-title intro-solid" style={{ "--d": 1 } as React.CSSProperties}>
           {title} {accent && <em>{accent}</em>}

@@ -26,6 +26,7 @@ export function SignInForm({ next }: { next: string | null }) {
   }
   return <>
     <h1>{mfa ? recovery ? "Use a recovery code" : "Enter your code" : "Sign in"}</h1>
+    {!mfa && <p>Use the email you registered with Pakistan Strategic Forum.</p>}
     {mfa && <p>{recovery ? "Enter one of the recovery codes saved when you set up two-factor authentication. Each code can be used once." : "Open your authenticator app and enter the six-digit code for PSF."}</p>}
     <form method="post" className="auth-form auth-sign-in" aria-busy={busy} onSubmit={async e => {
       e.preventDefault(); if (busy) return;
@@ -52,7 +53,7 @@ export function SignInForm({ next }: { next: string | null }) {
       <div className="auth-credentials" hidden={mfa}>
         <label>Email<input ref={email} type="email" name="email" autoComplete="username" maxLength={254} required/></label>
         <PasswordField/>
-        <fieldset className="auth-session"><legend>Session</legend><div className="auth-options"><label className="auth-check"><input type="checkbox" name="remember"/>Keep me signed in</label></div></fieldset>
+        <fieldset className="auth-session"><legend>Session</legend><div className="auth-options"><label className="auth-check"><input type="checkbox" name="remember"/>Keep me signed in</label><Link className="auth-forgot" href="/forgot-password">Forgot password?</Link></div></fieldset>
       </div>
       {needsCode && <>
         {recovery ? <label>Recovery code<input ref={codeInput} name="recovery-code" disabled={busy} value={code} onChange={e => { setCode(e.target.value); setErrorField(undefined); }} autoComplete="one-time-code" pattern="[a-fA-F0-9]{5}(-[a-fA-F0-9]{5}){3}" maxLength={23} required={codeRequired} autoFocus aria-invalid={errorField === "code" || undefined} aria-describedby={codeDescription}/></label> : <label>Authentication code<input ref={codeInput} className="auth-totp" name="authentication-code" value={code} onChange={e => { setCode(e.target.value.replace(/\D/g, "").slice(0, 6)); setErrorField(undefined); }} inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} required={codeRequired} autoFocus disabled={busy} aria-invalid={errorField === "code" || undefined} aria-describedby={codeDescription}/></label>}
@@ -60,7 +61,6 @@ export function SignInForm({ next }: { next: string | null }) {
       {locked&&!mfa&&<p id="sign-in-lock-help" className="auth-code-help">If you use two-factor authentication, enter a current code to verify now. Otherwise leave this blank and try again after the lock expires. Locks last up to 15 minutes.</p>}
       {needsChallenge && !verificationUnavailable && <Challenge action="login" attempt={attempt}/>}
       <button className="btn btn-primary" disabled={!ready || busy || verificationUnavailable || !canVerify}>{busy ? mfa ? "Verifying…" : "Signing in…" : mfa ? "Verify" : "Sign in"}</button>
-      {!mfa && <Link className="auth-forgot" href="/forgot-password">Forgot password?</Link>}
       {needsCode && <div className="auth-mfa-actions"><button className="text-button" type="button" disabled={busy} onClick={() => { setRecovery(v => !v); setCode(""); setError(""); setErrorField(undefined); setErrorCode(""); }}>{recovery ? "Use an authenticator code" : "Use a recovery code instead"}</button><button className="text-button" type="button" disabled={busy} onClick={back}>Back to sign in</button></div>}
     </form>
     {!mfa && <p className="auth-link-note">New to PSF? <Link href="/join">Write for PSF</Link></p>}

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "projectId": "psf",
+  "authority": "GitHub Actions connector; exact pull-request head",
+  "observedAt": "2026-10-28T13:35:09.474858+00:00",
+  "commit": "c145ac0af484de48e0412ddb409eee2ea8b69d77",
+  "pullRequest": "https://github.com/yaseenayub97/ForumStrategic/pull/20",
+  "run": 40696498542,
+  "jobs": {
+    "verify": "success",
+    "containers (backend)": "success",
+    "containers (portal)": "success",
+    "containers (cms)": "success",
+    "containers (frontend)": "success",
+    "PSF required checks": "success"
+  },
+  "sourceChangesAfterThisObservation": "Receipt/provider follow-ups retain their own required CI. This accepts the named source only.",
+  "productionDeploymentClaim": false,
+  "indexingEnabled": false
+}

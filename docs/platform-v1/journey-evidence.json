@@ -7,7 +7,7 @@
   "freshUntil": "2026-10-23T19:56:49.101502+00:00",
   "authority": "Current reviewed source/evidence binding, scoped local executable/native checks and exact implementation GitHub CI",
   "confidence": "high_for_stated_local_scope",
-  "scope": "23October exact implementation CI c740208 and current source/evidence binding. Per-journey timestamps are unchanged unless actually retested; LCP failure and Safari HTTPS acceptance remain explicit. No production monitor, full compliance or rollout approval. 25October documentation/provider checkpoint: the separate legacy-production email receipt does not accept or refresh any v1 journey. Historical local timestamps and blocked production statuses remain unchanged. The25October Zod patch is a source-only dependency follow-up with its own receipt; it does not refresh older browser/performance evidence. H20 records a separately verified GitHub review-policy change only; no historical local journey timestamp or production acceptance is refreshed. Bootstrap parent reconciliation is Git/source-only and retains byte-identical runtime/build/CI code; it does not refresh any local browser or production acceptance. 27October owner-authorised production technical cutover is separately verified on898e5e4. Production no longer reports replacement_not_deployed; remaining provider/MFA/browser/operations reasons are explicit. Historical local verification/performance timestamps and source-frame counts are not refreshed. The production aggregate remains degraded for two expired historical outbox failures; delivery is not whole-platform launch acceptance. 28October launch hardening rebinds reviewed current files and actual scoped local tests for compact navigation/Topics and expired-mail review. This does not refresh historical per-journey native/provider/production timestamps or approve a release. The owner directly confirmed production MFA/Admin access; full staff/card flows remain separately unaccepted.",
+  "scope": "23October exact implementation CI c740208 and current source/evidence binding. Per-journey timestamps are unchanged unless actually retested; LCP failure and Safari HTTPS acceptance remain explicit. No production monitor, full compliance or rollout approval. 25October documentation/provider checkpoint: the separate legacy-production email receipt does not accept or refresh any v1 journey. Historical local timestamps and blocked production statuses remain unchanged. The25October Zod patch is a source-only dependency follow-up with its own receipt; it does not refresh older browser/performance evidence. H20 records a separately verified GitHub review-policy change only; no historical local journey timestamp or production acceptance is refreshed. Bootstrap parent reconciliation is Git/source-only and retains byte-identical runtime/build/CI code; it does not refresh any local browser or production acceptance. 27October owner-authorised production technical cutover is separately verified on898e5e4. Production no longer reports replacement_not_deployed; remaining provider/MFA/browser/operations reasons are explicit. Historical local verification/performance timestamps and source-frame counts are not refreshed. The production aggregate remains degraded for two expired historical outbox failures; delivery is not whole-platform launch acceptance. 28October launch hardening rebinds reviewed current files and actual scoped local tests for compact navigation/Topics and expired-mail review. This does not refresh historical per-journey native/provider/production timestamps or approve a release. The owner directly confirmed production MFA/Admin access; full staff/card flows remain separately unaccepted. H27 adds separate production signed-feedback configuration/signature-canary evidence on existingfa499a86. It does not refresh or accept real-message/provider journeys, and no email was sent.",
   "components": [
     {
       "id": "website",
@@ -1934,7 +1934,7 @@
     },
     {
       "path": "docs/LEGAL-COMPLIANCE.md",
-      "sha256": "34855bedc5b5b8236f7b77431acf3a0eab5cc4f97265037c1320b0c90c048cb6"
+      "sha256": "5cfc6714bc7ae712c976582beac5a81a8f98e6baf8dd573ab2bba45570dbff0d"
     },
     {
       "path": "docs/RELEASE.md",
@@ -1942,7 +1942,7 @@
     },
     {
       "path": "docs/STATUS.md",
-      "sha256": "07f2b8fc6ef33ec9b6d07dfd8b0231fccfefa30243b94489437e4e1ca3600c4d"
+      "sha256": "f8608c924523b6fd61aa6283ae2d25a5474305cad4c2aaa0942cd4f386e92b46"
     },
     {
       "path": "frontend/src/app/(auth)/layout.tsx",
@@ -2050,7 +2050,7 @@
     },
     {
       "path": "docs/DEPLOYMENT.md",
-      "sha256": "972d526b56b0d1b9a6243b76a5281146fd441358566b3cfe2b7d4b92b7aee6db"
+      "sha256": "471cf1d4725fd829b738acd8fca130ccc3bdd0955f6ee340127df5591eef0791"
     },
     {
       "path": "docs/platform-v1/OWNER-DECISIONS.md",
@@ -2392,7 +2392,7 @@
     },
     {
       "path": "docs/platform-v1/IMPLEMENTATION-PROGRESS.json",
-      "sha256": "e1f07e678e10f42c608e3704ad38a6736a96316e871a419630f0600a1f543365"
+      "sha256": "c34cad714b99adf357619c60c7e4cd0fd4b4d163f866f0ac841ece413f040a5d"
     },
     {
       "path": "docs/platform-v1/LAUNCH-READINESS-2026-10-19.md",
@@ -2436,11 +2436,11 @@
     },
     {
       "path": "docs/LEGAL-COMPLIANCE.md",
-      "sha256": "34855bedc5b5b8236f7b77431acf3a0eab5cc4f97265037c1320b0c90c048cb6"
+      "sha256": "5cfc6714bc7ae712c976582beac5a81a8f98e6baf8dd573ab2bba45570dbff0d"
     },
     {
       "path": "docs/STATUS.md",
-      "sha256": "07f2b8fc6ef33ec9b6d07dfd8b0231fccfefa30243b94489437e4e1ca3600c4d"
+      "sha256": "f8608c924523b6fd61aa6283ae2d25a5474305cad4c2aaa0942cd4f386e92b46"
     },
     {
       "path": "docs/RELEASE.md",
@@ -2492,7 +2492,7 @@
     },
     {
       "path": "docs/PRODUCTION-HANDOFF-2026-10-27.md",
-      "sha256": "9a98fcdfeab18664d4460af3969b9cc55dab4353b0c87daa069fefc43061b3a9"
+      "sha256": "cb3778e4a8de293732c3b88da34013ba7801836a94027a6f4e045c3b2919d4a2"
     },
     {
       "path": "docs/turnstile-verification-2026-10-28.json",
@@ -2516,13 +2516,21 @@
     },
     {
       "path": "docs/platform-v1/LAUNCH-HARDENING-2026-10-28.md",
-      "sha256": "6e5378e6c5183e1bd0a60abdfb42c1e9268eccbb2c9b4f08952ada6c1c2d01a4"
+      "sha256": "710c6801964b9c9d26a6c6d3ea794871bbd5d78f448e217c419341cb760e098a"
+    },
+    {
+      "path": "docs/production-email-feedback-verification-2026-10-28.json",
+      "sha256": "ee5d2ae965d8327e2b411e7da2eeec68cdb859ee9f0b7d42c1a4aeba5a00acab"
+    },
+    {
+      "path": "docs/platform-v1/launch-hardening-ci-verification-2026-10-28.json",
+      "sha256": "626feac167d6a36ff1e251f6b3d02f4ed728e07be25a874d4d7326b72199f1a3"
     }
   ],
   "privacy": "Historical local journey evidence contains no credentials, personal identities or raw telemetry. The separate legacy-production email checkpoint includes only public PSF mailbox addresses, configuration booleans and hashes of private proof; no recipient address, email content, key or raw headers. No new observatory collection or schedule. New mail-review evidence contains no recipients, subjects, bodies, links, provider IDs or raw errors. Existing staff reasons remain in the private append-only audit; this manifest contains only bounded metadata. No new scheduled collection.",
   "freshnessRule": "Expired or source-mismatched evidence is unknown. This static manifest is not a scheduled monitor.",
   "bindingMeaning": "Digest detects source/claim drift; it is not an authenticity signature. Trusted review, actual CI and production gates are separate.",
-  "updatedAt": "2026-10-28T13:20:54.437917+00:00",
+  "updatedAt": "2026-10-28T14:28:35.933097+00:00",
   "productionTechnicalDeployment": {
     "status": "verified",
     "commit": "fa499a86e0434ab059f93a13fc17573d081f254f",
@@ -2551,8 +2559,8 @@
       "observedAt": "2026-10-28T07:38:08.992431+00:00"
     }
   },
-  "bindingReviewedAt": "2026-10-28T13:20:54.437917+00:00",
-  "bindingFreshUntil": "2026-10-29T13:20:54.437917+00:00",
+  "bindingReviewedAt": "2026-10-28T14:28:35.933097+00:00",
+  "bindingFreshUntil": "2026-10-29T14:28:35.933097+00:00",
   "signals": [
     {
       "owner": "PSF operator",
@@ -2613,5 +2621,18 @@
       "readinessUse": "local_regression_only"
     }
   ],
-  "reviewedDigest": "0ef9a54f503b3787bf3e1d2ac03785bd41fcb7928ca547e1952add494a6933f9"
+  "productionEmailFeedbackActivation": {
+    "status": "verified",
+    "configured": true,
+    "observedAt": "2026-10-28T14:26:29+00:00",
+    "freshUntil": "2026-10-28T14:36:29+00:00",
+    "authority": "Logged-in Resend UI; pinned SSH; native Coolify models/deployment; real HTTPS signature tests; private database/worker probe",
+    "confidence": "high_for_config_and_scoped_signature_checks",
+    "evidence": "docs/production-email-feedback-verification-2026-10-28.json",
+    "commit": "fa499a86e0434ab059f93a13fc17573d081f254f",
+    "signatureBoundaryAccepted": true,
+    "actualProviderDeliveryAccepted": false,
+    "wholeJourneyAccepted": false
+  },
+  "reviewedDigest": "485748d0231f6664132d5fd9bcc2e624a8beaa110ea533683dc929b62d332a59"
 }

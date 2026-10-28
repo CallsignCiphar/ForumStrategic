@@ -1,6 +1,6 @@
 # PSF launch hardening — 28 October 2026
 
-The new technical changes are verified locally and await their own protected CI/staging release. The production site remains on the source recorded in H25, and indexing/preview/automatic releases remain off. The owner confirmed successful production MFA/Admin access; enrolling the owner is no longer an outstanding task.
+The new implementationc145ac0 is verified locally and passed all six protected PR20 CI jobs; staged HTTPS acceptance and any production release remain separate. Receipt-only follow-ups retain their own CI. The production site remains on the source recorded in H25, and indexing/preview/automatic releases remain off. The owner confirmed successful production MFA/Admin access; enrolling the owner is no longer an outstanding task.
 
 ## Completed technical work
 
@@ -14,7 +14,7 @@ The new technical changes are verified locally and await their own protected CI/
 
 The [sanitized receipt](launch-hardening-verification-2026-10-28.json) records **885 HTTP/API assertions**, **216 browser assertions**,26 workflow/SEO/navigation unit cases,12 bounded-body checks,30 private-preview checks and62 analytics checks. All four app builds/typechecks, dependency audit (no known vulnerabilities) and payload budgets pass. Article initial JavaScript is162,817 gzip bytes (170,000 limit); deferred globe geometry is125,919 (150,000 limit). Release-control and source-evidence checks also pass against the final binding.
 
-The original local **45 users/425 posts** and full-row fingerprint were restored exactly after removing only owned fixtures. All **421 archive rows** retain their original digest. Production database/articles/mail were not modified.
+The original local **45 users/425 posts** and full-row fingerprint were restored exactly after removing only owned fixtures. All **421 archive rows** retain their original digest. This local pass did not modify production database/articles/mail. The separately approved H27 configuration activation below reloaded only the existing API source and preserved the production users/articles; no message was sent.
 
 ### Local full HTTP timings
 
@@ -35,8 +35,8 @@ The unknown-publication HTTP regression initially found a local harness issue: b
 
 Pinned SSH login succeeded. At12:37:50UTC, all four PSF app containers and the production scanner reported healthy, root disk use was9%, available RAM5.8GiB and one-minute load0.06. This is a dated observation, not a permanent live-health guarantee. The private07:31UTC operations receipt remains degraded for two historical expired messages; current private worker health was not inferred from the container check.
 
-No Resend webhook is registered. The correct production URL and nine supported delivery/suppression event types are prepared in the logged-in account. Adding it creates a new persistent signing credential, so browser security requires action-time confirmation; its secret must remain in encrypted API runtime settings. No open/click tracking or extra email test was enabled.
+After action-time owner approval, H27 created and enabled the nine-event Resend webhook. Its secret is encrypted and API-runtime-only, with no build/preview/shared copy. API-only reloadniaw5lava9mlzsj2vlyyewad finished on existingfa499a86. Real HTTPS signature, timestamp, media and size checks pass using an ignored canary, with no event stored or email sent. At14:25:34UTC all421 full-row archive rows/fingerprint and4 accounts were unchanged, all15 workers were healthy and operations503 still reflected two historical expiries. Exact temporary handoffs/helpers are removed. No opens/click tracking was enabled. Actual provider-linked delivery/bounce/complaint/removal is not accepted by this canary. See `../production-email-feedback-verification-2026-10-28.json`.
 
-The engineering work still needs protected CI, exact-source HTTPS staging/performance acceptance, remaining real-browser/device/assistive checks and any subsequent production promotion. Indexing stays off. Actual expiry review happens only after an accepted deployment and investigation.
+Implementationc145ac0 passed all six jobs in GitHub PR20 run40696498542. The engineering work still needs the follow-up head’s CI, exact-source HTTPS staging/performance acceptance, remaining real-browser/device/assistive checks and any subsequent production promotion. Indexing stays off. Actual expiry review happens only after an accepted deployment and investigation.
 
-Owner input is needed for the webhook credential confirmation; who monitors the published role inboxes; provider/legal/mailbox-retention approval; the research licence, account-erasure/audit-retention and advertising choices for activated modules; an offsite backup/PITR destination and alert contacts; and human credential/agreement/authenticator steps for real signup/invitation acceptance. The owner’s own MFA setup is complete. Optional ISSN/DOI, About facts, advertising kit and additional social/API credentials can remain hidden/unconfigured until verified; they are not missing core implementations.
+Owner input is needed for who monitors the published role inboxes; provider/legal/mailbox-retention approval; the research licence, account-erasure/audit-retention and advertising choices for activated modules; an offsite backup/PITR destination and alert contacts; and human credential/agreement/authenticator steps for real signup/invitation acceptance. The owner’s own MFA setup is complete. Optional ISSN/DOI, About facts, advertising kit and additional social/API credentials can remain hidden/unconfigured until verified; they are not missing core implementations.

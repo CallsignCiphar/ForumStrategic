@@ -8,6 +8,7 @@ const db=new Client({connectionString:process.env.DATABASE_URL});await db.connec
 const lock=new Client({connectionString:process.env.DATABASE_URL});await lock.connect();
 const SESSION_COOKIE=process.env.QA_WEB_MODE==="production"?(process.env.COOKIE_DOMAIN?.trim()?"__Secure-psf_session":"__Host-psf_session"):"psf_session";
 const webPort=process.env.QA_WEB_PORT||"3001";assert.match(webPort,/^[0-9]{4,5}$/);assert.ok(Number(webPort)>1024&&Number(webPort)<=65535);
+const webBase=process.env.QA_WEB_BASE||'http://127.0.0.1:'+webPort,webUrl=new URL(webBase);assert.ok(webUrl.protocol==='http:'&&['127.0.0.1','localhost','www.localhost'].includes(webUrl.hostname)&&webUrl.port===webPort&&!webUrl.username&&!webUrl.password);
 const marker='cards-'+Date.now(),people:string[]=[],roles:string[]=[],cards:string[]=[],rateKeys=new Set<string>();let checks=0,ipCounter=1;
 const sha=(v:string)=>createHash('sha256').update(v).digest('hex');
 function eq(a:unknown,b:unknown,label=''){assert.deepEqual(a,b,label);checks++;}
@@ -23,7 +24,7 @@ async function create(name:string,token=actor.token){const input=fresh(name),dat
 const card=async(id:string)=>(await req('/admin/id-cards/'+id,200,actor.token)).card;
 const scanPath=(c:any)=>'/cards/verify/'+new URL(c.verificationUrl).pathname.split('/').at(-1);
 const verifyHeaders=(r:Response)=>{yes(r.headers.get('cache-control')?.includes('no-store'));yes(r.headers.get('x-robots-tag')?.includes('noindex'));yes(r.headers.get('x-robots-tag')?.includes('noarchive'));eq(r.headers.get('referrer-policy'),'no-referrer');eq(r.headers.get('set-cookie'),null);};
-async function web(path:string,headers:Record<string,string>={},method='GET'){return fetch('http://127.0.0.1:'+webPort+path,{method,redirect:'manual',headers:{Host:'www.localhost:'+webPort,'X-Forwarded-For':`198.19.1.${ipCounter++%250+1}`,...headers},signal:AbortSignal.timeout(60000)});}
+async function web(path:string,headers:Record<string,string>={},method='GET'){return fetch(webUrl.origin+path,{method,redirect:'manual',headers:{Host:'www.localhost:'+webPort,'X-Forwarded-For':`198.19.1.${ipCounter++%250+1}`,...headers},signal:AbortSignal.timeout(60000)});}
 const waiting=async()=>{for(let i=0;i<60;i++){const r=await db.query("select count(*)::int n from pg_stat_activity where datname=current_database() and pid<>pg_backend_pid() and wait_event_type='Lock'");if(r.rows[0].n>0)return;await new Promise(r=>setTimeout(r,50));}throw new Error('Expected guarded request to wait on the fixture lock');};
 try{
  actor=await fixture(['cards.view','cards.manage']);const outsider=await fixture(),viewer=await fixture(['cards.view']),noMfa=await fixture(['cards.view','cards.manage'],false);

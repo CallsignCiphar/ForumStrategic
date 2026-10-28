@@ -1,0 +1,501 @@
+{
+  "schemaVersion": 1,
+  "projectId": "psf",
+  "observedAt": "2026-10-28T07:59:05.976628+00:00",
+  "authority": "Protected GitHub exact-source CI, native Coolify receipts and scoped native-browser checks",
+  "status": "accepted",
+  "source": {
+    "staging": "40546520e1c743a69235d067049a99d7c8a99560",
+    "main": "fa499a86e0434ab059f93a13fc17573d081f254f",
+    "sameTreeVerified": true,
+    "pullRequests": [
+      17,
+      18
+    ]
+  },
+  "ci": [
+    {
+      "commit": "38a7d4d050072d04b4d16e4c82440e1231ed2a0b",
+      "run": 40646738650,
+      "jobsPassed": 6
+    },
+    {
+      "commit": "40546520e1c743a69235d067049a99d7c8a99560",
+      "run": 40647181019,
+      "event": "push",
+      "jobsPassed": 6
+    },
+    {
+      "commit": "40546520e1c743a69235d067049a99d7c8a99560",
+      "run": 40647263708,
+      "event": "pull_request",
+      "jobsPassed": 6
+    },
+    {
+      "commit": "fa499a86e0434ab059f93a13fc17573d081f254f",
+      "run": 40649578485,
+      "event": "push",
+      "jobsPassed": 6
+    }
+  ],
+  "staging": {
+    "environment": "staging",
+    "commit": "40546520e1c743a69235d067049a99d7c8a99560",
+    "startedAt": "2026-10-28T07:04:18.148722+00:00",
+    "archiveBefore": "421|2e572d78827ac04e2bba714822e03408",
+    "productionArchiveBefore": "421|1ce83b2c13c3797740331803f6f62563",
+    "deployments": {
+      "api": {
+        "uuid": "rnv5ewtujkr7qihjgdkfz0kw",
+        "deployment": "4veipi3be3hdeesfwserg3xn",
+        "queuedAt": "2026-10-28T07:04:20.393677+00:00",
+        "previousImageId": "sha256:0d2a00ccbcb58aaeca134945619318137e99532bfa8e878177c21dc4af693c05",
+        "previousSourceImage": "rnv5ewtujkr7qihjgdkfz0kw:4a88e5a0160d5f49ebca3d00658742577e631043",
+        "accepted": true,
+        "acceptedAt": "2026-10-28T07:09:32.933244+00:00",
+        "imageId": "sha256:9612c9f69990358c8eab7c3161b499553f0996148909c55ccb070dedb495e32d",
+        "checks": [
+          {
+            "path": "/v1/health",
+            "status": 200,
+            "noindex": false,
+            "robotsClosed": false,
+            "full": 421,
+            "ok": true,
+            "challengeUnavailable": false
+          },
+          {
+            "path": "/v1/admin/users",
+            "status": 401,
+            "noindex": false,
+            "robotsClosed": false,
+            "challengeUnavailable": false
+          }
+        ],
+        "externalHttpsStatus": 200,
+        "configurationAndArchivePreserved": true
+      },
+      "portal": {
+        "uuid": "cf3bhjr5tkcrbshs9ftsxpe2",
+        "deployment": "qz7mvwzndhuq3bpop32rrcct",
+        "queuedAt": "2026-10-28T07:09:35.212712+00:00",
+        "previousImageId": "sha256:4ebec3536f0eacb66bbaae37d70380dd4c60bdd65050b6700c38508817a5f1ce",
+        "previousSourceImage": "cf3bhjr5tkcrbshs9ftsxpe2:4a88e5a0160d5f49ebca3d00658742577e631043",
+        "accepted": true,
+        "acceptedAt": "2026-10-28T07:12:32.765639+00:00",
+        "imageId": "sha256:eda250ad0cf9be0c9e563df849962124c6d88f2b43449eced71b0a4712186961",
+        "checks": [
+          {
+            "path": "/login",
+            "status": 200,
+            "noindex": true,
+            "robotsClosed": false,
+            "challengeUnavailable": false
+          },
+          {
+            "path": "/api/v1/health",
+            "status": 200,
+            "noindex": false,
+            "robotsClosed": false,
+            "full": 421,
+            "ok": true,
+            "challengeUnavailable": false
+          }
+        ],
+        "externalHttpsStatus": 401,
+        "configurationAndArchivePreserved": true
+      },
+      "cms": {
+        "uuid": "upbuhgs707wjovfi9eojh8vh",
+        "deployment": "dyekhekm88ibcvnkbyuqjrus",
+        "queuedAt": "2026-10-28T07:12:34.943870+00:00",
+        "previousImageId": "sha256:a935974d1bf7c70deb1f5cb3eb631f7b89297bd91ee8715357ae8700b9788ddf",
+        "previousSourceImage": "upbuhgs707wjovfi9eojh8vh:4a88e5a0160d5f49ebca3d00658742577e631043",
+        "accepted": true,
+        "acceptedAt": "2026-10-28T07:15:22.057715+00:00",
+        "imageId": "sha256:5cbd2d73889a9fa7e8d87e9f6a852ac2983e87b733fbf48c7ca865618fc5adf5",
+        "checks": [
+          {
+            "path": "/login",
+            "status": 200,
+            "noindex": true,
+            "robotsClosed": false,
+            "challengeUnavailable": false
+          },
+          {
+            "path": "/api/v1/health",
+            "status": 200,
+            "noindex": false,
+            "robotsClosed": false,
+            "full": 421,
+            "ok": true,
+            "challengeUnavailable": false
+          }
+        ],
+        "externalHttpsStatus": 401,
+        "configurationAndArchivePreserved": true
+      },
+      "website": {
+        "uuid": "7qf1rk5i9vz96ir8bfczpf0n",
+        "deployment": "airvgj6dgblvs72tfjownrhe",
+        "queuedAt": "2026-10-28T07:15:24.081464+00:00",
+        "previousImageId": "sha256:ed4c31351706966f03957bebd7ba534e663929a63f40a4dc8e405adf565e88a3",
+        "previousSourceImage": "7qf1rk5i9vz96ir8bfczpf0n:4a88e5a0160d5f49ebca3d00658742577e631043",
+        "accepted": true,
+        "acceptedAt": "2026-10-28T07:18:53.119438+00:00",
+        "imageId": "sha256:203e8e524bb8967008b8a5f78db44f4b545a4d69cb116d3c3933ffa6b0e9f1ff",
+        "checks": [
+          {
+            "path": "/",
+            "status": 200,
+            "noindex": true,
+            "robotsClosed": false,
+            "challengeUnavailable": false
+          },
+          {
+            "path": "/api/v1/health",
+            "status": 200,
+            "noindex": false,
+            "robotsClosed": false,
+            "full": 421,
+            "ok": true,
+            "challengeUnavailable": false
+          },
+          {
+            "path": "/robots.txt",
+            "status": 200,
+            "noindex": true,
+            "robotsClosed": true,
+            "challengeUnavailable": false
+          },
+          {
+            "path": "/forgot-password",
+            "status": 200,
+            "noindex": true,
+            "robotsClosed": false,
+            "challengeUnavailable": true
+          }
+        ],
+        "externalHttpsStatus": 401,
+        "configurationAndArchivePreserved": true
+      }
+    },
+    "finishedAt": "2026-10-28T07:18:54.374335+00:00",
+    "accepted": true,
+    "indexing": false,
+    "preview": false,
+    "wholePlatformLaunchAccepted": false
+  },
+  "production": {
+    "environment": "production",
+    "commit": "fa499a86e0434ab059f93a13fc17573d081f254f",
+    "startedAt": "2026-10-28T07:27:03.283581+00:00",
+    "archiveBefore": "421|1ce83b2c13c3797740331803f6f62563",
+    "productionArchiveBefore": "421|1ce83b2c13c3797740331803f6f62563",
+    "deployments": {
+      "api": {
+        "uuid": "ctj9wg3yas0wrrlvdzswzk6y",
+        "deployment": "rrzqxklfcmuosfe8ak3p5zga",
+        "queuedAt": "2026-10-28T07:27:05.722826+00:00",
+        "previousImageId": "sha256:65bd5c5bcc6e75be96846dd9b2bd1690e50d24ce68e424b9fe3ef26db625d294",
+        "previousSourceImage": "ctj9wg3yas0wrrlvdzswzk6y:898e5e4744c595d1cdfe4cdf48348ecf271140b2",
+        "accepted": true,
+        "acceptedAt": "2026-10-28T07:30:14.026929+00:00",
+        "imageId": "sha256:c545b610c7ef40802867f1c996a777f772f17f34ec1978ed8af461d48ce78a22",
+        "checks": [
+          {
+            "path": "/v1/health",
+            "status": 200,
+            "noindex": false,
+            "robotsClosed": false,
+            "full": 421,
+            "ok": true,
+            "challengeUnavailable": false
+          },
+          {
+            "path": "/v1/admin/users",
+            "status": 401,
+            "noindex": false,
+            "robotsClosed": false,
+            "challengeUnavailable": false
+          }
+        ],
+        "externalHttpsStatus": 200,
+        "configurationAndArchivePreserved": true,
+        "runtimeSecretsMatchEncryptedSettings": true,
+        "privateProviderKeyRuntimeOnly": true
+      },
+      "portal": {
+        "uuid": "knfnf11jvvb1zjahqvfwraoh",
+        "deployment": "ftmkvhkcceppoosn8ys4rc0b",
+        "queuedAt": "2026-10-28T07:30:15.181616+00:00",
+        "previousImageId": "sha256:1a4a88e22c2bd014710d563c6092a4525b2d7e1cea674719dbda7d9e0d37c90c",
+        "previousSourceImage": "knfnf11jvvb1zjahqvfwraoh:898e5e4744c595d1cdfe4cdf48348ecf271140b2",
+        "accepted": true,
+        "acceptedAt": "2026-10-28T07:32:41.526680+00:00",
+        "imageId": "sha256:b146aa4a2353985368dd92dbbe035a1e8f58a292eaca6c40190b4f221a8010e2",
+        "checks": [
+          {
+            "path": "/login",
+            "status": 200,
+            "noindex": true,
+            "robotsClosed": false,
+            "challengeUnavailable": false
+          },
+          {
+            "path": "/api/v1/health",
+            "status": 200,
+            "noindex": false,
+            "robotsClosed": false,
+            "full": 421,
+            "ok": true,
+            "challengeUnavailable": false
+          }
+        ],
+        "externalHttpsStatus": 200,
+        "configurationAndArchivePreserved": true
+      },
+      "cms": {
+        "uuid": "7q5upg6kbk7co30qwz1ufbvj",
+        "deployment": "vuksxisuvwzk01rzx13llhy1",
+        "queuedAt": "2026-10-28T07:32:42.836192+00:00",
+        "previousImageId": "sha256:bac597bf72ddaae55f4c9bd9a0640be8717c4c6c6c64365cb80cb6f9c6fc986c",
+        "previousSourceImage": "7q5upg6kbk7co30qwz1ufbvj:898e5e4744c595d1cdfe4cdf48348ecf271140b2",
+        "accepted": true,
+        "acceptedAt": "2026-10-28T07:35:19.549603+00:00",
+        "imageId": "sha256:b13b7947a7ba880348e2d8b4648582bf6a4ccecdb48453c533efc31899c790a9",
+        "checks": [
+          {
+            "path": "/login",
+            "status": 200,
+            "noindex": true,
+            "robotsClosed": false,
+            "challengeUnavailable": false
+          },
+          {
+            "path": "/api/v1/health",
+            "status": 200,
+            "noindex": false,
+            "robotsClosed": false,
+            "full": 421,
+            "ok": true,
+            "challengeUnavailable": false
+          }
+        ],
+        "externalHttpsStatus": 200,
+        "configurationAndArchivePreserved": true
+      },
+      "website": {
+        "uuid": "xmi5kr2gqlnho6cunn3antor",
+        "deployment": "qeamkrubfwkcitmruqpegji6",
+        "queuedAt": "2026-10-28T07:35:20.997161+00:00",
+        "previousImageId": "sha256:b0f81f355c9c7ee74a04e7c1e35955ce19197d8e63b6e1db89fa1a29edb1b49b",
+        "previousSourceImage": "xmi5kr2gqlnho6cunn3antor:898e5e4744c595d1cdfe4cdf48348ecf271140b2",
+        "accepted": true,
+        "acceptedAt": "2026-10-28T07:38:08.535302+00:00",
+        "imageId": "sha256:f973d5cadc0e55bf257df3305eb6f28fbe6e8d63e0ce48f3d7d9d4641510071f",
+        "checks": [
+          {
+            "path": "/",
+            "status": 200,
+            "noindex": true,
+            "robotsClosed": false,
+            "challengeUnavailable": false
+          },
+          {
+            "path": "/api/v1/health",
+            "status": 200,
+            "noindex": false,
+            "robotsClosed": false,
+            "full": 421,
+            "ok": true,
+            "challengeUnavailable": false
+          },
+          {
+            "path": "/robots.txt",
+            "status": 200,
+            "noindex": true,
+            "robotsClosed": true,
+            "challengeUnavailable": false
+          },
+          {
+            "path": "/forgot-password",
+            "status": 200,
+            "noindex": true,
+            "robotsClosed": false,
+            "challengeUnavailable": false
+          }
+        ],
+        "externalHttpsStatus": 200,
+        "configurationAndArchivePreserved": true
+      }
+    },
+    "finishedAt": "2026-10-28T07:38:08.992431+00:00",
+    "accepted": true,
+    "indexing": false,
+    "preview": false,
+    "wholePlatformLaunchAccepted": false
+  },
+  "localNativeBrowser": {
+    "observedOn": "2026-10-28",
+    "environment": "loopback development only",
+    "publicTestingKey": "Official Cloudflare always-pass visible test key; no private test secret configured",
+    "screens": [
+      {
+        "viewportWidth": 320,
+        "widgetMode": "compact",
+        "providerSuccessVisible": true,
+        "fitsForm": true
+      },
+      {
+        "viewportWidth": 375,
+        "widgetMode": "flexible",
+        "providerSuccessVisible": true,
+        "fitsForm": true
+      }
+    ],
+    "screenshotsInspectedPrivately": true,
+    "deviceToolbarReset": true,
+    "localTabClosed": true,
+    "localProcessStopped": true,
+    "formSubmitted": false
+  },
+  "diagnosticCorrection": "The temporary helper initially expected Basic Auth on API readiness. Read-only checks proved the existing contract: API readiness200, anonymous Admin401, all three browser apps Basic401. Only the helper expectation changed; security settings were unchanged.",
+  "automaticApprovalReview": "First main merge request was rejected on stale draft/gate state. Fresh GitHub draft=false/mergeable=true, six green jobs and the four-app staging receipt were obtained; the reviewed retry succeeded. No bypass or protection change.",
+  "indexingEnabled": false,
+  "previewEnabled": false,
+  "wholePlatformLaunchAccepted": false,
+  "remaining": [
+    "Owner MFA and authenticated staff/card stories",
+    "Live business-email delivery, feedback and role-mailbox acceptance",
+    "Legal, offsite/PITR/alerts and full performance/device acceptance",
+    "Historical expired-mail operational warning remains H24"
+  ],
+  "privacy": "No credentials, challenge tokens, request payloads or user identities are retained.",
+  "freshUntil": "2026-10-28T08:09:05.976628+00:00",
+  "cleanup": {
+    "cleanedAt": "2026-10-28T07:57:57.276318+00:00",
+    "removedNamedHandoffFiles": [
+      "psf-turnstile-connect.py",
+      "psf-turnstile-probe.py",
+      "psf-turnstile-rollout.py",
+      "psf-turnstile-release.mjs",
+      "psf-turnstile-configuration.json",
+      "psf-turnstile-rollout.json",
+      "psf-turnstile-negative-verification.json",
+      "psf-widget-release.py",
+      "psf-widget-release-staging-40546520e1c743a69235d067049a99d7c8a99560.json",
+      "psf-widget-release-production-fa499a86e0434ab059f93a13fc17573d081f254f.json",
+      "psf-widget-cleanup.py"
+    ],
+    "managedEnvFilesMode0600": true,
+    "liveScannerBindsPreserved": true,
+    "originalArchiveUnchanged": true,
+    "productionSource": "fa499a86e0434ab059f93a13fc17573d081f254f",
+    "stagingSource": "40546520e1c743a69235d067049a99d7c8a99560",
+    "serverJournal": "/root/backups/psf/deployment-20261027",
+    "runtimeOrBackupFilesRemoved": false,
+    "unrelatedWorkloadsTouched": false
+  },
+  "operationsSnapshot": {
+    "status": 503,
+    "ok": false,
+    "checkedAt": "2026-10-28T07:31:26.018Z",
+    "workers": [
+      {
+        "key": "public_search",
+        "state": "healthy",
+        "required": true
+      },
+      {
+        "key": "private_files",
+        "state": "healthy",
+        "required": true
+      },
+      {
+        "key": "account_exports",
+        "state": "healthy",
+        "required": true
+      },
+      {
+        "key": "email_outbox",
+        "state": "healthy",
+        "required": true
+      },
+      {
+        "key": "scheduled_publications",
+        "state": "healthy",
+        "required": true
+      },
+      {
+        "key": "scheduled_newsroom",
+        "state": "healthy",
+        "required": true
+      },
+      {
+        "key": "featured",
+        "state": "healthy",
+        "required": true
+      },
+      {
+        "key": "security_audit",
+        "state": "healthy",
+        "required": true
+      },
+      {
+        "key": "research_deadlines",
+        "state": "healthy",
+        "required": true
+      },
+      {
+        "key": "campaign_notices",
+        "state": "healthy",
+        "required": true
+      },
+      {
+        "key": "notification_digests",
+        "state": "healthy",
+        "required": true
+      },
+      {
+        "key": "editorial_reminders",
+        "state": "healthy",
+        "required": true
+      },
+      {
+        "key": "videos",
+        "state": "healthy",
+        "required": false
+      },
+      {
+        "key": "card_scan_aggregation",
+        "state": "healthy",
+        "required": true
+      },
+      {
+        "key": "retention",
+        "state": "healthy",
+        "required": true
+      }
+    ],
+    "queues": {
+      "failed_mail": 2,
+      "delayed_mail": 0,
+      "delayed_scans": 0,
+      "late_publications": 0
+    },
+    "monitorConfigured": true
+  },
+  "postDeploymentHttp": {
+    "observedAt": "2026-10-28T07:57:35Z",
+    "authority": "External HTTPS GET after deployment; subsequent cleanup separately rechecked accepted runtimes and original archive",
+    "forgotPassword": 200,
+    "apiReadiness": 200,
+    "archiveArticles": 421,
+    "anonymousAdminUsers": 401,
+    "verificationUnavailable": false,
+    "noindex": true,
+    "robotsDisallowAll": true
+  },
+  "verificationLimit": "Actual positive and replay UI acceptance preceded the layout-only source rollout; unchanged backend code and matching encrypted runtime keys were verified after rollout. No new post-rollout reset POST is claimed."
+}

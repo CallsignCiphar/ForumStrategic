@@ -49,7 +49,7 @@ jobs:
         run: python3 deploy/ci/source-boundary.py
       - name: Unit and release-control checks
         run: |
-          node --import ./backend/node_modules/tsx/dist/loader.mjs --test tests/ui-workflows.test.ts tests/platform-seo.test.ts
+          node --import ./backend/node_modules/tsx/dist/loader.mjs --test tests/ui-workflows.test.ts tests/platform-seo.test.ts tests/platform-launch-hardening.test.ts
           node --import ./backend/node_modules/tsx/dist/loader.mjs tests/platform-request-body.mts
           node --import ./backend/node_modules/tsx/dist/loader.mjs tests/platform-profile-live-preview.mts
           node --import ./backend/node_modules/tsx/dist/loader.mjs tests/platform-analytics-summary.mts

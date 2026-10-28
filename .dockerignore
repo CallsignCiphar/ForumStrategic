@@ -22,3 +22,7 @@ tests
 **/*.pyc
 .codex
 .agents
+
+# Private local browser sessions and generated visual QA
+.playwright-cli
+output/playwright

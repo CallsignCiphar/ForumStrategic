@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "projectId": "psf",
+  "environment": "production",
+  "observedAt": "2026-10-28T14:26:29+00:00",
+  "freshUntil": "2026-10-28T14:36:29+00:00",
+  "authority": "Logged-in Resend UI; pinned SSH; native Coolify models/deployment; real HTTPS signature tests; private database/worker probe",
+  "confidence": "high_for_config_and_scoped_signature_checks",
+  "scope": "Signed delivery feedback activation only; not real-message delivery or whole-platform launch acceptance",
+  "source": {
+    "allFourProductionApps": "fa499a86e0434ab059f93a13fc17573d081f254f",
+    "sourceChanged": false,
+    "otherApplicationsQueued": false
+  },
+  "provider": {
+    "webhookId": "eaa96f0a-e258-42e0-9378-297df2c56fcb",
+    "endpoint": "https://api.forumstrategic.com/v1/webhooks/resend",
+    "enabled": true,
+    "events": [
+      "email.sent",
+      "email.delivered",
+      "email.delivery_delayed",
+      "email.failed",
+      "email.bounced",
+      "email.complained",
+      "email.suppressed",
+      "suppression.added",
+      "suppression.removed"
+    ],
+    "openTrackingEnabled": false,
+    "clickTrackingEnabled": false
+  },
+  "credential": {
+    "encryptedAtRest": true,
+    "runtimeOnly": true,
+    "buildCopies": 0,
+    "previewCopies": 0,
+    "shared": false,
+    "otherEnvironmentRowsPreserved": true,
+    "managedEnvMode": "0600 root:root",
+    "plaintextSecretFoundInDeploymentLogs": false
+  },
+  "deployment": {
+    "application": "ctj9wg3yas0wrrlvdzswzk6y",
+    "id": "niaw5lava9mlzsj2vlyyewad",
+    "status": "finished",
+    "finishedAt": "2026-10-28T13:53:59+00:00",
+    "container": "ctj9wg3yas0wrrlvdzswzk6y-135231037783",
+    "commit": "fa499a86e0434ab059f93a13fc17573d081f254f",
+    "healthy": true
+  },
+  "signatureChecks": {
+    "observedAt": "2026-10-28T14:01:51+00:00",
+    "authority": "Actual HTTPS endpoint signed with the encrypted native runtime value; ignored connection-check envelope",
+    "validSignedCanary": {
+      "status": 200,
+      "received": true,
+      "ignored": true
+    },
+    "missingSignature": 400,
+    "wrongSignature": 400,
+    "tamperedBody": 400,
+    "timestampOlderThan601Seconds": 400,
+    "timestampMoreThan601SecondsAhead": 400,
+    "unsupportedMedia": 415,
+    "bodyOver64KiB": 413,
+    "eventStored": false,
+    "emailSent": false,
+    "actualProviderDeliveryEventAccepted": false
+  },
+  "dataPreservation": {
+    "before": "2026-10-28T13:51:29.269Z",
+    "after": "2026-10-28T14:25:34.800Z",
+    "usersBefore": 4,
+    "usersAfter": 4,
+    "postsBefore": 421,
+    "postsAfter": 421,
+    "archiveRowsBefore": 421,
+    "archiveRowsAfter": 421,
+    "archiveFullRowMd5Before": "1bdddf91750a7720cadaa3e437ffb8a9",
+    "archiveFullRowMd5After": "1bdddf91750a7720cadaa3e437ffb8a9",
+    "projection": "md5(string_agg(row_to_json(p)::text,'' order by p.id)), source=archive",
+    "seedResetImportOrArchiveRewrite": false,
+    "historicalMailReplayedDeletedOrAcknowledged": false
+  },
+  "runtimeSnapshot": {
+    "observedAt": "2026-10-28T14:25:34.800Z",
+    "feedbackConfigured": true,
+    "healthyWorkers": 15,
+    "operationsStatus": 503,
+    "reasonCode": "two_historical_expired_mail_failures",
+    "queues": {
+      "failed_mail": 2,
+      "delayed_mail": 0,
+      "delayed_scans": 0,
+      "late_publications": 0
+    }
+  },
+  "guardrails": {
+    "indexingEnabled": false,
+    "previewEnabled": false,
+    "directCoolifyAutoDeploy": false,
+    "automaticReleaseEnabled": false,
+    "coolifyPublicApiEnabled": false,
+    "newEmailsSent": 0,
+    "productionQaAccountsCreated": 0,
+    "passwordOrMfaChanged": false
+  },
+  "cleanup": {
+    "temporaryContainerHelperPathsAbsent": 4,
+    "namedTemporaryHostHandoffsAbsent": 7,
+    "namedTemporaryLocalHandoffsAbsent": 8,
+    "plaintextSigningHandoffsRemoved": true,
+    "productionDataVolumesBackupsAndScannerBindsPreserved": true
+  },
+  "remaining": [
+    "Actual provider callbacks linked to a normally authorised outgoing message, plus bounce/complaint/suppression-removal acceptance",
+    "Actual signup/reset/invitation/public-form delivery acceptance",
+    "Monitored role inboxes, provider DPA and mailbox retention decisions",
+    "H24 deliberate expired-mail review after protected deployment of the new tool"
+  ],
+  "sources": [
+    "https://resend.com/docs/webhooks/event-types",
+    "https://resend.com/docs/webhooks/verify-webhooks-requests"
+  ],
+  "privacy": "Metadata, booleans and data-integrity digests only. No signing key, credentials, recipient, message content, raw headers or provider payload retained here. This is a dated receipt, not continuous monitoring."
+}

@@ -28,7 +28,7 @@ try{
  const status=await operationsStatus();eq(status.jobs.length,15);yes(!status.jobs.some(j=>j.key===key));yes(!JSON.stringify(status).includes('DATABASE_URL'));yes(Object.values(status.queues).every(n=>Number.isInteger(n)&&Number(n)>=0));
  // The monitor endpoint stays private even when maintenance is enabled.
  await http('/health/jobs',404);await http('/health/jobs',404,'bad');
- const env=await fs.readFile('/tmp/psf-mail-feedback.env','utf8'),secret=env.split('\n').find(l=>l.startsWith('OPS_HEALTH_TOKEN='))?.split('=')[1];yes(secret&&secret.length>=32);
+ const env=await fs.readFile(process.env.PSF_OPERATIONS_ENV_FILE||'/tmp/psf-mail-feedback.env','utf8'),secret=env.split('\n').find(l=>l.startsWith('OPS_HEALTH_TOKEN='))?.split('=')[1];yes(secret&&secret.length>=32);
  const probe=await fetch('http://127.0.0.1:4000/v1/health/jobs',{headers:{Authorization:'Bearer '+secret}});yes([200,503].includes(probe.status));eq(probe.headers.get('cache-control'),'private, no-store');eq(probe.headers.get('referrer-policy'),'no-referrer');const monitored=await probe.json();eq(monitored.jobs.length,15);yes(!JSON.stringify(monitored).includes(secret!));
  await http('/admin/settings/operations',401);for(const kind of ['ordinary','custom','no_mfa'])await http('/admin/settings/operations',403,(await account(kind)).token);
  const admin=await account('super');eq((await http('/admin/settings/operations',200,admin.token)).data.jobs.length,15);

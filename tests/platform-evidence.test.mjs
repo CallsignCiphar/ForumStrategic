@@ -55,11 +55,14 @@ test('reconciled functional modules cannot silently remove their release gates',
 
 test('critical journey claims retain their reviewed source, evidence and ancestor binding',()=>{
  const manifest=json('journey-evidence.json');assert.equal(manifest.schemaVersion,1);assert.equal(manifest.projectId,'psf');
- assert.deepEqual(manifest.journeys.map(j=>j.id).sort(),['administration.advertising-campaign','administration.overview-export','identity.application-writing-sample','identity.card-verification','identity.invitation','identity.password-reset','identity.signup','publication.browse-and-sign-in','publication.failure-recovery','publication.policy-reading','publication.public-enquiry','research.prepare-submission']);
+ assert.deepEqual(manifest.journeys.map(j=>j.id).sort(),['administration.advertising-campaign', 'administration.overview-export', 'identity.application-writing-sample', 'identity.card-verification', 'identity.invitation', 'identity.password-reset', 'identity.signup', 'operations.expired-email-review', 'publication.browse-and-sign-in', 'publication.failure-recovery', 'publication.navigation', 'publication.policy-reading', 'publication.public-enquiry', 'research.prepare-submission']);
  for(const file of [...manifest.sourceFiles,...manifest.evidence]){evidenceExists(root,file.path);assert.equal(createHash('sha256').update(readFileSync(resolve(root,file.path))).digest('hex'),file.sha256,file.path);}
  const digest=manifest.reviewedDigest;delete manifest.reviewedDigest;
  const canonical=value=>Array.isArray(value)?value.map(canonical):value&&typeof value==='object'?Object.fromEntries(Object.keys(value).sort().map(k=>[k,canonical(value[k])])):value;
  assert.equal(createHash('sha256').update(JSON.stringify(canonical(manifest))).digest('hex'),digest);
  execFileSync('git',['merge-base','--is-ancestor',manifest.baseRevision,'HEAD'],{cwd:root,stdio:'pipe'});
- assert(manifest.journeys.every(j=>j.production.status!=='healthy'),'Local verification cannot approve the undeployed replacement');
+ assert(manifest.journeys.every(j=>j.production.status!=='healthy'),'Scoped local verification cannot approve all production journeys');
+ assert.equal(manifest.signals.find(s=>s.id==='operations.reviewed-expired-mail').readinessUse,'informational');
+ assert(manifest.signals.every(s=>s.owner&&s.unit&&s.probe&&s.runbook&&s.freshnessBudgetSeconds>0&&s.privacy==='metadata_only'));
+ assert(manifest.journeys.filter(j=>['publication.navigation','operations.expired-email-review'].includes(j.id)).every(j=>j.localVerification.observedAt&&j.localVerification.freshUntil&&j.production.reasonCode==='new_source_not_deployed'));
 });

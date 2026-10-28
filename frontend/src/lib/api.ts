@@ -26,6 +26,8 @@ async function get<T>(path: string, revalidate: number, tags: string[] = []): Pr
 
 /** Typed client for the PSF API. The same endpoints serve a future mobile app. */
 export const api = {
+  topicDirectory:()=>get<import("@psf/contracts").PublicNavigationSummary>("/v1/navigation?previews=3",0),
+  navigation:()=>get<import("@psf/contracts").PublicNavigationSummary>("/v1/navigation",0),
   discovery:()=>get<import('@psf/contracts').PublicDiscovery>('/v1/discovery',0),
   share:(kind:import('@psf/contracts').ShareCardKind,slug:string)=>get<import('@psf/contracts').PublicShareCard>('/v1/share/'+kind+'/'+encodeURIComponent(slug),0),
   author:(slug:string,q:Record<string,string>={})=>get<import("@psf/contracts").PublicAuthorProfile>("/v1/authors/"+encodeURIComponent(slug)+"?"+new URLSearchParams(q),0),

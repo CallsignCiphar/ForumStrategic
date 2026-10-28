@@ -1829,7 +1829,7 @@
     },
     {
       "path": "docs/LEGAL-COMPLIANCE.md",
-      "sha256": "b1042163b5b96b907c1c98f143df4ae51a255dce7ed9a92462b15c1cac240217"
+      "sha256": "7eb64eac3e2bdbfcd4fe77aacc7a879387ff89c7c3d54fbad34b18a510f63a61"
     },
     {
       "path": "docs/RELEASE.md",
@@ -1837,7 +1837,7 @@
     },
     {
       "path": "docs/STATUS.md",
-      "sha256": "695d0f89c14c1e5321a45ee992cf9a8285732d5ce85b8c1aa9eace9751de06e6"
+      "sha256": "a9845661b489db7ce44bdcd45de9c6a61a336f87dd359e6ae3df20299fb7b98b"
     },
     {
       "path": "frontend/src/app/(auth)/layout.tsx",
@@ -1945,7 +1945,7 @@
     },
     {
       "path": "docs/DEPLOYMENT.md",
-      "sha256": "a8fe7cb8d25d28e5bf80c6f5415a48c18162ca235e4d3f5b2e9ab9c467239455"
+      "sha256": "fe33a124dc5519c55d4f7438b70f1c9959c31e801f5340a48c28f365c2c2697d"
     },
     {
       "path": "docs/platform-v1/OWNER-DECISIONS.md",
@@ -2263,11 +2263,11 @@
     },
     {
       "path": "docs/LEGAL-COMPLIANCE.md",
-      "sha256": "b1042163b5b96b907c1c98f143df4ae51a255dce7ed9a92462b15c1cac240217"
+      "sha256": "7eb64eac3e2bdbfcd4fe77aacc7a879387ff89c7c3d54fbad34b18a510f63a61"
     },
     {
       "path": "docs/STATUS.md",
-      "sha256": "695d0f89c14c1e5321a45ee992cf9a8285732d5ce85b8c1aa9eace9751de06e6"
+      "sha256": "a9845661b489db7ce44bdcd45de9c6a61a336f87dd359e6ae3df20299fb7b98b"
     },
     {
       "path": "docs/RELEASE.md",
@@ -2319,17 +2319,17 @@
     },
     {
       "path": "docs/PRODUCTION-HANDOFF-2026-10-27.md",
-      "sha256": "257bcc4bf729a63136ee8db9c4ae5a5dbb0c4f8e8dccfa7a297bfc9532ab6606"
+      "sha256": "fb01386777a9d89627ceac92c187780f2a28a7ad0b8baea7e523b4024fe06d1a"
     },
     {
       "path": "docs/turnstile-verification-2026-10-28.json",
-      "sha256": "dff38b34e7405d1e0b06b1f8273c689082777088edf022bbc6727d4fd27c4e67"
+      "sha256": "afaad2bafb382145066e9af211396afc6070053f657665c012d4b9f9795a94db"
     }
   ],
   "privacy": "Historical local journey evidence contains no credentials, personal identities or raw telemetry. The separate legacy-production email checkpoint includes only public PSF mailbox addresses, configuration booleans and hashes of private proof; no recipient address, email content, key or raw headers. No new observatory collection or schedule.",
   "freshnessRule": "Expired or source-mismatched evidence is unknown. This static manifest is not a scheduled monitor.",
   "bindingMeaning": "Digest detects source/claim drift; it is not an authenticity signature. Trusted review, actual CI and production gates are separate.",
-  "updatedAt": "2026-10-28T06:46:32.270513+00:00",
+  "updatedAt": "2026-10-28T06:53:53.732565+00:00",
   "productionTechnicalDeployment": {
     "status": "verified",
     "commit": "898e5e4744c595d1cdfe4cdf48348ecf271140b2",
@@ -2342,15 +2342,15 @@
     "reasonCode": "two_historical_expired_mail_failures"
   },
   "productionChallengeActivation": {
-    "status": "partial",
+    "status": "verified",
     "configured": true,
     "evidence": "docs/turnstile-verification-2026-10-28.json",
-    "observedAt": "2026-10-28T06:46:32.270513+00:00",
-    "freshUntil": "2026-10-28T06:56:32.270513+00:00",
+    "observedAt": "2026-10-28T06:53:53.732565+00:00",
+    "freshUntil": "2026-10-28T07:03:53.732565+00:00",
     "authority": "Native encrypted configuration/runtime plus actual browser/backend positive, negative checks and separately identified isolated contracts",
     "positiveBackendAcceptance": true,
-    "realReplayAcceptance": false,
+    "realReplayAcceptance": true,
     "wholeJourneyAccepted": false
   },
-  "reviewedDigest": "d5a6b827afc154c3613081d2ebadeb88e38aacc24a0c606d515366c95bcd31a1"
+  "reviewedDigest": "5c2ea367df83e432b7c1b934948405bb3f314b6e06ddeaf14717c9a94c41c0e4"
 }

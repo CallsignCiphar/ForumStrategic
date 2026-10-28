@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "projectId": "psf",
   "environment": "production",
-  "observedAt": "2026-10-28T06:46:32.270513+00:00",
-  "freshUntil": "2026-10-28T06:56:32.270513+00:00",
+  "observedAt": "2026-10-28T06:53:53.732565+00:00",
+  "freshUntil": "2026-10-28T07:03:53.732565+00:00",
   "authority": "Pinned SSH native Coolify/runtime diagnostics; scoped local browser measurements; separately identified owner report",
-  "scope": "Production Turnstile provisioning, encrypted configuration, real browser/backend positive and actual negative tokens accepted; responsive source promotion and direct real-token replay acceptance remain separate",
+  "scope": "Production widget configuration, actual positive browser/backend verification, actual spent-token replay and negative validation accepted; responsive source promotion and full business-flow acceptance remain separate",
   "widget": {
     "name": "PSF Production",
     "createdOn": "2026-10-27",
@@ -195,6 +195,15 @@
       "viewportReset": true,
       "formSubmitted": false,
       "otherLocalFlows": "Signup page not accepted: isolated local API was intentionally not running."
+    },
+    "realTokenReplay": {
+      "status": "passed",
+      "authority": "Native Chrome Incognito DevTools Network UI; original captured forgot request HTTP200, its Resend action HTTP400",
+      "observedAt": "2026-10-28T06:53:53.732565+00:00",
+      "sameCapturedRequestResent": true,
+      "requestTokenReadCopiedOrSaved": false,
+      "responseBodyInterpretation": "HTTP400 observed; provider response/request payload not exported. No stronger specific error-body assertion is made.",
+      "manualCaptchaSolved": false
     }
   },
   "sourceChange": {
@@ -207,13 +216,12 @@
     "fourAppTypechecks": "passed",
     "actionHostnameSpentTokenAndOutageChecks": "Eight isolated child-process contract checks with mocked provider responses; not a real-token replay test",
     "validLiveTokenBackendAcceptance": true,
-    "realValidTokenReplayAcceptance": false,
+    "realValidTokenReplayAcceptance": true,
     "indexingEnabled": false,
     "previewEnabled": false,
     "accountOrEmailSideEffectsByAgent": false
   },
   "remaining": [
-    "Actual valid-token replay/provider acceptance beyond mocked contract",
     "Responsive source CI and production promotion",
     "Owner MFA/authenticated Admin/cards, delivery/webhook/mailboxes, legal, full device/performance and operations gates remain separate"
   ],

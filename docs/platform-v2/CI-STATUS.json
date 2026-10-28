@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-10-28T23:44:12.594460+00:00",
+  "repository": "yaseenayub97/ForumStrategic",
+  "pullRequest": 26,
+  "branch": "Yaseen/v2-ui",
+  "observedRevision": "43f7697901c987079fb2645e82231a5ce9cc308d",
+  "status": "blocked-before-execution",
+  "runner": {
+    "id": 21,
+    "name": "psf-vps-rootless-01",
+    "status": "offline",
+    "busy": false,
+    "labels": [
+      "self-hosted",
+      "Linux",
+      "X64",
+      "psf-ci"
+    ]
+  },
+  "runs": [
+    {
+      "id": 40787996318,
+      "event": "push",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "id": 40788028207,
+      "event": "pull_request",
+      "status": "queued",
+      "conclusion": null
+    }
+  ],
+  "connectionChecks": {
+    "sshPort22": "timeout",
+    "websiteHead": "connection timeout",
+    "apiHead": "connection timeout",
+    "scope": "bounded read-only probes from the owner laptop; external page reader was also unable to retrieve the endpoints"
+  },
+  "productionChanged": false,
+  "infrastructureChanged": false,
+  "interpretation": [
+    "No substantive CI job has executed for the observed V2 revision; local verification is separate.",
+    "These read-only failures identify an unavailable worker/connectivity path, not a confirmed root cause or an authorisation to restart production.",
+    "The subsequent compatibility-accessibility/source follow-up requires its own current-source CI. No previous revision acceptance is borrowed."
+  ],
+  "nextAction": "Restore VPS/network and the existing isolated runner; require all six actual jobs on the exact latest source before any merge. No merge, deployment, paid workflow or indexing change is authorised."
+}

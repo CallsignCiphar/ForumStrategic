@@ -1942,7 +1942,7 @@
     },
     {
       "path": "docs/STATUS.md",
-      "sha256": "f503d615d9c553f65a7d92d9e92175d1f2f6328f9902306772e0080ea790a20f"
+      "sha256": "20b7966b911b1f380bd448d4625ceb018de5a1b9134551719165fcf286239f35"
     },
     {
       "path": "frontend/src/app/(auth)/layout.tsx",
@@ -2195,6 +2195,34 @@
     {
       "path": "frontend/src/components/home/TopicDesks.tsx",
       "sha256": "948ead1ae813f2f5eb11759c51e9bf8c551f62bbedf73704f1c98e63af0fd7da"
+    },
+    {
+      "path": "portal/src/app/(auth)/AuthFrame.tsx",
+      "sha256": "04a8e42522e3a9474a1f574f494db2fdb62c2e1a5d5bb18b8a8421a3209d1688"
+    },
+    {
+      "path": "portal/src/app/(auth)/login/page.tsx",
+      "sha256": "954cbc4c354c543b9a50803241657e8e6e6f473306ff71ac7b60ab48840a52a5"
+    },
+    {
+      "path": "portal/src/app/(auth)/forgot/page.tsx",
+      "sha256": "3051838f762975d8da5cecbd2315f4dbc6337fc408af6ef70f4c6945ad4ff442"
+    },
+    {
+      "path": "portal/src/app/(auth)/reset/page.tsx",
+      "sha256": "a5845eba6548551e3442a20ee11b0b99960ff8c82f7ead3a435ec96257a71ac5"
+    },
+    {
+      "path": "portal/src/app/(auth)/verify/page.tsx",
+      "sha256": "04713f1370044bb28c2ab615ef91f75e966af06b734b415ffa716d7fb2419e64"
+    },
+    {
+      "path": "cms/src/app/(auth)/login/page.tsx",
+      "sha256": "983ada5591e37f79f6fd5ce38e73ebeaaab3d6f528ea0ac820cd6ff417010290"
+    },
+    {
+      "path": "cms/src/app/cms.css",
+      "sha256": "fe9d26cd2aade680751a5a542a9c436bc119b42542854bc580140bf04a23014d"
     }
   ],
   "evidence": [
@@ -2504,7 +2532,7 @@
     },
     {
       "path": "docs/STATUS.md",
-      "sha256": "f503d615d9c553f65a7d92d9e92175d1f2f6328f9902306772e0080ea790a20f"
+      "sha256": "20b7966b911b1f380bd448d4625ceb018de5a1b9134551719165fcf286239f35"
     },
     {
       "path": "docs/RELEASE.md",
@@ -2640,7 +2668,7 @@
     },
     {
       "path": "docs/platform-v2/BROWSER-VERIFICATION.json",
-      "sha256": "5a49aa09a6b8986f35d0ffbf5950268acac357bfb6bdeb0475032c56d54ae4f4"
+      "sha256": "97f2bf9fb85edff91558db49d380d6dcbc1997917f218026662a592bf885a4f1"
     },
     {
       "path": "docs/platform-v2/COVERAGE.json",
@@ -2652,7 +2680,7 @@
     },
     {
       "path": "docs/platform-v2/LOCAL-REVIEW.md",
-      "sha256": "cafbc43e323387f2799c032a93f0f8b71a4b997f71e40836a4e0e9c3e7dcf3c4"
+      "sha256": "c27b0e32876231e0366150719470be68a7279c442e5e528bfd64d40ad8d66c5c"
     },
     {
       "path": "docs/platform-v2/PLAN.md",
@@ -2693,12 +2721,16 @@
     {
       "path": "docs/platform-v2/rich-editor-api-verification.json",
       "sha256": "6a517b7c8bcffc9d643662617bc1bc9f2b96bdce99ebb1b6c3455d3f459b4fb0"
+    },
+    {
+      "path": "docs/platform-v2/CI-STATUS.json",
+      "sha256": "4994d43c671518e16fdb6ef6803a8006dcaa6c236959d75ce249dcedc424762c"
     }
   ],
   "privacy": "Historical local journey evidence contains no credentials, personal identities or raw telemetry. The separate legacy-production email checkpoint includes only public PSF mailbox addresses, configuration booleans and hashes of private proof; no recipient address, email content, key or raw headers. No new observatory collection or schedule. New mail-review evidence contains no recipients, subjects, bodies, links, provider IDs or raw errors. Existing staff reasons remain in the private append-only audit; this manifest contains only bounded metadata. No new scheduled collection.",
   "freshnessRule": "Expired or source-mismatched evidence is unknown. This static manifest is not a scheduled monitor.",
   "bindingMeaning": "Digest detects source/claim drift; it is not an authenticity signature. Trusted review, actual CI and production gates are separate.",
-  "updatedAt": "2026-10-28T23:30:20.739188+00:00",
+  "updatedAt": "2026-10-28T23:47:50.296171+00:00",
   "productionTechnicalDeployment": {
     "status": "verified",
     "commit": "fa499a86e0434ab059f93a13fc17573d081f254f",
@@ -2727,8 +2759,8 @@
       "observedAt": "2026-10-28T07:38:08.992431+00:00"
     }
   },
-  "bindingReviewedAt": "2026-10-28T23:30:20.739188+00:00",
-  "bindingFreshUntil": "2026-10-29T00:30:20.739188+00:00",
+  "bindingReviewedAt": "2026-10-28T23:47:50.296171+00:00",
+  "bindingFreshUntil": "2026-10-29T00:47:50.296171+00:00",
   "signals": [
     {
       "owner": "PSF operator",
@@ -2859,7 +2891,7 @@
     ]
   },
   "v2LocalReconciliation": {
-    "observedAt": "2026-10-28T23:30:20.739188+00:00",
+    "observedAt": "2026-10-28T23:47:50.296171+00:00",
     "branch": "Yaseen/v2-ui",
     "baselineRevision": "276b07a2fa9c7a1f25bc1351e0b5d75e3a9c3b5c",
     "scope": "Reviewed V2 presentation/source binding with81 guarded API suites, scoped native browser stories, current build/type/payload controls and full archive preservation. Individual historical journey/provider/device/performance observations retain their original dates; no production journey is refreshed or approved.",
@@ -2879,5 +2911,5 @@
       "Current-source CI before any future merge"
     ]
   },
-  "reviewedDigest": "10e0cff301ed5fcbe269a3b9df38b850fea8ebd4c2bafe1221a18335bcab40c7"
+  "reviewedDigest": "9c4aedb7b10af4e7785f8639bddf8de966cfb9c7fe39558cfc0acd59fd7ecc40"
 }

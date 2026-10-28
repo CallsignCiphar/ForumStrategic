@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "observedAt": "2026-10-28T23:29:05.256332+00:00",
+  "observedAt": "2026-10-28T23:44:12.594460+00:00",
   "environment": "local built applications; native Chrome and in-app browser through CUA",
   "productionChanged": false,
   "sourceReferenceFrames": {
     "1280": 144,
     "390": 144
   },
-  "capturedLocalFrameCount": 235,
+  "capturedLocalFrameCount": 239,
   "sourceStateIdsWithNativeCapture": 107,
   "nativeStories": [
     {
@@ -168,6 +168,16 @@
         "Escape closes menu and returns focus to Open menu",
         "Clean preview contains preserved archive content after fixture cleanup"
       ]
+    },
+    {
+      "id": "compatibility-auth-entry",
+      "observedAt": "2026-10-28T23:42:08.343Z",
+      "checks": [
+        "Retained Portal auth renders a primary Sign in heading within a main landmark on desktop and phone",
+        "Retained CMS auth renders its staff sign-in heading and main landmark",
+        "Compatibility controls and colours follow V2; anonymous access stays at sign-in"
+      ],
+      "note": "No password was entered or changed, and existing legacy staff authentication was retained."
     }
   ],
   "frames": [
@@ -3724,6 +3734,66 @@
       },
       "observedAt": "2026-10-28T22:54:15.402Z",
       "sha256": "f6bf4db346ce55cdf4073ae60ebbfbf22d47accc79622e897fc42d3dabe8aaec",
+      "overflow": false,
+      "clippedButtonCandidates": []
+    },
+    {
+      "screen": "extra-legacy-cms",
+      "viewport": {
+        "height": 720,
+        "width": 1280
+      },
+      "document": {
+        "height": 720,
+        "width": 1280
+      },
+      "observedAt": "2026-10-28T23:46:05.334Z",
+      "sha256": "b0efa7674c7e77e98de2cd90d6aaed0074bb2a0499c01cde03871d98e94e9e23",
+      "overflow": false,
+      "clippedButtonCandidates": []
+    },
+    {
+      "screen": "extra-legacy-portal",
+      "viewport": {
+        "height": 720,
+        "width": 1280
+      },
+      "document": {
+        "height": 720,
+        "width": 1280
+      },
+      "observedAt": "2026-10-28T23:46:08.080Z",
+      "sha256": "17603a26baeefb96cd4ad5142150f5ee5601c8a852453bd54b0aa0d4e17d8606",
+      "overflow": false,
+      "clippedButtonCandidates": []
+    },
+    {
+      "screen": "extra-legacy-cms",
+      "viewport": {
+        "height": 844,
+        "width": 390
+      },
+      "document": {
+        "height": 844,
+        "width": 390
+      },
+      "observedAt": "2026-10-28T23:46:06.291Z",
+      "sha256": "aa2efb72cbcbee6918afbfa88eaec0a606854ccff06b110d8f05b844f00df549",
+      "overflow": false,
+      "clippedButtonCandidates": []
+    },
+    {
+      "screen": "extra-legacy-portal",
+      "viewport": {
+        "height": 844,
+        "width": 390
+      },
+      "document": {
+        "height": 844,
+        "width": 390
+      },
+      "observedAt": "2026-10-28T23:46:09.569Z",
+      "sha256": "05770c32180b988c83411ebb93055c6faec1742bd43feb776112d274d53d65ea",
       "overflow": false,
       "clippedButtonCandidates": []
     }

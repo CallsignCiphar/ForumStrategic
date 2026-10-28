@@ -1,6 +1,6 @@
 # Platform v1 CI, staging and release
 
-Current state —27October2026: the owner explicitly authorised production cutover on forumstrategic.com. PR6 is merged, exact-main898e5e4 passes all six CI jobs, and all four existing production apps are deployed and technically accepted. See [production handoff](PRODUCTION-HANDOFF-2026-10-27.md) and its separate data/recovery, HTTP, browser and payload receipts. Isolated staging remains available. Automatic release flags and direct Coolify auto-deploy remain off; owner MFA, providers, full browser/Lighthouse, legal and offsite/alerting acceptance are not claimed complete. Indexing and preview stay disabled.
+Current state —28October2026: the owner-authorised production cutover and subsequent Turnstile/layout release are complete. All four existing production apps run exact-mainfa499a86 after six-job CI40649578485 and same-tree four-app staging40546520 acceptance (PR17/18). Provider activation and real request/replay checks are scoped in H25; full business-email, owner MFA, legal/performance/offsite/operations acceptance remain separate. Automatic release flags/direct Coolify auto-deploy and indexing/preview remain off. See the production handoff and `turnstile-source-deployment-2026-10-28.json`.
 
 ## Owner-approved solo-maintainer GitHub policy — 25 October 2026
 

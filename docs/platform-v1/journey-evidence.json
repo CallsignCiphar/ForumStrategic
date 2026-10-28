@@ -1833,11 +1833,11 @@
     },
     {
       "path": "docs/RELEASE.md",
-      "sha256": "1d7ffccf0be0ba67335a8c344186225c8e8bcb63871dec0cc090b1a3417288fa"
+      "sha256": "f0ecfef446e47e1021ba1abfd3172486de05d523f857c425acaa05187b588378"
     },
     {
       "path": "docs/STATUS.md",
-      "sha256": "a9845661b489db7ce44bdcd45de9c6a61a336f87dd359e6ae3df20299fb7b98b"
+      "sha256": "a997646f68fcc393711c54a22ea75547a723fac8580f7fae321b971fdb22211f"
     },
     {
       "path": "frontend/src/app/(auth)/layout.tsx",
@@ -1945,7 +1945,7 @@
     },
     {
       "path": "docs/DEPLOYMENT.md",
-      "sha256": "fe33a124dc5519c55d4f7438b70f1c9959c31e801f5340a48c28f365c2c2697d"
+      "sha256": "972d526b56b0d1b9a6243b76a5281146fd441358566b3cfe2b7d4b92b7aee6db"
     },
     {
       "path": "docs/platform-v1/OWNER-DECISIONS.md",
@@ -2267,11 +2267,11 @@
     },
     {
       "path": "docs/STATUS.md",
-      "sha256": "a9845661b489db7ce44bdcd45de9c6a61a336f87dd359e6ae3df20299fb7b98b"
+      "sha256": "a997646f68fcc393711c54a22ea75547a723fac8580f7fae321b971fdb22211f"
     },
     {
       "path": "docs/RELEASE.md",
-      "sha256": "1d7ffccf0be0ba67335a8c344186225c8e8bcb63871dec0cc090b1a3417288fa"
+      "sha256": "f0ecfef446e47e1021ba1abfd3172486de05d523f857c425acaa05187b588378"
     },
     {
       "path": "docs/platform-v1/independent-ci-verification.json",
@@ -2319,24 +2319,28 @@
     },
     {
       "path": "docs/PRODUCTION-HANDOFF-2026-10-27.md",
-      "sha256": "fb01386777a9d89627ceac92c187780f2a28a7ad0b8baea7e523b4024fe06d1a"
+      "sha256": "f6331d9ffad59fa4438268dbcdbf755457e6182d1887e728ce8ea16f9ef38495"
     },
     {
       "path": "docs/turnstile-verification-2026-10-28.json",
-      "sha256": "afaad2bafb382145066e9af211396afc6070053f657665c012d4b9f9795a94db"
+      "sha256": "5250cfe015f76aef81046bfbf4600039c3a07c465061b98ffa2cee3667582607"
+    },
+    {
+      "path": "docs/turnstile-source-deployment-2026-10-28.json",
+      "sha256": "659d5fd49fb04eed94950cf9f32520589aa2f087e1ebd37c747637a4e6e262b5"
     }
   ],
   "privacy": "Historical local journey evidence contains no credentials, personal identities or raw telemetry. The separate legacy-production email checkpoint includes only public PSF mailbox addresses, configuration booleans and hashes of private proof; no recipient address, email content, key or raw headers. No new observatory collection or schedule.",
   "freshnessRule": "Expired or source-mismatched evidence is unknown. This static manifest is not a scheduled monitor.",
   "bindingMeaning": "Digest detects source/claim drift; it is not an authenticity signature. Trusted review, actual CI and production gates are separate.",
-  "updatedAt": "2026-10-28T06:53:53.732565+00:00",
+  "updatedAt": "2026-10-28T07:59:05.976628+00:00",
   "productionTechnicalDeployment": {
     "status": "verified",
-    "commit": "898e5e4744c595d1cdfe4cdf48348ecf271140b2",
-    "observedAt": "2026-10-27T14:48:37.442781+00:00",
-    "freshUntil": "2026-10-27T14:58:37.442797+00:00",
-    "authority": "Installed runtime/external HTTP and scoped browser evidence",
-    "evidence": "docs/production-deployment-verification-2026-10-27.json",
+    "commit": "fa499a86e0434ab059f93a13fc17573d081f254f",
+    "observedAt": "2026-10-28T07:59:05.976628+00:00",
+    "freshUntil": "2026-10-28T08:09:05.976628+00:00",
+    "authority": "Native exact-source four-app rollout and fresh external readiness/noindex/Admin-denial checks",
+    "evidence": "docs/turnstile-source-deployment-2026-10-28.json",
     "wholePlatformLaunchAccepted": false,
     "aggregateOperationsHealth": "degraded",
     "reasonCode": "two_historical_expired_mail_failures"
@@ -2350,7 +2354,13 @@
     "authority": "Native encrypted configuration/runtime plus actual browser/backend positive, negative checks and separately identified isolated contracts",
     "positiveBackendAcceptance": true,
     "realReplayAcceptance": true,
-    "wholeJourneyAccepted": false
+    "wholeJourneyAccepted": false,
+    "sourceRelease": {
+      "status": "accepted",
+      "commit": "fa499a86e0434ab059f93a13fc17573d081f254f",
+      "evidence": "docs/turnstile-source-deployment-2026-10-28.json",
+      "observedAt": "2026-10-28T07:38:08.992431+00:00"
+    }
   },
-  "reviewedDigest": "5c2ea367df83e432b7c1b934948405bb3f314b6e06ddeaf14717c9a94c41c0e4"
+  "reviewedDigest": "633862682f0e3abf2d6cc9c018d9450e8c0a114f20b7d5ea719bde92230baa5e"
 }

@@ -711,9 +711,12 @@
         "seo-lighthouse-snapshot.json",
         "seo-ci-verification.json",
         "independent-browser-performance-verification.json",
-        "launch-hardening-verification-2026-10-28.json"
+        "launch-hardening-verification-2026-10-28.json",
+        "LAUNCH-ACCEPTANCE-2026-10-28.md",
+        "cross-engine-verification-2026-10-28.json",
+        "staging-performance-verification-2026-10-28.json"
       ],
-      "remaining": "28October: scoped WCAG/responsive/keyboard checks and initial-payload budgets pass; local full-HTTP medians improved substantially after compact fresh projections. These are not a measured Lighthouse LCP or field INP claim. Three-run HTTPS staging performance, retained-session Safari and physical-device/assistive acceptance remain; historical23October LCP2.9–3.5s stays unaccepted."
+      "remaining": "H28: manual configured HTTPS three-run gate passes on staging79325229 with LCP medians1.861–2.178s and all performance/accessibility/console/nine-SEO thresholds; WebKit/Firefox add390 public assertions. Historical local checkpoint retained separately. Native retained-session Safari, physical-device/assistive, field and remaining human/provider source acceptance remain."
     },
     {
       "id": "Q04",
@@ -800,9 +803,16 @@
         "../solo-maintainer-verification-2026-10-25.json",
         "solo-bootstrap-reconciliation-2026-10-25.json",
         "launch-hardening-verification-2026-10-28.json",
-        "launch-hardening-ci-verification-2026-10-28.json"
+        "launch-hardening-ci-verification-2026-10-28.json",
+        "LAUNCH-ACCEPTANCE-2026-10-28.md",
+        "cross-engine-verification-2026-10-28.json",
+        "staging-performance-verification-2026-10-28.json",
+        "ci-availability-2026-10-28.json",
+        "self-hosted-ci-preparation-2026-10-28.json",
+        "self-hosted-ci-isolation-2026-10-28.json",
+        "../manual-ci-policy-2026-10-28.json"
       ],
-      "remaining": "Technical staging and production cutovers through H23/H25 are complete; latest production applicationfa499a86 has six-job CI and same-tree staging proof. The owner confirmed production MFA/login. The28October launch-hardening branch implementationc145ac0 passed six PR20 CI jobs; follow-up head CI, staged acceptance and any subsequent rollout remain separate. Automatic release flags and indexing/preview remain off."
+      "remaining": "PR20/head4be0d31 and staging79325229 retain their scoped six-job and four-app/HTTPS lab acceptance (H28). The owner-approved existing-VPS rootless worker now passes39 real isolation/build checks and10 guard tests, and repository-only runner21 is online. The new routing must pass all six actual required jobs and land through protected staging/main PRs before the hosted-minute bottleneck is resolved. Full authenticated/provider/native-device/operations, supported production approval and any production promotion remain separate; indexing/preview/automatic releases stay off. H31: owner chose GitHub Free/private with manual all-job/source/base verification because native private protections are unavailable. New guard/policy source must pass actual CI before PR merges."
     },
     {
       "id": "Q08",
@@ -825,9 +835,12 @@
         "remaining-auth-media-frames-verification.json",
         "auth-media-browser-cleanup-verification.json",
         "independent-browser-performance-verification.json",
-        "launch-hardening-verification-2026-10-28.json"
+        "launch-hardening-verification-2026-10-28.json",
+        "LAUNCH-ACCEPTANCE-2026-10-28.md",
+        "cross-engine-verification-2026-10-28.json",
+        "staging-performance-verification-2026-10-28.json"
       ],
-      "remaining": "28October reconciles current deployment/provider/MFA/progress records and removes the obsolete catalogue-driven menu code. Raw archive/machine-reader exports and legacy Portal/CMS remain live dependencies and are retained. Owned local fixture cleanup preserves exact original users/posts/archive. Final legacy retirement still requires verified cutover-specific acceptance."
+      "remaining": "H28 retains exact dated receipts, updates the current performance pointer, verifies same-source staging and cross-engine scope, removes named temporary native helpers/handoffs and restores original local API configuration. Archive exports and legacy Portal/CMS remain live dependencies. Final retirement and production code promotion still need their own accepted gates."
     },
     {
       "id": "E13",
@@ -842,6 +855,6 @@
       "remaining": "Field/control completion is accepted locally. Exact full-frame visual/state comparison, current final build receipt and whole-platform Q01–Q08 remain; no production rollout."
     }
   ],
-  "lastCheckpoint": "28 October2026 local launch hardening: compact fresh navigation and bounded Topics previews, auditable expired-mail review, responsive/keyboard/WCAG and API regressions, all four app builds/types, payload/security checks and exact fixture cleanup. Production remains fa499a86 (H25); the owner confirmed successful MFA/Admin login. Full provider/human source states, HTTPS performance/device/assistive, legal/content/offsite/PITR/alerts and the new protected release remain separate. Indexing, preview and automatic releases stay off. H27 now connects approved signed feedback on existing productionfa499a86 with ignored-canary signature proof, encrypted runtime-only scope, exact data preservation and cleanup. No real outgoing mail or provider-linked event acceptance. PR20 implementationc145ac0 passed all six CI jobs; follow-up source has separate gates.",
-  "updatedAt": "2026-10-28T14:28:35.931693+00:00"
+  "lastCheckpoint": "Production app sourcefa499a86 and all421 original articles remain live; H27 signed feedback is connected. Staging79325229 retains H28 exact-source/public/12-run lab acceptance. H30 owner-approved rootless VPS worker is installed and registered only to this repository;39 real isolation/build and10 local guard tests pass. Feature routing retains every required job; actual new CI/protected staging/main landing remain pending. No paid usage, production database, application deployment, indexing or automatic-release change. H31 records explicit Free/manual policy and the read-only merge guard; native enforcement is not claimed.",
+  "updatedAt": "2026-10-28T17:49:18.867695+00:00"
 }

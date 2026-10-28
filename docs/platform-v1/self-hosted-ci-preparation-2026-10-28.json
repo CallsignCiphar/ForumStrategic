@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "projectId": "psf",
+  "observedAt": "2026-10-28T16:48:53.843287+00:00",
+  "freshUntil": "2026-10-28T17:03:53.843462+00:00",
+  "authority": "Specific owner approval; pinned SSH; root-owned user-manager limits/sandbox;39 actual isolated worker checks; GitHub repository runner metadata",
+  "status": "partial",
+  "reasonCode": "required_self_hosted_ci_pending",
+  "scope": "Host isolation and repository-only registration verified; actual required CI and protected-branch landing remain pending",
+  "ownerChoice": "Use the existing VPS with restricted rootless worker, not another paid machine",
+  "host": {
+    "cpuCount": 6,
+    "memoryMiB": 11960,
+    "availableMemoryMiBAtInspection": 6085,
+    "freeDiskGiBApprox": 592,
+    "cgroupVersion": "2",
+    "rootfulDockerVersion": "29.8.1",
+    "existingContainersRunning": 29
+  },
+  "implementedLocally": [
+    "Scoped account/cgroup/firewall/filesystem preparation script",
+    "Bounded root-owned hook and rootless resource guards",
+    "Nine local runner boundary tests",
+    "Reviewable CI diff and rollback plan"
+  ],
+  "hostChangesApplied": {
+    "newUbuntuPackages": [
+      "uidmap",
+      "libsubid4",
+      "slirp4netns",
+      "libslirp0",
+      "fuse-overlayfs"
+    ],
+    "servicesOrContainersRestarted": "Only the newly created CI user manager/rootless daemon; no pre-existing production service/container",
+    "nonsecretPreparationFilesUploaded": 4,
+    "scopedWorkerServicesInstalled": true
+  },
+  "plannedLimits": {
+    "cpuCores": 2,
+    "memoryMaxGiB": 4,
+    "memoryHighGiB": 3,
+    "swapMaxBytes": 0,
+    "concurrentJobs": 1,
+    "minimumFreeDiskGiB": 40
+  },
+  "actualRunner": {
+    "accountCreated": true,
+    "uid": 1001,
+    "registered": true,
+    "id": 21,
+    "name": "psf-vps-rootless-01",
+    "repository": "yaseenayub97/ForumStrategic",
+    "observedStatus": "online",
+    "workflowRoutingChanged": "feature_branch_only",
+    "firewallInstalled": true,
+    "systemdInstalled": true,
+    "isolationVerified": true,
+    "ciAccepted": false
+  },
+  "tests": {
+    "runnerBoundaryTests": 10,
+    "runnerBoundaryPassed": 10,
+    "releaseControlTests": 8,
+    "releaseControlPassed": 8,
+    "shellSyntax": "passed",
+    "pythonSyntax": "passed",
+    "sourceBoundary": "passed",
+    "applicationTypechecks": "all four passed",
+    "proposedWorkflowYaml": "parses and preserves all required job identities; patch apply-check passes",
+    "actualIsolationChecks": 39,
+    "actualIsolationPassed": 39,
+    "realImageBuild": "passed",
+    "runnerVersion": "2.338.2"
+  },
+  "publicObservation": {
+    "apiHealthStatus": 200,
+    "articles": 421,
+    "fullArticles": 421,
+    "robotsStatus": 200,
+    "disallowAll": true
+  },
+  "githubObservedSettings": {
+    "repositoryPrivate": true,
+    "existingRunners": 0,
+    "forkPrWorkflows": false,
+    "forkWriteTokens": false,
+    "forkSecretSharing": false,
+    "workflowTokenPermissions": "read",
+    "actionsMayApprovePrs": false,
+    "settingsChanged": false
+  },
+  "approvalReview": {
+    "rootShell": "rejected; no persistent root shell entered",
+    "provisioning": "rejected pending reviewed scope, rollback and owner approval",
+    "workflowChange": "rejected before application; existing workflow untouched",
+    "resolution": "Owner explicitly approved the exact persistent worker and CI-routing plan; scoped provisioning then passed approval review"
+  },
+  "paidSettingsChanged": false,
+  "productionDeploymentChanged": false,
+  "databaseChanged": false,
+  "indexingEnabled": false,
+  "automaticReleaseEnabled": false,
+  "nextAction": "Run all six required CI jobs on registered runner21, then land routing through protected PRs; no CI bypass or automatic rollout",
+  "plan": "docs/SELF-HOSTED-CI-PLAN.md",
+  "privacy": "Bounded system/test metadata only; no tokens, application environment, account financial details or production data copied to the worker",
+  "preparationObservedAt": "2026-10-28T16:21:25.793613+00:00",
+  "ownerSpecificApprovalReceived": true,
+  "isolationEvidence": "docs/platform-v1/self-hosted-ci-isolation-2026-10-28.json"
+}

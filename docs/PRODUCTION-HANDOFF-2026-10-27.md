@@ -41,3 +41,12 @@ The owner MFA/login step is complete by direct confirmation. The current local l
 ## 28October signed delivery feedback follow-up
 
 The approved webhook is enabled. Its new signing secret is encrypted, API-runtime-only, absent from builds/preview/shared settings, and its temporary handoffs are removed. Only the API reloaded, on existingfa499a86; all four app sources and other settings are unchanged. The real HTTPS endpoint accepts the signed ignored canary and denies signature/media/size negatives. No message was sent and no event was stored. At14:25:34UTC all15 workers were healthy and the421 full-row archive digest/four accounts were unchanged; operations503 still reflects two historical expired messages. This configuration acceptance does not accept real provider-linked message delivery, the new local hardening source or the full launch. Receipt: `production-email-feedback-verification-2026-10-28.json`.
+
+## 28October candidate acceptance (H28)
+
+The latest hardening candidate is accepted on all four isolated staging apps at79325229 after both six-job head/merge CI runs, unchanged native all-resource preflight,18 new HTTPS boundary checks and12 passing configured lab audits. Median performance98–99/LCP1.861–2.178s, accessibility/best practices100 and CLS0; all nine technical SEO audits pass while indexing-off aggregate SEO69 remains explicit. WebKit/Firefox each pass195 additional assertions. Production application code remainsfa499a86; H27 signed feedback is live independently. Full authenticated/provider/native-device/recovery/legal acceptance and protected production promotion remain separate. Current report: `platform-v1/LAUNCH-ACCEPTANCE-2026-10-28.md`.
+
+
+## 28 October CI admission blocker (H29)
+
+Draft production promotion PR22 and evidence PR21 are prepared. Their latest recorded CI jobs did not start because GitHub’s account billing/spending gate refused them; the owner’s Actions budget shows Usage blocked. Earlier staging79325229 technical acceptance remains valid for its named source/scope. The owner selected a restricted self-hosted VPS worker (H30); its exact setup/routing still needs specific approval review and real required CI before promotion. No paid setting, protection, production source or indexing flag changed. `platform-v1/ci-availability-2026-10-28.json`.

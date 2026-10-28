@@ -809,9 +809,10 @@
         "staging-performance-verification-2026-10-28.json",
         "ci-availability-2026-10-28.json",
         "self-hosted-ci-preparation-2026-10-28.json",
-        "self-hosted-ci-isolation-2026-10-28.json"
+        "self-hosted-ci-isolation-2026-10-28.json",
+        "../manual-ci-policy-2026-10-28.json"
       ],
-      "remaining": "PR20/head4be0d31 and staging79325229 retain their scoped six-job and four-app/HTTPS lab acceptance (H28). The owner-approved existing-VPS rootless worker now passes39 real isolation/build checks and10 guard tests, and repository-only runner21 is online. The new routing must pass all six actual required jobs and land through protected staging/main PRs before the hosted-minute bottleneck is resolved. Full authenticated/provider/native-device/operations, supported production approval and any production promotion remain separate; indexing/preview/automatic releases stay off."
+      "remaining": "PR20/head4be0d31 and staging79325229 retain their scoped six-job and four-app/HTTPS lab acceptance (H28). The owner-approved existing-VPS rootless worker now passes39 real isolation/build checks and10 guard tests, and repository-only runner21 is online. The new routing must pass all six actual required jobs and land through protected staging/main PRs before the hosted-minute bottleneck is resolved. Full authenticated/provider/native-device/operations, supported production approval and any production promotion remain separate; indexing/preview/automatic releases stay off. H31: owner chose GitHub Free/private with manual all-job/source/base verification because native private protections are unavailable. New guard/policy source must pass actual CI before PR merges."
     },
     {
       "id": "Q08",
@@ -854,6 +855,6 @@
       "remaining": "Field/control completion is accepted locally. Exact full-frame visual/state comparison, current final build receipt and whole-platform Q01–Q08 remain; no production rollout."
     }
   ],
-  "lastCheckpoint": "Production app sourcefa499a86 and all421 original articles remain live; H27 signed feedback is connected. Staging79325229 retains H28 exact-source/public/12-run lab acceptance. H30 owner-approved rootless VPS worker is installed and registered only to this repository;39 real isolation/build and10 local guard tests pass. Feature routing retains every required job; actual new CI/protected staging/main landing remain pending. No paid usage, production database, application deployment, indexing or automatic-release change.",
-  "updatedAt": "2026-10-28T16:54:13.244914+00:00"
+  "lastCheckpoint": "Production app sourcefa499a86 and all421 original articles remain live; H27 signed feedback is connected. Staging79325229 retains H28 exact-source/public/12-run lab acceptance. H30 owner-approved rootless VPS worker is installed and registered only to this repository;39 real isolation/build and10 local guard tests pass. Feature routing retains every required job; actual new CI/protected staging/main landing remain pending. No paid usage, production database, application deployment, indexing or automatic-release change. H31 records explicit Free/manual policy and the read-only merge guard; native enforcement is not claimed.",
+  "updatedAt": "2026-10-28T17:49:18.867695+00:00"
 }

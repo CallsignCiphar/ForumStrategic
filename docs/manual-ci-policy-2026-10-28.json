@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "projectId": "psf",
+  "observedAt": "2026-10-28T17:49:18.867695+00:00",
+  "freshUntil": "2026-10-28T18:04:18.868881+00:00",
+  "authority": "Explicit owner reply approving GitHub Free/manual CI; actual GitHub branch/protection API responses; executable guard tests",
+  "status": "approved_owner_policy",
+  "ownerDecision": "Approve GitHub Free with manual CI verification",
+  "decisionPersistsUntilSuperseded": true,
+  "scope": "Repository governance only; no native enforcement, app permissions or release automation change",
+  "providerObservation": {
+    "mainProtected": false,
+    "stagingProtected": false,
+    "storedRequiredContext": "PSF required checks",
+    "protectionApiStatus": 403,
+    "reason": "Private repository protection requires a supported paid plan; no billing/visibility/settings changed"
+  },
+  "manualPolicy": {
+    "pullRequestsRequiredByProcess": true,
+    "pushAndPrRunsVerified": true,
+    "executedJobsRequired": 6,
+    "expectedRunnerId": 21,
+    "sourceAndBaseRechecked": true,
+    "maxCiAgeHours": 24,
+    "mergeIsSeparateAction": true,
+    "githubEnforcesThis": false
+  },
+  "tests": {
+    "units": 4,
+    "passed": 4,
+    "includes": "missing/failed/skipped jobs or substantive steps, wrong runner/fork/public repo, draft/moved head/base and stale runs"
+  },
+  "runtimeCiForNewGuard": "pending",
+  "paidSettingsChanged": false,
+  "repositoryMadePublic": false,
+  "indexingEnabled": false,
+  "automaticReleaseEnabled": false
+}

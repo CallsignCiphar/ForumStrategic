@@ -137,3 +137,7 @@ References: https://docs.github.com/en/actions/concepts/runners/self-hosted-runn
 ```
 
 Live verification checkpoint: self-hosted-ci-isolation-2026-10-28.json records39 actual checks after the final sandbox correction. Runner21 was observed online/idle in GitHub before routing. No paid setting, branch protection, app image, database, production Docker socket or release automation flag changed. All real required jobs and protected merges remain the next acceptance steps.
+
+## Owner-approved Free/manual policy after live provider inspection
+
+GitHub reports both branches protected:false and refuses private protection reads with403. The owner explicitly chose Free/private and manual CI verification. H31/AGENTS.md supersede the old native-enforcement wording. The read-only merge guard requires both actual source-matched CI events, all six jobs/substantive steps on runner21 and fresh/current head/base evidence; it cannot supply native GitHub enforcement and never merges. All references above to protected landing now mean the owner-approved verified PR process. No account billing or repository visibility changed.

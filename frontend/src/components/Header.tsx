@@ -27,7 +27,7 @@ export function Header({ logo,logoSrcSet,copy,nav, home = "/", date,siteName="Pa
   const [open, setOpen] = useState<string | null>(null);
   const [topic, setTopic] = useState<string | null>(null);
   const [mobile, setMobile] = useState(false);
-  const [mobileTop, setMobileTop] = useState(0);
+  const [menuTop, setMenuTop] = useState(0);
   const [mobileGroup, setMobileGroup] = useState<string | null>(null);
   const [returnTo, setReturnTo] = useState(pathname + (query ? "?" + query : ""));
   const [me, setMe] = useState<{ name: string } | null>(null);
@@ -36,7 +36,7 @@ export function Header({ logo,logoSrcSet,copy,nav, home = "/", date,siteName="Pa
   const searchRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const measureMobileTop = useCallback(() => Math.max(0, Math.ceil(headerRef.current?.getBoundingClientRect().bottom || 0)), []);
+  const measureMenuTop = useCallback(() => Math.max(0, Math.ceil(headerRef.current?.getBoundingClientRect().bottom || 0)), []);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const current = nav.find((g) => g.label === open);
   const selected = current?.columns?.find((c) => c.href === topic) || current?.columns?.[0];
@@ -47,9 +47,9 @@ export function Header({ logo,logoSrcSet,copy,nav, home = "/", date,siteName="Pa
     cancelTimer(); setOpen(null);
     if (restore) triggerRef.current?.focus();
   }, [cancelTimer]);
-  const show = (label: string) => { cancelTimer(); setOpen(label); };
+  const show = (label: string) => { cancelTimer(); setMenuTop(measureMenuTop()); setOpen(label); };
   const schedule = (label: string | null, delay: number) => {
-    cancelTimer(); timer.current = setTimeout(() => setOpen(label), delay);
+    cancelTimer(); timer.current = setTimeout(() => { if (label) setMenuTop(measureMenuTop()); setOpen(label); }, delay);
   };
   const closeMobile = () => { setMobile(false); toggleRef.current?.focus(); };
   const mouse = (e: React.PointerEvent) => e.pointerType === "mouse";
@@ -74,21 +74,30 @@ export function Header({ logo,logoSrcSet,copy,nav, home = "/", date,siteName="Pa
     document.addEventListener("keydown", key); document.addEventListener("pointerdown", outside); document.addEventListener("focusin", outside);
     return () => { document.removeEventListener("keydown", key); document.removeEventListener("pointerdown", outside); document.removeEventListener("focusin", outside); };
   }, [open, close]);
+  // Both desktop and mobile overlays follow the real sticky-header edge,
+  // including the utility bar, font/viewport changes and the scrolled position.
   useEffect(() => {
-    if (!mobile) return;
-    const main = document.querySelector("main"), footer = document.querySelector<HTMLElement>(".site-footer");
-    const oldMain = main?.inert, oldFooter = footer?.inert;
-    if (main) main.inert = true; if (footer) footer.inert = true;
-    document.documentElement.classList.add("menu-locked");
-    // The utility bar is still visible at tablet widths, so the menu must follow
-    // the actual sticky header edge rather than an assumed row height.
-    const positionMenu = () => setMobileTop(measureMobileTop());
+    if (!mobile && !open) return;
+    const positionMenu = () => setMenuTop(measureMenuTop());
     positionMenu();
     const observer = new ResizeObserver(positionMenu);
     if (headerRef.current) observer.observe(headerRef.current);
     window.addEventListener("resize", positionMenu);
     window.addEventListener("scroll", positionMenu, {passive:true});
     window.visualViewport?.addEventListener("resize", positionMenu);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", positionMenu);
+      window.removeEventListener("scroll", positionMenu);
+      window.visualViewport?.removeEventListener("resize", positionMenu);
+    };
+  }, [mobile, open, measureMenuTop]);
+  useEffect(() => {
+    if (!mobile) return;
+    const main = document.querySelector("main"), footer = document.querySelector<HTMLElement>(".site-footer");
+    const oldMain = main?.inert, oldFooter = footer?.inert;
+    if (main) main.inert = true; if (footer) footer.inert = true;
+    document.documentElement.classList.add("menu-locked");
     const frame = requestAnimationFrame(() => menuRef.current?.querySelector<HTMLButtonElement>(".mnav-search")?.focus());
     const key = (e: KeyboardEvent) => {
       if (e.key === "Escape") { e.preventDefault(); setMobile(false); toggleRef.current?.focus(); }
@@ -100,13 +109,11 @@ export function Header({ logo,logoSrcSet,copy,nav, home = "/", date,siteName="Pa
     };
     document.addEventListener("keydown", key);
     return () => {
-      cancelAnimationFrame(frame); observer.disconnect();
-      window.removeEventListener("resize", positionMenu); window.removeEventListener("scroll", positionMenu);
-      window.visualViewport?.removeEventListener("resize", positionMenu);
+      cancelAnimationFrame(frame);
       document.removeEventListener("keydown", key); document.documentElement.classList.remove("menu-locked");
       if (main) main.inert = !!oldMain; if (footer) footer.inert = !!oldFooter;
     };
-  }, [mobile, measureMobileTop]);
+  }, [mobile]);
   useEffect(() => {
     const media = matchMedia("(min-width: 1200px)");
     const resize = () => { setOpen(null); if (media.matches) { setMobile(false); setMobileGroup(null); } };
@@ -139,7 +146,7 @@ export function Header({ logo,logoSrcSet,copy,nav, home = "/", date,siteName="Pa
           <button ref={searchRef} className="icon-btn" type="button" aria-label="Search" onClick={() => { close(); setMobile(false); searchRef.current?.focus(); openSearch(); }}><Search size={20} strokeWidth={1.5} aria-hidden="true" /></button>
           {me ? <a className="hdr-signin hdr-me" href={destination("/portal")}><span className="hdr-avatar" aria-hidden="true">{me.name.split(/\s+/).map((n) => n[0]).slice(0, 2).join("")}</span>{copy?.dashboardLabel||'Dashboard'}</a> : <Link href={login} className="hdr-signin">{copy?.signInLabel||'Sign in'}</Link>}
           <Link href={destination("/join")} className="btn btn-primary hdr-sub">{copy?.writeLabel||'Write for PSF'}</Link>
-          <button ref={toggleRef} type="button" className="icon-btn hdr-toggle" aria-expanded={mobile} aria-controls="mobile-menu" aria-label={mobile ? "Close menu" : "Open menu"} onClick={() => { close(); if (!mobile) setMobileTop(measureMobileTop()); setMobile((v) => !v); }}>
+          <button ref={toggleRef} type="button" className="icon-btn hdr-toggle" aria-expanded={mobile} aria-controls="mobile-menu" aria-label={mobile ? "Close menu" : "Open menu"} onClick={() => { close(); if (!mobile) setMenuTop(measureMenuTop()); setMobile((v) => !v); }}>
             {mobile ? <X size={22} strokeWidth={1.5} /> : <Menu size={22} strokeWidth={1.5} />}
           </button>
         </div>
@@ -165,8 +172,8 @@ export function Header({ logo,logoSrcSet,copy,nav, home = "/", date,siteName="Pa
           <div className="mega-bottom"><div className="container"><Link href={current.href}>Browse all topics<ArrowRight size={16} strokeWidth={1.5} /></Link><Link href={destination("/global-watch")}>See coverage on Global Watch<Globe2 size={16} strokeWidth={1.5} /></Link></div></div>
         </> : <div className="container mega-grid"><ul className="mega-dropdown-list" role="list">{current.children?.map((c) => <li key={c.href}><Link href={c.href}><strong>{c.label}</strong>{c.description && <span>{c.description}</span>}</Link></li>)}</ul></div>)}
       </div>
-      <div className="mega-scrim" aria-hidden="true" data-open={!!current} onClick={() => close()} />
-      <div id="mobile-menu" ref={menuRef} className="mnav" data-open={mobile} style={{"--mobile-menu-top":mobileTop+"px"} as React.CSSProperties} inert={!mobile} onClick={(e) => { if ((e.target as HTMLElement).closest("a")) setMobile(false); }}>
+      <div className="mega-scrim" aria-hidden="true" data-open={!!current} style={{top:menuTop}} onClick={() => close()} />
+      <div id="mobile-menu" ref={menuRef} className="mnav" data-open={mobile} style={{"--mobile-menu-top":menuTop+"px"} as React.CSSProperties} inert={!mobile} onClick={(e) => { if ((e.target as HTMLElement).closest("a")) setMobile(false); }}>
         <nav className="container" aria-label="Mobile main">
           <button type="button" className="mnav-search" onClick={() => { setMobile(false); searchRef.current?.focus(); openSearch(); }}><Search size={20} strokeWidth={1.5} aria-hidden="true" />Search PSF</button>
           <ul role="list">{nav.map((g) => <li className="mnav-group" key={g.label}>

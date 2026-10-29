@@ -1,0 +1,483 @@
+{
+  "schemaVersion": 1,
+  "projectId": "psf",
+  "observedAt": "2026-10-29T11:11:08.919Z",
+  "freshUntil": "2026-10-29T11:21:08.919000+00:00",
+  "authority": "Owner-authorised release; actual GitHub CI/expected-head merges, unchanged guarded native Coolify rollout, deployed HTTPS/Lighthouse, encrypted scratch restore and post-release file/identity checks",
+  "confidence": "high",
+  "status": "technically_deployed",
+  "productionCommit": "ebb350ba76446d09f9d382e7a162e62aece1b64a",
+  "stagingCommit": "2fe1aceed1b9d7d6f351060a419b47541e28b5a2",
+  "acceptedGitTree": "16cb5102b26afd934969392db17d752ec8f63d34",
+  "preservedV1": {
+    "live": {
+      "branch": "Yaseen/v1-live-2026-10-29",
+      "commit": "fa499a86e0434ab059f93a13fc17573d081f254f"
+    },
+    "final": {
+      "branch": "Yaseen/v1-final-2026-10-29",
+      "commit": "276b07a2fa9c7a1f25bc1351e0b5d75e3a9c3b5c"
+    }
+  },
+  "ci": {
+    "staging": [
+      {
+        "event": "push",
+        "run": 40855001466,
+        "head": "2fe1aceed1b9d7d6f351060a419b47541e28b5a2",
+        "jobs": 6,
+        "runner": 21,
+        "conclusion": "success"
+      },
+      {
+        "event": "pull_request",
+        "run": 40855011133,
+        "head": "2fe1aceed1b9d7d6f351060a419b47541e28b5a2",
+        "jobs": 6,
+        "runner": 21,
+        "conclusion": "success"
+      }
+    ],
+    "main": [
+      {
+        "event": "push",
+        "run": 40859594475,
+        "head": "ebb350ba76446d09f9d382e7a162e62aece1b64a",
+        "jobs": 6,
+        "runner": 21,
+        "conclusion": "success"
+      }
+    ]
+  },
+  "pullRequests": {
+    "staging": 26,
+    "production": 22,
+    "manualExpectedHeadGuards": true,
+    "nativeBranchEnforcement": false
+  },
+  "deployments": {
+    "staging": [
+      {
+        "kind": "api",
+        "deployment": "7dyjowerzma1nkmmnhjzn3bz",
+        "commit": "2fe1aceed1b9d7d6f351060a419b47541e28b5a2",
+        "health": "healthy"
+      },
+      {
+        "kind": "portal",
+        "deployment": "nlytskodbut80cizt43cdhjd",
+        "commit": "2fe1aceed1b9d7d6f351060a419b47541e28b5a2",
+        "health": "healthy"
+      },
+      {
+        "kind": "cms",
+        "deployment": "kauzvqzaczl3hxgpsrshrvgq",
+        "commit": "2fe1aceed1b9d7d6f351060a419b47541e28b5a2",
+        "health": "healthy"
+      },
+      {
+        "kind": "website",
+        "deployment": "pidhcjnovebawhlb2cmib6gu",
+        "commit": "2fe1aceed1b9d7d6f351060a419b47541e28b5a2",
+        "health": "healthy"
+      }
+    ],
+    "production": [
+      {
+        "kind": "api",
+        "deployment": "otri1xy7a5neyoysr7tnpjqx",
+        "commit": "ebb350ba76446d09f9d382e7a162e62aece1b64a",
+        "health": "healthy"
+      },
+      {
+        "kind": "portal",
+        "deployment": "9qtemli6qqvzrwgis1ev8npp",
+        "commit": "ebb350ba76446d09f9d382e7a162e62aece1b64a",
+        "health": "healthy"
+      },
+      {
+        "kind": "cms",
+        "deployment": "omsuopsu3taichvqdtwkoav8",
+        "commit": "ebb350ba76446d09f9d382e7a162e62aece1b64a",
+        "health": "healthy"
+      },
+      {
+        "kind": "website",
+        "deployment": "st6gekclkeojv7sfrkyclggx",
+        "commit": "ebb350ba76446d09f9d382e7a162e62aece1b64a",
+        "health": "healthy"
+      }
+    ]
+  },
+  "productionOrigins": [
+    "https://www.forumstrategic.com",
+    "https://api.forumstrategic.com",
+    "https://portal.forumstrategic.com",
+    "https://cms.forumstrategic.com"
+  ],
+  "configuration": {
+    "allEightAppFingerprintsPreserved": true,
+    "productionDatabasePreserved": true,
+    "sessionAndProviderSecretsPreserved": true,
+    "articleMediaVolumesPreserved": true,
+    "allowIndexing": false,
+    "showPreview": false,
+    "automaticDeployment": false,
+    "externalCoolifyApiEnabled": false,
+    "transport": "Fixed-resource native compatibility adapter; unchanged release.mjs controller"
+  },
+  "preservation": {
+    "archiveRows": 421,
+    "originalAccountCount": 5,
+    "originalCredentialsMfaRolesUnchanged": true,
+    "migrationCount": 66,
+    "newMigrations": false,
+    "persistentFiles": 3222,
+    "fileInventorySha256": "0233ab16fa6709084f829d0d3b6a9be790b76feb7301ff9c5d502bd0cd3daebf",
+    "exactArticleMediaBytesUnchanged": true,
+    "productionSeedResetImportRestorePerformed": false
+  },
+  "recovery": {
+    "encryptedCheckpoint": "pre-v1-20261029T102516Z.tar.gz.enc",
+    "encryptedSha256": "361c98bd11b2897fd93d1baf0f255caa832a3100d56948ea930c995309506abf",
+    "encryptedBytes": 363192416,
+    "payloadFiles": 3223,
+    "consistentCapture": true,
+    "apiResumed": true,
+    "scratchDatabaseRestore": true,
+    "scratchNetwork": "none",
+    "scratchRemoved": true,
+    "restoredPrivileges": "t|f|f|f|f",
+    "retainedV1Images": 4,
+    "retainedImageArchiveSha256": "c37af42f000246357ebffc423c4cf06decc52f55087bcc23f352ccfe6a2e960b",
+    "keyStorage": "Private ignored0600 owner guide; no key in this receipt",
+    "offsite": false,
+    "pitr": false
+  },
+  "http": {
+    "staging": {
+      "observedAt": "2026-10-29T10:35:33.438Z",
+      "completedAt": "2026-10-29T10:37:58.250Z",
+      "checks": 1359,
+      "articles": 421,
+      "assets": 885,
+      "passed": true
+    },
+    "production": {
+      "observedAt": "2026-10-29T10:59:33.548Z",
+      "completedAt": "2026-10-29T11:01:57.391Z",
+      "checks": 1358,
+      "articles": 421,
+      "assets": 885,
+      "passed": true
+    }
+  },
+  "stagingPerformance": {
+    "source": "2fe1aceed1b9d7d6f351060a419b47541e28b5a2",
+    "measurements": 12,
+    "routes": [
+      {
+        "path": "/",
+        "runs": 3,
+        "performance": 1,
+        "accessibility": 1,
+        "bestPractices": 1,
+        "seo": 0.69,
+        "fcp": 1158.225,
+        "lcp": 1218.2583404541015,
+        "tbt": 0,
+        "cls": 0,
+        "console": 1,
+        "technicalSeo": 1,
+        "passed": true
+      },
+      {
+        "path": "/articles/the-story-of-the-blown-up-generation-2",
+        "runs": 3,
+        "performance": 1,
+        "accessibility": 1,
+        "bestPractices": 1,
+        "seo": 0.69,
+        "fcp": 1056.4718,
+        "lcp": 1056.4718,
+        "tbt": 1.5,
+        "cls": 0,
+        "console": 1,
+        "technicalSeo": 1,
+        "passed": true
+      },
+      {
+        "path": "/topics/defence",
+        "runs": 3,
+        "performance": 1,
+        "accessibility": 1,
+        "bestPractices": 1,
+        "seo": 0.69,
+        "fcp": 1134.5187386474609,
+        "lcp": 1214.9499070037841,
+        "tbt": 0,
+        "cls": 0,
+        "console": 1,
+        "technicalSeo": 1,
+        "passed": true
+      },
+      {
+        "path": "/global-watch",
+        "runs": 3,
+        "performance": 1,
+        "accessibility": 1,
+        "bestPractices": 1,
+        "seo": 0.69,
+        "fcp": 1071.2726,
+        "lcp": 1194.0450207580566,
+        "tbt": 77.73039627075195,
+        "cls": 0,
+        "console": 1,
+        "technicalSeo": 1,
+        "passed": true
+      }
+    ],
+    "payloadBudget": {
+      "checkedAt": "2026-10-29T10:36:57.917Z",
+      "passed": true,
+      "origin": "https://psf-website-test.103.73.102.158.sslip.io",
+      "checks": {
+        "articleJavaScript": {
+          "bytes": 162927,
+          "limitBytes": 170000,
+          "passed": true,
+          "legacyNomoduleExcluded": true,
+          "basis": "Document script references before interaction"
+        },
+        "globeGeometry": {
+          "bytes": 125919,
+          "limitBytes": 150000,
+          "passed": true
+        },
+        "initialHome": {
+          "geometryInlined": false,
+          "passed": true
+        }
+      },
+      "measurement": "Production HTTP resources compressed independently with gzip level9; initial modern-browser scripts. Local lab, not field INP/p75."
+    },
+    "indexingOffAggregateSeo": 0.69,
+    "fieldPerformanceClaim": false
+  },
+  "stagingPrivateRouteFollowup": {
+    "observedAt": "2026-10-29T10:58:59.286Z",
+    "environment": "staging",
+    "source": "2fe1aceed1b9d7d6f351060a419b47541e28b5a2",
+    "scope": "Additional direct source-resolved ID-card and contributor/editorial path denials; no product session or data writes",
+    "checks": [
+      {
+        "path": "/admin/id-cards",
+        "status": 307,
+        "loginRedirect": true
+      },
+      {
+        "path": "/admin/articles",
+        "status": 307,
+        "loginRedirect": true
+      },
+      {
+        "path": "/portal/articles",
+        "status": 307,
+        "loginRedirect": true
+      }
+    ],
+    "passed": true
+  },
+  "nativeBrowser": {
+    "schemaVersion": 1,
+    "observedAt": "2026-10-29T11:04:06.845Z",
+    "environment": "production",
+    "source": "ebb350ba76446d09f9d382e7a162e62aece1b64a",
+    "authority": "Actual live in-app browser controlled through CUA; screenshots and accessibility states inspected in this release turn",
+    "passed": true,
+    "frames": [
+      {
+        "screen": "home",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "inspected": true,
+        "horizontalOverflow": false
+      },
+      {
+        "screen": "home",
+        "viewport": {
+          "width": 375,
+          "height": 812
+        },
+        "inspected": true
+      },
+      {
+        "screen": "mobile-menu",
+        "viewport": {
+          "width": 375,
+          "height": 812
+        },
+        "inspected": true,
+        "bottomActions": [
+          "Close navigation",
+          "Sign in",
+          "Write for PSF"
+        ]
+      },
+      {
+        "screen": "research",
+        "viewport": {
+          "width": 375,
+          "height": 812
+        },
+        "inspected": true,
+        "horizontalOverflow": false,
+        "realMenuNavigation": true
+      },
+      {
+        "screen": "admin-sign-in",
+        "viewport": {
+          "width": 320,
+          "height": 740
+        },
+        "inspected": true,
+        "horizontalOverflow": false,
+        "anonymousAdminRedirect": "/sign-in?next=%2Fadmin"
+      }
+    ],
+    "optionalCookies": "Rejected through normal consent UI; saved choice feedback observed",
+    "consoleErrors": [],
+    "viewportRestored": true,
+    "liveTabLeftOpen": true,
+    "fullAuthenticatedOwnerStoryPerformed": false,
+    "scope": "Fresh real public rendering/navigation, phone menu actions and anonymous Admin boundary; stored credential/MFA/role preservation proved separately. Not physical-device/assistive or full owner/provider acceptance."
+  },
+  "operations": {
+    "state": "degraded",
+    "workers": [
+      {
+        "key": "public_search",
+        "state": "healthy",
+        "required": true
+      },
+      {
+        "key": "private_files",
+        "state": "healthy",
+        "required": true
+      },
+      {
+        "key": "account_exports",
+        "state": "healthy",
+        "required": true
+      },
+      {
+        "key": "email_outbox",
+        "state": "healthy",
+        "required": true
+      },
+      {
+        "key": "scheduled_publications",
+        "state": "healthy",
+        "required": true
+      },
+      {
+        "key": "scheduled_newsroom",
+        "state": "healthy",
+        "required": true
+      },
+      {
+        "key": "featured",
+        "state": "healthy",
+        "required": true
+      },
+      {
+        "key": "security_audit",
+        "state": "healthy",
+        "required": true
+      },
+      {
+        "key": "research_deadlines",
+        "state": "healthy",
+        "required": true
+      },
+      {
+        "key": "campaign_notices",
+        "state": "healthy",
+        "required": true
+      },
+      {
+        "key": "notification_digests",
+        "state": "healthy",
+        "required": true
+      },
+      {
+        "key": "editorial_reminders",
+        "state": "healthy",
+        "required": true
+      },
+      {
+        "key": "videos",
+        "state": "healthy",
+        "required": false
+      },
+      {
+        "key": "card_scan_aggregation",
+        "state": "healthy",
+        "required": true
+      },
+      {
+        "key": "retention",
+        "state": "healthy",
+        "required": true
+      }
+    ],
+    "beforeQueues": {
+      "failed_mail": 2,
+      "delayed_mail": 0,
+      "delayed_scans": 0,
+      "late_publications": 0
+    },
+    "afterQueues": {
+      "failed_mail": 2,
+      "delayed_mail": 0,
+      "delayed_scans": 0,
+      "late_publications": 0
+    },
+    "privateMonitorStatus": 503,
+    "reasonCode": "two_historical_expired_mail_failures",
+    "resolution": "Owner Super Admin investigation and deliberate review in Operations; no automatic acknowledgement or email replay",
+    "observedAt": "2026-10-29T11:11:08.919Z",
+    "freshUntil": "2026-10-29T11:21:08.919000+00:00"
+  },
+  "limits": [
+    "Technical source/deployment and scoped browser acceptance; not whole-platform launch sign-off",
+    "Historical human credentials/declarations, real-provider and physical-device/assistive observations keep their original dates",
+    "Prototype-only card identity/expiry/printed-number decisions remain separate",
+    "Offsite/PITR, recovery/alert contacts and legal/editorial/mailbox decisions remain owner-dependent"
+  ],
+  "privateJournal": "reviews/v2-release-2026-10-29; private reports excluded from Git/Docker",
+  "cleanup": {
+    "observedAt": "2026-10-29T11:07:54.026694+00:00",
+    "passed": true,
+    "scope": "Only this release's named compatibility helpers/runtime and private handoff copies",
+    "coolifyTemporaryHelpersRemoved": 4,
+    "rootTemporaryFilesRemoved": [
+      "node",
+      "release.mjs",
+      "release-driver.mjs",
+      "backup.py",
+      "capture_guard.py",
+      "recovery.py",
+      "postgres-restore-grants.sql"
+    ],
+    "handoffFilesRemoved": 20,
+    "handoffDirectoryRemoved": true,
+    "encryptedCheckpointRetained": true,
+    "privateRecoveryKeyRetained": true,
+    "v1ImageArchiveRetained": true,
+    "rootSanitizedReceiptsRetained": true,
+    "productionDataAndOtherProjectsTouched": false
+  }
+}

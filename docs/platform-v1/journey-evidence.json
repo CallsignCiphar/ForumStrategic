@@ -7,7 +7,7 @@
   "freshUntil": "2026-10-23T19:56:49.101502+00:00",
   "authority": "Current reviewed source/evidence binding, scoped local executable/native checks and exact implementation GitHub CI",
   "confidence": "high_for_stated_local_scope",
-  "scope": "23October exact implementation CI c740208 and current source/evidence binding. Per-journey timestamps are unchanged unless actually retested; LCP failure and Safari HTTPS acceptance remain explicit. No production monitor, full compliance or rollout approval. 25October documentation/provider checkpoint: the separate legacy-production email receipt does not accept or refresh any v1 journey. Historical local timestamps and blocked production statuses remain unchanged. The25October Zod patch is a source-only dependency follow-up with its own receipt; it does not refresh older browser/performance evidence. H20 records a separately verified GitHub review-policy change only; no historical local journey timestamp or production acceptance is refreshed. Bootstrap parent reconciliation is Git/source-only and retains byte-identical runtime/build/CI code; it does not refresh any local browser or production acceptance. 27October owner-authorised production technical cutover is separately verified on898e5e4. Production no longer reports replacement_not_deployed; remaining provider/MFA/browser/operations reasons are explicit. Historical local verification/performance timestamps and source-frame counts are not refreshed. The production aggregate remains degraded for two expired historical outbox failures; delivery is not whole-platform launch acceptance. 28October launch hardening rebinds reviewed current files and actual scoped local tests for compact navigation/Topics and expired-mail review. This does not refresh historical per-journey native/provider/production timestamps or approve a release. The owner directly confirmed production MFA/Admin access; full staff/card flows remain separately unaccepted. H27 adds separate production signed-feedback configuration/signature-canary evidence on existingfa499a86. It does not refresh or accept real-message/provider journeys, and no email was sent. H28 independently accepts PR20 final/merge CI and the exact four-app staging79325229 rollout,12 manual configured HTTPS lab audits and390 additional public WebKit/Firefox assertions. This does not refresh older native/provider/human production states or create an automated deployment event. H30 records the owner-selected existing-VPS CI preparation only. Local guard tests and host prerequisite installation do not establish configured isolation, actual self-hosted CI, release authority or refreshed production journey health. H30 exact approval is now received;39 live isolated worker checks and runner registration are verified. This does not accept real required CI or any protected release. H29–H31 now separately accept39 real worker checks, all six jobs for both push/PR events on final staging1161251/main-bootstrap83a1e86, actual manual merge preflights and branch routing merges. The CI-only main parent is reconciled without changing staging application/tests. Current/later commits still require their own CI. No historical journey/provider/browser timestamp or application deployment is refreshed. 29October H32 separately accepts the owner-authorised V2 technical release: identical staging/main trees, actual six-job CI,12 HTTPS mobile measurements, full public archive/media reads, encrypted scratch restore and unchanged production identity/file/config fingerprints. Historical per-journey local/provider/device/production snapshots retain their original dates and are explicitly historical; technical source delivery does not accept those full journeys. H24 remains degraded for two unchanged failed-email records.",
+  "scope": "23October exact implementation CI c740208 and current source/evidence binding. Per-journey timestamps are unchanged unless actually retested; LCP failure and Safari HTTPS acceptance remain explicit. No production monitor, full compliance or rollout approval. 25October documentation/provider checkpoint: the separate legacy-production email receipt does not accept or refresh any v1 journey. Historical local timestamps and blocked production statuses remain unchanged. The25October Zod patch is a source-only dependency follow-up with its own receipt; it does not refresh older browser/performance evidence. H20 records a separately verified GitHub review-policy change only; no historical local journey timestamp or production acceptance is refreshed. Bootstrap parent reconciliation is Git/source-only and retains byte-identical runtime/build/CI code; it does not refresh any local browser or production acceptance. 27October owner-authorised production technical cutover is separately verified on898e5e4. Production no longer reports replacement_not_deployed; remaining provider/MFA/browser/operations reasons are explicit. Historical local verification/performance timestamps and source-frame counts are not refreshed. The production aggregate remains degraded for two expired historical outbox failures; delivery is not whole-platform launch acceptance. 28October launch hardening rebinds reviewed current files and actual scoped local tests for compact navigation/Topics and expired-mail review. This does not refresh historical per-journey native/provider/production timestamps or approve a release. The owner directly confirmed production MFA/Admin access; full staff/card flows remain separately unaccepted. H27 adds separate production signed-feedback configuration/signature-canary evidence on existingfa499a86. It does not refresh or accept real-message/provider journeys, and no email was sent. H28 independently accepts PR20 final/merge CI and the exact four-app staging79325229 rollout,12 manual configured HTTPS lab audits and390 additional public WebKit/Firefox assertions. This does not refresh older native/provider/human production states or create an automated deployment event. H30 records the owner-selected existing-VPS CI preparation only. Local guard tests and host prerequisite installation do not establish configured isolation, actual self-hosted CI, release authority or refreshed production journey health. H30 exact approval is now received;39 live isolated worker checks and runner registration are verified. This does not accept real required CI or any protected release. H29–H31 now separately accept39 real worker checks, all six jobs for both push/PR events on final staging1161251/main-bootstrap83a1e86, actual manual merge preflights and branch routing merges. The CI-only main parent is reconciled without changing staging application/tests. Current/later commits still require their own CI. No historical journey/provider/browser timestamp or application deployment is refreshed. 29October H32 separately accepts the owner-authorised V2 technical release: identical staging/main trees, actual six-job CI,12 HTTPS mobile measurements, full public archive/media reads, encrypted scratch restore and unchanged production identity/file/config fingerprints. Historical per-journey local/provider/device/production snapshots retain their original dates and are explicitly historical; technical source delivery does not accept those full journeys. H24 remains degraded for two unchanged failed-email records. 30October V2 detail follow-up binds the13 scoped UI/interaction repairs and fresh81-suite local verification. New coverage and analytics journey observations are local only; older journey/provider/runtime timestamps and remaining H24 warnings are not refreshed. Release remains separately gated. 30October first-visit performance corrections and scoped local consent/reader/publication/policy regressions bound separately; initial staging performance failure retained and new release acceptance remains pending. No older journey/runtime observations are refreshed. 30October scoped contextual-ad transport correction, optimized build/types, real advertising API regressions and native phone Topic observation are bound separately. The second staging console failure is retained and no historical runtime/provider observation is refreshed.",
   "components": [
     {
       "id": "website",
@@ -837,6 +837,104 @@
         "downstream": "not_reached",
         "authority": "Local verification is not deployment evidence"
       }
+    },
+    {
+      "id": "publication.coverage",
+      "implementation": "implemented_locally",
+      "routeTemplates": [
+        "/",
+        "/global-watch",
+        "/v1/globe",
+        "/v1/globe/items",
+        "/v1/submissions/:id/actions",
+        "/v1/admin/publications/:id"
+      ],
+      "steps": [
+        {
+          "id": "draft-and-current-authority-checks",
+          "localStatus": "healthy"
+        },
+        {
+          "id": "published-confirmed-location-projection",
+          "localStatus": "healthy"
+        },
+        {
+          "id": "visible-refresh-and-immediate-filters",
+          "localStatus": "healthy"
+        },
+        {
+          "id": "reviewed-correction-and-withdrawal",
+          "localStatus": "healthy"
+        },
+        {
+          "id": "container-geometry-and-controls",
+          "localStatus": "healthy"
+        }
+      ],
+      "localVerification": {
+        "status": "healthy",
+        "observedAt": "2026-10-29T20:57:40.896622+00:00",
+        "freshUntil": "2026-10-30T20:57:40.896622+00:00",
+        "authority": "Real isolated optimized-build API suites, scoped native browser observations and meaningful unit checks",
+        "reasonCode": "scoped_local_checks_pass",
+        "evidence": [
+          "../platform-v2/DETAIL-VERIFICATION-2026-10-30.json",
+          "../platform-v2/DETAIL-AUDIT-2026-10-29.md"
+        ],
+        "limits": "Native fullscreen/physical-device/assistive/provider and final human declaration acceptance remain separate."
+      },
+      "production": {
+        "status": "unknown",
+        "reasonCode": "new_source_not_deployed",
+        "firstBreak": "unknown",
+        "downstream": "not_reached",
+        "authority": "Local source verification is not a production monitor or deployment receipt"
+      }
+    },
+    {
+      "id": "administration.analytics",
+      "implementation": "implemented_locally",
+      "routeTemplates": [
+        "/admin/analytics",
+        "/v1/admin/analytics"
+      ],
+      "steps": [
+        {
+          "id": "current-permission-and-mfa",
+          "localStatus": "healthy"
+        },
+        {
+          "id": "deterministic-pkt-calendar-snapshot",
+          "localStatus": "healthy"
+        },
+        {
+          "id": "stable-server-browser-date-label",
+          "localStatus": "healthy"
+        },
+        {
+          "id": "scoped-aggregate-and-export-regressions",
+          "localStatus": "healthy"
+        }
+      ],
+      "localVerification": {
+        "status": "healthy",
+        "observedAt": "2026-10-29T20:57:40.896622+00:00",
+        "freshUntil": "2026-10-30T20:57:40.896622+00:00",
+        "authority": "Real isolated optimized-build API suites, scoped native browser observations and meaningful unit checks",
+        "reasonCode": "scoped_local_checks_pass",
+        "evidence": [
+          "../platform-v2/DETAIL-VERIFICATION-2026-10-30.json",
+          "../platform-v2/DETAIL-AUDIT-2026-10-29.md"
+        ],
+        "limits": "Native fullscreen/physical-device/assistive/provider and final human declaration acceptance remain separate."
+      },
+      "production": {
+        "status": "unknown",
+        "reasonCode": "new_source_not_deployed",
+        "firstBreak": "unknown",
+        "downstream": "not_reached",
+        "authority": "Local source verification is not a production monitor or deployment receipt"
+      }
     }
   ],
   "sourceFiles": [
@@ -846,7 +944,7 @@
     },
     {
       "path": "backend/contracts/src/index.ts",
-      "sha256": "b3c9c113153cb8df98678071c6e01f33ff6f2ef343be4adf68e82437a195fc26"
+      "sha256": "156751ae2f57fa3ad3e533e01b02b114d31323cb73ec03e4668f3b4426822f09"
     },
     {
       "path": "backend/src/app/v1/admin/overview/export/route.ts",
@@ -978,7 +1076,7 @@
     },
     {
       "path": "frontend/src/app/(publication)/research/research.css",
-      "sha256": "22f3f6e93bc28abff037a2a0b3ed624a79f70cf1ac7f56b69a26ece3d4925b5a"
+      "sha256": "03d39d487e5de0c54af30bfe3ba3246e96146bac899903d2b29bea5b6993b4d2"
     },
     {
       "path": "frontend/src/app/(publication)/videos/page.tsx",
@@ -1034,7 +1132,7 @@
     },
     {
       "path": "frontend/src/components/PageParts.tsx",
-      "sha256": "92f9843cdd76176d8136213f51873e88169f5f8bab0e28149a6b1f8f401041a4"
+      "sha256": "89ac67148660ea103133f19d048e2939fdef7e5cdde9a32327a7ab8eaee6c964"
     },
     {
       "path": "frontend/src/components/PublicBrowse.tsx",
@@ -1046,7 +1144,7 @@
     },
     {
       "path": "frontend/src/components/PublicationShell.tsx",
-      "sha256": "ab552ae6569b9b4aadfcb56d3d045007edd0fa5a1810d9688efb353035600731"
+      "sha256": "ef61fc8c65d7d9459ef694edcd367225434f740aec47f18275b2d5c635e7fa22"
     },
     {
       "path": "frontend/src/components/ReportButton.tsx",
@@ -1178,11 +1276,11 @@
     },
     {
       "path": "frontend/src/styles/publication.css",
-      "sha256": "37028d402aeb33f88313c98b30272740889bd25c9996515c74ca331832178724"
+      "sha256": "d9b1e9b313d93ff13cfff831ade7b700675e31327c09ab18a05406f7e3a20d71"
     },
     {
       "path": "frontend/src/styles/reading.css",
-      "sha256": "456c0713b785f246f72a124b8f249c1a6ff172271d2ef4f21501beb00eefcfdb"
+      "sha256": "c8058e35ba3c960542ef83dff0f342430823a597bf80ea5b9815e9326c63ade6"
     },
     {
       "path": "frontend/src/styles/videos-social.css",
@@ -1234,7 +1332,7 @@
     },
     {
       "path": "tests/platform-evidence.test.mjs",
-      "sha256": "96cff039d17d5336ea28a3542fb7def96e4b808d22a0e6d644d23dd02ba7f0f3"
+      "sha256": "f6137a701ac37cc52510739daeb1c3fc2fa643c9e3ff728a0b4b91fb624fa4ed"
     },
     {
       "path": "tests/platform-id-cards-api.mts",
@@ -1258,7 +1356,7 @@
     },
     {
       "path": "tests/ui-workflows.test.ts",
-      "sha256": "ee9d58d2ed00591fbb137a0ea1aca97042b53cedd02a4e6cb94b6528f8677347"
+      "sha256": "ac5550eb5c05cc8c4f2c769fc5983d1561649b3df56a9530db0a90b9a66796ed"
     },
     {
       "path": "backend/src/app/v1/admin/analytics/export/route.ts",
@@ -1334,7 +1432,7 @@
     },
     {
       "path": "frontend/src/components/ArticleReader.tsx",
-      "sha256": "0bda9259e8d76d48adac66d400b1294f19e12ffe20a0b992ab7064803913a291"
+      "sha256": "5fae9db8027c635273b0c6ca2003ff34240e31d22087d495e8da2a6fe680dcdd"
     },
     {
       "path": "frontend/src/components/AuthorProfile.tsx",
@@ -1366,7 +1464,7 @@
     },
     {
       "path": "frontend/src/components/coverage/CoverageExplorer.tsx",
-      "sha256": "7bd49931274104cf89f94765b84c12ea035be3ab9eac1624ebe1cff8435271f0"
+      "sha256": "dc14530448945137e61dec8723a0778760c9b509b5d52b9b29c7492e3d140eac"
     },
     {
       "path": "frontend/src/components/info/InstitutionalPages.tsx",
@@ -1378,7 +1476,7 @@
     },
     {
       "path": "frontend/src/components/workspace/AnalyticsDashboard.tsx",
-      "sha256": "87f592c83a5b8c32d1e0605a0868e2937d7f99dab88e16ed3e59877286f4f9ae"
+      "sha256": "2b9a69c073b408c32168d8d58023599a0ad128c98d3188ae7f69a380c5e89979"
     },
     {
       "path": "frontend/src/components/workspace/ContributorReadership.tsx",
@@ -1410,7 +1508,7 @@
     },
     {
       "path": "frontend/src/components/workspace/TableViewControls.tsx",
-      "sha256": "1011660ade2e79d8720cb4075669ebd00c32d4b2b975235f7f8cc66e01d525cd"
+      "sha256": "d5a8661b1d49cfafb5b08bbb46e445498b26e8a9a1ca8754f8f2c1b5f267d4d5"
     },
     {
       "path": "frontend/src/components/workspace/UserBulkActions.tsx",
@@ -1462,7 +1560,7 @@
     },
     {
       "path": "frontend/src/styles/coverage.css",
-      "sha256": "68f32c4e3891df8f5577a94b9774e2364f1db26c4e7ca8ecdf86ee016512993c"
+      "sha256": "1b45f82f6fd3c7633366aebeba79945595e63d11b5ad3b1e13842e596257d53c"
     },
     {
       "path": "frontend/src/styles/editor.css",
@@ -1882,7 +1980,7 @@
     },
     {
       "path": "frontend/src/components/CookieConsent.tsx",
-      "sha256": "6091ea92da7ee9349117b32a7de3e586a0753e5a6416fef21cfc347b3002e4ff"
+      "sha256": "fc6bc28083130fa2b0a4a47e148417e1c4111d525462d6a97031a4e0d776e0d8"
     },
     {
       "path": "frontend/src/components/auth/Challenge.tsx",
@@ -1934,7 +2032,7 @@
     },
     {
       "path": "docs/LEGAL-COMPLIANCE.md",
-      "sha256": "328bb3e5c48247feb113fd9e5f1ad44f4e81bae227dc9d63f6ab4e64106093fe"
+      "sha256": "917c0c9644017931472722b13e6e7222c5a45cd7e2ea3a76c9c9003574039951"
     },
     {
       "path": "docs/RELEASE.md",
@@ -1942,7 +2040,7 @@
     },
     {
       "path": "docs/STATUS.md",
-      "sha256": "3982ef683b41306b6a7495adcd8687ca0b7e89fa78b276bdb63a481f70450c0b"
+      "sha256": "4fc73f06932db475fe1fe4db49c885492239ac9339247854e63a1560036682a4"
     },
     {
       "path": "frontend/src/app/(auth)/layout.tsx",
@@ -1950,7 +2048,7 @@
     },
     {
       "path": "frontend/src/app/(publication)/articles/[slug]/page.tsx",
-      "sha256": "2c03024423245ed0eedb2b9c5d14df3501d2692613a34ab132232136d5bd39db"
+      "sha256": "f64a47548474e1d09d9cfa6eec8aa866dabd7d07f52fc6ea1d8ec578b30c051c"
     },
     {
       "path": "frontend/src/app/(publication)/latest/page.tsx",
@@ -2026,7 +2124,7 @@
     },
     {
       "path": "frontend/src/app/(publication)/page.tsx",
-      "sha256": "bc79524e111fa495da636e1ef00a97ff62152c3124688550747949da14caf6a4"
+      "sha256": "2fc4ec2b01fb6f48dac8dae5449f28a8a353831f56f71c110a3db3db73629e50"
     },
     {
       "path": "frontend/src/components/coverage/CoverageGlobe.tsx",
@@ -2038,7 +2136,7 @@
     },
     {
       "path": "frontend/src/styles/home.css",
-      "sha256": "e3c9378538c527db032da4f295da677d2c0f8ee292edb75babbd5b5994c79c47"
+      "sha256": "6b96f9686ae405cb501085348a85cf9bbb78d3d09317266f84ef771ac038956a"
     },
     {
       "path": "tests/platform-advertising-api.mts",
@@ -2050,7 +2148,7 @@
     },
     {
       "path": "docs/DEPLOYMENT.md",
-      "sha256": "dd8305d31bf0c35f354b5837a76378546688b3e6ba228fea9f55fa64d848f0a6"
+      "sha256": "cbe4b2126870cb49b24db51530572a471ab432152faed3a5ec54540887903482"
     },
     {
       "path": "docs/platform-v1/OWNER-DECISIONS.md",
@@ -2239,6 +2337,66 @@
     {
       "path": "tests/platform-v2-document-controls.mts",
       "sha256": "48bdc870a677d453793ae659ef908427b6920c09a87e73b648f210817b5ec978"
+    },
+    {
+      "path": "backend/src/server/coverage.ts",
+      "sha256": "d6082cabfc8d6b7076bdaf8f9635581d1bd12e4e6bc0551aa1662dd2e3e196f5"
+    },
+    {
+      "path": "frontend/src/app/admin/analytics/page.tsx",
+      "sha256": "fd40e315bd82c982208cfad06c0cbd487ee1fc496698012f22295d690120c17d"
+    },
+    {
+      "path": "frontend/src/components/atlas/Globe.tsx",
+      "sha256": "3791fda87905be79fb26fa96f2e8f18530a5cd3a0040a84076e0c136986c991a"
+    },
+    {
+      "path": "frontend/src/components/atlas/globe-layout.ts",
+      "sha256": "0cd8750c9150e360b452f04e450c8df97acdfc7247678fbfae0116bb388d2f63"
+    },
+    {
+      "path": "frontend/src/components/coverage/CoverageDrawer.tsx",
+      "sha256": "d4264db3faeb7cd8e9f01081a01d6d218f2b856ef61931e420dd1d1e93f38594"
+    },
+    {
+      "path": "frontend/src/components/coverage/CoverageFilters.tsx",
+      "sha256": "0bdbf1cdf899efadad303cc733587d2fc3dd89ca2fe1e710646ea6c3e152430b"
+    },
+    {
+      "path": "frontend/src/components/coverage/useCoverageRefresh.ts",
+      "sha256": "296b461e62ae53521e2bc715849685c9032794440eb3e5b880e820b03cb532a3"
+    },
+    {
+      "path": "frontend/src/components/home/CoveragePreview.tsx",
+      "sha256": "f2d22f9096fca013cbbc828a1a851625406917d3bb3cdf57cacb23d8e18bb106"
+    },
+    {
+      "path": "frontend/src/lib/coverage.ts",
+      "sha256": "f9c4a1ebbdbcfad2a102381ac0d329cb8a675d11c68dfcfbc2561a28cc131754"
+    },
+    {
+      "path": "frontend/src/lib/format.ts",
+      "sha256": "407c914540245e4c52aa9d64e75f2b3172185c717d8902e5d0b05be47b9c84f8"
+    },
+    {
+      "path": "frontend/src/styles/coverage-admin.css",
+      "sha256": "19b3f3b8a26648fc87ec782c51a0bae814e4d6c27084817269135ba32ea31302"
+    },
+    {
+      "path": "frontend/src/styles/inbox.css",
+      "sha256": "6a54bb8178c4f376589c855359a17269b4ca1a2e7712ef88fbc38f5222ac47c5"
+    },
+    {
+      "path": "tests/platform-coverage-api.mts",
+      "sha256": "faa694fa51157cc78325395a07a9f9e7b4ec36d28c91305283fb9805166202d9"
+    },
+    {
+      "path": "tests/platform-coverage-lifecycle.mts",
+      "sha256": "47e490bd6f724f72b4cea0179ee9d796811346b12d7a20ce2e29f724c456faa6"
+    },
+    {
+      "path": "frontend/src/app/(publication)/topics/[topic]/page.tsx",
+      "sha256": "fc87416d7d10c4a2be497c6bb1d381558810b2f56ed8101c082b3ff04e1e4133"
     }
   ],
   "evidence": [
@@ -2544,11 +2702,11 @@
     },
     {
       "path": "docs/LEGAL-COMPLIANCE.md",
-      "sha256": "328bb3e5c48247feb113fd9e5f1ad44f4e81bae227dc9d63f6ab4e64106093fe"
+      "sha256": "917c0c9644017931472722b13e6e7222c5a45cd7e2ea3a76c9c9003574039951"
     },
     {
       "path": "docs/STATUS.md",
-      "sha256": "3982ef683b41306b6a7495adcd8687ca0b7e89fa78b276bdb63a481f70450c0b"
+      "sha256": "4fc73f06932db475fe1fe4db49c885492239ac9339247854e63a1560036682a4"
     },
     {
       "path": "docs/RELEASE.md",
@@ -2740,7 +2898,7 @@
     },
     {
       "path": "docs/platform-v2/CI-STATUS.json",
-      "sha256": "ed592b63c63569ce5ce1abf36e5f34350015d91296d03fb79342e9dc31d10253"
+      "sha256": "792bcb4b025c3e1aa71e37c65e4383bdaf34340f6dbc49341a10788be4a0fd82"
     },
     {
       "path": "docs/platform-v2/PARITY-RECHECK-2026-10-29.md",
@@ -2776,25 +2934,43 @@
     },
     {
       "path": "docs/platform-v2/NAVIGATION-OVERLAY-VERIFICATION-2026-10-29.json",
-      "sha256": "607363e75282187dc6a8058fdc42bd9f7ba4e70ddf2db8b5a22acfda23af7ef8"
+      "sha256": "18960f074ec60fe7c1740207efa73496674a152939d13352be6d4e9072bc8f17"
+    },
+    {
+      "path": "docs/platform-v2/NAVIGATION-RELEASE-VERIFICATION-2026-10-29.json",
+      "sha256": "9f2cd00ba13d061c8c921157187b5de9fd2531b83ac80ae70065ab9606938fc3"
+    },
+    {
+      "path": "docs/platform-v2/DETAIL-VERIFICATION-2026-10-30.json",
+      "sha256": "daa3a8f88118e7fff9873a8728bfdf6d0fb2d9947d8a6725b1e1165b3e75c8e1"
+    },
+    {
+      "path": "docs/platform-v2/DETAIL-AUDIT-2026-10-29.md",
+      "sha256": "ddcc3e6ca9dd1e11d2a00c352402167cde866a555715540f605ad56cc4133d01"
+    },
+    {
+      "path": "docs/platform-v2/DETAIL-PERFORMANCE-FOLLOWUP-2026-10-30.json",
+      "sha256": "ad40c09e66f0c0ea8b9f07bb692b04ff050d7d018b2807df5373bae77eecb867"
+    },
+    {
+      "path": "docs/platform-v2/DETAIL-AD-TRANSPORT-2026-10-30.json",
+      "sha256": "d3e021a9d0cb005dd98c50a131029efa8aa4f0b529184fd3c08f1458df3463c6"
     }
   ],
   "privacy": "Historical local journey evidence contains no credentials, personal identities or raw telemetry. The separate legacy-production email checkpoint includes only public PSF mailbox addresses, configuration booleans and hashes of private proof; no recipient address, email content, key or raw headers. No new observatory collection or schedule. New mail-review evidence contains no recipients, subjects, bodies, links, provider IDs or raw errors. Existing staff reasons remain in the private append-only audit; this manifest contains only bounded metadata. No new scheduled collection.",
   "freshnessRule": "Expired or source-mismatched evidence is unknown. This static manifest is not a scheduled monitor.",
   "bindingMeaning": "Digest detects source/claim drift; it is not an authenticity signature. Trusted review, actual CI and production gates are separate.",
-  "updatedAt": "2026-10-29T11:04:43.386478+00:00",
+  "updatedAt": "2026-10-29T22:44:52.456832+00:00",
   "productionTechnicalDeployment": {
     "status": "verified",
-    "commit": "ebb350ba76446d09f9d382e7a162e62aece1b64a",
-    "observedAt": "2026-10-29T11:04:43.386478+00:00",
-    "freshUntil": "2026-10-29T11:14:43.386478+00:00",
-    "authority": "Owner-authorised release; actual GitHub CI/expected-head merges, unchanged guarded native Coolify rollout, deployed HTTPS/Lighthouse, encrypted scratch restore and post-release file/identity checks",
-    "evidence": "docs/platform-v2/RELEASE-VERIFICATION-2026-10-29.json",
+    "commit": "41e7c2eafa709926a3f221eae0441623bf672756",
+    "observedAt": "2026-10-29T12:50:18.345Z",
+    "freshUntil": "2026-10-29T12:57:33.050000+00:00",
+    "authority": "Actual source CI/expected-head merges, unchanged ordered Coolify controller, isolated staging measurements, public HTTPS reads, native browser geometry and recovery/preservation receipts",
+    "evidence": "docs/platform-v2/NAVIGATION-RELEASE-VERIFICATION-2026-10-29.json",
     "wholePlatformLaunchAccepted": false,
     "aggregateOperationsHealth": "degraded",
-    "reasonCode": "two_historical_expired_mail_failures",
-    "runtimeHealthObservedAt": "2026-10-29T11:11:08.919Z",
-    "runtimeHealthFreshUntil": "2026-10-29T11:21:08.919000+00:00"
+    "reasonCode": "two_historical_expired_mail_failures"
   },
   "productionChallengeActivation": {
     "status": "verified",
@@ -2813,8 +2989,8 @@
       "observedAt": "2026-10-28T07:38:08.992431+00:00"
     }
   },
-  "bindingReviewedAt": "2026-10-29T11:04:43.386478+00:00",
-  "bindingFreshUntil": "2026-10-30T11:04:43.386478+00:00",
+  "bindingReviewedAt": "2026-10-29T22:44:52.456832+00:00",
+  "bindingFreshUntil": "2026-10-30T22:44:52.456832+00:00",
   "signals": [
     {
       "owner": "PSF operator",
@@ -2867,6 +3043,26 @@
       "id": "publication.navigation-parity",
       "unit": "mismatches",
       "probe": "tests/platform-launch-hardening-api.mts",
+      "freshnessBudgetSeconds": 86400,
+      "threshold": {
+        "failureAbove": 0
+      },
+      "evaluationWindow": "each source-bound release verification",
+      "readinessUse": "local_regression_only"
+    },
+    {
+      "owner": "PSF operator",
+      "environment": "isolated-local",
+      "privacy": "metadata_only",
+      "cardinalityBudget": "one series per stable signal/environment/release; no user, message or raw URL labels",
+      "collection": "existing endpoint/manual probes only; no new scheduler",
+      "expectedCadence": "Each source-bound release verification; browser refresh is not a production synthetic monitor",
+      "retention": "existing outbox/audit policies; no additional signal store",
+      "runbook": "docs/OPERATIONS.md",
+      "alertRoute": "owner must supply tested operator destination",
+      "id": "publication.coverage-lifecycle",
+      "unit": "mismatches",
+      "probe": "tests/platform-coverage-lifecycle.mts + tests/platform-coverage-api.mts",
       "freshnessBudgetSeconds": 86400,
       "threshold": {
         "failureAbove": 0
@@ -3000,6 +3196,19 @@
       "wholePlatformLaunchAccepted": false,
       "aggregateOperationsHealth": "degraded",
       "reasonCode": "two_historical_expired_mail_failures"
+    },
+    {
+      "status": "verified",
+      "commit": "ebb350ba76446d09f9d382e7a162e62aece1b64a",
+      "observedAt": "2026-10-29T11:04:43.386478+00:00",
+      "freshUntil": "2026-10-29T11:14:43.386478+00:00",
+      "authority": "Owner-authorised release; actual GitHub CI/expected-head merges, unchanged guarded native Coolify rollout, deployed HTTPS/Lighthouse, encrypted scratch restore and post-release file/identity checks",
+      "evidence": "docs/platform-v2/RELEASE-VERIFICATION-2026-10-29.json",
+      "wholePlatformLaunchAccepted": false,
+      "aggregateOperationsHealth": "degraded",
+      "reasonCode": "two_historical_expired_mail_failures",
+      "runtimeHealthObservedAt": "2026-10-29T11:11:08.919Z",
+      "runtimeHealthFreshUntil": "2026-10-29T11:21:08.919000+00:00"
     }
   ],
   "historicalJourneyProductionSnapshots": {
@@ -3008,7 +3217,7 @@
       "publication.navigation",
       "operations.expired-email-review"
     ],
-    "currentTechnicalDeployment": "ebb350ba76446d09f9d382e7a162e62aece1b64a",
+    "currentTechnicalDeployment": "41e7c2eafa709926a3f221eae0441623bf672756",
     "wholeJourneyReadinessAccepted": false
   },
   "publicCardIdentityDecision": {
@@ -3022,12 +3231,15 @@
     "scope": "Requirement clarification and focused parser evidence; no production/runtime/journey health timestamps refreshed"
   },
   "navigationOverlayCorrection": {
-    "observedAt": "2026-10-29T11:54:00.649560+00:00",
+    "observedAt": "2026-10-29T12:50:18.345Z",
     "authority": "Actual CUA screenshots, fresh accessibility states and read-only rendered-DOM geometry on the local production build; live defect reproduced separately",
     "localStatus": "verified",
-    "productionStatus": "previous_source_still_live",
+    "productionStatus": "verified_scoped",
     "evidence": "docs/platform-v2/NAVIGATION-OVERLAY-VERIFICATION-2026-10-29.json",
-    "scope": "Focused local navigation correction; does not refresh historical journey/provider or production health observations"
+    "scope": "Actual focused native navigation, exact-source CI, staging performance and guarded release preservation accepted; historical journey/provider health dates unchanged",
+    "productionCommit": "41e7c2eafa709926a3f221eae0441623bf672756",
+    "stagingCommit": "a0baea7113b641f239ec46446edfcd8fdbf75764",
+    "releaseEvidence": "docs/platform-v2/NAVIGATION-RELEASE-VERIFICATION-2026-10-29.json"
   },
-  "reviewedDigest": "bdc21678941616ab11fc1b9adfb04390f80061a65ecb370b07c0f1e818655c5e"
+  "reviewedDigest": "87f7be6e44606938c24aa5be20f39a66dd1a17bcab5161d4d711d4df3697e9d0"
 }

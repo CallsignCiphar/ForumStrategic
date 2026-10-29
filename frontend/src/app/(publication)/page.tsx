@@ -1,3 +1,4 @@
+import {preload} from "react-dom";
 import {AboutPreview} from '@/components/home/AboutPreview';
 import {TopicDesks} from '@/components/home/TopicDesks';
 import {sitePage,pageMetadata} from '@/lib/page-content';
@@ -24,6 +25,8 @@ export const revalidate = 120;
 export const generateMetadata=()=>pageMetadata('home');
 
 export default async function HomePage() {
+  // Discover the above-the-fold CSS hero before the stylesheet finishes loading.
+  preload("/brand/v2-hero.svg", {as:"image",fetchPriority:"high"});
   // Load independent public reads together to avoid a server waterfall.
   const [page, feed, coverage, newsroom, videos, social] = await Promise.all([
     sitePage('home'), api.home(), api.coverage().catch(()=>null),

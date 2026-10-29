@@ -1,3 +1,4 @@
+import {preload} from "react-dom";
 import {House} from "lucide-react";
 import { ReportCard } from "./ReportCard";
 import type { ArticleSummary } from "@psf/contracts";
@@ -54,6 +55,7 @@ export function PageHero({
   actions?: React.ReactNode;
   children?: React.ReactNode;
 }) {
+  preload("/brand/v2-contours.svg", {as:"image",fetchPriority:"high"});
   if (collection) return <section className="container collection-hero">
     <div className={"collection-hero-panel hero-tone-"+tone}>
     <Breadcrumbs items={crumbs} dark={tone==="dark"}/>

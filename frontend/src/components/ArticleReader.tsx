@@ -26,12 +26,12 @@ const slugId = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replac
 
 export async function ArticleReader({ article: a, canonicalPath, publicationKind = "article", label, extraTools, bodyIntro,preview=false,previewPublished=false }: { article: ArticleDetail; canonicalPath?: string; publicationKind?: "article" | "research" | "report"; label?: string; extraTools?: React.ReactNode; bodyIntro?: React.ReactNode;preview?:boolean;previewPublished?:boolean }) {
   const authors = a.publication?.authors.length ? a.publication.authors : [{name:a.author.name,profileSlug:a.author.slug}];
-  const [mostRead,more, authorFeed] = await Promise.all([api.mostRead().catch(()=>({items:[]})),
+  const [mostRead,more, authorFeed, profiles] = await Promise.all([api.mostRead().catch(()=>({items:[]})),
     preview?[]:api.related(a.slug).then(r=>r.items).catch(()=>[]),
     authors[0].profileSlug ? api.articles({author:authors[0].profileSlug,pageSize:8}).catch(()=>null) : null,
+    Promise.all(authors.map(author=>author.profileSlug?api.author(author.profileSlug).catch(()=>null):null)),
   ]);
   const authorMore = authorFeed?.items.filter(item=>!item.retraction&&item.slug!==a.slug&&!more.some(related=>related.slug===item.slug)).slice(0,3)||[];
-  const profiles=await Promise.all(authors.map(author=>author.profileSlug?api.author(author.profileSlug).catch(()=>null):null));
   const correction=a.corrections?.filter(note=>note.kind==="correction").at(-1);
   const correctionNotice=correction&&<section className="reader-correction-notice" aria-label="Correction notice"><p><strong>Correction, <time dateTime={correction.at}><PublicationDate value={correction.at}/></time>:</strong> {correction.text}</p><a href="#corrections">Read the correction record</a></section>;
   const mostReadSection=mostRead.items.some(item=>item.slug!==a.slug)&&<section className="reader-most-read"><h2>Most read this week</h2><ol>{mostRead.items.filter(item=>item.slug!==a.slug).slice(0,5).map(item=><li key={item.slug}><Link href={contentHref(item)}>{item.title}</Link></li>)}</ol></section>;

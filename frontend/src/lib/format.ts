@@ -22,3 +22,19 @@ const monthYearFmt = new Intl.DateTimeFormat("en-GB", { month: "long", year: "nu
 export function formatMonthYear(iso: string): string {
   return monthYearFmt.format(new Date(iso));
 }
+
+/** Stable date-only range text: ICU formatRange spacing varies between server and browser engines. */
+export function formatDateRange(from:string,to:string):string{
+ const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sept','Oct','Nov','Dec'];
+ const parts=(value:string)=>{
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(value))return null;
+  const date=new Date(value+'T12:00:00Z');
+  if(!Number.isFinite(date.getTime())||date.toISOString().slice(0,10)!==value)return null;
+  return {year:value.slice(0,4),month:months[Number(value.slice(5,7))-1],day:String(Number(value.slice(8,10)))};
+ };
+ const a=parts(from),b=parts(to);if(!a||!b)return from+' – '+to;
+ if(from===to)return `${a.day} ${a.month} ${a.year}`;
+ if(a.year===b.year&&a.month===b.month)return `${a.day} – ${b.day} ${b.month} ${b.year}`;
+ if(a.year===b.year)return `${a.day} ${a.month} – ${b.day} ${b.month} ${b.year}`;
+ return `${a.day} ${a.month} ${a.year} – ${b.day} ${b.month} ${b.year}`;
+}

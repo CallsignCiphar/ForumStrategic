@@ -1245,7 +1245,7 @@
         "V2-134"
       ],
       "difference": "Prototype cards include holder identity and expiry dates, and permit checking by a predictable printed card number. V1 stores card ID/designation/opaque verification token/status/scans; its public response deliberately withholds holder identity.",
-      "resolution": "Preserve current privacy and verification contract. Do not invent names, expiry policy or predictable lookup. A separate owner-approved card lifecycle/data scope would be needed for those additional fields."
+      "resolution": "Owner confirmed29October2026 that public ID-card verification must not display holder names or photos. The existing deployed page/API already enforce that restriction. Preserve the current card ID/designation/status/opaque-token contract. Expiry policy, private card-to-person association and predictable printed-number lookup remain separate decisions and are not authorised by this request."
     },
     {
       "id": "V2-D02",

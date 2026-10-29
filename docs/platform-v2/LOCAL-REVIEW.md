@@ -22,7 +22,7 @@ Native screenshot capture is not the same as individual visual acceptance. Some 
 
 ## Intentional prototype differences
 
-The prototype's card holder/name/photo association, expiry policy, public profile-to-card link and lookup by a printed card number are not existing V1 features. They require an agreed card data/lifecycle/privacy scope. V2 preserves the working opaque QR verification, activation/deactivation, first-scan edit lock, scan statistics and staff permissions; it does not invent identity or expiry data. Prototype-only people, counters, office details, social accounts and fake state controls are replaced with actual configured data or genuine empty states.
+The owner confirmed29October that public verification must exclude holder names and photos; the deployed page/API already do so. The prototype's expiry policy, private card-to-person association, public profile link and printed-number lookup are separate from that instruction and require an agreed card data/lifecycle/privacy scope. V2 preserves the working opaque QR verification, activation/deactivation, first-scan edit lock, scan statistics and staff permissions; it does not invent identity or expiry data. Prototype-only people, counters, office details, social accounts and fake state controls are replaced with actual configured data or genuine empty states.
 
 ## Next owner steps
 

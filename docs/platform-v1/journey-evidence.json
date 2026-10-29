@@ -1934,7 +1934,7 @@
     },
     {
       "path": "docs/LEGAL-COMPLIANCE.md",
-      "sha256": "db7fff2dd18b90006c23ba34124b7da4e8df840a4efcfdb2f8e410ccde9bd8fc"
+      "sha256": "328bb3e5c48247feb113fd9e5f1ad44f4e81bae227dc9d63f6ab4e64106093fe"
     },
     {
       "path": "docs/RELEASE.md",
@@ -1942,7 +1942,7 @@
     },
     {
       "path": "docs/STATUS.md",
-      "sha256": "1671c600c747d6c34b417b635aaea5963bfc30b6b366a8abdf5b49e4eb047531"
+      "sha256": "5ef2c6606b9fccc7065cb06ffbaf1893199543da5e171e7f251d999434797aed"
     },
     {
       "path": "frontend/src/app/(auth)/layout.tsx",
@@ -2544,11 +2544,11 @@
     },
     {
       "path": "docs/LEGAL-COMPLIANCE.md",
-      "sha256": "db7fff2dd18b90006c23ba34124b7da4e8df840a4efcfdb2f8e410ccde9bd8fc"
+      "sha256": "328bb3e5c48247feb113fd9e5f1ad44f4e81bae227dc9d63f6ab4e64106093fe"
     },
     {
       "path": "docs/STATUS.md",
-      "sha256": "1671c600c747d6c34b417b635aaea5963bfc30b6b366a8abdf5b49e4eb047531"
+      "sha256": "5ef2c6606b9fccc7065cb06ffbaf1893199543da5e171e7f251d999434797aed"
     },
     {
       "path": "docs/RELEASE.md",
@@ -2696,7 +2696,7 @@
     },
     {
       "path": "docs/platform-v2/LOCAL-REVIEW.md",
-      "sha256": "e83d8930c0ac8353e937581785a6c179ae15b3a603dc40050df3e712eab7095d"
+      "sha256": "66a7a3750979bbf8bccf72e75c6c3b94087d7cf3131a87713a46ac567a511cbe"
     },
     {
       "path": "docs/platform-v2/PLAN.md",
@@ -2704,7 +2704,7 @@
     },
     {
       "path": "docs/platform-v2/V1-FEATURE-PARITY.json",
-      "sha256": "8feb026eb846fcb55fa927fcb2ad419a434bcc5752821cf3838290a255fb1c6e"
+      "sha256": "bea6e245202b813f0b5a5dea7248aa12eaa5b71355ac54c15e9aa0a442a1dc3c"
     },
     {
       "path": "docs/platform-v2/activity-log-api-verification.json",
@@ -2769,6 +2769,10 @@
     {
       "path": "docs/platform-v2/RELEASE-VERIFICATION-2026-10-29.json",
       "sha256": "da4788a950a9b67b279ae83f8066ce870ea845026490636f402d047416c11d67"
+    },
+    {
+      "path": "docs/platform-v2/CARD-VERIFICATION-PRIVACY-2026-10-29.json",
+      "sha256": "ceeeb81c593095b5abfba66dfba381aff17eff3534d3cb4dbcd840dea129c184"
     }
   ],
   "privacy": "Historical local journey evidence contains no credentials, personal identities or raw telemetry. The separate legacy-production email checkpoint includes only public PSF mailbox addresses, configuration booleans and hashes of private proof; no recipient address, email content, key or raw headers. No new observatory collection or schedule. New mail-review evidence contains no recipients, subjects, bodies, links, provider IDs or raw errors. Existing staff reasons remain in the private append-only audit; this manifest contains only bounded metadata. No new scheduled collection.",
@@ -3003,5 +3007,15 @@
     "currentTechnicalDeployment": "ebb350ba76446d09f9d382e7a162e62aece1b64a",
     "wholeJourneyReadinessAccepted": false
   },
-  "reviewedDigest": "3b884c30c37ae9895e41b6a439a06c1953e09236b393d6015859d94314d78012"
+  "publicCardIdentityDecision": {
+    "observedAt": "2026-10-29T11:21:48.783660+00:00",
+    "authority": "Owner direct instruction",
+    "holderNamePublic": false,
+    "holderPhotoPublic": false,
+    "alreadyImplemented": true,
+    "source": "ebb350ba76446d09f9d382e7a162e62aece1b64a",
+    "evidence": "docs/platform-v2/CARD-VERIFICATION-PRIVACY-2026-10-29.json",
+    "scope": "Requirement clarification and focused parser evidence; no production/runtime/journey health timestamps refreshed"
+  },
+  "reviewedDigest": "91e20024cda637eeabdc5187c228cc1aa7c7e1c6695d27921825d31fe1ff8e71"
 }

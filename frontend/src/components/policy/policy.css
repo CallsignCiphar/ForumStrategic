@@ -4,6 +4,7 @@
 .pol-header .breadcrumbs{margin:0 0 28px;padding:0}.pol-header .breadcrumbs ol{margin:0}
 .pol-header h1{font:600 44px/1.15 var(--serif);color:var(--ink);text-wrap:pretty}
 .pol-header .pol-eyebrow{font:500 12px/1.5 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--green-700);margin:0 0 16px}
+.pol-header .pol-metadata{display:flex;flex-wrap:wrap;gap:8px 20px;margin-bottom:16px}.pol-header .pol-metadata>.pol-eyebrow{margin:0}
 .pol-header .pol-summary{font:400 18px/1.6 var(--sans);color:var(--ink-600);margin-top:20px;max-width:76ch}
 .pol-header .pol-effective{font:400 12px/1.5 var(--sans);color:var(--muted);margin-top:16px}
 .pol-side{grid-column:1;grid-row:2;position:sticky;top:calc(var(--hdr-h) + 24px);min-width:0;padding:24px;background:white;border-radius:24px;box-shadow:var(--shadow-sm)}

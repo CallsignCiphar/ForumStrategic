@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-10-28T23:29:05.256332+00:00",
+  "checkedAt": "2026-10-29T05:24:29.560955+00:00",
   "environment": "127.0.0.1:5433/psf_platform_v1, local API, Mailpit, actual ClamAV",
   "productionChanged": false,
   "passed": true,
@@ -11,337 +11,337 @@
       "suite": "platform-account-ban-api.mts",
       "passed": true,
       "mode": "development",
-      "durationMs": 16823,
+      "durationMs": 20055,
       "privateLogSha256": "a7fc6a84a0996196d4e5baf70b7c6bbf55f7f20aa72b88a6778593a87b9cbca0"
     },
     {
       "suite": "platform-account-data-api.mts",
       "passed": true,
       "mode": "production",
-      "durationMs": 2654,
+      "durationMs": 2118,
       "privateLogSha256": "a81e38fe54007ed36b203e44a4a36787ef7054c01cda31f987135f38f54cdab3"
     },
     {
       "suite": "platform-account-security-api.mts",
       "passed": true,
       "mode": "production",
-      "durationMs": 1788,
-      "privateLogSha256": "c11724d45016c2a4711ba65240ebf9126622e7d9e1d6a730807b2f795eda8ed0"
+      "durationMs": 2049,
+      "privateLogSha256": "ffa2fa5df8adfd54a808c20260e267fe4cf71ae3c96628b4661518fa60d9fe0e"
     },
     {
       "suite": "platform-activity-log-api.mts",
       "passed": true,
       "mode": "production",
-      "durationMs": 7562,
-      "privateLogSha256": "12b9a0bf6a18b594d1de7b87db17f0bb013ae3ba7b176155fe6a7c50b58df57a"
+      "durationMs": 7432,
+      "privateLogSha256": "e37206869166d2f9da694d69ecd76b67e4b39bad8fc69b1030882da39b56d2e5"
     },
     {
       "suite": "platform-admin-overview-api.mts",
       "passed": true,
       "mode": "production",
-      "durationMs": 1999,
-      "privateLogSha256": "b53b111f6f0cbc8975dccf20fb333bfaaab0f047a190ad4a5ad2d04d12d16028"
+      "durationMs": 1629,
+      "privateLogSha256": "efde8d82cd35cef472d115f78057c05c09b937662225845910a85979fcf98f2e"
     },
     {
       "suite": "platform-admin-overview-export-api.mts",
       "passed": true,
       "mode": "production",
-      "durationMs": 1732,
-      "privateLogSha256": "ccad5b17629761f8b47802602affe9586386175add2012de694f70df4498305c"
+      "durationMs": 2652,
+      "privateLogSha256": "ac58ce770efe38e631e90c2bc9d7526dd50fdcc0cfa5e8cf55821dcf59453717"
     },
     {
       "suite": "platform-advertising-api.mts",
       "passed": true,
       "mode": "production",
-      "durationMs": 8562,
-      "privateLogSha256": "e1bcfa01f6d82c586dc7716ce0d25a286b4f1d2026bb350a284a1b2ce2214e46"
+      "durationMs": 9765,
+      "privateLogSha256": "f1866cd664b17c9a0b6b677b11475cb4105392249f7a5b3a7b52ba1954d56585"
     },
     {
       "suite": "platform-analytics-design-api.mts",
       "passed": true,
       "mode": "production",
-      "durationMs": 1145,
+      "durationMs": 1018,
       "privateLogSha256": "51cdfe51010148d40e0a157272e5a49b87735e060deb728766496a00dfde040a"
     },
     {
       "suite": "platform-application-editing-api.mts",
       "passed": true,
       "mode": "production",
-      "durationMs": 1789,
-      "privateLogSha256": "032ad8edc152568a3093ae12e072939739e5705925e6f035de9c8001c6509d49"
+      "durationMs": 2350,
+      "privateLogSha256": "bd0b1b604f1727e3f5b53b3ebcf022abae50abea78ffb9fa365f49561f2867fc"
     },
     {
       "suite": "platform-application-files-api.mts",
       "passed": true,
       "mode": "production",
-      "durationMs": 1168,
-      "privateLogSha256": "4d81b6232e762cda84db7260c1c4ee4048bdb0d481fe13d7806743267bdcdd49"
+      "durationMs": 1037,
+      "privateLogSha256": "b3b893d05593df96ffc1cb7de9624daa5f8eb0db82d0bcf481abeaaeb44b9e27"
     },
     {
       "suite": "platform-application-review-api.mts",
       "passed": true,
       "mode": "production",
-      "durationMs": 4704,
-      "privateLogSha256": "19fa573144d9b0d9eb419d99cc171c904aaa1b886f050ece0b1eeee242a030f7"
+      "durationMs": 4868,
+      "privateLogSha256": "63d5e6596e3926d2db5e8081afd7e0f65bf4db3c41c6511299c112338dd3e0a2"
     },
     {
       "suite": "platform-application-sample-api.mts",
       "passed": true,
       "mode": "production",
-      "durationMs": 2340,
-      "privateLogSha256": "2ac92ed60d00a27a26f92507a7d30c1d56898b8ab963f84009064293f3b51040"
+      "durationMs": 1875,
+      "privateLogSha256": "d306608d8a9fbcb67edd40abdf4bd9267d1bc2f00a0a4dceb6cd52cd20ed9911"
     },
     {
       "suite": "platform-auth-links-api.mts",
       "passed": true,
       "mode": "production",
-      "durationMs": 1293,
-      "privateLogSha256": "c5dfecae035e5f70062ae2a52c6dc40c1308f62d81e42786493515b522b773b0"
+      "durationMs": 1488,
+      "privateLogSha256": "24eca1f44e3974119b5398c2100fde1d4f33ee8548e613c8b2d7350765471843"
     },
     {
       "suite": "platform-catalogue-listings-api.mts",
       "passed": true,
       "mode": "production",
-      "durationMs": 1307,
-      "privateLogSha256": "32270cabfe788629260bbc189d8d9beb0221fa0371ada4f18342712aeea5b23f"
+      "durationMs": 1108,
+      "privateLogSha256": "2f4a713269e2e87cefe27b948344e395e88b3bbb5c7d81e30e6318f39b501a5a"
     },
     {
       "suite": "platform-coauthors-api.mts",
       "passed": true,
       "mode": "production",
-      "durationMs": 3948,
-      "privateLogSha256": "8dc630a9463ca2faefcc37dbf434ad80a5c3ef30fbe5a1b551a455ab581cd7e4"
+      "durationMs": 3341,
+      "privateLogSha256": "decf80f330e90246933cce7ccd68ae66e91778036e57297bcc98f3bf6dad5eb5"
     },
     {
       "suite": "platform-content-bulk-api.mts",
       "passed": true,
       "mode": "production",
-      "durationMs": 1603,
-      "privateLogSha256": "de12642a2b5bf93b5ae1135578571ec6d2110375ba6612555bff4eb5dab47b9c"
+      "durationMs": 1400,
+      "privateLogSha256": "ae39a1bf2b445356109ef238e9bc813dc262b64768c35ea976abbcf587b32642"
     },
     {
       "suite": "platform-content-listings-api.mts",
       "passed": true,
       "mode": "production",
-      "durationMs": 2723,
-      "privateLogSha256": "ecc5a80cec7031c23284f50f6b4eb0811afdccbf4ed9051b929da8106385309c"
+      "durationMs": 2118,
+      "privateLogSha256": "ee377297d8ac05799efd7d19cf1f92220af6360eb09a36b70ccbe83cc4b7e1eb"
     },
     {
       "suite": "platform-content-management-api.mts",
       "passed": true,
       "mode": "production",
-      "durationMs": 4435,
-      "privateLogSha256": "28758659ab287d26b7d09a2587bcd5df265205966caef0445f0b448e24edfe20"
+      "durationMs": 3580,
+      "privateLogSha256": "711b391281759cd0de1965dac3e3e2187ba294a80fade5cb166f661729c0548b"
     },
     {
       "suite": "platform-content-recovery-api.mts",
       "passed": true,
       "mode": "production",
-      "durationMs": 3366,
-      "privateLogSha256": "b4457d4971180f55448b32c3e25b1c73445bde0b4723da883979f51d01c5ad30"
+      "durationMs": 2844,
+      "privateLogSha256": "c6746ffcb3c3f10d2ef862f956a71a6a36ad6e999caca42683b794af130df75b"
     },
     {
       "suite": "platform-contributor-design-api.mts",
       "passed": true,
       "mode": "production",
-      "durationMs": 372,
+      "durationMs": 391,
       "privateLogSha256": "c03992c803930ba4e8fe866bf7674d0b603da64b043ba4341c47d733b485655c"
     },
     {
       "suite": "platform-coverage-api.mts",
       "passed": true,
       "mode": "production",
-      "durationMs": 1171,
+      "durationMs": 1109,
       "privateLogSha256": "dee5151f548ae1c69374d04bf0397f31f52df36b8a8cbc90d686d7b97cd58731"
     },
     {
       "suite": "platform-coverage-health-api.mts",
       "passed": true,
       "mode": "production",
-      "durationMs": 1637,
+      "durationMs": 1565,
       "privateLogSha256": "6e0b917381a8063e948f1520bc720b0416fa0595796ee61c799b7996ce964688"
     },
     {
       "suite": "platform-discovery-api.mts",
       "passed": true,
       "mode": "production",
-      "durationMs": 3322,
-      "privateLogSha256": "db14d16377a15664950f345c0199a12f555c46c4a90af49d33625efc30878e43"
+      "durationMs": 2696,
+      "privateLogSha256": "a70e91cdd2c0320e1dd0c7dd5eb53c64a35d220d2dbbb69683e6d28faf3ea292"
     },
     {
       "suite": "platform-documents-api.mts",
       "passed": true,
       "mode": "production",
-      "durationMs": 6612,
-      "privateLogSha256": "ace57b04ef22b1d67e4b87ae04fd6c4c5d107737ef4cd5d2b7af2794cc171f1a"
+      "durationMs": 5795,
+      "privateLogSha256": "b9c95c2dca3bd6016c39d44a8241f1e1c42d22766df30200681b1e56cf539066"
     },
     {
       "suite": "platform-editor-metadata-api.mts",
       "passed": true,
       "mode": "production",
-      "durationMs": 3652,
+      "durationMs": 2724,
       "privateLogSha256": "e620697d24194734d76c4a03e2391622cd08bb2c62692aa0af2dc2838a337fd3"
     },
     {
       "suite": "platform-editorial-api.mts",
       "passed": true,
       "mode": "production",
-      "durationMs": 7341,
-      "privateLogSha256": "76c5bed159c46a0b1aa49055c10fb24cea629f5fd3210c271fc1483944a31be1"
+      "durationMs": 7038,
+      "privateLogSha256": "d250ef014bc399b09fc204efc1d44016bafa812e2157d834a2bf721d2043e3f4"
     },
     {
       "suite": "platform-editorial-preview-api.mts",
       "passed": true,
       "mode": "production",
-      "durationMs": 1642,
-      "privateLogSha256": "68deda94739a2ab61bf41fd0e70a42687ebeab8d454cbc784ad554fffbba4f40"
+      "durationMs": 1624,
+      "privateLogSha256": "bbc491d188a308a1c179aebf15245643ba133811b80b3f7e44160ff69cd4de36"
     },
     {
       "suite": "platform-email-delivery-api.mts",
       "passed": true,
       "mode": "production",
-      "durationMs": 756,
-      "privateLogSha256": "e2170499ae327ebd6ecb71df971bc68958b0000f00c6a39bf5cdb00cfc121b14"
+      "durationMs": 1528,
+      "privateLogSha256": "f54c00471f39061c0198b971d5033d21044c6559d3c3d03f13d7e294c15aa99e"
     },
     {
       "suite": "platform-featured-api.mts",
       "passed": true,
       "mode": "production",
-      "durationMs": 1508,
+      "durationMs": 1590,
       "privateLogSha256": "127ac6dc2ee70af0970b4fd71e099d3c925163add5fa6b339e8e349a63b255f6"
     },
     {
       "suite": "platform-globe-management-api.mts",
       "passed": true,
       "mode": "production",
-      "durationMs": 1118,
+      "durationMs": 1283,
       "privateLogSha256": "92cc7c3c28d067c7a06ea4b828d3aeadaee43f2e08377d399cdc0813ea412a10"
     },
     {
       "suite": "platform-health-api.mts",
       "passed": true,
       "mode": "production",
-      "durationMs": 243,
-      "privateLogSha256": "31b6c11aad6bee546d9b136a80173016e4ad595e4211c33e034a5c13a5f63f94"
+      "durationMs": 302,
+      "privateLogSha256": "1f1f75d6cd768b408892c5d0aa7031956430f7c37949f56abc3db0d9cb973afb"
     },
     {
       "suite": "platform-home-api.mts",
       "passed": true,
       "mode": "production",
-      "durationMs": 384,
+      "durationMs": 582,
       "privateLogSha256": "b7f8117efcaf753258f24496eff260d6edd69d2cfa8dd1718a85eeb3b68a42a8"
     },
     {
       "suite": "platform-id-cards-api.mts",
       "passed": true,
       "mode": "production",
-      "durationMs": 2238,
-      "privateLogSha256": "8e1142aa9fec2a71fd13b115f80c3524304d970ed0ef4fed4fcc1b5fb5f51fcf"
+      "durationMs": 3195,
+      "privateLogSha256": "3cf99812544a79e89cd95cc5eb0d8971e2dad09f2cbff156513f9403f9ae7731"
     },
     {
       "suite": "platform-identity-api.mts",
       "passed": true,
       "mode": "development",
-      "durationMs": 7291,
+      "durationMs": 9357,
       "privateLogSha256": "0dbfbedc364a5c529af10226c47a70b80c81a83e2b85d085e7aa7b2023e92b50"
     },
     {
       "suite": "platform-inbox-api.mts",
       "passed": true,
       "mode": "development-with-Mailpit-and-real-scanner",
-      "durationMs": 10042,
-      "privateLogSha256": "bd0e3b74870e38d8f9e1320c1f72ceb5f7e161d47244cc1789687acb3048293b"
+      "durationMs": 9750,
+      "privateLogSha256": "be01d2a8078c776a29572740f09804feff85838276ab3ac9f0838407537f8d1b"
     },
     {
       "suite": "platform-invitations-api.mts",
       "passed": true,
       "mode": "production",
-      "durationMs": 3634,
+      "durationMs": 4272,
       "privateLogSha256": "bdc285c0cffabae45ea8485ea8327b3eca4024b12c4fd908ba1794ff0138bebc"
     },
     {
       "suite": "platform-launch-hardening-api.mts",
       "passed": true,
       "mode": "production",
-      "durationMs": 1103,
-      "privateLogSha256": "d804db74c718773e0c06d04df817c9d254e276751714e32a81d3a977405f4ffe"
+      "durationMs": 1291,
+      "privateLogSha256": "f654e5a6fd32a1600878374ffcf87433a7c94774739bd0420a1ac917d0227650"
     },
     {
       "suite": "platform-legacy-boundaries-api.mts",
       "passed": true,
       "mode": "production",
-      "durationMs": 1107,
-      "privateLogSha256": "4f793eab50a755fdf374a4b26f37e352a2a1ffcaa8f07820b38fe3da5e07e8d4"
+      "durationMs": 1280,
+      "privateLogSha256": "171d992cf5ecdb5e6f9e7413be0ebf362a8d00c36ee18ee94a3de53d6c2e37c7"
     },
     {
       "suite": "platform-lifecycle-api.mts",
       "passed": true,
       "mode": "production",
-      "durationMs": 12522,
-      "privateLogSha256": "7d7cf893e5bb1361355868dee52096ec7c160beccce692513a2377a9d8cf20ec"
+      "durationMs": 14237,
+      "privateLogSha256": "727904cf13f27c3188fadf5364835f3cac335baf998940202301b6f14dcd3993"
     },
     {
       "suite": "platform-login-api.mts",
       "passed": true,
       "mode": "development",
-      "durationMs": 1814,
-      "privateLogSha256": "1c6972c6b64867b3745992d64a5772b86b5dd16741137e2c5abeed054c4a858f"
+      "durationMs": 1780,
+      "privateLogSha256": "8cfcbd25bbab8ab8c5bbebbd07b707184e1fc7f56b0ef2a8042b79df38423145"
     },
     {
       "suite": "platform-manuscript-editing-api.mts",
       "passed": true,
       "mode": "production",
-      "durationMs": 1915,
-      "privateLogSha256": "28901fcea3a4edc69fc42ed7fde83876bfeed0200bd3ea4613d85b1f5725ec23"
+      "durationMs": 1747,
+      "privateLogSha256": "c3fb3d9269962a5f1e2ffe11fe3727e3a44124869b8294818b1b23120b5e744c"
     },
     {
       "suite": "platform-media-library-api.mts",
       "passed": true,
       "mode": "production",
-      "durationMs": 2663,
-      "privateLogSha256": "1a64fa5ecb3dc225e919c96d192a88a02790c1a136e3687af77a6db12e34167f"
+      "durationMs": 2544,
+      "privateLogSha256": "beaae11a1855d6de5cf0aa7942b03f2b84cacb049ed434a901d5f7b0556b3a27"
     },
     {
       "suite": "platform-most-read-scope-api.mts",
       "passed": true,
       "mode": "production",
-      "durationMs": 829,
-      "privateLogSha256": "5e11007022ba0f414e108b9287067d60a185c523f3d9eccdaae07c806c9a746c"
+      "durationMs": 803,
+      "privateLogSha256": "f69b1398173cacd49bec2d5ac89d78dd80178d3f5051d2a1b829fc10d59df027"
     },
     {
       "suite": "platform-newsroom-api.mts",
       "passed": true,
       "mode": "production",
-      "durationMs": 32022,
+      "durationMs": 31607,
       "privateLogSha256": "6851fae5d059b6dc868f499bb68601e9b4614427ad4ab9340ec69756d0bad4eb"
     },
     {
       "suite": "platform-notifications-api.mts",
       "passed": true,
       "mode": "production",
-      "durationMs": 2168,
-      "privateLogSha256": "bcbc816b8a2d877920b0afee2e387baed06889d85c0a66c0493fbb62bce22ad3"
+      "durationMs": 1815,
+      "privateLogSha256": "8e614f266f5ce9be0459e649deffc145a0151e0a702baa1408018c8309d06359"
     },
     {
       "suite": "platform-operations-api.mts",
       "passed": true,
       "mode": "production",
-      "durationMs": 383,
-      "privateLogSha256": "f83aa3ad7784573401863761c8dda0b41fd62a93fb58a1c997cbb34ff5b986a3"
+      "durationMs": 376,
+      "privateLogSha256": "6ebe470c702d9e6d8c73a4ba93996b779b773daae40c60a9814f1884ac1ffd39"
     },
     {
       "suite": "platform-page-cms-api.mts",
       "passed": true,
       "mode": "production",
-      "durationMs": 1992,
-      "privateLogSha256": "7b3c63e362ed13316d97134aaca4047a1884c22bd817c3dbb5c94d8aa4792db9"
+      "durationMs": 2108,
+      "privateLogSha256": "cb8028718814dfb6699003f4e9d3f9e325b1bbb000e57ba0f0f35c29283f225a"
     },
     {
       "suite": "platform-page-cms-expanded-api.mts",
       "passed": true,
       "mode": "production",
-      "durationMs": 5636,
-      "privateLogSha256": "b8edeeb16cfe3b326605419bc0e898dbcd23b6f3ec52a998bc9e1ff2bbd3eab4"
+      "durationMs": 5842,
+      "privateLogSha256": "9e523add2892b29e9f054ede7a7905de305a506cf9650cbf9cd5d1b469d6ff57"
     },
     {
       "suite": "platform-page-cms-legal-api.mts",
@@ -349,7 +349,9 @@
       "mode": "mixed-isolated-production-and-development",
       "checks": 132,
       "evidence": "docs/platform-v2/page-cms-legal-verification.json",
-      "checkedAt": "2026-10-28T22:49:04.437Z"
+      "checkedAt": "2026-10-28T22:49:04.437Z",
+      "durationMs": 1962,
+      "privateLogSha256": "1bde62a564149c25a84111a5178a3dc09dc334e1ee94dfa8e7fb3770b5c1e984"
     },
     {
       "suite": "platform-portal-overview-api.mts",
@@ -357,224 +359,226 @@
       "mode": "production",
       "checks": 190,
       "evidence": "docs/platform-v2/portal-overview-verification.json",
-      "checkedAt": "2026-10-28T21:36:53.224Z"
+      "checkedAt": "2026-10-28T21:36:53.224Z",
+      "durationMs": 1153,
+      "privateLogSha256": "1fd6b242128d5341d3652458b529ee215e31221799509a77749233ca95ee9ed0"
     },
     {
       "suite": "platform-private-reader-design-api.mts",
       "passed": true,
       "mode": "production",
-      "durationMs": 715,
+      "durationMs": 766,
       "privateLogSha256": "37160e40639e7c79c2faa82d6c43c8876d6ece8120eacad2f94b9555dfb2b461"
     },
     {
       "suite": "platform-profiles-api.mts",
       "passed": true,
       "mode": "production",
-      "durationMs": 2370,
+      "durationMs": 2653,
       "privateLogSha256": "05d3fc8d1d0120c97f8dfae4d7dfb7b4f600515ef633db2f3da55ed01d9c7ac4"
     },
     {
       "suite": "platform-public-browse-api.mts",
       "passed": true,
       "mode": "production",
-      "durationMs": 820,
+      "durationMs": 837,
       "privateLogSha256": "142cef43ce9af8eee628b09fae76695c0d1f05207a3421e850aa58a632c6c490"
     },
     {
       "suite": "platform-publication-api.mts",
       "passed": true,
       "mode": "production",
-      "durationMs": 3189,
-      "privateLogSha256": "1b2ebfb18f81d0a2f5ede230da5995e0a1dd9ddf61d380fbc62dbe7bc2c63d59"
+      "durationMs": 3649,
+      "privateLogSha256": "056cc07b923e8b78845603732972ec7383a18fd7913cefd1e997b74cd6d08378"
     },
     {
       "suite": "platform-publication-editing-api.mts",
       "passed": true,
       "mode": "production",
-      "durationMs": 2776,
-      "privateLogSha256": "33ba8b6e9ef6bc387e0df544f0a19d3557d83161c0be5158ae987297f637201e"
+      "durationMs": 2672,
+      "privateLogSha256": "609b11f69cda9d88a1ff30acbe4251499a6e71de549177016f52dd579a250ce4"
     },
     {
       "suite": "platform-publication-updates-api.mts",
       "passed": true,
       "mode": "production",
-      "durationMs": 2491,
-      "privateLogSha256": "db8bbc88e9a91929b2263dec81fcd870ad2beab4490f017d9b9b70887ec9e59d"
+      "durationMs": 2390,
+      "privateLogSha256": "c21247262b97a0504c102c83d3f8f4f3acd5e1b13d3502ceb468055dd822a582"
     },
     {
       "suite": "platform-readership-api.mts",
       "passed": true,
       "mode": "production",
-      "durationMs": 2277,
-      "privateLogSha256": "953dd9094a7bdbf057f7dfee8b1184d363a8570a394523fe861907577166faeb"
+      "durationMs": 1886,
+      "privateLogSha256": "5ca2bb6a4b2f587fdf47b60f4755718ea8d070b3bbb6ee0dd1131b7e0a97eefc"
     },
     {
       "suite": "platform-related-api.mts",
       "passed": true,
       "mode": "production",
-      "durationMs": 297,
+      "durationMs": 301,
       "privateLogSha256": "152c90a34bf26017119ffeacc42ede0c5552b76a5f341cda440761147e921540"
     },
     {
       "suite": "platform-report-publication-api.mts",
       "passed": true,
       "mode": "production",
-      "durationMs": 5619,
-      "privateLogSha256": "8d77b95e138d2ec65ce3b0b4bab671161dd69967bfcac8533dcade103a834dff"
+      "durationMs": 5462,
+      "privateLogSha256": "7337c3736806bbbf89fae74b166635af74a632018b2d4c3e59ffe76a80d36bab"
     },
     {
       "suite": "platform-retraction-api.mts",
       "passed": true,
       "mode": "production",
-      "durationMs": 2561,
-      "privateLogSha256": "782da237b3e169e5032b8098216409ae270f8a98f121216e9376ee944de3fdac"
+      "durationMs": 3471,
+      "privateLogSha256": "cdcb0592f59b87a01e280e23d94a73656887dc89d6382831aad9fe817271da47"
     },
     {
       "suite": "platform-rich-editor-api.mts",
       "passed": true,
       "mode": "production",
-      "durationMs": 1278,
-      "privateLogSha256": "90a6d6e81158211adad5d55cdd2675f72e876a34ce26cdf2fdb5a807cfc0d4f9"
+      "durationMs": 1113,
+      "privateLogSha256": "ee93ba1b5fc1fb870920ed886c772c64f806b38e5174f9761548ecf1095591aa"
     },
     {
       "suite": "platform-role-applications-api.mts",
       "passed": true,
       "mode": "production",
-      "durationMs": 1070,
+      "durationMs": 1066,
       "privateLogSha256": "46baae0e8808712fc0d04ccf0bc21179f71ecfc972a2b272dcb1a791a4b56e80"
     },
     {
       "suite": "platform-roles-api.mts",
       "passed": true,
       "mode": "production",
-      "durationMs": 2895,
+      "durationMs": 3400,
       "privateLogSha256": "35ba0e8e6853f723028b55a14235742566216c61f504b69bcf756b22016b8283"
     },
     {
       "suite": "platform-scheduling-api.mts",
       "passed": true,
       "mode": "production",
-      "durationMs": 3629,
-      "privateLogSha256": "14d9eb0da085f30a42f6c8aa63abd6ca032e43b9f68fddba3a4c138a3c40ec82"
+      "durationMs": 3499,
+      "privateLogSha256": "c9c5b1fbeb7c03ef20cdce4370ec8b6d365070c6aebea30d5bc5180d488093c0"
     },
     {
       "suite": "platform-search-api.mts",
       "passed": true,
       "mode": "production",
-      "durationMs": 9023,
+      "durationMs": 11167,
       "privateLogSha256": "57f1b9be9a84e4eb683240a6e8a77cd23e92fa278d4c524c2808551b5704b838"
     },
     {
       "suite": "platform-security-notices-api.mts",
       "passed": true,
       "mode": "production",
-      "durationMs": 2005,
-      "privateLogSha256": "efa94173c5141cc41b534081ab721aea1c517fe6f7a9315b6614cc0967837bc3"
+      "durationMs": 1397,
+      "privateLogSha256": "eea92a951c0c9a7fbfd6e2bfc49026dabb85c8330a4587f950c14d11103d2811"
     },
     {
       "suite": "platform-settings-api.mts",
       "passed": true,
       "mode": "production",
-      "durationMs": 2549,
-      "privateLogSha256": "a287ce48af0281f2383c98e4279186c43f14992fe394e4aab38952d102b466ce"
+      "durationMs": 2771,
+      "privateLogSha256": "8b8d5917ed809c5dc623c0aa7b02a48a3bd00f75a0f18d9e82ae500bc253c279"
     },
     {
       "suite": "platform-share-api.mts",
       "passed": true,
       "mode": "production",
-      "durationMs": 3962,
+      "durationMs": 3194,
       "privateLogSha256": "86c41d5d6f7ac949f6350cbe3be9bc173909a7232137553785d741f85ab231fb"
     },
     {
       "suite": "platform-submission-list-design-api.mts",
       "passed": true,
       "mode": "production",
-      "durationMs": 838,
+      "durationMs": 877,
       "privateLogSha256": "597da1c7530d496d3bf31c040ec5e1d98783de55be57f1c4d5344bfc41965818"
     },
     {
       "suite": "platform-submission-receipts-api.mts",
       "passed": true,
       "mode": "production",
-      "durationMs": 1239,
-      "privateLogSha256": "1b26a92ab61be6eaa2759e26c77825a5af62208aadbc97618300109a3e41c116"
+      "durationMs": 1207,
+      "privateLogSha256": "aa22fcbaa6be3e924fc4c6328b2d3b8307579b0205068c068602d88e6b89d3b7"
     },
     {
       "suite": "platform-submission-reference-api.mts",
       "passed": true,
       "mode": "production",
-      "durationMs": 308,
-      "privateLogSha256": "e654b4852ff9e13bf3f98421e6fac817409ec9e93d2adbd7d25f6f55d1717610"
+      "durationMs": 315,
+      "privateLogSha256": "548d1a50444dd8262ef5e3798865584e4092cde30786c2527b227a9e4b6e2cc4"
     },
     {
       "suite": "platform-submission-validation-api.mts",
       "passed": true,
       "mode": "production",
-      "durationMs": 4407,
-      "privateLogSha256": "f9bf1a5025215174e0cf8eba94a90eb9e2d7bc11deec082a0477dc7d610a2a55"
+      "durationMs": 4245,
+      "privateLogSha256": "a3261911d4bf62baac05c8faba50859c89a90c9ea0a868fedb326dce005ff00d"
     },
     {
       "suite": "platform-tags-api.mts",
       "passed": true,
       "mode": "production",
-      "durationMs": 986,
+      "durationMs": 980,
       "privateLogSha256": "79d247c55ef22f5eded0bed5f7ab1ac29671084e8bb4eb19fc861de1f5e7e66d"
     },
     {
       "suite": "platform-taxonomy-api.mts",
       "passed": true,
       "mode": "production",
-      "durationMs": 2863,
+      "durationMs": 2758,
       "privateLogSha256": "d4fe1b35e0bd802df2928cf647157227a6515eeb8a6dd40829af639dd270b2d0"
     },
     {
       "suite": "platform-upload-ingress-api.mts",
       "passed": true,
       "mode": "production",
-      "durationMs": 2770,
-      "privateLogSha256": "e4c8751bca967fdc5a055bc4a32bf2b59b93f2d6664d5002b78dd70b923e27bf"
+      "durationMs": 2853,
+      "privateLogSha256": "c3bd46a23db6d4fc367cb5e17debab4776802849cf9ae455495996a5d5833f3f"
     },
     {
       "suite": "platform-user-administration-api.mts",
       "passed": true,
       "mode": "production",
-      "durationMs": 1326,
+      "durationMs": 1280,
       "privateLogSha256": "31920ecc9fbda85e70cc38123d7dcd8fd3ea2ae8304c8fcf21081e04c2715d6f"
     },
     {
       "suite": "platform-user-directory-api.mts",
       "passed": true,
       "mode": "production",
-      "durationMs": 1878,
+      "durationMs": 1759,
       "privateLogSha256": "463697cb5705003448ec8b76ca3e32236c0ac3dff573b646729f0a0efaaaaf1a"
     },
     {
       "suite": "platform-user-management-api.mts",
       "passed": true,
       "mode": "production",
-      "durationMs": 1035,
+      "durationMs": 984,
       "privateLogSha256": "6c9b4bdfc2588c0531e5fc511d029c9763c371a5e79b17c0feffd4259f70bd21"
     },
     {
       "suite": "platform-videos-api.mts",
       "passed": true,
       "mode": "production",
-      "durationMs": 1588,
-      "privateLogSha256": "6d4644d21ebdc0edd01fb10eec371689e1825575c0e84238e1411195f983df04"
+      "durationMs": 1566,
+      "privateLogSha256": "8dc7ef16950df97c78dbe3ed048d0a2dac529988f445e9f6eeaebbe570f4eef1"
     },
     {
       "suite": "platform-workspace-restrictions-api.mts",
       "passed": true,
       "mode": "production",
-      "durationMs": 1232,
-      "privateLogSha256": "3f18f9d660506007ed443e65a3d88a2b7344b13835aa772971bd3019d277f0ec"
+      "durationMs": 1254,
+      "privateLogSha256": "7e4ebdd3586a5b20ecb1ddbd5be419d63a1ab5cb896d6f68ad79bfb312fd1041"
     },
     {
       "suite": "platform-workspace-views-api.mts",
       "passed": true,
       "mode": "production",
-      "durationMs": 4828,
-      "privateLogSha256": "f819f3ad01fbb9dfbd094b74362cb04e8eb163f42f46b19703f7def2ec6a66f4"
+      "durationMs": 4694,
+      "privateLogSha256": "26d3b1e9c26e7b5866c26bdbd2123036a54b1df6f2a58ee0109f8d633fe32594"
     }
   ],
   "interpretation": [
@@ -582,6 +586,7 @@
     "Production signup/recovery/intake continue to fail closed without local challenge keys; positive public-intake tests run in the separate local development API.",
     "Earlier failing harness attempts remain in private logs. The final inbox run uses matching local media paths and Mailpit sender configuration; policy tests use the normal development compiler.",
     "Two accidentally named nonexistent suites in an intermediate harness are excluded from the inventory and from all pass counts.",
-    "The only backend source change is the current-authority export recheck, separately verified with114 race/boundary checks."
+    "The only backend source change is the current-authority export recheck, separately verified with114 race/boundary checks.",
+    "29October recheck: all81 existing suites rerun. Card isolation now explicitly permits only the two first-party V2 support links. Login uses the named isolated development server. Retraction runs after its required publication fixture. Initial failing attempts remain private evidence; no product auth or challenge guard was weakened."
   ]
 }

@@ -1,49 +1,92 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-10-28T23:44:12.594460+00:00",
+  "checkedAt": "2026-10-29T05:25:48.803019+00:00",
   "repository": "yaseenayub97/ForumStrategic",
   "pullRequest": 26,
   "branch": "Yaseen/v2-ui",
-  "observedRevision": "43f7697901c987079fb2645e82231a5ce9cc308d",
-  "status": "blocked-before-execution",
+  "sourceBaseRevision": "2a61c3569d1f5d0ab718a6541964d16b1538d25e",
+  "status": "current-parity-fixes-not-yet-submitted",
   "runner": {
     "id": 21,
     "name": "psf-vps-rootless-01",
-    "status": "offline",
-    "busy": false,
-    "labels": [
-      "self-hosted",
-      "Linux",
-      "X64",
-      "psf-ci"
-    ]
+    "status": "online",
+    "busy": false
   },
-  "runs": [
-    {
-      "id": 40787996318,
-      "event": "push",
-      "status": "queued",
-      "conclusion": null
+  "earlierRunObservation": {
+    "observedAt": "2026-10-29T05:25:48.803019+00:00",
+    "revision": "2a61c3569d1f5d0ab718a6541964d16b1538d25e",
+    "push": 40789941299,
+    "pullRequest": 40789946868,
+    "status": "completed",
+    "conclusion": "failure",
+    "imageBuilds": "all four succeeded on runner21",
+    "firstFailedStep": "Fresh migrations and production API boundaries",
+    "reason": "The policy-summary assertion searched only the old body container. V2 renders it in the document header. The revised test verifies that explicit location while retaining complete body, headings, links and metadata checks. The corrected current source must receive its own CI."
+  },
+  "historicalConnectivityObservation": {
+    "schemaVersion": 1,
+    "checkedAt": "2026-10-28T23:44:12.594460+00:00",
+    "repository": "yaseenayub97/ForumStrategic",
+    "pullRequest": 26,
+    "branch": "Yaseen/v2-ui",
+    "observedRevision": "43f7697901c987079fb2645e82231a5ce9cc308d",
+    "status": "blocked-before-execution",
+    "runner": {
+      "id": 21,
+      "name": "psf-vps-rootless-01",
+      "status": "offline",
+      "busy": false,
+      "labels": [
+        "self-hosted",
+        "Linux",
+        "X64",
+        "psf-ci"
+      ]
     },
-    {
-      "id": 40788028207,
-      "event": "pull_request",
-      "status": "queued",
-      "conclusion": null
-    }
-  ],
-  "connectionChecks": {
-    "sshPort22": "timeout",
-    "websiteHead": "connection timeout",
-    "apiHead": "connection timeout",
-    "scope": "bounded read-only probes from the owner laptop; external page reader was also unable to retrieve the endpoints"
+    "runs": [
+      {
+        "id": 40787996318,
+        "event": "push",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 40788028207,
+        "event": "pull_request",
+        "status": "queued",
+        "conclusion": null
+      }
+    ],
+    "connectionChecks": {
+      "sshPort22": "timeout",
+      "websiteHead": "connection timeout",
+      "apiHead": "connection timeout",
+      "scope": "bounded read-only probes from the owner laptop; external page reader was also unable to retrieve the endpoints"
+    },
+    "productionChanged": false,
+    "infrastructureChanged": false,
+    "interpretation": [
+      "No substantive CI job has executed for the observed V2 revision; local verification is separate.",
+      "These read-only failures identify an unavailable worker/connectivity path, not a confirmed root cause or an authorisation to restart production.",
+      "The subsequent compatibility-accessibility/source follow-up requires its own current-source CI. No previous revision acceptance is borrowed."
+    ],
+    "nextAction": "Restore VPS/network and the existing isolated runner; require all six actual jobs on the exact latest source before any merge. No merge, deployment, paid workflow or indexing change is authorised."
   },
   "productionChanged": false,
   "infrastructureChanged": false,
   "interpretation": [
-    "No substantive CI job has executed for the observed V2 revision; local verification is separate.",
-    "These read-only failures identify an unavailable worker/connectivity path, not a confirmed root cause or an authorisation to restart production.",
-    "The subsequent compatibility-accessibility/source follow-up requires its own current-source CI. No previous revision acceptance is borrowed."
+    "Runner availability is a bounded observation, not proof of production runtime health.",
+    "Earlier failed/queued CI does not approve the current source.",
+    "All six actual current-source jobs in both push/PR runs are still required before any future merge; this branch remains a draft and is not deployed."
   ],
-  "nextAction": "Restore VPS/network and the existing isolated runner; require all six actual jobs on the exact latest source before any merge. No merge, deployment, paid workflow or indexing change is authorised."
+  "nextAction": "Submit the reviewed parity fixes only to Yaseen/v2-ui, inspect exact-head push/PR jobs on runner21 and preserve owner, staging and indexing gates.",
+  "currentLocalFreshSchema": {
+    "observedAt": "2026-10-29T05:27:01.000395+00:00",
+    "passed": true,
+    "checks": 76,
+    "migrations": 66,
+    "secondMigrationRunUnchanged": true,
+    "productionChanged": false,
+    "privateLogSha256": "c8b86c36cc298315dff6ec80ef59a09ed65e0520ab88b9b41ca04305968e8058"
+  }
 }

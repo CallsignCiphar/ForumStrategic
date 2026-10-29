@@ -71,7 +71,7 @@
  .application-workspace .application-track-heading{font-size:28px}
  .application-workspace .auth-form :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=hidden]),select,textarea){font-size:16px;line-height:24px;min-height:48px}
  .application-workspace .auth-form textarea{min-height:144px}
- .application-workspace .application-actions{position:sticky;bottom:0;z-index:5;display:flex;flex-wrap:wrap;gap:12px;border-top:1px solid var(--line);background:var(--paper);padding:16px 0 calc(16px + env(safe-area-inset-bottom));margin-bottom:0}
+ .application-workspace .application-actions{position:sticky;bottom:var(--workspace-mobile-bar,0px);z-index:5;display:flex;flex-wrap:wrap;gap:12px;border-top:1px solid var(--line);background:var(--paper);padding:16px 0 calc(16px + env(safe-area-inset-bottom));margin-bottom:0}
  .application-workspace .application-actions>.btn{flex:1 1 120px;min-height:48px;white-space:normal}
  .application-withdraw>.btn{width:100%;min-height:48px}
 }

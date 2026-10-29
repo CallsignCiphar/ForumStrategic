@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {test} from 'node:test';
+import type {Block,Image} from '../backend/contracts/src/index.ts';
+import {hasDuplicateLeadingCover} from '../frontend/src/lib/reader-media.ts';
+const cover:Image={url:'http://localhost:4000/media/posts/local/cover.jpg',width:1200,height:800,alt:'Public archive image',caption:'Original caption',credit:'Original credit'};
+const image=(patch:Partial<Image>={}):Block=>({type:'image',image:{...cover,...patch}});
+const paragraph:Block={type:'paragraph',html:'<p>Original text.</p>',text:'Original text.'};
+test('an exact leading cover is redundant; inputs remain intact',()=>{const blocks=[image(),paragraph],before=structuredClone(blocks);assert.equal(hasDuplicateLeadingCover(blocks,cover),true);assert.deepEqual(blocks,before);});
+test('missing cover, empty body and a different first block remain',()=>{assert.equal(hasDuplicateLeadingCover([image()],undefined),false);assert.equal(hasDuplicateLeadingCover([image()],null),false);assert.equal(hasDuplicateLeadingCover([],cover),false);assert.equal(hasDuplicateLeadingCover([paragraph,image()],cover),false);});
+test('different files, dimensions or alternative text remain',()=>{for(const patch of [{url:cover.url+'?version=2'},{width:600},{height:400},{alt:'Additional context'}])assert.equal(hasDuplicateLeadingCover([image(patch)],cover),false);});
+test('different captions and credits are never removed',()=>{for(const patch of [{caption:'A different explanation'},{credit:'Another source'},{caption:''},{credit:''}])assert.equal(hasDuplicateLeadingCover([image(patch)],cover),false);});
+test('infographic downloads and infographic figures remain',()=>{for(const patch of [{download:true},{infographic:true}])assert.equal(hasDuplicateLeadingCover([image(patch)],cover),false);});
+test('explicit wide/full figures remain',()=>{for(const displaySize of ['wide','full'] as const)assert.equal(hasDuplicateLeadingCover([image({displaySize})],cover),false);});
+test('different focal points remain',()=>{assert.equal(hasDuplicateLeadingCover([image({focalPoint:{x:0,y:0}})],cover),false);});
+test('an image later in the body remains even when the URL matches',()=>{assert.equal(hasDuplicateLeadingCover([paragraph,image(),paragraph],cover),false);});

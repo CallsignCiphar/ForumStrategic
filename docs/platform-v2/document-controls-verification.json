@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-10-29T05:24:08.079Z",
+  "passed": true,
+  "checks": 23,
+  "environment": "isolated local production builds",
+  "coverage": [
+    "Real CMS publication of an owned process document",
+    "Editable eyebrow and original update time both render",
+    "About accent remains visible and empty eyebrow stays hidden",
+    "Single h1/main, noindex and exact archive preservation"
+  ],
+  "productionChanged": false
+}

@@ -1934,7 +1934,7 @@
     },
     {
       "path": "docs/LEGAL-COMPLIANCE.md",
-      "sha256": "a30241619afd26370c31faac41cd09aa1b2efaba728b3b1b8e619accbf32e67e"
+      "sha256": "6189e9145e9ec41c49a9bd5f6acf8da25520cdc7b3ee8677bc03f674dbfa18f6"
     },
     {
       "path": "docs/RELEASE.md",
@@ -1942,7 +1942,7 @@
     },
     {
       "path": "docs/STATUS.md",
-      "sha256": "b6517ed7e16b0ed99c95010d06ccaac239d5fbb7c41e84e8786ffeb6dc46171e"
+      "sha256": "f36c982c7dea9cee5b6599b4bbd8c6e9741a822f04f1566f795323d40af5817e"
     },
     {
       "path": "frontend/src/app/(auth)/layout.tsx",
@@ -2050,7 +2050,7 @@
     },
     {
       "path": "docs/DEPLOYMENT.md",
-      "sha256": "2a3ce2b9a98aa254b00d3075c21d51c212a368e8c0e87881af23e4258e560b63"
+      "sha256": "6d2de1d410cadb31d57e5820e3680c54cdfbb30df170cdaed45c86f08f4e4574"
     },
     {
       "path": "docs/platform-v1/OWNER-DECISIONS.md",
@@ -2544,11 +2544,11 @@
     },
     {
       "path": "docs/LEGAL-COMPLIANCE.md",
-      "sha256": "a30241619afd26370c31faac41cd09aa1b2efaba728b3b1b8e619accbf32e67e"
+      "sha256": "6189e9145e9ec41c49a9bd5f6acf8da25520cdc7b3ee8677bc03f674dbfa18f6"
     },
     {
       "path": "docs/STATUS.md",
-      "sha256": "b6517ed7e16b0ed99c95010d06ccaac239d5fbb7c41e84e8786ffeb6dc46171e"
+      "sha256": "f36c982c7dea9cee5b6599b4bbd8c6e9741a822f04f1566f795323d40af5817e"
     },
     {
       "path": "docs/RELEASE.md",
@@ -2761,12 +2761,16 @@
     {
       "path": "docs/platform-v2/home-controls-verification.json",
       "sha256": "4144e9a5018ac09e8fedbbe74c6d3de3fbbf428f7b5e38385df731b8a60f595e"
+    },
+    {
+      "path": "docs/platform-v2/RELEASE-2026-10-29.md",
+      "sha256": "d6ff5bf9556b6177166a3eb1a58f335a9f0239dc7b56a89386ff885f169d13b1"
     }
   ],
   "privacy": "Historical local journey evidence contains no credentials, personal identities or raw telemetry. The separate legacy-production email checkpoint includes only public PSF mailbox addresses, configuration booleans and hashes of private proof; no recipient address, email content, key or raw headers. No new observatory collection or schedule. New mail-review evidence contains no recipients, subjects, bodies, links, provider IDs or raw errors. Existing staff reasons remain in the private append-only audit; this manifest contains only bounded metadata. No new scheduled collection.",
   "freshnessRule": "Expired or source-mismatched evidence is unknown. This static manifest is not a scheduled monitor.",
   "bindingMeaning": "Digest detects source/claim drift; it is not an authenticity signature. Trusted review, actual CI and production gates are separate.",
-  "updatedAt": "2026-10-29T05:51:29.706571+00:00",
+  "updatedAt": "2026-10-29T09:50:41.034214+00:00",
   "productionTechnicalDeployment": {
     "status": "verified",
     "commit": "fa499a86e0434ab059f93a13fc17573d081f254f",
@@ -2795,8 +2799,8 @@
       "observedAt": "2026-10-28T07:38:08.992431+00:00"
     }
   },
-  "bindingReviewedAt": "2026-10-29T05:51:29.706571+00:00",
-  "bindingFreshUntil": "2026-10-29T06:51:29.706571+00:00",
+  "bindingReviewedAt": "2026-10-29T09:50:41.034214+00:00",
+  "bindingFreshUntil": "2026-10-29T10:50:41.034214+00:00",
   "signals": [
     {
       "owner": "PSF operator",
@@ -2931,8 +2935,8 @@
     "branch": "Yaseen/v2-ui",
     "baselineRevision": "276b07a2fa9c7a1f25bc1351e0b5d75e3a9c3b5c",
     "scope": "Direct V1 source/control comparison includes all439 app-root/nested page and route files,93 supplied mappings and553 protected backend files. All81 existing API suites have fresh passing results, plus61 homepage and23 document CMS assertions,35 focused units, a76-check fresh-schema CI reproduction, whole public/archive/media/redirect/SEO crawls and the scoped native parity stories. This binding records reviewed local source/evidence only; individual historical journey/provider/device/performance observations retain their original dates.",
-    "ownerReview": "pending",
-    "deployment": "No merge or production/staging deployment performed",
+    "ownerReview": "Owner authorises technical V2 production rollout29October; individual human/provider/device gates retain their own scope",
+    "deployment": "Authorised staged rollout in preparation; production not yet changed",
     "indexing": false,
     "evidence": [
       "docs/platform-v2/PARITY-RECHECK.json",
@@ -2951,5 +2955,20 @@
       "Six actual exact-source push/PR CI jobs before any future merge"
     ]
   },
-  "reviewedDigest": "82e6632cfd82c4af301597275376164fda88ac1c61144997f1b09440999150be"
+  "v2Release": {
+    "authority": "Owner explicit live/main deployment and V1 preservation request29October2026",
+    "observedAt": "2026-10-29T09:50:41.034214+00:00",
+    "status": "preparation",
+    "currentRuntimeCandidate": "3af3b52162c71ef5bf924f96c8bb5f9d68b9c367",
+    "liveV1": "fa499a86e0434ab059f93a13fc17573d081f254f",
+    "finalV1": "276b07a2fa9c7a1f25bc1351e0b5d75e3a9c3b5c",
+    "indexing": false,
+    "preview": false,
+    "automaticDeployment": false,
+    "productionAcceptance": "not yet verified for V2",
+    "evidence": [
+      "docs/platform-v2/RELEASE-2026-10-29.md"
+    ]
+  },
+  "reviewedDigest": "e60b2dc21f57294a1825a8800eec4debb162ac817a851f353c67e4fd7250e582"
 }

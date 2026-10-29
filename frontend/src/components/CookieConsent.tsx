@@ -14,15 +14,15 @@ const descriptions: Record<ConsentCategory, {label:string; description:string}> 
   video: {label:"Video", description:"Allow YouTube videos using youtube-nocookie.com. YouTube receives your IP address and browser details when a player loads."},
 };
 
-export function ConsentProvider({children,version:initialVersion=CONSENT_VERSION,measurementDisabled=false}:{children:React.ReactNode;version?:string;measurementDisabled?:boolean}) {
+export function ConsentProvider({children,version:initialVersion=CONSENT_VERSION,measurementDisabled=false,initialRecord=null}:{children:React.ReactNode;version?:string;measurementDisabled?:boolean;initialRecord?:ConsentRecord|null}) {
   const [version,setVersion]=useState(initialVersion);
-  const [record,setRecord]=useState<ConsentRecord|null>(null),[ready,setReady]=useState(false),[settings,setSettings]=useState(false),[error,setError]=useState(""),[notice,setNotice]=useState("");
+  const [record,setRecord]=useState<ConsentRecord|null>(initialRecord),[ready,setReady]=useState(false),[settings,setSettings]=useState(false),[error,setError]=useState(""),[notice,setNotice]=useState("");
   const channel=useRef<BroadcastChannel|null>(null),blocked=useRef(false),bannerRef=useRef<HTMLElement>(null),errorRef=useRef<HTMLParagraphElement>(null),trigger=useRef<HTMLElement|null>(null);
   const read=useCallback(()=>{try{return consentFromCookies(document.cookie,version);}catch{return null;}},[version]);
   const sync=useCallback(()=>{const next=blocked.current?null:read();setRecord(prior=>JSON.stringify(prior)===JSON.stringify(next)?prior:next);},[read]);
   useEffect(()=>{
     let stopped=false,request:AbortController|null=null;
-    const refresh=async()=>{request?.abort();request=new AbortController();const current=request;try{const response=await fetch('/api/v1/platform/config',{cache:'no-store',credentials:'omit',signal:AbortSignal.any([current.signal,AbortSignal.timeout(8000)])});if(!response.ok)throw Error();const config=await response.json();if(typeof config.consentVersion!=='string'||!/^[a-zA-Z0-9.-]{1,60}$/.test(config.consentVersion))throw Error();if(stopped||current.signal.aborted)return;setBrowserConsentVersion(config.consentVersion);setVersion(config.consentVersion);setReady(true);}catch{if(stopped||current.signal.aborted)return;setBrowserConsentVersion(null);setRecord(null);setReady(false);}};
+    const refresh=async()=>{request?.abort();request=new AbortController();const current=request;try{const response=await fetch('/api/v1/platform/config',{cache:'no-store',credentials:'same-origin',signal:AbortSignal.any([current.signal,AbortSignal.timeout(8000)])});if(!response.ok)throw Error();const config=await response.json();if(typeof config.consentVersion!=='string'||!/^[a-zA-Z0-9.-]{1,60}$/.test(config.consentVersion))throw Error();if(stopped||current.signal.aborted)return;setBrowserConsentVersion(config.consentVersion);setVersion(config.consentVersion);setReady(true);}catch{if(stopped||current.signal.aborted)return;setBrowserConsentVersion(null);setRecord(null);setReady(false);}};
     const visible=()=>{if(document.visibilityState==='visible')void refresh();};void refresh();const timer=window.setInterval(visible,30000);window.addEventListener('focus',visible);document.addEventListener('visibilitychange',visible);
     return()=>{stopped=true;request?.abort();window.clearInterval(timer);window.removeEventListener('focus',visible);document.removeEventListener('visibilitychange',visible);setBrowserConsentVersion(null);};
   },[]);
@@ -41,7 +41,7 @@ export function ConsentProvider({children,version:initialVersion=CONSENT_VERSION
   },[record,sync]);
   useEffect(()=>{
     const el=bannerRef.current,root=document.documentElement;
-    if(!el||!ready||record){root.style.removeProperty("--consent-height");return;}
+    if(!el||record){root.style.removeProperty("--consent-height");return;}
     const measure=()=>root.style.setProperty("--consent-height",`${el.getBoundingClientRect().height}px`);
     measure();const observer=new ResizeObserver(measure);observer.observe(el);
     return()=>{observer.disconnect();root.style.removeProperty("--consent-height");};
@@ -67,14 +67,14 @@ export function ConsentProvider({children,version:initialVersion=CONSENT_VERSION
   return <ConsentContext.Provider value={{ready,record,allowed,allow,open,measurementDisabled}}>
     {children}
     <p className="sr-only" role="status" aria-live="polite">{notice}</p>
-    {ready&&!record&&<section ref={bannerRef} className="cookie-banner" aria-label="Cookie consent">
+    {!record&&<section ref={bannerRef} className="cookie-banner" aria-label="Cookie consent" aria-busy={!ready}>
       <div className="container cookie-banner-inner">
         <p>We use essential cookies to run PSF. Optional analytics and external media stay off until you allow them. <Link href="/cookies">Cookie Policy</Link></p>
         {error&&!settings&&<p ref={errorRef} className="cookie-error" role="alert" tabIndex={-1}>{error}</p>}
         <div className="cookie-choices" role="group" aria-label="Cookie choices">
-          <button type="button" onClick={()=>{trigger.current=null;finish(ACCEPT_OPTIONAL);}}>Accept all</button>
-          <button type="button" onClick={()=>{trigger.current=null;finish(REJECT_OPTIONAL);}}>Reject non-essential</button>
-          <button type="button" onClick={open}>Settings</button>
+          <button type="button" disabled={!ready} onClick={()=>{trigger.current=null;finish(ACCEPT_OPTIONAL);}}>Accept all</button>
+          <button type="button" disabled={!ready} onClick={()=>{trigger.current=null;finish(REJECT_OPTIONAL);}}>Reject non-essential</button>
+          <button type="button" disabled={!ready} onClick={open}>Settings</button>
         </div>
       </div>
     </section>}

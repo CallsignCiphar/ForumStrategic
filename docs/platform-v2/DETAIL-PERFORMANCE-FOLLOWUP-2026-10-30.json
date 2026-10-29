@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-10-29T22:05:28.028570+00:00",
+  "environment": "isolated local optimized builds and development-only policy sidecar",
+  "passed": true,
+  "sourceFiles": [
+    {
+      "path": "frontend/src/app/(publication)/articles/[slug]/page.tsx",
+      "sha256": "f64a47548474e1d09d9cfa6eec8aa866dabd7d07f52fc6ea1d8ec578b30c051c"
+    },
+    {
+      "path": "frontend/src/app/(publication)/page.tsx",
+      "sha256": "2fc4ec2b01fb6f48dac8dae5449f28a8a353831f56f71c110a3db3db73629e50"
+    },
+    {
+      "path": "frontend/src/app/(publication)/topics/[topic]/page.tsx",
+      "sha256": "fc87416d7d10c4a2be497c6bb1d381558810b2f56ed8101c082b3ff04e1e4133"
+    },
+    {
+      "path": "frontend/src/components/ArticleReader.tsx",
+      "sha256": "5fae9db8027c635273b0c6ca2003ff34240e31d22087d495e8da2a6fe680dcdd"
+    },
+    {
+      "path": "frontend/src/components/CookieConsent.tsx",
+      "sha256": "fc6bc28083130fa2b0a4a47e148417e1c4111d525462d6a97031a4e0d776e0d8"
+    },
+    {
+      "path": "frontend/src/components/PageParts.tsx",
+      "sha256": "89ac67148660ea103133f19d048e2939fdef7e5cdde9a32327a7ab8eaee6c964"
+    },
+    {
+      "path": "frontend/src/components/PublicationShell.tsx",
+      "sha256": "ef61fc8c65d7d9459ef694edcd367225434f740aec47f18275b2d5c635e7fa22"
+    }
+  ],
+  "followupSuites": [
+    {
+      "suite": "platform-consent.mts",
+      "passed": true,
+      "exitCode": 0,
+      "seconds": 0.19,
+      "capturedReports": [
+        "docs/platform-v1/consent-boundary-verification.json"
+      ],
+      "sourceDiffSha256": "e04871ed0463fbb57a636a8a71cb40129d2053410630c5242728e90100ed1bb1"
+    },
+    {
+      "suite": "platform-coverage-lifecycle.mts",
+      "passed": true,
+      "exitCode": 0,
+      "seconds": 1.39,
+      "capturedReports": [],
+      "sourceDiffSha256": "e04871ed0463fbb57a636a8a71cb40129d2053410630c5242728e90100ed1bb1"
+    },
+    {
+      "suite": "platform-private-reader-design-api.mts",
+      "passed": true,
+      "exitCode": 0,
+      "seconds": 1.02,
+      "capturedReports": [
+        "docs/platform-v1/private-reader-design-api-verification.json"
+      ],
+      "sourceDiffSha256": "e04871ed0463fbb57a636a8a71cb40129d2053410630c5242728e90100ed1bb1"
+    },
+    {
+      "suite": "platform-page-cms-legal-api.mts",
+      "passed": true,
+      "exitCode": 0,
+      "seconds": 2.99,
+      "capturedReports": [],
+      "sourceDiffSha256": "72ffaf1700db4b6c45fc734250fe4ad709552fc31d16b52f53c18d4e114b6af2"
+    }
+  ],
+  "ssr": {
+    "observedAt": "2026-10-29T22:04:05.808488+00:00",
+    "environment": "isolated local optimized builds",
+    "passed": true,
+    "checks": [
+      {
+        "case": "first-visit",
+        "bannerInitiallyRendered": true,
+        "optionalEmbeds": 0,
+        "passed": true
+      },
+      {
+        "case": "valid-essential-choice",
+        "bannerInitiallyRendered": false,
+        "optionalEmbeds": 0,
+        "passed": true
+      },
+      {
+        "case": "duplicate",
+        "bannerInitiallyRendered": true,
+        "optionalEmbeds": 0,
+        "passed": true
+      },
+      {
+        "case": "old-policy",
+        "bannerInitiallyRendered": true,
+        "optionalEmbeds": 0,
+        "passed": true
+      },
+      {
+        "case": "expired",
+        "bannerInitiallyRendered": true,
+        "optionalEmbeds": 0,
+        "passed": true
+      },
+      {
+        "case": "initial-asset-/",
+        "singleHighPriorityResponsePreload": true,
+        "passed": true
+      },
+      {
+        "case": "initial-asset-/topics/defence",
+        "singleHighPriorityResponsePreload": true,
+        "passed": true
+      }
+    ],
+    "optionalPolicyVerificationRequired": true,
+    "productionDataChanged": false
+  },
+  "native": {
+    "firstVisitAndRememberedRejection": true,
+    "phoneHomeAndReader": true,
+    "readerFreshConsoleErrors": 0,
+    "screenshots": [
+      "115-local-first-visit-consent",
+      "116-local-phone-home-after-preload",
+      "117-local-phone-reader-after-parallel-reads"
+    ],
+    "productionChanged": false
+  },
+  "buildAndFourAppTypes": true,
+  "unitResults": "31 UI/SEO/launch units plus separate reader units",
+  "localOriginalDataUnchanged": {
+    "archive": 421,
+    "posts": 425,
+    "users": 45,
+    "tables": 10
+  },
+  "initialStagingPerformance": {
+    "source": "186c2dacb64bdcacbfd08492f01df40147e659c4",
+    "passed": false,
+    "homeMedianLcpMs": 2708,
+    "articleMedianLcpMs": 2700,
+    "topicMedianLcpMs": 2786,
+    "globalWatchMedianLcpMs": 3893,
+    "robotsAuthHarnessFailed": true,
+    "earlierH33RetainedSessionWasNotColdVisitEvidence": true
+  },
+  "release": "New source CI/staging performance pending; production unchanged; all assertions, cold reset, noindex, preview and automation settings preserved."
+}

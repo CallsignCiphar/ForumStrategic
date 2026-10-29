@@ -1,7 +1,7 @@
 import {getImageProps} from 'next/image';
 import {sitePage,pageImage} from '@/lib/page-content';
 import {copyDocument,type PageSnapshot} from '@psf/site-content';
-import {CONSENT_VERSION} from '@/lib/consent';
+import {CONSENT_VERSION,consentFromCookies} from '@/lib/consent';
 import {site} from '@/lib/site';
 import {pageValues} from '@/lib/page-values';
 import type {HeaderCopy} from '@/components/Header';
@@ -33,7 +33,7 @@ export async function PublicationShell({ children,editorialPreview=false,measure
   const logoProps=getImageProps({src:lightLogo?.url||'/brand/psf-emblem-300.png',alt:'',width:48,height:48,sizes:'48px'}).props;
   const nav=primaryNav(topics,catalogue,taxonomy,{title:nv.text('aboutTitle'),links:nv.rows<{label:string;href:string}>('aboutLinks')}).map(group=>{if(!group.featured?.image)return group;const image=getImageProps({src:group.featured.image,alt:'',width:300,height:200,sizes:'300px'}).props;return {...group,featured:{...group.featured,image:image.src,imageSrcSet:image.srcSet}};}).map(group=>availabilityFallback&&group.children?.length===0?{...group,children:undefined,columns:undefined,count:undefined}:group);
   return (
-    <ConsentProvider version={configuration.consentVersion} measurementDisabled={measurementDisabled||editorialPreview||!!previewKey}><PublicationSettingsProvider value={configuration.general}>
+    <ConsentProvider initialRecord={consentFromCookies(requestHeaders.get("cookie")||"",configuration.consentVersion)} version={configuration.consentVersion} measurementDisabled={measurementDisabled||editorialPreview||!!previewKey}><PublicationSettingsProvider value={configuration.general}>
         {!measurementDisabled&&!editorialPreview&&!previewKey&&<Suspense><ReaderAnalyticsGate initialViewId={requestHeaders.get("x-psf-analytics-view")} initialPath={requestHeaders.get("x-psf-analytics-path")}/></Suspense>}
         {previewKey&&<aside className="cms-preview-banner" data-cms-preview role="status">Saved draft preview · Not published <Link href={"/admin/cms/pages/"+previewKey}>Return to page editor</Link></aside>}
         <a className="skip-link" href="#main">Skip to main content</a>

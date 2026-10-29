@@ -1942,7 +1942,7 @@
     },
     {
       "path": "docs/STATUS.md",
-      "sha256": "3982ef683b41306b6a7495adcd8687ca0b7e89fa78b276bdb63a481f70450c0b"
+      "sha256": "5a2de16ed3464b898d339ba827b8d3c6c84c92d294fc569daf4cb1db188a7909"
     },
     {
       "path": "frontend/src/app/(auth)/layout.tsx",
@@ -2050,7 +2050,7 @@
     },
     {
       "path": "docs/DEPLOYMENT.md",
-      "sha256": "dd8305d31bf0c35f354b5837a76378546688b3e6ba228fea9f55fa64d848f0a6"
+      "sha256": "cbe4b2126870cb49b24db51530572a471ab432152faed3a5ec54540887903482"
     },
     {
       "path": "docs/platform-v1/OWNER-DECISIONS.md",
@@ -2548,7 +2548,7 @@
     },
     {
       "path": "docs/STATUS.md",
-      "sha256": "3982ef683b41306b6a7495adcd8687ca0b7e89fa78b276bdb63a481f70450c0b"
+      "sha256": "5a2de16ed3464b898d339ba827b8d3c6c84c92d294fc569daf4cb1db188a7909"
     },
     {
       "path": "docs/RELEASE.md",
@@ -2740,7 +2740,7 @@
     },
     {
       "path": "docs/platform-v2/CI-STATUS.json",
-      "sha256": "ed592b63c63569ce5ce1abf36e5f34350015d91296d03fb79342e9dc31d10253"
+      "sha256": "792bcb4b025c3e1aa71e37c65e4383bdaf34340f6dbc49341a10788be4a0fd82"
     },
     {
       "path": "docs/platform-v2/PARITY-RECHECK-2026-10-29.md",
@@ -2776,25 +2776,27 @@
     },
     {
       "path": "docs/platform-v2/NAVIGATION-OVERLAY-VERIFICATION-2026-10-29.json",
-      "sha256": "607363e75282187dc6a8058fdc42bd9f7ba4e70ddf2db8b5a22acfda23af7ef8"
+      "sha256": "18960f074ec60fe7c1740207efa73496674a152939d13352be6d4e9072bc8f17"
+    },
+    {
+      "path": "docs/platform-v2/NAVIGATION-RELEASE-VERIFICATION-2026-10-29.json",
+      "sha256": "9f2cd00ba13d061c8c921157187b5de9fd2531b83ac80ae70065ab9606938fc3"
     }
   ],
   "privacy": "Historical local journey evidence contains no credentials, personal identities or raw telemetry. The separate legacy-production email checkpoint includes only public PSF mailbox addresses, configuration booleans and hashes of private proof; no recipient address, email content, key or raw headers. No new observatory collection or schedule. New mail-review evidence contains no recipients, subjects, bodies, links, provider IDs or raw errors. Existing staff reasons remain in the private append-only audit; this manifest contains only bounded metadata. No new scheduled collection.",
   "freshnessRule": "Expired or source-mismatched evidence is unknown. This static manifest is not a scheduled monitor.",
   "bindingMeaning": "Digest detects source/claim drift; it is not an authenticity signature. Trusted review, actual CI and production gates are separate.",
-  "updatedAt": "2026-10-29T11:04:43.386478+00:00",
+  "updatedAt": "2026-10-29T12:55:00.072882+00:00",
   "productionTechnicalDeployment": {
     "status": "verified",
-    "commit": "ebb350ba76446d09f9d382e7a162e62aece1b64a",
-    "observedAt": "2026-10-29T11:04:43.386478+00:00",
-    "freshUntil": "2026-10-29T11:14:43.386478+00:00",
-    "authority": "Owner-authorised release; actual GitHub CI/expected-head merges, unchanged guarded native Coolify rollout, deployed HTTPS/Lighthouse, encrypted scratch restore and post-release file/identity checks",
-    "evidence": "docs/platform-v2/RELEASE-VERIFICATION-2026-10-29.json",
+    "commit": "41e7c2eafa709926a3f221eae0441623bf672756",
+    "observedAt": "2026-10-29T12:50:18.345Z",
+    "freshUntil": "2026-10-29T12:57:33.050000+00:00",
+    "authority": "Actual source CI/expected-head merges, unchanged ordered Coolify controller, isolated staging measurements, public HTTPS reads, native browser geometry and recovery/preservation receipts",
+    "evidence": "docs/platform-v2/NAVIGATION-RELEASE-VERIFICATION-2026-10-29.json",
     "wholePlatformLaunchAccepted": false,
     "aggregateOperationsHealth": "degraded",
-    "reasonCode": "two_historical_expired_mail_failures",
-    "runtimeHealthObservedAt": "2026-10-29T11:11:08.919Z",
-    "runtimeHealthFreshUntil": "2026-10-29T11:21:08.919000+00:00"
+    "reasonCode": "two_historical_expired_mail_failures"
   },
   "productionChallengeActivation": {
     "status": "verified",
@@ -2813,8 +2815,8 @@
       "observedAt": "2026-10-28T07:38:08.992431+00:00"
     }
   },
-  "bindingReviewedAt": "2026-10-29T11:04:43.386478+00:00",
-  "bindingFreshUntil": "2026-10-30T11:04:43.386478+00:00",
+  "bindingReviewedAt": "2026-10-29T12:55:00.072882+00:00",
+  "bindingFreshUntil": "2026-10-30T12:55:00.072882+00:00",
   "signals": [
     {
       "owner": "PSF operator",
@@ -3000,6 +3002,19 @@
       "wholePlatformLaunchAccepted": false,
       "aggregateOperationsHealth": "degraded",
       "reasonCode": "two_historical_expired_mail_failures"
+    },
+    {
+      "status": "verified",
+      "commit": "ebb350ba76446d09f9d382e7a162e62aece1b64a",
+      "observedAt": "2026-10-29T11:04:43.386478+00:00",
+      "freshUntil": "2026-10-29T11:14:43.386478+00:00",
+      "authority": "Owner-authorised release; actual GitHub CI/expected-head merges, unchanged guarded native Coolify rollout, deployed HTTPS/Lighthouse, encrypted scratch restore and post-release file/identity checks",
+      "evidence": "docs/platform-v2/RELEASE-VERIFICATION-2026-10-29.json",
+      "wholePlatformLaunchAccepted": false,
+      "aggregateOperationsHealth": "degraded",
+      "reasonCode": "two_historical_expired_mail_failures",
+      "runtimeHealthObservedAt": "2026-10-29T11:11:08.919Z",
+      "runtimeHealthFreshUntil": "2026-10-29T11:21:08.919000+00:00"
     }
   ],
   "historicalJourneyProductionSnapshots": {
@@ -3008,7 +3023,7 @@
       "publication.navigation",
       "operations.expired-email-review"
     ],
-    "currentTechnicalDeployment": "ebb350ba76446d09f9d382e7a162e62aece1b64a",
+    "currentTechnicalDeployment": "41e7c2eafa709926a3f221eae0441623bf672756",
     "wholeJourneyReadinessAccepted": false
   },
   "publicCardIdentityDecision": {
@@ -3022,12 +3037,15 @@
     "scope": "Requirement clarification and focused parser evidence; no production/runtime/journey health timestamps refreshed"
   },
   "navigationOverlayCorrection": {
-    "observedAt": "2026-10-29T11:54:00.649560+00:00",
+    "observedAt": "2026-10-29T12:50:18.345Z",
     "authority": "Actual CUA screenshots, fresh accessibility states and read-only rendered-DOM geometry on the local production build; live defect reproduced separately",
     "localStatus": "verified",
-    "productionStatus": "previous_source_still_live",
+    "productionStatus": "verified_scoped",
     "evidence": "docs/platform-v2/NAVIGATION-OVERLAY-VERIFICATION-2026-10-29.json",
-    "scope": "Focused local navigation correction; does not refresh historical journey/provider or production health observations"
+    "scope": "Actual focused native navigation, exact-source CI, staging performance and guarded release preservation accepted; historical journey/provider health dates unchanged",
+    "productionCommit": "41e7c2eafa709926a3f221eae0441623bf672756",
+    "stagingCommit": "a0baea7113b641f239ec46446edfcd8fdbf75764",
+    "releaseEvidence": "docs/platform-v2/NAVIGATION-RELEASE-VERIFICATION-2026-10-29.json"
   },
-  "reviewedDigest": "bdc21678941616ab11fc1b9adfb04390f80061a65ecb370b07c0f1e818655c5e"
+  "reviewedDigest": "679d116b4fa1651d7a2164dc24956fb7755734fa42aad8878d41ed1cc27934d0"
 }

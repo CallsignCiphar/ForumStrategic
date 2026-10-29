@@ -161,8 +161,12 @@
   "change": "Desktop scrim and mobile menu share one measured sticky-header edge and one ResizeObserver/scroll/resize lifecycle; opening measures synchronously. Fixed72px scrim offset removed.",
   "dataEffects": "Published content read-only; no account/content/database/provider setting writes",
   "release": {
-    "status": "pending_ci_and_staging",
-    "productionChanged": false,
+    "status": "verified_live",
+    "observedAt": "2026-10-29T12:50:18.345Z",
+    "productionCommit": "41e7c2eafa709926a3f221eae0441623bf672756",
+    "stagingCommit": "a0baea7113b641f239ec46446edfcd8fdbf75764",
+    "evidence": "docs/platform-v2/NAVIGATION-RELEASE-VERIFICATION-2026-10-29.json",
+    "productionChanged": true,
     "indexing": false,
     "preview": false,
     "automaticDeployment": false

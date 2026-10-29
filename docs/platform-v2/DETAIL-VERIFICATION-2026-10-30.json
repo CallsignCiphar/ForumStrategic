@@ -1,0 +1,746 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-10-29T20:56:22.989804+00:00",
+  "baseRevision": "7b8070f3456313d8a6b08083dbb7530c541f8916",
+  "environment": "isolated local production builds and development-only public-intake sidecar",
+  "passed": true,
+  "sourceFiles": [
+    {
+      "path": "backend/contracts/src/index.ts",
+      "sha256": "156751ae2f57fa3ad3e533e01b02b114d31323cb73ec03e4668f3b4426822f09"
+    },
+    {
+      "path": "backend/src/server/coverage.ts",
+      "sha256": "d6082cabfc8d6b7076bdaf8f9635581d1bd12e4e6bc0551aa1662dd2e3e196f5"
+    },
+    {
+      "path": "frontend/src/app/(publication)/research/research.css",
+      "sha256": "03d39d487e5de0c54af30bfe3ba3246e96146bac899903d2b29bea5b6993b4d2"
+    },
+    {
+      "path": "frontend/src/app/admin/analytics/page.tsx",
+      "sha256": "fd40e315bd82c982208cfad06c0cbd487ee1fc496698012f22295d690120c17d"
+    },
+    {
+      "path": "frontend/src/components/atlas/Globe.tsx",
+      "sha256": "3791fda87905be79fb26fa96f2e8f18530a5cd3a0040a84076e0c136986c991a"
+    },
+    {
+      "path": "frontend/src/components/atlas/globe-layout.ts",
+      "sha256": "0cd8750c9150e360b452f04e450c8df97acdfc7247678fbfae0116bb388d2f63"
+    },
+    {
+      "path": "frontend/src/components/coverage/CoverageDrawer.tsx",
+      "sha256": "d4264db3faeb7cd8e9f01081a01d6d218f2b856ef61931e420dd1d1e93f38594"
+    },
+    {
+      "path": "frontend/src/components/coverage/CoverageExplorer.tsx",
+      "sha256": "dc14530448945137e61dec8723a0778760c9b509b5d52b9b29c7492e3d140eac"
+    },
+    {
+      "path": "frontend/src/components/coverage/CoverageFilters.tsx",
+      "sha256": "0bdbf1cdf899efadad303cc733587d2fc3dd89ca2fe1e710646ea6c3e152430b"
+    },
+    {
+      "path": "frontend/src/components/coverage/useCoverageRefresh.ts",
+      "sha256": "296b461e62ae53521e2bc715849685c9032794440eb3e5b880e820b03cb532a3"
+    },
+    {
+      "path": "frontend/src/components/home/CoveragePreview.tsx",
+      "sha256": "f2d22f9096fca013cbbc828a1a851625406917d3bb3cdf57cacb23d8e18bb106"
+    },
+    {
+      "path": "frontend/src/components/workspace/AnalyticsDashboard.tsx",
+      "sha256": "2b9a69c073b408c32168d8d58023599a0ad128c98d3188ae7f69a380c5e89979"
+    },
+    {
+      "path": "frontend/src/components/workspace/TableViewControls.tsx",
+      "sha256": "d5a8661b1d49cfafb5b08bbb46e445498b26e8a9a1ca8754f8f2c1b5f267d4d5"
+    },
+    {
+      "path": "frontend/src/lib/coverage.ts",
+      "sha256": "f9c4a1ebbdbcfad2a102381ac0d329cb8a675d11c68dfcfbc2561a28cc131754"
+    },
+    {
+      "path": "frontend/src/lib/format.ts",
+      "sha256": "407c914540245e4c52aa9d64e75f2b3172185c717d8902e5d0b05be47b9c84f8"
+    },
+    {
+      "path": "frontend/src/styles/coverage-admin.css",
+      "sha256": "19b3f3b8a26648fc87ec782c51a0bae814e4d6c27084817269135ba32ea31302"
+    },
+    {
+      "path": "frontend/src/styles/coverage.css",
+      "sha256": "1b45f82f6fd3c7633366aebeba79945595e63d11b5ad3b1e13842e596257d53c"
+    },
+    {
+      "path": "frontend/src/styles/home.css",
+      "sha256": "6b96f9686ae405cb501085348a85cf9bbb78d3d09317266f84ef771ac038956a"
+    },
+    {
+      "path": "frontend/src/styles/inbox.css",
+      "sha256": "6a54bb8178c4f376589c855359a17269b4ca1a2e7712ef88fbc38f5222ac47c5"
+    },
+    {
+      "path": "frontend/src/styles/publication.css",
+      "sha256": "d9b1e9b313d93ff13cfff831ade7b700675e31327c09ab18a05406f7e3a20d71"
+    },
+    {
+      "path": "frontend/src/styles/reading.css",
+      "sha256": "c8058e35ba3c960542ef83dff0f342430823a597bf80ea5b9815e9326c63ade6"
+    },
+    {
+      "path": "tests/platform-coverage-api.mts",
+      "sha256": "faa694fa51157cc78325395a07a9f9e7b4ec36d28c91305283fb9805166202d9"
+    },
+    {
+      "path": "tests/platform-coverage-lifecycle.mts",
+      "sha256": "47e490bd6f724f72b4cea0179ee9d796811346b12d7a20ce2e29f724c456faa6"
+    },
+    {
+      "path": "tests/ui-workflows.test.ts",
+      "sha256": "ac5550eb5c05cc8c4f2c769fc5983d1561649b3df56a9530db0a90b9a66796ed"
+    }
+  ],
+  "apiSuites": [
+    {
+      "suite": "platform-identity-api.mts",
+      "mode": "development",
+      "passed": true,
+      "seconds": 9.83,
+      "privateLogSha256": "0dbfbedc364a5c529af10226c47a70b80c81a83e2b85d085e7aa7b2023e92b50"
+    },
+    {
+      "suite": "platform-inbox-api.mts",
+      "mode": "development",
+      "passed": true,
+      "seconds": 9.52,
+      "privateLogSha256": "2be42cbf6b123fc512141555dff8f3e23c09c2e8fb7d784d93075f4f88dfdc15"
+    },
+    {
+      "suite": "platform-login-api.mts",
+      "mode": "development",
+      "passed": true,
+      "seconds": 1.5,
+      "privateLogSha256": "b1cb6ec64c32ee7f92e17db454afe514541b7505226489a1d60d5aed5ef79d02"
+    },
+    {
+      "suite": "platform-coverage-api.mts",
+      "mode": "production",
+      "passed": true,
+      "seconds": 2.14,
+      "privateLogSha256": "68e41017d1f056813f13b95fe2b25513b5cd7246288994dcac0fa66fb3841e8f"
+    },
+    {
+      "suite": "platform-analytics-design-api.mts",
+      "mode": "production",
+      "passed": true,
+      "seconds": 1.15,
+      "privateLogSha256": "51cdfe51010148d40e0a157272e5a49b87735e060deb728766496a00dfde040a"
+    },
+    {
+      "suite": "platform-coverage-health-api.mts",
+      "mode": "production",
+      "passed": true,
+      "seconds": 1.76,
+      "privateLogSha256": "6e0b917381a8063e948f1520bc720b0416fa0595796ee61c799b7996ce964688"
+    },
+    {
+      "suite": "platform-globe-management-api.mts",
+      "mode": "production",
+      "passed": true,
+      "seconds": 1.22,
+      "privateLogSha256": "92cc7c3c28d067c7a06ea4b828d3aeadaee43f2e08377d399cdc0813ea412a10"
+    },
+    {
+      "suite": "platform-account-ban-api.mts",
+      "mode": "production",
+      "passed": true,
+      "seconds": 2.12,
+      "privateLogSha256": "0e0c29616cd678c8afd69ebe5914ac3a5418fcc2fa3b3d52dc7632a2bf46fce1"
+    },
+    {
+      "suite": "platform-account-data-api.mts",
+      "mode": "production",
+      "passed": true,
+      "seconds": 2.14,
+      "privateLogSha256": "a81e38fe54007ed36b203e44a4a36787ef7054c01cda31f987135f38f54cdab3"
+    },
+    {
+      "suite": "platform-account-security-api.mts",
+      "mode": "production",
+      "passed": true,
+      "seconds": 2.15,
+      "privateLogSha256": "f7380308337ffe1e12d8d9ba77ea4f200be10e2d4209384b94c913487785ca56"
+    },
+    {
+      "suite": "platform-activity-log-api.mts",
+      "mode": "production",
+      "passed": true,
+      "seconds": 7.53,
+      "privateLogSha256": "887079ac35d5f325bdc373d280ff62e61a6bd1bed228dc17140bbfadcb2e0995"
+    },
+    {
+      "suite": "platform-admin-overview-api.mts",
+      "mode": "production",
+      "passed": true,
+      "seconds": 1.98,
+      "privateLogSha256": "b796a81be6f6e5339d6244be6b9576106e05ad0bc3e8c45114d2b213aa8c665b"
+    },
+    {
+      "suite": "platform-admin-overview-export-api.mts",
+      "mode": "production",
+      "passed": true,
+      "seconds": 1.59,
+      "privateLogSha256": "4849c84e2f67122cb07e5910b1d880e786f34307c015400719db1c61e2513155"
+    },
+    {
+      "suite": "platform-advertising-api.mts",
+      "mode": "production",
+      "passed": true,
+      "seconds": 8.39,
+      "privateLogSha256": "d3ae8993c06c02041439819ad02ff60f8fbed08a7761b8195268151f2475831e"
+    },
+    {
+      "suite": "platform-application-editing-api.mts",
+      "mode": "production",
+      "passed": true,
+      "seconds": 1.54,
+      "privateLogSha256": "12f01c99d667300c91f90fd39ff5192495d6f9d6953afdcf67430bbb65345e04"
+    },
+    {
+      "suite": "platform-application-files-api.mts",
+      "mode": "production",
+      "passed": true,
+      "seconds": 1.14,
+      "privateLogSha256": "3dad182946c19ababc2326d41442c0277779fc2f402bc058de0a88bfc4d19e0c"
+    },
+    {
+      "suite": "platform-application-review-api.mts",
+      "mode": "production",
+      "passed": true,
+      "seconds": 5.28,
+      "privateLogSha256": "12c7e6219e2027cb8aba9b2ec72cc7c69db3a77c728c5037d1c4ccee8de9bc0f"
+    },
+    {
+      "suite": "platform-application-sample-api.mts",
+      "mode": "production",
+      "passed": true,
+      "seconds": 2.08,
+      "privateLogSha256": "ec8c39f5269ebbca744235c62ecee2cd49f6d0cf039983ea20c18ee60c26df0d"
+    },
+    {
+      "suite": "platform-auth-links-api.mts",
+      "mode": "production",
+      "passed": true,
+      "seconds": 1.58,
+      "privateLogSha256": "a43026d28e9b76a8d8b3d0063ca6a5a87ec05c3d4f194b72f691bf55d1a188b9"
+    },
+    {
+      "suite": "platform-catalogue-listings-api.mts",
+      "mode": "production",
+      "passed": true,
+      "seconds": 1.27,
+      "privateLogSha256": "2051c74001293f983bbcd30e5a7fe5559ecfc965d57eff948267e8edfea1bcf9"
+    },
+    {
+      "suite": "platform-coauthors-api.mts",
+      "mode": "production",
+      "passed": true,
+      "seconds": 3.25,
+      "privateLogSha256": "0ae9b9f8954082f26d264f74ab0be6d16d65fd2268ea5ef2eb1e9bdb43ac50d7"
+    },
+    {
+      "suite": "platform-content-bulk-api.mts",
+      "mode": "production",
+      "passed": true,
+      "seconds": 1.34,
+      "privateLogSha256": "51a6246766022cbb9812be9ea639973014fae4870d1aba7be6cf4d9cb4273eed"
+    },
+    {
+      "suite": "platform-content-listings-api.mts",
+      "mode": "production",
+      "passed": true,
+      "seconds": 2.12,
+      "privateLogSha256": "031534a4bfdeb1b7bce796a2e5c0d50600d0de9d819ee68e3cc59af7a602f705"
+    },
+    {
+      "suite": "platform-content-management-api.mts",
+      "mode": "production",
+      "passed": true,
+      "seconds": 3.59,
+      "privateLogSha256": "711b391281759cd0de1965dac3e3e2187ba294a80fade5cb166f661729c0548b"
+    },
+    {
+      "suite": "platform-content-recovery-api.mts",
+      "mode": "production",
+      "passed": true,
+      "seconds": 2.92,
+      "privateLogSha256": "26f52aae0a0bc748c69185f3b2894b64785fa4e6e6cc398ed513a55217dbaa22"
+    },
+    {
+      "suite": "platform-contributor-design-api.mts",
+      "mode": "production",
+      "passed": true,
+      "seconds": 0.4,
+      "privateLogSha256": "c03992c803930ba4e8fe866bf7674d0b603da64b043ba4341c47d733b485655c"
+    },
+    {
+      "suite": "platform-discovery-api.mts",
+      "mode": "production",
+      "passed": true,
+      "seconds": 3.96,
+      "privateLogSha256": "6496274cbc491c9125869aaffb429d47e88f45521a39dff4b85aee069292facb"
+    },
+    {
+      "suite": "platform-documents-api.mts",
+      "mode": "production",
+      "passed": true,
+      "seconds": 5.99,
+      "privateLogSha256": "5cf5447d9b343505c9431f7a08f38bddbf241bf93245932d84cb0632242b1ac3"
+    },
+    {
+      "suite": "platform-editor-metadata-api.mts",
+      "mode": "production",
+      "passed": true,
+      "seconds": 2.81,
+      "privateLogSha256": "e620697d24194734d76c4a03e2391622cd08bb2c62692aa0af2dc2838a337fd3"
+    },
+    {
+      "suite": "platform-editorial-api.mts",
+      "mode": "production",
+      "passed": true,
+      "seconds": 7.07,
+      "privateLogSha256": "f44e65f4da2893db47222a2c29b37ae781d0ab88aecfbdfb5187f1f3ff157041"
+    },
+    {
+      "suite": "platform-editorial-preview-api.mts",
+      "mode": "production",
+      "passed": true,
+      "seconds": 1.67,
+      "privateLogSha256": "63e0d0094be7e4bc0b16e1656838e60706e817841f0122a5d36719fa8586ae02"
+    },
+    {
+      "suite": "platform-email-delivery-api.mts",
+      "mode": "production",
+      "passed": true,
+      "seconds": 0.84,
+      "privateLogSha256": "77bbdc75f43a9b98ec4258b0f86562a41b1c9e83308b8cc580c2f54689553a3c"
+    },
+    {
+      "suite": "platform-featured-api.mts",
+      "mode": "production",
+      "passed": true,
+      "seconds": 1.55,
+      "privateLogSha256": "127ac6dc2ee70af0970b4fd71e099d3c925163add5fa6b339e8e349a63b255f6"
+    },
+    {
+      "suite": "platform-health-api.mts",
+      "mode": "production",
+      "passed": true,
+      "seconds": 0.3,
+      "privateLogSha256": "62784acc1263e083662ccdf1c5a45a1612697acb028569289a3fe482b024d108"
+    },
+    {
+      "suite": "platform-home-api.mts",
+      "mode": "production",
+      "passed": true,
+      "seconds": 0.4,
+      "privateLogSha256": "b7f8117efcaf753258f24496eff260d6edd69d2cfa8dd1718a85eeb3b68a42a8"
+    },
+    {
+      "suite": "platform-id-cards-api.mts",
+      "mode": "production",
+      "passed": true,
+      "seconds": 2.21,
+      "privateLogSha256": "cc9abb63e14e3cff5228607c665cfcbc1f703009b8c04bef4b54e770abbf8989"
+    },
+    {
+      "suite": "platform-invitations-api.mts",
+      "mode": "production",
+      "passed": true,
+      "seconds": 4.47,
+      "privateLogSha256": "bdc285c0cffabae45ea8485ea8327b3eca4024b12c4fd908ba1794ff0138bebc"
+    },
+    {
+      "suite": "platform-launch-hardening-api.mts",
+      "mode": "production",
+      "passed": true,
+      "seconds": 1.11,
+      "privateLogSha256": "9396b47246a084148f421e49f6c9990bc63dbb75b9207c77cf1fd1487c8e4075"
+    },
+    {
+      "suite": "platform-legacy-boundaries-api.mts",
+      "mode": "production",
+      "passed": true,
+      "seconds": 1.19,
+      "privateLogSha256": "0c08c3b6edec02fbc94f000ece45209e785d741ef7e1d341eaee140a8862fb6b"
+    },
+    {
+      "suite": "platform-lifecycle-api.mts",
+      "mode": "production",
+      "passed": true,
+      "seconds": 12.15,
+      "privateLogSha256": "82405c02ebf908a988a2c9246ba4868cc65dd9f6d1ba53525d32d401aa8d207b"
+    },
+    {
+      "suite": "platform-manuscript-editing-api.mts",
+      "mode": "production",
+      "passed": true,
+      "seconds": 1.71,
+      "privateLogSha256": "64a5ebff6e8cdbf7ff653e16c3e2ddb3104510069bfc9b973ca0a8cde957a85e"
+    },
+    {
+      "suite": "platform-media-library-api.mts",
+      "mode": "production",
+      "passed": true,
+      "seconds": 2.47,
+      "privateLogSha256": "29dc574d296a94a744ae31ba3b34fd229a333c98ea8be61e6db3ddaeff21529f"
+    },
+    {
+      "suite": "platform-most-read-scope-api.mts",
+      "mode": "production",
+      "passed": true,
+      "seconds": 0.98,
+      "privateLogSha256": "77ba25fbd966032c27d339a653dfde44fb99232472f91735c035983c95e90abe"
+    },
+    {
+      "suite": "platform-newsroom-api.mts",
+      "mode": "production",
+      "passed": true,
+      "seconds": 31.59,
+      "privateLogSha256": "6851fae5d059b6dc868f499bb68601e9b4614427ad4ab9340ec69756d0bad4eb"
+    },
+    {
+      "suite": "platform-notifications-api.mts",
+      "mode": "production",
+      "passed": true,
+      "seconds": 1.78,
+      "privateLogSha256": "a40b2093ac26b22be832639bd4ea170f93a012a4c8f660e1c79ed5e695e31472"
+    },
+    {
+      "suite": "platform-operations-api.mts",
+      "mode": "production",
+      "passed": true,
+      "seconds": 0.4,
+      "privateLogSha256": "cfc706586e6ac32d32aa01620d3d7383be097289798b8170cac2a437296b44b5"
+    },
+    {
+      "suite": "platform-page-cms-api.mts",
+      "mode": "production",
+      "passed": true,
+      "seconds": 2.39,
+      "privateLogSha256": "55b63852fe3e2e3bab81d4d197aa7b7354fa685b7778666b48ce433ceba827ee"
+    },
+    {
+      "suite": "platform-page-cms-expanded-api.mts",
+      "mode": "production",
+      "passed": true,
+      "seconds": 5.62,
+      "privateLogSha256": "b790c7f37677db55598f484d911513b5d756fddc98da1683ae92ccd2fc1f6244"
+    },
+    {
+      "suite": "platform-page-cms-legal-api.mts",
+      "mode": "production",
+      "passed": true,
+      "seconds": 4.49,
+      "privateLogSha256": "06f9a44ca845b880b1befd14ba8d98849499a7de6d9f1ac5ca0c3b284a1b364e"
+    },
+    {
+      "suite": "platform-portal-overview-api.mts",
+      "mode": "production",
+      "passed": true,
+      "seconds": 1.5,
+      "privateLogSha256": "91dbdf41ff830ae4506dd7490537a66c661f6c1fb38b1947c76357aac7bb1392"
+    },
+    {
+      "suite": "platform-private-reader-design-api.mts",
+      "mode": "production",
+      "passed": true,
+      "seconds": 0.93,
+      "privateLogSha256": "37160e40639e7c79c2faa82d6c43c8876d6ece8120eacad2f94b9555dfb2b461"
+    },
+    {
+      "suite": "platform-profiles-api.mts",
+      "mode": "production",
+      "passed": true,
+      "seconds": 2.58,
+      "privateLogSha256": "05d3fc8d1d0120c97f8dfae4d7dfb7b4f600515ef633db2f3da55ed01d9c7ac4"
+    },
+    {
+      "suite": "platform-public-browse-api.mts",
+      "mode": "production",
+      "passed": true,
+      "seconds": 0.87,
+      "privateLogSha256": "142cef43ce9af8eee628b09fae76695c0d1f05207a3421e850aa58a632c6c490"
+    },
+    {
+      "suite": "platform-publication-api.mts",
+      "mode": "production",
+      "passed": true,
+      "seconds": 2.83,
+      "privateLogSha256": "bfc61b7b36427eea0e8a0cc0c29025822cef772ba3a8da76d611bbf0091ebcce"
+    },
+    {
+      "suite": "platform-publication-editing-api.mts",
+      "mode": "production",
+      "passed": true,
+      "seconds": 2.81,
+      "privateLogSha256": "a2736300ee29f95dcea15aeb7bac1245aedd0a1ad3f1995e64a265c38146bd9c"
+    },
+    {
+      "suite": "platform-publication-updates-api.mts",
+      "mode": "production",
+      "passed": true,
+      "seconds": 2.81,
+      "privateLogSha256": "e406553f02ebc639430f4925be43fa690ff6271db52e7124ea7a72c0c3d6a976"
+    },
+    {
+      "suite": "platform-readership-api.mts",
+      "mode": "production",
+      "passed": true,
+      "seconds": 2.15,
+      "privateLogSha256": "871620bc50f9e4d0dc71f12c183c7539a767be85436b5b34ec88149b5a4c8054"
+    },
+    {
+      "suite": "platform-related-api.mts",
+      "mode": "production",
+      "passed": true,
+      "seconds": 0.34,
+      "privateLogSha256": "152c90a34bf26017119ffeacc42ede0c5552b76a5f341cda440761147e921540"
+    },
+    {
+      "suite": "platform-report-publication-api.mts",
+      "mode": "production",
+      "passed": true,
+      "seconds": 5.88,
+      "privateLogSha256": "6f830961e56ea7da374c49a2c7025af805974e495f7dfd7df400bc42fadbcf19"
+    },
+    {
+      "suite": "platform-retraction-api.mts",
+      "mode": "production",
+      "passed": true,
+      "seconds": 6.55,
+      "privateLogSha256": "74e96ca45074c84d88f3a22037ebcef60c0ec75d97ed4b666822d99179bc8795"
+    },
+    {
+      "suite": "platform-rich-editor-api.mts",
+      "mode": "production",
+      "passed": true,
+      "seconds": 1.41,
+      "privateLogSha256": "4e23058a32a31efcad0b9147d4a7a152b85afdc7a3ef8934be7e1b7a362483bd"
+    },
+    {
+      "suite": "platform-role-applications-api.mts",
+      "mode": "production",
+      "passed": true,
+      "seconds": 1.24,
+      "privateLogSha256": "46baae0e8808712fc0d04ccf0bc21179f71ecfc972a2b272dcb1a791a4b56e80"
+    },
+    {
+      "suite": "platform-roles-api.mts",
+      "mode": "production",
+      "passed": true,
+      "seconds": 3.32,
+      "privateLogSha256": "35ba0e8e6853f723028b55a14235742566216c61f504b69bcf756b22016b8283"
+    },
+    {
+      "suite": "platform-scheduling-api.mts",
+      "mode": "production",
+      "passed": true,
+      "seconds": 4.78,
+      "privateLogSha256": "ebbfb16624e8e94cb92dfec45da07784266ee1781579ff855df478d179deead9"
+    },
+    {
+      "suite": "platform-search-api.mts",
+      "mode": "production",
+      "passed": true,
+      "seconds": 11.29,
+      "privateLogSha256": "57f1b9be9a84e4eb683240a6e8a77cd23e92fa278d4c524c2808551b5704b838"
+    },
+    {
+      "suite": "platform-security-notices-api.mts",
+      "mode": "production",
+      "passed": true,
+      "seconds": 2.09,
+      "privateLogSha256": "0e6170a2ddacd4ebb474437ed91f231b1eb90a3bb17d4ed100b2673873be609f"
+    },
+    {
+      "suite": "platform-settings-api.mts",
+      "mode": "production",
+      "passed": true,
+      "seconds": 2.58,
+      "privateLogSha256": "5420cddd92b4e3655ef7e1d024f92141fa09de72e95a4ad13d4fbddfb8dd50cc"
+    },
+    {
+      "suite": "platform-share-api.mts",
+      "mode": "production",
+      "passed": true,
+      "seconds": 3.41,
+      "privateLogSha256": "86c41d5d6f7ac949f6350cbe3be9bc173909a7232137553785d741f85ab231fb"
+    },
+    {
+      "suite": "platform-submission-list-design-api.mts",
+      "mode": "production",
+      "passed": true,
+      "seconds": 0.91,
+      "privateLogSha256": "597da1c7530d496d3bf31c040ec5e1d98783de55be57f1c4d5344bfc41965818"
+    },
+    {
+      "suite": "platform-submission-receipts-api.mts",
+      "mode": "production",
+      "passed": true,
+      "seconds": 1.27,
+      "privateLogSha256": "15f8a11349bf6e867af99c23454eea52fc64134b96be223a8a9bff367f4b4e43"
+    },
+    {
+      "suite": "platform-submission-reference-api.mts",
+      "mode": "production",
+      "passed": true,
+      "seconds": 0.4,
+      "privateLogSha256": "252d1c8e1a59738dd18d7f55b4123f9df1de55e80d0a25419d7a971b27f1d94f"
+    },
+    {
+      "suite": "platform-submission-validation-api.mts",
+      "mode": "production",
+      "passed": true,
+      "seconds": 4.34,
+      "privateLogSha256": "38be111a93b0ed4a83c16580d9422fd7101314cdb548e69dbeb6ebd8c448dffc"
+    },
+    {
+      "suite": "platform-tags-api.mts",
+      "mode": "production",
+      "passed": true,
+      "seconds": 1.02,
+      "privateLogSha256": "79d247c55ef22f5eded0bed5f7ab1ac29671084e8bb4eb19fc861de1f5e7e66d"
+    },
+    {
+      "suite": "platform-taxonomy-api.mts",
+      "mode": "production",
+      "passed": true,
+      "seconds": 3.26,
+      "privateLogSha256": "d4fe1b35e0bd802df2928cf647157227a6515eeb8a6dd40829af639dd270b2d0"
+    },
+    {
+      "suite": "platform-upload-ingress-api.mts",
+      "mode": "production",
+      "passed": true,
+      "seconds": 2.83,
+      "privateLogSha256": "d818c7486b6b217b9667389ad43d1e1c7b515b7d0ee401f4a0106bfb0b2bd813"
+    },
+    {
+      "suite": "platform-user-administration-api.mts",
+      "mode": "production",
+      "passed": true,
+      "seconds": 1.33,
+      "privateLogSha256": "31920ecc9fbda85e70cc38123d7dcd8fd3ea2ae8304c8fcf21081e04c2715d6f"
+    },
+    {
+      "suite": "platform-user-directory-api.mts",
+      "mode": "production",
+      "passed": true,
+      "seconds": 1.85,
+      "privateLogSha256": "463697cb5705003448ec8b76ca3e32236c0ac3dff573b646729f0a0efaaaaf1a"
+    },
+    {
+      "suite": "platform-user-management-api.mts",
+      "mode": "production",
+      "passed": true,
+      "seconds": 1.07,
+      "privateLogSha256": "6c9b4bdfc2588c0531e5fc511d029c9763c371a5e79b17c0feffd4259f70bd21"
+    },
+    {
+      "suite": "platform-videos-api.mts",
+      "mode": "production",
+      "passed": true,
+      "seconds": 1.54,
+      "privateLogSha256": "cb279b01964b8daf7e07cdebffa888c08f25d01f3a1cfec065c027e4a098495c"
+    },
+    {
+      "suite": "platform-workspace-restrictions-api.mts",
+      "mode": "production",
+      "passed": true,
+      "seconds": 1.22,
+      "privateLogSha256": "feb5d0da7addaf0264240cec3361b67e25b5d1318601ba14341acb9390969700"
+    },
+    {
+      "suite": "platform-workspace-views-api.mts",
+      "mode": "production",
+      "passed": true,
+      "seconds": 4.72,
+      "privateLogSha256": "52e51ae9947a9442c50ad55a1e61cd18dd4f94491a262ed71da502e71cda419b"
+    }
+  ],
+  "apiDistinctSuites": 81,
+  "nativeEvidence": {
+    "privateJournal": "reviews/v2-detail-audit-2026-10-29",
+    "captureIndexSha256": "600a03fd7d06337b67d9903370fa3ea4bdfa7b9de6f275f972faeeff1e2fbe57",
+    "captureFiles": 94,
+    "scope": "Representative public, contributor, reviewer and Admin states at desktop1440/1280, tablet768 and phone375/320; before, loading and resize-transition frames explicitly distinguished. Not every131/144 historical source state is newly accepted.",
+    "flows": [
+      "Immediate checkbox/select/dependent filters and explicit empty selections",
+      "Native Chrome custom same-day date filter",
+      "Back/Forward URL restoration; rapid changes and reset cancellation",
+      "Mobile filter panel remains open, Done closes without reverting",
+      "Visible Home publish/location-correction/withdrawal freshness with paused camera retained",
+      "Real author password+MFA and draft save",
+      "Real reviewer password+MFA and private draft save; no native final declaration",
+      "Opaque desktop navigation, mobile menu, responsive cards/tables/dialogs and corrected analytics reload",
+      "Final optimized Chrome custom-date update commits with Through input still focused; duplicate native input/change events retain the300ms update"
+    ]
+  },
+  "publicationCoverage": {
+    "optimizedLifecycle": {
+      "observedAt": "2026-10-29T20:51:44.023Z",
+      "mode": "run",
+      "checks": 38,
+      "passed": true,
+      "archiveRows": 421,
+      "archiveChecksumUnchanged": true,
+      "productionChanged": false,
+      "article": "/articles/coverage-lifecycle-1793307102884"
+    },
+    "coverageApiChecks": 116,
+    "unchangedGeneratedAtIgnored": true,
+    "olderPublicCardEditsDetected": true,
+    "polling": "Visible/intersecting only;60seconds; bounded15second requests; focus/online resume and manual refresh"
+  },
+  "checks": {
+    "fourAppBuilds": true,
+    "fourAppTypes": true,
+    "unitTests": 39,
+    "releaseAndMergeTests": 12,
+    "runnerTests": 10,
+    "parserProjectionAnalyticsAssertions": 104,
+    "dependencyHighAudit": "No known vulnerabilities found",
+    "historicalReportsPreserved": true,
+    "websiteFinalRebuild": true,
+    "finalDateEventNativeAcceptance": true
+  },
+  "dataPreservation": {
+    "archiveRows": 421,
+    "archiveDigest": "21dcaaaa3dc99f3940f35f8deb3b2297",
+    "posts": 425,
+    "users": 45,
+    "baselineTables": 10,
+    "allBaselineTableFingerprintsUnchanged": true,
+    "migrations": 66,
+    "ownedBrowserAndLifecycleFixturesRemoved": true
+  },
+  "initialHarnessIssues": [
+    "Local Inbox sender variables required by its fixture were configured in the private Mailpit-only environment; no provider change.",
+    "Policy-version suite requires simultaneous production4000 and development4011 APIs.",
+    "Retraction suite requires platform-publication-api.mts keep, followed by exact fixture cleanup."
+  ],
+  "limits": [
+    "Fullscreen native capture is unreliable in IAB; Chrome automation reports unavailable and shows the graceful error. Short-frame geometry is unit-verified, not a successful native fullscreen claim.",
+    "Human-only password changes, final agreements and physical-device/assistive/provider acceptance remain separate.",
+    "No production QA users/posts/mail/card scans or data mutations were made."
+  ],
+  "release": {
+    "status": "pending_exact_source_CI_staging_and_production_acceptance",
+    "indexing": false,
+    "preview": false,
+    "automaticDeployment": false
+  }
+}

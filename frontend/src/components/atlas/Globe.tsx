@@ -1,5 +1,6 @@
 "use client";
 
+import {globeFrame} from "./globe-layout";
 import {globeBasis} from "./globe-basis";
 import { geoDistance, geoGraticule10, geoInterpolate, geoOrthographic, geoPath } from "d3-geo";
 import {Minus,Pause,Play,Plus,RotateCcw} from "lucide-react";
@@ -98,12 +99,12 @@ export const Globe = forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
   const reduced = useRef(false);
   const [reducedMotion,setReducedMotion]=useState(false);
 
-  const R0 = Math.min(size.w, size.h) * 0.43;
+  const frame=globeFrame(size),R0=frame.radius;
   const R = R0 * cam.zoom;
   const update = useCallback((c: Cam) => { camRef.current = c; setCam(c); }, []);
 
   const projection = useMemo(
-    () => geoOrthographic().rotate([-cam.lon, -cam.lat]).scale(R).translate([size.w / 2, size.h / 2]).clipAngle(90).precision(0.6),
+    () => geoOrthographic().rotate([-cam.lon, -cam.lat]).scale(R).translate(frame.center).clipAngle(90).precision(0.6),
     [cam.lon, cam.lat, R, size.w, size.h],
   );
 
@@ -123,7 +124,11 @@ export const Globe = forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
     };
     onMotion();
     motion.addEventListener("change", onMotion);
-    const ro = new ResizeObserver(([e]) => setSize({ w: Math.round(e.contentRect.width), h: Math.round(e.contentRect.height) }));
+    const ro = new ResizeObserver(([e]) => {
+      const w=Math.round(e.contentRect.width),h=Math.round(e.contentRect.height);
+      // The accessible list hides, rather than remounts, the globe. Ignore its zero-size frame.
+      if(w>0&&h>0)setSize(previous=>previous.w===w&&previous.h===h?previous:{w,h});
+    });
     ro.observe(el);
     return () => { ro.disconnect(); motion.removeEventListener("change", onMotion); };
   }, []);
@@ -145,7 +150,7 @@ export const Globe = forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, w, h);
     const { lon, lat, zoom } = camRef.current;
-    const r = R0 * zoom, cx = w / 2, cy = h / 2;
+    const r = R0 * zoom, [cx,cy] = frame.center;
 
     // atmosphere + ocean
     const atm = ctx.createRadialGradient(cx, cy, r * 0.96, cx, cy, r * 1.16);

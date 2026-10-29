@@ -1,4 +1,4 @@
-import type {CoverageFilters,CoverageKind,CoveragePoint} from "@psf/contracts";
+import type {CoverageData,CoverageFilters,CoverageKind,CoveragePoint} from "@psf/contracts";
 export type GlobePlace={id:string;name:string;theatre:string;coord:[number,number];label:"right"|"left"|"above";stories:{slug:string;title:string;topic:string;format:string;date:string;image:string|null;href?:string}[];count?:number;countryCode?:string;countryName?:string;recency?:"breaking"|"week"|"month"|"older"};
 export const coverageKinds:Record<CoverageKind,string>={article:"Articles",report:"Reports",research:"Research",newsroom:"Newsroom"};
 export const coverageRegions=[
@@ -18,3 +18,26 @@ export function globePlace(point:CoveragePoint):GlobePlace{return {id:point.id,n
 
 export const globeStatusLabels={active_conflict:"Active conflict",high_tension:"High tension",watch:"Watch"} as const;
 export type GlobeLayers={coverage:boolean;status:boolean;borders:boolean};
+
+/** Dependent filters are cleared together, so an automatic update never sends a stale child. */
+export function changeCoverageFilters(value:CoverageFilters,patch:Partial<CoverageFilters>):CoverageFilters{
+ const next={...value,...patch};
+ if(patch.topic!==undefined&&patch.topic!==value.topic)next.subtopic="";
+ if(patch.region!==undefined&&patch.region!==value.region)next.country="";
+ if(next.range!=="custom"){next.from="";next.to="";}
+ return next;
+}
+export function coverageDateError(value:CoverageFilters):string{
+ if(value.range!=="custom")return "";
+ if(!value.from||!value.to)return "Choose both dates to update coverage.";
+ for(const date of [value.from,value.to]){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return "Choose valid publication dates.";
+  const parsed=new Date(date+"T00:00:00Z");
+  if(!Number.isFinite(parsed.getTime())||parsed.toISOString().slice(0,10)!==date)return "Choose valid publication dates.";
+ }
+ return value.from>value.to?"The end date must be on or after the start date.":"";
+}
+/** Request timestamps are not content changes. Camera and layers survive an unchanged refresh. */
+export function coverageRevision(data:CoverageData):string{
+ const {generatedAt,...content}=data;return JSON.stringify(content);
+}

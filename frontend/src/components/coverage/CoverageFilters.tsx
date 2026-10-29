@@ -1,19 +1,39 @@
 "use client";
-import {useEffect,useRef,useState} from "react";
+import {useEffect,useId,useRef,useState} from "react";
 import {createPortal} from "react-dom";
 import type {CoverageFilters,CoverageKind,CoverageLocation,Topic} from "@psf/contracts";
-import {coverageKinds,coverageRegions,type GlobeLayers} from "@/lib/coverage";
-export function CoverageFilterForm({value,topics,countries,busy,onApply,onClose,layers}:{value:CoverageFilters;topics:Topic[];countries:CoverageLocation[];busy:boolean;onApply:(q:URLSearchParams)=>void;onClose?:()=>void;layers:GlobeLayers}){
- const [topic,setTopic]=useState(value.topic),[region,setRegion]=useState(value.region),[country,setCountry]=useState(value.country),[range,setRange]=useState(value.range),[from,setFrom]=useState(value.from),[to,setTo]=useState(value.to);
- return <form className="coverage-filter-form" onSubmit={e=>{e.preventDefault();const data=new FormData(e.currentTarget),q=new URLSearchParams({range,types:data.getAll("types").join(","),layers:data.getAll("layers").join(",")});for(const name of ["topic","subtopic","region","country","from","to"]){const entry=data.get(name);if(typeof entry==="string"&&entry)q.set(name,entry);}onApply(q);}}>
- <div className="coverage-filter-body"><fieldset><legend>Content type</legend>{Object.entries(coverageKinds).map(([key,label])=><label className="coverage-check" key={key}><input type="checkbox" name="types" value={key} defaultChecked={value.types.includes(key as CoverageKind)}/><span>{label}</span></label>)}</fieldset>
- <label>Topic<select name="topic" value={topic} onChange={e=>setTopic(e.target.value)}><option value="">All topics</option>{topics.map(t=><option key={t.slug} value={t.slug}>{t.name}</option>)}</select></label>
- {topic&&<label>Subtopic<select name="subtopic" key={topic} defaultValue={topic===value.topic?value.subtopic:""}><option value="">All subtopics</option>{topics.find(t=>t.slug===topic)?.subtopics.map(s=><option key={s.slug} value={s.slug}>{s.name}</option>)}</select></label>}
- <label>Publication period<select name="range" value={range} onChange={e=>setRange(e.target.value)}>{[["7","Last 7 days"],["30","Last 30 days"],["90","Last 90 days"],["365","Last 12 months"],["all","All time"],["custom","Custom dates"]].map(([key,label])=><option key={key} value={key}>{label}</option>)}</select></label>
- {range==="custom"&&<><label>From (PKT)<input name="from" type="date" required value={from} onChange={e=>setFrom(e.target.value)} max={to||undefined}/></label><label>Through (PKT)<input name="to" type="date" required value={to} onChange={e=>setTo(e.target.value)} min={from||undefined}/></label></>}
- <label>Region<select name="region" value={region} onChange={e=>{setRegion(e.target.value);setCountry("");}}><option value="">All regions</option>{coverageRegions.map(r=><option key={r.id} value={r.id}>{r.name}</option>)}</select></label>
- <label>Country<select name="country" value={country} onChange={e=>setCountry(e.target.value)}><option value="">All countries</option>{countries.filter(c=>!region||c.region===region).map(c=><option key={c.id} value={c.countryCode}>{c.countryName}</option>)}</select></label><fieldset><legend>Map layers</legend>{([["coverage","PSF Coverage"],["status","Status layer"],["borders","Country borders"]] as const).map(([key,label])=><label className="coverage-check" key={key}><input type="checkbox" name="layers" value={key} defaultChecked={layers[key]}/><span>{label}</span></label>)}</fieldset></div>
- <div className="coverage-filter-actions">{onClose&&<button type="button" className="btn btn-outline" onClick={onClose}>Cancel</button>}<button type="submit" className="btn btn-primary" disabled={busy}>{busy?"Updating…":"Apply filters"}</button><button type="button" className="text-button" disabled={busy} onClick={()=>onApply(new URLSearchParams())}>Reset filters</button></div>
+import {changeCoverageFilters,coverageDateError,coverageKinds,coverageQuery,coverageRegions,type GlobeLayers} from "@/lib/coverage";
+export function CoverageFilterForm({value,topics,countries,busy,onChange,onLayers,onReset,onClose,layers,total}:{value:CoverageFilters;topics:Topic[];countries:CoverageLocation[];busy:boolean;onChange:(q:URLSearchParams)=>void;onLayers:(layers:GlobeLayers)=>void;onReset:()=>CoverageFilters;onClose?:()=>void;layers:GlobeLayers;total:number}){
+ const [draft,setDraft]=useState(value),latest=useRef(value),incoming=useRef(value),desired=useRef<string|null>(null),dateTimer=useRef<ReturnType<typeof setTimeout>|null>(null),dateId=useId();
+ incoming.current=value;
+ const valueKey=JSON.stringify(value);
+ // Keep rapid edits local until the latest navigation commits; Back/Forward restores the URL state.
+ useEffect(()=>{if(!busy&&(!desired.current||desired.current===valueKey)){latest.current=value;setDraft(value);desired.current=null;}},[valueKey,busy]);
+ useEffect(()=>{const restore=()=>{if(dateTimer.current){clearTimeout(dateTimer.current);dateTimer.current=null;}desired.current=null;latest.current=incoming.current;setDraft(incoming.current);};window.addEventListener("popstate",restore);return()=>{if(dateTimer.current)clearTimeout(dateTimer.current);window.removeEventListener("popstate",restore);};},[]);
+ const dateError=coverageDateError(draft);
+ const change=(patch:Partial<CoverageFilters>,dateEntry=false)=>{
+  const next=changeCoverageFilters(latest.current,patch);if(JSON.stringify(next)===JSON.stringify(latest.current))return;
+  // React may deliver both input and change for the same native date edit.
+  // A duplicate event must not cancel the valid edit waiting to be applied.
+  if(dateTimer.current){clearTimeout(dateTimer.current);dateTimer.current=null;}
+  latest.current=next;desired.current=JSON.stringify(next);setDraft(next);
+  if(!coverageDateError(next)){
+   if(dateEntry)dateTimer.current=setTimeout(()=>{dateTimer.current=null;onChange(coverageQuery(next));},300);
+   else onChange(coverageQuery(next));
+  }
+ };
+ const flushDates=()=>{if(dateTimer.current){clearTimeout(dateTimer.current);dateTimer.current=null;if(!coverageDateError(latest.current))onChange(coverageQuery(latest.current));}};
+ return <form className="coverage-filter-form" onSubmit={e=>e.preventDefault()} onKeyDown={e=>{if(e.key==="Escape")flushDates();}}>
+ <div className="coverage-filter-body"><p className="coverage-filter-help">Filters update automatically.</p>
+ <fieldset><legend>Content type</legend>{Object.entries(coverageKinds).map(([key,label])=><label className="coverage-check" key={key}><input type="checkbox" name="types" value={key} checked={draft.types.includes(key as CoverageKind)} onChange={e=>change({types:e.target.checked?[...latest.current.types,key as CoverageKind]:latest.current.types.filter(type=>type!==key)})}/><span>{label}</span></label>)}</fieldset>
+ <label>Topic<select name="topic" value={draft.topic} onChange={e=>change({topic:e.target.value})}><option value="">All topics</option>{topics.map(t=><option key={t.slug} value={t.slug}>{t.name}</option>)}</select></label>
+ {draft.topic&&<label>Subtopic<select name="subtopic" value={draft.subtopic} onChange={e=>change({subtopic:e.target.value})}><option value="">All subtopics</option>{topics.find(t=>t.slug===draft.topic)?.subtopics.map(s=><option key={s.slug} value={s.slug}>{s.name}</option>)}</select></label>}
+ <label>Publication period<select name="range" value={draft.range} onChange={e=>change({range:e.target.value})}>{[["7","Last 7 days"],["30","Last 30 days"],["90","Last 90 days"],["365","Last 12 months"],["all","All time"],["custom","Custom dates"]].map(([key,label])=><option key={key} value={key}>{label}</option>)}</select></label>
+ {draft.range==="custom"&&<><label>From (PKT)<input name="from" type="date" required value={draft.from} aria-describedby={dateError?dateId:undefined} aria-invalid={!!draft.from&&!!dateError} onInput={e=>change({from:e.currentTarget.value},true)} onChange={e=>change({from:e.target.value},true)} onBlur={flushDates} max={draft.to||undefined}/></label><label>Through (PKT)<input name="to" type="date" required value={draft.to} aria-describedby={dateError?dateId:undefined} aria-invalid={!!draft.to&&!!dateError} onInput={e=>change({to:e.currentTarget.value},true)} onChange={e=>change({to:e.target.value},true)} onBlur={flushDates} min={draft.from||undefined}/></label>{dateError&&<p id={dateId} className="coverage-filter-help" role="status">{dateError}</p>}</>}
+ <label>Region<select name="region" value={draft.region} onChange={e=>change({region:e.target.value})}><option value="">All regions</option>{coverageRegions.map(r=><option key={r.id} value={r.id}>{r.name}</option>)}</select></label>
+ <label>Country<select name="country" value={draft.country} onChange={e=>change({country:e.target.value})}><option value="">All countries</option>{countries.filter(c=>!draft.region||c.region===draft.region).map(c=><option key={c.id} value={c.countryCode}>{c.countryName}</option>)}</select></label>
+ <fieldset><legend>Map layers</legend>{([["coverage","PSF Coverage"],["status","Status layer"],["borders","Country borders"]] as const).map(([key,label])=><label className="coverage-check" key={key}><input type="checkbox" name="layers" value={key} checked={layers[key]} onChange={e=>onLayers({...layers,[key]:e.target.checked})}/><span>{label}</span></label>)}</fieldset></div>
+ <div className="coverage-filter-actions"><p className="coverage-filter-feedback" role="status">{busy?"Updating coverage…":`${total} published ${total===1?"item":"items"}`}</p>{onClose&&<button type="button" className="btn btn-primary" onClick={()=>{flushDates();onClose();}}>Done</button>}<button type="button" className="text-button" onClick={()=>{if(dateTimer.current){clearTimeout(dateTimer.current);dateTimer.current=null;}const next=onReset();latest.current=next;desired.current=JSON.stringify(next);setDraft(next);}}>Reset filters</button></div>
  </form>;
 }
 export function CoverageFilterDialog({children,onClose}:{children:React.ReactNode;onClose:()=>void}){

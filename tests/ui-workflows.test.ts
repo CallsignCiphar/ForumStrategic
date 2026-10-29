@@ -89,3 +89,52 @@ test('durable worker schedules tolerate startup offsets and DB timestamp latency
   assert.equal(unrefs,2,spec.key+' timers must not keep a terminating API process alive');
  }
 });
+
+
+// Automatic coverage changes must preserve explicit empty selections and reject incomplete date queries.
+import {changeCoverageFilters,coverageDateError,coverageQuery,coverageRevision} from '../frontend/src/lib/coverage';
+import type {CoverageData,CoverageFilters} from '../backend/contracts/src/index';
+const coverageFilterBase:CoverageFilters={range:'all',types:['article','report'],topic:'defence',subtopic:'air',region:'south-asia',country:'PK',from:'',to:''};
+test('automatic coverage clears dependent filters without changing independent choices',()=>{
+ const topic=changeCoverageFilters(coverageFilterBase,{topic:'history'});
+ assert.equal(topic.subtopic,'');assert.equal(topic.country,'PK');assert.equal(coverageFilterBase.subtopic,'air');
+ const region=changeCoverageFilters(topic,{region:'europe'});
+ assert.equal(region.country,'');assert.equal(region.topic,'history');
+ const none=changeCoverageFilters(region,{types:[]});
+ assert.equal(coverageQuery(none).get('types'),'');assert.ok(coverageQuery(none).has('types'));
+});
+test('automatic custom dates wait for complete real dates and allow the same PKT day',()=>{
+ const custom=changeCoverageFilters(coverageFilterBase,{range:'custom'});
+ assert.ok(coverageDateError(custom));assert.ok(coverageDateError({...custom,from:'2026-02-30',to:'2026-03-02'}));
+ assert.ok(coverageDateError({...custom,from:'2026-03-03',to:'2026-03-02'}));
+ assert.equal(coverageDateError({...custom,from:'2026-03-02',to:'2026-03-02'}),'');
+ const all=changeCoverageFilters({...custom,from:'2026-03-02',to:'2026-03-03'},{range:'all'});
+ assert.equal(all.from,'');assert.equal(all.to,'');assert.equal(coverageQuery(all).has('from'),false);
+});
+test('coverage freshness ignores request time but detects an older-publication revision',()=>{
+ const first={filters:coverageFilterBase,points:[],totals:{items:2,locations:0,countries:0,lastPublishedAt:null},countries:[],config:{settings:{version:1},entries:[]},revision:'first',generatedAt:'2026-10-29T00:00:00Z'} as unknown as CoverageData;
+ assert.equal(coverageRevision(first),coverageRevision({...first,generatedAt:'2026-10-30T00:00:00Z'}));
+ assert.notEqual(coverageRevision(first),coverageRevision({...first,revision:'changed-older-card'}));
+ assert.notEqual(coverageRevision(first),coverageRevision({...first,filters:{...coverageFilterBase,types:[]}}));
+});
+
+import {globeFrame} from '../frontend/src/components/atlas/globe-layout';
+test('globe frames fit phone, compact preview, wide explorer and short fullscreen containers',()=>{
+ for(const size of [{w:312,h:360},{w:256,h:360},{w:620,h:460},{w:1014,h:698},{w:812,h:358},{w:286,h:487}]){
+  const frame=globeFrame(size),[x,y]=frame.center;
+  assert.ok(x-frame.radius>=0&&x+frame.radius<=size.w);
+  assert.ok(y-frame.radius>=0&&y+frame.radius<=size.h);
+  if(size.w<640&&size.h<size.w+80)assert.ok(y+frame.radius<=size.h-64,'Compact globe leaves the control row clear');
+ }
+ assert.deepEqual(globeFrame({w:1014,h:698}).center,[507,349]);
+});
+
+import {formatDateRange} from '../frontend/src/lib/format';
+test('analytics date ranges have deterministic text across ICU engines and calendar boundaries',()=>{
+ assert.equal(formatDateRange('2026-10-01','2026-10-30'),'1 – 30 Oct 2026');
+ assert.equal(formatDateRange('2026-09-30','2026-10-01'),'30 Sept – 1 Oct 2026');
+ assert.equal(formatDateRange('2025-12-31','2026-01-01'),'31 Dec 2025 – 1 Jan 2026');
+ assert.equal(formatDateRange('2024-02-29','2024-02-29'),'29 Feb 2024');
+ assert.equal(formatDateRange('2026-02-30','2026-03-01'),'2026-02-30 – 2026-03-01');
+ assert.equal(formatDateRange('invalid','2026-03-01'),'invalid – 2026-03-01');
+});

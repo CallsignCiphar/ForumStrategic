@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-10-29T11:54:00.649560+00:00",
+  "authority": "Actual CUA screenshots, fresh accessibility states and read-only rendered-DOM geometry on the local production build; live defect reproduced separately",
+  "environment": "local-production-build",
+  "confidence": "high",
+  "passed": true,
+  "baseRevision": "5d9038d",
+  "sourceFiles": [
+    {
+      "path": "frontend/src/components/Header.tsx",
+      "sha256": "3cf7c518638b66d42f6926cb3cdce2536ecf46f176569b581e7d508c4fb5b1c7"
+    },
+    {
+      "path": "frontend/src/styles/navigation.css",
+      "sha256": "568d20741c05cf8dea143b78dc437d860c05963eaa31b6a86c7881882f719582"
+    }
+  ],
+  "before": {
+    "environment": "live",
+    "source": "ebb350ba76446d09f9d382e7a162e62aece1b64a",
+    "width": 1440,
+    "scrollY": 0,
+    "headerTop": 44,
+    "headerBottom": 117,
+    "scrimTop": 72,
+    "overlapPx": 45
+  },
+  "after": [
+    {
+      "case": "top-Topics",
+      "width": 1280,
+      "scrollY": 0,
+      "headerTop": 44,
+      "headerBottom": 117,
+      "scrimTop": 117,
+      "overlapPx": 0,
+      "horizontalOverflow": false
+    },
+    {
+      "case": "top-Reports",
+      "width": 1280,
+      "scrollY": 0,
+      "headerTop": 44,
+      "headerBottom": 117,
+      "scrimTop": 117,
+      "overlapPx": 0,
+      "horizontalOverflow": false
+    },
+    {
+      "case": "top-Research",
+      "width": 1280,
+      "scrollY": 0,
+      "headerTop": 44,
+      "headerBottom": 117,
+      "scrimTop": 117,
+      "overlapPx": 0,
+      "horizontalOverflow": false
+    },
+    {
+      "case": "top-About",
+      "width": 1280,
+      "scrollY": 0,
+      "headerTop": 44,
+      "headerBottom": 117,
+      "scrimTop": 117,
+      "overlapPx": 0,
+      "horizontalOverflow": false
+    },
+    {
+      "case": "desktop-1440",
+      "width": 1440,
+      "headerBottom": 117,
+      "scrimTop": 117,
+      "overlapPx": 0,
+      "open": true
+    },
+    {
+      "case": "desktop-scrolled",
+      "width": 1440,
+      "scrollY": 900,
+      "headerTop": 0,
+      "headerBottom": 73,
+      "scrimTop": 73,
+      "overlapPx": 0,
+      "open": true
+    },
+    {
+      "case": "desktop-1200-resize-open",
+      "width": 1200,
+      "headerBottom": 73,
+      "scrimTop": 73,
+      "overlapPx": 0,
+      "horizontalOverflow": false,
+      "open": true
+    },
+    {
+      "case": "desktop-keyboard",
+      "open": true,
+      "focusInMenu": true,
+      "focused": "Defence144"
+    },
+    {
+      "case": "outside-dismiss",
+      "open": false,
+      "scrimHidden": true
+    },
+    {
+      "case": "mobile-375",
+      "width": 375,
+      "height": 812,
+      "headerBottom": 105,
+      "menuTop": 105,
+      "menuBottom": 812,
+      "actionsBottom": 812,
+      "scrollLocked": true,
+      "horizontalOverflow": false
+    },
+    {
+      "case": "mobile-modal-boundary",
+      "mainInert": true,
+      "footerInert": true
+    },
+    {
+      "case": "mobile-short-resize",
+      "width": 375,
+      "height": 500,
+      "headerBottom": 105,
+      "menuTop": 105,
+      "actionsBottom": 500,
+      "horizontalOverflow": false
+    },
+    {
+      "case": "tablet-768-resize",
+      "width": 768,
+      "height": 900,
+      "headerBottom": 117,
+      "menuTop": 117,
+      "actionsBottom": 900,
+      "horizontalOverflow": false
+    },
+    {
+      "case": "mobile-escape",
+      "mobileClosed": true,
+      "mainReleased": true,
+      "scrollReleased": true,
+      "focusLabel": "Open menu"
+    }
+  ],
+  "consoleErrors": [],
+  "validation": {
+    "frontendProductionBuild": true,
+    "typechecks": [
+      "frontend",
+      "backend",
+      "portal",
+      "cms"
+    ],
+    "existingWorkflowAndLaunchUnits": 16
+  },
+  "change": "Desktop scrim and mobile menu share one measured sticky-header edge and one ResizeObserver/scroll/resize lifecycle; opening measures synchronously. Fixed72px scrim offset removed.",
+  "dataEffects": "Published content read-only; no account/content/database/provider setting writes",
+  "release": {
+    "status": "pending_ci_and_staging",
+    "productionChanged": false,
+    "indexing": false,
+    "preview": false,
+    "automaticDeployment": false
+  },
+  "scope": "Focused nav geometry, keyboard/outside dismissal, responsive modal bounds and recovery. Historical whole-platform/provider observations are unchanged."
+}

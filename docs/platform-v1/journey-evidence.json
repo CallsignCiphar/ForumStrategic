@@ -1022,7 +1022,7 @@
     },
     {
       "path": "frontend/src/components/Header.tsx",
-      "sha256": "9c0dd6ec1fd4df2b38ac6a8d4e91ecbe4bb76a8fb483770b9a2359be27ba6e0d"
+      "sha256": "3cf7c518638b66d42f6926cb3cdce2536ecf46f176569b581e7d508c4fb5b1c7"
     },
     {
       "path": "frontend/src/components/LegalAcknowledgement.tsx",
@@ -1174,7 +1174,7 @@
     },
     {
       "path": "frontend/src/styles/navigation.css",
-      "sha256": "4d8d04a2e5a3c2637bf9c242d413770e73d295206da4179254d47ecc714f7106"
+      "sha256": "568d20741c05cf8dea143b78dc437d860c05963eaa31b6a86c7881882f719582"
     },
     {
       "path": "frontend/src/styles/publication.css",
@@ -1942,7 +1942,7 @@
     },
     {
       "path": "docs/STATUS.md",
-      "sha256": "5ef2c6606b9fccc7065cb06ffbaf1893199543da5e171e7f251d999434797aed"
+      "sha256": "3982ef683b41306b6a7495adcd8687ca0b7e89fa78b276bdb63a481f70450c0b"
     },
     {
       "path": "frontend/src/app/(auth)/layout.tsx",
@@ -2050,7 +2050,7 @@
     },
     {
       "path": "docs/DEPLOYMENT.md",
-      "sha256": "6f42a39975dceaeabff55c3b0d7eccffed76735b68ef7c1ea2281dba764498b8"
+      "sha256": "dd8305d31bf0c35f354b5837a76378546688b3e6ba228fea9f55fa64d848f0a6"
     },
     {
       "path": "docs/platform-v1/OWNER-DECISIONS.md",
@@ -2548,7 +2548,7 @@
     },
     {
       "path": "docs/STATUS.md",
-      "sha256": "5ef2c6606b9fccc7065cb06ffbaf1893199543da5e171e7f251d999434797aed"
+      "sha256": "3982ef683b41306b6a7495adcd8687ca0b7e89fa78b276bdb63a481f70450c0b"
     },
     {
       "path": "docs/RELEASE.md",
@@ -2773,6 +2773,10 @@
     {
       "path": "docs/platform-v2/CARD-VERIFICATION-PRIVACY-2026-10-29.json",
       "sha256": "ceeeb81c593095b5abfba66dfba381aff17eff3534d3cb4dbcd840dea129c184"
+    },
+    {
+      "path": "docs/platform-v2/NAVIGATION-OVERLAY-VERIFICATION-2026-10-29.json",
+      "sha256": "607363e75282187dc6a8058fdc42bd9f7ba4e70ddf2db8b5a22acfda23af7ef8"
     }
   ],
   "privacy": "Historical local journey evidence contains no credentials, personal identities or raw telemetry. The separate legacy-production email checkpoint includes only public PSF mailbox addresses, configuration booleans and hashes of private proof; no recipient address, email content, key or raw headers. No new observatory collection or schedule. New mail-review evidence contains no recipients, subjects, bodies, links, provider IDs or raw errors. Existing staff reasons remain in the private append-only audit; this manifest contains only bounded metadata. No new scheduled collection.",
@@ -3017,5 +3021,13 @@
     "evidence": "docs/platform-v2/CARD-VERIFICATION-PRIVACY-2026-10-29.json",
     "scope": "Requirement clarification and focused parser evidence; no production/runtime/journey health timestamps refreshed"
   },
-  "reviewedDigest": "91e20024cda637eeabdc5187c228cc1aa7c7e1c6695d27921825d31fe1ff8e71"
+  "navigationOverlayCorrection": {
+    "observedAt": "2026-10-29T11:54:00.649560+00:00",
+    "authority": "Actual CUA screenshots, fresh accessibility states and read-only rendered-DOM geometry on the local production build; live defect reproduced separately",
+    "localStatus": "verified",
+    "productionStatus": "previous_source_still_live",
+    "evidence": "docs/platform-v2/NAVIGATION-OVERLAY-VERIFICATION-2026-10-29.json",
+    "scope": "Focused local navigation correction; does not refresh historical journey/provider or production health observations"
+  },
+  "reviewedDigest": "bdc21678941616ab11fc1b9adfb04390f80061a65ecb370b07c0f1e818655c5e"
 }

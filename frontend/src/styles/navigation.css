@@ -40,7 +40,7 @@
 .mega-dropdown-list{display:grid;gap:4px}.mega-dropdown-list a{display:block;padding:12px 16px;text-decoration:none;color:var(--ink)}
 .mega-dropdown-list a:hover{background:var(--green-50)}.mega-dropdown-list strong{font-size:15px;font-weight:500}
 .mega-dropdown-list span{display:block;font-size:13px;color:var(--muted);margin-top:4px}
-.mega-scrim{position:fixed;inset:var(--hdr-h) 0 0;background:rgba(20,23,26,.12);z-index:-1;display:none}
+.mega-scrim{position:fixed;inset:0;background:rgba(20,23,26,.12);z-index:-1;display:none}
 .mega-scrim[data-open=true]{display:block}.mnav{display:none}
 .site-footer{background:var(--green-900);color:var(--paper);padding-top:48px;border-radius:32px 32px 0 0}
 .footer-top{display:grid;grid-template-columns:334px minmax(0,1fr) auto;align-items:center;padding-bottom:40px}

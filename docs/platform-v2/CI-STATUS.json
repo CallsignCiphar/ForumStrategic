@@ -895,5 +895,12 @@
     "This is a dated acceptance of a338ba6, not an automatically refreshed claim about a later head or production runtime. The containing documentation/evidence follow-up must receive its own current-source CI before any future merge.",
     "The runtime sources are unchanged in this receipt update. No independent owner/provider/device/staging acceptance or merge/deployment permission is inferred."
   ],
-  "nextAction": "Keep the PR a draft for owner V2 review; verify all six jobs on every later head before any future merge. Human/provider/device and isolated HTTPS staging gates remain separate; indexing/preview and automatic releases remain off."
+  "nextAction": "Keep the PR a draft for owner V2 review; verify all six jobs on every later head before any future merge. Human/provider/device and isolated HTTPS staging gates remain separate; indexing/preview and automatic releases remain off.",
+  "productionRelease": {
+    "observedAt": "2026-10-29T11:04:43.386478+00:00",
+    "staging": "2fe1aceed1b9d7d6f351060a419b47541e28b5a2",
+    "main": "ebb350ba76446d09f9d382e7a162e62aece1b64a",
+    "evidence": "docs/platform-v2/RELEASE-VERIFICATION-2026-10-29.json",
+    "scope": "Additional actual release CI; older source checkpoint dates remain unchanged"
+  }
 }

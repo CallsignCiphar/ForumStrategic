@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-10-29T11:21:48.783660+00:00",
+  "authority": "Owner direct instruction29October2026; source review of the deployed application and actual focused parser checks",
+  "decision": "Public ID-card verification excludes holder photo and name",
+  "applicationSource": "ebb350ba76446d09f9d382e7a162e62aece1b64a",
+  "alreadyImplementedAndDeployed": true,
+  "publicActiveFields": [
+    "state",
+    "cardId",
+    "designation",
+    "verifiedAt"
+  ],
+  "publicInactiveFields": [
+    "state",
+    "cardId",
+    "verifiedAt"
+  ],
+  "publicUnknownFields": [
+    "state"
+  ],
+  "verification": {
+    "passed": true,
+    "checks": 27,
+    "states": [
+      "active",
+      "inactive",
+      "unknown"
+    ],
+    "method": "Actual readVerificationView parser invoked with unexpected name, holderName, photo, photoUrl, avatarUrl and email fields; explicit safe projection checked",
+    "sourceFiles": [
+      "frontend/src/app/verify/[token]/page.tsx",
+      "frontend/src/lib/card-verification.ts",
+      "backend/src/server/id-cards.ts",
+      "backend/contracts/src/index.ts"
+    ],
+    "existingApiRegression": "tests/platform-id-cards-api.mts explicitly checks exact public active/inactive response keys"
+  },
+  "scope": "No UI/API/schema/data change was necessary. No production card was scanned or created; no production state, policy version or runtime observation was refreshed. Prototype controls and identity fields are not part of the live verification page."
+}

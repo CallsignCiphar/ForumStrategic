@@ -86,14 +86,14 @@
 
 /* Search follows its plain editorial header and separate refinement column. */
 .search-page-hero .page-hero{background:var(--paper);border:0}.search-page-hero .page-title{font-size:44px;line-height:1.12}
-.search-page-hero .page-hero-inner{padding-block:48px 0}.search-page-hero .breadcrumbs ol{margin-bottom:40px}.search-page-hero .page-hero-extra{margin-top:32px;display:block}
+.search-page-hero .page-hero-inner{padding-block:48px 40px}.search-page-hero .breadcrumbs ol{margin-bottom:40px}.search-page-hero .page-hero-extra{margin-top:32px;display:block}
 .search-page-hero+.page-body{padding-top:32px}.search-results-layout .browse-filter-panel{border:0;border-radius:0;background:none}
 .search-results-layout .browse-filter-panel>summary{font:600 24px/1.25 var(--serif);padding:0 0 24px;list-style:disclosure-closed inside;min-height:44px}.search-results-layout .browse-filter-panel[open]>summary{list-style-type:disclosure-open}
 
 .search-results-layout .browse-filter-actions{background:var(--paper)}
 
 @media(max-width:1023px){.search-results-layout .browse-filter-panel{border:1px solid var(--line)}.search-results-layout .browse-filter-panel>summary{font:500 14px/1.5 var(--sans);padding:16px;min-height:48px}.search-results-layout .browse-filters{padding:16px}.search-results-layout .browse-filter-actions{background:var(--ivory-50)}}
-@media(max-width:767px){.search-page-hero .page-hero-inner{padding-top:24px}.search-page-hero .breadcrumbs ol{margin-bottom:24px}.search-page-hero .page-title{font-size:32px}.search-page-hero .page-hero-extra{margin-top:24px}}
+@media(max-width:767px){.search-page-hero .page-hero-inner{padding-block:24px 32px}.search-page-hero .breadcrumbs ol{margin-bottom:24px}.search-page-hero .page-title{font-size:32px}.search-page-hero .page-hero-extra{margin-top:24px}}
 
 .search-results-toolbar{display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:24px;min-height:44px}
 .search-results-toolbar label{font:500 13px/1.5 var(--sans)}.search-results-toolbar select{min-height:44px;max-width:100%;padding:8px 36px 8px 12px;font:400 14px/1.5 var(--sans);background:var(--paper);color:var(--ink);border:1px solid var(--ink-400);border-radius:var(--radius-sm)}

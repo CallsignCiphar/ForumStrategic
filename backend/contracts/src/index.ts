@@ -211,7 +211,7 @@ export type CoverageLocation = {id:string;name:string;countryCode:string;country
 export type CoverageHeadline = {id:string;slug:string;kind:CoverageKind;title:string;href:string;publishedAt:string;byline:string;format:string;topic:{slug:string;name:string};image:Image|null;breaking:boolean};
 export type CoverageItem = CoverageHeadline & {summary:string;locations:CoverageLocation[]};
 export type CoveragePoint = CoverageLocation & {count:number;counts:Record<CoverageKind,number>;latest:CoverageHeadline;recency:"breaking"|"week"|"month"|"older"};
-export type CoverageData = {config:GlobePublicConfig;filters:CoverageFilters;points:CoveragePoint[];totals:{items:number;locations:number;countries:number;lastPublishedAt:string|null};countries:{code:string;name:string;region:string;count:number;lon:number;lat:number}[];generatedAt:string};
+export type CoverageData = {config:GlobePublicConfig;filters:CoverageFilters;points:CoveragePoint[];totals:{items:number;locations:number;countries:number;lastPublishedAt:string|null};countries:{code:string;name:string;region:string;count:number;lon:number;lat:number}[];revision?:string;generatedAt:string};
 
 export type CoverageHealthItem={id:string;slug:string;kind:CoverageKind;title:string;summary:string;image:Image|null;publishedAt:string;source:"archive"|"studio"|"newsroom";href:string;locations:CoverageLocation[]};
 export type CoverageHealthData=Paginated<CoverageHealthItem>&{counts:{total:number;missing:number;mapped:number;archiveMissing:number};topLocations:(CoverageLocation&{count:number})[];filters:{kind:string;source:string;state:string;q:string}};

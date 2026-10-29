@@ -45,6 +45,12 @@ try{
  const map=await req('/globe?range=all'),points=map.points.filter((p:any)=>[pk,city,us].includes(p.id));assert.equal(map.totals.items,4);assert.equal(points.length,3);assert.equal(map.countries.find((p:any)=>p.code==='PK').count,4);assert.equal(map.countries.find((p:any)=>p.code==='US').count,1);checks+=4;
  const capital=points.find((p:any)=>p.id===city);assert.deepEqual(capital.counts,{article:1,report:1,research:1,newsroom:1});assert.equal(capital.recency,'breaking');assert.equal(capital.latest.href,'/newsroom/'+a.slug);checks+=3;
  const body=JSON.stringify(map);for(const item of [secret,draft,scheduled,banned,future,unconfirmed,wrong]){assert.ok(!body.includes(item.title));checks++;}assert.ok(!body.includes('password_hash'));assert.ok(Buffer.byteLength(body)<150000);checks+=2;
+ // Older-card corrections change freshness even when a point's latest headline stays unchanged.
+ assert.match(map.revision,/^[a-f0-9]{64}$/);checks++;
+ assert.equal((await req('/globe?range=all')).revision,map.revision);checks++;
+ await db.query("update posts set summary=$2,live=jsonb_set(live,'{summary}',to_jsonb($2::text)) where id=$1",[a.id,'An updated, already public summary for the older acceptance article.']);
+ const corrected=await req('/globe?range=all');assert.notEqual(corrected.revision,map.revision);checks++;
+ assert.deepEqual(corrected.points.map((p:any)=>p.latest.slug),map.points.map((p:any)=>p.latest.slug));checks++;
  const items=await req('/globe/items?range=all');assert.equal(items.items.length,4);assert.equal(items.items.find((i:any)=>i.id===a.id).locations.length,3);assert.ok(items.items.some((i:any)=>i.href==='/reports/'+b.slug));assert.ok(items.items.some((i:any)=>i.href==='/research/'+c.slug));checks+=4;
  // Reader chips expose only confirmed, active links for the current content family.
  const reader=await req('/articles/'+a.slug);assert.deepEqual(reader.locations.map((l:any)=>l.id).sort(),[pk,city,us].sort());assert.ok(reader.locations.every((l:any)=>l.countryName&&Number.isFinite(l.lon)&&Number.isFinite(l.lat)));checks+=2;

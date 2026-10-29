@@ -248,3 +248,9 @@ mark{background:var(--green-100);color:inherit}
 .breadcrumbs a{display:inline-flex;align-items:center;min-height:32px}.breadcrumbs.on-dark ol,.breadcrumbs.on-dark [aria-current],.breadcrumbs.on-dark li+li::before{color:var(--green-200)}.breadcrumbs.on-dark a:hover{color:white}
 
 .article-kind-article .publication-takeaways{padding:24px;background:var(--mint-100);border:0;border-radius:24px}.article-kind-article .publication-takeaways h2,.article-kind-article .publication-references h2{font:600 16px/1.5 var(--sans);color:var(--green-700)}
+
+/* Full-width mobile heroes still give breadcrumbs outside the panel a readable gutter. */
+@media(max-width:767px){.collection-hero>.breadcrumbs{padding:16px var(--gutter) 0}}
+
+/* Wide readers already have the full sticky share rail. Keep one sharing surface per layout. */
+@media(min-width:1280px){.article-inline-sharing{display:none}}

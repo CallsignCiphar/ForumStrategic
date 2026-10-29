@@ -1,3 +1,4 @@
+import {createHash} from "node:crypto";
 import {and,eq,isNull,lte,or,sql} from "drizzle-orm";
 import type {CoverageData,CoverageFilters,CoverageHeadline,CoverageItem,CoverageKind,CoverageLocation,CoveragePoint,Paginated} from "@psf/contracts";
 import {db,schema} from "@/db/client";
@@ -85,7 +86,9 @@ export async function coverageData(p:URLSearchParams):Promise<CoverageData>{
   const latest=items[0],age=now.getTime()-Date.parse(latest.publishedAt),breaking=items.some(i=>i.kind==="newsroom"&&i.breaking&&now.getTime()-Date.parse(i.publishedAt)<=2*day);
   return {...location,count:items.length,counts:tally,latest:headline(latest),recency:breaking?"breaking":age<=7*day?"week":age<=30*day?"month":"older"};
  }).sort((a,b)=>b.count-a.count||a.name.localeCompare(b.name));
- return {config:await publicGlobeConfig(),filters,points,totals:{items:items.length,locations:points.length,countries:countries.size,lastPublishedAt:items[0]?.publishedAt||null},countries:[...countries.entries()].map(([code,{location,keys}])=>({code,name:location.countryName,region:location.region,count:keys.size,lon:location.lon,lat:location.lat})).sort((a,b)=>b.count-a.count||a.name.localeCompare(b.name)),generatedAt:now.toISOString()};
+ // Only eligible public card fields contribute; no private draft or account metadata is exposed.
+ const revision=createHash("sha256").update(JSON.stringify(items.map(item=>({...item,locations:item.locations.toSorted((a,b)=>a.id.localeCompare(b.id))})))).digest("hex");
+ return {revision,config:await publicGlobeConfig(),filters,points,totals:{items:items.length,locations:points.length,countries:countries.size,lastPublishedAt:items[0]?.publishedAt||null},countries:[...countries.entries()].map(([code,{location,keys}])=>({code,name:location.countryName,region:location.region,count:keys.size,lon:location.lon,lat:location.lat})).sort((a,b)=>b.count-a.count||a.name.localeCompare(b.name)),generatedAt:now.toISOString()};
 }
 export async function coverageItems(p:URLSearchParams):Promise<Paginated<CoverageItem>>{
  const location=p.get("loc");if(location&&!/^[a-z0-9-]{2,100}$/.test(location))throw bad("Choose a valid location.","loc");

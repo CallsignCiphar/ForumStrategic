@@ -902,5 +902,61 @@
     "main": "ebb350ba76446d09f9d382e7a162e62aece1b64a",
     "evidence": "docs/platform-v2/RELEASE-VERIFICATION-2026-10-29.json",
     "scope": "Additional actual release CI; older source checkpoint dates remain unchanged"
+  },
+  "navigationCorrection": {
+    "observedAt": "2026-10-29T12:55:00.072882+00:00",
+    "feature": "851a7e9c92219544d980f0d47d00016068c8f4ef",
+    "staging": "a0baea7113b641f239ec46446edfcd8fdbf75764",
+    "main": "41e7c2eafa709926a3f221eae0441623bf672756",
+    "ci": {
+      "feature": [
+        {
+          "event": "push",
+          "run": 40869049460,
+          "head": "851a7e9c92219544d980f0d47d00016068c8f4ef",
+          "jobs": 6,
+          "runner": 21,
+          "conclusion": "success"
+        },
+        {
+          "event": "pull_request",
+          "run": 40869056407,
+          "head": "851a7e9c92219544d980f0d47d00016068c8f4ef",
+          "jobs": 6,
+          "runner": 21,
+          "conclusion": "success"
+        }
+      ],
+      "staging": [
+        {
+          "event": "push",
+          "run": 40870492748,
+          "head": "a0baea7113b641f239ec46446edfcd8fdbf75764",
+          "jobs": 6,
+          "runner": 21,
+          "conclusion": "success"
+        },
+        {
+          "event": "pull_request",
+          "run": 40870570388,
+          "head": "a0baea7113b641f239ec46446edfcd8fdbf75764",
+          "jobs": 6,
+          "runner": 21,
+          "conclusion": "success"
+        }
+      ],
+      "main": [
+        {
+          "event": "push",
+          "run": 40874447155,
+          "head": "41e7c2eafa709926a3f221eae0441623bf672756",
+          "jobs": 6,
+          "runner": 21,
+          "conclusion": "success"
+        }
+      ]
+    },
+    "evidence": "docs/platform-v2/NAVIGATION-RELEASE-VERIFICATION-2026-10-29.json",
+    "scope": "Additional source-matched navigation release CI; older checkpoint dates retain their historical scope"
   }
 }

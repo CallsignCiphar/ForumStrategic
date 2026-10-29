@@ -1,3 +1,4 @@
+import {cache} from "react";
 import {shareMetadata} from '@/lib/share-metadata';
 import {publicationDescription} from '../../../../../../shared/publication-seo';
 import type { ArticleDetail } from "@psf/contracts";
@@ -11,14 +12,14 @@ export const dynamic = "force-dynamic";
 
 type Props = { params: Promise<{ slug: string }> };
 
-async function load(slug: string): Promise<ArticleDetail | null> {
+const load = cache(async (slug: string): Promise<ArticleDetail | null> => {
   try {
     return await api.article(slug);
   } catch (e) {
     if (e instanceof ApiRequestError && e.status === 404) return null;
     throw e;
   }
-}
+});
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;

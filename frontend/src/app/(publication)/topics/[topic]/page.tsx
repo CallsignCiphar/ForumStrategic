@@ -1,3 +1,4 @@
+import {preload} from "react-dom";
 import {listingMetadata} from '@/lib/listing-metadata';
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -23,6 +24,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
 }
 
 export default async function TopicPage({ params, searchParams }: Props) {
+  preload("/brand/v2-contours.svg", {as:"image",fetchPriority:"high"});
   const { topic } = await params;
   const t = (await api.taxonomyResolve("/topics/"+topic)).topic;
   if (!t) notFound();

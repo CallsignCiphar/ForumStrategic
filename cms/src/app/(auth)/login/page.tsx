@@ -46,12 +46,13 @@ function LoginForm() {
 
 export default function LoginPage() {
   return (
-    <div className="cms-login">
+    <main className="cms-login">
       <div className="cms-login-card">
         <div className="cms-login-brand"><Image src="/psf-emblem-64.png" alt="" width={44} height={44} /><span><strong>PSF CMS</strong><span>Staff content management</span></span></div>
+        <h1>Sign in to PSF CMS</h1>
         <Suspense><LoginForm /></Suspense>
         <p className="small muted">Forgot your password or need an account? Use the <a href={`${PORTAL_URL}/forgot`}>PSF Portal</a>. Access is limited to editors and staff, and every action is logged.</p>
       </div>
-    </div>
+    </main>
   );
 }

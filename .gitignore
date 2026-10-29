@@ -40,3 +40,10 @@ __pycache__/
 
 # Private visual QA captures; public receipts are in docs/platform-v1.
 /reviews/ui-audit-2026-10-20/
+
+# Private local browser snapshots, traces and generated QA scripts
+.playwright-cli/
+output/playwright/
+
+# Private V2 reference/local screenshots and local QA fixtures.
+/reviews/v2-ui-2026-10-29/

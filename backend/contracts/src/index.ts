@@ -346,3 +346,6 @@ export type PortalReviewSummary={
 /** Reviewer-owned list projection. Author identities, manuscript bodies and private notes are excluded. */
 export type ReviewListingRow={id:string;status:string;round:number;version:number;createdAt:string;acceptedAt:string|null;dueAt:string|null;submittedAt:string|null;recommendation:string|null;availability:{state:string;canOpen:boolean;canRespond:boolean;reason:string|null};submission:{id:string;code:string;title:string;type:string;abstract:string;areaTopic:string}};
 export type ReviewListing={reviews:ReviewListingRow[];total:number;page:number;pageSize:number;pageCount:number;counts:Record<string,number>;filters:{q:string;topic:string;due:string;status:string};topics:string[];timezone:'Asia/Karachi'};
+
+/** Compact, fresh navigation projection; avoids downloading the entire catalogue per page. */
+export type PublicNavigationSummary={total:number;topics:Record<string,{count:number;subtopics:Record<string,number>;featured:ArticleSummary|null;recent?:ArticleSummary[]}>};

@@ -5,7 +5,7 @@ import {Table,TableCell,TableHeader,TableRow} from '@tiptap/extension-table';
 import Subscript from '@tiptap/extension-subscript';
 import Superscript from '@tiptap/extension-superscript';
 import {CharacterCount,Placeholder} from '@tiptap/extensions';
-import {useEffect,useRef,useState} from 'react';
+import {useEffect,useId,useRef,useState} from 'react';
 import {EditorialDocument,LibraryImage,PullQuote,Callout,Gallery,Embed,Footnote} from './nodes';
 import {Modal} from './Modal';
 import {cleanPastedHTML} from './paste';
@@ -84,6 +84,7 @@ export function RichEditor({compact=false,onPassageSelect,highlightPassage,conte
  </div>;
 }
 function Toolbar({ compact=false,editor, onLink, onImage, onImageDetails, onBlock, onInfographic, onFootnote, onGallery }: { compact?:boolean;editor: Editor; onLink: () => void; onImage: () => void; onImageDetails: () => void; onBlock:(kind:"pullQuote"|"callout"|"embed")=>void; onInfographic:()=>void; onFootnote:()=>void; onGallery:()=>void }) {
+  const [expanded,setExpanded]=useState(false),toolsId=useId();
   const btn = (label: string, title: string, on: boolean, run: () => void, disabled = false) => (
     <button type="button" className="rt-btn" aria-pressed={on} title={title} aria-label={title} disabled={disabled} onMouseDown={(e) => e.preventDefault()} onClick={run}>{label}</button>
   );
@@ -93,44 +94,32 @@ function Toolbar({ compact=false,editor, onLink, onImage, onImageDetails, onBloc
   let protectedBlock=false;editor.state.doc.nodesBetween(editor.state.selection.from,editor.state.selection.to,node=>{if(["gallery","image","embed","table","callout"].includes(node.type.name))protectedBlock=true;});
   return (
     <div className="rt-toolbar" role="toolbar" aria-label="Formatting">
-      <select className="rt-select" aria-label="Text style" value={block} onChange={(e) => {
-        const v = e.target.value;
-        if (v === "p") c().setParagraph().run(); else c().setHeading({ level: Number(v.slice(1)) as 2 | 3 | 4 }).run();
-      }}>
-        <option value="p">Paragraph</option><option value="h2">Heading</option><option value="h3">Subheading</option><option value="h4">Small heading</option>
-      </select>
-      {!compact&&([2,3,4] as const).map(level=><span key={level}>{btn('H'+level,'Heading '+level,editor.isActive('heading',{level}),()=>c().toggleHeading({level}).run())}</span>)}
-      <span className="rt-sep" />
-      {btn("B", "Bold (⌘B)", editor.isActive("bold"), () => c().toggleBold().run())}
-      {btn("I", "Italic (⌘I)", editor.isActive("italic"), () => c().toggleItalic().run())}
-      {btn("U", "Underline (⌘U)", editor.isActive("underline"), () => c().toggleUnderline().run())}
-      {btn("S", "Strikethrough", editor.isActive("strike"), () => c().toggleStrike().run())}
-      {btn("x²", "Superscript", editor.isActive("superscript"), () => c().toggleSuperscript().run())}
-      {btn("x₂", "Subscript", editor.isActive("subscript"), () => c().toggleSubscript().run())}
-      {btn("Link", "Link (⌘K)", editor.isActive("link"), onLink)}
-      <span className="rt-sep" />
-      {btn("• List", "Bulleted list", editor.isActive("bulletList"), () => c().toggleBulletList().run())}
-      {btn("1. List", "Numbered list", editor.isActive("orderedList"), () => c().toggleOrderedList().run())}
-      {btn("❝ Quote", "Quote", editor.isActive("blockquote"), () => c().toggleBlockquote().run())}
-      {!compact&&<>{btn("Pull quote", "Insert or edit a pull quote", editor.isActive("pullQuote"),()=>onBlock("pullQuote"))}{btn("Callout", "Insert or edit a callout", editor.isActive("callout"),()=>onBlock("callout"))}{btn("Footnote", "Insert a footnote linked to a source", false,onFootnote)}</>}
-      {btn("—", "Divider", false, () => c().setHorizontalRule().run())}
-      <span className="rt-sep" />
-      {!compact&&btn("Image", "Insert image from the media library", false, onImage)}
-      {!compact&&editor.isActive("image") && btn("Alt & caption", "Edit this image's alt text and caption", false, onImageDetails)}
-      {!compact&&<>{btn("Infographic", "Insert infographic", false,onInfographic)}{btn("Gallery", "Insert or edit gallery", editor.isActive("gallery"),onGallery)}{btn("Embed", "Insert or edit YouTube video or X post",editor.isActive("embed"),()=>onBlock("embed"))}</>}
-      {!compact&&btn("▦ Table", "Insert table", false, () => c().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run(), inTable)}
-      {!compact&&inTable && <>
-        {btn("+ Row", "Add row below", false, () => c().addRowAfter().run())}
-        {btn("+ Col", "Add column right", false, () => c().addColumnAfter().run())}
-        {btn("− Row", "Delete row", false, () => c().deleteRow().run())}
-        {btn("− Col", "Delete column", false, () => c().deleteColumn().run())}
-        {btn("Header row", "Toggle table header row", false,()=>c().toggleHeaderRow().run())}
-        {btn("✕ Table", "Delete table", false, () => c().deleteTable().run())}
-      </>}
-      <span className="rt-sep" />
-      {btn("Clear", "Clear formatting", false,()=>protectedBlock?c().unsetAllMarks().run():c().clearNodes().unsetAllMarks().run())}
-      {btn("↶", "Undo (⌘Z)", false, () => c().undo().run(), !editor.can().undo())}
-      {btn("↷", "Redo (⇧⌘Z)", false, () => c().redo().run(), !editor.can().redo())}
+      <div className="rt-toolbar-main"><div className="rt-toolbar-primary">
+        <select className="rt-select" aria-label="Text style" value={block} onChange={e=>{const value=e.target.value;if(value==='p')c().setParagraph().run();else c().setHeading({level:Number(value.slice(1)) as 2|3|4}).run();}}><option value="p">Paragraph</option><option value="h2">Heading</option><option value="h3">Subheading</option><option value="h4">Small heading</option></select>
+        {btn('B','Bold (⌘B)',editor.isActive('bold'),()=>c().toggleBold().run())}
+        {btn('I','Italic (⌘I)',editor.isActive('italic'),()=>c().toggleItalic().run())}
+        {btn('U','Underline (⌘U)',editor.isActive('underline'),()=>c().toggleUnderline().run())}
+        {btn('S','Strikethrough',editor.isActive('strike'),()=>c().toggleStrike().run())}
+        {btn('❝','Quote',editor.isActive('blockquote'),()=>c().toggleBlockquote().run())}
+        {btn('Link','Link (⌘K)',editor.isActive('link'),onLink)}
+      </div><button type="button" className="rt-btn rt-toolbar-toggle" aria-label="More formatting tools" title="More formatting tools" aria-expanded={expanded} aria-controls={toolsId} onMouseDown={e=>e.preventDefault()} onClick={()=>setExpanded(value=>!value)}>⋯</button></div>
+      <div id={toolsId} className="rt-toolbar-more" hidden={!expanded}>
+        {!compact&&([2,3,4] as const).map(level=><span key={level}>{btn('H'+level,'Heading '+level,editor.isActive('heading',{level}),()=>c().toggleHeading({level}).run())}</span>)}
+        {btn('x²','Superscript',editor.isActive('superscript'),()=>c().toggleSuperscript().run())}
+        {btn('x₂','Subscript',editor.isActive('subscript'),()=>c().toggleSubscript().run())}
+        {btn('• List','Bulleted list',editor.isActive('bulletList'),()=>c().toggleBulletList().run())}
+        {btn('1. List','Numbered list',editor.isActive('orderedList'),()=>c().toggleOrderedList().run())}
+        {!compact&&<>{btn('Pull quote','Insert or edit a pull quote',editor.isActive('pullQuote'),()=>onBlock('pullQuote'))}{btn('Callout','Insert or edit a callout',editor.isActive('callout'),()=>onBlock('callout'))}{btn('Footnote','Insert a footnote linked to a source',false,onFootnote)}</>}
+        {btn('—','Divider',false,()=>c().setHorizontalRule().run())}
+        {!compact&&btn('Image','Insert image from the media library',false,onImage)}
+        {!compact&&editor.isActive('image')&&btn('Alt & caption',"Edit this image's alt text and caption",false,onImageDetails)}
+        {!compact&&<>{btn('Infographic','Insert infographic',false,onInfographic)}{btn('Gallery','Insert or edit gallery',editor.isActive('gallery'),onGallery)}{btn('Embed','Insert or edit YouTube video or X post',editor.isActive('embed'),()=>onBlock('embed'))}</>}
+        {!compact&&btn('▦ Table','Insert table',false,()=>c().insertTable({rows:3,cols:3,withHeaderRow:true}).run(),inTable)}
+        {!compact&&inTable&&<>{btn('+ Row','Add row below',false,()=>c().addRowAfter().run())}{btn('+ Col','Add column right',false,()=>c().addColumnAfter().run())}{btn('− Row','Delete row',false,()=>c().deleteRow().run())}{btn('− Col','Delete column',false,()=>c().deleteColumn().run())}{btn('Header row','Toggle table header row',false,()=>c().toggleHeaderRow().run())}{btn('✕ Table','Delete table',false,()=>c().deleteTable().run())}</>}
+        {btn('Clear','Clear formatting',false,()=>protectedBlock?c().unsetAllMarks().run():c().clearNodes().unsetAllMarks().run())}
+        {btn('↶','Undo (⌘Z)',false,()=>c().undo().run(),!editor.can().undo())}
+        {btn('↷','Redo (⇧⌘Z)',false,()=>c().redo().run(),!editor.can().redo())}
+      </div>
     </div>
   );
 }

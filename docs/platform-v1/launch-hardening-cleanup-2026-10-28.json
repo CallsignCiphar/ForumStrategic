@@ -1,0 +1,19 @@
+{
+  "checkedAt": "2026-10-28T12:49:05.333Z",
+  "environment": "isolated-local",
+  "passed": true,
+  "archive": {
+    "n": 421,
+    "digest": "21dcaaaa3dc99f3940f35f8deb3b2297"
+  },
+  "baseline": {
+    "users": 45,
+    "posts": 425,
+    "fingerprint": "7a089e85879b3910e1de3cd5adbfa684"
+  },
+  "ownedUsersRemoved": 5,
+  "ownedMessagesRemoved": 34,
+  "ownedPostsRemoved": 1,
+  "productionChanged": false,
+  "scope": "Only exact owned fixture IDs; pre-existing data preserved"
+}

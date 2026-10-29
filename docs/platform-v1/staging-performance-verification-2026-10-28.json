@@ -1,0 +1,455 @@
+{
+  "schemaVersion": 1,
+  "projectId": "psf",
+  "environment": "isolated-https-staging",
+  "commit": "79325229c07c1a209d410ac272f11b86154d4b5a",
+  "observedAt": "2026-10-28T15:09:01.805319+00:00",
+  "freshUntil": "2026-10-29T15:09:01.805319+00:00",
+  "authority": "Pinned LHCI0.15.1/Lighthouse12.6.1; actual deployed HTTPS pages; unchanged configured assertion gates and private authenticated test-gate transport",
+  "confidence": "high_for_scoped_lab_measurements",
+  "samplesPerPage": 3,
+  "totalRuns": 12,
+  "assertCommandExit": 0,
+  "passed": true,
+  "summaries": [
+    {
+      "url": "https://psf-website-test.103.73.102.158.sslip.io/",
+      "runs": 3,
+      "performanceMedian": 0.99,
+      "accessibilityMinimum": 1,
+      "bestPracticesMinimum": 1,
+      "seoMedian": 0.69,
+      "fcpMsMedian": 1274.3392,
+      "lcpMsMedian": 1879.217,
+      "tbtMsMedian": 18.5,
+      "clsMaximum": 0,
+      "consolePassed": true,
+      "allNineTechnicalSeoAuditsPassed": true,
+      "passed": true
+    },
+    {
+      "url": "https://psf-website-test.103.73.102.158.sslip.io/articles/the-story-of-the-blown-up-generation-2",
+      "runs": 3,
+      "performanceMedian": 0.99,
+      "accessibilityMinimum": 1,
+      "bestPracticesMinimum": 1,
+      "seoMedian": 0.69,
+      "fcpMsMedian": 1411.3069,
+      "lcpMsMedian": 1861.3069,
+      "tbtMsMedian": 18,
+      "clsMaximum": 0,
+      "consolePassed": true,
+      "allNineTechnicalSeoAuditsPassed": true,
+      "passed": true
+    },
+    {
+      "url": "https://psf-website-test.103.73.102.158.sslip.io/global-watch",
+      "runs": 3,
+      "performanceMedian": 0.98,
+      "accessibilityMinimum": 1,
+      "bestPracticesMinimum": 1,
+      "seoMedian": 0.69,
+      "fcpMsMedian": 1568.8023,
+      "lcpMsMedian": 2018.8023,
+      "tbtMsMedian": 86,
+      "clsMaximum": 0,
+      "consolePassed": true,
+      "allNineTechnicalSeoAuditsPassed": true,
+      "passed": true
+    },
+    {
+      "url": "https://psf-website-test.103.73.102.158.sslip.io/topics/defence",
+      "runs": 3,
+      "performanceMedian": 0.98,
+      "accessibilityMinimum": 1,
+      "bestPracticesMinimum": 1,
+      "seoMedian": 0.69,
+      "fcpMsMedian": 1427.6925999999999,
+      "lcpMsMedian": 2177.6926,
+      "tbtMsMedian": 12,
+      "clsMaximum": 0,
+      "consolePassed": true,
+      "allNineTechnicalSeoAuditsPassed": true,
+      "passed": true
+    }
+  ],
+  "samples": [
+    {
+      "url": "https://psf-website-test.103.73.102.158.sslip.io/global-watch",
+      "observedAt": "2026-10-28T15:05:35.600Z",
+      "lighthouseVersion": "12.6.1",
+      "scores": {
+        "performance": 0.98,
+        "accessibility": 1,
+        "best-practices": 1,
+        "seo": 0.69
+      },
+      "fcpMs": 1568.9369,
+      "lcpMs": 2018.9369,
+      "tbtMs": 86,
+      "cls": 0,
+      "consoleScore": 1,
+      "seoAudits": {
+        "document-title": 1,
+        "meta-description": 1,
+        "http-status-code": 1,
+        "link-text": 1,
+        "crawlable-anchors": 1,
+        "robots-txt": 1,
+        "canonical": 1,
+        "hreflang": 1,
+        "image-alt": 1
+      },
+      "reportSha256AfterCredentialRedaction": "542344c6ac06cef337ebe2ddb01c3435b2fdfe048531f9351ae367857b1bf41a"
+    },
+    {
+      "url": "https://psf-website-test.103.73.102.158.sslip.io/articles/the-story-of-the-blown-up-generation-2",
+      "observedAt": "2026-10-28T15:04:17.187Z",
+      "lighthouseVersion": "12.6.1",
+      "scores": {
+        "performance": 0.99,
+        "accessibility": 1,
+        "best-practices": 1,
+        "seo": 0.69
+      },
+      "fcpMs": 1410.0617,
+      "lcpMs": 1860.0617,
+      "tbtMs": 18,
+      "cls": 0,
+      "consoleScore": 1,
+      "seoAudits": {
+        "document-title": 1,
+        "meta-description": 1,
+        "http-status-code": 1,
+        "link-text": 1,
+        "crawlable-anchors": 1,
+        "robots-txt": 1,
+        "canonical": 1,
+        "hreflang": 1,
+        "image-alt": 1
+      },
+      "reportSha256AfterCredentialRedaction": "5f5b129438e1b2127a419f402114a055a1051c84fa3711173439ff595e0347cf"
+    },
+    {
+      "url": "https://psf-website-test.103.73.102.158.sslip.io/topics/defence",
+      "observedAt": "2026-10-28T15:04:44.428Z",
+      "lighthouseVersion": "12.6.1",
+      "scores": {
+        "performance": 0.98,
+        "accessibility": 1,
+        "best-practices": 1,
+        "seo": 0.69
+      },
+      "fcpMs": 1427.6925999999999,
+      "lcpMs": 2177.6926,
+      "tbtMs": 8.5,
+      "cls": 0,
+      "consoleScore": 1,
+      "seoAudits": {
+        "document-title": 1,
+        "meta-description": 1,
+        "http-status-code": 1,
+        "link-text": 1,
+        "crawlable-anchors": 1,
+        "robots-txt": 1,
+        "canonical": 1,
+        "hreflang": 1,
+        "image-alt": 1
+      },
+      "reportSha256AfterCredentialRedaction": "c62e237fdb1056a2f44ef778da8042bd009ec628941abd9ff2f2b66c1b0e51b2"
+    },
+    {
+      "url": "https://psf-website-test.103.73.102.158.sslip.io/topics/defence",
+      "observedAt": "2026-10-28T15:04:57.955Z",
+      "lighthouseVersion": "12.6.1",
+      "scores": {
+        "performance": 0.98,
+        "accessibility": 1,
+        "best-practices": 1,
+        "seo": 0.69
+      },
+      "fcpMs": 1436.6004,
+      "lcpMs": 2186.6004000000003,
+      "tbtMs": 12,
+      "cls": 0,
+      "consoleScore": 1,
+      "seoAudits": {
+        "document-title": 1,
+        "meta-description": 1,
+        "http-status-code": 1,
+        "link-text": 1,
+        "crawlable-anchors": 1,
+        "robots-txt": 1,
+        "canonical": 1,
+        "hreflang": 1,
+        "image-alt": 1
+      },
+      "reportSha256AfterCredentialRedaction": "2eb6e60b74420788ae150daec199c540383ac828c682757a55433724efbd1301"
+    },
+    {
+      "url": "https://psf-website-test.103.73.102.158.sslip.io/global-watch",
+      "observedAt": "2026-10-28T15:05:12.084Z",
+      "lighthouseVersion": "12.6.1",
+      "scores": {
+        "performance": 0.98,
+        "accessibility": 1,
+        "best-practices": 1,
+        "seo": 0.69
+      },
+      "fcpMs": 1568.2221,
+      "lcpMs": 2018.2221,
+      "tbtMs": 78.5,
+      "cls": 0,
+      "consoleScore": 1,
+      "seoAudits": {
+        "document-title": 1,
+        "meta-description": 1,
+        "http-status-code": 1,
+        "link-text": 1,
+        "crawlable-anchors": 1,
+        "robots-txt": 1,
+        "canonical": 1,
+        "hreflang": 1,
+        "image-alt": 1
+      },
+      "reportSha256AfterCredentialRedaction": "5d529df9fcb9de28375c2219fe0ab3c6f3b660c596810f992d055221244ccc4b"
+    },
+    {
+      "url": "https://psf-website-test.103.73.102.158.sslip.io/global-watch",
+      "observedAt": "2026-10-28T15:05:23.844Z",
+      "lighthouseVersion": "12.6.1",
+      "scores": {
+        "performance": 0.98,
+        "accessibility": 1,
+        "best-practices": 1,
+        "seo": 0.69
+      },
+      "fcpMs": 1568.8023,
+      "lcpMs": 2018.8023,
+      "tbtMs": 92.5,
+      "cls": 0,
+      "consoleScore": 1,
+      "seoAudits": {
+        "document-title": 1,
+        "meta-description": 1,
+        "http-status-code": 1,
+        "link-text": 1,
+        "crawlable-anchors": 1,
+        "robots-txt": 1,
+        "canonical": 1,
+        "hreflang": 1,
+        "image-alt": 1
+      },
+      "reportSha256AfterCredentialRedaction": "be0a7c2cb0208b624118c35c41a802c0607e6147aa181dc9c9c91c63e3f05f27"
+    },
+    {
+      "url": "https://psf-website-test.103.73.102.158.sslip.io/articles/the-story-of-the-blown-up-generation-2",
+      "observedAt": "2026-10-28T15:03:53.117Z",
+      "lighthouseVersion": "12.6.1",
+      "scores": {
+        "performance": 0.99,
+        "accessibility": 1,
+        "best-practices": 1,
+        "seo": 0.69
+      },
+      "fcpMs": 1411.3069,
+      "lcpMs": 1861.3069,
+      "tbtMs": 18.5,
+      "cls": 0,
+      "consoleScore": 1,
+      "seoAudits": {
+        "document-title": 1,
+        "meta-description": 1,
+        "http-status-code": 1,
+        "link-text": 1,
+        "crawlable-anchors": 1,
+        "robots-txt": 1,
+        "canonical": 1,
+        "hreflang": 1,
+        "image-alt": 1
+      },
+      "reportSha256AfterCredentialRedaction": "e4c8fdede5a6c7c2b1cb516af9dbf10a1a558add3596e1b7238f91b3a3d6df33"
+    },
+    {
+      "url": "https://psf-website-test.103.73.102.158.sslip.io/articles/the-story-of-the-blown-up-generation-2",
+      "observedAt": "2026-10-28T15:04:05.104Z",
+      "lighthouseVersion": "12.6.1",
+      "scores": {
+        "performance": 0.99,
+        "accessibility": 1,
+        "best-practices": 1,
+        "seo": 0.69
+      },
+      "fcpMs": 1416.3552,
+      "lcpMs": 1866.3552,
+      "tbtMs": 17,
+      "cls": 0,
+      "consoleScore": 1,
+      "seoAudits": {
+        "document-title": 1,
+        "meta-description": 1,
+        "http-status-code": 1,
+        "link-text": 1,
+        "crawlable-anchors": 1,
+        "robots-txt": 1,
+        "canonical": 1,
+        "hreflang": 1,
+        "image-alt": 1
+      },
+      "reportSha256AfterCredentialRedaction": "e46978ebe3a94f5fe3859812575406ef9c947960e3eeeba4144433542603ca2d"
+    },
+    {
+      "url": "https://psf-website-test.103.73.102.158.sslip.io/",
+      "observedAt": "2026-10-28T15:03:09.648Z",
+      "lighthouseVersion": "12.6.1",
+      "scores": {
+        "performance": 0.97,
+        "accessibility": 1,
+        "best-practices": 1,
+        "seo": 0.69
+      },
+      "fcpMs": 1135.1975,
+      "lcpMs": 2485.1975,
+      "tbtMs": 9,
+      "cls": 0,
+      "consoleScore": 1,
+      "seoAudits": {
+        "document-title": 1,
+        "meta-description": 1,
+        "http-status-code": 1,
+        "link-text": 1,
+        "crawlable-anchors": 1,
+        "robots-txt": 1,
+        "canonical": 1,
+        "hreflang": 1,
+        "image-alt": 1
+      },
+      "reportSha256AfterCredentialRedaction": "25e51a242c401a796c4bad1258e6259a3cd1b4a7fb0ab423a4b463737a5b6d28"
+    },
+    {
+      "url": "https://psf-website-test.103.73.102.158.sslip.io/",
+      "observedAt": "2026-10-28T15:03:37.949Z",
+      "lighthouseVersion": "12.6.1",
+      "scores": {
+        "performance": 0.99,
+        "accessibility": 1,
+        "best-practices": 1,
+        "seo": 0.69
+      },
+      "fcpMs": 1274.3392,
+      "lcpMs": 1874.3392,
+      "tbtMs": 18.5,
+      "cls": 0,
+      "consoleScore": 1,
+      "seoAudits": {
+        "document-title": 1,
+        "meta-description": 1,
+        "http-status-code": 1,
+        "link-text": 1,
+        "crawlable-anchors": 1,
+        "robots-txt": 1,
+        "canonical": 1,
+        "hreflang": 1,
+        "image-alt": 1
+      },
+      "reportSha256AfterCredentialRedaction": "a8e9ab57ab07f8f4a6cfef82e852706c2b2afa2af55db091168490e772410f2c"
+    },
+    {
+      "url": "https://psf-website-test.103.73.102.158.sslip.io/topics/defence",
+      "observedAt": "2026-10-28T15:04:31.174Z",
+      "lighthouseVersion": "12.6.1",
+      "scores": {
+        "performance": 0.98,
+        "accessibility": 1,
+        "best-practices": 1,
+        "seo": 0.69
+      },
+      "fcpMs": 1427.3479,
+      "lcpMs": 2177.3478999999998,
+      "tbtMs": 15,
+      "cls": 0,
+      "consoleScore": 1,
+      "seoAudits": {
+        "document-title": 1,
+        "meta-description": 1,
+        "http-status-code": 1,
+        "link-text": 1,
+        "crawlable-anchors": 1,
+        "robots-txt": 1,
+        "canonical": 1,
+        "hreflang": 1,
+        "image-alt": 1
+      },
+      "reportSha256AfterCredentialRedaction": "65a48f646d35f33a83a40a816c1c75b55438a2f0a712c645a4563efee124fd42"
+    },
+    {
+      "url": "https://psf-website-test.103.73.102.158.sslip.io/",
+      "observedAt": "2026-10-28T15:03:23.445Z",
+      "lighthouseVersion": "12.6.1",
+      "scores": {
+        "performance": 0.99,
+        "accessibility": 1,
+        "best-practices": 1,
+        "seo": 0.69
+      },
+      "fcpMs": 1279.217,
+      "lcpMs": 1879.217,
+      "tbtMs": 22.5,
+      "cls": 0,
+      "consoleScore": 1,
+      "seoAudits": {
+        "document-title": 1,
+        "meta-description": 1,
+        "http-status-code": 1,
+        "link-text": 1,
+        "crawlable-anchors": 1,
+        "robots-txt": 1,
+        "canonical": 1,
+        "hreflang": 1,
+        "image-alt": 1
+      },
+      "reportSha256AfterCredentialRedaction": "94577ae5eba93ffcd60c78cd871fcbeb09eecbf1e90989d217d6d4e9c61a4e49"
+    }
+  ],
+  "payloadBudget": {
+    "checkedAt": "2026-10-28T15:06:45.403Z",
+    "passed": true,
+    "origin": "https://psf-website-test.103.73.102.158.sslip.io",
+    "checks": {
+      "articleJavaScript": {
+        "bytes": 162817,
+        "limitBytes": 170000,
+        "passed": true,
+        "legacyNomoduleExcluded": true,
+        "basis": "Document script references before interaction"
+      },
+      "globeGeometry": {
+        "bytes": 125919,
+        "limitBytes": 150000,
+        "passed": true
+      },
+      "initialHome": {
+        "geometryInlined": false,
+        "passed": true
+      }
+    },
+    "measurement": "Production HTTP resources compressed independently with gzip level9; initial modern-browser scripts. Local lab, not field INP/p75."
+  },
+  "indexingEnabled": false,
+  "previewEnabled": false,
+  "appLoginOrPersonalAccountsUsed": false,
+  "fullReportsPubliclyUploaded": false,
+  "privateReportsCredentialScanPassed": true,
+  "privateReportRetention": "Private local audit folder; never Git or public Lighthouse storage. Sanitized result only is committed.",
+  "testGateNotes": "Existing private HTTP gate retained. A real HTTP challenge is authenticated before per-page interception. Public credentials-omit fetches receive the test password only on the exact isolated staging origin; other origins have that header stripped. No app auth bypass, cookies, privacy behavior or server setting changed. No secret-valued Lighthouse settings remain in the accepted run.",
+  "diagnostic": "Earlier aborted run is not accepted: injecting a gate header before the first native challenge prevented cached HTTP authentication for the protocol robots fetch. Fixed only the private harness, then repeated all12 samples and unchanged assertions.",
+  "automationAccepted": false,
+  "wholePlatformLaunchAccepted": false,
+  "fieldInpOrPhysicalDeviceClaim": false,
+  "remaining": [
+    "Full authenticated staff/card and real signup/invitation email acceptance",
+    "Native retained-session Safari and physical-device/assistive acceptance",
+    "Offsite/PITR/alert and owner/legal/provider choices",
+    "No automated psf-release event or automation enablement is inferred from this manual compatibility run"
+  ]
+}

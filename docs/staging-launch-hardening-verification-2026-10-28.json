@@ -1,0 +1,438 @@
+{
+  "schemaVersion": 1,
+  "environment": "staging",
+  "commit": "79325229c07c1a209d410ac272f11b86154d4b5a",
+  "startedAt": "2026-10-28T14:47:05.047Z",
+  "authority": "Unchanged release.mjs all-resource preflight/ordered rollout through bounded native models over pinned SSH; valid-TLS public checks",
+  "transport": "Native Coolify compatibility adapter; external Coolify API remains disabled",
+  "controllerSha256": "6ec68f9c2d4d9c6a504b4ff49bf855f1522ba656b6924d7f79d873aa843bf344",
+  "productionChanged": false,
+  "indexingEnabled": false,
+  "previewEnabled": false,
+  "automaticReleaseEnabled": false,
+  "checks": {
+    "api": [
+      {
+        "path": "/v1/health",
+        "status": 200
+      },
+      {
+        "path": "/v1/admin/users",
+        "status": 401
+      },
+      {
+        "archiveRows": 421
+      }
+    ],
+    "portal": [
+      {
+        "path": "/login",
+        "status": 200
+      },
+      {
+        "accessGate": 401
+      },
+      {
+        "path": "/api/v1/auth/me",
+        "status": 200,
+        "anonymousUser": true
+      }
+    ],
+    "cms": [
+      {
+        "path": "/login",
+        "status": 200
+      },
+      {
+        "accessGate": 401
+      },
+      {
+        "path": "/api/v1/auth/me",
+        "status": 200,
+        "anonymousUser": true
+      }
+    ],
+    "website": [
+      {
+        "path": "/",
+        "status": 200
+      },
+      {
+        "accessGate": 401
+      },
+      {
+        "path": "/api/v1/auth/me",
+        "status": 200,
+        "anonymousUser": true
+      },
+      {
+        "robotsClosed": true
+      }
+    ]
+  },
+  "finished": true,
+  "configurationBefore": {
+    "rnv5ewtujkr7qihjgdkfz0kw": {
+      "source": "40546520e1c743a69235d067049a99d7c8a99560",
+      "configurationSha256": "b5cb0ae9fd0db0eae98eb46f18968c14e77d62c93e69ac1722be3b10825c69ae"
+    },
+    "cf3bhjr5tkcrbshs9ftsxpe2": {
+      "source": "40546520e1c743a69235d067049a99d7c8a99560",
+      "configurationSha256": "1babbd288fe3550ec115a03ec4ff05916b766f3d5e699a349331e620d7d9e060"
+    },
+    "upbuhgs707wjovfi9eojh8vh": {
+      "source": "40546520e1c743a69235d067049a99d7c8a99560",
+      "configurationSha256": "faba4e59f693d81f419c62d86f0e0dc0661cc40a73ac15495156fb08c5d1dc80"
+    },
+    "7qf1rk5i9vz96ir8bfczpf0n": {
+      "source": "40546520e1c743a69235d067049a99d7c8a99560",
+      "configurationSha256": "3c743f256f7c0999353621bca74cf852d2f629043fd2f37280b057182db1de01"
+    }
+  },
+  "preflight": [
+    {
+      "kind": "api",
+      "uuid": "rnv5ewtujkr7qihjgdkfz0kw",
+      "previousCommit": "40546520e1c743a69235d067049a99d7c8a99560"
+    },
+    {
+      "kind": "portal",
+      "uuid": "cf3bhjr5tkcrbshs9ftsxpe2",
+      "previousCommit": "40546520e1c743a69235d067049a99d7c8a99560"
+    },
+    {
+      "kind": "cms",
+      "uuid": "upbuhgs707wjovfi9eojh8vh",
+      "previousCommit": "40546520e1c743a69235d067049a99d7c8a99560"
+    },
+    {
+      "kind": "website",
+      "uuid": "7qf1rk5i9vz96ir8bfczpf0n",
+      "previousCommit": "40546520e1c743a69235d067049a99d7c8a99560"
+    }
+  ],
+  "rollout": {
+    "environment": "staging",
+    "commit": "79325229c07c1a209d410ac272f11b86154d4b5a",
+    "previous": [
+      {
+        "kind": "api",
+        "uuid": "rnv5ewtujkr7qihjgdkfz0kw",
+        "previousCommit": "40546520e1c743a69235d067049a99d7c8a99560"
+      },
+      {
+        "kind": "portal",
+        "uuid": "cf3bhjr5tkcrbshs9ftsxpe2",
+        "previousCommit": "40546520e1c743a69235d067049a99d7c8a99560"
+      },
+      {
+        "kind": "cms",
+        "uuid": "upbuhgs707wjovfi9eojh8vh",
+        "previousCommit": "40546520e1c743a69235d067049a99d7c8a99560"
+      },
+      {
+        "kind": "website",
+        "uuid": "7qf1rk5i9vz96ir8bfczpf0n",
+        "previousCommit": "40546520e1c743a69235d067049a99d7c8a99560"
+      }
+    ],
+    "finished": [
+      {
+        "kind": "api",
+        "deployment": "zx8a6c6haxo3p9cjlwoq9mjg",
+        "commit": "79325229c07c1a209d410ac272f11b86154d4b5a"
+      },
+      {
+        "kind": "portal",
+        "deployment": "q8asnstpprbg2tqbwvru9ug3",
+        "commit": "79325229c07c1a209d410ac272f11b86154d4b5a"
+      },
+      {
+        "kind": "cms",
+        "deployment": "3tvcavmm7dc1m7bdj0wmjatl",
+        "commit": "79325229c07c1a209d410ac272f11b86154d4b5a"
+      },
+      {
+        "kind": "website",
+        "deployment": "dyx9zrvve2vx2ea6e5gszxgo",
+        "commit": "79325229c07c1a209d410ac272f11b86154d4b5a"
+      }
+    ]
+  },
+  "configurationAfter": {
+    "rnv5ewtujkr7qihjgdkfz0kw": {
+      "source": "79325229c07c1a209d410ac272f11b86154d4b5a",
+      "configurationSha256": "b5cb0ae9fd0db0eae98eb46f18968c14e77d62c93e69ac1722be3b10825c69ae"
+    },
+    "cf3bhjr5tkcrbshs9ftsxpe2": {
+      "source": "79325229c07c1a209d410ac272f11b86154d4b5a",
+      "configurationSha256": "1babbd288fe3550ec115a03ec4ff05916b766f3d5e699a349331e620d7d9e060"
+    },
+    "upbuhgs707wjovfi9eojh8vh": {
+      "source": "79325229c07c1a209d410ac272f11b86154d4b5a",
+      "configurationSha256": "faba4e59f693d81f419c62d86f0e0dc0661cc40a73ac15495156fb08c5d1dc80"
+    },
+    "7qf1rk5i9vz96ir8bfczpf0n": {
+      "source": "79325229c07c1a209d410ac272f11b86154d4b5a",
+      "configurationSha256": "3c743f256f7c0999353621bca74cf852d2f629043fd2f37280b057182db1de01"
+    }
+  },
+  "finishedAt": "2026-10-28T14:59:12.644Z",
+  "observedAt": "2026-10-28T15:17:30.796051+00:00",
+  "freshUntil": "2026-10-28T15:27:30.796051+00:00",
+  "scope": "Four-app isolated staging technical rollout, actual HTTPS reads/data preservation and separately referenced manual lab audits; no production code rollout or full user acceptance",
+  "sourceTree": "9bf7861cd1f70ce75c00c9ababf869286f1afc8d",
+  "ci": [
+    {
+      "commit": "4be0d319be149cd1bbcc9a6c5709557bfe800dce",
+      "event": "pull_request",
+      "run": 40706542893,
+      "jobsPassed": 6
+    },
+    {
+      "commit": "79325229c07c1a209d410ac272f11b86154d4b5a",
+      "event": "push",
+      "run": 40707497105,
+      "jobsPassed": 6
+    }
+  ],
+  "preservation": {
+    "stagingBefore": {
+      "checkedAt": "2026-10-28T14:47:01.071Z",
+      "database": "psf_staging",
+      "archive": {
+        "n": 421,
+        "digest": "496ba15963e6c103fd654b76e709ddc3"
+      },
+      "counts": {
+        "users": 1,
+        "posts": 421
+      }
+    },
+    "stagingAfter": {
+      "checkedAt": "2026-10-28T15:00:47.025Z",
+      "database": "psf_staging",
+      "archive": {
+        "n": 421,
+        "digest": "496ba15963e6c103fd654b76e709ddc3"
+      },
+      "counts": {
+        "users": 1,
+        "posts": 421
+      },
+      "feedbackConfigured": false,
+      "operations": {
+        "status": 200,
+        "ok": true,
+        "queues": {
+          "failed_mail": 0,
+          "delayed_mail": 0,
+          "delayed_scans": 0,
+          "late_publications": 0
+        },
+        "jobs": [
+          {
+            "key": "public_search",
+            "state": "healthy"
+          },
+          {
+            "key": "private_files",
+            "state": "healthy"
+          },
+          {
+            "key": "account_exports",
+            "state": "healthy"
+          },
+          {
+            "key": "email_outbox",
+            "state": "healthy"
+          },
+          {
+            "key": "scheduled_publications",
+            "state": "healthy"
+          },
+          {
+            "key": "scheduled_newsroom",
+            "state": "healthy"
+          },
+          {
+            "key": "featured",
+            "state": "healthy"
+          },
+          {
+            "key": "security_audit",
+            "state": "healthy"
+          },
+          {
+            "key": "research_deadlines",
+            "state": "healthy"
+          },
+          {
+            "key": "campaign_notices",
+            "state": "healthy"
+          },
+          {
+            "key": "notification_digests",
+            "state": "healthy"
+          },
+          {
+            "key": "editorial_reminders",
+            "state": "healthy"
+          },
+          {
+            "key": "videos",
+            "state": "healthy"
+          },
+          {
+            "key": "card_scan_aggregation",
+            "state": "healthy"
+          },
+          {
+            "key": "retention",
+            "state": "healthy"
+          }
+        ]
+      }
+    },
+    "productionBefore": {
+      "checkedAt": "2026-10-28T14:47:22.074Z",
+      "database": "psf",
+      "archive": {
+        "n": 421,
+        "digest": "1bdddf91750a7720cadaa3e437ffb8a9"
+      },
+      "counts": {
+        "users": 4,
+        "posts": 421
+      }
+    },
+    "productionAfter": {
+      "checkedAt": "2026-10-28T15:01:08.660Z",
+      "database": "psf",
+      "archive": {
+        "n": 421,
+        "digest": "1bdddf91750a7720cadaa3e437ffb8a9"
+      },
+      "counts": {
+        "users": 4,
+        "posts": 421
+      },
+      "feedbackConfigured": true,
+      "operations": {
+        "status": 503,
+        "ok": false,
+        "queues": {
+          "failed_mail": 2,
+          "delayed_mail": 0,
+          "delayed_scans": 0,
+          "late_publications": 0
+        },
+        "jobs": [
+          {
+            "key": "public_search",
+            "state": "healthy"
+          },
+          {
+            "key": "private_files",
+            "state": "healthy"
+          },
+          {
+            "key": "account_exports",
+            "state": "healthy"
+          },
+          {
+            "key": "email_outbox",
+            "state": "healthy"
+          },
+          {
+            "key": "scheduled_publications",
+            "state": "healthy"
+          },
+          {
+            "key": "scheduled_newsroom",
+            "state": "healthy"
+          },
+          {
+            "key": "featured",
+            "state": "healthy"
+          },
+          {
+            "key": "security_audit",
+            "state": "healthy"
+          },
+          {
+            "key": "research_deadlines",
+            "state": "healthy"
+          },
+          {
+            "key": "campaign_notices",
+            "state": "healthy"
+          },
+          {
+            "key": "notification_digests",
+            "state": "healthy"
+          },
+          {
+            "key": "editorial_reminders",
+            "state": "healthy"
+          },
+          {
+            "key": "videos",
+            "state": "healthy"
+          },
+          {
+            "key": "card_scan_aggregation",
+            "state": "healthy"
+          },
+          {
+            "key": "retention",
+            "state": "healthy"
+          }
+        ]
+      }
+    },
+    "unchanged": true
+  },
+  "httpVerification": {
+    "schemaVersion": 1,
+    "environment": "isolated HTTPS staging",
+    "commit": "79325229c07c1a209d410ac272f11b86154d4b5a",
+    "observedAt": "2026-10-28T15:12:03.563Z",
+    "checks": 18,
+    "passed": true,
+    "navigationBytes": 5731,
+    "boundedDirectoryBytes": 21164,
+    "archiveTotal": 421,
+    "privateGateRetained": true,
+    "anonymousReviewDenied": true,
+    "noindex": true,
+    "credentialOrAccountMutation": false
+  },
+  "finalContainerSnapshot": {
+    "checkedAt": "2026-10-28T15:17:30.796051+00:00",
+    "healthyPsfApps": 8,
+    "productionCommit": "fa499a86e0434ab059f93a13fc17573d081f254f",
+    "stagingCommit": "79325229c07c1a209d410ac272f11b86154d4b5a",
+    "allImagePinsMatch": true
+  },
+  "performanceEvidence": "docs/platform-v1/staging-performance-verification-2026-10-28.json",
+  "wholePlatformLaunchAccepted": false,
+  "automaticPsfreleaseEventAccepted": false,
+  "cleanup": {
+    "temporaryCoolifyHelpersAbsent": 2,
+    "namedHostHelpersAndReceiptHandoffsAbsent": 6,
+    "privateSanitizedJournalReceipts": 3,
+    "managedEnvFiles0600Root": 8,
+    "qaLocalMonitorOverlayRemoved": true,
+    "localApiOriginalConfigurationRestored": true,
+    "localApiAndWebsiteReadiness": 200,
+    "localHelperCleanup": "complete",
+    "localTemporaryHelpersAbsent": 6,
+    "disposableLighthouseRunnerRemoved": true,
+    "acceptedReportsRetainedPrivately": true,
+    "sshControlConnectionClosed": true,
+    "agentSudoTicketCleared": true
+  },
+  "privacy": "Sanitized counts, digests, public origins, source pins and deployment IDs only. No environment values, personal accounts, credentials or raw logs.",
+  "recordedAt": "2026-10-28T15:21:43.664894+00:00"
+}

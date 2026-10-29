@@ -39,7 +39,7 @@ function LoginForm() {
 
   return (
     <>
-      <h2>Sign in</h2>
+      <h1>Sign in</h1>
       <p className="muted">Welcome back to Pakistan Strategic Forum.</p>
       <form method="post" className="form" onSubmit={submit}>
         {err && <p className="alert alert-error" role="alert">{err.message}</p>}

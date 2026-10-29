@@ -1,20 +1,19 @@
-import type { ArticleSummary, TaxonomyPublic, Topic } from "@psf/contracts";
+import type { PublicNavigationSummary, TaxonomyPublic, Topic } from "@psf/contracts";
 import type { NavGroup } from "@/components/Header";
 import { contentHref, researchHref, siteHref, topicHref } from "./site";
 import { formatShortDate } from "./format";
 
 /** Navigation counts and topic features come exclusively from published content. */
-export function primaryNav(topics: Topic[], articles: ArticleSummary[] = [],featured:Record<string,ArticleSummary[]>={},taxonomy?:TaxonomyPublic,about?:{title:string;links:{label:string;href:string}[]}): NavGroup[] {
+export function primaryNav(topics: Topic[], catalogue: PublicNavigationSummary,taxonomy?:TaxonomyPublic,about?:{title:string;links:{label:string;href:string}[]}): NavGroup[] {
   topics=topics.filter(t=>t.showInNav!==false).map(t=>({...t,subtopics:t.subtopics.filter(s=>s.showInNav!==false)}));
-  const newest = [...articles].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
   const link = (label: string, href: string, description?: string) => ({ label, href: siteHref(href), description });
   return [
     {
-      label: "Topics", href: siteHref("/topics"), match: ["/topics"], count: articles.length,
+      label: "Topics", href: siteHref("/topics"), match: ["/topics"], count: catalogue.total,
       columns: topics.map((t) => {
-        const items = newest.filter((a) => a.topic.slug === t.slug), a = featured["topic_featured:"+t.slug]?.[0]||items[0];
-        return { label: t.name, href: siteHref(topicHref(t.slug)), count: items.length,
-          children: t.subtopics.map((s) => ({ label: s.name, href: siteHref(topicHref(t.slug, s.slug)), count: items.filter((a) => a.topic.subtopic?.slug === s.slug).length })),
+        const summary=catalogue.topics[t.slug], a=summary?.featured;
+        return { label: t.name, href: siteHref(topicHref(t.slug)), count: summary?.count??0,
+          children: t.subtopics.map((s) => ({ label: s.name, href: siteHref(topicHref(t.slug, s.slug)), count: summary?.subtopics[s.slug]??0 })),
           featured: a ? { kicker: a.format, title: a.title, href: siteHref(contentHref(a)), image: a.image?.url || null, meta: formatShortDate(a.publishedAt) } : undefined };
       }),
       children: topics.map((t) => link(t.name, topicHref(t.slug))),

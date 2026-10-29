@@ -19,7 +19,7 @@ function Verify() {
   }, [token, refresh]);
   return (
     <>
-      <h2>Email confirmation</h2>
+      <h1>Email confirmation</h1>
       {state === "working" ? <p className="muted">Confirming…</p> : state === "ok" ? <p className="alert alert-ok">Your email address is confirmed. Thank you.</p> : <p className="alert alert-error">{state}</p>}
       <Link href="/dashboard" className="btn btn-primary btn-block">Go to your dashboard</Link>
     </>

@@ -8,6 +8,7 @@ const db=new Client({connectionString:process.env.DATABASE_URL});await db.connec
 const lock=new Client({connectionString:process.env.DATABASE_URL});await lock.connect();
 const SESSION_COOKIE=process.env.QA_WEB_MODE==="production"?(process.env.COOKIE_DOMAIN?.trim()?"__Secure-psf_session":"__Host-psf_session"):"psf_session";
 const webPort=process.env.QA_WEB_PORT||"3001";assert.match(webPort,/^[0-9]{4,5}$/);assert.ok(Number(webPort)>1024&&Number(webPort)<=65535);
+const webBase=process.env.QA_WEB_BASE||'http://127.0.0.1:'+webPort,webUrl=new URL(webBase);assert.ok(webUrl.protocol==='http:'&&['127.0.0.1','localhost','www.localhost'].includes(webUrl.hostname)&&webUrl.port===webPort&&!webUrl.username&&!webUrl.password);
 const marker='cards-'+Date.now(),people:string[]=[],roles:string[]=[],cards:string[]=[],rateKeys=new Set<string>();let checks=0,ipCounter=1;
 const sha=(v:string)=>createHash('sha256').update(v).digest('hex');
 function eq(a:unknown,b:unknown,label=''){assert.deepEqual(a,b,label);checks++;}
@@ -23,7 +24,7 @@ async function create(name:string,token=actor.token){const input=fresh(name),dat
 const card=async(id:string)=>(await req('/admin/id-cards/'+id,200,actor.token)).card;
 const scanPath=(c:any)=>'/cards/verify/'+new URL(c.verificationUrl).pathname.split('/').at(-1);
 const verifyHeaders=(r:Response)=>{yes(r.headers.get('cache-control')?.includes('no-store'));yes(r.headers.get('x-robots-tag')?.includes('noindex'));yes(r.headers.get('x-robots-tag')?.includes('noarchive'));eq(r.headers.get('referrer-policy'),'no-referrer');eq(r.headers.get('set-cookie'),null);};
-async function web(path:string,headers:Record<string,string>={},method='GET'){return fetch('http://127.0.0.1:'+webPort+path,{method,redirect:'manual',headers:{Host:'www.localhost:'+webPort,'X-Forwarded-For':`198.19.1.${ipCounter++%250+1}`,...headers},signal:AbortSignal.timeout(60000)});}
+async function web(path:string,headers:Record<string,string>={},method='GET'){return fetch(webUrl.origin+path,{method,redirect:'manual',headers:{Host:'www.localhost:'+webPort,'X-Forwarded-For':`198.19.1.${ipCounter++%250+1}`,...headers},signal:AbortSignal.timeout(60000)});}
 const waiting=async()=>{for(let i=0;i<60;i++){const r=await db.query("select count(*)::int n from pg_stat_activity where datname=current_database() and pid<>pg_backend_pid() and wait_event_type='Lock'");if(r.rows[0].n>0)return;await new Promise(r=>setTimeout(r,50));}throw new Error('Expected guarded request to wait on the fixture lock');};
 try{
  actor=await fixture(['cards.view','cards.manage']);const outsider=await fixture(),viewer=await fixture(['cards.view']),noMfa=await fixture(['cards.view','cards.manage'],false);
@@ -52,9 +53,10 @@ try{
  await req('/admin/id-cards/'+a.id,405,actor.token,'DELETE');
  for(const token of ['bad','x'.repeat(24),'x'.repeat(25)]){const r=await raw('/cards/verify/'+token);eq(r.status,404);eq(await r.json(),{state:'unknown'});verifyHeaders(r);}
  const rateIp='198.18.250.250';for(let i=0;i<30;i++)await req('/cards/verify/'+randomBytes(18).toString('base64url'),404,'','GET',undefined,{'X-Forwarded-For':rateIp});const limited=await raw(scanPath(a),'','GET',undefined,{'X-Forwarded-For':rateIp});eq(limited.status,429);eq(limited.headers.get('retry-after'),'60');verifyHeaders(limited);
- // Every public screen is rendered without publication chrome, consent or private data.
+ // Verification remains isolated from publication chrome, consent and private data.
+ // V2 adds only the two first-party support links; no card token enters a link.
  const initialCount=(await card(a.id)).scanCount;
- const publicOff=await web(new URL(a.verificationUrl).pathname);eq(publicOff.status,200);verifyHeaders(publicOff);const html=await publicOff.text();yes(html.includes('Not valid'));yes(html.includes(a.cardId));yes(!html.includes('Senior Research Associate'));yes(!html.includes('Private fixture reason'));yes(!html.includes('Cookie settings'));yes(!html.includes('<nav'));yes(!html.includes('<footer'));yes(html.includes('noarchive'));eq((await card(a.id)).scanCount,initialCount+1);
+ const publicOff=await web(new URL(a.verificationUrl).pathname);eq(publicOff.status,200);verifyHeaders(publicOff);const html=await publicOff.text();yes(html.includes('Not valid'));yes(html.includes(a.cardId));yes(!html.includes('Senior Research Associate'));yes(!html.includes('Private fixture reason'));yes(!html.includes('Cookie settings'));yes(!html.includes('aria-label="Main"'));eq((html.match(/<nav\b/g)||[]).length,1);const support=html.match(/<nav class="verification-support" aria-label="PSF support">([\s\S]*?)<\/nav>/)?.[1];yes(support);eq([...support!.matchAll(/href="([^"]+)"/g)].map(m=>m[1]),['/','/contact']);yes(!html.includes('<footer'));yes(html.includes('noarchive'));eq((await card(a.id)).scanCount,initialCount+1);
  const publicHead=await web(new URL(a.verificationUrl).pathname,{},'HEAD');eq(publicHead.status,200);eq((await card(a.id)).scanCount,initialCount+1);
  const fake=encodeURIComponent(JSON.stringify({state:'active',cardId:'INJECTED',designation:'Injected',verifiedAt:new Date().toISOString()}));const missing=await web('/verify/'+randomBytes(18).toString('base64url'),{'x-psf-card-result':fake});eq(missing.status,404);const missHtml=await missing.text();yes(missHtml.includes('We could not verify this card.'));yes(!missHtml.includes('INJECTED'));verifyHeaders(missing);
  const post=await web(new URL(a.verificationUrl).pathname,{},'POST');eq(post.status,405);eq((await card(a.id)).scanCount,initialCount+1);

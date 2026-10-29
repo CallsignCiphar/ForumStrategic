@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-10-29T05:23:29.252Z",
+  "environment": "isolated local production builds",
+  "passed": true,
+  "checks": 61,
+  "coverage": [
+    "All four independent research/process CMS flag combinations",
+    "Editable section copy and action visibility",
+    "Named process stages and no empty combined section",
+    "Private draft preview and noindex",
+    "Draft never published; full421 archive rows unchanged"
+  ],
+  "productionChanged": false
+}

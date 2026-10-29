@@ -2,6 +2,7 @@ import {statePage,publicationBrand} from '@/lib/page-content';
 import {pageValues} from '@/lib/page-values';
 import {CMSPreviewNotice} from '@/components/CMSPreviewNotice';
 import Image from "next/image";
+import Link from "next/link";
 import {headers} from "next/headers";
 import {Check,X} from "lucide-react";
 import type {Metadata} from "next";
@@ -21,5 +22,6 @@ export default async function VerifyCard({searchParams}:{searchParams:Promise<{p
   <span className="verification-mark" aria-hidden="true">{view.state==="active"?<Check className="verification-success" size={28} aria-hidden/>:view.state==="inactive"?<X className="verification-invalid" size={28} aria-hidden/>:null}</span>
   <h1 id="verification-title">{v.text(view.state+'Title')}</h1>
   {v.text(view.state+'Body')&&<p>{v.text(view.state+'Body')}</p>}{known&&<><dl><div><dt>Card ID</dt><dd>{view.cardId}</dd></div>{view.state==="active"&&<div><dt>Designation</dt><dd>{view.designation}</dd></div>}</dl><p className="verification-time">Verified on <time dateTime={view.verifiedAt}>{time(view.verifiedAt)}</time></p></>}
+  <nav className="verification-support" aria-label="PSF support"><Link href="/">Visit PSF</Link><Link href="/contact">Contact PSF</Link></nav>
  </section></main></>;
 }

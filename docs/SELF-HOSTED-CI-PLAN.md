@@ -1,6 +1,6 @@
 # VPS self-hosted CI change plan — 28 October 2026
 
-Status: owner specifically approved the persistent VPS setup and CI routing. The rootless worker is installed and registered only to this private repository (runner21, psf-vps-rootless-01). All39 live isolation/scratch/image-build checks and10 local guard tests pass. The workflow change is applied on the feature branch; actual required CI and protected-branch landing remain unaccepted. This is not production deployment approval.
+Status: owner specifically approved the persistent VPS setup and CI routing. The rootless worker is installed and registered only to this private repository (runner21, psf-vps-rootless-01). All39 live isolation/scratch/image-build checks and10 local guard tests pass. All six actual jobs pass for both push/PR events on final staging1161251 and main-bootstrap83a1e86. Expected-head PR merges landed routing on both branches after the owner-approved H31 manual preflight. Current reconciliation and later commits retain their own CI requirement. This is not production deployment approval.
 
 ## Scope and current observations
 
@@ -10,7 +10,7 @@ Five missing Ubuntu packages were installed: uidmap, libsubid4, slirp4netns, lib
 
 The private GitHub repository now has one repository-only self-hosted runner. Fork-PR workflows, fork write tokens and fork secret sharing are disabled. Default workflow permissions are read-only and Actions cannot approve PRs. These fork/token settings were read, not changed.
 
-## Proposed host changes
+## Applied host changes (owner approved)
 
 Run the reviewed deploy/ci/provision-vps-runner.py once with scoped sudo, not a persistent root shell. It creates only:
 
@@ -141,3 +141,9 @@ Live verification checkpoint: self-hosted-ci-isolation-2026-10-28.json records39
 ## Owner-approved Free/manual policy after live provider inspection
 
 GitHub reports both branches protected:false and refuses private protection reads with403. The owner explicitly chose Free/private and manual CI verification. H31/AGENTS.md supersede the old native-enforcement wording. The read-only merge guard requires both actual source-matched CI events, all six jobs/substantive steps on runner21 and fresh/current head/base evidence; it cannot supply native GitHub enforcement and never merges. All references above to protected landing now mean the owner-approved verified PR process. No account billing or repository visibility changed.
+
+## Required CI and branch acceptance
+
+Both final source candidates pass all six real jobs and substantive steps on runner21: staging push40739706965/PR40739715731; main bootstrap push40739706047/PR40739712784. The source/base/manual verifier accepted before expected-head PR23/24 merges into staging0d0ad18 and main e7e88bf. Sampled main push timing is billable:{}; the VPS supplies compute. Reconciliation imports the accepted main ancestry while preserving all staging runtime/tests. Every later commit still requires its own CI. Current detailed receipt: platform-v1/self-hosted-ci-verification-2026-10-28.json.
+
+The read-only host snapshot during builds has29 original containers running,28 healthy andone without a healthcheck, zero CI OOM/max/swap events,421 public full articles and closed robots/noindex. All eight native Coolify apps retain their accepted pins and direct auto-deploy off; repository automatic-release variables are absent. There is no application deployment authority on the worker. Private installation evidence is retained; live services use installed files rather than that setup bundle.

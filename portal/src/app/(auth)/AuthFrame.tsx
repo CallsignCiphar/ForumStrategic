@@ -6,14 +6,14 @@ import { SITE_URL } from "@/lib/api";
 export function AuthFrame({ children }: { children: React.ReactNode }) {
   return (
     <div className="auth">
-      <section className="auth-brand">
+      <aside className="auth-brand" aria-label="Pakistan Strategic Forum">
         <a href={SITE_URL} className="auth-logo">
           <span className="side-seal big"><Image src="/psf-emblem-300.png" alt="" width={300} height={300} priority /></span>
           <span><strong>Pakistan Strategic Forum</strong><span>PSF Portal</span></span>
         </a>
         <div className="auth-quote">
           <p className="eyebrow gold">One account</p>
-          <h1>Read, write, review and publish — with one secure PSF account.</h1>
+          <h2>Read, write, review and publish — with one secure PSF account.</h2>
           <ul role="list">
             <li><I.Pen /> Submit papers and analysis, and track every stage</li>
             <li><I.Users /> A structured editorial and peer-review process</li>
@@ -21,8 +21,8 @@ export function AuthFrame({ children }: { children: React.ReactNode }) {
           </ul>
         </div>
         <p className="auth-foot">Protected workspace · sessions expire automatically · every staff action is logged</p>
-      </section>
-      <section className="auth-form"><div className="auth-card">{children}</div></section>
+      </aside>
+      <main id="main" className="auth-form"><div className="auth-card">{children}</div></main>
     </div>
   );
 }

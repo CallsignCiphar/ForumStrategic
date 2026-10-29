@@ -5,7 +5,7 @@
   "observedAt": "2026-10-28T06:53:53.732565+00:00",
   "freshUntil": "2026-10-28T07:03:53.732565+00:00",
   "authority": "Pinned SSH native Coolify/runtime diagnostics; scoped local browser measurements; separately identified owner report",
-  "scope": "Production widget configuration, actual positive browser/backend verification, actual spent-token replay and negative validation accepted; responsive source promotion and full business-flow acceptance remain separate",
+  "scope": "Production provisioning, encrypted configuration, actual positive/replay and negative-token verification accepted; layout source deployed after staging and main CI; full business journeys remain separate",
   "widget": {
     "name": "PSF Production",
     "createdOn": "2026-10-27",
@@ -189,12 +189,13 @@
       ],
       "inputStillFilledAfterResize": true,
       "exactInputValueInspection": "Redacted by browser tool; no exact-value preservation claim",
-      "successfulCompactProviderFrameVisualAcceptance": false,
+      "successfulCompactProviderFrameVisualAcceptance": true,
       "screenshotsInspectedPrivately": true,
       "screenshotsShared": false,
       "viewportReset": true,
       "formSubmitted": false,
-      "otherLocalFlows": "Signup page not accepted: isolated local API was intentionally not running."
+      "otherLocalFlows": "Signup page not accepted: isolated local API was intentionally not running.",
+      "followUp": "Native Incognito loopback test, with official public test key, visibly completes in compact320px and flexible375px modes. Screenshots inspected; device toolbar reset, local tab closed and server stopped. Not a production test key or full signup story."
     },
     "realTokenReplay": {
       "status": "passed",
@@ -210,7 +211,12 @@
     "file": "frontend/src/components/auth/Challenge.tsx",
     "sha256": "7b580627d204aa4b70395166fdcd5b8c27c7d8e75e3047aa25b30779f03f9381",
     "behavior": "Measure actual container width; use compact below 300px, flexible otherwise; recreate widget only when size class/action/attempt changes; disconnect observer and remove widget on cleanup",
-    "deployment": "Pending protected CI/staging/main promotion; current production configuration rollout uses accepted 898e5e4 source"
+    "deployment": {
+      "status": "accepted",
+      "commit": "fa499a86e0434ab059f93a13fc17573d081f254f",
+      "acceptedAt": "2026-10-28T07:38:08.992431+00:00",
+      "evidence": "docs/turnstile-source-deployment-2026-10-28.json"
+    }
   },
   "verification": {
     "fourAppTypechecks": "passed",
@@ -219,12 +225,13 @@
     "realValidTokenReplayAcceptance": true,
     "indexingEnabled": false,
     "previewEnabled": false,
-    "accountOrEmailSideEffectsByAgent": false
+    "accountOrEmailSideEffectsByAgent": false,
+    "sourcePromotionAccepted": true
   },
   "remaining": [
-    "Responsive source CI and production promotion",
     "Owner MFA/authenticated Admin/cards, delivery/webhook/mailboxes, legal, full device/performance and operations gates remain separate"
   ],
   "privacy": "No site/secret keys, challenge tokens, private identity data or raw browser diagnostic payloads retained here. A public-key digest identifies the approved configuration.",
-  "freshnessRule": "Point-in-time receipt. Refresh live configuration/HTTP evidence after deployment or provider changes; does not establish continuous monitoring or complete launch readiness."
+  "freshnessRule": "Point-in-time receipt. Refresh live configuration/HTTP evidence after deployment or provider changes; does not establish continuous monitoring or complete launch readiness.",
+  "sourceReleaseEvidence": "docs/turnstile-source-deployment-2026-10-28.json"
 }

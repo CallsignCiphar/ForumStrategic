@@ -13,10 +13,12 @@ export function isArticleHeading(b: Block): boolean {
 }
 
 /** Render the API's sanitised publication blocks identically in public and editorial views. */
-export function ArticleBlocks({blocks,numberedFigures=false,legacyHeadings=false,headingIds=new Map<number,string>(),baseLevel=Math.min(...blocks.filter(b=>b.type==="heading").map(b=>b.type==="heading"?b.level:2),4),afterFourthParagraph,firstParagraph=blocks.findIndex(b=>b.type==="paragraph"&&!(legacyHeadings&&isArticleHeading(b)))}:{blocks:Block[];numberedFigures?:boolean;legacyHeadings?:boolean;afterFourthParagraph?:ReactNode;headingIds?:Map<number,string>;baseLevel?:number;firstParagraph?:number}) {
+export function ArticleBlocks({blocks,omitLeadingImage=false,numberedFigures=false,legacyHeadings=false,headingIds=new Map<number,string>(),baseLevel=Math.min(...blocks.filter(b=>b.type==="heading").map(b=>b.type==="heading"?b.level:2),4),afterFourthParagraph,firstParagraph=blocks.findIndex(b=>b.type==="paragraph"&&!(legacyHeadings&&isArticleHeading(b)))}:{blocks:Block[];omitLeadingImage?:boolean;numberedFigures?:boolean;legacyHeadings?:boolean;afterFourthParagraph?:ReactNode;headingIds?:Map<number,string>;baseLevel?:number;firstParagraph?:number}) {
   const fourth=blocks.flatMap((b,i)=>b.type==="paragraph"&&!(legacyHeadings&&isArticleHeading(b))?[i]:[])[3];
   const figureStarts=new Map<number,number>();let figureCount=0;blocks.forEach((b,i)=>{if(b.type==='image'||b.type==='gallery'){figureStarts.set(i,figureCount+1);figureCount+=b.type==='gallery'?b.images.length:1;}});
   const rendered=blocks.map((b, i) => {
+                // Keep original indexes so contents links and paragraph/ad positions do not move.
+                if(omitLeadingImage&&i===0&&b.type==="image")return null;
                 switch (b.type) {
                   case "image":
                     return (

@@ -62,7 +62,8 @@
         "id-cards-api-verification.json:278 production-mode checks; prior synthetic MMDB country lookup passed.",
         "id-cards-browser-verification.json:desktop1440,phone375,narrow320,QR file decoding,first-scan locks and unavailable state.",
         "Four typechecks and fresh API/website production builds pass; production public-freshness198 and consent180 regressions pass.",
-        "id-cards-layout-verification.json"
+        "id-cards-layout-verification.json",
+        "launch-hardening-verification-2026-10-28.json"
       ],
       "releaseGate": "Licensed local country MMDB and production proxy/backup/release checks remain deployment inputs. No production change."
     },
@@ -131,7 +132,8 @@
       "evidence": [
         "settings-api-verification.json:260 production-mode assertions.",
         "settings-browser-verification.json:desktop1440,phone375,narrow320,save/conflict,permission/MFA,consent,maintenance,outage and maximum-length brand.",
-        "settings-build-verification.json:all four typechecks,fresh API/website builds,affected regressions. Cross-process publication116/freshness206 pass."
+        "settings-build-verification.json:all four typechecks,fresh API/website builds,affected regressions. Cross-process publication116/freshness206 pass.",
+        "launch-hardening-verification-2026-10-28.json"
       ],
       "remaining": "E07 recovery handling is accepted; owner approval still gates destructive purge. Whole-platform Q01–Q08 and verified production configuration remain."
     },
@@ -143,7 +145,8 @@
         "0044 append-only role/request snapshots and durable security aggregation.",
         "activity-log-api-verification.json:114 production checks, including in-flight permission revocation and database mutation denial.",
         "activity-log-browser-verification.json:1440/375/320, keyboard/filter/pagination/CSV/outage/MFA/direct-URL checks.",
-        "activity-log-build-verification.json:four typechecks, fresh API/website builds and affected regressions."
+        "activity-log-build-verification.json:four typechecks, fresh API/website builds and affected regressions.",
+        "launch-hardening-verification-2026-10-28.json"
       ],
       "remaining": "CMS, video/social and settings event hooks are implemented and exercised in their module tests. Whole-platform release gates and O18 audit retention remain; no audit purge."
     },
@@ -654,7 +657,8 @@
         "workspace-restrictions-api-verification.json",
         "remaining-auth-media-frames-verification.json",
         "auth-media-browser-cleanup-verification.json",
-        "independent-browser-performance-verification.json"
+        "independent-browser-performance-verification.json",
+        "launch-hardening-verification-2026-10-28.json"
       ],
       "remaining": "114 reference entries accepted locally with documented exceptions,1 intentional override,16 Open (12 auth states and4 public enquiries).92 of108 baseline checks closed. Remaining exact states depend on real verification/email and human credential/terms/MFA actions; broader device/assistive/staging acceptance remains."
     },
@@ -688,7 +692,8 @@
         "workspace-restrictions-api-verification.json",
         "remaining-auth-media-frames-verification.json",
         "auth-media-browser-cleanup-verification.json",
-        "independent-browser-performance-verification.json"
+        "independent-browser-performance-verification.json",
+        "launch-hardening-verification-2026-10-28.json"
       ],
       "remaining": "23October adds real dropped-success recovery twice, later edits, native scanned creative validation and private draft save; Firefox existing-password/MFA and copied manager URL denial. Additional human new-credential/agreement/MFA, real challenge/mail states and full HTTPS/device journeys remain. Exact Safari session success remains blocked on HTTPS verification."
     },
@@ -705,9 +710,13 @@
         "seo-http-verification.json",
         "seo-lighthouse-snapshot.json",
         "seo-ci-verification.json",
-        "independent-browser-performance-verification.json"
+        "independent-browser-performance-verification.json",
+        "launch-hardening-verification-2026-10-28.json",
+        "LAUNCH-ACCEPTANCE-2026-10-28.md",
+        "cross-engine-verification-2026-10-28.json",
+        "staging-performance-verification-2026-10-28.json"
       ],
-      "remaining": "23October current production-build full navigation passes automated accessibility100/best practices100/CLS0 on all four routes. Single local mobile LCP remains2.9–3.5s, above2.5s. Three-run HTTPS staging median, full Safari authenticated states and physical-device/assistive acceptance remain. Native reduced motion and Firefox200 percent zoom pass for the stated scope."
+      "remaining": "H28: manual configured HTTPS three-run gate passes on staging79325229 with LCP medians1.861–2.178s and all performance/accessibility/console/nine-SEO thresholds; WebKit/Firefox add390 public assertions. Historical local checkpoint retained separately. Native retained-session Safari, physical-device/assistive, field and remaining human/provider source acceptance remain."
     },
     {
       "id": "Q04",
@@ -744,7 +753,8 @@
         "remaining-notification-frames-verification.json",
         "remaining-auth-media-frames-verification.json",
         "auth-media-browser-cleanup-verification.json",
-        "independent-browser-performance-verification.json"
+        "independent-browser-performance-verification.json",
+        "launch-hardening-verification-2026-10-28.json"
       ],
       "remaining": "23October patches all four Next apps to16.4.1; final registry report has zero known advisories.257 advertising,65 account-security,269 strict-header and180 consent checks pass. Live HTTPS/challenge/disclosure contact, owner policy and release acceptance remain."
     },
@@ -755,9 +765,11 @@
       "evidence": [
         "Existing private outbox/retries,26 templates and Mailpit delivery acceptance",
         "email-delivery-verification.json:104 signed-provider/Mailpit assertions",
-        "email-delivery-acceptance.json"
+        "email-delivery-acceptance.json",
+        "launch-hardening-verification-2026-10-28.json",
+        "../production-email-feedback-verification-2026-10-28.json"
       ],
-      "remaining": "Local implementation accepted. Configure verified production sender/domain, signing secret and monitored reply addresses; test real bounce/complaint/removal events and Gmail SPF/DKIM/DMARC before release."
+      "remaining": "Resend sending and H27 nine-event signed feedback are connected; actual HTTPS signature/media/size boundary passes with an ignored no-email canary. Confirm monitored role inboxes/provider/legal arrangements and accept actual provider-linked delivery/bounce/complaint/removal plus signup/reset/invitation/form journeys. No additional external email was sent."
     },
     {
       "id": "Q06",
@@ -768,9 +780,10 @@
         "operations-acceptance.json",
         "backup-restore-verification.json:16 capture/restore and6 API checks",
         "../OPERATIONS.md",
-        "capture-guard-verification.json:31 actual Docker/PostgreSQL fault checks"
+        "capture-guard-verification.json:31 actual Docker/PostgreSQL fault checks",
+        "launch-hardening-verification-2026-10-28.json"
       ],
-      "remaining": "Local independent capture watchdog and repeated encrypted restore accepted. Production maintenance/drain rehearsal, offsite storage/retention, continuous WAL/PITR and external monitored alerts remain."
+      "remaining": "Local and production scratch encrypted restore/migration proof exists (H23). Current PSF containers were observed healthy by pinned SSH; this is a point-in-time check. Deploy and deliberately review the two historical expired mail failures via the new auditable path. Offsite storage/retention, continuous WAL/PITR, external delivered alerts and full maintenance/drain acceptance remain."
     },
     {
       "id": "Q07",
@@ -789,11 +802,19 @@
         "independent-ci-verification.json",
         "../solo-maintainer-verification-2026-10-25.json",
         "solo-bootstrap-reconciliation-2026-10-25.json",
+        "launch-hardening-verification-2026-10-28.json",
+        "launch-hardening-ci-verification-2026-10-28.json",
+        "LAUNCH-ACCEPTANCE-2026-10-28.md",
+        "cross-engine-verification-2026-10-28.json",
+        "staging-performance-verification-2026-10-28.json",
+        "ci-availability-2026-10-28.json",
+        "self-hosted-ci-preparation-2026-10-28.json",
         "self-hosted-ci-isolation-2026-10-28.json",
+        "../manual-ci-policy-2026-10-28.json",
         "self-hosted-ci-bootstrap-2026-10-28.json",
-        "../manual-ci-policy-2026-10-28.json"
+        "self-hosted-ci-verification-2026-10-28.json"
       ],
-      "remaining": "25October: solo GitHub policy H20 verified; bootstrap PR2 merged to main at0acd11b after12 exact-head checks. Platform/bootstrap reconciliation preserves every application/build/CI/test/dependency/article file and imports four historical documents. Each new commit must pass its own required CI before staged acceptance. Isolated HTTPS staging/data, supported owner-controlled production approval and provider/operations/browser/performance acceptance remain; automation and indexing off. H30: owner-approved repo-only rootless VPS worker passes39 actual checks and staging-candidate57f37bc six-job push/PR CI. This default-branch bootstrap preserves production app bytes; its own required CI/protected merge and all separate release/provider/operations gates remain. H31: owner-approved Free/manual process replaces unavailable private native enforcement; use the actual source/base/all-job preflight before each PR merge."
+      "remaining": "H29–H31 CI routing is accepted: restricted repo-only runner21 passes39 live boundary/build checks and both six-job push/PR events for final staging1161251/main-bootstrap83a1e86, before manual source/base verification and PR23/24 merges. The existing-VPS workflow uses no hosted build minutes; GitHub Free native enforcement remains unavailable under the explicit owner-approved manual policy. This reconciliation and later target/source commits retain their own actual CI. Full authenticated staff/card, provider/native-device/operations/offsite recovery and supported production approval/promotion remain separate. Apps remain on accepted productionfa499a86/staging79325229; indexing/preview/automatic releases stay off."
     },
     {
       "id": "Q08",
@@ -815,9 +836,13 @@
         "remaining-notification-frames-verification.json",
         "remaining-auth-media-frames-verification.json",
         "auth-media-browser-cleanup-verification.json",
-        "independent-browser-performance-verification.json"
+        "independent-browser-performance-verification.json",
+        "launch-hardening-verification-2026-10-28.json",
+        "LAUNCH-ACCEPTANCE-2026-10-28.md",
+        "cross-engine-verification-2026-10-28.json",
+        "staging-performance-verification-2026-10-28.json"
       ],
-      "remaining": "Current architecture,93 requirement mappings and131-frame/105-board ledger retained. Exact temporary QA accounts/campaigns/creatives/files and loopback fault proxy removed;421 full-row checksum unchanged. Legacy Portal/CMS and archive/import utilities remain required until verified cutover; final cutover-specific retirement is still gated."
+      "remaining": "H28 retains exact dated receipts, updates the current performance pointer, verifies same-source staging and cross-engine scope, removes named temporary native helpers/handoffs and restores original local API configuration. Archive exports and legacy Portal/CMS remain live dependencies. Final retirement and production code promotion still need their own accepted gates."
     },
     {
       "id": "E13",
@@ -832,6 +857,6 @@
       "remaining": "Field/control completion is accepted locally. Exact full-frame visual/state comparison, current final build receipt and whole-platform Q01–Q08 remain; no production rollout."
     }
   ],
-  "lastCheckpoint": "27 October2026 production technical cutover complete on exact-main898e5e4 after all six CI jobs. All four existing apps healthy;421 original article fields/dates/users and volumes preserved,66 migrations rehearsed twice on scratch.231 HTTP checks,96 anonymous Admin read boundaries, selected responsive browser states and payload budgets pass. All15 workers healthy; aggregate operations503 for2 retained expired historical mail rows (H24). Owner MFA, production challenge/provider, full browser/Lighthouse, legal/offsite/PITR/alerts acceptance remain separate. Indexing/preview and automatic releases stay off. H30 rootless-worker source is accepted on57f37bc; this CI-only default-branch bootstrap retains fa499a86 app bytes and requires its own CI. No app deployment/indexing/automation.",
-  "updatedAt": "2026-10-28T17:34:42.277511+00:00"
+  "lastCheckpoint": "H29–H31: restricted VPS runner21 passes39 real isolation/build checks and both final-candidate six-job push/PR events. Source/base/manual preflights accepted before CI routing merged to staging0d0ad18/main e7e88bf. Main/bootstrap ancestry and receipt are reconciled without application/test/build/data changes; this and later commits require their own CI. Production remainsfa499a86, staging apps79325229,421 full archive articles preserved, all29 original containers running and noindex/robots closed. GitHub Free is manual rather than natively enforced. Full authenticated/provider/device/operations and draft production app promotion remain separate; no paid usage, database, indexing or automatic-release change.",
+  "updatedAt": "2026-10-28T18:15:20.755113+00:00"
 }

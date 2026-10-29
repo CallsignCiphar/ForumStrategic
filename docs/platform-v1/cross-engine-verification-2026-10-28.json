@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "projectId": "psf",
+  "environment": "isolated local production build",
+  "observedAt": "2026-10-28T14:58:10.508Z",
+  "freshUntil": "2026-10-29T14:58:10.508000+00:00",
+  "authority": "Dedicated Playwright CLI WebKit/Firefox browsers; real navigation and DOM/layout/keyboard checks; axe4.11.0; private selected screenshot inspection",
+  "confidence": "high_for_scoped_public_checks",
+  "sourceTree": "9bf7861cd1f70ce75c00c9ababf869286f1afc8d",
+  "engines": [
+    {
+      "engine": "WebKit26.6",
+      "environment": "isolated local production build",
+      "observedAt": "2026-10-28T14:54:29.870Z",
+      "checks": 195,
+      "captureCount": 45,
+      "violations": 0,
+      "screenshotsInspected": [
+        "home320",
+        "research375",
+        "mobile menu375",
+        "coverage375"
+      ],
+      "nativeSafariOrPhysicalDeviceAcceptance": false,
+      "passed": true,
+      "sourceEvidence": {
+        "public-browser.json": "fbf6dd25dd64530f7f9de40e58d7974548d245909d4e6936eee4c9a913d7f475",
+        "topics-browser.json": "3a6959c1bea907e7864c5c341bcd30ec872170eaafe4dd122e2c6cac07a52d2c",
+        "search-browser.json": "1d5529a4ff9866b11eabf2c9a52fca02ef4b58f9441ab9a482b0d68cc5e69921"
+      }
+    },
+    {
+      "engine": "Firefox156",
+      "environment": "isolated local production build",
+      "observedAt": "2026-10-28T14:58:10.508Z",
+      "checks": 195,
+      "captureCount": 45,
+      "violations": 0,
+      "screenshotsInspected": [
+        "article375",
+        "privacy320"
+      ],
+      "physicalDeviceAcceptance": false,
+      "passed": true,
+      "sourceEvidence": {
+        "public-browser.json": "673ca85f73865df07058cb3b2a5608f38e8a934612b4dbcbf258093359fab5a0",
+        "topics-browser.json": "4227abaa58637d17237b14f7aac9d63da80e3fa8a62b4e7c02d751bb331d5a0d",
+        "search-browser.json": "e7f6058de550c236eecf5398f741bbd2022f1b1fdc52d6c74c82f5360ff2ebcb"
+      }
+    }
+  ],
+  "additionalAssertions": 390,
+  "publicViewportCaptures": 88,
+  "additionalMenuCaptures": 2,
+  "scopedAxeScreens": 22,
+  "wcagViolations": 0,
+  "existingChromeEvidence": "docs/platform-v1/launch-hardening-verification-2026-10-28.json",
+  "totalBrowserAssertionsIncludingExistingChromeOperations": 606,
+  "testedSizes": [
+    1440,
+    768,
+    375,
+    320
+  ],
+  "passed": true,
+  "nativeRetainedSessionSafariAccepted": false,
+  "physicalDeviceOrAssistiveAccepted": false,
+  "sourceFrameCountsChanged": false,
+  "productionAccountsOrDataUsed": false,
+  "screenshotsSharedOrCommitted": false,
+  "qaBrowserSessionsClosed": true,
+  "reviewedAt": "2026-10-28T15:21:43.664894+00:00"
+}

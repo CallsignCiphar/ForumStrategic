@@ -1,3 +1,9 @@
+# Current28October2026 follow-up
+
+Platform v1 is technically live on the purchased domain (H23/H25), and the owner confirmed successful MFA/Admin access. Full launch acceptance remains open. The latest local technical work and exact remaining blockers are in [launch hardening](LAUNCH-HARDENING-2026-10-28.md). The dated23October checkpoint below is preserved as history; its “no deployment” wording is not current status. Indexing/preview stay off.
+
+---
+
 # PSF launch readiness — 23 October 2026
 
 Latest performance/browser evidence: [23October independent pass](PERFORMANCE-BROWSER-2026-10-22.md) and [receipt](independent-browser-performance-verification.json). Historical checkpoints below keep their own dates.

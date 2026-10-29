@@ -1,6 +1,6 @@
 # PSF operations and recovery
 
-Applies to Platform v1. Local evidence: `platform-v1/operations-acceptance.json`, `operations-api-verification.json`, `backup-restore-verification.json`. This is not production sign-off. Keep indexing and preview disabled.
+Applies to Platform v1. Local evidence: `platform-v1/operations-acceptance.json`, `operations-api-verification.json`, `backup-restore-verification.json`. Technical production deployment is recorded separately in H23/H25; these local tests are not whole-platform sign-off. Keep indexing and preview disabled.
 
 ## Service health
 
@@ -44,3 +44,11 @@ Before launch assign a named operator and monitored security/recovery contacts. 
 Official tool behavior: [pg_dump](https://www.postgresql.org/docs/current/app-pgdump.html), [pg_restore](https://www.postgresql.org/docs/current/app-pgrestore.html), [Restic backup](https://restic.readthedocs.io/en/stable/040_backup.html), [restore](https://restic.readthedocs.io/en/stable/050_restore.html), [retention](https://restic.readthedocs.io/en/stable/060_forget.html).
 
 26October2026 staging follow-up: the recurring timer now polls durable due times at most every30seconds, or a quarter interval for short tasks, after each configured startup stagger. This prevents a not-yet-due startup-offset tick from delaying reminders by an entire extra interval. Database timing, advisory locks, in-flight guards, heartbeats and overdue/failure reporting remain authoritative; monitoring is not made healthy by resetting evidence rows.
+
+## Expired email failure review — local implementation28October2026
+
+Settings → Operations → Email failure review requires a current Super Admin, `settings.manage` and completed MFA. Review the delivery cause and any required follow-up first. Only messages older than24hours, terminally failed with `expired before delivery`, unsent and without provider acceptance are eligible. Enter an investigation reason and confirm Resolve expired failure. Never paste passwords, secure links, recipient details or other secrets into the reason. Other failure types require delivery/provider investigation.
+
+The action appends `mail.failure_resolved` under a locked, freshly authorised transaction. A changed revision returns409; refresh and investigate the new state. Concurrent submissions create one review; replay is idempotent. It sends nothing and changes/deletes no original outbox record. Outstanding failures remain in `queues.failed_mail`; reviewed expiries remain visible under Reviewed expired messages and `history.reviewedExpiredMail`. A later delivery-state change invalidates the acknowledgement. Do not automatically acknowledge or bulk-reset failures to manufacture a healthy monitor. Production activation and review of the two actual historical failures remain H24.
+
+Local production-build QA must use the canonical loopback hostname: `next start --hostname www.localhost --port 3001`. Binding127.0.0.1 causes Next16 loopback URL normalization to turn some internal error rewrites into cross-host fetches. Use `QA_WEB_BASE=http://www.localhost:3001` and `QA_WEB_MODE=production` for the HTTP/card suites. `PSF_OPERATIONS_ENV_FILE` points the operations suite at its separate0600 local monitor-token file; do not reuse a production secret.

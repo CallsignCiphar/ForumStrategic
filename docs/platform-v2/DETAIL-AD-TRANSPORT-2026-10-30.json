@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-10-29T22:44:52.456832+00:00",
+  "environment": "isolated local optimized builds",
+  "passed": true,
+  "sourceFiles": [
+    {
+      "path": "frontend/src/components/PublicAd.tsx",
+      "sha256": "19eb13ed2b695b31e5194a4657e44276c99a45ee44e525439530482c2227a054"
+    }
+  ],
+  "change": "The sole remaining omit credential mode in frontend public requests was the contextual ad GET. Match existing same-origin impression transport; public selection does not read the account and measurement remains consent/staff/token gated.",
+  "regression": {
+    "suite": "platform-advertising-api.mts",
+    "passed": true,
+    "exitCode": 0,
+    "seconds": 8.78,
+    "capturedReports": [
+      "docs/platform-v1/advertising-api-verification.json"
+    ],
+    "sourceDiffSha256": "bc406493916927b0305b74308fd8285767f2835dbbac3bc4f9bb61196b2c35a1"
+  },
+  "optimizedFrontendBuild": true,
+  "fourAppTypes": true,
+  "nativePhoneTopic": {
+    "width": 375,
+    "overflow": false,
+    "freshConsoleErrors": 0,
+    "screenshot": "118-local-phone-topic-ad-transport"
+  },
+  "originalDataUnchanged": {
+    "archiveRows": 421,
+    "posts": 425,
+    "users": 45,
+    "baselineTables": 10
+  },
+  "secondStagingAttempt": {
+    "schemaVersion": 1,
+    "observedAt": "2026-10-29T22:42:51.706949+00:00",
+    "environment": "isolated staging",
+    "source": "70d964d7434567d394838ce2d2451dd0d807f02b",
+    "measurements": 12,
+    "lighthouseVersions": [
+      "12.6.1"
+    ],
+    "normalBasicAuthentication": true,
+    "disableStorageReset": false,
+    "consentNotPreaccepted": true,
+    "assertionsAndThresholdsUnchanged": true,
+    "routes": [
+      {
+        "path": "/",
+        "runs": 3,
+        "performance": 0.99,
+        "accessibility": 1,
+        "bestPractices": 1,
+        "seo": 0.69,
+        "fcpMs": 1277.1527999999998,
+        "lcpMs": 1877.1527999999998,
+        "tbtMs": 16,
+        "cls": 0,
+        "console": 1,
+        "technicalSeo": true,
+        "passed": true
+      },
+      {
+        "path": "/global-watch",
+        "runs": 3,
+        "performance": 0.98,
+        "accessibility": 1,
+        "bestPractices": 1,
+        "seo": 0.69,
+        "fcpMs": 1564.6776,
+        "lcpMs": 2014.6776,
+        "tbtMs": 96.5,
+        "cls": 0,
+        "console": 1,
+        "technicalSeo": true,
+        "passed": true
+      },
+      {
+        "path": "/topics/defence",
+        "runs": 3,
+        "performance": 0.99,
+        "accessibility": 1,
+        "bestPractices": 0.96,
+        "seo": 0.69,
+        "fcpMs": 1426.9976000000001,
+        "lcpMs": 1876.9976000000001,
+        "tbtMs": 13.5,
+        "cls": 0,
+        "console": 0,
+        "technicalSeo": true,
+        "passed": false
+      },
+      {
+        "path": "/articles/the-story-of-the-blown-up-generation-2",
+        "runs": 3,
+        "performance": 0.99,
+        "accessibility": 1,
+        "bestPractices": 1,
+        "seo": 0.69,
+        "fcpMs": 1428.1801,
+        "lcpMs": 2029.7921999999999,
+        "tbtMs": 12.5,
+        "cls": 0,
+        "console": 1,
+        "technicalSeo": true,
+        "passed": true
+      }
+    ],
+    "payloadBudget": {
+      "checkedAt": "2026-10-29T22:37:19.692Z",
+      "passed": true,
+      "origin": "https://psf-website-test.103.73.102.158.sslip.io",
+      "checks": {
+        "articleJavaScript": {
+          "bytes": 162957,
+          "limitBytes": 170000,
+          "passed": true,
+          "legacyNomoduleExcluded": true,
+          "basis": "Document script references before interaction"
+        },
+        "globeGeometry": {
+          "bytes": 125919,
+          "limitBytes": 150000,
+          "passed": true
+        },
+        "initialHome": {
+          "geometryInlined": false,
+          "passed": true
+        }
+      },
+      "measurement": "Production HTTP resources compressed independently with gzip level9; initial modern-browser scripts. Local lab, not field INP/p75."
+    },
+    "passed": false,
+    "indexing": false,
+    "fieldPerformanceOrInpClaim": false
+  },
+  "release": "One-line transport source still requires exact CI, staging console/performance acceptance and production gates; no assertion is waived."
+}

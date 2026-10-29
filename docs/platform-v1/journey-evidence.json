@@ -7,7 +7,7 @@
   "freshUntil": "2026-10-23T19:56:49.101502+00:00",
   "authority": "Current reviewed source/evidence binding, scoped local executable/native checks and exact implementation GitHub CI",
   "confidence": "high_for_stated_local_scope",
-  "scope": "23October exact implementation CI c740208 and current source/evidence binding. Per-journey timestamps are unchanged unless actually retested; LCP failure and Safari HTTPS acceptance remain explicit. No production monitor, full compliance or rollout approval. 25October documentation/provider checkpoint: the separate legacy-production email receipt does not accept or refresh any v1 journey. Historical local timestamps and blocked production statuses remain unchanged. The25October Zod patch is a source-only dependency follow-up with its own receipt; it does not refresh older browser/performance evidence. H20 records a separately verified GitHub review-policy change only; no historical local journey timestamp or production acceptance is refreshed. Bootstrap parent reconciliation is Git/source-only and retains byte-identical runtime/build/CI code; it does not refresh any local browser or production acceptance. 27October owner-authorised production technical cutover is separately verified on898e5e4. Production no longer reports replacement_not_deployed; remaining provider/MFA/browser/operations reasons are explicit. Historical local verification/performance timestamps and source-frame counts are not refreshed. The production aggregate remains degraded for two expired historical outbox failures; delivery is not whole-platform launch acceptance. 28October launch hardening rebinds reviewed current files and actual scoped local tests for compact navigation/Topics and expired-mail review. This does not refresh historical per-journey native/provider/production timestamps or approve a release. The owner directly confirmed production MFA/Admin access; full staff/card flows remain separately unaccepted. H27 adds separate production signed-feedback configuration/signature-canary evidence on existingfa499a86. It does not refresh or accept real-message/provider journeys, and no email was sent. H28 independently accepts PR20 final/merge CI and the exact four-app staging79325229 rollout,12 manual configured HTTPS lab audits and390 additional public WebKit/Firefox assertions. This does not refresh older native/provider/human production states or create an automated deployment event. H30 records the owner-selected existing-VPS CI preparation only. Local guard tests and host prerequisite installation do not establish configured isolation, actual self-hosted CI, release authority or refreshed production journey health. H30 exact approval is now received;39 live isolated worker checks and runner registration are verified. This does not accept real required CI or any protected release. H29–H31 now separately accept39 real worker checks, all six jobs for both push/PR events on final staging1161251/main-bootstrap83a1e86, actual manual merge preflights and branch routing merges. The CI-only main parent is reconciled without changing staging application/tests. Current/later commits still require their own CI. No historical journey/provider/browser timestamp or application deployment is refreshed. 29October H32 separately accepts the owner-authorised V2 technical release: identical staging/main trees, actual six-job CI,12 HTTPS mobile measurements, full public archive/media reads, encrypted scratch restore and unchanged production identity/file/config fingerprints. Historical per-journey local/provider/device/production snapshots retain their original dates and are explicitly historical; technical source delivery does not accept those full journeys. H24 remains degraded for two unchanged failed-email records. 30October V2 detail follow-up binds the13 scoped UI/interaction repairs and fresh81-suite local verification. New coverage and analytics journey observations are local only; older journey/provider/runtime timestamps and remaining H24 warnings are not refreshed. Release remains separately gated. 30October first-visit performance corrections and scoped local consent/reader/publication/policy regressions bound separately; initial staging performance failure retained and new release acceptance remains pending. No older journey/runtime observations are refreshed.",
+  "scope": "23October exact implementation CI c740208 and current source/evidence binding. Per-journey timestamps are unchanged unless actually retested; LCP failure and Safari HTTPS acceptance remain explicit. No production monitor, full compliance or rollout approval. 25October documentation/provider checkpoint: the separate legacy-production email receipt does not accept or refresh any v1 journey. Historical local timestamps and blocked production statuses remain unchanged. The25October Zod patch is a source-only dependency follow-up with its own receipt; it does not refresh older browser/performance evidence. H20 records a separately verified GitHub review-policy change only; no historical local journey timestamp or production acceptance is refreshed. Bootstrap parent reconciliation is Git/source-only and retains byte-identical runtime/build/CI code; it does not refresh any local browser or production acceptance. 27October owner-authorised production technical cutover is separately verified on898e5e4. Production no longer reports replacement_not_deployed; remaining provider/MFA/browser/operations reasons are explicit. Historical local verification/performance timestamps and source-frame counts are not refreshed. The production aggregate remains degraded for two expired historical outbox failures; delivery is not whole-platform launch acceptance. 28October launch hardening rebinds reviewed current files and actual scoped local tests for compact navigation/Topics and expired-mail review. This does not refresh historical per-journey native/provider/production timestamps or approve a release. The owner directly confirmed production MFA/Admin access; full staff/card flows remain separately unaccepted. H27 adds separate production signed-feedback configuration/signature-canary evidence on existingfa499a86. It does not refresh or accept real-message/provider journeys, and no email was sent. H28 independently accepts PR20 final/merge CI and the exact four-app staging79325229 rollout,12 manual configured HTTPS lab audits and390 additional public WebKit/Firefox assertions. This does not refresh older native/provider/human production states or create an automated deployment event. H30 records the owner-selected existing-VPS CI preparation only. Local guard tests and host prerequisite installation do not establish configured isolation, actual self-hosted CI, release authority or refreshed production journey health. H30 exact approval is now received;39 live isolated worker checks and runner registration are verified. This does not accept real required CI or any protected release. H29–H31 now separately accept39 real worker checks, all six jobs for both push/PR events on final staging1161251/main-bootstrap83a1e86, actual manual merge preflights and branch routing merges. The CI-only main parent is reconciled without changing staging application/tests. Current/later commits still require their own CI. No historical journey/provider/browser timestamp or application deployment is refreshed. 29October H32 separately accepts the owner-authorised V2 technical release: identical staging/main trees, actual six-job CI,12 HTTPS mobile measurements, full public archive/media reads, encrypted scratch restore and unchanged production identity/file/config fingerprints. Historical per-journey local/provider/device/production snapshots retain their original dates and are explicitly historical; technical source delivery does not accept those full journeys. H24 remains degraded for two unchanged failed-email records. 30October V2 detail follow-up binds the13 scoped UI/interaction repairs and fresh81-suite local verification. New coverage and analytics journey observations are local only; older journey/provider/runtime timestamps and remaining H24 warnings are not refreshed. Release remains separately gated. 30October first-visit performance corrections and scoped local consent/reader/publication/policy regressions bound separately; initial staging performance failure retained and new release acceptance remains pending. No older journey/runtime observations are refreshed. 30October scoped contextual-ad transport correction, optimized build/types, real advertising API regressions and native phone Topic observation are bound separately. The second staging console failure is retained and no historical runtime/provider observation is refreshed.",
   "components": [
     {
       "id": "website",
@@ -2032,7 +2032,7 @@
     },
     {
       "path": "docs/LEGAL-COMPLIANCE.md",
-      "sha256": "2631e99db06b159aeeb14abd1c8ec0259ca9885436f85f86556953e3876abdfd"
+      "sha256": "917c0c9644017931472722b13e6e7222c5a45cd7e2ea3a76c9c9003574039951"
     },
     {
       "path": "docs/RELEASE.md",
@@ -2040,7 +2040,7 @@
     },
     {
       "path": "docs/STATUS.md",
-      "sha256": "fa82f9eb6c2271fd1406c8da5abc44032239ce36324e8504e476ffacf744ba35"
+      "sha256": "4fc73f06932db475fe1fe4db49c885492239ac9339247854e63a1560036682a4"
     },
     {
       "path": "frontend/src/app/(auth)/layout.tsx",
@@ -2702,11 +2702,11 @@
     },
     {
       "path": "docs/LEGAL-COMPLIANCE.md",
-      "sha256": "2631e99db06b159aeeb14abd1c8ec0259ca9885436f85f86556953e3876abdfd"
+      "sha256": "917c0c9644017931472722b13e6e7222c5a45cd7e2ea3a76c9c9003574039951"
     },
     {
       "path": "docs/STATUS.md",
-      "sha256": "fa82f9eb6c2271fd1406c8da5abc44032239ce36324e8504e476ffacf744ba35"
+      "sha256": "4fc73f06932db475fe1fe4db49c885492239ac9339247854e63a1560036682a4"
     },
     {
       "path": "docs/RELEASE.md",
@@ -2946,17 +2946,21 @@
     },
     {
       "path": "docs/platform-v2/DETAIL-AUDIT-2026-10-29.md",
-      "sha256": "0bf4af96959d307e844b28ba4960ddd85610e09ebfcb0c80f35bbc8aacdbd357"
+      "sha256": "ddcc3e6ca9dd1e11d2a00c352402167cde866a555715540f605ad56cc4133d01"
     },
     {
       "path": "docs/platform-v2/DETAIL-PERFORMANCE-FOLLOWUP-2026-10-30.json",
       "sha256": "ad40c09e66f0c0ea8b9f07bb692b04ff050d7d018b2807df5373bae77eecb867"
+    },
+    {
+      "path": "docs/platform-v2/DETAIL-AD-TRANSPORT-2026-10-30.json",
+      "sha256": "d3e021a9d0cb005dd98c50a131029efa8aa4f0b529184fd3c08f1458df3463c6"
     }
   ],
   "privacy": "Historical local journey evidence contains no credentials, personal identities or raw telemetry. The separate legacy-production email checkpoint includes only public PSF mailbox addresses, configuration booleans and hashes of private proof; no recipient address, email content, key or raw headers. No new observatory collection or schedule. New mail-review evidence contains no recipients, subjects, bodies, links, provider IDs or raw errors. Existing staff reasons remain in the private append-only audit; this manifest contains only bounded metadata. No new scheduled collection.",
   "freshnessRule": "Expired or source-mismatched evidence is unknown. This static manifest is not a scheduled monitor.",
   "bindingMeaning": "Digest detects source/claim drift; it is not an authenticity signature. Trusted review, actual CI and production gates are separate.",
-  "updatedAt": "2026-10-29T22:05:28.028570+00:00",
+  "updatedAt": "2026-10-29T22:44:52.456832+00:00",
   "productionTechnicalDeployment": {
     "status": "verified",
     "commit": "41e7c2eafa709926a3f221eae0441623bf672756",
@@ -2985,8 +2989,8 @@
       "observedAt": "2026-10-28T07:38:08.992431+00:00"
     }
   },
-  "bindingReviewedAt": "2026-10-29T22:05:28.028570+00:00",
-  "bindingFreshUntil": "2026-10-30T22:05:28.028570+00:00",
+  "bindingReviewedAt": "2026-10-29T22:44:52.456832+00:00",
+  "bindingFreshUntil": "2026-10-30T22:44:52.456832+00:00",
   "signals": [
     {
       "owner": "PSF operator",
@@ -3237,5 +3241,5 @@
     "stagingCommit": "a0baea7113b641f239ec46446edfcd8fdbf75764",
     "releaseEvidence": "docs/platform-v2/NAVIGATION-RELEASE-VERIFICATION-2026-10-29.json"
   },
-  "reviewedDigest": "4e08ccf3524a1a1be17c15e7815072ed85c73ddd4c16159c0ff515f15f7a6638"
+  "reviewedDigest": "87f7be6e44606938c24aa5be20f39a66dd1a17bcab5161d4d711d4df3697e9d0"
 }

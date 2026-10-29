@@ -1,17 +1,824 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-10-29T05:37:31.594089+00:00",
+  "checkedAt": "2026-10-29T05:49:18.194Z",
+  "authority": "Live GitHub workflow, job and required-step API responses",
   "repository": "yaseenayub97/ForumStrategic",
   "pullRequest": 26,
   "branch": "Yaseen/v2-ui",
-  "sourceBaseRevision": "ad9d616db36786675bfb60c94a4cdf1f38ea1974",
-  "status": "heading-style-followup-awaiting-own-ci",
+  "observedRevision": "a338ba63f91782c042efae33e466370f91df59df",
+  "status": "passed-source-checkpoint",
+  "passed": true,
   "runner": {
     "id": 21,
     "name": "psf-vps-rootless-01",
-    "status": "online",
-    "busy": false
+    "actualExecutedJobs": 12
   },
+  "runs": [
+    {
+      "id": 40824528211,
+      "event": "push",
+      "path": ".github/workflows/ci.yml",
+      "head": "a338ba63f91782c042efae33e466370f91df59df",
+      "headRepository": "yaseenayub97/ForumStrategic",
+      "status": "completed",
+      "conclusion": "success",
+      "updatedAt": "2026-10-29T05:48:39Z",
+      "jobs": [
+        {
+          "id": 123284578509,
+          "name": "containers (frontend)",
+          "status": "completed",
+          "conclusion": "success",
+          "runnerId": 21,
+          "runnerName": "psf-vps-rootless-01",
+          "startedAt": "2026-10-29T05:47:57Z",
+          "completedAt": "2026-10-29T05:48:11Z",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Set up runner",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Build deployable image without pushing",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Complete runner",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            }
+          ]
+        },
+        {
+          "id": 123284578742,
+          "name": "containers (portal)",
+          "status": "completed",
+          "conclusion": "success",
+          "runnerId": 21,
+          "runnerName": "psf-vps-rootless-01",
+          "startedAt": "2026-10-29T05:45:48Z",
+          "completedAt": "2026-10-29T05:46:03Z",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Set up runner",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Build deployable image without pushing",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Complete runner",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            }
+          ]
+        },
+        {
+          "id": 123284578793,
+          "name": "containers (cms)",
+          "status": "completed",
+          "conclusion": "success",
+          "runnerId": 21,
+          "runnerName": "psf-vps-rootless-01",
+          "startedAt": "2026-10-29T05:46:24Z",
+          "completedAt": "2026-10-29T05:46:38Z",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Set up runner",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Build deployable image without pushing",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Complete runner",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            }
+          ]
+        },
+        {
+          "id": 123284578802,
+          "name": "verify",
+          "status": "completed",
+          "conclusion": "success",
+          "runnerId": 21,
+          "runnerName": "psf-vps-rootless-01",
+          "startedAt": "2026-10-29T05:42:09Z",
+          "completedAt": "2026-10-29T05:45:08Z",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Set up runner",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Initialize containers",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run pnpm/action-setup@f40ffcd9367d9f12939873eb1018b921a783ffaa",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Run pnpm install --frozen-lockfile",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Dependency vulnerabilities",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Secret and artifact boundary",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Unit and release-control checks",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10
+            },
+            {
+              "name": "Isolated staging database bootstrap",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11
+            },
+            {
+              "name": "Build every app",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Typecheck every app",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            },
+            {
+              "name": "Fresh migrations and production API boundaries",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 14
+            },
+            {
+              "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 24
+            },
+            {
+              "name": "Post Run pnpm/action-setup@f40ffcd9367d9f12939873eb1018b921a783ffaa",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 25
+            },
+            {
+              "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 26
+            },
+            {
+              "name": "Stop containers",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 27
+            },
+            {
+              "name": "Complete runner",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 28
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 29
+            }
+          ]
+        },
+        {
+          "id": 123284578877,
+          "name": "containers (backend)",
+          "status": "completed",
+          "conclusion": "success",
+          "runnerId": 21,
+          "runnerName": "psf-vps-rootless-01",
+          "startedAt": "2026-10-29T05:45:11Z",
+          "completedAt": "2026-10-29T05:45:26Z",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Set up runner",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Build deployable image without pushing",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Complete runner",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            }
+          ]
+        },
+        {
+          "id": 123287416563,
+          "name": "PSF required checks",
+          "status": "completed",
+          "conclusion": "success",
+          "runnerId": 21,
+          "runnerName": "psf-vps-rootless-01",
+          "startedAt": "2026-10-29T05:48:28Z",
+          "completedAt": "2026-10-29T05:48:38Z",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Set up runner",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Require every gate",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Complete runner",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 40824536633,
+      "event": "pull_request",
+      "path": ".github/workflows/ci.yml",
+      "head": "a338ba63f91782c042efae33e466370f91df59df",
+      "headRepository": "yaseenayub97/ForumStrategic",
+      "status": "completed",
+      "conclusion": "success",
+      "updatedAt": "2026-10-29T05:48:26Z",
+      "jobs": [
+        {
+          "id": 123284512036,
+          "name": "containers (frontend)",
+          "status": "completed",
+          "conclusion": "success",
+          "runnerId": 21,
+          "runnerName": "psf-vps-rootless-01",
+          "startedAt": "2026-10-29T05:46:41Z",
+          "completedAt": "2026-10-29T05:47:54Z",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Set up runner",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Build deployable image without pushing",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Complete runner",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            }
+          ]
+        },
+        {
+          "id": 123284512280,
+          "name": "verify",
+          "status": "completed",
+          "conclusion": "success",
+          "runnerId": 21,
+          "runnerName": "psf-vps-rootless-01",
+          "startedAt": "2026-10-29T05:38:47Z",
+          "completedAt": "2026-10-29T05:41:47Z",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Set up runner",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Initialize containers",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Run pnpm/action-setup@f40ffcd9367d9f12939873eb1018b921a783ffaa",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Run pnpm install --frozen-lockfile",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Dependency vulnerabilities",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Secret and artifact boundary",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Unit and release-control checks",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10
+            },
+            {
+              "name": "Isolated staging database bootstrap",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11
+            },
+            {
+              "name": "Build every app",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Typecheck every app",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            },
+            {
+              "name": "Fresh migrations and production API boundaries",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 14
+            },
+            {
+              "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 24
+            },
+            {
+              "name": "Post Run pnpm/action-setup@f40ffcd9367d9f12939873eb1018b921a783ffaa",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 25
+            },
+            {
+              "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 26
+            },
+            {
+              "name": "Stop containers",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 27
+            },
+            {
+              "name": "Complete runner",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 28
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 29
+            }
+          ]
+        },
+        {
+          "id": 123284512295,
+          "name": "containers (backend)",
+          "status": "completed",
+          "conclusion": "success",
+          "runnerId": 21,
+          "runnerName": "psf-vps-rootless-01",
+          "startedAt": "2026-10-29T05:41:50Z",
+          "completedAt": "2026-10-29T05:42:05Z",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Set up runner",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Build deployable image without pushing",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Complete runner",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            }
+          ]
+        },
+        {
+          "id": 123284512297,
+          "name": "containers (cms)",
+          "status": "completed",
+          "conclusion": "success",
+          "runnerId": 21,
+          "runnerName": "psf-vps-rootless-01",
+          "startedAt": "2026-10-29T05:46:06Z",
+          "completedAt": "2026-10-29T05:46:21Z",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Set up runner",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Build deployable image without pushing",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Complete runner",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            }
+          ]
+        },
+        {
+          "id": 123284512343,
+          "name": "containers (portal)",
+          "status": "completed",
+          "conclusion": "success",
+          "runnerId": 21,
+          "runnerName": "psf-vps-rootless-01",
+          "startedAt": "2026-10-29T05:45:29Z",
+          "completedAt": "2026-10-29T05:45:44Z",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Set up runner",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Build deployable image without pushing",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Complete runner",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            }
+          ]
+        },
+        {
+          "id": 123287331395,
+          "name": "PSF required checks",
+          "status": "completed",
+          "conclusion": "success",
+          "runnerId": 21,
+          "runnerName": "psf-vps-rootless-01",
+          "startedAt": "2026-10-29T05:48:14Z",
+          "completedAt": "2026-10-29T05:48:25Z",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Set up runner",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Require every gate",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Complete runner",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            }
+          ]
+        }
+      ]
+    }
+  ],
   "earlierRunObservation": {
     "observedAt": "2026-10-29T05:25:48.803019+00:00",
     "revision": "2a61c3569d1f5d0ab718a6541964d16b1538d25e",
@@ -72,16 +879,7 @@
     ],
     "nextAction": "Restore VPS/network and the existing isolated runner; require all six actual jobs on the exact latest source before any merge. No merge, deployment, paid workflow or indexing change is authorised."
   },
-  "productionChanged": false,
-  "infrastructureChanged": false,
-  "interpretation": [
-    "Runner availability is a bounded observation, not proof of production runtime health.",
-    "Earlier failed/queued CI does not approve the current source.",
-    "All six actual current-source jobs in both push/PR runs are still required before any future merge; this branch remains a draft and is not deployed.",
-    "This is a dated commit-creation checkpoint, not a live CI dashboard. Current exact-head run/job/step receipts are retained privately under reviews/v2-ui-2026-10-29/current-feature-ci.json and in the draft PR description."
-  ],
-  "nextAction": "Submit the reviewed parity fixes only to Yaseen/v2-ui, inspect exact-head push/PR jobs on runner21 and preserve owner, staging and indexing gates.",
-  "currentLocalFreshSchema": {
+  "localFreshSchema": {
     "observedAt": "2026-10-29T05:27:01.000395+00:00",
     "passed": true,
     "checks": 76,
@@ -90,5 +888,12 @@
     "productionChanged": false,
     "privateLogSha256": "c8b86c36cc298315dff6ec80ef59a09ed65e0520ab88b9b41ca04305968e8058"
   },
-  "progressObservation": "The first parity commit executed its verify job successfully on runner21. The presentation-only heading selector follow-up requires both of its own complete six-job runs; previous success is not borrowed."
+  "productionChanged": false,
+  "infrastructureChanged": false,
+  "interpretation": [
+    "Both exact-source push/PR runs completed successfully, each with all six real jobs and required substantive steps on approved runner21.",
+    "This is a dated acceptance of a338ba6, not an automatically refreshed claim about a later head or production runtime. The containing documentation/evidence follow-up must receive its own current-source CI before any future merge.",
+    "The runtime sources are unchanged in this receipt update. No independent owner/provider/device/staging acceptance or merge/deployment permission is inferred."
+  ],
+  "nextAction": "Keep the PR a draft for owner V2 review; verify all six jobs on every later head before any future merge. Human/provider/device and isolated HTTPS staging gates remain separate; indexing/preview and automatic releases remain off."
 }

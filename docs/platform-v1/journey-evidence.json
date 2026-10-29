@@ -1942,7 +1942,7 @@
     },
     {
       "path": "docs/STATUS.md",
-      "sha256": "13e149f6431d1d20b18bf9e6d8a89edbfdf8e84f1c99e9d80db710bd60f8ea18"
+      "sha256": "b6517ed7e16b0ed99c95010d06ccaac239d5fbb7c41e84e8786ffeb6dc46171e"
     },
     {
       "path": "frontend/src/app/(auth)/layout.tsx",
@@ -2548,7 +2548,7 @@
     },
     {
       "path": "docs/STATUS.md",
-      "sha256": "13e149f6431d1d20b18bf9e6d8a89edbfdf8e84f1c99e9d80db710bd60f8ea18"
+      "sha256": "b6517ed7e16b0ed99c95010d06ccaac239d5fbb7c41e84e8786ffeb6dc46171e"
     },
     {
       "path": "docs/RELEASE.md",
@@ -2696,7 +2696,7 @@
     },
     {
       "path": "docs/platform-v2/LOCAL-REVIEW.md",
-      "sha256": "83a9421d4996ddd79b3191711eced6b3abd651cebd5b9c194e6a4d43900c1e1d"
+      "sha256": "e83d8930c0ac8353e937581785a6c179ae15b3a603dc40050df3e712eab7095d"
     },
     {
       "path": "docs/platform-v2/PLAN.md",
@@ -2740,15 +2740,15 @@
     },
     {
       "path": "docs/platform-v2/CI-STATUS.json",
-      "sha256": "292040b11d91e7950b0d731cc78bde39abbae232097fbada548abcd9c43783a3"
+      "sha256": "ed7f4a525776d9d126e9573719fafc500c68d57ac498e95170d21b3964041cd2"
     },
     {
       "path": "docs/platform-v2/PARITY-RECHECK-2026-10-29.md",
-      "sha256": "c1ce4c61a14a0d10a0f3ef802d721eabfa0170bc63aa0715c330eaa3e3f5db37"
+      "sha256": "da4db2985159de6cd50c3f824eb2c9934c0f7660e295acd53e55e11ea0d00212"
     },
     {
       "path": "docs/platform-v2/PARITY-RECHECK.json",
-      "sha256": "c4b5590e058b673bb345997198000b91e384a263fa3ad7987b453bca79336d5d"
+      "sha256": "bffa2074cdcc93ebcf2dff393332e85a3e45285d69a177fccf6157658a4c226f"
     },
     {
       "path": "docs/platform-v2/REQUIREMENTS-PARITY.json",
@@ -2766,7 +2766,7 @@
   "privacy": "Historical local journey evidence contains no credentials, personal identities or raw telemetry. The separate legacy-production email checkpoint includes only public PSF mailbox addresses, configuration booleans and hashes of private proof; no recipient address, email content, key or raw headers. No new observatory collection or schedule. New mail-review evidence contains no recipients, subjects, bodies, links, provider IDs or raw errors. Existing staff reasons remain in the private append-only audit; this manifest contains only bounded metadata. No new scheduled collection.",
   "freshnessRule": "Expired or source-mismatched evidence is unknown. This static manifest is not a scheduled monitor.",
   "bindingMeaning": "Digest detects source/claim drift; it is not an authenticity signature. Trusted review, actual CI and production gates are separate.",
-  "updatedAt": "2026-10-29T05:37:34.688387+00:00",
+  "updatedAt": "2026-10-29T05:51:29.706571+00:00",
   "productionTechnicalDeployment": {
     "status": "verified",
     "commit": "fa499a86e0434ab059f93a13fc17573d081f254f",
@@ -2795,8 +2795,8 @@
       "observedAt": "2026-10-28T07:38:08.992431+00:00"
     }
   },
-  "bindingReviewedAt": "2026-10-29T05:37:34.688387+00:00",
-  "bindingFreshUntil": "2026-10-29T06:37:34.688387+00:00",
+  "bindingReviewedAt": "2026-10-29T05:51:29.706571+00:00",
+  "bindingFreshUntil": "2026-10-29T06:51:29.706571+00:00",
   "signals": [
     {
       "owner": "PSF operator",
@@ -2927,7 +2927,7 @@
     ]
   },
   "v2LocalReconciliation": {
-    "observedAt": "2026-10-29T05:37:34.688387+00:00",
+    "observedAt": "2026-10-29T05:51:29.706571+00:00",
     "branch": "Yaseen/v2-ui",
     "baselineRevision": "276b07a2fa9c7a1f25bc1351e0b5d75e3a9c3b5c",
     "scope": "Direct V1 source/control comparison includes all439 app-root/nested page and route files,93 supplied mappings and553 protected backend files. All81 existing API suites have fresh passing results, plus61 homepage and23 document CMS assertions,35 focused units, a76-check fresh-schema CI reproduction, whole public/archive/media/redirect/SEO crawls and the scoped native parity stories. This binding records reviewed local source/evidence only; individual historical journey/provider/device/performance observations retain their original dates.",
@@ -2951,5 +2951,5 @@
       "Six actual exact-source push/PR CI jobs before any future merge"
     ]
   },
-  "reviewedDigest": "f0ba32b522d763ec97c6d5224a66fb4678d2ce633001b13df5c2528bfb2ecc22"
+  "reviewedDigest": "82e6632cfd82c4af301597275376164fda88ac1c61144997f1b09440999150be"
 }

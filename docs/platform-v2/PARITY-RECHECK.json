@@ -253,5 +253,27 @@
     "frontendProductionBuild": true,
     "indexingEnabled": false,
     "previewEnabled": false
+  },
+  "ciSourceCheckpoint": {
+    "observedAt": "2026-10-29T05:49:18.194Z",
+    "revision": "a338ba63f91782c042efae33e466370f91df59df",
+    "passed": true,
+    "runs": [
+      {
+        "id": 40824528211,
+        "event": "push",
+        "jobs": 6,
+        "conclusion": "success",
+        "runner": 21
+      },
+      {
+        "id": 40824536633,
+        "event": "pull_request",
+        "jobs": 6,
+        "conclusion": "success",
+        "runner": 21
+      }
+    ],
+    "scope": "Exact runtime source checkpoint; subsequent receipt/source commits require their own CI before merge. No production or owner acceptance."
   }
 }

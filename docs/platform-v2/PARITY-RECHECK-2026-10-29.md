@@ -37,7 +37,7 @@ Co-author consent/invitations, account export/deletion requests, MFA recovery/se
 
 ## Regressions repaired
 
-1. Homepage Research and research-process switches work independently again, including title/action visibility and correct heading levels. The failing case was reproduced before repair;61 checks now pass.
+1. Homepage Research and research-process switches work independently again, including title/action visibility, correct heading levels and consistent title spacing/typography at either level. The failing case was reproduced before repair;61 checks now pass.
 2. CMS Save/Publish were physically covered by the new phone navigation. CMS, settings, campaign, publication, application and review bars now clear its measured inset. Review links also align with the tablet sidebar. Actual hit tests and native saves confirm the fix at320/375px, with768px review checks.
 3. The real Chrome session hid required campaign fields under the generic `.ad-two` class although app CSS specified a grid. Renaming only the internal campaign field layout restores Brand/number/contact and schedule/creative controls without disabling browser protections. A real disposable draft save and available-window/cancel story pass. The browser/filter origin is an inference; the hidden fields and the repair were directly observed.
 4. Published document metadata hid editable eyebrow text. Both now render; the owned CMS publication regression passes.

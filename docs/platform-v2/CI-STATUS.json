@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-10-29T05:25:48.803019+00:00",
+  "checkedAt": "2026-10-29T05:37:31.594089+00:00",
   "repository": "yaseenayub97/ForumStrategic",
   "pullRequest": 26,
   "branch": "Yaseen/v2-ui",
-  "sourceBaseRevision": "2a61c3569d1f5d0ab718a6541964d16b1538d25e",
-  "status": "current-parity-fixes-not-yet-submitted",
+  "sourceBaseRevision": "ad9d616db36786675bfb60c94a4cdf1f38ea1974",
+  "status": "heading-style-followup-awaiting-own-ci",
   "runner": {
     "id": 21,
     "name": "psf-vps-rootless-01",
@@ -77,7 +77,8 @@
   "interpretation": [
     "Runner availability is a bounded observation, not proof of production runtime health.",
     "Earlier failed/queued CI does not approve the current source.",
-    "All six actual current-source jobs in both push/PR runs are still required before any future merge; this branch remains a draft and is not deployed."
+    "All six actual current-source jobs in both push/PR runs are still required before any future merge; this branch remains a draft and is not deployed.",
+    "This is a dated commit-creation checkpoint, not a live CI dashboard. Current exact-head run/job/step receipts are retained privately under reviews/v2-ui-2026-10-29/current-feature-ci.json and in the draft PR description."
   ],
   "nextAction": "Submit the reviewed parity fixes only to Yaseen/v2-ui, inspect exact-head push/PR jobs on runner21 and preserve owner, staging and indexing gates.",
   "currentLocalFreshSchema": {
@@ -88,5 +89,6 @@
     "secondMigrationRunUnchanged": true,
     "productionChanged": false,
     "privateLogSha256": "c8b86c36cc298315dff6ec80ef59a09ed65e0520ab88b9b41ca04305968e8058"
-  }
+  },
+  "progressObservation": "The first parity commit executed its verify job successfully on runner21. The presentation-only heading selector follow-up requires both of its own complete six-job runs; previous success is not borrowed."
 }

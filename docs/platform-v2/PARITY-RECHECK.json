@@ -47,7 +47,7 @@
     "evidenceSha256": {
       "parity-unit-tests.log": "74b600e94fdf04aab10205d9e8e09e4022094cf0e0dc46c85023913ac5be6318",
       "parity-types.log": "22aed93f40f82b83b256b4c0dbe1eea6265bf76510ab45fd7d7fd663b3ac157f",
-      "parity-frontend-build.log": "e3bb45f53560cea5707c06e97de3bcbf490b843827a47fdde80fe9b87d230a22"
+      "parity-frontend-build.log": "ce5ae5f47d1d189a677fb3e3259a3e3288f51a074b62e35762965157d7aba8a2"
     },
     "freshSchema": {
       "observedAt": "2026-10-29T05:27:01.000395+00:00",
@@ -230,5 +230,28 @@
     "No production/staging deployment, merge, indexing or release automation authorised by this audit"
   ],
   "sourceEvidenceSha256": "70f04aad99e390efbc8f8f5ce6425cfbcd7bc4e854716485f159339557786eae",
-  "cssEvidenceSha256": "e89cee6218d64cb13f65499e810229892cd2a79b96be5c51efc3d3dc38bf5514"
+  "cssEvidenceSha256": "7de4c86085c2c15839826ff1207244e44546eeefd2105de558ce24280c18d670",
+  "headingStyleFollowup": {
+    "observedAt": "2026-10-29T05:37:31.594089+00:00",
+    "source": "frontend/src/styles/home.css",
+    "nativeDesktop": {
+      "width": 1280,
+      "height": 720,
+      "fontSize": "26px",
+      "marginBottom": "12px",
+      "horizontalOverflow": false
+    },
+    "nativePhone": {
+      "width": 375,
+      "height": 812,
+      "fontSize": "24px",
+      "marginBottom": "12px",
+      "horizontalOverflow": false
+    },
+    "compiledSelector": ".home-research-callout :is(h2, h3)",
+    "semanticStates": "Both heading levels already covered by the61-check CMS regression; native computed style and loaded stylesheet rules confirm shared desktop/phone typography. This is not a separate all-state visual acceptance.",
+    "frontendProductionBuild": true,
+    "indexingEnabled": false,
+    "previewEnabled": false
+  }
 }

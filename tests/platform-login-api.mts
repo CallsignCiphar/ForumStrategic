@@ -12,7 +12,7 @@ const url=new URL(process.env.DATABASE_URL!);assert.ok(['localhost','127.0.0.1']
 const require=createRequire(import.meta.url),{Client}=require('../backend/node_modules/pg'),{generateSecret,generate}=require('../backend/node_modules/otplib');
 const db=new Client({connectionString:process.env.DATABASE_URL});await db.connect();
 const apiBase=process.env.PSF_TEST_API_URL||'http://localhost:4000';
-assert.ok(['http://localhost:4000','http://127.0.0.1:4010'].includes(apiBase),'Use only the named local login test server.');
+assert.ok(['http://localhost:4000','http://127.0.0.1:4010','http://localhost:4011'].includes(apiBase),'Use only the named local login test server.');
 const challengeToken=process.env.PSF_TEST_CHALLENGE_TOKEN;
 const marker='login-'+Date.now(),users:{id:string;email:string;password:string;secret:string}[]=[];
 let checks=0,call=0;

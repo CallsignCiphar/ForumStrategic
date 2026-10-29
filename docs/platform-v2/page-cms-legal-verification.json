@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "checks": 132,
+  "checkedAt": "2026-10-28T22:49:04.437Z",
+  "productionChanged": false,
+  "archiveRowsUnchanged": 421,
+  "archiveChecksumUnchanged": true,
+  "scope": [
+    "CMS policy publishing invalidates previous acceptance",
+    "signup stale rejection without pending account/mail",
+    "single-use invitation stale rejection without token consumption",
+    "role-upgrade stale rejection without permission grant",
+    "four public-form privacy versions",
+    "submit and resubmit acceptance versions with unchanged rejected state",
+    "waiting intake rechecks after policy lock releases",
+    "production public verification remains fail-closed"
+  ],
+  "limitations": [
+    "Public intake and invitation positive cases use the isolated development API because production Turnstile is unconfigured; production-mode private workflows use port 4000."
+  ]
+}

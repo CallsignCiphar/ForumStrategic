@@ -21,7 +21,7 @@ const isCurrent = (path: string, href: string) => { const p = pathOf(href); retu
 const inGroup = (path: string, g: NavGroup) => (g.match || [g.href]).some((p) => isCurrent(path, p));
 
 export type HeaderCopy={utilityLeft:{label:string;href:string}[];utilityRight:{label:string;href:string}[];writeLabel:string;signInLabel:string;dashboardLabel:string};
-export function Header({ logo,logoSrcSet,copy,nav, home = "/", date,siteName="Pakistan Strategic Forum",social=[] }: { logo?:string;logoSrcSet?:string;copy?:HeaderCopy;nav: NavGroup[]; home?: string; date?: string;siteName?:string;social?:SocialChannel[] }) {
+export function Header({ logo,logoSrcSet,copy,nav, home = "/", date,siteName="Pakistan Strategic Forum",social=[],headlines=[] }: {headlines?:{slug:string;headline:string;location?:string|null}[]; logo?:string;logoSrcSet?:string;copy?:HeaderCopy;nav: NavGroup[]; home?: string; date?: string;siteName?:string;social?:SocialChannel[] }) {
   const pathname = usePathname() || "/";
   const query = useSearchParams()?.toString() || "";
   const [open, setOpen] = useState<string | null>(null);
@@ -121,7 +121,7 @@ export function Header({ logo,logoSrcSet,copy,nav, home = "/", date,siteName="Pa
   return <>
     <div className="utility-bar">
       <div className="container utility-inner">
-        <div className="utility-group"><span>{date}</span>{(copy?.utilityLeft||[{label:'Global Watch',href:'/global-watch'}]).map((a,i)=><Link key={i} href={a.href}>{a.label}</Link>)}</div>
+        <div className="utility-group"><span className="utility-date">{date}</span>{(copy?.utilityLeft||[{label:'Global Watch',href:'/global-watch'}]).map((a,i)=><Link key={i} href={a.href}>{a.label}</Link>)}{headlines.length>0&&<div className="utility-highlights" aria-label="Latest newsroom updates">{headlines.slice(0,2).map(item=><Link key={item.slug} href={"/newsroom/"+item.slug}>{item.location&&<strong>{item.location}</strong>}<span>{item.headline}</span></Link>)}</div>}</div>
         <div className="utility-group"><ReaderTextSize /><SocialLinks channels={social} placement="utility"/>{(copy?.utilityRight||[{label:'Advertise',href:'/advertise'}]).map((a,i)=><Link key={i} href={a.href}>{a.label}</Link>)}</div>
       </div>
     </div>
@@ -175,7 +175,7 @@ export function Header({ logo,logoSrcSet,copy,nav, home = "/", date,siteName="Pa
               {g.columns ? g.columns.map((c) => <li key={c.href}><details><summary>{c.label}</summary><ul role="list"><li><Link href={c.href}>All {c.label}</Link></li>{c.children.map((s) => <li key={s.href}><Link href={s.href}>{s.label}</Link></li>)}</ul></details></li>) : g.children.map((c) => <li key={c.href}><Link href={c.href}>{c.label}</Link></li>)}
             </ul>}
           </li>)}</ul>
-          <div className="mnav-foot"><span>{date}</span><ReaderTextSize /></div>
+          <div className="mnav-foot"><span className="utility-date">{date}</span><ReaderTextSize /></div>
         </nav>
         <div className="mnav-actions"><div className="mnav-actions-inner" style={{ gridTemplateColumns: "44px 1fr 1.35fr" }}>
           <button className="icon-btn" type="button" aria-label="Close navigation" onClick={closeMobile}><X size={20} strokeWidth={1.5} /></button>

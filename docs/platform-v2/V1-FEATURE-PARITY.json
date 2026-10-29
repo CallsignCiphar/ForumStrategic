@@ -1,0 +1,1275 @@
+{
+  "schemaVersion": 1,
+  "baselineRevision": "276b07a2fa9c7a1f25bc1351e0b5d75e3a9c3b5c",
+  "routeTemplates": [
+    {
+      "route": "/account-export/[id]",
+      "source": "frontend/src/app/(auth)/account-export/[id]/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/forgot-password",
+      "source": "frontend/src/app/(auth)/forgot-password/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": true,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/join/[track]",
+      "source": "frontend/src/app/(auth)/join/[track]/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": true,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/join",
+      "source": "frontend/src/app/(auth)/join/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": true,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/join/submitted",
+      "source": "frontend/src/app/(auth)/join/submitted/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": true,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/reset-password",
+      "source": "frontend/src/app/(auth)/reset-password/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": true,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/set-password",
+      "source": "frontend/src/app/(auth)/set-password/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": true,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/sign-in",
+      "source": "frontend/src/app/(auth)/sign-in/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/advertise",
+      "source": "frontend/src/app/(publication)/(info)/advertise/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/collaborations",
+      "source": "frontend/src/app/(publication)/(info)/collaborations/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/contact",
+      "source": "frontend/src/app/(publication)/(info)/contact/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/contributor-agreement",
+      "source": "frontend/src/app/(publication)/(info)/contributor-agreement/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/cookies",
+      "source": "frontend/src/app/(publication)/(info)/cookies/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/copyright",
+      "source": "frontend/src/app/(publication)/(info)/copyright/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/corrections",
+      "source": "frontend/src/app/(publication)/(info)/corrections/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/disclaimer",
+      "source": "frontend/src/app/(publication)/(info)/disclaimer/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/editorial-policy",
+      "source": "frontend/src/app/(publication)/(info)/editorial-policy/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/privacy",
+      "source": "frontend/src/app/(publication)/(info)/privacy/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/publish-with-us",
+      "source": "frontend/src/app/(publication)/(info)/publish-with-us/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/terms",
+      "source": "frontend/src/app/(publication)/(info)/terms/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/about",
+      "source": "frontend/src/app/(publication)/about/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/account",
+      "source": "frontend/src/app/(publication)/account/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/articles/[slug]",
+      "source": "frontend/src/app/(publication)/articles/[slug]/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/authors/[slug]",
+      "source": "frontend/src/app/(publication)/authors/[slug]/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/global-watch",
+      "source": "frontend/src/app/(publication)/global-watch/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/latest",
+      "source": "frontend/src/app/(publication)/latest/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/newsletter",
+      "source": "frontend/src/app/(publication)/newsletter/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/newsroom/[slug]",
+      "source": "frontend/src/app/(publication)/newsroom/[slug]/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/newsroom",
+      "source": "frontend/src/app/(publication)/newsroom/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": true,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/",
+      "source": "frontend/src/app/(publication)/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": true,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/reports/[slug]",
+      "source": "frontend/src/app/(publication)/reports/[slug]/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/reports/category/[...category]",
+      "source": "frontend/src/app/(publication)/reports/category/[...category]/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/reports",
+      "source": "frontend/src/app/(publication)/reports/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/research/[slug]",
+      "source": "frontend/src/app/(publication)/research/[slug]/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/research/category/[category]",
+      "source": "frontend/src/app/(publication)/research/category/[category]/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/research",
+      "source": "frontend/src/app/(publication)/research/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/research/papers",
+      "source": "frontend/src/app/(publication)/research/papers/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/research/peer-review",
+      "source": "frontend/src/app/(publication)/research/peer-review/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/research/submit",
+      "source": "frontend/src/app/(publication)/research/submit/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/search",
+      "source": "frontend/src/app/(publication)/search/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": true,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/topics/[topic]/[sub]",
+      "source": "frontend/src/app/(publication)/topics/[topic]/[sub]/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/topics/[topic]",
+      "source": "frontend/src/app/(publication)/topics/[topic]/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/topics",
+      "source": "frontend/src/app/(publication)/topics/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": true,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/videos",
+      "source": "frontend/src/app/(publication)/videos/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/where-we-are",
+      "source": "frontend/src/app/(publication)/where-we-are/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/admin/[family]/[id]/edit",
+      "source": "frontend/src/app/admin/[family]/[id]/edit/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/admin/[family]/[id]",
+      "source": "frontend/src/app/admin/[family]/[id]/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/admin/[family]",
+      "source": "frontend/src/app/admin/[family]/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/admin/[family]/published/[id]/edit",
+      "source": "frontend/src/app/admin/[family]/published/[id]/edit/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/admin/[family]/published/[id]",
+      "source": "frontend/src/app/admin/[family]/published/[id]/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/admin/account",
+      "source": "frontend/src/app/admin/account/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": true,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/admin/activity-logs",
+      "source": "frontend/src/app/admin/activity-logs/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/admin/ads/calendar",
+      "source": "frontend/src/app/admin/ads/calendar/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/admin/ads/campaigns/[id]/analytics",
+      "source": "frontend/src/app/admin/ads/campaigns/[id]/analytics/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/admin/ads/campaigns/[id]",
+      "source": "frontend/src/app/admin/ads/campaigns/[id]/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/admin/ads/campaigns/new",
+      "source": "frontend/src/app/admin/ads/campaigns/new/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/admin/ads/campaigns",
+      "source": "frontend/src/app/admin/ads/campaigns/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/admin/ads",
+      "source": "frontend/src/app/admin/ads/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/admin/analytics",
+      "source": "frontend/src/app/admin/analytics/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/admin/applications/[id]",
+      "source": "frontend/src/app/admin/applications/[id]/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/admin/applications",
+      "source": "frontend/src/app/admin/applications/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/admin/cms/media",
+      "source": "frontend/src/app/admin/cms/media/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/admin/cms/pages/[key]",
+      "source": "frontend/src/app/admin/cms/pages/[key]/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/admin/cms/pages",
+      "source": "frontend/src/app/admin/cms/pages/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/admin/cms/social",
+      "source": "frontend/src/app/admin/cms/social/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/admin/cms/videos",
+      "source": "frontend/src/app/admin/cms/videos/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/admin/featured",
+      "source": "frontend/src/app/admin/featured/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/admin/global-watch",
+      "source": "frontend/src/app/admin/global-watch/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/admin/id-cards",
+      "source": "frontend/src/app/admin/id-cards/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/admin/inbox/[id]",
+      "source": "frontend/src/app/admin/inbox/[id]/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/admin/inbox",
+      "source": "frontend/src/app/admin/inbox/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/admin/newsroom/[id]",
+      "source": "frontend/src/app/admin/newsroom/[id]/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/admin/newsroom/new",
+      "source": "frontend/src/app/admin/newsroom/new/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/admin/newsroom",
+      "source": "frontend/src/app/admin/newsroom/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/admin/notifications",
+      "source": "frontend/src/app/admin/notifications/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/admin/notifications/preferences",
+      "source": "frontend/src/app/admin/notifications/preferences/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/admin",
+      "source": "frontend/src/app/admin/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/admin/roles/[id]",
+      "source": "frontend/src/app/admin/roles/[id]/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/admin/roles/new",
+      "source": "frontend/src/app/admin/roles/new/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/admin/roles",
+      "source": "frontend/src/app/admin/roles/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/admin/settings",
+      "source": "frontend/src/app/admin/settings/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/admin/taxonomy/[section]",
+      "source": "frontend/src/app/admin/taxonomy/[section]/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/admin/users/[id]",
+      "source": "frontend/src/app/admin/users/[id]/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/admin/users/new",
+      "source": "frontend/src/app/admin/users/new/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/admin/users",
+      "source": "frontend/src/app/admin/users/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/admin/users/requests/[id]",
+      "source": "frontend/src/app/admin/users/requests/[id]/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/admin/users/requests",
+      "source": "frontend/src/app/admin/users/requests/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/cms-state/[state]",
+      "source": "frontend/src/app/cms-state/[state]/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/content-unavailable",
+      "source": "frontend/src/app/content-unavailable/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/maintenance",
+      "source": "frontend/src/app/maintenance/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/portal/[family]/[id]/edit",
+      "source": "frontend/src/app/portal/[family]/[id]/edit/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/portal/[family]/[id]",
+      "source": "frontend/src/app/portal/[family]/[id]/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/portal/[family]/[id]/submitted",
+      "source": "frontend/src/app/portal/[family]/[id]/submitted/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/portal/[family]/new",
+      "source": "frontend/src/app/portal/[family]/new/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/portal/[family]",
+      "source": "frontend/src/app/portal/[family]/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/portal/account",
+      "source": "frontend/src/app/portal/account/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/portal/application",
+      "source": "frontend/src/app/portal/application/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/portal/apply-role",
+      "source": "frontend/src/app/portal/apply-role/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": true,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/portal/coauthors/[id]",
+      "source": "frontend/src/app/portal/coauthors/[id]/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/portal/coauthors",
+      "source": "frontend/src/app/portal/coauthors/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/portal/notifications",
+      "source": "frontend/src/app/portal/notifications/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/portal/notifications/preferences",
+      "source": "frontend/src/app/portal/notifications/preferences/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/portal",
+      "source": "frontend/src/app/portal/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": true,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/portal/profile",
+      "source": "frontend/src/app/portal/profile/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/portal/profile/preview",
+      "source": "frontend/src/app/portal/profile/preview/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/portal/publications/[id]/updates",
+      "source": "frontend/src/app/portal/publications/[id]/updates/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/portal/reviews/[id]",
+      "source": "frontend/src/app/portal/reviews/[id]/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/portal/reviews",
+      "source": "frontend/src/app/portal/reviews/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/publication-preview/[id]",
+      "source": "frontend/src/app/publication-preview/[id]/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": false,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    },
+    {
+      "route": "/verify/[token]",
+      "source": "frontend/src/app/verify/[token]/page.tsx",
+      "implementation": "retained",
+      "v2VisualVerification": "Scoped native evidence is separate; no blanket all-state acceptance",
+      "sourceComparison": {
+        "retained": true,
+        "routeFileChanged": true,
+        "observedAt": "2026-10-29T05:24:29.560955+00:00"
+      }
+    }
+  ],
+  "backendChanges": [
+    {
+      "source": "backend/src/server/activity-log.ts",
+      "reason": "Recheck current export authority immediately after the bounded SELECT, before a row-count-dependent error. Local race test reproduced400 instead of403; corrected production build passes114 checks."
+    }
+  ],
+  "dataChanges": "No production data, schema, archive file or original article-row change. Owned local disposable QA fixtures are separate from the421 archive rows.",
+  "extraFeaturesToRetain": [
+    "Co-author invitations and byline consent",
+    "Account data export and deletion requests",
+    "Publication correction, retraction, restoration and version history",
+    "Saved table views, column controls and bulk operations",
+    "Notification preferences",
+    "Private manuscript and identity documents, scanner and access audit",
+    "Editorial schedules and concurrent-edit protection",
+    "Reader social consent, citations and PDF downloads",
+    "CMS videos, social accounts, branding, navigation and original policy versions",
+    "Card verification links and QR PNG/SVG generation, first-scan locking, activation and revocation",
+    "MFA recovery, session revocation and secure return destinations",
+    "Reviewer conflicts, blind identity boundaries and independent editorial decisions"
+  ],
+  "prototypeOnlyDifferences": [
+    {
+      "id": "V2-D01",
+      "screens": [
+        "V2-039",
+        "V2-040",
+        "V2-041",
+        "V2-133",
+        "V2-134"
+      ],
+      "difference": "Prototype cards include holder identity and expiry dates, and permit checking by a predictable printed card number. V1 stores card ID/designation/opaque verification token/status/scans; its public response deliberately withholds holder identity.",
+      "resolution": "Preserve current privacy and verification contract. Do not invent names, expiry policy or predictable lookup. A separate owner-approved card lifecycle/data scope would be needed for those additional fields."
+    },
+    {
+      "id": "V2-D02",
+      "difference": "Prototype contains fictional people, statistics, office details, social URLs, quotations and fake state controls.",
+      "resolution": "Use actual published/configured data only; hide unconfigured social/media/people blocks and retain genuine empty states."
+    },
+    {
+      "id": "V2-D03",
+      "difference": "Prototype URLs differ from current secured routes; many V1 controls and recovery/version/privacy screens have no V2 frame.",
+      "resolution": "Retain functional current routes and access checks; adapt these additional screens with the single V2 token system. No debug-state URL can override server authority."
+    }
+  ],
+  "verification": {
+    "apiSuites": 81,
+    "existingRouteTemplates": 110,
+    "sourceStates": 144,
+    "archiveRowsUnchanged": 421,
+    "archiveFullRowDigest": "21dcaaaa3dc99f3940f35f8deb3b2297",
+    "evidence": [
+      "docs/platform-v2/API-REGRESSIONS.json",
+      "docs/platform-v2/BROWSER-VERIFICATION.json",
+      "docs/platform-v2/DATA-PRESERVATION.json"
+    ],
+    "renewedAudit": "docs/platform-v2/PARITY-RECHECK.json",
+    "requirements": "docs/platform-v2/REQUIREMENTS-PARITY.json"
+  }
+}

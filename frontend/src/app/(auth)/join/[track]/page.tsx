@@ -23,5 +23,5 @@ export default async function Signup({params}:{params:Promise<{track:string}>}){
   }
  }
  const [topics,institutions]=await Promise.all([api.topics(),api.browse({pageSize:1}).then(feed=>feed.facets.institutions.filter(value=>value.length<=120).slice(0,200)).catch(()=>[])]);
- return <AuthFrame panel={false}><SignupForm key={track} track={track} topics={topics} institutions={institutions}/></AuthFrame>;
+ return <AuthFrame kind="join" panel={false}><SignupForm key={track} track={track} topics={topics} institutions={institutions}/></AuthFrame>;
 }

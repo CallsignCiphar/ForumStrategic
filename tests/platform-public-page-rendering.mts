@@ -13,7 +13,8 @@ export async function verifyPublicPageRendering(apiBase:string,webBase:string,op
   const response=await fetch(api+'/v1/pages/'+template.key,{signal:AbortSignal.timeout(10000)});assert.equal(response.status,200,'API '+template.key);const page=await response.json();
   const r=await fetch(web+template.path,{redirect:'manual',headers:{Accept:'text/html'},signal:AbortSignal.timeout(20000)}),html=await r.text();assert.equal(r.status,200,template.path);
   const headings=[...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)].map(m=>plain(m[1]));assert.equal(headings.length,1,template.path+' heading count');
-  const expected=plain(page.content.fields.title);assert(headings[0].includes(expected),template.path+' rendered error/fallback or wrong title: '+headings[0]);
+  // V2 About uses its editable mission as the headline; its page title remains in the breadcrumb.
+  const expected=plain(page.content.fields[template.key==='about'?'lede':'title']);assert(headings[0].includes(expected),template.path+' rendered error/fallback or wrong title: '+headings[0]);
   assert.equal((html.match(/<main\b/gi)||[]).length,1,template.path+' main landmark');
   assert((r.headers.get('x-robots-tag')||'').includes('noindex')||/<meta\b[^>]*name="robots"[^>]*content="[^"]*noindex/.test(html),template.path+' indexing guard');
   assert(!/Error reference:|We couldn.t load this page|This page is temporarily unavailable/.test(plain(html)),template.path+' error boundary');
@@ -25,7 +26,7 @@ export async function verifyPublicPageRendering(apiBase:string,webBase:string,op
     for(const block of richTextToBlocks(section.body))for(const text of blockTexts(block)){assert(body.includes(inline(text)),template.key+' missing policy/process text: '+JSON.stringify(inline(text).slice(0,180)));documentBodyChecks++;}
     const id=template.policy?section.id:'review-section-'+(index+1);assert(html.includes('href="#'+id+'"')&&html.includes('id="'+id+'"'),template.key+' working contents target');documentBodyChecks++;
    }
-   if(template.policy){const structured=[...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].flatMap(m=>{const doc=JSON.parse(m[1]);return doc['@graph']||[doc];});assert(structured.some(node=>node['@type']==='WebPage'&&node.genre===page.content.fields.kicker),template.key+' editable metadata category');documentBodyChecks++;assert(body.includes(inline(page.content.fields.summary)),template.key+' preserved summary');for(const point of page.content.fields.inShort){assert(body.includes(inline(point.text)),template.key+' preserved summary point');documentBodyChecks++;}}
+   if(template.policy){const structured=[...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].flatMap(m=>{const doc=JSON.parse(m[1]);return doc['@graph']||[doc];});assert(structured.some(node=>node['@type']==='WebPage'&&node.genre===page.content.fields.kicker),template.key+' editable metadata category');documentBodyChecks++;const summary=html.match(/<p class="pol-summary">([\s\S]*?)<\/p>/)?.[1];assert(summary&&plain(summary).includes(inline(page.content.fields.summary)),template.key+' preserved rendered summary in the V2 header');for(const point of page.content.fields.inShort){assert(body.includes(inline(point.text)),template.key+' preserved summary point');documentBodyChecks++;}}
    if(template.key==='peer-review'&&!page.publishedAt){const header=html.match(/<header class="pol-header">([\s\S]*?)<\/header>/)?.[1]||'';assert(!header.includes('Last updated'),'unpublished default must not invent an update date');documentBodyChecks++;}
   }
   results.push({key:template.key,path:template.path,status:r.status,heading:headings[0]});

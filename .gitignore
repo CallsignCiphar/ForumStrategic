@@ -44,3 +44,6 @@ __pycache__/
 # Private local browser snapshots, traces and generated QA scripts
 .playwright-cli/
 output/playwright/
+
+# Private V2 reference/local screenshots and local QA fixtures.
+/reviews/v2-ui-2026-10-29/

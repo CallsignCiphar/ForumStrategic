@@ -25,7 +25,7 @@ export default async function NewsroomPage({searchParams}:{searchParams:Promise<
   try{data=await api.newsroom({...query,pageSize:20,includeSummary:"true"});}catch(e){invalid=e instanceof ApiRequestError&&e.status===400;}
   const filtered=Object.entries(query).some(([k,v])=>k!=="page"&&v&&v!=="all"&&v!=="false");
   return <>
-    <div className="newsroom-header"><PageHero plain crumbs={[{name:"Home",href:"/"},{name:"Newsroom",href:"/newsroom"}]} eyebrow={v.text('eyebrow')} title={v.text('title')} accent={v.text('accent')} lede={v.text('lede')}/></div>
+    <div className="newsroom-header"><PageHero plain tone="mint" crumbs={[{name:"Home",href:"/"},{name:"Newsroom",href:"/newsroom"}]} eyebrow={v.text('eyebrow')} title={v.text('title')} accent={v.text('accent')} lede={v.text('lede')}/></div>
     <div className="container page-body">
       {data?.lastUpdated&&<p className="newsroom-last-updated">Last updated <time dateTime={data.lastUpdated}>{new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",timeZone:"Asia/Karachi"}).format(new Date(data.lastUpdated))} PKT</time></p>}
       <NewsroomFilters key={params.toString()} query={query} countries={countries} topics={topics}/>

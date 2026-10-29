@@ -17,7 +17,7 @@ export default function ForgotPage() {
   }
   return (
     <AuthFrame>
-      <h2>Reset your password</h2>
+      <h1>Reset your password</h1>
       <p className="muted">Enter your email and we’ll send a link to choose a new password.</p>
       {done ? <p className="alert alert-ok" role="status">{done}</p> : (
         <form method="post" className="form" onSubmit={submit}>

@@ -15,7 +15,7 @@ export async function privateApi<T>(path:string):Promise<T>{
   const jar=await cookies(),incoming=await headers();
   const cookie=jar.getAll().filter(c=>["psf_session","__Secure-psf_session","__Host-psf_session"].includes(c.name)).map(c=>c.name+"="+c.value).join("; ");
   const forwarded:Record<string,string>={cookie};for(const key of ["x-forwarded-for","x-real-ip",...(process.env.CLIENT_IP_HEADER?[process.env.CLIENT_IP_HEADER]:[])]){const value=incoming.get(key);if(value)forwarded[key]=value;}
-  const r=await fetch((process.env.API_URL||"http://localhost:4000").replace(/\/$/,"")+"/v1"+path,{headers:forwarded,cache:"no-store",signal:AbortSignal.timeout(12000)});
+  let r:Response;try{r=await fetch((process.env.API_URL||"http://localhost:4000").replace(/\/$/,"")+"/v1"+path,{headers:forwarded,cache:"no-store",signal:AbortSignal.timeout(12000)});}catch{throw new Error("Your workspace could not be reached. Please try again.");}
   if(r.status===401)return redirectToSignIn();
   if(r.status===403){const error=await r.json().catch(()=>null);if(error?.error?.code==="mfa_setup_required")redirect("/portal/account?setup=2fa");notFound();}
   if(r.status===404)notFound();

@@ -42,8 +42,7 @@ export function PolicyBlockView({ b }: { b: PolicyBlock }) {
 export async function PolicyView({policy:baseline,additional=[]}:{policy:Policy;additional?:{id:string;label:string;content:ReactNode}[]}){
  const p=await currentPolicy(baseline.slug),crumbs=[{name:'Home',href:'/'},{name:p.title,href:`/${p.slug}`}];
  return <>
-  <DocumentPage title={p.title} updated={p.updated} effective={p.effective} items={[...p.sections.map((s,i)=>({id:s.id,label:`${i+1}. ${s.title}`})),...additional.map(s=>({id:s.id,label:s.label}))]}>
-   <p className="pol-introduction">{p.summary}</p>
+  <DocumentPage currentHref={`/${p.slug}`} title={p.title} summary={p.summary} updated={p.updated} effective={p.effective} items={[...p.sections.map((s,i)=>({id:s.id,label:`${i+1}. ${s.title}`})),...additional.map(s=>({id:s.id,label:s.label}))]}>
    <section className="pol-short" aria-labelledby="pol-short-h"><h2 id="pol-short-h">In short</h2><ul>{p.inShort.map(x=><li key={x}><Inline text={x}/></li>)}</ul></section>
    {p.sections.map((s,i)=><section key={s.id} id={s.id} className="pol-sec" aria-labelledby={`${s.id}-h`}><h2 id={`${s.id}-h`}><span className="pol-num">{i+1}.</span> {s.title}</h2>{s.body.map((b,j)=><PolicyBlockView key={j} b={b}/>)}{p.slug==='cookies'&&s.id==='control'&&<CookieSettingsButton label="Change cookie settings" className="btn btn-outline"/>}</section>)}
    {additional.map(s=><div key={s.id} className="pol-extra">{s.content}</div>)}

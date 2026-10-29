@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "checks": 252,
+  "checkedAt": "2026-10-28T22:52:35.828Z",
+  "archiveRowsUnchanged": 421,
+  "archiveChecksumUnchanged": true,
+  "productionChanged": false,
+  "coverage": [
+    "all four forms; strict field/URL/consent validation",
+    "actual local Mailpit acknowledgement and reply delivery",
+    "idempotency, field immutability, assignment, notes, statuses and conflicts",
+    "private scanned files; signature/session/permission isolation; scan rejection",
+    "spam blocks, explicit unblocking, thread-safe pagination",
+    "fresh role after lock and signed-link permission revocation",
+    "public-only corrections log; archive checksum preserved",
+    "queued/sent/failure/suppression, reconciliation, retention and rate limits"
+  ],
+  "pending": [
+    "real Turnstile/sender provider configuration",
+    "whole-platform release gates; separate browser/build receipts retained"
+  ]
+}

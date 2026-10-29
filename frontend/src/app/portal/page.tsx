@@ -1,3 +1,4 @@
+import {FilePenLine,BookOpen,GraduationCap,ListChecks} from "lucide-react";
 import type {PortalReviewSummary} from "@psf/contracts";
 import {ReviewerSummary} from "@/components/workspace/ReviewerSummary";
 import {ResearchStatusBoard} from "@/components/workspace/ResearchStatusBoard";
@@ -44,14 +45,12 @@ export default async function Portal() {
   const pipeline=user.permissions.includes('research.submit')&&<ResearchStatusBoard counts={researchBoardCounts(data.counts.filter(c=>contentFamily(c.type)==='research'))}/>;
   const reviewBoard=data.reviewerSummary&&<ResearchStatusBoard reviewer counts={data.reviewerSummary.pipeline}/>;
   return <div className="portal-overview">
-   <div className="workspace-heading"><div><h1 tabIndex={-1}>Welcome back, {user.name.split(' ')[0]}.</h1><div className="workspace-badges">{user.platformRoles.length?user.platformRoles.map(r=><span className="workspace-badge" key={r.id}>{r.name}</span>):user.roles.filter(r=>r!=='reader').map(r=><span className="workspace-badge" key={r}>{r.replaceAll('_',' ').replace(/\b\w/g,c=>c.toUpperCase())}</span>)}</div></div><div className="btn-row">
-    {isReviewer&&<Link className="btn btn-outline" href="/portal/reviews">View reviews</Link>}{user.permissions.includes('reports.submit')&&<Link className="btn btn-outline" href="/portal/reports/new">Write report</Link>}{user.permissions.includes('articles.submit')&&<Link className="btn btn-primary" href="/portal/articles/new">Write article</Link>}{user.permissions.includes('research.submit')&&<Link className="btn btn-primary" href="/portal/research/new">Submit research</Link>}
+   <div className="workspace-heading"><div><p className="portal-welcome-date">{new Intl.DateTimeFormat('en-GB',{dateStyle:'full',timeZone:'Asia/Karachi'}).format(new Date())}</p><h1 tabIndex={-1}>Welcome back, {user.name.split(' ')[0]}.</h1><div className="workspace-badges">{user.platformRoles.length?user.platformRoles.map(r=><span className="workspace-badge" key={r.id}>{r.name}</span>):user.roles.filter(r=>r!=='reader').map(r=><span className="workspace-badge" key={r}>{r.replaceAll('_',' ').replace(/\b\w/g,c=>c.toUpperCase())}</span>)}</div></div><div className="btn-row">
+    {[{permission:'articles.submit',href:'/portal/articles/new',label:'Write article',Icon:FilePenLine},{permission:'reports.submit',href:'/portal/reports/new',label:'Write report',Icon:BookOpen},{permission:'research.submit',href:'/portal/research/new',label:'Submit research',Icon:GraduationCap}].filter(action=>user.permissions.includes(action.permission)).map(({href,label,Icon},index)=><Link key={href} className={'btn '+(index?'btn-outline':'btn-primary')} href={href}><Icon size={16} aria-hidden/>{label}</Link>)}{isReviewer&&<Link className="btn btn-outline" href="/portal/reviews"><ListChecks size={16} aria-hidden/>View reviews</Link>}
    </div></div>
-   {onboarding&&<OnboardingChecklist initial={onboarding} name={user.name.split(' ')[0]} roles={user.platformRoles.map(r=>r.name)}/>}
+   {onboarding&&<OnboardingChecklist initial={onboarding}/>}
    {data.reviewerSummary&&<ReviewerSummary data={data.reviewerSummary}/>}
    {readership&&isReviewer&&<h2 className="portal-owned-heading">{user.permissions.includes('research.submit')?'Your publications':'Your articles and reports'}</h2>}
-   {readership?<ContributorReadership data={readership} counts={{published:readership.items.length,review:count(IN_REVIEW_STATUSES),drafts:count(['draft']),changes:revisionCount,rejected:count(['rejected'])}} publishedLinks={(['articles','reports','research'] as const).filter(f=>user.permissions.includes(f+'.submit')).map(f=>({label:'View published '+f,href:'/portal/'+f+'?status=published'}))}>
-    {pipeline}{reviewBoard}<div className="portal-action-columns">{actions}{activity}</div>
-   </ContributorReadership>:<>{reviewBoard}<div className="portal-action-columns">{actions}{activity}</div></>}
+   {readership?<ContributorReadership data={readership} counts={{published:readership.items.length,review:count(IN_REVIEW_STATUSES),drafts:count(['draft']),changes:revisionCount,rejected:count(['rejected'])}} publishedLinks={(['articles','reports','research'] as const).filter(f=>user.permissions.includes(f+'.submit')).map(f=>({label:'View published '+f,href:'/portal/'+f+'?status=published'}))} pipeline={<>{pipeline}{reviewBoard}</>} actions={actions} activity={activity}/>:<>{reviewBoard}<div className="portal-action-columns">{actions}{activity}</div></>}
   </div>;
 }

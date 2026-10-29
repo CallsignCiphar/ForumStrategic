@@ -1,10 +1,10 @@
 /* Consent controls use the institutional tokens, equal choices and a non-modal first-visit bar. */
 body{padding-bottom:var(--consent-height,0px)}
-.cookie-banner{position:fixed;inset:auto 0 0;z-index:55;background:var(--paper);border-top:1px solid var(--line);box-shadow:0 -4px 20px #14171a0a;max-height:60dvh;overflow:auto;overscroll-behavior:contain}
-.cookie-banner-inner{padding-top:24px;padding-bottom:max(24px,env(safe-area-inset-bottom));display:grid;gap:20px}
-.cookie-banner p{max-width:760px;font:400 15px/1.6 var(--sans);overflow-wrap:anywhere}
-.cookie-choices{display:flex;gap:12px;flex-wrap:wrap}
-.cookie-choices button{min-width:180px;min-height:44px;background:var(--paper);border:1px solid var(--ink-700);border-radius:var(--radius-control);padding:10px 16px;font:500 15px/1.4 var(--sans);color:var(--ink-900)}
+.cookie-banner{position:fixed;inset:auto 24px 24px auto;z-index:55;width:400px;max-width:calc(100vw - 32px);background:var(--paper);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow-menu);max-height:60dvh;overflow:auto;overscroll-behavior:contain}
+.cookie-banner-inner{padding:20px;display:grid;gap:16px}
+.cookie-banner p{max-width:760px;font:400 13px/1.6 var(--sans);overflow-wrap:anywhere}
+.cookie-choices{display:flex;gap:8px;flex-wrap:wrap}
+.cookie-choices button{min-width:0;flex:1;min-height:44px;background:var(--paper);border:1px solid var(--ink-700);border-radius:var(--radius-control);padding:10px 16px;font:500 13px/1.4 var(--sans);color:var(--ink-900)}
 .cookie-choices button:hover{background:var(--green-50);border-color:var(--green-700)}
 .cookie-error{color:var(--danger-700);background:var(--danger-50);padding:12px 16px;border-left:3px solid var(--danger-700);overflow-wrap:anywhere}
 .cookie-settings-link{appearance:none;background:none;border:0;padding:12px 0;min-height:44px;text-decoration:underline;text-underline-offset:3px;font:inherit;color:inherit}
@@ -32,8 +32,10 @@ body{padding-bottom:var(--consent-height,0px)}
 .consent-placeholder .btn{min-height:44px}
 .back-to-top{bottom:calc(20px + env(safe-area-inset-bottom,0px) + var(--consent-height,0px))}
 html.menu-locked .cookie-banner,html.search-open .cookie-banner{visibility:hidden;pointer-events:none}
-@media(max-width:767px){.cookie-banner-inner{padding-block:16px max(16px,env(safe-area-inset-bottom));gap:16px}.cookie-banner p{font-size:14px;line-height:1.55}.cookie-choices{display:grid;gap:8px;grid-template-columns:1fr}.cookie-choices button{width:100%;min-height:44px}.workspace-modal:has(.cookie-settings){width:calc(100% - 24px)}.cookie-settings-close{top:12px;right:12px}.cookie-category{gap:16px;padding-block:20px}.cookie-settings>p{margin-bottom:20px}.consent-placeholder{padding:24px}.consent-placeholder .btn-row{display:grid;grid-template-columns:1fr}.footer-bottom-actions{gap:16px}}
+@media(max-width:767px){.cookie-banner{inset:auto 16px 16px;width:calc(100% - 32px);max-width:none;max-height:60dvh}.cookie-banner-inner{padding-block:16px max(16px,env(safe-area-inset-bottom));gap:16px}.cookie-banner p{font-size:14px;line-height:1.55}.cookie-choices{display:grid;gap:8px;grid-template-columns:1fr 1fr}.cookie-choices button:last-child{grid-column:1/-1}.cookie-choices button{width:100%;min-height:44px}.workspace-modal:has(.cookie-settings){width:calc(100% - 24px)}.cookie-settings-close{top:12px;right:12px}.cookie-category{gap:16px;padding-block:20px}.cookie-settings>p{margin-bottom:20px}.consent-placeholder{padding:24px}.consent-placeholder .btn-row{display:grid;grid-template-columns:1fr}.footer-bottom-actions{gap:16px}}
 @media(max-height:600px){.cookie-settings-close{top:6px}.cookie-settings>p{margin-bottom:16px}}
 @media print{.cookie-banner,.cookie-settings-link,.consent-placeholder .btn-row{display:none!important}body{padding-bottom:0}}
 
 @media(max-height:450px) and (min-width:480px){.cookie-banner-inner{padding-block:12px;gap:12px}.cookie-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.cookie-choices button{min-width:0;min-height:44px;padding:8px;font-size:14px}}
+
+@media(min-width:768px){body{padding-bottom:0}}

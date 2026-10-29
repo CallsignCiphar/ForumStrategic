@@ -1,3 +1,4 @@
+import {hasDuplicateLeadingCover} from '@/lib/reader-media';
 import {AuthorAvatar} from './AuthorAvatar';
 import {ArticleContents} from './ArticleContents';
 import {ReportCover} from './ReportCover';
@@ -116,7 +117,7 @@ export async function ArticleReader({ article: a, canonicalPath, publicationKind
           {a.publication&&<PublicationIntro record={a.publication}/>}
           {a.status === "full" ? (
             <div className="prose">
-              <ArticleBlocks numberedFigures={publicationKind!=="article"} legacyHeadings={legacyHeadings} afterFourthParagraph={!preview&&publicationKind!=="research"?<PublicAd slotKey="article_inline"/>:undefined} blocks={a.blocks} headingIds={headingIds} baseLevel={baseLevel} firstParagraph={firstParagraph}/>
+              <ArticleBlocks omitLeadingImage={publicationKind==='article'&&a.provenance.source==='pakstrategic-archive'&&hasDuplicateLeadingCover(a.blocks,cover)} numberedFigures={publicationKind!=="article"} legacyHeadings={legacyHeadings} afterFourthParagraph={!preview&&publicationKind!=="research"?<PublicAd slotKey="article_inline"/>:undefined} blocks={a.blocks} headingIds={headingIds} baseLevel={baseLevel} firstParagraph={firstParagraph}/>
             </div>
           ) : (
             <div className="restoring">

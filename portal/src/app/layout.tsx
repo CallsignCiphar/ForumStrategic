@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   description: "The workspace for Pakistan Strategic Forum contributors, reviewers and editors.",
   robots: { index: false, follow: false },
 };
-export const viewport: Viewport = { themeColor: "#1c2c59" };
+export const viewport: Viewport = { themeColor: "#04411f" };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   await headers(); // Every HTML document must receive a fresh CSP nonce.

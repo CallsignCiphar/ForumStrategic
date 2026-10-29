@@ -1,7 +1,7 @@
 import Link from "next/link";
 import {AuthFrame} from "@/components/auth/AuthFrame";
 export const metadata={title:"Write for PSF",robots:{index:false,follow:false}};
-export default function Join(){return <AuthFrame wide>
+export default function Join(){return <AuthFrame wide kind="join">
  <h1>Write for PSF</h1>
  <div className="join-options">
   <section className="join-option"><h2>Write articles and reports</h2><p>Analysis, explainers and opinion on defence, security and strategy. Reviewed by PSF editors.</p><Link className="btn btn-primary" href="/join/article">Apply as a writer</Link></section>

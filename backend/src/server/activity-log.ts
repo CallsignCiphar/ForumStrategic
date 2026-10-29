@@ -54,6 +54,8 @@ const csvCell=(value:unknown)=>{let s=value==null?'':String(value);if(/^[\s]*[=+
 export async function exportActivity(req:Request){
  const u=await requireLogUser(req,true);await limit('audit-export:'+u.id,10,3600);const {filters,where}=logFilters(req);
  const rows=await db.select().from(schema.auditLog).where(where).orderBy(desc(schema.auditLog.id)).limit(10001);
+ // Authority may change while the SELECT waits. Recheck before any data-dependent response.
+ await requireLogUser(req,true);
  if(rows.length>10000)throw bad('This export exceeds 10,000 records. Narrow the date range or filters.');
  const headings=['Log ID','Date and time (PKT)','Actor type','Actor name','Actor email','Actor roles at action','Action','Target type','Target ID','Target label','URL path','Method','IP','Country','City','Browser','OS','Result','Before','After'];
  const csv='\uFEFF'+[headings,...rows.map(raw=>{const r=safeLogEntry(raw);return [r.logId,pktSeconds(r.createdAt),r.actorType||'Not recorded',r.actorName,r.actorEmail,r.actorRoles?.map(x=>x.name).join('; '),r.action,r.targetType,r.targetId,r.targetLabel,r.url,r.method,r.ip,r.country,r.city,r.browser,r.os,r.result||'Not recorded',JSON.stringify(r.before),JSON.stringify(r.after)];})].map(r=>r.map(csvCell).join(',')).join('\r\n');

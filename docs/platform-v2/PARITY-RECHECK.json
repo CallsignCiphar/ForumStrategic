@@ -1,0 +1,279 @@
+{
+  "schemaVersion": 1,
+  "authority": "actual baseline Git source, guarded local API/HTTP tests and native browser interactions",
+  "observedAt": "2026-10-29T05:24:29.560955+00:00",
+  "freshUntil": "2026-10-30T05:24:29.560955+00:00",
+  "confidence": "high for documented local source/API/HTTP scope; bounded native samples",
+  "environment": "isolated-local production builds plus named dev API for public challenge-positive contracts",
+  "productionChanged": false,
+  "indexingEnabled": false,
+  "knownV1FeatureRemovals": [],
+  "inventory": {
+    "existingRoutes": 439,
+    "removedRoutes": 0,
+    "changedRoutes": 19,
+    "protectedFiles": 553,
+    "protectedDiff": [
+      "backend/src/server/activity-log.ts"
+    ]
+  },
+  "apiSuitesPassed": 81,
+  "suppliedRequirementMappings": 93,
+  "retainedFrontendPageTemplates": 110,
+  "privateRouteDenials": {
+    "methodExports": 269,
+    "requests": 478,
+    "checks": 481,
+    "note": "All source-enumerated private API method exports anonymous; administrative/CMS/staff methods also a signed-in reader.400/404 validation-first denials are recorded, not treated as authorization proof for valid inputs; module tests cover real-resource ownership/MFA/permission paths."
+  },
+  "public": {
+    "pageCrawl": 473,
+    "originalArticles": 421,
+    "imageAndPdfAssets": 885,
+    "originalRedirects": 421,
+    "seoChecks": 9456,
+    "seoPages": 487,
+    "fullResultsPrivateSha256": {
+      "platform-public-routes-http.py--public-route-verification.json": "cc56aa2bd7f0cf7142828447ca165230a12e0b69b4ee938eb4642586f82a0126",
+      "platform-public-media-crawl.py--public-media-crawl.json": "b353e09d93237fede20d7209c86d4b80ebd454a86dd85eb06fa0094e709bb87a",
+      "platform-archive-redirect-http--archive-redirect-crawl.json": "c352506b8ddbe82df2b29e12cd7c2a533ddf3f5e89ddb8124a831ba03ce04e9c",
+      "platform-seo-http.py--seo-http-verification.json": "ab7ae51f895ba5118e2a2ea8ac8ac203303ca9ec9e6a3f9b2f30ee9ba3abaab6"
+    }
+  },
+  "localChecks": {
+    "unitTests": 35,
+    "allAppTypechecks": true,
+    "frontendProductionBuild": true,
+    "evidenceSha256": {
+      "parity-unit-tests.log": "74b600e94fdf04aab10205d9e8e09e4022094cf0e0dc46c85023913ac5be6318",
+      "parity-types.log": "22aed93f40f82b83b256b4c0dbe1eea6265bf76510ab45fd7d7fd663b3ac157f",
+      "parity-frontend-build.log": "ce5ae5f47d1d189a677fb3e3259a3e3288f51a074b62e35762965157d7aba8a2"
+    },
+    "freshSchema": {
+      "observedAt": "2026-10-29T05:27:01.000395+00:00",
+      "checks": 76,
+      "migrations": 66,
+      "secondMigrationRunUnchanged": true,
+      "passed": true,
+      "privateLogSha256": "c8b86c36cc298315dff6ec80ef59a09ed65e0520ab88b9b41ca04305968e8058"
+    }
+  },
+  "fixedFindings": [
+    "Research and process visibility switches had become coupled",
+    "Mobile bottom navigation covered CMS actions; equivalent action bars now respect the shared inset",
+    "Required campaign fields/scheduling were hidden by a generic-class styling/filter collision in the real browser; renamed internal layout class without changing browser protections",
+    "Published document update metadata suppressed editable eyebrow copy",
+    "About accent was omitted and an empty optional eyebrow incorrectly displayed fallback text",
+    "Recovered readers repeated an identical leading cover; presentation now omits only an exact duplicate while preserving stored block indexes and data"
+  ],
+  "nativeStories": [
+    {
+      "id": "V2-RECHECK-01",
+      "story": "Phone CMS draft save, independent research/process preview and discard",
+      "result": "passed",
+      "humanBoundary": "No publication of the browser draft"
+    },
+    {
+      "id": "V2-RECHECK-02",
+      "story": "Campaign required fields visible, draft save and placement availability/cancel",
+      "result": "passed",
+      "humanBoundary": "Campaign never activated"
+    },
+    {
+      "id": "V2-RECHECK-03",
+      "story": "Publication private working copy saved with an audit reason; actions clear bottom nav at320/375px",
+      "result": "passed",
+      "humanBoundary": "No public publication performed in the browser"
+    },
+    {
+      "id": "V2-RECHECK-04",
+      "story": "Reviewer Read paper/Your review targets, partial draft save and score persistence after reload",
+      "result": "passed",
+      "humanBoundary": "Final review declaration/submission not clicked"
+    },
+    {
+      "id": "V2-RECHECK-05",
+      "story": "Reviewer entering /admin/users redirects to /portal with no user-management heading",
+      "result": "passed"
+    },
+    {
+      "id": "V2-RECHECK-06",
+      "story": "Settings, application and review action hit targets clear bottom navigation; tablet review links clear sidebar",
+      "result": "passed",
+      "humanBoundary": "Final application terms not accepted"
+    },
+    {
+      "id": "V2-RECHECK-07",
+      "story": "Policy summary, metadata, headings and narrow contents control render on phone/desktop",
+      "result": "passed",
+      "humanBoundary": "No assistive technology or physical keyboard/device certification"
+    },
+    {
+      "id": "V2-RECHECK-08",
+      "story": "Header search for navy produces104 original results; native article transition, original date/PDF link and single cover at375/1280px; Share opens and Escape returns focus",
+      "result": "passed",
+      "humanBoundary": "No external share sent; source files, API blocks and archived rows unchanged"
+    }
+  ],
+  "frames": [
+    {
+      "artifact": "reviews/v2-ui-2026-10-29/parity-mobile/application-320.jpg",
+      "sha256": "c9eccdc29126e53a883a4bde23c01d430fed1397d59495654c9242d93f436377",
+      "scope": "Native browser viewport capture; screenshot review does not certify a whole journey",
+      "acceptedForFinalProof": true,
+      "classification": "Reviewed native state; see story limits"
+    },
+    {
+      "artifact": "reviews/v2-ui-2026-10-29/parity-mobile/campaign-saved-375.jpg",
+      "sha256": "4607074d2eefed8c42471253aadfdb9bdad1d37c779b7cd93ab81550071816bd",
+      "scope": "Native browser viewport capture; screenshot review does not certify a whole journey",
+      "acceptedForFinalProof": true,
+      "classification": "Reviewed native state; see story limits"
+    },
+    {
+      "artifact": "reviews/v2-ui-2026-10-29/parity-mobile/campaign-schedule-375.jpg",
+      "sha256": "cedaeb78dc81d71a689020e58e80969f28a1dcc61aa66d71754d890b35279c7c",
+      "scope": "Native browser viewport capture; screenshot review does not certify a whole journey",
+      "acceptedForFinalProof": true,
+      "classification": "Reviewed native state; see story limits"
+    },
+    {
+      "artifact": "reviews/v2-ui-2026-10-29/parity-mobile/cms-after.jpg",
+      "sha256": "c377fbd7d58a6e1d0f85a627214d7bb187bca0cc14678dce6643a914c36613dd",
+      "scope": "Native browser viewport capture; screenshot review does not certify a whole journey",
+      "acceptedForFinalProof": true,
+      "classification": "Reviewed native state; see story limits"
+    },
+    {
+      "artifact": "reviews/v2-ui-2026-10-29/parity-mobile/cms-before.jpg",
+      "sha256": "ce2be385f0df3b35d6832987bb46005f8871d8d971a218b33e004d51369623b6",
+      "scope": "Native browser viewport capture; screenshot review does not certify a whole journey",
+      "acceptedForFinalProof": false,
+      "classification": "Before-fix finding"
+    },
+    {
+      "artifact": "reviews/v2-ui-2026-10-29/parity-mobile/cms-draft-saved.jpg",
+      "sha256": "0a8e04bc0e9a00cc4eb192a8fe407063af81a1fe3da05652bf88865b98785a2d",
+      "scope": "Native browser viewport capture; screenshot review does not certify a whole journey",
+      "acceptedForFinalProof": true,
+      "classification": "Reviewed native state; see story limits"
+    },
+    {
+      "artifact": "reviews/v2-ui-2026-10-29/parity-mobile/policy-1280.jpg",
+      "sha256": "74c1e52f26194f3e9112839313cc2d3799312c5df31fb8efa1c4205d442faeaf",
+      "scope": "Native browser viewport capture; screenshot review does not certify a whole journey",
+      "acceptedForFinalProof": true,
+      "classification": "Reviewed native state; see story limits"
+    },
+    {
+      "artifact": "reviews/v2-ui-2026-10-29/parity-mobile/policy-375.jpg",
+      "sha256": "b63d054c9a8f266573220645cfd9020b667b447214c834b6c939eac0819c7a82",
+      "scope": "Native browser viewport capture; screenshot review does not certify a whole journey",
+      "acceptedForFinalProof": true,
+      "classification": "Reviewed native state; see story limits"
+    },
+    {
+      "artifact": "reviews/v2-ui-2026-10-29/parity-mobile/policy-anchor-375.jpg",
+      "sha256": "fab63dc1d2fb4db17dbd74721ee1f8e7234e45fb5ecffae73a55089912ba8fbb",
+      "scope": "Native browser viewport capture; screenshot review does not certify a whole journey",
+      "acceptedForFinalProof": false,
+      "classification": "Smooth scrolling still in progress; not accepted anchor alignment proof"
+    },
+    {
+      "artifact": "reviews/v2-ui-2026-10-29/parity-mobile/publication-320.jpg",
+      "sha256": "8cb7a93b189fccd7160ff6c595b79148e48197c126fc6df368dcbb55f15cfd2d",
+      "scope": "Native browser viewport capture; screenshot review does not certify a whole journey",
+      "acceptedForFinalProof": true,
+      "classification": "Reviewed native state; see story limits"
+    },
+    {
+      "artifact": "reviews/v2-ui-2026-10-29/parity-mobile/publication-375.jpg",
+      "sha256": "b6724a9f7ab69d7e23b58640522821b3f01c97de450f9bcae830bdf28d9fd93c",
+      "scope": "Native browser viewport capture; screenshot review does not certify a whole journey",
+      "acceptedForFinalProof": true,
+      "classification": "Reviewed native state; see story limits"
+    },
+    {
+      "artifact": "reviews/v2-ui-2026-10-29/parity-mobile/reviewer-320.jpg",
+      "sha256": "ba2b3db64d5807714163bd6ed5ba18dd6c09b8acf0d637cc2affae46b9291071",
+      "scope": "Native browser viewport capture; screenshot review does not certify a whole journey",
+      "acceptedForFinalProof": true,
+      "classification": "Reviewed native state; see story limits"
+    },
+    {
+      "artifact": "reviews/v2-ui-2026-10-29/parity-mobile/reviewer-768.jpg",
+      "sha256": "8463b54593545b841f8c2497499eee9b2bf827a83649c407b2fe34c0539e6865",
+      "scope": "Native browser viewport capture; screenshot review does not certify a whole journey",
+      "acceptedForFinalProof": true,
+      "classification": "Reviewed native state; see story limits"
+    },
+    {
+      "artifact": "reviews/v2-ui-2026-10-29/parity-mobile/reviewer-denied-admin.jpg",
+      "sha256": "96a66e1acd98b1316a41ec0ac4f55ca1fcd3c848acd0b6ac2ed1d88204b5990f",
+      "scope": "Native browser viewport capture; screenshot review does not certify a whole journey",
+      "acceptedForFinalProof": true,
+      "classification": "Reviewed native state; see story limits"
+    },
+    {
+      "artifact": "reviews/v2-ui-2026-10-29/parity-mobile/settings-375.jpg",
+      "sha256": "e585ef8370338b214f0696783c2a65ff64e80d737a98990d46a146ed134ce592",
+      "scope": "Native browser viewport capture; screenshot review does not certify a whole journey",
+      "acceptedForFinalProof": true,
+      "classification": "Reviewed native state; see story limits"
+    }
+  ],
+  "scopeLimits": [
+    "Retained source, API acceptance, native interaction and release acceptance are distinct",
+    "No universal browser/device/assistive or all144-state visual claim",
+    "Native final new-password, legal-acceptance/MFA and real email/challenge/provider acceptance remain separate",
+    "Prototype-only card holder/expiry/printed-number lookup remain the pre-existing V2-D01 scope decision",
+    "No production/staging deployment, merge, indexing or release automation authorised by this audit"
+  ],
+  "sourceEvidenceSha256": "70f04aad99e390efbc8f8f5ce6425cfbcd7bc4e854716485f159339557786eae",
+  "cssEvidenceSha256": "7de4c86085c2c15839826ff1207244e44546eeefd2105de558ce24280c18d670",
+  "headingStyleFollowup": {
+    "observedAt": "2026-10-29T05:37:31.594089+00:00",
+    "source": "frontend/src/styles/home.css",
+    "nativeDesktop": {
+      "width": 1280,
+      "height": 720,
+      "fontSize": "26px",
+      "marginBottom": "12px",
+      "horizontalOverflow": false
+    },
+    "nativePhone": {
+      "width": 375,
+      "height": 812,
+      "fontSize": "24px",
+      "marginBottom": "12px",
+      "horizontalOverflow": false
+    },
+    "compiledSelector": ".home-research-callout :is(h2, h3)",
+    "semanticStates": "Both heading levels already covered by the61-check CMS regression; native computed style and loaded stylesheet rules confirm shared desktop/phone typography. This is not a separate all-state visual acceptance.",
+    "frontendProductionBuild": true,
+    "indexingEnabled": false,
+    "previewEnabled": false
+  },
+  "ciSourceCheckpoint": {
+    "observedAt": "2026-10-29T05:49:18.194Z",
+    "revision": "a338ba63f91782c042efae33e466370f91df59df",
+    "passed": true,
+    "runs": [
+      {
+        "id": 40824528211,
+        "event": "push",
+        "jobs": 6,
+        "conclusion": "success",
+        "runner": 21
+      },
+      {
+        "id": 40824536633,
+        "event": "pull_request",
+        "jobs": 6,
+        "conclusion": "success",
+        "runner": 21
+      }
+    ],
+    "scope": "Exact runtime source checkpoint; subsequent receipt/source commits require their own CI before merge. No production or owner acceptance."
+  }
+}

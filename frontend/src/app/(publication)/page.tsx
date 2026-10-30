@@ -1,3 +1,6 @@
+import {headers} from 'next/headers';
+import {publicPlatformConfig} from '@/lib/platform-config';
+import {ComingSoon} from '@/components/ComingSoon';
 import {preload} from "react-dom";
 import {AboutPreview} from '@/components/home/AboutPreview';
 import {TopicDesks} from '@/components/home/TopicDesks';
@@ -22,9 +25,11 @@ import { graph, homeSchema } from "@/lib/schema";
 import { authorHref, contentHref, topicHref } from "@/lib/site";
 
 export const revalidate = 120;
-export const generateMetadata=()=>pageMetadata('home');
+export const generateMetadata=async()=>{const config=await publicPlatformConfig(await headers());return config.launch.mode==='coming_soon'?{title:'Coming soon',description:config.launch.message,alternates:{canonical:'/'},robots:{index:false,follow:false}}:pageMetadata('home');};
 
 export default async function HomePage() {
+  const configuration=await publicPlatformConfig(await headers());
+  if(configuration.launch.mode==='coming_soon')return <ComingSoon launch={configuration.launch}/>;
   // Discover the above-the-fold CSS hero before the stylesheet finishes loading.
   preload("/brand/v2-hero.svg", {as:"image",fetchPriority:"high"});
   // Load independent public reads together to avoid a server waterfall.

@@ -8,6 +8,8 @@ This document retains the existing infrastructure and October 8–9 deployment p
 
 The new website contains `/research`, `/portal` and `/admin`; the legacy research hostname redirects to `/research`. The separate Portal and CMS apps stay available until compatibility and cutover are verified. The old host/account descriptions below explain the currently deployed generation, not a requirement to rebuild those screens twice. Keep `ALLOW_INDEXING=false` and `NEXT_PUBLIC_SHOW_PREVIEW=false`.
 
+**30 October pre-launch preparation (H35):** `PRELAUNCH-STAGING.md` governs the owner-requested custom test hostname and public Coming soon mode. Reuse environment8; never point it at the production database. Host-only production cookies and invalidated legacy sessions are prerequisites for the custom same-parent staging hostname. Current local evidence is `prelaunch-verification-2026-10-30.json`; DNS/routing/live completion must be recorded separately. The current H31 Free/manual CI policy supersedes older native-protection descriptions.
+
 > **Agents:** read [`AGENTS.md`](../AGENTS.md) first. Record your progress in the **H rows** of [`docs/STATUS.md`](STATUS.md) (✅ Implemented / 🟡 Partial / ❌ Not implemented / 👤 Needs owner) as each step's check passes. If a step here turns out to be wrong, fix this document too.
 
 - **Domain:** `forumstrategic.com` (registered at **Namecheap**)

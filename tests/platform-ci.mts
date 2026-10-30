@@ -58,6 +58,28 @@ try{
  const resetLink=await request('/auth/reset/inspect',400,'','POST',{token:'a'.repeat(43)});assert.equal(resetLink.headers.get('cache-control'),'no-store');assert.equal(resetLink.headers.get('referrer-policy'),'no-referrer');checks+=2;
  const unavailable=await resetLink.json();assert.equal(unavailable.error.code,'reset_link_unavailable');assert.equal(unavailable.error.field,'token');checks+=2;
  const large=await fetch('http://127.0.0.1:4110/v1/auth/login',{method:'POST',headers:{Origin:env.APP_ORIGINS,'Content-Type':'application/json'},body:JSON.stringify({email:'ci@example.invalid',password:'x'.repeat(210000)})});assert.equal(large.status,413);checks++;
+ // Launch visibility is tested on this disposable database only; it never changes indexing.
+ for(const actor of ['',reader.token,noMfa.token])await request('/admin/settings/launch',actor?403:401,actor);
+ const launch=(await(await request('/admin/settings/launch',200,superUser.token)).json());assert.equal(launch.value.mode,'open');checks++;
+ const changeLaunch=(mode:string,version:number,expected=200,origin=env.APP_ORIGINS)=>request('/admin/settings/launch',expected,superUser.token,'PUT',{version,value:{...launch.value,mode},reason:'CI disposable launch-state acceptance without live data changes.'},origin);
+ const crossOriginLaunch=await fetch('http://127.0.0.1:4110/v1/admin/settings/launch',{method:'PUT',headers:{Origin:'https://outside.invalid',Cookie:'__Host-psf_session='+superUser.token,'Content-Type':'application/json'},body:JSON.stringify({version:launch.version,value:{...launch.value,mode:'coming_soon'},reason:'CI checks actual browser-cookie CSRF, not explicit bearer authorization.'})});assert.equal(crossOriginLaunch.status,403);checks++;
+ await changeLaunch('invalid',launch.version,400);
+ const closed=await(await changeLaunch('coming_soon',launch.version)).json();
+ await changeLaunch('open',launch.version,409);
+ for(const endpoint of ['/articles','/featured','/home','/globe','/research','/pages/home','/auth/signup/start']){const r=await request(endpoint,503,'',endpoint.startsWith('/auth/')?'POST':'GET',endpoint.startsWith('/auth/')?{}:undefined);assert.equal((await r.json()).error.code,'prelaunch');checks++;}
+ await request('/auth/me',200);await request('/admin/settings/launch',200,superUser.token);
+ for(const endpoint of ['/topics','/taxonomy','/locations?kind=country'])await request(endpoint,200);
+ for(const endpoint of ['/admin/settings?tab=launch','/admin/global-watch?view=status','/portal/reviews']){const response=await fetch('http://localhost:3011'+endpoint,{redirect:'manual',headers:{Cookie:'__Host-psf_session='+superUser.token}});assert.equal(response.status,200,endpoint);assert.ok(!(await response.text()).includes('INTERNAL_SERVER_ERROR'));checks+=2;}
+ const config=await(await request('/platform/config',200)).json();assert.equal(config.launch.mode,'coming_soon');checks++;
+ const coming=await fetch('http://localhost:3011/',{redirect:'manual'});assert.equal(coming.status,200);assert.ok((await coming.text()).includes('A new chapter in strategic thinking.'));assert.ok((coming.headers.get('x-robots-tag')||'').includes('noindex'));checks+=3;
+ for(const endpoint of ['/articles/'+removedSlug,'/join','/global-watch']){const r=await fetch('http://localhost:3011'+endpoint,{redirect:'manual'});assert.equal(r.status,307);assert.equal(new URL(r.headers.get('location')!,'http://localhost:3011').pathname,'/');checks+=2;}
+ for(const endpoint of ['/rss.xml','/sitemap.xml']){assert.equal((await fetch('http://localhost:3011'+endpoint)).status,503);checks++;}
+ for(const endpoint of ['/sign-in','/forgot-password','/newsletter?status=unsubscribed','/contact','/privacy','/terms','/cookies','/robots.txt']){assert.equal((await fetch('http://localhost:3011'+endpoint)).status,200,endpoint);checks++;}
+ const card=await fetch('http://localhost:3011/verify/not-a-real-issued-card',{redirect:'manual'});assert.ok([200,400,404].includes(card.status));assert.ok(!(await card.text()).includes('A new chapter in strategic thinking.'));checks+=2;
+ const policy=await(await request('/pages/privacy',200)).json();assert.ok(policy);checks++;
+ const opened=await(await changeLaunch('open',closed.version)).json();assert.equal(opened.value.mode,'open');checks++;
+ await request('/articles',200);assert.equal((await fetch('http://localhost:3011/join',{redirect:'manual'})).status,200);checks++;
+ const audit=(await client.query("select action from audit_log where action='settings.launch_updated'")).rows;assert.equal(audit.length,2);checks++;
  await client.query("update users set status='suspended' where id=$1",[superUser.id]);await request('/admin/roles',401,superUser.token);
  console.log(JSON.stringify({passed:true,checks,migrations:first.n,freshDatabase:true,secondMigrationRunUnchanged:true,productionChanged:false,scope:'fresh migration, least privileges, production API access boundaries; full archive release acceptance is separate'}));
 }finally{

@@ -1,3 +1,4 @@
+import {prelaunchPageAllowed,prelaunchFeed} from '../../shared/launch';
 import {optimizedImageResponse} from '@/lib/image-availability';
 import {documentPolicy,HSTS,secureTransport} from '../../shared/security-headers';
 import {PRIVATE_ROUTE,redirectPath} from '../../shared/public-paths';
@@ -67,9 +68,18 @@ async function routeRequest(req: NextRequest,event:NextFetchEvent,requestHeaders
   }
   let platform:PublicPlatformConfig|null=null;
   const operationalBypass=pathname==='/.well-known/security.txt'||/^\/(?:_next|api|brand|images|icon\.png|favicon\.ico|apple-icon|media|admin|portal|sign-in|join|set-password|reset-password|forgot-password|account-export|verify)(?:\/|$)/.test(pathname);
-  if(!operationalBypass){
+  if(!operationalBypass||pathname==='/join'){
     try{platform=await publicPlatformConfig(req.headers);}catch{/* Do not serve a cached publication when operational state is unknown. */}
-    if(!platform||platform.maintenance.enabled){const target=req.nextUrl.clone();target.pathname='/maintenance';target.search='';return NextResponse.rewrite(target,{request:{headers:requestHeaders},status:503,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex, nofollow','Retry-After':String((platform?.maintenance.retryAfterMinutes||1)*60)}});}
+    if(!operationalBypass&&(!platform||platform.maintenance.enabled)){const target=req.nextUrl.clone();target.pathname='/maintenance';target.search='';return NextResponse.rewrite(target,{request:{headers:requestHeaders},status:503,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex, nofollow','Retry-After':String((platform?.maintenance.retryAfterMinutes||1)*60)}});}
+  }
+  if(platform?.launch?.mode==='coming_soon'&&!prelaunchPageAllowed(pathname)){
+    const headers={'Cache-Control':'private, no-store, max-age=0','X-Robots-Tag':'noindex, nofollow, noarchive'};
+    if(prelaunchFeed(pathname))return new NextResponse(null,{status:503,headers});
+    if(pathname==='/'){
+      requestHeaders.delete('x-psf-analytics-view');requestHeaders.delete('x-psf-analytics-path');
+      return NextResponse.next({request:{headers:requestHeaders},headers});
+    }
+    return NextResponse.redirect(new URL('/',SITE||req.nextUrl.origin),{status:307,headers});
   }
   // These internal state routes are not public pages; authorised CMS previews were handled above.
   // Resolve its 404 before rendering; a late notFound() here produced an empty Next error document.

@@ -1,9 +1,9 @@
 import test from 'node:test';import assert from 'node:assert/strict';import{planRelease,preflight,deployPlan}from'../deploy/coolify/release.mjs';
 const sha='a'.repeat(40),config=()=>({environment:'staging',environmentId:7,database:'psf_staging',databaseResourceUuid:'stagingdatabase123',volumes:['psf-staging-articles','psf-staging-media'],archiveRows:421,coolifyApi:'https://coolify.example.org/api/v1',apps:Object.fromEntries(['api','portal','cms','website'].map((kind,i)=>[kind,{uuid:'application'+i,url:'https://'+kind+'.psf-stage.example.org'}]))});
-function remote(plan,change=()=>{}){const calls=[],apps=new Map(plan.apps.map(a=>[a.uuid,{...a,environment_id:7,git_repository:'https://github.com/yaseenayub97/ForumStrategic.git',git_branch:'staging',git_commit_sha:'b'.repeat(40),build_pack:'dockerfile',is_auto_deploy_enabled:false,fqdn:a.url}]));
+function remote(plan,change=()=>{}){const calls=[],apps=new Map(plan.apps.map(a=>[a.uuid,{...a,environment_id:plan.environmentId,git_repository:'https://github.com/yaseenayub97/ForumStrategic.git',git_branch:'staging',git_commit_sha:'b'.repeat(40),build_pack:'dockerfile',is_auto_deploy_enabled:false,fqdn:a.url}]));
 const request=async(method,path,data)=>{calls.push({method,path,data});const id=path.split('/')[2];let r;
- if(path.startsWith('/databases/'))r={uuid:plan.databaseResourceUuid,environment_id:7,postgres_db:'postgres',is_public:false,status:'running:healthy'};
- else if(path.endsWith('/envs')){const kind=apps.get(id).kind;r=Object.entries(kind==='website'?{ALLOW_INDEXING:'false',NEXT_PUBLIC_SHOW_PREVIEW:'false',SITE_URL:apps.get(id).url}:{DATABASE_URL:'postgres://psf_app:example@stagingdatabase123:5432/psf_staging',DATABASE_OWNER_URL:'postgres://psf_owner:example@stagingdatabase123:5432/psf_staging',RUN_MIGRATIONS:'true',ARTICLES_DIR:'/app/articles',MEDIA_DIR:'/app/media',OPS_HEALTH_TOKEN:'o'.repeat(32),CLAMD_HOST:'clamav',COOKIE_DOMAIN:'',SMTP_URL:'smtp://psf-staging-mailpit:1025'}).map(([key,value])=>({key,value,is_preview:false,is_buildtime:true,is_runtime:true}));if(kind!=='api')r.push({key:'API_URL',value:plan.apps[0].url},{key:'NEXT_PUBLIC_SITE_URL',value:plan.apps[3].url},{key:'NEXT_PUBLIC_API_URL',value:plan.apps[0].url});}
+ if(path.startsWith('/databases/'))r={uuid:plan.databaseResourceUuid,environment_id:plan.environmentId,postgres_db:'postgres',is_public:false,status:'running:healthy'};
+ else if(path.endsWith('/envs')){const kind=apps.get(id).kind;r=Object.entries(kind==='website'?{ALLOW_INDEXING:'false',NEXT_PUBLIC_SHOW_PREVIEW:'false',SITE_URL:apps.get(id).url}:{DATABASE_URL:'postgres://psf_app:example@'+plan.databaseResourceUuid+':5432/psf_staging',DATABASE_OWNER_URL:'postgres://psf_owner:example@'+plan.databaseResourceUuid+':5432/psf_staging',RUN_MIGRATIONS:'true',ARTICLES_DIR:'/app/articles',MEDIA_DIR:'/app/media',OPS_HEALTH_TOKEN:'o'.repeat(32),CLAMD_HOST:'clamav',COOKIE_DOMAIN:'',SMTP_URL:'smtp://psf-staging-mailpit:1025'}).map(([key,value])=>({key,value,is_preview:false,is_buildtime:true,is_runtime:true}));if(kind!=='api')r.push({key:'API_URL',value:plan.apps[0].url},{key:'NEXT_PUBLIC_SITE_URL',value:plan.apps[3].url},{key:'NEXT_PUBLIC_API_URL',value:plan.apps[0].url});}
  else if(path.endsWith('/storages'))r={persistent_storages:[{mount_path:'/app/articles',name:'psf-staging-articles'},{mount_path:'/app/media',name:'psf-staging-media'}],file_storages:[]};
  else if(method==='PATCH'){Object.assign(apps.get(id),data);r={uuid:id};}
  else if(path.startsWith('/applications/'))r={...apps.get(id)};
@@ -37,4 +37,21 @@ test('staging database resource, host and immutable migration roles are checked 
  ];
  for(const change of changes){const p=planRelease(config(),sha,'staging'),r=remote(p,change);await assert.rejects(deployPlan(p,r.request));assert.ok(r.calls.every(c=>c.method==='GET'));}
  for(const mutate of [c=>delete c.databaseResourceUuid,c=>c.databaseResourceUuid=c.apps.api.uuid]){const c=config();mutate(c);assert.throws(()=>planRelease(c,sha,'staging'));}
+});
+
+const customConfig=()=>{const c=config();c.environmentId=8;c.databaseResourceUuid='9gytisnljyqg1vrlc4yquwgf';for(const [kind,uuid]of Object.entries({api:'rnv5ewtujkr7qihjgdkfz0kw',portal:'cf3bhjr5tkcrbshs9ftsxpe2',cms:'upbuhgs707wjovfi9eojh8vh',website:'7qf1rk5i9vz96ir8bfczpf0n'}))c.apps[kind].uuid=uuid;c.apps.website.url='https://staging.forumstrategic.com';return c;};
+function customRemote(plan,scope='',runtime=true){const mock=remote(plan),request=async(method,path,data)=>{
+ if(path==='/applications/ctj9wg3yas0wrrlvdzswzk6y')return{uuid:'ctj9wg3yas0wrrlvdzswzk6y',environment_id:5,git_repository:'yaseenayub97/ForumStrategic',git_branch:'main'};
+ if(path==='/applications/ctj9wg3yas0wrrlvdzswzk6y/envs')return[{key:'COOKIE_DOMAIN',value:scope,is_preview:false,is_runtime:runtime}];
+ return mock.request(method,path,data);
+};return{...mock,request};}
+test('custom staging is limited to the owner-approved separate resources and exact website host',()=>{
+ const c=customConfig();assert.equal(planRelease(c,sha,'staging').apps[3].url,'https://staging.forumstrategic.com');
+ for(const change of [v=>v.environmentId=5,v=>v.databaseResourceUuid='gjdyw0mjswzgn2ddrx7rynw2',v=>v.apps.api.uuid='ctj9wg3yas0wrrlvdzswzk6y',v=>v.apps.website.url='https://other.forumstrategic.com',v=>v.apps.api.url='https://staging-api.forumstrategic.com']){const invalid=customConfig();change(invalid);assert.throws(()=>planRelease(invalid,sha,'staging'));}
+});
+test('custom staging fails before mutation unless production configuration and actual runtime prove host-only cookies',async()=>{
+ const plan=planRelease(customConfig(),sha,'staging');
+ for(const [scope,runtime]of [['.forumstrategic.com',true],['',false]]){const mock=customRemote(plan,scope,runtime);await assert.rejects(deployPlan(plan,mock.request,{productionCookieProbe:async()=>true}),/production_host_only_cookies_required/);assert.ok(mock.calls.every(c=>c.method==='GET'));}
+ const mock=customRemote(plan);await assert.rejects(deployPlan(plan,mock.request,{productionCookieProbe:async()=>false}),/production_runtime_cookie_isolation_unverified/);assert.ok(mock.calls.every(c=>c.method==='GET'));
+ const accepted=customRemote(plan);await preflight(plan,accepted.request,{productionCookieProbe:async()=>true});assert.ok(accepted.calls.every(c=>c.method==='GET'));
 });

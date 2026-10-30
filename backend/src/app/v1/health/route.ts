@@ -1,3 +1,4 @@
+import { COOKIE } from "@/server/session";
 import { pool } from "@/db/client";
 import { ensureLive } from "@/lib/live";
 import { allArticles } from "@/lib/content";
@@ -11,7 +12,7 @@ export async function GET() {
     await pool.query("select 1");
     await ensureLive();
     const items = allArticles();
-    return Response.json({ ok: true, articles: items.length, full: items.filter((a) => a.status === "full").length }, { headers });
+    return Response.json({ ok: true, authentication: { hostOnlyCookie: COOKIE === "__Host-psf_session" }, articles: items.length, full: items.filter((a) => a.status === "full").length }, { headers });
   } catch {
     return Response.json({ ok: false, error: "Service temporarily unavailable." }, { status: 503, headers });
   }

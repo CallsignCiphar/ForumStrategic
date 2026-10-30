@@ -1,3 +1,5 @@
+import {DEFAULT_LAUNCH} from '../../../shared/launch';
+import {PrelaunchShell} from './PrelaunchShell';
 import {getImageProps} from 'next/image';
 import {sitePage,pageImage} from '@/lib/page-content';
 import {copyDocument,type PageSnapshot} from '@psf/site-content';
@@ -23,7 +25,8 @@ import { graph, organizationSchema, websiteSchema } from "@/lib/schema";
 import { siteUrl } from "@/lib/site";
 
 export async function PublicationShell({ children,editorialPreview=false,measurementDisabled=false,availabilityFallback=false }: { children: React.ReactNode;editorialPreview?:boolean;measurementDisabled?:boolean;availabilityFallback?:boolean }) {
-  const requestHeaders=await headers(),configuration=await publicPlatformConfig(requestHeaders).catch(error=>{if(!availabilityFallback)throw error;return{general:{siteName:site.name,tagline:site.descriptor,dateFormat:'long' as const,contactEmails:{contact:'',corrections:'',advertise:'',copyright:''}},consentVersion:CONSENT_VERSION,maintenance:{enabled:true,title:'',message:'',retryAfterMinutes:1},timezone:'Asia/Karachi' as const};}),previewKey=requestHeaders.get("x-psf-cms-page");
+  const requestHeaders=await headers(),configuration=await publicPlatformConfig(requestHeaders).catch(error=>{if(!availabilityFallback)throw error;return{general:{siteName:site.name,tagline:site.descriptor,dateFormat:'long' as const,contactEmails:{contact:'',corrections:'',advertise:'',copyright:''}},consentVersion:CONSENT_VERSION,maintenance:{enabled:true,title:'',message:'',retryAfterMinutes:1},launch:DEFAULT_LAUNCH,timezone:'Asia/Karachi' as const};}),previewKey=requestHeaders.get("x-psf-cms-page");
+  if(configuration.launch?.mode==='coming_soon'&&!editorialPreview&&!previewKey)return <ConsentProvider initialRecord={consentFromCookies(requestHeaders.get('cookie')||'',configuration.consentVersion)} version={configuration.consentVersion} measurementDisabled showInitialPrompt={false}><PublicationSettingsProvider value={configuration.general}><PrelaunchShell name={configuration.general.siteName}>{children}</PrelaunchShell></PublicationSettingsProvider></ConsentProvider>;
   // Emergency documents are confined to the unavailable screen; normal publication content still fails closed.
   const shellPage=(key:string)=>sitePage(key).catch(error=>{if(!availabilityFallback)throw error;return{key,version:0,content:copyDocument(key),publishedAt:null,preview:false,media:{}} as PageSnapshot;});
   const [taxonomy, catalogue, social, navigation, footer, branding, highlights] = await Promise.all([api.taxonomy().catch(() => ({topics:[],reportCategories:[],researchCategories:[]})), api.navigation().catch(() => ({total:0,topics:{}})),api.social().catch(()=>({channels:[]})),shellPage('navigation'),shellPage('footer'),shellPage('branding'),api.newsroom({pageSize:4,active:'true'}).then(r=>r.items.map(({slug,headline,location})=>({slug,headline,location}))).catch(()=>[])]);

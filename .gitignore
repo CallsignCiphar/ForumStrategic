@@ -47,3 +47,6 @@ output/playwright/
 
 # Private V2 reference/local screenshots and local QA fixtures.
 /reviews/v2-ui-2026-10-29/
+
+# Private pre-launch screenshots, logs and temporary verification helpers.
+/reviews/prelaunch-2026-10-30/

@@ -2068,7 +2068,7 @@
     },
     {
       "path": "docs/LEGAL-COMPLIANCE.md",
-      "sha256": "e9244e300dd5b12c74ce7d9b7407c1f65c46f482d3babb6cfdac67c173be5d98"
+      "sha256": "5e8c0c0fe3b3c121c34bc9f4d98a5e04e6247060422259a0ee18a5fda341c7e1"
     },
     {
       "path": "docs/RELEASE.md",
@@ -2076,7 +2076,7 @@
     },
     {
       "path": "docs/STATUS.md",
-      "sha256": "290c04f297fb745ef51f3694f700166fa1697245e5e22e920309786b3defb1a9"
+      "sha256": "3d0e0f1336e9e6fa91b46692f28a8bfe4fdcd43d37a833f92a9073d552c1ed0c"
     },
     {
       "path": "frontend/src/app/(auth)/layout.tsx",
@@ -2184,7 +2184,7 @@
     },
     {
       "path": "docs/DEPLOYMENT.md",
-      "sha256": "6ced3087e1af93638816787c153bcad249d4c7bd968344c33d2a50833289b1e3"
+      "sha256": "f383bbf7d8d6d9eda8e08c04a4a728b6f26986827c5c02322fd6ea76a80d37e2"
     },
     {
       "path": "docs/platform-v1/OWNER-DECISIONS.md",
@@ -2778,11 +2778,11 @@
     },
     {
       "path": "docs/LEGAL-COMPLIANCE.md",
-      "sha256": "e9244e300dd5b12c74ce7d9b7407c1f65c46f482d3babb6cfdac67c173be5d98"
+      "sha256": "5e8c0c0fe3b3c121c34bc9f4d98a5e04e6247060422259a0ee18a5fda341c7e1"
     },
     {
       "path": "docs/STATUS.md",
-      "sha256": "290c04f297fb745ef51f3694f700166fa1697245e5e22e920309786b3defb1a9"
+      "sha256": "3d0e0f1336e9e6fa91b46692f28a8bfe4fdcd43d37a833f92a9073d552c1ed0c"
     },
     {
       "path": "docs/RELEASE.md",
@@ -3047,6 +3047,10 @@
     {
       "path": "docs/prelaunch-film-verification-2026-10-30.json",
       "sha256": "b3aa095396cd414fdb57fa4be4ecec46a6602bfcf91a01a89f07e3ea59c9f9ba"
+    },
+    {
+      "path": "docs/prelaunch-film-rollout-2026-10-30.json",
+      "sha256": "d2972f813863ffab5a6008001051b2cc7990b1d230afdc0c02c28f9b5d71f742"
     }
   ],
   "privacy": "Historical local journey evidence contains no credentials, personal identities or raw telemetry. The separate legacy-production email checkpoint includes only public PSF mailbox addresses, configuration booleans and hashes of private proof; no recipient address, email content, key or raw headers. No new observatory collection or schedule. New mail-review evidence contains no recipients, subjects, bodies, links, provider IDs or raw errors. Existing staff reasons remain in the private append-only audit; this manifest contains only bounded metadata. No new scheduled collection.",
@@ -3392,5 +3396,15 @@
     "status": "partial",
     "scope": "Actual technical rollout is separate from full journeys; peer-review policy repair, custom DNS/provider and final checks remain pending. Historical journey times/statuses are unchanged."
   },
-  "reviewedDigest": "5878561ed74ac62c1365fa376b0bf936dcd6d45c5a2c414640040f51dfb34aa8"
+  "prelaunchFilmRollout": {
+    "receipt": "docs/prelaunch-film-rollout-2026-10-30.json",
+    "productionSource": "2b69804407c2fb3ae590d786b316a118e32ff9df",
+    "stagingSource": "52a71612789c45a873e0b7d4d207c68534f9a37b",
+    "productionMode": "coming_soon",
+    "stagingOrigin": "https://staging.forumstrategic.com",
+    "status": "custom_staging_live_performance_acceptance_pending",
+    "observedAt": "2026-10-30T17:27:38.483471+00:00",
+    "scope": "Actual scoped runtime/DNS/provider/data acceptance; two custom-host LCP gate failures remain open. Historical journey health/freshness is not refreshed. Indexing/preview/automation stay off."
+  },
+  "reviewedDigest": "2f6e53b11fd515436b951372df62b7d9c2e3d4de6c3b441de3116fc37f40648f"
 }

@@ -25,6 +25,8 @@ What was tested before handover (8 Oct 2026):
 
 ---
 
+**30 October custom pre-launch runtime (H35):** main `2b698044` serves the owner-supplied film; the existing isolated four-app environment8 runs `52a71612`. The full testing website is `https://staging.forumstrategic.com`, with its existing private gate, separate `psf_staging` database/volumes/accounts/session secrets and private SMTP catcher. API/Portal/CMS retain their TLS sslip.io hosts. Only the new A staging→103.73.102.158 record was saved; the ten prior records and mail forwarding SPF are unchanged. Website `SITE_URL`/`NEXT_PUBLIC_SITE_URL`, API `SITE_URL`/`PORTAL_URL`/explicit `APP_ORIGINS`/`CORS_ORIGINS` and Portal/CMS `NEXT_PUBLIC_SITE_URL` now use the staging canonical host; the staging-only Turnstile public key is included at build/runtime. Production origins/keys/data are not shared; both authentication cookie domains are empty. Full environment fingerprint, valid-TLS/Basic gate, real staging challenge/Siteverify and opposite-origin403 checks pass. The initial TLS check stopped during certificate issuance; later verification passed without a bypass. Indexing, preview, external Coolify API and automatic deployments remain off. Current-host performance gate remains pending after the recorded LCP misses; use `PRELAUNCH-STAGING.md` and `prelaunch-film-rollout-2026-10-30.json`, not older preparation notes, for the current launch state.
+
 ## 0. The big picture
 
 | Address | What it is | Served by (Coolify resource) |

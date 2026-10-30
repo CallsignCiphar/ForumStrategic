@@ -587,7 +587,7 @@
     "stableTables": 11,
     "files": 3222,
     "migrations": "66",
-    "encryptedCheckpoint": "/root/backups/psf/pre-v1-20261029T232612Z-detail.tar.gz.enc",
+    "encryptedCheckpoint": "/root/backups/psf/pre-v1-20261029T232612Z.tar.gz.enc",
     "checkpointSha256": "153b08aed5af480a6ae022c0c9ae82a5794366efe028404ea1c05aa73c32f1fc",
     "checkpointBytes": 362166896,
     "previousImages": 4,
@@ -599,7 +599,8 @@
     "leastPrivilegeAndAuditAppendOnly": true,
     "scratchRemoved": true,
     "productionDataRestored": false,
-    "offsiteOrPitrAccepted": false
+    "offsiteOrPitrAccepted": false,
+    "encryptedCheckpointRenamedFrom": "/root/backups/psf/pre-v1-20261029T232612Z-detail.tar.gz.enc"
   },
   "earlierCheckpointRetained": {
     "observedAt": "2026-10-29T21:43:37.862661+00:00",
@@ -609,7 +610,7 @@
     "stableTables": 11,
     "files": 3222,
     "migrations": "66",
-    "encryptedCheckpoint": "/root/backups/psf/pre-v1-20261029T214315Z-detail.tar.gz.enc",
+    "encryptedCheckpoint": "/root/backups/psf/pre-v1-20261029T214315Z.tar.gz.enc",
     "checkpointSha256": "0145122a639f202c943aa825086f9eb3adce396190a114e627bbfaa8ccd12168",
     "checkpointBytes": 362166896,
     "previousImages": 4,
@@ -621,7 +622,8 @@
     "leastPrivilegeAndAuditAppendOnly": true,
     "scratchRemoved": true,
     "productionDataRestored": false,
-    "offsiteOrPitrAccepted": false
+    "offsiteOrPitrAccepted": false,
+    "encryptedCheckpointRenamedFrom": "/root/backups/psf/pre-v1-20261029T214315Z-detail.tar.gz.enc"
   },
   "ciRuntimeRecovery": {
     "memorySoftLimit": {
@@ -721,5 +723,30 @@
     "Twelve cold mobile lab audits are not field INP/p75 measurements; noindex deliberately leaves aggregate SEO at69",
     "Same-VPS encrypted recovery is not offsite protection or PITR",
     "Historical journey/provider/runtime observations retain their own dates; this receipt is not an ongoing synthetic monitor"
-  ]
+  ],
+  "checkpointNameAdjustment": {
+    "observedAt": "2026-10-30T00:17:00.858745+00:00",
+    "passed": true,
+    "scope": "Rename only the two checkpoints created by this release to the installed retention filename pattern; no prune executed",
+    "checkpoints": [
+      {
+        "oldPath": "/root/backups/psf/pre-v1-20261029T232612Z-detail.tar.gz.enc",
+        "newPath": "/root/backups/psf/pre-v1-20261029T232612Z.tar.gz.enc",
+        "sha256": "153b08aed5af480a6ae022c0c9ae82a5794366efe028404ea1c05aa73c32f1fc",
+        "contentAndTimestampPreserved": true,
+        "existingRetentionPatternMatched": true
+      },
+      {
+        "oldPath": "/root/backups/psf/pre-v1-20261029T214315Z-detail.tar.gz.enc",
+        "newPath": "/root/backups/psf/pre-v1-20261029T214315Z.tar.gz.enc",
+        "sha256": "0145122a639f202c943aa825086f9eb3adce396190a114e627bbfaa8ccd12168",
+        "contentAndTimestampPreserved": true,
+        "existingRetentionPatternMatched": true
+      }
+    ],
+    "keysPreserved": true,
+    "retentionJobOrPolicyChanged": false,
+    "productionDatabaseOrVolumesChanged": false
+  },
+  "recordUpdatedAt": "2026-10-30T00:18:06.395798+00:00"
 }

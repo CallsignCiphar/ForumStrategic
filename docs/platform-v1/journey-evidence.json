@@ -2048,7 +2048,7 @@
     },
     {
       "path": "docs/STATUS.md",
-      "sha256": "594e846b477ec02a9ee5d17a7ae932224e50c5f32df415e7e0ff3ad658b552ec"
+      "sha256": "8dc6fa3cef2a0f1a24e208543721857bed60ec2a7004f7b356988d100bc9dc93"
     },
     {
       "path": "frontend/src/app/(auth)/layout.tsx",
@@ -2156,7 +2156,7 @@
     },
     {
       "path": "docs/DEPLOYMENT.md",
-      "sha256": "3507e2399585c75528e4833c128048d5b5aa1c4e66d7ea230c89221cc9760349"
+      "sha256": "06499da9d58def02e1652e14efde6bb44619ae590ff80c4972d54550af609021"
     },
     {
       "path": "docs/platform-v1/OWNER-DECISIONS.md",
@@ -2714,7 +2714,7 @@
     },
     {
       "path": "docs/STATUS.md",
-      "sha256": "594e846b477ec02a9ee5d17a7ae932224e50c5f32df415e7e0ff3ad658b552ec"
+      "sha256": "8dc6fa3cef2a0f1a24e208543721857bed60ec2a7004f7b356988d100bc9dc93"
     },
     {
       "path": "docs/RELEASE.md",
@@ -2966,13 +2966,13 @@
     },
     {
       "path": "docs/platform-v2/DETAIL-RELEASE-VERIFICATION-2026-10-30.json",
-      "sha256": "8001ede852d698b51dd84151c4cafa91aefded6cb15e2faf4ffe74ae7a867f7c"
+      "sha256": "fcecf50f9c3b6961c32d61fe5af26e6c51c98385534aba77f3df3f3227a11c4b"
     }
   ],
   "privacy": "Historical local journey evidence contains no credentials, personal identities or raw telemetry. The separate legacy-production email checkpoint includes only public PSF mailbox addresses, configuration booleans and hashes of private proof; no recipient address, email content, key or raw headers. No new observatory collection or schedule. New mail-review evidence contains no recipients, subjects, bodies, links, provider IDs or raw errors. Existing staff reasons remain in the private append-only audit; this manifest contains only bounded metadata. No new scheduled collection.",
   "freshnessRule": "Expired or source-mismatched evidence is unknown. This static manifest is not a scheduled monitor.",
   "bindingMeaning": "Digest detects source/claim drift; it is not an authenticity signature. Trusted review, actual CI and production gates are separate.",
-  "updatedAt": "2026-10-30T00:02:08.935685+00:00",
+  "updatedAt": "2026-10-30T00:18:06.398460+00:00",
   "productionTechnicalDeployment": {
     "status": "verified",
     "commit": "e3e1e37078909872c3b68bad4b977044a07bf2a9",
@@ -3003,8 +3003,8 @@
       "observedAt": "2026-10-28T07:38:08.992431+00:00"
     }
   },
-  "bindingReviewedAt": "2026-10-30T00:02:08.935685+00:00",
-  "bindingFreshUntil": "2026-10-31T00:02:08.935685+00:00",
+  "bindingReviewedAt": "2026-10-30T00:18:06.398460+00:00",
+  "bindingFreshUntil": "2026-10-31T00:18:06.398465+00:00",
   "signals": [
     {
       "owner": "PSF operator",
@@ -3278,5 +3278,5 @@
     "automaticDeployment": false,
     "scope": "Dated technical release; full human/provider/device and ongoing journey health are separate"
   },
-  "reviewedDigest": "8da14c3fe35c461e4ba6e96acb4044abbdfefb828146df10e828505f43d6c648"
+  "reviewedDigest": "d90540c884d9284dadaeb71d765b6f812564cec079ff0c5523377bf2ac7de927"
 }

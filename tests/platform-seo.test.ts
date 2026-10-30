@@ -68,12 +68,14 @@ test('article structured data retains the complete headline and original publica
 });
 
 test('staging collects SEO and gates actionable audits while retaining the noindex exception',()=>{
- const saved=process.env.PSF_RELEASE_CONFIG;
+ const keys=['PSF_RELEASE_CONFIG','RELEASE_SHA','RELEASE_BRANCH'],saved=Object.fromEntries(keys.map(key=>[key,process.env[key]]));
+ const require=createRequire(import.meta.url),path=require.resolve('../deploy/lighthouse/lighthouserc.cjs');
  try{
-  process.env.PSF_RELEASE_CONFIG=JSON.stringify({environment:'staging',apps:{website:{url:'https://psf-staging.example.invalid'}}});
-  const require=createRequire(import.meta.url),config=require('../deploy/lighthouse/lighthouserc.cjs').ci;
+  process.env.PSF_RELEASE_CONFIG=JSON.stringify({environment:'staging',environmentId:7,database:'psf_staging',databaseResourceUuid:'unitstagingdb',volumes:['psf-staging-articles','psf-staging-media'],archiveRows:421,coolifyApi:'https://coolify.example.invalid/api/v1',apps:Object.fromEntries(['api','portal','cms','website'].map((kind,i)=>[kind,{uuid:'unitapplication'+i,url:'https://'+kind+'.psf-staging.example.invalid'}]))});
+  process.env.RELEASE_SHA='a'.repeat(40);process.env.RELEASE_BRANCH='staging';delete require.cache[path];
+  const config=require(path).ci;
   assert.equal(config.collect.numberOfRuns,3);assert.ok(config.collect.settings.onlyCategories.includes('seo'));
   for(const id of ['document-title','meta-description','http-status-code','link-text','crawlable-anchors','robots-txt','canonical','hreflang','image-alt'])assert.deepEqual(config.assert.assertions[id],['error',{minScore:1,aggregationMethod:'pessimistic'}]);
   assert.equal(config.assert.assertions['categories:seo'],undefined);assert.equal(config.assert.assertions['is-crawlable'],undefined);
- }finally{if(saved===undefined)delete process.env.PSF_RELEASE_CONFIG;else process.env.PSF_RELEASE_CONFIG=saved;}
+ }finally{delete require.cache[path];for(const key of keys){if(saved[key]===undefined)delete process.env[key];else process.env[key]=saved[key];}}
 });

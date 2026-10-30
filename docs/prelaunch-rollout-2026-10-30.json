@@ -1,0 +1,306 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-10-30T13:43:59.357414+00:00",
+  "scope": "Partial pre-launch rollout; custom staging DNS/provider acceptance and policy repair rollout remain pending",
+  "production": {
+    "source": "1b963912b121c0d0595a805b8ca79f31b73ca1e4",
+    "mode": "coming_soon",
+    "deployments": [
+      {
+        "kind": "api",
+        "deployment": "nmszbdadsk4xquw4ms3t5wv8",
+        "commit": "1b963912b121c0d0595a805b8ca79f31b73ca1e4"
+      },
+      {
+        "kind": "portal",
+        "deployment": "owj2ntwifismifklgjq5eflf",
+        "commit": "1b963912b121c0d0595a805b8ca79f31b73ca1e4"
+      },
+      {
+        "kind": "cms",
+        "deployment": "z3dneobok7jl6ecz28paujil",
+        "commit": "1b963912b121c0d0595a805b8ca79f31b73ca1e4"
+      },
+      {
+        "kind": "website",
+        "deployment": "4kdlvucykpas2s5vy6eeoy7h",
+        "commit": "1b963912b121c0d0595a805b8ca79f31b73ca1e4"
+      }
+    ],
+    "activationDeployment": "nuvoqiye9hplvmwo9pebyfvg",
+    "indexingEnabled": false,
+    "previewEnabled": false,
+    "automaticDeploymentEnabled": false,
+    "nativeHomepage": {
+      "passed": true,
+      "layouts": [
+        {
+          "buttonHeight": 48,
+          "documentWidth": 1425,
+          "h1": "A new chapter in strategic thinking.",
+          "height": 900,
+          "imageComplete": true,
+          "mainCount": 1,
+          "noindex": true,
+          "width": 1440
+        },
+        {
+          "buttonHeight": 48,
+          "documentWidth": 768,
+          "h1": "A new chapter in strategic thinking.",
+          "height": 1024,
+          "imageComplete": true,
+          "mainCount": 1,
+          "noindex": true,
+          "width": 768
+        },
+        {
+          "buttonHeight": 48,
+          "documentWidth": 360,
+          "h1": "A new chapter in strategic thinking.",
+          "height": 844,
+          "imageComplete": true,
+          "mainCount": 1,
+          "noindex": true,
+          "width": 375
+        },
+        {
+          "buttonHeight": 48,
+          "documentWidth": 305,
+          "h1": "A new chapter in strategic thinking.",
+          "height": 740,
+          "imageComplete": true,
+          "mainCount": 1,
+          "noindex": true,
+          "width": 320
+        }
+      ]
+    },
+    "strictHttpMatrixPassed": false,
+    "knownIssue": {
+      "path": "/research/peer-review",
+      "status": 500,
+      "cause": "The already-essential page key was absent from the API pre-launch allowlist.",
+      "repair": "This branch permits only pages/peer-review and tests all essential policies on the optimized coming-soon API/website.",
+      "deployed": false
+    },
+    "previewImageIssue": {
+      "probes": [
+        {
+          "path": "/opengraph-image?60fa9182d0b21db0",
+          "status": 307,
+          "contentType": null,
+          "location": "https://www.forumstrategic.com/"
+        },
+        {
+          "path": "/share/page/privacy",
+          "status": 307,
+          "contentType": null,
+          "location": "https://www.forumstrategic.com/"
+        },
+        {
+          "path": "/share/page/peer-review",
+          "status": 307,
+          "contentType": null,
+          "location": "https://www.forumstrategic.com/"
+        }
+      ],
+      "repair": "One essential-document mapping allows only static branding and retained public policy share images; publication share routes stay closed.",
+      "deployed": false
+    }
+  },
+  "cookieIsolation": {
+    "passed": true,
+    "cutoff": "2026-10-30T13:18:56.028074+00:00",
+    "revokedActiveSessions": 1,
+    "legacyActiveAfter": 0,
+    "passwordOrMfaChanged": false,
+    "sessionSecretChanged": false,
+    "productionSource": "1b963912b121c0d0595a805b8ca79f31b73ca1e4",
+    "oneHealthyCurrentApi": true,
+    "runtimeHostOnlyCookie": true,
+    "observedAt": "2026-10-30T13:18:56.039475+00:00"
+  },
+  "preservation": {
+    "observedAt": "2026-10-30T13:36:06.634870+00:00",
+    "passed": true,
+    "originalArchiveRows": 421,
+    "originalRowsPreserved": true,
+    "originalCredentialMfaRoleConfigurationPreserved": true,
+    "originalFilesPreserved": 3222,
+    "additionalFiles": 0,
+    "additionalRows": {
+      "posts": 0,
+      "users": 0,
+      "profiles": 0,
+      "user_roles": 0,
+      "platform_roles": 0,
+      "platform_role_grants": 0,
+      "platform_settings": 0,
+      "globe_settings": 0,
+      "site_pages": 0,
+      "site_page_revisions": 0,
+      "newsroom_posts": 0,
+      "submissions": 0,
+      "private_files": 0,
+      "contributor_applications": 0,
+      "id_cards": 0
+    },
+    "migrationsUnchanged": true,
+    "workersHealthyOrRunning": 15,
+    "operationsHttp": 503,
+    "operationsQueues": {
+      "failed_mail": 2,
+      "delayed_mail": 0,
+      "delayed_scans": 0,
+      "late_publications": 0
+    },
+    "historicalEmailFailuresPreserved": true,
+    "mailSentReplayedDeletedOrAcknowledged": false
+  },
+  "staging": {
+    "source": "65ed6391f13e0cc9927c8b2cede88ae7b2f1ecb6",
+    "tree": "6b66cb4cc4b9a7b6940bc1e905e09c8494fb780e",
+    "currentOrigin": "https://psf-website-test.103.73.102.158.sslip.io",
+    "requiredPerformanceGate": {
+      "observedAt": "2026-10-30T12:54:49.577097+00:00",
+      "source": "65ed6391f13e0cc9927c8b2cede88ae7b2f1ecb6",
+      "tree": "6b66cb4cc4b9a7b6940bc1e905e09c8494fb780e",
+      "passed": true,
+      "attempts": [
+        {
+          "name": "performance-initial",
+          "passed": false,
+          "reason": "One /api/v1/platform/config proxy ECONNRESET produced HTTP500; original 12 reports retained."
+        },
+        {
+          "name": "performance-repeat",
+          "passed": true,
+          "unchangedAssertions": true,
+          "measurements": 12
+        }
+      ],
+      "investigation": {
+        "apiRestart": false,
+        "apiOom": false,
+        "idleIntervalConfigReads": 45,
+        "failedProbeReads": 0,
+        "productFixClaimed": false,
+        "remaining": "Watch for recurrence of the isolated transport reset; no threshold relaxed."
+      },
+      "rows": [
+        {
+          "url": "https://psf-website-test.103.73.102.158.sslip.io/",
+          "runs": 3,
+          "performanceMedian": 0.98,
+          "accessibilityMinimum": 1,
+          "seoMedian": 0.69,
+          "lcpMedianMs": 2248,
+          "tbtMedianMs": 7,
+          "consoleErrorsMinimumScore": 1
+        },
+        {
+          "url": "https://psf-website-test.103.73.102.158.sslip.io/articles/the-story-of-the-blown-up-generation-2",
+          "runs": 3,
+          "performanceMedian": 0.99,
+          "accessibilityMinimum": 1,
+          "seoMedian": 0.69,
+          "lcpMedianMs": 2013,
+          "tbtMedianMs": 7,
+          "consoleErrorsMinimumScore": 1
+        },
+        {
+          "url": "https://psf-website-test.103.73.102.158.sslip.io/global-watch",
+          "runs": 3,
+          "performanceMedian": 0.99,
+          "accessibilityMinimum": 1,
+          "seoMedian": 0.69,
+          "lcpMedianMs": 2018,
+          "tbtMedianMs": 62,
+          "consoleErrorsMinimumScore": 1
+        },
+        {
+          "url": "https://psf-website-test.103.73.102.158.sslip.io/topics/defence",
+          "runs": 3,
+          "performanceMedian": 0.99,
+          "accessibilityMinimum": 1,
+          "seoMedian": 0.69,
+          "lcpMedianMs": 1951,
+          "tbtMedianMs": 7,
+          "consoleErrorsMinimumScore": 1
+        }
+      ],
+      "payload": {
+        "checkedAt": "2026-10-30T12:39:02.190Z",
+        "passed": true,
+        "origin": "https://psf-website-test.103.73.102.158.sslip.io",
+        "checks": {
+          "articleJavaScript": {
+            "bytes": 168405,
+            "limitBytes": 170000,
+            "passed": true,
+            "legacyNomoduleExcluded": true,
+            "basis": "Document script references before interaction"
+          },
+          "globeGeometry": {
+            "bytes": 125919,
+            "limitBytes": 150000,
+            "passed": true
+          },
+          "initialHome": {
+            "geometryInlined": false,
+            "passed": true
+          }
+        },
+        "measurement": "Production HTTP resources compressed independently with gzip level9; initial modern-browser scripts. Local lab, not field INP/p75."
+      },
+      "indexingEnabled": false,
+      "fieldPerformanceClaimed": false
+    },
+    "nativeLoginAndMfaDirectUrlBoundary": true,
+    "separateDatabase": true,
+    "productionPrivateDataCopied": false,
+    "privateTestingGateRetained": true
+  },
+  "customDomain": {
+    "host": "staging.forumstrategic.com",
+    "dnsSaved": false,
+    "providerSession": "Safari redirected to Namecheap login; a fresh owner sign-in was requested",
+    "stagingTurnstile": {
+      "createdWithOwnerApproval": true,
+      "mode": "managed",
+      "allowedHostnames": [
+        "staging.forumstrategic.com"
+      ],
+      "preClearance": false,
+      "secret": "Encrypted staging API runtime only",
+      "publicKeyBuild": "Held until canonical staging is deployed",
+      "validHumanServerRoundtripAccepted": false
+    },
+    "lighthouseGuard": {
+      "ownerApprovalReceived": true,
+      "fixedResourceValidationReused": true,
+      "thresholdsChanged": false,
+      "localControllerAndEvidenceTests": 17
+    }
+  },
+  "remaining": [
+    "source CI/manual merges and staged promotion of the policy repair and approved audit guard",
+    "Namecheap sign-in, staging DNS persistence, canonical origins/private gate/TLS",
+    "custom-host twelve-run/payload and native Turnstile acceptance",
+    "final preservation checks and scoped temporary-helper cleanup"
+  ],
+  "limitations": [
+    "No instant warm-spare route switch is implemented. Retained-image rollback needs startup/health time and does not undo data changes.",
+    "The first transient proxy reset remains in the original report; no product fix is claimed for that isolated event.",
+    "Existing H24 historical expired mail failures and broader owner/provider/legal/offsite acceptance remain separate."
+  ],
+  "sourceCiFollowup": {
+    "firstFailedRuns": [
+      41066039800,
+      41066051408
+    ],
+    "reason": "An older SEO audit fixture omitted the now-required exact revision/full staging configuration; assertions unchanged.",
+    "newSourceAcceptance": "pending"
+  }
+}

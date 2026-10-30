@@ -1,8 +1,10 @@
 // Only the isolated staging release may run this gate. No credentials or optional consent.
 const config=JSON.parse(process.env.PSF_RELEASE_CONFIG||'{}');
 if(config.environment!=='staging')throw Error('Lighthouse gate requires staging');
-const origin=new URL(config.apps?.website?.url||'');
-if(origin.protocol!=='https:'||origin.username||origin.password||origin.pathname!=='/'||origin.search||origin.hash||origin.hostname==='forumstrategic.com'||origin.hostname.endsWith('.forumstrategic.com'))throw Error('An isolated HTTPS staging origin is required');
+// Reuse the approved exact-resource/custom-host guard; this never accepts production.
+const {planRelease}=require('../coolify/release.mjs');
+const plan=planRelease(config,process.env.RELEASE_SHA,process.env.RELEASE_BRANCH);
+const origin=new URL(plan.apps.find(app=>app.kind==='website').url);
 module.exports={ci:{
  collect:{numberOfRuns:3,url:['/','/articles/the-story-of-the-blown-up-generation-2','/topics/defence','/global-watch'].map(path=>origin.origin+path),settings:{formFactor:'mobile',throttlingMethod:'simulate',onlyCategories:['performance','accessibility','best-practices','seo'],chromeFlags:'--headless --disable-dev-shm-usage'}},
  assert:{assertions:{

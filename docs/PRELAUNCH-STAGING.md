@@ -31,3 +31,9 @@ Existing Coolify application deployments/history/health/logs remain the operatio
 Implementation, local verification, CI acceptance and live configuration are tracked separately in H35. This document is a plan until the evidence says otherwise.
 
 Public taxonomy and location directories remain readable because review/editorial tools use them; this does not grant access to private records. Privacy/contact and other current rights-request links remain available during pre-launch.
+
+## Owner-supplied launch film
+
+The main Coming soon homepage displays the supplied ten-second portrait film in full, without cropping. The original MP4 bytes are versioned under `frontend/public/brand/`; `prelaunch-film-verification-2026-10-30.json` records provenance and scoped local checks. A same-origin poster, text alternative and accessible bottom playback control preserve access when motion is reduced or playback fails. No video embed, tracking or new storage is added. Launch title/message fields describe the page; they do not rewrite text inside the film.
+
+The current pre-launch-aware four-image recovery archive is retained separately from the older full-site images. The latter predate Coming soon support and require an independent public gate before code rollback. These image archives do not constitute an instant warm spare or an offsite data backup.

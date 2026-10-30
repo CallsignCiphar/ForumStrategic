@@ -1,5 +1,10 @@
 import type {LaunchConfiguration} from '../../../shared/launch';
+import {ComingSoonFilm} from './ComingSoonFilm';
 import './prelaunch.css';
+
 export function ComingSoon({launch}:{launch:LaunchConfiguration}){
-  return <><section className="prelaunch-hero" aria-labelledby="launch-title"><p className="prelaunch-eyebrow"><span aria-hidden="true"/>Coming soon</p><h1 id="launch-title">{launch.title}</h1><p className="prelaunch-message">{launch.message}</p><a className="btn btn-primary prelaunch-follow" href="https://www.youtube.com/@pakistanstrategicforum" target="_blank" rel="noopener noreferrer">Follow PSF on YouTube <span aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span></a></section><section className="prelaunch-focus" aria-label="Our focus"><p>Defence &amp; security</p><p>Geopolitics</p><p>Research &amp; analysis</p></section></>;
+  return <section className="prelaunch-film" aria-labelledby="launch-title">
+    <div className="sr-only"><h1 id="launch-title">{launch.title}</h1><p>{launch.message}</p><p id="launch-film-description">Silent launch film. A new era of strategic thinking in Pakistan. Pakistan Strategic Forum is evolving into a smarter, more connected platform for serious strategic work. Bringing insights, analysis, and collaboration together in one place. Built for deeper thinking. Designed for greater impact. Pakistan Strategic Forum. Coming soon.</p></div>
+    <ComingSoonFilm/>
+  </section>;
 }

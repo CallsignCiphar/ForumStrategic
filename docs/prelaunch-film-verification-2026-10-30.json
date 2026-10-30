@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-10-30T14:55:15.136268+00:00",
+  "scope": "Owner-supplied film and optimized local UI presentation. A read-only configuration fixture supplies Coming soon; this is not live API or release acceptance.",
+  "asset": {
+    "source": "PSF-Coming-Soon-10s-portrait-v2.mp4 supplied by owner",
+    "path": "frontend/public/brand/psf-coming-soon-3fd95e43.mp4",
+    "bytes": 4851901,
+    "sha256": "3fd95e43d8eafc42609ef9a29a1e4944a6a202dd7e40b21c0c9bdf266f1f2281",
+    "durationSeconds": 10,
+    "width": 1080,
+    "height": 1920,
+    "videoCodec": "H.264",
+    "pixelFormat": "yuv420p",
+    "framesPerSecond": 30,
+    "audioStreams": 0,
+    "streamUnchanged": true
+  },
+  "poster": {
+    "path": "frontend/public/brand/psf-coming-soon-3fd95e43.jpg",
+    "bytes": 87671,
+    "sha256": "e78649b736f2054aca27853f8733c4d30eac3f62c94fb3e2fc53eba5915d7390",
+    "sourceTimestampSeconds": 8.5,
+    "width": 540,
+    "height": 960
+  },
+  "localVerification": {
+    "frontendOptimizedBuild": true,
+    "allFourAppTypechecks": true,
+    "unitChecksPassed": {
+      "typescript": 40,
+      "mjs": 21
+    },
+    "http": {
+      "filmRangeStatus": 206,
+      "contentType": "video/mp4",
+      "contentRange": "bytes 0-1023/4851901",
+      "responseBytes": 1024,
+      "posterStatus": 200,
+      "posterContentType": "image/jpeg"
+    },
+    "nativeBrowser": {
+      "geometry": [
+        {
+          "buttonBottom": 964,
+          "buttonHeight": 48,
+          "currentTime": 6.4632,
+          "documentHeight": 1024,
+          "documentWidth": 768,
+          "fit": "contain",
+          "height": 1024,
+          "paused": true,
+          "width": 768
+        },
+        {
+          "buttonBottom": 729.3125,
+          "buttonHeight": 48,
+          "currentTime": 6.4632,
+          "documentHeight": 812,
+          "documentWidth": 375,
+          "fit": "contain",
+          "height": 812,
+          "paused": true,
+          "width": 375
+        },
+        {
+          "buttonBottom": 485.3125,
+          "buttonHeight": 48,
+          "currentTime": 6.4632,
+          "documentHeight": 568,
+          "documentWidth": 320,
+          "fit": "contain",
+          "height": 568,
+          "paused": true,
+          "width": 320
+        },
+        {
+          "buttonBottom": 330,
+          "buttonHeight": 48,
+          "currentTime": 6.4632,
+          "documentHeight": 390,
+          "documentWidth": 844,
+          "fit": "contain",
+          "height": 390,
+          "paused": true,
+          "width": 844
+        }
+      ],
+      "visuallyInspected": [
+        [
+          1440,
+          900
+        ],
+        [
+          375,
+          812
+        ],
+        [
+          844,
+          390
+        ]
+      ],
+      "pauseTimePreservedAcrossResizes": 6.4632,
+      "keyboardReturnResumes": true,
+      "reducedMotion": {
+        "matches": true,
+        "paused": true,
+        "currentTime": 0,
+        "readyState": 0,
+        "loop": false,
+        "explicitPlayWorks": true
+      },
+      "missingAsset": {
+        "stillImageLoaded": true,
+        "videoHidden": true,
+        "retryRecoversWithoutNavigation": true
+      },
+      "saveData": "Implemented preference check; not emulated in browser",
+      "physicalDeviceAcceptance": false
+    },
+    "indexingEnabled": false,
+    "analyticsAdded": false,
+    "externalEmbedAdded": false
+  },
+  "releaseAcceptance": "Pending current-source CI and staged/live deployment; no runtime source acceptance inferred from this local fixture."
+}

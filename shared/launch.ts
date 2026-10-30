@@ -2,8 +2,8 @@
 export type LaunchConfiguration = {mode:'open'|'coming_soon';title:string;message:string};
 export const DEFAULT_LAUNCH:LaunchConfiguration = {
   mode:'open',
-  title:'A new chapter in strategic thinking.',
-  message:'We are preparing a new home for Pakistan Strategic Forum. Independent analysis, original research and informed perspectives on the issues shaping our world.',
+  title:'A new era of strategic thinking in Pakistan.',
+  message:'Pakistan Strategic Forum is evolving into a smarter, more connected platform for serious strategic work. Bringing insights, analysis, and collaboration together in one place.',
 };
 // One mapping keeps essential documents, their content and share images in sync.
 const essentialDocuments=new Map<string,string>([

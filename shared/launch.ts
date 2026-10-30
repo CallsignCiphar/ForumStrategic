@@ -12,6 +12,6 @@ export function prelaunchPageAllowed(path:string){
 export function prelaunchFeed(path:string){return /^\/(?:rss\.xml|sitemap\.xml|research\/(?:robots\.txt|sitemap\.xml))$/.test(path);}
 /** Only public publication reads and new public signup are closed. Protected workspace checks still run. */
 export function prelaunchApiBlocked(path:string){
-  if(/^\/v1\/pages\/(?:branding|navigation|footer|contact|privacy|terms|cookies|disclaimer|copyright|contributor-agreement|editorial-policy|corrections|maintenance|not-found|gone|server-error|verification)$/.test(path))return false;
+  if(/^\/v1\/pages\/(?:branding|navigation|footer|contact|privacy|terms|cookies|disclaimer|copyright|contributor-agreement|editorial-policy|corrections|peer-review|maintenance|not-found|gone|server-error|verification)$/.test(path))return false;
   return path==='/v1/newsletter'||/^\/v1\/(?:articles|reports|research|navigation|authors|search|newsroom|coverage|atlas|globe|videos|social|feeds|sitemap|pages|redirects|home|browse|discovery|featured|most-read|share)(?:\/|$)/.test(path)||/^\/v1\/auth\/signup(?:\/|$)/.test(path);
 }

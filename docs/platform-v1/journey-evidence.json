@@ -1364,7 +1364,7 @@
     },
     {
       "path": "tests/platform-ci.mts",
-      "sha256": "d39c96a4ad94e15c12b7083d1cc2e9e734097b5d2e7f89def034c6eccbb77d6e"
+      "sha256": "5abfa1d028c8f7eb7b4887025ab83d956fb07b18220e8a7a64a2a15cd6dd13ba"
     },
     {
       "path": "tests/platform-evidence.test.mjs",
@@ -2064,7 +2064,7 @@
     },
     {
       "path": "deploy/lighthouse/lighthouserc.cjs",
-      "sha256": "d5c4d2feaa4b33e43ed8dab7e862ee1732c0e387bfea6a5aa54ac0769f710bb6"
+      "sha256": "6c8c79545f228e272ac942b1d80eed05f3f955fecbd3f54a2e66aec810e10c66"
     },
     {
       "path": "docs/LEGAL-COMPLIANCE.md",
@@ -2076,7 +2076,7 @@
     },
     {
       "path": "docs/STATUS.md",
-      "sha256": "2260c5d37112873382eb9b1677f1e19885fda6efbfc99ac38256baf976459179"
+      "sha256": "03a100526a40b7654ee985ace94c9d8245e02279a52c5bda9796b6e6f7f752ed"
     },
     {
       "path": "frontend/src/app/(auth)/layout.tsx",
@@ -2260,7 +2260,7 @@
     },
     {
       "path": "tests/platform-launch-hardening.test.ts",
-      "sha256": "6ee1a723dab07a302626181ef04a97a143fcef8af7096b31221f582aec8a137d"
+      "sha256": "c6446f32cbf1a1d10ba36e5d83ebb8e9c72f48baec06f15723d7d114a7c3a95d"
     },
     {
       "path": "tests/platform-operations-api.mts",
@@ -2456,7 +2456,11 @@
     },
     {
       "path": "shared/launch.ts",
-      "sha256": "77a4dc20ec74cee47bc83b725f193e69591fbcd8e5d3c5cf2dfe382774853b41"
+      "sha256": "870be59a721e80ac576d77465f88210a248ed1ef12d6cb4ff777c69f3f95b1fa"
+    },
+    {
+      "path": "tests/coolify-release.test.mjs",
+      "sha256": "42e848e23f812d2232c16838070c74bd35351e41717ca73ce9be76ba4c9d41c0"
     }
   ],
   "evidence": [
@@ -2766,7 +2770,7 @@
     },
     {
       "path": "docs/STATUS.md",
-      "sha256": "2260c5d37112873382eb9b1677f1e19885fda6efbfc99ac38256baf976459179"
+      "sha256": "03a100526a40b7654ee985ace94c9d8245e02279a52c5bda9796b6e6f7f752ed"
     },
     {
       "path": "docs/RELEASE.md",
@@ -3023,6 +3027,10 @@
     {
       "path": "docs/prelaunch-verification-2026-10-30.json",
       "sha256": "ba86e06d13af92a48306bff07e0c93e87a5927f54f7bb6fdccbcd6d0603bd825"
+    },
+    {
+      "path": "docs/prelaunch-rollout-2026-10-30.json",
+      "sha256": "f1f1f62f83381a3618b69da75dadd4f9b97e9b883c34c89fb36cbe6322f64bf5"
     }
   ],
   "privacy": "Historical local journey evidence contains no credentials, personal identities or raw telemetry. The separate legacy-production email checkpoint includes only public PSF mailbox addresses, configuration booleans and hashes of private proof; no recipient address, email content, key or raw headers. No new observatory collection or schedule. New mail-review evidence contains no recipients, subjects, bodies, links, provider IDs or raw errors. Existing staff reasons remain in the private append-only audit; this manifest contains only bounded metadata. No new scheduled collection.",
@@ -3361,5 +3369,12 @@
     "freshUntil": "2026-10-31T11:00:07.968711+00:00",
     "evidence": "docs/prelaunch-verification-2026-10-30.json"
   },
-  "reviewedDigest": "d138a3fb8ee10b26cce433a53c43df60fb7d8e221084751074a05f61360c7194"
+  "prelaunchRollout": {
+    "receipt": "docs/prelaunch-rollout-2026-10-30.json",
+    "productionSource": "1b963912b121c0d0595a805b8ca79f31b73ca1e4",
+    "mode": "coming_soon",
+    "status": "partial",
+    "scope": "Actual technical rollout is separate from full journeys; peer-review policy repair, custom DNS/provider and final checks remain pending. Historical journey times/statuses are unchanged."
+  },
+  "reviewedDigest": "5e44e9d604e32d13239a8e37f9573fe234c8e502dc9428a0ee80446d3852ca3a"
 }

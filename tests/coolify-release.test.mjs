@@ -55,3 +55,33 @@ test('custom staging fails before mutation unless production configuration and a
  const mock=customRemote(plan);await assert.rejects(deployPlan(plan,mock.request,{productionCookieProbe:async()=>false}),/production_runtime_cookie_isolation_unverified/);assert.ok(mock.calls.every(c=>c.method==='GET'));
  const accepted=customRemote(plan);await preflight(plan,accepted.request,{productionCookieProbe:async()=>true});assert.ok(accepted.calls.every(c=>c.method==='GET'));
 });
+
+
+import {createRequire} from 'node:module';
+const require=createRequire(import.meta.url);
+function lighthouseConfig(value,revision=sha,branch='staging'){
+ const keys=['PSF_RELEASE_CONFIG','RELEASE_SHA','RELEASE_BRANCH'],previous=Object.fromEntries(keys.map(key=>[key,process.env[key]])),path=require.resolve('../deploy/lighthouse/lighthouserc.cjs');
+ try{Object.assign(process.env,{PSF_RELEASE_CONFIG:JSON.stringify(value),RELEASE_SHA:revision,RELEASE_BRANCH:branch});delete require.cache[path];return require(path).ci;}
+ finally{delete require.cache[path];for(const key of keys){if(previous[key]===undefined)delete process.env[key];else process.env[key]=previous[key];}}
+}
+test('Lighthouse accepts the fixed isolated staging host with all twelve measurements and unchanged assertions',()=>{
+ const legacy=lighthouseConfig(config()),custom=lighthouseConfig(customConfig());
+ assert.equal(custom.collect.numberOfRuns,3);assert.equal(custom.collect.url.length,4);
+ assert.deepEqual(custom.collect.url,['/','/articles/the-story-of-the-blown-up-generation-2','/topics/defence','/global-watch'].map(path=>'https://staging.forumstrategic.com'+path));
+ assert.deepEqual(custom.assert,legacy.assert);assert.deepEqual(custom.collect.settings,legacy.collect.settings);
+ const expected={
+  'categories:performance':['error',{minScore:0.9,aggregationMethod:'median'}],
+  'categories:accessibility':['error',{minScore:1,aggregationMethod:'pessimistic'}],
+  'first-contentful-paint':['error',{maxNumericValue:1800,aggregationMethod:'median'}],
+  'largest-contentful-paint':['error',{maxNumericValue:2500,aggregationMethod:'median'}],
+  'cumulative-layout-shift':['error',{maxNumericValue:0.1,aggregationMethod:'pessimistic'}],
+  'total-blocking-time':['error',{maxNumericValue:200,aggregationMethod:'median'}],
+  'errors-in-console':['error',{minScore:1,aggregationMethod:'pessimistic'}],
+  ...Object.fromEntries(['document-title','meta-description','http-status-code','link-text','crawlable-anchors','robots-txt','canonical','hreflang','image-alt'].map(id=>[id,['error',{minScore:1,aggregationMethod:'pessimistic'}]])),
+ };
+ assert.deepEqual(custom.assert.assertions,expected);
+});
+test('Lighthouse rejects production, arbitrary parent-domain hosts, mismatched isolated resources and moving refs',()=>{
+ for(const change of [c=>c.environment='production',c=>c.apps.website.url='https://www.forumstrategic.com',c=>c.apps.website.url='https://other.forumstrategic.com',c=>c.apps.api.uuid='ctj9wg3yas0wrrlvdzswzk6y',c=>c.environmentId=5,c=>c.databaseResourceUuid='gjdyw0mjswzgn2ddrx7rynw2']){const value=customConfig();change(value);assert.throws(()=>lighthouseConfig(value));}
+ assert.throws(()=>lighthouseConfig(customConfig(),'main'));assert.throws(()=>lighthouseConfig(customConfig(),sha,'main'));
+});

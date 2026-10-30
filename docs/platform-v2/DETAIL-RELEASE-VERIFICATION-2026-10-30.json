@@ -1,0 +1,725 @@
+{
+  "schemaVersion": 1,
+  "projectId": "psf",
+  "observedAt": "2026-10-30T00:02:08.935685+00:00",
+  "authority": "Exact-source executed CI and manual expected-head merges; ordered native Coolify controller; isolated cold-mobile measurements; public HTTPS/browser and root-private recovery/preservation receipts",
+  "confidence": "high",
+  "passed": true,
+  "productionCommit": "e3e1e37078909872c3b68bad4b977044a07bf2a9",
+  "stagingBranchCommit": "ed29b4064f5d7fb53bfaef1f54f418fc6ccc4413",
+  "stagingDeployedCommit": "cd75d31d9576a204e6fd2c3b272b3a2acb0d1f88",
+  "featureCommit": "cd75d31d9576a204e6fd2c3b272b3a2acb0d1f88",
+  "acceptedGitTree": "d4fbec2017fa5ebd56b586b8d54bcebb709278b6",
+  "sameTreeVerified": true,
+  "changes": [
+    "Immediate checkbox/select filtering, explicit all-off state, native dates, URL/history synchronization and mobile sheet behavior",
+    "Visible bounded coverage refresh after eligible publication/correction/withdrawal, public-only revision and retained camera",
+    "Container-based globe sizing and scoped responsive spacing/table/sharing/status/analytics repairs",
+    "Early existing hero-asset discovery, request-local article reads and stable first-visit consent rendering",
+    "Normal same-origin authentication for contextual ad/policy GETs; consent, authority and measurement controls retained"
+  ],
+  "runtimeFiles": [
+    {
+      "path": "backend/contracts/src/index.ts",
+      "sha256": "156751ae2f57fa3ad3e533e01b02b114d31323cb73ec03e4668f3b4426822f09"
+    },
+    {
+      "path": "backend/src/server/coverage.ts",
+      "sha256": "d6082cabfc8d6b7076bdaf8f9635581d1bd12e4e6bc0551aa1662dd2e3e196f5"
+    },
+    {
+      "path": "frontend/src/components/coverage/CoverageFilters.tsx",
+      "sha256": "0bdbf1cdf899efadad303cc733587d2fc3dd89ca2fe1e710646ea6c3e152430b"
+    },
+    {
+      "path": "frontend/src/components/coverage/CoverageExplorer.tsx",
+      "sha256": "dc14530448945137e61dec8723a0778760c9b509b5d52b9b29c7492e3d140eac"
+    },
+    {
+      "path": "frontend/src/components/coverage/CoverageDrawer.tsx",
+      "sha256": "d4264db3faeb7cd8e9f01081a01d6d218f2b856ef61931e420dd1d1e93f38594"
+    },
+    {
+      "path": "frontend/src/components/coverage/useCoverageRefresh.ts",
+      "sha256": "296b461e62ae53521e2bc715849685c9032794440eb3e5b880e820b03cb532a3"
+    },
+    {
+      "path": "frontend/src/components/atlas/Globe.tsx",
+      "sha256": "3791fda87905be79fb26fa96f2e8f18530a5cd3a0040a84076e0c136986c991a"
+    },
+    {
+      "path": "frontend/src/components/atlas/globe-layout.ts",
+      "sha256": "0cd8750c9150e360b452f04e450c8df97acdfc7247678fbfae0116bb388d2f63"
+    },
+    {
+      "path": "frontend/src/components/home/CoveragePreview.tsx",
+      "sha256": "f2d22f9096fca013cbbc828a1a851625406917d3bb3cdf57cacb23d8e18bb106"
+    },
+    {
+      "path": "frontend/src/components/CookieConsent.tsx",
+      "sha256": "fc6bc28083130fa2b0a4a47e148417e1c4111d525462d6a97031a4e0d776e0d8"
+    },
+    {
+      "path": "frontend/src/components/PublicationShell.tsx",
+      "sha256": "ef61fc8c65d7d9459ef694edcd367225434f740aec47f18275b2d5c635e7fa22"
+    },
+    {
+      "path": "frontend/src/components/PublicAd.tsx",
+      "sha256": "19eb13ed2b695b31e5194a4657e44276c99a45ee44e525439530482c2227a054"
+    },
+    {
+      "path": "frontend/src/components/workspace/AnalyticsDashboard.tsx",
+      "sha256": "2b9a69c073b408c32168d8d58023599a0ad128c98d3188ae7f69a380c5e89979"
+    }
+  ],
+  "localVerification": {
+    "report": "DETAIL-VERIFICATION-2026-10-30.json",
+    "followups": [
+      "DETAIL-PERFORMANCE-FOLLOWUP-2026-10-30.json",
+      "DETAIL-AD-TRANSPORT-2026-10-30.json"
+    ],
+    "distinctApiSuites": 81,
+    "allFourBuildsAndTypes": true,
+    "coverageAssertions": 116,
+    "actualPublicationLifecycleAssertions": 38,
+    "uiSeoReaderUnits": 39,
+    "localPublicPages": 473,
+    "seoStates": 487,
+    "seoAssertions": 9456,
+    "originalArchiveArticles": 421,
+    "originalMediaAssets": 885,
+    "tenOriginalTableFingerprintsPreserved": true,
+    "fixturesCleaned": true,
+    "historicalReportsBytePreserved": true
+  },
+  "ci": {
+    "feature": [
+      {
+        "event": "push",
+        "run": 40968266048,
+        "conclusion": "success",
+        "jobs": 6,
+        "runner": 21
+      },
+      {
+        "event": "pull_request",
+        "run": 40968468932,
+        "conclusion": "success",
+        "jobs": 6,
+        "runner": 21
+      }
+    ],
+    "staging": [
+      {
+        "event": "push",
+        "run": 40969899626,
+        "conclusion": "success",
+        "jobs": 6,
+        "runner": 21
+      },
+      {
+        "event": "pull_request",
+        "run": 40969906908,
+        "conclusion": "success",
+        "jobs": 6,
+        "runner": 21
+      }
+    ],
+    "main": {
+      "passed": true,
+      "branch": "main",
+      "sha": "e3e1e37078909872c3b68bad4b977044a07bf2a9",
+      "run": 40974134423,
+      "jobs": 6,
+      "approvedRunner": 21,
+      "observedAt": "2026-10-29T23:40:00.532903+00:00"
+    },
+    "rejectedAttempt": {
+      "run": 40969906908,
+      "attempt": 1,
+      "verifyJob": 123783782210,
+      "conclusion": "failure",
+      "diagnostic": "Observed soft-memory pressure and runner broker transport errors; partial successful log output was not accepted. The normal rerun executed all six jobs successfully before merge.",
+      "gateWaived": false
+    },
+    "mergeGuards": [
+      {
+        "schemaVersion": 1,
+        "mergePermitted": true,
+        "repository": "yaseenayub97/ForumStrategic",
+        "pullRequest": 30,
+        "head": "1b290d9c0f057b0f0144aa595cdb11210f3eeda1",
+        "base": "a0baea7113b641f239ec46446edfcd8fdbf75764",
+        "baseBranch": "staging",
+        "ciRuns": [
+          {
+            "event": "push",
+            "run": 40954348511,
+            "conclusion": "success",
+            "jobs": 6,
+            "runner": 21
+          },
+          {
+            "event": "pull_request",
+            "run": 40954416167,
+            "conclusion": "success",
+            "jobs": 6,
+            "runner": 21
+          }
+        ],
+        "observedAt": "2026-10-29T21:17:27.857Z",
+        "nativeBranchProtection": false,
+        "scope": "Read-only manual preflight. Caller must pass this expected head to the merge API and review the diff. GitHub Free does not enforce this process."
+      },
+      {
+        "schemaVersion": 1,
+        "mergePermitted": true,
+        "repository": "yaseenayub97/ForumStrategic",
+        "pullRequest": 32,
+        "head": "252e446cbb20d01c8412bd258e9fe0ef05492401",
+        "base": "186c2dacb64bdcacbfd08492f01df40147e659c4",
+        "baseBranch": "staging",
+        "ciRuns": [
+          {
+            "event": "push",
+            "run": 40963278550,
+            "conclusion": "success",
+            "jobs": 6,
+            "runner": 21
+          },
+          {
+            "event": "pull_request",
+            "run": 40963318969,
+            "conclusion": "success",
+            "jobs": 6,
+            "runner": 21
+          }
+        ],
+        "observedAt": "2026-10-29T22:17:38.451Z",
+        "nativeBranchProtection": false,
+        "scope": "Read-only manual preflight. Caller must pass this expected head to the merge API and review the diff. GitHub Free does not enforce this process."
+      },
+      {
+        "schemaVersion": 1,
+        "mergePermitted": true,
+        "repository": "yaseenayub97/ForumStrategic",
+        "pullRequest": 33,
+        "head": "cd75d31d9576a204e6fd2c3b272b3a2acb0d1f88",
+        "base": "70d964d7434567d394838ce2d2451dd0d807f02b",
+        "baseBranch": "staging",
+        "ciRuns": [
+          {
+            "event": "push",
+            "run": 40968266048,
+            "conclusion": "success",
+            "jobs": 6,
+            "runner": 21
+          },
+          {
+            "event": "pull_request",
+            "run": 40968468932,
+            "conclusion": "success",
+            "jobs": 6,
+            "runner": 21
+          }
+        ],
+        "observedAt": "2026-10-29T22:58:48.673Z",
+        "nativeBranchProtection": false,
+        "scope": "Read-only manual preflight. Caller must pass this expected head to the merge API and review the diff. GitHub Free does not enforce this process."
+      },
+      {
+        "schemaVersion": 1,
+        "mergePermitted": true,
+        "repository": "yaseenayub97/ForumStrategic",
+        "pullRequest": 31,
+        "head": "ed29b4064f5d7fb53bfaef1f54f418fc6ccc4413",
+        "base": "41e7c2eafa709926a3f221eae0441623bf672756",
+        "baseBranch": "main",
+        "ciRuns": [
+          {
+            "event": "push",
+            "run": 40969899626,
+            "conclusion": "success",
+            "jobs": 6,
+            "runner": 21
+          },
+          {
+            "event": "pull_request",
+            "run": 40969906908,
+            "conclusion": "success",
+            "jobs": 6,
+            "runner": 21
+          }
+        ],
+        "observedAt": "2026-10-29T23:34:46.963Z",
+        "nativeBranchProtection": false,
+        "scope": "Read-only manual preflight. Caller must pass this expected head to the merge API and review the diff. GitHub Free does not enforce this process."
+      }
+    ],
+    "nativeBranchEnforcement": false,
+    "freePrivateOwnerPolicy": "AGENTS.md H31"
+  },
+  "deployments": {
+    "staging": [
+      {
+        "kind": "api",
+        "deployment": "hlkcbaslgnqtqhgnhqhsrpxy",
+        "commit": "cd75d31d9576a204e6fd2c3b272b3a2acb0d1f88"
+      },
+      {
+        "kind": "portal",
+        "deployment": "oycarr9qqwmiuazwflscidun",
+        "commit": "cd75d31d9576a204e6fd2c3b272b3a2acb0d1f88"
+      },
+      {
+        "kind": "cms",
+        "deployment": "5jswx36gyyuhipbsmxh0d1vj",
+        "commit": "cd75d31d9576a204e6fd2c3b272b3a2acb0d1f88"
+      },
+      {
+        "kind": "website",
+        "deployment": "ddalcq5pmivij1quyoiaomrg",
+        "commit": "cd75d31d9576a204e6fd2c3b272b3a2acb0d1f88"
+      }
+    ],
+    "production": [
+      {
+        "kind": "api",
+        "deployment": "zfdxyecnhe3womdt81dfkvh2",
+        "commit": "e3e1e37078909872c3b68bad4b977044a07bf2a9"
+      },
+      {
+        "kind": "portal",
+        "deployment": "nbs32ydzhymtyddwf60heklc",
+        "commit": "e3e1e37078909872c3b68bad4b977044a07bf2a9"
+      },
+      {
+        "kind": "cms",
+        "deployment": "91ncg8d9jhsvogv7bywfqted",
+        "commit": "e3e1e37078909872c3b68bad4b977044a07bf2a9"
+      },
+      {
+        "kind": "website",
+        "deployment": "pkmqhibxh1qmgtkrptv24zbl",
+        "commit": "e3e1e37078909872c3b68bad4b977044a07bf2a9"
+      }
+    ]
+  },
+  "configuration": {
+    "bothEnvironmentsPreserved": true,
+    "productionDatabaseAndVolumesPreserved": true,
+    "sessionProviderAndMfaSecretsPreserved": true,
+    "allowIndexing": false,
+    "showPreview": false,
+    "automaticDeployment": false,
+    "externalCoolifyApiEnabled": false,
+    "transport": "Unmodified release.mjs with bounded native SSH/PHP compatibility adapter; valid-TLS application checks; not an automated psf-release event"
+  },
+  "http": {
+    "staging": {
+      "observedAt": "2026-10-29T23:29:52.890746+00:00",
+      "environment": "staging",
+      "passed": true,
+      "originalArticles": 421,
+      "uniqueAssets": 885,
+      "websitePages": 441,
+      "privateApiDenials": 3,
+      "privateWebsiteRedirects": 5,
+      "coveragePublicRevision": true,
+      "automaticFilterCopyAndNoApplyButton": true,
+      "indexing": false,
+      "failures": [],
+      "productionDataChanged": false,
+      "scope": "Real valid-TLS read-only original article/API/media and public page requests plus anonymous boundaries; no account, article, mail or card-scan test mutations."
+    },
+    "production": {
+      "observedAt": "2026-10-29T23:57:31.178183+00:00",
+      "environment": "production",
+      "passed": true,
+      "originalArticles": 421,
+      "uniqueAssets": 885,
+      "websitePages": 441,
+      "privateApiDenials": 3,
+      "privateWebsiteRedirects": 5,
+      "coveragePublicRevision": true,
+      "automaticFilterCopyAndNoApplyButton": true,
+      "indexing": false,
+      "failures": [],
+      "productionDataChanged": false,
+      "scope": "Real valid-TLS read-only original article/API/media and public page requests plus anonymous boundaries; no account, article, mail or card-scan test mutations."
+    }
+  },
+  "nativeProductionBrowser": {
+    "schemaVersion": 1,
+    "observedAt": "2026-10-29T23:59:32.810Z",
+    "environment": "production",
+    "source": "e3e1e37078909872c3b68bad4b977044a07bf2a9",
+    "passed": true,
+    "authority": "Actual CUA checkbox, navigation, refresh, dialog and viewport actions plus rendered DOM geometry and inspected screenshots",
+    "liveNewsroomCheckboxCounts": [
+      4,
+      0,
+      4
+    ],
+    "mobileNewsroomCheckboxCounts": [
+      4,
+      0,
+      4
+    ],
+    "applyButtonCount": 0,
+    "mobileSheetStaysOpenWhileApplying": true,
+    "mobileDoneOnlyCloses": true,
+    "manualRefreshRetainsPausedControl": true,
+    "mobileViewport": {
+      "width": 375,
+      "height": 812,
+      "scrollWidth": 375,
+      "canvasWidth": 341,
+      "canvasHeight": 485
+    },
+    "homepageDesktopAndPhoneInspected": true,
+    "policyControlsReady": true,
+    "consoleErrors": [],
+    "screenshots": [
+      "124-live-desktop-instant-filters",
+      "125-live-phone-immediate-uncheck",
+      "126-live-phone-globe",
+      "127-live-home-desktop",
+      "128-live-home-phone"
+    ],
+    "limits": "Scoped real public desktop/phone checks. Physical-device, assistive, provider, new credentials and final legal declarations are separate."
+  },
+  "allEightAppHealth": {
+    "observedAt": "2026-10-29T23:55:30.247697+00:00",
+    "passed": true,
+    "apps": [
+      {
+        "environment": "staging",
+        "kind": "api",
+        "commit": "cd75d31d9576a204e6fd2c3b272b3a2acb0d1f88",
+        "health": "healthy"
+      },
+      {
+        "environment": "staging",
+        "kind": "portal",
+        "commit": "cd75d31d9576a204e6fd2c3b272b3a2acb0d1f88",
+        "health": "healthy"
+      },
+      {
+        "environment": "staging",
+        "kind": "cms",
+        "commit": "cd75d31d9576a204e6fd2c3b272b3a2acb0d1f88",
+        "health": "healthy"
+      },
+      {
+        "environment": "staging",
+        "kind": "website",
+        "commit": "cd75d31d9576a204e6fd2c3b272b3a2acb0d1f88",
+        "health": "healthy"
+      },
+      {
+        "environment": "production",
+        "kind": "api",
+        "commit": "e3e1e37078909872c3b68bad4b977044a07bf2a9",
+        "health": "healthy"
+      },
+      {
+        "environment": "production",
+        "kind": "portal",
+        "commit": "e3e1e37078909872c3b68bad4b977044a07bf2a9",
+        "health": "healthy"
+      },
+      {
+        "environment": "production",
+        "kind": "cms",
+        "commit": "e3e1e37078909872c3b68bad4b977044a07bf2a9",
+        "health": "healthy"
+      },
+      {
+        "environment": "production",
+        "kind": "website",
+        "commit": "e3e1e37078909872c3b68bad4b977044a07bf2a9",
+        "health": "healthy"
+      }
+    ]
+  },
+  "stagingPerformance": {
+    "schemaVersion": 1,
+    "observedAt": "2026-10-29T23:23:02.127488+00:00",
+    "environment": "isolated staging",
+    "source": "cd75d31d9576a204e6fd2c3b272b3a2acb0d1f88",
+    "measurements": 12,
+    "lighthouseVersions": [
+      "12.6.1"
+    ],
+    "normalBasicAuthentication": true,
+    "disableStorageReset": false,
+    "consentNotPreaccepted": true,
+    "assertionsAndThresholdsUnchanged": true,
+    "routes": [
+      {
+        "path": "/",
+        "runs": 3,
+        "performance": 0.99,
+        "accessibility": 1,
+        "bestPractices": 1,
+        "seo": 0.69,
+        "fcpMs": 1302.0101,
+        "lcpMs": 1902.0101,
+        "tbtMs": 12,
+        "cls": 0,
+        "console": 1,
+        "technicalSeo": true,
+        "passed": true
+      },
+      {
+        "path": "/topics/defence",
+        "runs": 3,
+        "performance": 0.99,
+        "accessibility": 1,
+        "bestPractices": 1,
+        "seo": 0.69,
+        "fcpMs": 1463.8355999999999,
+        "lcpMs": 1996.8826,
+        "tbtMs": 6.5,
+        "cls": 0,
+        "console": 1,
+        "technicalSeo": true,
+        "passed": true
+      },
+      {
+        "path": "/articles/the-story-of-the-blown-up-generation-2",
+        "runs": 3,
+        "performance": 0.99,
+        "accessibility": 1,
+        "bestPractices": 1,
+        "seo": 0.69,
+        "fcpMs": 1433.0228,
+        "lcpMs": 2033.0228,
+        "tbtMs": 14,
+        "cls": 0,
+        "console": 1,
+        "technicalSeo": true,
+        "passed": true
+      },
+      {
+        "path": "/global-watch",
+        "runs": 3,
+        "performance": 0.98,
+        "accessibility": 1,
+        "bestPractices": 1,
+        "seo": 0.69,
+        "fcpMs": 1584.1341,
+        "lcpMs": 2036.2613999999999,
+        "tbtMs": 102.5,
+        "cls": 0,
+        "console": 1,
+        "technicalSeo": true,
+        "passed": true
+      }
+    ],
+    "payloadBudget": {
+      "checkedAt": "2026-10-29T23:11:38.600Z",
+      "passed": true,
+      "origin": "https://psf-website-test.103.73.102.158.sslip.io",
+      "checks": {
+        "articleJavaScript": {
+          "bytes": 162954,
+          "limitBytes": 170000,
+          "passed": true,
+          "legacyNomoduleExcluded": true,
+          "basis": "Document script references before interaction"
+        },
+        "globeGeometry": {
+          "bytes": 125919,
+          "limitBytes": 150000,
+          "passed": true
+        },
+        "initialHome": {
+          "geometryInlined": false,
+          "passed": true
+        }
+      },
+      "measurement": "Production HTTP resources compressed independently with gzip level9; initial modern-browser scripts. Local lab, not field INP/p75."
+    },
+    "passed": true,
+    "indexing": false,
+    "fieldPerformanceOrInpClaim": false
+  },
+  "preservation": {
+    "observedAt": "2026-10-29T23:51:21.114181+00:00",
+    "passed": true,
+    "originalArchiveRows": 421,
+    "originalRowsPreserved": true,
+    "originalCredentialMfaRoleConfigurationPreserved": true,
+    "originalFilesPreserved": 3222,
+    "additionalFiles": 0,
+    "additionalRows": {
+      "posts": 0,
+      "users": 0,
+      "profiles": 0,
+      "user_roles": 0,
+      "platform_roles": 0,
+      "platform_role_grants": 0,
+      "platform_settings": 0,
+      "globe_settings": 0,
+      "site_pages": 0,
+      "site_page_revisions": 0,
+      "newsroom_posts": 0
+    },
+    "migrationsUnchanged": true,
+    "workersHealthyOrRunning": 15,
+    "operationsHttp": 503,
+    "operationsQueues": {
+      "failed_mail": 2,
+      "delayed_mail": 0,
+      "delayed_scans": 0,
+      "late_publications": 0
+    },
+    "historicalEmailFailuresPreserved": true,
+    "mailSentReplayedDeletedOrAcknowledged": false
+  },
+  "recovery": {
+    "observedAt": "2026-10-29T23:26:34.435989+00:00",
+    "passed": true,
+    "previousCommit": "41e7c2eafa709926a3f221eae0441623bf672756",
+    "archiveRows": 421,
+    "stableTables": 11,
+    "files": 3222,
+    "migrations": "66",
+    "encryptedCheckpoint": "/root/backups/psf/pre-v1-20261029T232612Z-detail.tar.gz.enc",
+    "checkpointSha256": "153b08aed5af480a6ae022c0c9ae82a5794366efe028404ea1c05aa73c32f1fc",
+    "checkpointBytes": 362166896,
+    "previousImages": 4,
+    "previousImagesSha256": "34eaaf4584e64a4eb6107eeeb4016cc3ee11d2252e8907f316d2010eec194db7",
+    "guardedApiResumed": true,
+    "encryptedRoundTripAndFileHashes": true,
+    "networkIsolatedScratchRestore": true,
+    "restoredCredentialRoleArticleConfigurationFingerprints": true,
+    "leastPrivilegeAndAuditAppendOnly": true,
+    "scratchRemoved": true,
+    "productionDataRestored": false,
+    "offsiteOrPitrAccepted": false
+  },
+  "earlierCheckpointRetained": {
+    "observedAt": "2026-10-29T21:43:37.862661+00:00",
+    "passed": true,
+    "previousCommit": "41e7c2eafa709926a3f221eae0441623bf672756",
+    "archiveRows": 421,
+    "stableTables": 11,
+    "files": 3222,
+    "migrations": "66",
+    "encryptedCheckpoint": "/root/backups/psf/pre-v1-20261029T214315Z-detail.tar.gz.enc",
+    "checkpointSha256": "0145122a639f202c943aa825086f9eb3adce396190a114e627bbfaa8ccd12168",
+    "checkpointBytes": 362166896,
+    "previousImages": 4,
+    "previousImagesSha256": "675a286e2dca1ffb431053033f05801dec4f76be1d355bdb98223aaed00cacf7",
+    "guardedApiResumed": true,
+    "encryptedRoundTripAndFileHashes": true,
+    "networkIsolatedScratchRestore": true,
+    "restoredCredentialRoleArticleConfigurationFingerprints": true,
+    "leastPrivilegeAndAuditAppendOnly": true,
+    "scratchRemoved": true,
+    "productionDataRestored": false,
+    "offsiteOrPitrAccepted": false
+  },
+  "ciRuntimeRecovery": {
+    "memorySoftLimit": {
+      "observedAt": "2026-10-29T23:23:09.071467+00:00",
+      "scope": "runtime-only soft limit within approved 4GiB hard cap",
+      "before": {
+        "memory.high": "3221225472",
+        "memory.max": "4294967296",
+        "memory.swap.max": "0",
+        "cpu.max": "200000 100000",
+        "pids.max": "2048"
+      },
+      "after": {
+        "memory.high": "3758096384",
+        "memory.max": "4294967296",
+        "memory.swap.max": "0",
+        "cpu.max": "200000 100000",
+        "pids.max": "2048"
+      },
+      "hostMemAvailableBefore": 5324963840
+    },
+    "idleListener": {
+      "observedAt": "2026-10-29T23:28:23.930800+00:00",
+      "action": "Reconnect existing idle CI listener after broker transport errors",
+      "noWorkerBeforeRestart": true,
+      "productionDockerRestarted": false,
+      "ciDockerRestarted": false
+    },
+    "workflowControllerHardLimitsAndIsolationChanged": false,
+    "scope": "Runtime-only 3.5GiB soft pressure limit within the unchanged approved 4GiB hard cap, 2 CPUs, zero swap; provisioned 3GiB default remains in source"
+  },
+  "operations": {
+    "requiredWorkersHealthyOrRunning": 15,
+    "http": 503,
+    "queues": {
+      "failed_mail": 2,
+      "delayed_mail": 0,
+      "delayed_scans": 0,
+      "late_publications": 0
+    },
+    "reason": "Two pre-existing expired email failures remain H24 deliberate Super Admin review",
+    "emailsReplayedAcknowledgedDeletedOrSentByQa": false
+  },
+  "cleanup": {
+    "vps": {
+      "observedAt": "2026-10-29T23:58:11.725694+00:00",
+      "passed": true,
+      "source": "e3e1e37078909872c3b68bad4b977044a07bf2a9",
+      "coolifyTemporaryHelpersRemoved": 2,
+      "rootTemporaryFilesRemoved": [
+        "node",
+        "node-version",
+        "release.mjs",
+        "driver.mjs",
+        "native.php",
+        "backup.py",
+        "capture_guard.py",
+        "recovery.py",
+        "restore-grants.sql",
+        "staging-access.json",
+        "accepted.json"
+      ],
+      "handoffFilesRemoved": 20,
+      "handoffDirectoryRemoved": true,
+      "encryptedCheckpointsRetained": 2,
+      "matchingPrivateKeysRetained": true,
+      "previousImageArchivesRetained": true,
+      "baselinesAndSanitizedReceiptsRetained": true,
+      "productionDataChanged": false,
+      "otherProjectsChanged": false
+    },
+    "ownedLocalQaAppProcessesStopped": 5,
+    "localQaPortsClosed": [
+      3001,
+      3002,
+      3003,
+      4000,
+      4011
+    ],
+    "localDatabaseContainersStopped": false,
+    "ownedChromeQaTabsClosed": 2,
+    "explicitViewportOverridesReset": true,
+    "verifiedLiveGlobalWatchTabRetained": true
+  },
+  "helperSha256": {
+    "release.mjs": "6ec68f9c2d4d9c6a504b4ff49bf855f1522ba656b6924d7f79d873aa843bf344",
+    "driver.mjs": "a2d62c85887062f8abeb7da32d721329d8c723a7c4dd81c13c333d1ff469cdef",
+    "native.php": "c6828c178bef2495d21900079a946c107d101c603a4a66e1635536dd732f5b0c",
+    "backup.py": "2d3c8c97377a5f4aa0e712b0d6aa1533209e146b1175fb2735542ceff88ee9ca",
+    "capture_guard.py": "f3ba90fe4a8f1761f2906880c3f8a0c17589058aaa60ba22fcde919850350aac",
+    "recovery.py": "0e56fc00d6c19af6a6cd2628e8321da13b7f3df8e95cbf945770cb11115fee63"
+  },
+  "privateJournal": "reviews/v2-detail-audit-2026-10-29/release-2026-10-30",
+  "limits": [
+    "Scoped technical UI/source/release acceptance, not a bug-free or whole-platform human launch declaration",
+    "Native fullscreen, physical devices, assistive technology, final credential/legal declarations and real provider acceptance retain separate scopes",
+    "Twelve cold mobile lab audits are not field INP/p75 measurements; noindex deliberately leaves aggregate SEO at69",
+    "Same-VPS encrypted recovery is not offsite protection or PITR",
+    "Historical journey/provider/runtime observations retain their own dates; this receipt is not an ongoing synthetic monitor"
+  ]
+}

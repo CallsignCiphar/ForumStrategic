@@ -83,6 +83,30 @@
       "cause": "The already-essential page key was absent from the API pre-launch allowlist.",
       "repair": "This branch permits only pages/peer-review and tests all essential policies on the optimized coming-soon API/website.",
       "deployed": false
+    },
+    "previewImageIssue": {
+      "probes": [
+        {
+          "path": "/opengraph-image?60fa9182d0b21db0",
+          "status": 307,
+          "contentType": null,
+          "location": "https://www.forumstrategic.com/"
+        },
+        {
+          "path": "/share/page/privacy",
+          "status": 307,
+          "contentType": null,
+          "location": "https://www.forumstrategic.com/"
+        },
+        {
+          "path": "/share/page/peer-review",
+          "status": 307,
+          "contentType": null,
+          "location": "https://www.forumstrategic.com/"
+        }
+      ],
+      "repair": "One essential-document mapping allows only static branding and retained public policy share images; publication share routes stay closed.",
+      "deployed": false
     }
   },
   "cookieIsolation": {
@@ -270,5 +294,13 @@
     "No instant warm-spare route switch is implemented. Retained-image rollback needs startup/health time and does not undo data changes.",
     "The first transient proxy reset remains in the original report; no product fix is claimed for that isolated event.",
     "Existing H24 historical expired mail failures and broader owner/provider/legal/offsite acceptance remain separate."
-  ]
+  ],
+  "sourceCiFollowup": {
+    "firstFailedRuns": [
+      41066039800,
+      41066051408
+    ],
+    "reason": "An older SEO audit fixture omitted the now-required exact revision/full staging configuration; assertions unchanged.",
+    "newSourceAcceptance": "pending"
+  }
 }

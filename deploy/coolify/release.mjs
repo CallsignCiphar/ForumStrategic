@@ -1,5 +1,7 @@
 /** Guarded Coolify release: exact commit, all-resource preflight, ordered rollout. */
 import {pathToFileURL} from 'node:url';
+const PRODUCTION_API={uuid:'ctj9wg3yas0wrrlvdzswzk6y',environmentId:5};
+const CUSTOM_STAGE={environmentId:8,database:'9gytisnljyqg1vrlc4yquwgf',api:'rnv5ewtujkr7qihjgdkfz0kw',portal:'cf3bhjr5tkcrbshs9ftsxpe2',cms:'upbuhgs707wjovfi9eojh8vh',website:'7qf1rk5i9vz96ir8bfczpf0n'};
 const REPOSITORY='yaseenayub97/ForumStrategic',ORDER=['api','portal','cms','website'];
 const requireValue=(value,code)=>{if(!value)throw new Error(code);};
 const origin=value=>{const u=new URL(value);requireValue(u.protocol==='https:'&&!u.username&&!u.password&&!u.search&&!u.hash&&u.pathname==='/','https_origin_required');return u.origin;};
@@ -18,8 +20,10 @@ export function planRelease(config,sha,branch){
   const app=config.apps?.[kind];requireValue(app&&/^[a-zA-Z0-9]{8,64}$/.test(app.uuid),'application_uuid_required');
   const url=origin(app.url),host=new URL(url).hostname;
   if(config.environment==='production')requireValue(host===({api:'api',portal:'portal',cms:'cms',website:'www'}[kind])+'.forumstrategic.com','production_domain_mismatch');
-  // A separate DNS suffix keeps production Domain cookies off staging entirely.
-  else requireValue(host!=='forumstrategic.com'&&!host.endsWith('.forumstrategic.com')&&!host.endsWith('.localhost')&&host!=='localhost','isolated_staging_domain_required');
+  // The owner-approved custom website is restricted to the already isolated environment.
+  else if(kind==='website'&&host==='staging.forumstrategic.com'){
+   requireValue(config.environmentId===CUSTOM_STAGE.environmentId&&config.databaseResourceUuid===CUSTOM_STAGE.database&&ORDER.every(k=>config.apps?.[k]?.uuid===CUSTOM_STAGE[k]),'custom_staging_resource_mismatch');
+  }else requireValue(host!=='forumstrategic.com'&&!host.endsWith('.forumstrategic.com')&&!host.endsWith('.localhost')&&host!=='localhost','isolated_staging_domain_required');
   return{kind,uuid:app.uuid,url};
  });
  requireValue(new Set([config.databaseResourceUuid,...apps.map(a=>a.uuid)]).size===5&&new Set(apps.map(a=>a.url)).size===4,'duplicate_resource');
@@ -27,7 +31,20 @@ export function planRelease(config,sha,branch){
 }
 function envValue(rows,key){const found=rows.filter(r=>r.key===key&&!r.is_preview);requireValue(found.length>0,'missing_env_'+key);requireValue(found.every(r=>typeof r.value==='string'&&r.value===found[0].value),'ambiguous_env_'+key);return found[0].value;}
 const repo=value=>(value||'').replace(/^git@github\.com:/,'').replace(/^https:\/\/github\.com\//,'').replace(/\.git$/,'');
-export async function preflight(plan,request){
+async function productionCookieProbe(){
+ const response=await fetch('https://api.forumstrategic.com/v1/health',{cache:'no-store',redirect:'error',signal:AbortSignal.timeout(5000)});
+ if(!response.ok)return false;
+ const body=await response.json();return body.ok===true&&body.authentication?.hostOnlyCookie===true;
+}
+export async function preflight(plan,request,options={}){
+ if(plan.environment==='staging'&&plan.apps.some(app=>app.url==='https://staging.forumstrategic.com')){
+  const state=await request('GET','/applications/'+PRODUCTION_API.uuid);
+  requireValue(state.uuid===PRODUCTION_API.uuid&&Number(state.environment_id)===PRODUCTION_API.environmentId&&repo(state.git_repository)===REPOSITORY&&state.git_branch==='main','production_cookie_resource_mismatch');
+  const rows=await request('GET','/applications/'+PRODUCTION_API.uuid+'/envs');
+  requireValue(Array.isArray(rows)&&envValue(rows,'COOKIE_DOMAIN')===''&&rows.some(row=>row.key==='COOKIE_DOMAIN'&&!row.is_preview&&row.is_runtime),'production_host_only_cookies_required');
+  requireValue(await (options.productionCookieProbe||productionCookieProbe)(),'production_runtime_cookie_isolation_unverified');
+ }
+
  const database=await request('GET','/databases/'+plan.databaseResourceUuid);
  requireValue(database.uuid===plan.databaseResourceUuid&&Number(database.environment_id)===plan.environmentId,'database_resource_environment_mismatch');
  requireValue(['postgres',plan.database].includes(database.postgres_db),'database_resource_name_mismatch');
@@ -57,8 +74,9 @@ export async function preflight(plan,request){
    requireValue(envValue(rows,'ARTICLES_DIR')==='/app/articles'&&envValue(rows,'MEDIA_DIR')==='/app/media','data_path_mismatch');
    requireValue(envValue(rows,'OPS_HEALTH_TOKEN').length>=32,'monitor_required');
    requireValue(!!envValue(rows,'CLAMD_HOST'),'scanner_required');
+   requireValue(envValue(rows,'COOKIE_DOMAIN')==='',plan.environment+'_host_only_cookies_required');
+   requireValue(rows.some(row=>row.key==='COOKIE_DOMAIN'&&!row.is_preview&&row.is_runtime),'runtime_cookie_scope_required');
    if(plan.environment==='staging'){
-    requireValue(envValue(rows,'COOKIE_DOMAIN')==='','staging_host_only_cookies_required');
     requireValue(!rows.some(r=>r.key==='RESEND_API_KEY'&&r.value),'staging_live_mail_forbidden');
     requireValue(/^smtp:\/\/(mailpit|psf-staging-mailpit):1025\/?$/.test(envValue(rows,'SMTP_URL')),'staging_mail_catcher_required');
    }
@@ -70,7 +88,7 @@ export async function preflight(plan,request){
  return records;
 }
 export async function deployPlan(plan,request,options={}){
- const previous=await preflight(plan,request),finished=[];options.preflight?.(previous);
+ const previous=await preflight(plan,request,options),finished=[];options.preflight?.(previous);
  const sleep=options.sleep||((ms)=>new Promise(r=>setTimeout(r,ms)));
  for(const app of plan.apps){
   await request('PATCH','/applications/'+app.uuid,{git_commit_sha:plan.sha,is_auto_deploy_enabled:false});

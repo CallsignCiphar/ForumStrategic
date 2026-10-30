@@ -14,7 +14,7 @@ const descriptions: Record<ConsentCategory, {label:string; description:string}> 
   video: {label:"Video", description:"Allow YouTube videos using youtube-nocookie.com. YouTube receives your IP address and browser details when a player loads."},
 };
 
-export function ConsentProvider({children,version:initialVersion=CONSENT_VERSION,measurementDisabled=false,initialRecord=null}:{children:React.ReactNode;version?:string;measurementDisabled?:boolean;initialRecord?:ConsentRecord|null}) {
+export function ConsentProvider({children,version:initialVersion=CONSENT_VERSION,measurementDisabled=false,initialRecord=null,showInitialPrompt=true}:{children:React.ReactNode;version?:string;measurementDisabled?:boolean;initialRecord?:ConsentRecord|null;showInitialPrompt?:boolean}) {
   const [version,setVersion]=useState(initialVersion);
   const [record,setRecord]=useState<ConsentRecord|null>(initialRecord),[ready,setReady]=useState(false),[settings,setSettings]=useState(false),[error,setError]=useState(""),[notice,setNotice]=useState("");
   const channel=useRef<BroadcastChannel|null>(null),blocked=useRef(false),bannerRef=useRef<HTMLElement>(null),errorRef=useRef<HTMLParagraphElement>(null),trigger=useRef<HTMLElement|null>(null);
@@ -45,7 +45,7 @@ export function ConsentProvider({children,version:initialVersion=CONSENT_VERSION
     const measure=()=>root.style.setProperty("--consent-height",`${el.getBoundingClientRect().height}px`);
     measure();const observer=new ResizeObserver(measure);observer.observe(el);
     return()=>{observer.disconnect();root.style.removeProperty("--consent-height");};
-  },[ready,record,error]);
+  },[ready,record,error,showInitialPrompt]);
   useEffect(()=>{if(error)errorRef.current?.focus();},[error,settings]);
   useEffect(()=>{if(ready&&!record?.analytics){try{if(document.cookie.split(";").some(s=>s.trim().startsWith("psf_vid=")))document.cookie=`psf_vid=; Path=/; Max-Age=0; SameSite=Lax${location.protocol==="https:"?"; Secure":""}`;}catch{}}},[ready,record]);
 
@@ -67,7 +67,7 @@ export function ConsentProvider({children,version:initialVersion=CONSENT_VERSION
   return <ConsentContext.Provider value={{ready,record,allowed,allow,open,measurementDisabled}}>
     {children}
     <p className="sr-only" role="status" aria-live="polite">{notice}</p>
-    {!record&&<section ref={bannerRef} className="cookie-banner" aria-label="Cookie consent" aria-busy={!ready}>
+    {showInitialPrompt&&!record&&<section ref={bannerRef} className="cookie-banner" aria-label="Cookie consent" aria-busy={!ready}>
       <div className="container cookie-banner-inner">
         <p>We use essential cookies to run PSF. Optional analytics and external media stay off until you allow them. <Link href="/cookies">Cookie Policy</Link></p>
         {error&&!settings&&<p ref={errorRef} className="cookie-error" role="alert" tabIndex={-1}>{error}</p>}

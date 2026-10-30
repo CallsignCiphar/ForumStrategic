@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "scope": "Local pre-launch visibility and fixed-resource custom staging preparation; no deployment acceptance inferred",
+  "observedAt": "2026-10-30T11:00:07.968711+00:00",
+  "freshUntil": "2026-10-31T11:00:07.968711+00:00",
+  "authority": "Production-build local disposable PostgreSQL tests, native CUA browser observations, controller unit tests and four-app build/typecheck logs",
+  "productionChanged": false,
+  "dnsChanged": false,
+  "indexingEnabled": false,
+  "automaticDeploymentEnabled": false,
+  "ownerDecision": {
+    "staging": "Separate isolated test system; no production private-data import",
+    "controllerChange": "Owner directs professional secure best practice in response to the specific fixed-resource/controller approval request"
+  },
+  "localVerification": {
+    "passed": true,
+    "freshDatabaseAssertions": 140,
+    "renderedPublicTemplates": 22,
+    "documentBodyAssertions": 541,
+    "migrations": 66,
+    "secondMigrationRunUnchanged": true,
+    "fourAppBuilds": true,
+    "fourAppTypechecks": true,
+    "controllerTests": 10,
+    "responsive": [
+      {
+        "buttonHeight": 48,
+        "documentWidth": 1425,
+        "h1": "A new chapter in strategic thinking.",
+        "height": 900,
+        "imageComplete": true,
+        "mainCount": 1,
+        "width": 1440
+      },
+      {
+        "buttonHeight": 48,
+        "documentWidth": 768,
+        "h1": "A new chapter in strategic thinking.",
+        "height": 1024,
+        "imageComplete": true,
+        "mainCount": 1,
+        "width": 768
+      },
+      {
+        "buttonHeight": 48,
+        "documentWidth": 360,
+        "h1": "A new chapter in strategic thinking.",
+        "height": 844,
+        "imageComplete": true,
+        "mainCount": 1,
+        "width": 375
+      },
+      {
+        "buttonHeight": 48,
+        "documentWidth": 305,
+        "h1": "A new chapter in strategic thinking.",
+        "height": 740,
+        "imageComplete": true,
+        "mainCount": 1,
+        "width": 320
+      }
+    ],
+    "keyboardSkipToMain": true,
+    "nativeBrowserErrors": 0,
+    "originalLocalDatabaseReset": false,
+    "liveEmailSent": false
+  },
+  "launchSemantics": {
+    "default": "open unless INITIAL_LAUNCH_MODE=coming_soon and no saved setting exists",
+    "savedSettingWins": true,
+    "authorization": "existing Super Admin + settings.manage + MFA + CSRF + locked current authority + version conflict + append-only change reason",
+    "publicHomepageStatus": 200,
+    "publicationDeepLinks": 307,
+    "publicationFeedsWhenClosed": 503,
+    "privateWorkspaceSamples": [
+      "/admin/settings?tab=launch",
+      "/admin/global-watch?view=status",
+      "/portal/reviews"
+    ],
+    "essentialRoutes": [
+      "staff sign-in and protected workspaces",
+      "existing reset/invitation/account links",
+      "public card verification",
+      "policy and contact pages",
+      "newsletter confirmation/unsubscribe API",
+      "signed provider feedback",
+      "newsletter confirmation/unsubscribe status landing page"
+    ],
+    "directoryReads": "public taxonomy/topics/locations remain available for workspace controls",
+    "openingDoesNot": [
+      "deploy code",
+      "copy a database",
+      "enable indexing",
+      "enable automatic releases"
+    ]
+  },
+  "remaining": [
+    "exact source push/PR CI on runner21 and manual merges",
+    "ordered isolated staging and production acceptance",
+    "production host-only cookie change and legacy session invalidation",
+    "custom staging DNS, TLS, origins and testing gate verification",
+    "timestamped final preservation/recovery receipts"
+  ],
+  "limitations": [
+    "local builds used installed Node20; required source CI uses pinned Node22",
+    "native sizes are viewport tests, not physical-device or assistive-technology acceptance",
+    "a retained-image rollback needs startup/health time and does not undo migrations or data changes",
+    "public file URLs for already published assets are not a new private-content security boundary"
+  ]
+}

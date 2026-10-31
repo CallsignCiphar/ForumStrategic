@@ -1,0 +1,1411 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-10-30T17:27:38.483471+00:00",
+  "scope": "Supplied launch film is live on the main domain; the complete isolated test platform is live behind its testing gate at staging.forumstrategic.com. DNS, TLS, data/auth isolation and real staging Turnstile acceptance pass. The custom-domain mobile LCP release gate remains unaccepted; this is not approval to open production.",
+  "production": {
+    "environment": "production",
+    "commit": "2b69804407c2fb3ae590d786b316a118e32ff9df",
+    "previous": [
+      {
+        "kind": "api",
+        "uuid": "ctj9wg3yas0wrrlvdzswzk6y",
+        "previousCommit": "1b963912b121c0d0595a805b8ca79f31b73ca1e4"
+      },
+      {
+        "kind": "portal",
+        "uuid": "knfnf11jvvb1zjahqvfwraoh",
+        "previousCommit": "1b963912b121c0d0595a805b8ca79f31b73ca1e4"
+      },
+      {
+        "kind": "cms",
+        "uuid": "7q5upg6kbk7co30qwz1ufbvj",
+        "previousCommit": "1b963912b121c0d0595a805b8ca79f31b73ca1e4"
+      },
+      {
+        "kind": "website",
+        "uuid": "xmi5kr2gqlnho6cunn3antor",
+        "previousCommit": "1b963912b121c0d0595a805b8ca79f31b73ca1e4"
+      }
+    ],
+    "finished": [
+      {
+        "kind": "api",
+        "deployment": "165y3iwuhd9kspi6ipthibzk",
+        "commit": "2b69804407c2fb3ae590d786b316a118e32ff9df"
+      },
+      {
+        "kind": "portal",
+        "deployment": "gayauyhbinmwozv00j3bq5fx",
+        "commit": "2b69804407c2fb3ae590d786b316a118e32ff9df"
+      },
+      {
+        "kind": "cms",
+        "deployment": "wpkt3qofokeejhbgg70s48sl",
+        "commit": "2b69804407c2fb3ae590d786b316a118e32ff9df"
+      },
+      {
+        "kind": "website",
+        "deployment": "krgt63yskw7kpuii2w8ezmkz",
+        "commit": "2b69804407c2fb3ae590d786b316a118e32ff9df"
+      }
+    ],
+    "observedAt": "2026-10-30T16:23:56.309Z",
+    "images": [
+      {
+        "kind": "api",
+        "container": "bca544bd69d9d38a0f39f10f9c305f0fbb63c2c28900aeebe7361a29ac273aaf",
+        "image": "sha256:0f42d5a46ea6d5af2d790c89031ea593c872b8335a9f1b26c7e8c8fbea2c24df"
+      },
+      {
+        "kind": "portal",
+        "container": "de483fb04c0828689736a1f166655fa129b89ce8dd019e7f08a21ad43d235e8b",
+        "image": "sha256:ae2a74a44b29b32e026530c5153cf231b502709791a70e23513fbfba05f40240"
+      },
+      {
+        "kind": "cms",
+        "container": "df19f89abc536714d2260b0eaed72b4b944e738fe8c62aec38f36b0789e21ba2",
+        "image": "sha256:53b297b481da7d92dd74500af1b3d1506f55bbc0450b2ed94d0f01c7531f1eee"
+      },
+      {
+        "kind": "website",
+        "container": "2581b136f3ee75c1650897bd38734335bb4eaceaccc6f21aac75e6f832168b7b",
+        "image": "sha256:7d92d5029e4004530a31b4b68b84a6e952bfa07deeea678d5dce31efa836369d"
+      }
+    ],
+    "configurationPreserved": true,
+    "indexing": false,
+    "preview": false,
+    "automaticDeployment": false,
+    "externalCoolifyApi": false,
+    "transport": "Unmodified release.mjs with bounded native compatibility adapter; valid-TLS application checks",
+    "mode": "coming_soon",
+    "publicSite": "https://www.forumstrategic.com",
+    "httpVerification": {
+      "passed": true,
+      "observedAt": "2026-10-30T16:26:54.623Z",
+      "source": "2b69804407c2fb3ae590d786b316a118e32ff9df",
+      "rows": [
+        {
+          "origin": "https://www.forumstrategic.com",
+          "path": "/",
+          "status": 200,
+          "location": null
+        },
+        {
+          "origin": "https://forumstrategic.com",
+          "path": "/",
+          "status": 308,
+          "location": "https://www.forumstrategic.com/"
+        },
+        {
+          "origin": "https://www.forumstrategic.com",
+          "path": "/articles/the-story-of-the-blown-up-generation-2",
+          "status": 307,
+          "location": "https://www.forumstrategic.com/"
+        },
+        {
+          "origin": "https://www.forumstrategic.com",
+          "path": "/global-watch",
+          "status": 307,
+          "location": "https://www.forumstrategic.com/"
+        },
+        {
+          "origin": "https://www.forumstrategic.com",
+          "path": "/latest",
+          "status": 307,
+          "location": "https://www.forumstrategic.com/"
+        },
+        {
+          "origin": "https://www.forumstrategic.com",
+          "path": "/join",
+          "status": 307,
+          "location": "https://www.forumstrategic.com/"
+        },
+        {
+          "origin": "https://www.forumstrategic.com",
+          "path": "/research",
+          "status": 307,
+          "location": "https://www.forumstrategic.com/"
+        },
+        {
+          "origin": "https://www.forumstrategic.com",
+          "path": "/topics/defence",
+          "status": 307,
+          "location": "https://www.forumstrategic.com/"
+        },
+        {
+          "origin": "https://www.forumstrategic.com",
+          "path": "/videos",
+          "status": 307,
+          "location": "https://www.forumstrategic.com/"
+        },
+        {
+          "origin": "https://www.forumstrategic.com",
+          "path": "/about",
+          "status": 307,
+          "location": "https://www.forumstrategic.com/"
+        },
+        {
+          "origin": "https://www.forumstrategic.com",
+          "path": "/newsroom",
+          "status": 307,
+          "location": "https://www.forumstrategic.com/"
+        },
+        {
+          "origin": "https://www.forumstrategic.com",
+          "path": "/rss.xml",
+          "status": 503,
+          "location": null
+        },
+        {
+          "origin": "https://www.forumstrategic.com",
+          "path": "/sitemap.xml",
+          "status": 503,
+          "location": null
+        },
+        {
+          "origin": "https://www.forumstrategic.com",
+          "path": "/privacy",
+          "status": 200,
+          "location": null
+        },
+        {
+          "origin": "https://www.forumstrategic.com",
+          "path": "/terms",
+          "status": 200,
+          "location": null
+        },
+        {
+          "origin": "https://www.forumstrategic.com",
+          "path": "/cookies",
+          "status": 200,
+          "location": null
+        },
+        {
+          "origin": "https://www.forumstrategic.com",
+          "path": "/disclaimer",
+          "status": 200,
+          "location": null
+        },
+        {
+          "origin": "https://www.forumstrategic.com",
+          "path": "/contributor-agreement",
+          "status": 200,
+          "location": null
+        },
+        {
+          "origin": "https://www.forumstrategic.com",
+          "path": "/copyright",
+          "status": 200,
+          "location": null
+        },
+        {
+          "origin": "https://www.forumstrategic.com",
+          "path": "/contact",
+          "status": 200,
+          "location": null
+        },
+        {
+          "origin": "https://www.forumstrategic.com",
+          "path": "/editorial-policy",
+          "status": 200,
+          "location": null
+        },
+        {
+          "origin": "https://www.forumstrategic.com",
+          "path": "/corrections",
+          "status": 200,
+          "location": null
+        },
+        {
+          "origin": "https://www.forumstrategic.com",
+          "path": "/research/peer-review",
+          "status": 200,
+          "location": null
+        },
+        {
+          "origin": "https://www.forumstrategic.com",
+          "path": "/sign-in",
+          "status": 200,
+          "location": null
+        },
+        {
+          "origin": "https://www.forumstrategic.com",
+          "path": "/forgot-password",
+          "status": 200,
+          "location": null
+        },
+        {
+          "origin": "https://www.forumstrategic.com",
+          "path": "/reset-password",
+          "status": 200,
+          "location": null
+        },
+        {
+          "origin": "https://www.forumstrategic.com",
+          "path": "/set-password",
+          "status": 200,
+          "location": null
+        },
+        {
+          "origin": "https://www.forumstrategic.com",
+          "path": "/newsletter",
+          "status": 200,
+          "location": null
+        },
+        {
+          "origin": "https://www.forumstrategic.com",
+          "path": "/admin/settings?tab=launch",
+          "status": 307,
+          "location": "/sign-in?next=%2Fadmin%2Fsettings%3Ftab%3Dlaunch"
+        },
+        {
+          "origin": "https://www.forumstrategic.com",
+          "path": "/admin/id-cards",
+          "status": 307,
+          "location": "/sign-in?next=%2Fadmin%2Fid-cards"
+        },
+        {
+          "origin": "https://www.forumstrategic.com",
+          "path": "/portal/reviews",
+          "status": 307,
+          "location": "/sign-in?next=%2Fportal%2Freviews"
+        },
+        {
+          "origin": "https://www.forumstrategic.com",
+          "path": "/portal/submissions",
+          "status": 307,
+          "location": "/sign-in?next=%2Fportal%2Fsubmissions"
+        },
+        {
+          "origin": "https://www.forumstrategic.com",
+          "path": "/verify/not-a-real-token",
+          "status": 404,
+          "location": null
+        },
+        {
+          "origin": "https://www.forumstrategic.com",
+          "path": "/opengraph-image",
+          "status": 200,
+          "location": null
+        },
+        {
+          "origin": "https://www.forumstrategic.com",
+          "path": "/share/page/privacy",
+          "status": 200,
+          "location": null
+        },
+        {
+          "origin": "https://www.forumstrategic.com",
+          "path": "/share/page/peer-review",
+          "status": 200,
+          "location": null
+        },
+        {
+          "path": "/brand/psf-coming-soon-3fd95e43.mp4",
+          "status": 206,
+          "rangeBytes": 1024
+        },
+        {
+          "origin": "https://www.forumstrategic.com",
+          "path": "/brand/psf-coming-soon-3fd95e43.mp4",
+          "status": 200,
+          "location": null
+        },
+        {
+          "origin": "https://www.forumstrategic.com",
+          "path": "/brand/psf-coming-soon-3fd95e43.jpg",
+          "status": 200,
+          "location": null
+        },
+        {
+          "origin": "https://www.forumstrategic.com",
+          "path": "/robots.txt",
+          "status": 200,
+          "location": null
+        },
+        {
+          "origin": "https://api.forumstrategic.com",
+          "path": "/v1/health",
+          "status": 200,
+          "location": null
+        },
+        {
+          "origin": "https://api.forumstrategic.com",
+          "path": "/v1/platform/config",
+          "status": 200,
+          "location": null
+        },
+        {
+          "origin": "https://api.forumstrategic.com",
+          "path": "/v1/articles",
+          "status": 503,
+          "location": null
+        },
+        {
+          "origin": "https://api.forumstrategic.com",
+          "path": "/v1/search?q=Pakistan",
+          "status": 503,
+          "location": null
+        },
+        {
+          "origin": "https://api.forumstrategic.com",
+          "path": "/v1/coverage",
+          "status": 503,
+          "location": null
+        },
+        {
+          "origin": "https://api.forumstrategic.com",
+          "path": "/v1/admin/users",
+          "status": 401,
+          "location": null
+        },
+        {
+          "origin": "https://api.forumstrategic.com",
+          "path": "/v1/admin/settings",
+          "status": 401,
+          "location": null
+        },
+        {
+          "origin": "https://api.forumstrategic.com",
+          "path": "/v1/admin/id-cards",
+          "status": 401,
+          "location": null
+        },
+        {
+          "origin": "https://api.forumstrategic.com",
+          "path": "/v1/cms/posts",
+          "status": 401,
+          "location": null
+        },
+        {
+          "origin": "https://www.forumstrategic.com",
+          "path": "/api/v1/auth/signup/start",
+          "method": "POST",
+          "status": 503
+        },
+        {
+          "origin": "https://www.forumstrategic.com",
+          "path": "/api/v1/newsletter",
+          "method": "POST",
+          "status": 503
+        },
+        {
+          "path": "/api/v1/auth/forgot",
+          "method": "POST",
+          "status": 400,
+          "missingChallengeDenied": true,
+          "mailSent": false
+        }
+      ],
+      "articles": 421,
+      "hostOnlyCookie": true,
+      "mode": "coming_soon",
+      "indexing": false,
+      "liveAccountLoginOrPasswordChanged": false,
+      "liveEmailSent": false
+    },
+    "nativeResponsive": {
+      "passed": true,
+      "layouts": [
+        {
+          "buttonBottom": 964,
+          "buttonHeight": 48,
+          "documentHeight": 1024,
+          "documentWidth": 768,
+          "fit": "contain",
+          "height": 1024,
+          "paused": true,
+          "time": 3.2078,
+          "width": 768
+        },
+        {
+          "buttonBottom": 729.3125,
+          "buttonHeight": 48,
+          "documentHeight": 812,
+          "documentWidth": 375,
+          "fit": "contain",
+          "height": 812,
+          "paused": true,
+          "time": 3.2078,
+          "width": 375
+        },
+        {
+          "buttonBottom": 485.3125,
+          "buttonHeight": 48,
+          "documentHeight": 568,
+          "documentWidth": 320,
+          "fit": "contain",
+          "height": 568,
+          "paused": true,
+          "time": 3.2078,
+          "width": 320
+        },
+        {
+          "buttonBottom": 330,
+          "buttonHeight": 48,
+          "documentHeight": 390,
+          "documentWidth": 844,
+          "fit": "contain",
+          "height": 390,
+          "paused": true,
+          "time": 3.2078,
+          "width": 844
+        },
+        {
+          "buttonBottom": 840,
+          "buttonHeight": 48,
+          "documentHeight": 900,
+          "documentWidth": 1440,
+          "fit": "contain",
+          "height": 900,
+          "paused": true,
+          "time": 3.2078,
+          "width": 1440
+        }
+      ],
+      "pausedFramePreservedAcrossResizes": true,
+      "keyboardEnterResumed": true,
+      "visuallyInspectedWidths": [
+        1440,
+        375
+      ],
+      "localReducedMotionAndErrorRetryEvidence": "prelaunch-film-verification-2026-10-30.json"
+    }
+  },
+  "staging": {
+    "environment": "staging",
+    "commit": "52a71612789c45a873e0b7d4d207c68534f9a37b",
+    "previous": [
+      {
+        "kind": "api",
+        "uuid": "rnv5ewtujkr7qihjgdkfz0kw",
+        "previousCommit": "65ed6391f13e0cc9927c8b2cede88ae7b2f1ecb6"
+      },
+      {
+        "kind": "portal",
+        "uuid": "cf3bhjr5tkcrbshs9ftsxpe2",
+        "previousCommit": "65ed6391f13e0cc9927c8b2cede88ae7b2f1ecb6"
+      },
+      {
+        "kind": "cms",
+        "uuid": "upbuhgs707wjovfi9eojh8vh",
+        "previousCommit": "65ed6391f13e0cc9927c8b2cede88ae7b2f1ecb6"
+      },
+      {
+        "kind": "website",
+        "uuid": "7qf1rk5i9vz96ir8bfczpf0n",
+        "previousCommit": "65ed6391f13e0cc9927c8b2cede88ae7b2f1ecb6"
+      }
+    ],
+    "finished": [
+      {
+        "kind": "api",
+        "deployment": "pezl1ln9pfb8utbwkzlyoj5i",
+        "commit": "52a71612789c45a873e0b7d4d207c68534f9a37b"
+      },
+      {
+        "kind": "portal",
+        "deployment": "6ap7txmi8gqwepjtduyjcwbi",
+        "commit": "52a71612789c45a873e0b7d4d207c68534f9a37b"
+      },
+      {
+        "kind": "cms",
+        "deployment": "inm3f5wtk8dbdbpwmvenbhkd",
+        "commit": "52a71612789c45a873e0b7d4d207c68534f9a37b"
+      },
+      {
+        "kind": "website",
+        "deployment": "pema2fdlx2trxf4vohtzyzwh",
+        "commit": "52a71612789c45a873e0b7d4d207c68534f9a37b"
+      }
+    ],
+    "observedAt": "2026-10-30T17:02:59.425Z",
+    "images": [
+      {
+        "kind": "api",
+        "container": "6547d0456fdebf41859f290c48218636dbbb0ac25d25f119d340f3efab624aab",
+        "image": "sha256:7f7f079e8a09b30670b8800e5988a98de8046331885926f93e323019e87a0ac5"
+      },
+      {
+        "kind": "portal",
+        "container": "c96e3eb36c6258f99d2aa317185ad59f5f1aa39f6407420cfbd9a14e50d7b4f5",
+        "image": "sha256:d44d6cadee0fd64a7be9a7bf1f3922a0ac1d611d2415f2ef8cf4b390e4ab4202"
+      },
+      {
+        "kind": "cms",
+        "container": "2e8de30003e2abd1c51bc3fcfd95122c690c52710846f990928b728f15c485a2",
+        "image": "sha256:ccd75edba35b9dc2f1c4f5796e58ff6d2bf4d3e6314dfe8eda8e3ea683d39e18"
+      },
+      {
+        "kind": "website",
+        "container": "332169777c1694d5215955723cd04ba6ce627eb38039b7d9e75d5088b8506b88",
+        "image": "sha256:5b943397117300ea39f9c780564aa2201573874a98f5a98d2999b9c540da6bc2"
+      }
+    ],
+    "configurationPreserved": true,
+    "indexing": false,
+    "preview": false,
+    "automaticDeployment": false,
+    "externalCoolifyApi": false,
+    "transport": "Read-only same-source acceptance after certificate issuance; no additional deployment queued",
+    "mode": "open",
+    "currentSite": "https://staging.forumstrategic.com",
+    "privateTestingGate": true,
+    "separateDatabase": true,
+    "archiveCrawl": {
+      "passed": true,
+      "observedAt": "2026-10-30T17:10:16.954Z",
+      "source": "52a71612789c45a873e0b7d4d207c68534f9a37b",
+      "articles": 421,
+      "pages": 421,
+      "redirects": 421,
+      "assetCount": 885,
+      "indexing": false,
+      "scope": "Read-only isolated staging public archive/pages/assets/legacy redirects; no production/private data or write flow."
+    },
+    "legacyRedirectImport": {
+      "passed": true,
+      "observedAt": "2026-10-30T15:46:47.174825+00:00",
+      "scope": "Staging-only public legacy mappings through the existing audited idempotent importer",
+      "planned": 421,
+      "added": 421,
+      "existingMappingsOverwritten": 0,
+      "allStageArticleRowsUnchanged": true,
+      "productionChanged": false
+    },
+    "nativeVerification": {
+      "observedAt": "2026-10-30T16:08:41.554011+00:00",
+      "source": "52a71612789c45a873e0b7d4d207c68534f9a37b",
+      "scope": "Scoped native Chrome full-platform navigation and isolated test-account access",
+      "fullPlatformVisible": true,
+      "comingSoonFilmHiddenOnOpenStaging": true,
+      "desktopMenu": {
+        "headerBottom": 117,
+        "menuTop": 116,
+        "borderJoinPixels": 1,
+        "visuallyInspected": true
+      },
+      "mobile": {
+        "width": 375,
+        "documentWidth": 375,
+        "menuPrimaryActionHeight": 48,
+        "menuPrimaryActionBottom": 800,
+        "height": 812,
+        "articleNavigationPassed": true,
+        "articleDocumentWidth": 360,
+        "articleMainCount": 1
+      },
+      "staffLoginSucceeded": true,
+      "directAdminUrlRequiredMfaSetup": true,
+      "mfaEnrolmentCompleted": false,
+      "logout": {
+        "visuallyConfirmed": false,
+        "reason": "DOM inspection stalled while the user was using Chrome; only the owned test tab was closed",
+        "serverConfirmedActiveTestSessions": 0,
+        "testUsers": 1,
+        "mfaEnabledTestUsers": 0
+      },
+      "indexing": false,
+      "allStaffBusinessFlowsAccepted": false,
+      "origin": "https://psf-website-test.103.73.102.158.sslip.io",
+      "sameSourceBeforeCanonicalHostChange": true
+    },
+    "performance": {
+      "passed": false,
+      "observedAt": "2026-10-30T17:24:59.563402+00:00",
+      "source": "52a71612789c45a873e0b7d4d207c68534f9a37b",
+      "thresholdsUnchanged": true,
+      "indexing": false,
+      "limits": {
+        "lcpMedianMsMaximum": 2500,
+        "fcpMedianMsMaximum": 1800,
+        "tbtMedianMsMaximum": 200,
+        "clsMaximum": 0.1,
+        "accessibilityMinimum": 1
+      },
+      "sets": [
+        {
+          "set": "performance-custom",
+          "passed": false,
+          "runs": 12,
+          "pages": [
+            {
+              "url": "https://staging.forumstrategic.com/",
+              "samples": 3,
+              "performanceMedian": 0.96,
+              "accessibilityMinimum": 1,
+              "seoMinimum": 0.69,
+              "lcpMedianMs": 2607.0383,
+              "fcpMedianMs": 1423.0383,
+              "tbtMedianMs": 4.5,
+              "clsMaximum": 0,
+              "consoleMinimum": 1
+            },
+            {
+              "url": "https://staging.forumstrategic.com/articles/the-story-of-the-blown-up-generation-2",
+              "samples": 3,
+              "performanceMedian": 0.99,
+              "accessibilityMinimum": 1,
+              "seoMinimum": 0.69,
+              "lcpMedianMs": 2014.9924,
+              "fcpMedianMs": 1415.7023,
+              "tbtMedianMs": 7.5,
+              "clsMaximum": 0,
+              "consoleMinimum": 1
+            },
+            {
+              "url": "https://staging.forumstrategic.com/global-watch",
+              "samples": 3,
+              "performanceMedian": 0.98,
+              "accessibilityMinimum": 1,
+              "seoMinimum": 0.69,
+              "lcpMedianMs": 2105.1304,
+              "fcpMedianMs": 1562.1934,
+              "tbtMedianMs": 74,
+              "clsMaximum": 0,
+              "consoleMinimum": 1
+            },
+            {
+              "url": "https://staging.forumstrategic.com/topics/defence",
+              "samples": 3,
+              "performanceMedian": 0.99,
+              "accessibilityMinimum": 1,
+              "seoMinimum": 0.69,
+              "lcpMedianMs": 1950.9688,
+              "fcpMedianMs": 1428.0325,
+              "tbtMedianMs": 3,
+              "clsMaximum": 0,
+              "consoleMinimum": 1
+            }
+          ],
+          "rawReportsRetained": true
+        },
+        {
+          "set": "performance-custom-confirmation",
+          "passed": false,
+          "runs": 12,
+          "pages": [
+            {
+              "url": "https://staging.forumstrategic.com/",
+              "samples": 3,
+              "performanceMedian": 0.98,
+              "accessibilityMinimum": 1,
+              "seoMinimum": 0.69,
+              "lcpMedianMs": 2249.7255,
+              "fcpMedianMs": 1289.453,
+              "tbtMedianMs": 8,
+              "clsMaximum": 0,
+              "consoleMinimum": 1
+            },
+            {
+              "url": "https://staging.forumstrategic.com/articles/the-story-of-the-blown-up-generation-2",
+              "samples": 3,
+              "performanceMedian": 0.99,
+              "accessibilityMinimum": 1,
+              "seoMinimum": 0.69,
+              "lcpMedianMs": 2010.2936,
+              "fcpMedianMs": 1411.1597,
+              "tbtMedianMs": 16,
+              "clsMaximum": 0,
+              "consoleMinimum": 1
+            },
+            {
+              "url": "https://staging.forumstrategic.com/global-watch",
+              "samples": 3,
+              "performanceMedian": 0.94,
+              "accessibilityMinimum": 1,
+              "seoMinimum": 0.69,
+              "lcpMedianMs": 2929.257,
+              "fcpMedianMs": 1563.1407,
+              "tbtMedianMs": 64.5,
+              "clsMaximum": 0,
+              "consoleMinimum": 1
+            },
+            {
+              "url": "https://staging.forumstrategic.com/topics/defence",
+              "samples": 3,
+              "performanceMedian": 0.99,
+              "accessibilityMinimum": 1,
+              "seoMinimum": 0.69,
+              "lcpMedianMs": 1875.0523,
+              "fcpMedianMs": 1423.3274000000001,
+              "tbtMedianMs": 6,
+              "clsMaximum": 0,
+              "consoleMinimum": 1
+            }
+          ],
+          "rawReportsRetained": true
+        }
+      ],
+      "reason": "Initial custom-domain set failed Home median LCP2607ms; one complete fresh confirmation set failed Global Watch median LCP2929ms. Neither failed gate is accepted. No further measurements or source changes are presented as resolving this.",
+      "scope": "Private custom-host mobile lab measurements. Staging is usable for review, but its new-host performance release acceptance remains pending; not field INP/p75.",
+      "payload": {
+        "checkedAt": "2026-10-30T17:25:04.952Z",
+        "passed": true,
+        "origin": "https://staging.forumstrategic.com",
+        "checks": {
+          "articleJavaScript": {
+            "bytes": 168405,
+            "limitBytes": 170000,
+            "passed": true,
+            "legacyNomoduleExcluded": true,
+            "basis": "Document script references before interaction"
+          },
+          "globeGeometry": {
+            "bytes": 125919,
+            "limitBytes": 150000,
+            "passed": true
+          },
+          "initialHome": {
+            "geometryInlined": false,
+            "passed": true
+          }
+        },
+        "measurement": "Production HTTP resources compressed independently with gzip level9; initial modern-browser scripts. Local lab, not field INP/p75."
+      }
+    },
+    "customHost": {
+      "requested": "https://staging.forumstrategic.com",
+      "dns": {
+        "observedAt": "2026-10-30T16:49:50.192374+00:00",
+        "saved": true,
+        "newRecord": [
+          "A Record",
+          "staging",
+          "103.73.102.158",
+          "Automatic"
+        ],
+        "originalHostRecordsUnchanged": 10,
+        "mailForwardingSpfUnchanged": true,
+        "nameServers": [
+          "dns1.registrar-servers.com",
+          "dns2.registrar-servers.com"
+        ],
+        "publicResolverAddress": "103.73.102.158",
+        "authoritativeResolverAddress": "103.73.102.158",
+        "productionRecordsChanged": false
+      },
+      "tlsAccepted": true,
+      "privateTestingGateAccepted": true,
+      "turnstileWidgetCreatedAndStagingSecretStored": true,
+      "publicKeyBuildEnabled": true,
+      "turnstileAcceptance": {
+        "passed": true,
+        "observedAt": "2026-10-30T17:18:42.577Z",
+        "origin": "https://staging.forumstrategic.com",
+        "browser": "Chrome Incognito, existing testing Basic gate",
+        "automaticChallengeSuccess": true,
+        "manualCaptchaSolved": false,
+        "reservedNonexistentEmailSubmitted": true,
+        "neutralServerConfirmationObserved": true,
+        "realAccountOrPasswordChanged": false,
+        "productionEmailSent": false,
+        "scope": "Staging real Turnstile client challenge and backend Siteverify acceptance; not production inbox delivery acceptance."
+      },
+      "configuration": {
+        "passed": true,
+        "mode": "stage-canonical",
+        "changes": [
+          {
+            "resource": "rnv5ewtujkr7qihjgdkfz0kw",
+            "key": "SITE_URL",
+            "build": false,
+            "runtime": true
+          },
+          {
+            "resource": "rnv5ewtujkr7qihjgdkfz0kw",
+            "key": "PORTAL_URL",
+            "build": false,
+            "runtime": true
+          },
+          {
+            "resource": "rnv5ewtujkr7qihjgdkfz0kw",
+            "key": "APP_ORIGINS",
+            "build": false,
+            "runtime": true
+          },
+          {
+            "resource": "rnv5ewtujkr7qihjgdkfz0kw",
+            "key": "CORS_ORIGINS",
+            "build": false,
+            "runtime": true
+          },
+          {
+            "resource": "cf3bhjr5tkcrbshs9ftsxpe2",
+            "key": "NEXT_PUBLIC_SITE_URL",
+            "build": true,
+            "runtime": true
+          },
+          {
+            "resource": "upbuhgs707wjovfi9eojh8vh",
+            "key": "NEXT_PUBLIC_SITE_URL",
+            "build": true,
+            "runtime": true
+          },
+          {
+            "resource": "7qf1rk5i9vz96ir8bfczpf0n",
+            "key": "NEXT_PUBLIC_SITE_URL",
+            "build": true,
+            "runtime": true
+          },
+          {
+            "resource": "7qf1rk5i9vz96ir8bfczpf0n",
+            "key": "SITE_URL",
+            "build": true,
+            "runtime": true
+          },
+          {
+            "resource": "7qf1rk5i9vz96ir8bfczpf0n",
+            "key": "NEXT_PUBLIC_RESEARCH_URL",
+            "build": true,
+            "runtime": true
+          },
+          {
+            "resource": "7qf1rk5i9vz96ir8bfczpf0n",
+            "key": "NEXT_PUBLIC_TURNSTILE_SITE_KEY",
+            "build": true,
+            "runtime": true
+          }
+        ],
+        "indexingOrAutomaticDeploymentChanged": false,
+        "databaseCredentialsOrSessionSecretChanged": false,
+        "observedAt": "2026-10-30T16:44:13+00:00"
+      },
+      "initialTlsCheck": "New certificate issuance initially returned the default self-signed certificate. The check stopped; later all-four acceptance passed with normal CA validation and the original configuration snapshot. No certificate bypass."
+    },
+    "originalTlsOriginDeployment": {
+      "observedAt": "2026-10-30T15:38:44.240Z",
+      "finished": [
+        {
+          "kind": "api",
+          "deployment": "ctyrzwdzpdukd4wlw21jqyxk",
+          "commit": "52a71612789c45a873e0b7d4d207c68534f9a37b"
+        },
+        {
+          "kind": "portal",
+          "deployment": "lns3iwphia6ko8ais30nluus",
+          "commit": "52a71612789c45a873e0b7d4d207c68534f9a37b"
+        },
+        {
+          "kind": "cms",
+          "deployment": "xra6y54xggvyehyxl76vlbrr",
+          "commit": "52a71612789c45a873e0b7d4d207c68534f9a37b"
+        },
+        {
+          "kind": "website",
+          "deployment": "fegoypkfutqdccwj5pdmd6kh",
+          "commit": "52a71612789c45a873e0b7d4d207c68534f9a37b"
+        }
+      ],
+      "images": [
+        {
+          "kind": "api",
+          "container": "cd550af5e7061d940a4f38e99ac59c508c9bdafc21b3af6bf7b0369c55de8d25",
+          "image": "sha256:7f7f079e8a09b30670b8800e5988a98de8046331885926f93e323019e87a0ac5"
+        },
+        {
+          "kind": "portal",
+          "container": "cef7c2b099d3613b95cc6d2e27e5da178f84922894d36adda1bde24034f26b58",
+          "image": "sha256:f15d804aee6c5b9150d96a265eb516cb7b8c4b473d8fa5ac3272fb26bd9bba81"
+        },
+        {
+          "kind": "cms",
+          "container": "66a82131e7543da466f00ae3a2246628113380775cf5991cca3e9640ca1a77a7",
+          "image": "sha256:01f78490bf929f3da3fbaada48aaee830f469a008d7d2850bd2420cd2f7f47e9"
+        },
+        {
+          "kind": "website",
+          "container": "5ca2a6e41f99e7c2a6470117f2e01a267c565f5a38219b225a7fb0792545991c",
+          "image": "sha256:45517148befaf76c27b1cd34e957d19014c6e483c09373135650862f58d784c1"
+        }
+      ],
+      "currentSite": "https://psf-website-test.103.73.102.158.sslip.io"
+    },
+    "performanceBeforeCustomHost": {
+      "passed": true,
+      "observedAt": "2026-10-30T16:01:30.273974+00:00",
+      "source": "52a71612789c45a873e0b7d4d207c68534f9a37b",
+      "runs": 12,
+      "thresholdsUnchanged": true,
+      "indexing": false,
+      "pages": [
+        {
+          "url": "https://psf-website-test.103.73.102.158.sslip.io/",
+          "samples": 3,
+          "performanceMedian": 0.99,
+          "accessibilityMinimum": 1,
+          "lcpMedianMs": 2113.2146000000002,
+          "consoleMinimum": 1
+        },
+        {
+          "url": "https://psf-website-test.103.73.102.158.sslip.io/articles/the-story-of-the-blown-up-generation-2",
+          "samples": 3,
+          "performanceMedian": 0.99,
+          "accessibilityMinimum": 1,
+          "lcpMedianMs": 2016.9284,
+          "consoleMinimum": 1
+        },
+        {
+          "url": "https://psf-website-test.103.73.102.158.sslip.io/global-watch",
+          "samples": 3,
+          "performanceMedian": 0.98,
+          "accessibilityMinimum": 1,
+          "lcpMedianMs": 2014.0738999999999,
+          "consoleMinimum": 1
+        },
+        {
+          "url": "https://psf-website-test.103.73.102.158.sslip.io/topics/defence",
+          "samples": 3,
+          "performanceMedian": 0.99,
+          "accessibilityMinimum": 1,
+          "lcpMedianMs": 1902.6673,
+          "consoleMinimum": 1
+        }
+      ],
+      "payload": {
+        "checkedAt": "2026-10-30T15:59:30.848Z",
+        "passed": true,
+        "origin": "https://psf-website-test.103.73.102.158.sslip.io",
+        "checks": {
+          "articleJavaScript": {
+            "bytes": 168405,
+            "limitBytes": 170000,
+            "passed": true,
+            "legacyNomoduleExcluded": true,
+            "basis": "Document script references before interaction"
+          },
+          "globeGeometry": {
+            "bytes": 125919,
+            "limitBytes": 150000,
+            "passed": true
+          },
+          "initialHome": {
+            "geometryInlined": false,
+            "passed": true
+          }
+        },
+        "measurement": "Production HTTP resources compressed independently with gzip level9; initial modern-browser scripts. Local lab, not field INP/p75."
+      },
+      "scope": "Repeated cold-browser lab measurements against isolated HTTPS staging, not field INP/p75."
+    },
+    "canonicalOrigin": "https://staging.forumstrategic.com",
+    "validTls": true,
+    "acceptanceRecovery": {
+      "initialCheck": "DEPTH_ZERO_SELF_SIGNED_CERT while the new certificate was being issued",
+      "laterValidTls": true,
+      "noCertificateBypass": true,
+      "allFourFinishedDeploymentsAndHealthRechecked": true,
+      "originalPreflightConfigurationMatched": true
+    },
+    "httpVerification": {
+      "passed": true,
+      "observedAt": "2026-10-30T17:06:10.834Z",
+      "source": "52a71612789c45a873e0b7d4d207c68534f9a37b",
+      "rows": [
+        {
+          "path": "/",
+          "status": 200,
+          "location": null
+        },
+        {
+          "path": "/privacy",
+          "status": 200,
+          "location": null
+        },
+        {
+          "path": "/cookies",
+          "status": 200,
+          "location": null
+        },
+        {
+          "path": "/terms",
+          "status": 200,
+          "location": null
+        },
+        {
+          "path": "/contact",
+          "status": 200,
+          "location": null
+        },
+        {
+          "path": "/sign-in",
+          "status": 200,
+          "location": null
+        },
+        {
+          "path": "/forgot-password",
+          "status": 200,
+          "location": null
+        },
+        {
+          "path": "/set-password",
+          "status": 200,
+          "location": null
+        },
+        {
+          "path": "/reset-password",
+          "status": 200,
+          "location": null
+        },
+        {
+          "path": "/newsletter",
+          "status": 200,
+          "location": null
+        },
+        {
+          "path": "/research/peer-review",
+          "status": 200,
+          "location": null
+        },
+        {
+          "path": "/articles/the-story-of-the-blown-up-generation-2",
+          "status": 200,
+          "location": null
+        },
+        {
+          "path": "/global-watch?range=all",
+          "status": 200,
+          "location": null
+        },
+        {
+          "path": "/admin/settings?tab=launch",
+          "status": 307,
+          "location": "/sign-in?next=%2Fadmin%2Fsettings%3Ftab%3Dlaunch"
+        },
+        {
+          "path": "/admin/id-cards",
+          "status": 307,
+          "location": "/sign-in?next=%2Fadmin%2Fid-cards"
+        },
+        {
+          "path": "/portal/reviews",
+          "status": 307,
+          "location": "/sign-in?next=%2Fportal%2Freviews"
+        },
+        {
+          "path": "/portal/submissions",
+          "status": 307,
+          "location": "/sign-in?next=%2Fportal%2Fsubmissions"
+        },
+        {
+          "path": "/",
+          "withoutTestingGate": 401
+        },
+        {
+          "apiPath": "/v1/admin/users",
+          "status": 401
+        },
+        {
+          "apiPath": "/v1/admin/settings",
+          "status": 401
+        },
+        {
+          "apiPath": "/v1/admin/id-cards",
+          "status": 401
+        },
+        {
+          "apiPath": "/v1/cms/posts",
+          "status": 401
+        },
+        {
+          "path": "/robots.txt",
+          "status": 200,
+          "location": null
+        }
+      ],
+      "stageCookieIsHostOnly": true,
+      "articleCount": 421,
+      "indexing": false,
+      "liveEmailsSent": 0
+    }
+  },
+  "sourceAcceptance": {
+    "tree": "da58aa17c995aa18e720ec7759c4641859b1b5ff",
+    "mainAndStagingTreesEqual": true,
+    "stagingMergeGuard": {
+      "schemaVersion": 1,
+      "mergePermitted": true,
+      "repository": "yaseenayub97/ForumStrategic",
+      "pullRequest": 37,
+      "head": "ab08458ea9e6e010428ad67d6ed1264b2ed07a06",
+      "base": "65ed6391f13e0cc9927c8b2cede88ae7b2f1ecb6",
+      "baseBranch": "staging",
+      "ciRuns": [
+        {
+          "event": "push",
+          "run": 41076099331,
+          "conclusion": "success",
+          "jobs": 6,
+          "runner": 21
+        },
+        {
+          "event": "pull_request",
+          "run": 41076112213,
+          "conclusion": "success",
+          "jobs": 6,
+          "runner": 21
+        }
+      ],
+      "observedAt": "2026-10-30T15:09:55.599Z",
+      "nativeBranchProtection": false,
+      "scope": "Read-only manual preflight. Caller must pass this expected head to the merge API and review the diff. GitHub Free does not enforce this process."
+    },
+    "productionMergeGuard": {
+      "schemaVersion": 1,
+      "mergePermitted": true,
+      "repository": "yaseenayub97/ForumStrategic",
+      "pullRequest": 38,
+      "head": "52a71612789c45a873e0b7d4d207c68534f9a37b",
+      "base": "1b963912b121c0d0595a805b8ca79f31b73ca1e4",
+      "baseBranch": "main",
+      "ciRuns": [
+        {
+          "event": "push",
+          "run": 41078376136,
+          "conclusion": "success",
+          "jobs": 6,
+          "runner": 21
+        },
+        {
+          "event": "pull_request",
+          "run": 41078475589,
+          "conclusion": "success",
+          "jobs": 6,
+          "runner": 21
+        }
+      ],
+      "observedAt": "2026-10-30T16:01:32.778Z",
+      "nativeBranchProtection": false,
+      "scope": "Read-only manual preflight. Caller must pass this expected head to the merge API and review the diff. GitHub Free does not enforce this process."
+    },
+    "stagingAndPromotionCI": {
+      "passed": true,
+      "source": "52a71612789c45a873e0b7d4d207c68534f9a37b",
+      "observedAt": "2026-10-30T15:26:26.761774+00:00",
+      "runs": [
+        {
+          "run": 41078209900,
+          "event": "push",
+          "branch": "staging",
+          "executedJobs": 6,
+          "runnerId": 21,
+          "requiredSubstantiveStepsPassed": true
+        },
+        {
+          "run": 41078376136,
+          "event": "push",
+          "branch": "Yaseen/prelaunch-film-promotion-2026-10-30",
+          "executedJobs": 6,
+          "runnerId": 21,
+          "requiredSubstantiveStepsPassed": true
+        },
+        {
+          "run": 41078475589,
+          "event": "pull_request",
+          "branch": "Yaseen/prelaunch-film-promotion-2026-10-30",
+          "executedJobs": 6,
+          "runnerId": 21,
+          "requiredSubstantiveStepsPassed": true
+        }
+      ]
+    },
+    "exactMainCI": {
+      "passed": true,
+      "source": "2b69804407c2fb3ae590d786b316a118e32ff9df",
+      "observedAt": "2026-10-30T16:11:36.441429+00:00",
+      "runs": [
+        {
+          "run": 41086551363,
+          "event": "push",
+          "branch": "main",
+          "executedJobs": 6,
+          "runnerId": 21,
+          "requiredSubstantiveStepsPassed": true
+        }
+      ]
+    },
+    "freshCiChecks": 192,
+    "publicTemplates": 22,
+    "documentBodyAssertions": 541,
+    "nativeGitHubBranchProtection": false,
+    "automaticReleaseEnabled": false
+  },
+  "preservation": {
+    "observedAt": "2026-10-30T17:06:30.780727+00:00",
+    "passed": true,
+    "originalArchiveRows": 421,
+    "originalRowsPreserved": true,
+    "originalCredentialMfaRoleConfigurationPreserved": true,
+    "originalFilesPreserved": 3222,
+    "additionalFiles": 0,
+    "additionalRows": {
+      "posts": 0,
+      "users": 0,
+      "profiles": 0,
+      "user_roles": 0,
+      "platform_roles": 0,
+      "platform_role_grants": 0,
+      "platform_settings": 0,
+      "globe_settings": 0,
+      "site_pages": 0,
+      "site_page_revisions": 0,
+      "newsroom_posts": 0,
+      "submissions": 0,
+      "private_files": 0,
+      "contributor_applications": 0,
+      "id_cards": 0
+    },
+    "migrationsUnchanged": true,
+    "workersHealthyOrRunning": 15,
+    "operationsHttp": 503,
+    "operationsQueues": {
+      "failed_mail": 2,
+      "delayed_mail": 0,
+      "delayed_scans": 0,
+      "late_publications": 0
+    },
+    "historicalEmailFailuresPreserved": true,
+    "mailSentReplayedDeletedOrAcknowledged": false
+  },
+  "runtimeIsolation": {
+    "passed": true,
+    "observedAt": "2026-10-30T17:06:28.525747+00:00",
+    "productionAndStagingOriginalSecretRuntimeFingerprintsUnchanged": true,
+    "independentSessionAndOperationsSecrets": true,
+    "separateDatabaseTargets": true,
+    "stagingHasOnlyPrivateSmtp": true,
+    "indexingAndPreviewOff": true,
+    "productionCookieScope": "host-only",
+    "productionInitialLaunchMode": "coming_soon",
+    "stagingCanonicalOrigin": "https://staging.forumstrategic.com",
+    "crossEnvironmentOriginDenials": {
+      "passed": true,
+      "observedAt": "2026-10-30T17:12:13.688Z",
+      "rows": [
+        {
+          "url": "https://api.forumstrategic.com/v1/auth/reset/inspect",
+          "origin": "https://staging.forumstrategic.com",
+          "status": 403,
+          "crossOriginDenied": true
+        },
+        {
+          "url": "https://psf-api-test.103.73.102.158.sslip.io/v1/auth/reset/inspect",
+          "origin": "https://www.forumstrategic.com",
+          "status": 403,
+          "crossOriginDenied": true
+        }
+      ],
+      "productionAccountOrPasswordChanged": false,
+      "emailSent": false
+    },
+    "customStagingDnsTlsAndProviderAccepted": true
+  },
+  "recovery": {
+    "observedAt": "2026-10-30T15:17:35.514965+00:00",
+    "passed": true,
+    "previousCommit": "1b963912b121c0d0595a805b8ca79f31b73ca1e4",
+    "archiveRows": 421,
+    "stableTables": 15,
+    "files": 3222,
+    "migrations": "66",
+    "encryptedCheckpoint": "/root/backups/psf/pre-v1-20261030T151713Z.tar.gz.enc",
+    "checkpointSha256": "46d42711996c90d9afd0c42c26c991e50ecf909ac1b29b786eaa4c2975b4b8ba",
+    "checkpointBytes": 362165664,
+    "previousImages": 4,
+    "previousImagesSha256": "360c69df63df69e70c453a98f242e9ef05db100f67e839191d516fa8d102e8b8",
+    "guardedApiResumed": true,
+    "encryptedRoundTripAndFileHashes": true,
+    "networkIsolatedScratchRestore": true,
+    "restoredCredentialRoleArticleConfigurationFingerprints": true,
+    "leastPrivilegeAndAuditAppendOnly": true,
+    "scratchRemoved": true,
+    "productionDataRestored": false,
+    "offsiteOrPitrAccepted": false,
+    "keyLocation": "/root/psf-prelaunch-release-20261030/film-recovery/recovery.key",
+    "retainedImagesLocation": "/root/psf-prelaunch-release-20261030/film-recovery/previous-images.tar",
+    "warmSpareOrInstantRollback": false,
+    "knownPreviousImageLimitations": [
+      "Previous1b963912 supports Coming soon and host-only cookies but predates this policy/share-image repair and film.",
+      "Earlier full-site images need an independent public gate before rollback."
+    ]
+  },
+  "retainedFindings": {
+    "initialStagingCrawl": {
+      "observedAt": "2026-10-30T15:44:47.353929+00:00",
+      "source": "52a71612789c45a873e0b7d4d207c68534f9a37b",
+      "passed": false,
+      "failedCheck": "legacy redirect",
+      "path": "/al-qaeda-resurfaces-in-afghanistan-a-return-to-dark-days-a-looming-threat",
+      "actualStatus": 404,
+      "expectedStatus": 301,
+      "currentArticlePageStatus": 200,
+      "resolveApi": {
+        "path": null
+      },
+      "remainingCrawlAccepted": false
+    },
+    "resolution": "Existing audited idempotent importer added421 absent public redirects only in staging; all staging article rows were fingerprinted unchanged. The complete2148-request crawl then passed.",
+    "recoveryPreparation": "The new rehearsal initially stopped before capture because its helper copy omitted capture_guard.py. The complete helper set was copied, a new consistent capture and encrypted scratch restore passed, and the private diagnostic log is retained.",
+    "earlierPrelaunchFindings": "prelaunch-rollout-2026-10-30.json",
+    "customHostPerformance": {
+      "initial": "Home median LCP2607.0383ms exceeds unchanged2500ms.",
+      "completeConfirmation": "Home passed2249.7255ms; Global Watch median2929.257ms exceeded2500ms. Both full12-run sets and raw private reports retained; no acceptance gate weakened.",
+      "remaining": "Staging is usable for review. Diagnose and correct the new-host LCP variability before future public-launch performance acceptance. Source, original-host lab evidence and custom-host runtime checks retain their own scopes."
+    },
+    "stagingCookieConfiguration": "Full original environment after-proof passed after the custom domain was configured; the earlier deliberately partial old-origin proof remains historical."
+  },
+  "launchProcedure": {
+    "promote": "Review and accept the exact staged source through PRs, source CI, ordered deployment and runtime checks. Never promote the staging database.",
+    "openPublicSite": "The existing MFA/permission/CSRF/version/audit-protected Super Admin Settings → Launch control opens the deployed full website on the next request. Existing pages require reload.",
+    "indexing": "Remains disabled independently until the owner explicitly authorizes it.",
+    "date": "No launch date or automatic schedule has been invented.",
+    "currentRuntime": "Main is Coming soon; custom staging is the full platform with independent test data and a private gate. No public launch or automatic promotion has occurred."
+  },
+  "remainingOwnerInputs": [
+    "Review the separate staging system before authorizing public launch. Existing production account credentials and MFA are unchanged.",
+    "Enroll the independent disposable staging staff account in MFA when reviewing protected staff screens; credentials are in the existing ignored staging access guide. Do not enter production credentials into staging."
+  ],
+  "broaderLaunchAcceptance": "Existing H24 historical mail failures, legal/editorial/provider/device/assistive/offsite/PITR acceptance stay separately tracked; this receipt is not whole-platform business launch approval.",
+  "status": "custom_staging_live_performance_acceptance_pending",
+  "remainingEngineering": [
+    "Custom-domain mobile LCP release acceptance remains pending after two complete measured sets; no additional user credential or DNS input is needed for investigation."
+  ],
+  "cleanup": {
+    "passed": true,
+    "observedAt": "2026-10-30T17:30:31.901004+00:00",
+    "temporaryCoolifyAdapterAndAcceptedFileRemoved": true,
+    "ownedHmd5TransferDirectoryRemoved": true,
+    "emptyFailedCaptureDirectoryRemoved": true,
+    "retainedEncryptedCheckpointAndKey": true,
+    "retainedPreviousImages": true,
+    "rootOnlyRecoveryToolsBaselinesAndDiagnosticReceiptsRetained": true,
+    "applicationContainersVolumesAndOtherProjectsTouched": false,
+    "indexingAutomationOrBillingChanged": false
+  },
+  "finalHealthAfterCleanup": {
+    "passed": true,
+    "observedAt": "2026-10-30T17:31:47.895Z",
+    "rows": [
+      {
+        "url": "https://www.forumstrategic.com/",
+        "status": 200
+      },
+      {
+        "url": "https://staging.forumstrategic.com/",
+        "status": 401
+      },
+      {
+        "url": "https://api.forumstrategic.com/v1/admin/settings",
+        "status": 401
+      }
+    ]
+  },
+  "documentationVerification": {
+    "mjsUnitTests": 21,
+    "fourAppTypechecksPassed": true,
+    "sourceArtifactBoundaryPassed": true,
+    "diffWhitespacePassed": true,
+    "applicationSourceChangedByThisFollowUp": false
+  }
+}

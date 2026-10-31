@@ -2076,7 +2076,7 @@
     },
     {
       "path": "docs/STATUS.md",
-      "sha256": "f08f599b05e9805994798bb08924782576851f73b44d456f19294abe9ff3486a"
+      "sha256": "3f3efaf3ed0b603b18cb242c328803ec63b3b66f0713ecb3d111b8d333138bcf"
     },
     {
       "path": "frontend/src/app/(auth)/layout.tsx",
@@ -2468,7 +2468,7 @@
     },
     {
       "path": "frontend/src/components/coming-soon-announcement.css",
-      "sha256": "3c53336562b502504f2077d83592529c994e73a1d2df89aa0e007182f591e899"
+      "sha256": "edab6db8d605c4e4c8d1f53699992868a8402dbbd45883356432554d41e7e985"
     },
     {
       "path": "frontend/public/brand/prelaunch/air.png",
@@ -2834,7 +2834,7 @@
     },
     {
       "path": "docs/STATUS.md",
-      "sha256": "f08f599b05e9805994798bb08924782576851f73b44d456f19294abe9ff3486a"
+      "sha256": "3f3efaf3ed0b603b18cb242c328803ec63b3b66f0713ecb3d111b8d333138bcf"
     },
     {
       "path": "docs/RELEASE.md",
@@ -3106,7 +3106,7 @@
     },
     {
       "path": "docs/prelaunch-html-verification-2026-10-30.json",
-      "sha256": "a3b7f20a4c4d63547f45a737b071ad33738624161b390c61026602d227bb62a7"
+      "sha256": "f2f38bd915717ae6132c74e93ae7e22e1936ef3a07b6880ba98185e70a1d8e60"
     }
   ],
   "privacy": "Historical local journey evidence contains no credentials, personal identities or raw telemetry. The separate legacy-production email checkpoint includes only public PSF mailbox addresses, configuration booleans and hashes of private proof; no recipient address, email content, key or raw headers. No new observatory collection or schedule. New mail-review evidence contains no recipients, subjects, bodies, links, provider IDs or raw errors. Existing staff reasons remain in the private append-only audit; this manifest contains only bounded metadata. No new scheduled collection.",
@@ -3468,5 +3468,5 @@
     "scope": "Same public-launch journey, unchanged permissions/URLs; presentation only. Historical runtime/health observations are not refreshed.",
     "observedAt": "2026-10-31T07:07:33.239886+00:00"
   },
-  "reviewedDigest": "a81365b2abf466dc6e65eabcae06c6d34d1f07d61eecfe492a9751a133c725af"
+  "reviewedDigest": "47dc090c9cd0dc8223632c0dc93ea7ed226325ad9684c5a8e0dedb94843c13ee"
 }

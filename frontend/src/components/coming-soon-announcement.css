@@ -312,3 +312,6 @@ to{ opacity:1; transform:translateY(0) }}
 
 
 @media(min-width:768px) and (min-height:700px){.prelaunch-announcement .prelaunch-layout{padding-block:20px}}
+
+.prelaunch-announcement .soon-text{white-space:nowrap}
+@media(max-width:560px){.prelaunch-announcement .soon-line::before{margin-right:12px}.prelaunch-announcement .soon-line::after{margin-left:12px}}

@@ -279,6 +279,22 @@
     },
     "designAdaptation": "Slightly reduced desktop vertical spacing/crest/headline scale accommodates the existing essential footer and48px motion control. Phones retain readable text and a scrollable3x2 icon grid, with no horizontal overflow.",
     "nativeReducedMotionOrPhysicalDeviceAcceptance": false,
-    "reducedMotionImplementation": "Supplied reduce-media CSS is retained, continuous motion starts paused before preference detection, and explicit browser pause/keyboard resume is verified; native OS preferences were not changed."
+    "reducedMotionImplementation": "Supplied reduce-media CSS is retained, continuous motion starts paused before preference detection, and explicit browser pause/keyboard resume is verified; native OS preferences were not changed.",
+    "narrowPhoneFollowUp": {
+      "finding": "At320px the Coming Soon label wrapped to two lines.",
+      "correction": "Keep the label on one line and reduce only symmetric decorative spacing on phones.",
+      "nativeRecheckPending": false,
+      "nativeProof": {
+        "documentWidth": 305,
+        "left": 78.3125,
+        "lineHeight": "22.475px",
+        "paused": "paused",
+        "right": 230.71875,
+        "textHeight": 22.46875,
+        "whiteSpace": "nowrap",
+        "width": 320
+      },
+      "singleLineAndWithinViewport": true
+    }
   }
 }

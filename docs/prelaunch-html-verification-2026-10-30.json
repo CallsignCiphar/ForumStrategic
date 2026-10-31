@@ -1,0 +1,314 @@
+{
+  "sourceName": "Pakistan Strategic Forum (1).html",
+  "sourceBytes": 579402,
+  "sourceSha256": "1f2e3ff5dbd869336bcf7989205963d7db826845b306314763792eb73e1148ed",
+  "assets": [
+    {
+      "path": "/brand/prelaunch/crest.png",
+      "bytes": 249443,
+      "sha256": "7cacc1aaeb57787fdc3bc57cd0f7c915cc6e857e9e89ecfa0300fb5944ffb1f6"
+    },
+    {
+      "path": "/brand/prelaunch/urdu-wordmark.png",
+      "bytes": 9043,
+      "sha256": "3cb50d593ef7396092fec1a5e6dce86de3b18ba8742f5a9f006b58cf921f5bf9"
+    },
+    {
+      "path": "/brand/prelaunch/land.png",
+      "bytes": 2305,
+      "sha256": "015703715107e4a4b1db9af37a9c12e352cc63a41b05bc69e24b35b0ef98d6e1"
+    },
+    {
+      "path": "/brand/prelaunch/sea.png",
+      "bytes": 1645,
+      "sha256": "37d61a90555e1d6c7956fae0054b7f9dd52ec52576930afcd151b0c80719d6fb"
+    },
+    {
+      "path": "/brand/prelaunch/air.png",
+      "bytes": 2677,
+      "sha256": "cb799504130869990008fcf82d2439e83f24fb5a738e2047e175d91b191e1175"
+    },
+    {
+      "path": "/brand/prelaunch/global-affairs.png",
+      "bytes": 4922,
+      "sha256": "97d2131a5d6f33dc9fe1e35c043365a16149cdcf027035f2a92d5965cd75d207"
+    },
+    {
+      "path": "/brand/prelaunch/research.png",
+      "bytes": 1594,
+      "sha256": "6e0da34a71ec54ea87dedf7c947536d351cb25eefc759cecc4116eb6d1a4e609"
+    },
+    {
+      "path": "/brand/prelaunch/contours.svg",
+      "bytes": 155783,
+      "sha256": "a0cb2da21805285511fba84a8292a0c54e2390c50bb432991f95a94662977d28"
+    },
+    {
+      "path": "/brand/prelaunch/map-static.svg",
+      "bytes": 14868,
+      "sha256": "059f5af83c264a8bfaa401fe1edbc44f31c66b83de6babb3c419cd9a9a862f68"
+    },
+    {
+      "path": "/brand/prelaunch/map-d0.svg",
+      "bytes": 10664,
+      "sha256": "65c3bbf541b8c309a3ce5026c7539bcc57d0300c65c0b79b6cb24d7958d4aa96"
+    },
+    {
+      "path": "/brand/prelaunch/map-d1.svg",
+      "bytes": 11306,
+      "sha256": "fca4774ba1f14dbbcc189be3aab57279a22e36856a37e0902add028a9cfcb916"
+    },
+    {
+      "path": "/brand/prelaunch/map-d2.svg",
+      "bytes": 10539,
+      "sha256": "32be69de4318bbf6dea4bd39a194089e2eb752290eebca7e91c4d892d81bb42e"
+    },
+    {
+      "path": "/brand/prelaunch/cyber.svg",
+      "bytes": 1453,
+      "sha256": "fdfc3d434c7981160960dc26c81722c87584a67a5e5574364ab991afeeab3687"
+    },
+    {
+      "path": "/brand/prelaunch/grain.svg",
+      "bytes": 322,
+      "sha256": "d16b4356882f2893d05a1b9a127545f073239986096d50bfa3792407f0673408"
+    }
+  ],
+  "adaptations": [
+    "Native scoped server-rendered JSX, no raw HTML injection or iframe",
+    "Exact supplied PNG bytes and SVG geometry externalized to same-origin assets",
+    "Existing self-hosted Inter/Source Serif fonts replace Google-hosted font requests",
+    "Existing saved launch headline/introduction retained as visible fields; default title uses supplied capitalization",
+    "Continuous source animations retain their timing and support genuine pause, reduced motion, save-data and background-tab suspension",
+    "Existing legal/account/launch guards remain; obsolete film player and public film/poster assets removed, recoverable in Git and retained images"
+  ],
+  "implementationVerified": true,
+  "schemaVersion": 1,
+  "observedAt": "2026-10-31T07:07:33.239886+00:00",
+  "status": "local_verified_ci_and_runtime_pending",
+  "scope": "Only the Coming soon presentation is replaced; full platform remains on isolated staging, production stays closed/noindex. No migration, credentials, providers, tracking, new storage, permission or release-controller change.",
+  "priorDeployedProduction": "2b69804407c2fb3ae590d786b316a118e32ff9df",
+  "priorDeployedStaging": "52a71612789c45a873e0b7d4d207c68534f9a37b",
+  "knownOpenAcceptance": "H35 custom-host full-platform mobile LCP gate is still pending; this implementation is not full launch approval.",
+  "localVerification": {
+    "fourAppBuilds": true,
+    "fourAppTypechecks": true,
+    "mjsUnits": 21,
+    "typescriptFocusedUnits": 32,
+    "native": {
+      "layouts": [
+        {
+          "brokenImages": 0,
+          "buttonHeight": 48,
+          "documentHeight": 900,
+          "documentWidth": 1440,
+          "headings": 1,
+          "height": 900,
+          "icons": 6,
+          "mainCount": 1,
+          "paused": "paused",
+          "width": 1440
+        },
+        {
+          "brokenImages": 0,
+          "buttonHeight": 48,
+          "documentHeight": 1024,
+          "documentWidth": 768,
+          "headings": 1,
+          "height": 1024,
+          "icons": 6,
+          "mainCount": 1,
+          "paused": "paused",
+          "width": 768
+        },
+        {
+          "brokenImages": 0,
+          "buttonHeight": 48,
+          "documentHeight": 976,
+          "documentWidth": 360,
+          "headings": 1,
+          "height": 812,
+          "icons": 6,
+          "mainCount": 1,
+          "paused": "paused",
+          "width": 375
+        },
+        {
+          "brokenImages": 0,
+          "buttonHeight": 48,
+          "documentHeight": 968,
+          "documentWidth": 305,
+          "headings": 1,
+          "height": 568,
+          "icons": 6,
+          "mainCount": 1,
+          "paused": "paused",
+          "width": 320
+        },
+        {
+          "brokenImages": 0,
+          "buttonHeight": 48,
+          "documentHeight": 738,
+          "documentWidth": 829,
+          "headings": 1,
+          "height": 390,
+          "icons": 6,
+          "mainCount": 1,
+          "paused": "paused",
+          "width": 844
+        }
+      ],
+      "pausedStylesStable": true,
+      "motionBefore": [
+        {
+          "opacity": "1",
+          "selector": ".sweep",
+          "state": "paused",
+          "transform": "matrix(0.999023, 0.0441923, -0.0441923, 0.999023, 0, 0)"
+        },
+        {
+          "opacity": "1",
+          "selector": ".dial",
+          "state": "paused",
+          "transform": "matrix(0.999977, -0.00672706, 0.00672706, 0.999977, 0, 0)"
+        },
+        {
+          "opacity": "0.182441",
+          "selector": ".ring",
+          "state": "paused",
+          "transform": "matrix(0.745932, 0, 0, 0.745932, 0, 0)"
+        },
+        {
+          "opacity": "0.862944",
+          "selector": ".pk-r",
+          "state": "paused",
+          "transform": "matrix(0.523519, 0, 0, 0.523519, 0, 0)"
+        },
+        {
+          "opacity": "0.220069",
+          "selector": ".d0",
+          "state": "paused",
+          "transform": "none"
+        },
+        {
+          "opacity": "0.362345",
+          "selector": ".d1",
+          "state": "paused",
+          "transform": "none"
+        },
+        {
+          "opacity": "0.422736",
+          "selector": ".d2",
+          "state": "paused",
+          "transform": "none"
+        },
+        {
+          "opacity": "0.212145",
+          "selector": ".ell i",
+          "state": "paused",
+          "transform": "none"
+        }
+      ],
+      "motionAfter": [
+        {
+          "opacity": "1",
+          "selector": ".sweep",
+          "state": "paused",
+          "transform": "matrix(0.999023, 0.0441923, -0.0441923, 0.999023, 0, 0)"
+        },
+        {
+          "opacity": "1",
+          "selector": ".dial",
+          "state": "paused",
+          "transform": "matrix(0.999977, -0.00672706, 0.00672706, 0.999977, 0, 0)"
+        },
+        {
+          "opacity": "0.182441",
+          "selector": ".ring",
+          "state": "paused",
+          "transform": "matrix(0.745932, 0, 0, 0.745932, 0, 0)"
+        },
+        {
+          "opacity": "0.862944",
+          "selector": ".pk-r",
+          "state": "paused",
+          "transform": "matrix(0.523519, 0, 0, 0.523519, 0, 0)"
+        },
+        {
+          "opacity": "0.220069",
+          "selector": ".d0",
+          "state": "paused",
+          "transform": "none"
+        },
+        {
+          "opacity": "0.362345",
+          "selector": ".d1",
+          "state": "paused",
+          "transform": "none"
+        },
+        {
+          "opacity": "0.422736",
+          "selector": ".d2",
+          "state": "paused",
+          "transform": "none"
+        },
+        {
+          "opacity": "0.212145",
+          "selector": ".ell i",
+          "state": "paused",
+          "transform": "none"
+        }
+      ],
+      "keyboardResumeObserved": true,
+      "scope": "Optimized local build with a read-only UI configuration fixture, not authentication/data/runtime acceptance."
+    },
+    "freshSchemaHttp": {
+      "passed": true,
+      "runtime": "Node22.13.1",
+      "checks": 247,
+      "migrations": 66,
+      "secondMigrationUnchanged": true,
+      "publicTemplates": 22,
+      "documentBodyChecks": 541,
+      "productionChanged": false
+    },
+    "initialFailedRun": {
+      "runtime": "Node20.20.0",
+      "accepted": false,
+      "result": "A policy API request timed out at the unchanged ten-second deadline after all22 public templates/541 body checks. Private log retained. Added endpoint-only timeout diagnostics; no deadline/assertion weakening. The strict fresh-database repeat passed on Node22. No application API fix is inferred from this difference."
+    },
+    "designAdaptation": "Slightly reduced desktop vertical spacing/crest/headline scale accommodates the existing essential footer and48px motion control. Phones retain readable text and a scrollable3x2 icon grid, with no horizontal overflow.",
+    "nativeReducedMotionOrPhysicalDeviceAcceptance": false,
+    "reducedMotionImplementation": "Supplied reduce-media CSS is retained, continuous motion starts paused before preference detection, and explicit browser pause/keyboard resume is verified; native OS preferences were not changed.",
+    "narrowPhoneFollowUp": {
+      "finding": "At320px the Coming Soon label wrapped to two lines.",
+      "correction": "Keep the label on one line and reduce only symmetric decorative spacing on phones.",
+      "nativeRecheckPending": false,
+      "nativeProof": {
+        "documentWidth": 305,
+        "left": 78.3125,
+        "lineHeight": "22.475px",
+        "paused": "paused",
+        "right": 230.71875,
+        "textHeight": 22.46875,
+        "whiteSpace": "nowrap",
+        "width": 320
+      },
+      "singleLineAndWithinViewport": true
+    },
+    "accessibilityReview": {
+      "motionControl": "Changing Pause/Resume action labels use an ordinary button with aria-controls, without a contradictory toggle pressed state.",
+      "iconList": "Explicit named list preserves semantics when list markers are visually removed.",
+      "nativeRecheckPending": false,
+      "nativeProof": {
+        "button": "▶Resume animation",
+        "controls": "launch-announcement",
+        "iconListRole": "list",
+        "mainCount": 1,
+        "mode": "paused",
+        "pressedAttribute": null,
+        "keyboardResume": true
+      }
+    }
+  }
+}

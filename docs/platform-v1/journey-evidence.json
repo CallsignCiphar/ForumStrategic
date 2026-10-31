@@ -1180,7 +1180,7 @@
     },
     {
       "path": "frontend/src/components/PublicationShell.tsx",
-      "sha256": "7036e2acd3404e4dc2f2cc31cdda0d3f2de59508c871ed1dee3e764f4ea0c0ae"
+      "sha256": "efc76da61a65afcda516d2b8a7b093c5b3b81897cf1be47ed27fe4584a0b3f85"
     },
     {
       "path": "frontend/src/components/ReportButton.tsx",
@@ -1364,7 +1364,7 @@
     },
     {
       "path": "tests/platform-ci.mts",
-      "sha256": "4cc9b58f6004d0d0b2066a34db143a280394c6d4024965ebdaa2dbd2121390db"
+      "sha256": "7068b8d7ab37db5b6fc5c3f8457fe5436536801a6396e43d263c5c6c83340519"
     },
     {
       "path": "tests/platform-evidence.test.mjs",
@@ -2068,7 +2068,7 @@
     },
     {
       "path": "docs/LEGAL-COMPLIANCE.md",
-      "sha256": "5e8c0c0fe3b3c121c34bc9f4d98a5e04e6247060422259a0ee18a5fda341c7e1"
+      "sha256": "5b35b8dc6b2378c5ce0b557dcdb0d6cfaf7795588bb4ccda8d0ce9b4dccef590"
     },
     {
       "path": "docs/RELEASE.md",
@@ -2076,7 +2076,7 @@
     },
     {
       "path": "docs/STATUS.md",
-      "sha256": "3d0e0f1336e9e6fa91b46692f28a8bfe4fdcd43d37a833f92a9073d552c1ed0c"
+      "sha256": "f08f599b05e9805994798bb08924782576851f73b44d456f19294abe9ff3486a"
     },
     {
       "path": "frontend/src/app/(auth)/layout.tsx",
@@ -2444,35 +2444,87 @@
     },
     {
       "path": "frontend/src/components/ComingSoon.tsx",
-      "sha256": "cdab8d5823bf78e3547fdfc817548072aa05db8d51a23c525538c38b28ad5f27"
+      "sha256": "e32917a0126540b98384896fb206dd4e7def51ae748162c95cea6f0f873150d1"
     },
     {
       "path": "frontend/src/components/prelaunch.css",
-      "sha256": "c6b987e15415ed0daf81188804dcfe0eef94a38f5b069a76d81b863f9c255677"
+      "sha256": "5659e506ecf8f3d409dfd2493aa5e06937a20c38e77739629b96efd0c69ff022"
     },
     {
       "path": "frontend/src/components/PrelaunchShell.tsx",
-      "sha256": "a434b963e5b64a8705a36d227aa7857cb4f99ad2a457189a5a7eb0af9d659c0b"
+      "sha256": "a6cb37429e51a2a8aebef087bd6a0e9474e3a87919baf3cf70dd4ba1a5a89016"
     },
     {
       "path": "shared/launch.ts",
-      "sha256": "8152fb8b129258948303ea76bdc1a9129ec3bc0f03e7fae2945e6785e2092984"
+      "sha256": "11c32c12486fa15291f84448bb69925df7b81aed2aff109c46b1ef8da16c426c"
     },
     {
       "path": "tests/coolify-release.test.mjs",
       "sha256": "42e848e23f812d2232c16838070c74bd35351e41717ca73ce9be76ba4c9d41c0"
     },
     {
-      "path": "frontend/src/components/ComingSoonFilm.tsx",
-      "sha256": "09a0c5c151edad0701d2babe9b85e13b548b9ded329ec4b8ca263648b0c762b4"
+      "path": "frontend/src/components/ComingSoonMotion.tsx",
+      "sha256": "7801c3cb14eafbc916b24e2e04c058774f510aededca1b7fd5602f64cf27fbb1"
     },
     {
-      "path": "frontend/public/brand/psf-coming-soon-3fd95e43.mp4",
-      "sha256": "3fd95e43d8eafc42609ef9a29a1e4944a6a202dd7e40b21c0c9bdf266f1f2281"
+      "path": "frontend/src/components/coming-soon-announcement.css",
+      "sha256": "3c53336562b502504f2077d83592529c994e73a1d2df89aa0e007182f591e899"
     },
     {
-      "path": "frontend/public/brand/psf-coming-soon-3fd95e43.jpg",
-      "sha256": "e78649b736f2054aca27853f8733c4d30eac3f62c94fb3e2fc53eba5915d7390"
+      "path": "frontend/public/brand/prelaunch/air.png",
+      "sha256": "cb799504130869990008fcf82d2439e83f24fb5a738e2047e175d91b191e1175"
+    },
+    {
+      "path": "frontend/public/brand/prelaunch/contours.svg",
+      "sha256": "a0cb2da21805285511fba84a8292a0c54e2390c50bb432991f95a94662977d28"
+    },
+    {
+      "path": "frontend/public/brand/prelaunch/crest.png",
+      "sha256": "7cacc1aaeb57787fdc3bc57cd0f7c915cc6e857e9e89ecfa0300fb5944ffb1f6"
+    },
+    {
+      "path": "frontend/public/brand/prelaunch/cyber.svg",
+      "sha256": "fdfc3d434c7981160960dc26c81722c87584a67a5e5574364ab991afeeab3687"
+    },
+    {
+      "path": "frontend/public/brand/prelaunch/global-affairs.png",
+      "sha256": "97d2131a5d6f33dc9fe1e35c043365a16149cdcf027035f2a92d5965cd75d207"
+    },
+    {
+      "path": "frontend/public/brand/prelaunch/grain.svg",
+      "sha256": "d16b4356882f2893d05a1b9a127545f073239986096d50bfa3792407f0673408"
+    },
+    {
+      "path": "frontend/public/brand/prelaunch/land.png",
+      "sha256": "015703715107e4a4b1db9af37a9c12e352cc63a41b05bc69e24b35b0ef98d6e1"
+    },
+    {
+      "path": "frontend/public/brand/prelaunch/map-d0.svg",
+      "sha256": "65c3bbf541b8c309a3ce5026c7539bcc57d0300c65c0b79b6cb24d7958d4aa96"
+    },
+    {
+      "path": "frontend/public/brand/prelaunch/map-d1.svg",
+      "sha256": "fca4774ba1f14dbbcc189be3aab57279a22e36856a37e0902add028a9cfcb916"
+    },
+    {
+      "path": "frontend/public/brand/prelaunch/map-d2.svg",
+      "sha256": "32be69de4318bbf6dea4bd39a194089e2eb752290eebca7e91c4d892d81bb42e"
+    },
+    {
+      "path": "frontend/public/brand/prelaunch/map-static.svg",
+      "sha256": "059f5af83c264a8bfaa401fe1edbc44f31c66b83de6babb3c419cd9a9a862f68"
+    },
+    {
+      "path": "frontend/public/brand/prelaunch/research.png",
+      "sha256": "6e0da34a71ec54ea87dedf7c947536d351cb25eefc759cecc4116eb6d1a4e609"
+    },
+    {
+      "path": "frontend/public/brand/prelaunch/sea.png",
+      "sha256": "37d61a90555e1d6c7956fae0054b7f9dd52ec52576930afcd151b0c80719d6fb"
+    },
+    {
+      "path": "frontend/public/brand/prelaunch/urdu-wordmark.png",
+      "sha256": "3cb50d593ef7396092fec1a5e6dce86de3b18ba8742f5a9f006b58cf921f5bf9"
     }
   ],
   "evidence": [
@@ -2778,11 +2830,11 @@
     },
     {
       "path": "docs/LEGAL-COMPLIANCE.md",
-      "sha256": "5e8c0c0fe3b3c121c34bc9f4d98a5e04e6247060422259a0ee18a5fda341c7e1"
+      "sha256": "5b35b8dc6b2378c5ce0b557dcdb0d6cfaf7795588bb4ccda8d0ce9b4dccef590"
     },
     {
       "path": "docs/STATUS.md",
-      "sha256": "3d0e0f1336e9e6fa91b46692f28a8bfe4fdcd43d37a833f92a9073d552c1ed0c"
+      "sha256": "f08f599b05e9805994798bb08924782576851f73b44d456f19294abe9ff3486a"
     },
     {
       "path": "docs/RELEASE.md",
@@ -3051,6 +3103,10 @@
     {
       "path": "docs/prelaunch-film-rollout-2026-10-30.json",
       "sha256": "d2972f813863ffab5a6008001051b2cc7990b1d230afdc0c02c28f9b5d71f742"
+    },
+    {
+      "path": "docs/prelaunch-html-verification-2026-10-30.json",
+      "sha256": "a3b7f20a4c4d63547f45a737b071ad33738624161b390c61026602d227bb62a7"
     }
   ],
   "privacy": "Historical local journey evidence contains no credentials, personal identities or raw telemetry. The separate legacy-production email checkpoint includes only public PSF mailbox addresses, configuration booleans and hashes of private proof; no recipient address, email content, key or raw headers. No new observatory collection or schedule. New mail-review evidence contains no recipients, subjects, bodies, links, provider IDs or raw errors. Existing staff reasons remain in the private append-only audit; this manifest contains only bounded metadata. No new scheduled collection.",
@@ -3406,5 +3462,11 @@
     "observedAt": "2026-10-30T17:27:38.483471+00:00",
     "scope": "Actual scoped runtime/DNS/provider/data acceptance; two custom-host LCP gate failures remain open. Historical journey health/freshness is not refreshed. Indexing/preview/automation stay off."
   },
-  "reviewedDigest": "2f6e53b11fd515436b951372df62b7d9c2e3d4de6c3b441de3116fc37f40648f"
+  "prelaunchHtmlReplacement": {
+    "receipt": "docs/prelaunch-html-verification-2026-10-30.json",
+    "status": "local_verified_ci_and_runtime_pending",
+    "scope": "Same public-launch journey, unchanged permissions/URLs; presentation only. Historical runtime/health observations are not refreshed.",
+    "observedAt": "2026-10-31T07:07:33.239886+00:00"
+  },
+  "reviewedDigest": "a81365b2abf466dc6e65eabcae06c6d34d1f07d61eecfe492a9751a133c725af"
 }

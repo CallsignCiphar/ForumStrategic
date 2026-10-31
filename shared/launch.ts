@@ -2,7 +2,7 @@
 export type LaunchConfiguration = {mode:'open'|'coming_soon';title:string;message:string};
 export const DEFAULT_LAUNCH:LaunchConfiguration = {
   mode:'open',
-  title:'A new era of strategic thinking in Pakistan.',
+  title:'A New Era of Strategic Thinking in Pakistan.',
   message:'Pakistan Strategic Forum is evolving into a smarter, more connected platform for serious strategic work. Bringing insights, analysis, and collaboration together in one place.',
 };
 // One mapping keeps essential documents, their content and share images in sync.

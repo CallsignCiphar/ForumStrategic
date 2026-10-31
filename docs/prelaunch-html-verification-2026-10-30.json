@@ -85,11 +85,11 @@
   "implementationVerified": true,
   "schemaVersion": 1,
   "observedAt": "2026-10-31T07:07:33.239886+00:00",
-  "status": "local_verified_ci_and_runtime_pending",
+  "status": "scoped_html_live_verified",
   "scope": "Only the Coming soon presentation is replaced; full platform remains on isolated staging, production stays closed/noindex. No migration, credentials, providers, tracking, new storage, permission or release-controller change.",
   "priorDeployedProduction": "2b69804407c2fb3ae590d786b316a118e32ff9df",
   "priorDeployedStaging": "52a71612789c45a873e0b7d4d207c68534f9a37b",
-  "knownOpenAcceptance": "H35 custom-host full-platform mobile LCP gate is still pending; this implementation is not full launch approval.",
+  "knownOpenAcceptance": "Current-source custom staging twelve-audit performance/payload gate and scoped production HTML rollout pass. Wider human/provider/device/legal/offsite readiness remains separately tracked; historical failures are retained.",
   "localVerification": {
     "fourAppBuilds": true,
     "fourAppTypechecks": true,
@@ -310,5 +310,9 @@
         "keyboardResume": true
       }
     }
-  }
+  },
+  "stagingSource": "9f38031e60687ce2ea7d287efd70d1844ac278b5",
+  "promotedMainSource": "07aeb9a101e798c9097cb12154a4d07a70e9d5e0",
+  "runtimeReceipt": "docs/prelaunch-html-rollout-2026-10-31.json",
+  "runtimeObservedAt": "2026-10-31T09:00:18.550542+00:00"
 }

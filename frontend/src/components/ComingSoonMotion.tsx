@@ -18,5 +18,5 @@ export function ComingSoonMotion(){
   announcement.dataset.motion=ready&&!paused&&!reduced&&!background?'running':'paused';
   return()=>{announcement.dataset.motion='paused';};
  },[ready,paused,reduced,background]);
- return <div className="motion-controls"><button ref={button} type="button" className="motion-toggle" hidden={!ready} disabled={reduced} aria-controls="launch-announcement" aria-pressed={paused||reduced} onClick={()=>setPaused(value=>!value)}><span aria-hidden="true">{paused||reduced?'▶':'Ⅱ'}</span>{reduced?'Reduced motion enabled':paused?'Resume animation':'Pause animation'}</button></div>;
+ return <div className="motion-controls"><button ref={button} type="button" className="motion-toggle" hidden={!ready} disabled={reduced} aria-controls="launch-announcement" onClick={()=>setPaused(value=>!value)}><span aria-hidden="true">{paused||reduced?'▶':'Ⅱ'}</span>{reduced?'Reduced motion enabled':paused?'Resume animation':'Pause animation'}</button></div>;
 }

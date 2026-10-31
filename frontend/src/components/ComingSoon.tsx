@@ -27,7 +27,7 @@ export function ComingSoon({launch}:{launch:LaunchConfiguration}){
    </div>
    <div className="banner">
     <img className="urdu reveal" style={{animationDelay:'.7s'}} lang="ur" src="/brand/prelaunch/urdu-wordmark.png" alt="تنظیم برائے حکمت عملی پاکستان" width={771} height={68}/>
-    <ul className="domains" aria-label="Domains covered">
+    <ul className="domains" role="list" aria-label="Domains covered">
      <li className="reveal" style={{animationDelay:'.84s'}}><img src="/brand/prelaunch/land.png" alt="Land" width={98} height={99} style={{height:'calc(var(--u) * 1)'}}/></li>
      <li className="reveal" style={{animationDelay:'.92s'}}><img src="/brand/prelaunch/sea.png" alt="Sea" width={62} height={95} style={{height:'calc(var(--u) * .96)'}}/></li>
      <li className="reveal" style={{animationDelay:'1s'}}><img src="/brand/prelaunch/air.png" alt="Air" width={195} height={71} style={{height:'calc(var(--u) * .72)'}}/></li>

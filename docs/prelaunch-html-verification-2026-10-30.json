@@ -295,6 +295,20 @@
         "width": 320
       },
       "singleLineAndWithinViewport": true
+    },
+    "accessibilityReview": {
+      "motionControl": "Changing Pause/Resume action labels use an ordinary button with aria-controls, without a contradictory toggle pressed state.",
+      "iconList": "Explicit named list preserves semantics when list markers are visually removed.",
+      "nativeRecheckPending": false,
+      "nativeProof": {
+        "button": "▶Resume animation",
+        "controls": "launch-announcement",
+        "iconListRole": "list",
+        "mainCount": 1,
+        "mode": "paused",
+        "pressedAttribute": null,
+        "keyboardResume": true
+      }
     }
   }
 }

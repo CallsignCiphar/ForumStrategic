@@ -2076,7 +2076,7 @@
     },
     {
       "path": "docs/STATUS.md",
-      "sha256": "3f3efaf3ed0b603b18cb242c328803ec63b3b66f0713ecb3d111b8d333138bcf"
+      "sha256": "97304856a780dab2973110cf14fa029757e3559f7ab2288a5956f9454b512f75"
     },
     {
       "path": "frontend/src/app/(auth)/layout.tsx",
@@ -2444,7 +2444,7 @@
     },
     {
       "path": "frontend/src/components/ComingSoon.tsx",
-      "sha256": "e32917a0126540b98384896fb206dd4e7def51ae748162c95cea6f0f873150d1"
+      "sha256": "df7ec16b0ddfa909a1e176b101f3927b0560b40921928adf351883db79796337"
     },
     {
       "path": "frontend/src/components/prelaunch.css",
@@ -2464,7 +2464,7 @@
     },
     {
       "path": "frontend/src/components/ComingSoonMotion.tsx",
-      "sha256": "7801c3cb14eafbc916b24e2e04c058774f510aededca1b7fd5602f64cf27fbb1"
+      "sha256": "f5accaad186c868944ea41958b20b01b7e33ff0f6f9cecee85da2952cf339d71"
     },
     {
       "path": "frontend/src/components/coming-soon-announcement.css",
@@ -2834,7 +2834,7 @@
     },
     {
       "path": "docs/STATUS.md",
-      "sha256": "3f3efaf3ed0b603b18cb242c328803ec63b3b66f0713ecb3d111b8d333138bcf"
+      "sha256": "97304856a780dab2973110cf14fa029757e3559f7ab2288a5956f9454b512f75"
     },
     {
       "path": "docs/RELEASE.md",
@@ -3106,7 +3106,7 @@
     },
     {
       "path": "docs/prelaunch-html-verification-2026-10-30.json",
-      "sha256": "f2f38bd915717ae6132c74e93ae7e22e1936ef3a07b6880ba98185e70a1d8e60"
+      "sha256": "084fb2f73b462825bef8193634de924ccc0419e09415ed446963b1d393e4317c"
     }
   ],
   "privacy": "Historical local journey evidence contains no credentials, personal identities or raw telemetry. The separate legacy-production email checkpoint includes only public PSF mailbox addresses, configuration booleans and hashes of private proof; no recipient address, email content, key or raw headers. No new observatory collection or schedule. New mail-review evidence contains no recipients, subjects, bodies, links, provider IDs or raw errors. Existing staff reasons remain in the private append-only audit; this manifest contains only bounded metadata. No new scheduled collection.",
@@ -3468,5 +3468,5 @@
     "scope": "Same public-launch journey, unchanged permissions/URLs; presentation only. Historical runtime/health observations are not refreshed.",
     "observedAt": "2026-10-31T07:07:33.239886+00:00"
   },
-  "reviewedDigest": "47dc090c9cd0dc8223632c0dc93ea7ed226325ad9684c5a8e0dedb94843c13ee"
+  "reviewedDigest": "a95195501479ef0a879bfc36fb80d60b0d18b4f3c333e888b5827a7c343085fb"
 }

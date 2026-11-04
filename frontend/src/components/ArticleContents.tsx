@@ -6,7 +6,7 @@ export function ArticleContents({headings,title,mobile=false}:{headings:Heading[
  const ids=headings.map(h=>h.id).join('|');
  useEffect(()=>{
   const nodes=ids.split('|').map(id=>document.getElementById(id)).filter((node):node is HTMLElement=>!!node);let frame=0;
-  const update=()=>{frame=0;const header=document.querySelector('.hdr'),offset=Math.max(header?.getBoundingClientRect().bottom||0,parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||0)+8;let current=nodes[0]?.id||'';for(const node of nodes){if(node.getBoundingClientRect().top<=offset)current=node.id;else break;}setActive(current);};
+  const update=()=>{frame=0;const header=document.querySelector('[data-public-header]'),offset=Math.max(header?.getBoundingClientRect().bottom||0,parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||0)+8;let current=nodes[0]?.id||'';for(const node of nodes){if(node.getBoundingClientRect().top<=offset)current=node.id;else break;}setActive(current);};
   const schedule=()=>{if(!frame)frame=requestAnimationFrame(update);};
   update();window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);window.addEventListener('hashchange',schedule);
   return()=>{cancelAnimationFrame(frame);window.removeEventListener('scroll',schedule);window.removeEventListener('resize',schedule);window.removeEventListener('hashchange',schedule);};

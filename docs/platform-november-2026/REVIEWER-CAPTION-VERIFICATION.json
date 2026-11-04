@@ -1,0 +1,31 @@
+{
+  "observedAt": "2026-11-04T22:57:09.047Z",
+  "passed": true,
+  "checks": 12,
+  "frames": [
+    {
+      "name": "role-research-final-academic_reviewer-375",
+      "role": "academic_reviewer",
+      "width": 375
+    },
+    {
+      "name": "role-research-final-academic_reviewer-1440",
+      "role": "academic_reviewer",
+      "width": 1440
+    },
+    {
+      "name": "role-research-final-psf_reviewer-375",
+      "role": "psf_reviewer",
+      "width": 375
+    },
+    {
+      "name": "role-research-final-psf_reviewer-1440",
+      "role": "psf_reviewer",
+      "width": 1440
+    }
+  ],
+  "scope": "Actual rebuilt empty reviewer lists; neutral shared caption supports approved new and retained legacy models without changing permissions or policies",
+  "productionChanged": false,
+  "stagingChanged": false,
+  "indexing": false
+}

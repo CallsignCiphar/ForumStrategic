@@ -1,0 +1,29 @@
+{
+  "observedAt": "2026-11-04T18:56:51.796Z",
+  "passed": true,
+  "checks": 532,
+  "authority": "Actual optimized protected HTTP, PostgreSQL transactions/role locks, current/new TOTP proof, real recovery-code hashes and targeted local SMTP; exact disposable accounts only",
+  "environment": "Owned loopback QA; explicit fixtures reset only their own consumed TOTP watermark to simulate waiting for a fresh code; no production/provider credentials",
+  "verified": [
+    "Anonymous/method/CSRF/strict-input/account/MFA/recovery-confirmation denial",
+    "Wrong password/code and recovery codes cannot prepare; five-per-hour preparation limit",
+    "Encrypted hashed-token same-session ten-minute setup retains active factor/recovery/sessions",
+    "Current-code replay, cross-user/session/token substitution, cancel/idempotence, expiry/security-revision/supersession guards",
+    "Five wrong new codes commit their counters and close only the pending setup",
+    "One-winner confirmation atomically rotates factor and recovery codes without changing password/roles",
+    "Trust-bound current session retained without extending expiry; other sessions/trust/old reset links/action proofs revoked",
+    "Old factor/recovery denied; new code replay denied; current new factor and one-use new recovery work",
+    "Existing recovery save/receipt workspace restriction and explicit acknowledgement retained",
+    "One mandatory real local security notice and no credential in audit/email/export",
+    "Post-lock access revocation rechecked; password/reset/optional-disable/access-ending cleanup remove pending keys; expiry skips locked/future rows",
+    "Exact actor/captured-mail cleanup and original421/article/card/account/role/preference hashes preserved"
+  ],
+  "limits": [
+    "No native new-credential entry/confirmation or real-provider delivery, whole-source/role/device/accessibility/CI/staging/production acceptance is claimed.",
+    "Direct expiry function and local worker leases are scoped separately from authenticated health transport. Full account privacy addition remains a separate exact owner review before release."
+  ],
+  "ownedFixturesCleaned": true,
+  "productionChanged": false,
+  "stagingChanged": false,
+  "indexing": false
+}

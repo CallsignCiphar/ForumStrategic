@@ -1,7 +1,11 @@
+import {publicStateCopy,escapeDocumentText as escape} from './public-state-response';
+import {CARD_VERIFICATION_CSS} from './card-verification-style';
+import {CARD_VERIFICATION_FONTS} from './card-verification-fonts';
+import {site} from './site';
+import {cardVerificationPresentation,CARD_VERIFICATION_INTRO,VERIFICATION_SCAN_PATHS} from './card-verification-presentation';
 import {NextResponse,type NextRequest} from "next/server";
 import type {CardVerification} from "@psf/contracts";
 export type VerificationView=CardVerification|{state:"limited"}|{state:"unavailable"};
-export const CARD_RESULT_HEADER="x-psf-card-result";
 const headers={"Cache-Control":"private, no-store, max-age=0","X-Robots-Tag":"noindex, nofollow, noarchive","Referrer-Policy":"no-referrer","X-Frame-Options":"DENY"};
 function safeResult(value:unknown):CardVerification|null{
  if(!value||typeof value!=="object")return null;
@@ -27,10 +31,9 @@ export async function verificationResponse(req:NextRequest,trustedHeaders:Header
   else if(response.status===404){result={state:"unknown"};status=404;}
   else if(response.ok){if(req.method==="HEAD"){result={state:"unknown"};status=200;}else{const parsed=safeResult(await response.json());if(parsed){result=parsed;status=parsed.state==="unknown"?404:200;}}}
  }catch{/* A service failure must never assert that a real card is invalid. */}
- const requestHeaders=new Headers(trustedHeaders);requestHeaders.delete("x-psf-cms-preview");requestHeaders.delete("x-psf-cms-page");requestHeaders.delete(CARD_RESULT_HEADER);requestHeaders.delete("x-psf-return-path");requestHeaders.set(CARD_RESULT_HEADER,encodeURIComponent(JSON.stringify(result)));
- const target=req.nextUrl.clone();target.pathname="/verify/"+(token||"invalid");target.search="";
- return NextResponse.rewrite(target,{status,request:{headers:requestHeaders},headers:{...headers,...(status===429?{"Retry-After":"60"}:status===503?{"Retry-After":"30"}:{})}});
-}
-export function readVerificationView(encoded:string|null):VerificationView{
- try{if(!encoded||encoded.length>1500)return {state:"unavailable"};const v=JSON.parse(decodeURIComponent(encoded));if(v.state==="limited"||v.state==="unavailable")return {state:v.state};return safeResult(v)||{state:"unavailable"};}catch{return {state:"unavailable"};}
+ const page=await publicStateCopy('verification'),view=cardVerificationPresentation(result,page.fields),card=view.card;
+ const scanIcon=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">${VERIFICATION_SCAN_PATHS.map(d=>`<path d="${d}"/>`).join('')}</svg>`;
+ const stateIcon=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/>${view.paths.map(d=>`<path d="${d}"/>`).join('')}</svg>`;
+ const html=`<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><title>${escape(view.title)} — ${escape(site.name)}</title>${CARD_VERIFICATION_FONTS.map(url=>`<link rel="preload" href="${url}" as="font" type="font/woff2" crossorigin="anonymous">`).join('')}<style nonce="${escape(trustedHeaders.get('x-nonce')||'')}">${CARD_VERIFICATION_CSS}</style></head><body class="card-verification-document"><main class="card-verification"><header class="verification-intro"><span class="verification-scan" aria-hidden="true">${scanIcon}</span><h1>${escape(CARD_VERIFICATION_INTRO.title)}</h1><p>${escape(CARD_VERIFICATION_INTRO.description)}</p></header><section class="verification-panel verification-state-${view.state}" aria-labelledby="verification-title"><div class="verification-status"><span class="verification-mark" aria-hidden="true">${stateIcon}</span><div><h2 id="verification-title">${escape(view.title)}</h2>${view.message?`<p>${escape(view.message)}</p>`:''}</div></div>${card?`<dl class="verification-details"><div><dt>Card ID</dt><dd>${escape(card.cardId)}</dd></div>${card.state==='active'?`<div><dt>Designation</dt><dd>${escape(card.designation)}</dd></div>`:''}<div class="verification-time"><dt>Checked</dt><dd><time datetime="${escape(card.verifiedAt)}">${escape(view.checked)}</time></dd></div></dl>`:''}<div class="verification-issuer"><img src="/brand/psf-emblem-64.png" width="28" height="28" alt=""><p>${card?'Issued by ':''}${escape(site.name)}. Questions?</p></div><nav class="verification-support" aria-label="PSF support"><a href="/">Visit PSF</a><a href="/contact">Contact PSF</a></nav></section></main></body></html>`;
+ return new NextResponse(req.method==='HEAD'?null:html,{status,headers:{...headers,'Content-Type':'text/html; charset=utf-8',...(status===429?{'Retry-After':'60'}:status===503?{'Retry-After':'30'}:{})}});
 }

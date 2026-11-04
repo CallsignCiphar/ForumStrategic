@@ -1,0 +1,51 @@
+{
+  "observedAt": "2026-11-04T00:30:25.180Z",
+  "passed": true,
+  "authority": "Static Next-entry/import inventory, source-reference audit, optimized native Home samples and actual consented-click observations",
+  "environment": "owned local QA only",
+  "inventory": {
+    "scope": "Static import/Next-entry inventory; candidates require manual confirmation, no deletion",
+    "roots": 546,
+    "frontendComponentCandidates": []
+  },
+  "retired": {
+    "component": "frontend/src/components/home/NewsroomTicker.tsx",
+    "homeClassFamilies": 45,
+    "selectors": 203,
+    "homeCssBytesBefore": 19088,
+    "homeCssBytesAfter": 3788,
+    "retained": [
+      "Active coverage/globe presentation",
+      "Shared section headings",
+      "Current newsroom labels and consented click measurement"
+    ]
+  },
+  "nativeHomeScreens": [
+    {
+      "file": "home-cleanup-final-375.jpg",
+      "width": 375,
+      "height": 844
+    },
+    {
+      "file": "home-cleanup-final-768.jpg",
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "file": "home-cleanup-final-1440.jpg",
+      "width": 1440,
+      "height": 1000
+    }
+  ],
+  "supportingEvidence": [
+    "NEWSROOM-CLICK-CONTRACT.json",
+    "NEWSROOM-CLICK-NATIVE-VERIFICATION.json"
+  ],
+  "limits": [
+    "Static import candidates were manually scoped before removal; this is not a universal whole-repository dead-code proof.",
+    "Home screenshots verify sampled layouts, not all source Home/advertising/module/error variants."
+  ],
+  "productionChanged": false,
+  "stagingChanged": false,
+  "indexing": false
+}

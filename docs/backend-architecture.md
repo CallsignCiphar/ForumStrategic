@@ -95,3 +95,5 @@ A submission can also be `rejected` or `withdrawn`.
 - **Production**: domain and DNS, TLS, hosting, a managed Postgres with backups.
 - **DOIs and Google Scholar**: Crossref registration.
 - **Object storage**: S3 or R2 for uploads.
+
+November staff XLSX jobs (local, staging release pending): request adapters call the unchanged current-permission directory/log projections, encrypt a bounded snapshot, and enqueue admin_export_jobs. The admin_exports worker checks the original requesting session and exact current permission/security revision before fixed-OOXML generation and final commit. Private same-account downloads repeat those checks; files are encrypted in the database under the existing export pattern, never the public media service. Ready files expire after24h; worker cleanup removes expired context and90-day request metadata. CSV compatibility for other tables is retained. See docs/platform-november-2026/EXPORT-CONTRACT.md and actual API/migration/native receipts.

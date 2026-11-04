@@ -1,3 +1,4 @@
+import {requireResearchEnabled} from "./research-module";
 import fs from "node:fs/promises";
 import path from "node:path";
 import {createHash,randomUUID} from "node:crypto";
@@ -64,7 +65,8 @@ export async function publicationPdfRecord(tx:Pick<typeof db,'select'>,record:Pu
  return {...result,record:{...record,files:record.files.map(f=>f.id===entry.id?{...f,purpose:'research_publisher_pdf',label:'PSF research publication PDF',bytes:result.bytes.length,pageCount:result.pageCount}:f)}};
 }
 export async function publicResearchPdf(post:Post){
- if(post.status!=='published'||!post.publishedAt||post.publishedAt>new Date())throw notFound();
+ await requireResearchEnabled();
+ if(!post.active||post.deletedAt||post.purgedAt||post.status!=='published'||!post.publishedAt||post.publishedAt>new Date())throw notFound();
  const authors=await db.select().from(schema.postAuthors).where(eq(schema.postAuthors.postId,post.id));if(authors.length&&authors.every(a=>a.removedAt))throw notFound();
  const view=publicAuthorView(post.live||snapshotOf(post),authors);if(view.publication?.kind!=='research'||!view.title)throw notFound();
  return publicationPdfRecord(db,view.publication,view.title,post.publishedAt,(process.env.SITE_URL||'https://www.forumstrategic.com').replace(/\/$/,'')+'/research/'+post.slug,false,post.retraction||undefined);

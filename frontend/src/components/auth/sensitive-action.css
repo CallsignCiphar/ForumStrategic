@@ -1,0 +1,2 @@
+.sensitive-action-form{margin:0}.sensitive-action-form .workspace-modal-body{display:grid;gap:20px}.sensitive-action-form .workspace-modal-body>p{margin:0;line-height:1.6}.sensitive-action-form .workspace-modal-actions .btn{min-height:48px}.sensitive-action-form .workspace-modal-actions .btn-row{align-items:stretch}
+.workspace-modal.sensitive-action-dialog{width:min(560px,calc(100vw - 24px))}

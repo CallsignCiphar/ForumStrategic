@@ -1,0 +1,27 @@
+{
+  "observedAt": "2026-11-03T00:19:36.138Z",
+  "environment": "isolated-local",
+  "passed": true,
+  "published": 2,
+  "manualWorkerInvocation": false,
+  "jobs": [
+    {
+      "key": "gallery_publications",
+      "started_at": "2026-11-03T00:19:35.247Z",
+      "succeeded_at": "2026-11-03T00:19:35.908Z",
+      "consecutive_failures": 0,
+      "failure_code": null
+    },
+    {
+      "key": "gallery_files",
+      "started_at": "2026-11-03T00:15:58.710Z",
+      "succeeded_at": "2026-11-03T00:15:58.721Z",
+      "consecutive_failures": 0,
+      "failure_code": null
+    }
+  ],
+  "limits": [
+    "Other worker states and production runtime health are not inferred",
+    "Populated native visual and source/staging acceptance remain pending"
+  ]
+}

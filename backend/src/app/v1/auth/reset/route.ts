@@ -30,6 +30,8 @@ export const POST = api(async (req) => {
     await tx.update(schema.users).set({ passwordHash, passwordChangedAt: new Date(), failedLogins: 0, loginFailureWindowAt: null, lockedUntil: null, updatedAt: new Date() }).where(eq(schema.users.id, user.id));
     await tx.update(schema.authTokens).set({ usedAt: new Date() }).where(and(eq(schema.authTokens.userId, user.id), eq(schema.authTokens.kind, "reset_password"), isNull(schema.authTokens.usedAt)));
     await tx.update(schema.sessions).set({ revokedAt: new Date() }).where(and(eq(schema.sessions.userId, user.id), isNull(schema.sessions.revokedAt)));
+    await tx.update(schema.trustedDevices).set({revokedAt:new Date()}).where(eq(schema.trustedDevices.userId,user.id));
+    await tx.delete(schema.mfaReplacements).where(eq(schema.mfaReplacements.userId,user.id));
     await appendAudit(req,{ actorId: user.id, actorEmail: user.email, action: "auth.password_reset", targetType: "user", targetId: user.id, ip: clientIp(req) },tx);
     return user;
   });

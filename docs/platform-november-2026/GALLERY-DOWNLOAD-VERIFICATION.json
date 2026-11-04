@@ -1,0 +1,22 @@
+{
+  "observedAt": "2026-11-03T21:16:24.813Z",
+  "passed": true,
+  "authority": "Actual native browser download independently decoded and compared with the real public/private gallery file records",
+  "format": "jpeg",
+  "width": 1800,
+  "height": 1276,
+  "bytes": 39935,
+  "sha256": "8de8afe89ef8bb0a01d242480d281329c3c92cb0a169488c2245405c5d50d822",
+  "matchesApprovedPublicFile": true,
+  "differsFromPrivateOriginal": true,
+  "photographerCopyrightPresent": true,
+  "gpsAbsent": true,
+  "archiveRowsUnchanged": 421,
+  "cardsFingerprintUnchanged": true,
+  "privateArtifact": true,
+  "productionChanged": false,
+  "stagingChanged": false,
+  "limits": [
+    "Owned local QA only; no whole-source/CI/staging or real publication acceptance"
+  ]
+}

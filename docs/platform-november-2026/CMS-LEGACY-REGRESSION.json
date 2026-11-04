@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "checkedAt": "2026-11-03T19:36:51.344Z",
+  "checks": 303,
+  "archiveRowsUnchanged": 421,
+  "archiveChecksumUnchanged": true,
+  "productionChanged": false,
+  "scope": "Retained actual CMS security, private previews, legal versions, history/media retention and revocation regression; adapted only for new registry/defaults and strict owned-QA/CI targeting",
+  "remaining": [
+    "expanded templates/navigation/footer/artwork receipt",
+    "responsive editor/preview browser acceptance",
+    "full policy-intake regressions and whole-platform release gates"
+  ]
+}

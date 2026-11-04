@@ -1,0 +1,22 @@
+{
+  "authority": "Actual isolated HTTP correction, fresh TOTP, mail queue and contended PostgreSQL account-row test",
+  "observedAt": "2026-11-03T01:53:57.802Z",
+  "environment": "separate-loopback-QA",
+  "passed": true,
+  "checks": 51,
+  "verified": [
+    "Self-email changes retired for every method",
+    "Current permission/rank/self/owner guard, password and fresh TOTP checks",
+    "Current security revision, unavailable-address and rate-limit enforcement",
+    "Both-address notices; new ownership remains unverified",
+    "Sessions/trusted credentials/old reset and verification links revoked",
+    "Single-use new verification and unchanged password login",
+    "Stale issuer and old-token/new-address race denied",
+    "Protected audit and unchanged archive/card fingerprints"
+  ],
+  "limits": [
+    "Native correction form, optimized builds, exact-head CI and staging remain pending; local mail catcher only"
+  ],
+  "productionChanged": false,
+  "stagingChanged": false
+}

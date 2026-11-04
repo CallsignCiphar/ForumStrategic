@@ -11,14 +11,15 @@ import {legacyFor,assignedFor,digest,roleOperation} from './role-assignments';
 import {bad,conflict,forbidden} from './http';
 import {appendAudit} from './audit';
 import {changeAccountAvailability,DEACTIVATION_REASONS} from './account-status';
-import {EmailCopy,templateFields} from './email-templates';
+import {templateFields} from './email-templates';
+const StaffMessageCopy=z.object({subject:z.string().trim().min(3).max(220).refine(value=>!/[\r\n\u0000-\u001f\u007f]/.test(value),'Subject must be a single line.'),body:z.string().trim().min(11).max(12000).refine(value=>!/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(value),'Remove unsupported control characters.')});
 import {limit} from './rate-limit';
 export const BulkUsers=z.array(z.uuid()).min(1).max(100).refine(v=>new Set(v).size===v.length,'Select each account only once.');
 export const BulkPreview=z.object({action:z.enum(['deactivate','email']),ids:BulkUsers}).strict();
 const base={requestId:z.uuid(),ids:BulkUsers,revision:z.string().regex(/^[a-f0-9]{64}$/)};
 export const BulkUserAction=z.discriminatedUnion('action',[
  z.object({...base,action:z.literal('deactivate'),reason:z.enum(['inactive','requested','investigation','other']),note:z.string().trim().max(1000).default('')}).strict(),
- z.object({...base,action:z.literal('email'),template:z.enum(['workspace_notice','profile_reminder']),subject:EmailCopy.shape.subject,body:EmailCopy.shape.body}).strict()
+ z.object({...base,action:z.literal('email'),template:z.enum(['workspace_notice','profile_reminder']),subject:StaffMessageCopy.shape.subject,body:StaffMessageCopy.shape.body}).strict()
 ]).superRefine((v,c)=>{if(v.action==='deactivate'&&v.reason==='other'&&v.note.length<10)c.addIssue({code:'custom',path:['note'],message:'Explain the reason in at least 10 characters.'});});
 export const USER_MESSAGE_TEMPLATES=[
  {key:'workspace_notice',name:'Workspace notice',subject:'A message about your PSF account',body:'Please review the following information about your PSF account.\n\n[Write your message here.]'},

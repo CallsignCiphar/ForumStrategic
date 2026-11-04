@@ -1,0 +1,26 @@
+{
+  "observedAt": "2026-11-03T20:46:20.007Z",
+  "passed": true,
+  "checks": 343,
+  "scope": "Actual local CMS APIs, scanner, full eight-block HTML and private preview; original archive/cards unchanged",
+  "verified": [
+    "Current-role supplied URL aliases, including navigation-only/media-only and missing-permission cases; exact actual HTTP or documented streamed redirect target",
+    "Every current fixed and managed default validates",
+    "Strict typed custom POLICY/SECTIONS pages with reserved unique URLs and unpublished/private guards",
+    "Eight real block kinds, malformed/script/unsafe-link/duplicate-ID rejection",
+    "Private session/version-bound native-size HTML preview and no-store/noindex; section-image exact public-path binding, actual About hero and private/external/wrong-path denial",
+    "Scanned hero, portrait registry and sanitised collaborator SVG; image permission/dimension denial",
+    "Publish, reorder, restore-as-draft and immutable published revisions; media usage names current custom pages and exact retained revision titles while hiding restricted references",
+    "Current grants/MFA/CSRF; blocked role revocation cannot change lifecycle",
+    "Published-only menu flags and actual rendered research-off/on absolute PSF links, auto-source/module/utility/CTA gates, empty-footer groups and retained external destinations",
+    "Policy headings and reviewed publication date; actual public collaborator and block HTML",
+    "Deactivate/reactivate/delete/restore with current version and public/link exclusion"
+  ],
+  "limits": [
+    "Native responsive source comparison and optimized builds/CI/staging acceptance still pending",
+    "Owner-approved custom-page purge is verified separately in CMS-PURGE-API-VERIFICATION.json; this suite does not perform it",
+    "No external collaborator or provider was configured; all content is disposable local QA"
+  ],
+  "productionChanged": false,
+  "stagingChanged": false
+}

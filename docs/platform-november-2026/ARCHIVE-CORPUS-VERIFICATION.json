@@ -1,0 +1,25 @@
+{
+  "observedAt": "2026-11-04T00:24:37.036Z",
+  "environment": "owned loopback QA with public-only staging file copy",
+  "passed": true,
+  "checks": 6833,
+  "archiveRows": 421,
+  "apiArticles": 421,
+  "htmlPages": 421,
+  "publicImages": 464,
+  "publicPdfs": 421,
+  "archiveAndCardsUnchanged": true,
+  "indexing": false,
+  "httpLatencyMs": {
+    "note": "Local optimized next start HTTP observation, not a browser performance/production benchmark",
+    "p50": 8,
+    "p95": 163
+  },
+  "failures": [],
+  "limits": [
+    "Native all-article inspection, browser Lighthouse, exact-source CI and staging acceptance remain separate.",
+    "No private account, ID-card, database or media volume was copied from the VPS."
+  ],
+  "productionChanged": false,
+  "stagingChanged": false
+}

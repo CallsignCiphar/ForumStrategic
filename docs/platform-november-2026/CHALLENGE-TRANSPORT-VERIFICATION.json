@@ -1,0 +1,16 @@
+{
+  "observedAt": "2026-11-03T13:23:42.799Z",
+  "passed": true,
+  "checks": 205,
+  "scope": "Actual validateChallenge fail-closed contract with simulated fixed-origin Siteverify responses on the owned loopback QA database. No real challenge solved or external key used.",
+  "externalNetwork": false,
+  "productionChanged": false,
+  "stagingChanged": false,
+  "verified": [
+    "Production missing secret refuses requests without network",
+    "Missing token rejected before network",
+    "Boolean success, exact action and configured hostname mandatory",
+    "Redirects, upstream errors, invalid UTF-8/JSON, oversized declared/streamed bodies and thrown errors fail closed without provider-body/secret disclosure",
+    "Request retains no-store, redirect prohibition and AbortSignal deadline"
+  ]
+}

@@ -1,3 +1,4 @@
+import {researchEnabledSql} from './research-module';
 import {sql,type SQL} from 'drizzle-orm';
 import type {PublicBrowseFeed,PublicBrowseItem,PublicSearchFeed,SearchOverlay,SearchSuggestion} from '@psf/contracts';
 import {db} from '@/db/client';
@@ -8,10 +9,10 @@ import {HttpError} from './http';
 
 // The revision check below covers every source table. These direct checks also protect
 // removals and future publication dates within a query's database snapshot.
-const visible=sql`(d.published_at is null or d.published_at<=now()) and (
+const visible=sql`(d.kind<>'research' or (${researchEnabledSql()})) and (d.published_at is null or d.published_at<=now()) and (
  d.kind in('author','topic') or d.content_id is null or
- (d.kind='newsroom' and exists(select 1 from newsroom_posts n where n.id=d.content_id and n.status='published' and n.deleted_at is null and n.published_at<=now() and not exists(select 1 from users u where u.id=n.created_by and u.status='banned'))) or
- (d.kind in('article','report','research') and exists(select 1 from posts p where p.id=d.content_id and p.status='published' and (p.published_at is null or p.published_at<=now()) and not exists(select 1 from submissions s where s.published_post_id=p.id and s.type in ('Research paper','Policy brief','Emerging Scholars') and s.status<>'published'))))`;
+ (d.kind='newsroom' and exists(select 1 from newsroom_posts n where n.id=d.content_id and n.status='published' and n.active=true and n.deleted_at is null and n.purged_at is null and n.published_at<=now() and not exists(select 1 from users u where u.id=n.created_by and u.status='banned'))) or
+ (d.kind in('article','report','research') and exists(select 1 from posts p where p.id=d.content_id and p.status='published' and p.active=true and p.deleted_at is null and p.purged_at is null and (p.published_at is null or p.published_at<=now()) and not exists(select 1 from submissions s where s.published_post_id=p.id and s.type in ('Research paper','Policy brief','Emerging Scholars') and s.status<>'published'))))`;
 const ready=sql`exists(select 1 from public_search_state where id=1 and source_revision=indexed_revision and refresh_after>now())`;
 const label:Record<string,string>={article:'Articles',report:'Reports',research:'Research',newsroom:'Newsroom',author:'Authors',topic:'Topics'};
 const order=['article','report','research','newsroom','author','topic'];

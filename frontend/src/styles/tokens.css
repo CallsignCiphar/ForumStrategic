@@ -1,21 +1,20 @@
-/* PSF V2: measured from the owner-supplied prototype, 29 October 2026.
-   Semantic aliases preserve maintained components; there is one active theme. */
+/* Semantic aliases for maintained components; the supplied presentation theme owns the palette. */
 :root {
-  --brand-950:#021F10; --brand-900:#022C15; --brand-800:#04411F; --brand-700:#0A5A2D;
-  --brand-600:#10703A; --brand-500:#1B8A4B; --brand-400:#3FA96A; --brand-300:#86CBA1;
-  --brand-200:#BFE3CC; --brand-100:#DFF1E6; --brand-50:#F0F8F3;
+  --brand-950:var(--color-brand-950); --brand-900:var(--color-brand-900); --brand-800:var(--color-brand-800); --brand-700:var(--color-brand-700);
+  --brand-600:var(--color-brand-600); --brand-500:var(--color-brand-500); --brand-400:var(--color-brand-400); --brand-300:var(--color-brand-300);
+  --brand-200:var(--color-brand-200); --brand-100:var(--color-brand-100); --brand-50:var(--color-brand-50);
   --green-900:var(--brand-900); --green-800:var(--brand-700); --green-700:var(--brand-800);
   --green-600:var(--brand-600); --green-500:var(--brand-500); --green-300:var(--brand-300);
   --green-200:var(--brand-200); --green-100:var(--brand-100); --green-50:var(--brand-50);
-  --mint-100:#E4F7EC; --mint-200:#C9F0DA; --mint-300:#9FE3BD; --mint-500:#34C77B;
-  --paper:#FFFFFF; --canvas:#F5F8F6; --ivory-50:var(--canvas); --ivory-100:var(--green-50); --ivory-200:var(--green-100);
-  --ink-900:#111A15; --ink-700:#2B3630; --ink-600:#45524B; --ink-500:#5D6A63; --ink-400:#87938C; --ink-300:#B9C3BD;
-  --line:#E3E9E5; --line-strong:#CFD8D2;
-  --danger-700:#B42318; --danger-50:#FDECEA; --warning-700:#9A4A0B; --warning-50:#FBF1E6;
-  --info-700:#1D5FB8; --info-50:#E9F1FC; --attn-700:#5B3FC4; --attn-50:#F1EDFC;
+  --mint-100:var(--color-mint-100); --mint-200:var(--color-mint-200); --mint-300:var(--color-mint-300); --mint-500:var(--color-mint-500);
+  --paper:var(--color-paper); --canvas:var(--color-canvas); --ivory-50:var(--canvas); --ivory-100:var(--green-50); --ivory-200:var(--green-100);
+  --ink-900:var(--color-ink-900); --ink-700:var(--color-ink-700); --ink-600:var(--color-ink-600); --ink-500:var(--color-ink-500); --ink-400:var(--color-ink-400); --ink-300:var(--color-ink-300);
+  --line:var(--color-line); --line-strong:var(--color-line-strong);
+  --danger-700:var(--color-danger-700); --danger-50:var(--color-danger-50); --warning-700:#9A4A0B; --warning-50:#FBF1E6;
+  --info-700:var(--color-info-700); --info-50:var(--color-info-50); --attn-700:var(--color-attn-700); --attn-50:var(--color-attn-50);
   --success-700:var(--brand-600); --success-50:var(--green-50);
   --serif:var(--font-serif),"Source Serif 4",Georgia,serif;
-  --serif-italic:var(--font-serif-italic),var(--serif);
+  --serif-italic:var(--font-psf-serif-italic),var(--serif);
   --sans:var(--font-sans),Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
   --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:20px;
   --space-6:24px; --space-8:32px; --space-10:40px; --space-12:48px; --space-16:64px;

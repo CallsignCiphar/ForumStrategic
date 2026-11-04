@@ -1,51 +1,16 @@
 import {sitePage,pageMetadata} from '@/lib/page-content';
 import {pageValues} from '@/lib/page-values';
-import Link from "next/link";
-import { ArrowRight } from "@/components/Icons";
-import { ArticleCard, PageHero } from "@/components/PageParts";
-import { StoryImage } from "@/components/Story";
-import { api } from "@/lib/api";
-import { topicHref } from "@/lib/site";
-
-export const revalidate = 300;
+import Link from 'next/link';
+import {ArrowRight,BookOpen,Globe,Landmark,Shield} from 'lucide-react';
+import {CMSPageHero as PageHero} from '@/components/CMSPageHero';
+import {Cover} from '@/components/ui';
+import {StaticImage} from '@/components/StaticImage';
+import {api} from '@/lib/api';
+import {topicHref,contentHref} from '@/lib/site';
+export const revalidate=300;
 export const generateMetadata=()=>pageMetadata('topics');
-
-export default async function TopicsPage() {
-  const v=pageValues(await sitePage('topics'));
-  const [topics, catalogue] = await Promise.all([api.topics(), api.topicDirectory()]);
-  return (
-    <>
-      <PageHero crumbs={[{ name: "Home", href: "/" }, { name: "Topics", href: "/topics" }]} collection title={v.text('title')} accent={v.text('accent')} eyebrow={v.text('eyebrow')}
-        lede={v.text('lede')} illustration={<div className="collection-statistics"><p>Publications by topic</p><dl>{topics.map(t=><div key={t.slug}><dt>{t.name}</dt><dd>{catalogue.topics[t.slug]?.count||0}</dd><meter aria-label={t.name+' publications'} min={0} max={Math.max(1,...topics.map(x=>catalogue.topics[x.slug]?.count||0))} value={catalogue.topics[t.slug]?.count||0}/></div>)}</dl></div>} />
-      <div className="container page-body">
-        <div className="topics-index" data-reveal>
-          {topics.map((t) => {
-            const summary=catalogue.topics[t.slug],inTopic=summary?.recent||[],count=summary?.count||0;
-            return (
-              <section key={t.slug} className="ti-card" data-reveal-item aria-labelledby={`ti-${t.slug}`}>
-                <Link href={topicHref(t.slug)} className="ti-head">
-                  <h2 id={`ti-${t.slug}`}>{t.name}</h2>
-                  <span>{count} {count===1?'publication':'publications'} <ArrowRight size={15} /></span>
-                </Link>
-                <div className="ti-intro"><p>{t.description}</p>{inTopic[0]&&<StoryImage article={inTopic[0]} ratio="21x9" sizes="(max-width:767px) 100vw, 530px"/>}</div>
-                <ul className="ti-subtopics" role="list">
-                  {t.subtopics.map((s) => (
-                    <li key={s.slug}>
-                      <Link href={topicHref(t.slug, s.slug)}>
-                        {s.icon&&<img className="ti-icon" src={s.icon.url} alt="" width={24} height={24}/>}
-                        <span><strong>{s.name}</strong><em>{s.description}</em></span>
-                        <span className="ti-count">{summary?.subtopics[s.slug]||0}</span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-                <Link className="btn btn-outline" href={topicHref(t.slug)}>Go to {t.name} <ArrowRight size={15}/></Link>
-                {count>0&&<details className="ti-recent"><summary>Recent {t.name.toLowerCase()} coverage</summary><div className="card-grid ti-stories">{inTopic.slice(0,3).map(article=><ArticleCard article={article} key={article.slug}/>)}</div></details>}
-              </section>
-            );
-          })}
-        </div>
-      </div>
-    </>
-  );
+export default async function TopicsPage(){
+ const [page,topics,catalogue]=await Promise.all([sitePage('topics'),api.topics(),api.topicDirectory()]),v=pageValues(page),icons={defence:Shield,geopolitics:Globe,'national-affairs':Landmark,history:BookOpen},max=Math.max(1,...topics.map(t=>catalogue.topics[t.slug]?.count||0));
+ return <><PageHero crumbs={[{name:'Home',href:'/'},{name:'Topics',href:'/topics'}]} eyebrow={v.text('eyebrow')} title={v.text('title')} accent={v.text('accent')} lede={v.text('lede')} illustration={<div className="rounded-3xl bg-white/10 ring-1 ring-white/15 p-5"><p className="text-sm font-semibold text-white">Items per topic</p><ul className="mt-4 space-y-3" role="list">{topics.map(topic=>{const count=catalogue.topics[topic.slug]?.count||0;return <li key={topic.slug} className="text-sm"><div className="flex justify-between gap-3 text-white/85"><span>{topic.name}</span><span className="tabular-nums">{count}</span></div><div className="mt-1.5 h-2 rounded-full bg-white/10" role="meter" aria-label={topic.name+' publications'} aria-valuemin={0} aria-valuemax={max} aria-valuenow={count}><div className="h-2 rounded-full bg-mint-300" style={{width:`${count/max*100}%`}}/></div></li>;})}</ul></div>}/>
+ <section className="container-site mt-10 sm:mt-14 grid md:grid-cols-2 gap-5 sm:gap-6" aria-label="Topic desks">{topics.map((topic,i)=>{const summary=catalogue.topics[topic.slug],items=summary?.recent||[],count=summary?.count||0,Icon=icons[topic.slug as keyof typeof icons]||Globe,image=topic.hero||items[0]?.image;return <article key={topic.slug} className="card overflow-hidden flex flex-col"><Link href={topicHref(topic.slug)} className="group relative h-44 sm:h-52 flex items-end p-6">{image?<StaticImage src={image.url} alt="" fill sizes="(max-width:767px) 100vw, 600px" className="object-cover transition-transform duration-500 group-hover:scale-105"/>:<Cover seed={80+i} dark className="absolute inset-0"/>}<span className="absolute inset-0 bg-linear-to-t from-brand-950/90 to-brand-950/10"/><span className="relative flex items-center gap-3 text-white"><span className="size-12 rounded-2xl bg-white/15 grid place-items-center shrink-0">{topic.icon?<StaticImage src={topic.icon.url} alt="" width={28} height={28} className="size-7 object-contain"/>:<Icon className="size-6" aria-hidden/>}</span><span><h2 className="font-serif text-[28px] font-semibold leading-none text-white">{topic.name}</h2><span className="block mt-1.5 text-sm text-white/75">{count} {count===1?'publication':'publications'}</span></span></span></Link><div className="p-5 sm:p-6 flex flex-col gap-5 flex-1"><p className="text-ink-600">{topic.description}</p><ul className="flex flex-wrap gap-2" role="list" aria-label={topic.name+' sections'}>{topic.subtopics.filter(sub=>sub.active!==false).map(sub=><li key={sub.slug}><Link href={topicHref(topic.slug,sub.slug)} className="min-h-11 px-3.5 inline-flex items-center gap-2 rounded-full bg-brand-50 text-brand-800 text-sm font-medium hover:bg-brand-100">{sub.icon&&<StaticImage src={sub.icon.url} alt="" width={20} height={20} className="size-5 object-contain"/>}{sub.name}</Link></li>)}</ul>{items.length>0&&<ul className="divide-y divide-line" role="list" aria-label={'Recent '+topic.name.toLowerCase()+' coverage'}>{items.slice(0,2).map(item=><li key={item.slug}><Link href={contentHref(item)} className="block py-3 font-medium leading-snug hover:text-brand-700">{item.title}</Link></li>)}</ul>}<Link href={topicHref(topic.slug)} className="mt-auto inline-flex items-center justify-between min-h-12 gap-3 px-4 rounded-xl bg-canvas font-semibold text-brand-800 hover:bg-brand-50">Go to {topic.name}<ArrowRight className="size-4 shrink-0" aria-hidden/></Link></div></article>;})}</section></>;
 }

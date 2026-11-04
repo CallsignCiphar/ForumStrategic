@@ -1,0 +1,23 @@
+{
+  "authority": "Actual isolated HTTP, PostgreSQL contention, independent publication and local SMTP",
+  "observedAt": "2026-11-03T10:49:14.734Z",
+  "environment": "separate-loopback-QA",
+  "passed": true,
+  "checks": 171,
+  "verified": [
+    "New4article/report and6research add-and-notify lists; no fabricated recipient acceptance timestamps",
+    "Only active verified approved identities; private email/affiliation excluded from search, preview, submitted DTO and public byline",
+    "Real local SMTP delivery, optional notification rules, removal and re-add history",
+    "Server-only byline construction, stale/concurrent edits, CSRF/foreign/self/locked-draft checks",
+    "Current family revocation behind a real PostgreSQL lock; no grant or author-data shortcut",
+    "Frozen byline/order, real independent publication and registered author indexing",
+    "Research module-off denial and incoming-list suppression",
+    "Unmarked historical invitations/acceptance and external research author fields preserved; clients cannot promote legacy records"
+  ],
+  "limits": [
+    "Native/source fidelity, all older coauthor regressions, optimized builds, exact-source CI and staging acceptance remain pending",
+    "No real provider/account/card/article changed"
+  ],
+  "productionChanged": false,
+  "stagingChanged": false
+}

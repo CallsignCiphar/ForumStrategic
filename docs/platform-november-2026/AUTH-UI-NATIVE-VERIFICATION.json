@@ -1,0 +1,99 @@
+{
+  "observedAt": "2026-11-04T03:32:09.305130+00:00",
+  "passed": true,
+  "environment": "owned isolated optimized local QA only",
+  "authority": "Native default/error/MFA/recovery controls, existing disposable account, actual protected-route challenge and successful fresh authenticator verification plus independent PostgreSQL preservation checks",
+  "verified": [
+    "Sign-in default/error375/768/1440 samples have no document overflow,52px actions, correct username/current-password autocomplete, required-email focus and generic wrong-credential error focused for recovery",
+    "Keyboard show/hide password works without submitting",
+    "MFA uses the source six-cell control and mode icon; first input autofocus and one-time-code autofill semantics retained",
+    "Full-code entry/paste enables Verify and focuses the final cell; partial/cleared codes disable it; arrow/backspace editing moves correctly",
+    "Recovery input retains the existing23-character four-by-five-hex format and one-use guidance; short input cannot submit",
+    "Owner-approved initial device trust remains checked, but an explicit opt-out survives repeated recovery/authenticator switching",
+    "Screenshot/track regression catches320px interior overlap; corrected content padding provides288px group width,4px real gaps and44.66px-or-larger cells with no overlap or page overflow",
+    "MFA recovery divider has24px padding; unused signup-card space is removed when the card is absent",
+    "Password-only incomplete MFA cannot access /admin/global-watch: it redirects to sign-in with the bounded exact return path and no private country table",
+    "Fresh normal authenticator verification succeeds and returns to /admin/global-watch",
+    "Independent local DB comparison confirms one new mfa_passed session with no trusted-device reference, no new device credential, identical existing device records and unchanged421 archive/card/module fingerprints"
+  ],
+  "screens": [
+    {
+      "file": "sign-in-default-375.jpg",
+      "width": 375,
+      "height": 844,
+      "mimeType": "image/jpeg",
+      "sha256": "7a415f6e07eb9d7885c9a79ec15b22296e9b6013028c88e9ce3f93a3c84f448d"
+    },
+    {
+      "file": "sign-in-error-375.jpg",
+      "width": 375,
+      "height": 844,
+      "mimeType": "image/jpeg",
+      "sha256": "cd063b95c38b7fc676767e819526bb32e9459587bce5239f8e05455dbcbad394"
+    },
+    {
+      "file": "sign-in-error-768.jpg",
+      "width": 768,
+      "height": 1024,
+      "mimeType": "image/jpeg",
+      "sha256": "5b7dd00c0b8a4b214938875215538226d4f1232039c6293e96248ee1bb8418ad"
+    },
+    {
+      "file": "sign-in-error-1440.jpg",
+      "width": 1440,
+      "height": 1000,
+      "mimeType": "image/jpeg",
+      "sha256": "216bb42038e4b039ddae18a24619fc6053be6c42dc22fddb384271483e52f252"
+    },
+    {
+      "file": "mfa-authenticator-320.jpg",
+      "width": 320,
+      "height": 568,
+      "mimeType": "image/jpeg",
+      "sha256": "cd1e550845d29529d8f960fd228d49d538bd77d3e2bb6fd1ac3af9eae10c234a"
+    },
+    {
+      "file": "mfa-authenticator-375.jpg",
+      "width": 375,
+      "height": 844,
+      "mimeType": "image/jpeg",
+      "sha256": "c4ce1af4df65337493f22e03ef20e173878031b5bcddf73d1c167e846f6d82ae"
+    },
+    {
+      "file": "mfa-authenticator-768.jpg",
+      "width": 768,
+      "height": 1024,
+      "mimeType": "image/jpeg",
+      "sha256": "5900cdda7df37e624c413c44d0773a6c39139b840adb52d9ece8dc09f51e411a"
+    },
+    {
+      "file": "mfa-authenticator-1440.jpg",
+      "width": 1440,
+      "height": 1000,
+      "mimeType": "image/jpeg",
+      "sha256": "16fedee5769ade7388c9415f7d92fa4a745db5e732bbf8eba418f2acf61060ab"
+    },
+    {
+      "file": "mfa-recovery-375.jpg",
+      "width": 375,
+      "height": 844,
+      "mimeType": "image/jpeg",
+      "sha256": "657707ff12797aeca7ea1d22665a8530f1890159b45332a3f2dbce4aef220462"
+    },
+    {
+      "file": "mfa-recovery-1440.jpg",
+      "width": 1440,
+      "height": 1000,
+      "mimeType": "image/jpeg",
+      "sha256": "f0fada75c8d6013059b1639c244f64e296f0fa9e5c5b00323990436559f1b330"
+    }
+  ],
+  "limits": [
+    "Scoped existing disposable owner and current module-off context. Locked/invited/deactivated/unavailable/ready/provider/real recovery-code consumption and other role/browser/assistive variants remain separate.",
+    "No new trusted-device credential is created; native remembered-device issuance/skip acceptance remains separate from API contracts.",
+    "No password is set or changed, no binding declaration is accepted, and no historical or staging/production journey health is refreshed."
+  ],
+  "productionChanged": false,
+  "stagingChanged": false,
+  "indexing": false
+}

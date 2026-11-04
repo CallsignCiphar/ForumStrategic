@@ -1,5 +1,6 @@
+import {purgeInboxContext} from './inbox-context';
 import {purgeEmailFeedback} from './mail-feedback';
-import {purgeDeletedContent} from './content-deletion';
+import {purgeDeviceCredentials} from './trusted-devices';
 import {clearExpiredInvitationNonces} from './invitations';
 import {purgeProfilePhotos} from './profile-photos';
 import { and, eq, isNotNull, lt, or } from "drizzle-orm";
@@ -19,13 +20,14 @@ const daysAgo = (d: number) => new Date(Date.now() - d * 86_400_000);
  * (frontend/src/lib/policies.ts → "How long we keep data"); change both together.
  */
 export async function runRetention() {
+  const deviceCredentials=await purgeDeviceCredentials();
   const emailFeedback=await purgeEmailFeedback();
-  const deletedContent=await purgeDeletedContent();
   await clearExpiredInvitationNonces();
   const profilePhotos=await purgeProfilePhotos();
   const readerMeasurement=await maintainReaderMeasurement();
   const adMeasurement=await maintainAdMeasurement();
   const adCreatives=await purgeUnusedAdCreatives();
+  const inboxContext=await purgeInboxContext();
   const cardScans=await purgeCardScans();
   const s = schema;
   const notifications=await db.delete(s.notifications).where(lt(s.notifications.createdAt,daysAgo(90))).returning({id:s.notifications.id});
@@ -40,5 +42,5 @@ export async function runRetention() {
   const privateFiles = await purgeUnusedPrivateFiles();
   const publisherPdfCaches=await purgePublisherPdfCache();
   const newsroomImages=await purgeUnusedNewsroomImages();
-  return { emailFeedback,deletedContent, profilePhotos, readerMeasurement, adMeasurement, adCreatives, cardScans, publisherPdfCaches, notifications:notifications.length, newsroomImages, privateFiles, emailChanges: emailChanges.length, pendingSignups: signups.length, presence: presence.length, sessions: sessions.length, tokens: tokens.length, rateLimits: limits.length, emails: mail.length, unconfirmedSubscribers: unconfirmed.length };
+  return { deviceCredentials,emailFeedback, profilePhotos, readerMeasurement, adMeasurement, adCreatives, inboxContext, cardScans, publisherPdfCaches, notifications:notifications.length, newsroomImages, privateFiles, emailChanges: emailChanges.length, pendingSignups: signups.length, presence: presence.length, sessions: sessions.length, tokens: tokens.length, rateLimits: limits.length, emails: mail.length, unconfirmedSubscribers: unconfirmed.length };
 }

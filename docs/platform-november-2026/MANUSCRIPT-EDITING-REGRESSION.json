@@ -1,0 +1,11 @@
+{
+  "observedAt": "2026-11-03T10:59:37.437Z",
+  "environment": "owned-loopback-QA",
+  "passed": true,
+  "checks": 106,
+  "stagingChanged": false,
+  "archiveRows": 421,
+  "archiveChecksumUnchanged": true,
+  "productionChanged": false,
+  "scope": "Staff and owner separation, strict protected fields, immutable attributed versions, approval invalidation, metadata restore, real private preview, author notice, stale/concurrent writes and revoked sessions."
+}

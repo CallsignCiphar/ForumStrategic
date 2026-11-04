@@ -1,0 +1,931 @@
+{
+  "observedAt": "2026-11-04T22:01:02.868Z",
+  "recordedAt": "2026-11-04T22:03:51.658849+00:00",
+  "passed": true,
+  "checks": 106,
+  "scope": "Scoped actual approval-to-manual-card browser behavior only; not complete source, role, device, assistive, provider, CI or staging acceptance",
+  "authority": "Installed isolated headless Chrome driven through existing Playwright core, real optimized local HTTP and PostgreSQL, no mocked application/card responses",
+  "environment": "Owned loopback QA only; no user Chrome profile/extension permissions changed",
+  "runs": [
+    {
+      "mode": "responsive",
+      "checks": 17,
+      "observedAt": "2026-11-04T21:39:07.365Z",
+      "passed": true
+    },
+    {
+      "mode": "restricted",
+      "checks": 22,
+      "observedAt": "2026-11-04T21:39:35.856Z",
+      "passed": true
+    },
+    {
+      "mode": "unchecked",
+      "checks": 6,
+      "observedAt": "2026-11-04T21:40:05.408Z",
+      "passed": true
+    },
+    {
+      "mode": "approve",
+      "checks": 16,
+      "observedAt": "2026-11-04T21:43:37.479Z",
+      "passed": true
+    },
+    {
+      "mode": "card-view",
+      "checks": 22,
+      "observedAt": "2026-11-04T21:46:11.614Z",
+      "passed": true
+    },
+    {
+      "mode": "boundaries",
+      "checks": 23,
+      "observedAt": "2026-11-04T22:01:02.868Z",
+      "passed": true
+    }
+  ],
+  "observations": [
+    {
+      "name": "application-card-03-approval-320",
+      "scope": "Source defaultchecked manual setup choice and48px pinned actions; only disposable actor/application, no decision submitted",
+      "observedAt": "2026-11-04T21:39:06.944Z",
+      "metrics": {
+        "viewport": {
+          "width": 320,
+          "height": 568,
+          "client": 320,
+          "page": 320
+        },
+        "dialog": {
+          "x": 0,
+          "y": 56.8125,
+          "width": 320,
+          "height": 511.1875
+        },
+        "choice": {
+          "checked": true,
+          "target": {
+            "x": 21,
+            "y": 233.390625,
+            "width": 278,
+            "height": 48
+          }
+        },
+        "actions": {
+          "x": 1,
+          "y": 434,
+          "width": 318,
+          "height": 133
+        },
+        "buttons": [
+          {
+            "label": "Cancel",
+            "disabled": false,
+            "x": 21,
+            "y": 507,
+            "width": 278,
+            "height": 48
+          },
+          {
+            "label": "Approve and open card setup",
+            "disabled": false,
+            "x": 21,
+            "y": 447,
+            "width": 278,
+            "height": 48
+          }
+        ],
+        "focused": "BUTTON"
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "application-card-04-approval-375",
+      "scope": "Source defaultchecked manual setup choice and48px pinned actions; only disposable actor/application, no decision submitted",
+      "observedAt": "2026-11-04T21:39:07.031Z",
+      "metrics": {
+        "viewport": {
+          "width": 375,
+          "height": 812,
+          "client": 375,
+          "page": 375
+        },
+        "dialog": {
+          "x": 0,
+          "y": 155.46875,
+          "width": 375,
+          "height": 656.53125
+        },
+        "choice": {
+          "checked": true,
+          "target": {
+            "x": 21,
+            "y": 324.25,
+            "width": 333,
+            "height": 48
+          }
+        },
+        "actions": {
+          "x": 1,
+          "y": 670,
+          "width": 373,
+          "height": 141
+        },
+        "buttons": [
+          {
+            "label": "Cancel",
+            "disabled": false,
+            "x": 21,
+            "y": 747,
+            "width": 333,
+            "height": 48
+          },
+          {
+            "label": "Approve and open card setup",
+            "disabled": false,
+            "x": 21,
+            "y": 687,
+            "width": 333,
+            "height": 48
+          }
+        ],
+        "focused": "BUTTON"
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "application-card-05-approval-768",
+      "scope": "Source defaultchecked manual setup choice and48px pinned actions; only disposable actor/application, no decision submitted",
+      "observedAt": "2026-11-04T21:39:07.126Z",
+      "metrics": {
+        "viewport": {
+          "width": 768,
+          "height": 1024,
+          "client": 768,
+          "page": 768
+        },
+        "dialog": {
+          "x": 104,
+          "y": 204.71875,
+          "width": 560,
+          "height": 614.546875
+        },
+        "choice": {
+          "checked": true,
+          "target": {
+            "x": 137,
+            "y": 394.703125,
+            "width": 494,
+            "height": 48
+          }
+        },
+        "actions": {
+          "x": 105,
+          "y": 729.265625,
+          "width": 558,
+          "height": 89
+        },
+        "buttons": [
+          {
+            "label": "Cancel",
+            "disabled": false,
+            "x": 273.21875,
+            "y": 750.265625,
+            "width": 91.796875,
+            "height": 48
+          },
+          {
+            "label": "Approve and open card setup",
+            "disabled": false,
+            "x": 377.015625,
+            "y": 750.265625,
+            "width": 253.984375,
+            "height": 48
+          }
+        ],
+        "focused": "BUTTON"
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "application-card-06-approval-1440",
+      "scope": "Source defaultchecked manual setup choice and48px pinned actions; only disposable actor/application, no decision submitted",
+      "observedAt": "2026-11-04T21:39:07.232Z",
+      "metrics": {
+        "viewport": {
+          "width": 1440,
+          "height": 1000,
+          "client": 1440,
+          "page": 1440
+        },
+        "dialog": {
+          "x": 440,
+          "y": 192.71875,
+          "width": 560,
+          "height": 614.546875
+        },
+        "choice": {
+          "checked": true,
+          "target": {
+            "x": 473,
+            "y": 382.703125,
+            "width": 494,
+            "height": 48
+          }
+        },
+        "actions": {
+          "x": 441,
+          "y": 717.265625,
+          "width": 558,
+          "height": 89
+        },
+        "buttons": [
+          {
+            "label": "Cancel",
+            "disabled": false,
+            "x": 609.21875,
+            "y": 738.265625,
+            "width": 91.796875,
+            "height": 48
+          },
+          {
+            "label": "Approve and open card setup",
+            "disabled": false,
+            "x": 713.015625,
+            "y": 738.265625,
+            "width": 253.984375,
+            "height": 48
+          }
+        ],
+        "focused": "BUTTON"
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "application-card-07-permission-none",
+      "scope": "Actor retains application decide but has card none permission only; shortcut absent, existing approval action retained",
+      "observedAt": "2026-11-04T21:39:34.541Z",
+      "metrics": {
+        "viewport": {
+          "width": 1440,
+          "height": 1000,
+          "client": 1440,
+          "page": 1440
+        },
+        "dialog": {
+          "x": 440,
+          "y": 251.90625,
+          "width": 560,
+          "height": 496.171875
+        },
+        "choice": null,
+        "actions": {
+          "x": 441,
+          "y": 658.078125,
+          "width": 558,
+          "height": 89
+        },
+        "buttons": [
+          {
+            "label": "Cancel",
+            "disabled": false,
+            "x": 677.6875,
+            "y": 679.078125,
+            "width": 91.796875,
+            "height": 48
+          },
+          {
+            "label": "Approve application",
+            "disabled": false,
+            "x": 781.484375,
+            "y": 679.078125,
+            "width": 185.515625,
+            "height": 48
+          }
+        ],
+        "focused": "BUTTON"
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "application-card-08-permission-view",
+      "scope": "Actor retains application decide but has card view permission only; shortcut absent, existing approval action retained",
+      "observedAt": "2026-11-04T21:39:35.288Z",
+      "metrics": {
+        "viewport": {
+          "width": 1440,
+          "height": 1000,
+          "client": 1440,
+          "page": 1440
+        },
+        "dialog": {
+          "x": 440,
+          "y": 251.90625,
+          "width": 560,
+          "height": 496.171875
+        },
+        "choice": null,
+        "actions": {
+          "x": 441,
+          "y": 658.078125,
+          "width": 558,
+          "height": 89
+        },
+        "buttons": [
+          {
+            "label": "Cancel",
+            "disabled": false,
+            "x": 677.6875,
+            "y": 679.078125,
+            "width": 91.796875,
+            "height": 48
+          },
+          {
+            "label": "Approve application",
+            "disabled": false,
+            "x": 781.484375,
+            "y": 679.078125,
+            "width": 185.515625,
+            "height": 48
+          }
+        ],
+        "focused": "BUTTON"
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "application-card-09-permission-manage",
+      "scope": "Actor retains application decide but has card manage permission only; shortcut absent, existing approval action retained",
+      "observedAt": "2026-11-04T21:39:35.655Z",
+      "metrics": {
+        "viewport": {
+          "width": 1440,
+          "height": 1000,
+          "client": 1440,
+          "page": 1440
+        },
+        "dialog": {
+          "x": 440,
+          "y": 251.90625,
+          "width": 560,
+          "height": 496.171875
+        },
+        "choice": null,
+        "actions": {
+          "x": 441,
+          "y": 658.078125,
+          "width": 558,
+          "height": 89
+        },
+        "buttons": [
+          {
+            "label": "Cancel",
+            "disabled": false,
+            "x": 677.6875,
+            "y": 679.078125,
+            "width": 91.796875,
+            "height": 48
+          },
+          {
+            "label": "Approve application",
+            "disabled": false,
+            "x": 781.484375,
+            "y": 679.078125,
+            "width": 185.515625,
+            "height": 48
+          }
+        ],
+        "focused": "BUTTON"
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "application-card-10-unchecked-approved",
+      "scope": "Unchecked follow-up saves actual approval and stays on review; no card or card dialog is created",
+      "observedAt": "2026-11-04T21:40:05.406Z",
+      "metrics": {
+        "viewport": {
+          "width": 1440,
+          "height": 1000,
+          "client": 1440,
+          "page": 1440
+        },
+        "dialog": null,
+        "choice": null,
+        "actions": null,
+        "buttons": [],
+        "focused": "H1"
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "application-card-11-manual-create-empty",
+      "scope": "Checked native browser approval opens the existing empty manual card form, consumes the one-shot query and creates zero cards",
+      "observedAt": "2026-11-04T21:43:36.939Z",
+      "metrics": {
+        "viewport": {
+          "width": 1440,
+          "height": 1000,
+          "client": 1440,
+          "page": 1440
+        },
+        "dialog": {
+          "x": 280,
+          "y": 209.609375,
+          "width": 880,
+          "height": 580.78125
+        },
+        "choice": null,
+        "actions": {
+          "x": 281,
+          "y": 700.390625,
+          "width": 878,
+          "height": 89
+        },
+        "buttons": [
+          {
+            "label": "Cancel",
+            "disabled": false,
+            "x": 897.34375,
+            "y": 721.390625,
+            "width": 91.796875,
+            "height": 48
+          },
+          {
+            "label": "Create card",
+            "disabled": false,
+            "x": 1001.140625,
+            "y": 721.390625,
+            "width": 125.859375,
+            "height": 48
+          }
+        ],
+        "focused": "BUTTON"
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "application-card-12-duplicate-id",
+      "scope": "Real duplicate Card ID error preserves both original card and typed designation; no card inserted",
+      "observedAt": "2026-11-04T21:43:37.250Z",
+      "metrics": {
+        "viewport": {
+          "width": 1440,
+          "height": 1000,
+          "client": 1440,
+          "page": 1440
+        },
+        "dialog": {
+          "x": 280,
+          "y": 175.40625,
+          "width": 880,
+          "height": 649.171875
+        },
+        "choice": null,
+        "actions": {
+          "x": 281,
+          "y": 734.578125,
+          "width": 878,
+          "height": 89
+        },
+        "buttons": [
+          {
+            "label": "Cancel",
+            "disabled": false,
+            "x": 897.34375,
+            "y": 755.578125,
+            "width": 91.796875,
+            "height": 48
+          },
+          {
+            "label": "Create card",
+            "disabled": false,
+            "x": 1001.140625,
+            "y": 755.578125,
+            "width": 125.859375,
+            "height": 48
+          }
+        ],
+        "focused": "INPUT"
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "application-card-13-phone-manual-create",
+      "scope": "320px actual unique manual ID/designation before explicit Create; this step is separate from application approval",
+      "observedAt": "2026-11-04T21:43:37.295Z",
+      "metrics": {
+        "viewport": {
+          "width": 320,
+          "height": 568,
+          "client": 320,
+          "page": 320
+        },
+        "dialog": {
+          "x": 12,
+          "y": 12,
+          "width": 296,
+          "height": 544
+        },
+        "choice": null,
+        "actions": {
+          "x": 13,
+          "y": 482,
+          "width": 294,
+          "height": 73
+        },
+        "buttons": [
+          {
+            "label": "Cancel",
+            "disabled": false,
+            "x": 33,
+            "y": 495,
+            "width": 121,
+            "height": 48
+          },
+          {
+            "label": "Create card",
+            "disabled": false,
+            "x": 166,
+            "y": 495,
+            "width": 121,
+            "height": 48
+          }
+        ],
+        "focused": "INPUT"
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "application-card-14-phone-created-qr",
+      "scope": "Explicit manual create succeeds once and existing local QR/share UI opens; no holder name/association added and no verification scan performed",
+      "observedAt": "2026-11-04T21:43:37.444Z",
+      "metrics": {
+        "viewport": {
+          "width": 320,
+          "height": 568,
+          "client": 320,
+          "page": 320
+        },
+        "dialog": {
+          "x": 12,
+          "y": 12,
+          "width": 296,
+          "height": 544
+        },
+        "choice": null,
+        "actions": {
+          "x": 13,
+          "y": 482,
+          "width": 294,
+          "height": 73
+        },
+        "buttons": [
+          {
+            "label": "Copy URL",
+            "disabled": false,
+            "x": 33,
+            "y": 337.375,
+            "width": 254,
+            "height": 48
+          },
+          {
+            "label": "Done",
+            "disabled": false,
+            "x": 33,
+            "y": 495,
+            "width": 121,
+            "height": 48
+          }
+        ],
+        "focused": "BUTTON"
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "application-card-15-qr-view-320",
+      "scope": "Existing QR/share dialog at320px with complete QR and pinned Done; real issued token/HEAD verified without scanning",
+      "observedAt": "2026-11-04T21:46:11.251Z",
+      "metrics": {
+        "viewport": {
+          "width": 320,
+          "height": 568,
+          "client": 320,
+          "page": 320
+        },
+        "dialog": {
+          "x": 12,
+          "y": 12,
+          "width": 296,
+          "height": 544
+        },
+        "choice": null,
+        "actions": {
+          "x": 13,
+          "y": 482,
+          "width": 294,
+          "height": 73
+        },
+        "buttons": [
+          {
+            "label": "Copy URL",
+            "disabled": false,
+            "x": 33,
+            "y": 222.375,
+            "width": 254,
+            "height": 48
+          },
+          {
+            "label": "Done",
+            "disabled": false,
+            "x": 33,
+            "y": 495,
+            "width": 121,
+            "height": 48
+          }
+        ],
+        "focused": "BUTTON"
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "application-card-16-qr-view-375",
+      "scope": "Existing QR/share dialog at375px with complete QR and pinned Done; real issued token/HEAD verified without scanning",
+      "observedAt": "2026-11-04T21:46:11.337Z",
+      "metrics": {
+        "viewport": {
+          "width": 375,
+          "height": 812,
+          "client": 375,
+          "page": 375
+        },
+        "dialog": {
+          "x": 12,
+          "y": 12,
+          "width": 351,
+          "height": 788
+        },
+        "choice": null,
+        "actions": {
+          "x": 13,
+          "y": 718,
+          "width": 349,
+          "height": 81
+        },
+        "buttons": [
+          {
+            "label": "Copy URL",
+            "disabled": false,
+            "x": 33,
+            "y": 309.1875,
+            "width": 309,
+            "height": 48
+          },
+          {
+            "label": "Done",
+            "disabled": false,
+            "x": 33,
+            "y": 735,
+            "width": 148.5,
+            "height": 48
+          }
+        ],
+        "focused": "BUTTON"
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "application-card-17-qr-view-768",
+      "scope": "Existing QR/share dialog at768px with complete QR and pinned Done; real issued token/HEAD verified without scanning",
+      "observedAt": "2026-11-04T21:46:11.423Z",
+      "metrics": {
+        "viewport": {
+          "width": 768,
+          "height": 1024,
+          "client": 768,
+          "page": 768
+        },
+        "dialog": {
+          "x": 24,
+          "y": 125.203125,
+          "width": 720,
+          "height": 773.578125
+        },
+        "choice": null,
+        "actions": {
+          "x": 25,
+          "y": 808.78125,
+          "width": 718,
+          "height": 89
+        },
+        "buttons": [
+          {
+            "label": "Copy URL",
+            "disabled": false,
+            "x": 57,
+            "y": 410.1875,
+            "width": 654,
+            "height": 48
+          },
+          {
+            "label": "Done",
+            "disabled": false,
+            "x": 631.265625,
+            "y": 829.78125,
+            "width": 79.734375,
+            "height": 48
+          }
+        ],
+        "focused": "BUTTON"
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "application-card-18-qr-view-1440",
+      "scope": "Existing QR/share dialog at1440px with complete QR and pinned Done; real issued token/HEAD verified without scanning",
+      "observedAt": "2026-11-04T21:46:11.585Z",
+      "metrics": {
+        "viewport": {
+          "width": 1440,
+          "height": 1000,
+          "client": 1440,
+          "page": 1440
+        },
+        "dialog": {
+          "x": 280,
+          "y": 113.203125,
+          "width": 880,
+          "height": 773.578125
+        },
+        "choice": null,
+        "actions": {
+          "x": 281,
+          "y": 796.78125,
+          "width": 878,
+          "height": 89
+        },
+        "buttons": [
+          {
+            "label": "Copy URL",
+            "disabled": false,
+            "x": 313,
+            "y": 398.1875,
+            "width": 814,
+            "height": 48
+          },
+          {
+            "label": "Done",
+            "disabled": false,
+            "x": 1047.265625,
+            "y": 817.78125,
+            "width": 79.734375,
+            "height": 48
+          }
+        ],
+        "focused": "BUTTON"
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "application-card-boundary-01-stale-375",
+      "scope": "Actual stale approval409 stays in the review, focuses its error and requires reload; checked setup cannot issue or navigate to a card",
+      "observedAt": "2026-11-04T22:01:01.621Z",
+      "metrics": {
+        "viewport": {
+          "width": 375,
+          "height": 812,
+          "client": 375,
+          "page": 375
+        },
+        "dialog": {
+          "x": 0,
+          "y": 81.203125,
+          "width": 375,
+          "height": 730.796875
+        },
+        "choice": {
+          "checked": true,
+          "target": {
+            "x": 21,
+            "y": 408.765625,
+            "width": 333,
+            "height": 48
+          }
+        },
+        "actions": {
+          "x": 1,
+          "y": 670,
+          "width": 373,
+          "height": 141
+        },
+        "buttons": [
+          {
+            "label": "Reload latest application",
+            "disabled": false,
+            "x": 21,
+            "y": 352.765625,
+            "width": 217.25,
+            "height": 44
+          },
+          {
+            "label": "Cancel",
+            "disabled": false,
+            "x": 21,
+            "y": 747,
+            "width": 333,
+            "height": 48
+          },
+          {
+            "label": "Approve and open card setup",
+            "disabled": true,
+            "x": 21,
+            "y": 687,
+            "width": 333,
+            "height": 48
+          }
+        ],
+        "focused": "P"
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "application-card-boundary-02-unsaved-375",
+      "scope": "Typed manual card details survive first Cancel; explicit discard is required and no card POST or implicit issue has occurred",
+      "observedAt": "2026-11-04T22:01:02.758Z",
+      "metrics": {
+        "viewport": {
+          "width": 375,
+          "height": 812,
+          "client": 375,
+          "page": 375
+        },
+        "dialog": {
+          "x": 12,
+          "y": 104.71875,
+          "width": 351,
+          "height": 695.28125
+        },
+        "choice": null,
+        "actions": {
+          "x": 13,
+          "y": 646,
+          "width": 349,
+          "height": 153
+        },
+        "buttons": [
+          {
+            "label": "Discard changes",
+            "disabled": false,
+            "x": 222.0625,
+            "y": 663,
+            "width": 110.984375,
+            "height": 44
+          },
+          {
+            "label": "Cancel",
+            "disabled": false,
+            "x": 33,
+            "y": 735,
+            "width": 148.5,
+            "height": 48
+          },
+          {
+            "label": "Create card",
+            "disabled": false,
+            "x": 193.5,
+            "y": 735,
+            "width": 148.5,
+            "height": 48
+          }
+        ],
+        "focused": "BUTTON"
+      },
+      "visualInspected": true
+    }
+  ],
+  "verified": [
+    "Current applications.decide plus both cards.view and cards.manage exposes a defaultchecked, resettable48px setup choice. Missing either/both card permissions hides it; actual direct card route/API guards remain authoritative.",
+    "Unchecked actual approval remains on review and creates no card. Checked approval saves the real application/contributor grant before opening the existing empty manual form.",
+    "Loading or cancelling setup issues no card. The one-shot create query is consumed and reload does not reopen it.",
+    "Real duplicate Card ID is rejected without altering the original card. Explicit unique manual Create produces exactly one QA card with its actual opaque-token QR/share UI.",
+    "The complete QR, its header and pinned Done fit320/375/768/1440. Preview/HEAD does not scan or increase the count; no original card token is opened.",
+    "A real competing information request advances the revision; stale approval409 stays in review with focused error/disabled setup and reload. No card navigation or issuance occurs.",
+    "Typed manual ID/designation survive first Cancel; explicit Discard closes, a fresh form is empty, and no card POST occurs.",
+    "No unhandled browser exception or external provider request in the accepted runs. All owned actors/roles/application/card/mail are removed and33 original table fingerprints match."
+  ],
+  "initialFailFirst": "Actual old optimized approval dialog had0 required setup checkboxes; the new control was then implemented and rebuilt.",
+  "diagnosticLimits": [
+    "An earlier complete Create reached the real QR but the private harness compared bigint string0 with number0. It was cleaned; numeric assertion corrected; the whole approve/create run passed on fresh actors/backup. That failed attempt is not accepted as a passed run.",
+    "The first stale-case harness selected both the product alert and Next route announcer. Its owned records were cleaned, locator scoped to the dialog, and the full boundary run repeated successfully.",
+    "Native user Chrome, physical QR camera, all-role/photographer/research/native state, all existing edit/status/history controls and complete source acceptance remain separate."
+  ],
+  "dataEvidence": [
+    "APPLICATION-CARD-DATA-VERIFICATION.json",
+    "APPLICATION-CARD-BOUNDARY-DATA-VERIFICATION.json"
+  ],
+  "securityRegression": "ID-CARDS-REGRESSION.json",
+  "retainedV1SourceGate": "still failing; unchanged and not bypassed",
+  "productionChanged": false,
+  "stagingChanged": false,
+  "indexing": false
+}

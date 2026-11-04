@@ -1,3 +1,4 @@
+import {researchEnabled} from "./research-module";
 import {notify,notifyStaff} from "./notifications";
 import { and,asc,eq,inArray,isNull,lte,or,sql } from "drizzle-orm";
 import { db,schema } from "@/db/client";
@@ -28,6 +29,7 @@ export async function queueReviewReminder(tx:Tx,req:Request,a:Assignment,s:Submi
 }
 /** A bounded, idempotent worker. Expired assignments cannot retain access to the manuscript. */
 export async function processResearchDeadlines(now=new Date()){
+ if(!await researchEnabled())return {disabled:true};
  const a=schema.reviewAssignments,stamp=now.getTime();
  const s=schema.submissions;
  // Filter completed reminder milestones before LIMIT. Otherwise old overdue

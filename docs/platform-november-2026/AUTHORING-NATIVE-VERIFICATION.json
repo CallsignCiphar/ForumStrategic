@@ -1,0 +1,41 @@
+{
+  "authority": "Native in-app browser, actual owned loopback report draft, saved page/share preview, version restores, coauthor mutations and measured responsive geometry",
+  "observedAt": "2026-11-03T09:05:37.754900+00:00",
+  "freshUntil": "2026-11-04T09:05:37.754900+00:00",
+  "environment": "separate-loopback-QA",
+  "passed": true,
+  "scope": [
+    "Report editor375\u00d7844,768\u00d71024,1440\u00d7900: no document overflow; tablet full-width panels; desktop columns align at160px",
+    "New report PDF-only body, optional fields and required declarations represented by real saved state",
+    "Mobile preview defaults Mobile; real saved page/share card load;48px reachable footer and trigger focus restoration",
+    "Source toolbar version drawer, nested comparison, Escape returning to comparison trigger/drawer trigger; phone restore actions48px",
+    "Native saved title/venue and version1\u21923\u21924\u21925 restores retain prior snapshots/history; original title restored",
+    "Owned approved coauthor search, direct Add, notice and Remove; no invitation/accept required in the new panel",
+    "Submit opens a real loaded preview; final action stays disabled without current legal acknowledgement; no final legal acceptance submitted",
+    "Cold local API compilation caused a timeout; actual Try again recovered the original saved title and zero-word PDF report intact; network error normalization regression separately recorded"
+  ],
+  "privateScreenshots": [
+    "report-editor-final-375.jpg",
+    "report-editor-final-768.jpg",
+    "report-editor-final-1440.jpg",
+    "report-preview-adaptive-final-375.jpg",
+    "report-preview-final-768.jpg",
+    "report-preview-final-1440.jpg",
+    "report-history-drawer-375.jpg",
+    "report-history-drawer-768.jpg",
+    "report-history-drawer-1440.jpg",
+    "report-version-comparison-final-375.jpg",
+    "report-version-comparison-final-768.jpg",
+    "report-submit-review-gated-375.jpg",
+    "coauthor-added-375.jpg"
+  ],
+  "limits": [
+    "Source-wide article/research/staff/error/loading/empty variants remain pending; screenshots are private and are not final production performance evidence",
+    "The local runtime stopped after the recorded checks; temporary files were removed and recovery is in progress. Current runtime status is unknown until rechecked",
+    "Latest desktop preview was still loading when interrupted; the earlier loaded responsive preview is separately dated by its screenshot. Do not count the interrupted attempt as a pass",
+    "Native incoming coauthor account and new research author steps remain pending; actual API access is independently verified",
+    "Optimized four-app builds, exact-source CI and isolated staging acceptance remain pending"
+  ],
+  "productionChanged": false,
+  "stagingChanged": false
+}

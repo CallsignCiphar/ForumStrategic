@@ -1,0 +1,601 @@
+{
+  "observedAt": "2026-11-04T20:51:28.842Z",
+  "passed": true,
+  "checks": 353,
+  "migration": "0089_application_attachment_control",
+  "migrationSha256": "f81ee8053d73b8c33a1399180ed9d367b5865f612fd6b0fdc7ce9bb8e5af68c1",
+  "environment": "Owned15433 local QA; only owned API/frontend paused",
+  "backup": {
+    "bytes": 1770293,
+    "sha256": "44ffd5486ddafde3e3206d820a5c697b15b09d1a555d9e810e00b9c781fa6ebd",
+    "catalogueValidated": true
+  },
+  "protectedTables": [
+    {
+      "table": "account_exports",
+      "count": 0,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "account_onboarding",
+      "count": 0,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "account_request_events",
+      "count": 0,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "account_requests",
+      "count": 0,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "ad_campaigns",
+      "count": 1,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "ad_creatives",
+      "count": 2,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "ad_daily_stats",
+      "count": 0,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "ad_placement_slides",
+      "count": 1,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "ad_placements",
+      "count": 1,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "ad_slots",
+      "count": 8,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "admin_export_jobs",
+      "count": 4,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "analytics_daily_totals",
+      "count": 0,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "analytics_events",
+      "count": 5,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "analytics_events_202610",
+      "count": 0,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "analytics_events_202611",
+      "count": 5,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "analytics_events_202612",
+      "count": 0,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "analytics_events_202701",
+      "count": 0,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "analytics_events_default",
+      "count": 0,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "analytics_read_locks",
+      "count": 1,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "analytics_receipts",
+      "count": 1,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "analytics_sessions",
+      "count": 1,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "analytics_views",
+      "count": 3,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "application_info_requests",
+      "count": 0,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "applications",
+      "count": 0,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "audit_log",
+      "count": 5115,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "auth_tokens",
+      "count": 0,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "background_jobs",
+      "count": 20,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "blocked_emails",
+      "count": 0,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "coauthor_invitations",
+      "count": 1,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "content_locations",
+      "count": 0,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "contributor_applications",
+      "count": 3,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "daily_geo_stats",
+      "count": 0,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "daily_item_stats",
+      "count": 0,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "daily_page_stats",
+      "count": 0,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "email_changes",
+      "count": 0,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "email_log",
+      "count": 0,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "email_outbox",
+      "count": 156,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "email_suppressions",
+      "count": 0,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "featured_placements",
+      "count": 0,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "flashpoints",
+      "count": 0,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "gallery_counter_dedupe",
+      "count": 0,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "gallery_file_garbage",
+      "count": 0,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "gallery_files",
+      "count": 49,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "gallery_monthly_quota",
+      "count": 1,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "gallery_photos",
+      "count": 7,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "gallery_reviews",
+      "count": 38,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "gallery_stats_daily",
+      "count": 0,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "globe_settings",
+      "count": 0,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "globe_status_entries",
+      "count": 0,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "hourly_traffic",
+      "count": 0,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "id_card_scan_days",
+      "count": 0,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "id_card_scans",
+      "count": 0,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "id_cards",
+      "count": 1,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "inbox_blocks",
+      "count": 0,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "inbox_entries",
+      "count": 4,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "inbox_threads",
+      "count": 3,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "item_read_counts",
+      "count": 1,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "locations",
+      "count": 249,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "media",
+      "count": 27,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "media_versions",
+      "count": 27,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "mfa_recovery_codes",
+      "count": 0,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "mfa_replacements",
+      "count": 0,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "newsletter_subscribers",
+      "count": 0,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "newsroom_posts",
+      "count": 3,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "notification_preferences",
+      "count": 0,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "notifications",
+      "count": 176,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "pending_signups",
+      "count": 0,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "platform_role_grants",
+      "count": 1,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "platform_roles",
+      "count": 9,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "platform_settings",
+      "count": 1,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "post_authors",
+      "count": 1,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "post_presence",
+      "count": 0,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "post_revisions",
+      "count": 0,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "posts",
+      "count": 422,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "private_files",
+      "count": 1,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "profile_aliases",
+      "count": 0,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "profile_photos",
+      "count": 0,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "profiles",
+      "count": 6,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "provider_integrations",
+      "count": 0,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "public_search_documents",
+      "count": 447,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "public_search_state",
+      "count": 1,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "public_search_terms",
+      "count": 18655,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "publication_share_images",
+      "count": 0,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "publication_update_events",
+      "count": 0,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "publication_update_requests",
+      "count": 0,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "rate_limits",
+      "count": 535,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "reauthentications",
+      "count": 2,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "report_number_counters",
+      "count": 2,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "report_numbers",
+      "count": 19,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "reports",
+      "count": 0,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "review_assignments",
+      "count": 0,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "saved_items",
+      "count": 0,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "security_audit_buckets",
+      "count": 4,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "sessions",
+      "count": 27,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "site_page_media",
+      "count": 2,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "site_page_revisions",
+      "count": 1,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "site_pages",
+      "count": 1,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "site_redirects",
+      "count": 0,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "submission_events",
+      "count": 11,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "submission_versions",
+      "count": 9,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "submissions",
+      "count": 3,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "taxonomy_aliases",
+      "count": 47,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "taxonomy_categories",
+      "count": 46,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "taxonomy_tag_aliases",
+      "count": 0,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "taxonomy_tags",
+      "count": 0,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "trusted_devices",
+      "count": 2,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "user_admin_notes",
+      "count": 0,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "user_invitations",
+      "count": 0,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "user_roles",
+      "count": 2,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "users",
+      "count": 7,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "video_playlists",
+      "count": 0,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "video_sync",
+      "count": 0,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "videos",
+      "count": 0,
+      "allOriginalRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "workspace_views",
+      "count": 1,
+      "allOriginalRowsAndColumnsUnchanged": true
+    }
+  ],
+  "appliedTwice": true,
+  "defaultTrueAndExplicitFalse": true,
+  "notNullEnforced": true,
+  "immutablePrivilegesUnchanged": {
+    "audit_update": false,
+    "audit_delete": false,
+    "revision_update": false,
+    "revision_delete": false,
+    "request_truncate": false
+  },
+  "limits": [
+    "Catalogue-validated local backup; not a new restore drill, remote backup or staging rollout. Current native/API/source/CI acceptance is separate."
+  ],
+  "productionChanged": false,
+  "stagingChanged": false,
+  "indexing": false
+}

@@ -11,7 +11,7 @@ import { I } from "@/components/Icons";
 import { ErrorNote, Loading } from "@/components/kit";
 import { MediaPicker } from "@/components/media/MediaPicker";
 import { useToast } from "@/components/Toast";
-import { api, ApiError, fmtDateTime, FORMATS, type Media, SITE_URL, TOPICS } from "@/lib/api";
+import { api, ApiError, fmtDateTime, type Media, SITE_URL, TOPICS } from "@/lib/api";
 import { flushChanges, localDateTime } from "@/lib/save-queue";
 import { useSession } from "@/lib/session";
 
@@ -31,6 +31,8 @@ export default function ArticleEditor() {
   const toast = useToast();
   const [post, setPost] = useState<Post | null>(null);
   const [featured, setFeatured] = useState<Media | null>(null);
+  const [formats,setFormats]=useState<string[]>([]);
+  useEffect(()=>{let active=true;api<{contentLabels?:{name:string}[]}>("/taxonomy").then(data=>{if(active)setFormats((data.contentLabels||[]).map(label=>label.name));}).catch(error=>{if(active)setErr((error as Error).message);});return()=>{active=false;};},[]);
   const [err, setErr] = useState<string | null>(null);
   const [state, setState] = useState<SaveState>("saved");
   const [tab, setTab] = useState<"write" | "preview">("write");
@@ -153,7 +155,7 @@ export default function ArticleEditor() {
 
           <section className="side-card">
             <h3>Details</h3>
-            <label>Format<select value={post.format} onChange={(e) => change({ format: e.target.value })}>{FORMATS.map((f) => <option key={f}>{f}</option>)}</select></label>
+            <label>Format<select value={post.format} onChange={(e) => change({ format: e.target.value })}>{[...new Set([...formats,post.format])].map(f=><option key={f}>{f}</option>)}</select></label>
             <label>Section<select value={`${post.topic}|${post.subtopic ?? ""}`} onChange={(e) => { const [t, s] = e.target.value.split("|"); change({ topic: t, subtopic: s || null }); }}>
               {TOPICS.map((t) => <optgroup key={t.slug} label={t.name}><option value={`${t.slug}|`}>{t.name}</option>{t.subs.map(([s, n]) => <option key={s} value={`${t.slug}|${s}`}>{t.name} · {n}</option>)}</optgroup>)}
             </select></label>

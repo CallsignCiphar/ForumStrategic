@@ -1,107 +1,62 @@
-import {headers} from 'next/headers';
-import {publicPlatformConfig} from '@/lib/platform-config';
-import {ComingSoon} from '@/components/ComingSoon';
-import {preload} from "react-dom";
-import {AboutPreview} from '@/components/home/AboutPreview';
-import {TopicDesks} from '@/components/home/TopicDesks';
-import {sitePage,pageMetadata} from '@/lib/page-content';
-import {pageValues} from '@/lib/page-values';
+import {sectionImage} from '@/lib/cms-public';
+import {Collaborators} from '@/components/Collaborators';
+import {headers} from "next/headers";
+import Link from "next/link";
+import {ArrowRight,ChevronRight,Globe,Shield,Landmark,BookOpen,PenLine,Camera} from "lucide-react";
+import {publicPlatformConfig} from "@/lib/platform-config";
+import {sitePage,pageMetadata} from "@/lib/page-content";
+import {pageValues} from "@/lib/page-values";
+import {api} from "@/lib/api";
+import {contentHref,topicHref} from "@/lib/site";
+import {formatShortDate} from "@/lib/format";
+import {ComingSoon} from "@/components/ComingSoon";
+import {PublicAd} from "@/components/PublicAd";
 import {VideoCards} from "@/components/VideoGallery";
 import {SocialFeed} from "@/components/SocialChannels";
-import {PublicationDate} from '@/components/PublicationSettings';
-import {PublicAd} from "@/components/PublicAd";
-import {StaticImage as Image} from "@/components/StaticImage";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { CoveragePreview } from "@/components/home/CoveragePreview";
-import { NewsroomTicker } from "@/components/home/NewsroomTicker";
-import { JsonLd } from "@/components/JsonLd";
-import { ReportCard } from "@/components/ReportCard";
-import { ResearchCard } from "@/components/research/ResearchCard";
-import { ArticleCard } from "@/components/PageParts";
-import { Byline, Headline, Kicker, StoryImage } from "@/components/Story";
-import { api } from "@/lib/api";
-import { graph, homeSchema } from "@/lib/schema";
-import { authorHref, contentHref, topicHref } from "@/lib/site";
+import {JsonLd} from "@/components/JsonLd";
+import {graph,homeSchema} from "@/lib/schema";
+import {ButtonLink,SectionHeader,Pill} from "@/components/ui";
+import {ArticleCard,ArticleRow,Byline,CardCover,FeatureCard,TopicCrumb,ReportCard} from "@/components/cards";
+import {HeroArt} from "@/components/home/HeroArt";
+import {AboutPreview} from "@/components/home/AboutPreview";
+import {TopicDesks} from "@/components/home/TopicDesks";
+import {HomeGallery} from '@/components/gallery/HomeGallery';
+import {CoveragePreview} from "@/components/home/CoveragePreview";
+import {ResearchCard} from "@/components/research/ResearchCard";
+export const revalidate=120;
+export const generateMetadata=async()=>{const config=await publicPlatformConfig(await headers());return config.launch.mode==="coming_soon"?{title:"Coming soon",description:config.launch.message,alternates:{canonical:"/"},robots:{index:false,follow:false}}:pageMetadata("home");};
 
-export const revalidate = 120;
-export const generateMetadata=async()=>{const config=await publicPlatformConfig(await headers());return config.launch.mode==='coming_soon'?{title:'Coming soon',description:config.launch.message,alternates:{canonical:'/'},robots:{index:false,follow:false}}:pageMetadata('home');};
-
-export default async function HomePage() {
-  const configuration=await publicPlatformConfig(await headers());
-  if(configuration.launch.mode==='coming_soon')return <ComingSoon launch={configuration.launch}/>;
-  // Discover the above-the-fold CSS hero before the stylesheet finishes loading.
-  preload("/brand/v2-hero.svg", {as:"image",fetchPriority:"high"});
-  // Load independent public reads together to avoid a server waterfall.
-  const [page, feed, coverage, newsroom, videos, social] = await Promise.all([
-    sitePage('home'), api.home(), api.coverage().catch(()=>null),
-    api.newsroom({ pageSize: 12, active: "true" }).then((r) => ({ ...r, unavailable: false })).catch(() => ({ items: [], unavailable: true })),
-    api.videos().catch(()=>null),api.social().catch(()=>({channels:[]})),
-  ]);
-  const v=pageValues(page);
-  const {topics,desks,reports,justPublished}=feed;
-  const top=feed.secondary,latest=feed.latest,research=feed.featured.home_research_featured;
-  const lead = feed.lead;
-  const ProcessHeading = v.flag('showResearch') ? 'h3' : 'h2';
-  const contributors=[...new Map([...top,...latest,...research].flatMap(a=>(a.publicationAuthors||[]).filter(person=>person.profileSlug).map(person=>[person.profileSlug!,person] as const))).values()].slice(0,6);
-
-  return (
-    <>
-      <h1 className="sr-only">{v.text('title')}</h1>
-      <section className="home-front" aria-label="Lead story and newsroom">
-        <div className="container home-front-grid" data-newsroom={v.flag('showNewsroom')}>
-          {lead?<article className="home-lead">
-            <div className="home-lead-content">
-              <Kicker article={lead} />
-              <Headline article={lead} as="h2" size="xl" />
-              <p className="home-lead-dek">{lead.summary}</p>
-              <div className="home-lead-bottom"><Byline article={lead} /><Link className="btn btn-outline" href={contentHref(lead)}>Read {lead.format === "News" ? "the story" : "the " + lead.format.toLowerCase()} <ArrowRight size={16} strokeWidth={1.5} /></Link></div>
-            </div>
-          </article>:<div className="home-lead"><div className="home-lead-content"><h2>{v.text('fallbackTitle')}</h2><p>{v.text('fallbackLede')}</p><Link className="btn btn-outline" href={v.link('fallbackLink').href}>{v.link('fallbackLink').label} <ArrowRight size={16}/></Link></div></div>}
-          {v.flag('showNewsroom')&&<NewsroomTicker title={v.text('newsroomTitle')} action={v.link('newsroomLink')} items={newsroom.items} unavailable={newsroom.unavailable} />}
-        </div>
-      </section>
-      {v.flag('showQuickTopics')&&<nav className="home-quick" aria-label="Browse topics">
-        <div className="container home-quick-grid">
-          {topics.filter(t=>t.showQuickAccess!==false).slice(0, 6).map((t) => {
-            const count = feed.topicCounts[t.slug]||0;
-            return <div key={t.slug} className="home-quick-topic"><div className="home-quick-title">{t.icon&&<Image src={t.icon.url} alt="" width={22} height={22}/>}<Link href={topicHref(t.slug)}>{t.name}</Link><span>{count} articles</span></div><ul role="list" className="home-quick-links">{t.subtopics.slice(0, 4).map((s) => <li key={s.slug}><Link href={topicHref(t.slug, s.slug)}>{s.name}</Link></li>)}</ul></div>;
-          })}
-        </div>
-      </nav>}
-      {v.flag('showTopStories')&&top.length > 0 && <HomeSection id="top-stories" title={v.text('topStoriesTitle')}>
-        <div className="home-top-grid"><article className="home-top-feature"><StoryImage article={top[0]} ratio="3x2" sizes="(max-width: 767px) 100vw, 720px" /><Kicker article={top[0]} /><Headline article={top[0]} size="md" /><p className="dek">{top[0].summary}</p><Byline article={top[0]} /></article>
-          <div className="home-top-list">{top.slice(1).map((a) => <article className="home-top-card" key={a.slug}><StoryImage article={a} sizes="(max-width:767px) 112px, (max-width:1023px) 33vw, 210px" ratio="3x2"/><div><Kicker article={a} compact/><Headline article={a} size="sm"/><p className="dek clamp-4">{a.summary}</p><Byline article={a} short/></div></article>)}</div>
-        </div>
-      </HomeSection>}
-      <div className="container"><PublicAd slotKey="home_leaderboard_1"/></div>
-      <AboutPreview statistics={feed.stats} coverage={coverage}/>
-      <HomeSection id="latest-coverage" title={v.text('latestTitle')} href={v.link('latestLink').href} linkLabel={v.link('latestLink').label}>
-        <div className="home-latest-grid"><div className="home-latest-cards">{latest.map((a) => <ArticleCard key={a.slug} article={a} />)}</div>
-          <aside className="home-just-published" aria-labelledby="just-published"><h3 id="just-published">{v.text('recentTitle')}</h3><ol role="list">{justPublished.map((a) => <li key={a.slug}><span>{a.publicationLabel||a.format} · <time dateTime={a.publishedAt}><PublicationDate value={a.publishedAt}/></time></span><Link href={contentHref(a)}>{a.title}</Link></li>)}</ol><Link className="text-link" href={v.link('latestLink').href}>{v.link('latestLink').label} <ArrowRight size={16} /></Link></aside>
-        </div>
-      </HomeSection>
-      {v.flag('showCoverage')&&coverage?.config.settings.homeEnabled!==false&&<CoveragePreview copy={Object.fromEntries(['coverageEyebrow','coverageTitle','coverageLede','coverageAction','coverageHint'].map(k=>[k,v.text(k)]))} initialData={coverage} />}
-      {v.flag('showDesks')&&<TopicDesks desks={desks}/>}
-      {v.flag('showReports')&&reports.length > 0 && <HomeSection id="reports" title={v.text('reportsTitle')} lede={v.text('reportsLede')} href={v.link('reportsLink').href} linkLabel={v.link('reportsLink').label}><nav className="chips home-report-categories" aria-label="Report categories">{feed.reportCategories.map(c=><Link className="chip" key={c.id} href={c.path}>{c.name}</Link>)}</nav><div className="home-reports-grid"><ReportCard article={reports[0]} featured priority={false} headingLevel="h3"/><div className="home-report-list">{reports.slice(1).map(a=><ReportCard key={a.slug} article={a}/>)}</div></div></HomeSection>}
-      {(v.flag('showResearch')||v.flag('showProcess'))&&<section className="home-research" aria-labelledby={v.flag('showResearch') ? 'research-heading' : 'research-process-heading'}><div className="container">
-        {v.flag('showResearch')&&<div className="home-section-head"><div><h2 id="research-heading">{v.text('researchTitle')}</h2><p>{v.text('researchLede')}</p></div><Link className="text-link" href={v.link('researchLink').href}>{v.link('researchLink').label} <ArrowRight size={16} /></Link></div>}
-        {v.flag('showResearch')&&research.length>0&&<div className="card-grid home-research-cards">{research.map(a=><ResearchCard key={a.slug} paper={a}/>)}</div>}
-        {v.flag('showProcess')&&<div className="home-research-callout"><div className="home-research-invitation"><ProcessHeading id="research-process-heading">{v.text('processTitle')}</ProcessHeading><p>{v.text('processLede')}</p><div className="home-research-actions"><Link className="btn btn-primary" href={v.link('processPrimary').href}>{v.link('processPrimary').label} <ArrowRight size={16} /></Link><Link className="text-link" href={v.link('processSecondary').href}>{v.link('processSecondary').label}</Link></div></div><ol role="list" aria-labelledby="research-process-heading">{v.rows<{title:string}>('steps').map(({title:step}, i) => <li key={step}><span>{String(i + 1).padStart(2, "0")}</span>{step}</li>)}</ol>{feed.researchStats&&<dl className="home-research-stats"><div><dt>Published research</dt><dd>{feed.researchStats.papers.toLocaleString()}</dd></div>{feed.researchStats.medianDecisionDays!==null&&<div><dt>Median time to final decision</dt><dd>{feed.researchStats.medianDecisionDays} days</dd><small>Across {feed.researchStats.decisionSample} completed manuscripts</small></div>}</dl>}</div>}
-      </div></section>}
-      <div className="container"><PublicAd slotKey="home_sponsor_carousel"/></div>
-      {((v.flag('showMostRead')&&feed.mostRead.length>0)||(v.flag('showVideos')&&!!videos?.items.length))&&<div className="container home-media-grid" data-paired={v.flag('showMostRead')&&feed.mostRead.length>0&&v.flag('showVideos')&&!!videos?.items.length}>
-        {v.flag('showMostRead')&&feed.mostRead.length>0&&<section aria-labelledby="most-read-heading"><div className="home-section-head"><h2 id="most-read-heading">{v.text('mostReadTitle')}</h2></div><ol className="home-most-read">{feed.mostRead.slice(0,5).map((a,i)=><li key={a.slug}><span aria-hidden="true">{String(i+1).padStart(2,'0')}</span><div><Kicker article={a} compact/><Headline article={a} size="sm"/></div></li>)}</ol></section>}
-        {v.flag('showVideos')&&!!videos?.items.length&&<section aria-labelledby="videos-heading"><div className="home-section-head"><div><h2 id="videos-heading">{v.text('videosTitle')}</h2>{v.text('videosLede')&&<p>{v.text('videosLede')}</p>}</div><Link className="text-link" href={v.link('videosLink').href}>{v.link('videosLink').label}<ArrowRight size={16}/></Link></div><VideoCards items={videos.items.slice(0,4)}/></section>}
-      </div>}
-      {v.flag('showContribute')&&contributors.length>0&&<HomeSection id="contributors" title="Our contributors"><div className="home-contributors">{contributors.map(person=><Link className="home-contributor" key={person.profileSlug} href={authorHref(person.profileSlug!)}><span className="home-contributor-initials" aria-hidden>{person.name.trim().split(/\s+/).map(word=>word[0]).slice(0,2).join('')}</span><span><strong>{person.name}</strong>{person.institution&&<small>{person.institution}</small>}</span><ArrowRight size={16} aria-hidden/></Link>)}</div></HomeSection>}
-      {v.flag('showSocial')&&social.channels.some(c=>c.directory||c.postUrls.length>0)&&<HomeSection id="social" title={v.text('socialTitle')} href={v.link('socialLink').href} linkLabel={v.link('socialLink').label}><SocialFeed channels={social.channels}/></HomeSection>}
-      {v.flag('showContribute')&&<section className="home-write on-dark" aria-label="Contribute to PSF"><div className="container home-write-grid"><div><h2>{v.text('writerTitle')}</h2><p>{v.text('writerLede')}</p><Link className="btn btn-light btn-lg" href={v.link('writerLink').href}>{v.link('writerLink').label} <ArrowRight size={16} /></Link></div><div><h2>{v.text('researcherTitle')}</h2><p>{v.text('researcherLede')}</p><Link className="btn btn-white-outline btn-lg" href={v.link('researcherLink').href}>{v.link('researcherLink').label} <ArrowRight size={16} /></Link></div></div></section>}
-      <JsonLd data={graph(homeSchema(feed))} />
-    </>
-  );
-}
-
-function HomeSection({ id, title, lede, href, linkLabel, children }: { id: string; title: string; lede?: string; href?: string; linkLabel?: string; children: React.ReactNode }) {
-  return <section className="home-section container" aria-labelledby={id + "-heading"}><div className="home-section-head"><div><h2 id={id + "-heading"}>{title}</h2>{lede && <p>{lede}</p>}</div>{href && <Link className="text-link" href={href}>{linkLabel || "View all"} <ArrowRight size={16} strokeWidth={1.5} /></Link>}</div>{children}</section>;
+/** Supplied presentation; publication state, dates, image URLs and all numbers come from real APIs. */
+export default async function HomePage(){
+ const [coverageBandImage,writeBandImage]=await Promise.all([sectionImage('home.global-watch'),sectionImage('home.write-cta')]);
+ const configuration=await publicPlatformConfig(await headers());
+ if(configuration.launch.mode==="coming_soon")return <ComingSoon launch={configuration.launch}/>;
+ const [page,feed,coverage,newsroom,videos,social,gallery]=await Promise.all([sitePage("home"),api.home(),api.coverage().catch(()=>null),api.newsroom({pageSize:4,active:"true"}).then(r=>({...r,unavailable:false})).catch(()=>({items:[],unavailable:true})),api.videos().catch(()=>null),api.social().catch(()=>({channels:[]})),api.galleryHome()]);
+ const v=pageValues(page),lead=feed.lead,top=feed.secondary,latest=feed.latest,research=feed.featured.home_research_featured;
+ const used=[lead,...top,...latest].flatMap(item=>item?[item.slug]:[]),justPublished=feed.justPublished.filter(item=>!used.includes(item.slug)),icons={defence:Shield,geopolitics:Globe,"national-affairs":Landmark,history:BookOpen};
+ return <>
+  <section className="sm:container-site sm:pt-5" aria-label="Lead story and newsroom"><div className="relative overflow-hidden sm:rounded-[32px] bg-brand-900 text-white"><HeroArt/>
+   <div className="relative grid lg:grid-cols-12 gap-8 px-5 sm:px-10 pt-10 sm:pt-14 pb-8 sm:pb-10">
+    <div className={v.flag("showNewsroom")?"lg:col-span-7 xl:col-span-8 flex flex-col justify-end min-h-[380px] sm:min-h-[460px]":"lg:col-span-12 flex flex-col justify-end min-h-[380px] sm:min-h-[460px]"}>
+     {lead?<><TopicCrumb a={lead} onDark/><h1 className="mt-4 text-white font-serif font-semibold text-[34px] sm:text-[48px] xl:text-[56px] leading-[1.06] tracking-[-0.02em] max-w-3xl text-balance break-words"><Link href={contentHref(lead)} className="text-white hover:text-white hover:underline decoration-mint-300 decoration-2 underline-offset-[6px]">{lead.title}</Link></h1><p className="mt-5 text-lg sm:text-xl text-white/80 leading-relaxed max-w-2xl font-serif line-clamp-4 sm:line-clamp-3">{lead.summary}</p><div className="mt-6 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6"><Byline a={lead} onDark avatar/><ButtonLink href={contentHref(lead)} variant="light" className="rounded-full self-start">Read the {lead.format.toLowerCase()}<ArrowRight className="size-4" aria-hidden/></ButtonLink></div></>:<><h1 className="font-serif font-semibold text-4xl sm:text-5xl text-balance">{v.text("fallbackTitle")}</h1><p className="mt-5 text-lg text-white/80">{v.text("fallbackLede")}</p><div className="mt-6"><ButtonLink href={v.link("fallbackLink").href} variant="light">{v.link("fallbackLink").label}<ArrowRight className="size-4" aria-hidden/></ButtonLink></div></>}
+    </div>
+    {v.flag("showNewsroom")&&<aside className="lg:col-span-5 xl:col-span-4 rounded-3xl bg-white text-ink-900 shadow-pop p-5 sm:p-6 self-end" aria-labelledby="home-newsroom-heading"><div className="flex items-center justify-between gap-4"><h2 id="home-newsroom-heading" className="flex items-center gap-2 font-serif text-xl font-semibold"><span className="size-2.5 rounded-full bg-mint-500" aria-hidden/>{v.text("newsroomTitle")}</h2><Link href="/newsroom" className="text-sm font-semibold text-brand-700 hover:underline inline-flex items-center gap-1 min-h-11">All updates<ChevronRight className="size-4" aria-hidden/></Link></div><ol className="mt-4 divide-y divide-line" role="list">{newsroom.items.map(item=><li key={item.id}><Link data-newsroom-slug={item.slug} href={"/newsroom/"+item.slug} className="group block py-3.5"><span className="flex items-center gap-2 text-xs text-ink-500">{item.breaking&&<Pill tone="danger" className="h-5 px-2 text-[10px] tracking-wider uppercase">Breaking</Pill>}<time dateTime={item.publishedAt} className="font-semibold text-ink-700 tabular-nums">{formatShortDate(item.publishedAt)}</time>{item.location&&<span className="truncate">{item.location}</span>}</span><span className="mt-1 block font-semibold text-[15px] leading-snug group-hover:text-brand-700 line-clamp-2">{item.headline}</span></Link></li>)}</ol>{!newsroom.items.length&&<p className="py-6 text-sm text-ink-600">{newsroom.unavailable?"Newsroom updates are temporarily unavailable. Please try again shortly.":"Newsroom updates will appear here when published."}</p>}</aside>}
+   </div></div></section>
+  {v.flag("showQuickTopics")&&<nav className="container-site mt-5 sm:mt-8 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3" aria-label="Browse topics">{feed.topics.filter(topic=>topic.showQuickAccess!==false).map(topic=>{const Icon=icons[topic.slug as keyof typeof icons]||Globe;return <div key={topic.slug} className="card p-4 flex items-start gap-3 min-w-0"><span className="size-10 rounded-2xl bg-brand-50 text-brand-800 shrink-0 grid place-items-center">{topic.icon?<img src={topic.icon.url} alt="" width={28} height={28} className="size-7 object-contain"/>:<Icon className="size-5" aria-hidden/>}</span><div className="min-w-0 flex-1"><div className="flex items-center justify-between gap-3"><Link className="font-semibold text-ink-900 hover:text-brand-700" href={topicHref(topic.slug)}>{topic.name}</Link><span className="text-xs text-ink-500 tabular-nums">{feed.topicCounts[topic.slug]||0}</span></div><p className="mt-1 text-[13px] text-ink-500 leading-relaxed">{topic.subtopics.slice(0,4).map((sub,i)=><span key={sub.slug}>{i>0&&" · "}<Link href={topicHref(topic.slug,sub.slug)} className="hover:text-brand-700">{sub.name}</Link></span>)}</p></div></div>;})}</nav>}
+  {v.flag("showTopStories")&&top.length>0&&<section className="container-site mt-14 sm:mt-20"><SectionHeader eyebrow="Editors’ selection" title={v.text("topStoriesTitle")} href="/latest"/><div className="grid lg:grid-cols-12 gap-5 sm:gap-6"><FeatureCard a={top[0]} className="lg:col-span-7 lg:row-span-3"/>{top.slice(1).map(item=><Link key={item.slug} href={contentHref(item)} className="group lg:col-span-5 card card-hover p-4 flex gap-4 items-center"><CardCover a={item} sizes="(max-width:639px) 112px, 144px" className="w-24 sm:w-36 aspect-[4/3] rounded-2xl shrink-0"/><div className="min-w-0"><TopicCrumb a={item}/><h3 className="mt-1.5 font-serif text-[17px] sm:text-lg leading-snug font-semibold text-ink-900 group-hover:text-brand-700 line-clamp-3">{item.title}</h3><p className="mt-1.5 text-[13px] text-ink-500">{formatShortDate(item.publishedAt)} · {item.readingMinutes} min read</p></div></Link>)}</div></section>}
+  <div className="container-site mt-14"><PublicAd slotKey="home_leaderboard_1"/></div>
+  <HomeGallery data={gallery}/>
+  <Collaborators/>
+  <AboutPreview statistics={feed.stats} coverage={coverage}/>
+  <section className="container-site mt-14 sm:mt-20"><SectionHeader eyebrow="Fresh from the desk" title={v.text("latestTitle")} href={v.link("latestLink").href}/><div className="grid lg:grid-cols-12 gap-6"><div className="lg:col-span-8 grid sm:grid-cols-2 gap-5 sm:gap-6">{latest.map(item=><ArticleCard key={item.slug} a={item}/>)}</div><aside className="lg:col-span-4 card p-5 sm:p-6"><h3 className="font-serif text-xl font-semibold">{v.text("recentTitle")}</h3><div className="mt-5 space-y-5">{justPublished.map(item=><ArticleRow key={item.slug} a={item}/>)}</div></aside></div></section>
+  {v.flag("showCoverage")&&coverage?.config.settings.homeEnabled!==false&&<CoveragePreview backgroundImage={coverageBandImage} initialData={coverage} copy={Object.fromEntries(["coverageEyebrow","coverageTitle","coverageLede","coverageAction","coverageHint"].map(key=>[key,v.text(key)]))}/>}
+  {v.flag("showDesks")&&<section className="container-site mt-14 sm:mt-20"><SectionHeader eyebrow="Explore" title="By topic" href="/topics"/><TopicDesks desks={feed.desks} exclude={used}/></section>}
+  {v.flag("showReports")&&feed.reports.length>0&&<section className="container-site mt-14 sm:mt-20"><SectionHeader eyebrow="In depth" title={v.text("reportsTitle")} href="/reports"/><div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">{feed.reports.map(item=><ReportCard key={item.slug} r={item}/>)}</div></section>}
+  {configuration.modules?.research.enabled&&v.flag("showResearch")&&<section className="container-site mt-14 sm:mt-20"><SectionHeader eyebrow="Peer-reviewed" title={v.text("researchTitle")} href="/research"/><p className="text-ink-600 mb-6">Original papers assessed by an academic and a PSF reviewer before independent final approval.</p>{research.length>0?<div className="grid md:grid-cols-3 gap-6">{research.map(item=><ResearchCard key={item.slug} paper={item}/>)}</div>:<p className="text-ink-600">Research papers will appear here when published.</p>}</section>}
+  <div className="container-site mt-14"><PublicAd slotKey="home_sponsor_carousel"/></div>
+  {v.flag("showVideos")&&!!videos?.items.length&&<section className="container-site mt-14 sm:mt-20"><SectionHeader eyebrow="From our YouTube channel" title={v.text("videosTitle")} href="/videos"/><VideoCards items={videos.items.slice(0,4)}/></section>}
+  {v.flag("showSocial")&&social.channels.some(channel=>channel.directory||channel.postUrls.length>0)&&<section className="container-site mt-14 sm:mt-20"><SectionHeader eyebrow="Stay in touch" title={v.text("socialTitle")}/><SocialFeed channels={social.channels}/></section>}
+  {v.flag("showContribute")&&<section className="container-site mt-14 sm:mt-20 mb-14 sm:mb-20" aria-label="Contribute to PSF"><div className="grid md:grid-cols-2 gap-5"><div className="rounded-3xl bg-brand-900 text-white p-7 sm:p-10 cms-write-band">{writeBandImage&&<><img src={writeBandImage.url} width={writeBandImage.width} height={writeBandImage.height} alt="" className="cms-write-band-image" loading="lazy"/><div className="cms-write-band-shade"/></>}<PenLine className="size-7 text-mint-300" aria-hidden/><h2 className="mt-5 font-serif text-3xl font-semibold">Write for us</h2><p className="mt-3 text-white/75">Analysis, explainers and opinion on defence, security and strategy, edited by our team.</p><ButtonLink href="/join/article" variant="light" className="mt-6 rounded-full">Apply as a writer<ArrowRight className="size-4" aria-hidden/></ButtonLink></div><div className="rounded-3xl bg-mint-100 text-brand-900 p-7 sm:p-10"><Camera className="size-7 text-brand-700" aria-hidden/><h2 className="mt-5 font-serif text-3xl font-semibold">Share your photographs</h2><p className="mt-3 text-ink-600">Contribute original photographs and share your perspective with PSF’s readers.</p><ButtonLink href="/join/photographer" className="mt-6 rounded-full">Apply as a photographer<ArrowRight className="size-4" aria-hidden/></ButtonLink></div></div></section>}
+  <JsonLd data={graph(homeSchema(feed))}/>
+ </>;
 }

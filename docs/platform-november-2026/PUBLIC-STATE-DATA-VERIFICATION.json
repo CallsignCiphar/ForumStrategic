@@ -1,0 +1,32 @@
+{
+  "observedAt": "2026-11-04T07:07:53.586630+00:00",
+  "passed": true,
+  "authority": "Independent owner-role local PostgreSQL fingerprints asserted before and after exact disposable fixture deletion",
+  "preserved": [
+    "All original posts and421 archive rows",
+    "All original ID-card rows/tokens",
+    "All original CMS pages",
+    "Original user names/emails/password hashes/password-change/MFA/status/deletion fields",
+    "Global Watch and module settings"
+  ],
+  "cleanup": {
+    "ownedCustomPagesRemoved": 5,
+    "ownedArchivedPostRemoved": 1,
+    "ownedPageRevisionsAndMediaRefs": 0,
+    "activeFixtureStateFiles": 0,
+    "faultMode": "off",
+    "normalFrontendApiTargetRestored": "http://127.0.0.1:4000"
+  },
+  "backup": {
+    "bytes": 1753868,
+    "sha256": "18db5ab80c965f8aa583a63b5289b47d51a29eeb4c1b7c3faa80651fe08cd1cf",
+    "catalogueValidated": true,
+    "scope": "Fresh owned local MVCC dump before disposable fixture writes; no new schema migration. This phase does not claim a full restore of this new dump."
+  },
+  "limits": [
+    "Scoped original product/authentication-field preservation, not an assertion that operational counters or all background timestamps stayed byte-identical.",
+    "No production/staging database, account, card, provider, mail or configuration change."
+  ],
+  "productionChanged": false,
+  "stagingChanged": false
+}

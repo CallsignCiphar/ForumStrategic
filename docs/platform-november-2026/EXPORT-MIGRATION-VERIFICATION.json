@@ -1,0 +1,110 @@
+{
+  "observedAt": "2026-11-03T13:53:34.364Z",
+  "passed": true,
+  "environment": "owned loopback QA only",
+  "migration": "0080_admin_export_jobs",
+  "migrationSha256": "a2babce7969464b83a83b9b3e81d3d6a4501cdccb3e2e9e72e52f1aebf24190c",
+  "backup": {
+    "bytes": 1630610,
+    "sha256": "10652cc035e8faefc0fd121ea5c31fcc5fee701da1de81b5fe73799779a6911e",
+    "private": true,
+    "catalogueValidated": true
+  },
+  "rollbackConstraintCases": 7,
+  "appliedTwice": true,
+  "protectedTables": {
+    "posts": {
+      "count": 422,
+      "unchanged": true
+    },
+    "post_revisions": {
+      "count": 0,
+      "unchanged": true
+    },
+    "submissions": {
+      "count": 3,
+      "unchanged": true
+    },
+    "submission_versions": {
+      "count": 6,
+      "unchanged": true
+    },
+    "id_cards": {
+      "count": 1,
+      "unchanged": true
+    },
+    "users": {
+      "count": 7,
+      "unchanged": true
+    },
+    "profiles": {
+      "count": 6,
+      "unchanged": true
+    },
+    "user_roles": {
+      "count": 2,
+      "unchanged": true
+    },
+    "platform_roles": {
+      "count": 9,
+      "unchanged": true
+    },
+    "platform_role_grants": {
+      "count": 1,
+      "unchanged": true
+    },
+    "media": {
+      "count": 25,
+      "unchanged": true
+    },
+    "private_files": {
+      "count": 1,
+      "unchanged": true
+    },
+    "content_locations": {
+      "count": 0,
+      "unchanged": true
+    },
+    "report_numbers": {
+      "count": 19,
+      "unchanged": true
+    },
+    "platform_settings": {
+      "count": 1,
+      "unchanged": true
+    },
+    "taxonomy_categories": {
+      "count": 46,
+      "unchanged": true
+    },
+    "taxonomy_aliases": {
+      "count": 47,
+      "unchanged": true
+    },
+    "email_outbox": {
+      "count": 106,
+      "unchanged": true
+    },
+    "newsletter_subscribers": {
+      "count": 0,
+      "unchanged": true
+    },
+    "videos": {
+      "count": 0,
+      "unchanged": true
+    },
+    "video_sync": {
+      "count": 0,
+      "unchanged": true
+    }
+  },
+  "archiveCount": 421,
+  "privileges": {
+    "jobs": true,
+    "audit_update": false,
+    "audit_delete": false,
+    "audit_truncate": false
+  },
+  "productionChanged": false,
+  "stagingChanged": false
+}

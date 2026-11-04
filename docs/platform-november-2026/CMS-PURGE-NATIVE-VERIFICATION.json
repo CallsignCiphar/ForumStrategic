@@ -1,0 +1,48 @@
+{
+  "observedAt": "2026-11-03T20:05:19.704884+00:00",
+  "passed": true,
+  "authority": "Actual CUA browser interactions on owned local QA, with private screenshots",
+  "scope": "Approved custom-page irreversible confirmation, fresh-auth modal and cancellation; no final native purge",
+  "sizes": [
+    {
+      "width": 375,
+      "height": 844,
+      "dialogWidth": 375,
+      "buttonHeights": [
+        48,
+        48
+      ]
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "dialogWidth": 560
+    },
+    {
+      "width": 1440,
+      "height": 1000,
+      "dialogWidth": 560
+    }
+  ],
+  "verified": [
+    "Delete permanently appears only for a custom page in Deleted for the current authorised account",
+    "Correct custom-page revision/content erasure, URL tombstone, shared media and audit explanation",
+    "Reason and typed DELETE controls, fresh password/TOTP even on a trusted device",
+    "Keyboard Tab wraps from the last action to Reason",
+    "Nested Confirm it\u2019s you opens; no credentials entered; Cancel restores an enabled outer action",
+    "Outer Cancel restores focus to the row-actions trigger; actual Restore returns the prior inactive page"
+  ],
+  "fixtureState": "Owned local Interface verification page moved to Deleted, confirmation cancelled, then restored to its prior inactive state. No card, original article, real account or remote data changed.",
+  "privateScreenshots": [
+    "cms-purge-phone-375.jpg",
+    "cms-purge-tablet-768.jpg",
+    "cms-purge-desktop-1440.jpg"
+  ],
+  "limits": [
+    "Final irreversible browser submission not performed; actual removal/fresh-proof/replay/concurrency/authority tests pass separately via real local HTTP",
+    "Full source/current optimized build/performance/CI/staging acceptance remains open"
+  ],
+  "productionChanged": false,
+  "stagingChanged": false,
+  "indexing": false
+}

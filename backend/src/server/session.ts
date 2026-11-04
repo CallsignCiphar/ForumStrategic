@@ -29,7 +29,7 @@ function cookieHeader(value: string, maxAgeSec: number) {
 export const clearCookie = () => cookieHeader("", 0);
 
 /** Staff sessions are short (8h, 1h idle); readers stay signed in for 30 days (7d idle). */
-export async function createSession(req: Request, userId: string, roles: Role[], mfaPassed: boolean, remember = false, executor: Pick<typeof db, "select" | "insert"> = db, browserKeyHash?: string) {
+export async function createSession(req: Request, userId: string, roles: Role[], mfaPassed: boolean, remember = false, executor: Pick<typeof db, "select" | "insert"> = db, browserKeyHash?: string, trustedDeviceId?: string) {
   const token = randomToken();
   const access = await accessFor(userId, roles, executor);
   const staff = isStaff(roles) || access.staff;
@@ -37,7 +37,7 @@ export async function createSession(req: Request, userId: string, roles: Role[],
   const life=staff?policy.staffSessionHours*3_600_000:Math.min(remember?policy.readerSessionDays*DAY:DAY/2,policy.readerSessionDays*DAY);
   const idle=Math.min(life,staff?policy.staffIdleMinutes*60_000:policy.readerIdleDays*DAY);
   await executor.insert(schema.sessions).values({
-    userId, tokenHash: sha256(token), mfaPassed, browserKeyHash,
+    userId, tokenHash: sha256(token), mfaPassed, browserKeyHash, trustedDeviceId,
     expiresAt: new Date(Date.now() + life), idleExpiresAt: new Date(Date.now() + idle),
     ip: clientIp(req), userAgent: req.headers.get("user-agent")?.slice(0, 300) ?? null,
   });

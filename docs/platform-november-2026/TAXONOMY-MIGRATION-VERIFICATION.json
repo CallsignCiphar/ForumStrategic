@@ -1,0 +1,75 @@
+{
+  "observedAt": "2026-11-03T10:11:25.954Z",
+  "passed": true,
+  "environment": "owned loopback QA only",
+  "appliedTwice": true,
+  "migration": "0078_november_content_labels",
+  "migrationSha256": "71df4b2065978b43f57fe9f5fd48bb247566f3b6d4df60bde4a7413039d2cb2a",
+  "backup": {
+    "bytes": 649940,
+    "sha256": "5a05ecce1ee71789b749769801fa39f89b95b6713104855bc78c8f8d30624fb2",
+    "private": true
+  },
+  "protectedTables": {
+    "posts": {
+      "count": 422,
+      "unchanged": true
+    },
+    "post_revisions": {
+      "count": 0,
+      "unchanged": true
+    },
+    "submissions": {
+      "count": 3,
+      "unchanged": true
+    },
+    "submission_versions": {
+      "count": 6,
+      "unchanged": true
+    },
+    "id_cards": {
+      "count": 1,
+      "unchanged": true
+    },
+    "users": {
+      "count": 7,
+      "unchanged": true
+    },
+    "profiles": {
+      "count": 6,
+      "unchanged": true
+    },
+    "user_roles": {
+      "count": 2,
+      "unchanged": true
+    },
+    "platform_roles": {
+      "count": 9,
+      "unchanged": true
+    },
+    "platform_role_grants": {
+      "count": 1,
+      "unchanged": true
+    },
+    "media": {
+      "count": 3,
+      "unchanged": true
+    },
+    "private_files": {
+      "count": 1,
+      "unchanged": true
+    },
+    "content_locations": {
+      "count": 0,
+      "unchanged": true
+    },
+    "report_numbers": {
+      "count": 15,
+      "unchanged": true
+    }
+  },
+  "archiveCount": 421,
+  "activeLabels": 14,
+  "productionChanged": false,
+  "stagingChanged": false
+}

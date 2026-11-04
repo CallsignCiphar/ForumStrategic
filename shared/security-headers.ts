@@ -10,13 +10,13 @@ export function documentPolicy(nonce:string,{preview=false,development=process.e
  if(!/^[A-Za-z0-9+/_=-]{16,100}$/.test(nonce))throw Error('A fresh document nonce is required.');
  return [
   "default-src 'self'",
-  `script-src 'self' 'nonce-${nonce}' 'strict-dynamic' https://challenges.cloudflare.com https://www.youtube.com https://platform.twitter.com https://www.instagram.com${development?" 'unsafe-eval'":''}`,
+  `script-src 'self' 'nonce-${nonce}' 'strict-dynamic' https://challenges.cloudflare.com https://www.googletagmanager.com https://www.youtube.com https://platform.twitter.com https://www.instagram.com${development?" 'unsafe-eval'":''}`,
   "script-src-attr 'none'",
   // React geometry, Tiptap and opaque consented provider frames use generated inline styles.
   "style-src 'self' 'unsafe-inline'",
   `img-src 'self' data: blob: ${media.join(' ')} https://*.twimg.com https://*.cdninstagram.com https://*.fbcdn.net https://www.instagram.com`,
   "font-src 'self' data:",
-  `connect-src 'self' ${media.join(' ')} https://challenges.cloudflare.com https://platform.twitter.com https://syndication.twitter.com https://www.instagram.com${development?' ws: wss:':''}`,
+  `connect-src 'self' ${media.join(' ')} https://challenges.cloudflare.com https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://www.googletagmanager.com https://platform.twitter.com https://syndication.twitter.com https://www.instagram.com${development?' ws: wss:':''}`,
   `frame-src 'self' ${media.join(' ')} https://www.youtube-nocookie.com https://challenges.cloudflare.com https://platform.twitter.com https://syndication.twitter.com https://www.instagram.com`,
   "object-src 'none'", "base-uri 'self'", "form-action 'self'", "worker-src 'self' blob:",
   `frame-ancestors ${preview?"'self'":"'none'"}`,

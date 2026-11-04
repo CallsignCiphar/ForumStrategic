@@ -1,21 +1,22 @@
+import {validateArticleLabel} from "@/server/content-labels";
 import {and,eq,inArray} from 'drizzle-orm';
 import {z} from 'zod';
 import {db,schema} from '@/db/client';
 import {reportSummaryText} from "./report-summary";
-import {SubmissionDetails,parseDocument,snapshotMetadata,validateClassification,validateSectionCategory,validateSubmissionMedia} from './submission-document';
+import {SubmissionDetails,validateAuthoringFields,parseDocument,snapshotMetadata,validateClassification,validateSectionCategory,validateSubmissionMedia} from './submission-document';
 import {pinImageDocument,versionsAt} from './media';
 import {canEditManuscript} from './manuscript-access';
 import {contentFamily} from './submission-access';
 import {lockRoleManagement} from './role-management';
-import {viewSubmission,SUBMISSION_TYPES} from './workflow';
+import {viewSubmission} from './workflow';
 import {notify} from './notifications';
 import {audit} from './audit';
 import {bad,conflict,forbidden,notFound} from './http';
 import type {AuthUser} from './session';
 import type {RichNode} from '@/lib/richtext';
 type Tx=Parameters<Parameters<typeof db.transaction>[0]>[0];
-const DetailPatch=SubmissionDetails.pick({summaryDoc:true,standfirst:true,takeaways:true,references:true,locationIds:true,heroImageId:true,heroImageVersion:true,heroAlt:true,heroCaption:true,heroCredit:true,shareImageId:true,shareImageVersion:true,cardImageId:true,coverImageId:true,cardImageVersion:true,coverImageVersion:true,cardAlt:true,coverAlt:true,coverCaption:true,coverCredit:true,seoTitle:true,seoDescription:true,slug:true,reportCategory:true}).strict();
-const fields={type:z.enum(SUBMISSION_TYPES).optional(),title:z.string().trim().min(1).max(220).optional(),abstract:z.string().trim().max(5000).optional(),areaTopic:z.string().max(80).optional(),areaSub:z.string().max(80).nullable().optional(),keywords:z.array(z.string().trim().min(1).max(40)).max(10).optional(),doc:z.unknown().optional(),details:DetailPatch.optional()};
+const DetailPatch=SubmissionDetails.pick({summaryDoc:true,standfirst:true,takeaways:true,references:true,locationIds:true,heroImageId:true,heroImageVersion:true,heroAlt:true,heroCaption:true,heroCredit:true,shareImageId:true,shareImageVersion:true,cardImageId:true,coverImageId:true,cardImageVersion:true,coverImageVersion:true,cardAlt:true,coverAlt:true,coverCaption:true,coverCredit:true,seoTitle:true,seoDescription:true,slug:true,reportCategory:true,eventDate:true,eventCity:true,venue:true,partners:true}).strict();
+const fields={type:z.string().trim().min(2).max(40).optional(),title:z.string().trim().min(1).max(220).optional(),abstract:z.string().trim().max(5000).optional(),areaTopic:z.string().max(80).optional(),areaSub:z.string().max(80).nullable().optional(),keywords:z.array(z.string().trim().min(1).max(40)).max(10).optional(),doc:z.unknown().optional(),details:DetailPatch.optional()};
 const FieldPatch=z.object(fields).strict();
 const basis={editRevision:z.number().int().positive(),reason:z.string().trim().min(10).max(1000)};
 export const ManuscriptEdit=z.discriminatedUnion('action',[z.object({action:z.literal('save'),...basis,...fields}).strict(),z.object({action:z.literal('restore'),...basis,version:z.number().int().positive()}).strict()]);
@@ -39,6 +40,7 @@ export async function editManuscriptInTransaction(tx:Tx,req:Request,actor:AuthUs
  const rich=doc===undefined?null:parseDocument(doc),merged={...s.details,...details};
  if(details?.summaryDoc)meta.abstract=reportSummaryText(type,meta.abstract??s.abstract,details);
  else if(meta.abstract!==undefined&&meta.abstract!==s.abstract)merged.summaryDoc=null;
+ await validateArticleLabel(type,tx,s.type);validateAuthoringFields(type,merged);
  await validateClassification(meta.areaTopic??s.areaTopic,meta.areaSub===undefined?s.areaSub:meta.areaSub,tx);await validateSectionCategory(type,merged,tx);
  if(details?.locationIds?.length){const rows=await tx.select({id:schema.locations.id}).from(schema.locations).where(and(inArray(schema.locations.id,details.locationIds),eq(schema.locations.active,true)));if(rows.length!==new Set(details.locationIds).size)throw bad('Choose locations from the standard location list.','locationIds');merged.locationIds=[...new Set(details.locationIds)];}
  await validateSubmissionMedia(s.authorId,rich?.doc??v.doc as RichNode|null,merged,tx,{doc:v.doc as RichNode|null,details:s.details,type:s.type},type);

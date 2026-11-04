@@ -56,6 +56,11 @@ export async function operationsStatus(){
  (select count(*)::int from email_outbox where sent_at is null and attempts<8 and created_at<now()-interval '15 minutes' and next_attempt_at<now()) delayed_mail,
  (select count(*)::int from private_files where status='processing' and deleted_at is null and created_at<now()-interval '10 minutes') delayed_scans,
  (select count(*)::int from email_outbox m where ${RESOLVED_MAIL_PREDICATE}) reviewed_expired_mail,
+ (select count(*)::int from admin_export_jobs where state in ('queued','running') and created_at<now()-interval '10 minutes') delayed_admin_exports,
+ (select count(*)::int from admin_export_jobs where state='failed' and updated_at>now()-interval '1 hour') failed_admin_exports,
+ (select count(*)::int from gallery_photos where status='approved' and active and deleted_at is null and next_publish_at<now()-interval '10 minutes') delayed_gallery,
+ (select count(*)::int from gallery_photos where status='pending_review' and last_error is not null and deleted_at is null) failed_gallery,
+ (select count(*)::int from gallery_file_garbage where created_at<now()-interval '1 day') delayed_gallery_cleanup,
  (select count(*)::int from posts where status='scheduled' and scheduled_at<now()-interval '5 minutes') late_publications`).then(r=>r.rows[0]));
  const {reviewed_expired_mail:reviewedExpiredMail,...counts}=countsWithHistory;
  return {ok:jobs.every(j=>!j.required||['healthy','running'].includes(j.state))&&Object.values(counts).every(n=>n===0),checkedAt:new Date().toISOString(),jobs,queues:counts,history:{reviewedExpiredMail},monitorConfigured:!!process.env.OPS_HEALTH_TOKEN};

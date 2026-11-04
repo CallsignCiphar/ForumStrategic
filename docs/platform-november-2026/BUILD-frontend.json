@@ -1,0 +1,22 @@
+{
+  "observedAt": "2026-11-04T23:16:37.910Z",
+  "startedAt": "2026-11-04T23:16:31.069Z",
+  "app": "frontend",
+  "command": "next build",
+  "passed": true,
+  "exitCode": 0,
+  "sourceUnchangedDuringBuild": true,
+  "source": {
+    "sha256": "40160e1d059b0209b13335378e5d800eeadccd3e520f4e087c46338addbb572a",
+    "files": 673
+  },
+  "environment": "owned local QA; production build mode",
+  "flags": {
+    "indexing": false,
+    "preview": false,
+    "runMigrations": false
+  },
+  "scope": "Optimized build checkpoint only; not browser/performance/CI/staging or production acceptance",
+  "productionChanged": false,
+  "stagingChanged": false
+}

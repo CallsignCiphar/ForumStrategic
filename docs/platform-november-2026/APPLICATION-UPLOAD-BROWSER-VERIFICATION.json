@@ -1,0 +1,329 @@
+{
+  "observedAt": "2026-11-04T21:57:41.406Z",
+  "passed": true,
+  "checks": 51,
+  "observations": [
+    {
+      "name": "application-upload-isolated-01-processing",
+      "scope": "Real file selected and browser XHR201 returned; scanner processing and primary submission blocked",
+      "observedAt": "2026-11-04T21:57:25.848Z",
+      "metrics": {
+        "viewport": {
+          "width": 1440,
+          "height": 1000,
+          "client": 1440,
+          "page": 1440
+        },
+        "panel": {
+          "x": 728,
+          "y": 26.234375,
+          "width": 584,
+          "height": 885.265625,
+          "top": 26.234375,
+          "right": 1312,
+          "bottom": 911.5,
+          "left": 728
+        },
+        "field": {
+          "x": 728,
+          "y": 345.625,
+          "width": 584,
+          "height": 405.28125,
+          "top": 345.625,
+          "right": 1312,
+          "bottom": 750.90625,
+          "left": 728
+        },
+        "status": {
+          "x": 728,
+          "y": 578.9375,
+          "width": 584,
+          "height": 111.96875,
+          "top": 578.9375,
+          "right": 1312,
+          "bottom": 690.90625,
+          "left": 728
+        },
+        "send": {
+          "x": 728,
+          "y": 863.5,
+          "width": 173.4375,
+          "height": 48,
+          "top": 863.5,
+          "right": 901.4375,
+          "bottom": 911.5,
+          "left": 728
+        },
+        "focused": "TEXTAREA"
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "application-upload-isolated-02-ready-320",
+      "scope": "Scanned ready private image with long filename, explanatory copy and original live reply controls at320px",
+      "observedAt": "2026-11-04T21:57:40.807Z",
+      "metrics": {
+        "viewport": {
+          "width": 320,
+          "height": 568,
+          "client": 320,
+          "page": 320
+        },
+        "panel": {
+          "x": 36,
+          "y": -546.015625,
+          "width": 248,
+          "height": 1058.34375,
+          "top": -546.015625,
+          "right": 284,
+          "bottom": 512.328125,
+          "left": 36
+        },
+        "field": {
+          "x": 36,
+          "y": -146.828125,
+          "width": 248,
+          "height": 570.15625,
+          "top": -146.828125,
+          "right": 284,
+          "bottom": 423.328125,
+          "left": 36
+        },
+        "status": {
+          "x": 36,
+          "y": 193.671875,
+          "width": 248,
+          "height": 169.65625,
+          "top": 193.671875,
+          "right": 284,
+          "bottom": 363.328125,
+          "left": 36
+        },
+        "send": {
+          "x": 36,
+          "y": 464.328125,
+          "width": 248,
+          "height": 48,
+          "top": 464.328125,
+          "right": 284,
+          "bottom": 512.328125,
+          "left": 36
+        },
+        "focused": "TEXTAREA"
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "application-upload-isolated-03-ready-375",
+      "scope": "Scanned ready private image with long filename, explanatory copy and original live reply controls at375px",
+      "observedAt": "2026-11-04T21:57:40.891Z",
+      "metrics": {
+        "viewport": {
+          "width": 375,
+          "height": 812,
+          "client": 375,
+          "page": 375
+        },
+        "panel": {
+          "x": 36,
+          "y": -699.59375,
+          "width": 303,
+          "height": 993.78125,
+          "top": -699.59375,
+          "right": 339,
+          "bottom": 294.1875,
+          "left": 36
+        },
+        "field": {
+          "x": 36,
+          "y": -300.40625,
+          "width": 303,
+          "height": 505.59375,
+          "top": -300.40625,
+          "right": 339,
+          "bottom": 205.1875,
+          "left": 36
+        },
+        "status": {
+          "x": 36,
+          "y": -2.78125,
+          "width": 303,
+          "height": 147.96875,
+          "top": -2.78125,
+          "right": 339,
+          "bottom": 145.1875,
+          "left": 36
+        },
+        "send": {
+          "x": 36,
+          "y": 246.1875,
+          "width": 303,
+          "height": 48,
+          "top": 246.1875,
+          "right": 339,
+          "bottom": 294.1875,
+          "left": 36
+        },
+        "focused": "TEXTAREA"
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "application-upload-isolated-04-ready-768",
+      "scope": "Scanned ready private image with long filename, explanatory copy and original live reply controls at768px",
+      "observedAt": "2026-11-04T21:57:40.976Z",
+      "metrics": {
+        "viewport": {
+          "width": 768,
+          "height": 1024,
+          "client": 768,
+          "page": 768
+        },
+        "panel": {
+          "x": 92,
+          "y": -382.765625,
+          "width": 584,
+          "height": 835.984375,
+          "top": -382.765625,
+          "right": 676,
+          "bottom": 453.21875,
+          "left": 92
+        },
+        "field": {
+          "x": 92,
+          "y": -63.375,
+          "width": 584,
+          "height": 427.59375,
+          "top": -63.375,
+          "right": 676,
+          "bottom": 364.21875,
+          "left": 92
+        },
+        "status": {
+          "x": 92,
+          "y": 169.9375,
+          "width": 584,
+          "height": 134.28125,
+          "top": 169.9375,
+          "right": 676,
+          "bottom": 304.21875,
+          "left": 92
+        },
+        "send": {
+          "x": 92,
+          "y": 405.21875,
+          "width": 173.4375,
+          "height": 48,
+          "top": 405.21875,
+          "right": 265.4375,
+          "bottom": 453.21875,
+          "left": 92
+        },
+        "focused": "TEXTAREA"
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "application-upload-isolated-05-ready-1440",
+      "scope": "Scanned ready private image with long filename, explanatory copy and original live reply controls at1440px",
+      "observedAt": "2026-11-04T21:57:41.107Z",
+      "metrics": {
+        "viewport": {
+          "width": 1440,
+          "height": 1000,
+          "client": 1440,
+          "page": 1440
+        },
+        "panel": {
+          "x": 728,
+          "y": -278.765625,
+          "width": 584,
+          "height": 835.984375,
+          "top": -278.765625,
+          "right": 1312,
+          "bottom": 557.21875,
+          "left": 728
+        },
+        "field": {
+          "x": 728,
+          "y": 40.625,
+          "width": 584,
+          "height": 427.59375,
+          "top": 40.625,
+          "right": 1312,
+          "bottom": 468.21875,
+          "left": 728
+        },
+        "status": {
+          "x": 728,
+          "y": 273.9375,
+          "width": 584,
+          "height": 134.28125,
+          "top": 273.9375,
+          "right": 1312,
+          "bottom": 408.21875,
+          "left": 728
+        },
+        "send": {
+          "x": 728,
+          "y": 509.21875,
+          "width": 173.4375,
+          "height": 48,
+          "top": 509.21875,
+          "right": 901.4375,
+          "bottom": 557.21875,
+          "left": 728
+        },
+        "focused": "TEXTAREA"
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "application-upload-isolated-06-sent",
+      "scope": "Actual private scanned file is attached to the sent response; original application stays read-only and returns to Pending",
+      "observedAt": "2026-11-04T21:57:41.406Z",
+      "metrics": {
+        "viewport": {
+          "width": 375,
+          "height": 812,
+          "client": 375,
+          "page": 375
+        },
+        "panel": null,
+        "field": null,
+        "status": null,
+        "send": null,
+        "focused": "P"
+      },
+      "visualInspected": true
+    }
+  ],
+  "environment": "Isolated headless installed Chrome/Playwright; loopback-only network; no native Chrome extension permissions changed",
+  "actualBrowserXHR": true,
+  "actualSecurityScanner": true,
+  "privatePopup": true,
+  "replyFilePersistence": true,
+  "originalApplicationFieldsUnchanged": true,
+  "pageErrors": [],
+  "blockedOrigins": [],
+  "productionChanged": false,
+  "stagingChanged": false,
+  "recordedAt": "2026-11-04T22:03:51.658849+00:00",
+  "scope": "Actual optional supporting-file client upload, scanner, private popup and reply persistence using one synthetic Article Writer applicant; not all tracks/devices/providers or release acceptance",
+  "authority": "Isolated installed Chrome/Playwright with real browser XHR201, owned PostgreSQL binding, actual security scanner and original-data cleanup; no mocked API/scanner",
+  "verified": [
+    "A real selected synthetic JPEG is sent through the application-specific browser XHR;201 is bound to its one owned file/question record.",
+    "Processing is displayed and Send response is disabled until the real scanner marks the file ready. No manual scanner status override is used.",
+    "The ready file opens in a real private image popup, renders800x600, and retains private/no-store, noindex, nosniff and sandbox response headers.",
+    "Long filename/supporting controls are inspected at320/375/768/1440 with no horizontal overflow and48px primary actions.",
+    "Real reply returns200/Pending with the uploaded file ID, had_attachment and timestamp; original profile/details/first submitted date/attempt remain unchanged.",
+    "All owned actors/question/private file/media/mail are cleaned and33 original protected table fingerprints match. No external provider traffic or unhandled browser error."
+  ],
+  "diagnosticLimits": [
+    "The earlier user Chrome extension file-picker restriction remains a historical observation; no Chrome permission was changed. This isolated automated browser run resolves functional upload verification without asserting native user-browser file selection succeeded.",
+    "The installed alpha runtime evicted a completed XHR inspector body in the first attempt. It was cleaned and rerun from fresh actors, binding the real201 to the DB and real processing UI instead of relying on inspector-body caching.",
+    "Ready screenshots show lower file/reply controls, not every entire application state; the final frame shows sent correspondence, while Pending/success are separately asserted in the real UI/database."
+  ],
+  "dataEvidence": "APPLICATION-UPLOAD-ISOLATED-DATA-VERIFICATION.json",
+  "protectedAPIEvidence": "APPLICATION-INFO-API-VERIFICATION.json"
+}

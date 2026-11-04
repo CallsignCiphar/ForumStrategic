@@ -1,0 +1,24 @@
+{
+  "authority": "Actual isolated HTTP, real scanner uploads, independent publication, public report/PDF, negative requests and PostgreSQL preservation",
+  "observedAt": "2026-11-03T10:55:10.122Z",
+  "environment": "separate-loopback-QA",
+  "passed": true,
+  "checks": 172,
+  "verified": [
+    "Optional article/report takeaways, sources, credits and SEO; article/report conflicts not collected",
+    "Required image alt/caption/originality, independent approval and owner guards",
+    "Server-stamped authoring contract survives older PATCH clients",
+    "New PDF-only reports and40–300character summaries; real public PDF/page; staff metadata/source limits and author-only attestation",
+    "Event metadata and participant approval; only reviewed public fields projected",
+    "Unmarked historical report requirements preserved",
+    "New40source guard, with longer unmarked historical reference lists preserved",
+    "New20MB PDF,5MB cover and minimum1200×800/1920×1080 upload guards",
+    "421archive rows and issued-card records unchanged"
+  ],
+  "limits": [
+    "Native editor/history/preview, full report editing/retained-PDF regressions, source coverage, optimized builds/CI/staging pending",
+    "Managed labels/taxonomy and native whole-source coverage remain separate work; coauthor acceptance is separately recorded"
+  ],
+  "productionChanged": false,
+  "stagingChanged": false
+}

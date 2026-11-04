@@ -1,0 +1,23 @@
+import Link from 'next/link';
+import {ArrowRight,Camera,FileImage,Frame,ShieldCheck,Upload} from 'lucide-react';
+import {CMSPageHero as PageHero} from '@/components/CMSPageHero';
+import {GalleryBrowser} from '@/components/gallery/GalleryBrowser';
+import {Avatar,btn} from '@/components/ui';
+import {api} from '@/lib/api';
+import {publicPageMetadata} from '@/lib/public-metadata';
+export const dynamic='force-dynamic';
+export const metadata=publicPageMetadata('/gallery',{title:'Gallery',description:'Original photographs of air, land and sea, contributed by photographers and reviewed by Pakistan Strategic Forum.'});
+export default async function GalleryPage({searchParams}:{searchParams:Promise<Record<string,string|string[]|undefined>>}){
+ const raw=await searchParams,q=Object.fromEntries(['category','q','tag','sort','page'].flatMap(key=>typeof raw[key]==='string'?[[key,raw[key] as string]]:[]));
+ const [feed,photographers]=await Promise.all([api.gallery(q),api.galleryPhotographers()]);
+ const total=feed.categories.reduce((sum,category)=>sum+category.count,0);
+ return <><PageHero crumbs={[{name:'Home',href:'/'},{name:'Gallery',href:'/gallery'}]} eyebrow="Photography" title="Gallery" lede="Air, land and sea, photographed by contributors and reviewed by our editors before publication. Open any photo in full view or download it with our frame."
+  actions={<><Link href="/join/photographer" className={btn('light','lg','rounded-full')}><Camera className="size-5" aria-hidden/>Share your photographs</Link><a href="#browse" className={btn('outline-light','lg','rounded-full')}>Browse photos</a></>}
+  illustration={<dl className="grid grid-cols-3 gap-3">{[[total,'Photos'],[photographers.items.length,'Photographers'],[feed.categories.length,'Categories']].map(([value,label])=><div key={label} className="rounded-2xl bg-white/10 p-3 ring-1 ring-white/15 sm:p-4"><dt className="text-xs text-white/75 sm:text-sm">{label}</dt><dd className="mt-2 font-serif text-3xl font-semibold tabular-nums">{value}</dd></div>)}</dl>}/>
+  <section id="browse" className="container-site mt-8 scroll-mt-28 sm:mt-10" aria-label="Browse photographs"><GalleryBrowser feed={feed} headingLevel="h2"/></section>
+  {photographers.items.length>0&&<section className="container-site mt-14"><h2 className="mb-5 font-serif text-[28px] font-semibold sm:text-[32px]">Photographers</h2><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{photographers.items.map(person=><Link key={person.slug} href={'/photographers/'+person.slug} className="group flex items-center gap-4 rounded-[22px] bg-white p-5 shadow-soft transition hover:shadow-lift"><Avatar initials={person.name.split(/\s+/).map(part=>[...part][0]).slice(0,2).join('')} size={52}/><span className="min-w-0"><span className="block font-semibold group-hover:text-brand-700">{person.name}</span><span className="mt-1 block text-sm text-ink-500">{person.photos} {person.photos===1?'photo':'photos'}</span></span></Link>)}</div></section>}
+  <section className="container-site mt-14"><div className="grid items-center gap-8 rounded-[32px] bg-mint-100 p-6 sm:p-10 lg:grid-cols-12"><div className="lg:col-span-5"><p className="eyebrow text-brand-700">Contribute</p><h2 className="mt-2 font-serif text-[30px] font-semibold leading-tight sm:text-[36px]">Publish your photographs with us</h2><p className="mt-3 text-base leading-relaxed text-ink-600">Apply once as a photographer. After approval, upload one photo at a time from your portal. Editors review each one before it goes live with your name on it.</p><Link href="/join/photographer" className={btn('primary','lg','mt-6 rounded-full')}>Apply as a photographer<ArrowRight className="size-4" aria-hidden/></Link></div>
+   <ul className="grid gap-3 sm:grid-cols-2 lg:col-span-7" role="list">{[[FileImage,'Formats','JPEG, PNG or WebP, up to 10 MB'],[Upload,'Size','Long side 1,200–8,000 px, short side at least 800 px. One photo at a time.'],[Frame,'Our frame','We add the Pakistan Strategic Forum strip on publication. Do not add your own borders.'],[ShieldCheck,'Your work','Only photographs you took. No operational details, personnel in sensitive roles or restricted sites.']].map(([I,title,description])=>{const Icon=I as typeof Upload;return <li key={title as string} className="flex gap-3 rounded-2xl bg-white p-4"><span className="grid size-10 shrink-0 place-items-center rounded-xl bg-mint-100 text-brand-800"><Icon className="size-5" aria-hidden/></span><span><span className="block font-semibold">{title as string}</span><span className="mt-1 block text-sm leading-relaxed text-ink-600">{description as string}</span></span></li>;})}</ul>
+  </div></section>
+ </>;
+}

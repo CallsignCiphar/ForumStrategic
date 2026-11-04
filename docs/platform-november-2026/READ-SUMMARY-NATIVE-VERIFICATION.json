@@ -1,0 +1,518 @@
+{
+  "observedAt": "2026-11-04T13:35:48.444Z",
+  "passed": true,
+  "status": "partial-local-scoped",
+  "authority": "Normal existing disposable contributor login, real preference HTTP save/full reload and native keyboard/dirty-dialog/responsive capture checks; no new browser credential or binding agreement",
+  "environment": "Owned loopback QA only; optimized current source; local captured mail",
+  "verified": [
+    "Default monthly mail is off; Space opt-in, Cancel→Keep editing, real save and full reload retain the choice",
+    "Real opt-out/full reload clears monthly selection; independent DB version3/timestamp/marker check and33 original-table fingerprints pass",
+    "Mandatory account/security controls stay checked and disabled; no digest/editorial action is granted to the writer fixture",
+    "320/375/768/1440 samples have no document overflow; final complete rows are visible and settled captures remain distinct from pre-paint/pre-fix frames",
+    "Native checkbox semantics, visible focus and44x44 touch boxes surround the36x22 pill/round knob; mandatory visuals use the same shape",
+    "Final320px Cancel98px/Save163px actions remain single-line48px targets; phone primary proportions preserve legibility",
+    "Logged-out direct preference URL returns to sign-in; no current-build browser errors observed"
+  ],
+  "checkpoints": [
+    {
+      "observedAt": "2026-11-04T13:18:07.619Z",
+      "name": "read-summary-1440-default-off",
+      "viewport": 1440,
+      "clientWidth": 1425,
+      "capturedPixels": {
+        "width": 1425,
+        "height": 990
+      },
+      "documentOverflow": false,
+      "monthlyChecked": false,
+      "control": {
+        "height": 22,
+        "width": 36
+      },
+      "row": {
+        "bottom": 740.125,
+        "height": 105.375,
+        "top": 634.75,
+        "width": 660
+      },
+      "mandatory": [
+        {
+          "checked": true,
+          "disabled": true
+        },
+        {
+          "checked": true,
+          "disabled": true
+        }
+      ],
+      "screenshot": "read-summary-1440-default-off.jpg",
+      "scope": "Actual default-off proof before the later switch-shape/hitbox refinement."
+    },
+    {
+      "observedAt": "2026-11-04T13:19:57.954Z",
+      "name": "native-keyboard-opt-in-dirty-keep-and-save",
+      "passed": true,
+      "details": "Space toggles native switch; Cancel opens unsaved-changes dialog; Keep editing retains selection; real Save shows Preferences saved."
+    },
+    {
+      "observedAt": "2026-11-04T13:23:29.579Z",
+      "name": "read-summary-1440-switch-final",
+      "viewport": 1440,
+      "clientWidth": 1440,
+      "capturedPixels": {
+        "width": 1440,
+        "height": 1000
+      },
+      "documentOverflow": false,
+      "monthlyChecked": true,
+      "control": {
+        "height": 0,
+        "width": 0
+      },
+      "row": {
+        "bottom": 0,
+        "height": 0,
+        "top": 0,
+        "width": 0
+      },
+      "mandatory": [
+        {
+          "checked": true,
+          "disabled": true
+        },
+        {
+          "checked": true,
+          "disabled": true
+        }
+      ],
+      "screenshot": "read-summary-1440-switch-final.jpg",
+      "scope": "Immediate streamed-page pre-paint observation with zero control bounds; not visual acceptance."
+    },
+    {
+      "observedAt": "2026-11-04T13:24:00.854Z",
+      "name": "read-summary-375-switch-final",
+      "viewport": 375,
+      "clientWidth": 360,
+      "capturedPixels": {
+        "width": 360,
+        "height": 780
+      },
+      "documentOverflow": false,
+      "monthlyChecked": true,
+      "control": {
+        "height": 44,
+        "width": 44
+      },
+      "row": {
+        "bottom": 343.9375,
+        "height": 162.9375,
+        "top": 181,
+        "width": 286
+      },
+      "mandatory": [
+        {
+          "checked": true,
+          "disabled": true
+        },
+        {
+          "checked": true,
+          "disabled": true
+        }
+      ],
+      "screenshot": "read-summary-375-switch-final.jpg",
+      "scope": "Scoped named native checkpoint only"
+    },
+    {
+      "observedAt": "2026-11-04T13:24:53.460Z",
+      "name": "read-summary-320-switch-final",
+      "viewport": 320,
+      "clientWidth": 305,
+      "capturedPixels": {
+        "width": 305,
+        "height": 705
+      },
+      "documentOverflow": false,
+      "monthlyChecked": true,
+      "control": {
+        "height": 44,
+        "width": 44
+      },
+      "row": {
+        "bottom": 539.0625,
+        "height": 222.3125,
+        "top": 316.75,
+        "width": 231
+      },
+      "mandatory": [
+        {
+          "checked": true,
+          "disabled": true
+        },
+        {
+          "checked": true,
+          "disabled": true
+        }
+      ],
+      "screenshot": "read-summary-320-switch-final.jpg",
+      "scope": "Scoped named native checkpoint only"
+    },
+    {
+      "observedAt": "2026-11-04T13:28:11.654Z",
+      "name": "read-summary-320-opted-out-actions-final",
+      "viewport": 320,
+      "clientWidth": 305,
+      "capturedPixels": {
+        "width": 305,
+        "height": 705
+      },
+      "documentOverflow": false,
+      "monthlyChecked": false,
+      "control": {
+        "height": 44,
+        "width": 44
+      },
+      "row": {
+        "bottom": 402.0625,
+        "height": 222.3125,
+        "top": 179.75,
+        "width": 231
+      },
+      "mandatory": [
+        {
+          "checked": true,
+          "disabled": true
+        },
+        {
+          "checked": true,
+          "disabled": true
+        }
+      ],
+      "actions": [
+        {
+          "fontSize": "14px",
+          "height": 62.375,
+          "label": "Cancel",
+          "width": 111.203125
+        },
+        {
+          "fontSize": "14px",
+          "height": 62.375,
+          "label": "Save preferences",
+          "width": 149.796875
+        }
+      ],
+      "screenshot": "read-summary-320-opted-out-actions-final.jpg",
+      "scope": "Pre-fix320px wrapped action label; final complete-actions frame supersedes this layout point."
+    },
+    {
+      "observedAt": "2026-11-04T13:28:51.027Z",
+      "name": "read-summary-375-opted-out-final",
+      "viewport": 375,
+      "clientWidth": 360,
+      "capturedPixels": {
+        "width": 360,
+        "height": 780
+      },
+      "documentOverflow": false,
+      "monthlyChecked": false,
+      "control": {
+        "height": 44,
+        "width": 44
+      },
+      "row": {
+        "bottom": 206.9375,
+        "height": 162.9375,
+        "top": 44,
+        "width": 286
+      },
+      "mandatory": [
+        {
+          "checked": true,
+          "disabled": true
+        },
+        {
+          "checked": true,
+          "disabled": true
+        }
+      ],
+      "screenshot": "read-summary-375-opted-out-final.jpg",
+      "scope": "Resize observation with row starting under the header; final complete-actions frame establishes full visibility."
+    },
+    {
+      "observedAt": "2026-11-04T13:33:34.511Z",
+      "name": "read-summary-320-complete-actions-final",
+      "viewport": 320,
+      "clientWidth": 305,
+      "capturedPixels": {
+        "width": 305,
+        "height": 705
+      },
+      "documentOverflow": false,
+      "monthlyChecked": false,
+      "control": {
+        "height": 44,
+        "width": 44
+      },
+      "row": {
+        "bottom": 402.0625,
+        "height": 222.3125,
+        "top": 179.75,
+        "width": 231
+      },
+      "mandatory": [
+        {
+          "checked": true,
+          "disabled": true
+        },
+        {
+          "checked": true,
+          "disabled": true
+        }
+      ],
+      "actions": [
+        {
+          "fontSize": "14px",
+          "height": 48,
+          "label": "Cancel",
+          "width": 98.328125
+        },
+        {
+          "fontSize": "14px",
+          "height": 48,
+          "label": "Save preferences",
+          "width": 162.671875
+        }
+      ],
+      "screenshot": "read-summary-320-complete-actions-final.jpg",
+      "scope": "Scoped named native checkpoint only"
+    },
+    {
+      "observedAt": "2026-11-04T13:34:13.593Z",
+      "name": "read-summary-768-complete-final",
+      "viewport": 768,
+      "clientWidth": 753,
+      "capturedPixels": {
+        "width": 753,
+        "height": 1004
+      },
+      "documentOverflow": false,
+      "monthlyChecked": false,
+      "control": {
+        "height": 44,
+        "width": 44
+      },
+      "row": {
+        "bottom": 285.625,
+        "height": 105.375,
+        "top": 180.25,
+        "width": 663
+      },
+      "mandatory": [
+        {
+          "checked": true,
+          "disabled": true
+        },
+        {
+          "checked": true,
+          "disabled": true
+        }
+      ],
+      "screenshot": "read-summary-768-complete-final.jpg",
+      "scope": "Scoped named native checkpoint only"
+    },
+    {
+      "observedAt": "2026-11-04T13:35:06.031Z",
+      "name": "read-summary-1440-complete-final",
+      "viewport": 1440,
+      "clientWidth": 1425,
+      "capturedPixels": {
+        "width": 1425,
+        "height": 990
+      },
+      "documentOverflow": false,
+      "monthlyChecked": false,
+      "control": {
+        "height": 44,
+        "width": 44
+      },
+      "row": {
+        "bottom": 425.125,
+        "height": 105.375,
+        "top": 319.75,
+        "width": 660
+      },
+      "mandatory": [
+        {
+          "checked": true,
+          "disabled": true
+        },
+        {
+          "checked": true,
+          "disabled": true
+        }
+      ],
+      "screenshot": "read-summary-1440-complete-final.jpg",
+      "scope": "Scoped named native checkpoint only"
+    },
+    {
+      "observedAt": "2026-11-04T13:35:35.426Z",
+      "name": "read-summary-375-complete-actions-final",
+      "viewport": 375,
+      "clientWidth": 360,
+      "capturedPixels": {
+        "width": 360,
+        "height": 780
+      },
+      "documentOverflow": false,
+      "monthlyChecked": false,
+      "control": {
+        "height": 44,
+        "width": 44
+      },
+      "row": {
+        "bottom": 342.9375,
+        "height": 162.9375,
+        "top": 180,
+        "width": 286
+      },
+      "mandatory": [
+        {
+          "checked": true,
+          "disabled": true
+        },
+        {
+          "checked": true,
+          "disabled": true
+        }
+      ],
+      "screenshot": "read-summary-375-complete-actions-final.jpg",
+      "scope": "Scoped named native checkpoint only"
+    },
+    {
+      "observedAt": "2026-11-04T13:35:35.426Z",
+      "name": "native-opt-out-reload-and-mandatory-check",
+      "passed": true,
+      "details": "Real opt-out Save/full reload leaves monthly mail off and mandatory account/security controls locked."
+    },
+    {
+      "observedAt": "2026-11-04T13:35:48.443Z",
+      "name": "signed-out-preferences-denied",
+      "passed": true,
+      "details": "Protected preference URL redirects to normal sign-in after logout."
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "read-summary-1440-default-off.jpg",
+      "width": 1425,
+      "height": 990,
+      "viewportWidth": 1440,
+      "clientWidth": 1425,
+      "sha256": "b043ba7be2fb9bd4ed06de9f6895c41444af9a57b371b24346081f3a99ef75ac",
+      "private": true,
+      "scope": "Actual default-off proof before the later switch-shape/hitbox refinement."
+    },
+    {
+      "file": "read-summary-1440-switch-final.jpg",
+      "width": 1440,
+      "height": 1000,
+      "viewportWidth": 1440,
+      "clientWidth": 1440,
+      "sha256": "ec70b8bd6351245495dc801ed534cc82bf76e9ad102cacec799834b21380e4a3",
+      "private": true,
+      "scope": "Immediate streamed-page pre-paint observation with zero control bounds; not visual acceptance."
+    },
+    {
+      "file": "read-summary-375-switch-final.jpg",
+      "width": 360,
+      "height": 780,
+      "viewportWidth": 375,
+      "clientWidth": 360,
+      "sha256": "c8ec96454c724397f952cc0898a1b8645ca1adc187a94e2a824ee6cd1ba8f4a3",
+      "private": true,
+      "scope": "Scoped named native checkpoint only"
+    },
+    {
+      "file": "read-summary-320-switch-final.jpg",
+      "width": 305,
+      "height": 705,
+      "viewportWidth": 320,
+      "clientWidth": 305,
+      "sha256": "ff337ca342f0e6acd59171a7dd13cf2463d15f32a0d6e0102e6181c8c405a743",
+      "private": true,
+      "scope": "Scoped named native checkpoint only"
+    },
+    {
+      "file": "read-summary-320-opted-out-actions-final.jpg",
+      "width": 305,
+      "height": 705,
+      "viewportWidth": 320,
+      "clientWidth": 305,
+      "sha256": "42dd0783126e05f262321f0cd594af42cbad2c6bc42c1826be2205e828cb3884",
+      "private": true,
+      "scope": "Pre-fix320px wrapped action label; final complete-actions frame supersedes this layout point."
+    },
+    {
+      "file": "read-summary-375-opted-out-final.jpg",
+      "width": 360,
+      "height": 780,
+      "viewportWidth": 375,
+      "clientWidth": 360,
+      "sha256": "b3c509566db54a2411bbe3bb2b484cc383e14ab5d710a886c343417d677f080b",
+      "private": true,
+      "scope": "Resize observation with row starting under the header; final complete-actions frame establishes full visibility."
+    },
+    {
+      "file": "read-summary-320-complete-actions-final.jpg",
+      "width": 305,
+      "height": 705,
+      "viewportWidth": 320,
+      "clientWidth": 305,
+      "sha256": "212badddb136ca61d88dc4f21b51f10441c5fc83aabba39486cdbaca5dc15441",
+      "private": true,
+      "scope": "Scoped named native checkpoint only"
+    },
+    {
+      "file": "read-summary-768-complete-final.jpg",
+      "width": 753,
+      "height": 1004,
+      "viewportWidth": 768,
+      "clientWidth": 753,
+      "sha256": "366be92020b136c358bedc9185c6c3b0c3ce15acfbc06c9f318ad7b36ded8985",
+      "private": true,
+      "scope": "Scoped named native checkpoint only"
+    },
+    {
+      "file": "read-summary-1440-complete-final.jpg",
+      "width": 1425,
+      "height": 990,
+      "viewportWidth": 1440,
+      "clientWidth": 1425,
+      "sha256": "547fca69061768aa6f997ecafc894300bdb8f99fcbc05e09ae65a617320c830b",
+      "private": true,
+      "scope": "Scoped named native checkpoint only"
+    },
+    {
+      "file": "read-summary-375-complete-actions-final.jpg",
+      "width": 360,
+      "height": 780,
+      "viewportWidth": 375,
+      "clientWidth": 360,
+      "sha256": "12f9e6c200345d50a93d2f64a21b1935281e0fa0ec7eff1272832c278c367d58",
+      "private": true,
+      "scope": "Scoped named native checkpoint only"
+    }
+  ],
+  "cleanup": {
+    "ownedAccountPreferencesCredentialAndCapturedMailRemoved": true,
+    "otherAccountsAndDurableDataUnchanged": true
+  },
+  "limits": [
+    "13 observations include preparation/pre-paint/pre-fix cases; they are not13 independent automated assertions or complete source/role/state acceptance.",
+    "Account links to the existing protected notification-preferences screen; complete source-inline account variants, assistive technology, physical devices/cross-browser and stale/network-error UI remain separately scoped.",
+    "No real outbound provider, calendar-month soak, current-source CI or staging/production acceptance. Required privacy wording/version addition for these account preference metadata remains a separate pre-release draft."
+  ],
+  "productionChanged": false,
+  "stagingChanged": false,
+  "indexing": false
+}

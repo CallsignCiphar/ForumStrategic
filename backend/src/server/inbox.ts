@@ -1,3 +1,6 @@
+import {isIP} from 'node:net';
+import {INBOX_ATTACHMENT_MAX_BYTES,ADVERTISING_INDUSTRY_MAX,isInternationalPhone} from '../../../shared/enquiry-rules';
+import {inboxContextCutoff,inboxContextProjection,presentInboxContext} from './inbox-context';
 import {researchPublicSql} from './public-visibility';
 import {postFamily} from './publication-family';
 import {TablePageSize} from "@/server/list-controls";
@@ -7,7 +10,7 @@ import { appendAudit } from "@/server/audit";
 import {createHash,randomUUID} from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
-import {and,asc,desc,eq,inArray,isNull,lte,or,sql,type SQL} from "drizzle-orm";
+import {and,asc,desc,eq,gte,inArray,isNull,lte,or,sql,type SQL} from "drizzle-orm";
 import {z} from "zod";
 import {db,schema} from "@/db/client";
 import {TERMS_VERSION} from "@/lib/legal";
@@ -16,7 +19,7 @@ import {accountIsAvailable} from "./account-state";
 import {audit} from "./audit";
 import {safeEqual,signValue} from "./crypto";
 import {checkFileHeader} from "./document-format";
-import {countryForIp} from "./geoip";
+import {geographyForIp} from "./geoip";
 import {bad,clientIp,conflict,forbidden,HttpError,notFound} from "./http";
 import {deliverQueuedEmail,mailConfigured} from "./mail";
 import {MEDIA_DIR} from "./media";
@@ -36,7 +39,6 @@ type Tx=Parameters<Parameters<typeof db.transaction>[0]>[0];
 type Thread=typeof schema.inboxThreads.$inferSelect;
 const labels:Record<Source,string>={contact:"Contact",corrections:"Corrections",advertise:"Advertise",copyright:"Copyright"};
 export const CONTACT_REASONS=["General enquiry","Editorial","Research and peer review","Partnerships and events","Media request","Technical issue","Other"] as const;
-export const AD_INDUSTRIES=["Defence industry","Government / public sector","Education","Technology","Media","NGO / think tank","Other"] as const;
 export {AD_SLOTS} from "./ads-registry";
 import {AD_SLOTS} from "./ads-registry";
 const single=(min:number,max:number)=>z.string().max(max).refine(v=>v.trim().length>=min,`Use at least ${min} characters.`).refine(v=>!/[\x00-\x1f\x7f]/.test(v),"Use a single line of text.");
@@ -48,7 +50,7 @@ const names={firstName:single(2,50),lastName:single(2,50),email};
 const consent=z.literal(true,{error:"Agree to processing your details so we can respond."});
 const Contact=z.object({...names,reason:z.enum(CONTACT_REASONS),subject:single(5,120),message:multi(20,3000),consent}).strict();
 const Correction=z.object({...names,itemUrl:web,message:multi(20,2000),suggestion:multi(0,2000).default(""),supportingUrl:optionalWeb}).strict();
-const Advert=z.object({...names,phone:z.string().max(30).regex(/^(?:\+[1-9][0-9 ()-]{6,28})?$/,"Use an international number starting with +, or leave this blank.").default(""),company:single(2,160),website:optionalWeb,industry:z.enum(AD_INDUSTRIES),placements:z.array(z.string().max(50)).min(1,"Choose at least one placement.").max(8).refine(v=>new Set(v).size===v.length,"Choose each placement once."),start:z.union([z.literal(""),z.iso.date()]).default(""),duration:z.enum(["","1 week","2 weeks","1 month","3 months","Longer"]).default(""),message:multi(20,2000),mediaKit:z.boolean().default(false),consent}).strict();
+const Advert=z.object({...names,phone:z.string().trim().max(30).refine(isInternationalPhone,'Use an international phone number starting with + and containing 7–15 digits.'),company:single(2,160),website:optionalWeb,industry:single(2,ADVERTISING_INDUSTRY_MAX),message:multi(20,2000),consent}).strict();
 const Copyright=z.object({name:single(2,101),email,owner:single(2,200),itemUrl:web,originalUrl:web,message:multi(20,3000),goodFaith:z.literal(true,{error:"Confirm your good-faith statement."}),signature:single(2,101)}).strict();
 const FormInput=z.discriminatedUnion("source",[
  z.object({source:z.literal("contact"),fields:Contact}),z.object({source:z.literal("corrections"),fields:Correction}),z.object({source:z.literal("advertise"),fields:Advert}),z.object({source:z.literal("copyright"),fields:Copyright}),
@@ -57,6 +59,8 @@ const normalEmail=(v:string)=>v.trim().toLowerCase();
 const hash=(kind:string,v:string)=>signValue("inbox-"+kind,v);
 const code=(row:{number:number})=>"MSG-"+String(row.number).padStart(6,"0");
 const site=()=> (process.env.SITE_URL||"https://www.forumstrategic.com").replace(/\/$/,"");
+/** Set only after the editorial mailbox/alias is provisioned and monitored. */
+export function inboxReplyAddress(){const value=process.env.MAIL_INBOX_REPLY_FROM?.trim();return value&&z.email().safeParse(value).success?value:null;}
 export function sourceAddress(source:Source){const value=process.env["MAIL_FORM_"+source.toUpperCase()+"_FROM"]?.trim();return value&&z.email().safeParse(value).success?value:null;}
 export const formConfirmation=(source:Source)=>source==="corrections"?"Thank you. Our editors will review your request and reply by email if we need more information.":source==="copyright"?"Thank you. Your request has been received for editorial review.":source==="advertise"?"Thank you. We have received your advertising enquiry and will review the details.":"Thank you. We have received your message. We aim to reply within 3 working days.";
 function psfUrl(value:string){
@@ -69,7 +73,7 @@ export async function receiveEnquiry(req:Request){
  await limit("inbox:intake-minute:"+ipKey,12,60);await limit("inbox:intake-day:"+ipKey,60,86400);
  const contentType=req.headers.get("content-type")||"";
  if(!contentType.startsWith("multipart/form-data;"))throw bad("Submit the form with its attachments.");
- const bytes=await readUpload(req,5*1024*1024+30000);let form:FormData;
+ const bytes=await readUpload(req,INBOX_ATTACHMENT_MAX_BYTES+30000);let form:FormData;
  try{form=await new Response(new Uint8Array(bytes),{headers:{"Content-Type":contentType}}).formData();}catch{throw bad("The form could not be read. Please try again.");}
  if([...form.keys()].some(k=>!["payload","file"].includes(k))||form.getAll("payload").length!==1||form.getAll("file").length>1)throw bad("Invalid form fields.");
  const raw=form.get("payload");if(typeof raw!=="string"||raw.length>20000)throw bad("The form is too large.");
@@ -90,7 +94,7 @@ export async function receiveEnquiry(req:Request){
  await validateChallenge(input.challengeToken,"form-"+source);
  const address=normalEmail(String(fields.email)),emailHash=hash("email",address);
  await limit("inbox:sender:"+emailHash,3,3600);await limit("inbox:sender-day:"+emailHash,10,86400);
- const country=await countryForIp(ip),attachmentId=fileBytes?randomUUID():null,sourceKey=attachmentId?`documents/${attachmentId}/source.${fileInfo!.extension}`:null;
+ const rawIp=ip.replace(/^::ffff:/i,''),validIp=isIP(rawIp)&&!rawIp.includes('%')?rawIp:null,geography=await geographyForIp(rawIp),attachmentId=fileBytes?randomUUID():null,sourceKey=attachmentId?`documents/${attachmentId}/source.${fileInfo!.extension}`:null;
  let stored=false,mailId:string|undefined;
  try{
   await db.transaction(async tx=>{
@@ -99,35 +103,31 @@ export async function receiveEnquiry(req:Request){
    if(dupe){if(!safeEqual(dupe.requestHash,requestHash))throw conflict("This form was already sent with different details. Start a new message.");return;}
    const [blocked]=await tx.select({id:schema.inboxBlocks.id}).from(schema.inboxBlocks).where(and(eq(schema.inboxBlocks.active,true),or(and(eq(schema.inboxBlocks.kind,"email"),eq(schema.inboxBlocks.hash,emailHash)),ip!=="unknown"?and(eq(schema.inboxBlocks.kind,"ip"),eq(schema.inboxBlocks.hash,ipKey)):sql`false`))).limit(1);
    if(blocked)return;
-   const legal=await checkLegalAcceptance(tx,input.legalVersions,"privacy");
-   if(source==="advertise"){
-    const placements=fields.placements as string[],active=await tx.select().from(schema.adSlots).where(and(inArray(schema.adSlots.key,placements),eq(schema.adSlots.active,true))).for("share");
-    if(active.length!==placements.length)throw conflict("A selected placement is no longer available. Refresh the form and choose again.","fields.placements");
-   }
+   const legal=await checkLegalAcceptance(tx,input.legalVersions,source==='advertise'?'terms_privacy':'privacy');
    if(fileBytes&&attachmentId&&sourceKey){
     const full=path.join(MEDIA_DIR,sourceKey);await fs.mkdir(path.dirname(full),{recursive:true});await fs.writeFile(full,fileBytes,{flag:"wx",mode:0o600});stored=true;
     await tx.insert(schema.privateFiles).values({id:attachmentId,purpose:"inbox_attachment",originalName:fileName!,mime:fileInfo!.mime,bytes:fileBytes.length,sourceKey,sha256:createHash("sha256").update(fileBytes).digest("hex")});
    }
    const name=source==="copyright"?String(fields.name).trim():`${String(fields.firstName).trim()} ${String(fields.lastName).trim()}`;
    const subject=source==="contact"?String(fields.subject).trim():source==="advertise"?"Advertising enquiry: "+String(fields.company).trim():source==="corrections"?"Correction request":"Copyright / takedown request";
-   const [thread]=await tx.insert(schema.inboxThreads).values({source,pageUrl:site()+"/"+source,name,email:address,subject,fields,attachmentId,country,ipHash:ip!=="unknown"?ipKey:null,emailHash,requestId:input.requestId,requestHash,privacyVersion:legal.privacy}).returning();
+   const [thread]=await tx.insert(schema.inboxThreads).values({source,pageUrl:site()+"/"+source,name,email:address,subject,fields,attachmentId,country:geography.country,region:geography.region,city:geography.city,ip:validIp,termsVersion:source==='advertise'?legal.terms:null,ipHash:ip!=="unknown"?ipKey:null,emailHash,requestId:input.requestId,requestHash,privacyVersion:legal.privacy}).returning();
    const fromAddress=sourceAddress(source);
    // No echoed message, links or signature in acknowledgements to an unverified address.
    if(fromAddress){const [mail]=await tx.insert(schema.emailOutbox).values({...templateFields({key:"form_autoreply",variables:{reason:labels[source],refId:code(thread),days:""}}),to:address,kind:"inbox_acknowledgement",subject:`PSF · ${labels[source]} enquiry received (${code(thread)})`,body:`${formConfirmation(source)}\n\nReference: ${code(thread)}\n\nThis is an acknowledgement of receipt, not an editorial decision.`,fromAddress,replyToAddress:fromAddress}).returning({id:schema.emailOutbox.id});mailId=mail.id;await tx.update(schema.inboxThreads).set({acknowledgementId:mail.id,acknowledgementState:"queued"}).where(eq(schema.inboxThreads.id,thread.id));}
    await notifyStaff(tx,"inbox.view",{kind:"inbox_received",category:"inbox",title:`New ${labels[source]} enquiry`,body:`${code(thread)} is ready for staff review. Open the protected inbox to read it.`,href:"/admin/inbox/"+thread.id,dedupeKey:"inbox:"+thread.id});
    // Submitted content/contact details are stored once, not copied into the audit trail.
-   await appendAudit(null,{action:"inbox.received",targetType:"inbox",targetId:thread.id,after:{source,attachment:!!attachmentId,country}},tx);
+   await appendAudit(null,{action:"inbox.received",targetType:"inbox",targetId:thread.id,after:{source,attachment:!!attachmentId,country:geography.country}},tx);
   });
  }catch(e){if(stored&&attachmentId)await fs.rm(path.join(MEDIA_DIR,"documents",attachmentId),{recursive:true,force:true});throw e;}
  if(mailId)await deliverQueuedEmail(mailId);
  return {message:formConfirmation(source)};
 }
 
-export const InboxQuery=z.object({source:z.enum(["all",...INBOX_SOURCES]).default("all"),status:z.enum(["all",...INBOX_STATUSES]).default("all"),assigned:z.union([z.enum(["all","me","unassigned"]),z.uuid()]).default("all"),q:z.string().trim().max(120).default(""),pageSize:TablePageSize,page:z.coerce.number().int().min(1).max(100000).default(1)});
+export const InboxQuery=z.object({source:z.enum(["all",...INBOX_SOURCES]).default("all"),status:z.enum(["all",...INBOX_STATUSES]).default("all"),assigned:z.union([z.enum(["all","me","unassigned"]),z.uuid()]).default("all"),q:z.string().trim().max(120).default(""),ip:z.string().trim().max(45).refine(v=>!v||!!isIP(v)&&!v.includes('%'),'Enter a valid network address.').default(''),pageSize:TablePageSize,page:z.coerce.number().int().min(1).max(100000).default(1)});
 export async function listInbox(u:AuthUser,query:z.infer<typeof InboxQuery>){
- const t=schema.inboxThreads,where=and(query.source!=="all"?eq(t.source,query.source):undefined,query.status!=="all"?eq(t.status,query.status):undefined,query.assigned==="all"?undefined:query.assigned==="unassigned"?isNull(t.assignedTo):eq(t.assignedTo,query.assigned==="me"?u.id:query.assigned),query.q?sql`position(lower(${query.q}) in lower(${t.name}||' '||${t.email}||' '||${t.subject}||' MSG-'||lpad(${t.number}::text,6,'0'))) > 0`:undefined);
+ const t=schema.inboxThreads,cutoff=await inboxContextCutoff(),network=query.ip||(isIP(query.q)?query.q:''),search=network?'':query.q;if(network&&!u.permissions.has('users.view_ip'))throw forbidden('Network address search requires additional permission.');const where=and(query.source!=="all"?eq(t.source,query.source):undefined,query.status!=="all"?eq(t.status,query.status):undefined,query.assigned==="all"?undefined:query.assigned==="unassigned"?isNull(t.assignedTo):eq(t.assignedTo,query.assigned==="me"?u.id:query.assigned),network?and(gte(t.createdAt,cutoff),eq(t.ip,network)):undefined,search?sql`position(lower(${search}) in lower(${t.name}||' '||${t.email}||' '||${t.subject}||' MSG-'||lpad(${t.number}::text,6,'0'))) > 0`:undefined);
  const [{total}]=await db.select({total:sql<number>`count(*)::int`}).from(t).where(where),pageCount=Math.max(1,Math.ceil(total/query.pageSize)),page=Math.min(pageCount,query.page);
- const items=await db.select({id:t.id,number:t.number,source:t.source,pageUrl:t.pageUrl,name:t.name,email:t.email,subject:t.subject,status:t.status,assignedTo:t.assignedTo,assignedName:schema.users.name,createdAt:t.createdAt,updatedAt:t.updatedAt,version:t.version}).from(t).leftJoin(schema.users,eq(t.assignedTo,schema.users.id)).where(where).orderBy(desc(t.createdAt),desc(t.id)).limit(query.pageSize).offset((page-1)*query.pageSize);
+ const items=await db.select({id:t.id,number:t.number,source:t.source,pageUrl:t.pageUrl,name:t.name,email:t.email,subject:t.subject,preview:sql<string>`left(coalesce(${t.fields}->>'message',''),160)`,status:t.status,assignedTo:t.assignedTo,assignedName:schema.users.name,createdAt:t.createdAt,updatedAt:t.updatedAt,version:t.version,...inboxContextProjection(u,cutoff)}).from(t).leftJoin(schema.users,eq(t.assignedTo,schema.users.id)).where(where).orderBy(desc(t.createdAt),desc(t.id)).limit(query.pageSize).offset((page-1)*query.pageSize);
  const counts=await db.select({source:t.source,total:sql<number>`count(*)::int`,unread:sql<number>`count(*) filter(where ${t.status}='new')::int`}).from(t).groupBy(t.source);
  return {items:items.map(i=>({...i,code:code(i)})),total,page,pageCount,pageSize:query.pageSize,counts};
 }
@@ -152,8 +152,8 @@ export async function inboxDetail(u:AuthUser,id:string,before?:string){
   if(match){const [p]=await db.select().from(schema.posts).where(and(eq(schema.posts.slug,decodeURIComponent(match[2])),eq(schema.posts.status,"published"),isNull(schema.posts.purgedAt),researchPublicSql(),or(isNull(schema.posts.publishedAt),lte(schema.posts.publishedAt,new Date()))));
    if(p){const family=postFamily({...p,...p.live});linkedItem={title:p.live?.title||p.title,url:`/${family}/${p.slug}`,manageUrl:u.permissions.has(`${family}.view_all`)?`/admin/${family}/published/${p.id}`:null};}}
  }
- return {id:t.id,code:code(t),source:t.source,pageUrl:t.pageUrl,name:t.name,email:t.email,subject:t.subject,fields:t.fields,placementLabels:Object.fromEntries(AD_SLOTS.map(s=>[s.key,s.name])),status:t.status,assignedTo:t.assignedTo,assignedName:assigned?.name||null,createdAt:t.createdAt,updatedAt:t.updatedAt,version:t.version,country:t.country,privacyVersion:t.privacyVersion,acknowledgement:t.acknowledgementState,blocked:blocks.map(b=>b.kind),linkedItem,
-  replyFrom:sourceAddress(t.source as Source),replyAvailable:mailConfigured()&&!!sourceAddress(t.source as Source),
+ return {id:t.id,code:code(t),source:t.source,pageUrl:t.pageUrl,name:t.name,email:t.email,subject:t.subject,fields:t.fields,placementLabels:Object.fromEntries(AD_SLOTS.map(s=>[s.key,s.name])),status:t.status,assignedTo:t.assignedTo,assignedName:assigned?.name||null,createdAt:t.createdAt,updatedAt:t.updatedAt,version:t.version,...presentInboxContext(u,t,await inboxContextCutoff()),privacyVersion:t.privacyVersion,termsVersion:t.termsVersion,canViewIp:u.permissions.has('users.view_ip'),acknowledgement:t.acknowledgementState,blocked:blocks.map(b=>b.kind),linkedItem,
+  replyFrom:inboxReplyAddress(),replyAvailable:mailConfigured()&&!!inboxReplyAddress(),
   attachment:file&&!file.deletedAt?{name:file.originalName,mime:file.mime,bytes:file.bytes,status:file.status,error:file.rejectionReason,url:file.status==="ready"?fileLink(u,t):null}:null,
   entries:entries.slice(0,50).map(e=>({id:e.id,kind:e.kind,body:e.body,actorName:e.actorName,createdAt:e.createdAt,fromAddress:e.fromAddress,delivery:e.delivery})),nextBefore:entries.length>50?entries[49].id:null};
 }
@@ -189,11 +189,11 @@ export async function changeInbox(req:Request,user:AuthUser,id:string,input:z.in
    body=input.text;
    if(input.action==="reply"){
     if(t.status==="spam"||t.status==="closed")throw conflict("Reopen this message before replying.");
-    const fromAddress=sourceAddress(t.source as Source);if(!fromAddress||!mailConfigured())throw new HttpError(503,"email_unavailable","A verified sender and email provider must be configured before replies can be sent.");
+    const fromAddress=inboxReplyAddress();if(!fromAddress||!mailConfigured())throw new HttpError(503,"email_unavailable","A verified sender and email provider must be configured before replies can be sent.");
     const [mail]=await tx.insert(schema.emailOutbox).values({to:t.email,kind:"inbox_reply",subject:`PSF · ${code(t)} · ${t.subject}`,body:input.text,fromAddress,replyToAddress:fromAddress}).returning({id:schema.emailOutbox.id});mailId=mail.id;status=t.status==="new"?"open":t.status;
    }
   }
-  await tx.insert(schema.inboxEntries).values({threadId:id,kind:input.action==="assign"?"assignment":input.action,body,actorId:u.id,actorName:u.name,mailId,deliveryState:mailId?"queued":null,threadVersion:t.version+1,fromAddress:mailId?sourceAddress(t.source as Source):null,requestId:"requestId" in input?input.requestId:null});
+  await tx.insert(schema.inboxEntries).values({threadId:id,kind:input.action==="assign"?"assignment":input.action,body,actorId:u.id,actorName:u.name,mailId,deliveryState:mailId?"queued":null,threadVersion:t.version+1,fromAddress:mailId?inboxReplyAddress():null,requestId:"requestId" in input?input.requestId:null});
   await tx.update(schema.inboxThreads).set({status,assignedTo,version:t.version+1,updatedAt:new Date()}).where(eq(schema.inboxThreads.id,id));
   await audit(req,u,"inbox."+input.action,{type:"inbox",id},{status:t.status,assignedTo:t.assignedTo,version:t.version},{status,assignedTo,version:t.version+1,...input.action==="status"||input.action==="unblock"?{reason:input.reason}:{}},tx);
  });
@@ -214,4 +214,4 @@ export async function inboxAttachment(req:Request,user:AuthUser,id:string){
   return new Response(new Uint8Array(bytes),{headers:{"Content-Type":file.mime,"Content-Length":String(bytes.length),"Content-Disposition":`attachment; filename="supporting-document${path.extname(file.originalName).replace(/[^.a-z0-9]/gi,"")}"; filename*=UTF-8''${encodeURIComponent(file.originalName)}`,"Cache-Control":"private, no-store","X-Content-Type-Options":"nosniff","Content-Security-Policy":"sandbox; default-src 'none'","Referrer-Policy":"no-referrer","X-Frame-Options":"DENY"}});
  });
 }
-export async function publicFormOptions(){const active=await db.select({key:schema.adSlots.key}).from(schema.adSlots).where(eq(schema.adSlots.active,true));return {placements:AD_SLOTS.filter(s=>active.some(a=>a.key===s.key)),reasons:CONTACT_REASONS,industries:AD_INDUSTRIES};}
+export async function publicFormOptions(){const active=await db.select({key:schema.adSlots.key}).from(schema.adSlots).where(eq(schema.adSlots.active,true));return {placements:AD_SLOTS.filter(s=>active.some(a=>a.key===s.key)),reasons:CONTACT_REASONS};}

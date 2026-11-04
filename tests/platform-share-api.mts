@@ -1,3 +1,5 @@
+import {revalidateSite} from '../backend/src/server/revalidate.ts';
+import {assertIsolatedPlatformTarget} from './isolated-platform-target.mts';
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import {randomUUID,randomBytes,createHash} from 'node:crypto';
@@ -6,7 +8,7 @@ import path from 'node:path';
 import {MEDIA_DIR,mediaFileKeys} from '../backend/src/server/media.ts';
 import {pool} from '../backend/src/db/client.ts';
 const require=createRequire(new URL('../backend/package.json',import.meta.url)),{Pool}=require('pg'),sharp=require('sharp');
-const local=new URL(process.env.DATABASE_URL!);assert.equal(local.hostname,'127.0.0.1');assert.equal(local.port,'5433');assert.equal(local.pathname,'/psf_platform_v1');
+assertIsolatedPlatformTarget(process.env.DATABASE_URL);
 const db=new Pool({connectionString:process.env.DATABASE_OWNER_URL}),lock=new Pool({connectionString:process.env.DATABASE_OWNER_URL,max:1});
 const marker='share-'+Date.now(),people:any[]=[],posts:string[]=[],news:string[]=[],subs:string[]=[],images:string[]=[],files:string[]=[];let checks=0;
 const eq=(a:unknown,b:unknown)=>{assert.deepEqual(a,b);checks++;},yes=(v:unknown)=>{assert.ok(v);checks++;};
@@ -32,7 +34,9 @@ const choice=(r:any,m:any)=>({version:r.version,recordVersion:r.recordVersion,me
 async function web(route:string,status=200){const r=await fetch('http://www.localhost:3001'+route,{headers:{'User-Agent':'facebookexternalhit/1.1'},redirect:'manual',signal:AbortSignal.timeout(45000)});assert.equal(r.status,status,route+' '+await (r.status===status?Promise.resolve(''):r.clone().text()).then(v=>v.slice(0,300)));checks++;return r;}
 async function jpeg(route:string,label:string){const r=await web(route);eq(r.headers.get('content-type'),'image/jpeg');yes(r.headers.get('cache-control')?.includes('no-store'));const bytes=Buffer.from(await r.arrayBuffer()),m=await sharp(bytes).metadata();eq(m.width,1200);eq(m.height,630);yes(bytes.length<300000);await fs.writeFile('/tmp/psf-share-'+label+'.jpg',bytes);return bytes;}
 async function blockedRequest(start:()=>Promise<Response>,change:()=>Promise<unknown>){await lock.query('begin');await lock.query("select pg_advisory_xact_lock(hashtext('psf-role-management'))");const response=start();let waiting=false;for(let i=0;i<100;i++){const result=await lock.query("select 1 from pg_locks where locktype='advisory' and not granted");if(result.rowCount){waiting=true;break;}await new Promise(r=>setTimeout(r,20));}assert.ok(waiting);await change();await lock.query('commit');return response;}
+const originalModule=(await db.query("select * from platform_settings where key='modules'")).rows[0];
 try{
+ await db.query("insert into platform_settings(key,value) values('modules',$1) on conflict(key) do update set value=excluded.value",[{research:{enabled:true}}]);await revalidateSite(['articles','research','home']);
  const all=['articles.view_all','articles.publish','reports.view_all','reports.publish','research.view_all','research.see_identities','research.publish','newsroom.manage','media.manage'];
  const owner=await person('owner',all),editor=await person('editor',all),viewer=await person('viewer',['articles.view_all']),other=await person('wrong-family',['reports.view_all','reports.publish']),noMfa=await person('no-mfa',all,false),peer=await person('peer',['research.review']),publisher=await person('publisher',['articles.view_all','articles.publish']);
  const p=await post(owner),report=await post(owner,'report'),research=await post(owner,'research'),draft=await post(owner,'article','draft'),m=await image(editor),wrong=await image(editor,{height:800}),privateImage=await image(editor,{public:false});
@@ -76,8 +80,9 @@ try{
  let response=await blockedRequest(()=>raw(settings(p),publisher,'PUT',choice(s,second)),()=>lock.query("update platform_roles set permissions=array['articles.view_all'] where id=$1",[publisher.role]));eq(response.status,403);
  await db.query('update platform_roles set permissions=$2 where id=$1',[publisher.role,['articles.view_all','articles.publish']]);
  response=await blockedRequest(()=>raw(settings(p),publisher,'PUT',choice(s,second)),()=>lock.query('update sessions set revoked_at=now() where user_id=$1',[publisher.id]));eq(response.status,403);
- eq(await digest(),before);const receipt={passed:checks,archiveRows:before.n,archiveUnchanged:true,productionChanged:false,scope:'Independent current publisher, family/reviewer/MFA/CSRF gates; image dimensions/privacy/version pinning; CAS/concurrency/permission and session revocation after waiting; unchanged dates/working-copy separation; full family/static/author JPEG and bot metadata; hidden/deleted/future copied URL denial.'};await fs.writeFile('../docs/platform-v1/share-api-verification.json',JSON.stringify(receipt,null,2)+'\n');console.log(JSON.stringify(receipt));
+ eq(await digest(),before);const receipt={observedAt:new Date().toISOString(),passed:true,checks,archiveRows:before.n,archiveUnchanged:true,productionChanged:false,scope:'Independent current publisher, family/reviewer/MFA/CSRF gates; image dimensions/privacy/version pinning; CAS/concurrency/permission and session revocation after waiting; unchanged dates/working-copy separation; full family/static/author JPEG and bot metadata; hidden/deleted/future copied URL denial.'};await fs.writeFile(new URL('../docs/platform-november-2026/SHARE-API-REGRESSION.json',import.meta.url),JSON.stringify(receipt,null,2)+'\n');console.log(JSON.stringify(receipt));
 }finally{
+ if(originalModule)await db.query("update platform_settings set value=$1,version=$2,updated_by=$3,updated_at=$4,locked=$5 where key='modules'",[originalModule.value,originalModule.version,originalModule.updated_by,originalModule.updated_at,originalModule.locked]);else await db.query("delete from platform_settings where key='modules'");await revalidateSite(['articles','research','home']);
  await lock.query('rollback').catch(()=>{});for(const id of subs)await db.query('delete from submissions where id=$1',[id]);for(const id of posts)await db.query('delete from posts where id=$1',[id]);for(const id of news)await db.query('delete from newsroom_posts where id=$1',[id]);for(const id of images){const keys=await mediaFileKeys(id);await db.query('delete from media where id=$1',[id]);for(const key of keys)await fs.unlink(path.join(MEDIA_DIR,key)).catch(()=>{});}for(const f of files)await fs.unlink(path.join(MEDIA_DIR,f)).catch(()=>{});
  for(const p of people){await db.query('delete from sessions where user_id=$1',[p.id]);await db.query('delete from users where id=$1',[p.id]);await db.query('delete from platform_roles where id=$1',[p.role]);}await db.query('delete from email_outbox where "to" like $1',[marker+'%']);eq(await digest(),before);await db.end();await lock.end();await pool.end();
 }

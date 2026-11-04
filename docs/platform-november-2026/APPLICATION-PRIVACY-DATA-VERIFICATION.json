@@ -1,0 +1,21 @@
+{
+  "observedAt": "2026-11-04T13:37:26.534Z",
+  "passed": true,
+  "authority": "Exact owner-approved source payload and independent original acceptance/page/archive/card row fingerprints; HTTP publication/version enforcement is a separate optimized check",
+  "approvedProposalSha256": "8a0afc226618937851eeaa41c338cf585851038f8fe34a8e6e671a6aac539b0d",
+  "approvedVersion": "2026-11-04-applications",
+  "privacyUpdated": "2026-11-04",
+  "contributorAgreementVersionUnchanged": "2026-11-03",
+  "originalAcceptanceRowsUnchanged": true,
+  "originalPolicyCmsRowsAndRevisionsUnchanged": true,
+  "originalPostsAndCardsUnchanged": true,
+  "backup": {
+    "file": "before-nov-application-policy-1793789292930.dump",
+    "bytes": 1765430,
+    "sha256": "8b1201212bfdcb8e79e6e65213d2061dff93f809714ce10f87f6a58fb3981523",
+    "catalogueValidated": true
+  },
+  "productionChanged": false,
+  "stagingChanged": false,
+  "indexing": false
+}

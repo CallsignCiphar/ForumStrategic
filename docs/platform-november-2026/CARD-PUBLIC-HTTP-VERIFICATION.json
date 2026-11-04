@@ -1,0 +1,57 @@
+{
+  "observedAt": "2026-11-04T07:47:06.254Z",
+  "passed": true,
+  "checks": 165,
+  "authority": "Actual optimized website/API and independent DB fingerprints; only unavailable/limited upstream transport is simulated by the owned bounded loopback proxy",
+  "observations": [
+    {
+      "state": "active",
+      "status": 200,
+      "head": 200,
+      "getScanDelta": 1,
+      "headScanDelta": 0
+    },
+    {
+      "state": "inactive",
+      "status": 200,
+      "head": 200,
+      "getScanDelta": 1,
+      "headScanDelta": 0
+    },
+    {
+      "state": "unavailable",
+      "status": 503,
+      "head": 503,
+      "scanDelta": 0,
+      "authority": "Bounded local frontend dependency response, not an actual backend outage/rate event"
+    },
+    {
+      "state": "limited",
+      "status": 429,
+      "head": 429,
+      "scanDelta": 0,
+      "authority": "Bounded local frontend dependency response, not an actual backend outage/rate event"
+    }
+  ],
+  "originalDataPreserved": true,
+  "faultControlRestored": true,
+  "fontAssets": {
+    "families": [
+      "Inter",
+      "Source Serif 4"
+    ],
+    "files": 2,
+    "bytes": 99384,
+    "selfHosted": true,
+    "hashAndMimeChecked": true,
+    "immutableFingerprintCache": true
+  },
+  "limits": [
+    "Real backend30-per-minute rate, permissions, issuance/concurrency, immutable identity and scan rules are verified separately by ID-CARDS-REGRESSION.json.",
+    "Native responsive/authorized CMS preview and exact fixture cleanup have separate receipts.",
+    "No manual Card ID lookup, query-authorized state, holder identity, tracking, public indexing or production/staging change is added."
+  ],
+  "productionChanged": false,
+  "stagingChanged": false,
+  "indexing": false
+}

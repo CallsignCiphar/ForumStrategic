@@ -3,11 +3,12 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { accountApi, AccountError } from "@/lib/auth-client";
 import { isPasswordResetLinkToken, resetLinkUnavailable } from "../../../../shared/auth-links";
-import { Challenge,challengeUnavailable } from "./Challenge";
+import { Challenge,useChallengeAvailability } from "./Challenge";
 import { PasswordField } from "./PasswordField";
 
 type Inspection = "checking" | "ready" | "unavailable" | "error";
 export function PasswordRecoveryForm({ token }: { token?: string }) {
+ const challengeUnavailable=useChallengeAvailability();
   const reset = token !== undefined;
   const [inspection, setInspection] = useState<Inspection>(reset ? isPasswordResetLinkToken(token) ? "checking" : "unavailable" : "ready");
   const [busy, setBusy] = useState(false), [error, setError] = useState("");

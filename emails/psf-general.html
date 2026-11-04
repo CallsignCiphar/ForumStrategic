@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en-GB" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="x-apple-disable-message-reformatting">
+<meta name="color-scheme" content="light">
+<title>{{subject}}</title>
+<!--
+  Pakistan Strategic Forum: general email template.
+  One template for every transactional email on the platform (OTP, application received / approved / returned,
+  submission received, decisions, review invitations, inbox replies, security notices, exports).
+  Variables (Handlebars-style, filled by the backend before sending):
+    {{subject}}        Email subject, also the <title>
+    {{preheader}}      Inbox preview text, up to 110 characters
+    {{eyebrow}}        Small label above the heading, e.g. "Application update"
+    {{heading}}        Main heading
+    {{greeting}}       e.g. "Dear Sara,"
+    {{{body_html}}}    Body paragraphs (sanitised HTML: p, strong, em, a, ul, li)
+    {{#if code}}       Optional one-time code block
+    {{#if cta_url}}    Optional button: {{cta_label}} + {{cta_url}}
+    {{#if details}}    Optional key/value rows: {{#each details}} {{label}} {{value}} {{/each}}
+    {{footer_note}}    e.g. "You are receiving this because you applied to write for PSF."
+    {{year}}           Current year
+  Sender and reply-to use PSF’s verified server configuration; the admin UI cannot override them.
+  Brand: PSF green #04411f / #022c15, light green #e4f7ec, ink #111a15. Fonts fall back to system serif and sans.
+-->
+<style>
+  @media (max-width: 620px) { .container { width: 100% !important; } .px { padding-left: 20px !important; padding-right: 20px !important; } .h1 { font-size: 24px !important; } }
+  a { color: #0a5a2d; }
+</style>
+</head>
+<body style="margin:0;padding:0;background:#f5f8f6;-webkit-text-size-adjust:100%;">
+  <div style="display:none;max-height:0;overflow:hidden;opacity:0;">{{preheader}}</div>
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:#f5f8f6;">
+    <tr><td align="center" style="padding:32px 12px;">
+      <table role="presentation" class="container" width="600" cellspacing="0" cellpadding="0" border="0" style="width:600px;max-width:600px;background:#ffffff;border-radius:20px;overflow:hidden;">
+        <!-- Header -->
+        <tr><td style="background:#022c15;padding:24px 32px;" class="px">
+          <table role="presentation" cellspacing="0" cellpadding="0" border="0"><tr>
+            <td style="background:#ffffff;border-radius:12px;padding:6px;"><img src="{{site_url}}/brand/prelaunch/crest.png" width="36" height="36" alt="Pakistan Strategic Forum" style="display:block;border:0;"></td>
+            <td style="padding-left:12px;font-family:Georgia,'Times New Roman',serif;font-size:18px;font-weight:bold;color:#ffffff;">Pakistan Strategic Forum</td>
+          </tr></table>
+        </td></tr>
+        <tr><td style="height:4px;background:#34c77b;line-height:4px;font-size:0;">&nbsp;</td></tr>
+        <!-- Body -->
+        <tr><td class="px" style="padding:36px 40px 8px 40px;font-family:Arial,Helvetica,sans-serif;color:#2b3630;">
+          <p style="margin:0 0 8px 0;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;font-weight:bold;color:#10703a;">{{eyebrow}}</p>
+          <h1 class="h1" style="margin:0 0 20px 0;font-family:Georgia,'Times New Roman',serif;font-size:28px;line-height:1.2;color:#111a15;overflow-wrap:anywhere;">{{heading}}</h1>
+          <p style="margin:0 0 16px 0;font-size:16px;line-height:1.6;">{{greeting}}</p>
+          <div style="font-size:16px;line-height:1.6;">{{{body_html}}}</div>
+        </td></tr>
+        {{#if code}}
+        <tr><td class="px" style="padding:8px 40px 8px 40px;">
+          <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:#e4f7ec;border-radius:14px;"><tr><td align="center" style="padding:20px;font-family:'Courier New',monospace;font-size:32px;letter-spacing:10px;font-weight:bold;color:#022c15;">{{code}}</td></tr></table>
+        </td></tr>
+        {{/if}}
+        {{#if details}}
+        <tr><td class="px" style="padding:8px 40px;">
+          <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="border:1px solid #e3e9e5;border-radius:14px;">
+            {{#each details}}
+            <tr><td style="padding:12px 16px;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#5d6a63;border-bottom:1px solid #e3e9e5;width:40%;">{{label}}</td><td style="padding:12px 16px;font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:bold;color:#111a15;border-bottom:1px solid #e3e9e5;">{{value}}</td></tr>
+            {{/each}}
+          </table>
+        </td></tr>
+        {{/if}}
+        {{#if cta_url}}
+        <tr><td class="px" style="padding:20px 40px 8px 40px;">
+          <table role="presentation" cellspacing="0" cellpadding="0" border="0"><tr><td style="border-radius:999px;background:#04411f;">
+            <a href="{{cta_url}}" style="display:inline-block;padding:14px 28px;font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:bold;color:#ffffff;text-decoration:none;border-radius:999px;">{{cta_label}}</a>
+          </td></tr></table>
+          <p style="margin:12px 0 0 0;font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#87938c;">If the button does not work, copy this link: <a href="{{cta_url}}" style="color:#0a5a2d;word-break:break-all;">{{cta_url}}</a></p>
+        </td></tr>
+        {{/if}}
+        <tr><td class="px" style="padding:24px 40px 36px 40px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6;color:#2b3630;">
+          <p style="margin:0;">Pakistan Strategic Forum</p>
+        </td></tr>
+        <!-- Footer -->
+        <tr><td class="px" style="background:#f0f8f3;padding:22px 40px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.6;color:#5d6a63;">
+          <p style="margin:0 0 6px 0;">{{footer_note}}</p>
+          <p style="margin:0 0 6px 0;"><a href="{{site_url}}" style="color:#0a5a2d;">forumstrategic.com</a> &nbsp;·&nbsp; <a href="{{site_url}}/contact" style="color:#0a5a2d;">Contact us</a> &nbsp;·&nbsp; <a href="{{site_url}}/privacy" style="color:#0a5a2d;">Privacy</a></p>
+          <p style="margin:0;">&copy; 2019 to {{year}} Pakistan Strategic Forum. All rights reserved.</p>
+        </td></tr>
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>

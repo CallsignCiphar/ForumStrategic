@@ -1,3 +1,4 @@
+import {assertIsolatedPlatformTarget} from './isolated-platform-target.mts';
 import assert from 'node:assert/strict';
 import {randomUUID,randomBytes,createHash} from 'node:crypto';
 import {createRequire} from 'node:module';
@@ -9,7 +10,7 @@ import {signValue} from '../backend/src/server/crypto.ts';
 import {checkLegalAcceptance,currentLegalVersions} from '../backend/src/server/legal-versions.ts';
 import {db as appDb,pool as appPool} from '../backend/src/db/client.ts';
 const require=createRequire(import.meta.url),{Pool}=require('../backend/node_modules/pg');
-const u=new URL(process.env.DATABASE_URL!);assert.equal(u.hostname,'127.0.0.1');assert.equal(u.port,'5433');assert.equal(u.pathname,'/psf_platform_v1');
+assertIsolatedPlatformTarget(process.env.DATABASE_URL);
 const db=new Pool({connectionString:process.env.DATABASE_OWNER_URL}),people:any[]=[],roles:string[]=[],assets:string[]=[],keys=['about','videos','cookies','terms','privacy','contributor-agreement'],marker='page-cms-qa-'+Date.now();let checks=0;
 const eq=(a:unknown,b:unknown)=>{assert.deepEqual(a,b);checks++;},yes=(a:unknown)=>{assert.ok(a);checks++;};
 const baseline=(await db.query('select * from site_pages where key=any($1::text[])',[keys])).rows;assert.equal(baseline.length,0,'Run only before these local templates have editorial content.');
@@ -26,13 +27,13 @@ try{
  for(const link of ['javascript:alert(1)','//example.com','https://user:password@example.com','https://127.0.0.1/a','/about?cmsPreview=secret','/\\evil.example'])yes(!safePageLink(link));
  const publisher=await person(['cms.edit','cms.publish','media.manage']),editor=await person(['cms.edit']),publishOnly=await person(['cms.publish']),reader=await person(),noMfa=await person(['cms.edit','cms.publish'],false),other=await person(['cms.edit']);
  for(const path of ['/admin/cms/pages','/admin/cms/pages/about','/admin/cms/pages/media']){await req(path,401);await req(path,403,reader);await req(path,403,noMfa);await req(path,403,publishOnly);}
- eq((await req('/admin/cms/pages?pageSize=100',200,editor)).items.length,PAGE_TEMPLATES.length-2);await req('/pages/not-a-template',404);await req('/admin/cms/pages/not-a-template',404,editor);
+ const listed=(await req('/admin/cms/pages?pageSize=100',200,editor)).items;for(const template of PAGE_TEMPLATES.filter(template=>!['navigation','footer'].includes(template.key)))yes(listed.some((page:any)=>page.key===template.key));yes(!listed.some((page:any)=>['navigation','footer'].includes(page.key)));await req('/pages/not-a-template',404);await req('/admin/cms/pages/not-a-template',404,editor);
  const original=await req('/pages/about',200),draft=copyDocument('about');draft.fields.title=marker+' first draft';
  let page=await req('/admin/cms/pages/about',200,editor);eq(page.version,1);eq(page.hasDraft,false);
  const csrf=await raw('/admin/cms/pages/about',undefined,'PUT',{version:1,content:draft,reason},{Cookie:'__Host-psf_session='+editor.token,Origin:'https://other.invalid'});eq(csrf.status,403);
  const invalid=structuredClone(draft);(invalid.fields as any).injected='malicious';await req('/admin/cms/pages/about',400,editor,'PUT',{version:1,content:invalid,reason});
  const malicious=structuredClone(draft);(malicious.fields.pillars as any[])[0].body='[Click](javascript:alert(1))';await req('/admin/cms/pages/about',400,editor,'PUT',{version:1,content:malicious,reason});
- const noTimeline=structuredClone(draft);noTimeline.fields.showTimeline=true;await req('/admin/cms/pages/about',400,editor,'PUT',{version:1,content:noTimeline,reason});
+ const noTimeline=structuredClone(draft);noTimeline.fields.showTimeline=true;noTimeline.fields.timeline=[];await req('/admin/cms/pages/about',400,editor,'PUT',{version:1,content:noTimeline,reason});
  page=await req('/admin/cms/pages/about',200,editor,'PUT',{version:1,content:draft,reason});eq(page.version,2);eq(page.hasDraft,true);eq((await req('/pages/about',200)).content,original.content);
  const preview=await req('/admin/cms/pages/about/preview',200,editor,'POST',{version:2}),token=new URL(preview.url,'http://localhost').searchParams.get('cmsPreview')!;
  const webBase='http://www.localhost:3001',cookie=(p:any)=>['psf_session','__Host-psf_session','__Secure-psf_session'].map(k=>k+'='+p.token).join('; ');

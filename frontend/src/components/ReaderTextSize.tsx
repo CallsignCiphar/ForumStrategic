@@ -17,8 +17,8 @@ export function ReaderTextSize() {
     window.addEventListener(CHANGE, localChange); window.addEventListener("storage", otherTabChange);
     return () => { window.removeEventListener(CHANGE, localChange); window.removeEventListener("storage", otherTabChange); };
   }, []);
-  return <div className="text-size" role="group" aria-label="Reading text size">
-    {OPTIONS.map((o) => <button type="button" key={o.value} aria-label={o.name} aria-pressed={value === o.value} onClick={() => {
+  return <div className="inline-flex items-center rounded-full bg-brand-50 p-0.5 ring-1 ring-line" role="group" aria-label="Reading text size">
+    {OPTIONS.map((o) => <button type="button" key={o.value} aria-label={o.name} aria-pressed={value === o.value} className={"size-11 grid place-items-center rounded-full text-xs font-semibold "+(value===o.value?"bg-brand-800 text-white":"text-brand-800 hover:bg-brand-100")} onClick={() => {
       window.dispatchEvent(new CustomEvent(CHANGE, { detail: o.value }));
       try { localStorage.setItem(KEY, o.value); } catch { /* Preference still applies for this page. */ }
     }}>{o.label}</button>)}

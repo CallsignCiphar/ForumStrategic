@@ -1,0 +1,916 @@
+{
+  "observedAt": "2026-11-04T10:31:48.964Z",
+  "passed": true,
+  "status": "partial-local-scoped",
+  "authority": "Actual optimized local pages, normal-MFA session-bound saved artwork previews, native single-file chooser and real navigation/keyboard/form-state behavior; no accepted enquiry, binding declaration, CAPTCHA solution or new credential",
+  "checkpoints": [
+    {
+      "at": "2026-11-04T09:33:36.429Z",
+      "name": "Actual Contact reason and dirty guard",
+      "width": 1440,
+      "result": "Technical card prefills exact API reason and lands below sticky header; seven48px native pills serialize one value, ArrowRight selects Other with visible focus; Keep editing preserves subject/reason and restores focus; Discard navigates to real correction form",
+      "screenshots": [
+        "contact-local-1440-top.jpg",
+        "contact-local-1440-form.jpg"
+      ]
+    },
+    {
+      "at": "2026-11-04T09:48:19.438Z",
+      "name": "Final phone Contact",
+      "width": 375,
+      "result": "Full375px compact hero, actual48px shortcut to#message at88px sticky offset; six managed icon cards;343px form card/303px fields; all reason pills and submit48px; no initial reason, optional consent stays unchecked; no overflow; local challenge fails closed",
+      "screenshots": [
+        "contact-local-375-top-final.jpg",
+        "contact-local-375-form-final.jpg",
+        "contact-local-375-actions-final.jpg"
+      ]
+    },
+    {
+      "at": "2026-11-04T09:48:31.964Z",
+      "name": "Smallest Contact form",
+      "width": 320,
+      "result": "288px card/248px fields; seven48px native pill targets fit, exact Editorial prefill and88px hash offset; no overflow",
+      "screenshots": [
+        "contact-local-320-form-final.jpg"
+      ]
+    },
+    {
+      "at": "2026-11-04T09:49:41.949Z",
+      "name": "Real native correction attachment chooser",
+      "width": 320,
+      "result": "Single-file chooser selects a copied public nonpersonal PSF image; long filename wraps inside240px drop zone, Remove is48px, clears visible selection/native invalidity and restores real file-control focus with visible outline; no request submitted",
+      "screenshots": [
+        "corrections-attachment-320.jpg"
+      ],
+      "scope": "Before20px phone padding and true-dirty correction. Actual choose/remove/focus evidence only; final248px sample has a separate checkpoint."
+    },
+    {
+      "at": "2026-11-04T09:53:48.705Z",
+      "name": "Final empty-attachment dirty-state regression",
+      "width": 320,
+      "result": "Real chooser and long filename fit final248px drop zone; Remove clears selection and restores visible native focus; empty form follows Editorial policy without the former false discard dialog; no request stored",
+      "screenshots": [
+        "corrections-attachment-320-final.jpg"
+      ]
+    },
+    {
+      "at": "2026-11-04T09:54:19.996Z",
+      "name": "Final true versus reverted message guard",
+      "width": 320,
+      "result": "Changed subject opens real discard dialog; Keep editing preserves subject/initial Editorial reason and restores focus/scroll. Clearing subject and keyboard cycling away/back to initial reason removes dirty state; real correction navigation succeeds without a false dialog.",
+      "screenshots": [
+        "contact-dirty-guard-320-final.jpg"
+      ]
+    },
+    {
+      "at": "2026-11-04T09:57:29.941Z",
+      "name": "Real Contact art preview",
+      "width": 375,
+      "result": "Normal-MFA saved draft registry preview loads existing public image inside full-width hero, correct white heading/overlay and48px shortcut; no overflow or publication",
+      "screenshots": [
+        "contact-art-preview-375.jpg"
+      ]
+    },
+    {
+      "at": "2026-11-04T09:57:56.659Z",
+      "name": "Real Contact art preview",
+      "width": 1440,
+      "result": "1216px hero/image rectangles match; white source title and overlay, no overflow or publication",
+      "screenshots": [
+        "contact-art-preview-1440.jpg"
+      ]
+    },
+    {
+      "at": "2026-11-04T10:05:54.685Z",
+      "name": "Actual mint-page artwork preview",
+      "width": 1440,
+      "result": "Real Corrections session-bound saved draft loads the image that the previous mint hero ignored;1216px art/hero match, white source heading and contrast overlay; no overflow/publication",
+      "screenshots": [
+        "corrections-art-preview-1440.jpg"
+      ],
+      "clientWidth": 1425
+    },
+    {
+      "at": "2026-11-04T10:08:34.907Z",
+      "name": "Actual mint-page artwork preview",
+      "width": 375,
+      "result": "Real Corrections saved draft image loads inside the hero and retains white contrast copy; hero360px fills actual360px client area within375px viewport with15px browser scrollbar; no content overflow/publication",
+      "screenshots": [
+        "corrections-art-preview-375.jpg"
+      ],
+      "clientWidth": 360
+    },
+    {
+      "at": "2026-11-04T10:08:46.530Z",
+      "name": "Enquiry preview denied after sign-out",
+      "width": 375,
+      "result": "The same real saved-draft Corrections URL denies anonymous access after normal Sign out; no draft content"
+    },
+    {
+      "at": "2026-11-04T10:11:46.484Z",
+      "name": "Final responsive enquiry top",
+      "anchorTop": 1996.515625,
+      "cardWidth": 328,
+      "clientWidth": 360,
+      "formWidth": 288,
+      "heroWidth": 360,
+      "overflow": false,
+      "path": "/contact",
+      "scrollY": 0,
+      "title": "Contact PSF",
+      "width": 375,
+      "imageWidth": 360,
+      "imageHeight": 864,
+      "stageAccepted": true,
+      "screenshots": [
+        "contact-top-375-final.jpg"
+      ],
+      "captureOmitsBrowserScrollbar": true
+    },
+    {
+      "at": "2026-11-04T10:11:46.652Z",
+      "name": "Final responsive enquiry form",
+      "anchorTop": 1986.515625,
+      "cardWidth": 328,
+      "clientWidth": 360,
+      "formWidth": 288,
+      "heroWidth": 360,
+      "overflow": false,
+      "path": "/contact",
+      "scrollY": 10,
+      "title": "Contact PSF",
+      "width": 375,
+      "imageWidth": 360,
+      "imageHeight": 864,
+      "stageAccepted": false,
+      "screenshots": [
+        "contact-form-375-pre-settle.jpg"
+      ],
+      "captureOmitsBrowserScrollbar": true,
+      "scope": "Geometry observation only; hash scroll had not settled. Separate final capture required."
+    },
+    {
+      "at": "2026-11-04T10:11:46.958Z",
+      "name": "Final responsive enquiry top",
+      "anchorTop": 859.15625,
+      "cardWidth": 328,
+      "clientWidth": 360,
+      "formWidth": 288,
+      "heroWidth": 360,
+      "overflow": false,
+      "path": "/corrections",
+      "scrollY": 0,
+      "title": "Corrections",
+      "width": 375,
+      "imageWidth": 360,
+      "imageHeight": 864,
+      "stageAccepted": true,
+      "screenshots": [
+        "corrections-top-375-final.jpg"
+      ],
+      "captureOmitsBrowserScrollbar": true
+    },
+    {
+      "at": "2026-11-04T10:11:46.995Z",
+      "name": "Final responsive enquiry form",
+      "anchorTop": 859.15625,
+      "cardWidth": 328,
+      "clientWidth": 360,
+      "formWidth": 288,
+      "heroWidth": 360,
+      "overflow": false,
+      "path": "/corrections",
+      "scrollY": 0,
+      "title": "Corrections",
+      "width": 375,
+      "imageWidth": 360,
+      "imageHeight": 864,
+      "stageAccepted": false,
+      "screenshots": [
+        "corrections-form-375-pre-settle.jpg"
+      ],
+      "captureOmitsBrowserScrollbar": true,
+      "scope": "Geometry observation only; hash scroll had not settled. Separate final capture required."
+    },
+    {
+      "at": "2026-11-04T10:11:47.227Z",
+      "name": "Final responsive enquiry top",
+      "anchorTop": 1327.96875,
+      "cardWidth": 705,
+      "clientWidth": 753,
+      "formWidth": 641,
+      "heroWidth": 705,
+      "overflow": false,
+      "path": "/contact",
+      "scrollY": 0,
+      "title": "Contact PSF",
+      "width": 768,
+      "imageWidth": 753,
+      "imageHeight": 882,
+      "stageAccepted": true,
+      "screenshots": [
+        "contact-top-768-final.jpg"
+      ],
+      "captureOmitsBrowserScrollbar": true
+    },
+    {
+      "at": "2026-11-04T10:11:47.362Z",
+      "name": "Final responsive enquiry form",
+      "anchorTop": 1325.96875,
+      "cardWidth": 705,
+      "clientWidth": 753,
+      "formWidth": 641,
+      "heroWidth": 705,
+      "overflow": false,
+      "path": "/contact",
+      "scrollY": 2,
+      "title": "Contact PSF",
+      "width": 768,
+      "imageWidth": 753,
+      "imageHeight": 882,
+      "stageAccepted": false,
+      "screenshots": [
+        "contact-form-768-pre-settle.jpg"
+      ],
+      "captureOmitsBrowserScrollbar": true,
+      "scope": "Geometry observation only; hash scroll had not settled. Separate final capture required."
+    },
+    {
+      "at": "2026-11-04T10:11:47.918Z",
+      "name": "Final responsive enquiry top",
+      "anchorTop": 725.359375,
+      "cardWidth": 705,
+      "clientWidth": 753,
+      "formWidth": 641,
+      "heroWidth": 705,
+      "overflow": false,
+      "path": "/corrections",
+      "scrollY": 0,
+      "title": "Corrections",
+      "width": 768,
+      "imageWidth": 753,
+      "imageHeight": 882,
+      "stageAccepted": true,
+      "screenshots": [
+        "corrections-top-768-final.jpg"
+      ],
+      "captureOmitsBrowserScrollbar": true
+    },
+    {
+      "at": "2026-11-04T10:11:47.992Z",
+      "name": "Final responsive enquiry form",
+      "anchorTop": 696.359375,
+      "cardWidth": 705,
+      "clientWidth": 753,
+      "formWidth": 641,
+      "heroWidth": 705,
+      "overflow": false,
+      "path": "/corrections",
+      "scrollY": 29,
+      "title": "Corrections",
+      "width": 768,
+      "imageWidth": 753,
+      "imageHeight": 882,
+      "stageAccepted": false,
+      "screenshots": [
+        "corrections-form-768-pre-settle.jpg"
+      ],
+      "captureOmitsBrowserScrollbar": true,
+      "scope": "Geometry observation only; hash scroll had not settled. Separate final capture required."
+    },
+    {
+      "at": "2026-11-04T10:11:48.299Z",
+      "name": "Final responsive enquiry top",
+      "anchorTop": 1082,
+      "cardWidth": 794.65625,
+      "clientWidth": 1425,
+      "formWidth": 730.65625,
+      "heroWidth": 1216,
+      "overflow": false,
+      "path": "/contact",
+      "scrollY": 0,
+      "title": "Contact PSF",
+      "width": 1440,
+      "imageWidth": 1425,
+      "imageHeight": 891,
+      "stageAccepted": true,
+      "screenshots": [
+        "contact-top-1440-final.jpg"
+      ],
+      "captureOmitsBrowserScrollbar": true
+    },
+    {
+      "at": "2026-11-04T10:11:48.376Z",
+      "name": "Final responsive enquiry form",
+      "anchorTop": 1072,
+      "cardWidth": 794.65625,
+      "clientWidth": 1425,
+      "formWidth": 730.65625,
+      "heroWidth": 1216,
+      "overflow": false,
+      "path": "/contact",
+      "scrollY": 10,
+      "title": "Contact PSF",
+      "width": 1440,
+      "imageWidth": 1425,
+      "imageHeight": 891,
+      "stageAccepted": false,
+      "screenshots": [
+        "contact-form-1440-pre-settle.jpg"
+      ],
+      "captureOmitsBrowserScrollbar": true,
+      "scope": "Geometry observation only; hash scroll had not settled. Separate final capture required."
+    },
+    {
+      "at": "2026-11-04T10:11:48.647Z",
+      "name": "Final responsive enquiry top",
+      "anchorTop": 635.796875,
+      "cardWidth": 695.328125,
+      "clientWidth": 1425,
+      "formWidth": 631.328125,
+      "heroWidth": 1216,
+      "overflow": false,
+      "path": "/corrections",
+      "scrollY": 0,
+      "title": "Corrections",
+      "width": 1440,
+      "imageWidth": 1425,
+      "imageHeight": 891,
+      "stageAccepted": true,
+      "screenshots": [
+        "corrections-top-1440-final.jpg"
+      ],
+      "captureOmitsBrowserScrollbar": true
+    },
+    {
+      "at": "2026-11-04T10:11:48.748Z",
+      "name": "Final responsive enquiry form",
+      "anchorTop": 624.796875,
+      "cardWidth": 695.328125,
+      "clientWidth": 1425,
+      "formWidth": 631.328125,
+      "heroWidth": 1216,
+      "overflow": false,
+      "path": "/corrections",
+      "scrollY": 11,
+      "title": "Corrections",
+      "width": 1440,
+      "imageWidth": 1425,
+      "imageHeight": 891,
+      "stageAccepted": false,
+      "screenshots": [
+        "corrections-form-1440-pre-settle.jpg"
+      ],
+      "captureOmitsBrowserScrollbar": true,
+      "scope": "Geometry observation only; hash scroll had not settled. Separate final capture required."
+    },
+    {
+      "at": "2026-11-04T10:13:05.260Z",
+      "name": "Final settled enquiry form",
+      "anchorTop": 95.796875,
+      "cardWidth": 695.328125,
+      "clientWidth": 1425,
+      "formWidth": 631.328125,
+      "overflow": false,
+      "path": "/corrections",
+      "width": 1440,
+      "imageWidth": 1425,
+      "stageAccepted": true,
+      "screenshots": [
+        "corrections-form-1440-final.jpg"
+      ]
+    },
+    {
+      "at": "2026-11-04T10:14:16.794Z",
+      "name": "Final settled enquiry form",
+      "anchorTop": 96,
+      "cardWidth": 794.65625,
+      "clientWidth": 1425,
+      "formWidth": 730.65625,
+      "overflow": false,
+      "path": "/contact",
+      "width": 1440,
+      "imageWidth": 1425,
+      "captureOmitsBrowserScrollbar": true,
+      "stageAccepted": true,
+      "screenshots": [
+        "contact-form-1440-final.jpg"
+      ]
+    },
+    {
+      "at": "2026-11-04T10:22:20.933Z",
+      "name": "Final settled enquiry form",
+      "anchorTop": 95.96875,
+      "cardWidth": 705,
+      "clientWidth": 753,
+      "formWidth": 641,
+      "overflow": false,
+      "path": "/contact",
+      "width": 768,
+      "imageWidth": 753,
+      "captureOmitsBrowserScrollbar": true,
+      "stageAccepted": true,
+      "screenshots": [
+        "contact-form-768-final.jpg"
+      ]
+    },
+    {
+      "at": "2026-11-04T10:22:20.933Z",
+      "name": "Repeated native Contact jump",
+      "width": 768,
+      "result": "Two real successive shortcut clicks keep exactly#message and settle at the correct96px sticky offset; prior duplicated-fragment behavior is gone"
+    },
+    {
+      "at": "2026-11-04T10:22:43.331Z",
+      "name": "Final settled enquiry form",
+      "anchorTop": 96.359375,
+      "cardWidth": 705,
+      "clientWidth": 753,
+      "formWidth": 641,
+      "overflow": false,
+      "path": "/corrections",
+      "width": 768,
+      "imageWidth": 753,
+      "captureOmitsBrowserScrollbar": true,
+      "stageAccepted": true,
+      "screenshots": [
+        "corrections-form-768-final.jpg"
+      ]
+    },
+    {
+      "at": "2026-11-04T10:22:53.743Z",
+      "name": "Final settled enquiry form",
+      "anchorTop": 88.15625,
+      "cardWidth": 328,
+      "clientWidth": 360,
+      "formWidth": 288,
+      "overflow": false,
+      "path": "/corrections",
+      "width": 375,
+      "imageWidth": 360,
+      "captureOmitsBrowserScrollbar": true,
+      "stageAccepted": true,
+      "screenshots": [
+        "corrections-form-375-final.jpg"
+      ]
+    },
+    {
+      "at": "2026-11-04T10:24:12.037Z",
+      "name": "Final settled enquiry form",
+      "anchorTop": 87.515625,
+      "cardWidth": 328,
+      "clientWidth": 360,
+      "formWidth": 288,
+      "overflow": false,
+      "path": "/contact",
+      "width": 375,
+      "imageWidth": 360,
+      "captureOmitsBrowserScrollbar": true,
+      "stageAccepted": true,
+      "screenshots": [
+        "contact-form-375-final.jpg"
+      ]
+    },
+    {
+      "at": "2026-11-04T10:24:12.037Z",
+      "name": "Repeated native Contact jump",
+      "width": 375,
+      "result": "Repeated real shortcut clicks keep one#message and settle below sticky header;48px action and no overflow"
+    },
+    {
+      "at": "2026-11-04T10:24:32.220Z",
+      "name": "Repeated managed editorial card",
+      "width": 375,
+      "result": "Full managed-card URLs retain one fragment and exact Editorial value, but repeating the same destination did not scroll back to the form; correction pending.",
+      "scope": "Pre-fix regression, not final anchor acceptance"
+    },
+    {
+      "at": "2026-11-04T10:30:37.532Z",
+      "name": "Final repeated advertising jump",
+      "width": 375,
+      "result": "Two real native Enquire now clicks retain one#message; form settles at88px with zero extra scroll margin, shortcut48px, no overflow",
+      "screenshots": [
+        "advertise-anchor-375-final.jpg"
+      ],
+      "clientWidth": 360
+    },
+    {
+      "at": "2026-11-04T10:30:48.079Z",
+      "name": "Final repeated managed editorial card",
+      "width": 375,
+      "result": "Native contact-target cards retain exact Editorial reason and one fragment; repeating the same card scrolls back to the correct88px form anchor"
+    },
+    {
+      "at": "2026-11-04T10:31:00.115Z",
+      "name": "Final native-card unsaved protection",
+      "width": 375,
+      "result": "A real edited subject blocks switching Editorial→Technical via native card; Keep editing preserves text/reason and returns focus. Clearing the only edit permits Technical navigation with no false discard dialog."
+    },
+    {
+      "at": "2026-11-04T10:31:48.961Z",
+      "name": "Final Technical native prefill",
+      "width": 375,
+      "result": "Real post-guard native navigation keeps exact Technical issue reason at88px form offset and no overflow",
+      "screenshots": [
+        "contact-technical-375-final.jpg"
+      ],
+      "clientWidth": 360
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "contact-local-1440-top.jpg",
+      "width": 1440,
+      "height": 900,
+      "viewportWidth": 1440,
+      "clientWidth": null,
+      "pixelCaptureMayOmitNativeScrollbar": false,
+      "sha256": "876c20b2ba9cc805309ac8184ac07d721b45edd73c1c21e9874819d91f5ff5ca",
+      "private": true,
+      "scope": "Scoped observation; named final checkpoints supersede early regressions."
+    },
+    {
+      "file": "contact-local-1440-form.jpg",
+      "width": 1440,
+      "height": 900,
+      "viewportWidth": 1440,
+      "clientWidth": null,
+      "pixelCaptureMayOmitNativeScrollbar": false,
+      "sha256": "970af5e6b2e39e51784cdd4a10cc25a25258151076a80806be6b5e39f8f99df6",
+      "private": true,
+      "scope": "Scoped observation; named final checkpoints supersede early regressions."
+    },
+    {
+      "file": "contact-local-375-top-final.jpg",
+      "width": 375,
+      "height": 844,
+      "viewportWidth": 375,
+      "clientWidth": null,
+      "pixelCaptureMayOmitNativeScrollbar": false,
+      "sha256": "860d1b54f06fc96641b4744b0a1dff2a6461ce80e66ff6a81595602098902f66",
+      "private": true,
+      "scope": "Scoped observation; named final checkpoints supersede early regressions."
+    },
+    {
+      "file": "contact-local-375-form-final.jpg",
+      "width": 375,
+      "height": 844,
+      "viewportWidth": 375,
+      "clientWidth": null,
+      "pixelCaptureMayOmitNativeScrollbar": false,
+      "sha256": "33a809c9ad11f2c39b175f140a4bc551c18b23a822f1ee80804928ccfd921032",
+      "private": true,
+      "scope": "Scoped observation; named final checkpoints supersede early regressions."
+    },
+    {
+      "file": "contact-local-375-actions-final.jpg",
+      "width": 375,
+      "height": 844,
+      "viewportWidth": 375,
+      "clientWidth": null,
+      "pixelCaptureMayOmitNativeScrollbar": false,
+      "sha256": "44514a695a9e6e67429446cbb7f72c8c41106287adba4e4b1f17a230d5e6bb84",
+      "private": true,
+      "scope": "Scoped observation; named final checkpoints supersede early regressions."
+    },
+    {
+      "file": "contact-local-320-form-final.jpg",
+      "width": 320,
+      "height": 844,
+      "viewportWidth": 320,
+      "clientWidth": null,
+      "pixelCaptureMayOmitNativeScrollbar": false,
+      "sha256": "7b97e9c5b1ea53eb8beb25abd052b88dc5160f532ea80b12ab5ee8b0b95c08d1",
+      "private": true,
+      "scope": "Scoped observation; named final checkpoints supersede early regressions."
+    },
+    {
+      "file": "corrections-attachment-320.jpg",
+      "width": 320,
+      "height": 844,
+      "viewportWidth": 320,
+      "clientWidth": null,
+      "pixelCaptureMayOmitNativeScrollbar": false,
+      "sha256": "2b3681d55548f9ec3dd53c72022fca0fdbc83eec031391fc21ad63dc7da7b2c3",
+      "private": true,
+      "scope": "Before20px phone padding and true-dirty correction. Actual choose/remove/focus evidence only; final248px sample has a separate checkpoint."
+    },
+    {
+      "file": "corrections-attachment-320-final.jpg",
+      "width": 320,
+      "height": 844,
+      "viewportWidth": 320,
+      "clientWidth": null,
+      "pixelCaptureMayOmitNativeScrollbar": false,
+      "sha256": "1679e7786d469b5d3fa74a0e5a998ceb9c9560cbf21365d09ed19cea6be223cb",
+      "private": true,
+      "scope": "Scoped observation; named final checkpoints supersede early regressions."
+    },
+    {
+      "file": "contact-dirty-guard-320-final.jpg",
+      "width": 320,
+      "height": 844,
+      "viewportWidth": 320,
+      "clientWidth": null,
+      "pixelCaptureMayOmitNativeScrollbar": false,
+      "sha256": "9529a35360ef7ca66419fdfd0c86bc0d3edf23667dcce98acd7601ccfb45c295",
+      "private": true,
+      "scope": "Scoped observation; named final checkpoints supersede early regressions."
+    },
+    {
+      "file": "contact-art-preview-375.jpg",
+      "width": 375,
+      "height": 844,
+      "viewportWidth": 375,
+      "clientWidth": null,
+      "pixelCaptureMayOmitNativeScrollbar": false,
+      "sha256": "5b9c0cff5e20696f4ec74717190186535b59508ec2fac1f597eb060475c6782e",
+      "private": true,
+      "scope": "Scoped observation; named final checkpoints supersede early regressions."
+    },
+    {
+      "file": "contact-art-preview-1440.jpg",
+      "width": 1440,
+      "height": 900,
+      "viewportWidth": 1440,
+      "clientWidth": null,
+      "pixelCaptureMayOmitNativeScrollbar": false,
+      "sha256": "19f100de7a1b6a90bfbfafb02c64e1505db9d2972a69e7c9b5b67416262faf4a",
+      "private": true,
+      "scope": "Scoped observation; named final checkpoints supersede early regressions."
+    },
+    {
+      "file": "corrections-art-preview-1440.jpg",
+      "width": 1425,
+      "height": 891,
+      "viewportWidth": 1440,
+      "clientWidth": 1425,
+      "pixelCaptureMayOmitNativeScrollbar": true,
+      "sha256": "53af264eb553f3081bbc0ac572305866f6526a4a25b28e1792b03e0a22a6c469",
+      "private": true,
+      "scope": "Scoped observation; named final checkpoints supersede early regressions."
+    },
+    {
+      "file": "corrections-art-preview-375.jpg",
+      "width": 360,
+      "height": 810,
+      "viewportWidth": 375,
+      "clientWidth": 360,
+      "pixelCaptureMayOmitNativeScrollbar": true,
+      "sha256": "1fcab35892302c4a9175c53fc741ec2faae84313cc72c26228523770bcc20fb3",
+      "private": true,
+      "scope": "Scoped observation; named final checkpoints supersede early regressions."
+    },
+    {
+      "file": "contact-top-375-final.jpg",
+      "width": 360,
+      "height": 864,
+      "viewportWidth": 375,
+      "clientWidth": 360,
+      "pixelCaptureMayOmitNativeScrollbar": true,
+      "sha256": "35182ccd4090c714ae9ef85418bfab3feef54c646dfebe4f6b8923010820d862",
+      "private": true,
+      "scope": "Scoped observation; named final checkpoints supersede early regressions."
+    },
+    {
+      "file": "contact-form-375-pre-settle.jpg",
+      "width": 360,
+      "height": 864,
+      "viewportWidth": 375,
+      "clientWidth": 360,
+      "pixelCaptureMayOmitNativeScrollbar": true,
+      "sha256": "0b6ea22f6237b8609cbe23be7d53de9641a45b968cb1ac9431232e54ca39bfcf",
+      "private": true,
+      "scope": "Geometry observation only; hash scroll had not settled. Separate final capture required."
+    },
+    {
+      "file": "corrections-top-375-final.jpg",
+      "width": 360,
+      "height": 864,
+      "viewportWidth": 375,
+      "clientWidth": 360,
+      "pixelCaptureMayOmitNativeScrollbar": true,
+      "sha256": "688f68e5e0694cbb5c4624674cd4e82980f5b23d6583442b4d38d234b1c9c37f",
+      "private": true,
+      "scope": "Scoped observation; named final checkpoints supersede early regressions."
+    },
+    {
+      "file": "corrections-form-375-pre-settle.jpg",
+      "width": 360,
+      "height": 864,
+      "viewportWidth": 375,
+      "clientWidth": 360,
+      "pixelCaptureMayOmitNativeScrollbar": true,
+      "sha256": "688f68e5e0694cbb5c4624674cd4e82980f5b23d6583442b4d38d234b1c9c37f",
+      "private": true,
+      "scope": "Geometry observation only; hash scroll had not settled. Separate final capture required."
+    },
+    {
+      "file": "contact-top-768-final.jpg",
+      "width": 753,
+      "height": 882,
+      "viewportWidth": 768,
+      "clientWidth": 753,
+      "pixelCaptureMayOmitNativeScrollbar": true,
+      "sha256": "90f445508759a7e0c4cdf9b6938756748651bf3c8634123dbbad57f4597d7faa",
+      "private": true,
+      "scope": "Scoped observation; named final checkpoints supersede early regressions."
+    },
+    {
+      "file": "contact-form-768-pre-settle.jpg",
+      "width": 753,
+      "height": 882,
+      "viewportWidth": 768,
+      "clientWidth": 753,
+      "pixelCaptureMayOmitNativeScrollbar": true,
+      "sha256": "b37547b06bd872a9f619c3557559ea3562a2da0ba5b519ce731c3c6aff20623a",
+      "private": true,
+      "scope": "Geometry observation only; hash scroll had not settled. Separate final capture required."
+    },
+    {
+      "file": "corrections-top-768-final.jpg",
+      "width": 753,
+      "height": 882,
+      "viewportWidth": 768,
+      "clientWidth": 753,
+      "pixelCaptureMayOmitNativeScrollbar": true,
+      "sha256": "b396c224cc63a4858448227b27f0b22378d2a49e55bcb4a408b2cf444f1551e7",
+      "private": true,
+      "scope": "Scoped observation; named final checkpoints supersede early regressions."
+    },
+    {
+      "file": "corrections-form-768-pre-settle.jpg",
+      "width": 753,
+      "height": 882,
+      "viewportWidth": 768,
+      "clientWidth": 753,
+      "pixelCaptureMayOmitNativeScrollbar": true,
+      "sha256": "3096cd54b00457b0cff63289709a9f508a30fc55282ba02d792c8c77cc9109ed",
+      "private": true,
+      "scope": "Geometry observation only; hash scroll had not settled. Separate final capture required."
+    },
+    {
+      "file": "contact-top-1440-final.jpg",
+      "width": 1425,
+      "height": 891,
+      "viewportWidth": 1440,
+      "clientWidth": 1425,
+      "pixelCaptureMayOmitNativeScrollbar": true,
+      "sha256": "d4acc51d000e638b52130ec7eec180aab0f8aee83cf76df5fa1c4136e3330943",
+      "private": true,
+      "scope": "Scoped observation; named final checkpoints supersede early regressions."
+    },
+    {
+      "file": "contact-form-1440-pre-settle.jpg",
+      "width": 1425,
+      "height": 891,
+      "viewportWidth": 1440,
+      "clientWidth": 1425,
+      "pixelCaptureMayOmitNativeScrollbar": true,
+      "sha256": "1390bfbaec5df8b07a720ebd1f7f20e84a0ba7f45dfc52a0c5c4436046542ff0",
+      "private": true,
+      "scope": "Geometry observation only; hash scroll had not settled. Separate final capture required."
+    },
+    {
+      "file": "corrections-top-1440-final.jpg",
+      "width": 1425,
+      "height": 891,
+      "viewportWidth": 1440,
+      "clientWidth": 1425,
+      "pixelCaptureMayOmitNativeScrollbar": true,
+      "sha256": "8744c0f842dc59e2c656a752dc720a69cd892475ac3334033542d569616e6ca6",
+      "private": true,
+      "scope": "Scoped observation; named final checkpoints supersede early regressions."
+    },
+    {
+      "file": "corrections-form-1440-pre-settle.jpg",
+      "width": 1425,
+      "height": 891,
+      "viewportWidth": 1440,
+      "clientWidth": 1425,
+      "pixelCaptureMayOmitNativeScrollbar": true,
+      "sha256": "342354b2c74b379ce58b37ed6463aa7cb27dbe7de1e992b038e16ca734ec914f",
+      "private": true,
+      "scope": "Geometry observation only; hash scroll had not settled. Separate final capture required."
+    },
+    {
+      "file": "corrections-form-1440-final.jpg",
+      "width": 1425,
+      "height": 891,
+      "viewportWidth": 1440,
+      "clientWidth": 1425,
+      "pixelCaptureMayOmitNativeScrollbar": true,
+      "sha256": "22eeb1e8a2e2b2bdee9666032096c601152012932ff81117f7f7aea5f8a544c1",
+      "private": true,
+      "scope": "Scoped observation; named final checkpoints supersede early regressions."
+    },
+    {
+      "file": "contact-form-1440-final.jpg",
+      "width": 1425,
+      "height": 891,
+      "viewportWidth": 1440,
+      "clientWidth": 1425,
+      "pixelCaptureMayOmitNativeScrollbar": true,
+      "sha256": "a28bfc20a7d77c8275575ae050b769d9e185de3860b6ed601951aed9ed348fd9",
+      "private": true,
+      "scope": "Scoped observation; named final checkpoints supersede early regressions."
+    },
+    {
+      "file": "contact-form-768-final.jpg",
+      "width": 753,
+      "height": 882,
+      "viewportWidth": 768,
+      "clientWidth": 753,
+      "pixelCaptureMayOmitNativeScrollbar": true,
+      "sha256": "db69d8cf527b65c18fc0f856ec57c3477f4b389df5fda327085ca8ecdd879c98",
+      "private": true,
+      "scope": "Scoped observation; named final checkpoints supersede early regressions."
+    },
+    {
+      "file": "corrections-form-768-final.jpg",
+      "width": 753,
+      "height": 882,
+      "viewportWidth": 768,
+      "clientWidth": 753,
+      "pixelCaptureMayOmitNativeScrollbar": true,
+      "sha256": "eed04ec8b31c56d1d21ba99af475ebad131161ca36b03f90c08f26d1c062ec5d",
+      "private": true,
+      "scope": "Scoped observation; named final checkpoints supersede early regressions."
+    },
+    {
+      "file": "corrections-form-375-final.jpg",
+      "width": 360,
+      "height": 864,
+      "viewportWidth": 375,
+      "clientWidth": 360,
+      "pixelCaptureMayOmitNativeScrollbar": true,
+      "sha256": "b7bc33801096b31e90f818565877f5181c38c9a502d95a45af262bb0a924bed6",
+      "private": true,
+      "scope": "Scoped observation; named final checkpoints supersede early regressions."
+    },
+    {
+      "file": "contact-form-375-final.jpg",
+      "width": 360,
+      "height": 864,
+      "viewportWidth": 375,
+      "clientWidth": 360,
+      "pixelCaptureMayOmitNativeScrollbar": true,
+      "sha256": "78de9b00136dd2d9a927f083c02e1e70a8778b62d083456c50808721c8e94d20",
+      "private": true,
+      "scope": "Scoped observation; named final checkpoints supersede early regressions."
+    },
+    {
+      "file": "advertise-anchor-375-final.jpg",
+      "width": 360,
+      "height": 864,
+      "viewportWidth": 375,
+      "clientWidth": 360,
+      "pixelCaptureMayOmitNativeScrollbar": true,
+      "sha256": "7d493d50d40f05bc80f8b218df55ef971394d2cbfc87483576b7d9e5bf0003d4",
+      "private": true,
+      "scope": "Scoped observation; named final checkpoints supersede early regressions."
+    },
+    {
+      "file": "contact-technical-375-final.jpg",
+      "width": 360,
+      "height": 864,
+      "viewportWidth": 375,
+      "clientWidth": 360,
+      "pixelCaptureMayOmitNativeScrollbar": true,
+      "sha256": "bf5a0d698775287cb56a4dd5b2af8ac4233e6209a2cde476b4534e41157700c1",
+      "private": true,
+      "scope": "Scoped observation; named final checkpoints supersede early regressions."
+    }
+  ],
+  "source": {
+    "references": [
+      "https://psf-prototype.vercel.app/contact",
+      "https://psf-prototype.vercel.app/corrections"
+    ],
+    "pinnedSuppliedCode": "b7aae12a/16142e7",
+    "scope": "Supplied composition adapted to all six managed help cards, all seven API reasons, current content and configured-only contact/response information."
+  },
+  "consoleErrors": [],
+  "artPreview": {
+    "draftOnly": true,
+    "existingPublicImageReadOnly": true,
+    "newUploads": 0,
+    "backup": {
+      "file": "before-nov-enquiry-art-1793785043185.dump",
+      "bytes": 1765304,
+      "sha256": "cd7d7edaa7511f6224fd42f3b4868e0376646d8461d80e9f63cbce6206c93c2f",
+      "catalogueValidated": true
+    },
+    "cleaned": true,
+    "publishedBuiltInsChanged": 0
+  },
+  "limits": [
+    "Six rapid form captures are explicitly pre-settle geometry-only observations; separate final captures establish settled offsets. Browser capture sometimes omits its15px native scrollbar, so actual viewport/client/pixel widths are distinct.",
+    "Earlier file/layout and managed-card regressions retain original scope; named final native cases verify the fixes.",
+    "OS drag-and-drop/multiple-file recovery, real assistive/physical-device/Safari, configured contact email/response-note variants, real CAPTCHA/provider/final submissions, complete source/current-source CI/staging acceptance remain separate.",
+    "Existing positive inbox/scanner/mail/staff API receipts are not refreshed by these public presentation checks."
+  ],
+  "indexing": false,
+  "productionChanged": false,
+  "stagingChanged": false
+}

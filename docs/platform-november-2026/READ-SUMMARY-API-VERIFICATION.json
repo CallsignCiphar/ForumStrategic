@@ -1,0 +1,26 @@
+{
+  "observedAt": "2026-11-04T13:39:41.754Z",
+  "passed": true,
+  "checks": 93,
+  "authority": "Actual optimized protected preference HTTP, current PostgreSQL role locks, real bounded queue/aggregate/delivery resolver and targeted local SMTP/Mailpit delivery; explicit disposable account/content/counter fixtures",
+  "environment": "Owned loopback QA15433/11025/18025 only; no Resend credentials",
+  "verified": [
+    "Default-off permission-gated opt-in and immutable timestamp across legacy-client unrelated preference saves",
+    "Strict input/current-version/CSRF/account-workspace and held-lock revocation checks",
+    "First-Monday08:00PKT calendar, prior completed month, before-due and new-late-opt-in exclusion",
+    "Current public ownership/coauthor/module visibility; aggregate/raw deduplication and exact PKT month boundaries",
+    "One-winner concurrent queue, per-month idempotency and bounded progress past101 unavailable accounts",
+    "Delivery-time visibility/access/verification/preference recheck; actual captured mail uses rebuilt zero rather than stale27",
+    "Targeted actual SMTP delivery once only, no external mail and exact owned captured-mail/actor/publication/counter cleanup",
+    "Existing mandatory account mail, optional submission suppression and multi-notice digest rendering survive the added category; required mail remains available after workspace-role revocation",
+    "Original preferences/articles421/cards/CMS/module fingerprints unchanged"
+  ],
+  "limits": [
+    "No native/browser/new-account/real-provider or deployed scheduling/CI/staging acceptance; local worker leases were held only during this test to isolate direct queue/send execution.",
+    "Primary dashboard readership uses existing consented analytics; no new event collection or historical stats are introduced."
+  ],
+  "ownedFixturesCleaned": true,
+  "productionChanged": false,
+  "stagingChanged": false,
+  "indexing": false
+}

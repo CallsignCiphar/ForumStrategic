@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "results": [
+    {
+      "app": "backend",
+      "sourceMatches": true,
+      "files": 818,
+      "buildObservedAt": "2026-11-04T23:08:01.953Z"
+    },
+    {
+      "app": "frontend",
+      "sourceMatches": true,
+      "files": 673,
+      "buildObservedAt": "2026-11-04T23:16:37.910Z"
+    },
+    {
+      "app": "portal",
+      "sourceMatches": true,
+      "files": 109,
+      "buildObservedAt": "2026-11-04T19:53:56.016Z"
+    },
+    {
+      "app": "cms",
+      "sourceMatches": true,
+      "files": 95,
+      "buildObservedAt": "2026-11-04T19:53:56.046Z"
+    }
+  ],
+  "scope": "Build-source consistency only; not CI/browser/performance/staging acceptance",
+  "observedAt": "2026-11-04T23:19:59.242629+00:00",
+  "productionChanged": false,
+  "stagingChanged": false
+}

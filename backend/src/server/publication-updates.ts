@@ -1,3 +1,4 @@
+import {requireResearchEnabled} from './research-module';
 import {postFamily} from './publication-family';
 import {createHash} from 'node:crypto';
 import {and,asc,desc,eq,inArray,isNull,sql} from 'drizzle-orm';
@@ -27,7 +28,7 @@ const hash=(v:unknown)=>createHash('sha256').update(JSON.stringify(canonical(v))
 export const publishedContentHash=(post:Post)=>hash({slug:post.slug,snapshot:post.live||snapshotOf(post),body:(post.live||snapshotOf(post)).doc?null:post.bodyHtml,corrections:post.corrections});
 export const updateFamily=(p:Post)=>postFamily({...p,...p.live});
 export const updatePermission=(family:string):Permission=>family==='research'?'research.final_decide':`${family}.edit_any` as Permission;
-const live=(p:Post)=>p.status==='published'&&!!p.publishedAt&&p.publishedAt<=new Date()&&!p.retraction&&!p.purgedAt;
+const live=(p:Post)=>p.active&&p.status==='published'&&!!p.publishedAt&&p.publishedAt<=new Date()&&!p.retraction&&!p.purgedAt;
 export function canReadUpdateStaff(u:AuthUser,family:string){return !u.permissions.has('research.review')&&u.permissions.has(`${family}.view_all` as Permission)&&(family!=='research'||u.permissions.has('research.see_identities'));}
 
 async function context(reader:Reader,u:AuthUser,id:string,mode:'author'|'admin',post?:Post){
@@ -37,7 +38,7 @@ async function context(reader:Reader,u:AuthUser,id:string,mode:'author'|'admin',
  const linked=await reader.select().from(schema.submissions).where(eq(schema.submissions.publishedPostId,id));
  const authors=await reader.select().from(schema.postAuthors).where(eq(schema.postAuthors.postId,id));
  const owner=p.authorId===u.id&&!authors.some(a=>a.userId===u.id&&a.removedAt)||authors.some(a=>a.userId===u.id&&!a.removedAt)||linked.some(s=>s.authorId===u.id&&!authors.some(a=>a.userId===u.id&&a.removedAt));
- if(mode==='author'&&!owner)throw notFound('Publication not found.');
+ if(mode==='author'){if(!owner||p.status==='deleted'||p.deletedAt)throw notFound('Publication not found.');if(family==='research')await requireResearchEnabled(reader);}
  if(mode==='admin'&&!canReadUpdateStaff(u,family))throw forbidden('Your account cannot read update requests for this content family.');
  const independent=!owner&&p.createdBy!==u.id&&!linked.some(s=>isCoauthor(s.details,u.email,u.id)||family==='research'&&s.editorId===u.id);
  const canManage=mode==='admin'&&independent&&u.permissions.has(updatePermission(family))&&!['deleted','removed_ban'].includes(p.status)&&!p.retraction;
@@ -70,7 +71,7 @@ export async function listPublicationUpdates(actor:AuthUser,id:string,mode:'auth
   const e=schema.publicationUpdateEvents,events=rows.length?await tx.select({id:e.id,requestId:e.requestId,state:e.state,message:e.message,createdAt:e.createdAt}).from(e).where(inArray(e.requestId,rows.map(r=>r.id))).orderBy(asc(e.createdAt),e.id):[];
   const userIds=[...new Set(rows.map(r=>r.requesterId).filter((id):id is string=>!!id))];
   const names=mode==='admin'&&userIds.length?await tx.select({id:schema.users.id,name:schema.users.name}).from(schema.users).where(inArray(schema.users.id,userIds)):[];
-  return {publication:{id:c.p.id,title:c.p.live?.title||c.p.title,family:c.family,status:c.p.status,version:c.p.version,url:`/${c.family}/${c.p.slug}`,canRequest:mode==='author'&&live(c.p)&&!open,unavailableReason:open?'Your existing request is still being reviewed.':!live(c.p)?'New requests are available while this item is live.':null},items:rows.map(row=>presentUpdate(u,c,row,mode,events.filter(e=>e.requestId===row.id).map(({requestId,...event})=>event),names.find(n=>n.id===row.requesterId)?.name)),total,page,pageCount};
+  return {publication:{id:c.p.id,title:c.p.live?.title||c.p.title,family:c.family,status:c.p.status,version:c.p.version,url:`/${c.family}/${c.p.slug}`,canRequest:mode==='author'&&u.emailVerified&&u.permissions.has((c.family+'.submit') as Permission)&&live(c.p)&&!open,unavailableReason:open?'Your existing request is still being reviewed.':!live(c.p)?'New requests are available while this item is live.':null},items:rows.map(row=>presentUpdate(u,c,row,mode,events.filter(e=>e.requestId===row.id).map(({requestId,...event})=>event),names.find(n=>n.id===row.requesterId)?.name)),total,page,pageCount};
  });
 }
 
@@ -79,6 +80,7 @@ export async function createPublicationUpdate(req:Request,actor:AuthUser,id:stri
   const u=await lockRoleManagement(tx,actor,'account.self');
   const [p]=await tx.select().from(schema.posts).where(eq(schema.posts.id,id)).for('update');
   const c=await context(tx,u,id,'author',p),r=schema.publicationUpdateRequests;
+  if(!u.emailVerified||!u.permissions.has((c.family+'.submit') as Permission))throw forbidden('Verified contributor access is required to request an update.');
   const inputHash=hash(input),[existing]=await tx.select().from(r).where(eq(r.id,input.requestId));
   if(existing){if(existing.postId!==id||existing.requesterId!==u.id||existing.inputHash!==inputHash)throw conflict('This request identifier was already used. Reload before sending another request.');return {item:await projection(tx,u,c,existing,'author'),replayed:true};}
   if(!live(c.p))throw conflict('Only a live publication can receive a new update request.');
@@ -126,7 +128,7 @@ export async function decidePublicationUpdate(req:Request,actor:AuthUser,id:stri
 }
 
 export async function uploadPublicationUpdateFile(req:Request,actor:AuthUser,id:string){
- async function check(){return db.transaction(async tx=>{const u=await lockRoleManagement(tx,actor,'account.self');const c=await context(tx,u,id,'author');if(!live(c.p))throw conflict('Attachments are available while this publication is live.');await assertPostPublishable(tx,c.p);return u;});}
+ async function check(){return db.transaction(async tx=>{const u=await lockRoleManagement(tx,actor,'account.self');const c=await context(tx,u,id,'author');if(!u.emailVerified||!u.permissions.has((c.family+'.submit') as Permission))throw forbidden('Verified contributor access is required to attach update evidence.');if(!live(c.p))throw conflict('Attachments are available while this publication is live.');await assertPostPublishable(tx,c.p);return u;});}
  const u=await check();let name:string;
  try{name=decodeURIComponent(req.headers.get('x-file-name')||'');}catch{throw bad('Invalid filename.');}
  name=name.replace(/[\x00-\x1f\x7f/\\]/g,'_').slice(0,200);if(!name)throw bad('Choose a file.');

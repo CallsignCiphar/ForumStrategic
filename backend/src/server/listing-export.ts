@@ -1,3 +1,4 @@
+import {inboxLocationLabel} from '../../../shared/inbox-context';
 import {mediaLibrary} from './media-library';
 import {LIST_EXPORT_ROW_LIMIT,TablePageSize} from './list-controls';
 import {z} from 'zod';
@@ -37,7 +38,7 @@ function prepare(module:string,r:Row):Prepared{
  if(module==='tags')return {key,values:{tag:r.name,usage:r.contentCount,published:r.publishedCount}};
  if(module==='newsroom'){const location=r.location as {name?:string;countryName?:string}|null;return {key,values:{headline:r.headline,status:r.effectiveStatus,published:stamp(r.publishedAt||r.scheduledAt),location:[location?.countryName,location?.name,r.topicSlug].filter(Boolean).join(' / '),labels:[r.pinned?'Pinned':'',r.breakingUntil&&new Date(r.breakingUntil as string)>new Date()?'Breaking':''].filter(Boolean).join('; '),author:r.creatorName,reads:r.reads}};}
  if(module==='campaigns')return {key,values:{campaign:r.number+'\n'+r.name,brand:r.brand,status:r.status,placements:r.placements,window:stamp(r.startsAt)+' – '+stamp(r.endsAt),impressions:r.impressions,clicks:r.clicks,ctr:r.ctr}};
- return {key,values:{from:r.name+'\n'+r.email,source:r.source,subject:r.subject+'\n'+r.code,received:stamp(r.createdAt),status:r.status,assigned:r.assignedName||'Unassigned'}};
+ return {key,values:{from:r.name+'\n'+r.email,source:r.source,subject:r.subject+'\n'+r.code,received:stamp(r.createdAt),status:r.status,assigned:r.assignedName||'Unassigned',ip:r.ip||'Not available or expired',location:inboxLocationLabel(r)}};
 }
 async function rows(req:Request,user:AuthUser,module:string,p:URLSearchParams,all:boolean):Promise<Row[]>{
  if(['articles','reports','research'].includes(module)){p.set('family',module);return (await managedContent(user,p,all)).items as unknown as Row[];}
@@ -61,7 +62,7 @@ export async function exportListing(req:Request,input:z.infer<typeof ListingExpo
  if(![def.permission,...def.alternatePermissions||[]].some(p=>user.permissions.has(p as never)))throw forbidden();
  if(input.module==='campaigns'&&!user.permissions.has('ads.export'))throw forbidden();
  await limit('listing:export:'+user.id,30,3600);
- const query=new URLSearchParams(input.query),params=new URLSearchParams(),allowed=new Set([...def.filters,'page','pageSize','columns','view',...['articles','reports','research'].includes(input.module)?['family']:[]]);
+ const query=new URLSearchParams(input.query),params=new URLSearchParams(),allowed=new Set([...def.filters,...def.transientFilters||[],'page','pageSize','columns','view',...['articles','reports','research'].includes(input.module)?['family']:[]]);
  for(const [key,value] of query){if(!allowed.has(key))throw bad('This filter is not supported.');if(!['columns','view','family'].includes(key))params.append(key,value);}
  // Every export uses listing pagination, including role directories that also serve unpaginated pickers.
  params.set('pageSize',String(TablePageSize.parse(params.get('pageSize')??undefined)));

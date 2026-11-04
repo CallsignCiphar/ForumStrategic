@@ -14,6 +14,14 @@ const time=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'nu
 type Card=Omit<PublicShareCard,'revision'>;
 function versioned(card:Card,version=''):PublicShareCard{return {...card,revision:createHash('sha256').update(JSON.stringify([card,version])).digest('hex').slice(0,24)};}
 export async function publicShareCard(kind:ShareCardKind,slug:string):Promise<PublicShareCard>{
+ if(kind==='gallery'){
+  const {galleryPage}=await import('./gallery-public'),{photo:p}=await galleryPage(slug);
+  return versioned({kind,slug:p.slug,title:p.metaTitle||p.title,description:plainSummary(p.metaDescription||p.caption).slice(0,160),kicker:'GALLERY · '+p.category.name.toUpperCase(),meta:p.photographer.name,image:{url:p.images.thumb1200||p.images.display,width:Math.min(1200,p.originalWidth),height:Math.round(Math.min(1200,p.originalWidth)*p.originalHeight/p.originalWidth),alt:p.alt},override:null,canonicalPath:'/gallery/'+p.slug,authors:[p.photographer.name],publishedAt:p.publishedAt,section:p.category.name});
+ }
+ if(kind==='photographer'){
+  const {galleryPhotographer}=await import('./gallery-public'),p=await galleryPhotographer(slug);
+  return versioned({kind,slug:p.slug,title:p.name,description:plainSummary(p.bio||'Original photographs by '+p.name+' for Pakistan Strategic Forum.').slice(0,160),kicker:'PSF PHOTOGRAPHER',meta:p.counts.photos+' published photographs',image:p.photo?{url:p.photo,width:400,height:400,alt:p.name}:null,override:null,canonicalPath:'/photographers/'+p.slug,authors:[p.name]});
+ }
  if(kind==='author'){
   const p=await publicAuthor(slug,new URLSearchParams());
   return versioned({kind,slug:p.slug,title:p.name,description:plainSummary(p.bio||`Reporting and analysis by ${p.name} for Pakistan Strategic Forum.`).slice(0,160),kicker:'PSF CONTRIBUTORS',meta:[p.title,p.affiliation].filter(Boolean).join(' · '),image:p.photo?{...p.photo,width:400,height:400}:null,override:null,canonicalPath:'/authors/'+p.slug,authors:[p.name]});

@@ -30,6 +30,7 @@ export async function privateDocumentPreview(req:Request,id:string,page:number){
   const fresh=await requireUser(req),current=await authorizedFile(fresh,id);
   if(current.file.purpose!==file.purpose||current.file.status!=='ready'||current.file.storageKey!==file.storageKey||current.file.mime!==file.mime)throw notFound();
   if(file.purpose==='application_id')await audit(req,fresh,"document.identity_previewed",{type:"private_file",id},undefined,{page});
+  if(file.purpose==='application_response')await audit(req,fresh,"document.application_reply_previewed",{type:"private_file",id},undefined,{page});
   return new Response(new Uint8Array(output),{headers:{'Content-Type':'image/png','Content-Length':String(output.length),'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','Content-Security-Policy':"sandbox; default-src 'none'",'Cross-Origin-Resource-Policy':'same-origin','Referrer-Policy':'no-referrer','X-Robots-Tag':'noindex, noarchive','Content-Disposition':'inline; filename="document-preview.png"'}});
  }finally{active--;}
 }

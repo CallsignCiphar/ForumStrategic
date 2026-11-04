@@ -1,0 +1,44 @@
+{
+  "observedAt": "2026-11-04T02:03:09.639602+00:00",
+  "passed": true,
+  "environment": "owned isolated optimized local QA only",
+  "productionChanged": false,
+  "stagingChanged": false,
+  "indexing": false,
+  "authority": "Native read-only history of an explicitly ended owned disposable fixture",
+  "verified": [
+    "Country, region, level, start, review due, last reviewed and ended timestamps remain readable in PKT",
+    "Actual linked original archive article title/date and safe public URL retained",
+    "Zero editable input/select/textarea fields and no save action",
+    "375px full-width editor and480px tablet/desktop editor; no internal horizontal overflow",
+    "Forward/backward keyboard wrapping and Escape restore the exact history trigger",
+    "Final375px Close action measures341x48px with bottom827px inside the844px viewport",
+    "Only the owned ended fixture removed; original421 articles/cards/module/globe settings unchanged"
+  ],
+  "screens": [
+    {
+      "file": "admin-globe-history-detail-375.jpg",
+      "mimeType": "image/jpeg",
+      "width": 375,
+      "height": 844,
+      "sha256": "5768ace5844b742c999fa067c86ef55faa390954c155be00b0e20900adaea096"
+    },
+    {
+      "file": "admin-globe-history-detail-768.jpg",
+      "mimeType": "image/jpeg",
+      "width": 768,
+      "height": 1024,
+      "sha256": "6fb1d992182169a6e66e62bd6dd8bc5c5ec9ad5dd966be980d170e05521240a2"
+    },
+    {
+      "file": "admin-globe-history-detail-1440.jpg",
+      "mimeType": "image/jpeg",
+      "width": 1440,
+      "height": 1000,
+      "sha256": "17ac2717aef80af6bf60c44e7017ba39b2516eb8ac3a229cd9f4324db15837dd"
+    }
+  ],
+  "limits": [
+    "Scoped history metadata/link/focus/layout checks; complete coverage-health/settings/source/state/assistive variants remain open."
+  ]
+}

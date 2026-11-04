@@ -1,3 +1,5 @@
+import {NEWSROOM_TYPES} from '../../../shared/newsroom-types';
+import {newsroomSelections,newsroomBounds} from '../../../shared/newsroom-filters';
 import { and, asc, desc, eq, gt, gte, lt, isNotNull, ilike, inArray, isNull, lte, or, sql } from "drizzle-orm";
 import { z } from "zod";
 import type { NewsroomPost, NewsroomFeed } from "@psf/contracts";
@@ -11,6 +13,7 @@ import {publishNewsroomImage} from "./newsroom-media";
 import { revalidateSite } from "./revalidate";
 
 export const NewsroomInput = z.object({
+  type:z.enum(NEWSROOM_TYPES).optional(),
   slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/).min(3).max(160),
   headline: z.string().trim().min(10).max(110),
   summary: z.string().trim().max(10000).default(""),
@@ -60,15 +63,16 @@ export async function validateNewsroom(input: z.infer<typeof NewsroomInput>, pub
 }
 
 export const newsroomAuthorAvailable = () => sql<boolean>`not exists (select 1 from ${schema.users} where ${schema.users.id} = ${schema.newsroomPosts.createdBy} and ${schema.users.status} = 'banned')`;
-export const newsroomVisible = (now: Date) => and(isNull(schema.newsroomPosts.deletedAt),
+export const newsroomVisible = (now: Date) => and(eq(schema.newsroomPosts.active,true),isNull(schema.newsroomPosts.purgedAt),isNull(schema.newsroomPosts.deletedAt),
   eq(schema.newsroomPosts.status, "published"), lte(schema.newsroomPosts.publishedAt, now), newsroomAuthorAvailable());
 
 /** Public availability only; no private title, author identity or moderation reason. */
 export async function newsroomAvailability(slug:string,now=new Date()){
- const [row]=await db.select({status:schema.newsroomPosts.status,publishedAt:schema.newsroomPosts.publishedAt,deletedAt:schema.newsroomPosts.deletedAt,authorAvailable:newsroomAuthorAvailable()}).from(schema.newsroomPosts).where(eq(schema.newsroomPosts.slug,slug)).limit(1);
+ const [row]=await db.select({status:schema.newsroomPosts.status,active:schema.newsroomPosts.active,publishedAt:schema.newsroomPosts.publishedAt,deletedAt:schema.newsroomPosts.deletedAt,authorAvailable:newsroomAuthorAvailable()}).from(schema.newsroomPosts).where(eq(schema.newsroomPosts.slug,slug)).limit(1);
  if(!row)return "unknown";
  const wasPublic=!!row.publishedAt&&row.publishedAt<=now;
  if(wasPublic&&(row.deletedAt||row.status!=="published"||!row.authorAvailable))return "gone";
+ if(row.active===false)return "hidden";
  return wasPublic&&row.status==="published"&&row.authorAvailable?"available":"hidden";
 }
 
@@ -83,7 +87,7 @@ export async function newsroomPublic(rows: Row[], now: Date): Promise<NewsroomPo
   const taxonomy=await taxonomySnapshot();
   return rows.map((r) => {
     const l = r.locationId ? locs.get(r.locationId) : null;
-    return { id: r.id, slug: r.slug, headline: r.headline, summary: publicNewsroomSummary(r),
+    return { id: r.id, slug: r.slug,type:r.type as typeof NEWSROOM_TYPES[number], headline: r.headline, summary: publicNewsroomSummary(r),
       publishedAt: (r.publishedAt ?? r.scheduledAt ?? r.createdAt).toISOString(), updatedAt: r.updatedAt.toISOString(),
       breaking: !!r.breakingUntil && r.breakingUntil > now, pinned: isNewsroomPinned(r,now),
       location: l ? [...new Set([l.name, l.countryName].filter(Boolean))].join(", ") : null,
@@ -99,31 +103,24 @@ export async function listNewsroom(p: URLSearchParams): Promise<NewsroomFeed> {
   const size = Math.max(1, Math.min(50, Math.floor(Number(p.get("pageSize"))) || 20));
   const page = Math.max(1, Math.min(10000, Math.floor(Number(p.get("page"))) || 1));
   const q = p.get("q")?.slice(0, 100).trim();
-  const region = p.get("region") || "", country = (p.get("country") || "").toUpperCase();
-  const range = p.get("range") || (p.has("from") || p.has("to") ? "custom" : "all");
-  if (!["all", "today", "7", "30", "custom"].includes(range)) throw bad("Choose a valid date range.", "range");
-  if (country && !/^[A-Z]{2}$/.test(country)) throw bad("Choose a valid country.", "country");
-  if (region && !/^[a-z]+(?:-[a-z]+)*$/.test(region)) throw bad("Choose a valid region.", "region");
-  const dayStart=new Date(new Date(now.getTime()+5*3600000).toISOString().slice(0,10)+"T00:00:00+05:00");
-  let from: Date | undefined, to: Date | undefined;
-  if (range === "custom") {
-    const start = p.get("from") || "", end = p.get("to") || "";
-    if (!z.iso.date().safeParse(start).success || !z.iso.date().safeParse(end).success) throw bad("Choose both dates for a custom range.", "from");
-    if (start > end) throw bad("The end date must be on or after the start date.", "to");
-    from = new Date(start + "T00:00:00+05:00");
-    to = new Date(new Date(end + "T00:00:00+05:00").getTime() + 86400000);
-  } else if (range !== "all") {
-    from = new Date(dayStart.getTime() - (range === "today" ? 0 : Number(range) - 1) * 86400000);
-  }
-  const taxonomy=await taxonomySnapshot(),topic=p.get("topic"),target=topic?taxonomy.resolve("/topics/"+topic):null;
-  const topicSlugs=target?taxonomy.aliases.filter(a=>/^\/topics\/[^/]+$/.test(a.path)&&taxonomy.canonical(a.categoryId)?.id===target.id).map(a=>a.path.slice(8)):[];
+  if(p.toString().length>8000)throw bad('Too many selected filters.');
+  const regionsSelected=newsroomSelections(p,'region'),countriesSelected=newsroomSelections(p,'country').map(v=>v.toUpperCase()),topicsSelected=newsroomSelections(p,'topic'),types=newsroomSelections(p,'type');
+  const bounds=newsroomBounds({range:p.get('range')||undefined,from:p.get('from')||undefined,to:p.get('to')||undefined},now);
+  if(bounds.error)throw bad(bounds.error,bounds.field);const {from,to,dayStart}=bounds;
+  if(countriesSelected.some(v=>!/^([A-Z]{2})$/.test(v)))throw bad('Choose valid countries.','country');
+  if(regionsSelected.some(v=>!/^([a-z]+(?:-[a-z]+)*)$/.test(v)))throw bad('Choose valid regions.','region');
+  if(types.some(v=>!(NEWSROOM_TYPES as readonly string[]).includes(v)))throw bad('Choose a valid update type.','type');
+  if(topicsSelected.some(v=>!/^([a-z0-9]+(?:-[a-z0-9]+)*)$/.test(v)))throw bad('Choose valid topics.','topic');
+  const taxonomy=await taxonomySnapshot(),targets=topicsSelected.map(t=>taxonomy.resolve('/topics/'+t)).filter(t=>t?.kind==='topic');
+  const topicSlugs=taxonomy.aliases.filter(a=>/^\/topics\/[^/]+$/.test(a.path)&&targets.some(t=>taxonomy.canonical(a.categoryId)?.id===t!.id)).map(a=>a.path.slice(8));
   const where = and(newsroomVisible(now),
     p.get("active") === "true" ? or(isNull(schema.newsroomPosts.expiresAt), gt(schema.newsroomPosts.expiresAt, now)) : undefined,
-    topic ? (topicSlugs.length?inArray(schema.newsroomPosts.topicSlug,topicSlugs):sql`false`) : undefined,
+    topicsSelected.length ? (topicSlugs.length?inArray(schema.newsroomPosts.topicSlug,topicSlugs):sql`false`) : undefined,
     p.get("location") ? eq(schema.newsroomPosts.locationId, p.get("location")!) : undefined,
     p.get("exclude") ? sql`${schema.newsroomPosts.slug} <> ${p.get("exclude")!.slice(0,160)}` : undefined,
-    region ? eq(schema.locations.region, region) : undefined,
-    country ? eq(schema.locations.countryCode, country) : undefined,
+    regionsSelected.length ? inArray(schema.locations.region, regionsSelected) : undefined,
+    countriesSelected.length ? inArray(schema.locations.countryCode, countriesSelected) : undefined,
+    types.length ? inArray(schema.newsroomPosts.type,types) : undefined,
     from ? gte(schema.newsroomPosts.publishedAt, from) : undefined,
     to ? lt(schema.newsroomPosts.publishedAt, to) : undefined,
     p.get("breaking") === "true" ? gt(schema.newsroomPosts.breakingUntil, now) : undefined,

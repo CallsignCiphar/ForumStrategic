@@ -1,0 +1,74 @@
+{
+  "observedAt": "2026-11-04T02:03:09.639602+00:00",
+  "passed": true,
+  "environment": "owned isolated optimized local QA only",
+  "productionChanged": false,
+  "stagingChanged": false,
+  "indexing": false,
+  "authority": "Actual native date-only input, explicit Apply/Save, loaded results and full reload observations",
+  "verified": [
+    "Reproduced Overview and Analytics stale dependent minimums despite changed visible dates",
+    "Reproduced report date-only Save losing the value on full reload",
+    "Overview chart and geography apply2020-01-02 through2020-01-05 after the fix",
+    "Analytics URL and returned period apply2020-01-02 through2020-01-05 after the fix",
+    "Blank required and reversed ranges remain invalid",
+    "Owned report date2020-01-03 persists through Save/full reload; clearing also persists and restores its original empty field",
+    "Overview and Analytics375/768/1440 samples have no document overflow; phone Apply dates is48px high",
+    "Archive/card/module/globe fingerprints compare unchanged after fixture cleanup"
+  ],
+  "screens": [
+    {
+      "file": "report-event-date-375.jpg",
+      "mimeType": "image/jpeg",
+      "width": 375,
+      "height": 844,
+      "sha256": "3d83b6c622d69f9af02d506f6877da881fd8cf6e265f25cbae0f15eaeafbb1e8"
+    },
+    {
+      "file": "overview-dates-375.jpg",
+      "mimeType": "image/jpeg",
+      "width": 375,
+      "height": 844,
+      "sha256": "e64f6b822fc538f718e59d34964d789350adcad00d28e347698db849c6cc1e44"
+    },
+    {
+      "file": "overview-dates-768.jpg",
+      "mimeType": "image/jpeg",
+      "width": 768,
+      "height": 1024,
+      "sha256": "21233ae8c7ff099b17023edc9e5dc2858b04d09db69654af11e73ce07ba07359"
+    },
+    {
+      "file": "overview-dates-1440.jpg",
+      "mimeType": "image/jpeg",
+      "width": 1440,
+      "height": 1000,
+      "sha256": "9fd25193bc920ee99500ee08d24a7d5ebed449934759cef5465f4c2813cbbc55"
+    },
+    {
+      "file": "analytics-dates-375.jpg",
+      "mimeType": "image/jpeg",
+      "width": 375,
+      "height": 844,
+      "sha256": "e5cfd83d36c1e579ab211826cd0421468fdbf21a254026aa9e8a7bee6f8c84a9"
+    },
+    {
+      "file": "analytics-dates-768.jpg",
+      "mimeType": "image/jpeg",
+      "width": 768,
+      "height": 1024,
+      "sha256": "1739ca74c9132d050791aea67968504f02722fc493eed9ed7069f7ae32672aca"
+    },
+    {
+      "file": "analytics-dates-1440.jpg",
+      "mimeType": "image/jpeg",
+      "width": 1440,
+      "height": 1000,
+      "sha256": "d869c8563a22ccd9c5c96c8bcda165273caf025a996e3fc5ea14b95da0c5a9dc"
+    }
+  ],
+  "limits": [
+    "Report event-date correction is repeated natively at375px; earlier authoring samples retain their own scope/dates.",
+    "Not every date control, analytics data/export/source variant, assistive/cross-browser/performance/current-sourceCI or staging acceptance."
+  ]
+}

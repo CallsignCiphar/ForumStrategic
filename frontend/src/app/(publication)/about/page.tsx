@@ -1,4 +1,4 @@
-import {AboutPage} from '@/components/info/InstitutionalPages';
+import {AboutPage} from '@/components/info/AboutPage';
 import {pageMetadata} from '@/lib/page-content';
 import {JsonLd} from '@/components/JsonLd';
 import {breadcrumbSchema,graph} from '@/lib/schema';

@@ -1,0 +1,25 @@
+{
+  "observedAt": "2026-11-04T13:27:40.731Z",
+  "passed": true,
+  "authority": "Actual registered local scheduler/database row through the existing operationsStatus projector; anonymous private-health HTTP404/no-store/noindex verified separately",
+  "environment": "Owned loopback QA only",
+  "job": {
+    "key": "monthly_read_summaries",
+    "label": "Monthly contributor reads",
+    "required": true,
+    "state": "healthy",
+    "intervalSeconds": 300,
+    "startedAt": "2026-11-04T13:23:50.185Z",
+    "heartbeatAt": "2026-11-04T13:23:50.193Z",
+    "succeededAt": "2026-11-04T13:23:50.193Z",
+    "consecutiveFailures": 0,
+    "durationMs": 9
+  },
+  "limits": [
+    "Current named local worker state only; other worker/queue health is not reclassified. Authenticated health transport is not verified because no OPS_HEALTH_TOKEN is configured in this private QA runtime.",
+    "No staging/production worker, monitor, health credential or external collector is provisioned by this test."
+  ],
+  "productionChanged": false,
+  "stagingChanged": false,
+  "indexing": false
+}

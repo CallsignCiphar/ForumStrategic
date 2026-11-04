@@ -23,5 +23,5 @@ export async function browseQuery(p:URLSearchParams,search=false){
  const classified=taxonomy.classification(rawTopic,rawSub),topic=rawTopic?classified.slug:"",subtopic=rawSub?classified.subtopic?.slug||"":"";
  const target=category&&(kind==="report"||kind==="research")?taxonomy.section(kind,category):null;
  if(category&&!target)throw bad("Choose a category for this collection.","category");
- return {now,q,kind,type,institution,country,year,range,tags,rawTag,tag,author,sort,from,to,taxonomy,topic,subtopic,target,category};
+ return {now,q,kind,type:taxonomy.labelName(type),institution,country,year,range,tags,rawTag,tag,author,sort,from,to,taxonomy,topic,subtopic,target,category};
 }

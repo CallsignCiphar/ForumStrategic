@@ -1,0 +1,37 @@
+{
+  "observedAt": "2026-11-04T23:10:05.066Z",
+  "environment": "separate-loopback-QA",
+  "passed": true,
+  "checks": 251,
+  "archiveRowsUnchanged": 421,
+  "cardsFingerprintUnchanged": true,
+  "coverage": [
+    "real scanned DOCX manuscript plus PNG/JPEG ethics letters accepted; Office author metadata and image EXIF stripped from viewing copies",
+    "new-model funding blank accepted and six keywords accepted; seven keywords denied without rewriting legacy rules",
+    "full real-scanned new-model create-submit-screen-two-slots-revisions-resubmit-previous-round-independent-approval cycle",
+    "human-participant ethics required, wrong-purpose and six supplements denied",
+    "PDF-only response cannot satisfy new-model written revision requirement; optional response PDF reaches eligible reviewers without ethics identity data",
+    "real scanned PDF upload and stripped author metadata; protected manuscript/ethics/annotation read projections",
+    "all six research document purposes reject over10MB bytes",
+    "off-module author/reviewer uploads rejected before storage",
+    "typed reviewer grant removal immediately blocks metadata, content and rendered-page downloads",
+    "annotation remains private until the review is submitted",
+    "default-off research; real saved toggle and current queries",
+    "Super Admin-only role viewing/manage grant denial",
+    "new draft model and two typed slots; slot/role/conflict denial",
+    "fresh typed-role revocation",
+    "assigned reviewer sees professional author identity only",
+    "authors see slot labels without reviewer identity/confidential feedback",
+    "legacy manuscript identity remains hidden; actual legacy draft submission retains eight-keyword/funding/anonymisation rules",
+    "independent final approval preserved",
+    "guarded decline undo and replaced-slot denial",
+    "warmed public search/home/discovery/navigation immediately hide disabled research",
+    "signup and private contributor/reviewer routes close while administration remains",
+    "all421 original article rows unchanged"
+  ],
+  "limits": [
+    "Early privacy fixtures simulate pre-existing screened/published state; the additional full manuscript reaches approved through real scanned uploads and actual workflow APIs. No final public publication, native legal-agreement or provider acceptance is claimed."
+  ],
+  "productionChanged": false,
+  "stagingChanged": false
+}

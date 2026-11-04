@@ -1,0 +1,16 @@
+{
+  "observedAt": "2026-11-03T12:03:13.744Z",
+  "passed": true,
+  "checks": 57,
+  "scope": "Fixed-origin, redirect-free, byte/time-bounded provider validation with explicit simulated responses; no external account verification",
+  "externalNetwork": false,
+  "verified": [
+    "YouTube channel identity and key in header",
+    "GA format-only status is never credential verification",
+    "Brevo numeric list and Mailchimp data-centre/audience identity",
+    "Cloudflare active-zone and exact challenge hostname/action",
+    "Wrong credentials, malformed, redirects, oversized bodies and upstream failures do not leak provider response bodies"
+  ],
+  "productionChanged": false,
+  "stagingChanged": false
+}

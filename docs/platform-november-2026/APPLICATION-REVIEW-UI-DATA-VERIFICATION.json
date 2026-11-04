@@ -1,0 +1,28 @@
+{
+  "observedAt": "2026-11-04T12:56:22.745Z",
+  "passed": true,
+  "authority": "Owned native fixture cleanup comparisons plus independent original28-table and accepted-policy/page fingerprints after the final90-check optimized regression",
+  "checks": {
+    "ownedApplicantAndCredentialCleaned": true,
+    "originalApplicationsUnchanged": true,
+    "noRoleGrantedDuringReopen": true,
+    "historicalTermsVersionBeforeCleanup": "2026-11-03-exports",
+    "agreementVersionBeforeCleanup": "2026-11-03",
+    "attemptBeforeCleanup": 1,
+    "draftVersionBeforeCleanup": 4,
+    "protectedDurableTables": 28,
+    "approvedPrivacyVersion": "2026-11-04-applications",
+    "originalAcceptedVersionsUnchanged": true
+  },
+  "supportingEvidence": [
+    "APPLICATION-REAPPLICATION-DATA-VERIFICATION.json",
+    "APPLICATION-PRIVACY-DATA-VERIFICATION.json",
+    "APPLICATION-REVIEW-UI-HTTP-VERIFICATION.json"
+  ],
+  "limits": [
+    "Owned local QA only; no fresh remote backup/health/production preservation claim. Immutable test audit records remain."
+  ],
+  "productionChanged": false,
+  "stagingChanged": false,
+  "indexing": false
+}

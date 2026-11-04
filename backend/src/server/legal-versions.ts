@@ -12,9 +12,9 @@ export async function currentLegalVersions(reader:Pick<typeof db,'select'>=db):P
  return{terms:v('terms')||v('privacy')?TERMS_VERSION+'.t'+v('terms')+'.p'+v('privacy'):TERMS_VERSION,privacy:v('privacy')?TERMS_VERSION+'.p'+v('privacy'):TERMS_VERSION,agreement:v('contributor-agreement')?CONTRIBUTOR_AGREEMENT_VERSION+'.r'+v('contributor-agreement'):CONTRIBUTOR_AGREEMENT_VERSION};
 }
 /** Serialize acceptance with policy publication. Legacy clients work only for unchanged baselines. */
-export async function checkLegalAcceptance(tx:Tx,provided:LegalVersionSet|undefined,mode:'account'|'agreement'|'privacy'){
+export async function checkLegalAcceptance(tx:Tx,provided:LegalVersionSet|undefined,mode:'account'|'agreement'|'privacy'|'terms_privacy'){
  await tx.execute(sql`select pg_advisory_xact_lock_shared(hashtext('psf-legal-publication'))`);
- const current=await currentLegalVersions(tx),keys: (keyof LegalVersionSet)[]=mode==='account'?['terms','privacy','agreement']:[mode];
+ const current=await currentLegalVersions(tx),keys: (keyof LegalVersionSet)[]=mode==='account'?['terms','privacy','agreement']:mode==='terms_privacy'?['terms','privacy']:[mode];
  if(keys.some(key=>(provided?.[key]??baseline[key])!==current[key]))throw conflict('The policies have changed. Review the current policies and confirm again.','legalVersions');
  return current;
 }

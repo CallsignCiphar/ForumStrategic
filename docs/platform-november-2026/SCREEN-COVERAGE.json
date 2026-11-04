@@ -1,0 +1,3517 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "b7aae12a635004f3c5317d60d24509384bb4bf3a",
+  "sourceRole": "UI/state reference only; prototype status/role/query params are never authorization.",
+  "sourceScreens": 112,
+  "sourceVariants": 161,
+  "currentPageTemplates": 110,
+  "items": [
+    {
+      "id": "SCREEN-001",
+      "group": "public",
+      "title": "Home",
+      "sourcePath": "/",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/"
+        },
+        {
+          "label": "Ads off",
+          "path": "/?ads=off"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/",
+        "file": "frontend/src/app/(publication)/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "verified-local-scoped",
+      "visualStatus": "partial",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "UI-CLEANUP-VERIFICATION.json",
+        "PUBLIC-SHELL-NATIVE-VERIFICATION.json",
+        "NEWSROOM-CLICK-NATIVE-VERIFICATION.json",
+        "GALLERY-NATIVE-VERIFICATION.json",
+        "COVERAGE-NATIVE-VERIFICATION.json",
+        "PUBLIC-PAYLOAD-VERIFICATION.json"
+      ],
+      "limitations": [
+        "Sampled local source/layout/interaction verification only. All source/ads/module/status/error/accessibility/cross-browser/performance variants, exact-source CI and staging acceptance remain separate."
+      ]
+    },
+    {
+      "id": "SCREEN-002",
+      "group": "public",
+      "title": "About us",
+      "sourcePath": "/about",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/about"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/about",
+        "file": "frontend/src/app/(publication)/about/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "verified-local-scoped",
+      "visualStatus": "verified-local-scoped",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "INSTITUTIONAL-API-VERIFICATION.json",
+        "INSTITUTIONAL-NATIVE-VERIFICATION.json"
+      ],
+      "limitations": [
+        "Source About/block composition, compatibility and375/768/1440 native samples verified locally; full role/state/device/performance/current-source CI/staging acceptance remains separate."
+      ]
+    },
+    {
+      "id": "SCREEN-003",
+      "group": "public",
+      "title": "Newsroom",
+      "sourcePath": "/newsroom",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/newsroom"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/newsroom",
+        "file": "frontend/src/app/(publication)/newsroom/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "partial",
+      "visualStatus": "partial",
+      "browserStatus": "partial",
+      "evidence": [
+        "PUBLIC-BROWSING-API-VERIFICATION.json",
+        "PUBLIC-ROUTES-VERIFICATION.json",
+        "Private local-screens:375/768/1440 correction/guide/video-empty captures; not staging acceptance.",
+        "NEWSROOM-ADVERTISING-NATIVE-VERIFICATION.json",
+        "NEWSROOM-API-VERIFICATION.json"
+      ]
+    },
+    {
+      "id": "SCREEN-004",
+      "group": "public",
+      "title": "Newsroom post",
+      "sourcePath": "/newsroom/n6",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/newsroom/n6"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/newsroom/[slug]",
+        "file": "frontend/src/app/(publication)/newsroom/[slug]/page.tsx"
+      },
+      "candidateIsVerified": false,
+      "implementationStatus": "pending",
+      "apiStatus": "pending",
+      "visualStatus": "pending",
+      "browserStatus": "pending",
+      "evidence": []
+    },
+    {
+      "id": "SCREEN-005",
+      "group": "public",
+      "title": "Topics hub",
+      "sourcePath": "/topics",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/topics"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/topics",
+        "file": "frontend/src/app/(publication)/topics/page.tsx"
+      },
+      "candidateIsVerified": false,
+      "implementationStatus": "pending",
+      "apiStatus": "pending",
+      "visualStatus": "pending",
+      "browserStatus": "pending",
+      "evidence": []
+    },
+    {
+      "id": "SCREEN-006",
+      "group": "public",
+      "title": "Topic page",
+      "sourcePath": "/topics/defence",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/topics/defence"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/topics/[topic]",
+        "file": "frontend/src/app/(publication)/topics/[topic]/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "verified-local-scoped",
+      "visualStatus": "verified-local-scoped",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "TAXONOMY-NATIVE-VERIFICATION.json",
+        "TAXONOMY-API-REGRESSION.json",
+        "CONTENT-LABELS-API-VERIFICATION.json",
+        "TOPIC-ARTWORK-VERIFICATION.json"
+      ]
+    },
+    {
+      "id": "SCREEN-007",
+      "group": "public",
+      "title": "Subtopic page",
+      "sourcePath": "/topics/defence/air",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/topics/defence/air"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/topics/[topic]/[sub]",
+        "file": "frontend/src/app/(publication)/topics/[topic]/[sub]/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "verified-local-scoped",
+      "visualStatus": "partial",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "TAXONOMY-NATIVE-VERIFICATION.json",
+        "TAXONOMY-API-REGRESSION.json",
+        "CONTENT-LABELS-API-VERIFICATION.json",
+        "TOPIC-ARTWORK-VERIFICATION.json"
+      ]
+    },
+    {
+      "id": "SCREEN-008",
+      "group": "public",
+      "title": "Article page",
+      "sourcePath": "/articles/air-defence-in-depth",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/articles/air-defence-in-depth"
+        },
+        {
+          "label": "Corrected",
+          "path": "/articles/air-defence-in-depth?state=correction"
+        },
+        {
+          "label": "Archive",
+          "path": "/articles/air-defence-in-depth?state=archive"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/articles/[slug]",
+        "file": "frontend/src/app/(publication)/articles/[slug]/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "verified-local-scoped",
+      "visualStatus": "partial",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "ARTICLE-READER-CONTRACT.md",
+        "ARTICLE-READER-HTTP-VERIFICATION.json",
+        "ARTICLE-READER-NATIVE-VERIFICATION.json",
+        "BUILD-CONSISTENCY.json",
+        "LOCAL-TEST-SUITE-VERIFICATION.json"
+      ],
+      "limitations": [
+        "Default archive articles are sampled; real corrected/retracted/research/report/editorial-preview variants still need current populated native acceptance. Query-string mock states never authorize or create those records.",
+        "Native print-preview and saved PDF acceptance are unverified; no print/save was submitted. Current print selectors were corrected in source only.",
+        "Earlier qualified frames precede the latest isolated spacing/footer changes; final follow-ups prove those specific changes, not a complete post-build rerun at every size.",
+        "No physical-device, complete assistive/browser/role/provider/current-source CI or staging acceptance. No external messages, original article/card/account edits or production changes."
+      ]
+    },
+    {
+      "id": "SCREEN-009",
+      "group": "public",
+      "title": "Reports hub",
+      "sourcePath": "/reports",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/reports"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/reports",
+        "file": "frontend/src/app/(publication)/reports/page.tsx"
+      },
+      "candidateIsVerified": false,
+      "implementationStatus": "pending",
+      "apiStatus": "pending",
+      "visualStatus": "pending",
+      "browserStatus": "pending",
+      "evidence": []
+    },
+    {
+      "id": "SCREEN-010",
+      "group": "public",
+      "title": "Report category",
+      "sourcePath": "/reports/category/conference",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/reports/category/conference"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/reports/category/[...category]",
+        "file": "frontend/src/app/(publication)/reports/category/[...category]/page.tsx"
+      },
+      "candidateIsVerified": false,
+      "implementationStatus": "pending",
+      "apiStatus": "pending",
+      "visualStatus": "pending",
+      "browserStatus": "pending",
+      "evidence": []
+    },
+    {
+      "id": "SCREEN-011",
+      "group": "public",
+      "title": "Report page",
+      "sourcePath": "/reports/south-asia-security-2027",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/reports/south-asia-security-2027"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/reports/[slug]",
+        "file": "frontend/src/app/(publication)/reports/[slug]/page.tsx"
+      },
+      "candidateIsVerified": false,
+      "implementationStatus": "pending",
+      "apiStatus": "pending",
+      "visualStatus": "pending",
+      "browserStatus": "pending",
+      "evidence": []
+    },
+    {
+      "id": "SCREEN-012",
+      "group": "public",
+      "title": "Research hub",
+      "sourcePath": "/research",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/research"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/research",
+        "file": "frontend/src/app/(publication)/research/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "pending",
+      "visualStatus": "partial",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "ROLE-SCREEN-BROWSER-VERIFICATION.json",
+        "ROLE-SCREEN-DATA-VERIFICATION.json",
+        "ROLE-RESEARCH-DATA-VERIFICATION.json"
+      ],
+      "limitations": [
+        "Actual loaded local route/role and responsive sweep only; captured existing/empty states and explicitly qualified contact-sheet review do not accept all populated/state/component/device/assistive/provider/current-source CI/staging variants."
+      ]
+    },
+    {
+      "id": "SCREEN-013",
+      "group": "public",
+      "title": "All research",
+      "sourcePath": "/research/all",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/research/all"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/research/papers",
+        "file": "frontend/src/app/(publication)/research/[slug]/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "pending",
+      "visualStatus": "partial",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "ROLE-SCREEN-BROWSER-VERIFICATION.json",
+        "ROLE-SCREEN-DATA-VERIFICATION.json",
+        "ROLE-RESEARCH-DATA-VERIFICATION.json"
+      ],
+      "limitations": [
+        "Actual loaded local route/role and responsive sweep only; captured existing/empty states and explicitly qualified contact-sheet review do not accept all populated/state/component/device/assistive/provider/current-source CI/staging variants."
+      ]
+    },
+    {
+      "id": "SCREEN-014",
+      "group": "public",
+      "title": "Submit a paper",
+      "sourcePath": "/research/submit",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/research/submit"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/research/submit",
+        "file": "frontend/src/app/(publication)/research/submit/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "pending",
+      "visualStatus": "partial",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "ROLE-SCREEN-BROWSER-VERIFICATION.json",
+        "ROLE-SCREEN-DATA-VERIFICATION.json",
+        "ROLE-RESEARCH-DATA-VERIFICATION.json"
+      ],
+      "limitations": [
+        "Actual loaded local route/role and responsive sweep only; captured existing/empty states and explicitly qualified contact-sheet review do not accept all populated/state/component/device/assistive/provider/current-source CI/staging variants."
+      ]
+    },
+    {
+      "id": "SCREEN-015",
+      "group": "public",
+      "title": "Research paper",
+      "sourcePath": "/research/deterrence-hypersonics",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/research/deterrence-hypersonics"
+        },
+        {
+          "label": "Retracted",
+          "path": "/research/deterrence-hypersonics?state=retracted"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/research/[slug]",
+        "file": "frontend/src/app/(publication)/research/[slug]/page.tsx"
+      },
+      "candidateIsVerified": false,
+      "implementationStatus": "pending",
+      "apiStatus": "pending",
+      "visualStatus": "pending",
+      "browserStatus": "pending",
+      "evidence": []
+    },
+    {
+      "id": "SCREEN-016",
+      "group": "public",
+      "title": "Global Watch",
+      "sourcePath": "/global-watch",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/global-watch"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/global-watch",
+        "file": "frontend/src/app/(publication)/global-watch/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "verified-local-scoped",
+      "visualStatus": "partial",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "COVERAGE-PUBLISH-LIFECYCLE.json",
+        "COVERAGE-NATIVE-VERIFICATION.json",
+        "PUBLIC-PAYLOAD-VERIFICATION.json",
+        "GLOBE-STATUS-API-VERIFICATION.json",
+        "GLOBE-STATUS-GROUPING-VERIFICATION.json"
+      ],
+      "limitations": [
+        "Sampled local source/layout/interaction verification only. All source/ads/module/status/error/accessibility/cross-browser/performance variants, exact-source CI and staging acceptance remain separate."
+      ]
+    },
+    {
+      "id": "SCREEN-017",
+      "group": "public",
+      "title": "Gallery",
+      "sourcePath": "/gallery",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/gallery"
+        },
+        {
+          "label": "Sea filter",
+          "path": "/gallery?category=sea"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/gallery",
+        "file": "frontend/src/app/(publication)/gallery/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "verified-local-scoped",
+      "visualStatus": "partial",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "GALLERY-API-VERIFICATION.json",
+        "GALLERY-NATIVE-VERIFICATION.json"
+      ],
+      "limitations": [
+        "Populated local375/768/1440 samples only; every source variant/permission/error/cross-browser/accessibility/performance and exact-source CI/staging acceptance remain separate."
+      ]
+    },
+    {
+      "id": "SCREEN-018",
+      "group": "public",
+      "title": "Gallery photo page",
+      "sourcePath": "/gallery/jf17-dawn-patrol",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/gallery/jf17-dawn-patrol"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/gallery/[slug]",
+        "file": "frontend/src/app/(publication)/gallery/[slug]/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "verified-local-scoped",
+      "visualStatus": "partial",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "GALLERY-API-VERIFICATION.json",
+        "GALLERY-NATIVE-VERIFICATION.json"
+      ],
+      "limitations": [
+        "Populated local375/768/1440 samples only; every source variant/permission/error/cross-browser/accessibility/performance and exact-source CI/staging acceptance remain separate."
+      ]
+    },
+    {
+      "id": "SCREEN-019",
+      "group": "public",
+      "title": "Photographer profile",
+      "sourcePath": "/photographers/hamza-qureshi",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/photographers/hamza-qureshi"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/photographers/[slug]",
+        "file": "frontend/src/app/(publication)/photographers/[slug]/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "verified-local-scoped",
+      "visualStatus": "partial",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "GALLERY-API-VERIFICATION.json",
+        "GALLERY-NATIVE-VERIFICATION.json"
+      ],
+      "limitations": [
+        "Populated local375/768/1440 samples only; every source variant/permission/error/cross-browser/accessibility/performance and exact-source CI/staging acceptance remain separate."
+      ]
+    },
+    {
+      "id": "SCREEN-020",
+      "group": "public",
+      "title": "Author page",
+      "sourcePath": "/authors/sara-haider",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/authors/sara-haider"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/authors/[slug]",
+        "file": "frontend/src/app/(publication)/authors/[slug]/page.tsx"
+      },
+      "candidateIsVerified": false,
+      "implementationStatus": "pending",
+      "apiStatus": "pending",
+      "visualStatus": "pending",
+      "browserStatus": "pending",
+      "evidence": []
+    },
+    {
+      "id": "SCREEN-021",
+      "group": "public",
+      "title": "Search",
+      "sourcePath": "/search",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/search"
+        },
+        {
+          "label": "Results",
+          "path": "/search?q=defence"
+        },
+        {
+          "label": "No results",
+          "path": "/search?q=unicorn"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/search",
+        "file": "frontend/src/app/(publication)/search/page.tsx"
+      },
+      "candidateIsVerified": false,
+      "implementationStatus": "pending",
+      "apiStatus": "pending",
+      "visualStatus": "pending",
+      "browserStatus": "pending",
+      "evidence": []
+    },
+    {
+      "id": "SCREEN-022",
+      "group": "public",
+      "title": "Videos",
+      "sourcePath": "/videos",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/videos"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/videos",
+        "file": "frontend/src/app/(publication)/videos/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "partial",
+      "visualStatus": "partial",
+      "browserStatus": "partial",
+      "evidence": [
+        "PUBLIC-BROWSING-API-VERIFICATION.json",
+        "PUBLIC-ROUTES-VERIFICATION.json",
+        "Private local-screens:375/768/1440 correction/guide/video-empty captures; not staging acceptance."
+      ]
+    },
+    {
+      "id": "SCREEN-023",
+      "group": "public",
+      "title": "Editorial policy",
+      "sourcePath": "/policies/editorial",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/policies/editorial"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/editorial-policy",
+        "file": "frontend/src/app/(publication)/(info)/editorial-policy/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "partial",
+      "visualStatus": "partial",
+      "browserStatus": "partial",
+      "evidence": [
+        "POLICY-READER-CONTRACT.md",
+        "POLICY-READER-HTTP-VERIFICATION.json:888 actual optimized content/date/anchor/linked-fragment/HEAD/noindex/preservation checks across eight policy routes.",
+        "POLICY-READER-NATIVE-VERIFICATION.json:31 scoped native checkpoints, actual375/1440 for all eight routes; common frame320/768/1024/1280/1920, keyboard/cookie/table and real authorized artwork preview.",
+        "POLICY-UI-DATA-VERIFICATION.json:all original policy/version bytes, CMS/archive/cards/globe/module fingerprints match.",
+        "Full source variants, module-on peer-review, assistive/physical-device/print/role/provider/current-source CI/staging remain open."
+      ]
+    },
+    {
+      "id": "SCREEN-024",
+      "group": "public",
+      "title": "Contributor agreement",
+      "sourcePath": "/policies/contributor-agreement",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/policies/contributor-agreement"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/contributor-agreement",
+        "file": "frontend/src/app/(publication)/(info)/contributor-agreement/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "partial",
+      "visualStatus": "partial",
+      "browserStatus": "partial",
+      "evidence": [
+        "POLICY-READER-CONTRACT.md",
+        "POLICY-READER-HTTP-VERIFICATION.json:888 actual optimized content/date/anchor/linked-fragment/HEAD/noindex/preservation checks across eight policy routes.",
+        "POLICY-READER-NATIVE-VERIFICATION.json:31 scoped native checkpoints, actual375/1440 for all eight routes; common frame320/768/1024/1280/1920, keyboard/cookie/table and real authorized artwork preview.",
+        "POLICY-UI-DATA-VERIFICATION.json:all original policy/version bytes, CMS/archive/cards/globe/module fingerprints match.",
+        "Full source variants, module-on peer-review, assistive/physical-device/print/role/provider/current-source CI/staging remain open."
+      ]
+    },
+    {
+      "id": "SCREEN-025",
+      "group": "public",
+      "title": "Privacy policy",
+      "sourcePath": "/policies/privacy",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/policies/privacy"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/privacy",
+        "file": "frontend/src/app/(publication)/(info)/privacy/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "partial",
+      "visualStatus": "partial",
+      "browserStatus": "partial",
+      "evidence": [
+        "POLICY-READER-CONTRACT.md",
+        "POLICY-READER-HTTP-VERIFICATION.json:888 actual optimized content/date/anchor/linked-fragment/HEAD/noindex/preservation checks across eight policy routes.",
+        "POLICY-READER-NATIVE-VERIFICATION.json:31 scoped native checkpoints, actual375/1440 for all eight routes; common frame320/768/1024/1280/1920, keyboard/cookie/table and real authorized artwork preview.",
+        "POLICY-UI-DATA-VERIFICATION.json:all original policy/version bytes, CMS/archive/cards/globe/module fingerprints match.",
+        "Full source variants, module-on peer-review, assistive/physical-device/print/role/provider/current-source CI/staging remain open.",
+        "ACCOUNT-PRIVACY-DATA-VERIFICATION.json",
+        "ACCOUNT-PRIVACY-NATIVE-VERIFICATION.json",
+        "POLICY-READER-HTTP-VERIFICATION.json",
+        "APPLICATION-REAPPLICATION-API-VERIFICATION.json"
+      ]
+    },
+    {
+      "id": "SCREEN-026",
+      "group": "public",
+      "title": "Terms of use",
+      "sourcePath": "/policies/terms",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/policies/terms"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/terms",
+        "file": "frontend/src/app/(publication)/(info)/terms/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "partial",
+      "visualStatus": "partial",
+      "browserStatus": "partial",
+      "evidence": [
+        "POLICY-READER-CONTRACT.md",
+        "POLICY-READER-HTTP-VERIFICATION.json:888 actual optimized content/date/anchor/linked-fragment/HEAD/noindex/preservation checks across eight policy routes.",
+        "POLICY-READER-NATIVE-VERIFICATION.json:31 scoped native checkpoints, actual375/1440 for all eight routes; common frame320/768/1024/1280/1920, keyboard/cookie/table and real authorized artwork preview.",
+        "POLICY-UI-DATA-VERIFICATION.json:all original policy/version bytes, CMS/archive/cards/globe/module fingerprints match.",
+        "Full source variants, module-on peer-review, assistive/physical-device/print/role/provider/current-source CI/staging remain open."
+      ]
+    },
+    {
+      "id": "SCREEN-027",
+      "group": "public",
+      "title": "Disclaimer",
+      "sourcePath": "/policies/disclaimer",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/policies/disclaimer"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/disclaimer",
+        "file": "frontend/src/app/(publication)/(info)/disclaimer/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "partial",
+      "visualStatus": "partial",
+      "browserStatus": "partial",
+      "evidence": [
+        "POLICY-READER-CONTRACT.md",
+        "POLICY-READER-HTTP-VERIFICATION.json:888 actual optimized content/date/anchor/linked-fragment/HEAD/noindex/preservation checks across eight policy routes.",
+        "POLICY-READER-NATIVE-VERIFICATION.json:31 scoped native checkpoints, actual375/1440 for all eight routes; common frame320/768/1024/1280/1920, keyboard/cookie/table and real authorized artwork preview.",
+        "POLICY-UI-DATA-VERIFICATION.json:all original policy/version bytes, CMS/archive/cards/globe/module fingerprints match.",
+        "Full source variants, module-on peer-review, assistive/physical-device/print/role/provider/current-source CI/staging remain open."
+      ]
+    },
+    {
+      "id": "SCREEN-028",
+      "group": "public",
+      "title": "Copyright and takedown",
+      "sourcePath": "/policies/copyright",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/policies/copyright"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/copyright",
+        "file": "frontend/src/app/(publication)/(info)/copyright/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "partial",
+      "visualStatus": "partial",
+      "browserStatus": "partial",
+      "evidence": [
+        "POLICY-READER-CONTRACT.md",
+        "POLICY-READER-HTTP-VERIFICATION.json:888 actual optimized content/date/anchor/linked-fragment/HEAD/noindex/preservation checks across eight policy routes.",
+        "POLICY-READER-NATIVE-VERIFICATION.json:31 scoped native checkpoints, actual375/1440 for all eight routes; common frame320/768/1024/1280/1920, keyboard/cookie/table and real authorized artwork preview.",
+        "POLICY-UI-DATA-VERIFICATION.json:all original policy/version bytes, CMS/archive/cards/globe/module fingerprints match.",
+        "Full source variants, module-on peer-review, assistive/physical-device/print/role/provider/current-source CI/staging remain open."
+      ]
+    },
+    {
+      "id": "SCREEN-029",
+      "group": "public",
+      "title": "How peer review works",
+      "sourcePath": "/policies/peer-review",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/policies/peer-review"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/research/peer-review",
+        "file": "frontend/src/app/(publication)/research/peer-review/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "pending",
+      "visualStatus": "partial",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "ROLE-SCREEN-BROWSER-VERIFICATION.json",
+        "ROLE-SCREEN-DATA-VERIFICATION.json",
+        "ROLE-RESEARCH-DATA-VERIFICATION.json"
+      ],
+      "limitations": [
+        "Actual loaded local route/role and responsive sweep only; captured existing/empty states and explicitly qualified contact-sheet review do not accept all populated/state/component/device/assistive/provider/current-source CI/staging variants."
+      ]
+    },
+    {
+      "id": "SCREEN-030",
+      "group": "public",
+      "title": "Corrections",
+      "sourcePath": "/corrections",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/corrections"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/corrections",
+        "file": "frontend/src/app/(publication)/(info)/corrections/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "partial",
+      "visualStatus": "partial",
+      "browserStatus": "partial",
+      "evidence": [
+        "PUBLIC-BROWSING-API-VERIFICATION.json",
+        "PUBLIC-ROUTES-VERIFICATION.json",
+        "Private local-screens:375/768/1440 correction/guide/video-empty captures; not staging acceptance.",
+        "ENQUIRY-UI-CONTRACT.md",
+        "ENQUIRY-UI-HTTP-VERIFICATION.json:202 actual optimized public form/options/links/query/HEAD/noindex/CSRF/private-route/fail-closed/preservation checks.",
+        "ENQUIRY-UI-NATIVE-VERIFICATION.json:36 scoped observations, with pre-fix/pre-settle evidence distinguished from final responsive/keyboard/dirty/repeated-anchor/native chooser/private-artwork checks.",
+        "ENQUIRY-UI-DATA-VERIFICATION.json:original pages/media/inbox/captured-mail/articles/cards/settings and policy/version/upload-rule bytes match.",
+        "ENQUIRY-UI-CLEANUP-VERIFICATION.json:550 static Next/import roots, no unreferenced frontend component-file candidates, eight retired selector families removed.",
+        "Complete source variants, configured contact/provider/final submissions, OS drag/drop, assistive/device/current-source CI/staging remain open."
+      ]
+    },
+    {
+      "id": "SCREEN-031",
+      "group": "public",
+      "title": "Cookie policy",
+      "sourcePath": "/cookies",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/cookies"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/cookies",
+        "file": "frontend/src/app/(publication)/(info)/cookies/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "partial",
+      "visualStatus": "partial",
+      "browserStatus": "partial",
+      "evidence": [
+        "POLICY-READER-CONTRACT.md",
+        "POLICY-READER-HTTP-VERIFICATION.json:888 actual optimized content/date/anchor/linked-fragment/HEAD/noindex/preservation checks across eight policy routes.",
+        "POLICY-READER-NATIVE-VERIFICATION.json:31 scoped native checkpoints, actual375/1440 for all eight routes; common frame320/768/1024/1280/1920, keyboard/cookie/table and real authorized artwork preview.",
+        "POLICY-UI-DATA-VERIFICATION.json:all original policy/version bytes, CMS/archive/cards/globe/module fingerprints match.",
+        "Full source variants, module-on peer-review, assistive/physical-device/print/role/provider/current-source CI/staging remain open."
+      ]
+    },
+    {
+      "id": "SCREEN-032",
+      "group": "public",
+      "title": "How to write for us (guide)",
+      "sourcePath": "/write-for-psf",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/write-for-psf"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/write-for-psf",
+        "file": "frontend/src/app/(publication)/(info)/write-for-psf/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "partial",
+      "visualStatus": "partial",
+      "browserStatus": "partial",
+      "evidence": [
+        "PUBLIC-BROWSING-API-VERIFICATION.json",
+        "PUBLIC-ROUTES-VERIFICATION.json",
+        "Private local-screens:375/768/1440 correction/guide/video-empty captures; not staging acceptance."
+      ]
+    },
+    {
+      "id": "SCREEN-033",
+      "group": "public",
+      "title": "Contact",
+      "sourcePath": "/contact",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/contact"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/contact",
+        "file": "frontend/src/app/(publication)/(info)/contact/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "partial",
+      "visualStatus": "partial",
+      "browserStatus": "partial",
+      "evidence": [
+        "ENQUIRY-UI-CONTRACT.md",
+        "ENQUIRY-UI-HTTP-VERIFICATION.json:202 actual optimized public form/options/links/query/HEAD/noindex/CSRF/private-route/fail-closed/preservation checks.",
+        "ENQUIRY-UI-NATIVE-VERIFICATION.json:36 scoped observations, with pre-fix/pre-settle evidence distinguished from final responsive/keyboard/dirty/repeated-anchor/native chooser/private-artwork checks.",
+        "ENQUIRY-UI-DATA-VERIFICATION.json:original pages/media/inbox/captured-mail/articles/cards/settings and policy/version/upload-rule bytes match.",
+        "ENQUIRY-UI-CLEANUP-VERIFICATION.json:550 static Next/import roots, no unreferenced frontend component-file candidates, eight retired selector families removed.",
+        "Complete source variants, configured contact/provider/final submissions, OS drag/drop, assistive/device/current-source CI/staging remain open."
+      ]
+    },
+    {
+      "id": "SCREEN-034",
+      "group": "public",
+      "title": "Advertise",
+      "sourcePath": "/advertise",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/advertise"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/advertise",
+        "file": "frontend/src/app/(publication)/(info)/advertise/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "partial",
+      "visualStatus": "partial",
+      "browserStatus": "partial",
+      "evidence": [
+        "ENQUIRY-INBOX-NATIVE-VERIFICATION.json",
+        "INBOX-REGRESSION.json",
+        "INBOX-CONTEXT-API-VERIFICATION.json",
+        "ENQUIRY-UI-CONTRACT.md",
+        "ENQUIRY-UI-HTTP-VERIFICATION.json:202 actual optimized public form/options/links/query/HEAD/noindex/CSRF/private-route/fail-closed/preservation checks.",
+        "ENQUIRY-UI-NATIVE-VERIFICATION.json:36 scoped observations, with pre-fix/pre-settle evidence distinguished from final responsive/keyboard/dirty/repeated-anchor/native chooser/private-artwork checks.",
+        "ENQUIRY-UI-DATA-VERIFICATION.json:original pages/media/inbox/captured-mail/articles/cards/settings and policy/version/upload-rule bytes match.",
+        "ENQUIRY-UI-CLEANUP-VERIFICATION.json:550 static Next/import roots, no unreferenced frontend component-file candidates, eight retired selector families removed.",
+        "Complete source variants, configured contact/provider/final submissions, OS drag/drop, assistive/device/current-source CI/staging remain open."
+      ],
+      "limits": [
+        "Source-wide final states/build/CI/staging not accepted; no production rollout."
+      ]
+    },
+    {
+      "id": "SCREEN-035",
+      "group": "public",
+      "title": "ID card verification",
+      "sourcePath": "/verify",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/verify"
+        },
+        {
+          "label": "Active",
+          "path": "/verify?state=active&id=PSF-SH-019"
+        },
+        {
+          "label": "Inactive",
+          "path": "/verify?state=inactive&id=PSF-RK-008"
+        },
+        {
+          "label": "Not found",
+          "path": "/verify?state=unknown&id=PSF-XX-000"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/verify/[token]",
+        "file": "frontend/src/lib/card-verification.ts"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "verified-local-scoped",
+      "visualStatus": "partial",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "CARD-PUBLIC-CONTRACT.md",
+        "ID-CARDS-REGRESSION.json",
+        "CARD-PUBLIC-HTTP-VERIFICATION.json",
+        "CARD-CMS-PREVIEW-VERIFICATION.json",
+        "CARD-PUBLIC-NATIVE-VERIFICATION.json",
+        "CARD-PUBLIC-DATA-VERIFICATION.json",
+        "CARD-FONT-PROVENANCE.json"
+      ],
+      "limitations": [
+        "Real opaque QR lookup replaces the source illustrative Card-ID/state form, as explicitly required by supplied backend/user-flow documents. Holder identity remains excluded.",
+        "Final phone states and active four-width typography plus scoped real CMS preview; initial desktop failure captures retain their pre-refinement scope.",
+        "Full role/device/assistive/physical-card/current-source CI and staging acceptance remains open."
+      ]
+    },
+    {
+      "id": "SCREEN-036",
+      "group": "public",
+      "title": "Page not found (404)",
+      "sourcePath": "/error/404",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/error/404"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/content-unavailable",
+        "file": "frontend/src/app/content-unavailable/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "verified-local-scoped",
+      "visualStatus": "partial",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "PUBLIC-STATE-CONTRACT.md",
+        "PUBLIC-STATE-HTTP-VERIFICATION.json",
+        "PUBLIC-STATE-FAULT-VERIFICATION.json",
+        "PUBLIC-STATE-NATIVE-VERIFICATION.json",
+        "PUBLIC-STATE-DATA-VERIFICATION.json"
+      ],
+      "limitations": [
+        "Real availability/error boundaries replace source query-simulated states. Named responsive/search/Back/staff-entry/Retry and controlled local-fault checkpoints only.",
+        "Maintenance/outage modes do not mutate saved settings or prove real provider/monitor behavior. Complete source/role/device/assistive/performance/current-source CI and staging gates remain open."
+      ]
+    },
+    {
+      "id": "SCREEN-037",
+      "group": "public",
+      "title": "Content removed (410)",
+      "sourcePath": "/error/410",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/error/410"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/content-unavailable",
+        "file": "frontend/src/app/content-unavailable/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "verified-local-scoped",
+      "visualStatus": "partial",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "PUBLIC-STATE-CONTRACT.md",
+        "PUBLIC-STATE-HTTP-VERIFICATION.json",
+        "PUBLIC-STATE-FAULT-VERIFICATION.json",
+        "PUBLIC-STATE-NATIVE-VERIFICATION.json",
+        "PUBLIC-STATE-DATA-VERIFICATION.json"
+      ],
+      "limitations": [
+        "Real availability/error boundaries replace source query-simulated states. Named responsive/search/Back/staff-entry/Retry and controlled local-fault checkpoints only.",
+        "Maintenance/outage modes do not mutate saved settings or prove real provider/monitor behavior. Complete source/role/device/assistive/performance/current-source CI and staging gates remain open."
+      ]
+    },
+    {
+      "id": "SCREEN-038",
+      "group": "public",
+      "title": "Server error (500)",
+      "sourcePath": "/error/500",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/error/500"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/[slug]",
+        "file": "frontend/src/app/error.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "verified-local-scoped",
+      "visualStatus": "partial",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "PUBLIC-STATE-CONTRACT.md",
+        "PUBLIC-STATE-HTTP-VERIFICATION.json",
+        "PUBLIC-STATE-FAULT-VERIFICATION.json",
+        "PUBLIC-STATE-NATIVE-VERIFICATION.json",
+        "PUBLIC-STATE-DATA-VERIFICATION.json"
+      ],
+      "limitations": [
+        "Real availability/error boundaries replace source query-simulated states. Named responsive/search/Back/staff-entry/Retry and controlled local-fault checkpoints only.",
+        "Maintenance/outage modes do not mutate saved settings or prove real provider/monitor behavior. Complete source/role/device/assistive/performance/current-source CI and staging gates remain open."
+      ]
+    },
+    {
+      "id": "SCREEN-039",
+      "group": "public",
+      "title": "Maintenance",
+      "sourcePath": "/error/maintenance",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/error/maintenance"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/content-unavailable",
+        "file": "frontend/src/app/content-unavailable/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "verified-local-scoped",
+      "visualStatus": "partial",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "PUBLIC-STATE-CONTRACT.md",
+        "PUBLIC-STATE-HTTP-VERIFICATION.json",
+        "PUBLIC-STATE-FAULT-VERIFICATION.json",
+        "PUBLIC-STATE-NATIVE-VERIFICATION.json",
+        "PUBLIC-STATE-DATA-VERIFICATION.json"
+      ],
+      "limitations": [
+        "Real availability/error boundaries replace source query-simulated states. Named responsive/search/Back/staff-entry/Retry and controlled local-fault checkpoints only.",
+        "Maintenance/outage modes do not mutate saved settings or prove real provider/monitor behavior. Complete source/role/device/assistive/performance/current-source CI and staging gates remain open."
+      ]
+    },
+    {
+      "id": "SCREEN-040",
+      "group": "auth",
+      "title": "Sign in",
+      "sourcePath": "/sign-in",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/sign-in"
+        },
+        {
+          "label": "error",
+          "path": "/sign-in?state=error"
+        },
+        {
+          "label": "locked",
+          "path": "/sign-in?state=locked"
+        },
+        {
+          "label": "invited",
+          "path": "/sign-in?state=invited"
+        },
+        {
+          "label": "deactivated",
+          "path": "/sign-in?state=deactivated"
+        },
+        {
+          "label": "unavailable",
+          "path": "/sign-in?state=unavailable"
+        },
+        {
+          "label": "ready",
+          "path": "/sign-in?state=ready"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/sign-in",
+        "file": "frontend/src/app/(auth)/sign-in/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "verified-local-scoped",
+      "visualStatus": "partial",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "AUTH-UI-CONTRACT.md",
+        "AUTH-UI-NATIVE-VERIFICATION.json"
+      ],
+      "limitations": [
+        "Scoped existing disposable owner and current module-off context. Locked/invited/deactivated/unavailable/ready/provider/real recovery-code consumption and other role/browser/assistive variants remain separate.",
+        "No new trusted-device credential is created; native remembered-device issuance/skip acceptance remains separate from API contracts.",
+        "No password is set or changed, no binding declaration is accepted, and no historical or staging/production journey health is refreshed."
+      ]
+    },
+    {
+      "id": "SCREEN-041",
+      "group": "auth",
+      "title": "Two-factor check",
+      "sourcePath": "/sign-in/two-factor",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/sign-in/two-factor"
+        },
+        {
+          "label": "Backup code",
+          "path": "/sign-in/two-factor?mode=backup"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/sign-in",
+        "file": "frontend/src/app/(auth)/sign-in/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "verified-local-scoped",
+      "visualStatus": "partial",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "AUTH-UI-CONTRACT.md",
+        "AUTH-UI-NATIVE-VERIFICATION.json"
+      ],
+      "currentStateMapping": "Real MFA/recovery challenge after a correct existing password; no independent password-bypass route.",
+      "limitations": [
+        "Scoped existing disposable owner and current module-off context. Locked/invited/deactivated/unavailable/ready/provider/real recovery-code consumption and other role/browser/assistive variants remain separate.",
+        "No new trusted-device credential is created; native remembered-device issuance/skip acceptance remains separate from API contracts.",
+        "No password is set or changed, no binding declaration is accepted, and no historical or staging/production journey health is refreshed."
+      ]
+    },
+    {
+      "id": "SCREEN-042",
+      "group": "auth",
+      "title": "Join: one card, then choose a track",
+      "sourcePath": "/join",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/join"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/join",
+        "file": "frontend/src/app/(auth)/join/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "verified-local-scoped",
+      "visualStatus": "partial",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "SIGNUP-UI-CONTRACT.md",
+        "SIGNUP-UI-NATIVE-VERIFICATION.json",
+        "SIGNUP-DATA-VERIFICATION.json",
+        "SIGNUP-PRODUCTION-GUARD-VERIFICATION.json",
+        "APPLICATION-API-VERIFICATION.json"
+      ],
+      "limitations": [
+        "Scoped local UI samples and existing synthetic-account flows only; not complete source-state, role, assistive-technology, cross-browser, performance, CI or staging acceptance.",
+        "Successful native signup/email-OTP entry needs owner credential entry, binding agreement and real verification-provider acceptance; no CAPTCHA or new browser password was bypassed. The shared OTP control is independently tested under AUTH-UI-NATIVE-VERIFICATION.json.",
+        "Shared correspondence and temporary rejection/reopen controls are implemented and scoped verified on synthetic writer/research API and writer native states; complete photographer/role/source-state variants remain separate.",
+        "Managed auth-photo variant, real outbound delivery and complete profile-photo upload/crop states remain separately scoped; samples retain the PSF fallback."
+      ]
+    },
+    {
+      "id": "SCREEN-043",
+      "group": "auth",
+      "title": "Signup step 1: account",
+      "sourcePath": "/join/details?track=research",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/join/details?track=research"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/join/[track]",
+        "file": "frontend/src/app/(auth)/join/[track]/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "verified-local-scoped",
+      "visualStatus": "partial",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "SIGNUP-UI-CONTRACT.md",
+        "SIGNUP-UI-NATIVE-VERIFICATION.json",
+        "SIGNUP-DATA-VERIFICATION.json",
+        "SIGNUP-PRODUCTION-GUARD-VERIFICATION.json",
+        "APPLICATION-API-VERIFICATION.json",
+        "READ-SUMMARY-CONTRACT.md",
+        "READ-SUMMARY-MIGRATION-VERIFICATION.json",
+        "READ-SUMMARY-API-VERIFICATION.json",
+        "READ-SUMMARY-DATA-VERIFICATION.json",
+        "READ-SUMMARY-NATIVE-VERIFICATION.json",
+        "READ-SUMMARY-JOB-VERIFICATION.json"
+      ],
+      "limitations": [
+        "Scoped local UI samples and existing synthetic-account flows only; not complete source-state, role, assistive-technology, cross-browser, performance, CI or staging acceptance.",
+        "Successful native signup/email-OTP entry needs owner credential entry, binding agreement and real verification-provider acceptance; no CAPTCHA or new browser password was bypassed. The shared OTP control is independently tested under AUTH-UI-NATIVE-VERIFICATION.json.",
+        "Shared correspondence and temporary rejection/reopen controls are implemented and scoped verified on synthetic writer/research API and writer native states; complete photographer/role/source-state variants remain separate.",
+        "Managed auth-photo variant, real outbound delivery and complete profile-photo upload/crop states remain separately scoped; samples retain the PSF fallback.",
+        "Optional monthly-read preference/queue/delivery is scoped locally verified through Account→Notification preferences. Full source-inline/state/role/assistive/device/provider/current-source CI/staging and exact additional account-policy wording/version remain open."
+      ]
+    },
+    {
+      "id": "SCREEN-044",
+      "group": "auth",
+      "title": "Signup step 1: article track",
+      "sourcePath": "/join/details?track=article",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/join/details?track=article"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/join/[track]",
+        "file": "frontend/src/app/(auth)/join/[track]/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "verified-local-scoped",
+      "visualStatus": "partial",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "SIGNUP-UI-CONTRACT.md",
+        "SIGNUP-UI-NATIVE-VERIFICATION.json",
+        "SIGNUP-DATA-VERIFICATION.json",
+        "SIGNUP-PRODUCTION-GUARD-VERIFICATION.json",
+        "APPLICATION-API-VERIFICATION.json"
+      ],
+      "limitations": [
+        "Scoped local UI samples and existing synthetic-account flows only; not complete source-state, role, assistive-technology, cross-browser, performance, CI or staging acceptance.",
+        "Successful native signup/email-OTP entry needs owner credential entry, binding agreement and real verification-provider acceptance; no CAPTCHA or new browser password was bypassed. The shared OTP control is independently tested under AUTH-UI-NATIVE-VERIFICATION.json.",
+        "Shared correspondence and temporary rejection/reopen controls are implemented and scoped verified on synthetic writer/research API and writer native states; complete photographer/role/source-state variants remain separate.",
+        "Managed auth-photo variant, real outbound delivery and complete profile-photo upload/crop states remain separately scoped; samples retain the PSF fallback."
+      ]
+    },
+    {
+      "id": "SCREEN-045",
+      "group": "auth",
+      "title": "Signup step 2: verify email",
+      "sourcePath": "/join/verify-email?track=research",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/join/verify-email?track=research"
+        },
+        {
+          "label": "Wrong code",
+          "path": "/join/verify-email?track=research&error=true"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/join/[track]",
+        "file": "frontend/src/app/(auth)/join/[track]/page.tsx"
+      },
+      "candidateIsVerified": false,
+      "implementationStatus": "partial",
+      "apiStatus": "verified-local-scoped",
+      "visualStatus": "partial",
+      "browserStatus": "pending",
+      "evidence": [
+        "SIGNUP-UI-CONTRACT.md",
+        "APPLICATION-API-VERIFICATION.json",
+        "AUTH-UI-NATIVE-VERIFICATION.json"
+      ],
+      "limitations": [
+        "Actual development-mode signup OTP is verified by196 API assertions; shared six-cell entry is native-verified in MFA. No native signup challenge/real CAPTCHA/new-password/Terms acceptance is claimed."
+      ]
+    },
+    {
+      "id": "SCREEN-046",
+      "group": "auth",
+      "title": "Signup step 3: research profile",
+      "sourcePath": "/join/profile?track=research",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/join/profile?track=research"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/join/[track]",
+        "file": "frontend/src/app/(auth)/join/[track]/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "verified-local-scoped",
+      "visualStatus": "partial",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "SIGNUP-UI-CONTRACT.md",
+        "SIGNUP-UI-NATIVE-VERIFICATION.json",
+        "SIGNUP-DATA-VERIFICATION.json",
+        "SIGNUP-PRODUCTION-GUARD-VERIFICATION.json",
+        "APPLICATION-API-VERIFICATION.json"
+      ],
+      "limitations": [
+        "Scoped local UI samples and existing synthetic-account flows only; not complete source-state, role, assistive-technology, cross-browser, performance, CI or staging acceptance.",
+        "Successful native signup/email-OTP entry needs owner credential entry, binding agreement and real verification-provider acceptance; no CAPTCHA or new browser password was bypassed. The shared OTP control is independently tested under AUTH-UI-NATIVE-VERIFICATION.json.",
+        "Shared correspondence and temporary rejection/reopen controls are implemented and scoped verified on synthetic writer/research API and writer native states; complete photographer/role/source-state variants remain separate.",
+        "Managed auth-photo variant, real outbound delivery and complete profile-photo upload/crop states remain separately scoped; samples retain the PSF fallback."
+      ]
+    },
+    {
+      "id": "SCREEN-047",
+      "group": "auth",
+      "title": "Signup step 3: article writer",
+      "sourcePath": "/join/profile?track=article",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/join/profile?track=article"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/join/[track]",
+        "file": "frontend/src/app/(auth)/join/[track]/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "verified-local-scoped",
+      "visualStatus": "partial",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "SIGNUP-UI-CONTRACT.md",
+        "SIGNUP-UI-NATIVE-VERIFICATION.json",
+        "SIGNUP-DATA-VERIFICATION.json",
+        "SIGNUP-PRODUCTION-GUARD-VERIFICATION.json",
+        "APPLICATION-API-VERIFICATION.json"
+      ],
+      "limitations": [
+        "Scoped local UI samples and existing synthetic-account flows only; not complete source-state, role, assistive-technology, cross-browser, performance, CI or staging acceptance.",
+        "Successful native signup/email-OTP entry needs owner credential entry, binding agreement and real verification-provider acceptance; no CAPTCHA or new browser password was bypassed. The shared OTP control is independently tested under AUTH-UI-NATIVE-VERIFICATION.json.",
+        "Shared correspondence and temporary rejection/reopen controls are implemented and scoped verified on synthetic writer/research API and writer native states; complete photographer/role/source-state variants remain separate.",
+        "Managed auth-photo variant, real outbound delivery and complete profile-photo upload/crop states remain separately scoped; samples retain the PSF fallback."
+      ]
+    },
+    {
+      "id": "SCREEN-048",
+      "group": "auth",
+      "title": "Signup step 1: photographer",
+      "sourcePath": "/join/details?track=photographer",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/join/details?track=photographer"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/join/[track]",
+        "file": "frontend/src/app/(auth)/join/[track]/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "verified-local-scoped",
+      "visualStatus": "partial",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "SIGNUP-UI-CONTRACT.md",
+        "SIGNUP-UI-NATIVE-VERIFICATION.json",
+        "SIGNUP-DATA-VERIFICATION.json",
+        "SIGNUP-PRODUCTION-GUARD-VERIFICATION.json",
+        "APPLICATION-API-VERIFICATION.json"
+      ],
+      "limitations": [
+        "Scoped local UI samples and existing synthetic-account flows only; not complete source-state, role, assistive-technology, cross-browser, performance, CI or staging acceptance.",
+        "Successful native signup/email-OTP entry needs owner credential entry, binding agreement and real verification-provider acceptance; no CAPTCHA or new browser password was bypassed. The shared OTP control is independently tested under AUTH-UI-NATIVE-VERIFICATION.json.",
+        "Shared correspondence and temporary rejection/reopen controls are implemented and scoped verified on synthetic writer/research API and writer native states; complete photographer/role/source-state variants remain separate.",
+        "Managed auth-photo variant, real outbound delivery and complete profile-photo upload/crop states remain separately scoped; samples retain the PSF fallback."
+      ]
+    },
+    {
+      "id": "SCREEN-049",
+      "group": "auth",
+      "title": "Signup step 3: photographer social links",
+      "sourcePath": "/join/profile?track=photographer",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/join/profile?track=photographer"
+        },
+        {
+          "label": "Thank-you modal",
+          "path": "/join/profile?track=photographer&submitted=1"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/join/[track]",
+        "file": "frontend/src/app/(auth)/join/[track]/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "verified-local-scoped",
+      "visualStatus": "partial",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "SIGNUP-UI-CONTRACT.md",
+        "SIGNUP-UI-NATIVE-VERIFICATION.json",
+        "SIGNUP-DATA-VERIFICATION.json",
+        "SIGNUP-PRODUCTION-GUARD-VERIFICATION.json",
+        "APPLICATION-API-VERIFICATION.json"
+      ],
+      "limitations": [
+        "Scoped local UI samples and existing synthetic-account flows only; not complete source-state, role, assistive-technology, cross-browser, performance, CI or staging acceptance.",
+        "Successful native signup/email-OTP entry needs owner credential entry, binding agreement and real verification-provider acceptance; no CAPTCHA or new browser password was bypassed. The shared OTP control is independently tested under AUTH-UI-NATIVE-VERIFICATION.json.",
+        "Shared correspondence and temporary rejection/reopen controls are implemented and scoped verified on synthetic writer/research API and writer native states; complete photographer/role/source-state variants remain separate.",
+        "Managed auth-photo variant, real outbound delivery and complete profile-photo upload/crop states remain separately scoped; samples retain the PSF fallback."
+      ]
+    },
+    {
+      "id": "SCREEN-050",
+      "group": "auth",
+      "title": "Application status: photographer",
+      "sourcePath": "/application-status?role=photographer",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/application-status?role=photographer"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/portal/application?track=photographer",
+        "file": "frontend/src/app/portal/application/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "verified-local-scoped",
+      "visualStatus": "partial",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "SIGNUP-UI-CONTRACT.md",
+        "SIGNUP-UI-NATIVE-VERIFICATION.json",
+        "SIGNUP-DATA-VERIFICATION.json",
+        "SIGNUP-PRODUCTION-GUARD-VERIFICATION.json",
+        "APPLICATION-API-VERIFICATION.json",
+        "APPLICATION-REAPPLICATION-CONTRACT.md",
+        "APPLICATION-REAPPLICATION-MIGRATION-VERIFICATION.json",
+        "APPLICATION-REAPPLICATION-API-VERIFICATION.json",
+        "APPLICATION-REAPPLICATION-DATA-VERIFICATION.json",
+        "APPLICATION-REAPPLICATION-NATIVE-VERIFICATION.json",
+        "APPLICATION-PRIVACY-DATA-VERIFICATION.json",
+        "APPLICATION-REVIEW-UI-CONTRACT.md",
+        "APPLICATION-REVIEW-UI-HTTP-VERIFICATION.json",
+        "APPLICATION-REVIEW-UI-NATIVE-VERIFICATION.json",
+        "APPLICATION-REVIEW-UI-DATA-VERIFICATION.json"
+      ],
+      "limitations": [
+        "Scoped local UI samples and existing synthetic-account flows only; not complete source-state, role, assistive-technology, cross-browser, performance, CI or staging acceptance.",
+        "Successful native signup/email-OTP entry needs owner credential entry, binding agreement and real verification-provider acceptance; no CAPTCHA or new browser password was bypassed. The shared OTP control is independently tested under AUTH-UI-NATIVE-VERIFICATION.json.",
+        "Managed auth-photo variant, real outbound delivery and complete profile-photo upload/crop states remain separately scoped; samples retain the PSF fallback.",
+        "Scoped photographer review/temporary decision/reopen/draft and shared current-agreement samples now pass. Complete source/role/state/device/assistive/provider/current-source CI/staging acceptance remains open; current API/route authority is never inferred from prototype queries."
+      ],
+      "currentStateMapping": "Real owned photographer temporary status, exact30day server waiting/eligibility, saved social/declaration fields, reopened draft and unchecked current agreements; source query states do not grant access."
+    },
+    {
+      "id": "SCREEN-051",
+      "group": "auth",
+      "title": "Application submitted",
+      "sourcePath": "/join/submitted",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/join/submitted"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/join/submitted",
+        "file": "frontend/src/app/(auth)/join/submitted/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "verified-local-scoped",
+      "visualStatus": "partial",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "SIGNUP-UI-CONTRACT.md",
+        "SIGNUP-UI-NATIVE-VERIFICATION.json",
+        "SIGNUP-DATA-VERIFICATION.json",
+        "SIGNUP-PRODUCTION-GUARD-VERIFICATION.json",
+        "APPLICATION-API-VERIFICATION.json",
+        "APPLICATION-REVIEW-CONTRACT.md",
+        "APPLICATION-INFO-MIGRATION-VERIFICATION.json",
+        "APPLICATION-INFO-API-VERIFICATION.json",
+        "APPLICATION-INFO-DATA-VERIFICATION.json",
+        "APPLICATION-INFO-NATIVE-VERIFICATION.json"
+      ],
+      "limitations": [
+        "Scoped local UI samples and existing synthetic-account flows only; not complete source-state, role, assistive-technology, cross-browser, performance, CI or staging acceptance.",
+        "Successful native signup/email-OTP entry needs owner credential entry, binding agreement and real verification-provider acceptance; no CAPTCHA or new browser password was bypassed. The shared OTP control is independently tested under AUTH-UI-NATIVE-VERIFICATION.json.",
+        "Information-request/reply and approved timelines have later scoped proof in APPLICATION-INFO-NATIVE-VERIFICATION.json; temporary rejection/reapply policy and full rejected-state acceptance remain open.",
+        "Managed auth-photo variant, real outbound delivery and complete profile-photo upload/crop states remain separately scoped; samples retain the PSF fallback."
+      ]
+    },
+    {
+      "id": "SCREEN-052",
+      "group": "auth",
+      "title": "Application status",
+      "sourcePath": "/application-status",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/application-status"
+        },
+        {
+          "label": "info",
+          "path": "/application-status?state=info"
+        },
+        {
+          "label": "approved",
+          "path": "/application-status?state=approved"
+        },
+        {
+          "label": "rejected",
+          "path": "/application-status?state=rejected"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/portal/application",
+        "file": "frontend/src/app/portal/application/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "verified-local-scoped",
+      "visualStatus": "partial",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "SIGNUP-UI-CONTRACT.md",
+        "SIGNUP-UI-NATIVE-VERIFICATION.json",
+        "SIGNUP-DATA-VERIFICATION.json",
+        "SIGNUP-PRODUCTION-GUARD-VERIFICATION.json",
+        "APPLICATION-API-VERIFICATION.json",
+        "APPLICATION-REVIEW-CONTRACT.md",
+        "APPLICATION-INFO-MIGRATION-VERIFICATION.json",
+        "APPLICATION-INFO-API-VERIFICATION.json",
+        "APPLICATION-INFO-DATA-VERIFICATION.json",
+        "APPLICATION-INFO-NATIVE-VERIFICATION.json",
+        "APPLICATION-REAPPLICATION-CONTRACT.md",
+        "APPLICATION-REAPPLICATION-MIGRATION-VERIFICATION.json",
+        "APPLICATION-REAPPLICATION-API-VERIFICATION.json",
+        "APPLICATION-REAPPLICATION-DATA-VERIFICATION.json",
+        "APPLICATION-REAPPLICATION-NATIVE-VERIFICATION.json",
+        "APPLICATION-PRIVACY-DATA-VERIFICATION.json",
+        "APPLICATION-REVIEW-UI-CONTRACT.md",
+        "APPLICATION-REVIEW-UI-HTTP-VERIFICATION.json",
+        "APPLICATION-REVIEW-UI-NATIVE-VERIFICATION.json",
+        "APPLICATION-REVIEW-UI-DATA-VERIFICATION.json",
+        "APPLICATION-UPLOAD-MIGRATION-VERIFICATION.json",
+        "APPLICATION-UPLOAD-NATIVE-VERIFICATION.json",
+        "APPLICATION-UPLOAD-DATA-VERIFICATION.json",
+        "APPLICATION-UPLOAD-BROWSER-VERIFICATION.json",
+        "APPLICATION-UPLOAD-ISOLATED-DATA-VERIFICATION.json"
+      ],
+      "limitations": [
+        "Scoped native local synthetic-account checks only; not every source/role/state, physical-device/assistive, cross-browser, real provider or staging acceptance.",
+        "Native ordinary staff decisions and private correspondence are exercised. Initial account and current legal acceptance use an explicit synthetic fixture; no browser new password, CAPTCHA, binding declaration, permanent rejection or purge is submitted.",
+        "Earlier flow screenshots predate subsequent small presentation fixes. Final current optimized build verifies the approved status, correspondence heading and readable phone actions; no earlier screenshot is relabelled as final all-state proof.",
+        "Exact privacy/version wording and30-day rejection period are owner-approved, implemented and scoped locally verified. Other legal/launch decisions, whole-source/role/device/assistive/provider/current-source CI/staging acceptance remain separate.",
+        "Current-source CI, retained v1 source-evidence gate and ordered staging migration/rollout remain open. No remote runtime health is inferred from local work.",
+        "Scoped photographer review/temporary decision/reopen/draft and shared current-agreement samples now pass. Complete source/role/state/device/assistive/provider/current-source CI/staging acceptance remains open; current API/route authority is never inferred from prototype queries.",
+        "Additional per-question attachment control is scoped locally verified on the generic shared staff dialog and actual Article Writer applicant; this does not claim a new photographer/research native workflow. The earlier native file-picker restriction is historical; a separately qualified isolated Chrome run now proves actual client upload/scanner/private popup/attached reply without changing Chrome permissions."
+      ],
+      "currentStateMapping": "Real owned draft/withdrawn/pending/info-requested/scanned-reply/approved/temporary decision/server30-day waiting/reopen/save/current-agreement states. Permanent rejection remains protected; no query parameter decides status. Full source/role/device acceptance is separate."
+    },
+    {
+      "id": "SCREEN-053",
+      "group": "auth",
+      "title": "Invited user: set password",
+      "sourcePath": "/set-password",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/set-password"
+        },
+        {
+          "label": "Two-factor setup",
+          "path": "/set-password?step=twofa"
+        },
+        {
+          "label": "Link expired",
+          "path": "/set-password?step=expired"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/set-password",
+        "file": "frontend/src/app/(auth)/set-password/page.tsx"
+      },
+      "candidateIsVerified": false,
+      "implementationStatus": "pending",
+      "apiStatus": "pending",
+      "visualStatus": "pending",
+      "browserStatus": "pending",
+      "evidence": []
+    },
+    {
+      "id": "SCREEN-054",
+      "group": "auth",
+      "title": "Forgot password",
+      "sourcePath": "/forgot-password",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/forgot-password"
+        },
+        {
+          "label": "Link sent",
+          "path": "/forgot-password?sent=true"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/forgot-password",
+        "file": "frontend/src/app/(auth)/forgot-password/page.tsx"
+      },
+      "candidateIsVerified": false,
+      "implementationStatus": "pending",
+      "apiStatus": "pending",
+      "visualStatus": "pending",
+      "browserStatus": "pending",
+      "evidence": []
+    },
+    {
+      "id": "SCREEN-055",
+      "group": "auth",
+      "title": "Reset password",
+      "sourcePath": "/reset-password",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/reset-password"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/reset-password",
+        "file": "frontend/src/app/(auth)/reset-password/page.tsx"
+      },
+      "candidateIsVerified": false,
+      "implementationStatus": "pending",
+      "apiStatus": "pending",
+      "visualStatus": "pending",
+      "browserStatus": "pending",
+      "evidence": []
+    },
+    {
+      "id": "SCREEN-056",
+      "group": "portal",
+      "title": "Overview",
+      "sourcePath": "/portal",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/portal"
+        },
+        {
+          "label": "Co-author invite",
+          "path": "/portal?invite=1"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/portal",
+        "file": "frontend/src/app/portal/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "verified-local-scoped",
+      "visualStatus": "partial",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "PORTAL-OVERVIEW-NATIVE-VERIFICATION.json",
+        "RESEARCH-MODULE-API-VERIFICATION.json"
+      ],
+      "limitations": [
+        "Existing disposable owner/multi-permission account and current research-off state only. Reviewer-only, photographer-only, other role/module/loading/error/coauthor-invitation/assistive/cross-browser/source variants remain separate.",
+        "51 companion API checks establish stated publication/module/authorization/concurrency scope; not the complete analytics/privacy suite or current-sourceCI/staging acceptance.",
+        "Last-build chart-label inspection is narrower than the earlier complete populated interaction sample; dates/screens retain their actual scope."
+      ]
+    },
+    {
+      "id": "SCREEN-057",
+      "group": "portal",
+      "title": "My Articles",
+      "sourcePath": "/portal/articles",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/portal/articles"
+        },
+        {
+          "label": "Empty",
+          "path": "/portal/articles?empty=true"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/portal/articles",
+        "file": "frontend/src/app/portal/[family]/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "pending",
+      "visualStatus": "partial",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "ROLE-SCREEN-BROWSER-VERIFICATION.json",
+        "ROLE-SCREEN-DATA-VERIFICATION.json",
+        "ROLE-RESEARCH-DATA-VERIFICATION.json"
+      ],
+      "limitations": [
+        "Actual loaded local route/role and responsive sweep only; captured existing/empty states and explicitly qualified contact-sheet review do not accept all populated/state/component/device/assistive/provider/current-source CI/staging variants."
+      ]
+    },
+    {
+      "id": "SCREEN-058",
+      "group": "portal",
+      "title": "Article editor",
+      "sourcePath": "/portal/articles/new",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/portal/articles/new"
+        },
+        {
+          "label": "Changes requested",
+          "path": "/portal/articles/new?state=changes"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/portal/[family]/[id]/edit",
+        "file": "frontend/src/app/portal/[family]/[id]/edit/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "verified-local-scoped",
+      "visualStatus": "pending",
+      "browserStatus": "pending",
+      "evidence": [
+        "AUTHORING-API-VERIFICATION.json",
+        "COAUTHORS-API-VERIFICATION.json",
+        "AUTHORING-COMPATIBILITY.md"
+      ]
+    },
+    {
+      "id": "SCREEN-059",
+      "group": "portal",
+      "title": "Article view",
+      "sourcePath": "/portal/articles/water-security",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/portal/articles/water-security"
+        },
+        {
+          "label": "Changes requested",
+          "path": "/portal/articles/water-security?status=changes"
+        },
+        {
+          "label": "Live",
+          "path": "/portal/articles/water-security?status=live"
+        },
+        {
+          "label": "Rejected",
+          "path": "/portal/articles/water-security?status=rejected"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/portal/[family]/[id]",
+        "file": "frontend/src/app/portal/[family]/[id]/page.tsx"
+      },
+      "candidateIsVerified": false,
+      "implementationStatus": "pending",
+      "apiStatus": "pending",
+      "visualStatus": "pending",
+      "browserStatus": "pending",
+      "evidence": []
+    },
+    {
+      "id": "SCREEN-060",
+      "group": "portal",
+      "title": "My Reports",
+      "sourcePath": "/portal/reports",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/portal/reports"
+        },
+        {
+          "label": "Empty",
+          "path": "/portal/reports?empty=true"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/portal/reports",
+        "file": "frontend/src/app/portal/[family]/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "pending",
+      "visualStatus": "partial",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "ROLE-SCREEN-BROWSER-VERIFICATION.json",
+        "ROLE-SCREEN-DATA-VERIFICATION.json",
+        "ROLE-RESEARCH-DATA-VERIFICATION.json"
+      ],
+      "limitations": [
+        "Actual loaded local route/role and responsive sweep only; captured existing/empty states and explicitly qualified contact-sheet review do not accept all populated/state/component/device/assistive/provider/current-source CI/staging variants."
+      ]
+    },
+    {
+      "id": "SCREEN-061",
+      "group": "portal",
+      "title": "Report editor",
+      "sourcePath": "/portal/reports/new",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/portal/reports/new"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/portal/[family]/[id]/edit",
+        "file": "frontend/src/app/portal/[family]/[id]/edit/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "verified-local-scoped",
+      "visualStatus": "verified-local-scoped",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "AUTHORING-API-VERIFICATION.json",
+        "COAUTHORS-API-VERIFICATION.json",
+        "AUTHORING-COMPATIBILITY.md",
+        "AUTHORING-NATIVE-VERIFICATION.json",
+        "CONTROLLED-DATES-NATIVE-VERIFICATION.json"
+      ]
+    },
+    {
+      "id": "SCREEN-062",
+      "group": "portal",
+      "title": "Report view",
+      "sourcePath": "/portal/reports/climate-finance-seminar",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/portal/reports/climate-finance-seminar"
+        },
+        {
+          "label": "Changes requested",
+          "path": "/portal/reports/climate-finance-seminar?status=changes"
+        },
+        {
+          "label": "Live",
+          "path": "/portal/reports/climate-finance-seminar?status=live"
+        },
+        {
+          "label": "Rejected",
+          "path": "/portal/reports/climate-finance-seminar?status=rejected"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/portal/[family]/[id]",
+        "file": "frontend/src/app/portal/[family]/[id]/page.tsx"
+      },
+      "candidateIsVerified": false,
+      "implementationStatus": "pending",
+      "apiStatus": "pending",
+      "visualStatus": "pending",
+      "browserStatus": "pending",
+      "evidence": []
+    },
+    {
+      "id": "SCREEN-063",
+      "group": "portal",
+      "title": "My Research",
+      "sourcePath": "/portal/research",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/portal/research"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/portal/[family]",
+        "file": "frontend/src/app/portal/[family]/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "verified-local-scoped",
+      "visualStatus": "partial",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "RESEARCH-API-VERIFICATION.json",
+        "RESEARCH-NATIVE-VERIFICATION.json",
+        "RESEARCH-DOWNLOAD-VERIFICATION.json",
+        "AUTHORING-COMPATIBILITY.md"
+      ],
+      "limitations": [
+        "Populated local author/reviewer/revision samples only. Not every source/legacy/rejection/retraction/publication variant or all112screens/161variants. Native final legal acceptance, assistive-technology/cross-browser/performance, exact-sourceCI and staging remain separate."
+      ]
+    },
+    {
+      "id": "SCREEN-064",
+      "group": "portal",
+      "title": "Research submission, step 1",
+      "sourcePath": "/portal/research/new",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/portal/research/new"
+        },
+        {
+          "label": "Step 2",
+          "path": "/portal/research/new?step=2"
+        },
+        {
+          "label": "Step 3",
+          "path": "/portal/research/new?step=3"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/portal/[family]/[id]/edit",
+        "file": "frontend/src/app/portal/[family]/[id]/edit/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "verified-local-scoped",
+      "visualStatus": "partial",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "AUTHORING-API-VERIFICATION.json",
+        "COAUTHORS-API-VERIFICATION.json",
+        "AUTHORING-COMPATIBILITY.md",
+        "RESEARCH-API-VERIFICATION.json",
+        "RESEARCH-NATIVE-VERIFICATION.json",
+        "RESEARCH-DOWNLOAD-VERIFICATION.json"
+      ],
+      "limitations": [
+        "Populated local author/reviewer/revision samples only. Not every source/legacy/rejection/retraction/publication variant or all112screens/161variants. Native final legal acceptance, assistive-technology/cross-browser/performance, exact-sourceCI and staging remain separate."
+      ]
+    },
+    {
+      "id": "SCREEN-065",
+      "group": "portal",
+      "title": "Submission success",
+      "sourcePath": "/portal/submitted",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/portal/submitted"
+        },
+        {
+          "label": "Article",
+          "path": "/portal/submitted?kind=article"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/portal/[family]",
+        "file": "frontend/src/app/portal/[family]/page.tsx"
+      },
+      "candidateIsVerified": false,
+      "implementationStatus": "pending",
+      "apiStatus": "pending",
+      "visualStatus": "pending",
+      "browserStatus": "pending",
+      "evidence": []
+    },
+    {
+      "id": "SCREEN-066",
+      "group": "portal",
+      "title": "Research detail",
+      "sourcePath": "/portal/research/RES-2026-00041",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/portal/research/RES-2026-00041"
+        },
+        {
+          "label": "Under review",
+          "path": "/portal/research/RES-2026-00041?stage=review"
+        },
+        {
+          "label": "Published",
+          "path": "/portal/research/RES-2026-00041?stage=published"
+        },
+        {
+          "label": "Rejected",
+          "path": "/portal/research/RES-2026-00041?stage=rejected"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/portal/[family]/[id]",
+        "file": "frontend/src/app/portal/[family]/[id]/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "verified-local-scoped",
+      "visualStatus": "partial",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "RESEARCH-API-VERIFICATION.json",
+        "RESEARCH-NATIVE-VERIFICATION.json",
+        "RESEARCH-DOWNLOAD-VERIFICATION.json",
+        "AUTHORING-COMPATIBILITY.md"
+      ],
+      "limitations": [
+        "Populated local author/reviewer/revision samples only. Not every source/legacy/rejection/retraction/publication variant or all112screens/161variants. Native final legal acceptance, assistive-technology/cross-browser/performance, exact-sourceCI and staging remain separate."
+      ]
+    },
+    {
+      "id": "SCREEN-067",
+      "group": "portal",
+      "title": "Reviews queue",
+      "sourcePath": "/portal/reviews",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/portal/reviews"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/portal/reviews",
+        "file": "frontend/src/app/portal/reviews/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "verified-local-scoped",
+      "visualStatus": "partial",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "RESEARCH-API-VERIFICATION.json",
+        "RESEARCH-NATIVE-VERIFICATION.json",
+        "RESEARCH-DOWNLOAD-VERIFICATION.json",
+        "AUTHORING-COMPATIBILITY.md"
+      ],
+      "limitations": [
+        "Populated local author/reviewer/revision samples only. Not every source/legacy/rejection/retraction/publication variant or all112screens/161variants. Native final legal acceptance, assistive-technology/cross-browser/performance, exact-sourceCI and staging remain separate."
+      ]
+    },
+    {
+      "id": "SCREEN-068",
+      "group": "portal",
+      "title": "Review workspace",
+      "sourcePath": "/portal/reviews/RES-2026-00045",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/portal/reviews/RES-2026-00045"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/portal/reviews/[id]",
+        "file": "frontend/src/app/portal/reviews/[id]/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "verified-local-scoped",
+      "visualStatus": "partial",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "RESEARCH-API-VERIFICATION.json",
+        "RESEARCH-NATIVE-VERIFICATION.json",
+        "RESEARCH-DOWNLOAD-VERIFICATION.json",
+        "AUTHORING-COMPATIBILITY.md"
+      ],
+      "limitations": [
+        "Populated local author/reviewer/revision samples only. Not every source/legacy/rejection/retraction/publication variant or all112screens/161variants. Native final legal acceptance, assistive-technology/cross-browser/performance, exact-sourceCI and staging remain separate."
+      ]
+    },
+    {
+      "id": "SCREEN-069",
+      "group": "portal",
+      "title": "Notifications",
+      "sourcePath": "/portal/notifications",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/portal/notifications"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/portal/notifications",
+        "file": "frontend/src/app/portal/notifications/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "pending",
+      "visualStatus": "partial",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "ROLE-SCREEN-BROWSER-VERIFICATION.json",
+        "ROLE-SCREEN-DATA-VERIFICATION.json",
+        "ROLE-RESEARCH-DATA-VERIFICATION.json"
+      ],
+      "limitations": [
+        "Actual loaded local route/role and responsive sweep only; captured existing/empty states and explicitly qualified contact-sheet review do not accept all populated/state/component/device/assistive/provider/current-source CI/staging variants."
+      ]
+    },
+    {
+      "id": "SCREEN-070",
+      "group": "portal",
+      "title": "Profile",
+      "sourcePath": "/portal/profile",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/portal/profile"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/portal/profile",
+        "file": "frontend/src/app/portal/profile/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "pending",
+      "visualStatus": "partial",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "ROLE-SCREEN-BROWSER-VERIFICATION.json",
+        "ROLE-SCREEN-DATA-VERIFICATION.json",
+        "ROLE-RESEARCH-DATA-VERIFICATION.json"
+      ],
+      "limitations": [
+        "Actual loaded local route/role and responsive sweep only; captured existing/empty states and explicitly qualified contact-sheet review do not accept all populated/state/component/device/assistive/provider/current-source CI/staging variants."
+      ]
+    },
+    {
+      "id": "SCREEN-071",
+      "group": "portal",
+      "title": "Account and security",
+      "sourcePath": "/portal/account",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/portal/account"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/portal/account",
+        "file": "frontend/src/app/portal/account/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "verified-local-scoped",
+      "visualStatus": "partial",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "ACCOUNT-UI-CONTRACT.md",
+        "ACCOUNT-PASSWORD-API-VERIFICATION.json",
+        "ACCOUNT-UI-DATA-VERIFICATION.json",
+        "ACCOUNT-UI-NATIVE-VERIFICATION.json",
+        "READ-SUMMARY-CONTRACT.md",
+        "READ-SUMMARY-MIGRATION-VERIFICATION.json",
+        "READ-SUMMARY-API-VERIFICATION.json",
+        "READ-SUMMARY-DATA-VERIFICATION.json",
+        "READ-SUMMARY-NATIVE-VERIFICATION.json",
+        "READ-SUMMARY-JOB-VERIFICATION.json",
+        "MFA-REPLACEMENT-CONTRACT.md",
+        "MFA-REPLACEMENT-API-VERIFICATION.json",
+        "MFA-REPLACEMENT-DATA-VERIFICATION.json",
+        "MFA-REPLACEMENT-MIGRATION-VERIFICATION.json",
+        "MFA-REPLACEMENT-NATIVE-VERIFICATION.json",
+        "MFA-REPLACEMENT-JOB-VERIFICATION.json",
+        "ACCOUNT-PRIVACY-DATA-VERIFICATION.json",
+        "ACCOUNT-PRIVACY-NATIVE-VERIFICATION.json",
+        "POLICY-READER-HTTP-VERIFICATION.json",
+        "APPLICATION-REAPPLICATION-API-VERIFICATION.json"
+      ],
+      "limitations": [
+        "Existing owned local Super Admin sampled in both Admin and Portal shells. Optional-MFA/unenrolled/recovery-pending/deactivated and every role/device/assistive/browser state are not claimed natively verified.",
+        "Earlier account presentation did not prepare credentials. The separate replacement receipt now proves only an inactive key/current-factor setup/cancel/expiry; no new browser factor is entered or confirmed, no trust is revoked and no export/deactivation occurs. Separate disposable API actors verify full rotations and clean their captured mail/records.",
+        "Supplied mock backup codes and identity/roles/session locations are not copied. Existing hashed recovery codes cannot be redisplayed; protected replacement/one-time save-confirmation stays intact. Mock query routes never authorize authenticator setup.",
+        "All source/role/native final-credential, real provider, full accessibility/performance, exact-source CI and staging acceptance remain separate. Those exact application decisions are now owner-approved and scoped locally verified in APPLICATION-REAPPLICATION-CONTRACT.md; other legal/release decisions remain separate. No remote runtime health is inferred.",
+        "Optional monthly-read preference/queue/delivery is scoped locally verified through Account→Notification preferences. Full source-inline/state/role/assistive/device/provider/current-source CI/staging remain open; the exact additional account-policy payload is now owner-approved, applied and scoped locally verified.",
+        "Self-service authenticator replacement is implemented and scoped locally verified, with real native inactive setup/cancel/error/expiry and server rotation proofs. Complete source/role/native final-credential/assistive/device/provider/current-source CI/staging remain separate; the exact additional account-policy approval is now granted and its source/API/native/data checks pass."
+      ]
+    },
+    {
+      "id": "SCREEN-072",
+      "group": "portal",
+      "title": "Apply for another role",
+      "sourcePath": "/portal/apply-role",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/portal/apply-role"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/portal/apply-role",
+        "file": "frontend/src/app/portal/apply-role/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "pending",
+      "visualStatus": "partial",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "ROLE-SCREEN-BROWSER-VERIFICATION.json",
+        "ROLE-SCREEN-DATA-VERIFICATION.json",
+        "ROLE-RESEARCH-DATA-VERIFICATION.json"
+      ],
+      "limitations": [
+        "Actual loaded local route/role and responsive sweep only; captured existing/empty states and explicitly qualified contact-sheet review do not accept all populated/state/component/device/assistive/provider/current-source CI/staging variants."
+      ]
+    },
+    {
+      "id": "SCREEN-073",
+      "group": "portal",
+      "title": "My Contributions",
+      "sourcePath": "/portal/contributions",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/portal/contributions"
+        },
+        {
+          "label": "Empty",
+          "path": "/portal/contributions?empty=true"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/portal/contributions",
+        "file": "frontend/src/app/portal/contributions/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "verified-local-scoped",
+      "visualStatus": "partial",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "GALLERY-API-VERIFICATION.json",
+        "GALLERY-NATIVE-VERIFICATION.json"
+      ],
+      "limitations": [
+        "Populated local375/768/1440 samples only; every source variant/permission/error/cross-browser/accessibility/performance and exact-source CI/staging acceptance remain separate."
+      ]
+    },
+    {
+      "id": "SCREEN-074",
+      "group": "portal",
+      "title": "Upload a photo",
+      "sourcePath": "/portal/contributions/upload",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/portal/contributions/upload"
+        },
+        {
+          "label": "Edit and resubmit",
+          "path": "/portal/contributions/upload?edit=GAL-2026-00229"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/portal/contributions/upload",
+        "file": "frontend/src/app/portal/contributions/upload/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "verified-local-scoped",
+      "visualStatus": "partial",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "GALLERY-API-VERIFICATION.json",
+        "GALLERY-NATIVE-VERIFICATION.json"
+      ],
+      "limitations": [
+        "Populated local375/768/1440 samples only; every source variant/permission/error/cross-browser/accessibility/performance and exact-source CI/staging acceptance remain separate."
+      ]
+    },
+    {
+      "id": "SCREEN-075",
+      "group": "portal",
+      "title": "Contribution detail",
+      "sourcePath": "/portal/contributions/GAL-2026-00229",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/portal/contributions/GAL-2026-00229"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/portal/contributions/[id]",
+        "file": "frontend/src/app/portal/contributions/[id]/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "verified-local-scoped",
+      "visualStatus": "partial",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "GALLERY-API-VERIFICATION.json",
+        "GALLERY-NATIVE-VERIFICATION.json"
+      ],
+      "limitations": [
+        "Populated local375/768/1440 samples only; every source variant/permission/error/cross-browser/accessibility/performance and exact-source CI/staging acceptance remain separate."
+      ]
+    },
+    {
+      "id": "SCREEN-076",
+      "group": "portal",
+      "title": "Photo submitted",
+      "sourcePath": "/portal/submitted?kind=photo",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/portal/submitted?kind=photo"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/portal/[family]",
+        "file": "frontend/src/app/portal/[family]/page.tsx"
+      },
+      "candidateIsVerified": false,
+      "implementationStatus": "pending",
+      "apiStatus": "pending",
+      "visualStatus": "pending",
+      "browserStatus": "pending",
+      "evidence": []
+    },
+    {
+      "id": "SCREEN-077",
+      "group": "admin",
+      "title": "Overview",
+      "sourcePath": "/admin",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/admin"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/admin",
+        "file": "frontend/src/app/admin/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "verified-local-scoped",
+      "visualStatus": "partial",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "CONTROLLED-DATES-NATIVE-VERIFICATION.json"
+      ],
+      "limitations": [
+        "Scoped native date/results or module control only. Remaining full data/queue/export/role/source/loading/error/assistive/performance/current-sourceCI/staging acceptance remain open."
+      ]
+    },
+    {
+      "id": "SCREEN-078",
+      "group": "admin",
+      "title": "Analytics",
+      "sourcePath": "/admin/analytics",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/admin/analytics"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/admin/analytics",
+        "file": "frontend/src/app/admin/analytics/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "verified-local-scoped",
+      "visualStatus": "partial",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "CONTROLLED-DATES-NATIVE-VERIFICATION.json"
+      ],
+      "limitations": [
+        "Scoped native date/results or module control only. Remaining full data/queue/export/role/source/loading/error/assistive/performance/current-sourceCI/staging acceptance remain open."
+      ]
+    },
+    {
+      "id": "SCREEN-079",
+      "group": "admin",
+      "title": "Users",
+      "sourcePath": "/admin/users",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/admin/users"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/admin/users",
+        "file": "frontend/src/app/admin/users/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "pending",
+      "visualStatus": "partial",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "ROLE-SCREEN-BROWSER-VERIFICATION.json",
+        "ROLE-SCREEN-DATA-VERIFICATION.json",
+        "ROLE-RESEARCH-DATA-VERIFICATION.json"
+      ],
+      "limitations": [
+        "Actual loaded local route/role and responsive sweep only; captured existing/empty states and explicitly qualified contact-sheet review do not accept all populated/state/component/device/assistive/provider/current-source CI/staging variants."
+      ]
+    },
+    {
+      "id": "SCREEN-080",
+      "group": "admin",
+      "title": "User detail",
+      "sourcePath": "/admin/users/bilal-ahmed",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/admin/users/bilal-ahmed"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/admin/users/[id]",
+        "file": "frontend/src/app/admin/users/[id]/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "verified-local-scoped",
+      "visualStatus": "partial",
+      "browserStatus": "partial-local-scoped",
+      "evidence": [
+        "INVITATIONS-API-REGRESSION.json",
+        "ROLES-API-REGRESSION.json",
+        "INVITATIONS-NATIVE-VERIFICATION.json:invitation only; remaining user/role native variants pending.",
+        "MFA-RESET-CONTRACT.md",
+        "MFA-RESET-API-VERIFICATION.json",
+        "MFA-RESET-DATA-VERIFICATION.json",
+        "MFA-RESET-NATIVE-VERIFICATION.json"
+      ],
+      "limitations": [
+        "Current staff recovery widget/default/error/dirty/keyboard/phone/tablet/desktop is scoped locally verified with disposable targets; no native successful reset or complete user-record/profile/notes/role/device/assistive/provider/current-source CI/staging acceptance."
+      ]
+    },
+    {
+      "id": "SCREEN-081",
+      "group": "admin",
+      "title": "Invite user",
+      "sourcePath": "/admin/users/invite",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/admin/users/invite"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/admin/users/new",
+        "file": "frontend/src/app/admin/users/new/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "verified-local",
+      "visualStatus": "partial",
+      "browserStatus": "partial",
+      "evidence": [
+        "INVITATIONS-API-REGRESSION.json",
+        "ROLES-API-REGRESSION.json",
+        "INVITATIONS-NATIVE-VERIFICATION.json:invitation only; remaining user/role native variants pending.",
+        "Supplied /admin/users/invite has a protected canonical alias to /admin/users/new."
+      ]
+    },
+    {
+      "id": "SCREEN-082",
+      "group": "admin",
+      "title": "Pending applications",
+      "sourcePath": "/admin/applications",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/admin/applications"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/admin/applications",
+        "file": "frontend/src/app/admin/applications/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "verified-local-scoped",
+      "visualStatus": "partial",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "APPLICATION-REVIEW-CONTRACT.md",
+        "APPLICATION-INFO-MIGRATION-VERIFICATION.json",
+        "APPLICATION-INFO-API-VERIFICATION.json",
+        "APPLICATION-INFO-DATA-VERIFICATION.json",
+        "APPLICATION-INFO-NATIVE-VERIFICATION.json",
+        "APPLICATION-REAPPLICATION-CONTRACT.md",
+        "APPLICATION-REAPPLICATION-MIGRATION-VERIFICATION.json",
+        "APPLICATION-REAPPLICATION-API-VERIFICATION.json",
+        "APPLICATION-REAPPLICATION-DATA-VERIFICATION.json",
+        "APPLICATION-REAPPLICATION-NATIVE-VERIFICATION.json",
+        "APPLICATION-PRIVACY-DATA-VERIFICATION.json"
+      ]
+    },
+    {
+      "id": "SCREEN-083",
+      "group": "admin",
+      "title": "Application review",
+      "sourcePath": "/admin/applications/APP-2026-0318",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/admin/applications/APP-2026-0318"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/admin/applications/[id]",
+        "file": "frontend/src/app/admin/applications/[id]/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "verified-local-scoped",
+      "visualStatus": "partial",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "APPLICATION-REVIEW-CONTRACT.md",
+        "APPLICATION-INFO-MIGRATION-VERIFICATION.json",
+        "APPLICATION-INFO-API-VERIFICATION.json",
+        "APPLICATION-INFO-DATA-VERIFICATION.json",
+        "APPLICATION-INFO-NATIVE-VERIFICATION.json",
+        "APPLICATION-REAPPLICATION-CONTRACT.md",
+        "APPLICATION-REAPPLICATION-MIGRATION-VERIFICATION.json",
+        "APPLICATION-REAPPLICATION-API-VERIFICATION.json",
+        "APPLICATION-REAPPLICATION-DATA-VERIFICATION.json",
+        "APPLICATION-REAPPLICATION-NATIVE-VERIFICATION.json",
+        "APPLICATION-PRIVACY-DATA-VERIFICATION.json",
+        "APPLICATION-REVIEW-UI-CONTRACT.md",
+        "APPLICATION-REVIEW-UI-HTTP-VERIFICATION.json",
+        "APPLICATION-REVIEW-UI-NATIVE-VERIFICATION.json",
+        "APPLICATION-REVIEW-UI-DATA-VERIFICATION.json",
+        "APPLICATION-UPLOAD-MIGRATION-VERIFICATION.json",
+        "APPLICATION-UPLOAD-NATIVE-VERIFICATION.json",
+        "APPLICATION-UPLOAD-DATA-VERIFICATION.json",
+        "APPLICATION-UPLOAD-BROWSER-VERIFICATION.json",
+        "APPLICATION-UPLOAD-ISOLATED-DATA-VERIFICATION.json",
+        "APPLICATION-CARD-SETUP-CONTRACT.md",
+        "APPLICATION-CARD-BROWSER-VERIFICATION.json",
+        "APPLICATION-CARD-DATA-VERIFICATION.json",
+        "APPLICATION-CARD-BOUNDARY-DATA-VERIFICATION.json"
+      ],
+      "limitations": [
+        "Scoped native local synthetic-account checks only; not every source/role/state, physical-device/assistive, cross-browser, real provider or staging acceptance.",
+        "Native ordinary staff decisions and private correspondence are exercised. Initial account and current legal acceptance use an explicit synthetic fixture; no browser new password, CAPTCHA, binding declaration, permanent rejection or purge is submitted.",
+        "Earlier flow screenshots predate subsequent small presentation fixes. Final current optimized build verifies the approved status, correspondence heading and readable phone actions; no earlier screenshot is relabelled as final all-state proof.",
+        "Exact privacy/version wording and30-day rejection period are owner-approved, implemented and scoped locally verified. Other legal/launch decisions, whole-source/role/device/assistive/provider/current-source CI/staging acceptance remain separate.",
+        "Current-source CI, retained v1 source-evidence gate and ordered staging migration/rollout remain open. No remote runtime health is inferred from local work.",
+        "Scoped photographer review/temporary decision/reopen/draft and shared current-agreement samples now pass. Complete source/role/state/device/assistive/provider/current-source CI/staging acceptance remains open; current API/route authority is never inferred from prototype queries.",
+        "Additional per-question attachment control is scoped locally verified on the generic shared staff dialog and actual Article Writer applicant; this does not claim a new photographer/research native workflow. The earlier native file-picker restriction is historical; a separately qualified isolated Chrome run now proves actual client upload/scanner/private popup/attached reply without changing Chrome permissions.",
+        "Shared approval-to-manual-card control is tested with an actual Article Writer application and synthetic current card-permission combinations. This does not assert a new photographer/research browser approval run or automatic card issuance."
+      ]
+    },
+    {
+      "id": "SCREEN-084",
+      "group": "admin",
+      "title": "Roles and permissions",
+      "sourcePath": "/admin/roles",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/admin/roles"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/admin/roles",
+        "file": "frontend/src/app/admin/roles/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "verified-local",
+      "visualStatus": "pending",
+      "browserStatus": "pending",
+      "evidence": [
+        "INVITATIONS-API-REGRESSION.json",
+        "ROLES-API-REGRESSION.json",
+        "INVITATIONS-NATIVE-VERIFICATION.json:invitation only; remaining user/role native variants pending."
+      ]
+    },
+    {
+      "id": "SCREEN-085",
+      "group": "admin",
+      "title": "Role editor",
+      "sourcePath": "/admin/roles/research-editor",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/admin/roles/research-editor"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/admin/roles/[id]",
+        "file": "frontend/src/app/admin/roles/[id]/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "verified-local",
+      "visualStatus": "pending",
+      "browserStatus": "pending",
+      "evidence": [
+        "INVITATIONS-API-REGRESSION.json",
+        "ROLES-API-REGRESSION.json",
+        "INVITATIONS-NATIVE-VERIFICATION.json:invitation only; remaining user/role native variants pending."
+      ]
+    },
+    {
+      "id": "SCREEN-086",
+      "group": "admin",
+      "title": "Articles and reports",
+      "sourcePath": "/admin/articles",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/admin/articles"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/admin/articles",
+        "file": "frontend/src/app/admin/[family]/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "pending",
+      "visualStatus": "partial",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "ROLE-SCREEN-BROWSER-VERIFICATION.json",
+        "ROLE-SCREEN-DATA-VERIFICATION.json",
+        "ROLE-RESEARCH-DATA-VERIFICATION.json"
+      ],
+      "limitations": [
+        "Actual loaded local route/role and responsive sweep only; captured existing/empty states and explicitly qualified contact-sheet review do not accept all populated/state/component/device/assistive/provider/current-source CI/staging variants."
+      ]
+    },
+    {
+      "id": "SCREEN-087",
+      "group": "admin",
+      "title": "Reports",
+      "sourcePath": "/admin/reports",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/admin/reports"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/admin/reports",
+        "file": "frontend/src/app/admin/[family]/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "pending",
+      "visualStatus": "partial",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "ROLE-SCREEN-BROWSER-VERIFICATION.json",
+        "ROLE-SCREEN-DATA-VERIFICATION.json",
+        "ROLE-RESEARCH-DATA-VERIFICATION.json"
+      ],
+      "limitations": [
+        "Actual loaded local route/role and responsive sweep only; captured existing/empty states and explicitly qualified contact-sheet review do not accept all populated/state/component/device/assistive/provider/current-source CI/staging variants."
+      ]
+    },
+    {
+      "id": "SCREEN-088",
+      "group": "admin",
+      "title": "Article review",
+      "sourcePath": "/admin/articles/water-security",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/admin/articles/water-security"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/admin/[family]/[id]",
+        "file": "frontend/src/app/admin/[family]/[id]/page.tsx"
+      },
+      "candidateIsVerified": false,
+      "implementationStatus": "pending",
+      "apiStatus": "pending",
+      "visualStatus": "pending",
+      "browserStatus": "pending",
+      "evidence": []
+    },
+    {
+      "id": "SCREEN-089",
+      "group": "admin",
+      "title": "Research papers",
+      "sourcePath": "/admin/research",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/admin/research"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/admin/[family]",
+        "file": "frontend/src/app/admin/[family]/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "verified-local-scoped",
+      "visualStatus": "partial",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "RESEARCH-MODULE-API-VERIFICATION.json",
+        "RESEARCH-MODULE-NATIVE-VERIFICATION.json"
+      ],
+      "limitations": [
+        "Scoped native date/results or module control only. Remaining full data/queue/export/role/source/loading/error/assistive/performance/current-sourceCI/staging acceptance remain open."
+      ]
+    },
+    {
+      "id": "SCREEN-090",
+      "group": "admin",
+      "title": "Research paper, editor view",
+      "sourcePath": "/admin/research/RES-2026-00048",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/admin/research/RES-2026-00048"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/admin/[family]/[id]",
+        "file": "frontend/src/app/admin/[family]/[id]/page.tsx"
+      },
+      "candidateIsVerified": false,
+      "implementationStatus": "pending",
+      "apiStatus": "pending",
+      "visualStatus": "pending",
+      "browserStatus": "pending",
+      "evidence": []
+    },
+    {
+      "id": "SCREEN-091",
+      "group": "admin",
+      "title": "Gallery submissions",
+      "sourcePath": "/admin/gallery",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/admin/gallery"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/admin/gallery",
+        "file": "frontend/src/app/admin/gallery/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "verified-local-scoped",
+      "visualStatus": "partial",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "GALLERY-API-VERIFICATION.json",
+        "GALLERY-NATIVE-VERIFICATION.json"
+      ],
+      "limitations": [
+        "Populated local375/768/1440 samples only; every source variant/permission/error/cross-browser/accessibility/performance and exact-source CI/staging acceptance remain separate."
+      ]
+    },
+    {
+      "id": "SCREEN-092",
+      "group": "admin",
+      "title": "Review a photo",
+      "sourcePath": "/admin/gallery/GAL-2026-00231",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/admin/gallery/GAL-2026-00231"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/admin/gallery/[id]",
+        "file": "frontend/src/app/admin/gallery/[id]/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "verified-local-scoped",
+      "visualStatus": "partial",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "GALLERY-API-VERIFICATION.json",
+        "GALLERY-NATIVE-VERIFICATION.json"
+      ],
+      "limitations": [
+        "Populated local375/768/1440 samples only; every source variant/permission/error/cross-browser/accessibility/performance and exact-source CI/staging acceptance remain separate."
+      ]
+    },
+    {
+      "id": "SCREEN-093",
+      "group": "admin",
+      "title": "Gallery categories",
+      "sourcePath": "/admin/taxonomy?tab=gallery",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/admin/taxonomy?tab=gallery"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/admin/taxonomy/gallery-categories",
+        "file": "frontend/src/app/admin/[family]/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "pending",
+      "visualStatus": "partial",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "ROLE-SCREEN-BROWSER-VERIFICATION.json",
+        "ROLE-SCREEN-DATA-VERIFICATION.json",
+        "ROLE-RESEARCH-DATA-VERIFICATION.json"
+      ],
+      "limitations": [
+        "Actual loaded local route/role and responsive sweep only; captured existing/empty states and explicitly qualified contact-sheet review do not accept all populated/state/component/device/assistive/provider/current-source CI/staging variants."
+      ]
+    },
+    {
+      "id": "SCREEN-094",
+      "group": "admin",
+      "title": "Photographer application review",
+      "sourcePath": "/admin/applications/APP-2026-0331?role=photographer",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/admin/applications/APP-2026-0331?role=photographer"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/admin/applications/[id]",
+        "file": "frontend/src/app/admin/applications/[id]/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "verified-local-scoped",
+      "visualStatus": "partial",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "APPLICATION-REVIEW-UI-CONTRACT.md",
+        "APPLICATION-REVIEW-UI-HTTP-VERIFICATION.json",
+        "APPLICATION-REVIEW-UI-NATIVE-VERIFICATION.json",
+        "APPLICATION-REVIEW-UI-DATA-VERIFICATION.json",
+        "APPLICATION-UPLOAD-MIGRATION-VERIFICATION.json",
+        "APPLICATION-UPLOAD-NATIVE-VERIFICATION.json",
+        "APPLICATION-UPLOAD-DATA-VERIFICATION.json",
+        "APPLICATION-INFO-API-VERIFICATION.json",
+        "APPLICATION-UPLOAD-BROWSER-VERIFICATION.json",
+        "APPLICATION-UPLOAD-ISOLATED-DATA-VERIFICATION.json",
+        "APPLICATION-CARD-SETUP-CONTRACT.md",
+        "APPLICATION-CARD-BROWSER-VERIFICATION.json",
+        "APPLICATION-CARD-DATA-VERIFICATION.json",
+        "APPLICATION-CARD-BOUNDARY-DATA-VERIFICATION.json"
+      ],
+      "limitations": [
+        "Scoped photographer review/temporary decision/reopen/draft and shared current-agreement samples now pass. Complete source/role/state/device/assistive/provider/current-source CI/staging acceptance remains open; current API/route authority is never inferred from prototype queries.",
+        "Additional per-question attachment control is scoped locally verified on the generic shared staff dialog and actual Article Writer applicant; this does not claim a new photographer/research native workflow. The earlier native file-picker restriction is historical; a separately qualified isolated Chrome run now proves actual client upload/scanner/private popup/attached reply without changing Chrome permissions.",
+        "Shared approval-to-manual-card control is tested with an actual Article Writer application and synthetic current card-permission combinations. This does not assert a new photographer/research browser approval run or automatic card issuance."
+      ]
+    },
+    {
+      "id": "SCREEN-095",
+      "group": "admin",
+      "title": "Newsroom",
+      "sourcePath": "/admin/newsroom",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/admin/newsroom"
+        },
+        {
+          "label": "New post",
+          "path": "/admin/newsroom?new=1"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/admin/newsroom",
+        "file": "frontend/src/app/admin/newsroom/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "partial",
+      "visualStatus": "partial",
+      "browserStatus": "partial",
+      "evidence": [
+        "NEWSROOM-ADVERTISING-NATIVE-VERIFICATION.json",
+        "NEWSROOM-API-VERIFICATION.json"
+      ]
+    },
+    {
+      "id": "SCREEN-096",
+      "group": "admin",
+      "title": "Featured and Top Stories",
+      "sourcePath": "/admin/featured",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/admin/featured"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/admin/featured",
+        "file": "frontend/src/app/admin/featured/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "verified-local-scoped",
+      "visualStatus": "partial",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "GALLERY-API-VERIFICATION.json",
+        "GALLERY-NATIVE-VERIFICATION.json"
+      ],
+      "limitations": [
+        "Populated local375/768/1440 samples only; every source variant/permission/error/cross-browser/accessibility/performance and exact-source CI/staging acceptance remain separate.",
+        "Only Gallery featured selector native stories accepted here; other placement/schedule/timeline variants remain open."
+      ]
+    },
+    {
+      "id": "SCREEN-097",
+      "group": "admin",
+      "title": "Slot timeline",
+      "sourcePath": "/admin/featured/timeline",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/admin/featured/timeline"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/admin/[family]/[id]",
+        "file": "frontend/src/app/admin/[family]/[id]/page.tsx"
+      },
+      "candidateIsVerified": false,
+      "implementationStatus": "pending",
+      "apiStatus": "pending",
+      "visualStatus": "pending",
+      "browserStatus": "pending",
+      "evidence": []
+    },
+    {
+      "id": "SCREEN-098",
+      "group": "admin",
+      "title": "Taxonomy",
+      "sourcePath": "/admin/taxonomy",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/admin/taxonomy"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/admin/taxonomy/[section]",
+        "file": "frontend/src/app/admin/taxonomy/[section]/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "verified-local-scoped",
+      "visualStatus": "verified-local-scoped",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "TAXONOMY-NATIVE-VERIFICATION.json",
+        "TAXONOMY-API-REGRESSION.json",
+        "CONTENT-LABELS-API-VERIFICATION.json",
+        "TOPIC-ARTWORK-VERIFICATION.json"
+      ]
+    },
+    {
+      "id": "SCREEN-099",
+      "group": "admin",
+      "title": "Tags",
+      "sourcePath": "/admin/taxonomy/tags",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/admin/taxonomy/tags"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/admin/taxonomy/tags",
+        "file": "frontend/src/app/admin/[family]/[id]/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "pending",
+      "visualStatus": "partial",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "ROLE-SCREEN-BROWSER-VERIFICATION.json",
+        "ROLE-SCREEN-DATA-VERIFICATION.json",
+        "ROLE-RESEARCH-DATA-VERIFICATION.json"
+      ],
+      "limitations": [
+        "Actual loaded local route/role and responsive sweep only; captured existing/empty states and explicitly qualified contact-sheet review do not accept all populated/state/component/device/assistive/provider/current-source CI/staging variants."
+      ]
+    },
+    {
+      "id": "SCREEN-100",
+      "group": "admin",
+      "title": "Global Watch",
+      "sourcePath": "/admin/global-watch",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/admin/global-watch"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/admin/global-watch",
+        "file": "frontend/src/app/admin/global-watch/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "verified-local-scoped",
+      "visualStatus": "partial",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "GLOBAL-WATCH-CONTRACT.md",
+        "GLOBE-STATUS-MIGRATION-VERIFICATION.json",
+        "GLOBE-STATUS-API-VERIFICATION.json",
+        "GLOBE-STATUS-NATIVE-VERIFICATION.json",
+        "GLOBE-STATUS-HISTORY-NATIVE-VERIFICATION.json",
+        "GLOBE-STATUS-GROUPING-VERIFICATION.json",
+        "CONTROLLED-DATES-NATIVE-VERIFICATION.json"
+      ],
+      "limitations": [
+        "Scoped tracked-country/create/edit/review/end/detailed-history/static-grouping/public-country/regional flows. Retained coverage-health/settings and complete source/state/assistive/performance/current-sourceCI/staging variants remain separate."
+      ]
+    },
+    {
+      "id": "SCREEN-101",
+      "group": "admin",
+      "title": "Campaigns",
+      "sourcePath": "/admin/ads",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/admin/ads"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/admin/ads/campaigns",
+        "file": "frontend/src/app/admin/ads/campaigns/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "partial",
+      "visualStatus": "partial",
+      "browserStatus": "partial",
+      "evidence": [
+        "NEWSROOM-ADVERTISING-NATIVE-VERIFICATION.json",
+        "ADVERTISING-API-VERIFICATION.json"
+      ]
+    },
+    {
+      "id": "SCREEN-102",
+      "group": "admin",
+      "title": "New campaign",
+      "sourcePath": "/admin/ads/new",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/admin/ads/new"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/admin/ads/campaigns/new",
+        "file": "frontend/src/app/admin/ads/campaigns/new/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "partial",
+      "visualStatus": "partial",
+      "browserStatus": "partial",
+      "evidence": [
+        "NEWSROOM-ADVERTISING-NATIVE-VERIFICATION.json",
+        "ADVERTISING-API-VERIFICATION.json"
+      ]
+    },
+    {
+      "id": "SCREEN-103",
+      "group": "admin",
+      "title": "Campaign analytics",
+      "sourcePath": "/admin/ads/hbl",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/admin/ads/hbl"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/admin/ads/campaigns/[id]/analytics",
+        "file": "frontend/src/app/admin/ads/campaigns/[id]/analytics/page.tsx"
+      },
+      "candidateIsVerified": false,
+      "implementationStatus": "pending",
+      "apiStatus": "pending",
+      "visualStatus": "pending",
+      "browserStatus": "pending",
+      "evidence": []
+    },
+    {
+      "id": "SCREEN-104",
+      "group": "admin",
+      "title": "Slot calendar",
+      "sourcePath": "/admin/ads/calendar",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/admin/ads/calendar"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/admin/ads/calendar",
+        "file": "frontend/src/app/admin/ads/calendar/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "pending",
+      "visualStatus": "partial",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "ROLE-SCREEN-BROWSER-VERIFICATION.json",
+        "ROLE-SCREEN-DATA-VERIFICATION.json",
+        "ROLE-RESEARCH-DATA-VERIFICATION.json"
+      ],
+      "limitations": [
+        "Actual loaded local route/role and responsive sweep only; captured existing/empty states and explicitly qualified contact-sheet review do not accept all populated/state/component/device/assistive/provider/current-source CI/staging variants."
+      ]
+    },
+    {
+      "id": "SCREEN-105",
+      "group": "admin",
+      "title": "Inbox",
+      "sourcePath": "/admin/inbox",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/admin/inbox"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/admin/inbox",
+        "file": "frontend/src/app/admin/inbox/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "verified-local",
+      "visualStatus": "verified-local-scoped",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "ENQUIRY-INBOX-NATIVE-VERIFICATION.json",
+        "INBOX-REGRESSION.json",
+        "INBOX-CONTEXT-API-VERIFICATION.json"
+      ],
+      "limits": [
+        "Source-wide final states/build/CI/staging not accepted; no production rollout."
+      ]
+    },
+    {
+      "id": "SCREEN-106",
+      "group": "admin",
+      "title": "ID cards",
+      "sourcePath": "/admin/id-cards",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/admin/id-cards"
+        },
+        {
+          "label": "Issue card",
+          "path": "/admin/id-cards?issue=1"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/admin/id-cards",
+        "file": "frontend/src/app/admin/id-cards/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "verified-local-scoped",
+      "visualStatus": "partial",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "APPLICATION-CARD-SETUP-CONTRACT.md",
+        "APPLICATION-CARD-BROWSER-VERIFICATION.json",
+        "APPLICATION-CARD-DATA-VERIFICATION.json",
+        "APPLICATION-CARD-BOUNDARY-DATA-VERIFICATION.json",
+        "ID-CARDS-REGRESSION.json"
+      ],
+      "limitations": [
+        "Actual manual create/unique-ID conflict/cancel/dirty discard/query consumption/QR dialog and missing-card-permission guards are scoped verified locally; current API security regression passes310 cases.",
+        "The source issue query maps to the retained protected create form. Loading that URL never issues a card; manual Card ID/designation and explicit Create are required. No holder identity relationship is invented.",
+        "Complete source list/filter/edit/status/history/role/device/assistive/provider/current-source CI/staging acceptance remains open. QR preview/HEAD does not scan any original card."
+      ]
+    },
+    {
+      "id": "SCREEN-107",
+      "group": "admin",
+      "title": "CMS pages",
+      "sourcePath": "/admin/cms",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/admin/cms"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/admin/cms/pages",
+        "file": "frontend/src/app/admin/cms/pages/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "verified-local-scoped",
+      "visualStatus": "partial",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "CMS-API-VERIFICATION.json",
+        "CMS-NATIVE-VERIFICATION.json",
+        "CMS-PURGE-API-VERIFICATION.json",
+        "CMS-PURGE-NATIVE-VERIFICATION.json"
+      ],
+      "limitations": [
+        "Custom builder/list and owner-approved purge confirmation are locally scoped; final native irreversible submission not performed.",
+        "No whole-source/current-build/CI/staging acceptance claimed."
+      ]
+    },
+    {
+      "id": "SCREEN-108",
+      "group": "admin",
+      "title": "CMS page editor",
+      "sourcePath": "/admin/cms/about",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/admin/cms/about"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/admin/cms/pages/[key]",
+        "file": "frontend/src/app/admin/cms/pages/[key]/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "verified-local-scoped",
+      "visualStatus": "verified-local-scoped",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "CMS-API-VERIFICATION.json",
+        "CMS-NATIVE-VERIFICATION.json",
+        "INSTITUTIONAL-API-VERIFICATION.json",
+        "INSTITUTIONAL-NATIVE-VERIFICATION.json"
+      ],
+      "limitations": [
+        "Source About/block composition, compatibility and375/768/1440 native samples verified locally; full role/state/device/performance/current-source CI/staging acceptance remains separate."
+      ]
+    },
+    {
+      "id": "SCREEN-109",
+      "group": "admin",
+      "title": "CMS settings",
+      "sourcePath": "/admin/cms/settings",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/admin/cms/settings"
+        },
+        {
+          "label": "Footer",
+          "path": "/admin/cms/settings?tab=footer"
+        },
+        {
+          "label": "Social",
+          "path": "/admin/cms/settings?tab=social"
+        },
+        {
+          "label": "Media",
+          "path": "/admin/cms/settings?tab=media"
+        },
+        {
+          "label": "Global",
+          "path": "/admin/cms/settings?tab=global"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/admin/cms/pages/[key]",
+        "file": "frontend/src/app/admin/cms/pages/[key]/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "verified-local-scoped",
+      "visualStatus": "partial",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "CMS-API-VERIFICATION.json",
+        "CMS-NATIVE-VERIFICATION.json",
+        "CMS-SETTINGS-NATIVE-VERIFICATION.json",
+        "MEDIA-LIBRARY-REGRESSION.json"
+      ],
+      "limitations": [
+        "Header/footer/section-image/collaborator save/preview/discard plus scoped social/media/global native stories at375/768/1440.",
+        "Remaining settings variants/roles, full accessibility/performance/current-source CI and isolated staging acceptance remain open."
+      ]
+    },
+    {
+      "id": "SCREEN-110",
+      "group": "admin",
+      "title": "Activity logs",
+      "sourcePath": "/admin/logs",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/admin/logs"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/admin/activity-logs",
+        "file": "frontend/src/app/admin/[family]/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "pending",
+      "visualStatus": "partial",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "ROLE-SCREEN-BROWSER-VERIFICATION.json",
+        "ROLE-SCREEN-DATA-VERIFICATION.json",
+        "ROLE-RESEARCH-DATA-VERIFICATION.json"
+      ],
+      "limitations": [
+        "Actual loaded local route/role and responsive sweep only; captured existing/empty states and explicitly qualified contact-sheet review do not accept all populated/state/component/device/assistive/provider/current-source CI/staging variants."
+      ]
+    },
+    {
+      "id": "SCREEN-111",
+      "group": "admin",
+      "title": "Settings",
+      "sourcePath": "/admin/settings",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/admin/settings"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/admin/settings",
+        "file": "frontend/src/app/admin/settings/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "partial",
+      "visualStatus": "partial",
+      "browserStatus": "partial",
+      "evidence": [
+        "PROVIDER-NATIVE-VERIFICATION.json:375/768/1440 local integration cards, dirty guard, actual fresh-auth save/disconnect and corrected dialog spacing",
+        "PROVIDER-API-VERIFICATION.json:102 local API/storage checks; upstream credentialed transport explicitly simulated",
+        "SECURITY-API-VERIFICATION.json:60 actual local trusted-device and action-proof checks; CONSENT-REGRESSION.json:180 checks",
+        "Remaining Settings/module/general/source variants, real providers, optimized builds/CI/staging are not accepted."
+      ]
+    },
+    {
+      "id": "SCREEN-112",
+      "group": "admin",
+      "title": "My account",
+      "sourcePath": "/admin/account",
+      "sourceVariants": [
+        {
+          "label": "default",
+          "path": "/admin/account"
+        }
+      ],
+      "currentRouteCandidate": {
+        "path": "/admin/account",
+        "file": "frontend/src/app/admin/account/page.tsx"
+      },
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
+      "apiStatus": "verified-local-scoped",
+      "visualStatus": "partial",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "ACCOUNT-UI-CONTRACT.md",
+        "ACCOUNT-PASSWORD-API-VERIFICATION.json",
+        "ACCOUNT-UI-DATA-VERIFICATION.json",
+        "ACCOUNT-UI-NATIVE-VERIFICATION.json",
+        "READ-SUMMARY-CONTRACT.md",
+        "READ-SUMMARY-MIGRATION-VERIFICATION.json",
+        "READ-SUMMARY-API-VERIFICATION.json",
+        "READ-SUMMARY-DATA-VERIFICATION.json",
+        "READ-SUMMARY-NATIVE-VERIFICATION.json",
+        "READ-SUMMARY-JOB-VERIFICATION.json",
+        "MFA-REPLACEMENT-CONTRACT.md",
+        "MFA-REPLACEMENT-API-VERIFICATION.json",
+        "MFA-REPLACEMENT-DATA-VERIFICATION.json",
+        "MFA-REPLACEMENT-MIGRATION-VERIFICATION.json",
+        "MFA-REPLACEMENT-NATIVE-VERIFICATION.json",
+        "MFA-REPLACEMENT-JOB-VERIFICATION.json",
+        "ACCOUNT-PRIVACY-DATA-VERIFICATION.json",
+        "ACCOUNT-PRIVACY-NATIVE-VERIFICATION.json",
+        "POLICY-READER-HTTP-VERIFICATION.json",
+        "APPLICATION-REAPPLICATION-API-VERIFICATION.json"
+      ],
+      "limitations": [
+        "Existing owned local Super Admin sampled in both Admin and Portal shells. Optional-MFA/unenrolled/recovery-pending/deactivated and every role/device/assistive/browser state are not claimed natively verified.",
+        "Earlier account presentation did not prepare credentials. The separate replacement receipt now proves only an inactive key/current-factor setup/cancel/expiry; no new browser factor is entered or confirmed, no trust is revoked and no export/deactivation occurs. Separate disposable API actors verify full rotations and clean their captured mail/records.",
+        "Supplied mock backup codes and identity/roles/session locations are not copied. Existing hashed recovery codes cannot be redisplayed; protected replacement/one-time save-confirmation stays intact. Mock query routes never authorize authenticator setup.",
+        "All source/role/native final-credential, real provider, full accessibility/performance, exact-source CI and staging acceptance remain separate. Those exact application decisions are now owner-approved and scoped locally verified in APPLICATION-REAPPLICATION-CONTRACT.md; other legal/release decisions remain separate. No remote runtime health is inferred.",
+        "Optional monthly-read preference/queue/delivery is scoped locally verified through Account→Notification preferences. Full source-inline/state/role/assistive/device/provider/current-source CI/staging remain open; the exact additional account-policy payload is now owner-approved, applied and scoped locally verified.",
+        "Self-service authenticator replacement is implemented and scoped locally verified, with real native inactive setup/cancel/error/expiry and server rotation proofs. Complete source/role/native final-credential/assistive/device/provider/current-source CI/staging remain separate; the exact additional account-policy approval is now granted and its source/API/native/data checks pass."
+      ]
+    }
+  ]
+}

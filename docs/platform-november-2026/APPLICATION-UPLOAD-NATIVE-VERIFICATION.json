@@ -1,0 +1,942 @@
+{
+  "observedAt": "2026-11-04T21:13:00.660522+00:00",
+  "passed": true,
+  "scope": "Scoped actual staff permission checkbox and applicant text replies/control rendering only; native file transfer is explicitly blocked by browser permission",
+  "authority": "Actual owned Chrome through approved browser tools, real protected local HTTP decisions/replies, independent stored-state and original-data cleanup",
+  "observations": [
+    {
+      "name": "application-upload-01-desktop-default",
+      "scope": "1440px actual staff request dialog; source default checked, clear20character requirement,48px upload label; no question sent yet",
+      "url": "http://www.localhost:3001/admin/applications/5ec42cd7-79b2-4bc0-89d9-6f4ecde91de1",
+      "observedAt": "2026-11-04T20:55:45.061Z",
+      "metrics": {
+        "actions": {
+          "height": 89,
+          "width": 558,
+          "x": 441,
+          "y": 694.09375
+        },
+        "body": {
+          "height": 391.7890625,
+          "width": 558,
+          "x": 441,
+          "y": 302.3046875
+        },
+        "buttons": [
+          {
+            "disabled": false,
+            "height": 48,
+            "text": "Cancel",
+            "width": 91.7890625,
+            "x": 635.9453125,
+            "y": 715.09375
+          },
+          {
+            "disabled": true,
+            "height": 48,
+            "text": "Request more information",
+            "width": 227.265625,
+            "x": 739.734375,
+            "y": 715.09375
+          }
+        ],
+        "checkbox": {
+          "checked": true,
+          "control": {
+            "height": 20,
+            "width": 20,
+            "x": 473,
+            "y": 628.09375
+          },
+          "target": {
+            "height": 48,
+            "width": 494,
+            "x": 473,
+            "y": 614.09375
+          }
+        },
+        "dialog": {
+          "height": 568.1875,
+          "width": 560,
+          "x": 440,
+          "y": 215.90625
+        },
+        "fileInputs": 0,
+        "focus": "BUTTON",
+        "textOnlyNotice": false,
+        "viewport": {
+          "client": 1440,
+          "height": 1000,
+          "page": 1440,
+          "width": 1440
+        }
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "application-upload-02-small-phone-default",
+      "scope": "320x568 staff dialog top with pinned48px actions and an independent scrollable body; checkbox is initially below the body viewport and is not accepted as visible in this frame",
+      "url": "http://www.localhost:3001/admin/applications/5ec42cd7-79b2-4bc0-89d9-6f4ecde91de1",
+      "observedAt": "2026-11-04T20:56:08.517Z",
+      "metrics": {
+        "actions": {
+          "height": 133,
+          "width": 318,
+          "x": 1,
+          "y": 434
+        },
+        "body": {
+          "height": 284.8046875,
+          "width": 318,
+          "x": 1,
+          "y": 149.1953125
+        },
+        "buttons": [
+          {
+            "disabled": false,
+            "height": 48,
+            "text": "Cancel",
+            "width": 278,
+            "x": 21,
+            "y": 507
+          },
+          {
+            "disabled": true,
+            "height": 48,
+            "text": "Request more information",
+            "width": 278,
+            "x": 21,
+            "y": 447
+          }
+        ],
+        "checkbox": {
+          "checked": true,
+          "control": {
+            "height": 20,
+            "width": 20,
+            "x": 21,
+            "y": 510.578125
+          },
+          "target": {
+            "height": 48,
+            "width": 263,
+            "x": 21,
+            "y": 496.578125
+          }
+        },
+        "dialog": {
+          "height": 511.1953125,
+          "width": 320,
+          "x": 0,
+          "y": 56.8046875
+        },
+        "fileInputs": 0,
+        "focus": "BUTTON",
+        "textOnlyNotice": false,
+        "viewport": {
+          "client": 320,
+          "height": 568,
+          "page": 320,
+          "width": 320
+        }
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "application-upload-03-small-phone-unchecked",
+      "scope": "320px checkbox scrolled fully into dialog body through actual uncheck;48px label reachable above pinned actions and text-only state is real",
+      "url": "http://www.localhost:3001/admin/applications/5ec42cd7-79b2-4bc0-89d9-6f4ecde91de1",
+      "observedAt": "2026-11-04T20:56:35.380Z",
+      "metrics": {
+        "actions": {
+          "height": 133,
+          "width": 318,
+          "x": 1,
+          "y": 434
+        },
+        "body": {
+          "height": 284.8046875,
+          "width": 318,
+          "x": 1,
+          "y": 149.1953125
+        },
+        "buttons": [
+          {
+            "disabled": false,
+            "height": 48,
+            "text": "Cancel",
+            "width": 278,
+            "x": 21,
+            "y": 507
+          },
+          {
+            "disabled": true,
+            "height": 48,
+            "text": "Request more information",
+            "width": 278,
+            "x": 21,
+            "y": 447
+          }
+        ],
+        "checkbox": {
+          "checked": false,
+          "control": {
+            "height": 20,
+            "width": 20,
+            "x": 21,
+            "y": 380.078125
+          },
+          "target": {
+            "height": 48,
+            "width": 263,
+            "x": 21,
+            "y": 366.078125
+          }
+        },
+        "dialog": {
+          "height": 511.1953125,
+          "width": 320,
+          "x": 0,
+          "y": 56.8046875
+        },
+        "fileInputs": 0,
+        "focus": "INPUT",
+        "textOnlyNotice": false,
+        "viewport": {
+          "client": 320,
+          "height": 568,
+          "page": 320,
+          "width": 320
+        }
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "application-upload-04-phone-reopened-default",
+      "scope": "375px request dialog reopened after cancellation; upload choice is resetcheckedtrue with no question created by cancellation",
+      "url": "http://www.localhost:3001/admin/applications/5ec42cd7-79b2-4bc0-89d9-6f4ecde91de1",
+      "observedAt": "2026-11-04T20:57:07.642Z",
+      "metrics": {
+        "actions": {
+          "height": 141,
+          "width": 373,
+          "x": 1,
+          "y": 670
+        },
+        "body": {
+          "height": 399.5859375,
+          "width": 373,
+          "x": 1,
+          "y": 270.4140625
+        },
+        "buttons": [
+          {
+            "disabled": false,
+            "height": 48,
+            "text": "Cancel",
+            "width": 333,
+            "x": 21,
+            "y": 747
+          },
+          {
+            "disabled": true,
+            "height": 48,
+            "text": "Request more information",
+            "width": 333,
+            "x": 21,
+            "y": 687
+          }
+        ],
+        "checkbox": {
+          "checked": true,
+          "control": {
+            "height": 20,
+            "width": 20,
+            "x": 21,
+            "y": 612
+          },
+          "target": {
+            "height": 48,
+            "width": 333,
+            "x": 21,
+            "y": 598
+          }
+        },
+        "dialog": {
+          "height": 614.78125,
+          "width": 375,
+          "x": 0,
+          "y": 197.21875
+        },
+        "fileInputs": 0,
+        "focus": "BUTTON",
+        "textOnlyNotice": false,
+        "viewport": {
+          "client": 375,
+          "height": 812,
+          "page": 375,
+          "width": 375
+        }
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "application-upload-05-tablet-text-only",
+      "scope": "768px actual129character request with upload permission disabled; clear text-only explanation and enabled guarded action",
+      "url": "http://www.localhost:3001/admin/applications/5ec42cd7-79b2-4bc0-89d9-6f4ecde91de1",
+      "observedAt": "2026-11-04T20:57:27.427Z",
+      "metrics": {
+        "actions": {
+          "height": 89,
+          "width": 558,
+          "x": 105,
+          "y": 717.9921875
+        },
+        "body": {
+          "height": 415.5859375,
+          "width": 558,
+          "x": 105,
+          "y": 302.40625
+        },
+        "buttons": [
+          {
+            "disabled": false,
+            "height": 48,
+            "text": "Cancel",
+            "width": 91.7890625,
+            "x": 299.9453125,
+            "y": 738.9921875
+          },
+          {
+            "disabled": false,
+            "height": 48,
+            "text": "Request more information",
+            "width": 227.265625,
+            "x": 403.734375,
+            "y": 738.9921875
+          }
+        ],
+        "checkbox": {
+          "checked": false,
+          "control": {
+            "height": 20,
+            "width": 20,
+            "x": 137,
+            "y": 651.9921875
+          },
+          "target": {
+            "height": 48,
+            "width": 494,
+            "x": 137,
+            "y": 637.9921875
+          }
+        },
+        "dialog": {
+          "height": 591.984375,
+          "width": 560,
+          "x": 104,
+          "y": 216.0078125
+        },
+        "fileInputs": 0,
+        "focus": "INPUT",
+        "textOnlyNotice": false,
+        "viewport": {
+          "client": 768,
+          "height": 1024,
+          "page": 768,
+          "width": 768
+        }
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "application-upload-06-desktop-text-only-ready",
+      "scope": "1440px actual text-only request ready for the disposable applicant; checkedfalse persists across responsive changes",
+      "url": "http://www.localhost:3001/admin/applications/5ec42cd7-79b2-4bc0-89d9-6f4ecde91de1",
+      "observedAt": "2026-11-04T20:57:40.536Z",
+      "metrics": {
+        "actions": {
+          "height": 89,
+          "width": 558,
+          "x": 441,
+          "y": 705.9921875
+        },
+        "body": {
+          "height": 415.5859375,
+          "width": 558,
+          "x": 441,
+          "y": 290.40625
+        },
+        "buttons": [
+          {
+            "disabled": false,
+            "height": 48,
+            "text": "Cancel",
+            "width": 91.7890625,
+            "x": 635.9453125,
+            "y": 726.9921875
+          },
+          {
+            "disabled": false,
+            "height": 48,
+            "text": "Request more information",
+            "width": 227.265625,
+            "x": 739.734375,
+            "y": 726.9921875
+          }
+        ],
+        "checkbox": {
+          "checked": false,
+          "control": {
+            "height": 20,
+            "width": 20,
+            "x": 473,
+            "y": 639.9921875
+          },
+          "target": {
+            "height": 48,
+            "width": 494,
+            "x": 473,
+            "y": 625.9921875
+          }
+        },
+        "dialog": {
+          "height": 591.984375,
+          "width": 560,
+          "x": 440,
+          "y": 204.0078125
+        },
+        "fileInputs": 0,
+        "focus": "INPUT",
+        "textOnlyNotice": false,
+        "viewport": {
+          "client": 1440,
+          "height": 1000,
+          "page": 1440,
+          "width": 1440
+        }
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "application-upload-07-staff-saved-question",
+      "scope": "Actual saved text-only staff request; application shows More information requested and protected original application stays read-only; no final approval issued",
+      "url": "http://www.localhost:3001/admin/applications/5ec42cd7-79b2-4bc0-89d9-6f4ecde91de1",
+      "observedAt": "2026-11-04T20:58:21.967Z",
+      "metrics": {
+        "actions": null,
+        "body": null,
+        "buttons": [
+          {
+            "disabled": false,
+            "height": 48,
+            "text": "Return for changes",
+            "width": 340,
+            "x": 1033,
+            "y": 787.96875
+          },
+          {
+            "disabled": false,
+            "height": 48,
+            "text": "Reject temporarily",
+            "width": 340,
+            "x": 1033,
+            "y": 843.96875
+          },
+          {
+            "disabled": false,
+            "height": 48,
+            "text": "Reject permanently",
+            "width": 340,
+            "x": 1033,
+            "y": 899.96875
+          }
+        ],
+        "checkbox": null,
+        "dialog": null,
+        "fileInputs": 0,
+        "focus": "BODY",
+        "textOnlyNotice": false,
+        "viewport": {
+          "client": 1425,
+          "height": 1000,
+          "page": 1425,
+          "width": 1440
+        }
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "application-upload-08-applicant-desktop-text-only",
+      "scope": "1440px actual applicant panel has zero native file inputs, a clear written-only notice, bounded reply and disabled empty submission",
+      "url": "http://www.localhost:3001/portal/application?track=article",
+      "observedAt": "2026-11-04T20:59:12.304Z",
+      "metrics": {
+        "actions": null,
+        "body": null,
+        "buttons": [
+          {
+            "disabled": false,
+            "height": 44,
+            "text": "Sign out",
+            "width": 87.0390625,
+            "x": 1214.3359375,
+            "y": -1038.5
+          },
+          {
+            "disabled": true,
+            "height": 48,
+            "text": "Send response",
+            "width": 173.4375,
+            "x": 717.375,
+            "y": 561.9375
+          }
+        ],
+        "checkbox": null,
+        "dialog": null,
+        "fileInputs": 0,
+        "focus": "H1",
+        "textOnlyNotice": true,
+        "viewport": {
+          "client": 1425,
+          "height": 1000,
+          "page": 1425,
+          "width": 1440
+        }
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "application-upload-09-applicant-small-phone",
+      "scope": "320px actual applicant progress and beginning of correspondence only: this resize/scroll frame does not show the reply panel and is excluded from reply-form visual acceptance",
+      "url": "http://www.localhost:3001/portal/application?track=article",
+      "observedAt": "2026-11-04T20:59:36.533Z",
+      "metrics": {
+        "actions": null,
+        "body": null,
+        "buttons": [
+          {
+            "disabled": false,
+            "height": 44,
+            "text": "Sign out",
+            "width": 87.0390625,
+            "x": 181.9609375,
+            "y": -753.5
+          },
+          {
+            "disabled": true,
+            "height": 48,
+            "text": "Send response",
+            "width": 233,
+            "x": 36,
+            "y": 1357.984375
+          }
+        ],
+        "checkbox": null,
+        "dialog": null,
+        "fileInputs": 0,
+        "focus": "TEXTAREA",
+        "textOnlyNotice": true,
+        "viewport": {
+          "client": 305,
+          "height": 568,
+          "page": 305,
+          "width": 320
+        }
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "application-upload-10-applicant-phone-text-only",
+      "scope": "375x812 actual entire written-only response panel is visible, zero file inputs and full-width48px Send response; whitespace still blocked",
+      "url": "http://www.localhost:3001/portal/application?track=article",
+      "observedAt": "2026-11-04T21:00:13.789Z",
+      "metrics": {
+        "actions": null,
+        "body": null,
+        "buttons": [
+          {
+            "disabled": false,
+            "height": 44,
+            "text": "Sign out",
+            "width": 87.0390625,
+            "x": 236.9609375,
+            "y": -1156
+          },
+          {
+            "disabled": true,
+            "height": 48,
+            "text": "Send response",
+            "width": 288,
+            "x": 36,
+            "y": 736.7109375
+          }
+        ],
+        "checkbox": null,
+        "dialog": null,
+        "fileInputs": 0,
+        "focus": "TEXTAREA",
+        "textOnlyNotice": true,
+        "viewport": {
+          "client": 360,
+          "height": 812,
+          "page": 360,
+          "width": 375
+        }
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "application-upload-11-final-small-phone-field",
+      "scope": "320x568 final build: heading/text reply reflow, zero upload inputs and single24px notice gaps; response action is below this upper view and checked separately",
+      "url": "http://www.localhost:3001/portal/application?track=article",
+      "observedAt": "2026-11-04T21:04:11.039Z",
+      "metrics": {
+        "actions": null,
+        "body": null,
+        "buttons": [
+          {
+            "disabled": false,
+            "height": 44,
+            "text": "Sign out",
+            "width": 87.046875,
+            "x": 181.953125,
+            "y": -2075
+          },
+          {
+            "disabled": true,
+            "height": 48,
+            "text": "Send response",
+            "width": 233,
+            "x": 36,
+            "y": 590.140625
+          }
+        ],
+        "checkbox": null,
+        "dialog": null,
+        "fileInputs": 0,
+        "focus": "TEXTAREA",
+        "textOnlyNotice": true,
+        "viewport": {
+          "client": 305,
+          "height": 568,
+          "page": 305,
+          "width": 320
+        }
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "application-upload-12-final-small-phone-action",
+      "scope": "320x568 final text-only notice and48px full-width disabled action are reached by ordinary scrolling; no uploader and no horizontal overflow",
+      "url": "http://www.localhost:3001/portal/application?track=article",
+      "observedAt": "2026-11-04T21:04:30.050Z",
+      "metrics": {
+        "actions": null,
+        "body": null,
+        "buttons": [
+          {
+            "disabled": false,
+            "height": 44,
+            "text": "Sign out",
+            "width": 87.046875,
+            "x": 181.953125,
+            "y": -2302
+          },
+          {
+            "disabled": true,
+            "height": 48,
+            "text": "Send response",
+            "width": 233,
+            "x": 36,
+            "y": 363.140625
+          }
+        ],
+        "checkbox": null,
+        "dialog": null,
+        "fileInputs": 0,
+        "focus": "TEXTAREA",
+        "textOnlyNotice": true,
+        "viewport": {
+          "client": 305,
+          "height": 568,
+          "page": 305,
+          "width": 320
+        }
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "application-upload-13-final-tablet-response",
+      "scope": "768px final written-only response panel; no upload field and single24px notice spacing",
+      "url": "http://www.localhost:3001/portal/application?track=article",
+      "observedAt": "2026-11-04T21:05:24.629Z",
+      "metrics": {
+        "actions": null,
+        "body": null,
+        "buttons": [
+          {
+            "disabled": false,
+            "height": 44,
+            "text": "Sign out",
+            "width": 87.046875,
+            "x": 581.453125,
+            "y": -1193
+          },
+          {
+            "disabled": true,
+            "height": 48,
+            "text": "Send response",
+            "width": 173.4375,
+            "x": 84.5,
+            "y": 726.609375
+          }
+        ],
+        "checkbox": null,
+        "dialog": null,
+        "fileInputs": 0,
+        "focus": "TEXTAREA",
+        "textOnlyNotice": true,
+        "viewport": {
+          "client": 753,
+          "height": 1024,
+          "page": 753,
+          "width": 768
+        }
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "application-upload-14-final-desktop-response",
+      "scope": "1440px final written-only panel retains24px spacing, readable source width,48px response action and no uploader",
+      "url": "http://www.localhost:3001/portal/application?track=article",
+      "observedAt": "2026-11-04T21:05:37.585Z",
+      "metrics": {
+        "actions": null,
+        "body": null,
+        "buttons": [
+          {
+            "disabled": false,
+            "height": 44,
+            "text": "Sign out",
+            "width": 87.046875,
+            "x": 1214.328125,
+            "y": -1205
+          },
+          {
+            "disabled": true,
+            "height": 48,
+            "text": "Send response",
+            "width": 173.4375,
+            "x": 717.375,
+            "y": 714.609375
+          }
+        ],
+        "checkbox": null,
+        "dialog": null,
+        "fileInputs": 0,
+        "focus": "TEXTAREA",
+        "textOnlyNotice": true,
+        "viewport": {
+          "client": 1425,
+          "height": 1000,
+          "page": 1425,
+          "width": 1440
+        }
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "application-upload-15-final-phone-ready",
+      "scope": "375px final text-only response with real entered text and enabled48px action; no attachment chooser is rendered",
+      "url": "http://www.localhost:3001/portal/application?track=article",
+      "observedAt": "2026-11-04T21:05:54.878Z",
+      "metrics": {
+        "actions": null,
+        "body": null,
+        "buttons": [
+          {
+            "disabled": false,
+            "height": 44,
+            "text": "Sign out",
+            "width": 87.046875,
+            "x": 236.953125,
+            "y": -1681
+          },
+          {
+            "disabled": false,
+            "height": 48,
+            "text": "Send response",
+            "width": 288,
+            "x": 36,
+            "y": 688.875
+          }
+        ],
+        "checkbox": null,
+        "dialog": null,
+        "fileInputs": 0,
+        "focus": "TEXTAREA",
+        "textOnlyNotice": true,
+        "viewport": {
+          "client": 360,
+          "height": 812,
+          "page": 360,
+          "width": 375
+        }
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "application-upload-16-phone-response-saved",
+      "scope": "375px final native response shows focused success confirmation and actual Pending state; the saved response is separately confirmed in the DOM/store, below this screenshot",
+      "url": "http://www.localhost:3001/portal/application?track=article",
+      "observedAt": "2026-11-04T21:06:03.808Z",
+      "metrics": {
+        "actions": null,
+        "body": null,
+        "buttons": [
+          {
+            "disabled": false,
+            "height": 44,
+            "text": "Sign out",
+            "width": 87.046875,
+            "x": 236.953125,
+            "y": 212
+          },
+          {
+            "disabled": false,
+            "height": 48,
+            "text": "Withdraw application",
+            "width": 288,
+            "x": 36,
+            "y": 2874.265625
+          }
+        ],
+        "checkbox": null,
+        "dialog": null,
+        "fileInputs": 0,
+        "focus": "P",
+        "textOnlyNotice": false,
+        "viewport": {
+          "client": 360,
+          "height": 812,
+          "page": 360,
+          "width": 375
+        }
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "application-upload-17-phone-allowed-controls",
+      "scope": "375px allowed request renders the retained optional5MB private upload field. Native local-file assignment is blocked by extension permission; selectedFiles0, no uploaded/scanned-native-file claim.",
+      "url": "http://www.localhost:3001/portal/application?track=article",
+      "observedAt": "2026-11-04T21:07:30.929Z",
+      "metrics": {
+        "actions": null,
+        "body": null,
+        "buttons": [
+          {
+            "disabled": false,
+            "height": 44,
+            "text": "Sign out",
+            "width": 87.046875,
+            "x": 236.953125,
+            "y": -2446
+          },
+          {
+            "disabled": false,
+            "height": 48,
+            "text": "Send response",
+            "width": 288,
+            "x": 36,
+            "y": 708.53125
+          }
+        ],
+        "checkbox": null,
+        "dialog": null,
+        "fileInputs": 1,
+        "focus": "BUTTON",
+        "textOnlyNotice": false,
+        "viewport": {
+          "client": 360,
+          "height": 812,
+          "page": 360,
+          "width": 375
+        }
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "application-upload-18-allowed-response-saved",
+      "scope": "375px real upload-enabled request also accepts an optional text-only response; saved success and Pending state, no file transferred",
+      "url": "http://www.localhost:3001/portal/application?track=article",
+      "observedAt": "2026-11-04T21:08:13.038Z",
+      "metrics": {
+        "actions": null,
+        "body": null,
+        "buttons": [
+          {
+            "disabled": false,
+            "height": 44,
+            "text": "Sign out",
+            "width": 87.046875,
+            "x": 236.953125,
+            "y": 212
+          },
+          {
+            "disabled": false,
+            "height": 48,
+            "text": "Withdraw application",
+            "width": 288,
+            "x": 36,
+            "y": 3399.453125
+          }
+        ],
+        "checkbox": null,
+        "dialog": null,
+        "fileInputs": 0,
+        "focus": "P",
+        "textOnlyNotice": false,
+        "viewport": {
+          "client": 360,
+          "height": 812,
+          "page": 360,
+          "width": 375
+        }
+      },
+      "visualInspected": true
+    }
+  ],
+  "inspectedFrames": 18,
+  "noHorizontalOverflowInObservedViews": true,
+  "verified": [
+    "Source upload choice starts checked;48px label/actions at320/375/768/1440, keyboard Space changes it",
+    "Cancel sends no question and restores the request trigger; reopening resetscheckedtrue",
+    "One real native staff text-only request is persistedfalse; original application details/attempt/date remain unchanged",
+    "Two later follow-up questions are prepared through the actual protected staff API, explicitly not native staff submissions",
+    "Two actual native written-only replies and one upload-enabled optional text-only reply return Pending with focused success and saved correspondence",
+    "False renders zero file inputs and true renders the existing optional5MB private upload field",
+    "Empty/space-only reply remains blocked; actual text enables the48px action",
+    "Final notice has one24px spacing owner rather than doubled48px gaps; narrow lower action remains reachable by normal scrolling"
+  ],
+  "nativeFileTransfer": {
+    "status": "blocked-browser-permission",
+    "selectedFiles": 0,
+    "filesUploaded": 0,
+    "reason": "Chrome extension does not have Allow access to file URLs. No browser setting was changed.",
+    "apiCoverage": "Separate153 actual API/scanner/preview/concurrency/retention assertions pass; this is not native file selection or native saved-file proof."
+  },
+  "browserDiagnostics": [],
+  "temporaryViewportReset": true,
+  "signedOutAfterTest": true,
+  "originalDataCleanupReceipt": "APPLICATION-UPLOAD-DATA-VERIFICATION.json",
+  "limits": [
+    "Frame09 is only progress/correspondence after resize; it is not reply-panel visual acceptance. Frame02 shows dialog top; the checkbox is reached in03. Long phone content is covered through qualified continuation frames.",
+    "Frames01–10 precede the final notice-only spacing fix; frames11–18 cover that final build. No source/role/physical-device/assistive/provider/CI/staging release acceptance is inferred.",
+    "No native file is selected, uploaded, scanned or opened. Native allowed-file transfer still needs the browser permission or a human-driven upload; API upload coverage stays separately qualified.",
+    "The disposable account/application states are prepared through owned local fixtures, not real native signup/Terms/credential enrollment. No final contributor approval, original account/card mutation, legal/version or external provider change."
+  ],
+  "productionChanged": false,
+  "stagingChanged": false,
+  "indexing": false
+}

@@ -1,0 +1,1 @@
+{"authority":"Controlled fetch failures including a real readonly DOMException; no external provider","observedAt":"2026-11-03T09:25:05.442Z","environment":"isolated-local-test","passed":true,"checks":21,"scope":"Network/readonly DOMException and malformed JSON normalization; bounded fetch signal; backend validation and successful payload preserved"}

@@ -1,0 +1,182 @@
+{
+  "observedAt": "2026-11-04T13:45:04.747Z",
+  "passed": true,
+  "authority": "Independent original-column snapshots from the pre0087 catalogue-validated local backup after all API/native fixtures are removed",
+  "tables": [
+    {
+      "table": "posts",
+      "count": 422,
+      "allOriginalColumnsAndRowsUnchanged": true
+    },
+    {
+      "table": "post_authors",
+      "count": 1,
+      "allOriginalColumnsAndRowsUnchanged": true
+    },
+    {
+      "table": "post_revisions",
+      "count": 0,
+      "allOriginalColumnsAndRowsUnchanged": true
+    },
+    {
+      "table": "submissions",
+      "count": 3,
+      "allOriginalColumnsAndRowsUnchanged": true
+    },
+    {
+      "table": "submission_versions",
+      "count": 9,
+      "allOriginalColumnsAndRowsUnchanged": true
+    },
+    {
+      "table": "submission_events",
+      "count": 11,
+      "allOriginalColumnsAndRowsUnchanged": true
+    },
+    {
+      "table": "review_assignments",
+      "count": 0,
+      "allOriginalColumnsAndRowsUnchanged": true
+    },
+    {
+      "table": "profiles",
+      "count": 6,
+      "allOriginalColumnsAndRowsUnchanged": true
+    },
+    {
+      "table": "profile_photos",
+      "count": 0,
+      "allOriginalColumnsAndRowsUnchanged": true
+    },
+    {
+      "table": "platform_roles",
+      "count": 9,
+      "allOriginalColumnsAndRowsUnchanged": true
+    },
+    {
+      "table": "platform_role_grants",
+      "count": 1,
+      "allOriginalColumnsAndRowsUnchanged": true
+    },
+    {
+      "table": "user_roles",
+      "count": 2,
+      "allOriginalColumnsAndRowsUnchanged": true
+    },
+    {
+      "table": "blocked_emails",
+      "count": 0,
+      "allOriginalColumnsAndRowsUnchanged": true
+    },
+    {
+      "table": "id_cards",
+      "count": 1,
+      "allOriginalColumnsAndRowsUnchanged": true
+    },
+    {
+      "table": "id_card_scans",
+      "count": 0,
+      "allOriginalColumnsAndRowsUnchanged": true
+    },
+    {
+      "table": "id_card_scan_days",
+      "count": 0,
+      "allOriginalColumnsAndRowsUnchanged": true
+    },
+    {
+      "table": "gallery_photos",
+      "count": 7,
+      "allOriginalColumnsAndRowsUnchanged": true
+    },
+    {
+      "table": "gallery_files",
+      "count": 49,
+      "allOriginalColumnsAndRowsUnchanged": true
+    },
+    {
+      "table": "gallery_reviews",
+      "count": 38,
+      "allOriginalColumnsAndRowsUnchanged": true
+    },
+    {
+      "table": "site_pages",
+      "count": 1,
+      "allOriginalColumnsAndRowsUnchanged": true
+    },
+    {
+      "table": "site_page_revisions",
+      "count": 1,
+      "allOriginalColumnsAndRowsUnchanged": true
+    },
+    {
+      "table": "site_page_media",
+      "count": 2,
+      "allOriginalColumnsAndRowsUnchanged": true
+    },
+    {
+      "table": "platform_settings",
+      "count": 1,
+      "allOriginalColumnsAndRowsUnchanged": true
+    },
+    {
+      "table": "globe_settings",
+      "count": 0,
+      "allOriginalColumnsAndRowsUnchanged": true
+    },
+    {
+      "table": "globe_status_entries",
+      "count": 0,
+      "allOriginalColumnsAndRowsUnchanged": true
+    },
+    {
+      "table": "private_files",
+      "count": 1,
+      "allOriginalColumnsAndRowsUnchanged": true
+    },
+    {
+      "table": "application_info_requests",
+      "count": 0,
+      "allOriginalColumnsAndRowsUnchanged": true
+    },
+    {
+      "table": "contributor_applications",
+      "count": 3,
+      "allOriginalColumnsAndRowsUnchanged": true
+    },
+    {
+      "table": "notification_preferences",
+      "count": 0,
+      "allOriginalColumnsAndRowsUnchanged": true
+    },
+    {
+      "table": "daily_item_stats",
+      "count": 0,
+      "allOriginalColumnsAndRowsUnchanged": true
+    },
+    {
+      "table": "analytics_events",
+      "count": 5,
+      "allOriginalColumnsAndRowsUnchanged": true
+    },
+    {
+      "table": "item_read_counts",
+      "count": 1,
+      "allOriginalColumnsAndRowsUnchanged": true
+    },
+    {
+      "table": "analytics_read_locks",
+      "count": 1,
+      "allOriginalColumnsAndRowsUnchanged": true
+    }
+  ],
+  "oldPreferencesNotOptedIn": true,
+  "ownedNativeFixtureCleaned": true,
+  "existingPublishedPolicyAndAcceptedVersions": "Verified separately by APPLICATION-PRIVACY-DATA-VERIFICATION.json",
+  "backupSha256": "e501100a192ad5482f0dabce9a52d39d22312b2204a34227dc264a87390e97c0",
+  "limits": [
+    "Original durable data only; normal immutable test audit, sessions/login/rate-limit and worker timestamps are not asserted unchanged. No remote preservation or restore drill claim."
+  ],
+  "productionChanged": false,
+  "stagingChanged": false,
+  "indexing": false
+}

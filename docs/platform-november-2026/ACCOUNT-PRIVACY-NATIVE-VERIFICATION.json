@@ -1,0 +1,411 @@
+{
+  "observedAt": "2026-11-04T20:31:28.873044+00:00",
+  "passed": true,
+  "authority": "Actual owned Chrome public-policy UI through the approved browser tools; exact saved frames privately inspected",
+  "scope": "Only the newly owner-approved account paragraphs and retention rows at1440/320/375px; scrolling continuation views explicitly retain their limited scope",
+  "version": "2026-11-04-account-controls",
+  "approvedDraftSha256": "13df0cc789bbd5adbb6d8ce40c10bef15c334c494b99a7ae46cb50ae80289c06",
+  "observations": [
+    {
+      "name": "account-policy-01-desktop-authenticator",
+      "scope": "1440px exact approved authenticator paragraph begins in the real maintained Privacy Policy; no agreement submitted",
+      "url": "http://www.localhost:3001/privacy",
+      "metrics": {
+        "active": "A",
+        "body": {
+          "font": "20px",
+          "height": 30721.578125,
+          "lineHeight": "33px",
+          "width": 794.6640625,
+          "x": 420.5,
+          "y": -2718.890625
+        },
+        "client": 1425,
+        "height": 1000,
+        "newLabels": [
+          {
+            "present": true,
+            "text": "Replacing an authenticator."
+          },
+          {
+            "present": true,
+            "text": "Optional monthly reads summary."
+          },
+          {
+            "present": true,
+            "text": "Inactive authenticator replacement setups"
+          },
+          {
+            "present": true,
+            "text": "Optional monthly reads summary scheduling"
+          }
+        ],
+        "page": 1425,
+        "width": 1440
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "account-policy-02-desktop-monthly",
+      "scope": "1440px exact approved optional monthly-summary paragraph, source reading width and current10-section navigation",
+      "url": "http://www.localhost:3001/privacy",
+      "metrics": {
+        "active": "A",
+        "body": {
+          "font": "20px",
+          "height": 30721.578125,
+          "lineHeight": "33px",
+          "width": 794.6640625,
+          "x": 420.5,
+          "y": -14326.890625
+        },
+        "client": 1425,
+        "height": 1000,
+        "newLabels": [
+          {
+            "present": true,
+            "text": "Replacing an authenticator."
+          },
+          {
+            "present": true,
+            "text": "Optional monthly reads summary."
+          },
+          {
+            "present": true,
+            "text": "Inactive authenticator replacement setups"
+          },
+          {
+            "present": true,
+            "text": "Optional monthly reads summary scheduling"
+          }
+        ],
+        "page": 1425,
+        "width": 1440
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "account-policy-03-desktop-setup-retention",
+      "scope": "1440px exact inactive-setup retention row in the existing table; original rows stay present",
+      "url": "http://www.localhost:3001/privacy",
+      "metrics": {
+        "active": "A",
+        "body": {
+          "font": "20px",
+          "height": 30721.578125,
+          "lineHeight": "33px",
+          "width": 794.6640625,
+          "x": 420.5,
+          "y": -24879.390625
+        },
+        "client": 1425,
+        "height": 1000,
+        "newLabels": [
+          {
+            "present": true,
+            "text": "Replacing an authenticator."
+          },
+          {
+            "present": true,
+            "text": "Optional monthly reads summary."
+          },
+          {
+            "present": true,
+            "text": "Inactive authenticator replacement setups"
+          },
+          {
+            "present": true,
+            "text": "Optional monthly reads summary scheduling"
+          }
+        ],
+        "page": 1425,
+        "width": 1440
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "account-policy-04-desktop-summary-retention",
+      "scope": "1440px exact monthly-summary scheduling/90day retention row, without changing existing account or policy history",
+      "url": "http://www.localhost:3001/privacy",
+      "metrics": {
+        "active": "A",
+        "body": {
+          "font": "20px",
+          "height": 30721.578125,
+          "lineHeight": "33px",
+          "width": 794.6640625,
+          "x": 420.5,
+          "y": -25964.390625
+        },
+        "client": 1425,
+        "height": 1000,
+        "newLabels": [
+          {
+            "present": true,
+            "text": "Replacing an authenticator."
+          },
+          {
+            "present": true,
+            "text": "Optional monthly reads summary."
+          },
+          {
+            "present": true,
+            "text": "Inactive authenticator replacement setups"
+          },
+          {
+            "present": true,
+            "text": "Optional monthly reads summary scheduling"
+          }
+        ],
+        "page": 1425,
+        "width": 1440
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "account-policy-05-phone-setup-retention",
+      "scope": "320x568 new setup-retention row reflows into labelled mobile cells with no horizontal page overflow",
+      "url": "http://www.localhost:3001/privacy",
+      "metrics": {
+        "active": "BODY",
+        "body": {
+          "font": "18px",
+          "height": 76433.59375,
+          "lineHeight": "29.7px",
+          "width": 273,
+          "x": 16,
+          "y": -62650.6640625
+        },
+        "client": 305,
+        "height": 568,
+        "newLabels": [
+          {
+            "present": true,
+            "text": "Replacing an authenticator."
+          },
+          {
+            "present": true,
+            "text": "Optional monthly reads summary."
+          },
+          {
+            "present": true,
+            "text": "Inactive authenticator replacement setups"
+          },
+          {
+            "present": true,
+            "text": "Optional monthly reads summary scheduling"
+          }
+        ],
+        "page": 305,
+        "width": 320
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "account-policy-06-phone-summary-retention",
+      "scope": "320x568 new monthly scheduling row remains fully readable within labelled cells; no data/version/cookie changes from viewing",
+      "url": "http://www.localhost:3001/privacy",
+      "metrics": {
+        "active": "BODY",
+        "body": {
+          "font": "18px",
+          "height": 76433.59375,
+          "lineHeight": "29.7px",
+          "width": 273,
+          "x": 16,
+          "y": -65569.6640625
+        },
+        "client": 305,
+        "height": 568,
+        "newLabels": [
+          {
+            "present": true,
+            "text": "Replacing an authenticator."
+          },
+          {
+            "present": true,
+            "text": "Optional monthly reads summary."
+          },
+          {
+            "present": true,
+            "text": "Inactive authenticator replacement setups"
+          },
+          {
+            "present": true,
+            "text": "Optional monthly reads summary scheduling"
+          }
+        ],
+        "page": 305,
+        "width": 320
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "account-policy-07-phone-authenticator-start",
+      "scope": "320px beginning of the exact approved long authenticator paragraph reflows at18px/29.7px without horizontal overflow; continuation is deliberately below this viewport",
+      "url": "http://www.localhost:3001/privacy",
+      "metrics": {
+        "active": "BODY",
+        "body": {
+          "font": "18px",
+          "height": 76433.59375,
+          "lineHeight": "29.7px",
+          "width": 273,
+          "x": 16,
+          "y": -6559.6640625
+        },
+        "client": 305,
+        "height": 568,
+        "newLabels": [
+          {
+            "present": true,
+            "text": "Replacing an authenticator."
+          },
+          {
+            "present": true,
+            "text": "Optional monthly reads summary."
+          },
+          {
+            "present": true,
+            "text": "Inactive authenticator replacement setups"
+          },
+          {
+            "present": true,
+            "text": "Optional monthly reads summary scheduling"
+          }
+        ],
+        "page": 305,
+        "width": 320
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "account-policy-08-phone-authenticator-end",
+      "scope": "320px end of the same approved paragraph remains reachable; secret/export/local-QR disclosure is not clipped. This is a continuation view, not the whole paragraph in one screen.",
+      "url": "http://www.localhost:3001/privacy",
+      "metrics": {
+        "active": "BODY",
+        "body": {
+          "font": "18px",
+          "height": 76433.59375,
+          "lineHeight": "29.7px",
+          "width": 273,
+          "x": 16,
+          "y": -8085.1640625
+        },
+        "client": 305,
+        "height": 568,
+        "newLabels": [
+          {
+            "present": true,
+            "text": "Replacing an authenticator."
+          },
+          {
+            "present": true,
+            "text": "Optional monthly reads summary."
+          },
+          {
+            "present": true,
+            "text": "Inactive authenticator replacement setups"
+          },
+          {
+            "present": true,
+            "text": "Optional monthly reads summary scheduling"
+          }
+        ],
+        "page": 305,
+        "width": 320
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "account-policy-09-phone-monthly-start",
+      "scope": "375px approved optional monthly-summary disclosure starts clearly in the public policy, with no horizontal scroll",
+      "url": "http://www.localhost:3001/privacy",
+      "metrics": {
+        "active": "BODY",
+        "body": {
+          "font": "18px",
+          "height": 61866.8203125,
+          "lineHeight": "29.7px",
+          "width": 328,
+          "x": 16,
+          "y": -29202.6640625
+        },
+        "client": 360,
+        "height": 812,
+        "newLabels": [
+          {
+            "present": true,
+            "text": "Replacing an authenticator."
+          },
+          {
+            "present": true,
+            "text": "Optional monthly reads summary."
+          },
+          {
+            "present": true,
+            "text": "Inactive authenticator replacement setups"
+          },
+          {
+            "present": true,
+            "text": "Optional monthly reads summary scheduling"
+          }
+        ],
+        "page": 360,
+        "width": 375
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "account-policy-10-phone-monthly-end",
+      "scope": "375px monthly paragraph continuation ends above the viewport edge and the next old paragraph stays separated; no opt-in or binding acceptance occurs",
+      "url": "http://www.localhost:3001/privacy",
+      "metrics": {
+        "active": "BODY",
+        "body": {
+          "font": "18px",
+          "height": 61866.8203125,
+          "lineHeight": "29.7px",
+          "width": 328,
+          "x": 16,
+          "y": -29409.6640625
+        },
+        "client": 360,
+        "height": 812,
+        "newLabels": [
+          {
+            "present": true,
+            "text": "Replacing an authenticator."
+          },
+          {
+            "present": true,
+            "text": "Optional monthly reads summary."
+          },
+          {
+            "present": true,
+            "text": "Inactive authenticator replacement setups"
+          },
+          {
+            "present": true,
+            "text": "Optional monthly reads summary scheduling"
+          }
+        ],
+        "page": 360,
+        "width": 375
+      },
+      "visualInspected": true
+    }
+  ],
+  "noHorizontalOverflow": true,
+  "noAgreementOrOptInSubmitted": true,
+  "browserDiagnostics": [],
+  "limits": [
+    "No claim of full physical-device, assistive-technology, legal C1–C10, current-source CI or staging/production acceptance.",
+    "Long paragraphs are inspected in beginning/continuation frames; each frame does not show the whole document. Full exact text is separately covered by the895 real optimized policy checks and exact source/API proof.",
+    "No external provider, account credential, binding agreement, reader-summary preference or remote setting is changed."
+  ],
+  "productionChanged": false,
+  "stagingChanged": false,
+  "indexing": false
+}

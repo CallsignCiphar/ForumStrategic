@@ -1,0 +1,152 @@
+{
+  "observedAt": "2026-11-03T20:31:52.157076Z",
+  "passed": true,
+  "authority": "Actual CUA browser input, DOM geometry, real local API/scanner draft and signed iframe responses; selected screenshots retained privately",
+  "scope": "Header/footer/section-image/collaborator plus scoped social/media/global native settings samples; isolated local QA only",
+  "sizes": [
+    {
+      "width": 375,
+      "height": 844,
+      "horizontalOverflow": false,
+      "phoneActionMinHeight": 48
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "horizontalOverflow": false
+    },
+    {
+      "width": 1440,
+      "height": 1000,
+      "horizontalOverflow": false
+    }
+  ],
+  "verified": [
+    "Published header links edited, reordered and shown/hidden; saved draft actual phone menu reflects Gallery QA and shown Videos; draft discarded",
+    "Footer title/link ordering and hidden Videos render in actual private preview; fifth-column maximum and add/remove return focus tested; draft discarded",
+    "Section-image search updates18 to0 to3, clear search and existing scanned media selection work; thumbnail updates before saving; actual selected About hero loads2400x1200 in375px signed path-bound preview; draft discarded",
+    "Actual480x160 sanitised SVG logo uploaded/scanned; external editor thumbnail loads immediately; collaborator ordering persists, visible row appears once and hidden row is absent from actual private Home preview",
+    "Collaborator add focuses new name; remove returns focus to Add collaborator; all switches measured44px high,48px wide at768px",
+    "Final collaborator phone preview loads480px SVG at240x80 with empty decorative alt and visible linked name; actual destination remains https://example.invalid; no external link clicked",
+    "All owned saved drafts discarded through confirmation; only empty history-free placeholders with exact local QA updater removed, uploaded shared asset retained; no collaborator published",
+    "Social/Media source destinations retain permission-filtered CMS settings tabs. Unsaved disposable social row survives Keep editing; Discard leaves without saving or configuring a real profile",
+    "Media list at375px keeps its wide data table inside an internally scrollable region, without page overflow. Actual scanned image details show current/revision usage and deny deletion; nested discard keeps or removes unsaved alt text as chosen",
+    "Global settings source destination opens the existing protected locked General values;375/768/1440 geometry fits and no saved value is changed"
+  ],
+  "fixes": [
+    "Inline source-shaped settings rows and responsive actions replace generic nested list editing",
+    "Immediate upload asset propagation repairs stale external thumbnails",
+    "Preview opening focuses its own heading; section images select an explicit bounded public preview destination",
+    "Research module projection now filters same-site absolute links, dropdown source, utility items, header/footer actions and empty footer groups; actual331-check API receipt covers off/on",
+    "Tiny uploaded SVG size displays bytes rather than0 KB",
+    "Real custom-page current/revision titles and exact lifecycle labels replace generic media reference names, retaining restricted-reference privacy; expanded343-check CMS and263-check media regression receipts"
+  ],
+  "privateScreenshots": [
+    {
+      "file": "cms-navigation-phone-375.jpg",
+      "bytes": 30047,
+      "sha256": "a35334924ff1ea7e837db880fa590b9a48648bac7c3312135d983abb7c6a305c",
+      "private": true
+    },
+    {
+      "file": "cms-navigation-tablet-768.jpg",
+      "bytes": 52595,
+      "sha256": "fe7c52b6e583b07bac595dec21fd8aa8a211cbfe220d07532329296cc941bf8a",
+      "private": true
+    },
+    {
+      "file": "cms-navigation-desktop-1440.jpg",
+      "bytes": 92448,
+      "sha256": "56292e04c9cb503d029341f8ff03b931524979815376c628799718f1ce865490",
+      "private": true
+    },
+    {
+      "file": "cms-navigation-preview-phone-375.jpg",
+      "bytes": 28181,
+      "sha256": "09b9f404010cb59873576b768eca6012c7a1c15892cc81cb1796dfb4c48ea11d",
+      "private": true
+    },
+    {
+      "file": "cms-footer-phone-375.jpg",
+      "bytes": 33319,
+      "sha256": "12c5744290a998461e715720ed0724309b193145cc40abc082596644de6b46f6",
+      "private": true
+    },
+    {
+      "file": "cms-footer-tablet-768.jpg",
+      "bytes": 52883,
+      "sha256": "53d1328b6a251cd60fb9422993571168c9f9709e15fdbdb50a2ae97f136bcf38",
+      "private": true
+    },
+    {
+      "file": "cms-footer-desktop-1440.jpg",
+      "bytes": 110893,
+      "sha256": "5ff15c9dd12400eef89fc6e6632fd3622a2357260fe9ff39f911b881352c6d69",
+      "private": true
+    },
+    {
+      "file": "cms-section-images-phone-375.jpg",
+      "bytes": 126077,
+      "sha256": "62511baa4c832d0441c5b213a2137f519cc29a7b60e910cc8b69a1b50a0e0859",
+      "private": true
+    },
+    {
+      "file": "cms-section-images-preview-phone-375.jpg",
+      "bytes": 50787,
+      "sha256": "c0212ef0fa8f2966e990a50159c2e5b404a8ae6c4f84c7416d0c888f52dcffec",
+      "private": true
+    },
+    {
+      "file": "cms-collaborators-phone-375.jpg",
+      "bytes": 33207,
+      "sha256": "79e627823d03933e331f48e5c0bbb1ddd97def244e90ed0b72e222d8cf11a413",
+      "private": true
+    },
+    {
+      "file": "cms-collaborators-tablet-768.jpg",
+      "bytes": 71375,
+      "sha256": "2b815eb75acf14e30bbbf49bb17b41c80d2634366176e4ca7fd87c0a68f454e0",
+      "private": true
+    },
+    {
+      "file": "cms-collaborators-desktop-1440.jpg",
+      "bytes": 68091,
+      "sha256": "86565820ddca65e7c47347ef2ec2f0694a36824e5fadc7d13b1ff523de758ded",
+      "private": true
+    },
+    {
+      "file": "cms-collaborators-preview-phone-375.jpg",
+      "bytes": 50377,
+      "sha256": "833e3a7186d8a0dc8e1dda2a528f5b5caffc344a133a23a40d0342d43f9facfe",
+      "private": true
+    },
+    {
+      "file": "cms-social-phone-375.jpg",
+      "bytes": 33379,
+      "sha256": "54dc04715f4e44b91c83d51814904e5b95fdbdadbc2b34c23716229a0129ce6f",
+      "private": true
+    },
+    {
+      "file": "cms-media-details-phone-375.jpg",
+      "bytes": 27889,
+      "sha256": "f959146b46f00fb9a3ecfa0964a89f5d655aad26f9ebd300ba93086457f565f8",
+      "private": true
+    },
+    {
+      "file": "cms-global-desktop-1440.jpg",
+      "bytes": 94842,
+      "sha256": "b7684e2bfc7c4d302d8aa7f56bf9ac1e579af33891ddf4ed807e5b60453fe19a",
+      "private": true
+    }
+  ],
+  "limits": [
+    "Scoped local samples do not establish every social/media/global variant or the complete112-screen/161-state visual/accessibility matrix",
+    "Optimized current-source builds, CI, full performance and isolated staging acceptance remain separate",
+    "No real collaborator/profile/provider/credential/external message was configured; only disposable unsaved local data used"
+  ],
+  "productionChanged": false,
+  "stagingChanged": false,
+  "indexing": false,
+  "recordedAfterChecks": true,
+  "continuationObservedAt": "2026-11-03T21:44:15.309114Z"
+}

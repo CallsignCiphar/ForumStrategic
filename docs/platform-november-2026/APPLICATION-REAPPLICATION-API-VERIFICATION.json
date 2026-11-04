@@ -1,0 +1,26 @@
+{
+  "observedAt": "2026-11-04T19:57:13.949Z",
+  "passed": true,
+  "checks": 161,
+  "environment": "owned isolated loopback API optimized production mode; only disposable actors/time fixtures and captured local mail",
+  "coverage": [
+    "Exact 30 elapsed days; before/at/after millisecond calculation plus real waiting boundary",
+    "Distinct temporary, immediate return and protected permanent states without reclassification",
+    "Strict payload, current version, owner/role/rank/MFA/CSRF/verified-active-account and research module guards",
+    "One winner for concurrent reopen; locked permission revocation rechecked before decision",
+    "Saved fields, attempt, submitted time, feedback and historical legal acceptance retained until explicit resubmission",
+    "Actual approved policy/version response; old acceptance blocks resubmission and explicit current acceptance updates only that application",
+    "Registered exact-PKT notification, immutable history, filters and saved-view state",
+    "Existing additional-role access preserved; no self-grant; expiry/reopen never extends private-document retention",
+    "All original accounts/application acceptance, 421 archive rows, cards/scans/globe/CMS data unchanged"
+  ],
+  "limits": [
+    "Metadata-only owned private-file fixtures establish retention; they are not scanner/preview proof. Real scanner is covered separately by application-information regression.",
+    "Native browser, complete role/device/assistive, current-source CI and staging acceptance remain separate. No external provider email or remote change."
+  ],
+  "productionChanged": false,
+  "stagingChanged": false,
+  "indexing": false,
+  "ownedFixturesCleaned": true,
+  "originalRowsAndModuleRestored": true
+}

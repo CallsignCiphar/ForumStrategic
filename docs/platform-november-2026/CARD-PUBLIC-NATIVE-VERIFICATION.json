@@ -1,0 +1,456 @@
+{
+  "observedAt": "2026-11-04T07:51:41.763Z",
+  "passed": true,
+  "environment": "owned loopback QA; optimized current frontend/API; no real card used",
+  "authority": "Actual native public QR responses, resize/keyboard checks, real normal-MFA CMS preview/switching and signed-out denial; private captures inspected",
+  "checkpoints": [
+    {
+      "checkpoint": "unknown-phone",
+      "width": 375,
+      "panelWidth": 327,
+      "horizontalOverflow": false,
+      "actionHeight": 48,
+      "scripts": 0,
+      "images": [
+        "PSF emblem only"
+      ],
+      "screenshot": "card-public-unknown-375.jpg"
+    },
+    {
+      "checkpoint": "active-phone",
+      "cardIdWrap": 277,
+      "detailsColumns": "277px",
+      "dt": [
+        "Card ID",
+        "Designation",
+        "Checked"
+      ],
+      "overflow": false,
+      "panelWidth": 327,
+      "scripts": 0,
+      "width": 375,
+      "screenshot": "card-public-active-375.jpg"
+    },
+    {
+      "checkpoint": "active-small-phone",
+      "minActionHeight": 48,
+      "overflow": false,
+      "panelWidth": 288,
+      "width": 320,
+      "screenshot": "card-public-active-320.jpg"
+    },
+    {
+      "checkpoint": "active-tablet",
+      "detailsColumns": "251px 251px",
+      "overflow": false,
+      "panelWidth": 576,
+      "width": 768,
+      "screenshot": "card-public-active-768.jpg"
+    },
+    {
+      "checkpoint": "active-desktop",
+      "inputs": 0,
+      "overflow": false,
+      "panelWidth": 576,
+      "scripts": 0,
+      "width": 1440,
+      "screenshot": "card-public-active-1440.jpg"
+    },
+    {
+      "checkpoint": "inactive-desktop",
+      "width": 1440,
+      "details": [
+        "Card ID",
+        "Checked"
+      ],
+      "holderNameOrPhoto": false,
+      "inactiveDesignation": false,
+      "screenshot": "card-public-inactive-1440.jpg"
+    },
+    {
+      "checkpoint": "inactive-phone",
+      "details": [
+        "Card ID",
+        "Checked"
+      ],
+      "minActionHeight": 48,
+      "overflow": false,
+      "width": 375,
+      "screenshot": "card-public-inactive-375.jpg"
+    },
+    {
+      "checkpoint": "bounded-unavailable-phone",
+      "details": 0,
+      "minActionHeight": 48,
+      "overflow": false,
+      "width": 375,
+      "screenshot": "card-public-unavailable-375.jpg"
+    },
+    {
+      "checkpoint": "bounded-unavailable-desktop",
+      "width": 1440,
+      "panelWidth": 576,
+      "horizontalOverflow": false,
+      "details": 0,
+      "screenshot": "card-public-unavailable-1440.jpg"
+    },
+    {
+      "checkpoint": "bounded-limited-desktop",
+      "width": 1440,
+      "details": 0,
+      "screenshot": "card-public-limited-1440.jpg"
+    },
+    {
+      "checkpoint": "bounded-limited-phone",
+      "width": 375,
+      "horizontalOverflow": false,
+      "minActionHeight": 48,
+      "details": 0,
+      "screenshot": "card-public-limited-375.jpg"
+    },
+    {
+      "checkpoint": "unknown-desktop-final-query-forgery-denied",
+      "width": 1440,
+      "panelWidth": 576,
+      "horizontalOverflow": false,
+      "details": 0,
+      "manualLookupInputs": 0,
+      "screenshot": "card-public-unknown-1440-final.jpg"
+    },
+    {
+      "checkpoint": "authorized-cms-preview-unavailable",
+      "normalMfa": true,
+      "newTrustedDevice": false,
+      "unavailableTitleFromOwnedSavedDraft": true,
+      "publicCardQueryDidNotChooseState": true
+    },
+    {
+      "checkpoint": "cms-active-mobile-preview-preset",
+      "iframeWidth": 375,
+      "previewCardId": "PREVIEW",
+      "designation": "Preview designation",
+      "holderNameOrPhoto": false
+    },
+    {
+      "checkpoint": "authorized-cms-full-preview-phone",
+      "width": 375,
+      "panelWidth": 327,
+      "horizontalOverflow": false,
+      "screenshot": "card-cms-preview-active-375.jpg"
+    },
+    {
+      "checkpoint": "cms-preview-after-signout-denied",
+      "savedDraftNotExposed": true
+    },
+    {
+      "checkpoint": "final-active-phone-fonts-and-palette",
+      "actions": [
+        {
+          "height": 48,
+          "text": "Visit PSF"
+        },
+        {
+          "height": 48,
+          "text": "Contact PSF"
+        }
+      ],
+      "bodyFont": "\"PSF Card Inter\", \"PSF Card Sans Fallback\", Arial, Helvetica, sans-serif",
+      "fontStatus": "loaded",
+      "headingFont": "\"PSF Card Serif\", \"PSF Card Serif Fallback\", Georgia, serif",
+      "overflow": false,
+      "panelWidth": 327,
+      "sansLoaded": true,
+      "scripts": 0,
+      "serifLoaded": true,
+      "width": 375,
+      "screenshot": "card-public-active-375-final.jpg"
+    },
+    {
+      "checkpoint": "final-active-small-phone",
+      "minActionHeight": 48,
+      "overflow": false,
+      "panelWidth": 288,
+      "serifLoaded": true,
+      "width": 320,
+      "screenshot": "card-public-active-320-final.jpg"
+    },
+    {
+      "checkpoint": "final-active-tablet",
+      "detailsColumns": "251px 251px",
+      "overflow": false,
+      "panelWidth": 576,
+      "width": 768,
+      "screenshot": "card-public-active-768-final.jpg"
+    },
+    {
+      "checkpoint": "final-active-desktop",
+      "width": 1440,
+      "panelWidth": 576,
+      "horizontalOverflow": false,
+      "fontsLoaded": true,
+      "screenshot": "card-public-active-1440-final.jpg"
+    },
+    {
+      "checkpoint": "final-inactive-phone-palette",
+      "details": [
+        "Card ID",
+        "Checked"
+      ],
+      "minActionHeight": 48,
+      "overflow": false,
+      "statusBackground": "rgb(253, 236, 234)",
+      "statusText": "rgb(180, 35, 24)",
+      "width": 375,
+      "screenshot": "card-public-inactive-375-final.jpg"
+    },
+    {
+      "checkpoint": "final-unavailable-phone-attention-palette",
+      "details": 0,
+      "fontsLoaded": true,
+      "overflow": false,
+      "statusBackground": "rgb(241, 237, 252)",
+      "statusText": "rgb(91, 63, 196)",
+      "width": 375,
+      "screenshot": "card-public-unavailable-375-final.jpg"
+    },
+    {
+      "checkpoint": "final-limited-phone",
+      "width": 375,
+      "horizontalOverflow": false,
+      "details": 0,
+      "minActionHeight": 48,
+      "screenshot": "card-public-limited-375-final.jpg"
+    },
+    {
+      "checkpoint": "final-unknown-phone-keyboard-focus",
+      "width": 375,
+      "horizontalOverflow": false,
+      "details": 0,
+      "focus": "Contact PSF",
+      "focusOutline": "rgb(27, 138, 75) solid 2px",
+      "fontsLoaded": true,
+      "screenshot": "card-public-unknown-375-final.jpg"
+    }
+  ],
+  "screenshotsPrivate": true,
+  "screens": [
+    {
+      "file": "card-public-375-before.jpg",
+      "width": 375,
+      "height": 844,
+      "mimeType": "image/jpeg",
+      "sha256": "3b3206818b54b26d3818e8895e9c3c7fa86927e50cb139c16ea2c263d1c3a55f",
+      "capturedAt": "2026-11-04T07:09:23.671245+00:00",
+      "scope": "Before source-shaped card layout changes"
+    },
+    {
+      "file": "card-public-unknown-375.jpg",
+      "width": 375,
+      "height": 844,
+      "mimeType": "image/jpeg",
+      "sha256": "07a4815231552e0e2dfcb8c9d697d27a4c9a25fbcfd3c88e6698580f6ce3cc5a",
+      "capturedAt": "2026-11-04T07:18:51.246900+00:00",
+      "scope": "Initial layout checkpoint before final source palette/typeface refinement; later final phone/four-width samples retained separately"
+    },
+    {
+      "file": "card-public-active-375.jpg",
+      "width": 375,
+      "height": 844,
+      "mimeType": "image/jpeg",
+      "sha256": "69ea763c109cf355dd5790db004cef9c2a2a9bbfed8e2466ff80df1c7ae1c504",
+      "capturedAt": "2026-11-04T07:19:02.445023+00:00",
+      "scope": "Initial layout checkpoint before final source palette/typeface refinement; later final phone/four-width samples retained separately"
+    },
+    {
+      "file": "card-public-active-320.jpg",
+      "width": 320,
+      "height": 894,
+      "mimeType": "image/jpeg",
+      "sha256": "9107e0ff833f9f680720d79190a8df4f42bf92434630fd8ff3ca8bb422f0e396",
+      "capturedAt": "2026-11-04T07:19:54.392791+00:00",
+      "scope": "Initial layout checkpoint before final source palette/typeface refinement; later final phone/four-width samples retained separately"
+    },
+    {
+      "file": "card-public-active-768.jpg",
+      "width": 768,
+      "height": 1024,
+      "mimeType": "image/jpeg",
+      "sha256": "98facd640942b1fcba64aac7341aa2a5e29e4ad07b1bc3830d1e23610a4a0139",
+      "capturedAt": "2026-11-04T07:20:05.315058+00:00",
+      "scope": "Initial layout checkpoint before final source palette/typeface refinement; later final phone/four-width samples retained separately"
+    },
+    {
+      "file": "card-public-active-1440.jpg",
+      "width": 1440,
+      "height": 1000,
+      "mimeType": "image/jpeg",
+      "sha256": "840ba2b317f500f35316ff6068d95968d1a37804f817b38870b3c7fa5f503f83",
+      "capturedAt": "2026-11-04T07:20:15.854189+00:00",
+      "scope": "Initial layout checkpoint before final source palette/typeface refinement; later final phone/four-width samples retained separately"
+    },
+    {
+      "file": "card-public-inactive-1440.jpg",
+      "width": 1440,
+      "height": 1000,
+      "mimeType": "image/jpeg",
+      "sha256": "603ad68db64c8e551252ab921e80fe371cd24c9bd8397a708b7a675358d6869f",
+      "capturedAt": "2026-11-04T07:22:18.562005+00:00",
+      "scope": "Initial layout checkpoint before final source palette/typeface refinement; later final phone/four-width samples retained separately"
+    },
+    {
+      "file": "card-public-inactive-375.jpg",
+      "width": 375,
+      "height": 844,
+      "mimeType": "image/jpeg",
+      "sha256": "18b90b4d505ba42adaf36709bf58b27404e11ff291985022f2b04e4e4d6b13fe",
+      "capturedAt": "2026-11-04T07:23:31.607631+00:00",
+      "scope": "Initial layout checkpoint before final source palette/typeface refinement; later final phone/four-width samples retained separately"
+    },
+    {
+      "file": "card-public-unavailable-375.jpg",
+      "width": 375,
+      "height": 844,
+      "mimeType": "image/jpeg",
+      "sha256": "af5f2ce2c3185eb2ea621072e015aad6ee363a009b1a9595eb7111b8b045017e",
+      "capturedAt": "2026-11-04T07:24:08.127124+00:00",
+      "scope": "Initial layout checkpoint before final source palette/typeface refinement; later final phone/four-width samples retained separately"
+    },
+    {
+      "file": "card-public-unavailable-1440.jpg",
+      "width": 1440,
+      "height": 1000,
+      "mimeType": "image/jpeg",
+      "sha256": "3ccf5fda44b3f53305872777635241786ae62bc997e9b738ed43a4e6de4ae3e4",
+      "capturedAt": "2026-11-04T07:24:15.365865+00:00",
+      "scope": "Initial layout checkpoint before final source palette/typeface refinement; later final phone/four-width samples retained separately"
+    },
+    {
+      "file": "card-public-limited-1440.jpg",
+      "width": 1440,
+      "height": 1000,
+      "mimeType": "image/jpeg",
+      "sha256": "58dbd907f73ee62db7048a505c642b5a70bae5ec67fcd4c21ec30536d28521f6",
+      "capturedAt": "2026-11-04T07:24:36.495810+00:00",
+      "scope": "Initial layout checkpoint before final source palette/typeface refinement; later final phone/four-width samples retained separately"
+    },
+    {
+      "file": "card-public-limited-375.jpg",
+      "width": 375,
+      "height": 844,
+      "mimeType": "image/jpeg",
+      "sha256": "68e1d96955fc56d781a3c9a76a6d6c6f54a29410936256575e725537c0bb9af2",
+      "capturedAt": "2026-11-04T07:25:12.143830+00:00",
+      "scope": "Initial layout checkpoint before final source palette/typeface refinement; later final phone/four-width samples retained separately"
+    },
+    {
+      "file": "card-public-unknown-1440-final.jpg",
+      "width": 1440,
+      "height": 1000,
+      "mimeType": "image/jpeg",
+      "sha256": "656777c68eab3d8e0960cb0003e6020856a689cd8e81828af46a597261be3473",
+      "capturedAt": "2026-11-04T07:29:13.736890+00:00",
+      "scope": "Initial layout checkpoint before final source palette/typeface refinement; later final phone/four-width samples retained separately"
+    },
+    {
+      "file": "card-cms-preview-active-375.jpg",
+      "width": 375,
+      "height": 926,
+      "mimeType": "image/jpeg",
+      "sha256": "d9dd50de0f9a550b382293b2f096abb6ece3582693672562fb3fc9abc6971125",
+      "capturedAt": "2026-11-04T07:36:23.559581+00:00",
+      "scope": "Scoped native final typography/palette or authorized CMS preview checkpoint; complete role/device/assistive/staging acceptance remains separate"
+    },
+    {
+      "file": "card-public-active-375-final.jpg",
+      "width": 375,
+      "height": 844,
+      "mimeType": "image/jpeg",
+      "sha256": "b283e523e690b7dea2ccabe7570b5cda909fa61daacb2098fa25537aa1b4b916",
+      "capturedAt": "2026-11-04T07:47:56.056742+00:00",
+      "scope": "Scoped native final typography/palette or authorized CMS preview checkpoint; complete role/device/assistive/staging acceptance remains separate"
+    },
+    {
+      "file": "card-public-active-320-final.jpg",
+      "width": 320,
+      "height": 894,
+      "mimeType": "image/jpeg",
+      "sha256": "9092bcffb49d43c05adadfc2666be00a03452584e81817b492bf408cc4e5d26a",
+      "capturedAt": "2026-11-04T07:48:09.454693+00:00",
+      "scope": "Scoped native final typography/palette or authorized CMS preview checkpoint; complete role/device/assistive/staging acceptance remains separate"
+    },
+    {
+      "file": "card-public-active-768-final.jpg",
+      "width": 768,
+      "height": 1024,
+      "mimeType": "image/jpeg",
+      "sha256": "f23c8236a0c736d0fefdc72b3284b3678f6a4565a3e707b8a67ea10538a8e9d2",
+      "capturedAt": "2026-11-04T07:48:35.865224+00:00",
+      "scope": "Scoped native final typography/palette or authorized CMS preview checkpoint; complete role/device/assistive/staging acceptance remains separate"
+    },
+    {
+      "file": "card-public-active-1440-final.jpg",
+      "width": 1440,
+      "height": 1000,
+      "mimeType": "image/jpeg",
+      "sha256": "9557f6d51ae2d05440b3a07a7a81a439fc4bf41b1b51cc73a93c791b457141db",
+      "capturedAt": "2026-11-04T07:48:46.447774+00:00",
+      "scope": "Scoped native final typography/palette or authorized CMS preview checkpoint; complete role/device/assistive/staging acceptance remains separate"
+    },
+    {
+      "file": "card-public-inactive-375-final.jpg",
+      "width": 375,
+      "height": 844,
+      "mimeType": "image/jpeg",
+      "sha256": "9f8c44585434e0fb4273fea7259ae6628a2507d88b855f1481158d17e7e00001",
+      "capturedAt": "2026-11-04T07:49:33.421773+00:00",
+      "scope": "Scoped native final typography/palette or authorized CMS preview checkpoint; complete role/device/assistive/staging acceptance remains separate"
+    },
+    {
+      "file": "card-public-unavailable-375-final.jpg",
+      "width": 375,
+      "height": 844,
+      "mimeType": "image/jpeg",
+      "sha256": "93aad7654861433b9f9e9f423f59a7213cb1f9893574e64ed15901a784f29b1e",
+      "capturedAt": "2026-11-04T07:50:01.070360+00:00",
+      "scope": "Scoped native final typography/palette or authorized CMS preview checkpoint; complete role/device/assistive/staging acceptance remains separate"
+    },
+    {
+      "file": "card-public-limited-375-final.jpg",
+      "width": 375,
+      "height": 844,
+      "mimeType": "image/jpeg",
+      "sha256": "1f7281649cd1f83dfa0114f73ced0ecacbd1c35fd039ad83b95283623af98e9e",
+      "capturedAt": "2026-11-04T07:50:48.173950+00:00",
+      "scope": "Scoped native final typography/palette or authorized CMS preview checkpoint; complete role/device/assistive/staging acceptance remains separate"
+    },
+    {
+      "file": "card-public-unknown-375-final.jpg",
+      "width": 375,
+      "height": 844,
+      "mimeType": "image/jpeg",
+      "sha256": "5be9d6d7fdd3d7d3df5a03fc528a4605de4ed82429100321ed18421bd7a6dadc",
+      "capturedAt": "2026-11-04T07:51:41.763325+00:00",
+      "scope": "Scoped native final typography/palette or authorized CMS preview checkpoint; complete role/device/assistive/staging acceptance remains separate"
+    }
+  ],
+  "verified": [
+    "Active/inactive/unknown are actual minimal API projections. Unavailable and limited use bounded local upstream responses for only two owned fixture tokens; real backend rate behavior has separate310-check proof.",
+    "Source-shaped QR introduction,576px card, semantic mint/danger/indigo states, readable labels/time and48px phone support actions replace the older narrow panel. No manual Card-ID lookup or caller-selected verified state is introduced.",
+    "The final script-free response loads self-hosted Inter and Source Serif4, confirmed by document.fonts and actual rendering. Authorized CMS previews reuse the existing Inter/Source Serif4 variables.",
+    "Active has final320/375/768/1440 samples with no horizontal overflow,288/327/576/576px panels, one-column phone details and two-column larger details. Long designation wraps; Card ID stays readable.",
+    "Final375px captures cover active/inactive/unknown/unavailable/limited. Initial1440px failure-state captures retain their pre-refinement scope; they are not relabelled complete final-font acceptance.",
+    "Inactive shows Card ID and Checked only. Unknown/unavailable/limited show no card details. Every response excludes holder name/photo; the only image is the PSF emblem. Unknown does not assert PSF issuance.",
+    "Native public ?state=active&id=FORGED remains unknown. Contact/Visit links are first-party; Tab shows the exact source green2px focus indicator.",
+    "Existing local QA administrator signs in through normal password/TOTP with device trust explicitly unchecked, opens a real session-bound saved-draft preview, sees its distinct unavailable heading, changes to active/mobile375px and returns through the real editor link. No publish or credential change occurs.",
+    "After normal sign-out, the same preview URL is denied. Eight actual HTTP checks separately establish anonymous401/no-store/noindex/no-referrer and forged preview-state404 without PREVIEW content. The private temporary link is removed.",
+    "The native card/CMS phase introduces no captured console errors; the four retained React441 messages precede it and belong to the earlier deliberate public-footer fault rehearsal."
+  ],
+  "limits": [
+    "Named synthetic local states only; not every role/browser/assistive technology or a physical printed-card/camera scan.",
+    "Initial desktop captures predate final font/palette refinement; final phone states and active four-width typography are explicitly scoped.",
+    "No production/staging/provider/monitoring acceptance, public indexing or whole-source/CI readiness is inferred."
+  ],
+  "productionChanged": false,
+  "stagingChanged": false,
+  "indexing": false
+}

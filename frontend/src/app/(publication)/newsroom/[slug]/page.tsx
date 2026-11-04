@@ -1,3 +1,4 @@
+import {NewsroomTypeLabel} from '@/components/newsroom/NewsroomTypeLabel';
 import {NewsroomRegions} from '@/components/newsroom/NewsroomRegions';
 import {shareMetadata} from '@/lib/share-metadata';
 import type { Metadata } from "next";
@@ -28,8 +29,8 @@ export default async function NewsroomPostPage({ params }: Props) {
     datePublished:n.publishedAt,dateModified:n.updatedAt,inLanguage:"en-GB",isAccessibleForFree:true,
     author:{"@type":"Organization",name:"PSF Newsroom"},publisher:{"@id":siteUrl("/#organization")},
     ...(n.image?{image:n.image.url}:{}),...(n.topic?{articleSection:n.topic.name}:{}),...(n.sourceUrl?{citation:n.sourceUrl}:{}),
-  },breadcrumbSchema([{name:"Home",href:"/"},{name:"Newsroom",href:"/newsroom"},{name:n.headline,href:"/newsroom/"+n.slug}]))}/><Breadcrumbs items={[{ name: "Home", href: "/" }, { name: "Newsroom", href: "/newsroom" }, { name: "Update", href: "/newsroom/" + n.slug }]} />
-    <div className="newsroom-detail-layout"><div className="newsroom-detail-main"><div className="newsroom-meta">{n.breaking && <span className="breaking-label">Breaking</span>}<span>PSF Newsroom</span>{n.location && <span>{n.location}</span>}{n.topic&&<Link href={"/topics/"+n.topic.slug}>{n.topic.name}</Link>}</div>
+  },breadcrumbSchema([{name:"Home",href:"/"},{name:"Newsroom",href:"/newsroom"},{name:n.headline,href:"/newsroom/"+n.slug}]))}/><Breadcrumbs items={[{ name: "Home", href: "/" }, { name: "Newsroom", href: "/newsroom" }, { name: n.type||"Update", href: "/newsroom/" + n.slug }]} />
+    <div className="newsroom-detail-layout"><div className="newsroom-detail-main"><div className="newsroom-meta">{n.breaking && <span className="breaking-label">Breaking</span>}<NewsroomTypeLabel type={n.type||'Update'}/><span>PSF Newsroom</span>{n.location && <span>{n.location}</span>}{n.topic&&<Link href={"/topics/"+n.topic.slug}>{n.topic.name}</Link>}</div>
     <h1 className="article-title">{n.headline}</h1><div className="newsroom-post-meta"><time dateTime={n.publishedAt}>{date} PKT</time><ShareMenu url={siteUrl("/newsroom/" + n.slug)} title={n.headline} /></div>
     {n.image && <figure><Image src={n.image.url} width={n.image.width} height={n.image.height} alt={n.image.alt} sizes="(max-width:767px) 100vw, 720px" priority />{n.image.credit && <figcaption>{n.image.credit}</figcaption>}</figure>}
     <div className="prose newsroom-post-body" dangerouslySetInnerHTML={{ __html: n.summary }} />

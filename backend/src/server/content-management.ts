@@ -1,5 +1,5 @@
 import {TablePageSize,LIST_EXPORT_ROW_LIMIT} from "@/server/list-controls";
-import { taxonomySnapshot, classificationSql } from "./taxonomy";
+import { taxonomySnapshot, classificationSql, contentLabelSql } from "./taxonomy";
 import { and, eq, inArray, sql, type SQL } from "drizzle-orm";
 import { z } from "zod";
 import { db, schema } from "@/db/client";
@@ -28,7 +28,7 @@ export const contentRows = sql`
                   or s.type in ('Research paper', 'Policy brief', 'Emerging Scholars') then 'research'
            when coalesce(p.publication->>'kind', p.live->'publication'->>'kind') = 'report'
                   or coalesce(s.type, p.format) in ('Report', 'OSINT report') then 'reports' else 'articles' end as family,
-      case when p.status='published' and p.retraction is not null then 'retracted' when p.status = 'archived' or (p.status = 'draft' and p.published_at is not null) then 'unpublished'
+      case when p.status='published' and p.active=false then case when p.reactivation_requested_at is not null then 'pending_reactivation' else 'inactive' end when p.status='published' and p.retraction is not null then 'retracted' when p.status = 'archived' or (p.status = 'draft' and p.published_at is not null) then 'unpublished'
            else p.status::text end as status,
       p.topic, p.subtopic, p.tags, coalesce(pa.byline, p.byline, a.name, 'PSF Desk') as author,
       coalesce(pa.author_ids, array_remove(array[p.author_id], null)) as author_ids,
@@ -71,7 +71,7 @@ export const contentRows = sql`
     where not exists (select 1 from posts p where p.id = s.published_post_id and (p.status <> 'draft' or p.published_at is not null))
   )`;
 
-const statuses = z.enum(["draft", "submitted", "desk_review", "in_review", "revisions_requested", "awaiting_approval", "approved", "published", "scheduled", "unpublished", "under_review", "rejected", "withdrawn", "deleted", "removed_ban", "editor_decision", "returned_formatting", "minor_edits", "retracted"]);
+const statuses = z.enum(["draft", "submitted", "desk_review", "in_review", "revisions_requested", "awaiting_approval", "approved", "published", "scheduled", "unpublished", "under_review", "rejected", "withdrawn", "deleted", "removed_ban", "editor_decision", "returned_formatting", "minor_edits", "retracted", "inactive", "pending_reactivation"]);
 const literalSearch = (value: string) => value.replace(/[\\%_]/g, "\\$&");
 export function dateBound(value: string | null, field: string, end = false) {
   if (!value) return null;
@@ -104,7 +104,7 @@ export async function managedContent(user: AuthUser, params: URLSearchParams, ex
     where.push(sql`(title ilike ${pattern} or code ilike ${pattern} or slug ilike ${pattern} or id::text ilike ${pattern}
       ${identities ? sql`or author ilike ${pattern}` : sql``})`);
   }
-  if (params.get("type")) where.push(sql`type = ${z.string().max(60).parse(params.get("type"))}`);
+  if (params.get("type")) where.push(sql`${contentLabelSql(taxonomy,sql`type`)} = ${taxonomy.labelName(z.string().max(60).parse(params.get("type")))}`);
   if (params.get("topic")) where.push(sql`${classification.topic} = ${z.string().max(80).parse(filter.slug)}`);
   if (params.get("subtopic")) where.push(sql`${classification.subtopic} = ${z.string().max(80).parse(filter.subtopic?.slug||params.get("subtopic"))}`);
   if (params.get("editor")) where.push(params.get("editor") === "unassigned" ? sql`editor_id is null` : sql`editor_id = ${z.uuid().parse(params.get("editor"))}`);
@@ -143,7 +143,7 @@ export async function managedContent(user: AuthUser, params: URLSearchParams, ex
   const column = {submitted: sql`submitted_at`, published: sql`published_at`, updated: sql`updated_at`, title: sql`lower(title)`, reads:sql`reads`}[sort];
   const order = direction === "asc" ? sql`asc` : sql`desc`;
   const rows = (await db.execute<Row>(sql`${contentRows}
-    select id, source, card_media_id as "cardMediaId", card_media_version as "cardMediaVersion", location_ids as "locationIds", ${identities?sql`author_ids`:sql`array[]::uuid[]`} as "authorIds", (${featured}) as featured, reads::float8 as reads, ${identities?sql`pending_updates`:sql`0`} as "pendingUpdates", kind, slug, submission_id as "submissionId", code, title, summary, type, family, status,
+    select id, source, card_media_id as "cardMediaId", card_media_version as "cardMediaVersion", location_ids as "locationIds", ${identities?sql`author_ids`:sql`array[]::uuid[]`} as "authorIds", (${featured}) as featured, reads::float8 as reads, ${identities?sql`pending_updates`:sql`0`} as "pendingUpdates", kind, slug, submission_id as "submissionId", code, title, summary, ${contentLabelSql(taxonomy,sql`type`)} as type, family, status,
       ${classification.topic} as "areaTopic", ${classification.subtopic} as "areaSub", ${identities ? sql`author` : sql`null::text`} as author,
       editor_name as "editorName", submitted_at as "submittedAt", published_at as "publishedAt", scheduled_at as "scheduledAt",
       updated_at as "updatedAt", version, current_version as "currentVersion",

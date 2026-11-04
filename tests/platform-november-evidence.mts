@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';import fs from 'node:fs/promises';import path from 'node:path';import os from 'node:os';
+import {sourcesDigest,claimsDigest,verifyBinding} from '../tools/november-evidence.mjs';
+const root=await fs.mkdtemp(path.join(os.tmpdir(),'psf-evidence-contract-'));let checks=0;function check(value:unknown){assert.ok(value);checks++;}
+try{await fs.writeFile(path.join(root,'route.ts'),'export const route="safe";');const m:any={baseRevision:'reviewed-ancestor',journeys:[{id:'inbox',runtimeStatus:'unknown',observedAt:'2026-11-03T07:00:00Z',evidence:'local-receipt'}],reviewBinding:{allowlist:['route.ts'],sourceDigest:await sourcesDigest(root,['route.ts']),reviewedDigest:''}};m.reviewBinding.reviewedDigest=claimsDigest(m);check((await verifyBinding(root,m)).sourcesMatch);check((await verifyBinding(root,m)).claimsMatch);
+ for(const mutate of [(x:any)=>x.journeys[0].runtimeStatus='healthy',(x:any)=>x.journeys[0].observedAt='2026-11-04T07:00:00Z',(x:any)=>x.journeys[0].evidence='different-receipt',(x:any)=>x.baseRevision='different-ancestor',(x:any)=>x.journeys.push({id:'new-route'})]){const changed=structuredClone(m);mutate(changed);check(!(await verifyBinding(root,changed)).claimsMatch);}
+ const ordered={reviewBinding:{reviewedDigest:m.reviewBinding.reviewedDigest,sourceDigest:m.reviewBinding.sourceDigest,allowlist:['route.ts']},journeys:m.journeys,baseRevision:m.baseRevision};check(claimsDigest(ordered)===m.reviewBinding.reviewedDigest);
+ await fs.writeFile(path.join(root,'unreviewed.txt'),'unrelated data');check((await verifyBinding(root,m)).sourcesMatch);await fs.writeFile(path.join(root,'route.ts'),'export const route="changed";');check(!(await verifyBinding(root,m)).sourcesMatch);
+ for(const list of [['../outside'],['.env'],['secrets.local.md'],['node_modules/package'],['route.ts','route.ts']]){let denied=false;try{await sourcesDigest(root,list);}catch{denied=true;}check(denied);}
+ console.log(JSON.stringify({passed:true,checks,scope:'Claim/source drift, canonical ordering, explicit file scope and private-path rejection; no acceptance inference'}));
+}finally{await fs.rm(root,{recursive:true,force:true});}

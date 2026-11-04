@@ -1,0 +1,30 @@
+{
+  "observedAt": "2026-11-04T20:53:06.691Z",
+  "passed": true,
+  "checks": 153,
+  "pollRequests": 26,
+  "authority": "Actual isolated HTTP request/reply/upload/scanner/preview/concurrency and internal retention worker, with disposable data",
+  "environment": "owned optimized loopback QA API, production mode; no external mail provider",
+  "coverage": [
+    "Staff permission/MFA/strict input/CSRF, active applicant, current versions and single open question",
+    "Per-question persisted boolean: default/legacytrue, explicitfalse, strict types, private export/projections and other-action rejection",
+    "Text-only direct/oversize upload denied before storage, injected fileId rejected, immutable failed reply and actual text-only response",
+    "Owned read-only original record and applicant/staff identity separation",
+    "Request-bound5MB JPG/PNG/PDF purpose, generic-route denial, cross-account/request rejection and processing guard",
+    "Actual scan, private viewer raster, owner/staff source download and reviewer denial",
+    "One-winner concurrent replies, immutable original details/attempt/submission time, no role self-grant",
+    "Return closes unanswered question and starts bounded non-extending retention; legacy model preserved",
+    "Research on/off gates and fresh permission revocation while the actual role lock is held",
+    "Expired access immediately denied; actual cleanup clears references but preserves removed marker and correspondence",
+    "Actual private account export includes owned correspondence without internal staff identifiers",
+    "421 archive rows and existing cards/globe fingerprints unchanged"
+  ],
+  "limits": [
+    "Current-source CI/staging and complete role/device/assistive acceptance remain separate. Exact privacy/version payload is owner-approved and source-applied; its preservation and optimized publication checks have independent receipts. Temporary rejection has its separate protected-flow regression."
+  ],
+  "productionChanged": false,
+  "stagingChanged": false,
+  "indexing": false,
+  "cleanupVerified": true,
+  "originalModuleRestored": true
+}

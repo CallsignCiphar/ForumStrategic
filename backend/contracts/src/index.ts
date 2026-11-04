@@ -6,7 +6,7 @@
 
 export const API_VERSION = "v1";
 
-export type Format = "News" | "Analysis" | "Explainer" | "Report" | "Opinion" | "Profile" | "Interview" | "Investigation" | "Book Review" | "News Analysis";
+export type Format = (string & {}) | "News" | "Analysis" | "Explainer" | "Report" | "Opinion" | "Profile" | "Interview" | "Investigation" | "Book Review" | "News Analysis";
 
 export type Image = {
   infographic?: boolean;
@@ -36,6 +36,7 @@ export type AuthorRef = {
 
 /** Public editorial metadata, copied at publication; contains no private identities or notes. */
 export type PublicationRecord = {
+  reviewModel?:"legacy_double_blind"|"academic_psf";authoringModel?:"november_2026";eventDate?:string;eventCity?:string;venue?:string;partners?:string;
   kind: "article" | "report" | "research";
   version: number;
   type: string;
@@ -198,7 +199,7 @@ export type NewsletterResponse =
 export type ApiError = { error: { code: string; message: string; field?: string } };
 
 /** Short updates are a separate publication stream, never retimed archive articles. */
-export type NewsroomPost = { id: string; slug: string; headline: string; summary: string; publishedAt: string; updatedAt: string; breaking: boolean; pinned: boolean; location: string | null; locationDetails: {id:string;name:string;countryName:string;countryCode:string;region:string}|null; topic: { slug: string; name: string } | null; sourceUrl: string | null; sourceLabel: string | null; image: Image | null };
+export type NewsroomPost = { type?:"Update"|"Press release"|"Event";id: string; slug: string; headline: string; summary: string; publishedAt: string; updatedAt: string; breaking: boolean; pinned: boolean; location: string | null; locationDetails: {id:string;name:string;countryName:string;countryCode:string;region:string}|null; topic: { slug: string; name: string } | null; sourceUrl: string | null; sourceLabel: string | null; image: Image | null };
 
 export type NewsroomFeed = Paginated<NewsroomPost> & {lastUpdated:string|null;regions:{region:string;count:number}[];asOf:string};
 
@@ -217,22 +218,22 @@ export type CoverageHealthItem={id:string;slug:string;kind:CoverageKind;title:st
 export type CoverageHealthData=Paginated<CoverageHealthItem>&{counts:{total:number;missing:number;mapped:number;archiveMissing:number};topLocations:(CoverageLocation&{count:number})[];filters:{kind:string;source:string;state:string;q:string}};
 export type CoverageHealthDetail={item:CoverageHealthItem;revision:string;locations:(CoverageLocation&{active:boolean;primary:boolean;confirmed:boolean})[];excerpt:string;suggestions:(CoverageLocation&{administrativeArea:string|null;district:string|null;reason:string})[]};
 
-export type GlobeStatus="active_conflict"|"high_tension"|"watch";
+export type GlobeStatus="active_conflict"|"high_tension"|"watch"|"stable";
 export type GlobeSettings={version:number;defaultRange:"7"|"30"|"90"|"365"|"all";coverageOn:boolean;statusOn:boolean;bordersOn:boolean;rotationSpeed:number;homeEnabled:boolean;disclaimer:string};
 export type GlobeLinkedItem={kind:CoverageKind;id:string;title:string;href:string;publishedAt:string};
-export type GlobeStatusEntry={id:string;country:CoverageLocation;regionName:string;status:GlobeStatus;note:string;startsAt:string;reviewBy:string;links:GlobeLinkedItem[]};
+export type GlobeStatusEntry={id:string;country:CoverageLocation;regionName:string;status:GlobeStatus;headline:string|null;note:string;startsAt:string;reviewBy:string;reviewedAt:string|null;links:GlobeLinkedItem[]};
 export type GlobePublicConfig={settings:GlobeSettings;entries:GlobeStatusEntry[]};
 export type GlobeAdminEntry=GlobeStatusEntry&{version:number;endedAt:string|null;state:"active"|"scheduled"|"ended";reviewOverdue:boolean;linkedItems:{kind:CoverageKind;id:string}[];unavailableLinks:number;updatedAt:string};
 export type GlobeAdminData={settings:GlobeSettings;entries:GlobeAdminEntry[];reviewDue:number};
 
-export type TaxonomyKind = "topic" | "subtopic" | "report_category" | "research_category";
+export type TaxonomyKind = "topic" | "subtopic" | "report_category" | "research_category" | "gallery_category" | "content_label";
 export type TaxonomyCategory = {
   id:string;kind:TaxonomyKind;parentId:string|null;name:string;slug:string;path:string;description:string;
   heroMediaId:string|null;iconMediaId:string|null;hero:Image|null;icon:Image|null;
   seoTitle:string;seoDescription:string;active:boolean;showInNav:boolean;showQuickAccess:boolean;showHomeDesk:boolean;
   sortOrder:number;version:number;legacy:boolean;mergedIntoId:string|null;deletedAt:string|null;
 };
-export type TaxonomyPublic = { topics:Topic[]; reportCategories:TaxonomyCategory[]; researchCategories:TaxonomyCategory[] };
+export type TaxonomyPublic = { topics:Topic[]; reportCategories:TaxonomyCategory[]; researchCategories:TaxonomyCategory[]; galleryCategories?:TaxonomyCategory[]; contentLabels?:TaxonomyCategory[] };
 export type TaxonomyAdmin = { items:(TaxonomyCategory & {contentCount:number;publishedCount:number;effectiveActive:boolean})[] };
 export type TaxonomyResolution = { state:"available"|"redirect"|"gone"|"unknown";path?:string;category?:TaxonomyCategory;topic?:Topic;publishedCount?:number };
 
@@ -255,23 +256,23 @@ export type IdCards={items:IdCard[];total:number;page:number;pageCount:number;pa
 
 export type InboxSource="contact"|"corrections"|"advertise"|"copyright";
 export type InboxStatus="new"|"open"|"replied"|"closed"|"spam";
-export type FormOptions={placements:{key:string;name:string;location:string;desktop:string;mobile:string}[];reasons:string[];industries:string[]};
-export type InboxListItem={id:string;code:string;source:InboxSource;pageUrl:string;name:string;email:string;subject:string;status:InboxStatus;assignedTo:string|null;assignedName:string|null;createdAt:string;updatedAt:string;version:number};
+export type FormOptions={placements:{key:string;name:string;location:string;desktop:string;mobile:string}[];reasons:string[]};
+export type InboxListItem={preview?:string;ip:string|null;country:string|null;region:string|null;city:string|null;id:string;code:string;source:InboxSource;pageUrl:string;name:string;email:string;subject:string;status:InboxStatus;assignedTo:string|null;assignedName:string|null;createdAt:string;updatedAt:string;version:number};
 export type InboxList={items:InboxListItem[];total:number;page:number;pageCount:number;counts:{source:InboxSource;total:number;unread:number}[]};
 export type InboxEntry={id:string;kind:"note"|"reply"|"status"|"assignment"|"unblock";body:string;actorName:string;createdAt:string;fromAddress:string|null;delivery:string|null};
-export type InboxDetail=InboxListItem&{fields:Record<string,unknown>;placementLabels:Record<string,string>;country:string|null;privacyVersion:string;acknowledgement:string;blocked:string[];linkedItem:{title:string;url:string;manageUrl:string|null}|null;replyFrom:string|null;replyAvailable:boolean;attachment:{name:string;mime:string;bytes:number;status:string;error:string|null;url:string|null}|null;entries:InboxEntry[];nextBefore:string|null};
+export type InboxDetail=InboxListItem&{fields:Record<string,unknown>;placementLabels:Record<string,string>;canViewIp:boolean;privacyVersion:string;termsVersion:string|null;acknowledgement:string;blocked:string[];linkedItem:{title:string;url:string;manageUrl:string|null}|null;replyFrom:string|null;replyAvailable:boolean;attachment:{name:string;mime:string;bytes:number;status:string;error:string|null;url:string|null}|null;entries:InboxEntry[];nextBefore:string|null};
 export type CorrectionsLog={items:{id:string;title:string;url:string;at:string;kind:string;text:string}[];total:number;page:number;pageCount:number};
 
 /* Advertising: internal campaign data never enters the public slot projection. */
 export type AdvertisingSlot={key:string;name:string;location:string;page:string;desktop:string;mobile:string;desktopSize:number[];mobileSize:number[]|null;maxBytes:number;maxSlides:number;active:boolean;activationAllowed:boolean};
-export type AdvertisingOptions={slots:AdvertisingSlot[];timeZone:string};
+export type AdvertisingOptions={slots:AdvertisingSlot[];timeZone:string;topics?:{slug:string;name:string;subtopics:{slug:string;name:string}[]}[];targetingModes?:{all:boolean;selected:boolean}};
 export type AdCreative={id:string;width:number;height:number;bytes:number;mime:string;frames:number};
 export type AdSlide={id:string;desktopId:string;mobileId:string|null;alt:string;url:string;newTab:boolean;desktop?:AdCreative;mobile?:AdCreative|null};
-export type AdPlacement={id:string;slotKey:string;startsAt:string;endsAt:string;slides:AdSlide[]};
+export type AdPlacement={topicScope?:'all'|'selected';topicSlugs?:string[];subtopicPaths?:string[];id:string;slotKey:string;startsAt:string;endsAt:string;slides:AdSlide[]};
 export type AdCampaignFields={number:string;brand:string;name:string;notes:string;contactName:string;contactEmail:string;enquiryId:string|null;placements:AdPlacement[]};
-export type AdCampaign=AdCampaignFields&{id:string;state:'draft'|'active'|'paused'|'archived';status:'draft'|'scheduled'|'live'|'paused'|'ended'|'archived';version:number;createdAt:string;updatedAt:string};
+export type AdCampaign=AdCampaignFields&{id:string;deletedAt?:string|null;deletedFromState?:string|null;state:'draft'|'active'|'paused'|'archived'|'deleted';status:'draft'|'scheduled'|'live'|'paused'|'ended'|'archived'|'deleted';version:number;createdAt:string;updatedAt:string};
 export type AdCampaignList={items:(Pick<AdCampaign,'id'|'number'|'brand'|'name'|'status'|'version'|'createdAt'>&{placements:number;startsAt:string|null;endsAt:string|null;impressions:number;clicks:number;ctr:number})[];total:number;page:number;pageCount:number};
-export type AdBooking={id:string;campaignId:string;slotKey:string;startsAt:string;endsAt:string;number:string;name:string;state:string};
+export type AdBooking={topicScope?:'all'|'selected';topicSlugs?:string[];subtopicPaths?:string[];targetSummary?:string;id:string;campaignId:string;slotKey:string;startsAt:string;endsAt:string;number:string;name:string;state:string};
 export type AdCalendar={slots:AdvertisingSlot[];bookings:AdBooking[];timeZone:string;from:string;to:string};
 export type AdAvailability={bookings:AdBooking[];truncated:boolean};
 export type PublicAdPlacement={id:string;slotKey:string;endsAt:string;desktopSize:number[];mobileSize:number[]|null;slides:(Pick<AdSlide,'id'|'alt'|'url'|'newTab'>&{desktopUrl:string;mobileUrl:string|null;desktopAnimated:boolean;mobileAnimated:boolean;trackingToken?:string})[]};
@@ -299,7 +300,7 @@ export type PublicVideoFeed={items:PublicVideo[];featured:PublicVideo|null;playl
 export type {AdminAction,AdminSearchItem,AdminSearchResult,OverviewTraffic,AdminOverview,OverviewExportSection} from './admin';
 
 /** Public author projection: never contains account email, private education or review assignments. */
-export type PublicAuthorProfile = {
+export type PublicAuthorProfile = {cover?:{url:string;alt:string;credit:string}|null;fullBio?:string|null;email?:string|null;
  slug:string;name:string;kind:'person'|'desk';publicDetails:boolean;
  title:string|null;affiliation:string|null;department:string|null;bio:string|null;
  expertise:{slug:string;name:string}[];links:{label:string;url:string}[];badges:string[];
@@ -310,7 +311,7 @@ export type PublicAuthorProfile = {
 };
 
 /** Public, approved data for generated share artwork. Never includes private manuscript text. */
-export type ShareCardKind = 'article'|'report'|'research'|'newsroom'|'author';
+export type ShareCardKind = 'article'|'report'|'research'|'newsroom'|'author'|'gallery'|'photographer';
 export type PublicShareCard = {
   kind:ShareCardKind;slug:string;revision:string;title:string;description:string;
   kicker:string;meta:string;image:Image|null;override:Image|null;
@@ -349,3 +350,21 @@ export type ReviewListing={reviews:ReviewListingRow[];total:number;page:number;p
 
 /** Compact, fresh navigation projection; avoids downloading the entire catalogue per page. */
 export type PublicNavigationSummary={total:number;topics:Record<string,{count:number;subtopics:Record<string,number>;featured:ArticleSummary|null;recent?:ArticleSummary[]}>};
+
+/** Gallery public projections contain published image URLs, never original keys or private review data. */
+export type GalleryCategory = {id:string;name:string;slug:string;description:string;count:number};
+export type GalleryPhotoCard = {
+ slug:string;title:string;caption:string;location:string;takenOn:string|null;tags:string[];alt:string;
+ metaTitle:string;metaDescription:string;category:{name:string;slug:string};
+ photographer:{slug:string|null;name:string;initials:string};width:number;height:number;
+ originalWidth:number;originalHeight:number;
+ images:{display:string;displayWebp:string|null;thumb400:string|null;thumb800:string|null;thumb1200:string|null};
+ views:number;downloads:number;publishedAt:string;allowDownload:boolean;camera:Record<string,string|number>;
+};
+export type GalleryFeed = {items:GalleryPhotoCard[];total:number;page:number;pageCount:number;categories:GalleryCategory[];
+ filters:{category:string;photographer:string;q:string;tag:string;sort:'newest'|'views'|'downloads';page:number;pageSize:number}};
+export type GalleryHome = {lead:GalleryPhotoCard|null;recent:GalleryPhotoCard[];categories:GalleryCategory[]};
+export type GalleryPhotographer = {slug:string;name:string;initials:string;bio:string|null;fullBio:string|null;
+ title:string|null;affiliation:string|null;email:string|null;photo:string|null;cover:string|null;
+ links:{label:string;url:string}[];since:string|null;counts:{photos:number;views:number;downloads:number};
+ redirect:string|null};

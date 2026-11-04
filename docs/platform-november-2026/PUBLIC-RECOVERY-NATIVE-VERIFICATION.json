@@ -1,0 +1,41 @@
+{
+  "observedAt": "2026-11-03T21:44:15.309114Z",
+  "passed": true,
+  "authority": "Actual optimized next start runtime and CUA native input; loopback-only API outage and bounded footer503 fault proxy",
+  "environment": "owned local QA database and services only",
+  "verified": [
+    "Stopping only local API returns safe Maintenance with one main/H1; restoring API then clicking its Try again link renders the original photographer profile",
+    "Failing only/v1/pages/footer through a loopback proxy reaches the real root error boundary while platform configuration remains available",
+    "Branded static root fallback has loaded PSF mark, one main/H1, heading focus, safe digest and48px retry at375px",
+    "Error fallback has no horizontal overflow at375/768/1440; all three settled-size screenshots retained privately",
+    "Try again while dependency is failing remains in safe error state; after removing fault, the same real Retry control refetches and restores profile without a manual reload",
+    "Temporary fault proxy stopped and optimized frontend restored to its direct API connection; no DB mutation, real provider, telemetry, indexing or remote change"
+  ],
+  "privateScreenshots": [
+    {
+      "file": "content-fault-error-375.jpg",
+      "bytes": 28840,
+      "sha256": "effdefefa6758848d50cfc9ea44455728af8f8f8aea20b7b596c198a2ebc3a73",
+      "private": true
+    },
+    {
+      "file": "content-fault-error-768.jpg",
+      "bytes": 34494,
+      "sha256": "873b0843bdea3a23f92a72797882062e84bab60fac66399a0fb5d3359f6e6762",
+      "private": true
+    },
+    {
+      "file": "content-fault-error-1440.jpg",
+      "bytes": 45501,
+      "sha256": "82844110734625e3d23a54cbd1e7055b40d05bf6d639c79d06281d47ba68024e",
+      "private": true
+    }
+  ],
+  "limits": [
+    "Scoped local failure/recovery only; this does not establish load budgets, live runtime health or whole-platform readiness",
+    "Intentional fault errors are expected diagnostics, not unexplained healthy-run console errors"
+  ],
+  "productionChanged": false,
+  "stagingChanged": false,
+  "indexing": false
+}

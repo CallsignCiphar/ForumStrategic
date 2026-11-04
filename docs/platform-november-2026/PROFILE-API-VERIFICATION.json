@@ -1,0 +1,21 @@
+{
+  "authority": "Actual isolated HTTP API with real ClamAV and processed image bytes",
+  "observedAt": "2026-11-02T23:25:26.458Z",
+  "environment": "separate-loopback-QA",
+  "passed": true,
+  "checks": 86,
+  "scanner": "Real INSTREAM signature rejection and clean-image acceptance; no mocked scan result",
+  "verified": [
+    "cover ownership, privacy, eligibility, visibility revocation and EXIF removal",
+    "six validated HTTPS links and rejected duplicates/platform mismatch/local addresses",
+    "new ORCID collection denied",
+    "explicit public-email opt-in",
+    "server-locked general settings and bounded quota",
+    "421 archive rows and existing card records unchanged"
+  ],
+  "limits": [
+    "Native workspace/source visuals, optimized builds, full gallery lifecycle and staging remain pending"
+  ],
+  "productionChanged": false,
+  "stagingChanged": false
+}

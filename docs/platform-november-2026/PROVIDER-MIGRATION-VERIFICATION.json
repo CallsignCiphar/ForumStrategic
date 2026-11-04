@@ -1,0 +1,104 @@
+{
+  "observedAt": "2026-11-03T11:54:57.423Z",
+  "passed": true,
+  "environment": "owned loopback QA only",
+  "appliedTwice": true,
+  "migration": "0079_provider_integrations",
+  "migrationSha256": "6a9fe9c4bcd3af6f71bfec4f53df7c52c534e4037e51f85cdc0da9d09d805077",
+  "backup": {
+    "bytes": 1592338,
+    "sha256": "f0c6566819a20b89ac996fdaf675b33b114347e87aeeb10c532c21c5fe2bcc96",
+    "private": true
+  },
+  "protectedTables": {
+    "posts": {
+      "count": 422,
+      "unchanged": true
+    },
+    "post_revisions": {
+      "count": 0,
+      "unchanged": true
+    },
+    "submissions": {
+      "count": 3,
+      "unchanged": true
+    },
+    "submission_versions": {
+      "count": 6,
+      "unchanged": true
+    },
+    "id_cards": {
+      "count": 1,
+      "unchanged": true
+    },
+    "users": {
+      "count": 7,
+      "unchanged": true
+    },
+    "profiles": {
+      "count": 6,
+      "unchanged": true
+    },
+    "user_roles": {
+      "count": 2,
+      "unchanged": true
+    },
+    "platform_roles": {
+      "count": 9,
+      "unchanged": true
+    },
+    "platform_role_grants": {
+      "count": 1,
+      "unchanged": true
+    },
+    "media": {
+      "count": 25,
+      "unchanged": true
+    },
+    "private_files": {
+      "count": 1,
+      "unchanged": true
+    },
+    "content_locations": {
+      "count": 0,
+      "unchanged": true
+    },
+    "report_numbers": {
+      "count": 19,
+      "unchanged": true
+    },
+    "platform_settings": {
+      "count": 1,
+      "unchanged": true
+    },
+    "taxonomy_categories": {
+      "count": 46,
+      "unchanged": true
+    },
+    "taxonomy_aliases": {
+      "count": 47,
+      "unchanged": true
+    },
+    "email_outbox": {
+      "count": 97,
+      "unchanged": true
+    },
+    "newsletter_subscribers": {
+      "count": 0,
+      "unchanged": true
+    },
+    "videos": {
+      "count": 0,
+      "unchanged": true
+    },
+    "video_sync": {
+      "count": 0,
+      "unchanged": true
+    }
+  },
+  "archiveCount": 421,
+  "integrationRows": 0,
+  "rehearsalRolledBack": true,
+  "productionChanged": false,
+  "stagingChanged": false
+}

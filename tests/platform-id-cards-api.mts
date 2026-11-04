@@ -1,11 +1,12 @@
+import {assertIsolatedPlatformTarget} from './isolated-platform-target.mts';
 import assert from 'node:assert/strict';
 import {randomBytes,randomUUID,createHash} from 'node:crypto';
 import {createRequire} from 'node:module';
 import {writeFile} from 'node:fs/promises';
 const require=createRequire(import.meta.url),{Client}=require('../backend/node_modules/pg');
-const url=new URL(process.env.DATABASE_URL!);assert.ok(['localhost','127.0.0.1'].includes(url.hostname)&&url.port==='5433'&&url.pathname==='/psf_platform_v1');
-const db=new Client({connectionString:process.env.DATABASE_URL});await db.connect();
-const lock=new Client({connectionString:process.env.DATABASE_URL});await lock.connect();
+assertIsolatedPlatformTarget(process.env.DATABASE_URL);
+const db=new Client({connectionString:process.env.DATABASE_OWNER_URL});await db.connect();
+const lock=new Client({connectionString:process.env.DATABASE_OWNER_URL});await lock.connect();
 const SESSION_COOKIE=process.env.QA_WEB_MODE==="production"?(process.env.COOKIE_DOMAIN?.trim()?"__Secure-psf_session":"__Host-psf_session"):"psf_session";
 const webPort=process.env.QA_WEB_PORT||"3001";assert.match(webPort,/^[0-9]{4,5}$/);assert.ok(Number(webPort)>1024&&Number(webPort)<=65535);
 const webBase=process.env.QA_WEB_BASE||'http://127.0.0.1:'+webPort,webUrl=new URL(webBase);assert.ok(webUrl.protocol==='http:'&&['127.0.0.1','localhost','www.localhost'].includes(webUrl.hostname)&&webUrl.port===webPort&&!webUrl.username&&!webUrl.password);
@@ -94,9 +95,18 @@ try{
    globalThis.fetch=async(_u:any,init:any)=>{yes(!new Headers(init?.headers).has('cookie'));yes(!new Headers(init?.headers).has('authorization'));return Response.json(sample.body,{status:sample.status});};
    const res=await verificationResponse(new NextRequest('http://www.localhost:3001/verify/'+'x'.repeat(24),{headers:{cookie:'private-session',authorization:'Bearer private-token','x-psf-card-result':fake}}));eq(res.status,sample.expect);eq(res.headers.get('referrer-policy'),'no-referrer');
   }
+  for(const sample of [
+   {body:{state:'active',cardId:'PUBLIC-CARD',designation:'Public designation',verifiedAt:new Date().toISOString(),name:'PRIVATE-HOLDER-NAME',photoUrl:'https://private.invalid/HOLDER-PHOTO'},status:200,designation:true},
+   {body:{state:'inactive',cardId:'PUBLIC-CARD',designation:'PRIVATE-INACTIVE-DESIGNATION',verifiedAt:new Date().toISOString(),name:'PRIVATE-HOLDER-NAME',photoUrl:'https://private.invalid/HOLDER-PHOTO'},status:200,designation:false},
+   {body:{state:'unknown',cardId:'PRIVATE-UNKNOWN-ID',name:'PRIVATE-HOLDER-NAME'},status:404,designation:false},
+  ]){
+   globalThis.fetch=async()=>Response.json(sample.body);
+   const projection=await verificationResponse(new NextRequest('http://www.localhost:3001/verify/'+'x'.repeat(24))),body=await projection.text();
+   eq(projection.status,sample.status);yes(!body.includes('PRIVATE-'));yes(!body.includes('HOLDER-PHOTO'));yes(!body.includes('<dt>Name</dt>'));yes(!body.includes('<script'));eq(body.includes('<dt>Designation</dt>'),sample.designation);yes(body.includes('<h1>ID card verification</h1>'));
+  }
   globalThis.fetch=async()=>{throw new Error('Unavailable');};const down=await verificationResponse(new NextRequest('http://www.localhost:3001/verify/'+'x'.repeat(24)));eq(down.status,503);eq(down.headers.get('retry-after'),'30');
  }finally{globalThis.fetch=fetchOriginal;}
- eq(await digest(),before);const receipt={passed:true,checks,mode:process.env.QA_WEB_MODE||"development",at:new Date().toISOString(),archiveRowsUnchanged:before.n,archiveChecksumUnchanged:true,productionChanged:false,coverage:['current permissions/MFA/CSRF and in-flight revocation','unguessable token, idempotency and case-insensitive uniqueness','field bounds, literal search, PKT dates and pagination','first-scan edit race and database identity protection','active/inactive/unknown privacy and immutable scan counters','GET counted once; HEAD/POST do not scan','30/minute/IP across valid and invalid tokens','unknown HTTP404, noindex/noarchive/no-referrer, no navigation/cookies','forged internal header rejected; direct workspace URLs guarded','country-only storage and country-header spoof rejection','idempotent daily country totals;90-day detail retention; audit preserved']};await writeFile('../docs/platform-v1/id-cards-api-verification.json',JSON.stringify(receipt,null,2)+'\n');console.log(JSON.stringify(receipt));
+ eq(await digest(),before);const receipt={passed:true,checks,mode:process.env.QA_WEB_MODE||"development",at:new Date().toISOString(),archiveRowsUnchanged:before.n,archiveChecksumUnchanged:true,productionChanged:false,coverage:['current permissions/MFA/CSRF and in-flight revocation','unguessable token, idempotency and case-insensitive uniqueness','field bounds, literal search, PKT dates and pagination','first-scan edit race and database identity protection','active/inactive/unknown privacy and immutable scan counters','GET counted once; HEAD/POST do not scan','30/minute/IP across valid and invalid tokens','unknown HTTP404, noindex/noarchive/no-referrer, no publication navigation/cookies','forged internal header rejected; direct workspace URLs guarded','country-only storage and country-header spoof rejection','idempotent daily country totals;90-day detail retention; audit preserved']};await writeFile(new URL('../docs/platform-november-2026/ID-CARDS-REGRESSION.json',import.meta.url),JSON.stringify(receipt,null,2)+'\n');console.log(JSON.stringify(receipt));
 }finally{
  await lock.query('rollback').catch(()=>{});for(const id of cards)await db.query('delete from id_cards where id=$1',[id]);for(const id of people)await db.query('delete from users where id=$1',[id]);for(const id of roles)await db.query('delete from platform_roles where id=$1',[id]);for(const id of people){rateKeys.add('cards:list:'+id);rateKeys.add('cards:write:'+id);}await db.query('delete from rate_limits where key=any($1::text[])',[[...rateKeys]]);await lock.end();await db.end();const {pool}=await import('../backend/src/db/client');await pool.end();
 }

@@ -1,0 +1,21 @@
+{
+  "at": "2026-11-03T08:41:47.677Z",
+  "passed": 151,
+  "archiveRows": 421,
+  "archiveChecksumUnchanged": true,
+  "productionChanged": false,
+  "environment": "separate-loopback-QA",
+  "compatibility": "Unmarked historical report editions explicitly retain their original long summary and rich-text requirements; new contract tested separately.",
+  "scope": [
+    "publication-time numbering and PKT year boundary",
+    "collision-safe concurrent allocation and private number corrections",
+    "independent family/MFA/CSRF and revoked-session gates",
+    "real PDF scan, private replacement, publish and retained restore",
+    "current-live-only download/first-page cover with A4 raster dimensions",
+    "full executive summary, report number, numbered figures and source captions",
+    "separate portrait and landscape report artwork",
+    "immutable artwork pins across full-form saves and library changes",
+    "current visibility rechecked on save, restore and publish",
+    "publish validation and unchanged original publication date"
+  ]
+}

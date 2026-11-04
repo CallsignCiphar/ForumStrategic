@@ -1,0 +1,9 @@
+{
+  "at": "2026-11-03T08:42:04.407Z",
+  "passed": 185,
+  "archiveRows": 421,
+  "archiveChecksumUnchanged": true,
+  "productionChanged": false,
+  "environment": "separate-loopback-QA",
+  "scope": "Independent family/MFA/CSRF gates, legacy adapters, complete revisions and images, private/public dates, original addresses and dates, safe legacy paragraph conversion, preview, concurrent saves and revoked access."
+}

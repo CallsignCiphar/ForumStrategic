@@ -1,0 +1,8 @@
+{
+  "at": "2026-11-03T04:15:27.887Z",
+  "passed": 168,
+  "archiveRows": 421,
+  "archiveChecksumUnchanged": true,
+  "scope": "Independent family permissions, owner/co-author/MFA/CSRF denial, legacy bypass restrictions, preserved live snapshots and original dates, linked workflows, schedule recovery, ban/retraction retention, stale and concurrent transitions, blocked-request access revocation, indefinite recoverable retention, referenced-file preservation and authorised recovery after90days; explicit purge is separately verified in CONTENT-PURGE-API-VERIFICATION.json.",
+  "productionChanged": false
+}

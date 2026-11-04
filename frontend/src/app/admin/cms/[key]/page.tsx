@@ -1,0 +1,3 @@
+import {notFound,redirect} from 'next/navigation';import {pageTemplate,pageEditPermission} from '@psf/site-content';import {requireWorkspaceUser} from '@/lib/account-server';
+/** Retain the supplied prototype bookmarks; canonical editors keep their existing protected API routes. */
+export default async function Page({params}:{params:Promise<{key:string}>}){const {key}=await params;if(key==='new'){await requireWorkspaceUser('cms.edit');redirect('/admin/cms/pages/new');}if(!pageTemplate(key))notFound();await requireWorkspaceUser(pageEditPermission(key));redirect('/admin/cms/pages/'+encodeURIComponent(key));}

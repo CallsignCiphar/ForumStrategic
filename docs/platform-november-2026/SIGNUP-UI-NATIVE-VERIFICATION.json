@@ -1,0 +1,255 @@
+{
+  "observedAt": "2026-11-04T04:10:22.244757+00:00",
+  "passed": true,
+  "environment": "owned isolated local optimized frontend/API; API signup preparation/functional suite in explicit local development mode",
+  "authority": "Actual native chooser, form controls, draft writes/reloads, scan, pending redirect, withdrawal, confirmation controls and independent local PostgreSQL/private-file authorization checks",
+  "verified": [
+    "Join one-card chooser: module-on three tracks and restored module-off two tracks;48px close, native modal keyboard wrap, Escape and trigger focus return.",
+    "Source account details/work/profile grouping,24px-separated work/agreement borders and desktop/phone action order; research required institution/designation, optional writer designation and no photographer work/city fields.",
+    "Expertise maximum five disables other choices and unchecking restores them; institutional affiliation conditionally requires its field.",
+    "Source verified identity card and track-specific profile title/help; screenshot catches and fixes320px interior name collapse independently of document width. Final person track is164px at320 and219px at375.",
+    "Live textarea length/minimum feedback, actual server rejection of an undersized writer statement, focused feedback, positive save/reload and three-link add/remove focus/bound.",
+    "Research institution/designation remain read-only; professional graduation removes year/registration fields; one non-identifying800x600 JPEG passes real upload/security scan and persists in a draft.",
+    "Direct admin URL from an unapproved researcher returns only that user\u2019s application, with no private editor.",
+    "Photographer pending state is read-only; native withdrawal returns to editable fields and a subsequent draft save retains social data. Final declarations/resubmission are synthetic API fixture preparation, not native binding acceptance.",
+    "Photographer source confirmation receives only the signed-in pending record; exact real reference/email,520px desktop dialog,48px actions pinned within568/844px phone height, explicit Close focus, keyboard wrap, Escape/focus restoration/reopen and actual status navigation.",
+    "No browser error/warning in the final guest sample; production-mode missing CAPTCHA refuses signup with503 and creates no pending signup, account, email or session.",
+    "196 current isolated functional API checks pass in development mode; optimized native/private-file authorization and data comparison pass separately.",
+    "All three disposable accounts, one synthetic private file and temporary credentials removed; exact original module setting plus421 archive/card/globe fingerprints restored."
+  ],
+  "screens": [
+    {
+      "file": "join-default-375.jpg",
+      "width": 375,
+      "height": 844,
+      "mimeType": "image/jpeg",
+      "sha256": "704dba6db7ca6f719bd759629adddde0e9dfb7954dde7be46717223a17ac3acf"
+    },
+    {
+      "file": "join-chooser-320.jpg",
+      "width": 320,
+      "height": 568,
+      "mimeType": "image/jpeg",
+      "sha256": "8239b62fad2270035a3f58ebd1ca5a1f771dfbd65d7f0e3e57fd37227ad7eeaa"
+    },
+    {
+      "file": "join-chooser-1440.jpg",
+      "width": 1440,
+      "height": 1000,
+      "mimeType": "image/jpeg",
+      "sha256": "326eeb055b101abe5df5b434b059830275a6744c94d5c5d549d5e07359ed9ead"
+    },
+    {
+      "file": "join-chooser-research-off-375.jpg",
+      "width": 375,
+      "height": 844,
+      "mimeType": "image/jpeg",
+      "sha256": "efff76fa975ac0db92c6ee5205d0e1ba69f37c574f2fbd25d96c4a3b79030f5a"
+    },
+    {
+      "file": "signup-article-1440.jpg",
+      "width": 1440,
+      "height": 1000,
+      "mimeType": "image/jpeg",
+      "sha256": "100526d1418d3bdccd8817240e85da637c8afffbc1bac017db1a083958e44a3c"
+    },
+    {
+      "file": "signup-article-768.jpg",
+      "width": 768,
+      "height": 1024,
+      "mimeType": "image/jpeg",
+      "sha256": "ce2604870a03fa7a4c40f150789b202abc8a00a87716c5e1aac8409dc733bd1b"
+    },
+    {
+      "file": "signup-article-actions-final-375.jpg",
+      "width": 375,
+      "height": 844,
+      "mimeType": "image/jpeg",
+      "sha256": "946a11460122c9736944524515fe102187bd5467d4cec23c914cf9cc5b06526b"
+    },
+    {
+      "file": "signup-article-actions-final-320.jpg",
+      "width": 320,
+      "height": 568,
+      "mimeType": "image/jpeg",
+      "sha256": "0f9534e57b14c793a7cb2ced82e2ef940fb6ee4695e599d943ead9dfa4579e01"
+    },
+    {
+      "file": "signup-research-320.jpg",
+      "width": 320,
+      "height": 568,
+      "mimeType": "image/jpeg",
+      "sha256": "e1dfe663c431f8c6a4d9c44a5afe3085c1379ec474c8e1dd85bc83d09a628ded"
+    },
+    {
+      "file": "signup-research-375.jpg",
+      "width": 375,
+      "height": 844,
+      "mimeType": "image/jpeg",
+      "sha256": "d4d5e78d80996b2caa8f17c16cbcc329b4e53bc2f0fae5470ff4ac71df12f834"
+    },
+    {
+      "file": "signup-research-768.jpg",
+      "width": 768,
+      "height": 1024,
+      "mimeType": "image/jpeg",
+      "sha256": "d17683f2ec8a6f52365aec085fb819ac30cb4bbb69ee752d8895036d65406c0c"
+    },
+    {
+      "file": "signup-research-1440.jpg",
+      "width": 1440,
+      "height": 1000,
+      "mimeType": "image/jpeg",
+      "sha256": "9da01e9df11834d0dec596f642c100d3783b931e515f99a657e702d9e3a3cc22"
+    },
+    {
+      "file": "signup-photographer-actions-320.jpg",
+      "width": 320,
+      "height": 568,
+      "mimeType": "image/jpeg",
+      "sha256": "b68eaa9f2e3dee7ecec641f2179eda2d70591e76342b9b4b3cce54cd11120219"
+    },
+    {
+      "file": "signup-photographer-actions-375.jpg",
+      "width": 375,
+      "height": 844,
+      "mimeType": "image/jpeg",
+      "sha256": "1cc79e19629a4426d93ae1b9f9a222efb5caa6fd60faa01b433420cde198eb56"
+    },
+    {
+      "file": "signup-photographer-768.jpg",
+      "width": 768,
+      "height": 1024,
+      "mimeType": "image/jpeg",
+      "sha256": "dea945cb8efb80819101fbd65982b6ef8086fccd3c0f2cad18e1cc73e7afb9bb"
+    },
+    {
+      "file": "signup-photographer-1440.jpg",
+      "width": 1440,
+      "height": 1000,
+      "mimeType": "image/jpeg",
+      "sha256": "32dc8d392815ebd1b61a4b53cb0e4c3469f5f419e7b9988495d0b413c1809395"
+    },
+    {
+      "file": "signup-writer-profile-320.jpg",
+      "width": 320,
+      "height": 568,
+      "mimeType": "image/jpeg",
+      "sha256": "f11063ad826a1ae8eac8ef6ecc2415b334bc088aba8453158f5a958e47529612"
+    },
+    {
+      "file": "signup-writer-profile-375.jpg",
+      "width": 375,
+      "height": 844,
+      "mimeType": "image/jpeg",
+      "sha256": "640bb38bb09ab353e2aa4e038bb7e8f180641dbb5093f8cb00a37390dc3dd3fb"
+    },
+    {
+      "file": "signup-writer-profile-768.jpg",
+      "width": 768,
+      "height": 1024,
+      "mimeType": "image/jpeg",
+      "sha256": "baa81f840edba0fd49d80923960168d3ec83d86e8671ffb77fd75ca54d0ca462"
+    },
+    {
+      "file": "signup-writer-profile-1440.jpg",
+      "width": 1440,
+      "height": 1000,
+      "mimeType": "image/jpeg",
+      "sha256": "53a7609b8e346893d01ad22e4592db142d90fe4d0df0014c58f93d37e8caf6d4"
+    },
+    {
+      "file": "signup-research-profile-file-320.jpg",
+      "width": 320,
+      "height": 568,
+      "mimeType": "image/jpeg",
+      "sha256": "5b296a7c5ab312b35733b08aa56b147405665e4dd8acc5d14517d1e480d76426"
+    },
+    {
+      "file": "signup-research-profile-file-375.jpg",
+      "width": 375,
+      "height": 844,
+      "mimeType": "image/jpeg",
+      "sha256": "bf26af66665863b29a3115a021598b2462fef0dad331c7c567b67793e3bc840f"
+    },
+    {
+      "file": "signup-research-profile-768.jpg",
+      "width": 768,
+      "height": 1024,
+      "mimeType": "image/jpeg",
+      "sha256": "76e84d276bf49fedae8092c1658d9d1ae3847de5cb624628399512e2e0902bba"
+    },
+    {
+      "file": "signup-research-profile-1440.jpg",
+      "width": 1440,
+      "height": 1000,
+      "mimeType": "image/jpeg",
+      "sha256": "0ffc7530ef4f6bf527fe53adad585355a08ac4302218ab57b21e6efb423cd2e8"
+    },
+    {
+      "file": "signup-photographer-profile-320.jpg",
+      "width": 320,
+      "height": 568,
+      "mimeType": "image/jpeg",
+      "sha256": "29a106a7980e0b94c55dadc98a5d86026d3f2034398c6b1958b136db1141ab4e"
+    },
+    {
+      "file": "signup-photographer-profile-375.jpg",
+      "width": 375,
+      "height": 844,
+      "mimeType": "image/jpeg",
+      "sha256": "5a5c25de71911b6fe8450c46ea8b907671a80fa3359daff59f8bdb6d3d881957"
+    },
+    {
+      "file": "signup-photographer-profile-768.jpg",
+      "width": 768,
+      "height": 1024,
+      "mimeType": "image/jpeg",
+      "sha256": "81412e1525e16fcaebf74a29c28e4dd96357f68bb5932bd4cef3b8b6fc865ad4"
+    },
+    {
+      "file": "signup-photographer-profile-1440.jpg",
+      "width": 1440,
+      "height": 1000,
+      "mimeType": "image/jpeg",
+      "sha256": "ff2985e61e9a5db8065c0464107c4ab6526d96125dd07a64800be2d1728d8ff9"
+    },
+    {
+      "file": "photographer-confirmation-320.jpg",
+      "width": 320,
+      "height": 568,
+      "mimeType": "image/jpeg",
+      "sha256": "fa11c904422b26032a04648db6be388070a389d309b2057fd89fa427ea53afc2"
+    },
+    {
+      "file": "photographer-confirmation-375.jpg",
+      "width": 375,
+      "height": 844,
+      "mimeType": "image/jpeg",
+      "sha256": "882859048b076f7ac639c0e55e387c55a524ee2c6f640306c93869920f2420e0"
+    },
+    {
+      "file": "photographer-confirmation-768.jpg",
+      "width": 768,
+      "height": 1024,
+      "mimeType": "image/jpeg",
+      "sha256": "3e716aa44df5f5e3cea0645f5c83b9069fc20b08264197b3e3a856127e858edc"
+    },
+    {
+      "file": "photographer-confirmation-1440.jpg",
+      "width": 1440,
+      "height": 1000,
+      "mimeType": "image/jpeg",
+      "sha256": "c30c48c43023d91c248b5ddb4684f37ed67dac7c4b440648bc9b7ef7dbbd73ba"
+    }
+  ],
+  "limits": [
+    "Scoped local UI samples and existing synthetic-account flows only; not complete source-state, role, assistive-technology, cross-browser, performance, CI or staging acceptance.",
+    "Successful native signup/email-OTP entry needs owner credential entry, binding agreement and real verification-provider acceptance; no CAPTCHA or new browser password was bypassed. The shared OTP control is independently tested under AUTH-UI-NATIVE-VERIFICATION.json.",
+    "Application more-information reply/attachment, temporary rejection/reapply policy and complete approved/rejected status presentation remain separate source work.",
+    "Managed auth-photo variant, real outbound delivery and complete profile-photo upload/crop states remain separately scoped; samples retain the PSF fallback."
+  ],
+  "productionChanged": false,
+  "stagingChanged": false,
+  "indexing": false
+}

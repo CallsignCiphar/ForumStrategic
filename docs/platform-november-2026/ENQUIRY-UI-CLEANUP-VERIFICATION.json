@@ -1,0 +1,22 @@
+{
+  "observedAt": "2026-11-04T10:39:21.966Z",
+  "passed": true,
+  "authority": "Actual source-only static import/Next-entry inventory and manually confirmed retired enquiry selector families; no code deletion based only on candidates",
+  "inventory": {
+    "scope": "Static import/Next-entry inventory; candidates require manual confirmation, no deletion",
+    "roots": 550,
+    "frontendComponentCandidates": []
+  },
+  "retiredSelectorFamilies": [
+    "enquiry-hero",
+    "enquiry-content",
+    "enquiry-routing",
+    "enquiry-log",
+    "enquiry-faq",
+    "enquiry-empty",
+    "enquiry-choices",
+    "corrections-hero"
+  ],
+  "productionChanged": false,
+  "stagingChanged": false
+}

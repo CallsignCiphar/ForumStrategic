@@ -1,0 +1,1964 @@
+{
+  "observedAt": "2026-11-04T19:01:35.598Z",
+  "passed": true,
+  "status": "partial-local-scoped",
+  "authority": "Actual optimized protected local staff recovery review, invalid current-proof HTTP/error, native keyboard/dirty/responsive checks and exact target cleanup",
+  "environment": "Owned loopback QA; normal existing disposable Super Admin; two explicitly ledgered disposable lower-ranked targets",
+  "verified": [
+    "Review/initial Cancel focus and locked primary action; six complete digits plus target reason/email and required current password",
+    "Real wrong acting-admin proof denied without resetting target; focused alert and correctable review retained",
+    "320/375/768/1440 samples fit without document overflow; scrollable body retains pinned48px phone actions",
+    "Six44.5px code cells and4px gaps fit320px with native scrollbar; all actual fields remain keyboard reachable",
+    "Tab/Shift-Tab wrapping, nested Keep/Discard/Escape, original trigger focus and body scrolling restoration",
+    "Final guarded review JSON reaches the form; final wrong-proof branch/dirty copy is rechecked after response validation and read-abort handling",
+    "Shared self-replacement first/QR stages still fit320px and show a complete220px QR with blank new-code fields",
+    "Two exact native targets retain original password/factor/access and queue no reset notice; all records are cleaned and original30-table proof matches"
+  ],
+  "checkpoints": [
+    {
+      "label": "desktop-blank",
+      "filename": "mfa-reset-01-desktop-blank.png",
+      "observedAt": "2026-11-04T18:46:25.776Z",
+      "metrics": {
+        "actions": [
+          {
+            "disabled": false,
+            "height": 48,
+            "text": "Cancel",
+            "width": 91.796875,
+            "x": 681.359375,
+            "y": 907
+          },
+          {
+            "disabled": true,
+            "height": 48,
+            "text": "Reset authenticator",
+            "width": 181.84375,
+            "x": 785.15625,
+            "y": 907
+          }
+        ],
+        "body": {
+          "bottom": 886,
+          "clientHeight": 776,
+          "scrollHeight": 916,
+          "top": 110.390625
+        },
+        "bodyOverflow": "hidden",
+        "clientWidth": 1440,
+        "dialog": {
+          "height": 952,
+          "width": 560,
+          "x": 440,
+          "y": 24
+        },
+        "documentWidth": 1440,
+        "focus": "Cancel",
+        "height": 1000,
+        "inputs": [
+          {
+            "field": "textarea",
+            "fontSize": "14px",
+            "height": 140,
+            "required": true,
+            "width": 479,
+            "x": 473,
+            "y": 330.375
+          },
+          {
+            "field": "email",
+            "fontSize": "14px",
+            "height": 48,
+            "required": true,
+            "width": 479,
+            "x": 473,
+            "y": 584.375
+          },
+          {
+            "field": "password",
+            "fontSize": "14px",
+            "height": 48,
+            "required": true,
+            "width": 479,
+            "x": 473,
+            "y": 837.765625
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 64,
+            "required": true,
+            "width": 69.828125,
+            "x": 473,
+            "y": 930.5625
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 64,
+            "required": true,
+            "width": 69.828125,
+            "x": 554.828125,
+            "y": 930.5625
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 64,
+            "required": true,
+            "width": 69.84375,
+            "x": 636.65625,
+            "y": 930.5625
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 64,
+            "required": true,
+            "width": 69.828125,
+            "x": 718.5,
+            "y": 930.5625
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 64,
+            "required": true,
+            "width": 69.828125,
+            "x": 800.328125,
+            "y": 930.5625
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 64,
+            "required": true,
+            "width": 69.84375,
+            "x": 882.15625,
+            "y": 930.5625
+          }
+        ],
+        "width": 1440
+      },
+      "capturedPixels": {
+        "width": 1440,
+        "height": 1000,
+        "format": "jpeg"
+      },
+      "scope": "Current fresh-proof guard and responsive/keyboard/error layout before the later response-validation/abort refinement; no full final-credential acceptance."
+    },
+    {
+      "label": "phone-320-blank",
+      "filename": "mfa-reset-02-phone-320-blank.png",
+      "observedAt": "2026-11-04T18:46:25.818Z",
+      "metrics": {
+        "actions": [
+          {
+            "disabled": false,
+            "height": 48,
+            "text": "Cancel",
+            "width": 278,
+            "x": 21,
+            "y": 507
+          },
+          {
+            "disabled": true,
+            "height": 48,
+            "text": "Reset authenticator",
+            "width": 278,
+            "x": 21,
+            "y": 447
+          }
+        ],
+        "body": {
+          "bottom": 434,
+          "clientHeight": 290,
+          "scrollHeight": 1038,
+          "top": 144
+        },
+        "bodyOverflow": "hidden",
+        "clientWidth": 320,
+        "dialog": {
+          "height": 511.1875,
+          "width": 320,
+          "x": 0,
+          "y": 56.8125
+        },
+        "documentWidth": 320,
+        "focus": "Cancel",
+        "height": 568,
+        "inputs": [
+          {
+            "field": "textarea",
+            "fontSize": "16px",
+            "height": 140,
+            "required": true,
+            "width": 271,
+            "x": 17,
+            "y": 423.375
+          },
+          {
+            "field": "email",
+            "fontSize": "16px",
+            "height": 50,
+            "required": true,
+            "width": 271,
+            "x": 17,
+            "y": 716.375
+          },
+          {
+            "field": "password",
+            "fontSize": "16px",
+            "height": 50,
+            "required": true,
+            "width": 271,
+            "x": 17,
+            "y": 1019.359375
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 48,
+            "required": true,
+            "width": 44.5,
+            "x": 9,
+            "y": 1114.15625
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 48,
+            "required": true,
+            "width": 44.5,
+            "x": 57.5,
+            "y": 1114.15625
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 48,
+            "required": true,
+            "width": 44.5,
+            "x": 106,
+            "y": 1114.15625
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 48,
+            "required": true,
+            "width": 44.5,
+            "x": 154.5,
+            "y": 1114.15625
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 48,
+            "required": true,
+            "width": 44.5,
+            "x": 203,
+            "y": 1114.15625
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 48,
+            "required": true,
+            "width": 44.5,
+            "x": 251.5,
+            "y": 1114.15625
+          }
+        ],
+        "width": 320
+      },
+      "capturedPixels": {
+        "width": 320,
+        "height": 568,
+        "format": "jpeg"
+      },
+      "scope": "Current fresh-proof guard and responsive/keyboard/error layout before the later response-validation/abort refinement; no full final-credential acceptance."
+    },
+    {
+      "label": "blank-375",
+      "filename": "mfa-reset-03-blank-375.png",
+      "observedAt": "2026-11-04T18:47:41.997Z",
+      "metrics": {
+        "actions": [
+          {
+            "disabled": false,
+            "height": 48,
+            "text": "Cancel",
+            "width": 333,
+            "x": 21,
+            "y": 747
+          },
+          {
+            "disabled": true,
+            "height": 48,
+            "text": "Reset authenticator",
+            "width": 333,
+            "x": 21,
+            "y": 687
+          }
+        ],
+        "body": {
+          "bottom": 670,
+          "clientHeight": 482,
+          "scrollHeight": 954,
+          "top": 188.203125
+        },
+        "bodyOverflow": "hidden",
+        "clientWidth": 375,
+        "dialog": {
+          "height": 730.796875,
+          "width": 375,
+          "x": 0,
+          "y": 81.203125
+        },
+        "documentWidth": 375,
+        "focus": "Cancel",
+        "height": 812,
+        "inputs": [
+          {
+            "field": "textarea",
+            "fontSize": "16px",
+            "height": 140,
+            "required": true,
+            "width": 326,
+            "x": 17,
+            "y": 423.984375
+          },
+          {
+            "field": "email",
+            "fontSize": "16px",
+            "height": 50,
+            "required": true,
+            "width": 326,
+            "x": 17,
+            "y": 695.984375
+          },
+          {
+            "field": "password",
+            "fontSize": "16px",
+            "height": 50,
+            "required": true,
+            "width": 326,
+            "x": 17,
+            "y": 975.171875
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 48,
+            "required": true,
+            "width": 51,
+            "x": 17,
+            "y": 1069.96875
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 48,
+            "required": true,
+            "width": 51,
+            "x": 72,
+            "y": 1069.96875
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 48,
+            "required": true,
+            "width": 51,
+            "x": 127,
+            "y": 1069.96875
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 48,
+            "required": true,
+            "width": 51,
+            "x": 182,
+            "y": 1069.96875
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 48,
+            "required": true,
+            "width": 51,
+            "x": 237,
+            "y": 1069.96875
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 48,
+            "required": true,
+            "width": 51,
+            "x": 292,
+            "y": 1069.96875
+          }
+        ],
+        "width": 375
+      },
+      "capturedPixels": {
+        "width": 375,
+        "height": 812,
+        "format": "jpeg"
+      },
+      "scope": "Current fresh-proof guard and responsive/keyboard/error layout before the later response-validation/abort refinement; no full final-credential acceptance."
+    },
+    {
+      "label": "blank-768",
+      "filename": "mfa-reset-04-blank-768.png",
+      "observedAt": "2026-11-04T18:47:42.045Z",
+      "metrics": {
+        "actions": [
+          {
+            "disabled": false,
+            "height": 48,
+            "text": "Cancel",
+            "width": 91.796875,
+            "x": 345.359375,
+            "y": 931
+          },
+          {
+            "disabled": true,
+            "height": 48,
+            "text": "Reset authenticator",
+            "width": 181.84375,
+            "x": 449.15625,
+            "y": 931
+          }
+        ],
+        "body": {
+          "bottom": 910,
+          "clientHeight": 800,
+          "scrollHeight": 916,
+          "top": 110.390625
+        },
+        "bodyOverflow": "hidden",
+        "clientWidth": 768,
+        "dialog": {
+          "height": 976,
+          "width": 560,
+          "x": 104,
+          "y": 24
+        },
+        "documentWidth": 768,
+        "focus": "Cancel",
+        "height": 1024,
+        "inputs": [
+          {
+            "field": "textarea",
+            "fontSize": "14px",
+            "height": 140,
+            "required": true,
+            "width": 479,
+            "x": 137,
+            "y": 330.375
+          },
+          {
+            "field": "email",
+            "fontSize": "14px",
+            "height": 48,
+            "required": true,
+            "width": 479,
+            "x": 137,
+            "y": 584.375
+          },
+          {
+            "field": "password",
+            "fontSize": "14px",
+            "height": 48,
+            "required": true,
+            "width": 479,
+            "x": 137,
+            "y": 837.765625
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 64,
+            "required": true,
+            "width": 69.828125,
+            "x": 137,
+            "y": 930.5625
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 64,
+            "required": true,
+            "width": 69.828125,
+            "x": 218.828125,
+            "y": 930.5625
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 64,
+            "required": true,
+            "width": 69.84375,
+            "x": 300.65625,
+            "y": 930.5625
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 64,
+            "required": true,
+            "width": 69.828125,
+            "x": 382.5,
+            "y": 930.5625
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 64,
+            "required": true,
+            "width": 69.828125,
+            "x": 464.328125,
+            "y": 930.5625
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 64,
+            "required": true,
+            "width": 69.84375,
+            "x": 546.15625,
+            "y": 930.5625
+          }
+        ],
+        "width": 768
+      },
+      "capturedPixels": {
+        "width": 768,
+        "height": 1024,
+        "format": "jpeg"
+      },
+      "scope": "Current fresh-proof guard and responsive/keyboard/error layout before the later response-validation/abort refinement; no full final-credential acceptance."
+    },
+    {
+      "label": "phone-dirty-review",
+      "filename": "mfa-reset-05-phone-dirty-review.png",
+      "observedAt": "2026-11-04T18:47:42.144Z",
+      "metrics": {
+        "actions": [
+          {
+            "disabled": false,
+            "height": 48,
+            "text": "Cancel",
+            "width": 278,
+            "x": 21,
+            "y": 507
+          },
+          {
+            "disabled": true,
+            "height": 48,
+            "text": "Reset authenticator",
+            "width": 278,
+            "x": 21,
+            "y": 447
+          }
+        ],
+        "body": {
+          "bottom": 434,
+          "clientHeight": 290,
+          "scrollHeight": 1038,
+          "top": 144
+        },
+        "bodyOverflow": "hidden",
+        "clientWidth": 320,
+        "dialog": {
+          "height": 511.1875,
+          "width": 320,
+          "x": 0,
+          "y": 56.8125
+        },
+        "documentWidth": 320,
+        "focus": "Keep editing",
+        "height": 568,
+        "inputs": [
+          {
+            "field": "textarea",
+            "fontSize": "16px",
+            "height": 140,
+            "required": true,
+            "width": 271,
+            "x": 17,
+            "y": -324.625
+          },
+          {
+            "field": "email",
+            "fontSize": "16px",
+            "height": 50,
+            "required": true,
+            "width": 271,
+            "x": 17,
+            "y": -31.625
+          },
+          {
+            "field": "password",
+            "fontSize": "16px",
+            "height": 50,
+            "required": true,
+            "width": 271,
+            "x": 17,
+            "y": 271.359375
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 48,
+            "required": true,
+            "width": 44.5,
+            "x": 9,
+            "y": 366.15625
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 48,
+            "required": true,
+            "width": 44.5,
+            "x": 57.5,
+            "y": 366.15625
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 48,
+            "required": true,
+            "width": 44.5,
+            "x": 106,
+            "y": 366.15625
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 48,
+            "required": true,
+            "width": 44.5,
+            "x": 154.5,
+            "y": 366.15625
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 48,
+            "required": true,
+            "width": 44.5,
+            "x": 203,
+            "y": 366.15625
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 48,
+            "required": true,
+            "width": 44.5,
+            "x": 251.5,
+            "y": 366.15625
+          }
+        ],
+        "width": 320
+      },
+      "capturedPixels": {
+        "width": 320,
+        "height": 568,
+        "format": "jpeg"
+      },
+      "scope": "Nested dirty dialog: metrics describe the underlying parent; actual Keep/Discard actions and focus/scroll are verified separately. Checkpoint5 precedes the final truthful generic wording in15."
+    },
+    {
+      "label": "phone-320-proof-error",
+      "filename": "mfa-reset-06-phone-320-proof-error.png",
+      "observedAt": "2026-11-04T18:47:51.883Z",
+      "metrics": {
+        "actions": [
+          {
+            "disabled": false,
+            "height": 48,
+            "text": "Cancel",
+            "width": 278,
+            "x": 21,
+            "y": 507
+          },
+          {
+            "disabled": false,
+            "height": 48,
+            "text": "Reset authenticator",
+            "width": 278,
+            "x": 21,
+            "y": 447
+          }
+        ],
+        "body": {
+          "bottom": 434,
+          "clientHeight": 290,
+          "scrollHeight": 1179,
+          "top": 144
+        },
+        "bodyOverflow": "hidden",
+        "clientWidth": 320,
+        "dialog": {
+          "height": 511.1875,
+          "width": 320,
+          "x": 0,
+          "y": 56.8125
+        },
+        "documentWidth": 320,
+        "focus": "Check your own password and enter a fresh code from your authenticator. Wait for the next code if you just sig",
+        "height": 568,
+        "inputs": [
+          {
+            "field": "textarea",
+            "fontSize": "16px",
+            "height": 140,
+            "required": true,
+            "width": 271,
+            "x": 17,
+            "y": 564.5625
+          },
+          {
+            "field": "email",
+            "fontSize": "16px",
+            "height": 50,
+            "required": true,
+            "width": 271,
+            "x": 17,
+            "y": 857.5625
+          },
+          {
+            "field": "password",
+            "fontSize": "16px",
+            "height": 50,
+            "required": true,
+            "width": 271,
+            "x": 17,
+            "y": 1160.546875
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 48,
+            "required": true,
+            "width": 44.5,
+            "x": 9,
+            "y": 1255.34375
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 48,
+            "required": true,
+            "width": 44.5,
+            "x": 57.5,
+            "y": 1255.34375
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 48,
+            "required": true,
+            "width": 44.5,
+            "x": 106,
+            "y": 1255.34375
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 48,
+            "required": true,
+            "width": 44.5,
+            "x": 154.5,
+            "y": 1255.34375
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 48,
+            "required": true,
+            "width": 44.5,
+            "x": 203,
+            "y": 1255.34375
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 48,
+            "required": true,
+            "width": 44.5,
+            "x": 251.5,
+            "y": 1255.34375
+          }
+        ],
+        "width": 320
+      },
+      "capturedPixels": {
+        "width": 320,
+        "height": 568,
+        "format": "jpeg"
+      },
+      "scope": "Current fresh-proof guard and responsive/keyboard/error layout before the later response-validation/abort refinement; no full final-credential acceptance."
+    },
+    {
+      "label": "phone-320-proof-fields",
+      "filename": "mfa-reset-07-phone-320-proof-fields.png",
+      "observedAt": "2026-11-04T18:48:30.653Z",
+      "metrics": {
+        "actions": [
+          {
+            "disabled": false,
+            "height": 48,
+            "text": "Cancel",
+            "width": 278,
+            "x": 21,
+            "y": 507
+          },
+          {
+            "disabled": false,
+            "height": 48,
+            "text": "Reset authenticator",
+            "width": 278,
+            "x": 21,
+            "y": 447
+          }
+        ],
+        "body": {
+          "bottom": 434,
+          "clientHeight": 290,
+          "scrollHeight": 1179,
+          "top": 144
+        },
+        "bodyOverflow": "hidden",
+        "clientWidth": 320,
+        "dialog": {
+          "height": 511.1875,
+          "width": 320,
+          "x": 0,
+          "y": 56.8125
+        },
+        "documentWidth": 320,
+        "focus": "Show your password",
+        "height": 568,
+        "inputs": [
+          {
+            "field": "textarea",
+            "fontSize": "16px",
+            "height": 140,
+            "required": true,
+            "width": 271,
+            "x": 17,
+            "y": -324.4375
+          },
+          {
+            "field": "email",
+            "fontSize": "16px",
+            "height": 50,
+            "required": true,
+            "width": 271,
+            "x": 17,
+            "y": -31.4375
+          },
+          {
+            "field": "password",
+            "fontSize": "16px",
+            "height": 50,
+            "required": true,
+            "width": 271,
+            "x": 17,
+            "y": 271.546875
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 48,
+            "required": true,
+            "width": 44.5,
+            "x": 9,
+            "y": 366.34375
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 48,
+            "required": true,
+            "width": 44.5,
+            "x": 57.5,
+            "y": 366.34375
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 48,
+            "required": true,
+            "width": 44.5,
+            "x": 106,
+            "y": 366.34375
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 48,
+            "required": true,
+            "width": 44.5,
+            "x": 154.5,
+            "y": 366.34375
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 48,
+            "required": true,
+            "width": 44.5,
+            "x": 203,
+            "y": 366.34375
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 48,
+            "required": true,
+            "width": 44.5,
+            "x": 251.5,
+            "y": 366.34375
+          }
+        ],
+        "width": 320
+      },
+      "capturedPixels": {
+        "width": 320,
+        "height": 568,
+        "format": "jpeg"
+      },
+      "scope": "Current fresh-proof guard and responsive/keyboard/error layout before the later response-validation/abort refinement; no full final-credential acceptance."
+    },
+    {
+      "label": "proof-fields-375",
+      "filename": "mfa-reset-08-proof-fields-375.png",
+      "observedAt": "2026-11-04T18:48:30.753Z",
+      "metrics": {
+        "actions": [
+          {
+            "disabled": false,
+            "height": 48,
+            "text": "Cancel",
+            "width": 333,
+            "x": 21,
+            "y": 747
+          },
+          {
+            "disabled": false,
+            "height": 48,
+            "text": "Reset authenticator",
+            "width": 333,
+            "x": 21,
+            "y": 687
+          }
+        ],
+        "body": {
+          "bottom": 670,
+          "clientHeight": 482,
+          "scrollHeight": 1071,
+          "top": 188.203125
+        },
+        "bodyOverflow": "hidden",
+        "clientWidth": 375,
+        "dialog": {
+          "height": 730.796875,
+          "width": 375,
+          "x": 0,
+          "y": 81.203125
+        },
+        "documentWidth": 375,
+        "focus": "Show your password",
+        "height": 812,
+        "inputs": [
+          {
+            "field": "textarea",
+            "fontSize": "16px",
+            "height": 140,
+            "required": true,
+            "width": 326,
+            "x": 17,
+            "y": -47.625
+          },
+          {
+            "field": "email",
+            "fontSize": "16px",
+            "height": 50,
+            "required": true,
+            "width": 326,
+            "x": 17,
+            "y": 224.375
+          },
+          {
+            "field": "password",
+            "fontSize": "16px",
+            "height": 50,
+            "required": true,
+            "width": 326,
+            "x": 17,
+            "y": 503.5625
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 48,
+            "required": true,
+            "width": 51,
+            "x": 17,
+            "y": 598.359375
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 48,
+            "required": true,
+            "width": 51,
+            "x": 72,
+            "y": 598.359375
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 48,
+            "required": true,
+            "width": 51,
+            "x": 127,
+            "y": 598.359375
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 48,
+            "required": true,
+            "width": 51,
+            "x": 182,
+            "y": 598.359375
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 48,
+            "required": true,
+            "width": 51,
+            "x": 237,
+            "y": 598.359375
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 48,
+            "required": true,
+            "width": 51,
+            "x": 292,
+            "y": 598.359375
+          }
+        ],
+        "width": 375
+      },
+      "capturedPixels": {
+        "width": 375,
+        "height": 812,
+        "format": "jpeg"
+      },
+      "scope": "Current fresh-proof guard and responsive/keyboard/error layout before the later response-validation/abort refinement; no full final-credential acceptance."
+    },
+    {
+      "label": "proof-fields-768",
+      "filename": "mfa-reset-09-proof-fields-768.png",
+      "observedAt": "2026-11-04T18:48:30.839Z",
+      "metrics": {
+        "actions": [
+          {
+            "disabled": false,
+            "height": 48,
+            "text": "Cancel",
+            "width": 91.796875,
+            "x": 345.359375,
+            "y": 931
+          },
+          {
+            "disabled": false,
+            "height": 48,
+            "text": "Reset authenticator",
+            "width": 181.84375,
+            "x": 449.15625,
+            "y": 931
+          }
+        ],
+        "body": {
+          "bottom": 910,
+          "clientHeight": 800,
+          "scrollHeight": 1010,
+          "top": 110.390625
+        },
+        "bodyOverflow": "hidden",
+        "clientWidth": 768,
+        "dialog": {
+          "height": 976,
+          "width": 560,
+          "x": 104,
+          "y": 24
+        },
+        "documentWidth": 768,
+        "focus": "Show your password",
+        "height": 1024,
+        "inputs": [
+          {
+            "field": "textarea",
+            "fontSize": "14px",
+            "height": 140,
+            "required": true,
+            "width": 479,
+            "x": 137,
+            "y": 213.96875
+          },
+          {
+            "field": "email",
+            "fontSize": "14px",
+            "height": 48,
+            "required": true,
+            "width": 479,
+            "x": 137,
+            "y": 467.96875
+          },
+          {
+            "field": "password",
+            "fontSize": "14px",
+            "height": 48,
+            "required": true,
+            "width": 479,
+            "x": 137,
+            "y": 721.359375
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 64,
+            "required": true,
+            "width": 69.828125,
+            "x": 137,
+            "y": 814.15625
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 64,
+            "required": true,
+            "width": 69.828125,
+            "x": 218.828125,
+            "y": 814.15625
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 64,
+            "required": true,
+            "width": 69.84375,
+            "x": 300.65625,
+            "y": 814.15625
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 64,
+            "required": true,
+            "width": 69.828125,
+            "x": 382.5,
+            "y": 814.15625
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 64,
+            "required": true,
+            "width": 69.828125,
+            "x": 464.328125,
+            "y": 814.15625
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 64,
+            "required": true,
+            "width": 69.84375,
+            "x": 546.15625,
+            "y": 814.15625
+          }
+        ],
+        "width": 768
+      },
+      "capturedPixels": {
+        "width": 768,
+        "height": 1024,
+        "format": "jpeg"
+      },
+      "scope": "Current fresh-proof guard and responsive/keyboard/error layout before the later response-validation/abort refinement; no full final-credential acceptance."
+    },
+    {
+      "label": "proof-fields-1440",
+      "filename": "mfa-reset-10-proof-fields-1440.png",
+      "observedAt": "2026-11-04T18:48:30.912Z",
+      "metrics": {
+        "actions": [
+          {
+            "disabled": false,
+            "height": 48,
+            "text": "Cancel",
+            "width": 91.796875,
+            "x": 681.359375,
+            "y": 907
+          },
+          {
+            "disabled": false,
+            "height": 48,
+            "text": "Reset authenticator",
+            "width": 181.84375,
+            "x": 785.15625,
+            "y": 907
+          }
+        ],
+        "body": {
+          "bottom": 886,
+          "clientHeight": 776,
+          "scrollHeight": 1010,
+          "top": 110.390625
+        },
+        "bodyOverflow": "hidden",
+        "clientWidth": 1440,
+        "dialog": {
+          "height": 952,
+          "width": 560,
+          "x": 440,
+          "y": 24
+        },
+        "documentWidth": 1440,
+        "focus": "Show your password",
+        "height": 1000,
+        "inputs": [
+          {
+            "field": "textarea",
+            "fontSize": "14px",
+            "height": 140,
+            "required": true,
+            "width": 479,
+            "x": 473,
+            "y": 189.96875
+          },
+          {
+            "field": "email",
+            "fontSize": "14px",
+            "height": 48,
+            "required": true,
+            "width": 479,
+            "x": 473,
+            "y": 443.96875
+          },
+          {
+            "field": "password",
+            "fontSize": "14px",
+            "height": 48,
+            "required": true,
+            "width": 479,
+            "x": 473,
+            "y": 697.359375
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 64,
+            "required": true,
+            "width": 69.828125,
+            "x": 473,
+            "y": 790.15625
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 64,
+            "required": true,
+            "width": 69.828125,
+            "x": 554.828125,
+            "y": 790.15625
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 64,
+            "required": true,
+            "width": 69.84375,
+            "x": 636.65625,
+            "y": 790.15625
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 64,
+            "required": true,
+            "width": 69.828125,
+            "x": 718.5,
+            "y": 790.15625
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 64,
+            "required": true,
+            "width": 69.828125,
+            "x": 800.328125,
+            "y": 790.15625
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 64,
+            "required": true,
+            "width": 69.84375,
+            "x": 882.15625,
+            "y": 790.15625
+          }
+        ],
+        "width": 1440
+      },
+      "capturedPixels": {
+        "width": 1440,
+        "height": 1000,
+        "format": "jpeg"
+      },
+      "scope": "Current fresh-proof guard and responsive/keyboard/error layout before the later response-validation/abort refinement; no full final-credential acceptance."
+    },
+    {
+      "label": "self-replacement-shared-otp-320",
+      "filename": "mfa-reset-11-self-replacement-shared-otp-320.png",
+      "observedAt": "2026-11-04T18:49:44.968Z",
+      "metrics": {
+        "actions": [
+          {
+            "disabled": false,
+            "height": 48,
+            "text": "Cancel",
+            "width": 278,
+            "x": 21,
+            "y": 507
+          },
+          {
+            "disabled": true,
+            "height": 48,
+            "text": "Prepare replacement",
+            "width": 278,
+            "x": 21,
+            "y": 447
+          }
+        ],
+        "body": {
+          "bottom": 434,
+          "clientHeight": 319,
+          "scrollHeight": 546,
+          "top": 115.40625
+        },
+        "bodyOverflow": "hidden",
+        "clientWidth": 320,
+        "dialog": {
+          "height": 511.1875,
+          "width": 320,
+          "x": 0,
+          "y": 56.8125
+        },
+        "documentWidth": 320,
+        "focus": "Cancel",
+        "height": 568,
+        "inputs": [
+          {
+            "field": "password",
+            "fontSize": "16px",
+            "height": 50,
+            "required": true,
+            "width": 271,
+            "x": 17,
+            "y": 303.390625
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 48,
+            "required": true,
+            "width": 44.5,
+            "x": 9,
+            "y": 398.1875
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 48,
+            "required": true,
+            "width": 44.5,
+            "x": 57.5,
+            "y": 398.1875
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 48,
+            "required": true,
+            "width": 44.5,
+            "x": 106,
+            "y": 398.1875
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 48,
+            "required": true,
+            "width": 44.5,
+            "x": 154.5,
+            "y": 398.1875
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 48,
+            "required": true,
+            "width": 44.5,
+            "x": 203,
+            "y": 398.1875
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 48,
+            "required": true,
+            "width": 44.5,
+            "x": 251.5,
+            "y": 398.1875
+          }
+        ],
+        "width": 320
+      },
+      "capturedPixels": {
+        "width": 320,
+        "height": 568,
+        "format": "jpeg"
+      },
+      "scope": "Existing self-replacement regression after shared style extraction; inactive QR only, new-code fields blank."
+    },
+    {
+      "label": "self-replacement-shared-qr-320",
+      "filename": "mfa-reset-12-self-replacement-shared-qr-320.png",
+      "observedAt": "2026-11-04T18:49:56.922Z",
+      "metrics": {
+        "actions": [
+          {
+            "disabled": false,
+            "height": 48,
+            "text": "Cancel",
+            "width": 278,
+            "x": 21,
+            "y": 507
+          },
+          {
+            "disabled": true,
+            "height": 48,
+            "text": "Confirm new authenticator",
+            "width": 278,
+            "x": 21,
+            "y": 447
+          }
+        ],
+        "body": {
+          "bottom": 434,
+          "clientHeight": 319,
+          "scrollHeight": 782,
+          "top": 115.40625
+        },
+        "bodyOverflow": "hidden",
+        "clientWidth": 320,
+        "dialog": {
+          "height": 511.1875,
+          "width": 320,
+          "x": 0,
+          "y": 56.8125
+        },
+        "documentWidth": 320,
+        "focus": "Add the replacement app",
+        "height": 568,
+        "inputs": [
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 48,
+            "required": true,
+            "width": 44.5,
+            "x": 9,
+            "y": 622.5625
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 48,
+            "required": true,
+            "width": 44.5,
+            "x": 57.5,
+            "y": 622.5625
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 48,
+            "required": true,
+            "width": 44.5,
+            "x": 106,
+            "y": 622.5625
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 48,
+            "required": true,
+            "width": 44.5,
+            "x": 154.5,
+            "y": 622.5625
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 48,
+            "required": true,
+            "width": 44.5,
+            "x": 203,
+            "y": 622.5625
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 48,
+            "required": true,
+            "width": 44.5,
+            "x": 251.5,
+            "y": 622.5625
+          }
+        ],
+        "width": 320
+      },
+      "capturedPixels": {
+        "width": 320,
+        "height": 568,
+        "format": "jpeg"
+      },
+      "scope": "Existing self-replacement regression after shared style extraction; inactive QR only, new-code fields blank."
+    },
+    {
+      "label": "final-response-review-320",
+      "filename": "mfa-reset-13-final-response-review-320.png",
+      "observedAt": "2026-11-04T18:58:19.599Z",
+      "metrics": {
+        "actions": [
+          {
+            "disabled": false,
+            "height": 48,
+            "text": "Cancel",
+            "width": 278,
+            "x": 21,
+            "y": 507
+          },
+          {
+            "disabled": true,
+            "height": 48,
+            "text": "Reset authenticator",
+            "width": 278,
+            "x": 21,
+            "y": 447
+          }
+        ],
+        "body": {
+          "bottom": 434,
+          "clientHeight": 290,
+          "scrollHeight": 1038,
+          "top": 143.9921875
+        },
+        "bodyOverflow": "hidden",
+        "clientWidth": 320,
+        "dialog": {
+          "height": 511.1953125,
+          "width": 320,
+          "x": 0,
+          "y": 56.8046875
+        },
+        "documentWidth": 320,
+        "focus": "Cancel",
+        "height": 568,
+        "inputs": [
+          {
+            "field": "textarea",
+            "fontSize": "16px",
+            "height": 140,
+            "required": true,
+            "width": 271,
+            "x": 17,
+            "y": 423.3671875
+          },
+          {
+            "field": "email",
+            "fontSize": "16px",
+            "height": 50,
+            "required": true,
+            "width": 271,
+            "x": 17,
+            "y": 716.3671875
+          },
+          {
+            "field": "password",
+            "fontSize": "16px",
+            "height": 50,
+            "required": true,
+            "width": 271,
+            "x": 17,
+            "y": 1019.3515625
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 48,
+            "required": true,
+            "width": 44.5,
+            "x": 9,
+            "y": 1114.1484375
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 48,
+            "required": true,
+            "width": 44.5,
+            "x": 57.5,
+            "y": 1114.1484375
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 48,
+            "required": true,
+            "width": 44.5,
+            "x": 106,
+            "y": 1114.1484375
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 48,
+            "required": true,
+            "width": 44.5,
+            "x": 154.5,
+            "y": 1114.1484375
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 48,
+            "required": true,
+            "width": 44.5,
+            "x": 203,
+            "y": 1114.1484375
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 48,
+            "required": true,
+            "width": 44.5,
+            "x": 251.5,
+            "y": 1114.1484375
+          }
+        ],
+        "width": 320
+      },
+      "capturedPixels": {
+        "width": 320,
+        "height": 568,
+        "format": "jpeg"
+      },
+      "scope": "Final current response-validation/abort/discard code; only wrong acting-admin proof or cancellation, no successful credential change."
+    },
+    {
+      "label": "final-response-proof-error-320",
+      "filename": "mfa-reset-14-final-response-proof-error-320.png",
+      "observedAt": "2026-11-04T18:58:19.966Z",
+      "metrics": {
+        "actions": [
+          {
+            "disabled": false,
+            "height": 48,
+            "text": "Cancel",
+            "width": 278,
+            "x": 21,
+            "y": 507
+          },
+          {
+            "disabled": false,
+            "height": 48,
+            "text": "Reset authenticator",
+            "width": 278,
+            "x": 21,
+            "y": 447
+          }
+        ],
+        "body": {
+          "bottom": 434,
+          "clientHeight": 290,
+          "scrollHeight": 1179,
+          "top": 143.9921875
+        },
+        "bodyOverflow": "hidden",
+        "clientWidth": 320,
+        "dialog": {
+          "height": 511.1953125,
+          "width": 320,
+          "x": 0,
+          "y": 56.8046875
+        },
+        "documentWidth": 320,
+        "focus": "Check your own password and enter a fresh code from your authenticator. Wait for the next code if you just sig",
+        "height": 568,
+        "inputs": [
+          {
+            "field": "textarea",
+            "fontSize": "16px",
+            "height": 140,
+            "required": true,
+            "width": 271,
+            "x": 17,
+            "y": 564.5546875
+          },
+          {
+            "field": "email",
+            "fontSize": "16px",
+            "height": 50,
+            "required": true,
+            "width": 271,
+            "x": 17,
+            "y": 857.5546875
+          },
+          {
+            "field": "password",
+            "fontSize": "16px",
+            "height": 50,
+            "required": true,
+            "width": 271,
+            "x": 17,
+            "y": 1160.5390625
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 48,
+            "required": true,
+            "width": 44.5,
+            "x": 9,
+            "y": 1255.3359375
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 48,
+            "required": true,
+            "width": 44.5,
+            "x": 57.5,
+            "y": 1255.3359375
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 48,
+            "required": true,
+            "width": 44.5,
+            "x": 106,
+            "y": 1255.3359375
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 48,
+            "required": true,
+            "width": 44.5,
+            "x": 154.5,
+            "y": 1255.3359375
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 48,
+            "required": true,
+            "width": 44.5,
+            "x": 203,
+            "y": 1255.3359375
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 48,
+            "required": true,
+            "width": 44.5,
+            "x": 251.5,
+            "y": 1255.3359375
+          }
+        ],
+        "width": 320
+      },
+      "capturedPixels": {
+        "width": 320,
+        "height": 568,
+        "format": "jpeg"
+      },
+      "scope": "Final current response-validation/abort/discard code; only wrong acting-admin proof or cancellation, no successful credential change."
+    },
+    {
+      "label": "final-dirty-copy",
+      "filename": "mfa-reset-15-final-dirty-copy.png",
+      "observedAt": "2026-11-04T18:58:40.574Z",
+      "metrics": {
+        "actions": [
+          {
+            "disabled": false,
+            "height": 48,
+            "text": "Cancel",
+            "width": 278,
+            "x": 21,
+            "y": 507
+          },
+          {
+            "disabled": false,
+            "height": 48,
+            "text": "Reset authenticator",
+            "width": 278,
+            "x": 21,
+            "y": 447
+          }
+        ],
+        "body": {
+          "bottom": 434,
+          "clientHeight": 290,
+          "scrollHeight": 1179,
+          "top": 143.9921875
+        },
+        "bodyOverflow": "hidden",
+        "clientWidth": 320,
+        "dialog": {
+          "height": 511.1953125,
+          "width": 320,
+          "x": 0,
+          "y": 56.8046875
+        },
+        "documentWidth": 320,
+        "focus": "Keep editing",
+        "height": 568,
+        "inputs": [
+          {
+            "field": "textarea",
+            "fontSize": "16px",
+            "height": 140,
+            "required": true,
+            "width": 271,
+            "x": 17,
+            "y": 564.5546875
+          },
+          {
+            "field": "email",
+            "fontSize": "16px",
+            "height": 50,
+            "required": true,
+            "width": 271,
+            "x": 17,
+            "y": 857.5546875
+          },
+          {
+            "field": "password",
+            "fontSize": "16px",
+            "height": 50,
+            "required": true,
+            "width": 271,
+            "x": 17,
+            "y": 1160.5390625
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 48,
+            "required": true,
+            "width": 44.5,
+            "x": 9,
+            "y": 1255.3359375
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 48,
+            "required": true,
+            "width": 44.5,
+            "x": 57.5,
+            "y": 1255.3359375
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 48,
+            "required": true,
+            "width": 44.5,
+            "x": 106,
+            "y": 1255.3359375
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 48,
+            "required": true,
+            "width": 44.5,
+            "x": 154.5,
+            "y": 1255.3359375
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 48,
+            "required": true,
+            "width": 44.5,
+            "x": 203,
+            "y": 1255.3359375
+          },
+          {
+            "field": "text",
+            "fontSize": "24px",
+            "height": 48,
+            "required": true,
+            "width": 44.5,
+            "x": 251.5,
+            "y": 1255.3359375
+          }
+        ],
+        "width": 320
+      },
+      "capturedPixels": {
+        "width": 320,
+        "height": 568,
+        "format": "jpeg"
+      },
+      "scope": "Nested dirty dialog: metrics describe the underlying parent; actual Keep/Discard actions and focus/scroll are verified separately. Checkpoint5 precedes the final truthful generic wording in15."
+    }
+  ],
+  "activeCredentialChanged": false,
+  "limits": [
+    "No successful native reset or new credential entry; real positive server reset is verified only with disposable API actors.",
+    "Malformed/uncertain response handling has three real helper unit cases; a native transport failure after successful credential mutation is not simulated.",
+    "Complete source/user-record/profile/notes/role/assistive/physical-device/provider/current-source CI/staging/production acceptance remains separate.",
+    "Private captures are retained for inspection and not shared in chat; no remote monitoring or runtime health is inferred."
+  ],
+  "productionChanged": false,
+  "stagingChanged": false,
+  "indexing": false
+}

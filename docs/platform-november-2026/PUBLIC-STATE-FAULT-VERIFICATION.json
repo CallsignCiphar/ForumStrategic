@@ -1,0 +1,44 @@
+{
+  "observedAt": "2026-11-04T07:01:42.406Z",
+  "passed": true,
+  "checks": 78,
+  "authority": "Actual optimized local website/API; one disposable archived post and bounded public-only loopback fault proxy",
+  "observations": [
+    {
+      "mode": "real-api-gone",
+      "status": 410,
+      "head": 410,
+      "rsc": 410
+    },
+    {
+      "mode": "custom",
+      "status": 503,
+      "head": 503,
+      "rsc": 503,
+      "retryAfter": "30"
+    },
+    {
+      "mode": "maintenance",
+      "status": 503,
+      "head": 503,
+      "rsc": 503,
+      "retryAfter": "120"
+    },
+    {
+      "mode": "outage",
+      "status": 503,
+      "head": 503,
+      "rsc": 503,
+      "retryAfter": "60"
+    }
+  ],
+  "faultControlRestored": true,
+  "limits": [
+    "Fault modes change only the local frontend dependency view. They do not prove a provider outage, a saved maintenance setting or deployed monitoring.",
+    "Native keyboard/retry/responsive checks and independent original-data cleanup have separate receipts.",
+    "Whole source/role/device/assistive/provider/current-source CI and staging acceptance remain open."
+  ],
+  "productionChanged": false,
+  "stagingChanged": false,
+  "indexing": false
+}

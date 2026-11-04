@@ -1,4 +1,4 @@
-import type { FormOptions,CorrectionsLog,PublicSearchFeed, PublicBrowseFeed, TaxonomyPublic, TaxonomyResolution, CoverageData, CoverageItem, CoverageLocation, ArticleDetail, ArticleSummary, HomeFeed, NewsroomPost, NewsroomFeed, ResearchSummary, Paginated, Topic } from "@psf/contracts";
+import type { FormOptions,PublicSearchFeed, PublicBrowseFeed, TaxonomyPublic, TaxonomyResolution, CoverageData, CoverageItem, CoverageLocation, ArticleDetail, ArticleSummary, HomeFeed, NewsroomPost, NewsroomFeed, ResearchSummary, Paginated, Topic } from "@psf/contracts";
 
 const API = (process.env.API_URL || "http://localhost:4000").replace(/\/+$/, "");
 
@@ -14,18 +14,25 @@ async function get<T>(path: string, revalidate: number, tags: string[] = []): Pr
     const incoming=await (await import('next/headers')).headers();
     for(const key of ['x-forwarded-for','x-real-ip',...(process.env.CLIENT_IP_HEADER?[process.env.CLIENT_IP_HEADER]:[])]){const value=incoming.get(key);if(value)forwarded[key]=value;}
   }
-  const res = await fetch(`${API}${path}`, {
+  let res:Response;
+  try{res = await fetch(`${API}${path}`, {
     // Publication data must not use stale-while-revalidate after removal.
     ...(revalidate === 0 ? { cache: "no-store" as const } : { next: { revalidate, tags } }),
     headers: { Accept: "application/json",...forwarded },
     signal: AbortSignal.timeout(10_000),
-  });
+  });}catch{throw new ApiRequestError(503,path,"The service could not be reached. Please try again.");}
   if (!res.ok) {const failure=await res.json().catch(()=>null);throw new ApiRequestError(res.status,path,failure?.error?.message,failure?.error?.field); }
-  return res.json() as Promise<T>;
+  try{return await res.json() as T;}catch{throw new ApiRequestError(502,path,"The service returned an unreadable response. Please try again.");}
 }
 
 /** Typed client for the PSF API. The same endpoints serve a future mobile app. */
 export const api = {
+  pageLinks:()=>get<{items:{label:string;href:string;header:boolean;footer:boolean}[]}>('/v1/pages/links',0),
+  gallery:(q:Record<string,string>={})=>get<import('@psf/contracts').GalleryFeed>('/v1/gallery/photos?'+new URLSearchParams(q),0),
+  galleryPhoto:(slug:string)=>get<{photo:import('@psf/contracts').GalleryPhotoCard;related:import('@psf/contracts').GalleryPhotoCard[]}>('/v1/gallery/photos/'+encodeURIComponent(slug),0),
+  galleryHome:()=>get<import('@psf/contracts').GalleryHome>('/v1/gallery/home',0),
+  galleryPhotographers:()=>get<{items:{slug:string;name:string;photos:number}[]}>('/v1/gallery/photographers',0),
+  photographer:(slug:string)=>get<import('@psf/contracts').GalleryPhotographer>('/v1/photographers/'+encodeURIComponent(slug),0),
   topicDirectory:()=>get<import("@psf/contracts").PublicNavigationSummary>("/v1/navigation?previews=3",0),
   navigation:()=>get<import("@psf/contracts").PublicNavigationSummary>("/v1/navigation",0),
   discovery:()=>get<import('@psf/contracts').PublicDiscovery>('/v1/discovery',0),
@@ -36,7 +43,6 @@ export const api = {
   related:(slug:string)=>get<{items:ArticleSummary[]}>("/v1/articles/"+encodeURIComponent(slug)+"/related",0),
   mostRead:(scope:{topic?:string;subtopic?:string;kind?:'article'|'report'|'research';category?:string}={})=>get<{items:ArticleSummary[]}>("/v1/most-read"+(Object.keys(scope).length?"?"+new URLSearchParams(Object.entries(scope).filter((entry):entry is [string,string]=>!!entry[1])):""),0),
   formOptions:()=>get<FormOptions>("/v1/inbox/options",0),
-  corrections:(page=1)=>get<CorrectionsLog>("/v1/corrections?page="+page,0),
   browse:(q:Record<string,string|number>={},fresh=true)=>get<PublicBrowseFeed>("/v1/browse?"+new URLSearchParams(Object.entries(q).map(([k,v])=>[k,String(v)])),fresh?0:60,["articles","research","newsroom","taxonomy"]),
   locationCountries:()=>get<{items:CoverageLocation[]}>("/v1/locations?kind=country",86400,["coverage"]).then(r=>r.items),
   coverage: (q:Record<string,string>={}) => get<CoverageData>("/v1/globe?version=2&"+new URLSearchParams(q),0,["coverage","articles","newsroom"]),

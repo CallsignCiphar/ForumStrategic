@@ -1,0 +1,8 @@
+import assert from 'node:assert/strict';import fs from 'node:fs/promises';import {newsroomClickValue} from '../frontend/src/lib/newsroom-click.ts';
+const origin='http://www.localhost:3001',slug='public-update';let checks=0;function eq(href:string,value:string,expected:string|null,context='/'){assert.equal(newsroomClickValue(href,value,origin,context),expected);checks++;}
+eq('/newsroom/'+slug,slug,slug);eq(origin+'/newsroom/'+slug,slug,slug);
+for(const href of ['https://external.invalid/newsroom/'+slug,origin+'/articles/'+slug,origin+'/newsroom/'+slug+'?email=private@example.invalid',origin+'/newsroom/'+slug+'#private',origin+'/newsroom/another-update',origin+'/newsroom/'+slug+'/',origin.replace('http://','http://qa:synthetic@')+'/newsroom/'+slug,'javascript:alert(1)','http://[invalid'])eq(href,slug,null);
+for(const value of ['', 'UPPERCASE','../private','private@example.invalid','a'.repeat(101)])eq(origin+'/newsroom/'+value,value,null);
+eq(origin+'/newsroom/'+'a'.repeat(100),'a'.repeat(100),'a'.repeat(100));
+eq('/newsroom/'+slug,slug,slug,'/newsroom');for(const context of ['/articles/public-analysis','/portal','/admin','/newsroom/private?x=1'])eq('/newsroom/'+slug,slug,null,context);
+const receipt={observedAt:new Date().toISOString(),passed:true,checks,scope:'Existing ticker_click values restricted to current Home/Newsroom contexts and matching same-origin public newsroom links; no credentials/query/fragment or private data values. Live consent/delegation acceptance separate.',externalNetwork:false,productionChanged:false,stagingChanged:false};await fs.writeFile(new URL('../docs/platform-november-2026/NEWSROOM-CLICK-CONTRACT.json',import.meta.url),JSON.stringify(receipt,null,2)+'\n');console.log(JSON.stringify(receipt));

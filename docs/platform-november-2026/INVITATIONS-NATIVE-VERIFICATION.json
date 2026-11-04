@@ -1,0 +1,52 @@
+{
+  "observedAt": "2026-11-03T13:29:01.113715+00:00",
+  "environment": "owned loopback QA, native in-app browser",
+  "passed": true,
+  "scope": "Invitation details/review/Back/unsaved-exit and source URL alias only; not all user/role screen states",
+  "viewports": [
+    {
+      "width": 320,
+      "height": 568,
+      "pageOverflow": false,
+      "actionHeight": 48,
+      "layout": "stacked actions; focused optional designation above sticky footer"
+    },
+    {
+      "width": 375,
+      "height": 844,
+      "pageOverflow": false,
+      "actionHeight": 48,
+      "actionWidth": 122,
+      "panelRadius": 22
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "pageOverflow": false,
+      "focusedFieldTop": 535.953125,
+      "focusedFieldBottom": 583.953125,
+      "actionTop": 862
+    },
+    {
+      "width": 1440,
+      "height": 1000,
+      "pageOverflow": false,
+      "focusedFieldVisible": true
+    }
+  ],
+  "verified": [
+    "Real role options render including Admin for Super Admin; no role grant or invitation sent in native checks",
+    "Optional article-writer title and 160-character bio match server validation",
+    "Ordered professional link survives Details to Review to Back navigation",
+    "Phone card corners and nonwrapping 48px footer actions repaired; focused fields scroll above sticky actions and respond to resizing",
+    "Unsaved departure requires confirmation; confirmed exit reaches Users after cold local dev compilation",
+    "Supplied /admin/users/invite redirects to canonical protected /admin/users/new"
+  ],
+  "limits": [
+    "API/scanner/SMTP/rank/security coverage recorded separately in INVITATIONS-API-REGRESSION.json and ROLES-API-REGRESSION.json",
+    "Optimized performance, all role/user variants, exact-source CI and staging not accepted",
+    "Screenshots retained privately outside Git; no real account or external recipient changed"
+  ],
+  "productionChanged": false,
+  "stagingChanged": false
+}

@@ -1,0 +1,210 @@
+{
+  "observedAt": "2026-11-04T05:18:36.057695+00:00",
+  "passed": true,
+  "authority": "Actual owned native staff-to-applicant-to-staff workflow plus independent PostgreSQL/scanner/role/cleanup assertions",
+  "environment": "isolated loopback QA; optimized frontend and API; local mail catcher only",
+  "verified": [
+    "Staff information request changes pending to info_requested with real question/time; original fields are read-only and approve/request-info controls disappear until reply.",
+    "Shared native modal focuses Cancel, traps Tab, closes with Escape and restores trigger/body scrolling; blank/short notes cannot submit;48px dialog actions fit320/375/768/1440. Field-validation conflicts remain editable in source.",
+    "Applicant receives only their own private question. Text count, optional request-bound5MB upload and processing-time Send denial work through the real form; actual scanner produces a ready private attachment.",
+    "Actual Send response returns to Pending and focuses the status message; original statement, links, attempt and submission time are preserved by scoped API/data proof.",
+    "Staff raster attachment loads; Zoom, Rotate and Reset work. Protected viewer fits desktop/phone, source download is independently permission-checked by124 API assertions.",
+    "Staff approves the disposable account after viewing its reply. Same login reaches Article Writer dashboard; owned approved status shows real dates, retained correspondence, decision feedback and continuation links. Direct /admin returns the writer to /portal.",
+    "Screenshot inspection fixes44px legacy modal actions/unlocked background, narrow correspondence title wrapping, and truncated/overlapping approved-status action labels. Final phone labels are full-width48px, without panel/document overflow.",
+    "All disposable native account/application/question/file/captured mail/temporary credentials removed.421 archive, original card/globe/module and root password/MFA/role fingerprints match.",
+    "No browser console errors were captured in the owned test tab."
+  ],
+  "screenshotsPrivate": true,
+  "screens": [
+    {
+      "file": "info-request-applicant-reply-1440.jpg",
+      "width": 1440,
+      "height": 1000,
+      "mimeType": "image/jpeg",
+      "sha256": "c332cbd51e5d51a4b348b80d42088d989f68c85a9ab79de3861cfe564802fd63",
+      "capturedAt": "2026-11-04T05:06:32.284957+00:00",
+      "scope": "earlier functional/visual checkpoint; final layout fixes verified separately"
+    },
+    {
+      "file": "info-request-applicant-reply-320.jpg",
+      "width": 320,
+      "height": 568,
+      "mimeType": "image/jpeg",
+      "sha256": "ad6ce6ba3859e9f86c101b68d19caf38459e91476862fa3e7d849c8dd897221d",
+      "capturedAt": "2026-11-04T05:05:07.597818+00:00",
+      "scope": "earlier functional/visual checkpoint; final layout fixes verified separately"
+    },
+    {
+      "file": "info-request-applicant-reply-375.jpg",
+      "width": 375,
+      "height": 844,
+      "mimeType": "image/jpeg",
+      "sha256": "f1bc4faf3633922339d5e5cd4c9dd1cd5d3931c9e03d403b922d44a0d9541db7",
+      "capturedAt": "2026-11-04T05:06:11.897613+00:00",
+      "scope": "earlier functional/visual checkpoint; final layout fixes verified separately"
+    },
+    {
+      "file": "info-request-applicant-reply-768.jpg",
+      "width": 768,
+      "height": 1024,
+      "mimeType": "image/jpeg",
+      "sha256": "cddb0fe85f55c36de14fd7352fa2c93126fc6f0d13069039e7c91fd926c7de8b",
+      "capturedAt": "2026-11-04T05:06:26.233430+00:00",
+      "scope": "earlier functional/visual checkpoint; final layout fixes verified separately"
+    },
+    {
+      "file": "info-request-approval-dialog-375.jpg",
+      "width": 375,
+      "height": 844,
+      "mimeType": "image/jpeg",
+      "sha256": "89db803cfdf22bd6521814c178e294caa3d4eebda0eeb80780dd857d77dab6d3",
+      "capturedAt": "2026-11-04T05:07:53.855517+00:00",
+      "scope": "earlier functional/visual checkpoint; final layout fixes verified separately"
+    },
+    {
+      "file": "info-request-approved-actions-320.jpg",
+      "width": 320,
+      "height": 568,
+      "mimeType": "image/jpeg",
+      "sha256": "8b0ff16c5af971794707660205b394fd7086c5e9df7fbca54406c6f3c58d3a57",
+      "capturedAt": "2026-11-04T05:12:22.500774+00:00",
+      "scope": "final optimized UI checkpoint"
+    },
+    {
+      "file": "info-request-approved-correspondence-320.jpg",
+      "width": 320,
+      "height": 568,
+      "mimeType": "image/jpeg",
+      "sha256": "65f32aa50aa02c9674e96473feae8d506f397939e51fb1a676f8e995a3b2799a",
+      "capturedAt": "2026-11-04T05:10:23.076845+00:00",
+      "scope": "question grid fixed; action-label defect subsequently repaired and verified in approved-actions-320"
+    },
+    {
+      "file": "info-request-approved-correspondence-768.jpg",
+      "width": 768,
+      "height": 1024,
+      "mimeType": "image/jpeg",
+      "sha256": "12ebf25296c3ef0364bf0f1c33ded9c34d41c32b3c4e0e7af33f4ca19bc6f077",
+      "capturedAt": "2026-11-04T05:12:55.952291+00:00",
+      "scope": "final optimized UI checkpoint"
+    },
+    {
+      "file": "info-request-approved-timeline-1440.jpg",
+      "width": 1440,
+      "height": 1000,
+      "mimeType": "image/jpeg",
+      "sha256": "7f21a01e135139592823c3d784bc1c030931fd7e413a3ca57df0d273681082d7",
+      "capturedAt": "2026-11-04T05:13:03.156194+00:00",
+      "scope": "final optimized UI checkpoint"
+    },
+    {
+      "file": "info-request-approved-timeline-320.jpg",
+      "width": 320,
+      "height": 568,
+      "mimeType": "image/jpeg",
+      "sha256": "ffbce80c91c39805116e4c464e7fb21b45e1de72b8e6058ff9e6edab72b054d0",
+      "capturedAt": "2026-11-04T05:10:23.376100+00:00",
+      "scope": "question grid fixed; action-label defect subsequently repaired and verified in approved-actions-320"
+    },
+    {
+      "file": "info-request-approved-timeline-375.jpg",
+      "width": 375,
+      "height": 844,
+      "mimeType": "image/jpeg",
+      "sha256": "54a979724095ab2c689907e8ba43098d2158d0f04e1c3751018a24c9522e6667",
+      "capturedAt": "2026-11-04T05:12:39.168044+00:00",
+      "scope": "final optimized UI checkpoint"
+    },
+    {
+      "file": "info-request-response-sent-1440.jpg",
+      "width": 1440,
+      "height": 1000,
+      "mimeType": "image/jpeg",
+      "sha256": "70a918da2da72cce43845bd250c7ab01018351736b6451bd76f381f412ed097b",
+      "capturedAt": "2026-11-04T05:06:41.081330+00:00",
+      "scope": "earlier functional/visual checkpoint; final layout fixes verified separately"
+    },
+    {
+      "file": "info-request-staff-dialog-1440-before.jpg",
+      "width": 1440,
+      "height": 1000,
+      "mimeType": "image/jpeg",
+      "sha256": "1768cdfbdf4409a09464580890c9da55dc1052986c46c5ee307e995906754e5a",
+      "capturedAt": "2026-11-04T04:57:48.702378+00:00",
+      "scope": "observed defect before modal fixes"
+    },
+    {
+      "file": "info-request-staff-dialog-1440.jpg",
+      "width": 1440,
+      "height": 1000,
+      "mimeType": "image/jpeg",
+      "sha256": "673ece632c284703ba958e3e400c2a10935770071c7408837adc46b99334043d",
+      "capturedAt": "2026-11-04T05:03:53.738919+00:00",
+      "scope": "earlier functional/visual checkpoint; final layout fixes verified separately"
+    },
+    {
+      "file": "info-request-staff-dialog-320-before.jpg",
+      "width": 320,
+      "height": 568,
+      "mimeType": "image/jpeg",
+      "sha256": "6ebe0a176ada908d073f56806f79aa77de5a15fed198f6d30a7716a6266e194a",
+      "capturedAt": "2026-11-04T05:00:54.856485+00:00",
+      "scope": "observed defect before modal fixes"
+    },
+    {
+      "file": "info-request-staff-dialog-320.jpg",
+      "width": 320,
+      "height": 568,
+      "mimeType": "image/jpeg",
+      "sha256": "3fda5638cfd8bcbdc2e2de1b583f9f3016b50beac3896332991133ef1067322a",
+      "capturedAt": "2026-11-04T05:03:18.200214+00:00",
+      "scope": "earlier functional/visual checkpoint; final layout fixes verified separately"
+    },
+    {
+      "file": "info-request-staff-dialog-375.jpg",
+      "width": 375,
+      "height": 844,
+      "mimeType": "image/jpeg",
+      "sha256": "735592656b0e63f8008c71d9eb2fb992041970a52f366ca5a1ce287a0be8a3ad",
+      "capturedAt": "2026-11-04T05:03:37.604996+00:00",
+      "scope": "earlier functional/visual checkpoint; final layout fixes verified separately"
+    },
+    {
+      "file": "info-request-staff-dialog-768.jpg",
+      "width": 768,
+      "height": 1024,
+      "mimeType": "image/jpeg",
+      "sha256": "e60d9dfc4450e6a2e0943e96fa76087b46d18283df2705f28fc824126fd2f9d2",
+      "capturedAt": "2026-11-04T05:03:44.994779+00:00",
+      "scope": "earlier functional/visual checkpoint; final layout fixes verified separately"
+    },
+    {
+      "file": "info-request-staff-viewer-1440.jpg",
+      "width": 1440,
+      "height": 1000,
+      "mimeType": "image/jpeg",
+      "sha256": "5ad31b7ab7ea92dec254c0f47ccee6b06d052711ca43f4ac04a8f23b88e6655d",
+      "capturedAt": "2026-11-04T05:07:39.426125+00:00",
+      "scope": "earlier functional/visual checkpoint; final layout fixes verified separately"
+    },
+    {
+      "file": "info-request-staff-viewer-375.jpg",
+      "width": 375,
+      "height": 844,
+      "mimeType": "image/jpeg",
+      "sha256": "20217e256718fd866614de0f22e89fb29753e110223531bf334855b044cd13eb",
+      "capturedAt": "2026-11-04T05:07:47.812089+00:00",
+      "scope": "earlier functional/visual checkpoint; final layout fixes verified separately"
+    }
+  ],
+  "limits": [
+    "Scoped native local synthetic-account checks only; not every source/role/state, physical-device/assistive, cross-browser, real provider or staging acceptance.",
+    "Native ordinary staff decisions and private correspondence are exercised. Initial account and current legal acceptance use an explicit synthetic fixture; no browser new password, CAPTCHA, binding declaration, permanent rejection or purge is submitted.",
+    "Earlier flow screenshots predate subsequent small presentation fixes. Final current optimized build verifies the approved status, correspondence heading and readable phone actions; no earlier screenshot is relabelled as final all-state proof.",
+    "Temporary rejection/reapply timing is awaiting the owner. Published privacy/acceptance-version draft remains unapplied following automatic approval review; new correspondence cannot be released until exact wording is approved and applied.",
+    "Current-source CI, retained v1 source-evidence gate and ordered staging migration/rollout remain open. No remote runtime health is inferred from local work."
+  ],
+  "productionChanged": false,
+  "stagingChanged": false,
+  "indexing": false
+}

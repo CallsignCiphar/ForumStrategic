@@ -1,3 +1,4 @@
+import {isCurrentAuthoring} from '../../../shared/authoring-rules';
 import {numberedReport} from './report-numbers';
 import {assertPublicationAccess} from "./publication-access";
 import {sameSnapshot} from "./publication-snapshots";
@@ -18,7 +19,6 @@ import { conflict, HttpError, notFound } from "./http";
 import { revalidateSite } from "./revalidate";
 import type { AuthUser } from "./session";
 
-export const FORMATS = ["News", "Analysis", "Explainer", "Report", "Opinion", "Profile", "Interview", "Investigation", "Book Review", "News Analysis"] as const;
 /** Snapshot at most this often while autosaving; publish and restore always snapshot. */
 const AUTOSAVE_REVISION_MS = 10 * 60_000;
 
@@ -52,7 +52,7 @@ export async function publishProblems(p: Post, executor: Pick<typeof db,"select"
   if (p.title.trim().length < 5) out.push("Add a headline (at least 5 characters).");
   if (p.summary.trim().length < 40) out.push("Add a summary of at least 40 characters — it appears on cards, in search and when shared.");
   if (!(await activeTopics(executor)).some(t=>t.slug===p.topic)) out.push("Choose a section.");
-  if (p.source !== "archive") {
+  if (p.source !== "archive"&&!(p.publication?.kind==="report"&&isCurrentAuthoring(p.publication))) {
     if (!p.doc) out.push("Write the article body.");
     else if (docWordCount(p.doc as RichNode) < 30) out.push("The article body is too short (under 30 words).");
   }
@@ -60,7 +60,7 @@ export async function publishProblems(p: Post, executor: Pick<typeof db,"select"
   try{await validateCmsMedia(p.doc as RichNode|null,p.featuredMediaId,executor,undefined,p.publication?.cardImageVersion);await validatePublicationArtwork(p.publication,executor);}catch(e){out.push((e as Error).message);}
   if(p.publication?.kind==='report'){
     if(!p.publication.heroMediaId&&p.live?.publication?.heroMediaId)out.push('Choose the wide report cover before publishing.');
-    if(p.publication.heroMediaId&&(!p.publication.heroAlt?.trim()||!p.publication.heroCaption?.trim()||!p.publication.heroCredit?.trim()))out.push('Add the wide report cover alt text, caption and credit.');
+    if(p.publication.heroMediaId&&(!p.publication.heroAlt?.trim()||!p.publication.heroCaption?.trim()))out.push('Add the wide report cover alt text and caption.');
   }
   const images:RichNode[]=[];
   const walk=(node:RichNode)=>{if(node.type==="image")images.push(node);(node.content||[]).forEach(walk);};
@@ -70,7 +70,7 @@ export async function publishProblems(p: Post, executor: Pick<typeof db,"select"
     if(m&&!String(node.attrs?.alt||m.alt).trim())out.push("Every image needs alt text (describe it for readers who can't see it). Add it in the media library.");
   }
   if(p.featuredMediaId){const m=await publicEditorImage(p.featuredMediaId,p.publication?.cardImageVersion,executor);if(m&&!String(p.publication?.cardAlt||m.alt).trim())out.push("The card image needs descriptive alt text.");}
-  if(p.publication?.kind==='report'){const reports=await import('./report-files');out.push(...await reports.reportReadiness(p.publication,executor),...await reports.reportFigureProblems(p.doc as RichNode|null,executor));if(p.doc&&docWordCount(p.doc as RichNode)<1500)out.push('A report needs at least 1,500 words.');}
+  if(p.publication?.kind==='report'){const reports=await import('./report-files');out.push(...await reports.reportReadiness(p.publication,executor),...await reports.reportFigureProblems(p.doc as RichNode|null,executor));if(!isCurrentAuthoring(p.publication)&&p.doc&&docWordCount(p.doc as RichNode)<1500)out.push('A report needs at least 1,500 words.');}
   return [...new Set(out)];
 }
 

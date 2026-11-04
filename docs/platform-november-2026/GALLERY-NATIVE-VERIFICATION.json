@@ -1,0 +1,135 @@
+{
+  "observedAt": "2026-11-03T21:44:15.309114Z",
+  "passed": true,
+  "authority": "Actual CUA native input, read-only rendered DOM geometry, local API/scanner/registered publisher and independent downloaded-file decoder",
+  "environment": "owned loopback QA only; most checks development, final portrait and public recovery optimized",
+  "scope": "Populated gallery owner/editor/public/featured stories; scoped samples, not full source acceptance",
+  "sizes": [
+    {
+      "width": 375,
+      "height": 844
+    },
+    {
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "width": 1440,
+      "height": 1000
+    }
+  ],
+  "verified": [
+    "Owned native photographer: actual invalid600x400 selection is rejected with visible checks; valid1800x1200 original selected through file chooser, scanned and saved as a real draft with unchanged legal declarations",
+    "Native internal navigation and same-document Back show dirty-exit guard; Keep editing retains metadata/file. Date input-only change persists as2026-11-01 and renders1Nov2026 after save",
+    "Owned native staff: real metadata save, request-changes note/history, author-visible revision and subsequent approval; registered worker produces public variants and publishes without direct SQL state simulation",
+    "Native final legal submission is not claimed: the disposable API fixture accepted its explicit test declarations to exercise resubmission, then native staff approval was exercised",
+    "Public populated gallery: immediate empty Sea filter, clear filters, unmatched search/clear and Land-only state work; input focus is retained",
+    "Public photographer profile renders both real published fixtures, one main/H1, biography and no mailto while email visibility is off",
+    "Full view fits375x844,768x1024,1440x1000; real loaded1200x1850 portrait reconfirmed on optimized phone runtime; details, previous/next, arrow-key wrapping, Escape/trigger focus and forward/reverse Tab containment work",
+    "Actual native framed JPEG download independently decoded: matches public variant, differs from original,1800x1276, photographer copyright present, GPS absent; see GALLERY-DOWNLOAD-VERIFICATION.json",
+    "Actual photo share Copy contains the canonical current-origin path; WhatsApp/X/Facebook links inspected without external posting. OS More sheet is not claimed",
+    "Central Gallery featured picker: eligible search, empty result, radio choice, Tab wrapping and cancel focus; saving older published photograph changes both Gallery and actual Home arena. Automatic selection restored and newest photograph returns",
+    "375/768/1440 DOM geometry sampled across owner queue/form, public grid/detail/profile and featured picker without page overflow; screenshots with unsettled viewport dimensions are excluded from evidence"
+  ],
+  "privateScreenshots": [
+    {
+      "file": "gallery-admin-decision-phone-375.jpg",
+      "bytes": 43958,
+      "sha256": "6f95e53b8313c9711e34133936e949cf48ef0e29af35d8506d5bef03100e3cd6",
+      "private": true
+    },
+    {
+      "file": "gallery-contributions-phone-375.jpg",
+      "bytes": 36948,
+      "sha256": "2146a36ed3fba1b3829e96e81d82aa81eaf3e4ec569945e3d0bf18e065ca5551",
+      "private": true
+    },
+    {
+      "file": "gallery-upload-invalid-phone-375.jpg",
+      "bytes": 37922,
+      "sha256": "c185f44f21f801fd49d97c5a6f414f1b613790c75ec5ad138efa62ec32334c83",
+      "private": true
+    },
+    {
+      "file": "gallery-upload-final-phone-375.jpg",
+      "bytes": 40927,
+      "sha256": "55ac4fa8759b056fe29791719a5ed5fe422750b0b206e9b22d25a04c126e3e4d",
+      "private": true
+    },
+    {
+      "file": "gallery-upload-final-tablet-768.jpg",
+      "bytes": 63515,
+      "sha256": "bdaf4cf51eee0c9a3f3836dd932ffceb7ddd36ee168b5b3631d52f0313370f47",
+      "private": true
+    },
+    {
+      "file": "gallery-upload-final-desktop-1440.jpg",
+      "bytes": 105190,
+      "sha256": "64c486c5311457448e4c5060701b277814f9d32096c44ccc63cd772b6a42057c",
+      "private": true
+    },
+    {
+      "file": "gallery-public-detail-phone-375.jpg",
+      "bytes": 36507,
+      "sha256": "0b0a9d10bfe80960c1902b3af5a65d3e1e98657bdf8c9cdc7275cb37fa9e8b8e",
+      "private": true
+    },
+    {
+      "file": "gallery-public-detail-tablet-768.jpg",
+      "bytes": 56820,
+      "sha256": "8acd54cfc91bbda8d3438d90ceceae4ad160d32f1e501841257056cfcec90aef",
+      "private": true
+    },
+    {
+      "file": "gallery-public-detail-desktop-1440.jpg",
+      "bytes": 83453,
+      "sha256": "3277164863eeca66d6eb5af3ef817422dc8412e3daec55d3ee7361566077f05f",
+      "private": true
+    },
+    {
+      "file": "gallery-full-view-phone-375.jpg",
+      "bytes": 25918,
+      "sha256": "7df656472f0f564f83f669010105388af492c59a4d2d3df817eec37f675c2f7f",
+      "private": true
+    },
+    {
+      "file": "gallery-full-view-tablet-768.jpg",
+      "bytes": 32681,
+      "sha256": "205aabb49222e307ff379350ff086fea077c183d4b328985bbda4dd895762c1b",
+      "private": true
+    },
+    {
+      "file": "gallery-full-view-desktop-1440.jpg",
+      "bytes": 51118,
+      "sha256": "8c1d301ff90106ae23014dbab6d847f9981d2d0ce2ad6603e8d0016af7567ddf",
+      "private": true
+    },
+    {
+      "file": "gallery-full-view-portrait-optimized-375.jpg",
+      "bytes": 15081,
+      "sha256": "f5ab9f6fa7b5c60296e8892c044332a78aaeda42927fcc9658f2a1161da0ba34",
+      "private": true
+    },
+    {
+      "file": "gallery-featured-picker-tablet-768.jpg",
+      "bytes": 50253,
+      "sha256": "093f2dac373a32d9d89bd8b563b45e7aee2bdbe6e87c1b28ace6b4926e75deba",
+      "private": true
+    },
+    {
+      "file": "gallery-featured-picker-desktop-1440.jpg",
+      "bytes": 71074,
+      "sha256": "da6c5f425b44ffad86ff76794943a644fd6004e53a9006a477a8fc831f00ee84",
+      "private": true
+    }
+  ],
+  "limits": [
+    "No complete112-screen/161-state, cross-browser/accessibility/performance/current CI or staging acceptance",
+    "No native final agreement acceptance or permanent-gallery removal; API fixtures remain separate evidence",
+    "Initial native date persistence, full-view date import and Tab escape failures were corrected and repeated successfully; failed or unsettled screenshots are not acceptance evidence",
+    "A development cold profile request timed out; optimized actual recovery is recorded separately. No timeout threshold relaxed"
+  ],
+  "productionChanged": false,
+  "stagingChanged": false,
+  "indexing": false
+}

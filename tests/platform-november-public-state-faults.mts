@@ -1,0 +1,27 @@
+/** Bounded frontend fault rehearsal. Requires the explicit owned loopback proxy; never touches provider/runtime settings. */
+import assert from 'node:assert/strict';import fs from 'node:fs/promises';import {assertIsolatedPlatformTarget} from './isolated-platform-target.mts';
+assertIsolatedPlatformTarget(process.env.DATABASE_URL);assert.equal(process.env.ALLOW_INDEXING,'false');
+assert.ok(process.env.PSF_PUBLIC_STATE_FIXTURE&&process.env.PSF_PUBLIC_GONE_FIXTURE&&process.env.PSF_PUBLIC_FAULT_MODE,'Explicit owned fixtures and local proxy control required');
+const state=JSON.parse(await fs.readFile(process.env.PSF_PUBLIC_STATE_FIXTURE!,'utf8')),gone=JSON.parse(await fs.readFile(process.env.PSF_PUBLIC_GONE_FIXTURE!,'utf8'));
+assert.match(state.marker,/^nov-public-state-\d+$/);assert.equal(gone.slug,state.marker+'-gone');
+const control=process.env.PSF_PUBLIC_FAULT_MODE!;assert.ok(control.endsWith('/private-runtime.local/api-fault-mode.txt'));
+assert.equal((await fs.readFile(control,'utf8')).trim(),'off','Fault rehearsal must begin from the known off state');
+const output=new URL('../docs/platform-november-2026/PUBLIC-STATE-FAULT-VERIFICATION.json',import.meta.url);await fs.writeFile(output,JSON.stringify({observedAt:new Date().toISOString(),passed:false,reason:'Current bounded fault verification has not completed'})+'\n');
+let checks=0,passed=false;const observations:any[]=[];const eq=(a:unknown,b:unknown)=>{assert.deepEqual(a,b);checks++;},yes=(v:unknown,m:string)=>{assert.ok(v,m);checks++;};
+const base='http://www.localhost:3001';async function read(path:string,method='GET',headers:Record<string,string>={}){const response=await fetch(base+path,{method,headers,redirect:'manual',signal:AbortSignal.timeout(20000)});return{response,body:await response.text()};}
+function secure(response:Response){eq(response.headers.get('set-cookie'),null);yes(response.headers.get('cache-control')?.includes('no-store'),'No cached error');yes(response.headers.get('x-robots-tag')?.includes('noindex'),'Indexing off');yes(response.headers.get('x-robots-tag')?.includes('noarchive'),'No archive');eq(response.headers.get('referrer-policy'),'no-referrer');eq(response.headers.get('x-frame-options'),'DENY');yes(response.headers.get('content-security-policy')?.includes("frame-ancestors 'none'"),'CSP preserved');}
+try{
+ const availability=await(await fetch('http://127.0.0.1:4000/v1/articles/'+gone.slug+'/availability')).json();eq(availability.state,'gone');
+ const removed=await read('/articles/'+gone.slug);eq(removed.response.status,410);secure(removed.response);yes(removed.body.includes('public-failure-document'),'Removed page rendered in the independent frame');yes(!removed.body.includes(gone.title),'Private removed title stays excluded');eq((removed.body.match(/<main\b/g)||[]).length,1);
+ const removedHead=await read('/articles/'+gone.slug,'HEAD');eq(removedHead.response.status,410);eq(removedHead.body,'');
+ const removedRsc=await read('/articles/'+gone.slug+'?_rsc','GET',{rsc:'1'});eq(removedRsc.response.status,410);yes(removedRsc.response.headers.get('content-type')?.includes('text/x-component'),'Removed state keeps Flight format');observations.push({mode:'real-api-gone',status:410,head:410,rsc:410});
+ for(const mode of ['custom','maintenance','outage']){
+  await fs.writeFile(control,mode+'\n');
+  const route='/'+state.rows.find((r:any)=>r.kind==='published').slug,value=await read(route);eq(value.response.status,503);secure(value.response);eq((value.body.match(/<main\b/g)||[]).length,1);eq((value.body.match(/<header\b/g)||[]).length,1);eq((value.body.match(/<footer\b/g)||[]).length,1);yes(value.body.includes('Try again'),'Server-rendered retry link exists');yes(!value.body.includes(state.rows[0].title),'Unavailable content stays hidden');eq(value.response.headers.get('retry-after'),mode==='maintenance'?'120':mode==='outage'?'60':'30');if(mode==='maintenance'){yes(value.body.includes('Staff sign in'),'Maintenance permits staff entry');yes(value.body.includes('We’ll be back shortly'),'Unicode maintenance copy renders safely');}
+  const head=await read(route,'HEAD');eq(head.response.status,503);eq(head.body,'');const rsc=await read(route+'?_rsc','GET',{rsc:'1'});eq(rsc.response.status,503);yes(rsc.response.headers.get('content-type')?.includes('text/x-component'),'Failure keeps Flight format');observations.push({mode,status:value.response.status,head:head.response.status,rsc:rsc.response.status,retryAfter:value.response.headers.get('retry-after')});
+  await fs.writeFile(control,'off\n');const recovered=await read(route);eq(recovered.response.status,200);yes(recovered.body.includes(state.rows[0].title),'Real content recovers after dependency restoration');
+ }
+ passed=true;
+}finally{
+ await fs.writeFile(control,'off\n');const receipt={observedAt:new Date().toISOString(),passed,checks,authority:'Actual optimized local website/API; one disposable archived post and bounded public-only loopback fault proxy',observations,faultControlRestored:true,limits:['Fault modes change only the local frontend dependency view. They do not prove a provider outage, a saved maintenance setting or deployed monitoring.','Native keyboard/retry/responsive checks and independent original-data cleanup have separate receipts.','Whole source/role/device/assistive/provider/current-source CI and staging acceptance remain open.'],productionChanged:false,stagingChanged:false,indexing:false};await fs.writeFile(output,JSON.stringify(receipt,null,2)+'\n');console.log(JSON.stringify(receipt));
+}

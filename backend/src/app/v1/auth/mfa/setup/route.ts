@@ -14,6 +14,6 @@ export const POST = api(async (req) => {
   if (u.mfaEnabled) throw conflict("Two-factor authentication is already on.");
   await limit("mfa:setup:"+u.id,8,900);
   const secret = newTotpSecret();
-  await db.transaction(async tx=>{const user=await lockAccount(tx,u);if(user.mfaEnabled)throw conflict("Two-factor authentication is already on.");await tx.update(schema.users).set({mfaSecret:encrypt(secret)}).where(eq(schema.users.id,u.id));});
+  await db.transaction(async tx=>{const user=await lockAccount(tx,u);if(user.mfaEnabled)throw conflict("Two-factor authentication is already on.");await tx.update(schema.users).set({mfaSecret:encrypt(secret),mfaLastTimeStep:null}).where(eq(schema.users.id,u.id));});
   return ok({ secret, uri: totpUri(u.email, secret) });
 });

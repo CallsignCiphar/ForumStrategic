@@ -1,6 +1,7 @@
 "use client";
 
 import {PublicAd} from "@/components/PublicAd";
+import {NewsroomTypeLabel} from './NewsroomTypeLabel';
 import {Fragment,useEffect,useRef,useState} from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -50,7 +51,7 @@ export function NewsroomStream({initial,query,newsroomUrl}:{initial:NewsroomFeed
         return <Fragment key={n.id}><li><article className={"newsroom-update"+(n.pinned?" newsroom-update-pinned":"")}>
           <time dateTime={n.publishedAt} className="newsroom-update-time" title={date.format(new Date(n.publishedAt))+" · PKT"}>{time.format(new Date(n.publishedAt))}<span>PKT</span>{n.pinned&&<span className="status-label">Pinned</span>}</time>
           <div className="newsroom-update-copy">
-            <div className="newsroom-meta">{n.breaking&&<span className="breaking-label">Breaking</span>}{location&&<span>{location}</span>}{n.topic&&<Link href={"/topics/"+n.topic.slug}>{n.topic.name}</Link>}</div>
+            <div className="newsroom-meta"><NewsroomTypeLabel type={n.type}/>{n.breaking&&<span className="breaking-label">Breaking</span>}{location&&<span>{location}</span>}{n.topic&&<Link href={"/topics/"+n.topic.slug}>{n.topic.name}</Link>}</div>
             {n.image&&<Link className="newsroom-update-image" href={"/newsroom/"+n.slug} tabIndex={-1} aria-hidden="true"><Image src={n.image.url} width={n.image.width} height={n.image.height} alt="" sizes="96px"/></Link>}
             <h3 id={"news-update-"+n.id} tabIndex={-1}><Link href={"/newsroom/"+n.slug}>{n.headline}</Link></h3>
             <div className="newsroom-summary" dangerouslySetInnerHTML={{__html:n.summary}}/>

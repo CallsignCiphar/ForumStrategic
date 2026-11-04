@@ -1,0 +1,23 @@
+{
+  "observedAt": "2026-11-04T20:40:02.478671+00:00",
+  "passed": true,
+  "checks": 587,
+  "environment": "actual optimized isolated local QA API and website; anonymous HTTP",
+  "scope": "All421 complete archive API responses unchanged against the frozen pre-layout baseline. Nine optimized pages preserve original header/hero/body/rail text, all destinations/images and original article date/PDF/canonical/noindex/JSON-LD. Only the new exact correction UI prompt/label is projected to the old UI for comparison; related/author text intentionally follows source SectionHeader/compact rows, retaining destination/image order and real dates. Not full role/browser/assistive/provider/CI/staging acceptance.",
+  "archiveEntries": 421,
+  "htmlSamples": [
+    "the-story-of-the-blown-up-generation-2",
+    "karachi-shipyard-launches-the-fourth-final-babur-class-corvette-pns-tariq",
+    "al-qaeda-resurfaces-in-afghanistan-a-return-to-dark-days-a-looming-threat",
+    "pakistan-armed-forces-at-glance-in-2022",
+    "reko-diq-opportunities-for-pakistan",
+    "drone-warfare",
+    "clarification-on-the-diplomat-magazines-article-is-the-chinese-jh-7-an-answer-to-pakistan-air-force-",
+    "hava-soj-stand-off-jammer",
+    "counter-terrorism-the-war-or-narratives"
+  ],
+  "indexing": false,
+  "productionChanged": false,
+  "stagingChanged": false,
+  "sourceUiProjection": "Exact component-class-bound correction prompt/label only; compact author/SectionHeader text changes excluded from regional text comparison, never original article body."
+}

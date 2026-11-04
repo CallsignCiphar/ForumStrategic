@@ -1,0 +1,28 @@
+{
+  "observedAt": "2026-11-04T01:38:06.872Z",
+  "environment": "owned isolated local QA with restored module/settings fixtures",
+  "passed": true,
+  "checks": 148,
+  "archiveRowsUnchanged": 421,
+  "archiveChecksumUnchanged": true,
+  "coverage": [
+    "four explicit levels,80-character headline/1000-character summary, server-owned explicit review time and legacy null preservation",
+    "country and regional status entries with explicit geography",
+    "fresh permission/MFA/CSRF checks",
+    "unique open country/region entries and concurrent updates",
+    "scheduled entries remain private until their start date",
+    "PKT start/review date boundaries and overdue reminders",
+    "all four linked publication families with immediate removal of private/unpublished links",
+    "end preserves history and atomic audit",
+    "versioned globe defaults, layers, rotation, home visibility and disclaimer",
+    "explicit visitor period overrides defaults",
+    "local country geometry and ISO-code mapping",
+    "production and421 original article/card fingerprints untouched"
+  ],
+  "limits": [
+    "Native/source/state/accessibility/optimized/current-source CI and staging acceptance remain separate."
+  ],
+  "productionChanged": false,
+  "stagingChanged": false,
+  "indexing": false
+}

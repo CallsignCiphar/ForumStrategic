@@ -1,4 +1,5 @@
 "use client";
+import {trapModalTab} from '@/lib/modal-focus';
 import { useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { createPortal } from "react-dom";
@@ -17,7 +18,7 @@ function Confirmation({id,version,choice,trigger,onClose,onSaved}:{id:string;ver
     return ()=>{element?.close();document.body.style.overflow=overflow;requestAnimationFrame(()=>{if(previous?.isConnected)previous.focus();});};
   },[]);
   useEffect(()=>{if(error)errorRef.current?.focus();},[error]);
-  return createPortal(<dialog ref={dialog} className="workspace-dialog publication-dialog" aria-labelledby="publication-action-title" onCancel={event=>{event.preventDefault();if(!busy)onClose();}}>
+  return createPortal(<dialog onKeyDown={e=>trapModalTab(e.currentTarget,e.nativeEvent)} ref={dialog} className="workspace-dialog publication-dialog" aria-labelledby="publication-action-title" onCancel={event=>{event.preventDefault();if(!busy)onClose();}}>
     <form method="post" onSubmit={async event=>{
       event.preventDefault();const form=new FormData(event.currentTarget);setBusy(true);setError("");setStale(false);
       try {

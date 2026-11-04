@@ -1,0 +1,87 @@
+{
+  "observedAt": "2026-11-03T19:22:18Z",
+  "authority": "Actual CUA browser interactions on owned local QA; screenshots retained privately",
+  "passed": true,
+  "scope": "About public composition and protected block editor; not all CMS/source variants",
+  "publicSizes": [
+    {
+      "width": 375,
+      "height": 844,
+      "documentWidth": 360,
+      "h1": 1
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "documentWidth": 753,
+      "h1": 1
+    },
+    {
+      "width": 1440,
+      "height": 1000,
+      "documentWidth": 1425,
+      "standardColumns": [
+        695.33,
+        496.67
+      ],
+      "timelineColumns": 5
+    }
+  ],
+  "editorSizes": [
+    {
+      "width": 375,
+      "documentWidth": 360,
+      "actionHeights": [
+        48,
+        48,
+        48,
+        48
+      ],
+      "blockSelectionFocus": "FAQs block"
+    },
+    {
+      "width": 768,
+      "documentWidth": 753,
+      "fieldsWidth": 655
+    },
+    {
+      "width": 1440,
+      "documentWidth": 1425,
+      "blockListWidth": 407.59,
+      "fieldsWidth": 611.41
+    }
+  ],
+  "verified": [
+    "New source story/services/desks/timeline/standards/motto/FAQ composition uses actual CMS/API data; prototype sample metrics/logos absent",
+    "Research-off public page excludes research cards/actions and research-only standards links",
+    "FAQ opens with keyboard Space and retains summary focus",
+    "Protected block list, selected fields and readable repeatable FAQ rows; phone selection focuses panel heading without opening keyboard",
+    "Unsaved About FAQ edit -> All pages -> Keep editing retains the edit",
+    "Real Save draft returns focused status; actual session-bound iframe shows the saved FAQ heading at375px preview width without horizontal overflow",
+    "Discard draft confirmation and actual discard restore the public baseline; only empty owned local fixture row cleaned, no revision history deleted"
+  ],
+  "fixes": [
+    "Replaced fixed About presentation/editor ordering, retired unused institutional stylesheet",
+    "Preserved existing saved content keys, homepage preview, live count thresholds, optional funding/timeline images and immutable revisions",
+    "Single title remains when hero removed, while removed hero facts/banner are absent",
+    "Corrected current research confidentiality/file guidance, report summary units and actual research word ranges",
+    "FAQ rows identify questions; native block selection has meaningful focus and scroll margins"
+  ],
+  "privateScreenshots": [
+    "about-phone-375.jpg",
+    "about-tablet-768.jpg",
+    "about-desktop-1440.jpg",
+    "about-cms-phone-375.jpg",
+    "about-cms-tablet-768.jpg",
+    "about-cms-desktop-1440.jpg"
+  ],
+  "limits": [
+    "Source composition and native samples are local; complete role/state/device/assistive/performance/current-source CI and staging acceptance remain open",
+    "All Section images/collaborator/header/footer native variants still pending",
+    "No human legal acceptance, external provider setup or production change"
+  ],
+  "productionChanged": false,
+  "stagingChanged": false,
+  "indexing": false,
+  "recordedAfterChecks": true
+}

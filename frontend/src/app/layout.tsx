@@ -1,3 +1,4 @@
+import {FeaturesProvider} from '@/components/FeaturesProvider';
 import {SecurityNonce} from '@/components/SecurityNonce';
 import {NavigationHistory} from '@/components/NavigationHistory';
 import {sitePage,pageImage} from '@/lib/page-content';
@@ -34,6 +35,6 @@ export async function generateMetadata():Promise<Metadata>{
 export const viewport: Viewport = { themeColor: "#04411F", width: "device-width", initialScale: 1 };
 
 export default async function RootLayout({children}:{children:React.ReactNode}) {
-  const nonce=(await headers()).get('x-nonce')||'';
-  return <html lang="en-GB" data-scroll-behavior="smooth" className={fontVariables}><body><SecurityNonce nonce={nonce}><NavigationHistory/>{children}</SecurityNonce></body></html>;
+  const incoming=await headers(),nonce=incoming.get('x-nonce')||'',configuration=await publicPlatformConfig(incoming).catch(()=>null);
+  return <html lang="en-GB" data-scroll-behavior="smooth" className={fontVariables}><body><SecurityNonce nonce={nonce}><NavigationHistory/><FeaturesProvider initial={{research:configuration?.modules?.research.enabled===true}}>{children}</FeaturesProvider></SecurityNonce></body></html>;
 }

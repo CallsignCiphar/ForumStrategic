@@ -1,0 +1,22 @@
+{
+  "authority": "Actual isolated HTTP lifecycle/security proofs, daily retention execution, PostgreSQL state and physical PDF checks",
+  "observedAt": "2026-11-03T04:05:01.294Z",
+  "environment": "separate-loopback-QA",
+  "passed": true,
+  "checks": 58,
+  "verified": [
+    "No automatic editorial purge;90-day deleted content/versions/private files remain recoverable",
+    "Deleted records hidden from owner including pasted filters",
+    "Explicit permission/independence/current-version/typed DELETE/reason/fresh proof guards",
+    "Wrong family/session actor/expired/replayed proof rejection",
+    "Post URL tombstone and atomic protected title/owner/reason snapshot",
+    "Actual exclusive document removal with unrelated ethics reference retained",
+    "Unpublished draft hard deletion, shared-document preservation, retraction/owner guards and current permission revocation",
+    "Original421 archive/card preservation"
+  ],
+  "limits": [
+    "Native confirmation is inspected without final irreversible submission; other content families, bulk permanent deletion, old-suite adaptation, exact-source CI/builds and staging acceptance pending"
+  ],
+  "productionChanged": false,
+  "stagingChanged": false
+}

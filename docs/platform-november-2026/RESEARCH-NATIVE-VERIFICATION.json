@@ -1,0 +1,180 @@
+{
+  "observedAt": "2026-11-03T22:54:59.825Z",
+  "passed": true,
+  "authority": "Actual CUA native input, rendered DOM/keyboard/geometry and real optimized local API/scanner; no injected browser session or client mock data",
+  "environment": "owned loopback QA; optimized next start",
+  "scope": "Populated research author/reviewer samples; not every historical/source/role/state or final legal/publication/release acceptance",
+  "sizes": [
+    {
+      "width": 320,
+      "height": 740,
+      "scope": "review controls and author status geometry only"
+    },
+    {
+      "width": 375,
+      "height": 844
+    },
+    {
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "width": 1440,
+      "height": 1000
+    }
+  ],
+  "verified": [
+    "Existing disposable author/academic passwords and ordinary MFA sign-in work. Exact research_writer/academic_reviewer grants remain after generic contributor/reviewer grants are removed from only these QA accounts; author reviewer-URL and reviewer admin-URL attempts redirect to the Portal without privileged content.",
+    "Three actual author steps match Manuscript details, Authors and files, Declarations and submit; native Continue/Back and direct step changes retain saved content. Descriptive mobile step labels are verified in the final optimized build.",
+    "Optional thesis No, conflict none/declared and human-participant No/Yes changes save and reload. Human Yes reveals the existing private ethics letter; optional funding remains blank. Added supplement focuses the new input; removal returns focus to Add supplementary file.",
+    "Actual author DOCX file chooser uploads, scans and saves a manuscript. No third-party viewer is used. Coauthors remain registered-profile controls with the existing six-person limit; actual summary uses current names and files.",
+    "Author draft and revision editor geometry is sampled at375/768/1440 without page overflow; phone actions are at least48px. Original online manuscript, references, images, preview, comment/version history and declarations remain available.",
+    "Actual saved-revision Preview and final Review and submit load private first-party content. Sharing remains disabled before publication; the fresh agreement checkbox is unchecked and Confirm and submit stays disabled. Back to editing works; no final native legal acceptance is performed.",
+    "Exact academic reviewer sees the professional author name/institution but no private author email; DOCX is labelled Manuscript file, downloads directly and does not invoke an unsupported PDF raster preview. Native downloaded Office bytes independently match the sanitized viewing copy, differ from original and replace author metadata; see RESEARCH-DOWNLOAD-VERIFICATION.json.",
+    "Actual PDF assignment renders the authorized page image; Zoom in reaches125%, Fit to width resets it, and ArrowRight switches the selected tab with one tab stop.",
+    "Source-shaped recommendation cards and all five native score-radio groups save through the API. ArrowRight changes Originality4to5, ArrowLeft restores4, save/reload retains all scores, recommendation, author feedback and private editor note. Feedback is retained after Keep editing in the unsaved-exit guard.",
+    "Anchored passage comment adds through the real Paper view, saves and reloads. Long quote collapses to a compact excerpt; Enter expands the entire2000-character quote and closes it. Show passage focuses the manuscript heading. The comment dialog fits375px.",
+    "Annotated DOCX is rejected with Choose a PDF file; actual annotated PDF chooser upload scans and is retained in the saved review. Final reviewer confidentiality/AI/conflict acceptance is not performed.",
+    "Revision status shows the two anonymous typed reviewer labels and current Revisions stage, without reviewer names or editor-only comments. Required written response153characters saves and reloads with aria-required=true. Revision status/editor have scoped375/768/1440 geometry checks.",
+    "Reviewer320/375/768/1440 geometry sampled without page overflow; phone Save/Submit controls48px minimum. Final native author step-label check reports no browser warnings/errors in its inspected log window.",
+    "All four owned native research submissions, their files, three fake users and temporary admin session/credential block were removed; original module setting restored. All421 original archive rows and card fingerprints remain unchanged; no external mail or remote change."
+  ],
+  "privateScreenshots": [
+    {
+      "file": "research-step1-final-375.jpg",
+      "width": 375,
+      "height": 844,
+      "bytes": 35497,
+      "sha256": "de89ee799d34e3039d3e5951b9a50e81ed37aa64c4d3bae10df74948de94abbd",
+      "private": true
+    },
+    {
+      "file": "research-step1-final-768.jpg",
+      "width": 768,
+      "height": 1024,
+      "bytes": 67919,
+      "sha256": "ec9daf0fbcb87c73f7719cc52b87a17f971a09f2b703b7413695a82b126becf8",
+      "private": true
+    },
+    {
+      "file": "research-step1-final-1440.jpg",
+      "width": 1440,
+      "height": 1000,
+      "bytes": 98148,
+      "sha256": "c98d3c97de61c2c7f6f8572e3f6f0d1c68ae4373f1684037435f93b6e6fbb6b8",
+      "private": true
+    },
+    {
+      "file": "research-step2-accessibility-final-375.jpg",
+      "width": 375,
+      "height": 844,
+      "bytes": 35915,
+      "sha256": "686b7ccebf068e83396a2113034a63f9864851d9b0f9ccd8d891d6611fec2442",
+      "private": true
+    },
+    {
+      "file": "research-step2-final-768.jpg",
+      "width": 768,
+      "height": 1024,
+      "bytes": 57956,
+      "sha256": "5a651b75681132971fd0722f150198473daea789861faa4cb5ebb5dd795ac502",
+      "private": true
+    },
+    {
+      "file": "research-step2-final-1440.jpg",
+      "width": 1440,
+      "height": 1000,
+      "bytes": 97806,
+      "sha256": "1a29139a816b1217e6e8266a4207f178452a20db1d6121b4b7ca6bd9b614f553",
+      "private": true
+    },
+    {
+      "file": "research-step3-final-375.jpg",
+      "width": 375,
+      "height": 844,
+      "bytes": 33785,
+      "sha256": "c1fa938fd5ad71ad1b0908b317d0d16cd034c58972b28ba2f31b4adaf87e2b6d",
+      "private": true
+    },
+    {
+      "file": "research-step3-final-768.jpg",
+      "width": 768,
+      "height": 1024,
+      "bytes": 54675,
+      "sha256": "2911fc387f267fd3c01ac076237973c710866968867547761743c05fc8328ffd",
+      "private": true
+    },
+    {
+      "file": "research-step3-final-1440.jpg",
+      "width": 1440,
+      "height": 1000,
+      "bytes": 99308,
+      "sha256": "6958728c30228b873a1950094997bf33325404e9d321a917d307cac34f57be47",
+      "private": true
+    },
+    {
+      "file": "research-review-feedback-final-375.jpg",
+      "width": 375,
+      "height": 844,
+      "bytes": 34587,
+      "sha256": "8c68fda2e5ca3411ff7429683222150ca28aed84f4c3862c143b5cc8f3e1df27",
+      "private": true
+    },
+    {
+      "file": "research-review-feedback-final-768.jpg",
+      "width": 768,
+      "height": 1024,
+      "bytes": 47596,
+      "sha256": "f623cb6c242f625df8f89a973aefcf35f9951756a1f6e688366a80e805e3a1d5",
+      "private": true
+    },
+    {
+      "file": "research-review-final-1440.jpg",
+      "width": 1440,
+      "height": 1000,
+      "bytes": 166919,
+      "sha256": "ce7520263b0eefef3d2eac5fcac9d0df96d312029e79ede86e613de02d57bb35",
+      "private": true
+    },
+    {
+      "file": "research-revision-status-final-375.jpg",
+      "width": 375,
+      "height": 844,
+      "bytes": 41140,
+      "sha256": "a087a37f3053f912e9665e4fefbba6ee0751563b48fa052e1876fb6497952a56",
+      "private": true
+    },
+    {
+      "file": "research-revision-editor-final-375.jpg",
+      "width": 375,
+      "height": 844,
+      "bytes": 39375,
+      "sha256": "16345817ec24390ca4161de6b4390f302bc067f42e5a1e1af06f8a832b046502",
+      "private": true
+    },
+    {
+      "file": "research-revision-editor-final-768.jpg",
+      "width": 768,
+      "height": 1024,
+      "bytes": 82294,
+      "sha256": "cdf3c94870f1c6ec2faafe58d10f3a71e802fff96181c8eea180f0559236cf0d",
+      "private": true
+    },
+    {
+      "file": "research-revision-editor-final-1440.jpg",
+      "width": 1440,
+      "height": 1000,
+      "bytes": 127140,
+      "sha256": "956ce39892d2c914e82cc6024afccf0bd254a9d8ced870ad58fb651a0f74603a",
+      "private": true
+    }
+  ],
+  "limits": [
+    "Full historical/new-model rejection/retraction/publication/previous-round native variants, all112source screens/161variants, assistive-technology/cross-browser/load/performance/exact-sourceCI and staging acceptance remain pending.",
+    "API fixture declarations and full two-round workflow are recorded separately; no native binding agreement/final review submission is claimed.",
+    "Research was enabled only temporarily in the owned local QA database and is restored to the saved default-off state."
+  ],
+  "productionChanged": false,
+  "stagingChanged": false,
+  "indexing": false
+}

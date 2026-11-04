@@ -1,0 +1,35 @@
+{
+  "authority": "Native in-app browser inspection of actual loopback API-backed pages, dimensions, focus and real owned workflow changes",
+  "observedAt": "2026-11-03T07:44:57.918097+00:00",
+  "freshUntil": "2026-11-04T07:44:57.918270+00:00",
+  "environment": "separate-loopback-QA",
+  "passed": true,
+  "scope": [
+    "Advertising layout at375\u00d7844,768\u00d71024,1440\u00d71000;48px inputs; required-field error/focus and #message anchor",
+    "Inbox actual responsive conversations; no page overflow at375/768/1440; mobile list/detail navigation",
+    "Debounced search empty recovery with preserved focus and source filtering3\u21921",
+    "Reply review uses configured common sender; Cancel/Keep editing retains text; Discard restores trigger focus; no send clicked",
+    "Internal-note save, unsaved conversation-navigation protection, assignment and closed\u2192open reply restrictions",
+    "Table mode retains50row preference, column selection and private saved view; toggling preserves current filters",
+    "Responsive focus moves from a hidden desktop search pane to the visible phone Back link",
+    "No current-phase browser console error observed; historical development import errors are separately dated"
+  ],
+  "privateScreenshots": [
+    "advertise-375.jpg",
+    "advertise-768.jpg",
+    "advertise-1440.jpg",
+    "advertise-error-375.jpg",
+    "inbox-list-375.jpg",
+    "inbox-message-final-375.jpg",
+    "inbox-message-final-768.jpg",
+    "inbox-conversations-final-1440.jpg",
+    "inbox-reply-375.jpg"
+  ],
+  "limits": [
+    "Final source-wide screen/state comparison, optimized builds/exact-source CI and staging acceptance remain pending",
+    "Browser enquiry acceptance and final send were not submitted; actual intake/mail behavior is independently verified by the isolated API/SMTP suites",
+    "No real GeoIP dataset or plural production receiving address has been configured by these local checks"
+  ],
+  "productionChanged": false,
+  "stagingChanged": false
+}

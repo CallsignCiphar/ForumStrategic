@@ -1,3 +1,5 @@
+import {availabilityStatus} from '../../../shared/publication-availability';
+import {availabilityControls} from './publication-availability';
 import {postFamily} from './publication-family';
 import {numberedReport} from './report-numbers';
 import {deletionControls} from './content-deletion';
@@ -43,7 +45,7 @@ export type ManagedAction = {action:Input["action"];label:string;description:str
 export function publicationFamily(post: Post, submission?: Submission): ContentFamily {
   return postFamily(post,submission?.type);
 }
-export const publicationStatus = (p: Post) => p.retraction&&p.status==="published"?"retracted":p.status === "archived" || p.status === "draft" && p.publishedAt ? "unpublished" : p.status;
+export const publicationStatus = (p: Post) => !p.active&&p.status==="published"?availabilityStatus(p):p.retraction&&p.status==="published"?"retracted":p.status === "archived" || p.status === "draft" && p.publishedAt ? "unpublished" : p.status;
 async function linkedSubmission(executor: Pick<typeof db, "select">, id: string) {
   const [s] = await executor.select().from(schema.submissions).where(eq(schema.submissions.publishedPostId,id)).orderBy(desc(schema.submissions.updatedAt)).limit(1);
   return s;
@@ -57,7 +59,7 @@ function actionPermission(family:ContentFamily,action:Input["action"]):Permissio
 }
 export function publicationActions(u:AuthUser,p:Post,s:Submission|undefined,authors:{userId:string|null;removedAt:Date|null}[]):ManagedAction[] {
   const family=publicationFamily(p,s);
-  if (["removed_ban","deleted","under_review"].includes(p.status) || !eligibleActor(u,p,s,authors)) return [];
+  if (!p.active || ["removed_ban","deleted","under_review"].includes(p.status) || !eligibleActor(u,p,s,authors)) return [];
   const actions:ManagedAction[]=[];
   const permitted=(action:Input["action"])=>u.permissions.has(actionPermission(family,action));
   if (p.status === "published") {
@@ -101,7 +103,7 @@ export async function managedPublication(u:AuthUser,id:string) {
   const view=publicAuthorView(p.live||snapshotOf(p),authors);
   const [blocks,revisions]=await Promise.all([renderedBlocks(p,view),db.select({id:schema.postRevisions.id,version:schema.postRevisions.version,reason:schema.postRevisions.reason,title:schema.postRevisions.title,createdAt:schema.postRevisions.createdAt}).from(schema.postRevisions).where(eq(schema.postRevisions.postId,id)).orderBy(desc(schema.postRevisions.createdAt)).limit(100)]);
   const [measurement]=await db.select({reads:readCountSql(sql`${schema.posts.id}`)}).from(schema.posts).where(eq(schema.posts.id,p.id));
-  return {canEdit:family!=="research"&&eligibleActor(u,p,s,authors)&&u.permissions.has(`${family}.edit_any`)&&!["deleted","removed_ban","under_review"].includes(p.status)&&!p.retraction,reads:Number(measurement?.reads||0),id:p.id,family,slug:p.slug,title:view.title,summary:view.summary,type:s?.type||view.publication?.type||view.format,status:publicationStatus(p),version:p.version,
+  return {availability:availabilityControls(u,p,{submission:s,authors,family}),canEdit:!p.reactivationRequestedAt&&family!=="research"&&eligibleActor(u,p,s,authors)&&u.permissions.has(`${family}.edit_any`)&&!["deleted","removed_ban","under_review"].includes(p.status)&&!p.retraction,reads:Number(measurement?.reads||0),id:p.id,family,slug:p.slug,title:view.title,summary:view.summary,type:s?.type||view.publication?.type||view.format,status:publicationStatus(p),version:p.version,
     topic:view.topic,subtopic:view.subtopic,tags:view.tags,byline:identities?view.byline:null,publication:visiblePublication(view.publication,identities),blocks,
     retraction:p.retraction,submittedAt:s?.submittedAt||null,publishedAt:p.publishedAt,scheduledAt:p.scheduledAt,updatedAt:p.updatedAt,corrections:p.corrections,
     submission:s?{id:s.id,code:s.code}:null,unpublishedChanges:hasUnpublishedChanges(p),revisions,

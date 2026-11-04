@@ -1,0 +1,4 @@
+ALTER TABLE "notification_preferences" ADD COLUMN "read_summary_enabled_at" timestamp with time zone;--> statement-breakpoint
+ALTER TABLE "notification_preferences" ADD COLUMN "read_summary_processed_month" date;--> statement-breakpoint
+CREATE INDEX "notification_preferences_read_summary_idx" ON "notification_preferences" USING btree ("read_summary_processed_month","user_id") WHERE "notification_preferences"."email"->>'readership'='true';--> statement-breakpoint
+ALTER TABLE "notification_preferences" ADD CONSTRAINT "notification_preferences_read_summary_opt_in" CHECK (coalesce("notification_preferences"."email"->>'readership','false') <> 'true' or "notification_preferences"."read_summary_enabled_at" is not null);

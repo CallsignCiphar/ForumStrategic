@@ -1,0 +1,23 @@
+{
+  "observedAt": "2026-11-04T07:02:29.788Z",
+  "passed": true,
+  "checks": 149,
+  "authority": "Actual isolated optimized website/API HTTP requests and independent PostgreSQL fingerprints",
+  "coverage": [
+    "Published custom page200; draft/inactive/deleted/purged and absent pages404 without title disclosure",
+    "GET/HEAD agreement and empty HEAD bodies",
+    "One header/main/footer; server-rendered failure frame with noindex/noarchive/no-store/no-referrer and no cookie",
+    "Malformed/too-long custom slugs fail before streaming",
+    "21 actual built-in public roots stay reachable",
+    "Four private workspace roots still redirect to sign-in; research module gating preserved",
+    "Shared stylesheet is available; RSC uses Next rewrite protocol rather than an HTML response",
+    "Original posts421/archive/cards/pages/account credentials/globe/modules remain unchanged"
+  ],
+  "limits": [
+    "Fixture rows explicitly prepare existing lifecycle states; this does not claim the browser performed a purge or that all CMS transition permissions were re-tested.121 scoped purge tests retain their own receipt.",
+    "Native responsive/RSC Link navigation, actual 410/503/maintenance/fault recovery, whole source/role/assistive/provider/performance/current-source CI/staging acceptance remain separate."
+  ],
+  "productionChanged": false,
+  "stagingChanged": false,
+  "indexing": false
+}

@@ -1,0 +1,64 @@
+{
+  "authority": "Actual isolated additive migration and original-column fingerprints",
+  "observedAt": "2026-11-03T02:06:26.766Z",
+  "environment": "separate-loopback-QA",
+  "backupSha256": "48250ac10d71452251c16872fe0d042ec7331bc3943c74ab00b788ba83f21bb3",
+  "backupBytes": 1461939,
+  "migration": "0071_user_lifecycle",
+  "passed": true,
+  "protectedTables": [
+    {
+      "table": "users",
+      "rows": 6,
+      "originalColumnsPreserved": true
+    },
+    {
+      "table": "id_cards",
+      "rows": 1,
+      "originalColumnsPreserved": true
+    },
+    {
+      "table": "posts",
+      "rows": 421,
+      "originalColumnsPreserved": true
+    },
+    {
+      "table": "submissions",
+      "rows": 1,
+      "originalColumnsPreserved": true
+    },
+    {
+      "table": "profiles",
+      "rows": 5,
+      "originalColumnsPreserved": true
+    },
+    {
+      "table": "contributor_applications",
+      "rows": 3,
+      "originalColumnsPreserved": true
+    },
+    {
+      "table": "gallery_photos",
+      "rows": 4,
+      "originalColumnsPreserved": true
+    },
+    {
+      "table": "gallery_files",
+      "rows": 29,
+      "originalColumnsPreserved": true
+    },
+    {
+      "table": "platform_role_grants",
+      "rows": 1,
+      "originalColumnsPreserved": true
+    },
+    {
+      "table": "user_roles",
+      "rows": 1,
+      "originalColumnsPreserved": true
+    }
+  ],
+  "existingUserLifecycleFieldsDefaultNull": true,
+  "productionChanged": false,
+  "stagingChanged": false
+}

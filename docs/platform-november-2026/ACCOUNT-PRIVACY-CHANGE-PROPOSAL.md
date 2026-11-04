@@ -1,0 +1,22 @@
+# Additional account-controls privacy wording — exact review draft
+
+Status: **OWNER APPROVED; APPLIED IN MAINTAINED SOURCE5NOVEMBER2026**. The owner explicitly approved this exact additional account-controls payload. The original draft SHA-256 is `13df0cc789bbd5adbb6d8ce40c10bef15c334c494b99a7ae46cb50ae80289c06`. Earlier application wording stays applied; original acceptances are not rewritten. Optimized publication/acceptance/preservation checks and staging/release acceptance are separate and remain pending at application.
+
+In `packages/site-content/src/policies.ts`, insert the following paragraph immediately after the existing **Security notices** paragraph:
+
+> **Replacing an authenticator.** We check your current password and a fresh, single-use code from your current authenticator before preparing a replacement. Recovery codes and trusted-device sign-in cannot authorise this change. Your current authenticator and recovery codes remain active until you confirm a code from the replacement app. We hold the inactive setup key encrypted, a hash of its temporary token, your account and session references, a security-revision hash, creation and expiry times, and a bounded incorrect-code counter. A setup is valid for at most ten minutes. Cancellation removes the matching setup; expired setups stop working immediately and are removed by the registered minute cleanup. Password change/reset, turning off two-factor authentication or deactivating/recoverably removing an account also removes pending setups. Confirmation replaces the authenticator and recovery codes, ends other sessions, revokes trusted-device credentials and outstanding verification/reset/action/email-change proofs, and sends a mandatory security notice. The current session is retained without extending its expiry. New recovery codes are shown once and must be confirmed as saved before workspace access continues. Setup keys, temporary tokens, authenticator codes and recovery codes are excluded from security change details, notice emails and self-service exports. QR generation uses PSF’s local browser code; the setup is not sent to an external QR service.
+
+Immediately after the existing **Workspace notifications** paragraph, insert:
+
+> **Optional monthly reads summary.** If you turn this on, we email a summary of the previous calendar month’s consented readership of your currently published work from the first Monday of the month at 08:00 PKT. The summary uses the readership counts already collected under readers’ Analytics choices and does not add tracking. We save your choice, when you turned it on and the most recent month processed to prevent repeat messages. Turning it off clears those two scheduling dates; your preference remains off until you change it. We check current account access, publication visibility and your preference again before sending. Summary notifications and queued emails follow the existing 90-day retention; preferences remain until changed or your account is deleted.
+
+In the existing privacy retention table, add exactly these two rows:
+
+| Data | Retention |
+|---|---|
+| Inactive authenticator replacement setups | Valid for at most ten minutes. Matching cancellation and specified account-security changes remove the pending setup; expired rows are removed by the minute cleanup. Expired keys cannot be confirmed even if cleanup is delayed. |
+| Optional monthly reads summary scheduling | The preference remains until changed or the account is deleted. Turning it off clears its opt-in date and most-recent processed month. Summary notifications and queued emails follow the existing 90-day retention. |
+
+In `backend/src/lib/legal.ts`, change only the combined Terms/Privacy version from `2026-11-04-applications` to `2026-11-04-account-controls`. Privacy’s updated date remains `2026-11-04`. Contributor Agreement remains `2026-11-03`. Do not rewrite any old user, pending-signup, application, enquiry or CMS acceptance record or published revision. Existing current-agreement checks must request fresh explicit acknowledgement only through their normal flows.
+
+This payload changes no audit-retention decision, public card field, analytics collection, cookie, external provider, launch/indexing setting or production data. Required legal/owner C1–C10 decisions and release acceptance remain separate. Local evidence is READ-SUMMARY-CONTRACT.md, MFA-REPLACEMENT-CONTRACT.md and their named migration/API/native/data/job receipts. No production or staging deployment is authorised by approving this wording.

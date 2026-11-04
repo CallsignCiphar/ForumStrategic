@@ -10,7 +10,7 @@ export {inertSvg} from './inert-svg';
 export async function validateTaxonomyMedia(tx:Pick<typeof db,'select'>,id:string|null,kind:'hero'|'icon') {
  if(!id)return;const [m]=await tx.select().from(schema.media).where(eq(schema.media.id,id));
  if(!m||!m.isPublic||!m.alt.trim())throw bad('Choose a public image with descriptive alt text.',kind+'MediaId');
- if(kind==='icon'?(m.mime!=='image/png'||m.width!==96||m.height!==96||m.bytes>200*1024):(!['image/png','image/jpeg','image/webp'].includes(m.mime)||m.width<1600||m.height<667||Math.abs(m.width/m.height-2.4)>.015||m.bytes>8*1024*1024))throw bad(kind==='icon'?'Choose a 96 × 96 PNG icon.':'Choose a 12:5 hero image, at least 1600 × 667 pixels, up to 8 MB.',kind+'MediaId');
+ if(kind==='icon'?(m.mime!=='image/png'||m.width!==96||m.height!==96||m.bytes>200*1024):(!['image/png','image/jpeg','image/webp'].includes(m.mime)||m.width<2400||m.height<1000||Math.abs(m.width/m.height-2.4)>.015||m.bytes>8*1024*1024))throw bad(kind==='icon'?'Choose a 96 × 96 PNG icon.':'Choose a 12:5 hero image, at least 2400 × 1000 pixels, up to 8 MB.',kind+'MediaId');
 }
 export async function uploadTaxonomyMedia(req:Request,user:AuthUser){
  const upload=await imageUpload(req,['topic-hero','topic-icon']);let stored:MediaRow|undefined;

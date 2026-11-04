@@ -11,7 +11,7 @@ import type {Metadata} from 'next';
 import Link from 'next/link';
 import {api} from '@/lib/api';
 import {loadBrowse,hasBrowseFilters,type BrowseParams} from '@/lib/public-browse';
-import {PageHero} from '@/components/PageParts';
+import {CMSPageHero as PageHero} from '@/components/CMSPageHero';
 import {PublicBrowse} from '@/components/PublicBrowse';
 export const revalidate=120;
 export async function generateMetadata({searchParams}:{searchParams:Promise<MetadataQuery>}){return listingMetadata('/reports',await searchParams,await pageMetadata('reports'),{kind:'report'});}

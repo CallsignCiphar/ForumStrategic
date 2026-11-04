@@ -25,7 +25,6 @@ export const PORTAL_URL = (process.env.NEXT_PUBLIC_PORTAL_URL || "http://localho
 
 /** Multipart upload to the media library. */
 export type Media = { id: string;version:number; url: string; originalName: string; mime: string; bytes: number; width: number; height: number; alt: string; caption: string; credit: string; createdAt: string };
-export const FORMATS = ["News", "Analysis", "Explainer", "Report", "Opinion", "Profile", "Interview", "Investigation", "Book Review", "News Analysis"] as const;
 
 export const fmtDate = (d?: string | Date | null) => (d ? new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric" }).format(new Date(d)) : "—");
 export const fmtDateTime = (d?: string | Date | null) => (d ? new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(new Date(d)) : "—");

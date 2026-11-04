@@ -1,0 +1,534 @@
+{
+  "observedAt": "2026-11-04T20:44:24.440950+00:00",
+  "passed": true,
+  "authority": "Actual owned Chrome public-reader UI through the approved browser tools; saved frames privately inspected",
+  "scope": "Scoped original archive reader, responsive source adaptation, fragment focus, sharing/correction/author navigation and shared header/footer checks. Historical defect captures remain labelled before-fix; no whole-screen/role/device release claim.",
+  "inspectedQualifiedFrames": 37,
+  "observations": [
+    {
+      "name": "reader-03-desktop-source-layout",
+      "capturedAt": "2026-11-04T19:18:25.602771+00:00",
+      "phase": "earlier reader phase",
+      "scope": "Rebuilt 1440px top; full-container header and lead image, no cookie overlay",
+      "viewport": {
+        "clientWidth": 1425,
+        "height": 1000,
+        "pageWidth": 1425,
+        "width": 1440
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "reader-04-desktop-body-sharing",
+      "capturedAt": "2026-11-04T19:18:49.772008+00:00",
+      "phase": "earlier reader phase",
+      "scope": "Actual desktop reading grid and working public Copy link; no external social post submitted",
+      "viewport": {
+        "clientWidth": 1425,
+        "height": 1000,
+        "pageWidth": 1425,
+        "width": 1440
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "reader-06-phone-start",
+      "capturedAt": "2026-11-04T19:20:16.480108+00:00",
+      "phase": "earlier reader phase",
+      "scope": "375px article start after completed native #main navigation;32px heading and preserved original byline/PDF/share",
+      "viewport": {
+        "clientWidth": 360,
+        "height": 812,
+        "pageWidth": 360,
+        "width": 375
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "reader-07-phone-sharing",
+      "capturedAt": "2026-11-04T19:20:29.525477+00:00",
+      "phase": "earlier reader phase",
+      "scope": "375px native public share popover; approved destinations and copy/close only, no external share sent",
+      "viewport": {
+        "clientWidth": 360,
+        "height": 812,
+        "pageWidth": 360,
+        "width": 375
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "reader-08-small-phone-title",
+      "capturedAt": "2026-11-04T19:21:02.799346+00:00",
+      "phase": "earlier reader phase",
+      "scope": "320x568 settled #main start; long real heading/standfirst reflow, no horizontal overflow",
+      "viewport": {
+        "clientWidth": 305,
+        "height": 568,
+        "pageWidth": 305,
+        "width": 320
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "reader-09-small-phone-sharing",
+      "capturedAt": "2026-11-04T19:22:11.773026+00:00",
+      "phase": "earlier reader phase",
+      "scope": "320x568 share popover fit; PDF attempt returned no UI error but browser download event timed out, so native-download success is NOT claimed",
+      "viewport": {
+        "clientWidth": 305,
+        "height": 568,
+        "pageWidth": 305,
+        "width": 320
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "reader-10-tablet-start",
+      "capturedAt": "2026-11-04T19:22:56.783786+00:00",
+      "phase": "earlier reader phase",
+      "scope": "768x1024 real article with original author/date, inline sharing and lead image",
+      "viewport": {
+        "clientWidth": 753,
+        "height": 1024,
+        "pageWidth": 753,
+        "width": 768
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "reader-11-tablet-contents",
+      "capturedAt": "2026-11-04T19:23:08.627893+00:00",
+      "phase": "earlier reader phase",
+      "scope": "768px expanded actual three-section contents; live original body image/caption retained",
+      "viewport": {
+        "clientWidth": 753,
+        "height": 1024,
+        "pageWidth": 753,
+        "width": 768
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "reader-12-tablet-anchor-before-focus-fix",
+      "capturedAt": "2026-11-04T19:23:32.103501+00:00",
+      "phase": "observed defect before its subsequent correction",
+      "scope": "Actual Key Specifications fragment lands below the sticky header, but focus stays BODY because the heading is not focusable; keyboard/assistive follow-up pending",
+      "viewport": {
+        "clientWidth": 753,
+        "height": 1024,
+        "pageWidth": 753,
+        "width": 768
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "reader-13-tablet-anchor-focused",
+      "capturedAt": "2026-11-04T19:25:58.136526+00:00",
+      "phase": "earlier reader phase",
+      "scope": "Final rebuilt native fragment transfers focus to the real H2 without adding a tab stop; correct active contents and sticky-header clearance",
+      "viewport": {
+        "clientWidth": 753,
+        "height": 1024,
+        "pageWidth": 753,
+        "width": 768
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "reader-14-small-desktop-start",
+      "capturedAt": "2026-11-04T19:26:07.383654+00:00",
+      "phase": "earlier reader phase",
+      "scope": "Final1024x768 article header/hero alignment; desktop reading/share breakpoint",
+      "viewport": {
+        "clientWidth": 1009,
+        "height": 768,
+        "pageWidth": 1009,
+        "width": 1024
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "reader-15-small-desktop-reading",
+      "capturedAt": "2026-11-04T19:26:17.794915+00:00",
+      "phase": "earlier reader phase",
+      "scope": "Final1024px real specifications section with sticky share/contents separated from reading column and focused H2",
+      "viewport": {
+        "clientWidth": 1009,
+        "height": 768,
+        "pageWidth": 1009,
+        "width": 1024
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "reader-16-enlarged-desktop-reading",
+      "capturedAt": "2026-11-04T19:26:43.110198+00:00",
+      "phase": "earlier reader phase",
+      "scope": "Final1024px public A+ preference enlarges real prose19→21.85px; focused section and nonoverlapping rails retained",
+      "viewport": {
+        "clientWidth": 1009,
+        "height": 768,
+        "pageWidth": 1009,
+        "width": 1024
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "reader-17-landscape-header-overflow-before",
+      "capturedAt": "2026-11-04T19:27:16.636929+00:00",
+      "phase": "observed defect before its subsequent correction",
+      "scope": "667x375 enlarged prose; reproduced shared-header actions exceed the652px client edge by1.14px, creating horizontal page overflow; pre-fix observation",
+      "viewport": {
+        "clientWidth": 652,
+        "height": 375,
+        "pageWidth": 653,
+        "width": 667
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "reader-24-settled-wide-layout",
+      "capturedAt": "2026-11-04T19:31:38.581994+00:00",
+      "phase": "earlier reader phase",
+      "scope": "Final1440px settled viewport after separate DOM read; header and reading grid at A+ preference. Earlier rapid resize screenshots do not establish synchronized geometry.",
+      "viewport": {
+        "clientWidth": 1425,
+        "height": 1000,
+        "pageWidth": 1425,
+        "width": 1440
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "reader-25-settled-header-640",
+      "capturedAt": "2026-11-04T19:35:03.079070+00:00",
+      "phase": "earlier reader phase",
+      "scope": "Final640x375 after a separate viewport/DOM step; brand wraps cleanly and all44px header actions fit within625px client",
+      "viewport": {
+        "clientWidth": 625,
+        "height": 375,
+        "pageWidth": 625,
+        "width": 640
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "reader-26-landscape-mobile-menu",
+      "capturedAt": "2026-11-04T19:35:21.297213+00:00",
+      "phase": "earlier reader phase",
+      "scope": "Final640x375 open navigation after brand fix; internal scrolling and bottom sign-in/write actions remain accessible",
+      "viewport": {
+        "clientWidth": 640,
+        "height": 375,
+        "pageWidth": 640,
+        "width": 640
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "reader-27-final-desktop-correction",
+      "capturedAt": "2026-11-04T19:40:55.285518+00:00",
+      "phase": "scoped follow-up",
+      "scope": "Final1440px article START only: source breadcrumb gap/balanced heading/full lead image; correction panel was below the fold and is not visually accepted in this frame",
+      "viewport": {
+        "clientWidth": 1425,
+        "height": 1000,
+        "pageWidth": 1425,
+        "width": 1440
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "reader-28-correction-route",
+      "capturedAt": "2026-11-04T19:41:21.561157+00:00",
+      "phase": "scoped follow-up",
+      "scope": "Actual article correction link opens the real form with the exact original publication URL prefilled; local challenge unavailable/submit disabled; no enquiry or email submitted",
+      "viewport": {
+        "clientWidth": 1425,
+        "height": 1000,
+        "pageWidth": 1425,
+        "width": 1440
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "reader-29-final-desktop-panel",
+      "capturedAt": "2026-11-04T19:41:30.479488+00:00",
+      "phase": "scoped follow-up",
+      "scope": "Final1440px source correction panel with separate copyright action, focused reading/author context and separated next section",
+      "viewport": {
+        "clientWidth": 1425,
+        "height": 1000,
+        "pageWidth": 1425,
+        "width": 1440
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "reader-30-final-related-coverage",
+      "capturedAt": "2026-11-04T19:42:39.718806+00:00",
+      "phase": "observed defect before its subsequent correction",
+      "scope": "Final1440px full-container source related heading/cards; private screenshot inspected separately",
+      "viewport": {
+        "clientWidth": 1425,
+        "height": 1000,
+        "pageWidth": 1425,
+        "width": 1440
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "reader-31-final-desktop-author-work",
+      "capturedAt": "2026-11-04T19:43:19.070732+00:00",
+      "phase": "scoped follow-up",
+      "scope": "Final1440px source compact author work, three readable columns, original dates and h3 links retained",
+      "viewport": {
+        "clientWidth": 1425,
+        "height": 1000,
+        "pageWidth": 1425,
+        "width": 1440
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "reader-32-narrow-panel-before-grid-fix",
+      "capturedAt": "2026-11-04T19:43:25.111597+00:00",
+      "phase": "observed defect before its subsequent correction",
+      "scope": "320x568 source panel; native computed columns still86.69/140.31px because the generic two-class grid wins over its one-class phone rule. Planned phone single-column acceptance pending.",
+      "viewport": {
+        "clientWidth": 305,
+        "height": 568,
+        "pageWidth": 305,
+        "width": 320
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "reader-33-final-equal-related-cards",
+      "capturedAt": "2026-11-04T20:00:15.335515+00:00",
+      "phase": "scoped follow-up",
+      "scope": "Final1440px rebuilt related coverage: all three actual cards are461.22px high; native settled wheel position after loaded fonts",
+      "viewport": {
+        "clientWidth": 1425,
+        "height": 1000,
+        "pageWidth": 1425,
+        "width": 1440
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "reader-34-final-phone-panel",
+      "capturedAt": "2026-11-04T20:01:03.843271+00:00",
+      "phase": "scoped follow-up",
+      "scope": "Final320x568 single-column correction panel,239px inner grid and44px actions, original author card and no horizontal overflow",
+      "viewport": {
+        "clientWidth": 305,
+        "height": 568,
+        "pageWidth": 305,
+        "width": 320
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "reader-35-final-phone-author-work",
+      "capturedAt": "2026-11-04T20:01:17.787118+00:00",
+      "phase": "scoped follow-up",
+      "scope": "Final320px source compact author work: one column, h3 hierarchy, original dates and descriptive44px section link",
+      "viewport": {
+        "clientWidth": 305,
+        "height": 568,
+        "pageWidth": 305,
+        "width": 320
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "reader-36-final-tablet-author-work",
+      "capturedAt": "2026-11-04T20:02:29.575470+00:00",
+      "phase": "scoped follow-up",
+      "scope": "Final768px source compact author work remains one readable column rather than squeezing three thumbnail/title columns; real dates and h3 links",
+      "viewport": {
+        "clientWidth": 753,
+        "height": 1024,
+        "pageWidth": 753,
+        "width": 768
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "reader-37-final-small-desktop-author-work",
+      "capturedAt": "2026-11-04T20:02:35.524430+00:00",
+      "phase": "scoped follow-up",
+      "scope": "Final1024px author work uses two readable columns, with original dates and preserved links rather than the source cramped three-column tablet rule",
+      "viewport": {
+        "clientWidth": 1009,
+        "height": 768,
+        "pageWidth": 1009,
+        "width": 1024
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "reader-38-final-phone-author-bottom",
+      "capturedAt": "2026-11-04T20:03:01.025725+00:00",
+      "phase": "scoped follow-up",
+      "scope": "Final375px bottom author-work rows and all original dates/links remain reachable without clipping or horizontal scroll",
+      "viewport": {
+        "clientWidth": 360,
+        "height": 812,
+        "pageWidth": 360,
+        "width": 375
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "reader-39-final-linked-article-phone",
+      "capturedAt": "2026-11-04T20:03:53.156187+00:00",
+      "phase": "scoped follow-up",
+      "scope": "Final375px real author-work link opens The Unyielding Valor: Minhas with original date/byline/PDF/share and source heading hierarchy",
+      "viewport": {
+        "clientWidth": 360,
+        "height": 812,
+        "pageWidth": 360,
+        "width": 375
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "reader-40-footer-observer-before",
+      "capturedAt": "2026-11-04T20:06:21.561770+00:00",
+      "phase": "observed defect before its subsequent correction",
+      "scope": "Public author-page footer is visible but floating Back to top remains active because its observer still looks for the retired .site-footer selector; pre-fix finding",
+      "viewport": {
+        "clientWidth": 1425,
+        "height": 1000,
+        "pageWidth": 1425,
+        "width": 1440
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "reader-41-final-footer-observer",
+      "capturedAt": "2026-11-04T20:09:17.458281+00:00",
+      "phase": "scoped follow-up",
+      "scope": "Final1440px public author footer on screen; floating Back to top is now data-show=false and inert through the current footer marker",
+      "viewport": {
+        "clientWidth": 1425,
+        "height": 1000,
+        "pageWidth": 1425,
+        "width": 1440
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "reader-42-final-reading-navigation",
+      "capturedAt": "2026-11-04T20:10:20.072793+00:00",
+      "phase": "scoped follow-up",
+      "scope": "Final1440px long-article reading position shows active44px Back to top away from footer; original prose remains intact",
+      "viewport": {
+        "clientWidth": 1425,
+        "height": 1000,
+        "pageWidth": 1425,
+        "width": 1440
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "reader-43-final-return-to-start",
+      "capturedAt": "2026-11-04T20:10:25.402218+00:00",
+      "phase": "scoped follow-up",
+      "scope": "Final native Back to top returns long article to scrollY0 and focuses main; controls remain hidden at the start",
+      "viewport": {
+        "clientWidth": 1425,
+        "height": 1000,
+        "pageWidth": 1425,
+        "width": 1440
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "article-reader-44-settled-landscape-header",
+      "capturedAt": "2026-11-04T20:37:45.331045+00:00",
+      "phase": "scoped follow-up",
+      "scope": "667x375 settled shared public header on Privacy; all actions remain within the652px client area, not article body proof",
+      "viewport": {
+        "clientWidth": 652,
+        "height": 375,
+        "pageWidth": 652,
+        "width": 667
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "article-reader-45-final-desktop-end-spacing",
+      "capturedAt": "2026-11-04T20:40:31.510927+00:00",
+      "phase": "scoped follow-up",
+      "scope": "1440px author panel ends with the source96px footer separation; source56px author gap and zero redundant layout bottom padding measured",
+      "viewport": {
+        "clientWidth": 1425,
+        "height": 1000,
+        "pageWidth": 1425,
+        "width": 1440
+      },
+      "visualInspected": true
+    },
+    {
+      "name": "article-reader-46-final-phone-author-spacing",
+      "capturedAt": "2026-11-04T20:40:48.038210+00:00",
+      "phase": "scoped follow-up",
+      "scope": "320x568 article author section retains source56px top spacing and measured64px footer separation without page overflow; first compact rows visible, remaining rows reachable below",
+      "viewport": {
+        "clientWidth": 305,
+        "height": 568,
+        "pageWidth": 305,
+        "width": 320
+      },
+      "visualInspected": true
+    }
+  ],
+  "rejectedFrames": [
+    {
+      "name": "reader-05-phone-source-layout",
+      "reason": "Rejected top capture: viewport changed during back-to-top smooth scroll and retained the old reading position; not a top-screen acceptance"
+    }
+  ],
+  "additionalRapidResizeFrames": {
+    "count": 6,
+    "acceptedAsSynchronizedVisualProof": false,
+    "reason": "The screenshots can retain the previous paint at the next viewport size. DOM geometry remains separate; settled640/667/1440 frames replace them as visual proof."
+  },
+  "verified": {
+    "desktopHeaderWidth": 896,
+    "desktopHeroWidth": 1216,
+    "articleContentUnchanged": "Separate587-check frozen API/HTML receipt; all421 complete archive payloads unchanged",
+    "nativeFragmentFocus": "Actual H2 receives fragment focus below current77px sticky header; active Contents follows it",
+    "sourceAuthorColumns": "One at768px, two at1024px, three at1440px; original dates and real public destinations",
+    "correctionPanel": "Actual320px single-column239px inner content and44px links; real correction route prefills original public URL; no request submitted",
+    "relatedCards": "Three final desktop cards each461.22px, stretched with existing reveal wrappers",
+    "sourceEndSpacing": {
+      "desktopFooterGap": 96,
+      "phoneFooterGap": 64,
+      "authorTopGap": 56,
+      "articleBottomPadding": 0
+    },
+    "sharedHeader": "Actual640/667 landscape and768/1024/1280/1440 DOM geometry; settled640/667/1440 visual frames. All retained actions fit;320px retains existing menu-contained phone actions.",
+    "backToTop": "Hidden/inert while actual footer visible; active during long reading and returns scrollY0 with main focus",
+    "textSize": "Real reader prose19px to21.85px, then default restored"
+  },
+  "pdf": {
+    "apiAndWebsiteProxy": "Both200/application-pdf,727291bytes, identical SHA256 a23e0dfad00c01e71719268db6d37577c3e2a11115de12f11c31e741b0eb50af",
+    "nativeSavedDownload": "unverified; download event timed out, UI returned without alert"
+  },
+  "browserDiagnostics": [],
+  "temporaryViewportReset": true,
+  "limits": [
+    "Default archive articles are sampled; real corrected/retracted/research/report/editorial-preview variants still need current populated native acceptance. Query-string mock states never authorize or create those records.",
+    "Native print-preview and saved PDF acceptance are unverified; no print/save was submitted. Current print selectors were corrected in source only.",
+    "Earlier qualified frames precede the latest isolated spacing/footer changes; final follow-ups prove those specific changes, not a complete post-build rerun at every size.",
+    "No physical-device, complete assistive/browser/role/provider/current-source CI or staging acceptance. No external messages, original article/card/account edits or production changes."
+  ],
+  "productionChanged": false,
+  "stagingChanged": false,
+  "indexing": false
+}

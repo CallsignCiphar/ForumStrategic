@@ -1,3 +1,4 @@
+import './evidence-generation-cases.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
@@ -5,6 +6,7 @@ import {resolve,dirname,relative,isAbsolute} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
+import {verifyCurrentGeneration,verifyHistoricalGeneration} from '../tools/evidence-generations.mjs';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const docs=resolve(root,'docs/platform-v1');
 const json=name=>JSON.parse(readFileSync(resolve(docs,name),'utf8'));
@@ -53,10 +55,13 @@ test('reconciled functional modules cannot silently remove their release gates',
  }
 });
 
-test('critical journey claims retain their reviewed source, evidence and ancestor binding',()=>{
+test('critical journey claims retain historical integrity and mandatory current source/evidence binding',async()=>{
  const manifest=json('journey-evidence.json');assert.equal(manifest.schemaVersion,1);assert.equal(manifest.projectId,'psf');
  assert.deepEqual(manifest.journeys.map(j=>j.id).sort(),['administration.advertising-campaign', 'administration.analytics', 'administration.overview-export', 'identity.application-writing-sample', 'identity.card-verification', 'identity.invitation', 'identity.password-reset', 'identity.signup', 'operations.expired-email-review', 'operations.public-launch', 'publication.browse-and-sign-in', 'publication.coverage', 'publication.failure-recovery', 'publication.navigation', 'publication.policy-reading', 'publication.public-enquiry', 'research.prepare-submission']);
- for(const file of [...manifest.sourceFiles,...manifest.evidence]){evidenceExists(root,file.path);assert.equal(createHash('sha256').update(readFileSync(resolve(root,file.path))).digest('hex'),file.sha256,file.path);}
+ const historical=await verifyHistoricalGeneration(root);assert.equal(historical.files,534);
+ const active=JSON.parse(readFileSync(resolve(root,'docs/platform-november-2026/JOURNEY-CONTRACTS.json'),'utf8'));
+ await verifyCurrentGeneration(root,active,historical.currentFiles);
+ execFileSync('git',['merge-base','--is-ancestor',active.baseRevision,'HEAD'],{cwd:root,stdio:'pipe'});
  const digest=manifest.reviewedDigest;delete manifest.reviewedDigest;
  const canonical=value=>Array.isArray(value)?value.map(canonical):value&&typeof value==='object'?Object.fromEntries(Object.keys(value).sort().map(k=>[k,canonical(value[k])])):value;
  assert.equal(createHash('sha256').update(JSON.stringify(canonical(manifest))).digest('hex'),digest);

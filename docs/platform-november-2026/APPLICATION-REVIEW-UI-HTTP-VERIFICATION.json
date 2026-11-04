@@ -1,0 +1,49 @@
+{
+  "observedAt": "2026-11-04T21:58:27.974Z",
+  "passed": true,
+  "checks": 90,
+  "cases": [
+    {
+      "track": "photographer",
+      "model": "november_2026",
+      "status": 200,
+      "storedValuesPreserved": true
+    },
+    {
+      "track": "article",
+      "model": "november_2026",
+      "status": 200,
+      "storedValuesPreserved": true
+    },
+    {
+      "track": "research",
+      "model": "november_2026",
+      "status": 200,
+      "storedValuesPreserved": true
+    },
+    {
+      "track": "photographer",
+      "model": "legacy",
+      "status": 200,
+      "storedValuesPreserved": true
+    }
+  ],
+  "authority": "Actual optimized protected HTML, actual private API records and explicit disposable session/role fixtures; no prototype query authorization, fake API transport or real-user mutation",
+  "environment": "owned local loopback QA only; production build mode",
+  "verified": [
+    "Complete writer/research/photographer stored fields and links remain in semantic read-only markup",
+    "Photographer declarations/social cards and removed city/institution/identity fields reflect primary schema rather than illustrative prototype data",
+    "Historical malformed date cannot break the private page",
+    "Authenticated account/permission/module guards and noindex/private response are retained",
+    "Current status ignores query role/state; real feedback and exact availability are rendered",
+    "Original archive421/cards/CMS/module/globe fingerprints unchanged; all owned HTTP actors removed"
+  ],
+  "limits": [
+    "Native real password/MFA/source/responsive/keyboard proof has a separate receipt. These synthetic session fixtures are not browser enrollment or provider evidence.",
+    "Current-source CI/staging/production acceptance remains separate; indexing and production unchanged."
+  ],
+  "ownedFixturesCleaned": true,
+  "productionChanged": false,
+  "stagingChanged": false,
+  "indexing": false
+}

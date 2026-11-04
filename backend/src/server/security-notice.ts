@@ -3,7 +3,7 @@ import {db,schema} from "@/db/client";
 import {clientIp} from "./http";
 import {countryForIp} from "./geoip";
 type Tx=Parameters<Parameters<typeof db.transaction>[0]>[0];
-export type SecurityEvent="new_device"|"mfa_enabled"|"recovery_codes_changed";
+export type SecurityEvent="new_device"|"mfa_enabled"|"recovery_codes_changed"|"mfa_replaced";
 /** Only fixed, human-readable labels enter mail; raw user-agent strings are never interpolated. */
 export function browserDescription(raw:string|null){
  const ua=(raw||"").slice(0,300);
@@ -12,6 +12,7 @@ export function browserDescription(raw:string|null){
  return browser+(os?` on ${os}`:"");
 }
 const events={
+ mfa_replaced:{subject:"Your PSF authenticator was replaced",message:"A replacement authenticator was confirmed for your PSF account. Your previous authenticator and recovery codes no longer work. Other signed-in sessions and trusted-device credentials have been revoked. Save your new recovery codes; they are not included in this email."},
  new_device:{subject:"New browser sign-in to your PSF account",message:"Your PSF account was signed in from a browser we have not recognised for this account in the past 30 days. Clearing cookies or changing your account security can also cause this notice."},
  mfa_enabled:{subject:"Two-factor authentication was turned on",message:"Two-factor authentication was enabled for your PSF account. Other signed-in sessions have been ended. Keep the recovery codes from setup in a safe place; they are not included in this email."},
  recovery_codes_changed:{subject:"Your PSF recovery codes were replaced",message:"New two-factor recovery codes were generated for your PSF account. All previous recovery codes are now invalid. The new codes are not included in this email."},

@@ -1,0 +1,18 @@
+{
+  "observedAt": "2026-11-04T03:47:50.849Z",
+  "passed": true,
+  "environment": "owned optimized loopback QA API, NODE_ENV=production; no external CAPTCHA credentials",
+  "authority": "Actual public configuration and HTTP signup request with independent database comparison",
+  "verified": [
+    "Missing verification secret explicitly reported",
+    "Otherwise valid signup returns503 verification_unavailable",
+    "No session cookie issued",
+    "User count unchanged; no pending signup or email queued"
+  ],
+  "limits": [
+    "Unconfigured-provider refusal only; not successful real Cloudflare validation or native signup/Terms/password-entry acceptance"
+  ],
+  "productionChanged": false,
+  "stagingChanged": false,
+  "indexing": false
+}

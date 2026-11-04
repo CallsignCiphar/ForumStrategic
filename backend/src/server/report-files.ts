@@ -1,3 +1,5 @@
+import {isCurrentAuthoring,isEventReportCategory,REPORT_FILE_MAX_MB,REPORT_SUMMARY_MIN,REPORT_SUMMARY_MAX} from '../../../shared/authoring-rules';
+import {requireResearchEnabled} from "./research-module";
 import {docMediaRefs,docToBlocks,type RichNode} from '@/lib/richtext';
 import {mediaLookup} from './media';
 import {and,eq,isNull,sql} from 'drizzle-orm';
@@ -29,9 +31,10 @@ export async function canReadReportEdition(u:AuthUser,id:string){
 /** Every request resolves the currently live edition; working copies and old PDF URLs stay private. */
 export async function publicDocument(id:string,postId?:string){
  const record=sql`case when ${schema.posts.live} is not null then ${schema.posts.live}->'publication' else ${schema.posts.publication} end`;
- const rows=await db.select().from(schema.posts).where(and(eq(schema.posts.status,'published'),isNull(schema.posts.purgedAt),sql`${schema.posts.publishedAt} <= now()`,postId?eq(schema.posts.id,postId):undefined,sql`${record}->'files' @> ${JSON.stringify([{id}])}::jsonb`));
+ const rows=await db.select().from(schema.posts).where(and(eq(schema.posts.active,true),eq(schema.posts.status,'published'),isNull(schema.posts.deletedAt),isNull(schema.posts.purgedAt),sql`${schema.posts.publishedAt} <= now()`,postId?eq(schema.posts.id,postId):undefined,sql`${record}->'files' @> ${JSON.stringify([{id}])}::jsonb`));
  const [file]=rows.length?await db.select().from(schema.privateFiles).where(and(eq(schema.privateFiles.id,id),eq(schema.privateFiles.status,'ready'),isNull(schema.privateFiles.deletedAt))):[];
  if(!file||!file.storageKey||file.deleteAfter&&file.deleteAfter<=new Date()||!['report','research_manuscript','research_supplement'].includes(file.purpose))throw notFound();
+ if(file.purpose!=="report")await requireResearchEnabled();
  for(const p of rows){
   const record=p.live?.publication??p.publication;
   if(file.purpose==='report'&&record?.kind!=='report'||file.purpose!=='report'&&record?.kind!=='research')continue;
@@ -43,11 +46,13 @@ export async function publicDocument(id:string,postId?:string){
 }
 export async function reportReadiness(record:PublicationRecord,reader:Reader){
  const words=record.abstract.trim().split(/\s+/).filter(Boolean).length,out:string[]=[];
- if(words<100||words>400)out.push('The executive summary must contain 100 to 400 words.');
- if(record.takeaways.length<3||record.takeaways.length>7)out.push('Add 3 to 7 key findings.');
+ if(isCurrentAuthoring(record)?record.abstract.length<REPORT_SUMMARY_MIN||record.abstract.length>REPORT_SUMMARY_MAX:words<100||words>400)out.push(isCurrentAuthoring(record)?'The summary must contain 40–300 characters.':'The executive summary must contain 100–400 words.');
+ if(isCurrentAuthoring(record)?record.takeaways.length>5:record.takeaways.length<3||record.takeaways.length>7)out.push(isCurrentAuthoring(record)?'Include up to five optional takeaways.':'Add 3–7 key findings.');
+ if(isCurrentAuthoring(record)&&isEventReportCategory(record.category?.slug)&&(!record.eventDate||!record.eventCity?.trim()))out.push('Add the event date and city.');
  const report=record.files.find(f=>f.purpose==='report');
  const [file]=report?await reader.select().from(schema.privateFiles).where(eq(schema.privateFiles.id,report.id)).for('share'):[];
  if(!file||file.purpose!=='report'||file.status!=='ready'||!file.storageKey||file.deletedAt||file.mime!=='application/pdf'||!file.pageCount||file.deleteAfter&&file.deleteAfter<=new Date())out.push('Choose a complete report PDF that has passed its security check.');
+ if(isCurrentAuthoring(record)&&file&&file.bytes>REPORT_FILE_MAX_MB*1024*1024)out.push('Choose a report PDF no larger than 20 MB.');
  return out;
 }
 

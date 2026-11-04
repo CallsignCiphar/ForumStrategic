@@ -1,0 +1,9 @@
+{
+  "observedAt": "2026-11-03T23:23:22.705Z",
+  "passed": true,
+  "checks": 22,
+  "scope": "Existing ticker_click values restricted to current Home/Newsroom contexts and matching same-origin public newsroom links; no credentials/query/fragment or private data values. Live consent/delegation acceptance separate.",
+  "externalNetwork": false,
+  "productionChanged": false,
+  "stagingChanged": false
+}

@@ -11,4 +11,4 @@ const definitions=[
 export const AD_SLOTS=definitions.map(([key,name,location,page,dw,dh,mw,mh])=>({key,name,location,page,desktop:`${dw} × ${dh}`,mobile:mw?`${mw} × ${mh}`:"Not shown",desktopSize:[dw,dh] as readonly number[],mobileSize:mw?[mw,mh] as readonly number[]:null,maxBytes:key==="home_sponsor_carousel"?400*1024:300*1024,maxSlides:key==="home_sponsor_carousel"?5:1}));
 export const adSlot=(key:string)=>AD_SLOTS.find(s=>s.key===key);
 /** Owner O17: targeting is an explicit deployment choice, never silently inferred. */
-export const topicAdvertisingApproved=()=>process.env.ADS_TOPIC_TARGETING==="all_topics";
+export const topicAdvertisingApproved=(scope:'all'|'selected'='all')=>process.env.ADS_TOPIC_TARGETING==="contextual"||scope==='all'&&process.env.ADS_TOPIC_TARGETING==="all_topics";

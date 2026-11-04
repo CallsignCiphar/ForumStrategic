@@ -1,0 +1,18 @@
+{
+  "observedAt": "2026-11-03T23:27:43.652Z",
+  "passed": true,
+  "authority": "Actual native local Home link clicks with consent on and after Reject non-essential; read-only aggregate PostgreSQL observations",
+  "environment": "owned loopback QA only",
+  "verified": [
+    "Real native Home newsroom click records exactly one existing ticker_click after analytics consent",
+    "Repeating the same native link click after withdrawal records no additional ticker_click",
+    "Only Home/Newsroom context and strict same-origin100-character public slugs; no measurement-scope expansion",
+    "All421 original article and card fingerprints unchanged; no external provider enabled"
+  ],
+  "limits": [
+    "No real Google/external provider acceptance or production/staging measurement change."
+  ],
+  "productionChanged": false,
+  "stagingChanged": false,
+  "indexing": false
+}

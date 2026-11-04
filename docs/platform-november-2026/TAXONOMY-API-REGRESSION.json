@@ -1,0 +1,25 @@
+{
+  "observedAt": "2026-11-03T10:28:45.582Z",
+  "environment": "owned-loopback-QA",
+  "passed": true,
+  "checks": 185,
+  "archiveRowsUnchanged": 421,
+  "archiveChecksumUnchanged": true,
+  "coverage": [
+    "permission/MFA/CSRF",
+    "type, hierarchy, uniqueness, activation and artwork validation",
+    "real ClamAV clean/infected files and inert SVG-to-PNG conversion",
+    "metadata stripping and shared artwork deletion protection",
+    "all-sibling versioned reordering",
+    "parent/child URL aliases and 301 query retention",
+    "inactive categories retain published pages and disappear from navigation/forms/slots",
+    "merge previews reject stale content and destination edits",
+    "concurrent changes are version guarded",
+    "canonical classification leaves original post rows/dates/text unchanged",
+    "dynamic report/research categories and featured slots",
+    "80-character slugs, canonical contributor drafts and staff queue filters",
+    "newsroom-only inactive categories remain readable",
+    "retained manuscript/revision data and deletion guards",
+    "empty deletion reserves URLs and responds 410/noindex"
+  ]
+}

@@ -1,3 +1,5 @@
+import {validateArticleLabel} from "@/server/content-labels";
+import {AUTHORING_MODEL,isCurrentAuthoring} from '../../../../../../../../../shared/authoring-rules';
 import { and,eq,isNull } from "drizzle-orm";
 import { z } from "zod";
 import { db,schema } from "@/db/client";
@@ -10,7 +12,7 @@ import { canSubmitType,SUBMISSION_TYPES } from "@/server/workflow";
 import { pinImageDocument,pinDetailsImages } from "@/server/media";
 import { audit } from "@/server/audit";
 const Input=z.object({editRevision:z.number().int().positive()});
-const Snapshot=z.object({type:z.enum(SUBMISSION_TYPES),title:z.string().min(1).max(220),abstract:z.string().max(5000),areaTopic:z.string().max(80),areaSub:z.string().max(80).nullable(),keywords:z.array(z.string().max(40)).max(10),details:SubmissionDetails});
+const Snapshot=z.object({type:z.string().trim().min(2).max(40),title:z.string().min(1).max(220),abstract:z.string().max(5000),areaTopic:z.string().max(80),areaSub:z.string().max(80).nullable(),keywords:z.array(z.string().max(40)).max(10),details:SubmissionDetails});
 export const POST=api<{id:string;version:string}>(async(req,{params})=>{
  const actor=await requireUser(req,"submission.own"),id=z.uuid().parse(params.id),version=z.coerce.number().int().positive().parse(params.version),input=await body(req,Input);
  const result=await db.transaction(async tx=>{
@@ -22,7 +24,9 @@ export const POST=api<{id:string;version:string}>(async(req,{params})=>{
   const [old]=await tx.select().from(schema.submissionVersions).where(and(eq(schema.submissionVersions.submissionId,id),eq(schema.submissionVersions.version,version)));
   if(!old||version>=s.currentVersion)throw notFound("Choose an earlier saved version.");
   const metadata=Snapshot.parse(old.metadata||snapshotMetadata(s));if(!canSubmitType(u,metadata.type))throw forbidden();
+  await validateArticleLabel(metadata.type,tx,s.type);
   if(s.status!=="draft"&&metadata.type!==s.type)throw conflict("A revision cannot change its submission type.");
+  if(isCurrentAuthoring(s.details))metadata.details.authoringModel=AUTHORING_MODEL;else delete metadata.details.authoringModel;
   metadata.details=await pinDetailsImages(metadata.details,old.frozenAt||old.createdAt,tx);
   const rich=old.doc?parseDocument(await pinImageDocument(old.doc,old.frozenAt||old.createdAt,tx)):null;await validateSubmissionMedia(u.id,rich?.doc,metadata.details,tx,{doc:rich?.doc,details:metadata.details,type:metadata.type},metadata.type);
   const next={...s,...metadata,currentVersion:s.currentVersion+1,editRevision:s.editRevision+1};

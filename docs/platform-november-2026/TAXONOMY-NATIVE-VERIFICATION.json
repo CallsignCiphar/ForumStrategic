@@ -1,0 +1,53 @@
+{
+  "observedAt": "2026-11-03T11:04:52.822276Z",
+  "environment": "owned-loopback-QA",
+  "status": "verified-local-scoped",
+  "source": "PM supplied frontend b7aae12a635004f3c5317d60d24509384bb4bf3a",
+  "viewports": [
+    {
+      "width": 375,
+      "height": 844
+    },
+    {
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "width": 1440,
+      "height": 1000
+    }
+  ],
+  "verified": [
+    "Supplied taxonomy list/editor composition; one column at phone/tablet, two columns on desktop; no document overflow",
+    "Real native label creation, generated slug and retained saved values on an owned inactive fixture",
+    "Unsaved category switching and section navigation are guarded; Keep editing retains entered text; Escape restores the trigger; confirmed discard loads the selected saved record",
+    "Mobile selection focuses the editor and uses the measured64px topbar offset once; Back to categories preserves edits",
+    "Every taxonomy ordering control is44\u00d744px or larger; Save/Cancel48px; phone actions remain above the fixed Admin shortcuts",
+    "Actual four topic heroes and eighteen topic/subtopic icons are loaded; required artwork and description labels follow the supplied form order",
+    "Topic hero composition and44px selected/unselected chips checked at all three widths",
+    "Tablet utility bar shows one bounded newsroom link; desktop shows two separated links with no overlapping location text",
+    "All18 managed icons load in the desktop topics menu; Escape closes it and restores its trigger",
+    "Native Air subtopic navigation reaches its actual public route/title"
+  ],
+  "privateScreenshots": [
+    "taxonomy-topics-desktop-1440-final.jpg",
+    "taxonomy-topic-editor-tablet-768-final.jpg",
+    "taxonomy-topic-editor-phone-375-final.jpg",
+    "taxonomy-topic-footer-phone-375.jpg",
+    "taxonomy-labels-desktop-1440.jpg",
+    "taxonomy-new-label-phone-375.jpg",
+    "topic-defence-phone-375-fixed.jpg",
+    "topic-defence-tablet-768-fixed.jpg",
+    "topic-defence-desktop-1440.jpg",
+    "topics-menu-desktop-1440.jpg"
+  ],
+  "limits": [
+    "Screenshots are private outside Git and are not supplied in chat.",
+    "Native taxonomy error/empty/reorder/merge variants and every source screen remain pending; the actual API regression covers these category guards separately.",
+    "Local public article files currently come from the curated corpus; SQL preserves421 archive rows. Full public-archive file coverage remains to be restored/copied before complete browsing acceptance.",
+    "Earlier disposable non-taxonomy media bytes were lost with the temporary runtime; fresh owned fixture uploads and broader native flows remain pending.",
+    "Optimized builds, current-source CI, staging deployment and full release acceptance remain pending."
+  ],
+  "productionChanged": false,
+  "stagingChanged": false
+}

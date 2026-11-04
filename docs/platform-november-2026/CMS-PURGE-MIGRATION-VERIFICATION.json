@@ -1,0 +1,135 @@
+{
+  "observedAt": "2026-11-03T19:53:28.057Z",
+  "passed": true,
+  "environment": "owned loopback QA only",
+  "ownerApproval": "Explicit scoped custom-page purge approval received4November2026",
+  "migration": "0083_cms_custom_page_purge",
+  "migrationSha256": "558a8b4bf926a3a2e9f4f39103b52edb1e34dce37a4dbbeb8fce7c4b2c1c7aba",
+  "backup": {
+    "bytes": 1676063,
+    "sha256": "26e5aac054a2db289e114e9bbf8f05a81e5c898d9c436c9cc374afa1ce857681",
+    "private": true,
+    "catalogueValidated": true
+  },
+  "rollbackConstraintCases": 14,
+  "appliedTwice": true,
+  "protectedTables": {
+    "posts": {
+      "count": 422,
+      "allColumnsUnchanged": true
+    },
+    "post_revisions": {
+      "count": 0,
+      "allColumnsUnchanged": true
+    },
+    "submissions": {
+      "count": 3,
+      "allColumnsUnchanged": true
+    },
+    "submission_versions": {
+      "count": 6,
+      "allColumnsUnchanged": true
+    },
+    "id_cards": {
+      "count": 1,
+      "allColumnsUnchanged": true
+    },
+    "users": {
+      "count": 7,
+      "allColumnsUnchanged": true
+    },
+    "profiles": {
+      "count": 6,
+      "allColumnsUnchanged": true
+    },
+    "user_roles": {
+      "count": 2,
+      "allColumnsUnchanged": true
+    },
+    "platform_roles": {
+      "count": 9,
+      "allColumnsUnchanged": true
+    },
+    "platform_role_grants": {
+      "count": 1,
+      "allColumnsUnchanged": true
+    },
+    "media": {
+      "count": 26,
+      "allColumnsUnchanged": true
+    },
+    "private_files": {
+      "count": 1,
+      "allColumnsUnchanged": true
+    },
+    "content_locations": {
+      "count": 0,
+      "allColumnsUnchanged": true
+    },
+    "report_numbers": {
+      "count": 19,
+      "allColumnsUnchanged": true
+    },
+    "platform_settings": {
+      "count": 1,
+      "allColumnsUnchanged": true
+    },
+    "taxonomy_categories": {
+      "count": 46,
+      "allColumnsUnchanged": true
+    },
+    "taxonomy_aliases": {
+      "count": 47,
+      "allColumnsUnchanged": true
+    },
+    "email_outbox": {
+      "count": 106,
+      "allColumnsUnchanged": true
+    },
+    "newsletter_subscribers": {
+      "count": 0,
+      "allColumnsUnchanged": true
+    },
+    "videos": {
+      "count": 0,
+      "allColumnsUnchanged": true
+    },
+    "video_sync": {
+      "count": 0,
+      "allColumnsUnchanged": true
+    },
+    "site_pages": {
+      "count": 2,
+      "allColumnsUnchanged": true
+    },
+    "site_page_revisions": {
+      "count": 1,
+      "allColumnsUnchanged": true
+    },
+    "site_page_media": {
+      "count": 3,
+      "allColumnsUnchanged": true
+    }
+  },
+  "privileges": {
+    "revision_update": false,
+    "revision_delete": false,
+    "audit_update": false,
+    "audit_delete": false
+  },
+  "function": {
+    "security_definer": true,
+    "owner": "psf_owner",
+    "config": [
+      "search_path=pg_catalog, public"
+    ],
+    "app_execute": true,
+    "public_execute": false
+  },
+  "productionChanged": false,
+  "stagingChanged": false,
+  "limits": [
+    "API/fresh-proof/CSRF/current-revocation and native confirmation acceptance still pending",
+    "No ordinary revision/audit mutation grant; no production or staging application"
+  ]
+}

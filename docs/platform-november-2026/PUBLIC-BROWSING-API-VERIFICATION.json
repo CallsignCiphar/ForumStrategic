@@ -1,0 +1,18 @@
+{
+  "authority": "Actual isolated HTTP feeds, calendar boundary fixtures and unchanged database fingerprints",
+  "observedAt": "2026-11-03T10:49:17.475Z",
+  "environment": "separate-loopback-QA",
+  "passed": true,
+  "checks": 40,
+  "verified": [
+    "PKT midnight/inclusive custom and preset ranges, leap-day/invalid/incomplete/reversed dates",
+    "Published-only newsroom data, breaking filter and preserved pinned ordering",
+    "Unfiltered newest-first videos, editorial pins, duplicate-free pagination and hidden/unavailable/stale/future exclusions",
+    "Retired aggregate corrections API with original article/card rows unchanged"
+  ],
+  "limits": [
+    "Native responsive layouts/player consent, exact-source CI, optimized builds and staging acceptance pending"
+  ],
+  "productionChanged": false,
+  "stagingChanged": false
+}

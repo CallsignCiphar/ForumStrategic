@@ -1,0 +1,7 @@
+{
+  "observedAt": "2026-11-03T13:35:13.803Z",
+  "passed": true,
+  "checks": 31,
+  "scope": "Pure public share links, exactly three external destinations, fixed channel tags, incoming query/fragment/credential exclusion",
+  "externalNetwork": false
+}

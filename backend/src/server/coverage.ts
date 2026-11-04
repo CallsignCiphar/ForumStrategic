@@ -1,3 +1,4 @@
+import {researchEnabled} from "./research-module";
 import {createHash} from "node:crypto";
 import {and,eq,isNull,lte,or,sql} from "drizzle-orm";
 import type {CoverageData,CoverageFilters,CoverageHeadline,CoverageItem,CoverageKind,CoverageLocation,CoveragePoint,Paginated} from "@psf/contracts";
@@ -19,8 +20,10 @@ function date(value:string,field:string){
 export async function coverageFilters(p:URLSearchParams,now=new Date()){
  const range=p.get("range")||(p.has("from")||p.has("to")?"custom":"90");
  if(!["7","30","90","365","all","custom"].includes(range))throw bad("Choose a valid publication period.","range");
- const types=[...new Set(p.has("types")?(p.get("types")||"").split(",").filter(Boolean).map(t=>t==="news"?"newsroom":t):COVERAGE_KINDS)] as CoverageKind[];
+ const researchOn=await researchEnabled();
+ let types=[...new Set(p.has("types")?(p.get("types")||"").split(",").filter(Boolean).map(t=>t==="news"?"newsroom":t):COVERAGE_KINDS)] as CoverageKind[];
  if(types.some(t=>!COVERAGE_KINDS.includes(t)))throw bad("Choose valid content types.","types");
+ if(!researchOn)types=types.filter(type=>type!=="research");
  const taxonomy=await taxonomySnapshot(),rawTopic=p.get("topic")||"",rawSub=p.get("subtopic")||"",region=p.get("region")||"",country=(p.get("country")||"").toUpperCase();
  const parent=taxonomy.resolve("/topics/"+rawTopic),child=rawSub?taxonomy.resolve("/topics/"+rawTopic+"/"+rawSub):null;
  if(rawTopic&&!parent)throw bad("Choose a valid topic.","topic");
@@ -47,12 +50,12 @@ async function collect(p:URLSearchParams){
   db.select({link:schema.contentLocations,location:schema.locations,postId:schema.posts.id,slug:schema.posts.slug}).from(schema.contentLocations)
    .innerJoin(schema.locations,eq(schema.locations.id,schema.contentLocations.locationId))
    .innerJoin(schema.posts,eq(schema.posts.slug,schema.contentLocations.contentSlug))
-   .where(and(eq(schema.contentLocations.confirmed,true),eq(schema.locations.active,true),eq(schema.posts.status,"published"),isNull(schema.posts.retraction),lte(schema.posts.publishedAt,now))),
+   .where(and(eq(schema.contentLocations.confirmed,true),eq(schema.locations.active,true),eq(schema.posts.status,"published"),eq(schema.posts.active,true),isNull(schema.posts.deletedAt),isNull(schema.posts.purgedAt),isNull(schema.posts.retraction),lte(schema.posts.publishedAt,now))),
   db.select({postId:schema.submissions.publishedPostId}).from(schema.submissions).where(eq(schema.submissions.status,"published")),
   filters.types.includes("newsroom")?db.select({post:schema.newsroomPosts,location:schema.locations}).from(schema.newsroomPosts)
    .innerJoin(schema.locations,eq(schema.locations.id,schema.newsroomPosts.locationId))
    .leftJoin(schema.users,eq(schema.users.id,schema.newsroomPosts.createdBy))
-   .where(and(eq(schema.newsroomPosts.status,"published"),isNull(schema.newsroomPosts.deletedAt),lte(schema.newsroomPosts.publishedAt,now),eq(schema.locations.active,true),or(isNull(schema.newsroomPosts.expiresAt),sql`${schema.newsroomPosts.expiresAt} > ${now}`),or(isNull(schema.newsroomPosts.createdBy),sql`${schema.users.status} <> 'banned'`))):Promise.resolve([]),
+   .where(and(eq(schema.newsroomPosts.status,"published"),eq(schema.newsroomPosts.active,true),isNull(schema.newsroomPosts.purgedAt),isNull(schema.newsroomPosts.deletedAt),lte(schema.newsroomPosts.publishedAt,now),eq(schema.locations.active,true),or(isNull(schema.newsroomPosts.expiresAt),sql`${schema.newsroomPosts.expiresAt} > ${now}`),or(isNull(schema.newsroomPosts.createdBy),sql`${schema.users.status} <> 'banned'`))):Promise.resolve([]),
  ]);
  const papers=new Set(research.map(r=>r.postId)),bySlug=new Map(allArticles().map(a=>[a.slug,a])),articles=new Map<string,CoverageItem>();
  for(const {link,location,postId,slug} of linked){

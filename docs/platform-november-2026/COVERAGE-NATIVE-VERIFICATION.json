@@ -1,0 +1,157 @@
+{
+  "observedAt": "2026-11-04T00:30:25.180Z",
+  "passed": true,
+  "authority": "Actual native optimized local map, filters, search, history, module and responsive interactions",
+  "environment": "owned loopback QA only",
+  "verified": [
+    "Supplied mint PageHero with real CMS text/image overrides, horizontal quick controls and a separate desktop country-details panel; retained supported full filters, status layer, accessible list, links and disclaimer.",
+    "Desktop checkbox changes immediately remove/restore coverage, keep the popover and focus, Clear correctly shows None selected/zero coverage, and Reset restores defaults.",
+    "Phone custom PKT dates apply after valid entry without an Apply action; bottom Done and full filter controls fit bounded dialogs.",
+    "Real country search supports matching/no-result states, Arrow navigation, Enter selection, Escape return without reopening and actual published location content.",
+    "Pause preserves an explored North America camera; filters, view round-trip and phone/tablet/desktop resizing retain the paused camera.",
+    "Native module-on/off checks cover full/quick research controls, location tabs and server-rendered header/footer. Exact original module row restored; 421 archive/card fingerprints unchanged.",
+    "Corrected Next 16 native history integration preserves selected country, view, layers, shareable URL and exact paused camera through a real module-triggered server refresh.",
+    "Desktop/tablet/phone details, Tab wrapping, Escape and focus restoration; viewport changes restore visible controls in both breakpoint directions.",
+    "Actual fullscreen action/Exit labels and map geometry verified; normal 650px map becomes968px in1000px fullscreen and returns to650px.",
+    "320px shared public header and mobile menu now fit without page overflow; 48px phone filter actions and fullscreen control retain accessible names.",
+    "Seventeen existing queue/redirect/PKT/dependency-filter/date/freshness/frame regressions pass."
+  ],
+  "observations": {
+    "observedAt": "2026-11-04T00:30:14.363Z",
+    "historyRefreshPreserved": true,
+    "historyFields": [
+      "selected location",
+      "view",
+      "layers",
+      "filter query",
+      "paused camera"
+    ],
+    "rotationActionSemantics": true,
+    "pausedNorthAmerica": {
+      "before": {
+        "latitude": "42.0000",
+        "longitude": "230.0000",
+        "zoom": "1.0000"
+      },
+      "after": {
+        "latitude": "42.0000",
+        "longitude": "230.0000",
+        "zoom": "1.0000"
+      }
+    },
+    "viewports": [
+      {
+        "width": 1440,
+        "height": 1000,
+        "pageWidth": 1440,
+        "mapWidth": 797.328125,
+        "mapHeight": 650
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "pageWidth": 768,
+        "mapWidth": 704,
+        "mapHeight": 665.59375
+      },
+      {
+        "width": 375,
+        "height": 844,
+        "pageWidth": 375,
+        "mapWidth": 343,
+        "mapHeight": 506.3984375
+      },
+      {
+        "width": 320,
+        "height": 568,
+        "pageWidth": 320
+      }
+    ],
+    "dialogs": {
+      "filter768": {
+        "width": 560,
+        "height": 992
+      },
+      "brief768": {
+        "width": 744,
+        "height": 720
+      },
+      "brief375": {
+        "width": 351,
+        "height": 720
+      },
+      "filter320": {
+        "width": 288,
+        "height": 536,
+        "doneHeight": 48,
+        "doneBottom": 535
+      }
+    },
+    "fullscreen": {
+      "normalMapHeight": 650,
+      "fullscreenMapHeight": 968,
+      "viewportHeight": 1000,
+      "exitActionObserved": true
+    },
+    "browserLogs": {
+      "since": "2026-11-04T00:26:09.539Z",
+      "errors": 0,
+      "warnings": 0
+    }
+  },
+  "privateScreens": [
+    {
+      "file": "coverage-final-hero-1440.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "coverage-final-map-1440.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "coverage-final-filter-768.png",
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "file": "coverage-final-brief-768.png",
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "file": "coverage-final-map-375.png",
+      "width": 375,
+      "height": 844
+    },
+    {
+      "file": "coverage-final-brief-375.png",
+      "width": 375,
+      "height": 844
+    },
+    {
+      "file": "coverage-final-filter-320.png",
+      "width": 320,
+      "height": 568
+    },
+    {
+      "file": "public-header-final-320.png",
+      "width": 320,
+      "height": 568
+    }
+  ],
+  "supportingEvidence": [
+    "COVERAGE-PUBLISH-LIFECYCLE.json",
+    "BUILD-CONSISTENCY.json",
+    "PUBLIC-PAYLOAD-VERIFICATION.json"
+  ],
+  "limits": [
+    "Scoped local source and interaction samples only; not all source/state/status/loading/error/role variants, full assistive-technology/cross-browser/zoom or browser Lighthouse acceptance.",
+    "The actual publish/correct/unpublish52-check lifecycle and native Home-to-country checkpoint are separately dated in COVERAGE-PUBLISH-LIFECYCLE.json.",
+    "No new geometry, editorial status, permission, analytics scope or production/staging change."
+  ],
+  "productionChanged": false,
+  "stagingChanged": false,
+  "indexing": false
+}

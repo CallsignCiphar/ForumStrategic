@@ -12,3 +12,9 @@ test('Private, token, asset and nested paths never use public custom-page lookup
  for(const value of ['/','/api','/v1','/portal','/admin','/sign-in','/join','/verify','/verify-email','/set-password','/account-export','/publication-preview','/maintenance','/brand','/_next','/search','/gallery','/favicon.ico','/feed.xml','/robots.txt','/topics/defence','/articles/known-slug','/verify/opaque-card-token','/portal/account'])assert.equal(customPageCandidate(value),null,value);
  for(const value of ['valid-page','z','page-2026','not_a_slug','Page','bad--slug'])assert.equal(customPageCandidate('/'+value),value);
 });
+
+test('Registered root share-image metadata never becomes a custom CMS document',async()=>{
+ const root=path.resolve('frontend/src/app'),files=await fs.readdir(root);let count=0;
+ for(const file of files){const match=file.match(/^(opengraph-image|twitter-image)\.(?:tsx?|jsx?|png|jpe?g|gif)$/);if(match){assert.equal(customPageCandidate('/'+match[1]),null,'Metadata route '+file);count++;}}
+ assert.ok(count>=1,'Actual root share-image route inspected');
+});

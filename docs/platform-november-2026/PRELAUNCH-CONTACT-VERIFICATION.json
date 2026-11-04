@@ -32,5 +32,32 @@
   "scope": "Owned local optimized render/browser regression only. Existing draft-preview form submission remains disabled in this local configuration; no live provider or email acceptance is claimed. All remote acceptance remains separate.",
   "productionChanged": false,
   "stagingChanged": false,
-  "indexing": false
+  "indexing": false,
+  "metadataRouting": {
+    "observedAt": "2026-11-04T23:49:35.945211+00:00",
+    "before": {
+      "rootImageStatus": 503,
+      "contentType": "text/html",
+      "reservedCmsCreationStatus": 201,
+      "syntheticCollisionImmediatelyRemoved": true,
+      "newMetadataFileInventoryTest": "failed"
+    },
+    "after": {
+      "rootImageStatus": 200,
+      "rootImageBytes": 23773,
+      "privacyImageStatus": 200,
+      "peerReviewImageStatus": 200,
+      "contentType": "image/jpeg",
+      "reservedCmsCreationStatus": 409,
+      "essentialPages200": 14,
+      "closedApiDenials503": 4,
+      "newMetadataFileInventoryTest": "passed"
+    },
+    "preservation": {
+      "originalTables": 33,
+      "exactOriginalLaunchRestored": true,
+      "ownedActorRemoved": true,
+      "allFingerprintsUnchanged": true
+    }
+  }
 }

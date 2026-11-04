@@ -54,6 +54,7 @@ try{
  for(const endpoint of ['/admin/users','/admin/roles','/admin/settings/operations','/admin/settings/email/delivery','/admin/inbox','/admin/activity-logs','/admin/ads/campaigns','/admin/overview/export?section=traffic']){
   await request(endpoint,401);await request(endpoint,403,reader.token);await request(endpoint,403,noMfa.token);
  }
+ await request('/admin/cms/pages',409,superUser.token,'POST',{template:'SECTIONS',title:'Reserved metadata URL',slug:'opengraph-image',reason:'CI verifies registered metadata routes cannot be shadowed by CMS pages.'});
  const overviewCsv=await request('/admin/overview/export?section=traffic',200,superUser.token);assert.ok((overviewCsv.headers.get('content-type')||'').includes('text/csv'));assert.ok((await overviewCsv.text()).includes('Daily unique visitors'));checks+=2;
  await request('/admin/overview/export?section=cities&format=png',400,superUser.token);
  const roles=await (await request('/admin/roles',200,superUser.token)).json();assert.equal(roles.permissions.length,77);assert.deepEqual([...roles.permissions].sort(),[...PLATFORM_PERMISSIONS].sort());checks++;

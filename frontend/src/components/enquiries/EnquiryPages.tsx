@@ -32,7 +32,7 @@ export async function ContactPage({options,reason=""}:{options:FormOptions;reaso
      <div className="contact-privacy"><ShieldCheck size={24} aria-hidden/><h2>Your details</h2><p>Read how PSF handles enquiry information in our <Link href="/privacy">Privacy Policy</Link>.</p></div>
     </aside>
    </section>
-   <OfficialContactChannels/>
+   {configuration?.launch.mode!=='coming_soon'&&<OfficialContactChannels/>}
   </div>
  </>;
 }

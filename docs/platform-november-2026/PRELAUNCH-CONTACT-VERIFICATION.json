@@ -1,0 +1,36 @@
+{
+  "observedAt": "2026-11-04T23:36:31.817894+00:00",
+  "passed": true,
+  "before": {
+    "optimizedContactStatus": 500,
+    "socialStatus": 503,
+    "inboxOptionsStatus": 200,
+    "actualServerErrorPath": "/v1/social"
+  },
+  "after": {
+    "optimizedContactStatus": 200,
+    "socialStatus": 503,
+    "essentialDocumentPages": 9,
+    "browserAssertions": 24,
+    "browserWidths": [
+      375,
+      1440
+    ],
+    "launchModes": [
+      "coming_soon",
+      "open"
+    ],
+    "unhandledBrowserErrors": 0,
+    "horizontalOverflow": false
+  },
+  "preservation": {
+    "originalTables": 33,
+    "allFingerprintsUnchanged": true,
+    "disposableActorRemoved": true,
+    "exactOriginalLaunchRowRestored": true
+  },
+  "scope": "Owned local optimized render/browser regression only. Existing draft-preview form submission remains disabled in this local configuration; no live provider or email acceptance is claimed. All remote acceptance remains separate.",
+  "productionChanged": false,
+  "stagingChanged": false,
+  "indexing": false
+}

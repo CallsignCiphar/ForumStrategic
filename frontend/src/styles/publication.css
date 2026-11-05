@@ -16,7 +16,7 @@
 .share-popover li>a{display:flex;align-items:center;gap:8px;min-height:44px;border:1px solid var(--line);padding:8px 12px;border-radius:var(--radius-sm);text-decoration:none;font-size:14px}
 .share-popover li>a:hover{border-color:var(--green-700);background:var(--green-50)}.share-popover-actions{display:flex;gap:12px;flex-wrap:wrap}.share-popover-actions .copy-link{flex:1;min-width:0}.share-popover-actions .share-btn{width:100%}
 .share-close{width:100%;margin:0}
-@media(max-width:767px){.publication-filters{padding:16px;gap:16px}.publication-filters>label{flex:1;min-width:100%!important}.share-popover{margin:auto 16px calc(16px + env(safe-area-inset-bottom,0px));max-height:calc(100dvh - 48px)}}
+@media(max-width:767px){.publication-filters{padding:16px;gap:16px}.publication-filters:not(.newsroom-public-filters)>label{flex:1;min-width:100%!important}.share-popover{margin:auto 16px calc(16px + env(safe-area-inset-bottom,0px));max-height:calc(100dvh - 48px)}}
 
 .citation-popover label{display:grid;gap:8px;font-size:14px}.citation-popover select,.citation-popover textarea{width:100%;padding:10px 12px;border:1px solid var(--ink-400);border-radius:var(--radius-sm);background:white;font-size:16px;min-height:44px}.citation-popover textarea{font:400 14px/1.6 var(--sans);resize:vertical;margin-block:16px 0}.provenance{margin-top:32px;padding-top:24px;border-top:1px solid var(--line)}
 

@@ -2562,6 +2562,7 @@
       "docs/platform-november-2026/INVITATIONS-API-REGRESSION.json",
       "docs/platform-november-2026/INVITATIONS-NATIVE-VERIFICATION.json",
       "docs/platform-november-2026/JOURNEY-ROUTE-VERIFICATION.json",
+      "docs/platform-november-2026/LAUNCH-READINESS-FOLLOWUP-2026-11-06.json",
       "docs/platform-november-2026/LEGACY-EVIDENCE-GATE-OBSERVATION.json",
       "docs/platform-november-2026/LOCAL-QA-RECOVERY.md",
       "docs/platform-november-2026/LOCAL-TEST-SUITE-VERIFICATION.json",
@@ -2592,6 +2593,7 @@
       "docs/platform-november-2026/PORTAL-OVERVIEW-NATIVE-VERIFICATION.json",
       "docs/platform-november-2026/PRECHANGE-BACKUP.json",
       "docs/platform-november-2026/PRELAUNCH-CONTACT-VERIFICATION.json",
+      "docs/platform-november-2026/PRODUCTION-PROMOTION-CHECKLIST-2026-11-06.md",
       "docs/platform-november-2026/PROFILE-API-VERIFICATION.json",
       "docs/platform-november-2026/PROVIDER-API-VERIFICATION.json",
       "docs/platform-november-2026/PROVIDER-CONTRACT.md",
@@ -3644,7 +3646,7 @@
       "tools/generate-email-template.mjs",
       "tools/november-evidence.mjs"
     ],
-    "sourceDigest": "22963dd00b211fa971e61eb04fec3271e091bd9d3fe6c9239f3c9bbabea37c5e",
-    "reviewedDigest": "fef71232eb9993afb889f1ed99bbdb26bf80c2d9babc18ede52835bc2bc02100"
+    "sourceDigest": "5a2fa8dcd3f5aa7e423b7da75883c4fa8732a66e1184e5f2c9bf10d70adc7a14",
+    "reviewedDigest": "1599afa0cf08cc0ccda3681f094300c016fd062867ecdeb4d54f174ac72f2f87"
   }
 }

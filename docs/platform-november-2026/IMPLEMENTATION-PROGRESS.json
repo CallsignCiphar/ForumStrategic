@@ -1158,7 +1158,7 @@
     "stagingDeployment": "8d9d76c deployed in API\u2192Portal\u2192CMS\u2192website order; all healthy; configuration/original data preserved; temporary task adapters/permits and test containers/credential input removed.",
     "productionPreservation": "Final read-only comparison passes: main07aeb9a Coming soon,421 articles,17 cards, credentials/MFA/roles/settings/migrations and encrypted env fingerprints unchanged; public noindex/Disallow-all confirmed."
   },
-  "updatedAt": "2026-11-05T04:09:28.706333+00:00",
+  "updatedAt": "2026-11-05T19:25:14.220976+00:00",
   "presentation": {
     "status": "in_progress",
     "sourceRef": "b7aae12a635004f3c5317d60d24509384bb4bf3a",
@@ -1172,7 +1172,7 @@
       "Phone screenshot found inherited dark hero title; explicit contrast and surface-heading inheritance corrected.",
       "Removed invalid/unregistered home ad slot."
     ],
-    "acceptance": "Pending fresh desktop/phone screenshots, keyboard/mobile-menu checks and full route/feature parity.",
+    "acceptance": "111/112 source screens have qualified browser evidence under the existing release;6November adds fresh public two-engine, research-on/off Firefox and real populated gallery checks. Complete161-state/native/provider/device and current follow-up staging acceptance remain separate.",
     "publicFailureRecovery": {
       "status": "partial-local-scoped",
       "contract": "PUBLIC-STATE-CONTRACT.md",
@@ -1292,5 +1292,14 @@
     ]
   },
   "currentReleaseEvidence": "STAGING-ROLLOUT-2026-11-05.json",
-  "checkpointReconciliation": "Earlier per-requirement local constraints retain their dated scope. Current exact-source staging acceptance is in STAGING-ROLLOUT-2026-11-05.json; no whole-source/provider/production approval is inferred."
+  "checkpointReconciliation": "Earlier per-requirement local constraints retain their dated scope. Current exact-source staging acceptance is in STAGING-ROLLOUT-2026-11-05.json; no whole-source/provider/production approval is inferred.",
+  "currentWorkEvidence": "LAUNCH-READINESS-FOLLOWUP-2026-11-06.json",
+  "implementationStatusInterpretation": "All37 change areas have resolvable implementation/test evidence. Existing partial statuses retain incomplete acceptance scope; they are not a declaration that every state/provider/production journey is finished.",
+  "followupAcceptance": {
+    "status": "locally_verified_ci_and_staging_pending",
+    "sourceBaseRevision": "359df930c2ba3f4082c21158c0c3a384f65b22b2",
+    "evidence": "LAUNCH-READINESS-FOLLOWUP-2026-11-06.json",
+    "productionChanged": false,
+    "indexing": false
+  }
 }

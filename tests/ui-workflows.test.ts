@@ -138,3 +138,48 @@ test('analytics date ranges have deterministic text across ICU engines and calen
  assert.equal(formatDateRange('2026-02-30','2026-03-01'),'2026-02-30 – 2026-03-01');
  assert.equal(formatDateRange('invalid','2026-03-01'),'invalid – 2026-03-01');
 });
+
+
+// A research-enabled dashboard must remain a valid definition list for screen readers.
+import {createRequire} from 'node:module';
+import {ReviewerSummary} from '../frontend/src/components/workspace/ReviewerSummary';
+import type {PortalReviewSummary} from '../backend/contracts/src/index';
+const reviewerReact=createRequire(import.meta.url)('../frontend/node_modules/react');
+const reviewerRenderer=createRequire(import.meta.url)('../frontend/node_modules/react-dom/server');
+test('reviewer summary keeps explanatory notes inside the metric definition',()=>{
+ const base:PortalReviewSummary={assigned:12,pending:3,invitations:2,accepted:1,completed:9,completionDays:null,completionSamples:0,dueThisWeek:1,period:{from:'2026-11-02',to:'2026-11-09',timezone:'Asia/Karachi'},pipeline:{submitted:0,screening:0,under_review:0,changes_requested:0,awaiting_approval:0,published:0},activity:[]};
+ const jsxGlobal=globalThis as typeof globalThis & {React?:typeof reviewerReact},previousReact=jsxGlobal.React;jsxGlobal.React=reviewerReact;
+ try{
+ for(const timing of [{completionDays:null,completionSamples:0},{completionDays:0,completionSamples:1},{completionDays:1.5,completionSamples:2}]){
+  const data={...base,...timing},element=ReviewerSummary({data});
+  const list=reviewerReact.Children.toArray(element.props.children).find((node:any)=>node.type==='dl');
+  assert.ok(list,'Review metrics retain a semantic definition list');
+  const groups=reviewerReact.Children.toArray(list.props.children);assert.equal(groups.length,5);
+  for(const group of groups){
+   const children=reviewerReact.Children.toArray(group.props.children);
+   assert.deepEqual(children.map((node:any)=>node.type),['dt','dd'],'Each metric contains only its term and definition; explanatory notes belong inside the definition');
+   assert.equal(reviewerReact.Children.toArray(children[1].props.children).filter((node:any)=>node.type==='small').length,1,'Each explanatory note is associated with its metric value');
+  }
+  const html=reviewerRenderer.renderToStaticMarkup(reviewerReact.createElement(ReviewerSummary,{data}));
+  assert.match(html,/Your reviews/);assert.match(html,/2 invitations.*1 accepted/);assert.match(html,/PKT/);
+  if(timing.completionDays===null)assert.match(html,/No timed completions yet/);
+  else if(timing.completionDays===0)assert.match(html,/&lt;0\.1/);
+  else assert.match(html,/1\.5/);
+ }
+ }finally{if(previousReact===undefined)delete jsxGlobal.React;else jsxGlobal.React=previousReact;}
+});
+
+
+import {workspaceDate} from '../frontend/src/lib/workspace';
+test('workspace timestamps stay identical across server and browser ICU punctuation',t=>{
+ const native=Intl.DateTimeFormat;
+ t.mock.method(Intl,'DateTimeFormat',function(locale:Parameters<typeof native>[0],options:Parameters<typeof native>[1]){
+  const actual=new native(locale,options);
+  return {format:(value:Date)=>actual.format(value).replace(', ',' at '),formatToParts:(value:Date)=>actual.formatToParts(value)};
+ });
+ assert.equal(workspaceDate('2026-11-03T04:56:00Z'),'3 Nov 2026, 09:56 PKT');
+ assert.equal(workspaceDate('2026-12-31T20:05:00Z'),'1 Jan 2027, 01:05 PKT');
+ assert.equal(workspaceDate(new Date('2024-02-29T18:59:00Z')),'29 Feb 2024, 23:59 PKT');
+ assert.equal(workspaceDate('2024-09-01T00:00:00Z'),'1 Sept 2024, 05:00 PKT');
+ assert.equal(workspaceDate(null),'—');
+});

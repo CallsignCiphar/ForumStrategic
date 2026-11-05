@@ -1,0 +1,59 @@
+{
+  "observedAt": "2026-11-05T00:04:23.520875+00:00",
+  "passed": true,
+  "environment": "owned local optimized build",
+  "publicScreens": {
+    "routes": [
+      "/topics",
+      "/reports",
+      "/reports/category/special-reports",
+      "/search",
+      "/authors/psf-desk",
+      "/newsroom/[slug]"
+    ],
+    "cases": 24,
+    "assertions": 96,
+    "widths": [
+      320,
+      375,
+      768,
+      1440
+    ],
+    "pageErrors": 0,
+    "horizontalOverflow": false,
+    "brokenImages": 0,
+    "privateCapturesReviewed": 12,
+    "viewScope": "Top/body contact-sheet samples and author header individual frames; not every lower component/source variant."
+  },
+  "localMediaConfiguration": {
+    "firstAttempt": "Failed because the local QA MEDIA_DIR pointed to an empty retired temporary directory. No product bug or fallback change.",
+    "retainedPublicVersions": 24,
+    "allFileHashesMatch": true,
+    "fixedPrivateQaConfigurationOnly": true,
+    "databaseRowsChanged": false
+  },
+  "authorCover": {
+    "redAtWidth": 640,
+    "oldCoverBottom": 349,
+    "oldNameTop": 329.5,
+    "fix": "Only avatar overlaps cover; identity and statistics remain below it.",
+    "normalAndDomStressNameCases": 12,
+    "assertions": 36,
+    "widths": [
+      320,
+      375,
+      640,
+      768,
+      1024,
+      1440
+    ],
+    "minimumNameCoverGap": 16,
+    "actualDesktopGap": 24,
+    "overflow": false,
+    "stressScope": "Long-name browser DOM only; no stored profile changes."
+  },
+  "scope": "Scoped responsive/current-existing-data and empty-state acceptance. All populated editor/review/provider/device/assistive states, exact new-head CI and actual staging acceptance remain separate. No synthetic local data is copied to remote.",
+  "productionChanged": false,
+  "stagingChanged": false,
+  "indexing": false
+}

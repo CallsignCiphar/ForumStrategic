@@ -3629,9 +3629,10 @@
       "tests/november-transition-boundaries.mts",
       "docs/platform-november-2026/TRANSITION-BOUNDARIES-VERIFICATION.json",
       "docs/platform-november-2026/CI-PUBLIC-RENDER-REHEARSAL.json",
-      "docs/platform-november-2026/PRELAUNCH-CONTACT-VERIFICATION.json"
+      "docs/platform-november-2026/PRELAUNCH-CONTACT-VERIFICATION.json",
+      "docs/platform-november-2026/PUBLIC-DISCOVERY-SCREEN-VERIFICATION.json"
     ],
-    "sourceDigest": "f23123b57109e871309f8f28fefc6ad8903d28fcf4c6d647519a6aef02e84568",
-    "reviewedDigest": "fffab46c5149ab3f82854e36f6e693e72d85d3897eb6cba3a0e21dde84c76e72"
+    "sourceDigest": "1ca9757fca574e29f05d91f282c430bb143b5beaf75682b114c3d2612ccc6ca8",
+    "reviewedDigest": "ba5326b2f53d057dc4972e432be1b34390d6398c0e99b44ff3d35ef3606f8a26"
   }
 }

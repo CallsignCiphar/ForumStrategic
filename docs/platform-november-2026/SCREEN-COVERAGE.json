@@ -113,12 +113,17 @@
         "path": "/newsroom/[slug]",
         "file": "frontend/src/app/(publication)/newsroom/[slug]/page.tsx"
       },
-      "candidateIsVerified": false,
-      "implementationStatus": "pending",
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
       "apiStatus": "pending",
-      "visualStatus": "pending",
-      "browserStatus": "pending",
-      "evidence": []
+      "visualStatus": "partial",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "PUBLIC-DISCOVERY-SCREEN-VERIFICATION.json"
+      ],
+      "limitations": [
+        "Actual existing/empty-state phone/tablet/desktop render, image, heading and overflow samples only. Source variants, populated every-state, assistive/device, exact-current-source CI and staging acceptance remain separate."
+      ]
     },
     {
       "id": "SCREEN-005",
@@ -135,12 +140,17 @@
         "path": "/topics",
         "file": "frontend/src/app/(publication)/topics/page.tsx"
       },
-      "candidateIsVerified": false,
-      "implementationStatus": "pending",
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
       "apiStatus": "pending",
-      "visualStatus": "pending",
-      "browserStatus": "pending",
-      "evidence": []
+      "visualStatus": "partial",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "PUBLIC-DISCOVERY-SCREEN-VERIFICATION.json"
+      ],
+      "limitations": [
+        "Actual existing/empty-state phone/tablet/desktop render, image, heading and overflow samples only. Source variants, populated every-state, assistive/device, exact-current-source CI and staging acceptance remain separate."
+      ]
     },
     {
       "id": "SCREEN-006",
@@ -253,12 +263,17 @@
         "path": "/reports",
         "file": "frontend/src/app/(publication)/reports/page.tsx"
       },
-      "candidateIsVerified": false,
-      "implementationStatus": "pending",
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
       "apiStatus": "pending",
-      "visualStatus": "pending",
-      "browserStatus": "pending",
-      "evidence": []
+      "visualStatus": "partial",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "PUBLIC-DISCOVERY-SCREEN-VERIFICATION.json"
+      ],
+      "limitations": [
+        "Actual existing/empty-state phone/tablet/desktop render, image, heading and overflow samples only. Source variants, populated every-state, assistive/device, exact-current-source CI and staging acceptance remain separate."
+      ]
     },
     {
       "id": "SCREEN-010",
@@ -275,12 +290,17 @@
         "path": "/reports/category/[...category]",
         "file": "frontend/src/app/(publication)/reports/category/[...category]/page.tsx"
       },
-      "candidateIsVerified": false,
-      "implementationStatus": "pending",
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
       "apiStatus": "pending",
-      "visualStatus": "pending",
-      "browserStatus": "pending",
-      "evidence": []
+      "visualStatus": "partial",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "PUBLIC-DISCOVERY-SCREEN-VERIFICATION.json"
+      ],
+      "limitations": [
+        "Actual existing/empty-state phone/tablet/desktop render, image, heading and overflow samples only. Source variants, populated every-state, assistive/device, exact-current-source CI and staging acceptance remain separate."
+      ]
     },
     {
       "id": "SCREEN-011",
@@ -551,12 +571,17 @@
         "path": "/authors/[slug]",
         "file": "frontend/src/app/(publication)/authors/[slug]/page.tsx"
       },
-      "candidateIsVerified": false,
-      "implementationStatus": "pending",
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
       "apiStatus": "pending",
-      "visualStatus": "pending",
-      "browserStatus": "pending",
-      "evidence": []
+      "visualStatus": "partial",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "PUBLIC-DISCOVERY-SCREEN-VERIFICATION.json"
+      ],
+      "limitations": [
+        "Actual existing/empty-state phone/tablet/desktop render, image, heading and overflow samples only. Source variants, populated every-state, assistive/device, exact-current-source CI and staging acceptance remain separate."
+      ]
     },
     {
       "id": "SCREEN-021",
@@ -581,12 +606,17 @@
         "path": "/search",
         "file": "frontend/src/app/(publication)/search/page.tsx"
       },
-      "candidateIsVerified": false,
-      "implementationStatus": "pending",
+      "candidateIsVerified": true,
+      "implementationStatus": "partial",
       "apiStatus": "pending",
-      "visualStatus": "pending",
-      "browserStatus": "pending",
-      "evidence": []
+      "visualStatus": "partial",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "PUBLIC-DISCOVERY-SCREEN-VERIFICATION.json"
+      ],
+      "limitations": [
+        "Actual existing/empty-state phone/tablet/desktop render, image, heading and overflow samples only. Source variants, populated every-state, assistive/device, exact-current-source CI and staging acceptance remain separate."
+      ]
     },
     {
       "id": "SCREEN-022",
@@ -1301,7 +1331,7 @@
         "Successful native signup/email-OTP entry needs owner credential entry, binding agreement and real verification-provider acceptance; no CAPTCHA or new browser password was bypassed. The shared OTP control is independently tested under AUTH-UI-NATIVE-VERIFICATION.json.",
         "Shared correspondence and temporary rejection/reopen controls are implemented and scoped verified on synthetic writer/research API and writer native states; complete photographer/role/source-state variants remain separate.",
         "Managed auth-photo variant, real outbound delivery and complete profile-photo upload/crop states remain separately scoped; samples retain the PSF fallback.",
-        "Optional monthly-read preference/queue/delivery is scoped locally verified through Account→Notification preferences. Full source-inline/state/role/assistive/device/provider/current-source CI/staging and exact additional account-policy wording/version remain open."
+        "Optional monthly-read preference/queue/delivery is scoped locally verified through Account\u2192Notification preferences. Full source-inline/state/role/assistive/device/provider/current-source CI/staging and exact additional account-policy wording/version remain open."
       ]
     },
     {
@@ -2272,7 +2302,7 @@
         "Earlier account presentation did not prepare credentials. The separate replacement receipt now proves only an inactive key/current-factor setup/cancel/expiry; no new browser factor is entered or confirmed, no trust is revoked and no export/deactivation occurs. Separate disposable API actors verify full rotations and clean their captured mail/records.",
         "Supplied mock backup codes and identity/roles/session locations are not copied. Existing hashed recovery codes cannot be redisplayed; protected replacement/one-time save-confirmation stays intact. Mock query routes never authorize authenticator setup.",
         "All source/role/native final-credential, real provider, full accessibility/performance, exact-source CI and staging acceptance remain separate. Those exact application decisions are now owner-approved and scoped locally verified in APPLICATION-REAPPLICATION-CONTRACT.md; other legal/release decisions remain separate. No remote runtime health is inferred.",
-        "Optional monthly-read preference/queue/delivery is scoped locally verified through Account→Notification preferences. Full source-inline/state/role/assistive/device/provider/current-source CI/staging remain open; the exact additional account-policy payload is now owner-approved, applied and scoped locally verified.",
+        "Optional monthly-read preference/queue/delivery is scoped locally verified through Account\u2192Notification preferences. Full source-inline/state/role/assistive/device/provider/current-source CI/staging remain open; the exact additional account-policy payload is now owner-approved, applied and scoped locally verified.",
         "Self-service authenticator replacement is implemented and scoped locally verified, with real native inactive setup/cancel/error/expiry and server rotation proofs. Complete source/role/native final-credential/assistive/device/provider/current-source CI/staging remain separate; the exact additional account-policy approval is now granted and its source/API/native/data checks pass."
       ]
     },
@@ -3509,7 +3539,7 @@
         "Earlier account presentation did not prepare credentials. The separate replacement receipt now proves only an inactive key/current-factor setup/cancel/expiry; no new browser factor is entered or confirmed, no trust is revoked and no export/deactivation occurs. Separate disposable API actors verify full rotations and clean their captured mail/records.",
         "Supplied mock backup codes and identity/roles/session locations are not copied. Existing hashed recovery codes cannot be redisplayed; protected replacement/one-time save-confirmation stays intact. Mock query routes never authorize authenticator setup.",
         "All source/role/native final-credential, real provider, full accessibility/performance, exact-source CI and staging acceptance remain separate. Those exact application decisions are now owner-approved and scoped locally verified in APPLICATION-REAPPLICATION-CONTRACT.md; other legal/release decisions remain separate. No remote runtime health is inferred.",
-        "Optional monthly-read preference/queue/delivery is scoped locally verified through Account→Notification preferences. Full source-inline/state/role/assistive/device/provider/current-source CI/staging remain open; the exact additional account-policy payload is now owner-approved, applied and scoped locally verified.",
+        "Optional monthly-read preference/queue/delivery is scoped locally verified through Account\u2192Notification preferences. Full source-inline/state/role/assistive/device/provider/current-source CI/staging remain open; the exact additional account-policy payload is now owner-approved, applied and scoped locally verified.",
         "Self-service authenticator replacement is implemented and scoped locally verified, with real native inactive setup/cancel/error/expiry and server rotation proofs. Complete source/role/native final-credential/assistive/device/provider/current-source CI/staging remain separate; the exact additional account-policy approval is now granted and its source/API/native/data checks pass."
       ]
     }

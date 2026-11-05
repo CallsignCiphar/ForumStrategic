@@ -2311,7 +2311,8 @@
       ],
       "limitations": [
         "Populated local author/reviewer/revision samples only. Not every source/legacy/rejection/retraction/publication variant or all112screens/161variants. Native final legal acceptance, assistive-technology/cross-browser/performance, exact-sourceCI and staging remain separate.",
-        "6November follow-up uses explicit scoped real loopback/API and browser fixtures. No whole161-state/native-password/provider/physical acceptance is inferred."
+        "6November follow-up uses explicit scoped real loopback/API and browser fixtures. No whole161-state/native-password/provider/physical acceptance is inferred.",
+        "6November current follow-up: actual Firefox Coverage health GET/pagination/reset/empty recovery plus per-paper reviewer guidance pass25 checks and four WCAG/responsive widths. New source CI/staging and complete state/human acceptance remain separate."
       ]
     },
     {
@@ -3363,10 +3364,12 @@
         "GLOBE-STATUS-NATIVE-VERIFICATION.json",
         "GLOBE-STATUS-HISTORY-NATIVE-VERIFICATION.json",
         "GLOBE-STATUS-GROUPING-VERIFICATION.json",
-        "CONTROLLED-DATES-NATIVE-VERIFICATION.json"
+        "CONTROLLED-DATES-NATIVE-VERIFICATION.json",
+        "LAUNCH-READINESS-FOLLOWUP-2026-11-06.json"
       ],
       "limitations": [
-        "Scoped tracked-country/create/edit/review/end/detailed-history/static-grouping/public-country/regional flows. Retained coverage-health/settings and complete source/state/assistive/performance/current-sourceCI/staging variants remain separate."
+        "Scoped tracked-country/create/edit/review/end/detailed-history/static-grouping/public-country/regional flows. Retained coverage-health/settings and complete source/state/assistive/performance/current-sourceCI/staging variants remain separate.",
+        "6November current follow-up: actual Firefox Coverage health GET/pagination/reset/empty recovery plus per-paper reviewer guidance pass25 checks and four WCAG/responsive widths. New source CI/staging and complete state/human acceptance remain separate."
       ]
     },
     {

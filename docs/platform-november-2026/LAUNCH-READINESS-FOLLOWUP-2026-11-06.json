@@ -1,15 +1,17 @@
 {
   "schemaVersion": 1,
-  "observedAt": "2026-11-05T20:40:10.209972+00:00",
+  "observedAt": "2026-11-05T21:00:23.995010+00:00",
   "sourceBaseRevision": "359df930c2ba3f4082c21158c0c3a384f65b22b2",
-  "status": "three_fixes_staged_additional_loading_fix_locally_verified_awaiting_ci_and_rollout",
+  "status": "loading_and_coverage_health_fixes_locally_verified_awaiting_new_source_ci_and_staging",
   "reviewedFiles": {
     "frontend/src/components/workspace/ReviewerSummary.tsx": "a180170092eb4aaff07c79911c3ba0e1ded9ad36670bc5bd559052a4180586da",
     "frontend/src/styles/workspace.css": "37eb588e4e2d9e31d7ebd256fc2ac2331a3c2c239c379030915630a9fbe7ec9f",
     "frontend/src/styles/publication.css": "dd4fcfbfc90fcab620482e5c894706136b14aac8c4f84316a266213b43c921e5",
     "frontend/src/lib/workspace.ts": "a91a9d00e5140ab8830740fa027916393dd2b183a41e207159f903b40ce18464",
-    "tests/ui-workflows.test.ts": "813b1bee3ae37ec35ee0d858bce50f8b66f233b08c1b7a151ab666257a818a53",
-    "frontend/src/styles/coverage.css": "b9991643c1b2924e6d27a86edbcf7f7c14f557502dee317cb7649a8584a066bf"
+    "tests/ui-workflows.test.ts": "7892afcc5b41dd79fa367eb239277e10666b7353196ab5ec62ca5172e3e3893c",
+    "frontend/src/styles/coverage.css": "b9991643c1b2924e6d27a86edbcf7f7c14f557502dee317cb7649a8584a066bf",
+    "frontend/src/components/workspace/CoverageHealth.tsx": "da21773e198f7e35df024eea3ea8c1a0ebfd650f4667ec04dac574d770b3251b",
+    "frontend/src/app/portal/reviews/page.tsx": "1d918e61f9c52b47481320a95887b9f2e98d381740839c17bee3fc363b344000"
   },
   "fixes": [
     {
@@ -39,6 +41,13 @@
       "before": "White loading text inherits a transparent frame before lazy atlas CSS arrives; actual contrast1.06:1, below4.5:1. Both HTTPS Firefox and WebKit fail.",
       "after": "The fallback owns its dark background and corner radius; the eager frame owns position/overflow so loading controls stay contained. Loaded globe geometry/theme unchanged.",
       "regression": "Actual HTTPS failures retained. With only globe JS/CSS held locally, the original real color-contrast assertion fails before correction and passes after an optimized rebuild; no incomplete/untestable contrast nodes or rule exclusions."
+    },
+    {
+      "id": "COVERAGE-HEALTH-TAB-CONTEXT",
+      "trigger": "Coverage health filters, reset, next/previous pagination or empty-state recovery",
+      "before": "Navigation omits view=health; the server defaults to Status layer, so the reader leaves the intended management workflow.",
+      "after": "GET submissions include a hidden health view; pagination preserves it alongside every independent filter, and reset/empty recovery remain in health.",
+      "regression": "Actual rendered-component GET-context assertion observed false before correction and true afterward.25 actual Firefox browser checks cover four responsive/WCAG widths, filtering, next/previous, empty recovery, reset and reviewer guidance; all15 owned local fixtures removed and original33 tables/module match."
     }
   ],
   "localVerification": {
@@ -93,7 +102,7 @@
       "privacy": "Public samples omit private account emails; original people and photos were not used."
     },
     "unitRegressionGroup": {
-      "passed": 34,
+      "passed": 35,
       "failed": 0,
       "skipped": 0
     },
@@ -176,6 +185,48 @@
         "incomplete": 0,
         "pageErrors": 0,
         "framePositionAndOverflowAndControlContainmentChecked": true
+      }
+    },
+    "newCurrentCompleteUnitSuite": {
+      "passed": 83,
+      "failed": 0,
+      "skipped": 0,
+      "includes": "Actual rendered Coverage health GET/tab/pagination regression and unchanged source-evidence tamper/binding checks. Initial expected source-drift failure was corrected only by reviewing/registering the new source and rebinding; no checker was weakened."
+    },
+    "coverageHealthFlow": {
+      "checks": 25,
+      "engine": "firefox",
+      "widths": [
+        320,
+        375,
+        768,
+        1440
+      ],
+      "automatedWcagPages": 4,
+      "pageErrors": 0,
+      "ownedActorsRemoved": 15,
+      "original33TablesAndModuleUnchanged": true,
+      "optimizedBuild": {
+        "observedAt": "2026-11-05T20:55:11.589Z",
+        "startedAt": "2026-11-05T20:55:06.119Z",
+        "app": "frontend",
+        "command": "NODE_OPTIONS=--max-old-space-size=1536 next build",
+        "passed": true,
+        "exitCode": 0,
+        "sourceUnchangedDuringBuild": true,
+        "source": {
+          "sha256": "9490d77a2118c6702ce795055d6cccd3a04bdcdc2f8895bf4b28ee6ed6491903",
+          "files": 673
+        },
+        "environment": "owned local QA; production build mode",
+        "flags": {
+          "indexing": false,
+          "preview": false,
+          "runMigrations": false
+        },
+        "scope": "Build-only1536MiB per-process old-space trial; all compiler checks enabled; optimized build checkpoint only; not browser/performance/CI/staging or production acceptance",
+        "productionChanged": false,
+        "stagingChanged": false
       }
     }
   },
@@ -278,5 +329,18 @@
     "servicesAndJobsRestarted": false,
     "allThreeActualCiRunsPassedAfterward": true,
     "rebootNote": "Provisioning still declares3GiB. Inspect effective limits after reboot; no permanent resource-policy change is claimed."
+  },
+  "reviewerGuidance": {
+    "file": "frontend/src/app/portal/reviews/page.tsx",
+    "change": "Replace universal legacy-only anonymised-manuscript instruction with per-paper confidentiality instructions, preserving reviewer anonymity and the already approved legacy/new review models.",
+    "policyOrWorkflowChanged": false,
+    "actualResearchOnReviewerBrowserVerified": true
+  },
+  "intermediateUnmergedCI": {
+    "source": "a17fae662c24ef6bba94dbd81c24dd51dd81d7ee",
+    "push": 42105637750,
+    "pullRequest": 42105704606,
+    "sixJobsEachPassed": true,
+    "scope": "Loading-fix-only checkpoint. It is not merged/deployed and cannot authorize the subsequent Coverage health source."
   }
 }

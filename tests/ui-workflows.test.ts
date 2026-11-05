@@ -183,3 +183,20 @@ test('workspace timestamps stay identical across server and browser ICU punctuat
  assert.equal(workspaceDate('2024-09-01T00:00:00Z'),'1 Sept 2024, 05:00 PKT');
  assert.equal(workspaceDate(null),'—');
 });
+
+import type {CoverageHealthData} from '../backend/contracts/src/index';
+import {execFileSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+test('coverage health navigation and GET filters keep the selected management tab',()=>{
+ const data={filters:{kind:'article',source:'archive',state:'missing',q:'Pakistan'},counts:{total:421,missing:421,mapped:0,archiveMissing:421},total:41,page:2,pageCount:3,topLocations:[],items:[]} as unknown as CoverageHealthData;
+ // Render through the app's own tsconfig/React/router context; do not replace its links or form.
+ const render=`import {createRequire} from 'node:module';const require=createRequire(import.meta.url),React=require('react'),renderer=require('react-dom/server'),{AppRouterContext}=require('next/dist/shared/lib/app-router-context.shared-runtime');globalThis.React=React;const mod=await import('./src/components/workspace/CoverageHealth.tsx'),CoverageHealth=mod.CoverageHealth??mod.default.CoverageHealth,data=JSON.parse(process.argv[1]);process.stdout.write(JSON.stringify(renderer.renderToStaticMarkup(React.createElement(AppRouterContext.Provider,{value:{refresh(){}}},React.createElement(CoverageHealth,{data,countries:[]})))));`;
+ const html=JSON.parse(execFileSync(process.execPath,['--import',fileURLToPath(new URL('../backend/node_modules/tsx/dist/loader.mjs',import.meta.url)),'--input-type=module','--eval',render,JSON.stringify(data)],{cwd:fileURLToPath(new URL('../frontend',import.meta.url)),encoding:'utf8',timeout:30000,maxBuffer:1024*1024}));
+ const form=html.match(/<form\b[^>]*class="[^"]*coverage-health-filters[^\"]*"[^>]*>([\s\S]*?)<\/form>/)?.[1];assert.ok(form,'Actual coverage filters are rendered');
+ const hidden=[...form.matchAll(/<input\b[^>]*>/g)].some(([tag])=>/type="hidden"/.test(tag)&&/name="view"/.test(tag)&&/value="health"/.test(tag));
+ assert.equal(hidden,true,'GET submission preserves Coverage health instead of returning to Status layer');
+ const internal=[...html.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map(([,href])=>new URL(href.replaceAll('&amp;','&'),'https://psf.test')).filter(url=>url.pathname==='/admin/global-watch');
+ assert.ok(internal.length>=4,'Reset, empty-state and both pagination links are exercised');
+ for(const url of internal)assert.equal(url.searchParams.get('view'),'health','Every coverage-health navigation remains in the selected tab');
+ for(const page of ['1','3']){const url=internal.find(url=>url.searchParams.get('page')===page);assert.ok(url,'Pagination preserves both directions');for(const[key,value]of Object.entries(data.filters))assert.equal(url.searchParams.get(key),value,'Pagination preserves independent filters');}
+});

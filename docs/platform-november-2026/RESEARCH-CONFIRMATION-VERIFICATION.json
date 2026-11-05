@@ -1,0 +1,34 @@
+{
+  "observedAt": "2026-11-05T03:06:14.835Z",
+  "passed": true,
+  "checks": 10,
+  "models": [
+    {
+      "model": "legacy_double_blind",
+      "status": 200,
+      "doubleBlind": true,
+      "academicPsf": false,
+      "legacyScreening": true,
+      "neutralScreening": false
+    },
+    {
+      "model": "academic_psf",
+      "status": 200,
+      "doubleBlind": false,
+      "academicPsf": true,
+      "legacyScreening": false,
+      "neutralScreening": true
+    }
+  ],
+  "fix": "Server projection carries the stored reviewModel; legacy anonymisation/double-blind instructions are retained, academic_psf describes the approved two reviewer roles and author-visible confidentiality, and missing model uses neutral wording.",
+  "red": "Actual old optimized academic_psf confirmation incorrectly promised review without seeing the author identity.",
+  "cleanup": {
+    "ownedPapersRemoved": 2,
+    "originalModuleSettingRestored": true,
+    "originalProtectedTablesMatch": 33
+  },
+  "scope": "Real optimized local HTML from owned synthetic submitted-state fixtures; does not claim successful end-to-end manuscript submission/scanning/provider acceptance.",
+  "productionChanged": false,
+  "stagingChanged": false,
+  "indexing": false
+}

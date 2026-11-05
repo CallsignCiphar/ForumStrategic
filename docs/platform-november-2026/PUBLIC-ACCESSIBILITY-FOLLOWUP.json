@@ -1,0 +1,15 @@
+{
+  "observedAt": "2026-11-05T03:07:05.904Z",
+  "passed": true,
+  "checks": 53,
+  "publicCases": 16,
+  "privateFrames": 8,
+  "viewportWidths": [
+    320,
+    375,
+    768,
+    1440
+  ],
+  "countryKeyboard": true,
+  "scope": "Optimized local WCAG/overflow and country-search keyboard regression; no physical-device or full-state acceptance"
+}

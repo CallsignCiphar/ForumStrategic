@@ -1,0 +1,191 @@
+{
+  "observedAt": "2026-11-05T03:03:14.218Z",
+  "sha": "289c00f9e4d4153d4fa5ca3be3028047502cab6e",
+  "environment": "isolated staging",
+  "passed": false,
+  "unchangedRepositoryAssertions": true,
+  "measurements": [
+    {
+      "path": "/",
+      "fetchTime": "2026-11-05T03:00:09.532Z",
+      "performance": 0.98,
+      "accessibility": 1,
+      "bestPractices": 1,
+      "seo": 0.69,
+      "fcp": 1437.414,
+      "lcp": 2037.414,
+      "cls": 0,
+      "tbt": 6,
+      "errorsInConsole": 1,
+      "failedAccessibility": []
+    },
+    {
+      "path": "/",
+      "fetchTime": "2026-11-05T03:00:26.521Z",
+      "performance": 0.99,
+      "accessibility": 1,
+      "bestPractices": 1,
+      "seo": 0.69,
+      "fcp": 1587.5901,
+      "lcp": 2037.5901,
+      "cls": 0,
+      "tbt": 15,
+      "errorsInConsole": 1,
+      "failedAccessibility": []
+    },
+    {
+      "path": "/",
+      "fetchTime": "2026-11-05T03:00:43.612Z",
+      "performance": 0.98,
+      "accessibility": 1,
+      "bestPractices": 1,
+      "seo": 0.69,
+      "fcp": 1579.4402,
+      "lcp": 2179.4402,
+      "cls": 0,
+      "tbt": 7.5,
+      "errorsInConsole": 1,
+      "failedAccessibility": []
+    },
+    {
+      "path": "/articles/the-story-of-the-blown-up-generation-2",
+      "fetchTime": "2026-11-05T03:01:01.644Z",
+      "performance": 0.99,
+      "accessibility": 1,
+      "bestPractices": 1,
+      "seo": 0.69,
+      "fcp": 1419.4153999999999,
+      "lcp": 1869.4153999999999,
+      "cls": 0,
+      "tbt": 18,
+      "errorsInConsole": 1,
+      "failedAccessibility": [
+        "label-content-name-mismatch"
+      ]
+    },
+    {
+      "path": "/articles/the-story-of-the-blown-up-generation-2",
+      "fetchTime": "2026-11-05T03:01:15.719Z",
+      "performance": 0.96,
+      "accessibility": 1,
+      "bestPractices": 1,
+      "seo": 0.69,
+      "fcp": 1355.519,
+      "lcp": 2705.5190000000002,
+      "cls": 0,
+      "tbt": 10,
+      "errorsInConsole": 1,
+      "failedAccessibility": [
+        "label-content-name-mismatch"
+      ]
+    },
+    {
+      "path": "/articles/the-story-of-the-blown-up-generation-2",
+      "fetchTime": "2026-11-05T03:01:29.825Z",
+      "performance": 0.99,
+      "accessibility": 1,
+      "bestPractices": 1,
+      "seo": 0.69,
+      "fcp": 1417.1759,
+      "lcp": 2017.1759,
+      "cls": 0,
+      "tbt": 19.5,
+      "errorsInConsole": 1,
+      "failedAccessibility": [
+        "label-content-name-mismatch"
+      ]
+    },
+    {
+      "path": "/topics/defence",
+      "fetchTime": "2026-11-05T03:01:45.143Z",
+      "performance": 0.94,
+      "accessibility": 1,
+      "bestPractices": 1,
+      "seo": 0.69,
+      "fcp": 1432.4129,
+      "lcp": 3007.4129000000003,
+      "cls": 0,
+      "tbt": 18,
+      "errorsInConsole": 1,
+      "failedAccessibility": []
+    },
+    {
+      "path": "/topics/defence",
+      "fetchTime": "2026-11-05T03:02:02.904Z",
+      "performance": 0.98,
+      "accessibility": 1,
+      "bestPractices": 1,
+      "seo": 0.69,
+      "fcp": 1426.741,
+      "lcp": 2251.741,
+      "cls": 0,
+      "tbt": 0,
+      "errorsInConsole": 1,
+      "failedAccessibility": []
+    },
+    {
+      "path": "/topics/defence",
+      "fetchTime": "2026-11-05T03:02:18.692Z",
+      "performance": 0.98,
+      "accessibility": 1,
+      "bestPractices": 1,
+      "seo": 0.69,
+      "fcp": 1430.1032,
+      "lcp": 2255.1032,
+      "cls": 0,
+      "tbt": 24.5,
+      "errorsInConsole": 1,
+      "failedAccessibility": []
+    },
+    {
+      "path": "/global-watch",
+      "fetchTime": "2026-11-05T03:02:35.617Z",
+      "performance": 0.81,
+      "accessibility": 0.95,
+      "bestPractices": 1,
+      "seo": 0.69,
+      "fcp": 1559.5546,
+      "lcp": 2009.5546,
+      "cls": 0,
+      "tbt": 739.4999999999998,
+      "errorsInConsole": 1,
+      "failedAccessibility": [
+        "aria-allowed-attr"
+      ]
+    },
+    {
+      "path": "/global-watch",
+      "fetchTime": "2026-11-05T03:02:49.200Z",
+      "performance": 0.98,
+      "accessibility": 0.95,
+      "bestPractices": 1,
+      "seo": 0.69,
+      "fcp": 1561.8238999999999,
+      "lcp": 2011.8238999999999,
+      "cls": 0,
+      "tbt": 66,
+      "errorsInConsole": 1,
+      "failedAccessibility": [
+        "aria-allowed-attr"
+      ]
+    },
+    {
+      "path": "/global-watch",
+      "fetchTime": "2026-11-05T03:03:02.138Z",
+      "performance": 0.99,
+      "accessibility": 0.95,
+      "bestPractices": 1,
+      "seo": 0.69,
+      "fcp": 1567.0645,
+      "lcp": 2017.0645,
+      "cls": 0,
+      "tbt": 64.5,
+      "errorsInConsole": 1,
+      "failedAccessibility": [
+        "aria-allowed-attr"
+      ]
+    }
+  ],
+  "indexing": false,
+  "scope": "12 authenticated cold mobile Lighthouse lab samples using the unchanged repository assertion set. Basic authentication is transport only; raw private LHR settings are not published. This is not field p75/INP or physical-device acceptance."
+}

@@ -61,9 +61,9 @@ export function SectionHeader({ eyebrow, title, href, linkLabel = "View all", on
         {children}
       </div>
       {href && (
-        <Link href={href} aria-label={`${linkLabel} — ${title}`} className={clsx("group shrink-0 inline-flex items-center gap-1.5 text-sm font-semibold rounded-full min-h-11 px-3.5 transition-colors",
+        <Link href={href} className={clsx("group shrink-0 inline-flex items-center gap-1.5 text-sm font-semibold rounded-full min-h-11 px-3.5 transition-colors",
           onDark ? "text-white hover:bg-white/10" : "text-brand-800 hover:bg-brand-50")}>
-          <span className="hidden sm:inline">{linkLabel}</span><span className="sm:hidden">All</span>
+          <span className="hidden sm:inline">{linkLabel}</span><span className="sm:hidden">All<span className="sr-only"> — {linkLabel}</span></span><span className="sr-only"> — {title}</span>
           <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
         </Link>
       )}

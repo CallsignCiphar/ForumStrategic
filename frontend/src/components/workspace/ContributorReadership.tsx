@@ -22,7 +22,7 @@ export function ContributorReadership({data:initial,counts,publishedLinks=[],pip
  return <div className="contributor-readership">
   <dl className="workspace-stats contributor-kpis">{[
    ['Published',count(counts.published),'Current published items'],['In review',count(counts.review),'Current submissions'],['Drafts',count(counts.drafts),'Saved, not submitted'],['Changes requested / Rejected',count(counts.changes)+' / '+count(counts.rejected),'Current submissions'],
-  ].map(([label,value,note])=><div key={label}><dt>{label}</dt><dd>{value}</dd><small>{note}</small></div>)}</dl>
+  ].map(([label,value,note])=><div key={label}><dt>{label}</dt><dd>{value}<small>{note}</small></dd></div>)}</dl>
   <p className="contributor-data-note">Source: your content and PSF first-party measurement · As of {new Intl.DateTimeFormat('en-GB',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Karachi'}).format(new Date(data.generatedAt))} PKT. The comparison uses {day(data.comparison.from)} – {day(data.comparison.to)}.</p>
   <div className="contributor-dashboard-grid" aria-busy={busy}><div className="contributor-daily-column">
    <section className="workspace-panel analytics-section contributor-daily" aria-labelledby="my-readership"><div className="analytics-section-head"><h2 ref={recoveryHeading} tabIndex={-1} id="my-readership">Reads</h2><span>{count(data.series.reduce((sum,row)=>sum+row.reads,0))} reads</span></div><div className="contributor-range" role="group" aria-label="Readership period">{([30,90] as const).map(range=><button type="button" key={range} aria-pressed={data.range===range} disabled={busy} onClick={()=>void load(range)}>{range} days</button>)}</div>

@@ -2522,6 +2522,7 @@
       "docs/platform-november-2026/CONTROLLED-DATES-NATIVE-VERIFICATION.json",
       "docs/platform-november-2026/COVERAGE-NATIVE-VERIFICATION.json",
       "docs/platform-november-2026/COVERAGE-PUBLISH-LIFECYCLE.json",
+      "docs/platform-november-2026/DASHBOARD-ACCESSIBILITY-FOLLOWUP.json",
       "docs/platform-november-2026/EMAIL-API-VERIFICATION.json",
       "docs/platform-november-2026/ENQUIRY-INBOX-NATIVE-VERIFICATION.json",
       "docs/platform-november-2026/ENQUIRY-UI-CLEANUP-VERIFICATION.json",
@@ -2597,6 +2598,7 @@
       "docs/platform-november-2026/PROVIDER-MIGRATION-VERIFICATION.json",
       "docs/platform-november-2026/PROVIDER-NATIVE-VERIFICATION.json",
       "docs/platform-november-2026/PROVIDER-TRANSPORT-VERIFICATION.json",
+      "docs/platform-november-2026/PUBLIC-ACCESSIBILITY-FOLLOWUP.json",
       "docs/platform-november-2026/PUBLIC-BROWSING-API-VERIFICATION.json",
       "docs/platform-november-2026/PUBLIC-CLIENT-ERRORS-VERIFICATION.json",
       "docs/platform-november-2026/PUBLIC-DISCOVERY-SCREEN-VERIFICATION.json",
@@ -2621,6 +2623,7 @@
       "docs/platform-november-2026/RECORD-LIFECYCLE-MIGRATION-REHEARSAL.json",
       "docs/platform-november-2026/REPORT-PUBLICATION-REGRESSION.json",
       "docs/platform-november-2026/RESEARCH-API-VERIFICATION.json",
+      "docs/platform-november-2026/RESEARCH-CONFIRMATION-VERIFICATION.json",
       "docs/platform-november-2026/RESEARCH-DOWNLOAD-VERIFICATION.json",
       "docs/platform-november-2026/RESEARCH-MIGRATION-REHEARSAL.json",
       "docs/platform-november-2026/RESEARCH-MODULE-API-VERIFICATION.json",
@@ -2642,6 +2645,7 @@
       "docs/platform-november-2026/SIGNUP-UI-CONTRACT.md",
       "docs/platform-november-2026/SIGNUP-UI-NATIVE-VERIFICATION.json",
       "docs/platform-november-2026/SOURCE-EVIDENCE-RECONCILIATION.md",
+      "docs/platform-november-2026/STAGING-LIGHTHOUSE-2026-11-05-INITIAL.json",
       "docs/platform-november-2026/TAXONOMY-API-REGRESSION.json",
       "docs/platform-november-2026/TAXONOMY-MIGRATION-REHEARSAL.json",
       "docs/platform-november-2026/TAXONOMY-MIGRATION-VERIFICATION.json",
@@ -3635,7 +3639,7 @@
       "tools/generate-email-template.mjs",
       "tools/november-evidence.mjs"
     ],
-    "sourceDigest": "b37916d04139d7c824598ccad3274f8ef1d3f46802b5b11af9cd5dc9b003fd68",
-    "reviewedDigest": "afdb7c603642b0a221bb1e42b03da5f4689c7c9109a7d892a9daadd7413be67f"
+    "sourceDigest": "0c258e919a05032cdd87cf9a19d1ff9471cfde2e9588b7ac6b1d84759b35cacc",
+    "reviewedDigest": "b56d6d457ae1f62a3cc1cd1c4341eab7b2533d65608505f6b06f1fdadc7f098e"
   }
 }

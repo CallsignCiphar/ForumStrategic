@@ -40,3 +40,6 @@
 @media(max-width:359px){.overview-actions ul{grid-template-columns:minmax(0,1fr)}.overview-actions li a{min-height:72px;align-items:center}.overview-heading-tools .overview-dates{flex-basis:100%}.overview-refresh{margin-left:auto}}
 
 @media(max-width:767px){.overview-heading-tools .overview-presets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.overview-presets .btn{flex:none;min-width:0;width:100%;padding-inline:8px}.overview-presets .btn:last-child{grid-column:span 2}}
+
+/* Supporting metric notes are part of the description for assistive technology. */
+.overview-kpis dd>small{display:block;margin-top:12px;font-weight:400}

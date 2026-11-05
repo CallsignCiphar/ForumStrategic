@@ -1,0 +1,44 @@
+{
+  "observedAt": "2026-11-05T03:00:53.001Z",
+  "passed": true,
+  "environment": "owned optimized local QA",
+  "routeCases": 185,
+  "assertions": 564,
+  "automatedWcagPages": 48,
+  "rolesAndAccessStates": 16,
+  "privateFrames": 98,
+  "privatelyInspectedSelectedFrames": 6,
+  "viewportWidths": [
+    320,
+    375,
+    768,
+    1440
+  ],
+  "fix": "Metric notes are inside their dd on Admin overview, contributor overview and analytics; notes keep their original scale/weight/spacing.",
+  "originalStagingRed": {
+    "source": "289c00f9e4d4153d4fa5ca3be3028047502cab6e",
+    "recordedCases": 120,
+    "assertions": 490,
+    "axePages": 47,
+    "findings": [
+      "Admin and contributor definition-list groups contained small elements beside dt/dd."
+    ],
+    "interruption": "A reused browser page navigation was aborted during a protected-route client redirect; full staging sweep is not accepted. Future denial cases use fresh pages with unchanged final-route assertions.",
+    "actorsRemoved": 15,
+    "protectedOriginalTables": 33,
+    "originalFingerprintsMatch": true
+  },
+  "currentLocalCleanup": {
+    "roleActorsRemoved": 15,
+    "additionalResearchActorsRemoved": 4,
+    "originalProtectedTables": 33,
+    "originalFingerprintsMatch": true
+  },
+  "limitations": [
+    "Research is OFF in this 185-case sweep; separate earlier ON-model checks retain their own scope.",
+    "Existing/empty states and selected visual frames only; not every populated variant or physical-device/assistive acceptance.",
+    "No real password/MFA enrollment is inferred from synthetic authenticated sessions."
+  ],
+  "productionChanged": false,
+  "indexing": false
+}

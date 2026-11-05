@@ -22,3 +22,5 @@
 .analytics-kpis small.analytics-kpi-period{color:var(--green-700)}
 
 #analytics-panel{scroll-margin-top:88px}#analytics-panel:focus-visible{outline:2px solid var(--green-700);outline-offset:4px}
+
+.analytics-kpis dd>small{font-weight:400}

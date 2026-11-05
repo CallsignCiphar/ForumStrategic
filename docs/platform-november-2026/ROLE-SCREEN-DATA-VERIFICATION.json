@@ -1,12 +1,12 @@
 {
-  "observedAt": "2026-11-04T22:50:35.321Z",
+  "observedAt": "2026-11-05T03:06:15.508Z",
   "passed": true,
   "actorsRemoved": 15,
   "protectedTables": 33,
   "originalRowsAndColumnsUnchanged": true,
   "backup": {
-    "bytes": 1764477,
-    "sha256": "dce66c96d4181eabc6f4d464a9541aa6f13f516c2a1ae39929d0c66a3e2a5f7f",
+    "bytes": 1772595,
+    "sha256": "a5ed5d6d297f1ba5eb11991d2dd1ca1c3d6d257d552194d4bdbb6b6598461e23",
     "catalogueValidated": true
   },
   "scope": "Only owned local role fixtures; no data copied to staging/production",

@@ -5,8 +5,8 @@ import {X} from "lucide-react";
 import {WorkspaceDialog} from "@/components/workspace/WorkspaceDialog";
 import {setBrowserConsentVersion, ACCEPT_OPTIONAL, CONSENT_CATEGORIES, CONSENT_VERSION, REJECT_OPTIONAL, consentFromCookies, makeConsent, serializeConsent, type ConsentCategory, type ConsentChoices, type ConsentRecord} from "@/lib/consent";
 
-type ConsentContextValue = {analyticsProviderId:string|null;measurementDisabled:boolean;ready: boolean; record: ConsentRecord | null; allowed: (category: ConsentCategory) => boolean; allow: (category: ConsentCategory) => boolean; open: () => void};
-const ConsentContext = createContext<ConsentContextValue>({analyticsProviderId:null,measurementDisabled:false,ready:false, record:null, allowed:()=>false, allow:()=>false, open:()=>{}});
+type ConsentContextValue = {analyticsProviderId:string|null;measurementDisabled:boolean;editorialPreview:boolean;ready: boolean; record: ConsentRecord | null; allowed: (category: ConsentCategory) => boolean; allow: (category: ConsentCategory) => boolean; open: () => void};
+const ConsentContext = createContext<ConsentContextValue>({analyticsProviderId:null,measurementDisabled:false,editorialPreview:false,ready:false, record:null, allowed:()=>false, allow:()=>false, open:()=>{}});
 export const useConsent = () => useContext(ConsentContext);
 const descriptions: Record<ConsentCategory, {label:string; description:string}> = {
   analytics: {label:"Analytics", description:"Allow PSF readership measurement and, when configured, Google Analytics. Google receives your IP address and browser details. Reading the website does not require them."},
@@ -14,7 +14,7 @@ const descriptions: Record<ConsentCategory, {label:string; description:string}> 
   video: {label:"Video", description:"Allow YouTube videos using youtube-nocookie.com. YouTube receives your IP address and browser details when a player loads."},
 };
 
-export function ConsentProvider({children,version:initialVersion=CONSENT_VERSION,measurementDisabled=false,initialRecord=null,showInitialPrompt=true}:{children:React.ReactNode;version?:string;measurementDisabled?:boolean;initialRecord?:ConsentRecord|null;showInitialPrompt?:boolean}) {
+export function ConsentProvider({children,version:initialVersion=CONSENT_VERSION,measurementDisabled=false,editorialPreview=false,initialRecord=null,showInitialPrompt=true}:{children:React.ReactNode;version?:string;measurementDisabled?:boolean;editorialPreview?:boolean;initialRecord?:ConsentRecord|null;showInitialPrompt?:boolean}) {
   const [version,setVersion]=useState(initialVersion),[analyticsProviderId,setAnalyticsProviderId]=useState<string|null>(null);
   const [record,setRecord]=useState<ConsentRecord|null>(initialRecord),[ready,setReady]=useState(false),[settings,setSettings]=useState(false),[error,setError]=useState(""),[notice,setNotice]=useState("");
   const channel=useRef<BroadcastChannel|null>(null),blocked=useRef(false),bannerRef=useRef<HTMLElement>(null),errorRef=useRef<HTMLParagraphElement>(null),trigger=useRef<HTMLElement|null>(null);
@@ -64,7 +64,7 @@ export function ConsentProvider({children,version:initialVersion=CONSENT_VERSION
   function finish(choices:ConsentChoices){if(save(choices)){setSettings(false);requestAnimationFrame(()=>{if(!trigger.current?.isConnected)document.querySelector<HTMLElement>("#main")?.focus({preventScroll:true});});}}
   function allow(category:ConsentCategory){return save({...REJECT_OPTIONAL,...read(),[category]:true});}
   const allowed=(category:ConsentCategory)=>(category!=='analytics'||!measurementDisabled)&&ready&&!!record&&record.version===version&&record.expiresAt>Date.now()&&record[category]===true;
-  return <ConsentContext.Provider value={{ready,record,allowed,allow,open,measurementDisabled,analyticsProviderId}}>
+  return <ConsentContext.Provider value={{ready,record,allowed,allow,open,measurementDisabled,editorialPreview,analyticsProviderId}}>
     {children}
     <p className="sr-only" role="status" aria-live="polite">{notice}</p>
     {showInitialPrompt&&!record&&<section ref={bannerRef} className="cookie-banner" aria-label="Cookie consent" aria-busy={!ready}>

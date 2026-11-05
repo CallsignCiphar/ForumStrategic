@@ -28,7 +28,7 @@ function SupportingFile({fileName,...inputProps}:React.InputHTMLAttributes<HTMLI
 }
 export function EnquiryForm({source,options,itemUrl="",reason="",showPublicEmail=true}:{source:InboxSource;options:FormOptions;itemUrl?:string;reason?:string;showPublicEmail?:boolean}){
  const challengeUnavailable=useChallengeAvailability();
- const {measurementDisabled:preview}=useConsent();
+ const {editorialPreview:preview,allowed}=useConsent();
  const form=useRef<HTMLFormElement>(null),feedback=useRef<HTMLDivElement>(null),key=useRef(""),baseline=useRef("");
  const [ready,setReady]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState(""),[field,setField]=useState(""),[done,setDone]=useState(""),[attempt,setAttempt]=useState(0),[fileName,setFileName]=useState(""),[dirty,setDirty]=useState(false),[conflict,setConflict]=useState(false);
  useEffect(()=>{key.current=crypto.randomUUID();baseline.current=enquiryValues(form.current);setReady(true);},[]);
@@ -52,7 +52,7 @@ export function EnquiryForm({source,options,itemUrl="",reason="",showPublicEmail
    const response=await fetch("/api/v1/inbox",{method:"POST",body,credentials:"same-origin",cache:"no-store",signal:AbortSignal.timeout(30000)}),result=await response.json().catch(()=>null);
    if(!response.ok)throw new AccountError(result?.error?.code||"failed",result?.error?.message||"Your message could not be sent. Try again.",result?.error?.field);
    if(typeof result?.message!=="string")throw new Error("We couldn’t confirm receipt. Please try again.");
-   setDone(result.message);setDirty(false);readerEvent("form_submit",source);
+   setDone(result.message);setDirty(false);if(allowed("analytics"))readerEvent("form_submit",source);
   }catch(e){setError(e instanceof AccountError?e.message:"We couldn’t confirm receipt. Check your connection and try again; the same message will not be submitted twice.");if(e instanceof AccountError){if(e.field==="legalVersions")window.dispatchEvent(new Event("psf-legal-changed"));setField(e.field?.replace(/^fields\./,"")||"");setConflict(e.code==="conflict"&&!e.field);}setAttempt(a=>a+1);}finally{setBusy(false);}
  }
  return <><SettingsLeaveGuard dirty={!!(dirty&&!done||busy)}/><section className="enquiry-section" id="message" aria-labelledby={source+"-form-title"}><h2 id={source+"-form-title"}>{TITLES[source]}</h2>{showPublicEmail&&<PublicationContact source={source}/>}{done?<div ref={feedback} tabIndex={-1} className="enquiry-success" role="status"><h3>Request received</h3><p>{done}</p><button type="button" className="btn btn-outline" onClick={reset}>Send another message</button></div>:<>

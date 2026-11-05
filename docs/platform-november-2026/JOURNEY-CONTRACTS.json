@@ -3646,7 +3646,7 @@
       "tools/generate-email-template.mjs",
       "tools/november-evidence.mjs"
     ],
-    "sourceDigest": "5a2fa8dcd3f5aa7e423b7da75883c4fa8732a66e1184e5f2c9bf10d70adc7a14",
-    "reviewedDigest": "1599afa0cf08cc0ccda3681f094300c016fd062867ecdeb4d54f174ac72f2f87"
+    "sourceDigest": "1099a7189c0911550969c432193e927a1a7c786e4edb6323f8500ab53802ea18",
+    "reviewedDigest": "22cf0439b861c8f34ff27f0189d72831b5fb231b5cf0839a7aee28b8749a6751"
   }
 }

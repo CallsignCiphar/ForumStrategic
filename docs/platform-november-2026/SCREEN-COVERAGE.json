@@ -321,12 +321,17 @@
         "path": "/reports/[slug]",
         "file": "frontend/src/app/(publication)/reports/[slug]/page.tsx"
       },
-      "candidateIsVerified": false,
+      "candidateIsVerified": true,
       "implementationStatus": "pending",
       "apiStatus": "pending",
-      "visualStatus": "pending",
-      "browserStatus": "pending",
-      "evidence": []
+      "visualStatus": "partial-local-scoped",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "REMAINING-SCREEN-BROWSER-VERIFICATION.json"
+      ],
+      "limitations": [
+        "Actual four-size current optimized local template/state plus strict headings/overflow/WCAG checks and qualified private phone/desktop captures. Synthetic read-only publication/editor states and API-prepared legal submissions do not establish every workflow, complete161-source-state, physical/assistive/provider acceptance."
+      ]
     },
     {
       "id": "SCREEN-012",
@@ -434,12 +439,17 @@
         "path": "/research/[slug]",
         "file": "frontend/src/app/(publication)/research/[slug]/page.tsx"
       },
-      "candidateIsVerified": false,
+      "candidateIsVerified": true,
       "implementationStatus": "pending",
       "apiStatus": "pending",
-      "visualStatus": "pending",
-      "browserStatus": "pending",
-      "evidence": []
+      "visualStatus": "partial-local-scoped",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "REMAINING-SCREEN-BROWSER-VERIFICATION.json"
+      ],
+      "limitations": [
+        "Actual four-size current optimized local template/state plus strict headings/overflow/WCAG checks and qualified private phone/desktop captures. Synthetic read-only publication/editor states and API-prepared legal submissions do not establish every workflow, complete161-source-state, physical/assistive/provider acceptance."
+      ]
     },
     {
       "id": "SCREEN-016",
@@ -1450,7 +1460,8 @@
         "AUTH-UI-NATIVE-VERIFICATION.json"
       ],
       "limitations": [
-        "Actual development-mode signup OTP is verified by196 API assertions; shared six-cell entry is native-verified in MFA. No native signup challenge/real CAPTCHA/new-password/Terms acceptance is claimed."
+        "Actual development-mode signup OTP is verified by196 API assertions; shared six-cell entry is native-verified in MFA. No native signup challenge/real CAPTCHA/new-password/Terms acceptance is claimed.",
+        "The remaining native source-screen acceptance needs human completion of the real challenge, new-password/agreements and OTP journey. No synthetic challenge bypass or fake state URL is accepted."
       ]
     },
     {
@@ -2170,15 +2181,22 @@
         }
       ],
       "currentRouteCandidate": {
-        "path": "/portal/[family]",
-        "file": "frontend/src/app/portal/[family]/page.tsx"
+        "path": "/portal/[family]/[id]/submitted",
+        "file": "frontend/src/app/portal/[family]/[id]/submitted/page.tsx"
       },
-      "candidateIsVerified": false,
+      "candidateIsVerified": true,
       "implementationStatus": "pending",
       "apiStatus": "pending",
-      "visualStatus": "pending",
-      "browserStatus": "pending",
-      "evidence": []
+      "visualStatus": "partial-local-scoped",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "REMAINING-SCREEN-BROWSER-VERIFICATION.json",
+        "RESEARCH-CONFIRMATION-VERIFICATION.json"
+      ],
+      "limitations": [
+        "Actual four-size current optimized local template/state plus strict headings/overflow/WCAG checks and qualified private phone/desktop captures. Synthetic read-only publication/editor states and API-prepared legal submissions do not establish every workflow, complete161-source-state, physical/assistive/provider acceptance."
+      ],
+      "adaptation": "Persistent guarded receipt route; stored review model controls confidentiality guidance. Legacy and academic/PSF confirmation states tested."
     },
     {
       "id": "SCREEN-066",
@@ -2524,15 +2542,21 @@
         }
       ],
       "currentRouteCandidate": {
-        "path": "/portal/[family]",
-        "file": "frontend/src/app/portal/[family]/page.tsx"
+        "path": "/portal/contributions/[id]",
+        "file": "frontend/src/app/portal/contributions/[id]/page.tsx"
       },
-      "candidateIsVerified": false,
+      "candidateIsVerified": true,
       "implementationStatus": "pending",
       "apiStatus": "pending",
-      "visualStatus": "pending",
-      "browserStatus": "pending",
-      "evidence": []
+      "visualStatus": "partial-local-scoped",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "REMAINING-SCREEN-BROWSER-VERIFICATION.json"
+      ],
+      "limitations": [
+        "Actual four-size current optimized local template/state plus strict headings/overflow/WCAG checks and qualified private phone/desktop captures. Synthetic read-only publication/editor states and API-prepared legal submissions do not establish every workflow, complete161-source-state, physical/assistive/provider acceptance."
+      ],
+      "adaptation": "Submission opens the owned persistent Pending review photo-detail/history page after real upload/security scan/API submit. Prototype query parameters never authorize a success state."
     },
     {
       "id": "SCREEN-077",
@@ -2635,8 +2659,8 @@
       "candidateIsVerified": true,
       "implementationStatus": "partial",
       "apiStatus": "verified-local-scoped",
-      "visualStatus": "partial",
-      "browserStatus": "partial-local-scoped",
+      "visualStatus": "partial-local-scoped",
+      "browserStatus": "verified-local-scoped",
       "evidence": [
         "INVITATIONS-API-REGRESSION.json",
         "ROLES-API-REGRESSION.json",
@@ -2644,10 +2668,13 @@
         "MFA-RESET-CONTRACT.md",
         "MFA-RESET-API-VERIFICATION.json",
         "MFA-RESET-DATA-VERIFICATION.json",
-        "MFA-RESET-NATIVE-VERIFICATION.json"
+        "MFA-RESET-NATIVE-VERIFICATION.json",
+        "REMAINING-SCREEN-BROWSER-VERIFICATION.json",
+        "STAGING-ROLE-BROWSER-VERIFICATION.json:existing/empty list/form states only; campaign analytics/user detail/expanded history use owned local populated fixtures."
       ],
       "limitations": [
-        "Current staff recovery widget/default/error/dirty/keyboard/phone/tablet/desktop is scoped locally verified with disposable targets; no native successful reset or complete user-record/profile/notes/role/device/assistive/provider/current-source CI/staging acceptance."
+        "Current staff recovery widget/default/error/dirty/keyboard/phone/tablet/desktop is scoped locally verified with disposable targets; no native successful reset or complete user-record/profile/notes/role/device/assistive/provider/current-source CI/staging acceptance.",
+        "Actual four-size current optimized local template/state plus strict headings/overflow/WCAG checks and qualified private phone/desktop captures. Synthetic read-only publication/editor states and API-prepared legal submissions do not establish every workflow, complete161-source-state, physical/assistive/provider acceptance."
       ]
     },
     {
@@ -2668,13 +2695,18 @@
       "candidateIsVerified": true,
       "implementationStatus": "partial",
       "apiStatus": "verified-local",
-      "visualStatus": "partial",
-      "browserStatus": "partial",
+      "visualStatus": "partial-local-scoped",
+      "browserStatus": "verified-local-scoped",
       "evidence": [
         "INVITATIONS-API-REGRESSION.json",
         "ROLES-API-REGRESSION.json",
         "INVITATIONS-NATIVE-VERIFICATION.json:invitation only; remaining user/role native variants pending.",
-        "Supplied /admin/users/invite has a protected canonical alias to /admin/users/new."
+        "Supplied /admin/users/invite has a protected canonical alias to /admin/users/new.",
+        "REMAINING-SCREEN-BROWSER-VERIFICATION.json",
+        "STAGING-ROLE-BROWSER-VERIFICATION.json:existing/empty list/form states only; campaign analytics/user detail/expanded history use owned local populated fixtures."
+      ],
+      "limitations": [
+        "Actual four-size current optimized local template/state plus strict headings/overflow/WCAG checks and qualified private phone/desktop captures. Synthetic read-only publication/editor states and API-prepared legal submissions do not establish every workflow, complete161-source-state, physical/assistive/provider acceptance."
       ]
     },
     {
@@ -2786,12 +2818,17 @@
       "candidateIsVerified": true,
       "implementationStatus": "partial",
       "apiStatus": "verified-local",
-      "visualStatus": "pending",
-      "browserStatus": "pending",
+      "visualStatus": "partial-local-scoped",
+      "browserStatus": "verified-local-scoped",
       "evidence": [
         "INVITATIONS-API-REGRESSION.json",
         "ROLES-API-REGRESSION.json",
-        "INVITATIONS-NATIVE-VERIFICATION.json:invitation only; remaining user/role native variants pending."
+        "INVITATIONS-NATIVE-VERIFICATION.json:invitation only; remaining user/role native variants pending.",
+        "REMAINING-SCREEN-BROWSER-VERIFICATION.json",
+        "STAGING-ROLE-BROWSER-VERIFICATION.json:existing/empty list/form states only; campaign analytics/user detail/expanded history use owned local populated fixtures."
+      ],
+      "limitations": [
+        "Actual four-size current optimized local template/state plus strict headings/overflow/WCAG checks and qualified private phone/desktop captures. Synthetic read-only publication/editor states and API-prepared legal submissions do not establish every workflow, complete161-source-state, physical/assistive/provider acceptance."
       ]
     },
     {
@@ -2952,12 +2989,17 @@
         "path": "/admin/[family]/[id]",
         "file": "frontend/src/app/admin/[family]/[id]/page.tsx"
       },
-      "candidateIsVerified": false,
+      "candidateIsVerified": true,
       "implementationStatus": "pending",
       "apiStatus": "pending",
-      "visualStatus": "pending",
-      "browserStatus": "pending",
-      "evidence": []
+      "visualStatus": "partial-local-scoped",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "REMAINING-SCREEN-BROWSER-VERIFICATION.json"
+      ],
+      "limitations": [
+        "Actual four-size current optimized local template/state plus strict headings/overflow/WCAG checks and qualified private phone/desktop captures. Synthetic read-only publication/editor states and API-prepared legal submissions do not establish every workflow, complete161-source-state, physical/assistive/provider acceptance."
+      ]
     },
     {
       "id": "SCREEN-091",
@@ -3108,11 +3150,16 @@
       "candidateIsVerified": true,
       "implementationStatus": "partial",
       "apiStatus": "partial",
-      "visualStatus": "partial",
-      "browserStatus": "partial",
+      "visualStatus": "partial-local-scoped",
+      "browserStatus": "verified-local-scoped",
       "evidence": [
         "NEWSROOM-ADVERTISING-NATIVE-VERIFICATION.json",
-        "NEWSROOM-API-VERIFICATION.json"
+        "NEWSROOM-API-VERIFICATION.json",
+        "REMAINING-SCREEN-BROWSER-VERIFICATION.json",
+        "STAGING-ROLE-BROWSER-VERIFICATION.json:existing/empty list/form states only; campaign analytics/user detail/expanded history use owned local populated fixtures."
+      ],
+      "limitations": [
+        "Actual four-size current optimized local template/state plus strict headings/overflow/WCAG checks and qualified private phone/desktop captures. Synthetic read-only publication/editor states and API-prepared legal submissions do not establish every workflow, complete161-source-state, physical/assistive/provider acceptance."
       ]
     },
     {
@@ -3156,15 +3203,22 @@
         }
       ],
       "currentRouteCandidate": {
-        "path": "/admin/[family]/[id]",
-        "file": "frontend/src/app/admin/[family]/[id]/page.tsx"
+        "path": "/admin/featured",
+        "file": "frontend/src/app/admin/featured/page.tsx"
       },
-      "candidateIsVerified": false,
+      "candidateIsVerified": true,
       "implementationStatus": "pending",
       "apiStatus": "pending",
-      "visualStatus": "pending",
-      "browserStatus": "pending",
-      "evidence": []
+      "visualStatus": "partial-local-scoped",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "REMAINING-SCREEN-BROWSER-VERIFICATION.json",
+        "STAGING-ROLE-BROWSER-VERIFICATION.json:existing/empty list/form states only; campaign analytics/user detail/expanded history use owned local populated fixtures."
+      ],
+      "limitations": [
+        "Actual four-size current optimized local template/state plus strict headings/overflow/WCAG checks and qualified private phone/desktop captures. Synthetic read-only publication/editor states and API-prepared legal submissions do not establish every workflow, complete161-source-state, physical/assistive/provider acceptance."
+      ],
+      "adaptation": "Timeline and history expands inside each real featured slot; an owned ended-placement history was expanded and tested."
     },
     {
       "id": "SCREEN-098",
@@ -3273,11 +3327,16 @@
       "candidateIsVerified": true,
       "implementationStatus": "partial",
       "apiStatus": "partial",
-      "visualStatus": "partial",
-      "browserStatus": "partial",
+      "visualStatus": "partial-local-scoped",
+      "browserStatus": "verified-local-scoped",
       "evidence": [
         "NEWSROOM-ADVERTISING-NATIVE-VERIFICATION.json",
-        "ADVERTISING-API-VERIFICATION.json"
+        "ADVERTISING-API-VERIFICATION.json",
+        "REMAINING-SCREEN-BROWSER-VERIFICATION.json",
+        "STAGING-ROLE-BROWSER-VERIFICATION.json:existing/empty list/form states only; campaign analytics/user detail/expanded history use owned local populated fixtures."
+      ],
+      "limitations": [
+        "Actual four-size current optimized local template/state plus strict headings/overflow/WCAG checks and qualified private phone/desktop captures. Synthetic read-only publication/editor states and API-prepared legal submissions do not establish every workflow, complete161-source-state, physical/assistive/provider acceptance."
       ]
     },
     {
@@ -3298,11 +3357,16 @@
       "candidateIsVerified": true,
       "implementationStatus": "partial",
       "apiStatus": "partial",
-      "visualStatus": "partial",
-      "browserStatus": "partial",
+      "visualStatus": "partial-local-scoped",
+      "browserStatus": "verified-local-scoped",
       "evidence": [
         "NEWSROOM-ADVERTISING-NATIVE-VERIFICATION.json",
-        "ADVERTISING-API-VERIFICATION.json"
+        "ADVERTISING-API-VERIFICATION.json",
+        "REMAINING-SCREEN-BROWSER-VERIFICATION.json",
+        "STAGING-ROLE-BROWSER-VERIFICATION.json:existing/empty list/form states only; campaign analytics/user detail/expanded history use owned local populated fixtures."
+      ],
+      "limitations": [
+        "Actual four-size current optimized local template/state plus strict headings/overflow/WCAG checks and qualified private phone/desktop captures. Synthetic read-only publication/editor states and API-prepared legal submissions do not establish every workflow, complete161-source-state, physical/assistive/provider acceptance."
       ]
     },
     {
@@ -3320,12 +3384,18 @@
         "path": "/admin/ads/campaigns/[id]/analytics",
         "file": "frontend/src/app/admin/ads/campaigns/[id]/analytics/page.tsx"
       },
-      "candidateIsVerified": false,
+      "candidateIsVerified": true,
       "implementationStatus": "pending",
       "apiStatus": "pending",
-      "visualStatus": "pending",
-      "browserStatus": "pending",
-      "evidence": []
+      "visualStatus": "partial-local-scoped",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "REMAINING-SCREEN-BROWSER-VERIFICATION.json",
+        "STAGING-ROLE-BROWSER-VERIFICATION.json:existing/empty list/form states only; campaign analytics/user detail/expanded history use owned local populated fixtures."
+      ],
+      "limitations": [
+        "Actual four-size current optimized local template/state plus strict headings/overflow/WCAG checks and qualified private phone/desktop captures. Synthetic read-only publication/editor states and API-prepared legal submissions do not establish every workflow, complete161-source-state, physical/assistive/provider acceptance."
+      ]
     },
     {
       "id": "SCREEN-104",
@@ -3577,13 +3647,18 @@
       "candidateIsVerified": true,
       "implementationStatus": "partial",
       "apiStatus": "partial",
-      "visualStatus": "partial",
-      "browserStatus": "partial",
+      "visualStatus": "partial-local-scoped",
+      "browserStatus": "verified-local-scoped",
       "evidence": [
         "PROVIDER-NATIVE-VERIFICATION.json:375/768/1440 local integration cards, dirty guard, actual fresh-auth save/disconnect and corrected dialog spacing",
         "PROVIDER-API-VERIFICATION.json:102 local API/storage checks; upstream credentialed transport explicitly simulated",
         "SECURITY-API-VERIFICATION.json:60 actual local trusted-device and action-proof checks; CONSENT-REGRESSION.json:180 checks",
-        "Remaining Settings/module/general/source variants, real providers, optimized builds/CI/staging are not accepted."
+        "Remaining Settings/module/general/source variants, real providers, optimized builds/CI/staging are not accepted.",
+        "REMAINING-SCREEN-BROWSER-VERIFICATION.json",
+        "STAGING-ROLE-BROWSER-VERIFICATION.json:existing/empty list/form states only; campaign analytics/user detail/expanded history use owned local populated fixtures."
+      ],
+      "limitations": [
+        "Actual four-size current optimized local template/state plus strict headings/overflow/WCAG checks and qualified private phone/desktop captures. Synthetic read-only publication/editor states and API-prepared legal submissions do not establish every workflow, complete161-source-state, physical/assistive/provider acceptance."
       ]
     },
     {
@@ -3637,5 +3712,13 @@
         "Self-service authenticator replacement is implemented and scoped locally verified, with real native inactive setup/cancel/error/expiry and server rotation proofs. Complete source/role/native final-credential/assistive/device/provider/current-source CI/staging remain separate; the exact additional account-policy approval is now granted and its source/API/native/data checks pass."
       ]
     }
-  ]
+  ],
+  "updatedAt": "2026-11-05T04:09:28.706333+00:00",
+  "coverageSummary": {
+    "scopedBrowserEntries": 111,
+    "sourceScreens": 112,
+    "remainingNativeSourceScreen": "SCREEN-045",
+    "all161VariantsAccepted": false,
+    "currentReleaseEvidence": "STAGING-ROLLOUT-2026-11-05.json"
+  }
 }

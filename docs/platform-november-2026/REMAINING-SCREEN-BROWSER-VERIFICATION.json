@@ -1,0 +1,53 @@
+{
+  "observedAt": "2026-11-05T04:09:28.706333+00:00",
+  "passed": true,
+  "environment": "owned optimized local QA",
+  "sourceRuntimeEquivalentTo": "8d9d76cbbb031dcf48ecd181f1c997ad78ef8d9c",
+  "admin": {
+    "templates": 10,
+    "responsiveCases": 40,
+    "assertions": 62,
+    "axePages": 10,
+    "privateFrames": 20,
+    "privatelyInspectedSheets": 5,
+    "scope": "Ten actual local read-only admin templates, including owned draft-campaign analytics and expanded ended-placement history. No creation, publication, payment, export or complete source/state acceptance is inferred."
+  },
+  "publications": {
+    "responsiveCases": 16,
+    "assertions": 69,
+    "axePages": 16,
+    "privateFrames": 8,
+    "privatelyInspectedSheets": 2,
+    "scope": "Owned local public report/paper/retracted-paper and authenticated editor synthetic states at four sizes. No real publication decision, scanner/PDF or whole-source/provider/device acceptance is inferred."
+  },
+  "photoSubmitted": {
+    "responsiveCases": 4,
+    "assertions": 29,
+    "axePages": 4,
+    "realUploadScanAndApiSubmit": true,
+    "ownedPhotoRemoved": true,
+    "ownedFilesRemoved": 2,
+    "privateFrames": 2,
+    "privatelyInspectedSheets": 1,
+    "scope": "Actual owned local JPEG upload, security scan, API submission and pending owner screen at four widths; real browser final legal agreement acceptance, publication and provider/device acceptance are separate."
+  },
+  "researchConfirmation": {
+    "responsiveCases": 8,
+    "assertionsIncludingActualHtml": 42,
+    "axePages": 8,
+    "privateFrames": 4,
+    "privatelyInspectedSheets": 1,
+    "scope": "Actual optimized local synthetic confirmation states for legacy and academic/PSF models, with real headings/overflow/axe checks; not submission/scanning/provider acceptance"
+  },
+  "viewportWidths": [
+    320,
+    375,
+    768,
+    1440
+  ],
+  "originalProtectedTablesMatch": 33,
+  "allOwnedFixturesRemoved": true,
+  "scope": "Qualified source-screen template/state evidence. Does not establish every161 source variant, real publication/legal/native-provider acceptance, all lower form sections, assistive/cross-browser/physical-device acceptance.",
+  "productionChanged": false,
+  "indexing": false
+}

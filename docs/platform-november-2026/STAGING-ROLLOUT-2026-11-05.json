@@ -1,0 +1,293 @@
+{
+  "observedAt": "2026-11-05T04:09:28.706333+00:00",
+  "status": "technically-verified-isolated-staging",
+  "deployedCommit": "8d9d76cbbb031dcf48ecd181f1c997ad78ef8d9c",
+  "reviewedFeatureCommit": "b0e85dd5a599b9ba458dc5c503135be3d4c7684f",
+  "pullRequest": 44,
+  "stagingUrl": "https://staging.forumstrategic.com",
+  "sourceEvidence": {
+    "immutableHistoricalFiles": 534,
+    "mandatoryRuntimeFiles": 1255,
+    "mandatoryInheritedCurrentPaths": 531,
+    "executedTamperRegressions": 7,
+    "oldReceiptChanged": false,
+    "workflowOrControllerChanged": false,
+    "exactSourceCiPassed": true
+  },
+  "ci": {
+    "exactFeaturePush": 41960224383,
+    "exactFeaturePr": 41960270299,
+    "exactMergedStagingPush": 41961679308,
+    "jobsPerRun": 6,
+    "approvedRunner": 21,
+    "allSubstantiveStepsPassed": true,
+    "manualMergeGuard": {
+      "schemaVersion": 1,
+      "mergePermitted": true,
+      "repository": "yaseenayub97/ForumStrategic",
+      "pullRequest": 44,
+      "head": "b0e85dd5a599b9ba458dc5c503135be3d4c7684f",
+      "base": "289c00f9e4d4153d4fa5ca3be3028047502cab6e",
+      "baseBranch": "staging",
+      "ciRuns": [
+        {
+          "event": "push",
+          "run": 41960224383,
+          "conclusion": "success",
+          "jobs": 6,
+          "runner": 21
+        },
+        {
+          "event": "pull_request",
+          "run": 41960270299,
+          "conclusion": "success",
+          "jobs": 6,
+          "runner": 21
+        }
+      ],
+      "observedAt": "2026-11-05T03:26:21.951Z",
+      "nativeBranchProtection": false,
+      "scope": "Read-only manual preflight. Caller must pass this expected head to the merge API and review the diff. GitHub Free does not enforce this process."
+    },
+    "nativeBranchProtection": false
+  },
+  "deployment": {
+    "environment": "staging",
+    "commit": "8d9d76cbbb031dcf48ecd181f1c997ad78ef8d9c",
+    "previous": [
+      {
+        "kind": "api",
+        "uuid": "rnv5ewtujkr7qihjgdkfz0kw",
+        "previousCommit": "289c00f9e4d4153d4fa5ca3be3028047502cab6e"
+      },
+      {
+        "kind": "portal",
+        "uuid": "cf3bhjr5tkcrbshs9ftsxpe2",
+        "previousCommit": "289c00f9e4d4153d4fa5ca3be3028047502cab6e"
+      },
+      {
+        "kind": "cms",
+        "uuid": "upbuhgs707wjovfi9eojh8vh",
+        "previousCommit": "289c00f9e4d4153d4fa5ca3be3028047502cab6e"
+      },
+      {
+        "kind": "website",
+        "uuid": "7qf1rk5i9vz96ir8bfczpf0n",
+        "previousCommit": "289c00f9e4d4153d4fa5ca3be3028047502cab6e"
+      }
+    ],
+    "finished": [
+      {
+        "kind": "api",
+        "deployment": "ufby8yaxlyxsxfch32zcgt4w",
+        "commit": "8d9d76cbbb031dcf48ecd181f1c997ad78ef8d9c"
+      },
+      {
+        "kind": "portal",
+        "deployment": "i0v7b5rzalbreyhvyhsblnqj",
+        "commit": "8d9d76cbbb031dcf48ecd181f1c997ad78ef8d9c"
+      },
+      {
+        "kind": "cms",
+        "deployment": "yavjdymlaio7fvfm5ej7mr5x",
+        "commit": "8d9d76cbbb031dcf48ecd181f1c997ad78ef8d9c"
+      },
+      {
+        "kind": "website",
+        "deployment": "llwomc1euie0bmhqehbnlxqy",
+        "commit": "8d9d76cbbb031dcf48ecd181f1c997ad78ef8d9c"
+      }
+    ],
+    "observedAt": "2026-11-05T03:44:04.124Z",
+    "images": [
+      {
+        "kind": "api",
+        "container": "2409ef99f518482e0ca9fe8d9e0b008af71f4270093128c80ce6d9f98878625d",
+        "image": "sha256:756a68eb7ae07a4a2c40d4b380d54f2b3341f568ef2052eef8d3b73c62dc0209"
+      },
+      {
+        "kind": "portal",
+        "container": "f9ccbe754943f15bcadf8c1d94b48c8fc9ba1c7575da88e20e24667a96d09d3a",
+        "image": "sha256:0d9153f405f663525239ccd6b65bbd6ae189eaace9e71b9949b2a16ba11d776e"
+      },
+      {
+        "kind": "cms",
+        "container": "16463ea31b2324aecb6826da78d9dfdae39b24646c46e0c8af0b5de1ffc256e8",
+        "image": "sha256:19bd94d3bca80640f1f09f9bf594a75afa4de8c90b0e15d994a71c1ed93de6a1"
+      },
+      {
+        "kind": "website",
+        "container": "2e8aba8f5c3b4d29e8ab4864040735ec93df7bd7afba627898a2095cc091b89c",
+        "image": "sha256:5beec6a80c2b0b72a5a4c40bee3e74e7cd1e50caef5a2ae8a117060a6970e100"
+      }
+    ],
+    "configurationPreserved": true,
+    "indexing": false,
+    "preview": false,
+    "automaticDeployment": false,
+    "externalCoolifyApi": false,
+    "productionChanged": false,
+    "transport": "Unmodified release.mjs with fixed staging-only native adapter"
+  },
+  "preservation": {
+    "observedAt": "2026-11-05T04:03:14.344874+00:00",
+    "passed": true,
+    "sha": "8d9d76cbbb031dcf48ecd181f1c997ad78ef8d9c",
+    "environment": "isolated staging",
+    "originalTables": 102,
+    "originalBusinessRowsAndColumnsPreserved": true,
+    "archiveRows": 421,
+    "expectedPermissionAdditionsOnly": true,
+    "changedOriginalTables": [
+      "background_jobs",
+      "platform_roles",
+      "public_search_documents",
+      "public_search_state"
+    ],
+    "derivedProjectionAndWorkerRowsSeparate": [
+      "background_jobs",
+      "public_search_documents",
+      "public_search_state",
+      "public_search_terms"
+    ],
+    "additionalRows": {
+      "audit_log": 4,
+      "background_jobs": 5,
+      "platform_roles": 3,
+      "rate_limits": 61,
+      "taxonomy_aliases": 20,
+      "taxonomy_categories": 23
+    },
+    "migrations": 90,
+    "original66MigrationHashesUnchanged": true,
+    "leastPrivilegeAndAppendOnly": true,
+    "originalFilesPreserved": 1639,
+    "additionalFiles": 0,
+    "requiredWorkersHealthyOrRunning": 19,
+    "operationsHttp": 200,
+    "stagingMailCatcherOnly": true,
+    "hostOnlyCookies": true,
+    "productionDatabaseWritten": false,
+    "scope": "Read-only comparison to pre-upgrade staging snapshot. Business originals strict; only specified additive roles, rebuildable search projection and worker heartbeat rows may differ. This is not functional or external provider acceptance."
+  },
+  "backup": {
+    "observedAt": "2026-11-05T03:13:30.393784+00:00",
+    "passed": true,
+    "previousCommit": "289c00f9e4d4153d4fa5ca3be3028047502cab6e",
+    "archiveRows": 421,
+    "stableTables": 15,
+    "files": 1639,
+    "migrations": "90",
+    "encryptedCheckpoint": "/root/backups/psf-staging/pre-v1-20261105T031315Z.tar.gz.enc",
+    "checkpointSha256": "cd12268d09701960950a1532e4b8723cfa65e5002c165245f70e91ac4aaad65e",
+    "checkpointBytes": 187897088,
+    "previousImages": 4,
+    "previousImagesSha256": "e1c0116ddb57f382d168b1d1bb72a98bf3c6fb83145c148082cddf7b092386ee",
+    "guardedApiResumed": true,
+    "encryptedRoundTripAndFileHashes": true,
+    "networkIsolatedScratchRestore": true,
+    "restoredCredentialRoleArticleConfigurationFingerprints": true,
+    "leastPrivilegeAndAuditAppendOnly": true,
+    "scratchRemoved": true,
+    "productionDataRestored": false,
+    "offsiteOrPitrAccepted": false
+  },
+  "roleBrowser": "STAGING-ROLE-BROWSER-VERIFICATION.json",
+  "publicArchive": {
+    "observedAt": "2026-11-05T03:48:49.968Z",
+    "passed": true,
+    "environment": "isolated staging",
+    "archiveApiArticles": 421,
+    "archiveHtmlPages": 421,
+    "uniquePublicAssets": 885,
+    "assetsChecked": 885,
+    "indexing": false,
+    "readOnly": true,
+    "productionChanged": false,
+    "scope": "All421 mapped public archive API/HTML and referenced image/PDF HEAD requests. Dates are historical; exact original-column preservation is separately verified on VPS. HTTP lab observations are not browser/field performance or every-article visual acceptance.",
+    "httpLatencyMs": {
+      "p50": 489,
+      "p95": 537
+    },
+    "failures": [],
+    "sha": "8d9d76cbbb031dcf48ecd181f1c997ad78ef8d9c"
+  },
+  "anonymousBoundaries": {
+    "routes": 110,
+    "passed": true,
+    "scope": "No-cookie GET denial for actual current admin route inventory. Dynamic IDs are valid-shaped nonexistent UUIDs;401/403/404 are safe outcomes. This does not establish every authenticated permission/action or existing-record no-leak state."
+  },
+  "essentialBrowser": {
+    "responsiveCases": 64,
+    "assertions": 320,
+    "privateFrames": 32,
+    "passed": true,
+    "scope": "Actual rendered existing/empty public pages and invalid-token auth recovery states at four viewport widths. No form submission, provider success, valid-token password change, physical device or exhaustive accessibility acceptance is inferred. Screenshots require separate visual inspection."
+  },
+  "lighthouse": "STAGING-LIGHTHOUSE-2026-11-05.json",
+  "payload": {
+    "checkedAt": "2026-11-05T03:45:52.820Z",
+    "passed": true,
+    "origin": "https://staging.forumstrategic.com",
+    "checks": {
+      "articleJavaScript": {
+        "bytes": 169941,
+        "limitBytes": 170000,
+        "passed": true,
+        "legacyNomoduleExcluded": true,
+        "basis": "Document script references before interaction"
+      },
+      "globeGeometry": {
+        "bytes": 147378,
+        "limitBytes": 150000,
+        "passed": true
+      },
+      "initialHome": {
+        "geometryInlined": false,
+        "passed": true
+      }
+    },
+    "measurement": "Production HTTP resources compressed independently with gzip level9; initial modern-browser scripts. Local lab, not field INP/p75."
+  },
+  "production": {
+    "observedAt": "2026-11-05T04:03:17.121373+00:00",
+    "passed": true,
+    "productionSourceAndEncryptedEnvsUnchanged": true,
+    "originalArticlesAccountsCredentialsRolesCardsSettingsUnchanged": true,
+    "archiveRows": 421,
+    "cardCount": 17,
+    "mainComingSoon": true,
+    "migrationsUnchanged": true,
+    "productionDatabaseWritten": false,
+    "mainPublicProof": {
+      "observedAt": "2026-11-05T03:50:24.298Z",
+      "passed": true,
+      "mainComingSoon": true,
+      "homeStatus": 200,
+      "noindex": true,
+      "robotsDisallowAll": true,
+      "productionWritten": false
+    },
+    "mainCommit": "07aeb9a101e798c9097cb12154a4d07a70e9d5e0"
+  },
+  "cleanup": {
+    "observedAt": "2026-11-05T04:03:17.526169+00:00",
+    "passed": true,
+    "temporaryStagingNativeAdaptersAndPermitsRemoved": 4,
+    "testContainersRemoved": true,
+    "testCredentialInputRemoved": true,
+    "originalProtectedRowsPreserved": true,
+    "productionChanged": false,
+    "indexing": false,
+    "retainedRecoveryCheckpointsAndPreviousImages": true
+  },
+  "indexing": false,
+  "preview": false,
+  "automaticDeployment": false,
+  "productionReleaseApproved": false,
+  "remaining": [
+    "SCREEN-045 successful native signup/email-OTP requires human CAPTCHA/new-password/agreement/provider acceptance.196 local API assertions and shared OTP-control tests remain separate.",
+    "All source variants, physical-device/assistive/cross-browser and owner design review remain qualified;111 scoped browser entries do not mean complete161-state acceptance.",
+    "Staging uses its separate database, session secrets and local SMTP catcher. Production provider/business/legal/offsite/PITR launch acceptance is not inferred or enabled."
+  ]
+}

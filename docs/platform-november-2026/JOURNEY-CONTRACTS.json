@@ -2621,6 +2621,7 @@
       "docs/platform-november-2026/READ-SUMMARY-MIGRATION-VERIFICATION.json",
       "docs/platform-november-2026/READ-SUMMARY-NATIVE-VERIFICATION.json",
       "docs/platform-november-2026/RECORD-LIFECYCLE-MIGRATION-REHEARSAL.json",
+      "docs/platform-november-2026/REMAINING-SCREEN-BROWSER-VERIFICATION.json",
       "docs/platform-november-2026/REPORT-PUBLICATION-REGRESSION.json",
       "docs/platform-november-2026/RESEARCH-API-VERIFICATION.json",
       "docs/platform-november-2026/RESEARCH-CONFIRMATION-VERIFICATION.json",
@@ -2646,6 +2647,9 @@
       "docs/platform-november-2026/SIGNUP-UI-NATIVE-VERIFICATION.json",
       "docs/platform-november-2026/SOURCE-EVIDENCE-RECONCILIATION.md",
       "docs/platform-november-2026/STAGING-LIGHTHOUSE-2026-11-05-INITIAL.json",
+      "docs/platform-november-2026/STAGING-LIGHTHOUSE-2026-11-05.json",
+      "docs/platform-november-2026/STAGING-ROLE-BROWSER-VERIFICATION.json",
+      "docs/platform-november-2026/STAGING-ROLLOUT-2026-11-05.json",
       "docs/platform-november-2026/TAXONOMY-API-REGRESSION.json",
       "docs/platform-november-2026/TAXONOMY-MIGRATION-REHEARSAL.json",
       "docs/platform-november-2026/TAXONOMY-MIGRATION-VERIFICATION.json",
@@ -2655,6 +2659,7 @@
       "docs/platform-november-2026/UI-CLEANUP-VERIFICATION.json",
       "docs/platform-november-2026/USER-LIFECYCLE-API-VERIFICATION.json",
       "docs/platform-november-2026/USER-LIFECYCLE-MIGRATION-REHEARSAL.json",
+      "docs/platform-november-2026/VALID-RECOVERY-LINK-BROWSER-VERIFICATION.json",
       "docs/platform-november-2026/VIDEOS-API-REGRESSION.json",
       "docs/platform-november-2026/WORKSPACE-VIEWS-REGRESSION.json",
       "docs/platform-november-2026/XLSX-CONTRACT-VERIFICATION.json",
@@ -3639,7 +3644,7 @@
       "tools/generate-email-template.mjs",
       "tools/november-evidence.mjs"
     ],
-    "sourceDigest": "0c258e919a05032cdd87cf9a19d1ff9471cfde2e9588b7ac6b1d84759b35cacc",
-    "reviewedDigest": "b56d6d457ae1f62a3cc1cd1c4341eab7b2533d65608505f6b06f1fdadc7f098e"
+    "sourceDigest": "22963dd00b211fa971e61eb04fec3271e091bd9d3fe6c9239f3c9bbabea37c5e",
+    "reviewedDigest": "fef71232eb9993afb889f1ed99bbdb26bf80c2d9babc18ede52835bc2bc02100"
   }
 }

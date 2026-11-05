@@ -1,9 +1,9 @@
 {
-  "observedAt": "2026-11-05T03:00:53.001Z",
+  "observedAt": "2026-11-05T03:56:40.542Z",
   "passed": true,
   "environment": "owned optimized local QA",
   "routeCases": 185,
-  "assertions": 564,
+  "assertions": 566,
   "automatedWcagPages": 48,
   "rolesAndAccessStates": 16,
   "privateFrames": 98,
@@ -40,5 +40,8 @@
     "No real password/MFA enrollment is inferred from synthetic authenticated sessions."
   ],
   "productionChanged": false,
-  "indexing": false
+  "indexing": false,
+  "initialLocalProgrammaticPassRejected": true,
+  "rejectionReason": "An invented /portal/contributions/new path returned a friendly error boundary and the old collector failed to reject it. The real /portal/contributions/upload heading/file control and global error-boundary checks now pass in the full local and staging sweeps.",
+  "stagingEvidence": "STAGING-ROLE-BROWSER-VERIFICATION.json"
 }

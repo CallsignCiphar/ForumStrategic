@@ -96,10 +96,12 @@
         "Private local-screens:375/768/1440 correction/guide/video-empty captures; not staging acceptance.",
         "NEWSROOM-ADVERTISING-NATIVE-VERIFICATION.json",
         "NEWSROOM-API-VERIFICATION.json",
-        "ESSENTIAL-SCREEN-BROWSER-VERIFICATION.json"
+        "ESSENTIAL-SCREEN-BROWSER-VERIFICATION.json",
+        "LAUNCH-READINESS-FOLLOWUP-2026-11-06.json"
       ],
       "limitations": [
-        "5November: four-width existing/empty or invalid-token rendering and top-section phone/desktop contact sheets verified. Form success, Cloudflare/provider, all lower sections/states, physical devices, exact-source CI and staging remain separate; see essential-screen receipt."
+        "5November: four-width existing/empty or invalid-token rendering and top-section phone/desktop contact sheets verified. Form success, Cloudflare/provider, all lower sections/states, physical devices, exact-source CI and staging remain separate; see essential-screen receipt.",
+        "6November follow-up uses explicit scoped real loopback/API and browser fixtures. No whole161-state/native-password/provider/physical acceptance is inferred."
       ]
     },
     {
@@ -322,7 +324,7 @@
         "file": "frontend/src/app/(publication)/reports/[slug]/page.tsx"
       },
       "candidateIsVerified": true,
-      "implementationStatus": "pending",
+      "implementationStatus": "partial",
       "apiStatus": "pending",
       "visualStatus": "partial-local-scoped",
       "browserStatus": "verified-local-scoped",
@@ -331,6 +333,10 @@
       ],
       "limitations": [
         "Actual four-size current optimized local template/state plus strict headings/overflow/WCAG checks and qualified private phone/desktop captures. Synthetic read-only publication/editor states and API-prepared legal submissions do not establish every workflow, complete161-source-state, physical/assistive/provider acceptance."
+      ],
+      "historicalImplementationCheckpoint": "pending before the qualified template/state checks recorded in the existing evidence",
+      "implementationEvidence": [
+        "frontend/src/app/(publication)/reports/[slug]/page.tsx"
       ]
     },
     {
@@ -440,7 +446,7 @@
         "file": "frontend/src/app/(publication)/research/[slug]/page.tsx"
       },
       "candidateIsVerified": true,
-      "implementationStatus": "pending",
+      "implementationStatus": "partial",
       "apiStatus": "pending",
       "visualStatus": "partial-local-scoped",
       "browserStatus": "verified-local-scoped",
@@ -449,6 +455,10 @@
       ],
       "limitations": [
         "Actual four-size current optimized local template/state plus strict headings/overflow/WCAG checks and qualified private phone/desktop captures. Synthetic read-only publication/editor states and API-prepared legal submissions do not establish every workflow, complete161-source-state, physical/assistive/provider acceptance."
+      ],
+      "historicalImplementationCheckpoint": "pending before the qualified template/state checks recorded in the existing evidence",
+      "implementationEvidence": [
+        "frontend/src/app/(publication)/research/[slug]/page.tsx"
       ]
     },
     {
@@ -476,10 +486,12 @@
         "COVERAGE-NATIVE-VERIFICATION.json",
         "PUBLIC-PAYLOAD-VERIFICATION.json",
         "GLOBE-STATUS-API-VERIFICATION.json",
-        "GLOBE-STATUS-GROUPING-VERIFICATION.json"
+        "GLOBE-STATUS-GROUPING-VERIFICATION.json",
+        "LAUNCH-READINESS-FOLLOWUP-2026-11-06.json"
       ],
       "limitations": [
-        "Sampled local source/layout/interaction verification only. All source/ads/module/status/error/accessibility/cross-browser/performance variants, exact-source CI and staging acceptance remain separate."
+        "Sampled local source/layout/interaction verification only. All source/ads/module/status/error/accessibility/cross-browser/performance variants, exact-source CI and staging acceptance remain separate.",
+        "6November follow-up uses explicit scoped real loopback/API and browser fixtures. No whole161-state/native-password/provider/physical acceptance is inferred."
       ]
     },
     {
@@ -508,10 +520,12 @@
       "browserStatus": "verified-local-scoped",
       "evidence": [
         "GALLERY-API-VERIFICATION.json",
-        "GALLERY-NATIVE-VERIFICATION.json"
+        "GALLERY-NATIVE-VERIFICATION.json",
+        "LAUNCH-READINESS-FOLLOWUP-2026-11-06.json"
       ],
       "limitations": [
-        "Populated local375/768/1440 samples only; every source variant/permission/error/cross-browser/accessibility/performance and exact-source CI/staging acceptance remain separate."
+        "Populated local375/768/1440 samples only; every source variant/permission/error/cross-browser/accessibility/performance and exact-source CI/staging acceptance remain separate.",
+        "6November follow-up uses explicit scoped real loopback/API and browser fixtures. No whole161-state/native-password/provider/physical acceptance is inferred."
       ]
     },
     {
@@ -536,10 +550,12 @@
       "browserStatus": "verified-local-scoped",
       "evidence": [
         "GALLERY-API-VERIFICATION.json",
-        "GALLERY-NATIVE-VERIFICATION.json"
+        "GALLERY-NATIVE-VERIFICATION.json",
+        "LAUNCH-READINESS-FOLLOWUP-2026-11-06.json"
       ],
       "limitations": [
-        "Populated local375/768/1440 samples only; every source variant/permission/error/cross-browser/accessibility/performance and exact-source CI/staging acceptance remain separate."
+        "Populated local375/768/1440 samples only; every source variant/permission/error/cross-browser/accessibility/performance and exact-source CI/staging acceptance remain separate.",
+        "6November follow-up uses explicit scoped real loopback/API and browser fixtures. No whole161-state/native-password/provider/physical acceptance is inferred."
       ]
     },
     {
@@ -564,10 +580,12 @@
       "browserStatus": "verified-local-scoped",
       "evidence": [
         "GALLERY-API-VERIFICATION.json",
-        "GALLERY-NATIVE-VERIFICATION.json"
+        "GALLERY-NATIVE-VERIFICATION.json",
+        "LAUNCH-READINESS-FOLLOWUP-2026-11-06.json"
       ],
       "limitations": [
-        "Populated local375/768/1440 samples only; every source variant/permission/error/cross-browser/accessibility/performance and exact-source CI/staging acceptance remain separate."
+        "Populated local375/768/1440 samples only; every source variant/permission/error/cross-browser/accessibility/performance and exact-source CI/staging acceptance remain separate.",
+        "6November follow-up uses explicit scoped real loopback/API and browser fixtures. No whole161-state/native-password/provider/physical acceptance is inferred."
       ]
     },
     {
@@ -1782,7 +1800,7 @@
         "file": "frontend/src/app/(auth)/set-password/page.tsx"
       },
       "candidateIsVerified": true,
-      "implementationStatus": "pending",
+      "implementationStatus": "partial",
       "apiStatus": "pending",
       "visualStatus": "verified-local-scoped",
       "browserStatus": "verified-local-scoped",
@@ -1791,6 +1809,10 @@
       ],
       "limitations": [
         "5November: four-width existing/empty or invalid-token rendering and top-section phone/desktop contact sheets verified. Form success, Cloudflare/provider, all lower sections/states, physical devices, exact-source CI and staging remain separate; see essential-screen receipt."
+      ],
+      "historicalImplementationCheckpoint": "pending before the qualified template/state checks recorded in the existing evidence",
+      "implementationEvidence": [
+        "frontend/src/app/(auth)/set-password/page.tsx"
       ]
     },
     {
@@ -1813,7 +1835,7 @@
         "file": "frontend/src/app/(auth)/forgot-password/page.tsx"
       },
       "candidateIsVerified": true,
-      "implementationStatus": "pending",
+      "implementationStatus": "partial",
       "apiStatus": "pending",
       "visualStatus": "verified-local-scoped",
       "browserStatus": "verified-local-scoped",
@@ -1822,6 +1844,10 @@
       ],
       "limitations": [
         "5November: four-width existing/empty or invalid-token rendering and top-section phone/desktop contact sheets verified. Form success, Cloudflare/provider, all lower sections/states, physical devices, exact-source CI and staging remain separate; see essential-screen receipt."
+      ],
+      "historicalImplementationCheckpoint": "pending before the qualified template/state checks recorded in the existing evidence",
+      "implementationEvidence": [
+        "frontend/src/app/(auth)/forgot-password/page.tsx"
       ]
     },
     {
@@ -1840,7 +1866,7 @@
         "file": "frontend/src/app/(auth)/reset-password/page.tsx"
       },
       "candidateIsVerified": true,
-      "implementationStatus": "pending",
+      "implementationStatus": "partial",
       "apiStatus": "pending",
       "visualStatus": "verified-local-scoped",
       "browserStatus": "verified-local-scoped",
@@ -1849,6 +1875,10 @@
       ],
       "limitations": [
         "5November: four-width existing/empty or invalid-token rendering and top-section phone/desktop contact sheets verified. Form success, Cloudflare/provider, all lower sections/states, physical devices, exact-source CI and staging remain separate; see essential-screen receipt."
+      ],
+      "historicalImplementationCheckpoint": "pending before the qualified template/state checks recorded in the existing evidence",
+      "implementationEvidence": [
+        "frontend/src/app/(auth)/reset-password/page.tsx"
       ]
     },
     {
@@ -1980,7 +2010,7 @@
         "file": "frontend/src/app/portal/[family]/[id]/page.tsx"
       },
       "candidateIsVerified": true,
-      "implementationStatus": "pending",
+      "implementationStatus": "partial",
       "apiStatus": "pending",
       "visualStatus": "partial",
       "browserStatus": "verified-local-scoped",
@@ -1989,6 +2019,10 @@
       ],
       "limitations": [
         "Actual owned-draft/role-editor/preview phone-tablet-desktop samples only. All source/populated/editorial transition, assistive/device/provider/current-source CI/staging states remain separate."
+      ],
+      "historicalImplementationCheckpoint": "pending before the qualified template/state checks recorded in the existing evidence",
+      "implementationEvidence": [
+        "frontend/src/app/portal/[family]/[id]/page.tsx"
       ]
     },
     {
@@ -2084,7 +2118,7 @@
         "file": "frontend/src/app/portal/[family]/[id]/page.tsx"
       },
       "candidateIsVerified": true,
-      "implementationStatus": "pending",
+      "implementationStatus": "partial",
       "apiStatus": "pending",
       "visualStatus": "partial",
       "browserStatus": "verified-local-scoped",
@@ -2093,6 +2127,10 @@
       ],
       "limitations": [
         "Actual owned-draft/role-editor/preview phone-tablet-desktop samples only. All source/populated/editorial transition, assistive/device/provider/current-source CI/staging states remain separate."
+      ],
+      "historicalImplementationCheckpoint": "pending before the qualified template/state checks recorded in the existing evidence",
+      "implementationEvidence": [
+        "frontend/src/app/portal/[family]/[id]/page.tsx"
       ]
     },
     {
@@ -2185,7 +2223,7 @@
         "file": "frontend/src/app/portal/[family]/[id]/submitted/page.tsx"
       },
       "candidateIsVerified": true,
-      "implementationStatus": "pending",
+      "implementationStatus": "partial",
       "apiStatus": "pending",
       "visualStatus": "partial-local-scoped",
       "browserStatus": "verified-local-scoped",
@@ -2196,7 +2234,11 @@
       "limitations": [
         "Actual four-size current optimized local template/state plus strict headings/overflow/WCAG checks and qualified private phone/desktop captures. Synthetic read-only publication/editor states and API-prepared legal submissions do not establish every workflow, complete161-source-state, physical/assistive/provider acceptance."
       ],
-      "adaptation": "Persistent guarded receipt route; stored review model controls confidentiality guidance. Legacy and academic/PSF confirmation states tested."
+      "adaptation": "Persistent guarded receipt route; stored review model controls confidentiality guidance. Legacy and academic/PSF confirmation states tested.",
+      "historicalImplementationCheckpoint": "pending before the qualified template/state checks recorded in the existing evidence",
+      "implementationEvidence": [
+        "frontend/src/app/portal/[family]/[id]/submitted/page.tsx"
+      ]
     },
     {
       "id": "SCREEN-066",
@@ -2264,10 +2306,12 @@
         "RESEARCH-API-VERIFICATION.json",
         "RESEARCH-NATIVE-VERIFICATION.json",
         "RESEARCH-DOWNLOAD-VERIFICATION.json",
-        "AUTHORING-COMPATIBILITY.md"
+        "AUTHORING-COMPATIBILITY.md",
+        "LAUNCH-READINESS-FOLLOWUP-2026-11-06.json"
       ],
       "limitations": [
-        "Populated local author/reviewer/revision samples only. Not every source/legacy/rejection/retraction/publication variant or all112screens/161variants. Native final legal acceptance, assistive-technology/cross-browser/performance, exact-sourceCI and staging remain separate."
+        "Populated local author/reviewer/revision samples only. Not every source/legacy/rejection/retraction/publication variant or all112screens/161variants. Native final legal acceptance, assistive-technology/cross-browser/performance, exact-sourceCI and staging remain separate.",
+        "6November follow-up uses explicit scoped real loopback/API and browser fixtures. No whole161-state/native-password/provider/physical acceptance is inferred."
       ]
     },
     {
@@ -2546,7 +2590,7 @@
         "file": "frontend/src/app/portal/contributions/[id]/page.tsx"
       },
       "candidateIsVerified": true,
-      "implementationStatus": "pending",
+      "implementationStatus": "partial",
       "apiStatus": "pending",
       "visualStatus": "partial-local-scoped",
       "browserStatus": "verified-local-scoped",
@@ -2556,7 +2600,11 @@
       "limitations": [
         "Actual four-size current optimized local template/state plus strict headings/overflow/WCAG checks and qualified private phone/desktop captures. Synthetic read-only publication/editor states and API-prepared legal submissions do not establish every workflow, complete161-source-state, physical/assistive/provider acceptance."
       ],
-      "adaptation": "Submission opens the owned persistent Pending review photo-detail/history page after real upload/security scan/API submit. Prototype query parameters never authorize a success state."
+      "adaptation": "Submission opens the owned persistent Pending review photo-detail/history page after real upload/security scan/API submit. Prototype query parameters never authorize a success state.",
+      "historicalImplementationCheckpoint": "pending before the qualified template/state checks recorded in the existing evidence",
+      "implementationEvidence": [
+        "frontend/src/app/portal/contributions/[id]/page.tsx"
+      ]
     },
     {
       "id": "SCREEN-077",
@@ -2935,7 +2983,7 @@
         "file": "frontend/src/app/admin/[family]/[id]/page.tsx"
       },
       "candidateIsVerified": true,
-      "implementationStatus": "pending",
+      "implementationStatus": "partial",
       "apiStatus": "pending",
       "visualStatus": "partial",
       "browserStatus": "verified-local-scoped",
@@ -2944,6 +2992,10 @@
       ],
       "limitations": [
         "Actual owned-draft/role-editor/preview phone-tablet-desktop samples only. All source/populated/editorial transition, assistive/device/provider/current-source CI/staging states remain separate."
+      ],
+      "historicalImplementationCheckpoint": "pending before the qualified template/state checks recorded in the existing evidence",
+      "implementationEvidence": [
+        "frontend/src/app/admin/[family]/[id]/page.tsx"
       ]
     },
     {
@@ -2990,7 +3042,7 @@
         "file": "frontend/src/app/admin/[family]/[id]/page.tsx"
       },
       "candidateIsVerified": true,
-      "implementationStatus": "pending",
+      "implementationStatus": "partial",
       "apiStatus": "pending",
       "visualStatus": "partial-local-scoped",
       "browserStatus": "verified-local-scoped",
@@ -2999,6 +3051,10 @@
       ],
       "limitations": [
         "Actual four-size current optimized local template/state plus strict headings/overflow/WCAG checks and qualified private phone/desktop captures. Synthetic read-only publication/editor states and API-prepared legal submissions do not establish every workflow, complete161-source-state, physical/assistive/provider acceptance."
+      ],
+      "historicalImplementationCheckpoint": "pending before the qualified template/state checks recorded in the existing evidence",
+      "implementationEvidence": [
+        "frontend/src/app/admin/[family]/[id]/page.tsx"
       ]
     },
     {
@@ -3207,7 +3263,7 @@
         "file": "frontend/src/app/admin/featured/page.tsx"
       },
       "candidateIsVerified": true,
-      "implementationStatus": "pending",
+      "implementationStatus": "partial",
       "apiStatus": "pending",
       "visualStatus": "partial-local-scoped",
       "browserStatus": "verified-local-scoped",
@@ -3218,7 +3274,11 @@
       "limitations": [
         "Actual four-size current optimized local template/state plus strict headings/overflow/WCAG checks and qualified private phone/desktop captures. Synthetic read-only publication/editor states and API-prepared legal submissions do not establish every workflow, complete161-source-state, physical/assistive/provider acceptance."
       ],
-      "adaptation": "Timeline and history expands inside each real featured slot; an owned ended-placement history was expanded and tested."
+      "adaptation": "Timeline and history expands inside each real featured slot; an owned ended-placement history was expanded and tested.",
+      "historicalImplementationCheckpoint": "pending before the qualified template/state checks recorded in the existing evidence",
+      "implementationEvidence": [
+        "frontend/src/app/admin/featured/page.tsx"
+      ]
     },
     {
       "id": "SCREEN-098",
@@ -3385,7 +3445,7 @@
         "file": "frontend/src/app/admin/ads/campaigns/[id]/analytics/page.tsx"
       },
       "candidateIsVerified": true,
-      "implementationStatus": "pending",
+      "implementationStatus": "partial",
       "apiStatus": "pending",
       "visualStatus": "partial-local-scoped",
       "browserStatus": "verified-local-scoped",
@@ -3395,6 +3455,10 @@
       ],
       "limitations": [
         "Actual four-size current optimized local template/state plus strict headings/overflow/WCAG checks and qualified private phone/desktop captures. Synthetic read-only publication/editor states and API-prepared legal submissions do not establish every workflow, complete161-source-state, physical/assistive/provider acceptance."
+      ],
+      "historicalImplementationCheckpoint": "pending before the qualified template/state checks recorded in the existing evidence",
+      "implementationEvidence": [
+        "frontend/src/app/admin/ads/campaigns/[id]/analytics/page.tsx"
       ]
     },
     {
@@ -3713,12 +3777,28 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-05T04:09:28.706333+00:00",
+  "updatedAt": "2026-11-05T19:25:14.220976+00:00",
   "coverageSummary": {
     "scopedBrowserEntries": 111,
     "sourceScreens": 112,
     "remainingNativeSourceScreen": "SCREEN-045",
     "all161VariantsAccepted": false,
-    "currentReleaseEvidence": "STAGING-ROLLOUT-2026-11-05.json"
-  }
+    "currentReleaseEvidence": "STAGING-ROLLOUT-2026-11-05.json",
+    "reconciledOldPendingImplementationCheckpoints": [
+      "SCREEN-011",
+      "SCREEN-015",
+      "SCREEN-053",
+      "SCREEN-054",
+      "SCREEN-055",
+      "SCREEN-059",
+      "SCREEN-062",
+      "SCREEN-065",
+      "SCREEN-076",
+      "SCREEN-088",
+      "SCREEN-090",
+      "SCREEN-097",
+      "SCREEN-103"
+    ]
+  },
+  "checkpointInterpretation": "Implementation partial means the route/component and scoped behavior exist while full source-state acceptance remains open. Historical API checkpoints retain their original scope; current automated browser/release evidence is separate. Missing real native signup proof is not promoted by API fixtures."
 }

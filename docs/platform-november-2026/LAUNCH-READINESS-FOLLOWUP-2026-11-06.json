@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-11-05T19:25:14.220976+00:00",
+  "sourceBaseRevision": "359df930c2ba3f4082c21158c0c3a384f65b22b2",
+  "status": "locally_verified_awaiting_exact_source_ci_and_staging",
+  "reviewedFiles": {
+    "frontend/src/components/workspace/ReviewerSummary.tsx": "a180170092eb4aaff07c79911c3ba0e1ded9ad36670bc5bd559052a4180586da",
+    "frontend/src/styles/workspace.css": "37eb588e4e2d9e31d7ebd256fc2ac2331a3c2c239c379030915630a9fbe7ec9f",
+    "frontend/src/styles/publication.css": "dd4fcfbfc90fcab620482e5c894706136b14aac8c4f84316a266213b43c921e5",
+    "frontend/src/lib/workspace.ts": "a91a9d00e5140ab8830740fa027916393dd2b183a41e207159f903b40ce18464",
+    "tests/ui-workflows.test.ts": "813b1bee3ae37ec35ee0d858bce50f8b66f233b08c1b7a151ab666257a818a53"
+  },
+  "fixes": [
+    {
+      "id": "REVIEWER-DEFINITION-LIST",
+      "trigger": "Research enabled; academic reviewer opens Overview",
+      "before": "Serious WCAG definition-list violation: metric notes are siblings of dt/dd.",
+      "after": "Notes remain inside their metric definitions; original spacing retained.",
+      "regression": "Actual Firefox research-on WCAG failure and executed ui-workflows metric-rendering test observed failing before the fix and passing afterward."
+    },
+    {
+      "id": "NEWSROOM-WEBKIT-320",
+      "trigger": "WebKit newsroom at320px",
+      "before": "Document width422px because the generic layered mobile label rule forces100percent width inside the newsroom grid.",
+      "after": "The generic mobile flex-label rule excludes the newsroom grid; all four tested widths fit.",
+      "regression": "Actual WebKit responsive assertion failed before correction; both complete public browser sweeps now pass."
+    },
+    {
+      "id": "PKT-DATE-HYDRATION",
+      "trigger": "WebKit hydrates Global Watch or workspace date/time text",
+      "before": "Server renders comma; browser ICU renders at, causing React418 and client recovery.",
+      "after": "PKT numeric parts are assembled with explicit stable punctuation; no hydration-warning suppression.",
+      "regression": "Actual server/browser time comparison and executed ICU-punctuation test observed red then green, with PKT year/leap-day/September/null checks."
+    }
+  ],
+  "localVerification": {
+    "environment": "owned loopback15433 database; optimized current frontend/API",
+    "publicBrowsers": {
+      "firefox": {
+        "version": "156.0",
+        "routeWidthCases": 132,
+        "assertions": 729,
+        "automatedWcagPages": 33,
+        "findings": 0,
+        "unhandledErrors": 0
+      },
+      "webkit": {
+        "version": "26.6",
+        "routeWidthCases": 132,
+        "assertions": 729,
+        "automatedWcagPages": 33,
+        "findings": 0,
+        "unhandledErrors": 0
+      }
+    },
+    "firefoxRoles": {
+      "off": {
+        "version": "156.0",
+        "routeCases": 185,
+        "assertions": 566,
+        "automatedWcagPages": 48,
+        "findings": 0,
+        "unhandledErrors": 0
+      },
+      "on": {
+        "version": "156.0",
+        "routeCases": 185,
+        "assertions": 566,
+        "automatedWcagPages": 49,
+        "findings": 0,
+        "unhandledErrors": 0
+      }
+    },
+    "galleryJourney": {
+      "realUploadScanIndependentApprovalAndWorkerPublication": true,
+      "browserEngines": [
+        "firefox",
+        "webkit"
+      ],
+      "routeWidthCases": 32,
+      "assertions": 215,
+      "automatedWcagPages": 32,
+      "ownPhotoRemoved": true,
+      "ownFilesRemoved": 9,
+      "privacy": "Public samples omit private account emails; original people and photos were not used."
+    },
+    "unitRegressionGroup": {
+      "passed": 34,
+      "failed": 0,
+      "skipped": 0
+    },
+    "frontendBuild": {
+      "passed": true,
+      "sourceStable": true,
+      "sourceDigest": {
+        "sha256": "0feeeea38aa5bf38767ba47a6bb41b93f7215fc89add003190e6d6688ceee343",
+        "files": 673
+      },
+      "heapLimitMiB": 1536
+    },
+    "unchangedPayloadGates": {
+      "articleJavaScript": {
+        "bytes": 169921,
+        "limitBytes": 170000,
+        "passed": true,
+        "legacyNomoduleExcluded": true,
+        "basis": "Document script references before interaction"
+      },
+      "globeGeometry": {
+        "bytes": 147378,
+        "limitBytes": 150000,
+        "passed": true
+      },
+      "initialHome": {
+        "geometryInlined": false,
+        "passed": true
+      }
+    },
+    "preservation": {
+      "ownedRoleActorsRemoved": 15,
+      "protectedTablesUnchanged": 33,
+      "archiveArticles": 421,
+      "moduleRestoredExactly": true
+    },
+    "completeUnitSuite": {
+      "passed": 82,
+      "failed": 0,
+      "skipped": 0,
+      "testEntries": "all tests/*.test.mjs and tests/*.test.ts"
+    },
+    "workspaceTypechecks": {
+      "passed": [
+        "portal",
+        "backend",
+        "cms",
+        "frontend"
+      ],
+      "failed": 0
+    },
+    "visualReview": {
+      "selectedDesktopAndPhoneContactSheetsInspected": 8,
+      "scope": "Selected actual browser frames only; not all161 design variants or owner acceptance. Cookie consent remains privacy-default."
+    }
+  },
+  "preFixStagingVerification": {
+    "source": "8d9d76cbbb031dcf48ecd181f1c997ad78ef8d9c",
+    "engine": "webkit",
+    "accepted": false,
+    "routeCases": 185,
+    "assertionsReached": 565,
+    "failures": [
+      "React418 timestamp hydration mismatch",
+      "Additional prefetch access-control diagnostics require same-source recheck after the fix; no errors were filtered or accepted."
+    ],
+    "ownedActorsRemoved": 15,
+    "originalProtectedTablesUnchanged": 33,
+    "credentialsStayedOnVps": true,
+    "sandbox": "Existing pinned official image; no host capabilities, no-new-privileges, unchanged seccomp, readonly filesystem and temporary inputs only.",
+    "gateTransport": "WebKit native origin-scoped HTTP credentials returned401; existing Basic credentials sent only on the exact staging origin returned200, with zero Authorization observed by the foreign canary. No global Authorization header, invalid TLS acceptance or security bypass."
+  },
+  "releasePreparation": {
+    "runbook": "PRODUCTION-PROMOTION-CHECKLIST-2026-11-06.md",
+    "backendSharedControllerWorkflowAndMigrationsUnchangedFromAccepted8d9d76c": true,
+    "productionPromotionAuthorized": false,
+    "automaticDeploymentEnabled": false,
+    "rollbackCompatibilityOfPreNovemberImages": "Not certified against all new post-upgrade data; do not assume retained images are a universal one-click rollback."
+  },
+  "stagingAcceptance": {
+    "status": "pending_exact_source_ci_merge_rollout_and_browser_performance_acceptance",
+    "activeRuntimeRemains": "8d9d76cbbb031dcf48ecd181f1c997ad78ef8d9c"
+  },
+  "production": {
+    "source": "07aeb9a101e798c9097cb12154a4d07a70e9d5e0",
+    "mode": "coming_soon",
+    "changed": false,
+    "originalArticles": 421,
+    "originalCards": 17
+  },
+  "privacy": {
+    "newPersonalDataCollection": false,
+    "newProviderConnection": false,
+    "externalTestEmailSent": false,
+    "newTrackingOrRetention": false,
+    "privateFramesOrSecretsCommitted": false
+  },
+  "indexing": false,
+  "preview": false,
+  "remaining": [
+    "Successful native signup/CAPTCHA/new-password/agreement/email-OTP acceptance remains separate from the196-check local API signup proof.",
+    "All161 source variants, physical/assistive and owner visual acceptance remain qualified; scoped routes and API fixtures do not establish every native journey.",
+    "Actual production-provider mail journeys and delivery/bounce/complaint/removal acceptance require an approved real message; staging remains SMTP-capture only.",
+    "Unapproved legal/editorial/operational decisions, monitored inbox/alert contacts and offsite/PITR storage/retention/budget remain owner-dependent.",
+    "Only staging may receive this follow-up; main stays Coming soon with indexing/preview/automatic release off."
+  ]
+}

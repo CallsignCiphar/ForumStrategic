@@ -1,14 +1,15 @@
 {
   "schemaVersion": 1,
-  "observedAt": "2026-11-05T19:25:14.220976+00:00",
+  "observedAt": "2026-11-05T20:40:10.209972+00:00",
   "sourceBaseRevision": "359df930c2ba3f4082c21158c0c3a384f65b22b2",
-  "status": "locally_verified_awaiting_exact_source_ci_and_staging",
+  "status": "three_fixes_staged_additional_loading_fix_locally_verified_awaiting_ci_and_rollout",
   "reviewedFiles": {
     "frontend/src/components/workspace/ReviewerSummary.tsx": "a180170092eb4aaff07c79911c3ba0e1ded9ad36670bc5bd559052a4180586da",
     "frontend/src/styles/workspace.css": "37eb588e4e2d9e31d7ebd256fc2ac2331a3c2c239c379030915630a9fbe7ec9f",
     "frontend/src/styles/publication.css": "dd4fcfbfc90fcab620482e5c894706136b14aac8c4f84316a266213b43c921e5",
     "frontend/src/lib/workspace.ts": "a91a9d00e5140ab8830740fa027916393dd2b183a41e207159f903b40ce18464",
-    "tests/ui-workflows.test.ts": "813b1bee3ae37ec35ee0d858bce50f8b66f233b08c1b7a151ab666257a818a53"
+    "tests/ui-workflows.test.ts": "813b1bee3ae37ec35ee0d858bce50f8b66f233b08c1b7a151ab666257a818a53",
+    "frontend/src/styles/coverage.css": "b9991643c1b2924e6d27a86edbcf7f7c14f557502dee317cb7649a8584a066bf"
   },
   "fixes": [
     {
@@ -31,6 +32,13 @@
       "before": "Server renders comma; browser ICU renders at, causing React418 and client recovery.",
       "after": "PKT numeric parts are assembled with explicit stable punctuation; no hydration-warning suppression.",
       "regression": "Actual server/browser time comparison and executed ICU-punctuation test observed red then green, with PKT year/leap-day/September/null checks."
+    },
+    {
+      "id": "GLOBE-EAGER-LOADING-CONTRAST",
+      "trigger": "Cold or slow globe implementation JS/CSS loads on Global Watch",
+      "before": "White loading text inherits a transparent frame before lazy atlas CSS arrives; actual contrast1.06:1, below4.5:1. Both HTTPS Firefox and WebKit fail.",
+      "after": "The fallback owns its dark background and corner radius; the eager frame owns position/overflow so loading controls stay contained. Loaded globe geometry/theme unchanged.",
+      "regression": "Actual HTTPS failures retained. With only globe JS/CSS held locally, the original real color-contrast assertion fails before correction and passes after an optimized rebuild; no incomplete/untestable contrast nodes or rule exclusions."
     }
   ],
   "localVerification": {
@@ -140,6 +148,35 @@
     "visualReview": {
       "selectedDesktopAndPhoneContactSheetsInspected": 8,
       "scope": "Selected actual browser frames only; not all161 design variants or owner acceptance. Cookie consent remains privacy-default."
+    },
+    "loadingContrastRegression": {
+      "actualLazyJsAndCssHeld": true,
+      "beforeRatio": 1.06,
+      "requiredRatio": 4.5,
+      "green": true,
+      "violations": 0,
+      "incomplete": 0,
+      "optimizedBuildSource": {
+        "sha256": "d08f3d06c48c3cc65d2587ba50a6faaf276d42f1126ba4d3e4ea1e8dbe52727f",
+        "files": 673
+      },
+      "responsiveMatrix": {
+        "engines": [
+          "chromium",
+          "webkit"
+        ],
+        "widths": [
+          320,
+          375,
+          768,
+          1440
+        ],
+        "cases": 8,
+        "violations": 0,
+        "incomplete": 0,
+        "pageErrors": 0,
+        "framePositionAndOverflowAndControlContainmentChecked": true
+      }
     }
   },
   "preFixStagingVerification": {
@@ -166,8 +203,19 @@
     "rollbackCompatibilityOfPreNovemberImages": "Not certified against all new post-upgrade data; do not assume retained images are a universal one-click rollback."
   },
   "stagingAcceptance": {
-    "status": "pending_exact_source_ci_merge_rollout_and_browser_performance_acceptance",
-    "activeRuntimeRemains": "8d9d76cbbb031dcf48ecd181f1c997ad78ef8d9c"
+    "status": "e0_deployed_and_preserved_but_loading_contrast_failure_blocks_full_acceptance",
+    "activeRuntime": "e0b9fcc8b4beff134fc110d6c2242a785ff4638a",
+    "featurePr": 46,
+    "featurePushCi": 42096479426,
+    "featurePrCi": 42096516768,
+    "mergedCi": 42100665845,
+    "allThreeSixExecutedJobsAndSteps": true,
+    "fourAppOrderedRollout": true,
+    "original102TableBusinessColumnsPreserved": true,
+    "original15StableTablesMatchImmediatelyAfterRollout": true,
+    "originalFilesPreserved": 1639,
+    "requiredWorkersHealthy": 19,
+    "newLoadingFixRequiresOwnCiAndRollout": true
   },
   "production": {
     "source": "07aeb9a101e798c9097cb12154a4d07a70e9d5e0",
@@ -191,5 +239,44 @@
     "Actual production-provider mail journeys and delivery/bounce/complaint/removal acceptance require an approved real message; staging remains SMTP-capture only.",
     "Unapproved legal/editorial/operational decisions, monitored inbox/alert contacts and offsite/PITR storage/retention/budget remain owner-dependent.",
     "Only staging may receive this follow-up; main stays Coming soon with indexing/preview/automatic release off."
-  ]
+  ],
+  "additionalStagingFailure": {
+    "source": "e0b9fcc8b4beff134fc110d6c2242a785ff4638a",
+    "browserSweeps": {
+      "firefox": {
+        "cases": 130,
+        "assertionsReached": 716,
+        "findings": 1,
+        "pageErrors": 0,
+        "accepted": false
+      },
+      "webkit": {
+        "cases": 130,
+        "assertionsReached": 716,
+        "findings": 1,
+        "pageErrors": 0,
+        "accepted": false
+      }
+    },
+    "finding": "Loading-state color-contrast; never excluded from audit or counted as accepted."
+  },
+  "stagingArchiveCrawl": {
+    "source": "e0b9fcc8b4beff134fc110d6c2242a785ff4638a",
+    "passed": true,
+    "apiArticles": 421,
+    "htmlPages": 421,
+    "referencedAssets": 885,
+    "historicalPublicationDatesPreserved": true
+  },
+  "ciRuntimeMaintenance": {
+    "reason": "Actual CI account sustained reclaim at effective3GiB soft threshold; previously documented runtime3.5GiB restored.",
+    "runtimeSoftMemoryHighBytes": 3758096384,
+    "hardMemoryBytes": 4294967296,
+    "cpuCores": 2,
+    "swapBytes": 0,
+    "hardCapsAndPermanentPolicyFilesUnchanged": true,
+    "servicesAndJobsRestarted": false,
+    "allThreeActualCiRunsPassedAfterward": true,
+    "rebootNote": "Provisioning still declares3GiB. Inspect effective limits after reboot; no permanent resource-policy change is claimed."
+  }
 }

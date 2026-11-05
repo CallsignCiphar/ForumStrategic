@@ -1156,7 +1156,15 @@
     "accessibilityAndPerformance": "Final unchanged staging12 mobile Lighthouse gates pass: all accessibility1/CLS0; performance medians98\u201399, LCP medians<=2.5s and TBT medians<=200ms. Strict current staging185/566/48axe passes; payload169941/170000 and geometry147378/150000 pass.",
     "exactSourceCi": "Passed feature b0e85dd push41960224383/PR41960270299 and staging8d9d76c push41961679308,6 executed jobs each on21. Unchanged merge guard accepted PR44 exact head/base.",
     "stagingDeployment": "8d9d76c deployed in API\u2192Portal\u2192CMS\u2192website order; all healthy; configuration/original data preserved; temporary task adapters/permits and test containers/credential input removed.",
-    "productionPreservation": "Final read-only comparison passes: main07aeb9a Coming soon,421 articles,17 cards, credentials/MFA/roles/settings/migrations and encrypted env fingerprints unchanged; public noindex/Disallow-all confirmed."
+    "productionPreservation": "Final read-only comparison passes: main07aeb9a Coming soon,421 articles,17 cards, credentials/MFA/roles/settings/migrations and encrypted env fingerprints unchanged; public noindex/Disallow-all confirmed.",
+    "latestLaunchFollowup": {
+      "evidence": "LAUNCH-READINESS-FOLLOWUP-2026-11-06.json",
+      "status": "Current navigation source awaiting its own CI/staging/browser/performance acceptance. Earlier8d9d76c and other dated proofs remain historical; no all161-variant or human/provider/production acceptance is inferred.",
+      "currentDeployedStaging": "299031051a29c7f5287796a68bc781057a4706da",
+      "expandedWebkitAccepted": false,
+      "productionComingSoonUnchanged": true,
+      "indexing": false
+    }
   },
   "updatedAt": "2026-11-05T19:25:14.220976+00:00",
   "presentation": {

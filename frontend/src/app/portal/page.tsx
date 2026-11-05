@@ -32,7 +32,7 @@ export default async function Portal() {
   const isReviewer=allowed('research.review'),canWrite=['articles.submit','reports.submit','research.submit'].some(allowed);
   if(!canWrite&&!isReviewer){
     if(user.permissions.includes('gallery.submit'))redirect('/portal/contributions');
-    return <section className="workspace-panel"><h1>Your contributor workspace</h1><p>The research module is currently unavailable. Your account and retained submissions are preserved.</p><Link className="btn btn-outline" href="/portal/account">Your account</Link></section>;
+    return <section className="workspace-panel"><h1>Your contributor workspace</h1><p>The research module is currently unavailable. Your account and retained submissions are preserved.</p><Link prefetch={false} className="btn btn-outline" href="/portal/account">Your account</Link></section>;
   }
   const data=await privateApi<Overview>('/portal/overview');
   const onboarding=canWrite?await privateApi<OnboardingData>('/me/onboarding'):null;

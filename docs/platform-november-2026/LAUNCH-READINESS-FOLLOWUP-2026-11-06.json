@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "observedAt": "2026-11-05T22:08:26.015990+00:00",
-  "sourceBaseRevision": "07dbba55229432f67740cc1454d82135fba4cd26",
-  "status": "protected_workspace_fixes_locally_verified_awaiting_exact_source_ci_and_https_staging",
+  "observedAt": "2026-11-05T23:28:46.986680+00:00",
+  "sourceBaseRevision": "299031051a29c7f5287796a68bc781057a4706da",
+  "status": "private_navigation_regressions_locally_verified_awaiting_exact_source_ci_and_staging",
   "reviewedFiles": {
     "frontend/src/components/workspace/ReviewerSummary.tsx": "a180170092eb4aaff07c79911c3ba0e1ded9ad36670bc5bd559052a4180586da",
     "frontend/src/styles/workspace.css": "37eb588e4e2d9e31d7ebd256fc2ac2331a3c2c239c379030915630a9fbe7ec9f",
@@ -12,9 +12,16 @@
     "frontend/src/styles/coverage.css": "b9991643c1b2924e6d27a86edbcf7f7c14f557502dee317cb7649a8584a066bf",
     "frontend/src/components/workspace/CoverageHealth.tsx": "da21773e198f7e35df024eea3ea8c1a0ebfd650f4667ec04dac574d770b3251b",
     "frontend/src/app/portal/reviews/page.tsx": "1d918e61f9c52b47481320a95887b9f2e98d381740839c17bee3fc363b344000",
-    "frontend/src/app/portal/layout.tsx": "1ca99726131610c005763e7e32b5d2d64ea898c6887d33544d40c251a9f70c09",
-    "frontend/src/components/workspace/AdminOverview.tsx": "9fd8794f5512d974e2807e3f10486f6210e6daa048fc2f862927060a69733d75",
-    "frontend/src/components/workspace/SubmissionEditor.tsx": "607c521005d1b664fba4dcb6f7412802e0ae4ee55f9613cea845cff91bfcc0a8"
+    "frontend/src/app/portal/layout.tsx": "922c7fc5e604bb751ef2c442cc44d4c419fea68494b2efc8b1e0001703c20e59",
+    "frontend/src/components/workspace/AdminOverview.tsx": "81b64610146411375c48751506e1fd236a662c0ab919ab178ec7df03e8893a1f",
+    "frontend/src/components/workspace/SubmissionEditor.tsx": "607c521005d1b664fba4dcb6f7412802e0ae4ee55f9613cea845cff91bfcc0a8",
+    "frontend/src/components/workspace/WorkspaceShell.tsx": "9af5d71b6dcfc73843f4a21ed0af14d37e499edc9bbb816d4ed241881ca68350",
+    "frontend/src/components/workspace/AdminNavigation.tsx": "b7f9ac2fc330888b68f4545b319ef7dc9e130fe4f6cfb733eafd6874f319050b",
+    "frontend/src/components/workspace/ContributorTools.tsx": "39102bfa22cba9bf166ab40f623d7b296bc18e7a4d6f6fe164d0a2b4247b0e1c",
+    "frontend/src/components/workspace/AdminTools.tsx": "204ce04fbb7b76966636366b021dec0bf97e53a947232e8fa536ca22a8e795de",
+    "frontend/src/components/workspace/WorkspaceAccountMenu.tsx": "d6027e38be69ddcc29fb73002e6228499c72c2f261066d4fcc89607371bb1137",
+    "frontend/src/components/gallery/GalleryQueue.tsx": "3f536b951d72e23acd13c2707f3b8dde18150b1433952b5d4de2887fd2405bdc",
+    "frontend/src/app/portal/page.tsx": "08836cb5941edbb5c6f1df5ce0c5aa9afa5ac8d383250b9560bcdee6d7c84486"
   },
   "fixes": [
     {
@@ -72,6 +79,20 @@
       "before": "Actual local response200 contains outgoing workspace shell before streaming redirect; HTTPS WebKit reports cancelled private requests/prefetch errors during that transition.",
       "after": "Resolve the same landing redirect in the protected layout before shell rendering. MFA/recovery setup remains prior, page authority guards stay in place, and the proxy overwrites the pathname header.",
       "regression": "Actual outgoing-shell regression fails before correction and passes after:307 Location /portal/contributions with no outgoing workspace shell. Existing authenticated destination and zero local page errors verified; no auth or error gate is bypassed."
+    },
+    {
+      "id": "WORKSPACE-INTENT-NAVIGATION",
+      "trigger": "WebKit resolves a denied private URL while workspace chrome starts automatic RSC prefetches",
+      "before": "Expanded actual HTTPS sweep reaches193 route cases/817 assertions with zero route/layout/WCAG findings, but25 uncaught prefetch access-control errors on denied-route transitions. Earlier calendar/resize failures are absent. Local network regression measures41 unnecessary speculative requests.",
+      "after": "Use documented Next Link prefetch=false for workspace chrome, action-centre and recovery/landing shortcuts. URLs, text, styles, event handlers, data permission guards and normal client navigation remain unchanged; public reading/discovery prefetch is unchanged. No browser errors are filtered or reclassified as accepted.",
+      "regression": "Actual local production-mode test first fails on41 speculative requests. A partial correction retains one action-centre request and is kept as a failed checkpoint. Complete correction passes14 checks with zero speculative requests/errors, real admin/photographer link clicks and original permission denials. All15 actors removed and33 original tables/modules match."
+    },
+    {
+      "id": "STAFF-EARLY-LANDING",
+      "trigger": "Staff-only user opens /portal and the existing page redirects to /admin",
+      "before": "Actual local response200 renders the outgoing contributor shell before the redirect, starting unnecessary private requests.",
+      "after": "Resolve the same existing permission-based landing in the layout before shell rendering; retain the page-level guard for client navigations and all MFA/recovery checks.",
+      "regression": "Actual server/browser regression observed failing before correction; now307 Location /admin with no outgoing workspace shell. This changes timing only, not role grants or the authorized destination."
     }
   ],
   "localVerification": {
@@ -134,7 +155,7 @@
       "passed": true,
       "sourceStable": true,
       "sourceDigest": {
-        "sha256": "541f7c620b641a85f8f8e0030e6a8769f8efcfcf75ca48a0256b86429bb933b3",
+        "sha256": "28d9f5d4aaa90e9343c4d5a25b9e869855fb7ec656bcf09aeaa16eb855599fff",
         "files": 673
       },
       "heapLimitMiB": 1536
@@ -273,7 +294,7 @@
       "passed": 84,
       "failed": 0,
       "skipped": 0,
-      "scope": "All tests/*.test.ts and tests/*.test.mjs executed with the real backend tsx loader; no test filtering or skipped cases."
+      "scope": "All tests/*.test.ts and tests/*.test.mjs on the current reviewed navigation source; no filtering or skipped cases."
     },
     "keyboardAndMobileNavigation": {
       "passed": true,
@@ -293,7 +314,29 @@
       "pageErrors": 0,
       "scope": "Skip link, focus wrap/Escape, bottom thumb actions, cookie banner/menu state, scroll lock and desktop resize; not physical assistive acceptance."
     },
-    "allFourAppTypechecksPassed": true
+    "allFourAppTypechecksPassed": true,
+    "navigationRegression": {
+      "passed": true,
+      "assertions": 14,
+      "initialSpeculativeRequests": 41,
+      "intermediateRemainingRequests": 1,
+      "finalSpeculativeRequests": 0,
+      "pageErrors": 0,
+      "realNavigationClicksVerified": 4,
+      "permissionDenialsPreserved": true,
+      "staffLanding": {
+        "status": 307,
+        "location": "/admin",
+        "shell": false
+      },
+      "actorsRemoved": 15,
+      "original33TablesAndModuleSettingMatch": true,
+      "environment": "Optimized owned local runtime; real Firefox secure-cookie sessions. No external email."
+    },
+    "mechanicalNavigationDiffVerified": {
+      "files": 9,
+      "textStylesHrefsAndHandlersUnchangedOutsideExistingLandingGuard": true
+    }
   },
   "preFixStagingVerification": {
     "source": "8d9d76cbbb031dcf48ecd181f1c997ad78ef8d9c",
@@ -319,35 +362,21 @@
     "rollbackCompatibilityOfPreNovemberImages": "Not certified against all new post-upgrade data; do not assume retained images are a universal one-click rollback."
   },
   "stagingAcceptance": {
-    "status": "473_deployed_public_checks_pass_but_protected_webkit_blocks_acceptance",
-    "activeRuntime": "4730258be5436eea55751c71a60eec04b7a12394",
-    "featurePr": 47,
-    "featureHead": "07dbba55229432f67740cc1454d82135fba4cd26",
-    "featurePushCi": 42108797259,
-    "featurePrCi": 42108805602,
-    "mergedCi": 42110844245,
+    "status": "299_deployed_and_preserved_but_denial_prefetch_errors_block_full_acceptance",
+    "activeRuntime": "299031051a29c7f5287796a68bc781057a4706da",
+    "featurePr": 48,
+    "featureHead": "38963702e185ade7c4998d0de6490984a0b45d8a",
+    "featurePushCi": 42120041520,
+    "featurePrCi": 42120049328,
+    "mergedCi": 42121904114,
     "allThreeSixExecutedJobsAndSteps": true,
     "fourAppOrderedRollout": true,
     "original102TableBusinessColumnsPreserved": true,
     "original15StableTablesMatchImmediatelyAfterRollout": true,
     "originalFilesPreserved": 1639,
     "requiredWorkersHealthy": 19,
-    "publicFirefoxAndWebkit": {
-      "routeWidthCasesEach": 132,
-      "assertionsEach": 729,
-      "wcagPagesEach": 33,
-      "findings": 0,
-      "pageErrors": 0
-    },
-    "coldLoadingChromeAndWebkit": {
-      "cases": 8,
-      "fourWidthsEach": true,
-      "realLazyJavascriptAndCssDelayed": true,
-      "contrastNodesTestedEach": 1,
-      "violations": 0,
-      "incomplete": 0,
-      "pageErrors": 0
-    },
+    "queuesDelayedOrFailed": 0,
+    "migrations": 90,
     "actualHttpsPayload": {
       "articleJavaScriptBytes": 169941,
       "limit": 170000,
@@ -355,21 +384,34 @@
       "geometryLimit": 150000,
       "passed": true
     },
-    "protectedWebkitFailure": {
-      "routeCasesReached": 191,
-      "assertionsReached": 601,
+    "expandedProtectedWebkit": {
+      "routeCases": 193,
+      "assertionsReached": 817,
+      "allAllowedRolesAtFourWidths": true,
       "routeLayoutAndWcagFindings": 0,
+      "calendarHydrationErrors": 0,
+      "editorResizeErrors": 0,
+      "prefetchAccessControlErrors": 25,
       "accepted": false,
-      "unhandledErrors": [
-        "Overview ICU hydration418",
-        "Writer title ResizeObserver notifications",
-        "Cancelled RSC prefetches during outgoing workspace redirect"
-      ],
-      "all15ActorsRemoved": true,
-      "original33TablesAndModulesMatch": true,
+      "actorsRemoved": 15,
+      "original33TablesAndModuleSettingMatch": true,
       "credentialsStayedOnVps": true
     },
-    "currentFollowupRequiresOwnCiAndRollout": true
+    "focusedResearchOnWebkit": {
+      "source": "299031051a29c7f5287796a68bc781057a4706da",
+      "routeCases": 10,
+      "assertions": 65,
+      "wcagPages": 10,
+      "findings": 0,
+      "pageErrors": 0,
+      "publicAcademicAndPsfModelTextVerified": true,
+      "researchEditorAtAllFourWidths": true,
+      "freshEncryptedBackupBeforeFixture": true,
+      "actorsRemoved": 15,
+      "original33TablesAndModuleSettingMatch": true,
+      "scope": "Research-on allowed surfaces only. This does not replace the failed full denial sweep or establish full release acceptance."
+    },
+    "currentNavigationFixRequiresOwnCiAndRollout": true
   },
   "production": {
     "source": "07aeb9a101e798c9097cb12154a4d07a70e9d5e0",
@@ -415,7 +457,7 @@
     "finding": "Loading-state color-contrast; never excluded from audit or counted as accepted."
   },
   "stagingArchiveCrawl": {
-    "source": "4730258be5436eea55751c71a60eec04b7a12394",
+    "source": "299031051a29c7f5287796a68bc781057a4706da",
     "passed": true,
     "apiArticles": 421,
     "htmlPages": 421,
@@ -461,6 +503,59 @@
       "originalFilesPreserved": 1639,
       "requiredWorkersHealthy": 19,
       "newLoadingFixRequiresOwnCiAndRollout": true
+    },
+    {
+      "status": "473_deployed_public_checks_pass_but_protected_webkit_blocks_acceptance",
+      "activeRuntime": "4730258be5436eea55751c71a60eec04b7a12394",
+      "featurePr": 47,
+      "featureHead": "07dbba55229432f67740cc1454d82135fba4cd26",
+      "featurePushCi": 42108797259,
+      "featurePrCi": 42108805602,
+      "mergedCi": 42110844245,
+      "allThreeSixExecutedJobsAndSteps": true,
+      "fourAppOrderedRollout": true,
+      "original102TableBusinessColumnsPreserved": true,
+      "original15StableTablesMatchImmediatelyAfterRollout": true,
+      "originalFilesPreserved": 1639,
+      "requiredWorkersHealthy": 19,
+      "publicFirefoxAndWebkit": {
+        "routeWidthCasesEach": 132,
+        "assertionsEach": 729,
+        "wcagPagesEach": 33,
+        "findings": 0,
+        "pageErrors": 0
+      },
+      "coldLoadingChromeAndWebkit": {
+        "cases": 8,
+        "fourWidthsEach": true,
+        "realLazyJavascriptAndCssDelayed": true,
+        "contrastNodesTestedEach": 1,
+        "violations": 0,
+        "incomplete": 0,
+        "pageErrors": 0
+      },
+      "actualHttpsPayload": {
+        "articleJavaScriptBytes": 169941,
+        "limit": 170000,
+        "geometryBytes": 147378,
+        "geometryLimit": 150000,
+        "passed": true
+      },
+      "protectedWebkitFailure": {
+        "routeCasesReached": 191,
+        "assertionsReached": 601,
+        "routeLayoutAndWcagFindings": 0,
+        "accepted": false,
+        "unhandledErrors": [
+          "Overview ICU hydration418",
+          "Writer title ResizeObserver notifications",
+          "Cancelled RSC prefetches during outgoing workspace redirect"
+        ],
+        "all15ActorsRemoved": true,
+        "original33TablesAndModulesMatch": true,
+        "credentialsStayedOnVps": true
+      },
+      "currentFollowupRequiresOwnCiAndRollout": true
     }
   ],
   "editorialReadiness": {

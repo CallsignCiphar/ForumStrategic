@@ -170,7 +170,7 @@ test('reviewer summary keeps explanatory notes inside the metric definition',()=
 });
 
 
-import {workspaceDate} from '../frontend/src/lib/workspace';
+import {workspaceDate,workspaceFullDate} from '../frontend/src/lib/workspace';
 test('workspace timestamps stay identical across server and browser ICU punctuation',t=>{
  const native=Intl.DateTimeFormat;
  t.mock.method(Intl,'DateTimeFormat',function(locale:Parameters<typeof native>[0],options:Parameters<typeof native>[1]){
@@ -199,4 +199,18 @@ test('coverage health navigation and GET filters keep the selected management ta
  assert.ok(internal.length>=4,'Reset, empty-state and both pagination links are exercised');
  for(const url of internal)assert.equal(url.searchParams.get('view'),'health','Every coverage-health navigation remains in the selected tab');
  for(const page of ['1','3']){const url=internal.find(url=>url.searchParams.get('page')===page);assert.ok(url,'Pagination preserves both directions');for(const[key,value]of Object.entries(data.filters))assert.equal(url.searchParams.get(key),value,'Pagination preserves independent filters');}
+});
+
+
+test('workspace calendar headings ignore ICU punctuation and use the supplied snapshot date',t=>{
+ const Native=Intl.DateTimeFormat;
+ t.mock.method(Intl,'DateTimeFormat',function(locale:Parameters<typeof Native>[0],options:Parameters<typeof Native>[1]){
+  const actual=new Native(locale,options);
+  return {format:(value:Date)=>actual.format(value).replace(', ',' '),formatToParts:(value:Date)=>actual.formatToParts(value)};
+ });
+ assert.equal(workspaceFullDate('2026-11-05T21:30:00Z'),'Friday, 6 November 2026');
+ assert.equal(workspaceFullDate('2026-12-31T20:05:00Z'),'Friday, 1 January 2027');
+ assert.equal(workspaceFullDate(new Date('2024-02-29T18:59:00Z')),'Thursday, 29 February 2024');
+ assert.equal(workspaceFullDate('2024-09-01T00:00:00Z'),'Sunday, 1 September 2024');
+ assert.equal(workspaceFullDate(null),'—');
 });

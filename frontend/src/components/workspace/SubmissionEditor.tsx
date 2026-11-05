@@ -62,7 +62,21 @@ export function SubmissionEditor({family,userId,initial,topics,categories=[],loc
  const previewError=useRef<HTMLParagraphElement>(null),editorError=useRef<HTMLParagraphElement>(null),focusSaveError=useRef(false);
  useEffect(()=>{if(!error)return;if(preview)previewError.current?.focus();else if(focusSaveError.current){editorError.current?.focus();focusSaveError.current=false;}},[error,preview]);
  const validation=useRef<HTMLElement>(null),titleField=useRef<HTMLTextAreaElement>(null);
- useEffect(()=>{const field=titleField.current;if(!field)return;let width=-1;const fit=()=>{field.style.height='auto';field.style.height=Math.max(family==='research'?48:84,field.scrollHeight+2)+'px';};fit();const observer=new ResizeObserver(()=>{if(field.clientWidth!==width){width=field.clientWidth;fit();}});observer.observe(field);return()=>observer.disconnect();},[data.title]);
+ useEffect(()=>{
+  const field=titleField.current;if(!field)return;
+  let width=field.clientWidth,frame=0;
+  const fit=()=>{field.style.height='auto';field.style.height=Math.max(family==='research'?48:84,field.scrollHeight+2)+'px';};
+  fit();
+  const observer=new ResizeObserver(()=>{
+   if(field.clientWidth===width)return;
+   width=field.clientWidth;
+   cancelAnimationFrame(frame);
+   // A resize callback must not synchronously resize its own observed element.
+   frame=requestAnimationFrame(fit);
+  });
+  observer.observe(field);
+  return()=>{observer.disconnect();cancelAnimationFrame(frame);};
+ },[data.title,family]);
  useEffect(()=>{if(issues.length&&validation.current)revealEditorField(validation.current);},[issues]);
  const key=useRef("psf:draft:"+userId+":"+(initial?.id||"new-"+family));
  const stash=useCallback(()=>{try{localStorage.setItem(key.current,JSON.stringify({data:current.current,baseRevision:revision.current,draftId:createId.current,savedAt:Date.now()}));}catch{setError("This browser could not keep an offline copy. Save your draft before leaving this page.");}},[]);

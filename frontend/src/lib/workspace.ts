@@ -7,6 +7,14 @@ export function workspaceDate(date:string|Date|null):string{
  for(const part of new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:'Asia/Karachi'}).formatToParts(new Date(date)))fields[part.type]=part.value;
  return `${Number(fields.day)} ${workspaceMonths[Number(fields.month)-1]} ${fields.year}, ${fields.hour}:${fields.minute} PKT`;
 }
+const workspaceLongMonths=['January','February','March','April','May','June','July','August','September','October','November','December'];
+/** Use one supplied snapshot and explicit punctuation for server/browser day headings. */
+export function workspaceFullDate(date:string|Date|null):string{
+ if(!date)return '—';
+ const fields:Record<string,string>={};
+ for(const part of new Intl.DateTimeFormat('en-GB',{weekday:'long',day:'numeric',month:'2-digit',year:'numeric',timeZone:'Asia/Karachi'}).formatToParts(new Date(date)))fields[part.type]=part.value;
+ return `${fields.weekday}, ${Number(fields.day)} ${workspaceLongMonths[Number(fields.month)-1]} ${fields.year}`;
+}
 export const contentFamily=(type:string)=>["Research paper","Policy brief","Emerging Scholars"].includes(type)?"research":["Report","OSINT report"].includes(type)?"reports":"articles";
 export const contentPath=(item:{id:string;type:string})=>`/portal/${contentFamily(item.type)}/${item.id}`;
 

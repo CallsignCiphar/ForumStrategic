@@ -53,6 +53,22 @@
     "approvedCiLimitsUnchanged": true,
     "allFourActualLocalConstrainedBuildsPassed": true,
     "independentReview": "Source propagation and fail-closed behavior confirmed; per-process old-space cap is not an aggregate-memory guarantee and Next static prerender workers use independent heaps.",
-    "containerCiAcceptance": "New exact-source push/PR runs still required; no prior/cancelled/container partial run accepted."
+    "containerCiAcceptance": "Failed actual Linux Docker job126984585287 at1024MiB V8 old-space; both359 source runs cancelled. No partial run is accepted."
+  },
+  "currentContainerRemedy": {
+    "observedAt": "2026-11-05T01:35:10.548478+00:00",
+    "buildOnlyOldSpaceMiB": 1536,
+    "allFourLocalBuildsPassedAfterIncrementalTypecheckCacheRemoval": true,
+    "priorLinux1024MiBFailureRetained": true,
+    "effectiveMemoryHighBytes": 3758096384,
+    "effectiveMemoryMaxBytes": 4294967296,
+    "effectiveCpuMax": "200000 100000",
+    "effectiveSwapMaxBytes": 0,
+    "runtimeOnlyThreshold": "Same3.5GiB soft-pressure remedy documented30October; persistent provisioning remains3GiB.",
+    "runtimeApplicationMemorySettingsUnchanged": true,
+    "approvedHardLimitsAndIsolationUnchanged": true,
+    "workflowAndReleaseControllersUnchanged": true,
+    "dockerRunnerApplicationDatabaseRestarts": false,
+    "acceptance": "New exact-source push/PR CI and real deployable container builds remain mandatory."
   }
 }

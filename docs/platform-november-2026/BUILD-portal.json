@@ -1,8 +1,8 @@
 {
-  "observedAt": "2026-11-05T01:18:15.693Z",
-  "startedAt": "2026-11-05T01:18:12.465Z",
+  "observedAt": "2026-11-05T01:33:43.129Z",
+  "startedAt": "2026-11-05T01:33:39.994Z",
   "app": "portal",
-  "command": "NODE_OPTIONS=--max-old-space-size=1024 next build",
+  "command": "NODE_OPTIONS=--max-old-space-size=1536 next build",
   "passed": true,
   "exitCode": 0,
   "sourceUnchangedDuringBuild": true,
@@ -16,7 +16,7 @@
     "preview": false,
     "runMigrations": false
   },
-  "scope": "Build-only1024MiB per-process old-space trial; all compiler checks enabled; optimized build checkpoint only; not browser/performance/CI/staging or production acceptance",
+  "scope": "Build-only1536MiB per-process old-space trial; all compiler checks enabled; optimized build checkpoint only; not browser/performance/CI/staging or production acceptance",
   "productionChanged": false,
   "stagingChanged": false
 }

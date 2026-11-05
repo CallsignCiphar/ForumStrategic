@@ -1,0 +1,23 @@
+{
+  "observedAt": "2026-11-03T17:55:26.586Z",
+  "passed": true,
+  "checks": 89,
+  "scope": "Actual isolated private XLSX job lifecycle and guarded HTTP downloads; no provider or mail",
+  "verified": [
+    "Existing unchanged userDirectory/freshAdmin projection captured before queue; all listed details with permission-filtered country",
+    "Selected-user and all-filtered snapshots, single-request idempotency and mismatched-ID denial",
+    "Encrypted snapshot and final file, no stored bearer credential or plaintext profile data in job metadata",
+    "Super-only log exports, reader/no-MFA/current-grant/CSRF/cross-account denials",
+    "Actual ZIP/OOXML, inline-string formula safety, real complete user/log columns, private no-store/noindex download",
+    "Permission and original-session revocation before worker; permission revoked during blocked download",
+    "Wrong-owner encrypted payload cannot be downloaded",
+    "Fixed 24-hour ready lifetime, immediate expired download denial and cleanup; stalled preparation fails safely",
+    "Original archive and ID-card fingerprints unchanged"
+  ],
+  "limits": [
+    "Native full workflow, registered background worker health, optimized builds, exact-source CI and staging acceptance pending",
+    "5,000 users or 10,000 log entries per file; larger matching sets explicitly require narrower filters"
+  ],
+  "productionChanged": false,
+  "stagingChanged": false
+}

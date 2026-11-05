@@ -5,7 +5,7 @@ import { z } from "zod";
 import { db,schema } from "@/db/client";
 import { lockAccount } from "@/server/account-security";
 import { writeRecoveryCodes } from "@/server/mfa-recovery";
-import { totpValid } from "@/server/accounts";
+import {verifyFreshTotp} from "@/server/fresh-totp";
 import { bad,body,clientIp,conflict,ok } from "@/server/http";
 import { limit } from "@/server/rate-limit";
 import { api } from "@/server/route";
@@ -17,7 +17,7 @@ export const POST=api(async req=>{
  const result=await db.transaction(async tx=>{
   const row=await lockAccount(tx,u);
   if(row.mfaEnabled)throw conflict("Two-factor authentication is already enabled.");
-  if(!row.mfaSecret||!(await totpValid(row.mfaSecret,code)))throw bad("That code didn’t work. Try the current code from your app.","code");
+  if(!row.mfaSecret||!(await verifyFreshTotp(row.id,row.mfaSecret,code,tx)))throw bad("That code did not work or was already used. Wait for a new code from your app.","code");
   await tx.update(schema.users).set({mfaEnabled:true,mfaResetRequired:false,updatedAt:new Date()}).where(eq(schema.users.id,u.id));
   await tx.update(schema.sessions).set({mfaPassed:true}).where(eq(schema.sessions.id,u.sessionId));
   await tx.update(schema.sessions).set({revokedAt:new Date()}).where(and(eq(schema.sessions.userId,u.id),ne(schema.sessions.id,u.sessionId),isNull(schema.sessions.revokedAt)));

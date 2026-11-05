@@ -1,0 +1,19 @@
+{
+  "authority": "Actual local HTTP route, rendered HTML, feature-gate and launch-guard checks",
+  "observedAt": "2026-11-03T05:05:15.975Z",
+  "environment": "separate-loopback-QA",
+  "passed": true,
+  "checks": 69,
+  "verified": [
+    "Fixed one-hop301 redirects retain query suffixes",
+    "Canonical discovery/navigation and supplied contributor-guide route",
+    "Research-only aliases and guide track honor actual module state",
+    "Form-only corrections, retained dated-note policy and unfiltered videos",
+    "Coming-soon operational gate still precedes public redirects; indexing remains off"
+  ],
+  "limits": [
+    "Full desktop/mobile guide and form journeys, changed CMS controls, exact-source CI/builds and staging acceptance pending"
+  ],
+  "productionChanged": false,
+  "stagingChanged": false
+}

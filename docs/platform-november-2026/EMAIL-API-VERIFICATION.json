@@ -1,0 +1,20 @@
+{
+  "authority": "Actual isolated HTTP, fixed-sample queue, SMTP mail catcher and exact-source renderer checks",
+  "observedAt": "2026-11-03T01:39:48.216Z",
+  "environment": "separate-loopback-QA",
+  "passed": true,
+  "checks": 162,
+  "sourceDigest": "8d7884c9aa00505a7de213f3db0e83681508598341f308c244c1f6e4dc429408",
+  "verified": [
+    "26 message-type previews use one code-managed frame",
+    "Editing and custom preview/test recipients denied server-side",
+    "Historical override cannot remove current instructions",
+    "Escaped text/attributes and restricted action links",
+    "Actual local SMTP text/HTML delivery and recipient binding"
+  ],
+  "limits": [
+    "Native responsive preview, optimized builds, exact-source CI and staging pending; no external email sent"
+  ],
+  "productionChanged": false,
+  "stagingChanged": false
+}

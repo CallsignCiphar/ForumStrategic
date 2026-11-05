@@ -21,7 +21,8 @@ export async function assertPublicationAccess(reader:Reader,u:AuthUser,p:Post,ac
  requireContentAccess(u,family);
  if(family==='research'&&!u.permissions.has('research.see_identities'))throw forbidden('Research identity access is required to open the full publication record.');
  if(action==='read')return context;
- if(['deleted','removed_ban','under_review'].includes(p.status)||p.retraction&&action!=='correct')throw conflict('This publication is read-only in its current state.');
+ if(action==='publish'&&!p.active)throw conflict('Use the availability controls to review reactivation of this inactive edition.');
+ if(p.reactivationRequestedAt||['deleted','removed_ban','under_review'].includes(p.status)||p.retraction&&action!=='correct')throw conflict('This publication is read-only in its current state.');
  const permission=action==='publish'?`${family}.publish` as const:family==='research'?'research.final_decide':`${family}.edit_any` as const;
  if(!u.permissions.has(permission))throw forbidden();
  const author=p.authorId===u.id||p.createdBy===u.id||submission?.authorId===u.id||isCoauthor(submission?.details,u.email,u.id)||authors.some(a=>a.userId===u.id);

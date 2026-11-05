@@ -1,0 +1,24 @@
+{
+  "environment": "separate-loopback-QA",
+  "observedAt": "2026-11-03T21:04:21.915Z",
+  "passed": true,
+  "checks": 149,
+  "authority": "Actual HTTP endpoints, real ClamAV scans, real image variants and durable publication service",
+  "verified": [
+    "private original and cross-owner/anonymous denials",
+    "declarations, version checks and review separation",
+    "monthly quota race and idempotent upload",
+    "framed JPEG/WebP plus six thumbnails, GPS removal",
+    "published-only filtering, homepage and media withdrawal",
+    "consent-aware deduplicated counters",
+    "soft deletion/restoration without silent publication",
+    "fresh-auth requirement on permanent removal",
+    "current approving permission recheck",
+    "archive and existing card fingerprints unchanged"
+  ],
+  "limits": [
+    "Source/native gallery screens, full password/TOTP hard-delete success, optimized builds, worker startup/health, CI and staging remain pending"
+  ],
+  "productionChanged": false,
+  "stagingChanged": false
+}

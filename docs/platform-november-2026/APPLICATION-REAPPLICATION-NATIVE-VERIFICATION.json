@@ -1,0 +1,799 @@
+{
+  "observedAt": "2026-11-04T11:49:28.825Z",
+  "passed": true,
+  "status": "partial-local-scoped",
+  "authority": "Actual optimized local UI, normal existing admin login/fresh TOTP with device trust unchecked, real staff temporary decision and same-login applicant server-driven waiting/reopen/save flow; no browser binding agreement or new credential",
+  "checkpoints": [
+    {
+      "observedAt": "2026-11-04T11:17:03.559Z",
+      "name": "application-temporary-dialog-375-initial",
+      "viewport": 375,
+      "clientWidth": 375,
+      "capturedPixels": {
+        "width": 375,
+        "height": 900
+      },
+      "documentOverflow": false,
+      "dialogs": [
+        {
+          "bottom": 900,
+          "height": 621.546875,
+          "left": 0,
+          "scroll": false,
+          "top": 278.453125,
+          "width": 375
+        }
+      ],
+      "actions": [
+        {
+          "disabled": false,
+          "height": 48,
+          "name": "Cancel"
+        },
+        {
+          "disabled": true,
+          "height": 48,
+          "name": "Temporarily reject application"
+        }
+      ],
+      "focusedControl": "Cancel",
+      "screenshot": "application-temporary-dialog-375-initial.jpg",
+      "scope": "Qualified preparation/before/failing state; not final all-source acceptance"
+    },
+    {
+      "observedAt": "2026-11-04T11:17:24.567Z",
+      "name": "application-temporary-dialog-320-final",
+      "viewport": 320,
+      "clientWidth": 320,
+      "capturedPixels": {
+        "width": 320,
+        "height": 740
+      },
+      "documentOverflow": false,
+      "dialogs": [
+        {
+          "bottom": 740,
+          "height": 645.34375,
+          "left": 0,
+          "scroll": false,
+          "top": 94.65625,
+          "width": 320
+        }
+      ],
+      "actions": [
+        {
+          "disabled": false,
+          "height": 48,
+          "name": "Cancel"
+        },
+        {
+          "disabled": true,
+          "height": 48,
+          "name": "Temporarily reject application"
+        }
+      ],
+      "focusedControl": "other",
+      "screenshot": "application-temporary-dialog-320-final.jpg",
+      "scope": "Scoped named native checkpoint only"
+    },
+    {
+      "observedAt": "2026-11-04T11:17:24.631Z",
+      "name": "application-temporary-dialog-768-final-pre-settle",
+      "viewport": 768,
+      "clientWidth": 768,
+      "capturedPixels": {
+        "width": 432,
+        "height": 1000
+      },
+      "documentOverflow": false,
+      "dialogs": [
+        {
+          "bottom": 759.984375,
+          "height": 519.96875,
+          "left": 104,
+          "scroll": false,
+          "top": 240.015625,
+          "width": 560
+        }
+      ],
+      "actions": [
+        {
+          "disabled": false,
+          "height": 48,
+          "name": "Cancel"
+        },
+        {
+          "disabled": true,
+          "height": 48,
+          "name": "Temporarily reject application"
+        }
+      ],
+      "focusedControl": "other",
+      "screenshot": "application-temporary-dialog-768-final-pre-settle.jpg",
+      "scope": "Qualified preparation/before/failing state; not final all-source acceptance"
+    },
+    {
+      "observedAt": "2026-11-04T11:17:24.676Z",
+      "name": "application-temporary-dialog-1440-final-pre-settle",
+      "viewport": 1440,
+      "clientWidth": 1440,
+      "capturedPixels": {
+        "width": 768,
+        "height": 1000
+      },
+      "documentOverflow": false,
+      "dialogs": [
+        {
+          "bottom": 759.984375,
+          "height": 519.96875,
+          "left": 440,
+          "scroll": false,
+          "top": 240.015625,
+          "width": 560
+        }
+      ],
+      "actions": [
+        {
+          "disabled": false,
+          "height": 48,
+          "name": "Cancel"
+        },
+        {
+          "disabled": true,
+          "height": 48,
+          "name": "Temporarily reject application"
+        }
+      ],
+      "focusedControl": "other",
+      "screenshot": "application-temporary-dialog-1440-final-pre-settle.jpg",
+      "scope": "Qualified preparation/before/failing state; not final all-source acceptance"
+    },
+    {
+      "observedAt": "2026-11-04T11:17:47.224Z",
+      "name": "application-temporary-dialog-1440-settled",
+      "viewport": 1440,
+      "clientWidth": 1440,
+      "capturedPixels": {
+        "width": 1440,
+        "height": 1000
+      },
+      "documentOverflow": false,
+      "dialogs": [
+        {
+          "bottom": 759.984375,
+          "height": 519.96875,
+          "left": 440,
+          "scroll": false,
+          "top": 240.015625,
+          "width": 560
+        }
+      ],
+      "actions": [
+        {
+          "disabled": false,
+          "height": 48,
+          "name": "Cancel"
+        },
+        {
+          "disabled": true,
+          "height": 48,
+          "name": "Temporarily reject application"
+        }
+      ],
+      "focusedControl": "Cancel",
+      "screenshot": "application-temporary-dialog-1440-settled.jpg",
+      "scope": "Scoped named native checkpoint only"
+    },
+    {
+      "observedAt": "2026-11-04T11:18:12.384Z",
+      "name": "application-temporary-dialog-768-settled",
+      "viewport": 768,
+      "clientWidth": 768,
+      "capturedPixels": {
+        "width": 768,
+        "height": 1000
+      },
+      "documentOverflow": false,
+      "dialogs": [
+        {
+          "bottom": 759.984375,
+          "height": 519.96875,
+          "left": 104,
+          "scroll": false,
+          "top": 240.015625,
+          "width": 560
+        }
+      ],
+      "actions": [
+        {
+          "disabled": false,
+          "height": 48,
+          "name": "Cancel"
+        },
+        {
+          "disabled": true,
+          "height": 48,
+          "name": "Temporarily reject application"
+        }
+      ],
+      "focusedControl": "Cancel",
+      "screenshot": "application-temporary-dialog-768-settled.jpg",
+      "scope": "Scoped named native checkpoint only"
+    },
+    {
+      "observedAt": "2026-11-04T11:18:26.045Z",
+      "name": "application-temporary-dialog-375-final",
+      "viewport": 375,
+      "clientWidth": 375,
+      "capturedPixels": {
+        "width": 375,
+        "height": 900
+      },
+      "documentOverflow": false,
+      "dialogs": [
+        {
+          "bottom": 900,
+          "height": 621.546875,
+          "left": 0,
+          "scroll": false,
+          "top": 278.453125,
+          "width": 375
+        }
+      ],
+      "actions": [
+        {
+          "disabled": false,
+          "height": 48,
+          "name": "Cancel"
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "name": "Temporarily reject application"
+        }
+      ],
+      "focusedControl": "other",
+      "screenshot": "application-temporary-dialog-375-final.jpg",
+      "scope": "Scoped named native checkpoint only"
+    },
+    {
+      "observedAt": "2026-11-04T11:19:36.842Z",
+      "name": "native-staff-decision-and-dialog-keyboard",
+      "passed": true,
+      "details": [
+        "Normal existing admin password and fresh TOTP, trust unchecked",
+        "Short feedback disabled; valid feedback accepted",
+        "Tab/Shift+Tab contained; Escape restored Reject temporarily focus; body scroll restored",
+        "Owned pending application changed to temporarily rejected; immutable history and feedback visible"
+      ]
+    },
+    {
+      "observedAt": "2026-11-04T11:19:48.097Z",
+      "name": "application-temporary-list-375-final",
+      "viewport": 375,
+      "clientWidth": 360,
+      "capturedPixels": {
+        "width": 360,
+        "height": 864
+      },
+      "documentOverflow": false,
+      "dialogs": [],
+      "actions": [],
+      "focusedControl": "other",
+      "screenshot": "application-temporary-list-375-final.jpg",
+      "scope": "Scoped named native checkpoint only"
+    },
+    {
+      "observedAt": "2026-11-04T11:22:19.948Z",
+      "name": "application-temporary-waiting-375-top-pre-focus-copy-fix",
+      "viewport": 375,
+      "clientWidth": 360,
+      "capturedPixels": {
+        "width": 360,
+        "height": 864
+      },
+      "documentOverflow": false,
+      "dialogs": [],
+      "actions": [
+        {
+          "disabled": true,
+          "height": 48,
+          "name": "Reopen application"
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "name": "Check availability"
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "name": "Contact PSF"
+        }
+      ],
+      "focusedControl": "Application status",
+      "screenshot": "application-temporary-waiting-375-top-pre-focus-copy-fix.jpg",
+      "scope": "Qualified preparation/before/failing state; not final all-source acceptance"
+    },
+    {
+      "observedAt": "2026-11-04T11:22:26.330Z",
+      "name": "application-temporary-waiting-375-controls-pre-focus-copy-fix",
+      "viewport": 375,
+      "clientWidth": 360,
+      "capturedPixels": {
+        "width": 360,
+        "height": 864
+      },
+      "documentOverflow": false,
+      "dialogs": [],
+      "actions": [
+        {
+          "disabled": true,
+          "height": 48,
+          "name": "Reopen application"
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "name": "Check availability"
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "name": "Contact PSF"
+        }
+      ],
+      "focusedControl": "other",
+      "screenshot": "application-temporary-waiting-375-controls-pre-focus-copy-fix.jpg",
+      "scope": "Qualified preparation/before/failing state; not final all-source acceptance"
+    },
+    {
+      "observedAt": "2026-11-04T11:27:11.062Z",
+      "name": "application-temporary-waiting-320-top-pre-layout-fix",
+      "viewport": 320,
+      "clientWidth": 305,
+      "capturedPixels": {
+        "width": 305,
+        "height": 705
+      },
+      "documentOverflow": false,
+      "dialogs": [],
+      "actions": [
+        {
+          "disabled": true,
+          "height": 48,
+          "name": "Reopen application"
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "name": "Check availability"
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "name": "Contact PSF"
+        }
+      ],
+      "focusedControl": "Application status",
+      "screenshot": "application-temporary-waiting-320-top-pre-layout-fix.jpg",
+      "scope": "Qualified preparation/before/failing state; not final all-source acceptance"
+    },
+    {
+      "observedAt": "2026-11-04T11:27:21.516Z",
+      "name": "application-temporary-waiting-320-controls-pre-layout-fix",
+      "viewport": 320,
+      "clientWidth": 305,
+      "capturedPixels": {
+        "width": 305,
+        "height": 705
+      },
+      "documentOverflow": false,
+      "dialogs": [],
+      "actions": [
+        {
+          "disabled": true,
+          "height": 48,
+          "name": "Reopen application"
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "name": "Check availability"
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "name": "Contact PSF"
+        }
+      ],
+      "focusedControl": "Check availability",
+      "screenshot": "application-temporary-waiting-320-controls-pre-layout-fix.jpg",
+      "scope": "Qualified preparation/before/failing state; not final all-source acceptance"
+    },
+    {
+      "observedAt": "2026-11-04T11:30:22.038Z",
+      "name": "application-temporary-waiting-320-final",
+      "viewport": 320,
+      "clientWidth": 305,
+      "capturedPixels": {
+        "width": 305,
+        "height": 705
+      },
+      "documentOverflow": false,
+      "dialogs": [],
+      "actions": [
+        {
+          "disabled": true,
+          "height": 48,
+          "name": "Reopen application"
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "name": "Check availability"
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "name": "Contact PSF"
+        }
+      ],
+      "focusedControl": "Check availability",
+      "screenshot": "application-temporary-waiting-320-final.jpg",
+      "scope": "Scoped named native checkpoint only"
+    },
+    {
+      "observedAt": "2026-11-04T11:30:45.842Z",
+      "name": "application-temporary-waiting-375-final",
+      "viewport": 375,
+      "clientWidth": 360,
+      "capturedPixels": {
+        "width": 360,
+        "height": 864
+      },
+      "documentOverflow": false,
+      "dialogs": [],
+      "actions": [
+        {
+          "disabled": true,
+          "height": 48,
+          "name": "Reopen application"
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "name": "Check availability"
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "name": "Contact PSF"
+        }
+      ],
+      "focusedControl": "Check availability",
+      "screenshot": "application-temporary-waiting-375-final.jpg",
+      "scope": "Scoped named native checkpoint only"
+    },
+    {
+      "observedAt": "2026-11-04T11:31:03.757Z",
+      "name": "application-temporary-waiting-768-final",
+      "viewport": 768,
+      "clientWidth": 753,
+      "capturedPixels": {
+        "width": 753,
+        "height": 980
+      },
+      "documentOverflow": false,
+      "dialogs": [],
+      "actions": [
+        {
+          "disabled": true,
+          "height": 48,
+          "name": "Reopen application"
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "name": "Check availability"
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "name": "Contact PSF"
+        }
+      ],
+      "focusedControl": "Check availability",
+      "screenshot": "application-temporary-waiting-768-final.jpg",
+      "scope": "Scoped named native checkpoint only"
+    },
+    {
+      "observedAt": "2026-11-04T11:31:12.923Z",
+      "name": "application-temporary-waiting-1440-final",
+      "viewport": 1440,
+      "clientWidth": 1425,
+      "capturedPixels": {
+        "width": 1425,
+        "height": 990
+      },
+      "documentOverflow": false,
+      "dialogs": [],
+      "actions": [
+        {
+          "disabled": true,
+          "height": 48,
+          "name": "Reopen application"
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "name": "Check availability"
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "name": "Contact PSF"
+        }
+      ],
+      "focusedControl": "Check availability",
+      "screenshot": "application-temporary-waiting-1440-final.jpg",
+      "scope": "Scoped named native checkpoint only"
+    },
+    {
+      "observedAt": "2026-11-04T11:31:29.437Z",
+      "name": "application-temporary-boundary-before-375",
+      "viewport": 375,
+      "clientWidth": 360,
+      "capturedPixels": {
+        "width": 360,
+        "height": 864
+      },
+      "documentOverflow": false,
+      "dialogs": [],
+      "actions": [
+        {
+          "disabled": true,
+          "height": 48,
+          "name": "Reopen application"
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "name": "Check availability"
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "name": "Contact PSF"
+        }
+      ],
+      "focusedControl": "Check availability",
+      "screenshot": "application-temporary-boundary-before-375.jpg",
+      "scope": "Qualified preparation/before/failing state; not final all-source acceptance"
+    },
+    {
+      "observedAt": "2026-11-04T11:31:52.065Z",
+      "name": "application-temporary-boundary-after-375-pre-timer-focus-fix",
+      "viewport": 375,
+      "clientWidth": 360,
+      "capturedPixels": {
+        "width": 360,
+        "height": 864
+      },
+      "documentOverflow": false,
+      "dialogs": [],
+      "actions": [
+        {
+          "disabled": false,
+          "height": 48,
+          "name": "Reopen application"
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "name": "Contact PSF"
+        }
+      ],
+      "focusedControl": "other",
+      "screenshot": "application-temporary-boundary-after-375-pre-timer-focus-fix.jpg",
+      "scope": "Qualified preparation/before/failing state; not final all-source acceptance"
+    },
+    {
+      "observedAt": "2026-11-04T11:34:22.137Z",
+      "name": "application-temporary-boundary-focus-before-375-final",
+      "viewport": 375,
+      "clientWidth": 360,
+      "capturedPixels": {
+        "width": 360,
+        "height": 864
+      },
+      "documentOverflow": false,
+      "dialogs": [],
+      "actions": [
+        {
+          "disabled": true,
+          "height": 48,
+          "name": "Reopen application"
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "name": "Check availability"
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "name": "Contact PSF"
+        }
+      ],
+      "focusedControl": "Check availability",
+      "screenshot": "application-temporary-boundary-focus-before-375-final.jpg",
+      "scope": "Qualified preparation/before/failing state; not final all-source acceptance"
+    },
+    {
+      "observedAt": "2026-11-04T11:34:43.569Z",
+      "name": "application-temporary-boundary-focus-after-375-final",
+      "viewport": 375,
+      "clientWidth": 360,
+      "capturedPixels": {
+        "width": 360,
+        "height": 864
+      },
+      "documentOverflow": false,
+      "dialogs": [],
+      "actions": [
+        {
+          "disabled": false,
+          "height": 48,
+          "name": "Reopen application"
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "name": "Contact PSF"
+        }
+      ],
+      "focusedControl": "Reopen application",
+      "screenshot": "application-temporary-boundary-focus-after-375-final.jpg",
+      "scope": "Scoped named native checkpoint only"
+    },
+    {
+      "observedAt": "2026-11-04T11:40:17.705Z",
+      "name": "application-temporary-reopened-draft-375-final",
+      "viewport": 375,
+      "clientWidth": 360,
+      "capturedPixels": {
+        "width": 360,
+        "height": 864
+      },
+      "documentOverflow": false,
+      "dialogs": [],
+      "actions": [],
+      "focusedControl": "other",
+      "screenshot": "application-temporary-reopened-draft-375-final.jpg",
+      "scope": "Scoped named native checkpoint only"
+    },
+    {
+      "observedAt": "2026-11-04T11:40:38.588Z",
+      "name": "application-temporary-current-agreement-375-pre-paint",
+      "viewport": 375,
+      "clientWidth": 360,
+      "capturedPixels": {
+        "width": 360,
+        "height": 864
+      },
+      "documentOverflow": false,
+      "dialogs": [],
+      "actions": [],
+      "focusedControl": "other",
+      "screenshot": "application-temporary-current-agreement-375-pre-paint.jpg",
+      "scope": "Qualified preparation/before/failing state; not final all-source acceptance"
+    },
+    {
+      "observedAt": "2026-11-04T11:41:39.728Z",
+      "name": "application-temporary-current-agreement-375-settled",
+      "viewport": 375,
+      "clientWidth": 360,
+      "capturedPixels": {
+        "width": 360,
+        "height": 864
+      },
+      "documentOverflow": false,
+      "dialogs": [],
+      "actions": [],
+      "focusedControl": "Save draft",
+      "screenshot": "application-temporary-current-agreement-375-settled.jpg",
+      "scope": "Scoped named native checkpoint only"
+    },
+    {
+      "observedAt": "2026-11-04T11:43:43.331Z",
+      "name": "application-temporary-current-agreement-320-settled",
+      "viewport": 320,
+      "clientWidth": 305,
+      "capturedPixels": {
+        "width": 305,
+        "height": 705
+      },
+      "documentOverflow": false,
+      "dialogs": [],
+      "actions": [],
+      "focusedControl": "Save draft",
+      "screenshot": "application-temporary-current-agreement-320-settled.jpg",
+      "scope": "Scoped named native checkpoint only"
+    },
+    {
+      "observedAt": "2026-11-04T11:44:40.630Z",
+      "name": "application-temporary-current-agreement-1440-settled",
+      "viewport": 1440,
+      "clientWidth": 1425,
+      "capturedPixels": {
+        "width": 1425,
+        "height": 990
+      },
+      "documentOverflow": false,
+      "dialogs": [],
+      "actions": [],
+      "focusedControl": "Save draft",
+      "screenshot": "application-temporary-current-agreement-1440-settled.jpg",
+      "scope": "Scoped named native checkpoint only"
+    },
+    {
+      "observedAt": "2026-11-04T11:45:05.937Z",
+      "name": "application-temporary-current-agreement-320-visible-final",
+      "viewport": 320,
+      "clientWidth": 305,
+      "capturedPixels": {
+        "width": 305,
+        "height": 705
+      },
+      "documentOverflow": false,
+      "dialogs": [],
+      "actions": [],
+      "focusedControl": "Save draft",
+      "screenshot": "application-temporary-current-agreement-320-visible-final.jpg",
+      "scope": "Scoped named native checkpoint only"
+    },
+    {
+      "observedAt": "2026-11-04T11:45:26.992Z",
+      "name": "native-reopen-saved-draft-legal-and-url-guards",
+      "passed": true,
+      "details": [
+        "Actual server timer changes availability and transfers focused Check availability to Reopen application",
+        "Native reopen creates saved draft, retaining original fields and feedback",
+        "Current updated agreements appear proactively, required and unchecked; native Save draft does not accept or submit",
+        "320/375 controls remain48px; acknowledgement can scroll entirely clear of the form action bar",
+        "Applicant direct /admin/applications/[id] returns to own application, without admin UI"
+      ]
+    },
+    {
+      "observedAt": "2026-11-04T11:49:28.825Z",
+      "name": "signed-out-private-route-guard",
+      "passed": true,
+      "details": [
+        "Signed-out /portal/application redirects to Sign in with no private application content",
+        "No application browser console errors observed at final checkpoint",
+        "All owned native fixtures and temporary credential block are cleaned in independent CLI receipt"
+      ]
+    }
+  ],
+  "verified": [
+    "Real staff required feedback,48px dialog controls,Tab/Shift+Tab containment,Escape focus return and restored body scrolling",
+    "Distinct temporary list filter and real immutable decision feedback",
+    "320/375/768/1440 scoped layout with actual client/capture dimensions; classic scrollbar width is recorded separately",
+    "Native screenshot catches inherited sticky status actions hiding copy; final actions follow text with24px separation and48px targets",
+    "Manual refresh keeps focus; real before/after server timer refresh moves focused Check availability to Reopen application; heading announces politely",
+    "Reopening preserves saved details/feedback and creates only an editable draft; Save draft keeps historical terms and attempt without a role grant",
+    "Current agreements appear proactively, required and unchecked; complete narrow acknowledgement is reachable clear of mobile form actions",
+    "Applicant direct admin URL returns to own application; signed-out application URL returns to sign-in"
+  ],
+  "cleanup": "Owned applicant/application/private test credential, exact captured recipient/staff notices removed;28 durable pre-change table hashes and original accepted-policy fingerprints independently match.",
+  "limits": [
+    "Two advances of the same owned synthetic decision time test the actual timer; they are not a product waiting-period bypass or thirty-day live observation.",
+    "Earlier compositor/pre-focus/pre-layout captures remain explicitly qualified and are not relabelled as final. Native status/layout samples are shared writer UI; all photographer/research/source/device/provider variants remain separate.",
+    "No browser final current-policy agreement, new password/authenticator, permanent rejection, credential creation or upload was performed. Explicit current resubmission and protected permanent rejection are independently exercised with disposable API actors.",
+    "Physical device/assistive/cross-browser/full-source/current-source CI/staging acceptance remains open."
+  ],
+  "productionChanged": false,
+  "stagingChanged": false,
+  "indexing": false
+}

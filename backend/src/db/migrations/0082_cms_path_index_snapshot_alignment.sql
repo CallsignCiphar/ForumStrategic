@@ -1,0 +1,2 @@
+DROP INDEX "custom_page_path_idx";--> statement-breakpoint
+CREATE UNIQUE INDEX "custom_page_path_idx" ON "site_pages" USING btree (regexp_replace("key", '^custom-(policy|sections)..', '')) WHERE "site_pages"."key" ~ '^custom-';

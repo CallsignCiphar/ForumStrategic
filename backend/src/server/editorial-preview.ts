@@ -1,3 +1,4 @@
+import {isCurrentAuthoring} from '../../../shared/authoring-rules';
 import {previewLocations} from './public-reader-locations';
 import {and,eq} from "drizzle-orm";
 import {db,schema} from "@/db/client";
@@ -30,7 +31,7 @@ export async function editorialPreview(actor:AuthUser,id:string,revision:number)
   if(!version)throw notFound("This manuscript version is unavailable.");
   const doc=version.doc as RichNode|null;
   await validateSubmissionMedia(s.authorId,doc,s.details,tx,{doc,details:s.details,type:s.type},s.type);
-  const coauthors=family==='research'?null:await coauthorState(s,tx);
+  const coauthors=family==='research'&&!isCurrentAuthoring(s.details)?null:await coauthorState(s,tx);
   const previewSub=coauthors?{...s,details:{...s.details,coauthors:coauthors.accepted.map(({id,...author})=>({...author,userId:id}))}}:s;
   const record=await publicationRecord(tx,previewSub,{preview:true});
   const d=s.details,refs=[...docMediaRefs(doc),...(['card','cover','hero','share'] as const).flatMap(kind=>typeof d[kind+'ImageId']==='string'?[{id:d[kind+'ImageId'] as string,version:d[kind+'ImageVersion'] as number|undefined}]:[])];

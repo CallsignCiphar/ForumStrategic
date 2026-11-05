@@ -1,7 +1,11 @@
+import {validateArticleLabel} from "@/server/content-labels";
+import {AUTHORING_MODEL} from '../../../../../shared/authoring-rules';
+import {researchEnabled,requireResearchEnabled,isResearchType} from "@/server/research-module";
 import {dateBound,readsRange} from '@/server/content-management';
 import {readCountSql} from "@/server/readership";
+import {validateAuthoringFields} from "@/server/submission-document";
 import {checkManagedCoauthors} from "@/server/coauthors";
-import { taxonomySnapshot, classificationSql } from "@/server/taxonomy";
+import { taxonomySnapshot, classificationSql, contentLabelSql } from "@/server/taxonomy";
 import { displayedSubmissionStatusSql } from "@/server/submission-publication-state";
 import { isSuperAdmin } from "@/server/publication-authors";
 import { and, asc, desc, eq, ilike, inArray, or, sql, type SQL } from "drizzle-orm";
@@ -18,11 +22,11 @@ import { api } from "@/server/route";
 import { requireUser } from "@/server/session";
 import {reportSummaryText} from "@/server/report-summary";
 import { SubmissionDetails, parseDocument, snapshotMetadata, validateClassification, validateSectionCategory, validateSubmissionMedia } from "@/server/submission-document";
-import { contentFamily, canSubmitType, SUBMISSION_TYPES } from "@/server/workflow";
+import { contentFamily, canSubmitType } from "@/server/workflow";
 
 const Draft = z.object({
   draftId:z.uuid().optional(),
-  type: z.enum(SUBMISSION_TYPES),
+  type: z.string().trim().min(2).max(40),
   title: z.string().trim().min(1, "Give your draft a title.").max(220),
   abstract: z.string().trim().max(5000).default(""),
   areaTopic: z.string().trim().max(80),
@@ -46,8 +50,9 @@ export const GET=api(async req=>{
  if(p.has('page')&&(!/^[1-9]\d{0,5}$/.test(p.get('page')!)||Number(p.get('page'))>100000))throw bad('Choose a valid page number.','page');
  let scopePermission:Permission|undefined;
  if(!isSuperAdmin(u))conditions.push(sql`${s.status} <> 'removed_ban'`);
- if(!p.get("status")?.split(",").includes("deleted"))conditions.push(sql`${s.status} <> 'deleted'`);
+ if(p.get("scope")!=="all"||!p.get("status")?.split(",").includes("deleted"))conditions.push(sql`${s.status} <> 'deleted'`);
  const taxonomy=await taxonomySnapshot(),classification=classificationSql(taxonomy,s.areaTopic,s.areaSub);
+ if(p.get("scope")!=="all"&&!await researchEnabled())conditions.push(sql`${s.type} not in ('Research paper','Policy brief','Emerging Scholars')`);
  const family=p.get("family");if(family&&!["articles","reports","research"].includes(family))throw bad("Choose a valid content family.");
  if(p.get("scope")==="all"&&u.permissions.has("research.review"))throw forbidden("Reviewer access is limited to assigned submissions.");
  if(p.get("scope")==="all"){scopePermission=family&&u.permissions.has(`${family}.view_all` as Permission)?`${family}.view_all` as Permission:"pipeline.view";await requireUser(req,scopePermission);}else conditions.push(eq(s.authorId,u.id));
@@ -60,7 +65,7 @@ export const GET=api(async req=>{
   const authorMatch=u.permissions.has("research.see_identities")?inArray(s.authorId,names):and(sql`${familySql} <> 'research'`,inArray(s.authorId,names));
   conditions.push(or(ilike(s.title,`%${q}%`),ilike(s.code,`%${q}%`),...(identities?[authorMatch]:[]))!);
  }
- if(p.get("type"))conditions.push(eq(s.type,z.enum(SUBMISSION_TYPES).parse(p.get("type"))));
+ if(p.get("type"))conditions.push(sql`${contentLabelSql(taxonomy,s.type)}=${taxonomy.labelName(z.string().trim().min(2).max(40).parse(p.get("type")))}`);
  if(p.get("editor")){const editor=p.get("editor");conditions.push(editor==="unassigned"?sql`${s.editorId} is null`:eq(s.editorId,z.uuid().parse(editor)));}
  if(p.get("topic"))conditions.push(sql`${classification.topic} = ${taxonomy.classification(p.get("topic")!).slug}`);
  if(p.get('subtopic')){const c=taxonomy.classification(p.get('topic')||'',p.get('subtopic'));conditions.push(sql`${classification.subtopic}=${c.subtopic?.slug||p.get('subtopic')}`);}
@@ -68,7 +73,7 @@ export const GET=api(async req=>{
  if(p.get('from')&&p.get('to')&&p.get('from')!>p.get('to')!)throw bad('The end date must be on or after the start date.','to');
  const range=readsRange(p),reads=readCountSql(sql`${s.publishedPostId}`);if(range.min!==undefined)conditions.push(sql`${reads}>=${range.min}`);if(range.max!==undefined)conditions.push(sql`${reads}<=${range.max}`);
  const counts=await db.select({status:displayedSubmissionStatusSql,count:sql<number>`count(*)::int`}).from(s).where(and(...conditions)).groupBy(displayedSubmissionStatusSql);
- if(p.get("status")){const states=z.array(z.enum([...schema.submissionStatusEnum.enumValues,"scheduled","unpublished","deleted","under_review","retracted"])).parse(p.get("status")!.split(","));conditions.push(inArray(displayedSubmissionStatusSql,states));}
+ if(p.get("status")){const states=z.array(z.enum([...schema.submissionStatusEnum.enumValues,"scheduled","unpublished","deleted","under_review","retracted","inactive","pending_reactivation"])).parse(p.get("status")!.split(","));conditions.push(inArray(displayedSubmissionStatusSql,states));}
  else if(p.get("scope")==="all"&&!family)conditions.push(inArray(s.status,["submitted","desk_review","in_review","revisions_requested","returned_formatting","minor_edits","editor_decision","awaiting_approval","approved"]));
  const [{total}]=await db.select({total:sql<number>`count(*)::int`}).from(s).where(and(...conditions));
  const pageSize=p.has("pageSize")?Number(p.get("pageSize")):p.has("page")?25:200,pageCount=Math.max(1,Math.ceil(total/pageSize)),page=Math.min(pageCount,intParam(p.get("page"),1,1,100000));
@@ -80,7 +85,7 @@ export const GET=api(async req=>{
  const ids=rows.map(r=>r.s.id),reviews=ids.length?await db.select({sid:schema.reviewAssignments.submissionId,version:schema.reviewAssignments.version,status:schema.reviewAssignments.status,reassignmentReason:schema.reviewAssignments.reassignmentReason}).from(schema.reviewAssignments).where(inArray(schema.reviewAssignments.submissionId,ids)):[];
  const fresh=await requireUser(req,scopePermission);
  if([...u.permissions].some(permission=>!fresh.permissions.has(permission))||isSuperAdmin(u)&&!isSuperAdmin(fresh)||p.get('scope')==='all'&&fresh.permissions.has('research.review'))throw forbidden('Your access changed. Reload this workspace before continuing.');
- return ok({page,pageCount,pageSize,total,counts,sort,direction,submissions:rows.map(({s,reads,displayStatus,author,editorName,publishedAt,publishedSlug})=>({reads:Number(reads),id:s.id,code:s.code,type:s.type,title:s.title,status:displayStatus,areaTopic:taxonomy.classification(s.areaTopic,s.areaSub).slug,areaSub:taxonomy.classification(s.areaTopic,s.areaSub).subtopic?.slug||s.areaSub,currentVersion:s.currentVersion,editRevision:s.editRevision,submittedAt:s.submittedAt,updatedAt:s.updatedAt,publishedAt,publishedSlug,publishedPostId:s.publishedPostId,editorId:s.editorId,editorName:p.get("scope")==="all"?editorName:undefined,author:s.authorId===u.id||!["Research paper","Policy brief","Emerging Scholars"].includes(s.type)||u.permissions.has("research.see_identities")?author:null,reviews:{...(p.get("scope")==="all"?{reassignmentNeeded:reviews.filter(r=>r.sid===s.id&&r.version===s.currentVersion&&["invited","accepted","cancelled"].includes(r.status)&&r.reassignmentReason).length}:{}),total:reviews.filter(r=>r.sid===s.id&&r.version===s.currentVersion&&!["cancelled","declined"].includes(r.status)).length,done:reviews.filter(r=>r.sid===s.id&&r.version===s.currentVersion&&r.status==="submitted").length}}))});
+ return ok({page,pageCount,pageSize,total,counts,sort,direction,submissions:rows.map(({s,reads,displayStatus,author,editorName,publishedAt,publishedSlug})=>({reads:Number(reads),id:s.id,code:s.code,type:taxonomy.labelName(s.type),title:s.title,status:displayStatus,areaTopic:taxonomy.classification(s.areaTopic,s.areaSub).slug,areaSub:taxonomy.classification(s.areaTopic,s.areaSub).subtopic?.slug||s.areaSub,currentVersion:s.currentVersion,editRevision:s.editRevision,submittedAt:s.submittedAt,updatedAt:s.updatedAt,publishedAt,publishedSlug,publishedPostId:s.publishedPostId,editorId:s.editorId,editorName:p.get("scope")==="all"?editorName:undefined,author:s.authorId===u.id||!["Research paper","Policy brief","Emerging Scholars"].includes(s.type)||u.permissions.has("research.see_identities")?author:null,reviews:{...(p.get("scope")==="all"?{reassignmentNeeded:reviews.filter(r=>r.sid===s.id&&r.version===s.currentVersion&&["invited","accepted","cancelled"].includes(r.status)&&r.reassignmentReason).length}:{}),total:reviews.filter(r=>r.sid===s.id&&r.version===s.currentVersion&&!["cancelled","declined"].includes(r.status)).length,done:reviews.filter(r=>r.sid===s.id&&r.version===s.currentVersion&&r.status==="submitted").length}}))});
 });
 
 export const POST = api(async (req) => {
@@ -88,13 +93,15 @@ export const POST = api(async (req) => {
   if (!u.emailVerified) throw forbidden("Confirm your email address before submitting — check your inbox or resend the link from Account.");
   await limit(`submission:create:${u.id}`, 20, 86400);
   const d = await body(req, Draft);
-  checkManagedCoauthors(d.type,d.details);
+  if(isResearchType(d.type))await requireResearchEnabled();
+  checkManagedCoauthors(d.type,d.details,{},true);validateAuthoringFields(d.type,d.details,true);
   if (!canSubmitType(u, d.type)) throw forbidden("Your contributor role does not allow this submission type.");
 
   d.abstract=reportSummaryText(d.type,d.abstract,d.details);
   const rich = d.doc === undefined ? null : parseDocument(d.doc);
   const s = await db.transaction(async (tx) => {
-    const current=await lockRoleManagement(tx,u,"submission.create");
+    const current=await lockRoleManagement(tx,u,"submission.create");await validateArticleLabel(d.type,tx);
+    if(isResearchType(d.type))await requireResearchEnabled(tx);
     await validateClassification(d.areaTopic,d.areaSub,tx);await validateSectionCategory(d.type,d.details,tx);
     await validateSubmissionMedia(u.id,rich?.doc,d.details,tx,undefined,d.type);if(!canSubmitType(current,d.type))throw forbidden("Your contributor access has changed.");
     if(d.draftId){await tx.execute(sql`select pg_advisory_xact_lock(hashtext(${d.draftId}))`);const [existing]=await tx.select().from(schema.submissions).where(eq(schema.submissions.id,d.draftId));if(existing){if(existing.authorId!==u.id)throw forbidden();return existing;}}
@@ -103,8 +110,8 @@ export const POST = api(async (req) => {
     const prefix={articles:"ART",reports:"REP",research:"RES"}[contentFamily(d.type)];
     const code=`${prefix}-${reference.year}-${reference.number.padStart(5,"0")}`;
     const [s] = await tx.insert(schema.submissions).values({
-      id:d.draftId, authorId: u.id, type: d.type, title: d.title, abstract: d.abstract, areaTopic: d.areaTopic, areaSub: d.areaSub ?? null,
-      keywords: d.keywords, details: d.details, callSlug: d.callSlug ?? null, code,
+      id:d.draftId, reviewModel:"academic_psf",authorId: u.id, type: d.type, title: d.title, abstract: d.abstract, areaTopic: d.areaTopic, areaSub: d.areaSub ?? null,
+      keywords: d.keywords, details: {...d.details,authoringModel:AUTHORING_MODEL}, callSlug: d.callSlug ?? null, code,
     }).returning();
     await tx.insert(schema.submissionVersions).values({ submissionId: s.id, version: 1, body: rich?.body ?? d.body, doc: rich?.doc, metadata: snapshotMetadata(s), coverNote: d.coverNote });
     await tx.insert(schema.submissionEvents).values({ submissionId: s.id, actorId: u.id, kind: "created" });

@@ -1,0 +1,158 @@
+{
+  "passed": true,
+  "pages": 21,
+  "results": [
+    {
+      "key": "privacy",
+      "path": "/privacy",
+      "status": 200,
+      "heading": "Privacy Policy"
+    },
+    {
+      "key": "cookies",
+      "path": "/cookies",
+      "status": 200,
+      "heading": "Cookie Policy"
+    },
+    {
+      "key": "terms",
+      "path": "/terms",
+      "status": 200,
+      "heading": "Terms of Use"
+    },
+    {
+      "key": "disclaimer",
+      "path": "/disclaimer",
+      "status": 200,
+      "heading": "Disclaimer"
+    },
+    {
+      "key": "copyright",
+      "path": "/copyright",
+      "status": 200,
+      "heading": "Copyright & Takedown"
+    },
+    {
+      "key": "contributor-agreement",
+      "path": "/contributor-agreement",
+      "status": 200,
+      "heading": "Contributor Agreement"
+    },
+    {
+      "key": "editorial-policy",
+      "path": "/editorial-policy",
+      "status": 200,
+      "heading": "Editorial Policy"
+    },
+    {
+      "key": "corrections",
+      "path": "/corrections-policy",
+      "status": 200,
+      "heading": "Corrections"
+    },
+    {
+      "key": "topics",
+      "path": "/topics",
+      "status": 200,
+      "heading": "Topics"
+    },
+    {
+      "key": "reports",
+      "path": "/reports",
+      "status": 200,
+      "heading": "Reports"
+    },
+    {
+      "key": "newsroom",
+      "path": "/newsroom",
+      "status": 200,
+      "heading": "Newsroom"
+    },
+    {
+      "key": "global-watch",
+      "path": "/global-watch",
+      "status": 200,
+      "heading": "Global Watch"
+    },
+    {
+      "key": "peer-review",
+      "path": "/research/peer-review",
+      "status": 200,
+      "heading": "How peer review works"
+    },
+    {
+      "key": "submit-paper",
+      "path": "/research/submit",
+      "status": 200,
+      "heading": "Submit a paper"
+    },
+    {
+      "key": "publish-with-us",
+      "path": "/write-for-psf",
+      "status": 200,
+      "heading": "Publish with PSF"
+    },
+    {
+      "key": "collaborations",
+      "path": "/collaborations",
+      "status": 200,
+      "heading": "Collaborations"
+    },
+    {
+      "key": "contact",
+      "path": "/contact",
+      "status": 200,
+      "heading": "Contact PSF"
+    },
+    {
+      "key": "advertise",
+      "path": "/advertise",
+      "status": 200,
+      "heading": "Reach Pakistan\u2019s defence and policy audience"
+    },
+    {
+      "key": "research",
+      "path": "/research",
+      "status": 200,
+      "heading": "PSF Research"
+    },
+    {
+      "key": "about",
+      "path": "/about",
+      "status": 200,
+      "heading": "Explaining the geopolitics that shapes Pakistan, in words every citizen can follow"
+    },
+    {
+      "key": "videos",
+      "path": "/videos",
+      "status": 200,
+      "heading": "Videos"
+    }
+  ],
+  "failureStates": [
+    {
+      "path": "/__psf_qa_missing_route__",
+      "status": 404
+    },
+    {
+      "path": "/articles/psf-qa-missing-article",
+      "status": 404
+    },
+    {
+      "path": "/cms-state/gone",
+      "status": 404,
+      "kind": "guarded-route-denial"
+    },
+    {
+      "path": "/maintenance",
+      "status": 404,
+      "kind": "guarded-route-denial"
+    }
+  ],
+  "documentBodyChecks": 566,
+  "scope": "Actual server-rendered public template headings, no streamed error fallback, one main landmark and noindex; browser states are separate",
+  "observedAt": "2026-11-04T23:19:59.242629+00:00",
+  "productionChanged": false,
+  "stagingChanged": false,
+  "indexing": false
+}

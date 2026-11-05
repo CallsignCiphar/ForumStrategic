@@ -41,7 +41,7 @@ export function ArticleBlocks({blocks,omitLeadingImage=false,numberedFigures=fal
                     );
                   case "heading": {
                     const H = `h${Math.min(4, b.level - baseLevel + 2)}` as "h2" | "h3" | "h4";
-                    return b.html?<H key={i} id={headingIds.get(i)} dangerouslySetInnerHTML={{__html:b.html}}/>:<H key={i} id={headingIds.get(i)}>{b.text}</H>;
+                    return b.html?<H key={i} id={headingIds.get(i)} tabIndex={-1} dangerouslySetInnerHTML={{__html:b.html}}/>:<H key={i} id={headingIds.get(i)} tabIndex={-1}>{b.text}</H>;
                   }
                   case "list": {
                     const L = b.ordered ? "ol" : "ul";
@@ -69,7 +69,7 @@ export function ArticleBlocks({blocks,omitLeadingImage=false,numberedFigures=fal
                   case "divider":
                     return <hr key={i} />;
                   case "paragraph":
-                    if (legacyHeadings&&isArticleHeading(b)) return <h2 key={i} id={headingIds.get(i)}>{b.text.replace(/:\s*$/, "")}</h2>;
+                    if (legacyHeadings&&isArticleHeading(b)) return <h2 key={i} id={headingIds.get(i)} tabIndex={-1}>{b.text.replace(/:\s*$/, "")}</h2>;
                     return <p key={i} className={i === firstParagraph ? "lead-para" : undefined} dangerouslySetInnerHTML={{ __html: b.html }} />;
                   default:
                     return null;

@@ -1,0 +1,22 @@
+{
+  "observedAt": "2026-11-03T12:21:16.602Z",
+  "environment": "separate-loopback-QA",
+  "passed": true,
+  "checks": 60,
+  "archiveRowsUnchanged": 421,
+  "coverage": [
+    "two-day default and fixed non-sliding expiry",
+    "password mandatory; device/account/browser-family binding; malformed/duplicate cookie denial",
+    "immediate disable/shorter policy",
+    "security-revision invalidation",
+    "device revocation ends associated sessions",
+    "recovery codes single-use and cannot issue trust",
+    "concurrent TOTP single-use",
+    "sensitive-action fresh password/TOTP and permission checks",
+    "session/action-bound single-use proof; expiry and replay denial",
+    "no credentials in audit",
+    "all421 archive rows unchanged"
+  ],
+  "productionChanged": false,
+  "stagingChanged": false
+}

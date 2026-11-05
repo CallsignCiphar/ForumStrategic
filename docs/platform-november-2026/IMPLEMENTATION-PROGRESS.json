@@ -1,0 +1,1291 @@
+{
+  "schemaVersion": 1,
+  "projectId": "psf",
+  "sourceRef": "b7aae12a635004f3c5317d60d24509384bb4bf3a",
+  "startedAt": "2026-11-02T21:34:53.079459+00:00",
+  "branch": "Yaseen/pm-frontend-integration-2026-11-03",
+  "scope": "Complete supplied frontend and changed features on isolated staging only; preserve production Coming soon, all existing data/card IDs/tokens, auth and indexing-off. No Prisma reset, R2 migration, new provider connection or production rollout is implied.",
+  "ownerDecisions": {
+    "researchReview": "New submissions: one academic + one PSF reviewer; reviewer sees author; author never sees reviewer identity. Preserve existing manuscript confidentiality and records.",
+    "trustedDevices": "Owner explicitly approved two-day trusted devices by default after fresh TOTP; sensitive actions still need fresh reauthentication.",
+    "cartography": "Owner official Pakistan 2020 depiction including Jammu and Kashmir and Junagadh/Manavadar; LoC/undefined-frontier distinctions retained.",
+    "stagingOnly": true,
+    "indexing": false,
+    "customCmsPurge": "Owner explicitly approved scoped custom-page purge on4November2026: Deleted/version/current cms.hard_delete+cms.edit/fresh password-TOTP/DELETE; URL tombstone/audit retained, built-ins/cards/articles excluded.",
+    "applicationTemporaryRejection": "Owner approved4November2026: fixed30 elapsed days after temporary rejection; immediate Return for changes unchanged. Distinct state, server/current-version/role/rank/MFA/CSRF/module guards, exact time and reopen/save/current-agreement UI are implemented and scoped locally verified:353 migration,161 actual optimized API and private native checkpoints;28 original durable table hashes match. Existing returned/permanent records are not reclassified. Whole-source/current-source CI/staging acceptance remains separate.",
+    "applicationPrivacyDraft": "Owner explicitly approved the exact APPLICATION-PRIVACY-CHANGE-PROPOSAL.md payload/version on4November2026. Applied2026-11-04-applications with Privacy updated4November and Contributor Agreement unchanged. Original user/pending/application/enquiry acceptance rows remain intact.889 optimized policy checks and161 protected-flow checks verify publication/current acceptance; the124 private correspondence/scanner/retention regression passes separately. Other legal/launch/indexing decisions and exact-source CI/staging acceptance are not inferred.",
+    "additionalAccountPrivacy": "Owner explicitly approved5November2026 the exact ACCOUNT-PRIVACY-CHANGE-PROPOSAL.md original SHA256 13df0cc789bbd5adbb6d8ce40c10bef15c334c494b99a7ae46cb50ae80289c06. Only its two paragraphs/two retention rows and Terms/Privacy2026-11-04-account-controls are applied. Privacy displayed update remains4November; Contributor Agreement acceptance identifier remains2026-11-03 and its separate old displayed date is unchanged.60 exact source/API/35-protected-table checks,895 optimized policy HTML/anchor checks,161 protected current-acceptance/reapplication checks and10 qualified private native views pass. Old acceptances/policy revisions/articles/cards are unchanged. Other legal C1–C10/source/CI/staging/release/indexing decisions are separate."
+  },
+  "requirements": [
+    {
+      "id": "NOV-01",
+      "area": "Settings",
+      "requirement": "`modules.research.enabled` + backend gating on every research route and query",
+      "changeType": "NEW",
+      "source": "sources/BACKEND-SCHEMA.md",
+      "line": 937,
+      "status": "partial",
+      "implementationEvidence": [
+        "backend/src/server/research-module.ts",
+        "backend/src/server/public-visibility.ts",
+        "backend/src/server/public-search.ts",
+        "frontend/src/components/FeaturesProvider.tsx",
+        "frontend/src/proxy.ts",
+        "backend/src/server/publication-updates.ts",
+        "frontend/src/lib/public-state-response.ts",
+        "frontend/src/components/workspace/ResearchModuleControl.tsx",
+        "frontend/src/components/workspace/AdminNavigation.tsx"
+      ],
+      "testEvidence": [
+        "PUBLICATION-UPDATES-REGRESSION.json:146 actual local assertions, including disabled-research author-update denial and indefinite correspondence retention.",
+        "RESEARCH-API-VERIFICATION.json:251 actual local scanned-file/workflow/access/module and legacy-contract assertions.",
+        "COVERAGE-NATIVE-VERIFICATION.json:live module presentation and server-refresh URL/camera preservation, source-shaped filters/search/details and scoped responsive checks.",
+        "RESEARCH-MODULE-API-VERIFICATION.json:43 actual owner-only/MFA/CSRF/payload/version/concurrency/held-lock-revocation/audit/preservation assertions.",
+        "RESEARCH-MODULE-NATIVE-VERIFICATION.json:source-shaped on/off, responsive navigation/confirmation/focus, public200/404 with noindex and exact original-state restoration.",
+        "RESEARCH-MODULE-API-VERIFICATION.json:51 expanded checks now also exclude unapproved research from own readership and retain correct legacy module/family behavior.",
+        "PORTAL-OVERVIEW-NATIVE-VERIFICATION.json:source-sized accessible actions, truthful empty/populated readership, family navigation and preserved original data in responsive owner samples."
+      ],
+      "constraints": [
+        "Scoped local API/scanner/native and optimized-build checkpoints only. Remaining full-source/role/state/accessibility/performance/exact-source CI and isolated staging acceptance remain open. No remote change."
+      ]
+    },
+    {
+      "id": "NOV-02",
+      "area": "Settings",
+      "requirement": "`locked` column; general and email settings locked",
+      "changeType": "CHANGED",
+      "source": "sources/BACKEND-SCHEMA.md",
+      "line": 938,
+      "status": "partial",
+      "implementationEvidence": [
+        "backend/src/server/platform-settings.ts",
+        "backend/src/server/platform-config.ts",
+        "backend/src/db/migrations/0068_profiles_and_gallery.sql",
+        "backend/src/db/migrations/0069_gallery_policy_and_roles.sql",
+        "frontend/src/components/workspace/PlatformSettings.tsx"
+      ],
+      "testEvidence": [
+        "FOUNDATIONS-MIGRATION-REHEARSAL.json:local preservation and idempotency."
+      ],
+      "constraints": [
+        "Local implementation only; gallery workflow and complete UI/native/API/scanning/CI/staging acceptance remain pending."
+      ]
+    },
+    {
+      "id": "NOV-03",
+      "area": "Settings",
+      "requirement": "`security.trustedDeviceDays`, `TrustedDevice` table, skip TOTP on trusted devices",
+      "changeType": "NEW",
+      "source": "sources/BACKEND-SCHEMA.md",
+      "line": 939,
+      "status": "partial",
+      "implementationEvidence": [
+        "backend/src/server/trusted-devices.ts",
+        "backend/src/server/reauthentication.ts",
+        "backend/src/db/migrations/0066_trusted_devices_and_action_proofs.sql",
+        "frontend/src/components/auth/TrustedDevices.tsx",
+        "frontend/src/components/auth/SensitiveAction.tsx",
+        "frontend/src/components/auth/SignInForm.tsx",
+        "frontend/src/components/auth/OtpCode.tsx"
+      ],
+      "testEvidence": [
+        "SECURITY-API-VERIFICATION.json:60 actual local API assertions;backend/frontend typechecks",
+        "AUTH-UI-NATIVE-VERIFICATION.json:actual MFA/return-path success, opt-out persistence and no-new-trusted-credential DB comparison; issuance/skip remains separate.",
+        "ACCOUNT-UI-CONTRACT.md",
+        "ACCOUNT-PASSWORD-API-VERIFICATION.json",
+        "ACCOUNT-UI-DATA-VERIFICATION.json",
+        "ACCOUNT-UI-NATIVE-VERIFICATION.json",
+        "MFA-REPLACEMENT-CONTRACT.md",
+        "MFA-RESET-CONTRACT.md",
+        "MFA-RESET-API-VERIFICATION.json",
+        "MFA-RESET-NATIVE-VERIFICATION.json"
+      ],
+      "constraints": [
+        "Native source-theme visual and staging optimized-build acceptance pending. Production/staging not changed."
+      ]
+    },
+    {
+      "id": "NOV-04",
+      "area": "Settings",
+      "requirement": "`Integration` table: YouTube, Google Analytics, Cloudflare, newsletter",
+      "changeType": "NEW",
+      "source": "sources/BACKEND-SCHEMA.md",
+      "line": 940,
+      "status": "partial",
+      "implementationEvidence": [
+        "backend/src/db/migrations/0079_provider_integrations.sql",
+        "backend/src/server/provider-integrations.ts",
+        "backend/src/server/provider-validation.ts",
+        "backend/src/server/provider-runtime.ts",
+        "backend/src/server/integration-secrets.ts",
+        "frontend/src/components/workspace/ProviderIntegrations.tsx",
+        "frontend/src/components/GoogleAnalyticsGate.tsx",
+        "frontend/src/components/auth/challenge-config.ts"
+      ],
+      "testEvidence": [
+        "PROVIDER-MIGRATION-VERIFICATION.json:private backup, rollback-only rehearsal, repeat apply;21 protected tables unchanged",
+        "PROVIDER-API-VERIFICATION.json:102 actual local API/storage checks; credentialed upstream responses explicitly simulated",
+        "PROVIDER-TRANSPORT-VERIFICATION.json:57 bounded-provider contract checks; no external verification",
+        "GOOGLE-ANALYTICS-CONTRACT.json:53 public-path/nonce/lifetime/privacy document checks",
+        "PROVIDER-NATIVE-VERIFICATION.json:real local fresh-auth configuration save/disconnect; scoped375/768/1440 review",
+        "VIDEOS-API-REGRESSION.json:249 retained provider/parser/editorial/public-video checks"
+      ],
+      "constraints": [
+        "Local only; no real external provider credential provisioned or account verified; Coming soon/noindex/automation unchanged.",
+        "PM CHANGES-REVIEW section5 question6 leaves public newsletter signup undecided; existing signup stays closed. The audience connection does not enable subscriptions.",
+        "Real Google/YouTube/Cloudflare/newsletter acceptance, populated player/worker and Turnstile rotation remain pending; cache/firewall capabilities need actual provider scope acceptance.",
+        "All Settings/source states, optional-analytics network/withdrawal, optimized builds, current-source CI and staging remain separate gates. C1–C10 remain owner/counsel gated."
+      ]
+    },
+    {
+      "id": "NOV-05",
+      "area": "Settings",
+      "requirement": "Maintenance toggle requires Super Admin + password + TOTP (`/api/admin/reauth`)",
+      "changeType": "CHANGED",
+      "source": "sources/BACKEND-SCHEMA.md",
+      "line": 941,
+      "status": "partial",
+      "implementationEvidence": [
+        "backend/src/server/trusted-devices.ts",
+        "backend/src/server/reauthentication.ts",
+        "backend/src/db/migrations/0066_trusted_devices_and_action_proofs.sql",
+        "frontend/src/components/auth/TrustedDevices.tsx",
+        "frontend/src/components/auth/SensitiveAction.tsx"
+      ],
+      "testEvidence": [
+        "SECURITY-API-VERIFICATION.json:60 actual local API assertions;backend/frontend typechecks"
+      ],
+      "constraints": [
+        "Native source-theme visual and staging optimized-build acceptance pending. Production/staging not changed."
+      ]
+    },
+    {
+      "id": "NOV-06",
+      "area": "All content",
+      "requirement": "`isActive`, `deactivatedAt`, `PENDING_REACTIVATION` status, owner reactivation needs approval",
+      "changeType": "NEW",
+      "source": "sources/BACKEND-SCHEMA.md",
+      "line": 942,
+      "status": "partial",
+      "implementationEvidence": [
+        "backend/src/server/publication-availability.ts",
+        "shared/publication-availability.ts",
+        "backend/src/db/migrations/0072_content_availability.sql",
+        "frontend/src/components/workspace/ContentAvailability.tsx",
+        "backend/src/server/newsroom-lifecycle.ts",
+        "backend/src/server/coverage.ts",
+        "backend/src/server/public-search.ts"
+      ],
+      "testEvidence": [
+        "PUBLICATION-AVAILABILITY-API-VERIFICATION.json:88 actual isolated API assertions; native owner deactivate/request/independent approval at375/768/1440px.",
+        "NEWSROOM-API-VERIFICATION.json:87 actual assertions including positive map count/drawer/search predecessors and immediate removal/restoration."
+      ],
+      "constraints": [
+        "Articles/reports/research/newsroom availability locally verified. Gallery alignment, campaign/CMS lifecycle, owner soft deletion, full native/build/CI/staging acceptance pending."
+      ]
+    },
+    {
+      "id": "NOV-07",
+      "area": "All content",
+      "requirement": "Hard delete for admins (except users), with log snapshot",
+      "changeType": "NEW",
+      "source": "sources/BACKEND-SCHEMA.md",
+      "line": 943,
+      "status": "partial",
+      "implementationEvidence": [
+        "backend/src/server/content-hard-deletion.ts",
+        "backend/src/server/content-deletion.ts",
+        "backend/src/server/private-files.ts",
+        "frontend/src/components/workspace/ContentPermanentDeletion.tsx",
+        "backend/src/server/newsroom-lifecycle.ts",
+        "backend/src/server/ads.ts",
+        "backend/src/server/ad-creatives.ts",
+        "frontend/src/components/workspace/AdCampaignEditor.tsx"
+      ],
+      "testEvidence": [
+        "CONTENT-PURGE-API-VERIFICATION.json:58 actual isolated API/physical-file assertions.",
+        "CONTENT-RECOVERY-REGRESSION.json:168 actual recovery/HTTP/role-lock assertions.",
+        "NEWSROOM-API-VERIFICATION.json:explicit newsroom recovery after120days and fresh-auth permanent deletion.",
+        "Initial private admin responsive captures did not establish the selected tab viewport; final confirmation/card captures must be regenerated with actual viewport assertions. Real owned soft deletion/restoration and API tests remain valid.",
+        "ADVERTISING-API-VERIFICATION.json:163 real HTTP/physical-file/audience/permission assertions; explicit campaign recovery and purge.",
+        "NEWSROOM-ADVERTISING-NATIVE-VERIFICATION.json:scoped native campaign soft deletion/restoration and responsive secure confirmation; irreversible submission is API-verified only."
+      ],
+      "constraints": [
+        "Source scope is per-record permanent deletion: USER-FLOWS-1.md sections2.2/6.5. Bulk user export is section6.2; no new bulk purge UI is requested. Existing bulk soft/editorial actions remain preserved.",
+        "CMS/owner deletion and remaining family/native/build/CI/staging acceptance remain pending. No remote change."
+      ]
+    },
+    {
+      "id": "NOV-08",
+      "area": "Users",
+      "requirement": "Self email change removed; admin email change endpoint",
+      "changeType": "CHANGED",
+      "source": "sources/BACKEND-SCHEMA.md",
+      "line": 944,
+      "status": "partial",
+      "implementationEvidence": [
+        "backend/src/server/admin-email.ts",
+        "backend/src/server/accounts.ts",
+        "backend/src/app/v1/auth/email/route.ts",
+        "frontend/src/components/workspace/UserEmailChange.tsx",
+        "frontend/src/components/auth/VerifyEmailPanel.tsx"
+      ],
+      "testEvidence": [
+        "MANAGED-EMAIL-API-VERIFICATION.json:51 isolated checks, actual fresh TOTP, old-address token race with contended row lock, unchanged passwords and archive/card fingerprints.",
+        "ACCOUNT-UI-CONTRACT.md",
+        "ACCOUNT-PASSWORD-API-VERIFICATION.json",
+        "ACCOUNT-UI-DATA-VERIFICATION.json",
+        "ACCOUNT-UI-NATIVE-VERIFICATION.json"
+      ],
+      "constraints": [
+        "Native final modal, optimized builds, exact-source CI and staging acceptance remain pending. All sent test mail stays in the local catcher."
+      ]
+    },
+    {
+      "id": "NOV-09",
+      "area": "Users",
+      "requirement": "Self account deletion removed (deactivate only); admin soft delete only",
+      "changeType": "CHANGED",
+      "source": "sources/BACKEND-SCHEMA.md",
+      "line": 945,
+      "status": "partial",
+      "implementationEvidence": [
+        "backend/src/db/migrations/0071_user_lifecycle.sql",
+        "backend/src/server/account-lifecycle.ts",
+        "backend/src/server/account-security.ts",
+        "frontend/src/components/auth/SelfDeactivation.tsx",
+        "frontend/src/components/workspace/UserRemoval.tsx"
+      ],
+      "testEvidence": [
+        "USER-LIFECYCLE-MIGRATION-REHEARSAL.json: private pre-change backup and unchanged protected rows",
+        "USER-LIFECYCLE-API-VERIFICATION.json:57 actual isolated assertions, issued-card/archive retention, current revisions and access revocation",
+        "Native375px: recoverable removal → restore remains deactivated → separate reactivation succeeds; 351px bounded dialogs, no page overflow.",
+        "ACCOUNT-UI-CONTRACT.md",
+        "ACCOUNT-PASSWORD-API-VERIFICATION.json",
+        "ACCOUNT-UI-DATA-VERIFICATION.json",
+        "ACCOUNT-UI-NATIVE-VERIFICATION.json",
+        "APPLICATION-REAPPLICATION-CONTRACT.md",
+        "APPLICATION-REAPPLICATION-MIGRATION-VERIFICATION.json",
+        "APPLICATION-REAPPLICATION-API-VERIFICATION.json",
+        "APPLICATION-REAPPLICATION-DATA-VERIFICATION.json",
+        "APPLICATION-REAPPLICATION-NATIVE-VERIFICATION.json",
+        "APPLICATION-PRIVACY-DATA-VERIFICATION.json"
+      ],
+      "constraints": [
+        "Local only. Full reviewer fixture, remaining native self-deactivation, exact-source CI, optimized builds and staging acceptance pending. Production/staging unchanged."
+      ]
+    },
+    {
+      "id": "NOV-10",
+      "area": "Users",
+      "requirement": "`ProfileLink` table replaces ORCID/Scholar/LinkedIn/X columns; `coverId`",
+      "changeType": "NEW",
+      "source": "sources/BACKEND-SCHEMA.md",
+      "line": 946,
+      "status": "partial",
+      "implementationEvidence": [
+        "shared/profile-links.ts",
+        "backend/src/server/profile-management.ts",
+        "backend/src/server/profile-photos.ts",
+        "backend/src/server/public-profiles.ts",
+        "frontend/src/components/workspace/ProfileFields.tsx",
+        "frontend/src/components/workspace/ProfileLinksEditor.tsx",
+        "backend/src/db/migrations/0070_profile_cover_image_contract.sql",
+        "frontend/src/components/AuthorProfile.tsx",
+        "backend/src/server/invitations.ts",
+        "backend/src/server/role-assignments.ts",
+        "backend/src/server/platform-permissions.ts",
+        "frontend/src/components/workspace/InviteUser.tsx",
+        "frontend/src/components/workspace/UserRolesEditor.tsx"
+      ],
+      "testEvidence": [
+        "Type/native/API upload acceptance in progress.",
+        "PROFILE-API-VERIFICATION.json:86 actual local API/scanner assertions.",
+        "INVITATIONS-API-REGRESSION.json:158 actual isolated invitation/scanner/local-SMTP/idempotency/OTP/rank/current-grant assertions.",
+        "ROLES-API-REGRESSION.json:161 actual isolated owner/self/peer/Super-only/current-grant/system-role/idempotency assertions.",
+        "INVITATIONS-NATIVE-VERIFICATION.json:scoped 320/375/768/1440 layout, Back persistence, focus and guarded exit checks.",
+        "ACCOUNT-UI-CONTRACT.md",
+        "ACCOUNT-PASSWORD-API-VERIFICATION.json",
+        "ACCOUNT-UI-DATA-VERIFICATION.json",
+        "ACCOUNT-UI-NATIVE-VERIFICATION.json"
+      ],
+      "constraints": [
+        "Stored roles, grants, credentials and all original articles/cards unchanged. Legacy non-Super role-management bits are projected through the existing effective authorization rules; no new migration or grant repair.",
+        "Local scoped checks only. All source/role variants, optimized builds, exact-source CI and isolated staging acceptance remain pending."
+      ]
+    },
+    {
+      "id": "NOV-11",
+      "area": "Sign-up",
+      "requirement": "`affiliationType`; designation optional for writers; institution + designation required for researchers",
+      "changeType": "CHANGED",
+      "source": "sources/BACKEND-SCHEMA.md",
+      "line": 947,
+      "status": "partial",
+      "implementationEvidence": [
+        "shared/contributor-tracks.ts",
+        "backend/src/server/contributor-applications.ts",
+        "backend/src/server/signup.ts",
+        "backend/src/app/v1/me/applications/[track]/route.ts",
+        "frontend/src/components/auth/SignupForm.tsx",
+        "frontend/src/components/auth/JoinChooser.tsx",
+        "backend/src/server/invitations.ts",
+        "backend/src/server/role-assignments.ts",
+        "backend/src/server/platform-permissions.ts",
+        "frontend/src/components/workspace/InviteUser.tsx",
+        "frontend/src/components/workspace/ProfileLinksEditor.tsx",
+        "frontend/src/components/workspace/UserRolesEditor.tsx",
+        "shared/application-reapplication.ts",
+        "backend/src/db/migrations/0086_application_reapplication.sql",
+        "frontend/src/components/auth/ApplicationReapplication.tsx"
+      ],
+      "testEvidence": [
+        "APPLICATION-API-VERIFICATION.json:actual isolated HTTP journeys and scanner.",
+        "Native photographer draft, platform-error correction, ordered-link keyboard focus and375/768/1440px captures; no overflow.",
+        "INVITATIONS-API-REGRESSION.json:158 actual isolated invitation/scanner/local-SMTP/idempotency/OTP/rank/current-grant assertions.",
+        "ROLES-API-REGRESSION.json:161 actual isolated owner/self/peer/Super-only/current-grant/system-role/idempotency assertions.",
+        "INVITATIONS-NATIVE-VERIFICATION.json:scoped 320/375/768/1440 layout, Back persistence, focus and guarded exit checks.",
+        "SIGNUP-UI-CONTRACT.md",
+        "SIGNUP-UI-NATIVE-VERIFICATION.json",
+        "SIGNUP-DATA-VERIFICATION.json",
+        "SIGNUP-PRODUCTION-GUARD-VERIFICATION.json",
+        "APPLICATION-REVIEW-CONTRACT.md",
+        "APPLICATION-INFO-MIGRATION-VERIFICATION.json",
+        "APPLICATION-INFO-API-VERIFICATION.json",
+        "APPLICATION-INFO-DATA-VERIFICATION.json",
+        "APPLICATION-INFO-NATIVE-VERIFICATION.json",
+        "APPLICATION-REAPPLICATION-CONTRACT.md",
+        "APPLICATION-REAPPLICATION-MIGRATION-VERIFICATION.json",
+        "APPLICATION-REAPPLICATION-API-VERIFICATION.json",
+        "APPLICATION-REAPPLICATION-DATA-VERIFICATION.json",
+        "APPLICATION-REAPPLICATION-NATIVE-VERIFICATION.json",
+        "APPLICATION-PRIVACY-DATA-VERIFICATION.json"
+      ],
+      "constraints": [
+        "Stored roles, grants, credentials and all original articles/cards unchanged. Legacy non-Super role-management bits are projected through the existing effective authorization rules; no original grant repair. Additive0085 introduces only the separately verified application-question/file association; original columns and rows are preserved. Generated0086 adds only a timestamp guard for the new temporary state; no old row is reclassified.",
+        "Local scoped checks only. All source/role variants, optimized builds, exact-source CI and isolated staging acceptance remain pending."
+      ]
+    },
+    {
+      "id": "NOV-12",
+      "area": "Sign-up",
+      "requirement": "Writer `writingSample` removed; photographer `city` removed; researcher `orcid` removed",
+      "changeType": "REMOVED",
+      "source": "sources/BACKEND-SCHEMA.md",
+      "line": 948,
+      "status": "partial",
+      "implementationEvidence": [
+        "shared/contributor-tracks.ts",
+        "backend/src/server/contributor-applications.ts",
+        "backend/src/server/signup.ts",
+        "backend/src/app/v1/me/applications/[track]/route.ts",
+        "frontend/src/components/auth/SignupForm.tsx",
+        "frontend/src/components/auth/JoinChooser.tsx",
+        "backend/src/server/invitations.ts",
+        "backend/src/server/role-assignments.ts",
+        "backend/src/server/platform-permissions.ts",
+        "frontend/src/components/workspace/InviteUser.tsx",
+        "frontend/src/components/workspace/ProfileLinksEditor.tsx",
+        "frontend/src/components/workspace/UserRolesEditor.tsx"
+      ],
+      "testEvidence": [
+        "APPLICATION-API-VERIFICATION.json:actual isolated HTTP journeys and scanner.",
+        "Native photographer draft, platform-error correction, ordered-link keyboard focus and375/768/1440px captures; no overflow.",
+        "INVITATIONS-API-REGRESSION.json:158 actual isolated invitation/scanner/local-SMTP/idempotency/OTP/rank/current-grant assertions.",
+        "ROLES-API-REGRESSION.json:161 actual isolated owner/self/peer/Super-only/current-grant/system-role/idempotency assertions.",
+        "INVITATIONS-NATIVE-VERIFICATION.json:scoped 320/375/768/1440 layout, Back persistence, focus and guarded exit checks.",
+        "SIGNUP-UI-CONTRACT.md",
+        "SIGNUP-UI-NATIVE-VERIFICATION.json",
+        "SIGNUP-DATA-VERIFICATION.json",
+        "SIGNUP-PRODUCTION-GUARD-VERIFICATION.json",
+        "APPLICATION-REVIEW-CONTRACT.md",
+        "APPLICATION-INFO-MIGRATION-VERIFICATION.json",
+        "APPLICATION-INFO-API-VERIFICATION.json",
+        "APPLICATION-INFO-DATA-VERIFICATION.json",
+        "APPLICATION-INFO-NATIVE-VERIFICATION.json",
+        "APPLICATION-REAPPLICATION-CONTRACT.md",
+        "APPLICATION-REAPPLICATION-MIGRATION-VERIFICATION.json",
+        "APPLICATION-REAPPLICATION-API-VERIFICATION.json",
+        "APPLICATION-REAPPLICATION-DATA-VERIFICATION.json",
+        "APPLICATION-REAPPLICATION-NATIVE-VERIFICATION.json",
+        "APPLICATION-PRIVACY-DATA-VERIFICATION.json"
+      ],
+      "constraints": [
+        "Stored roles, grants, credentials and all original articles/cards unchanged. Legacy non-Super role-management bits are projected through the existing effective authorization rules; no new migration or grant repair.",
+        "Local scoped checks only. All source/role variants, optimized builds, exact-source CI and isolated staging acceptance remain pending."
+      ]
+    },
+    {
+      "id": "NOV-13",
+      "area": "Sign-up",
+      "requirement": "Researcher ID card required; graduation rules",
+      "changeType": "CHANGED",
+      "source": "sources/BACKEND-SCHEMA.md",
+      "line": 949,
+      "status": "partial",
+      "implementationEvidence": [
+        "shared/contributor-tracks.ts",
+        "backend/src/server/contributor-applications.ts",
+        "backend/src/server/signup.ts",
+        "backend/src/app/v1/me/applications/[track]/route.ts",
+        "frontend/src/components/auth/SignupForm.tsx",
+        "frontend/src/components/auth/JoinChooser.tsx"
+      ],
+      "testEvidence": [
+        "APPLICATION-API-VERIFICATION.json:actual isolated HTTP journeys and scanner.",
+        "Native photographer draft, platform-error correction, ordered-link keyboard focus and375/768/1440px captures; no overflow.",
+        "SIGNUP-UI-CONTRACT.md",
+        "SIGNUP-UI-NATIVE-VERIFICATION.json",
+        "SIGNUP-DATA-VERIFICATION.json",
+        "SIGNUP-PRODUCTION-GUARD-VERIFICATION.json",
+        "APPLICATION-REVIEW-CONTRACT.md",
+        "APPLICATION-INFO-MIGRATION-VERIFICATION.json",
+        "APPLICATION-INFO-API-VERIFICATION.json",
+        "APPLICATION-INFO-DATA-VERIFICATION.json",
+        "APPLICATION-INFO-NATIVE-VERIFICATION.json",
+        "APPLICATION-REAPPLICATION-CONTRACT.md",
+        "APPLICATION-REAPPLICATION-MIGRATION-VERIFICATION.json",
+        "APPLICATION-REAPPLICATION-API-VERIFICATION.json",
+        "APPLICATION-REAPPLICATION-DATA-VERIFICATION.json",
+        "APPLICATION-REAPPLICATION-NATIVE-VERIFICATION.json",
+        "APPLICATION-PRIVACY-DATA-VERIFICATION.json"
+      ],
+      "constraints": [
+        "Local API acceptance only; expanded checks, native remaining application states, exact-source builds/CI and isolated staging acceptance remain pending. No production change."
+      ]
+    },
+    {
+      "id": "NOV-14",
+      "area": "Sign-up",
+      "requirement": "Photographer transparency declarations stored",
+      "changeType": "NEW",
+      "source": "sources/BACKEND-SCHEMA.md",
+      "line": 950,
+      "status": "partial",
+      "implementationEvidence": [
+        "shared/contributor-tracks.ts",
+        "backend/src/server/contributor-applications.ts",
+        "backend/src/server/signup.ts",
+        "backend/src/app/v1/me/applications/[track]/route.ts",
+        "frontend/src/components/auth/SignupForm.tsx",
+        "frontend/src/components/auth/JoinChooser.tsx"
+      ],
+      "testEvidence": [
+        "APPLICATION-API-VERIFICATION.json:actual isolated HTTP journeys and scanner.",
+        "Native photographer draft, platform-error correction, ordered-link keyboard focus and375/768/1440px captures; no overflow.",
+        "APPLICATION-REVIEW-CONTRACT.md",
+        "APPLICATION-INFO-MIGRATION-VERIFICATION.json",
+        "APPLICATION-INFO-API-VERIFICATION.json",
+        "APPLICATION-INFO-DATA-VERIFICATION.json",
+        "APPLICATION-INFO-NATIVE-VERIFICATION.json",
+        "APPLICATION-REAPPLICATION-CONTRACT.md",
+        "APPLICATION-REAPPLICATION-MIGRATION-VERIFICATION.json",
+        "APPLICATION-REAPPLICATION-API-VERIFICATION.json",
+        "APPLICATION-REAPPLICATION-DATA-VERIFICATION.json",
+        "APPLICATION-REAPPLICATION-NATIVE-VERIFICATION.json",
+        "APPLICATION-PRIVACY-DATA-VERIFICATION.json"
+      ],
+      "constraints": [
+        "Local API acceptance only; expanded checks, native remaining application states, exact-source builds/CI and isolated staging acceptance remain pending. No production change."
+      ]
+    },
+    {
+      "id": "NOV-15",
+      "area": "Sign-up",
+      "requirement": "Research track rejected while module is off",
+      "changeType": "NEW",
+      "source": "sources/BACKEND-SCHEMA.md",
+      "line": 951,
+      "status": "partial",
+      "implementationEvidence": [
+        "shared/contributor-tracks.ts",
+        "backend/src/server/contributor-applications.ts",
+        "backend/src/server/signup.ts",
+        "backend/src/app/v1/me/applications/[track]/route.ts",
+        "frontend/src/components/auth/SignupForm.tsx",
+        "frontend/src/components/auth/JoinChooser.tsx"
+      ],
+      "testEvidence": [
+        "APPLICATION-API-VERIFICATION.json:actual isolated HTTP journeys and scanner.",
+        "Native photographer draft, platform-error correction, ordered-link keyboard focus and375/768/1440px captures; no overflow.",
+        "APPLICATION-REVIEW-CONTRACT.md",
+        "APPLICATION-INFO-MIGRATION-VERIFICATION.json",
+        "APPLICATION-INFO-API-VERIFICATION.json",
+        "APPLICATION-INFO-DATA-VERIFICATION.json",
+        "APPLICATION-INFO-NATIVE-VERIFICATION.json",
+        "APPLICATION-REAPPLICATION-CONTRACT.md",
+        "APPLICATION-REAPPLICATION-MIGRATION-VERIFICATION.json",
+        "APPLICATION-REAPPLICATION-API-VERIFICATION.json",
+        "APPLICATION-REAPPLICATION-DATA-VERIFICATION.json",
+        "APPLICATION-REAPPLICATION-NATIVE-VERIFICATION.json",
+        "APPLICATION-PRIVACY-DATA-VERIFICATION.json"
+      ],
+      "constraints": [
+        "Local API acceptance only; expanded checks, native remaining application states, exact-source builds/CI and isolated staging acceptance remain pending. No production change."
+      ]
+    },
+    {
+      "id": "NOV-16",
+      "area": "Taxonomy",
+      "requirement": "Topic requires description, hero, icon; `CONTENT_LABEL` list; Annual Outlook removed",
+      "changeType": "CHANGED",
+      "source": "sources/BACKEND-SCHEMA.md",
+      "line": 952,
+      "status": "partial",
+      "implementationEvidence": [
+        "shared/editorial-labels.ts",
+        "backend/src/db/migrations/0078_november_content_labels.sql",
+        "backend/src/server/content-labels.ts",
+        "backend/src/server/taxonomy-management.ts",
+        "backend/src/server/taxonomy.ts",
+        "backend/src/server/taxonomy-media.ts",
+        "backend/src/server/public-search-index.ts",
+        "frontend/src/components/workspace/TaxonomyManager.tsx",
+        "frontend/src/components/workspace/ManuscriptEditor.tsx",
+        "frontend/src/components/workspace/PublicationEditor.tsx",
+        "frontend/src/components/TopicView.tsx",
+        "brand/taxonomy/manifest.json",
+        "tools/build-taxonomy-art.mjs"
+      ],
+      "testEvidence": [
+        "TAXONOMY-MIGRATION-REHEARSAL.json:19 rollback-only Annual Outlook/children/destination/refusal/idempotency checks.",
+        "TAXONOMY-MIGRATION-VERIFICATION.json:private backup, twice-applied0078 and14 unchanged protected tables/421 archive rows.",
+        "CONTENT-LABELS-API-VERIFICATION.json:115 real label/auth/family/publication/search/filter/alias/revision/race assertions.",
+        "TAXONOMY-API-REGRESSION.json:185 real category/scanner/URL/merge/retention/version assertions.",
+        "TOPIC-ARTWORK-VERIFICATION.json:22 actual authenticated scanner uploads and18 empty-field-only category assignments.",
+        "TAXONOMY-NATIVE-VERIFICATION.json:375/768/1440 scoped native layout, save/dirty guards, topic art/menu/chip/utility checks."
+      ],
+      "constraints": [
+        "Local only. Native taxonomy error/empty/reorder/merge variants and full source coverage remain pending.",
+        "0078 is applied locally and immutable. Staging needs its own fresh backup, preservation rehearsal and guarded asset assignment; no remote migration/deployment has occurred.",
+        "Archive files need full local coverage and older disposable-media fixtures need recreation. Optimized builds, exact-source CI and staging acceptance remain open.",
+        "Production Coming soon and indexing/preview/automation off are unchanged."
+      ]
+    },
+    {
+      "id": "NOV-17",
+      "area": "Content",
+      "requirement": "Key takeaways, sources, cover credit, SEO fields optional; alt text required",
+      "changeType": "CHANGED",
+      "source": "sources/BACKEND-SCHEMA.md",
+      "line": 953,
+      "status": "partial",
+      "implementationEvidence": [
+        "shared/authoring-rules.ts",
+        "backend/src/server/submission-document.ts",
+        "backend/src/server/publication-editing.ts",
+        "backend/src/server/report-files.ts",
+        "frontend/src/components/workspace/SubmissionEditor.tsx",
+        "frontend/src/components/workspace/PublicationEditor.tsx",
+        "frontend/src/components/workspace/EditorVersionHistory.tsx",
+        "packages/editor/src/EditorDialogs.tsx",
+        "backend/src/server/manuscript-editing.ts",
+        "frontend/src/components/workspace/ManuscriptEditor.tsx"
+      ],
+      "testEvidence": [
+        "AUTHORING-API-VERIFICATION.json:172 actual isolated checks; includes staff report source/event/author-attestation checks; scanned uploads, optional body/fields,40sources,20MB PDF, image limits and legacy compatibility.",
+        "REPORT-PUBLICATION-REGRESSION.json:151 retained report/PDF/history assertions.",
+        "PUBLICATION-EDITING-REGRESSION.json:185 independent staff/working-copy/revision assertions.",
+        "AUTHORING-NATIVE-VERIFICATION.json:scoped report editor/preview/history/restore at375/768/1440.",
+        "MANUSCRIPT-EDITING-REGRESSION.json:106 staff/author/version/preview/approval/current-session assertions."
+      ],
+      "constraints": [
+        "Isolated local only. Full source/native variants, optimized builds, exact-source CI and staging acceptance remain pending. Production Coming soon and indexing/preview/automation off preserved.",
+        "AUTHORING-COMPATIBILITY.md records new contract versus retained historical requirements. The local runtime is restored; prior disposable-media bytes still require fresh fixtures and renewed native checks."
+      ]
+    },
+    {
+      "id": "NOV-18",
+      "area": "Content",
+      "requirement": "Conflict of interest removed from articles and reports",
+      "changeType": "REMOVED",
+      "source": "sources/BACKEND-SCHEMA.md",
+      "line": 954,
+      "status": "partial",
+      "implementationEvidence": [
+        "backend/src/server/submission-document.ts",
+        "frontend/src/components/workspace/SubmissionEditor.tsx"
+      ],
+      "testEvidence": [
+        "AUTHORING-API-VERIFICATION.json:article/report conflicts omitted successfully through independent publication; research conflict declaration retained."
+      ],
+      "constraints": [
+        "Isolated local only. Full source/native variants, optimized builds, exact-source CI and staging acceptance remain pending. Production Coming soon and indexing/preview/automation off preserved.",
+        "AUTHORING-COMPATIBILITY.md records new contract versus retained historical requirements. The local runtime is restored; prior disposable-media bytes still require fresh fixtures and renewed native checks."
+      ]
+    },
+    {
+      "id": "NOV-19",
+      "area": "Content",
+      "requirement": "Co-author invite/accept removed; add-and-notify",
+      "changeType": "CHANGED",
+      "source": "sources/BACKEND-SCHEMA.md",
+      "line": 955,
+      "status": "partial",
+      "implementationEvidence": [
+        "backend/src/server/coauthors.ts",
+        "backend/src/server/editorial-preview.ts",
+        "backend/src/server/publication.ts",
+        "backend/src/server/personal-data.ts",
+        "frontend/src/components/workspace/Coauthors.tsx",
+        "frontend/src/components/workspace/ResearchFields.tsx",
+        "frontend/src/app/portal/coauthors/page.tsx"
+      ],
+      "testEvidence": [
+        "COAUTHORS-API-VERIFICATION.json:171 actual isolated checks, including registered4/6limits, real local SMTP, opt-out, email privacy, contention and current-role revocation.",
+        "COAUTHORS-LEGACY-REGRESSION.json:230 retained invitation/response/file/notification/export assertions.",
+        "AUTHORING-NATIVE-VERIFICATION.json:native owned report coauthor search/Add/Remove and responsive controls.",
+        "ACCOUNT-UI-CONTRACT.md",
+        "ACCOUNT-PASSWORD-API-VERIFICATION.json",
+        "ACCOUNT-UI-DATA-VERIFICATION.json",
+        "ACCOUNT-UI-NATIVE-VERIFICATION.json"
+      ],
+      "constraints": [
+        "Isolated local only. Full source/native variants, optimized builds, exact-source CI and staging acceptance remain pending. Production Coming soon and indexing/preview/automation off preserved.",
+        "AUTHORING-COMPATIBILITY.md records new contract versus retained historical requirements. The local runtime is restored; prior disposable-media bytes still require fresh fixtures and renewed native checks."
+      ]
+    },
+    {
+      "id": "NOV-20",
+      "area": "Research",
+      "requirement": "Two reviewer slots (academic, PSF); not double-blind; title page removed",
+      "changeType": "CHANGED",
+      "source": "sources/BACKEND-SCHEMA.md",
+      "line": 956,
+      "status": "partial",
+      "implementationEvidence": [
+        "backend/src/server/research-review-model.ts",
+        "backend/src/server/research-rounds.ts",
+        "backend/src/server/research-reviewers.ts",
+        "backend/src/db/migrations/0067_research_model_and_module_gates.sql",
+        "frontend/src/components/workspace/ReviewerAssignments.tsx",
+        "frontend/src/components/workspace/ReviewWorkspace.tsx",
+        "frontend/src/components/workspace/ResearchComposition.tsx",
+        "frontend/src/styles/research-composition.css"
+      ],
+      "testEvidence": [
+        "RESEARCH-MIGRATION-REHEARSAL.json:legacy fields/card token preservation and repeat migration.",
+        "RESEARCH-API-VERIFICATION.json:251 actual local HTTP/scanner/metadata-decoder assertions including full new-model submit/two-round revision/independent approval; legacy confidentiality, typed revocation and module-off upload boundaries.",
+        "RESEARCH-NATIVE-VERIFICATION.json:scoped populated author/reviewer/revision stories on optimized local runtime,16 private size-verified screenshots, keyboard/radio/quote/dirty-exit/real DOCX+PDF checks; no final native legal acceptance.",
+        "RESEARCH-DOWNLOAD-VERIFICATION.json:actual native Office download independently matches the sanitized viewing copy, differs from original and removes original author metadata."
+      ],
+      "constraints": [
+        "Scoped local API/native verification only; all historical/source/role/state variants, assistive-technology/cross-browser/performance checks, final public publication, exact-source CI and isolated staging acceptance remain pending. No remote change; Coming soon and indexing/preview/automation off."
+      ]
+    },
+    {
+      "id": "NOV-21",
+      "area": "Research",
+      "requirement": "10 MB cap on all research files; human participants + ethics letter",
+      "changeType": "NEW",
+      "source": "sources/BACKEND-SCHEMA.md",
+      "line": 957,
+      "status": "partial",
+      "implementationEvidence": [
+        "backend/src/server/private-files.ts",
+        "backend/src/server/submission-document.ts",
+        "frontend/src/components/workspace/ResearchFields.tsx",
+        "frontend/src/components/workspace/PrivateFileField.tsx"
+      ],
+      "testEvidence": [
+        "RESEARCH-API-VERIFICATION.json:251 actual local HTTP/scanner/metadata-decoder assertions including full new-model submit/two-round revision/independent approval; legacy confidentiality, typed revocation and module-off upload boundaries.",
+        "Real scanned DOCX manuscript and PNG/JPEG ethics letters decoded; Office author metadata and EXIF stripped. Ethics files stay excluded from reviewer/public projections. All six upload purposes reject over10MB.",
+        "RESEARCH-NATIVE-VERIFICATION.json:scoped populated author/reviewer/revision stories on optimized local runtime,16 private size-verified screenshots, keyboard/radio/quote/dirty-exit/real DOCX+PDF checks; no final native legal acceptance.",
+        "RESEARCH-DOWNLOAD-VERIFICATION.json:actual native Office download independently matches the sanitized viewing copy, differs from original and removes original author metadata."
+      ],
+      "constraints": [
+        "Scoped local API/native verification only; all historical/source/role/state variants, assistive-technology/cross-browser/performance checks, final public publication, exact-source CI and isolated staging acceptance remain pending. No remote change; Coming soon and indexing/preview/automation off."
+      ]
+    },
+    {
+      "id": "NOV-22",
+      "area": "Research",
+      "requirement": "Revision: required text response, optional files",
+      "changeType": "CHANGED",
+      "source": "sources/BACKEND-SCHEMA.md",
+      "line": 958,
+      "status": "partial",
+      "implementationEvidence": [
+        "backend/src/server/workflow.ts",
+        "frontend/src/components/workspace/ResearchRevisionPanel.tsx"
+      ],
+      "testEvidence": [
+        "RESEARCH-API-VERIFICATION.json:251 actual local HTTP/scanner/metadata-decoder assertions including full new-model submit/two-round revision/independent approval; legacy confidentiality, typed revocation and module-off upload boundaries.",
+        "New-model file-only response is denied with truthful written-response copy; optional PDF and previous-round manuscript reach eligible reviewers; independent final approval is enforced.",
+        "RESEARCH-NATIVE-VERIFICATION.json:scoped populated author/reviewer/revision stories on optimized local runtime,16 private size-verified screenshots, keyboard/radio/quote/dirty-exit/real DOCX+PDF checks; no final native legal acceptance.",
+        "RESEARCH-DOWNLOAD-VERIFICATION.json:actual native Office download independently matches the sanitized viewing copy, differs from original and removes original author metadata."
+      ],
+      "constraints": [
+        "Scoped local API/native verification only; all historical/source/role/state variants, assistive-technology/cross-browser/performance checks, final public publication, exact-source CI and isolated staging acceptance remain pending. No remote change; Coming soon and indexing/preview/automation off."
+      ]
+    },
+    {
+      "id": "NOV-23",
+      "area": "Gallery",
+      "requirement": "Monthly upload quota (default 10), 10 MB locked",
+      "changeType": "CHANGED",
+      "source": "sources/BACKEND-SCHEMA.md",
+      "line": 959,
+      "status": "partial",
+      "implementationEvidence": [
+        "backend/src/db/schema.ts",
+        "backend/src/db/migrations/0068_profiles_and_gallery.sql",
+        "backend/src/db/migrations/0069_gallery_policy_and_roles.sql",
+        "backend/src/server/gallery-upload.ts",
+        "backend/src/server/gallery-management.ts",
+        "backend/src/server/gallery-publisher.ts",
+        "backend/src/server/gallery-public.ts",
+        "frontend/src/components/gallery",
+        "frontend/src/app/portal/contributions",
+        "frontend/src/app/admin/gallery"
+      ],
+      "testEvidence": [
+        "FOUNDATIONS-MIGRATION-REHEARSAL.json:14 stable tables/425 original rows, no new account or role grants.",
+        "GALLERY-API-VERIFICATION.json:149 actual scanner/API/lifecycle assertions including explicit Live/Inactive filter and badge counts.",
+        "GALLERY-NATIVE-VERIFICATION.json:populated owner/editor/public/featured stories at375/768/1440; real native upload/save/change-request/revision/approval and registered-worker publication.",
+        "GALLERY-DOWNLOAD-VERIFICATION.json:independently decoded actual native public download, copyright/GPS/public-original separation."
+      ],
+      "constraints": [
+        "Scoped local verification; final native agreement acceptance/permanent gallery removal, full visual/accessibility/roles/performance, exact-source CI and isolated staging acceptance remain pending. No remote change."
+      ]
+    },
+    {
+      "id": "NOV-24",
+      "area": "Share",
+      "requirement": "OG/Twitter meta on every shareable page; `/og` image; LinkedIn and Telegram removed",
+      "changeType": "CHANGED",
+      "source": "sources/BACKEND-SCHEMA.md",
+      "line": 960,
+      "status": "partial",
+      "implementationEvidence": [
+        "shared/share-links.ts",
+        "frontend/src/components/ShareMenu.tsx",
+        "frontend/src/lib/share-metadata.ts",
+        "frontend/src/lib/share-response.ts",
+        "frontend/src/lib/og.tsx",
+        "frontend/src/app/og/route.ts"
+      ],
+      "testEvidence": [
+        "SHARE-API-REGRESSION.json:186 real retained family/privacy/version/race/JPEG/bot-metadata checks.",
+        "SHARE-LINKS-VERIFICATION.json:31 pure channel-tag/query/fragment/credential exclusions.",
+        "OG-ALIAS-VERIFICATION.json:actual authoritative original/static JPEG dimensions/byte budgets and wrong-family/duplicate/free-form denial.",
+        "GALLERY-NATIVE-VERIFICATION.json:photo canonical Copy and actual channel links scoped; external posting/OS sheet are not claimed."
+      ],
+      "constraints": [
+        "Local isolated verification only; complete source/native variants, optimized builds, exact-source CI and staging acceptance remain pending. Production remains Coming soon; indexing/preview/automatic deployment stay off.",
+        "/og accepts authoritative record kind/slug, not arbitrary title/image URLs; canonical /share paths and approved artwork remain supported. Full gallery/photographer native share states remain pending."
+      ]
+    },
+    {
+      "id": "NOV-25",
+      "area": "Featured",
+      "requirement": "Editor's picks and Most read removed; gallery featured slot added",
+      "changeType": "CHANGED",
+      "source": "sources/BACKEND-SCHEMA.md",
+      "line": 961,
+      "status": "partial",
+      "implementationEvidence": [
+        "backend/src/server/featured-slots.ts",
+        "backend/src/server/gallery-featured.ts",
+        "backend/src/server/gallery-management.ts",
+        "backend/src/server/gallery-public.ts",
+        "frontend/src/components/workspace/GalleryFeaturedManager.tsx",
+        "frontend/src/components/workspace/FeaturedManager.tsx"
+      ],
+      "testEvidence": [
+        "FEATURED-API-REGRESSION.json:101 retained scheduling/overlap/visibility/history/independent-publication assertions.",
+        "GALLERY-API-VERIFICATION.json:149 actual real-scan lifecycle/feature/privacy assertions.",
+        "GALLERY-NATIVE-VERIFICATION.json:central Gallery search/pick/save updates actual public Gallery and Home, then automatic fallback is restored."
+      ],
+      "constraints": [
+        "Local isolated verification only; complete source/native variants, optimized builds, exact-source CI and staging acceptance remain pending. Production remains Coming soon; indexing/preview/automatic deployment stay off.",
+        "Top Stories is retained as the supplied flow requires. Editors’ picks/Most read home slots are retired. Gallery uses its existing single featured flag and existing permissions; no duplicate post-placement record is invented."
+      ]
+    },
+    {
+      "id": "NOV-26",
+      "area": "Ads",
+      "requirement": "Topic targeting on placements; enquiry form fields changed",
+      "changeType": "CHANGED",
+      "source": "sources/BACKEND-SCHEMA.md",
+      "line": 962,
+      "status": "partial",
+      "implementationEvidence": [
+        "backend/src/server/ad-targeting.ts",
+        "backend/src/server/ads.ts",
+        "backend/src/server/ad-creatives.ts",
+        "shared/ad-targeting.ts",
+        "frontend/src/components/workspace/TopicTargeting.tsx",
+        "frontend/src/components/workspace/AdPlacementDialog.tsx",
+        "frontend/src/components/PublicAd.tsx",
+        "frontend/src/components/enquiries/EnquiryPages.tsx",
+        "frontend/src/components/enquiries/EnquiryForm.tsx",
+        "shared/enquiry-rules.ts",
+        "backend/src/server/inbox.ts"
+      ],
+      "testEvidence": [
+        "AD-CREATIVE-MIGRATION-REHEARSAL.json:17 original table fingerprints/480 rows and all role definitions preserved before/after additive0074 and repeat migration.",
+        "ADVERTISING-REGRESSION.json:259 original real API/scanner/analytics/export checks (rerun required after final capability/presentation changes).",
+        "ADVERTISING-API-VERIFICATION.json:163 actual target/alias/reservation/state/proof/concurrency/file-failure checks.",
+        "CAMPAIGN-STATE-MIGRATION-REHEARSAL.json:729 original rows/18 tables preserved and repeat migration passes.",
+        "NEWSROOM-ADVERTISING-NATIVE-VERIFICATION.json:real scoped placement, uploads, mobile preview, delivery/exclusion and recovery.",
+        "INBOX-REGRESSION.json:265 actual enquiry/SMTP/proxy assertions, including required phone/free industry/new Terms+Privacy acceptance.",
+        "ENQUIRY-INBOX-NATIVE-VERIFICATION.json:source-layout phone/tablet/desktop and error/focus checks."
+      ],
+      "constraints": [
+        "Local contextual delivery is verified for topic and article slots; selected placement guards exclude drafts and other slots. Production/staging unchanged. Remaining source-wide/optimized-build/CI/staging/provider gates stay open."
+      ]
+    },
+    {
+      "id": "NOV-27",
+      "area": "Inbox",
+      "requirement": "IP stored and shown; email replies; \"log as correction\" removed",
+      "changeType": "CHANGED",
+      "source": "sources/BACKEND-SCHEMA.md",
+      "line": 963,
+      "status": "partial",
+      "implementationEvidence": [
+        "backend/src/server/inbox.ts",
+        "backend/src/server/inbox-context.ts",
+        "backend/src/server/listing-export.ts",
+        "backend/src/db/migrations/0076_inbox_context_and_consent.sql",
+        "backend/src/db/migrations/0077_inbox_original_context_guards.sql",
+        "frontend/src/components/workspace/InboxWorkspace.tsx",
+        "frontend/src/components/workspace/InboxSearch.tsx",
+        "frontend/src/components/workspace/InboxTable.tsx",
+        "frontend/src/components/workspace/Inbox.tsx"
+      ],
+      "testEvidence": [
+        "INBOX-REGRESSION.json:265 real intake/scanner/SMTP/reply/10MB website proxy assertions.",
+        "INBOX-CONTEXT-API-VERIFICATION.json:201 actual visibility/search/export, expiry/redaction, immutable original, current-role race and transient-view assertions.",
+        "WORKSPACE-VIEWS-REGRESSION.json:743 actual workspace/CSV/current-grant checks, including preserved table mode.",
+        "ENQUIRY-INBOX-NATIVE-VERIFICATION.json:responsive conversation/note/assignment/status/dirty-text/filter/table preferences; no final reply sent."
+      ],
+      "constraints": [
+        "Isolated local verification only. Source-wide final coverage, optimized builds, exact CI and staging acceptance pending.",
+        "A verified common receiving/reply address is required remotely. The pack asks for editors@, while the existing verified route is editor@. No real routing/provider change or external mail was made.",
+        "Raw IP requires users.view_ip and expires under the existing1–90day ceiling. No source legal C1–C10 changes approved; no raw user-agent/coordinates collected."
+      ]
+    },
+    {
+      "id": "NOV-28",
+      "area": "Email",
+      "requirement": "Single standard template; template editing removed",
+      "changeType": "CHANGED",
+      "source": "sources/BACKEND-SCHEMA.md",
+      "line": 964,
+      "status": "partial",
+      "implementationEvidence": [
+        "emails/psf-general.html",
+        "tools/generate-email-template.mjs",
+        "backend/src/server/standard-email.ts",
+        "backend/src/server/email-templates.ts",
+        "frontend/src/components/workspace/StandardEmailSettings.tsx"
+      ],
+      "testEvidence": [
+        "EMAIL-API-VERIFICATION.json:162 actual isolated API/renderer/local-SMTP assertions; native375px sandboxed preview visibly renders, no editable fields or page overflow."
+      ],
+      "constraints": [
+        "Optimized artifact, exact-source CI, staging provider/preview acceptance remain pending. No external test email or remote setting change."
+      ]
+    },
+    {
+      "id": "NOV-29",
+      "area": "CMS",
+      "requirement": "Page templates POLICY / SECTIONS, header/footer flags, `NavItem`, `CmsSectionImage`, `Collaborator`, no CMS upload size limit",
+      "changeType": "NEW",
+      "source": "sources/BACKEND-SCHEMA.md",
+      "line": 965,
+      "status": "partial",
+      "implementationEvidence": [
+        "packages/site-content/src/managed.ts",
+        "backend/src/server/page-content.ts",
+        "backend/src/db/migrations/0081_november_cms_pages.sql",
+        "frontend/src/components/workspace/PageCMS.tsx",
+        "frontend/src/components/workspace/NewCMSPage.tsx",
+        "frontend/src/components/info/CustomCMSPage.tsx",
+        "docs/platform-november-2026/CMS-CONTENT-CONTRACT.md",
+        "packages/site-content/src/about-layout.ts",
+        "frontend/src/components/info/AboutPage.tsx",
+        "backend/src/db/migrations/0083_cms_custom_page_purge.sql",
+        "backend/src/app/v1/admin/cms/pages/[key]/purge/route.ts",
+        "frontend/src/components/workspace/CMSSettingsFields.tsx"
+      ],
+      "testEvidence": [
+        "CMS-MIGRATION-VERIFICATION.json:private fresh backup, four rollback-only cases, twice applied with24 protected data sets unchanged.",
+        "CMS-INDEX-MIGRATION-VERIFICATION.json:additive index metadata alignment, fresh private backup and preserved revision/audit privileges.",
+        "CMS-API-VERIFICATION.json:331 actual block/scanner/private-preview/publication/lifecycle/authority checks, including path-bound About hero and rendered research-off/on absolute/main/dropdown/utility/CTA/footer gates.",
+        "CMS-NATIVE-VERIFICATION.json:scoped custom-page375/768/1440 real browser stories.",
+        "INSTITUTIONAL-API-VERIFICATION.json:174 actual About/compatibility/module/current-guidance assertions.",
+        "INSTITUTIONAL-NATIVE-VERIFICATION.json:375/768/1440 public/editor, real save/private preview/discard, keyboard and dirty-guard samples.",
+        "CMS-PURGE-MIGRATION-VERIFICATION.json:owner-approved backed-up0083,14 rollback cases, unchanged24 data sets and direct revision/audit denials.",
+        "CMS-PURGE-API-VERIFICATION.json:121 actual fresh-proof/current-authority/concurrency/preservation checks.",
+        "CMS-LEGACY-REGRESSION.json:303 retained CMS security/legal/revision/preview/media checks.",
+        "INSTITUTIONAL-LEGACY-REGRESSION.json:93 retained history/statistics privacy/canonical public-route checks.",
+        "CMS-PURGE-NATIVE-VERIFICATION.json:375/768/1440 confirmation, focus containment, nested fresh-auth cancellation and reversible restoration.",
+        "CMS-SETTINGS-NATIVE-VERIFICATION.json:375/768/1440 header/footer/image/collaborator real draft/private-preview/discard, scanned SVG, ordering/visibility and keyboard focus.",
+        "POLICY-READER-HTTP-VERIFICATION.json:888 read-only optimized policy content/date/anchor/linked-fragment/noindex checks.",
+        "POLICY-READER-NATIVE-VERIFICATION.json:31 scoped observations, preserved actual legal content and protected draft artwork.",
+        "ENQUIRY-UI-NATIVE-VERIFICATION.json:36 scoped observations; corrected compact hero/image integration and current managed content retained."
+      ],
+      "constraints": [
+        "Local scoped implementation/verification only; remaining social/media/global/source variants and current optimized/performance/CI/staging acceptance remain open.",
+        "Unlimited uploads intentionally replaced with bounded scanned/decoded-image limits per approved integration plan.",
+        "Owner-approved scoped custom-page purge is locally migration/API/confirmation verified; native final irreversible submission was not performed; source CI/staging application remain separate."
+      ]
+    },
+    {
+      "id": "NOV-30",
+      "area": "CMS",
+      "requirement": "Where We Are and Publish With Us retired with 301s",
+      "changeType": "REMOVED",
+      "source": "sources/BACKEND-SCHEMA.md",
+      "line": 966,
+      "status": "partial",
+      "implementationEvidence": [
+        "shared/public-route-aliases.ts",
+        "frontend/src/proxy.ts",
+        "frontend/src/app/(publication)/(info)/write-for-psf/page.tsx"
+      ],
+      "testEvidence": [
+        "PUBLIC-BROWSING-API-VERIFICATION.json:40 actual isolated feed/calendar/pagination assertions",
+        "PUBLIC-ROUTES-VERIFICATION.json:69 actual local HTTP, rendered navigation, noindex and operational-guard assertions"
+      ],
+      "constraints": [
+        "Native375/768/1440 layouts checked for guide/corrections/video empty state; automatic date/search/checkbox behavior checked. Full populated/player/form journeys, CMS controls, exact-source CI/builds and staging acceptance pending. Production unchanged."
+      ]
+    },
+    {
+      "id": "NOV-31",
+      "area": "ID cards",
+      "requirement": "Card ID + designation only; no name; activate/deactivate",
+      "changeType": "CHANGED",
+      "source": "sources/BACKEND-SCHEMA.md",
+      "line": 967,
+      "status": "partial",
+      "implementationEvidence": [
+        "frontend/src/lib/card-verification.ts",
+        "frontend/src/lib/card-verification-style.ts",
+        "backend/src/server/id-cards.ts",
+        "frontend/src/lib/card-verification-presentation.ts",
+        "frontend/src/lib/card-verification-fonts.ts",
+        "frontend/src/app/verify/[token]/page.tsx"
+      ],
+      "testEvidence": [
+        "ID-CARDS-REGRESSION.json:310 actual optimized API/HTTP/permission/concurrency/privacy/scan assertions.",
+        "CARD-PUBLIC-HTTP-VERIFICATION.json:165 actual projection/status/font/scan/preservation checks; bounded unavailable/limited transport is separately labelled.",
+        "CARD-PUBLIC-NATIVE-VERIFICATION.json:24 scoped real API/native/CMS/keyboard/resize checkpoints; final phone states and four-width active typography.",
+        "CARD-CMS-PREVIEW-VERIFICATION.json:8 actual anonymous/forged-state denial checks.",
+        "CARD-PUBLIC-DATA-VERIFICATION.json:exact owned fixture and scan cleanup after original card/token/archive/page/account/globe/module comparisons."
+      ],
+      "constraints": [
+        "No original real card/token or remote data changed. No manual public Card-ID enumeration or caller-selected state added.",
+        "Remaining admin-card source/role/physical-device/assistive/current-source CI and isolated staging acceptance remain separate; initial desktop failure captures are not relabelled final typography acceptance."
+      ]
+    },
+    {
+      "id": "NOV-32",
+      "area": "Logs",
+      "requirement": "Kept forever; searchable user filter; date range; Excel export",
+      "changeType": "CHANGED",
+      "source": "sources/BACKEND-SCHEMA.md",
+      "line": 968,
+      "status": "partial",
+      "implementationEvidence": [
+        "backend/src/server/activity-log.ts",
+        "shared/audit-search.ts",
+        "backend/src/db/migrations/0080_admin_export_jobs.sql",
+        "frontend/src/components/workspace/ActivityLog.tsx",
+        "frontend/src/components/workspace/ActivityUserFilter.tsx",
+        "backend/src/app/v1/admin/activity-logs/users/route.ts"
+      ],
+      "testEvidence": [
+        "ACTIVITY-LOG-REGRESSION.json:142 actual Super-only/append-only/current-grant/metadata/literal search/typeahead/PKT/calendar/CSV compatibility assertions.",
+        "EXPORTS-API-VERIFICATION.json:89 actual encrypted Excel job/security/lifetime assertions.",
+        "EXPORT-NATIVE-VERIFICATION.json:actual private workbook UI/history/filter/resizing/keyboard stories.",
+        "EXPORT-WORKER-VERIFICATION.json:registered local worker observed healthy, no failed/delayed exports; no external monitor configured."
+      ],
+      "constraints": [
+        "Local isolated verification only; complete source/native variants, optimized builds, exact-source CI and staging acceptance remain pending. Production remains Coming soon; indexing/preview/automatic deployment stay off.",
+        "Existing immutable activity records and their privacy handling remain. C5 legal/owner retention decision is unapproved; no new raw-IP retention promise or source C1–C10 change is accepted."
+      ]
+    },
+    {
+      "id": "NOV-33",
+      "area": "Exports",
+      "requirement": "`ExportJob` for users and logs (.xlsx)",
+      "changeType": "NEW",
+      "source": "sources/BACKEND-SCHEMA.md",
+      "line": 969,
+      "status": "partial",
+      "implementationEvidence": [
+        "backend/src/server/admin-exports.ts",
+        "backend/src/server/xlsx.ts",
+        "backend/src/db/migrations/0080_admin_export_jobs.sql",
+        "backend/src/server/job-specs.ts",
+        "backend/src/instrumentation.ts",
+        "frontend/src/components/workspace/QueuedExport.tsx",
+        "frontend/src/components/workspace/TableSelection.tsx"
+      ],
+      "testEvidence": [
+        "EXPORT-MIGRATION-VERIFICATION.json:private pre-change dump, seven rollback-only constraint cases, twice applied with21 protected tables unchanged.",
+        "EXPORTS-API-VERIFICATION.json:89 actual user/log job and download assertions including permission/session revocation and encrypted-payload tampering.",
+        "XLSX-CONTRACT-VERIFICATION.json:25 bounded OOXML/formula/Unicode assertions.",
+        "XLSX-READER-VERIFICATION.json:24 independent openpyxl checks, including actual API and browser downloads.",
+        "EXPORT-NATIVE-VERIFICATION.json:actual private workbook UI/history/filter/resizing/keyboard stories.",
+        "EXPORT-WORKER-VERIFICATION.json:registered local worker observed healthy, no failed/delayed exports; no external monitor configured."
+      ],
+      "constraints": [
+        "Local isolated verification only; complete source/native variants, optimized builds, exact-source CI and staging acceptance remain pending. Production remains Coming soon; indexing/preview/automatic deployment stay off.",
+        "Prototype private bucket is adapted to the existing encrypted database-export pattern. Explicit per-file bounds and original requesting-session/current-permission requirements are documented in EXPORT-CONTRACT.md; no new provider or email."
+      ]
+    },
+    {
+      "id": "NOV-34",
+      "area": "Newsroom",
+      "requirement": "Public calendar date filter (`from`, `to` query params)",
+      "changeType": "NEW",
+      "source": "sources/BACKEND-SCHEMA.md",
+      "line": 970,
+      "status": "partial",
+      "implementationEvidence": [
+        "shared/newsroom-filters.ts",
+        "backend/src/server/newsroom.ts",
+        "frontend/src/components/newsroom/NewsroomFilters.tsx",
+        "shared/newsroom-types.ts",
+        "frontend/src/components/MultiFilter.tsx"
+      ],
+      "testEvidence": [
+        "PUBLIC-BROWSING-API-VERIFICATION.json:40 actual isolated feed/calendar/pagination assertions",
+        "PUBLIC-ROUTES-VERIFICATION.json:69 actual local HTTP, rendered navigation, noindex and operational-guard assertions",
+        "NEWSROOM-API-VERIFICATION.json:87 actual API/filter/lifecycle/security assertions.",
+        "Native immediate type multi-select/unselect, URL/focus preservation, Escape restoration and unclipped375/768/1440 popups.",
+        "Populated local native newsroom save/type roundtrip increments version1→2→3, preserves original publication date, warns before discarding changes and restores Edit focus. Actual375×844 modal has48px actions at bottom and0 horizontal overflow; tablet/desktop checks are separate.",
+        "NEWSROOM-ADVERTISING-NATIVE-VERIFICATION.json:populated country/type/calendar result sequence3→2→1→0→3 and actual responsive record editing/actions."
+      ],
+      "constraints": [
+        "Complete source/variant comparison and optimized builds/CI/staging remain pending."
+      ]
+    },
+    {
+      "id": "NOV-35",
+      "area": "Videos",
+      "requirement": "Public filters removed",
+      "changeType": "REMOVED",
+      "source": "sources/BACKEND-SCHEMA.md",
+      "line": 971,
+      "status": "partial",
+      "implementationEvidence": [
+        "backend/src/server/videos.ts",
+        "frontend/src/components/VideoGallery.tsx"
+      ],
+      "testEvidence": [
+        "PUBLIC-BROWSING-API-VERIFICATION.json:40 actual isolated feed/calendar/pagination assertions",
+        "PUBLIC-ROUTES-VERIFICATION.json:69 actual local HTTP, rendered navigation, noindex and operational-guard assertions"
+      ],
+      "constraints": [
+        "Native375/768/1440 layouts checked for guide/corrections/video empty state; automatic date/search/checkbox behavior checked. Full populated/player/form journeys, CMS controls, exact-source CI/builds and staging acceptance pending. Production unchanged."
+      ]
+    },
+    {
+      "id": "NOV-36",
+      "area": "Corrections",
+      "requirement": "Public corrections log removed (form only)",
+      "changeType": "REMOVED",
+      "source": "sources/BACKEND-SCHEMA.md",
+      "line": 972,
+      "status": "partial",
+      "implementationEvidence": [
+        "frontend/src/components/enquiries/EnquiryPages.tsx",
+        "backend/src/app/v1/corrections/route.ts",
+        "frontend/src/app/(publication)/(info)/corrections-policy/page.tsx"
+      ],
+      "testEvidence": [
+        "PUBLIC-BROWSING-API-VERIFICATION.json:40 actual isolated feed/calendar/pagination assertions",
+        "PUBLIC-ROUTES-VERIFICATION.json:69 actual local HTTP, rendered navigation, noindex and operational-guard assertions",
+        "ENQUIRY-UI-HTTP-VERIFICATION.json:202 actual optimized public form/field/link/query/CSRF/private-denial/fail-closed/preservation checks.",
+        "ENQUIRY-UI-NATIVE-VERIFICATION.json:source correction composition, actual native supporting-file choose/remove/focus and empty-versus-edited form protection; provider/final submit acceptance remains separate."
+      ],
+      "constraints": [
+        "Native375/768/1440 layouts checked for guide/corrections/video empty state; automatic date/search/checkbox behavior checked. Full populated/player/form journeys, CMS controls, exact-source CI/builds and staging acceptance pending. Production unchanged."
+      ]
+    },
+    {
+      "id": "NOV-37",
+      "area": "RBAC",
+      "requirement": "Roles and permissions: Super Admin only",
+      "changeType": "CHANGED",
+      "source": "sources/BACKEND-SCHEMA.md",
+      "line": 973,
+      "status": "partial",
+      "implementationEvidence": [
+        "backend/src/server/platform-permissions.ts",
+        "backend/src/server/role-management.ts",
+        "backend/src/server/invitations.ts",
+        "backend/src/server/role-assignments.ts",
+        "frontend/src/components/workspace/InviteUser.tsx",
+        "frontend/src/components/workspace/ProfileLinksEditor.tsx",
+        "frontend/src/components/workspace/UserRolesEditor.tsx"
+      ],
+      "testEvidence": [
+        "RESEARCH-API-VERIFICATION.json:non-super-admin catalogue access denied; role model preserved.",
+        "INVITATIONS-API-REGRESSION.json:158 actual isolated invitation/scanner/local-SMTP/idempotency/OTP/rank/current-grant assertions.",
+        "ROLES-API-REGRESSION.json:161 actual isolated owner/self/peer/Super-only/current-grant/system-role/idempotency assertions.",
+        "INVITATIONS-NATIVE-VERIFICATION.json:scoped 320/375/768/1440 layout, Back persistence, focus and guarded exit checks."
+      ],
+      "constraints": [
+        "Stored roles, grants, credentials and all original articles/cards unchanged. Legacy non-Super role-management bits are projected through the existing effective authorization rules; no new migration or grant repair.",
+        "Local scoped checks only. All source/role variants, optimized builds, exact-source CI and isolated staging acceptance remain pending."
+      ]
+    }
+  ],
+  "safety": {
+    "productionBackup": "verified",
+    "stagingBackup": "verified",
+    "scratchRestore": "verified",
+    "originalIdCardTokens": "preserve_exactly",
+    "oldManuscriptConfidentiality": "preserve",
+    "receipt": "PRECHANGE-BACKUP.json",
+    "productionCardCount": 17,
+    "stageCardCount": 0
+  },
+  "acceptance": {
+    "allSourceRoutes": "partially_implemented_and_scoped_verified; whole_source_acceptance_pending",
+    "allRequiredApiFlows": "pending",
+    "desktopAndMobileVisual": "pending",
+    "accessibilityAndPerformance": "pending",
+    "exactSourceCi": "pending",
+    "stagingDeployment": "pending",
+    "productionPreservation": "pending"
+  },
+  "updatedAt": "2026-11-04T22:58:39.481729+00:00",
+  "presentation": {
+    "status": "in_progress",
+    "sourceRef": "b7aae12a635004f3c5317d60d24509384bb4bf3a",
+    "implemented": [
+      "Supplied Tailwind palette and primitives with retained self-hosted fonts.",
+      "Real-data homepage/cards/About preview and topic tabs.",
+      "Supplied responsive header/footer adapted to actual taxonomy, CMS links, real auth, search and feature gates."
+    ],
+    "observations": [
+      "Initial local 500 was stale shared-template compilation; API restart serves current schema and Home HTTP200.",
+      "Phone screenshot found inherited dark hero title; explicit contrast and surface-heading inheritance corrected.",
+      "Removed invalid/unregistered home ad slot."
+    ],
+    "acceptance": "Pending fresh desktop/phone screenshots, keyboard/mobile-menu checks and full route/feature parity.",
+    "publicFailureRecovery": {
+      "status": "partial-local-scoped",
+      "contract": "PUBLIC-STATE-CONTRACT.md",
+      "evidence": [
+        "PUBLIC-STATE-HTTP-VERIFICATION.json",
+        "PUBLIC-STATE-FAULT-VERIFICATION.json",
+        "PUBLIC-STATE-NATIVE-VERIFICATION.json",
+        "PUBLIC-STATE-DATA-VERIFICATION.json"
+      ],
+      "remaining": "Whole-source/role/device/assistive/provider/current-source CI and isolated staging acceptance; other legal C1–C10 decisions stay open. The30-day rejection rule and exact application/account-controls policy payloads are already approved. No remote change."
+    },
+    "publicCardVerification": {
+      "status": "partial-local-scoped",
+      "contract": "CARD-PUBLIC-CONTRACT.md",
+      "evidence": [
+        "CARD-PUBLIC-HTTP-VERIFICATION.json",
+        "CARD-PUBLIC-NATIVE-VERIFICATION.json",
+        "CARD-PUBLIC-DATA-VERIFICATION.json"
+      ]
+    },
+    "applicationReview": {
+      "status": "partial-local-scoped",
+      "implementation": [
+        "Actual stored-field/source-frame integration and shared applicant social/declaration presentation",
+        "Retired readonly textbox renderer removed; responsive/context/dialog/spacing defects corrected",
+        "Permission-gated approval follow-up opens the existing manual ID-card form; no generated ID, implicit issuance or new holder relationship"
+      ],
+      "evidence": [
+        "APPLICATION-REVIEW-UI-CONTRACT.md",
+        "APPLICATION-REVIEW-UI-HTTP-VERIFICATION.json",
+        "APPLICATION-REVIEW-UI-NATIVE-VERIFICATION.json",
+        "APPLICATION-REVIEW-UI-DATA-VERIFICATION.json",
+        "APPLICATION-CARD-SETUP-CONTRACT.md",
+        "APPLICATION-CARD-BROWSER-VERIFICATION.json",
+        "APPLICATION-CARD-DATA-VERIFICATION.json",
+        "APPLICATION-CARD-BOUNDARY-DATA-VERIFICATION.json"
+      ],
+      "open": [
+        "Full source/role/state/device/assistive/provider/current-source CI/staging acceptance"
+      ],
+      "attachmentControl": {
+        "status": "partial-local-scoped",
+        "implementation": "Source defaultchecked request checkbox, immutable persisted flag, strict request-only input, before-read and locked-transaction upload denial, injected fileId rejection, private export and applicant text-only UI",
+        "evidence": [
+          "APPLICATION-UPLOAD-MIGRATION-VERIFICATION.json",
+          "APPLICATION-UPLOAD-NATIVE-VERIFICATION.json",
+          "APPLICATION-UPLOAD-DATA-VERIFICATION.json",
+          "APPLICATION-INFO-API-VERIFICATION.json",
+          "APPLICATION-UPLOAD-BROWSER-VERIFICATION.json",
+          "APPLICATION-UPLOAD-ISOLATED-DATA-VERIFICATION.json"
+        ],
+        "remaining": "The actual isolated browser upload/scanner/private popup/attached reply passed51 checks after the historical native Chrome extension restriction. No extension permission was changed. Complete track/state/role/device/assistive/provider/current-source CI/staging acceptance remains separate."
+      },
+      "cardSetupFollowup": {
+        "status": "partial-local-scoped",
+        "behavior": "Approval is committed first. Authorized checked choice opens the existing unique manual Card ID/designation form; separate explicit Create issues the card. Unchecked, failed/stale, cancelled and restricted paths never issue a card.",
+        "browserChecks": 106,
+        "widths": [
+          320,
+          375,
+          768,
+          1440
+        ],
+        "evidence": [
+          "APPLICATION-CARD-BROWSER-VERIFICATION.json",
+          "APPLICATION-CARD-DATA-VERIFICATION.json",
+          "APPLICATION-CARD-BOUNDARY-DATA-VERIFICATION.json",
+          "ID-CARDS-REGRESSION.json"
+        ],
+        "remaining": "Complete source/state/role/physical-device/assistive/provider/current-source CI/staging acceptance remains separate; this is intentionally not automatic card issuance."
+      }
+    },
+    "articleReader": {
+      "status": "partial-local-scoped",
+      "contract": "ARTICLE-READER-CONTRACT.md",
+      "evidence": [
+        "ARTICLE-READER-HTTP-VERIFICATION.json",
+        "ARTICLE-READER-NATIVE-VERIFICATION.json",
+        "BUILD-CONSISTENCY.json",
+        "LOCAL-TEST-SUITE-VERIFICATION.json"
+      ],
+      "remaining": "Corrected/retracted/research/report/preview native variants, native print/saved download, full source/role/device/assistive/provider/current-source CI/staging and retained V1 source-hash gate. Original archive content remains unchanged."
+    }
+  },
+  "cartography": {
+    "status": "partial",
+    "evidence": "MAP-GEOMETRY-VERIFICATION.json",
+    "sourcePolicy": "brand/maps/MAP_POLICY.md",
+    "nativeAndStagingAcceptance": "pending",
+    "initialBudgetFailureRetained": true
+  },
+  "galleryRelatedSource": {
+    "path": "sources/BACKEND-GALLERY.md",
+    "sha256": "35ba27f3eac46bbe62635741aca9cb4fbfae34ef29fd3988886471391bb33466",
+    "interpretation": "Primary November schema/flows supersede older daily quota and city fields: use monthly PKT quota, no photographer city. Keep current Next/Drizzle, durable job framework, local storage and mandatory scanning. No pg-boss/Nest/R2 replacement or new GPS retention is inferred."
+  },
+  "accountSourceFollowups": {
+    "monthlyReadSummary": "Implemented default-off protected opt-in, first-Monday08:00PKT bounded worker, canonical own-publication counts, delivery-time rebuild and opt-out cleanup;350 migration/93 real API/13 qualified native checks and33 original durable table fingerprints pass. Uses Account→protected notification preferences. The exact additional account-policy payload is owner-approved, applied and scoped locally verified with the separate60 source/API/35-table,895 policy,161 current-acceptance and10 native checks; full source/CI/staging acceptance remains separate.",
+    "authenticatorReplacement": "Implemented active-factor-preserving self-service replacement;353 additive0088 checks/532 real API cases/three response tests/17 qualified native captures incl real ten-minute expiry and old-factor login/30 original-table preservation pass. No native new credential is entered/confirmed. The exact additional account-policy payload is now approved/applied/scoped verified; complete source/role/device/provider/current-source CI/staging and retained V1 source-hash gate remain open.",
+    "staffRecovery": "Existing staff authenticator recovery hardened with fresh acting-admin password/single-use TOTP after role/rank/version checks;265 actual API assertions, three response tests and15 qualified native captures incl shared self-replacement regression pass. Both native targets and all API fixtures are cleaned with original30-table comparison. No native successful credential reset or full release acceptance."
+  },
+  "screenRoleSweep": {
+    "status": "partial-local-scoped",
+    "checks": 599,
+    "routeCases": 196,
+    "captures": 110,
+    "rolesAndStates": 16,
+    "evidence": [
+      "ROLE-SCREEN-BROWSER-VERIFICATION.json",
+      "ROLE-SCREEN-DATA-VERIFICATION.json",
+      "ROLE-RESEARCH-DATA-VERIFICATION.json",
+      "REVIEWER-CAPTION-VERIFICATION.json"
+    ],
+    "remaining": "Complete populated detail/state/component/assistive/device/current-source CI and isolated staging acceptance remain separate."
+  }
+}

@@ -1,3 +1,4 @@
+import {labelKey} from '../../../shared/editorial-labels';
 import { asc, inArray, sql, type SQLWrapper } from "drizzle-orm";
 import type { TaxonomyCategory, TaxonomyKind, TaxonomyPublic, Topic, TopicRef } from "@psf/contracts";
 import { db, schema } from "@/db/client";
@@ -7,6 +8,8 @@ type Row = typeof schema.taxonomyCategories.$inferSelect;
 export type TaxonomyReader = Pick<typeof db, "select">;
 export const categoryPath = (row: Pick<Row,"kind"|"slug"|"parentId">, rows: Row[]): string => {
   const parent = row.parentId ? rows.find(r => r.id === row.parentId) : undefined;
+  if (row.kind === "content_label") return "/content-labels/" + row.slug;
+  if (row.kind === "gallery_category") return "/gallery/category/" + row.slug;
   if (row.kind === "topic") return "/topics/" + row.slug;
   if (row.kind === "subtopic") return "/topics/" + (parent?.slug || "") + "/" + row.slug;
   return (row.kind === "report_category" ? "/reports/category/" : "/research/category/") + (parent ? parent.slug + "/" : "") + row.slug;
@@ -53,20 +56,23 @@ export async function taxonomySnapshot(executor: TaxonomyReader = db) {
   function section(kind: "report"|"research", value?: string | null) {
     return value ? resolve("/"+(kind==="report"?"reports":"research")+"/category/"+value) : undefined;
   }
-  const publicData = (): TaxonomyPublic => ({topics:topics(),reportCategories:rows.filter(r=>r.kind==="report_category"&&enabled(r)).map(present),researchCategories:rows.filter(r=>r.kind==="research_category"&&enabled(r)).map(present)});
-  return {rows,aliases,byId,byPath,canonical,resolve,enabled,present,topicItem,topics,classification,section,publicData};
+  const label=(value:string)=>{const row=resolve("/content-labels/"+labelKey(value));return row?.kind==="content_label"?row:undefined;};
+  const labelName=(value:string)=>label(value)?.name||value;
+  const publicData = (): TaxonomyPublic => ({contentLabels:rows.filter(r=>r.kind==="content_label"&&enabled(r)).map(present),topics:topics(),reportCategories:rows.filter(r=>r.kind==="report_category"&&enabled(r)).map(present),researchCategories:rows.filter(r=>r.kind==="research_category"&&enabled(r)).map(present),galleryCategories:rows.filter(r=>r.kind==="gallery_category"&&enabled(r)).map(present)});
+  return {rows,aliases,byId,byPath,canonical,resolve,enabled,present,topicItem,topics,classification,section,label,labelName,publicData};
 }
 export type TaxonomySnapshot = Awaited<ReturnType<typeof taxonomySnapshot>>;
 export const activeTopics = async (executor:TaxonomyReader=db) => (await taxonomySnapshot(executor)).topics();
 
 /** Counts include private references without returning their titles or authors. */
 export async function taxonomyUsage(t:TaxonomySnapshot, executor:TaxonomyReader=db) {
-  const [posts,subs,versions,news,revisions] = await Promise.all([
-    executor.select({id:schema.posts.id,status:schema.posts.status,topic:schema.posts.topic,subtopic:schema.posts.subtopic,publication:schema.posts.publication,live:schema.posts.live}).from(schema.posts),
-    executor.select({id:schema.submissions.id,postId:schema.submissions.publishedPostId,topic:schema.submissions.areaTopic,subtopic:schema.submissions.areaSub,details:schema.submissions.details}).from(schema.submissions),
+  const [posts,subs,versions,news,revisions,photos] = await Promise.all([
+    executor.select({id:schema.posts.id,status:schema.posts.status,active:schema.posts.active,publishedAt:schema.posts.publishedAt,deletedAt:schema.posts.deletedAt,purgedAt:schema.posts.purgedAt,topic:schema.posts.topic,subtopic:schema.posts.subtopic,format:schema.posts.format,publication:schema.posts.publication,live:schema.posts.live}).from(schema.posts),
+    executor.select({id:schema.submissions.id,postId:schema.submissions.publishedPostId,topic:schema.submissions.areaTopic,subtopic:schema.submissions.areaSub,type:schema.submissions.type,details:schema.submissions.details}).from(schema.submissions),
     executor.select({id:schema.submissionVersions.submissionId,metadata:schema.submissionVersions.metadata}).from(schema.submissionVersions),
-    executor.select({id:schema.newsroomPosts.id,status:schema.newsroomPosts.status,deletedAt:schema.newsroomPosts.deletedAt,publishedAt:schema.newsroomPosts.publishedAt,topic:schema.newsroomPosts.topicSlug,authorAvailable:sql<boolean>`not exists (select 1 from ${schema.users} where ${schema.users.id}=${schema.newsroomPosts.createdBy} and ${schema.users.status}='banned')`}).from(schema.newsroomPosts),
-    executor.select({id:schema.postRevisions.postId,publication:schema.postRevisions.publication}).from(schema.postRevisions),
+    executor.select({id:schema.newsroomPosts.id,status:schema.newsroomPosts.status,active:schema.newsroomPosts.active,purgedAt:schema.newsroomPosts.purgedAt,deletedAt:schema.newsroomPosts.deletedAt,publishedAt:schema.newsroomPosts.publishedAt,topic:schema.newsroomPosts.topicSlug,authorAvailable:sql<boolean>`not exists (select 1 from ${schema.users} where ${schema.users.id}=${schema.newsroomPosts.createdBy} and ${schema.users.status}='banned')`}).from(schema.newsroomPosts),
+    executor.select({id:schema.postRevisions.postId,snapshot:schema.postRevisions.fullSnapshot,publication:schema.postRevisions.publication}).from(schema.postRevisions),
+    executor.select({id:schema.galleryPhotos.id,categoryId:schema.galleryPhotos.categoryId,published:sql<boolean>`${schema.galleryPhotos.status}='published' and ${schema.galleryPhotos.active} and ${schema.galleryPhotos.deletedAt} is null and ${schema.galleryPhotos.publishedAt}<=now()`}).from(schema.galleryPhotos),
   ]);
   const refs=new Map<string,Set<string>>(),pub=new Map<string,Set<string>>();
   function add(id:string|undefined,key:string,published=false) {
@@ -85,12 +91,13 @@ export async function taxonomyUsage(t:TaxonomySnapshot, executor:TaxonomyReader=
       add(r?.id,key,published);if(r?.parentId)add(t.canonical(r.parentId)?.id,key,published);
     }
   }
-  for(const p of posts){const live=p.live||p;record('post:'+p.id,live.topic,live.subtopic,live.publication?.category,p.status==='published');record('post:'+p.id,p.topic,p.subtopic,p.publication?.category);}
-  for(const r of revisions)record('post:'+r.id,null,null,r.publication?.category);
+  for(const p of posts){const live=p.live||p;record('post:'+p.id,live.topic,live.subtopic,live.publication?.category,p.status==='published'&&p.active&&!p.deletedAt&&!p.purgedAt&&!!p.publishedAt&&p.publishedAt<=new Date());record('post:'+p.id,p.topic,p.subtopic,p.publication?.category);add(t.label(live.format)?.id,'post:'+p.id,p.status==='published'&&p.active&&!p.deletedAt&&!p.purgedAt&&!!p.publishedAt&&p.publishedAt<=new Date());add(t.label(p.format)?.id,'post:'+p.id);}
+  for(const r of revisions){record('post:'+r.id,r.snapshot?.topic,r.snapshot?.subtopic,r.snapshot?.publication?.category||r.publication?.category);const label=r.snapshot?.format||r.publication?.type;if(label)add(t.label(label)?.id,'post:'+r.id);}
   const subKeys=new Map(subs.map(s=>[s.id,s.postId?'post:'+s.postId:'submission:'+s.id]));
-  for(const s of subs){record(subKeys.get(s.id)!,s.topic,s.subtopic,null);for(const kind of ['report','research'] as const){const slug=s.details[kind+'Category'];if(typeof slug==='string')record(subKeys.get(s.id)!,null,null,{kind,slug});}}
-  for(const v of versions){const m=v.metadata;if(!m)continue;record(subKeys.get(v.id)||'submission:'+v.id,m.areaTopic,m.areaSub,null);const d=m.details as Record<string,unknown>|undefined;for(const kind of ['report','research'] as const){const slug=d?.[kind+'Category'];if(typeof slug==='string')record(subKeys.get(v.id)||'submission:'+v.id,null,null,{kind,slug});}}
-  for(const n of news)record('newsroom:'+n.id,n.topic,null,null,n.status==='published'&&n.authorAvailable&&!n.deletedAt&&!!n.publishedAt&&n.publishedAt<=new Date());
+  for(const s of subs){add(t.label(s.type)?.id,subKeys.get(s.id)!);record(subKeys.get(s.id)!,s.topic,s.subtopic,null);for(const kind of ['report','research'] as const){const slug=s.details[kind+'Category'];if(typeof slug==='string')record(subKeys.get(s.id)!,null,null,{kind,slug});}}
+  for(const v of versions){const m=v.metadata;if(!m)continue;if(typeof m.type==='string')add(t.label(m.type)?.id,subKeys.get(v.id)||'submission:'+v.id);record(subKeys.get(v.id)||'submission:'+v.id,m.areaTopic,m.areaSub,null);const d=m.details as Record<string,unknown>|undefined;for(const kind of ['report','research'] as const){const slug=d?.[kind+'Category'];if(typeof slug==='string')record(subKeys.get(v.id)||'submission:'+v.id,null,null,{kind,slug});}}
+  for(const n of news)record('newsroom:'+n.id,n.topic,null,null,n.status==='published'&&n.active&&!n.purgedAt&&n.authorAvailable&&!n.deletedAt&&!!n.publishedAt&&n.publishedAt<=new Date());
+  for(const photo of photos)add(photo.categoryId,'gallery:'+photo.id,photo.published);
   return new Map(t.rows.map(r=>[r.id,{contentCount:refs.get(r.id)?.size||0,publishedCount:pub.get(r.id)?.size||0}]));
 }
 
@@ -102,4 +109,12 @@ export function classificationSql(t:TaxonomySnapshot,topic:SQLWrapper,subtopic?:
  const childTopic=subtopic&&children.length?sql`case concat('/topics/',${topic},'/',${subtopic}) ${sql.join(children.map(c=>sql`when ${c.path} then ${c.parent}`),sql` `)} end`:sql`null`;
  const child=subtopic&&children.length?sql`case concat('/topics/',${topic},'/',${subtopic}) ${sql.join(children.map(c=>sql`when ${c.path} then ${c.slug}`),sql` `)} end`:sql`null`;
  return {topic:sql`coalesce(${childTopic},${parent},${topic})`,subtopic:child};
+}
+
+/** Label aliases project names without changing retained editions or permission families. */
+export function contentLabelSql(t:TaxonomySnapshot,value:SQLWrapper){
+ const aliases=t.aliases.flatMap(a=>{const row=t.canonical(a.categoryId);return a.path.startsWith('/content-labels/')&&row?.kind==='content_label'?[{key:a.path.slice('/content-labels/'.length),name:row.name}]:[];});
+ if(!aliases.length)return sql`${value}`;
+ const normalized=sql`lower(trim(both '-' from regexp_replace(regexp_replace(normalize(${value},NFKD),'[̀-ͯ]','','g'),'[^a-zA-Z0-9]+','-','g')))`;
+ return sql`case ${normalized} ${sql.join(aliases.map(a=>sql`when ${a.key} then ${a.name}`),sql` `)} else ${value} end`;
 }

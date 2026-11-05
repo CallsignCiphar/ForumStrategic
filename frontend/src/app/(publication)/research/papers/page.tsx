@@ -3,7 +3,7 @@ import {JsonLd} from '@/components/JsonLd';
 import {graph,browseCollectionSchema,breadcrumbSchema} from '@/lib/schema';
 import {api} from '@/lib/api';
 import {loadBrowse,hasBrowseFilters,type BrowseParams} from '@/lib/public-browse';
-import {PageHero} from '@/components/PageParts';
+import {CMSPageHero as PageHero} from '@/components/CMSPageHero';
 import {PublicBrowse} from '@/components/PublicBrowse';
 export const revalidate=120;
 export async function generateMetadata({searchParams}:{searchParams:Promise<BrowseParams>}){return listingMetadata('/research/papers',await searchParams,{title:'All research',description:'Browse original research papers, policy briefs and scholarship published by PSF Research on defence, security and regional affairs.'},{kind:'research'});}

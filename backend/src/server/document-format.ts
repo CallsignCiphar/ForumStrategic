@@ -1,3 +1,5 @@
+import {REPORT_FILE_MAX_MB} from '../../../shared/authoring-rules';
+import {INBOX_ATTACHMENT_MAX_MB} from '../../../shared/enquiry-rules';
 import path from "node:path";
 import { PDFDocument, PDFDict, PDFName, PDFRef, PDFArray, PDFStream, PDFObject } from "pdf-lib";
 import { unzipSync, zipSync, strToU8, strFromU8 } from "fflate";
@@ -6,15 +8,17 @@ import { bad, HttpError } from "./http";
 
 export const FILE_RULES = {
   publication_update: { label: "Update request attachment", maxMB: 5, extensions: ["pdf", "jpg", "jpeg", "png"] },
-  inbox_attachment: { label: "Supporting document", maxMB: 5, extensions: ["pdf", "jpg", "jpeg", "png"] },
+  inbox_attachment: { label: "Supporting document", maxMB: INBOX_ATTACHMENT_MAX_MB, extensions: ["pdf", "jpg", "jpeg", "png"] },
+  application_response: {label:"Application reply attachment",maxMB:5,extensions:["pdf","jpg","jpeg","png"]},
   application_id: { label: "Application identity document", maxMB: 5, extensions: ["pdf", "jpg", "jpeg", "png"] },
   application_writing_sample: { label: "Application writing sample", maxMB: 5, extensions: ["pdf", "docx"] },
-  report: { label: "Full report", maxMB: 50, extensions: ["pdf"] },
-  research_manuscript: { label: "Anonymised manuscript", maxMB: 20, extensions: ["pdf"] },
+  report: { label: "Full report", maxMB: REPORT_FILE_MAX_MB, extensions: ["pdf"] },
+  research_ethics: {label:"Ethics approval letter",maxMB:10,extensions:["pdf","jpg","jpeg","png"]},
+  research_manuscript: { label: "Research manuscript", maxMB: 10, extensions: ["pdf", "docx"] },
   research_response: { label: "Response to reviewers", maxMB: 10, extensions: ["pdf"] },
   research_title_page: { label: "Title page", maxMB: 10, extensions: ["pdf"] },
-  research_supplement: { label: "Supplementary file", maxMB: 20, extensions: ["pdf", "jpg", "jpeg", "png", "csv", "xlsx", "docx"] },
-  review_annotation: { label: "Annotated review", maxMB: 20, extensions: ["pdf"] },
+  research_supplement: { label: "Supplementary file", maxMB: 10, extensions: ["pdf", "jpg", "jpeg", "png", "csv", "xlsx", "docx"] },
+  review_annotation: { label: "Annotated review", maxMB: 10, extensions: ["pdf"] },
 } as const;
 export type FilePurpose = keyof typeof FILE_RULES;
 export const FILE_PURPOSES = Object.keys(FILE_RULES) as [FilePurpose, ...FilePurpose[]];

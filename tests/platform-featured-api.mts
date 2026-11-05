@@ -1,9 +1,11 @@
+import {revalidateSite} from '../backend/src/server/revalidate.ts';
+import {assertIsolatedPlatformTarget} from './isolated-platform-target.mts';
 import assert from 'node:assert/strict';
 import {randomBytes,randomUUID,createHash} from 'node:crypto';
 import {createRequire} from 'node:module';
 import {writeFile} from 'node:fs/promises';
 const require=createRequire(import.meta.url),{Client}=require('../backend/node_modules/pg');
-const url=new URL(process.env.DATABASE_URL!);assert.ok(['localhost','127.0.0.1'].includes(url.hostname)&&url.port==='5433'&&url.pathname==='/psf_platform_v1');
+assertIsolatedPlatformTarget(process.env.DATABASE_URL);
 const db=new Client({connectionString:process.env.DATABASE_URL});await db.connect();
 const marker='featured-'+Date.now(),users:string[]=[],roles:string[]=[],posts:string[]=[],subs:string[]=[];let checks=0;
 const sha=(s:string)=>createHash('sha256').update(s).digest('hex');
@@ -20,7 +22,9 @@ async function post(author:{id:string;name:string},kind='article',status='publis
 const digest=async()=>(await db.query("select count(*)::int n,md5(string_agg(row_to_json(p)::text,'' order by id)) digest from posts p where source='archive'")).rows[0],before=await digest();
 const at=(ms:number)=>new Date(Date.now()+ms).toISOString();
 const data=(postId:string,slotKey='home_hero_lead',position=1)=>({action:'save',slotKey,position,postId,startsAt:at(-10000),endsAt:null});
+const originalModule=(await db.query("select * from platform_settings where key='modules'")).rows[0];
 try{
+ await db.query("insert into platform_settings(key,value) values('modules',$1) on conflict(key) do update set value=excluded.value",[{research:{enabled:true}}]);await revalidateSite(['articles','research','home']);
  const admin=await fixture([],true),manager=await fixture(['featured.manage','articles.view_all','articles.publish']),onlyFeatured=await fixture(['featured.manage']),noMfa=await fixture(['featured.manage'],false,false),outsider=await fixture(),author=await fixture(['articles.submit']);
  const a=await post(author),b=await post(author),c=await post(author),report=await post(author,'report'),paper=await post(author,'research'),future=await post(author,'article','scheduled'),draft=await post(author,'article','draft'),geo=await post(author,'article','published','geopolitics');
  await req('/admin/featured',401);await req('/admin/featured',403,outsider.token);await req('/admin/featured',403,noMfa.token);await req('/admin/featured?slot=invalid',404,manager.token);
@@ -80,7 +84,8 @@ try{
  assert.ok(!JSON.stringify(await req('/featured',200)).includes(marker));checks++;
  const hiddenOverview=await req('/admin/featured',200,manager.token);assert.ok(!JSON.stringify(hiddenOverview).includes(author.name));assert.ok(hiddenOverview.slots.some((s:any)=>s.positions.some((p:any)=>p.history.some((h:any)=>h.title==='Unavailable publication'))));checks+=2;
  assert.deepEqual(await digest(),before);checks++;
- const receipt={passed:true,checks,archiveRowsUnchanged:before.n,archiveChecksumUnchanged:true,coverage:['permission/MFA/CSRF and private scheduled-content limits','position/type/topic/time validation','read-only conflict preview and exact-version replacement','no overlap under concurrent requests','active/holding/replacement/cancellation transitions','reserved positions and within-section deduplication','scheduled content stays private until publication','ended placements do not revive','live homepage, report, research and topic fallbacks','atomic unpublish/ban removal and restricted history titles','all421 archive rows unchanged']};await writeFile('/tmp/psf-featured-results.json',JSON.stringify(receipt,null,2));console.log(JSON.stringify(receipt));
+ const receipt={observedAt:new Date().toISOString(),passed:true,checks,archiveRowsUnchanged:before.n,archiveChecksumUnchanged:true,coverage:['permission/MFA/CSRF and private scheduled-content limits','position/type/topic/time validation','read-only conflict preview and exact-version replacement','no overlap under concurrent requests','active/holding/replacement/cancellation transitions','reserved positions and within-section deduplication','scheduled content stays private until publication','ended placements do not revive','live homepage, report, research and topic fallbacks','atomic unpublish/ban removal and restricted history titles','all421 archive rows unchanged']};await writeFile(new URL('../docs/platform-november-2026/FEATURED-API-REGRESSION.json',import.meta.url),JSON.stringify(receipt,null,2));console.log(JSON.stringify(receipt));
 }finally{
+ if(originalModule)await db.query("update platform_settings set value=$1,version=$2,updated_by=$3,updated_at=$4,locked=$5 where key='modules'",[originalModule.value,originalModule.version,originalModule.updated_by,originalModule.updated_at,originalModule.locked]);else await db.query("delete from platform_settings where key='modules'");await revalidateSite(['articles','research','home']);
  await db.query('delete from featured_placements where post_id=any($1::uuid[])',[posts]);for(const id of subs)await db.query('delete from submissions where id=$1',[id]);for(const id of posts)await db.query('delete from posts where id=$1',[id]);await db.query('delete from blocked_emails where blocked_by=any($1::uuid[])',[users]);for(const id of users)await db.query('delete from users where id=$1',[id]);for(const id of roles)await db.query('delete from platform_roles where id=$1',[id]);await db.end();const {pool}=await import('../backend/src/db/client');if(pool)await pool.end();
 }

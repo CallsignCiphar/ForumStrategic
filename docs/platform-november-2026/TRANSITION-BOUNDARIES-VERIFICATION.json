@@ -1,0 +1,12 @@
+{
+  "observedAt": "2026-11-05T00:21:03.816Z",
+  "passed": true,
+  "checks": 44,
+  "mode": "all",
+  "ownedFixturesCleaned": true,
+  "originalPostsAndCardsUnchanged": true,
+  "scope": "Real HTTP module-conversion, workspace/standalone heading hierarchy and independent owner-reactivation boundaries on synthetic local/fresh-CI rows; no media scan or publication flow acceptance",
+  "productionChanged": false,
+  "stagingChanged": false,
+  "indexing": false
+}

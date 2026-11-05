@@ -3,7 +3,8 @@ import {ArrowRight} from 'lucide-react';
 import {api} from '@/lib/api';
 import {sitePage,pageMetadata} from '@/lib/page-content';
 import {pageValues,type CopySection} from '@/lib/page-values';
-import {Breadcrumbs,EmptyState} from '@/components/PageParts';
+import {EmptyState} from '@/components/PageParts';
+import {CMSPageHero} from '@/components/CMSPageHero';
 import {ResearchCard} from '@/components/research/ResearchCard';
 
 export const revalidate=120;
@@ -27,18 +28,7 @@ export default async function ResearchPage(){
   const bottom=v.link('bottomPrimary'),join=v.link('bottomSecondary');
 
   return <div className="research-hub">
-    <section className="container collection-hero research-hub-hero">
-      <Breadcrumbs items={[{name:'Home',href:'/'},{name:'Research',href:'/research'}]}/>
-      <div className="collection-hero-panel">
-        {v.text('eyebrow')&&<p className="page-eyebrow">{v.text('eyebrow')}</p>}
-        <h1 className="page-title">{v.text('title')}{v.text('accent')&&<> <em>{v.text('accent')}</em></>}</h1>
-        <p className="page-lede">{v.text('lede')}</p>
-        <div className="research-hero-actions">
-          <Link className="btn btn-outline" href={secondary.href}>{secondary.label}</Link>
-          <Link className="btn btn-primary" href={primary.href}>{primary.label}</Link>
-        </div>
-      </div>
-    </section>
+    <CMSPageHero cmsKey="research.hero" crumbs={[{name:'Home',href:'/'},{name:'Research',href:'/research'}]} eyebrow={v.text('eyebrow')} title={v.text('title')} accent={v.text('accent')} lede={v.text('lede')} actions={<><Link className="btn btn-white-outline" href={secondary.href}>{secondary.label}</Link><Link className="btn btn-light" href={primary.href}>{primary.label}</Link></>}/>
 
     <section className="container research-hub-section" aria-labelledby="research-latest">
       <div className="home-section-head">

@@ -5,7 +5,7 @@ import Link from 'next/link';
 import {notFound} from 'next/navigation';
 import {api} from '@/lib/api';
 import {loadBrowse,hasBrowseFilters,type BrowseParams} from '@/lib/public-browse';
-import {PageHero} from './PageParts';
+import {CMSPageHero as PageHero} from '@/components/CMSPageHero';
 import {PublicBrowse} from './PublicBrowse';
 import {JsonLd} from './JsonLd';
 import {breadcrumbSchema,browseCollectionSchema,graph} from '@/lib/schema';

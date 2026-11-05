@@ -1,0 +1,21 @@
+{
+  "observedAt": "2026-11-03T23:43:44.158Z",
+  "passed": true,
+  "checks": 52,
+  "environment": "owned loopback QA with current authoring contract and real uploaded/scanned images",
+  "nativePublishedCoverageChecked": true,
+  "coverage": [
+    "real draft-submit-independent review/approval-publish reaches the current globe, coverage list and server-rendered Global Watch",
+    "private/approved unpublished drafts never enter coverage",
+    "working location edits stay private; published correction moves the map point and reader location while preserving publication instant",
+    "unpublish removes point/list/public article immediately",
+    "author publication, same-editor approval and cross-origin correction denied",
+    "all421 original article/card fingerprints unchanged"
+  ],
+  "limits": [
+    "Native legal acceptance and whole-source/Lighthouse/CI/staging acceptance are separate. Only the --native run includes the bounded published-state browser checkpoint."
+  ],
+  "productionChanged": false,
+  "stagingChanged": false,
+  "indexing": false
+}

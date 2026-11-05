@@ -1,9 +1,11 @@
+import {AUDIT_SEARCH_EXPRESSION} from '../../../shared/audit-search';
 import type {SecurityContext} from "@/server/security-context";
 import type { PublicationRecord,RetractionNotice } from "@psf/contracts";
 import { sql } from "drizzle-orm";
 import {
-  bigint, bigserial, boolean, check, customType, date, doublePrecision, index, integer, jsonb, pgEnum, pgTable, primaryKey, text, timestamp, uniqueIndex, uuid,
+  bigint, bigserial, boolean, check, customType, date, doublePrecision, index, inet, integer, jsonb, pgEnum, pgSequence, pgTable, primaryKey, text, timestamp, uniqueIndex, uuid,
 } from "drizzle-orm/pg-core";
+import type {AnyPgColumn} from "drizzle-orm/pg-core";
 
 const citext = customType<{ data: string }>({ dataType: () => "citext" });
 const ts = (name: string) => timestamp(name, { withTimezone: true, mode: "date" });
@@ -25,12 +27,16 @@ export const users = pgTable("users", {
   statusVersion: integer("status_version").notNull().default(1),
   statusChangedAt: ts("status_changed_at"),
   statusChangedBy: uuid("status_changed_by"),
+  deletedAt: ts("deleted_at"),
+  deletedBy: uuid("deleted_by"),
+  deletionReason: text("deletion_reason"),
   suspendedUntil: ts("suspended_until"),
   emailVerifiedAt: ts("email_verified_at"),
   emailSuppressedAt: ts("email_suppressed_at"),
   emailDeliveryIssue: text("email_delivery_issue"),
   mfaSecret: text("mfa_secret"), // AES-256-GCM encrypted
   mfaEnabled: boolean("mfa_enabled").notNull().default(false),
+  mfaLastTimeStep: integer("mfa_last_time_step"), // Single-use TOTP verification; never store the code.
   mfaResetRequired: boolean("mfa_reset_required").notNull().default(false),
   mfaRequiredByAdmin: boolean("mfa_required_by_admin").notNull().default(false),
   mfaRecoveryReceiptHash: text("mfa_recovery_receipt_hash"),
@@ -44,7 +50,7 @@ export const users = pgTable("users", {
   termsVersion: text("terms_version"),
   createdAt: now("created_at"),
   updatedAt: now("updated_at"),
-});
+}, table => [index("users_deleted_at_idx").on(table.deletedAt).where(sql`${table.deletedAt} is not null`)]);
 
 /** Private staff notes are separate from public profiles and self-service exports. */
 export const userAdminNotes = pgTable("user_admin_notes", {
@@ -65,6 +71,7 @@ export const userRoles = pgTable("user_roles", {
 
 /** Profile photos are separate from editorial media and never enter the shared library. */
 export const profilePhotos = pgTable("profile_photos", {
+  kind:text("kind").notNull().default("profile"),
   id: uuid("id").primaryKey(),
   userId: uuid("user_id").references(() => users.id, { onDelete: "set null" }),
   uploadedBy: uuid("uploaded_by").references(() => users.id, { onDelete: "set null" }),
@@ -74,7 +81,7 @@ export const profilePhotos = pgTable("profile_photos", {
   sha256: text("sha256").notNull(),
   alt: text("alt").notNull(), credit: text("credit").notNull(),
   expiresAt: ts("expires_at"), createdAt: now("created_at"),
-}, t => [index("profile_photos_expiry_idx").on(t.expiresAt)]);
+}, t => [index("profile_photos_expiry_idx").on(t.expiresAt),check('profile_photos_safe_file_check',sql`${t.fileKey} ~ '^profiles/[a-f0-9-]+\\.(jpg|png|webp)$' and ${t.bytes}>0 and ((${t.kind}='profile' and ${t.bytes}<=2097152 and ${t.width}>=200 and ${t.height}>=200 and ${t.width}=${t.height}) or (${t.kind}='profile-cover' and ${t.bytes}<=5242880 and ${t.width}=1600 and ${t.height}=400))`)]);
 export const profileAliases = pgTable("profile_aliases", {
   slug: text("slug").primaryKey(),
   userId: uuid("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
@@ -90,6 +97,12 @@ export const profiles = pgTable("profiles", {
   graduationStatus: text("graduation_status"), graduationYear: integer("graduation_year"),
   scholarUrl: text("scholar_url"), linkedInUrl: text("linkedin_url"), xUrl: text("x_url"), website: text("website"),
   photoId: uuid("photo_id").references(() => profilePhotos.id, { onDelete: "set null" }),
+  coverPhotoId: uuid("cover_photo_id").references(() => profilePhotos.id, { onDelete: "set null" }),
+  honorific: text("honorific"),
+  affiliationType: text("affiliation_type"),
+  fullBio: text("full_bio"),
+  showEmail: boolean("show_email").notNull().default(false),
+  socialLinks: jsonb("social_links").$type<import('../../../shared/profile-links').ProfileLink[]|null>(),
   publicListingApproved: boolean("public_listing_approved").notNull().default(false),
   title: text("title"),
   affiliation: text("affiliation"),
@@ -100,10 +113,25 @@ export const profiles = pgTable("profiles", {
   updatedAt: now("updated_at"),
 });
 
+/** A separate MFA credential. It is never the browser notice marker or a session token. */
+export const trustedDevices = pgTable("trusted_devices", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  userId: uuid("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  tokenHash: text("token_hash").notNull().unique(),
+  securityRevision: text("security_revision").notNull(),
+  browserFamilyHash: text("browser_family_hash").notNull(),
+  label: text("label").notNull(),
+  createdAt: now("created_at"),
+  lastUsedAt: now("last_used_at"),
+  expiresAt: ts("expires_at").notNull(),
+  revokedAt: ts("revoked_at"),
+}, t => [index("trusted_devices_user_idx").on(t.userId), index("trusted_devices_expiry_idx").on(t.expiresAt)]);
+
 export const sessions = pgTable("sessions", {
   id: uuid("id").primaryKey().defaultRandom(),
   userId: uuid("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
   tokenHash: text("token_hash").notNull().unique(),
+  trustedDeviceId: uuid("trusted_device_id").references(() => trustedDevices.id, { onDelete: "set null" }),
   browserKeyHash: text("browser_key_hash"), // Account-bound HMAC; notice recognition only, never authentication.
   createdAt: now("created_at"),
   lastSeenAt: now("last_seen_at"),
@@ -114,6 +142,19 @@ export const sessions = pgTable("sessions", {
   userAgent: text("user_agent"),
   revokedAt: ts("revoked_at"),
 }, (t) => [index("sessions_user_idx").on(t.userId),index("sessions_browser_notice_idx").on(t.userId,t.browserKeyHash,t.createdAt)]);
+
+/** Single-use action proof. The raw token exists only in the requesting browser's memory. */
+export const reauthentications = pgTable("reauthentications", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  userId: uuid("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  sessionId: uuid("session_id").notNull().references(() => sessions.id, { onDelete: "cascade" }),
+  tokenHash: text("token_hash").notNull().unique(),
+  securityRevision: text("security_revision").notNull(),
+  action: text("action").notNull(),
+  createdAt: now("created_at"),
+  expiresAt: ts("expires_at").notNull(),
+  usedAt: ts("used_at"),
+}, t => [index("reauthentications_expiry_idx").on(t.expiresAt)]);
 
 /** Session-bound, short-lived verification for changing a signed-in account email. */
 export const emailChanges = pgTable("email_changes", {
@@ -130,6 +171,14 @@ export const emailChanges = pgTable("email_changes", {
   lastSentAt: now("last_sent_at"),
   expiresAt: ts("expires_at").notNull(),
 }, t => [index("email_changes_expiry_idx").on(t.expiresAt)]);
+
+/** Inactive replacement key: fresh old-factor proof, same session, bounded expiry. */
+export const mfaReplacements=pgTable("mfa_replacements",{
+ id:uuid("id").primaryKey().defaultRandom(),userId:uuid("user_id").notNull().unique().references(()=>users.id,{onDelete:"cascade"}),
+ sessionId:uuid("session_id").notNull().references(()=>sessions.id,{onDelete:"cascade"}),
+ tokenHash:text("token_hash").notNull().unique(),secretCiphertext:text("secret_ciphertext").notNull(),securityRevision:text("security_revision").notNull(),
+ attempts:integer("attempts").notNull().default(0),createdAt:now("created_at"),expiresAt:ts("expires_at").notNull(),
+},t=>[index("mfa_replacements_expiry_idx").on(t.expiresAt),check("mfa_replacements_attempts",sql`${t.attempts} between 0 and 4`),check("mfa_replacements_expiry",sql`${t.expiresAt}>${t.createdAt} and ${t.expiresAt}<=${t.createdAt}+interval '10 minutes'`)]);
 
 export const tokenKindEnum = pgEnum("token_kind", ["verify_email", "reset_password"]);
 export const authTokens = pgTable("auth_tokens", {
@@ -230,6 +279,7 @@ export const submissions = pgTable("submissions", {
   currentVersion: integer("current_version").notNull().default(1),
   editRevision: integer("edit_revision").notNull().default(1),
   details: jsonb("details").$type<Record<string, unknown>>().notNull().default(sql`'{}'::jsonb`),
+  reviewModel: text("review_model").$type<"legacy_double_blind" | "academic_psf">().notNull().default("legacy_double_blind"),
   screening: jsonb("screening").$type<{version:number;checks:Record<string,boolean>;by:string;at:string}>(),
   reviewedVersion: integer("reviewed_version"),
   publicationMetadata: jsonb("publication_metadata").$type<Record<string,unknown>>().notNull().default({}),
@@ -280,6 +330,7 @@ export const reviewAssignments = pgTable("review_assignments", {
   id: uuid("id").primaryKey().defaultRandom(),
   submissionId: uuid("submission_id").notNull().references(() => submissions.id, { onDelete: "cascade" }),
   reviewerId: uuid("reviewer_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  slot: text("slot").$type<"academic" | "psf">(),
   version: integer("version").notNull(),
   status: reviewStatusEnum("status").notNull().default("invited"),
   invitedBy: uuid("invited_by").references(() => users.id, { onDelete: "set null" }),
@@ -302,7 +353,7 @@ export const reviewAssignments = pgTable("review_assignments", {
   /** Reviewer's confidentiality / no-AI-upload / no-conflict declaration, recorded when the review is submitted. */
   declarationAcceptedAt: ts("declaration_accepted_at"),
   createdAt: now("created_at"),
-}, (t) => [uniqueIndex("review_assignment_uniq").on(t.submissionId, t.reviewerId, t.version), index("review_reviewer_idx").on(t.reviewerId)]);
+}, (t) => [uniqueIndex("review_assignment_uniq").on(t.submissionId, t.reviewerId, t.version), index("review_reviewer_idx").on(t.reviewerId),uniqueIndex("review_active_slot_uniq").on(t.submissionId,t.version,t.slot).where(sql`slot IS NOT NULL AND status NOT IN ('declined','cancelled')`)]);
 
 export const submissionEvents = pgTable("submission_events", {
   id: bigserial("id", { mode: "number" }).primaryKey(),
@@ -347,6 +398,13 @@ export const posts = pgTable("posts", {
   featuredMediaId: uuid("featured_media_id"),
   publication: jsonb("publication").$type<PublicationRecord>(),
   scheduledAt: ts("scheduled_at"),
+  /** Public availability is independent of the reviewed publication status/snapshot. */
+  active: boolean("active").notNull().default(true),
+  deactivatedAt: ts("deactivated_at"),
+  deactivatedBy: uuid("deactivated_by").references(() => users.id, { onDelete: "set null" }),
+  reactivationRequestedAt: ts("reactivation_requested_at"),
+  reactivationRequestedBy: uuid("reactivation_requested_by").references(() => users.id, { onDelete: "set null" }),
+  reactivationRevision: text("reactivation_revision"),
   deletedAt: ts("deleted_at"),
   deletedBy: uuid("deleted_by").references(() => users.id, { onDelete: "set null" }),
   deletedFromStatus: text("deleted_from_status"),
@@ -376,7 +434,7 @@ export const posts = pgTable("posts", {
   statusChangedAt: ts("status_changed_at"),
   createdAt: now("created_at"),
   updatedAt: now("updated_at"),
-}, (t) => [index("posts_status_idx").on(t.status), index("posts_deleted_retention_idx").on(t.deletedAt).where(sql`${t.status}='deleted' and ${t.purgedAt} is null`)]);
+}, (t) => [index("posts_status_idx").on(t.status), index("posts_inactive_idx").on(t.updatedAt).where(sql`${t.active}=false and ${t.purgedAt} is null`), index("posts_deleted_retention_idx").on(t.deletedAt).where(sql`${t.status}='deleted' and ${t.purgedAt} is null`)]);
 
 /** Private authorship index. Public names remain in the frozen publication snapshot. */
 export const postAuthors = pgTable("post_authors", {
@@ -484,7 +542,7 @@ export const auditLog = pgTable("audit_log", {
   ip: text("ip"),
   userAgent: text("user_agent"),
   createdAt: now("created_at"),
-}, (t) => [index("audit_created_idx").on(t.createdAt), index("audit_target_idx").on(t.targetType, t.targetId), index("audit_action_idx").on(t.action), index("audit_actor_idx").on(t.actorId)]);
+}, (t) => [index("audit_created_idx").on(t.createdAt), index("audit_target_idx").on(t.targetType, t.targetId), index("audit_action_idx").on(t.action), index("audit_actor_idx").on(t.actorId),index("audit_search_trgm_idx").using("gin",sql`(${sql.raw(AUDIT_SEARCH_EXPRESSION)}) gin_trgm_ops`)]);
 
 /** Durable short-lived counters, atomically appended to the immutable log after each window. */
 export const securityAuditBuckets = pgTable("security_audit_buckets", {
@@ -549,6 +607,8 @@ export const locations = pgTable("locations", {
 export const newsroomPosts = pgTable("newsroom_posts", {
   id: uuid("id").primaryKey().defaultRandom(), slug: text("slug").notNull().unique(),
   headline: text("headline").notNull(), summary: text("summary").notNull(),
+  type:text("type").notNull().default("Update"),active:boolean("active").notNull().default(true),
+  deactivatedAt:ts("deactivated_at"),deactivatedBy:uuid("deactivated_by").references(()=>users.id,{onDelete:"set null"}),
   summaryDoc: jsonb("summary_doc").$type<Record<string, unknown>>(),
   locationId: text("location_id").references(() => locations.id, { onDelete: "restrict" }),
   topicSlug: text("topic_slug"), sourceUrl: text("source_url"), sourceLabel: text("source_label"),
@@ -560,7 +620,7 @@ export const newsroomPosts = pgTable("newsroom_posts", {
   createdBy: uuid("created_by").references(() => users.id, { onDelete: "set null" }),
   updatedBy: uuid("updated_by").references(() => users.id, { onDelete: "set null" }),
   createdAt: now("created_at"), updatedAt: now("updated_at"),
-}, (t) => [index("newsroom_public_idx").on(t.status, t.publishedAt), index("newsroom_location_idx").on(t.locationId), index("newsroom_deleted_retention_idx").on(t.deletedAt).where(sql`${t.status}='deleted' and ${t.purgedAt} is null`)]);
+}, (t) => [index("newsroom_public_idx").on(t.status, t.publishedAt), index("newsroom_location_idx").on(t.locationId), index("newsroom_deleted_retention_idx").on(t.deletedAt).where(sql`${t.status}='deleted' and ${t.purgedAt} is null`),check("newsroom_type_check",sql`${t.type} in ('Update','Press release','Event')`),index("newsroom_inactive_idx").on(t.updatedAt).where(sql`${t.active}=false and ${t.purgedAt} is null`)]);
 
 /** Approved share artwork is version-pinned separately from working manuscript content. */
 export const publicationShareImages = pgTable("publication_share_images", {
@@ -607,7 +667,7 @@ export const platformRoleGrants = pgTable("platform_role_grants", {
   grantedAt: now("granted_at"),
 }, (t) => [primaryKey({ columns: [t.userId, t.roleId] })]);
 
-export type SignupProfile = { firstName: string; lastName: string; expertise: string[]; institution: string; designation: string; track: "article" | "research" };
+export type SignupProfile = { firstName: string; lastName: string; expertise: string[]; institution: string; designation: string; track: "article" | "research" | "photographer"; affiliationType?:"independent"|"institution"; applicationModel?:"legacy"|"november_2026" };
 export const pendingSignups = pgTable("pending_signups", {
   id: uuid("id").primaryKey().defaultRandom(),
   email: citext("email").notNull().unique(), passwordHash: text("password_hash").notNull(),
@@ -625,6 +685,7 @@ export const blockedEmails = pgTable("blocked_emails", {
 export const contributorApplications = pgTable("contributor_applications", {
   id: uuid("id").primaryKey().defaultRandom(),
   userId: uuid("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  applicationModel: text("application_model").notNull().default("legacy"),
   track: text("track").notNull(), kind: text("kind").notNull().default("signup"), status: text("status").notNull().default("draft"),
   profile: jsonb("profile").$type<SignupProfile>().notNull(),
   details: jsonb("details").$type<Record<string, unknown>>().notNull().default({}),
@@ -636,7 +697,27 @@ export const contributorApplications = pgTable("contributor_applications", {
   decisionNote: text("decision_note"), decidedBy: uuid("decided_by").references(() => users.id, { onDelete: "set null" }),
   decidedAt: ts("decided_at"), termsVersion: text("terms_version").notNull(), agreementVersion: text("agreement_version").notNull(),
   createdAt: now("created_at"), updatedAt: now("updated_at"),
-}, (t) => [uniqueIndex("contributor_applications_user_track").on(t.userId, t.track), index("contributor_applications_status").on(t.status)]);
+}, (t) => [uniqueIndex("contributor_applications_user_track").on(t.userId, t.track), index("contributor_applications_status").on(t.status),check("contributor_applications_temporary_decision",sql`${t.status} <> 'temporarily_rejected' OR ${t.decidedAt} IS NOT NULL`)]);
+
+/** Separate staff questions preserve application details and a bounded private reply. */
+export const applicationInfoRequests = pgTable("application_info_requests", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  applicationId: uuid("application_id").notNull().references(() => contributorApplications.id, {onDelete:"cascade"}),
+  message: text("message").notNull(),
+  allowAttachments: boolean("allow_attachments").notNull().default(true),
+  askedBy: uuid("asked_by").references(() => users.id, {onDelete:"set null"}),
+  askedAt: now("asked_at"),
+  reply: text("reply"), repliedAt: ts("replied_at"),
+  replyFileId: uuid("reply_file_id").references(():AnyPgColumn => privateFiles.id, {onDelete:"set null"}),
+  hadAttachment: boolean("had_attachment").notNull().default(false),
+  closedAt: ts("closed_at"),
+}, t => [index("application_info_application_idx").on(t.applicationId,t.askedAt),
+  uniqueIndex("application_info_one_open").on(t.applicationId).where(sql`${t.repliedAt} is null and ${t.closedAt} is null`),
+  check("application_info_message_bounds",sql`char_length(btrim(${t.message})) between 20 and 2000`),
+  check("application_info_reply_bounds",sql`${t.reply} is null or char_length(btrim(${t.reply})) between 1 and 2000`),
+  check("application_info_reply_time",sql`(${t.reply} is null)=(${t.repliedAt} is null)`),
+  check("application_info_attachment_marker",sql`${t.replyFileId} is null or ${t.hadAttachment}`),
+]);
 
 export const mfaRecoveryCodes = pgTable("mfa_recovery_codes", {
   id: uuid("id").primaryKey().defaultRandom(), userId: uuid("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
@@ -655,6 +736,7 @@ export const privateFiles = pgTable("private_files", {
   id: uuid("id").primaryKey().defaultRandom(),
   uploadedBy: uuid("uploaded_by").references(() => users.id, { onDelete: "set null" }),
   purpose: text("purpose").notNull(), originalName: text("original_name").notNull(),
+  applicationInfoRequestId: uuid("application_info_request_id").references(() => applicationInfoRequests.id, {onDelete:"set null"}),
   mime: text("mime").notNull(), bytes: integer("bytes").notNull(),
   sourceKey: text("source_key").notNull().unique(), storageKey: text("storage_key"), sha256: text("sha256").notNull(),
   status: text("status").notNull().default("processing"),
@@ -662,7 +744,7 @@ export const privateFiles = pgTable("private_files", {
   rejectionReason: text("rejection_reason"), pageCount: integer("page_count"),
   authorMetadataWarning: boolean("author_metadata_warning").notNull().default(false),
   scannedAt: ts("scanned_at"), deletedAt: ts("deleted_at"), deleteAfter: ts("delete_after"), createdAt: now("created_at"),
-}, (t) => [index("private_files_owner_idx").on(t.uploadedBy), index("private_files_scan_idx").on(t.status, t.nextScanAt), index("private_files_retention_idx").on(t.deleteAfter)]);
+}, (t) => [index("private_files_owner_idx").on(t.uploadedBy), index("private_files_scan_idx").on(t.status, t.nextScanAt), index("private_files_retention_idx").on(t.deleteAfter), index("private_files_application_info_idx").on(t.applicationInfoRequestId),check("private_files_info_purpose",sql`${t.applicationInfoRequestId} is null or ${t.purpose}='application_response'`)]);
 
 /** Private author correspondence about an already published item. */
 export const publicationUpdateRequests = pgTable("publication_update_requests", {
@@ -706,14 +788,14 @@ export const globeStatusEntries = pgTable("globe_status_entries", {
  id: uuid("id").primaryKey().defaultRandom(),
  countryId: text("country_id").notNull().references(()=>locations.id,{onDelete:"restrict"}),
  regionName: text("region_name").notNull().default(""),
- status: text("status").notNull(), note: text("note").notNull(),
- startsAt: ts("starts_at").notNull(), reviewBy: ts("review_by").notNull(), endedAt: ts("ended_at"),
+ status: text("status").notNull(), headline: text("headline"), note: text("note").notNull(),
+ startsAt: ts("starts_at").notNull(), reviewBy: ts("review_by").notNull(), reviewedAt: ts("reviewed_at"), endedAt: ts("ended_at"),
  linkedItems: jsonb("linked_items").notNull().default(sql`'[]'::jsonb`).$type<{kind:"article"|"report"|"research"|"newsroom";id:string}[]>(),
  version: integer("version").notNull().default(1),
  createdBy: uuid("created_by").references(()=>users.id,{onDelete:"set null"}),
  updatedBy: uuid("updated_by").references(()=>users.id,{onDelete:"set null"}),
  createdAt: now("created_at"), updatedAt: now("updated_at"),
-},t=>[index("globe_status_country_idx").on(t.countryId),index("globe_status_review_idx").on(t.endedAt,t.reviewBy)]);
+},t=>[index("globe_status_country_idx").on(t.countryId),index("globe_status_review_idx").on(t.endedAt,t.reviewBy),check("globe_status_level_check",sql`${t.status} in ('active_conflict','high_tension','watch','stable')`),check("globe_status_headline_check",sql`${t.headline} is null or length(btrim(${t.headline})) between 1 and 80`)]);
 export const globeSettings = pgTable("globe_settings", {
  id: text("id").primaryKey(), defaultRange: text("default_range").notNull().default("90"),
  coverageOn: boolean("coverage_on").notNull().default(true), statusOn: boolean("status_on").notNull().default(true), bordersOn: boolean("borders_on").notNull().default(true),
@@ -775,8 +857,10 @@ export const notificationPreferences=pgTable("notification_preferences",{
  userId:uuid("user_id").primaryKey().references(()=>users.id,{onDelete:"cascade"}),
  email:jsonb("email").$type<Record<string,boolean>>().notNull().default(sql`'{}'::jsonb`),dailyDigest:boolean("daily_digest").notNull().default(false),
  version:integer("version").notNull().default(1),updatedAt:now("updated_at"),
-});
+ readSummaryEnabledAt:ts("read_summary_enabled_at"),readSummaryProcessedMonth:date("read_summary_processed_month"),
+},t=>[check("notification_preferences_read_summary_opt_in",sql`coalesce(${t.email}->>'readership','false') <> 'true' or ${t.readSummaryEnabledAt} is not null`),index("notification_preferences_read_summary_idx").on(t.readSummaryProcessedMonth,t.userId).where(sql`${t.email}->>'readership'='true'`)]);
 export const platformSettings=pgTable("platform_settings",{
+ locked:boolean("locked").notNull().default(false),
  key:text("key").primaryKey(),value:jsonb("value").$type<Record<string,unknown>|unknown[]>().notNull(),version:integer("version").notNull().default(1),
  updatedBy:uuid("updated_by").references(()=>users.id,{onDelete:"set null"}),updatedAt:now("updated_at"),
 });
@@ -805,11 +889,11 @@ export const inboxThreads=pgTable("inbox_threads",{
  source:text("source").notNull(),pageUrl:text("page_url").notNull(),name:text("name").notNull(),email:text("email").notNull(),subject:text("subject").notNull(),
  fields:jsonb("fields").$type<Record<string,unknown>>().notNull(),status:text("status").notNull().default("new"),
  assignedTo:uuid("assigned_to").references(()=>users.id,{onDelete:"set null"}),attachmentId:uuid("attachment_id").references(()=>privateFiles.id,{onDelete:"restrict"}),
- country:text("country"),ipHash:text("ip_hash"),emailHash:text("email_hash").notNull(),
- requestId:uuid("request_id").notNull().unique(),requestHash:text("request_hash").notNull(),privacyVersion:text("privacy_version").notNull(),
+ country:text("country"),region:text("region"),city:text("city"),ip:inet("ip"),ipHash:text("ip_hash"),emailHash:text("email_hash").notNull(),
+ requestId:uuid("request_id").notNull().unique(),requestHash:text("request_hash").notNull(),privacyVersion:text("privacy_version").notNull(),termsVersion:text("terms_version"),
  acknowledgementId:uuid("acknowledgement_id").references(()=>emailOutbox.id,{onDelete:"set null"}),acknowledgementState:text("acknowledgement_state").notNull().default("not_configured"),
  version:integer("version").notNull().default(1),createdAt:now("created_at"),updatedAt:now("updated_at"),
-},t=>[index("inbox_source_created_idx").on(t.source,t.createdAt,t.id),index("inbox_status_assigned_idx").on(t.status,t.assignedTo)]);
+},t=>[index("inbox_source_created_idx").on(t.source,t.createdAt,t.id),index("inbox_status_assigned_idx").on(t.status,t.assignedTo),index("inbox_ip_created_idx").on(t.ip,t.createdAt).where(sql`${t.ip} is not null`)]);
 export const inboxEntries=pgTable("inbox_entries",{
  id:uuid("id").primaryKey().defaultRandom(),threadId:uuid("thread_id").notNull().references(()=>inboxThreads.id,{onDelete:"cascade"}),
  kind:text("kind").notNull(),body:text("body").notNull(),actorId:uuid("actor_id").references(()=>users.id,{onDelete:"set null"}),actorName:text("actor_name").notNull(),
@@ -828,15 +912,15 @@ export const adSlots=pgTable("ad_slots",{
 export const adCampaigns=pgTable("ad_campaigns",{
  id:uuid("id").primaryKey().defaultRandom(),sequence:bigserial("sequence",{mode:"number"}).notNull(),number:text("number").notNull().unique(),brand:text("brand").notNull(),name:text("name").notNull(),notes:text("notes").notNull().default(""),
  contactName:text("contact_name").notNull().default(""),contactEmail:text("contact_email").notNull().default(""),enquiryId:uuid("enquiry_id").references(()=>inboxThreads.id,{onDelete:"restrict"}),
- state:text("state").notNull().default("draft"),version:integer("version").notNull().default(1),requestHash:text("request_hash").notNull(),
+ state:text("state").notNull().default("draft"),deletedAt:ts("deleted_at"),deletedBy:uuid("deleted_by").references(()=>users.id,{onDelete:"set null"}),deletedFromState:text("deleted_from_state"),purgedAt:ts("purged_at"),version:integer("version").notNull().default(1),requestHash:text("request_hash").notNull(),
  createdBy:uuid("created_by").references(()=>users.id,{onDelete:"set null"}),updatedBy:uuid("updated_by").references(()=>users.id,{onDelete:"set null"}),createdAt:now("created_at"),updatedAt:now("updated_at"),
-},t=>[index("ad_campaign_state_idx").on(t.state,t.createdAt),index("ad_campaign_enquiry_idx").on(t.enquiryId)]);
+},t=>[check('ad_campaign_state_check',sql`${t.state} in ('draft','active','paused','archived','deleted')`),check('ad_campaign_lifecycle_check',sql`(${t.state}<>'deleted' and ${t.deletedAt} is null and ${t.deletedFromState} is null and ${t.purgedAt} is null) or (${t.state}='deleted' and ${t.deletedAt} is not null and ((${t.purgedAt} is null and ${t.deletedFromState} is not null and ${t.deletedFromState} in ('draft','active','paused','archived')) or (${t.purgedAt} is not null and ${t.deletedFromState} is null)))`),index("ad_campaign_state_idx").on(t.state,t.createdAt),index("ad_campaign_enquiry_idx").on(t.enquiryId),index("ad_campaign_deleted_idx").on(t.deletedAt).where(sql`${t.deletedAt} is not null and ${t.purgedAt} is null`)]);
 export const adCreatives=pgTable("ad_creatives",{
- id:uuid("id").primaryKey().defaultRandom(),slotKey:text("slot_key").notNull().references(()=>adSlots.key,{onDelete:"restrict"}),variant:text("variant").notNull(),storageKey:text("storage_key").notNull().unique(),originalName:text("original_name").notNull(),mime:text("mime").notNull(),bytes:integer("bytes").notNull(),width:integer("width").notNull(),height:integer("height").notNull(),frames:integer("frames").notNull().default(1),durationMs:integer("duration_ms").notNull().default(0),sha256:text("sha256").notNull(),uploadedBy:uuid("uploaded_by").references(()=>users.id,{onDelete:"set null"}),createdAt:now("created_at"),
-},t=>[index("ad_creative_owner_idx").on(t.uploadedBy,t.createdAt)]);
+ id:uuid("id").primaryKey().defaultRandom(),slotKey:text("slot_key").notNull().references(()=>adSlots.key,{onDelete:"restrict"}),variant:text("variant").notNull(),storageKey:text("storage_key").notNull().unique(),originalName:text("original_name").notNull(),mime:text("mime").notNull(),bytes:integer("bytes").notNull(),width:integer("width").notNull(),height:integer("height").notNull(),frames:integer("frames").notNull().default(1),durationMs:integer("duration_ms").notNull().default(0),sha256:text("sha256").notNull(),uploadedBy:uuid("uploaded_by").references(()=>users.id,{onDelete:"set null"}),createdAt:now("created_at"),deletedAt:ts("deleted_at"),
+},t=>[index("ad_creative_owner_idx").on(t.uploadedBy,t.createdAt),index("ad_creative_pending_delete_idx").on(t.deletedAt).where(sql`${t.deletedAt} is not null`)]);
 export const adPlacements=pgTable("ad_placements",{
- id:uuid("id").primaryKey().defaultRandom(),campaignId:uuid("campaign_id").notNull().references(()=>adCampaigns.id,{onDelete:"restrict"}),slotKey:text("slot_key").notNull().references(()=>adSlots.key,{onDelete:"restrict"}),startsAt:ts("starts_at").notNull(),endsAt:ts("ends_at").notNull(),removedAt:ts("removed_at"),createdAt:now("created_at"),updatedAt:now("updated_at"),
-},t=>[index("ad_placement_slot_window_idx").on(t.slotKey,t.startsAt,t.endsAt),index("ad_placement_campaign_idx").on(t.campaignId)]);
+ id:uuid("id").primaryKey().defaultRandom(),campaignId:uuid("campaign_id").notNull().references(()=>adCampaigns.id,{onDelete:"restrict"}),slotKey:text("slot_key").notNull().references(()=>adSlots.key,{onDelete:"restrict"}),topicScope:text("topic_scope").notNull().default("all"),topicSlugs:text("topic_slugs").array().notNull().default([]),subtopicPaths:text("subtopic_paths").array().notNull().default([]),startsAt:ts("starts_at").notNull(),endsAt:ts("ends_at").notNull(),removedAt:ts("removed_at"),createdAt:now("created_at"),updatedAt:now("updated_at"),
+},t=>[index("ad_placement_slot_window_idx").on(t.slotKey,t.startsAt,t.endsAt),index("ad_placement_campaign_idx").on(t.campaignId),check("ad_placement_topic_scope_check",sql`${t.topicScope} in ('all','selected') and ((${t.topicScope}='all' and cardinality(${t.topicSlugs})=0 and cardinality(${t.subtopicPaths})=0) or (${t.topicScope}='selected' and cardinality(${t.topicSlugs})+cardinality(${t.subtopicPaths})>0))`)]);
 export const adPlacementSlides=pgTable("ad_placement_slides",{
  id:uuid("id").primaryKey().defaultRandom(),placementId:uuid("placement_id").notNull().references(()=>adPlacements.id,{onDelete:"restrict"}),position:integer("position").notNull(),desktopId:uuid("desktop_id").notNull().references(()=>adCreatives.id,{onDelete:"restrict"}),mobileId:uuid("mobile_id").references(()=>adCreatives.id,{onDelete:"restrict"}),alt:text("alt").notNull(),url:text("url").notNull().default(""),newTab:boolean("new_tab").notNull().default(true),removedAt:ts("removed_at"),
 },t=>[index("ad_slide_placement_idx").on(t.placementId,t.position)]);
@@ -900,10 +984,10 @@ export const videoSync=pgTable("video_sync",{
  channelId:text("channel_id").primaryKey(),attemptedAt:ts("attempted_at"),succeededAt:ts("succeeded_at"),status:text("status").notNull().default("never"),error:text("error"),videoCount:integer("video_count").notNull().default(0),
 });
 
-/** Fixed-template page content; drafts never substitute for published content. */
+/** Versioned fixed and custom page content; drafts never substitute for published content. */
 export const sitePages=pgTable("site_pages",{
- key:text("key").primaryKey(),version:integer("version").notNull().default(1),draft:jsonb("draft").$type<import('@psf/site-content').PageDocument>(),published:jsonb("published").$type<import('@psf/site-content').PageDocument>(),updatedAt:now("updated_at"),updatedBy:uuid("updated_by").references(()=>users.id,{onDelete:"set null"}),publishedAt:ts("published_at"),publishedBy:uuid("published_by").references(()=>users.id,{onDelete:"set null"}),
-});
+ key:text("key").primaryKey(),isActive:boolean("is_active").notNull().default(true),deletedAt:ts("deleted_at"),deletedBy:uuid("deleted_by").references(()=>users.id,{onDelete:"set null"}),deletedFromActive:boolean("deleted_from_active"),purgedAt:ts("purged_at"),version:integer("version").notNull().default(1),draft:jsonb("draft").$type<import('@psf/site-content').PageDocument>(),published:jsonb("published").$type<import('@psf/site-content').PageDocument>(),updatedAt:now("updated_at"),updatedBy:uuid("updated_by").references(()=>users.id,{onDelete:"set null"}),publishedAt:ts("published_at"),publishedBy:uuid("published_by").references(()=>users.id,{onDelete:"set null"}),
+},t=>[uniqueIndex("custom_page_path_idx").on(sql`regexp_replace(${t.key}, '^custom-(policy|sections)..', '')`).where(sql`${t.key} ~ '^custom-'`),check("custom_page_lifecycle_ck",sql`(${t.deletedAt} is null or ${t.isActive}=false) and (${t.purgedAt} is null or (${t.deletedAt} is not null and ${t.draft} is null and ${t.published} is null))`)]);
 export const sitePageRevisions=pgTable("site_page_revisions",{
  id:uuid("id").primaryKey().defaultRandom(),pageKey:text("page_key").notNull().references(()=>sitePages.key,{onDelete:"restrict"}),version:integer("version").notNull(),content:jsonb("content").$type<import('@psf/site-content').PageDocument>().notNull(),changedFields:text("changed_fields").array().notNull(),reason:text("reason").notNull(),createdAt:now("created_at"),createdBy:uuid("created_by").references(()=>users.id,{onDelete:"set null"}),policyReviewed:boolean("policy_reviewed").notNull().default(false),
 },t=>[uniqueIndex("site_page_revision_version_idx").on(t.pageKey,t.version)]);
@@ -978,3 +1062,79 @@ export const backgroundJobs=pgTable('background_jobs',{
  key:text('key').primaryKey(),startedAt:ts('started_at'),heartbeatAt:ts('heartbeat_at'),finishedAt:ts('finished_at'),succeededAt:ts('succeeded_at'),
  running:boolean('running').notNull().default(false),consecutiveFailures:integer('consecutive_failures').notNull().default(0),attempts:integer('attempts').notNull().default(0),durationMs:integer('duration_ms'),failureCode:text('failure_code'),
 });
+
+
+/* -------------------------------------------- photographer gallery, additive */
+export const galleryReferenceSeq=pgSequence('gallery_reference_seq');
+export const galleryPhotos=pgTable('gallery_photos',{
+ id:uuid('id').primaryKey(),
+ reference:text('reference').notNull().unique().default(sql`'GAL-' || to_char(now() at time zone 'Asia/Karachi','YYYY') || '-' || lpad(nextval('gallery_reference_seq')::text,5,'0')`),
+ ownerId:uuid('owner_id').notNull().references(()=>users.id,{onDelete:'restrict'}),
+ categoryId:uuid('category_id').notNull().references(()=>taxonomyCategories.id,{onDelete:'restrict'}),
+ title:text('title').notNull(),slug:text('slug').notNull().unique(),caption:text('caption').notNull().default(''),
+ location:text('location').notNull().default(''),takenOn:date('taken_on'),tags:text('tags').array().notNull().default(sql`'{}'::text[]`),
+ alt:text('alt').notNull(),metaTitle:text('meta_title').notNull().default(''),metaDescription:text('meta_description').notNull().default(''),
+ width:integer('width').notNull(),height:integer('height').notNull(),originalBytes:integer('original_bytes').notNull(),sha256:text('sha256').notNull(),perceptualHash:text('perceptual_hash').notNull(),
+ camera:jsonb('camera').$type<Record<string,string|number>>().notNull().default({}),
+ status:text('status').notNull().default('draft'),active:boolean('active').notNull().default(true),version:integer('version').notNull().default(1),
+ declarations:jsonb('declarations').$type<Record<string,string>>().notNull().default({}),submissionContext:jsonb('submission_context').$type<SecurityContext>(),
+ submittedAt:ts('submitted_at'),decidedAt:ts('decided_at'),decidedBy:uuid('decided_by').references(()=>users.id,{onDelete:'set null'}),
+ approvedVersion:integer('approved_version'),publishedAt:ts('published_at'),creditName:text('credit_name'),lastNote:text('last_note').notNull().default(''),
+ publishAttempts:integer('publish_attempts').notNull().default(0),nextPublishAt:now('next_publish_at'),lastError:text('last_error'),
+ deactivatedAt:ts('deactivated_at'),deactivatedBy:uuid('deactivated_by').references(()=>users.id,{onDelete:'set null'}),
+ deletedAt:ts('deleted_at'),deletedBy:uuid('deleted_by').references(()=>users.id,{onDelete:'set null'}),
+ featuredHome:boolean('featured_home').notNull().default(false),
+ allowDownload:boolean('allow_download').notNull().default(true),views:bigint('views',{mode:'number'}).notNull().default(0),downloads:bigint('downloads',{mode:'number'}).notNull().default(0),
+ createdAt:now('created_at'),updatedAt:now('updated_at'),
+},t=>[
+ index('gallery_public_list_idx').on(t.status,t.active,t.publishedAt,t.id),index('gallery_owner_list_idx').on(t.ownerId,t.createdAt,t.id),index('gallery_category_list_idx').on(t.categoryId,t.status,t.publishedAt),
+ uniqueIndex('gallery_live_owner_hash_idx').on(t.ownerId,t.sha256).where(sql`${t.status} not in ('withdrawn','rejected') and ${t.deletedAt} is null`),
+ check('gallery_photo_status_check',sql`${t.status} in ('draft','pending_review','changes_requested','approved','published','pending_reactivation','rejected','withdrawn','unpublished','removed_ban')`),
+ check('gallery_photo_size_check',sql`${t.originalBytes}>0 and ${t.originalBytes}<=10485760 and ${t.width}>0 and ${t.height}>0`),
+]);
+export const galleryFiles=pgTable('gallery_files',{
+ id:uuid('id').primaryKey().defaultRandom(),photoId:uuid('photo_id').notNull().references(()=>galleryPhotos.id,{onDelete:'cascade'}),
+ variant:text('variant').notNull(),format:text('format').notNull(),storageKey:text('storage_key').notNull().unique(),
+ isPublic:boolean('is_public').notNull().default(false),width:integer('width').notNull(),height:integer('height').notNull(),bytes:integer('bytes').notNull(),sha256:text('sha256').notNull(),
+ createdAt:now('created_at'),
+},t=>[uniqueIndex('gallery_file_variant_idx').on(t.photoId,t.variant,t.format),check('gallery_original_private_check',sql`${t.variant}<>'original' or ${t.isPublic}=false`),check('gallery_file_variant_check',sql`${t.variant} in ('original','display_2048','thumb_1200','thumb_800','thumb_400')`)]);
+export const galleryMonthlyQuota=pgTable('gallery_monthly_quota',{
+ userId:uuid('user_id').notNull().references(()=>users.id,{onDelete:'restrict'}),month:text('month').notNull(),used:integer('used').notNull().default(0),updatedAt:now('updated_at'),
+},t=>[primaryKey({columns:[t.userId,t.month]}),check('gallery_quota_month_check',sql`${t.month} ~ '^[0-9]{4}-[0-9]{2}$'`),check('gallery_quota_used_check',sql`${t.used}>=0`)]);
+export const galleryReviews=pgTable('gallery_reviews',{
+ id:uuid('id').primaryKey().defaultRandom(),photoId:uuid('photo_id').notNull().references(()=>galleryPhotos.id,{onDelete:'cascade'}),
+ actorId:uuid('actor_id').references(()=>users.id,{onDelete:'set null'}),action:text('action').notNull(),note:text('note').notNull().default(''),reasonCode:text('reason_code'),
+ version:integer('version').notNull(),changes:jsonb('changes').$type<Record<string,unknown>>().notNull().default({}),createdAt:now('created_at'),
+},t=>[index('gallery_reviews_photo_idx').on(t.photoId,t.createdAt,t.id)]);
+export const galleryStatsDaily=pgTable('gallery_stats_daily',{
+ photoId:uuid('photo_id').notNull().references(()=>galleryPhotos.id,{onDelete:'cascade'}),day:date('day').notNull(),views:integer('views').notNull().default(0),downloads:integer('downloads').notNull().default(0),
+},t=>[primaryKey({columns:[t.photoId,t.day]})]);
+/** Daily salted one-way visitor keys; no cookie, raw IP or account identifier. */
+export const galleryCounterDedupe=pgTable('gallery_counter_dedupe',{
+ photoId:uuid('photo_id').notNull().references(()=>galleryPhotos.id,{onDelete:'cascade'}),day:date('day').notNull(),event:text('event').notNull(),visitorHash:text('visitor_hash').notNull(),createdAt:now('created_at'),
+},t=>[primaryKey({columns:[t.photoId,t.day,t.event,t.visitorHash]}),index('gallery_counter_expiry_idx').on(t.createdAt)]);
+/** Files queued atomically by an authorised hard deletion; cleanup can retry safely. */
+export const galleryFileGarbage=pgTable('gallery_file_garbage',{
+ storageKey:text('storage_key').primaryKey(),createdAt:now('created_at'),attempts:integer('attempts').notNull().default(0),
+});
+
+/* ------------------- managed, write-only provider credentials (November) */
+export const providerIntegrations=pgTable('provider_integrations',{
+ id:uuid('id').primaryKey().defaultRandom(),kind:text('kind').notNull().unique(),config:jsonb('config').$type<Record<string,string>>().notNull().default({}),
+ secretCipher:text('secret_cipher'),connected:boolean('connected').notNull().default(false),version:integer('version').notNull().default(1),
+ verification:text('verification').notNull().default('not_tested'),lastTestedAt:ts('last_tested_at'),lastError:text('last_error'),
+ updatedBy:uuid('updated_by').references(()=>users.id,{onDelete:'set null'}),createdAt:now('created_at'),updatedAt:now('updated_at'),
+},t=>[check('provider_integration_kind',sql`${t.kind} in ('YOUTUBE','GOOGLE_ANALYTICS','CLOUDFLARE','NEWSLETTER')`),check('provider_integration_version',sql`${t.version}>0`),check('provider_integration_verification',sql`${t.verification} in ('not_tested','configuration_valid','credentials_verified','failed')`)]);
+
+/** Private bounded XLSX jobs. Neither requester cookies nor a reusable credential are stored. */
+export const adminExportJobs=pgTable('admin_export_jobs',{
+ id:uuid('id').primaryKey(),kind:text('kind').notNull(),requestedBy:uuid('requested_by').notNull().references(()=>users.id,{onDelete:'restrict'}),
+ sessionId:uuid('session_id').references(()=>sessions.id,{onDelete:'set null'}),identityRevision:text('identity_revision').notNull(),requestDigest:text('request_digest').notNull(),requestCipher:text('request_cipher'),
+ state:text('state').notNull().default('queued'),startedAt:ts('started_at'),readyAt:ts('ready_at'),expiresAt:ts('expires_at'),rowCount:integer('row_count'),fileBytes:integer('file_bytes'),payloadCipher:text('payload_cipher'),error:text('error'),
+ createdAt:now('created_at'),updatedAt:now('updated_at'),
+},t=>[index('admin_export_owner_created_idx').on(t.requestedBy,t.createdAt),index('admin_export_state_created_idx').on(t.state,t.createdAt),
+ check('admin_export_kind',sql`${t.kind} in ('USERS','ACTIVITY_LOGS')`),check('admin_export_state',sql`${t.state} in ('queued','running','ready','failed','cancelled','expired')`),
+ check('admin_export_row_limit',sql`${t.rowCount} is null or (${t.rowCount}>=0 and ${t.rowCount}<=10000)`),
+ check('admin_export_byte_limit',sql`${t.fileBytes} is null or (${t.fileBytes}>0 and ${t.fileBytes}<=33554432)`),
+ check('admin_export_ready_private',sql`${t.state}<>'ready' or (${t.payloadCipher} is not null and ${t.readyAt} is not null and ${t.expiresAt}>${t.readyAt} and ${t.rowCount} is not null and ${t.fileBytes} is not null)`),
+]);

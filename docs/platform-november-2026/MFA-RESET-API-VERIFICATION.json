@@ -1,0 +1,22 @@
+{
+  "observedAt": "2026-11-04T18:50:30.328Z",
+  "passed": true,
+  "checks": 265,
+  "authority": "Actual optimized isolated staff MFA recovery HTTP, current permission/rank/version/role-lock checks, fresh acting-admin password/TOTP, real mandatory local SMTP and exact disposable cleanup",
+  "verified": [
+    "Anonymous/reader/unenrolled-staff/self/rank/CSRF/strict-input guards",
+    "No reset using only a previous signed-in session, recovery code, wrong password/code or stale target review",
+    "One-winner confirmation consumes the acting administrator fresh code; replay against a different target is denied",
+    "Target password/roles/status preserved; factor/recovery/pending setups/links/action proofs/trust/sessions invalidated",
+    "Mandatory one-notice local SMTP and retained audit contain no credentials",
+    "Old target sessions/setup/reset links denied; password login must enrol MFA before workspace access",
+    "Actor permissions rechecked after waiting; exact existing421/articles/cards/identities/profiles/roles unchanged"
+  ],
+  "limits": [
+    "Disposable actors only; no real credential is reset. Native final credential reset, all role/device/assistive/provider/current-source CI/staging/production acceptance are separate."
+  ],
+  "ownedFixturesCleaned": true,
+  "productionChanged": false,
+  "stagingChanged": false,
+  "indexing": false
+}

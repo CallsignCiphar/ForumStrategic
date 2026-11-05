@@ -1,0 +1,30 @@
+{
+  "authority": "Actual isolated HTTP signup/OTP/permissions/scanner workers with disposable accounts",
+  "observedAt": "2026-11-04T04:49:19.754Z",
+  "environment": "separate-loopback-QA",
+  "passed": true,
+  "checks": 196,
+  "pollRequests": 23,
+  "verified": [
+    "No user before OTP; one-use OTP, neutral signup and no permission self-grant",
+    "Independent/institutional writers and optional designation; no new writing sample",
+    "Photographer social platform/domain/bounds/declarations and four server acceptance times",
+    "Current-version staff review, return/resubmit, staff-only role grant and previous-role revocation guard",
+    "Required owner-bound scanned private 5MB research ID and decision retention",
+    "Enrolled/graduate/professional field rules and no new ORCID",
+    "Legacy application fields retained; research-off guards",
+    "421 archive rows and all existing ID-card records unchanged"
+  ],
+  "limits": [
+    "Native/source signup visuals, full permission matrix, optimized builds, exact-head CI and staging still pending"
+  ],
+  "productionChanged": false,
+  "stagingChanged": false,
+  "serverMode": "development; owned loopback QA with local mail only; optimized unconfigured-provider refusal verified separately",
+  "nativeFollowupEvidence": [
+    "SIGNUP-UI-NATIVE-VERIFICATION.json",
+    "SIGNUP-DATA-VERIFICATION.json",
+    "SIGNUP-PRODUCTION-GUARD-VERIFICATION.json",
+    "APPLICATION-INFO-NATIVE-VERIFICATION.json"
+  ]
+}

@@ -1,0 +1,2 @@
+import {api} from '@/server/route';import {body,ok} from '@/server/http';import {requireUser,clearCookie} from '@/server/session';import {limit} from '@/server/rate-limit';import {SelfDeactivation,deactivateOwnAccount} from '@/server/account-lifecycle';
+export const POST=api(async req=>{const user=await requireUser(req,'account.self');await limit('self-deactivate:'+user.id,5,3600);return ok(await deactivateOwnAccount(req,user,await body(req,SelfDeactivation)),{headers:{'Set-Cookie':clearCookie()}});});

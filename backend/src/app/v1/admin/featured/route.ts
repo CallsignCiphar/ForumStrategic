@@ -1,9 +1,10 @@
+import {featuredGallery} from '@/server/gallery-featured';
 import { z } from "zod";
 import { api } from "@/server/route";
 import { requireUser } from "@/server/session";
 import { body,ok } from "@/server/http";
 import { PlacementInput,featuredOverview,featuredCandidates,previewPlacement,savePlacement,removePlacement } from "@/server/featured";
-export const GET=api(async req=>{const u=await requireUser(req,"featured.manage"),p=new URL(req.url).searchParams;return ok(p.get("candidates")==="true"?await featuredCandidates(u,p.get("slot")||"",p.get("q")||"",p.get("selected")||undefined):await featuredOverview(u,p.get("slot")||undefined));});
+export const GET=api(async req=>{const u=await requireUser(req,"featured.manage"),p=new URL(req.url).searchParams;if(p.get("gallery")==="true")return ok({gallery:await featuredGallery(u,p.get("q")||"")});if(p.get("candidates")==="true")return ok(await featuredCandidates(u,p.get("slot")||"",p.get("q")||"",p.get("selected")||undefined));return ok({...await featuredOverview(u,p.get("slot")||undefined),gallery:await featuredGallery(u)});});
 const Input=z.discriminatedUnion("action",[
  PlacementInput.extend({action:z.literal("preview"),id:z.uuid().optional()}),
  PlacementInput.extend({action:z.literal("save"),id:z.uuid().optional(),version:z.number().int().positive().optional()}),

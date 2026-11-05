@@ -1,0 +1,5 @@
+import {JsonLd} from '@/components/JsonLd';import {graph,breadcrumbSchema} from '@/lib/schema';import {siteUrl} from '@/lib/site';import {pageTemplate} from '@psf/site-content';
+import {cache} from 'react';import {customPageSnapshot} from '@/lib/cms-public';import {pageMetadata} from '@/lib/page-content';import {CustomCMSPage} from '@/components/info/CustomCMSPage';
+const load=cache(customPageSnapshot);export const dynamic='force-dynamic';
+export async function generateMetadata({params}:{params:Promise<{slug:string}>}){const {slug}=await params,page=await load(slug);return pageMetadata(page.key);}
+export default async function Page({params}:{params:Promise<{slug:string}>}){const {slug}=await params,page=await load(slug),path=pageTemplate(page.key)!.path,title=String(page.content.fields.title);return <><CustomCMSPage page={page}/>{!page.preview&&<JsonLd data={graph({'@type':'WebPage',url:siteUrl(path),name:title,description:page.content.seo.description,dateModified:page.publishedAt||undefined},breadcrumbSchema([{name:'Home',href:'/'},{name:title,href:path}]))}/>}</>;}

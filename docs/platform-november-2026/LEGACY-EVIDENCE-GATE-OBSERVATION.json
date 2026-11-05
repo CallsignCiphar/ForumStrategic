@@ -1,0 +1,21 @@
+{
+  "observedAt": "2026-11-04T23:02:23.833226+00:00",
+  "passed": true,
+  "authority": "Actual existing CI evidence-test entry12/12, including seven tamper cases; full current unit/evidence suite79/79",
+  "scope": "Historical integrity plus mandatory current-generation source/claim consistency; no functional/runtime/release acceptance inference",
+  "historicalFiles": 534,
+  "runtimeSourceFiles": 1255,
+  "inheritedCurrentPaths": 531,
+  "snapshot": "30c22a78727f15e57cc824279434dea3f77b859d",
+  "originalReceiptByteIdentical": true,
+  "priorFailure": {
+    "observedAt": "2026-11-04T22:04:37.728113+00:00",
+    "passed": false,
+    "firstMismatch": "backend/contracts/src/index.ts",
+    "reason": "November changes do not match the earlier v1 source hash. Current-source review and evidence reconciliation remain unfinished; old hashes/acceptance were not relabelled or bypassed."
+  },
+  "review": "Independent read-only review corrected missing inherited bindings and CI test wiring; second review found no remaining material issue in the evidence change.",
+  "productionChanged": false,
+  "stagingChanged": false,
+  "indexing": false
+}

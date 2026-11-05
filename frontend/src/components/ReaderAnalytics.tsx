@@ -3,6 +3,7 @@ import {useEffect,useRef} from 'react';
 import {usePathname,useSearchParams} from 'next/navigation';
 import {useConsent} from './CookieConsent';
 import {browserConsent} from '@/lib/consent';
+import {newsroomClickValue} from '@/lib/newsroom-click';
 import {subscribeReaderEvents,type ReaderInteraction,type ReaderEvent} from '@/lib/reader-events';
 
 type Event={id:string;kind:ReaderInteraction|'engagement';duration:number;scrollDepth:number;value:string;resultCount?:number;targetPath?:string};
@@ -29,11 +30,12 @@ export function ReaderAnalytics({initialViewId,initialPath}:{initialViewId:strin
   const enqueue=(event:Event)=>{if(!permitted())return;pending.push(event);if(pending.length>50)pending=pending.slice(-50);void flush();};
   const onScroll=()=>{sample();const distance=document.documentElement.scrollHeight-window.innerHeight;if(distance<=0)return;const next=Math.min(100,Math.floor(Math.max(0,window.scrollY)/distance*4)*25);if(next>depth){depth=next;enqueue(engagement());}};
   const custom=(data:ReaderEvent)=>{if(!data||typeof data.kind!=='string'||typeof data.value!=='string'||data.value.length>120)return;sample();enqueue({...engagement(),kind:data.kind,value:data.value,...typeof data.targetPath==='string'?{targetPath:data.targetPath}:{},...Number.isSafeInteger(data.resultCount)?{resultCount:data.resultCount}:{}});};
+  const newsroomClick=(event:MouseEvent)=>{if(event.button!==0||!(event.target instanceof Element))return;const anchor=event.target.closest<HTMLAnchorElement>('a[data-newsroom-slug]');if(!anchor)return;const value=newsroomClickValue(anchor.href,anchor.dataset.newsroomSlug||'',location.origin,pathname);if(value)custom({kind:'ticker_click',value});};
   const final=()=>{sample();if(!token||!permitted())return;const events=[...pending.slice(-9),engagement()];try{navigator.sendBeacon(endpoint+'events',new Blob([JSON.stringify({token,events})],{type:'application/json'}));}catch{}};
   const visibility=()=>{last=performance.now();if(document.visibilityState==='hidden')final();else if(!token&&retries<4)void load();};
   let ticks=0;const interval=window.setInterval(()=>{sample();if(!permitted()){pending=[];token=null;controller.abort();return;}ticks++;if(!token&&retries<4&&ticks%5===0)void load();if(Math.floor(seconds)===10||ticks%30===0)enqueue(engagement());},1000);
-  window.addEventListener('scroll',onScroll,{passive:true});const unsubscribe=subscribeReaderEvents(pathname+'?'+query,record.chosenAt,custom);window.addEventListener('pagehide',final);document.addEventListener('visibilitychange',visibility);void load();
-  return()=>{final();stopped=true;controller.abort();pending=[];window.clearInterval(interval);window.removeEventListener('scroll',onScroll);unsubscribe();window.removeEventListener('pagehide',final);document.removeEventListener('visibilitychange',visibility);};
+  document.addEventListener('click',newsroomClick,true);window.addEventListener('scroll',onScroll,{passive:true});const unsubscribe=subscribeReaderEvents(pathname+'?'+query,record.chosenAt,custom);window.addEventListener('pagehide',final);document.addEventListener('visibilitychange',visibility);void load();
+  return()=>{final();stopped=true;controller.abort();pending=[];window.clearInterval(interval);document.removeEventListener('click',newsroomClick,true);window.removeEventListener('scroll',onScroll);unsubscribe();window.removeEventListener('pagehide',final);document.removeEventListener('visibilitychange',visibility);};
  },[pathname,query,ready,record?.analytics,record?.chosenAt,initialPath,initialViewId]);
  return null;
 }

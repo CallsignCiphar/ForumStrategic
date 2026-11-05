@@ -381,8 +381,8 @@ export const ADDITIONAL_PAGE_TEMPLATES:PageTemplate[]=[
             "body": "An editor checks the submission’s fit with PSF’s scope, originality, completeness and research standards. A submission may be returned for clarification or declined before external review."
           },
           {
-            "title": "Double-blind assessment",
-            "body": "Prepare a manuscript without names, affiliations, acknowledgements or identifying document metadata. Reviewer access excludes the author profile and cover note. Authors receive feedback without reviewer identities.\n\nPSF currently requires at least two completed reviews for research papers, policy briefs and Emerging Scholars submissions before an editorial recommendation. Reviewers must disclose conflicts and treat the manuscript as confidential."
+            "title": "Academic and PSF assessment",
+            "body": "New submissions are assessed by one academic reviewer and one PSF reviewer. Assigned reviewers can see author names and institutions, but cannot read private cover notes, ethics letters or identity documents. Authors receive feedback under reviewer-slot labels and never receive reviewer identities.\n\nEarlier manuscripts retain their recorded confidentiality rules, including double-blind assessment where applicable. Reviewers must disclose conflicts and treat every manuscript as confidential."
           },
           {
             "title": "Decisions and revisions",
@@ -520,7 +520,7 @@ export const ADDITIONAL_PAGE_TEMPLATES:PageTemplate[]=[
           },
           {
             "title": "Review and publication",
-            "body": "Submissions undergo editorial screening, double-blind peer review and separate final editorial approval. Acceptance is not guaranteed. Read [how peer review works](/research/peer-review) for the full process.\n\nYou retain copyright and grant PSF the publication rights described in the [Contributor Agreement](/contributor-agreement)."
+            "body": "New research submissions undergo editorial screening, academic and PSF peer review and separate final editorial approval. Assigned reviewers can see author names and institutions; authors receive no reviewer identities. Earlier manuscripts retain their recorded confidentiality rules. Acceptance is not guaranteed. Read [how peer review works](/research/peer-review) for the full process.\n\nYou retain copyright and grant PSF the publication rights described in the [Contributor Agreement](/contributor-agreement)."
           }
         ],
         "primary": {
@@ -537,7 +537,7 @@ export const ADDITIONAL_PAGE_TEMPLATES:PageTemplate[]=[
   {
     "key": "publish-with-us",
     "name": "Publish with us",
-    "path": "/publish-with-us",
+    "path": "/write-for-psf",
     "sections": [
       {
         "key": "hero",
@@ -761,7 +761,7 @@ export const ADDITIONAL_PAGE_TEMPLATES:PageTemplate[]=[
         ],
         "primary": {
           "label": "Contribute research or analysis",
-          "href": "/publish-with-us"
+          "href": "/write-for-psf"
         },
         "secondary": {
           "label": "Editorial standards",
@@ -893,7 +893,7 @@ export const ADDITIONAL_PAGE_TEMPLATES:PageTemplate[]=[
             "body": "Apply as a researcher to submit your work for review.",
             "action": {
               "label": "Research guidance",
-              "href": "/publish-with-us"
+              "href": "/write-for-psf"
             }
           },
           {
@@ -1144,44 +1144,44 @@ export const ADDITIONAL_PAGE_TEMPLATES:PageTemplate[]=[
         "shareImage": null
       },
       "fields": {
-        "eyebrow": "",
-        "title": "Reach Pakistan’s defence and policy audience.",
+        "eyebrow": "Advertise with us",
+        "title": "Reach Pakistan’s defence and policy audience",
         "accent": "",
-        "lede": "Place your brand alongside focused analysis of defence, geopolitics and public policy.",
+        "lede": "The general public, officials, officers, analysts, students and journalists read Pakistan Strategic Forum. Advertising is clearly labelled and kept apart from editorial decisions.",
         "enquire": {
           "label": "Enquire now",
           "href": "#message"
         },
         "showAudience": true,
-        "audienceTitle": "Who reads PSF",
+        "audienceTitle": "Who reads us",
         "audience": [
           {
-            "title": "Policy professionals",
-            "body": "Officials, advisers and policy researchers following developments in Pakistan and the region."
+            "title": "The people of Pakistan",
+            "body": "Citizens who want defence and geopolitics explained in plain language."
           },
           {
-            "title": "Defence industry",
-            "body": "Professionals seeking analysis of security, capabilities and regional affairs."
+            "title": "Decision makers",
+            "body": "Analysis for government, armed forces and diplomatic readers."
           },
           {
-            "title": "Academia",
-            "body": "Researchers, students and institutions studying strategy and public policy."
+            "title": "Analysts and academics",
+            "body": "Universities, think tanks and research centres studying strategy and public policy."
           },
           {
-            "title": "Informed public",
-            "body": "Readers who want context and evidence behind the headlines."
+            "title": "Pakistan and abroad",
+            "body": "Context and evidence for readers in Pakistan and people following the region worldwide."
           }
         ],
         "placementsTitle": "Placements",
         "formatsTitle": "Formats and policies",
-        "formatsBody": "JPG, PNG, WebP and GIF creatives are accepted in the specified dimensions, including images at twice those dimensions. Files must be no larger than 300 KB, or 400 KB per carousel slide. Animated GIFs must run for no more than 15 seconds and must not flash more than three times per second.\n\nWe do not accept political advertising, weapons sales to private individuals, gambling promotions or unverified claims.",
+        "formatsBody": "JPG, PNG, WebP and GIF creatives are accepted in the specified dimensions, including images at twice those dimensions. Files must be no larger than 300 KB, or 400 KB per carousel slide. Animated GIFs must run for no more than 15 seconds and must not flash more than three times per second.\n\nWe do not accept political advertising, gambling promotions or unverified claims.",
         "independenceTitle": "Editorial independence",
         "independenceBody": "Advertising and partnerships never influence our editorial decisions. Advertising is labelled and is kept separate from editorial work.",
         "processTitle": "How it works",
         "steps": [
           {
             "title": "Enquire",
-            "body": "Tell us about your organisation, objectives and preferred placements."
+            "body": "Tell us about your organisation, objectives and any dates or placements you have in mind."
           },
           {
             "title": "Proposal",
@@ -1201,7 +1201,7 @@ export const ADDITIONAL_PAGE_TEMPLATES:PageTemplate[]=[
         "faqs": [
           {
             "title": "Can I choose a particular placement?",
-            "body": "Yes. Select your preferred placements in the enquiry form. Dates and availability are confirmed during the proposal stage."
+            "body": "Yes. Describe your preferred placements in your message. Dates and availability are confirmed during the proposal stage."
           },
           {
             "title": "Does advertising include editorial coverage?",
@@ -1461,8 +1461,8 @@ export const ADDITIONAL_PAGE_TEMPLATES:PageTemplate[]=[
             "body": "You grant PSF permission to publish your work."
           },
           {
-            "title": "Double-blind review",
-            "body": "Author and reviewer identities are withheld during review."
+            "title": "Independent peer review",
+            "body": "An academic reviewer and a PSF reviewer assess new submissions. Reviewer identities remain confidential to authors; earlier manuscripts retain their recorded confidentiality rules."
           },
           {
             "title": "Free to read",
@@ -1513,7 +1513,7 @@ export const ADDITIONAL_PAGE_TEMPLATES:PageTemplate[]=[
           },
           {
             "title": "Peer review",
-            "body": "Independent reviewers assess the anonymised manuscript."
+            "body": "An academic reviewer and a PSF reviewer assess new submissions; earlier manuscripts retain their recorded confidentiality rules."
           },
           {
             "title": "Publication",
@@ -1993,7 +1993,7 @@ export const ADDITIONAL_PAGE_TEMPLATES:PageTemplate[]=[
         },
         "showProcess": true,
         "processTitle": "Publish your research with PSF",
-        "processLede": "Submit original work for editorial assessment and double-blind peer review.",
+        "processLede": "Submit original work for editorial assessment and independent academic and PSF peer review.",
         "steps": [
           {
             "title": "Submit"
@@ -2002,7 +2002,7 @@ export const ADDITIONAL_PAGE_TEMPLATES:PageTemplate[]=[
             "title": "Screening"
           },
           {
-            "title": "Double-blind review"
+            "title": "Academic and PSF peer review"
           },
           {
             "title": "Publication"
@@ -2027,7 +2027,7 @@ export const ADDITIONAL_PAGE_TEMPLATES:PageTemplate[]=[
         "socialTitle": "PSF on social",
         "socialLink": {
           "label": "Our official channels",
-          "href": "/where-we-are"
+          "href": "/contact"
         },
         "showContribute": true,
         "writerTitle": "Write for PSF",
@@ -2185,7 +2185,7 @@ export const ADDITIONAL_PAGE_TEMPLATES:PageTemplate[]=[
           },
           {
             "label": "Publish with us",
-            "href": "/publish-with-us"
+            "href": "/write-for-psf"
           },
           {
             "label": "Videos",
@@ -2193,7 +2193,7 @@ export const ADDITIONAL_PAGE_TEMPLATES:PageTemplate[]=[
           },
           {
             "label": "Where we are",
-            "href": "/where-we-are"
+            "href": "/contact"
           },
           {
             "label": "Contact",
@@ -2358,7 +2358,7 @@ export const ADDITIONAL_PAGE_TEMPLATES:PageTemplate[]=[
               },
               {
                 "label": "Where we are",
-                "href": "/where-we-are"
+                "href": "/contact"
               },
               {
                 "label": "RSS feed",
@@ -2387,7 +2387,7 @@ export const ADDITIONAL_PAGE_TEMPLATES:PageTemplate[]=[
               },
               {
                 "label": "Publish with us",
-                "href": "/publish-with-us"
+                "href": "/write-for-psf"
               },
               {
                 "label": "Contact",

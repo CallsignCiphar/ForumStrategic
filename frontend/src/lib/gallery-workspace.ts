@@ -1,0 +1,12 @@
+export type GalleryQuota={used:number;limit:number;month:string;resetsAt:string;maxBytes:number};
+export type GalleryRecord={id:string;reference:string;ownerId:string;categoryId:string;title:string;slug:string;
+ caption:string;location:string;takenOn:string|null;tags:string[];alt:string;metaTitle:string;metaDescription:string;
+ width:number;height:number;originalBytes:number;camera:Record<string,string|number>;status:string;active:boolean;
+ version:number;declarations:Record<string,string>;submittedAt:string|null;decidedAt:string|null;publishedAt:string|null;
+ creditName:string|null;lastNote:string;lastError:string|null;deletedAt:string|null;featuredHome:boolean;
+ allowDownload:boolean;views:number;downloads:number;createdAt:string;updatedAt:string};
+export type GalleryDetail={owner:{name:string;slug:string|null}|null;nearDuplicates:{id:string;title:string;reference:string;status:string;distance:number}[];photo:GalleryRecord;history:{id:string;action:string;note:string;reasonCode:string|null;version:number;createdAt:string}[];
+ files:{variant:string;format:string;width:number;height:number;bytes:number}[];categories:{id:string;name:string;slug:string}[];originalUrl:string;quota:GalleryQuota};
+export type GalleryQueue={items:Pick<GalleryRecord,'id'|'reference'|'title'|'slug'|'status'|'active'|'version'|'views'|'downloads'|'createdAt'|'publishedAt'|'deletedAt'|'lastError'|'featuredHome'|'categoryId'>[];
+ counts:{status:string;count:number}[];views30d:number;photographers:{id:string;name:string}[];total:number;page:number;pageCount:number;quota:GalleryQuota|null;categories:{id:string;name:string}[]};
+export const GALLERY_STATUS:Record<string,string>={draft:'Draft',pending_review:'Pending review',changes_requested:'Changes requested',approved:'Queued for publication',published:'Published',pending_reactivation:'Reactivation requested',rejected:'Rejected',withdrawn:'Withdrawn',unpublished:'Unpublished',removed_ban:'Removed'};

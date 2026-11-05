@@ -1,0 +1,153 @@
+{
+  "observedAt": "2026-11-04T13:37:28.670Z",
+  "passed": true,
+  "scope": "Independent pre-0086 backup fingerprints of critical durable tables, after owned API/native fixture cleanup. Normal audit/login/session/job/rate-limit records are not asserted unchanged.",
+  "tables": [
+    {
+      "table": "posts",
+      "count": 422,
+      "allOriginalRowsUnchanged": true
+    },
+    {
+      "table": "post_authors",
+      "count": 1,
+      "allOriginalRowsUnchanged": true
+    },
+    {
+      "table": "post_revisions",
+      "count": 0,
+      "allOriginalRowsUnchanged": true
+    },
+    {
+      "table": "submissions",
+      "count": 3,
+      "allOriginalRowsUnchanged": true
+    },
+    {
+      "table": "submission_versions",
+      "count": 9,
+      "allOriginalRowsUnchanged": true
+    },
+    {
+      "table": "submission_events",
+      "count": 11,
+      "allOriginalRowsUnchanged": true
+    },
+    {
+      "table": "review_assignments",
+      "count": 0,
+      "allOriginalRowsUnchanged": true
+    },
+    {
+      "table": "profiles",
+      "count": 6,
+      "allOriginalRowsUnchanged": true
+    },
+    {
+      "table": "profile_photos",
+      "count": 0,
+      "allOriginalRowsUnchanged": true
+    },
+    {
+      "table": "platform_roles",
+      "count": 9,
+      "allOriginalRowsUnchanged": true
+    },
+    {
+      "table": "platform_role_grants",
+      "count": 1,
+      "allOriginalRowsUnchanged": true
+    },
+    {
+      "table": "user_roles",
+      "count": 2,
+      "allOriginalRowsUnchanged": true
+    },
+    {
+      "table": "blocked_emails",
+      "count": 0,
+      "allOriginalRowsUnchanged": true
+    },
+    {
+      "table": "id_cards",
+      "count": 1,
+      "allOriginalRowsUnchanged": true
+    },
+    {
+      "table": "id_card_scans",
+      "count": 0,
+      "allOriginalRowsUnchanged": true
+    },
+    {
+      "table": "id_card_scan_days",
+      "count": 0,
+      "allOriginalRowsUnchanged": true
+    },
+    {
+      "table": "gallery_photos",
+      "count": 7,
+      "allOriginalRowsUnchanged": true
+    },
+    {
+      "table": "gallery_files",
+      "count": 49,
+      "allOriginalRowsUnchanged": true
+    },
+    {
+      "table": "gallery_reviews",
+      "count": 38,
+      "allOriginalRowsUnchanged": true
+    },
+    {
+      "table": "site_pages",
+      "count": 1,
+      "allOriginalRowsUnchanged": true
+    },
+    {
+      "table": "site_page_revisions",
+      "count": 1,
+      "allOriginalRowsUnchanged": true
+    },
+    {
+      "table": "site_page_media",
+      "count": 2,
+      "allOriginalRowsUnchanged": true
+    },
+    {
+      "table": "platform_settings",
+      "count": 1,
+      "allOriginalRowsUnchanged": true
+    },
+    {
+      "table": "globe_settings",
+      "count": 0,
+      "allOriginalRowsUnchanged": true
+    },
+    {
+      "table": "globe_status_entries",
+      "count": 0,
+      "allOriginalRowsUnchanged": true
+    },
+    {
+      "table": "private_files",
+      "count": 1,
+      "allOriginalRowsUnchanged": true
+    },
+    {
+      "table": "application_info_requests",
+      "count": 0,
+      "allOriginalRowsUnchanged": true
+    },
+    {
+      "table": "contributor_applications",
+      "count": 3,
+      "allOriginalRowsUnchanged": true
+    }
+  ],
+  "archiveCount": 421,
+  "backupCatalogueValidated": true,
+  "backupSha256": "c986c9438dcc8233079bf3a4eb75278debcc98fca1b5dc2170a59d62d7e76f1c",
+  "productionChanged": false,
+  "stagingChanged": false,
+  "indexing": false
+}

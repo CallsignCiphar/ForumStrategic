@@ -2,7 +2,7 @@ import {and,eq,sql} from 'drizzle-orm';
 import type {PublicBrowseItem} from '@psf/contracts';
 import {db,schema} from '@/db/client';
 import {toSummary,slugify} from '@/lib/content';
-import {normalize,tokenize} from '@/lib/search';
+import {tokenize,searchIndexText} from '@/lib/search';
 import {currentPublicArticles} from './public-visibility';
 import {taxonomySnapshot} from './taxonomy';
 import {tagSnapshot,tagKey} from './taxonomy-tags';
@@ -26,7 +26,7 @@ async function documents():Promise<Document[]>{
  const ids=new Map(posts.map(p=>[p.slug,p.id])),countries=new Map<string,{code:string;name:string}[]>(),out:Document[]=[],authors=new Map<string,{name:string;count:number}>();
  for(const g of geo){if(!g.code||!g.name)continue;const key=g.link.contentKind+':'+g.link.contentSlug,values=countries.get(key)||[];if(!values.some(c=>c.code===g.code))values.push({code:g.code,name:g.name});countries.set(key,values);}
  for(const a of articles){
-  const kind=a.publicationKind||(a.format==='Report'?'report':'article'),key=kind+':'+a.slug,summary=toSummary(a),publication=a.publication,label=publication?.type||a.format;
+  const kind=a.publicationKind||(a.format==='Report'?'report':'article'),key=kind+':'+a.slug,summary=toSummary(a),publication=a.publication,label=kind==='article'?taxonomy.labelName(publication?.type||a.format):publication?.type||a.format;
   const byline=publication?.authors.length?publication.authors.map(p=>({name:p.name,slug:p.profileSlug||slugify(p.name)})):[a.author];
   const item:PublicBrowseItem={kind,article:summary,...kind==='research'?{research:{...summary,researchType:label,abstract:publication?.abstract||a.summary,receivedAt:publication?.receivedAt||null,acceptedAt:publication?.acceptedAt||null,reviewerCount:publication?.reviewerCount||0}}:{}};
   const category=publication?.category?taxonomy.canonical(publication.category.id):undefined;
@@ -50,7 +50,7 @@ async function documents():Promise<Document[]>{
  for(const t of taxonomy.topics())for(const node of [t,...t.subtopics]){
   const path='/topics/'+t.slug+(node===t?'':'/'+node.slug),key='topic:'+path;out.push({...blank,key,kind:'topic',slug:path,title:node.name,summary:node.description,meta:t.name,topic:t.slug,subtopic:node===t?'':node.slug,payload:{key,title:node.name,href:path,description:node.description||t.name}});
  }
- return out.map(d=>({...d,title:normalize(d.title),summary:normalize(d.summary),meta:normalize(d.meta),body:normalize(d.body)}));
+ return out.map(d=>({...d,title:searchIndexText(d.title),summary:searchIndexText(d.summary),meta:searchIndexText(d.meta),body:searchIndexText(d.body)}));
 }
 
 let pending:Promise<void>|undefined;

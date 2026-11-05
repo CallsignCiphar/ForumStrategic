@@ -1,0 +1,125 @@
+{
+  "observedAt": "2026-11-03T17:45:42.100Z",
+  "passed": true,
+  "environment": "owned loopback QA only",
+  "migration": "0081_november_cms_pages",
+  "migrationSha256": "005e49ed5d7efcd96d830883e1fe6b57cf2056a9e899257439b19ae15bfa336e",
+  "backup": {
+    "bytes": 1665389,
+    "sha256": "535522b83f7e507f6e4e40b7363cac4df8f2379fd4ed2bfb87c3ac249c7a1c2e",
+    "private": true,
+    "catalogueValidated": true
+  },
+  "rollbackConstraintCases": 4,
+  "appliedTwice": true,
+  "protectedTables": {
+    "posts": {
+      "count": 422,
+      "originalColumnsUnchanged": true
+    },
+    "post_revisions": {
+      "count": 0,
+      "originalColumnsUnchanged": true
+    },
+    "submissions": {
+      "count": 3,
+      "originalColumnsUnchanged": true
+    },
+    "submission_versions": {
+      "count": 6,
+      "originalColumnsUnchanged": true
+    },
+    "id_cards": {
+      "count": 1,
+      "originalColumnsUnchanged": true
+    },
+    "users": {
+      "count": 7,
+      "originalColumnsUnchanged": true
+    },
+    "profiles": {
+      "count": 6,
+      "originalColumnsUnchanged": true
+    },
+    "user_roles": {
+      "count": 2,
+      "originalColumnsUnchanged": true
+    },
+    "platform_roles": {
+      "count": 9,
+      "originalColumnsUnchanged": true
+    },
+    "platform_role_grants": {
+      "count": 1,
+      "originalColumnsUnchanged": true
+    },
+    "media": {
+      "count": 25,
+      "originalColumnsUnchanged": true
+    },
+    "private_files": {
+      "count": 1,
+      "originalColumnsUnchanged": true
+    },
+    "content_locations": {
+      "count": 0,
+      "originalColumnsUnchanged": true
+    },
+    "report_numbers": {
+      "count": 19,
+      "originalColumnsUnchanged": true
+    },
+    "platform_settings": {
+      "count": 1,
+      "originalColumnsUnchanged": true
+    },
+    "taxonomy_categories": {
+      "count": 46,
+      "originalColumnsUnchanged": true
+    },
+    "taxonomy_aliases": {
+      "count": 47,
+      "originalColumnsUnchanged": true
+    },
+    "email_outbox": {
+      "count": 106,
+      "originalColumnsUnchanged": true
+    },
+    "newsletter_subscribers": {
+      "count": 0,
+      "originalColumnsUnchanged": true
+    },
+    "videos": {
+      "count": 0,
+      "originalColumnsUnchanged": true
+    },
+    "video_sync": {
+      "count": 0,
+      "originalColumnsUnchanged": true
+    },
+    "site_pages": {
+      "count": 0,
+      "originalColumnsUnchanged": true
+    },
+    "site_page_revisions": {
+      "count": 0,
+      "originalColumnsUnchanged": true
+    },
+    "site_page_media": {
+      "count": 0,
+      "originalColumnsUnchanged": true
+    }
+  },
+  "privileges": {
+    "pages": true,
+    "revision_update": false,
+    "revision_delete": false,
+    "audit_update": false,
+    "audit_delete": false
+  },
+  "productionChanged": false,
+  "stagingChanged": false,
+  "limits": [
+    "Custom-page permanent purge not implemented: automatic approval rejected the privileged deletion function. No privilege change was made."
+  ]
+}

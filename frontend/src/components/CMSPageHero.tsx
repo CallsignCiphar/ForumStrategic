@@ -1,0 +1,3 @@
+import type {ComponentProps} from 'react';import {PageHero} from './PageParts';import {sectionImage} from '@/lib/cms-public';
+/** A registry image supplements the existing hero; publication/taxonomy artwork takes precedence. */
+export async function CMSPageHero({cmsKey,...props}:ComponentProps<typeof PageHero>&{cmsKey?:string}){const path=props.crumbs.at(-1)?.href||'',root=path.split('/')[1],key=cmsKey||(root==='write-for-psf'?'guide.hero':root?root+'.hero':'');const image=!props.backgroundImage&&key?await sectionImage(key):null;return <PageHero {...props} backgroundImage={props.backgroundImage||image||undefined}/>;}

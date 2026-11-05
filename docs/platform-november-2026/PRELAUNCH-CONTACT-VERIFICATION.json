@@ -1,0 +1,90 @@
+{
+  "observedAt": "2026-11-04T23:36:31.817894+00:00",
+  "passed": true,
+  "before": {
+    "optimizedContactStatus": 500,
+    "socialStatus": 503,
+    "inboxOptionsStatus": 200,
+    "actualServerErrorPath": "/v1/social"
+  },
+  "after": {
+    "optimizedContactStatus": 200,
+    "socialStatus": 503,
+    "essentialDocumentPages": 9,
+    "browserAssertions": 24,
+    "browserWidths": [
+      375,
+      1440
+    ],
+    "launchModes": [
+      "coming_soon",
+      "open"
+    ],
+    "unhandledBrowserErrors": 0,
+    "horizontalOverflow": false
+  },
+  "preservation": {
+    "originalTables": 33,
+    "allFingerprintsUnchanged": true,
+    "disposableActorRemoved": true,
+    "exactOriginalLaunchRowRestored": true
+  },
+  "scope": "Owned local optimized render/browser regressions. The earlier disabled draft label was subsequently identified as measurement/preview conflation and is corrected in previewSeparation. No submission/provider/email or remote acceptance is inferred.",
+  "productionChanged": false,
+  "stagingChanged": false,
+  "indexing": false,
+  "metadataRouting": {
+    "observedAt": "2026-11-04T23:49:35.945211+00:00",
+    "before": {
+      "rootImageStatus": 503,
+      "contentType": "text/html",
+      "reservedCmsCreationStatus": 201,
+      "syntheticCollisionImmediatelyRemoved": true,
+      "newMetadataFileInventoryTest": "failed"
+    },
+    "after": {
+      "rootImageStatus": 200,
+      "rootImageBytes": 23773,
+      "privacyImageStatus": 200,
+      "peerReviewImageStatus": 200,
+      "contentType": "image/jpeg",
+      "reservedCmsCreationStatus": 409,
+      "essentialPages200": 14,
+      "closedApiDenials503": 4,
+      "newMetadataFileInventoryTest": "passed"
+    },
+    "preservation": {
+      "originalTables": 33,
+      "exactOriginalLaunchRestored": true,
+      "ownedActorRemoved": true,
+      "allFingerprintsUnchanged": true
+    }
+  },
+  "previewSeparation": {
+    "observedAt": "2026-11-05T00:39:00.624352+00:00",
+    "before": {
+      "publicComingSoonContactFalselyMarkedDraft": true,
+      "publicInputsDisabled": true
+    },
+    "after": {
+      "publicInputsEnabledInBothLaunchModes": true,
+      "noFalseDraftNotice": true,
+      "actualSessionBoundCmsPreviewStillDisabled": true,
+      "httpAssertions": 6,
+      "browserAssertions": 32,
+      "widths": [
+        375,
+        1440
+      ],
+      "analyticsSuppressionIndependentOfPreview": true,
+      "successMeasurementUsesExistingContextAnalyticsGate": true
+    },
+    "preservation": {
+      "originalContactAndMediaMetadataRestored": true,
+      "originalLaunchRestored": true,
+      "ownedActorRemoved": true,
+      "original33TableFingerprintsUnchanged": true
+    },
+    "scope": "Actual render/input separation and real session-bound draft-preview assertions only. Cloudflare/CSRF/rate/legal controls remain unchanged; no contact message or email sent, no positive provider acceptance claimed."
+  }
+}

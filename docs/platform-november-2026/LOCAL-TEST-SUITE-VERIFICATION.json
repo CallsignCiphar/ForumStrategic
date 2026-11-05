@@ -1,0 +1,70 @@
+{
+  "observedAt": "2026-11-04T23:02:23.833226+00:00",
+  "passed": true,
+  "authority": "Actual Node22 non-mutating tests/*.test.ts and tests/*.test.mjs with TSX loader",
+  "scope": "All current test-file unit/release contracts; standalone database/HTTP scripts and remote CI are separate",
+  "tests": 79,
+  "passedTests": 79,
+  "failedTests": 0,
+  "newAuthenticatorResponseTests": 3,
+  "productionChanged": false,
+  "stagingChanged": false,
+  "indexing": false,
+  "typeChecks": {
+    "passed": true,
+    "apps": [
+      "backend",
+      "frontend",
+      "portal",
+      "cms"
+    ],
+    "command": "tsc --noEmit --incremental false",
+    "executionPhase": "All-four earlier real tsc checks retain their dates; frontend actual tsc repeated after current reviewer-caption build. Current four-app build-source bindings verified; fresh remoteCI remains pending."
+  },
+  "credentialArtifactBoundary": {
+    "command": "python3 deploy/ci/source-boundary.py",
+    "passed": true,
+    "limits": "High-confidence source scan; not proof all secrets are absent",
+    "observedAt": "2026-11-04T22:04:21.242942+00:00"
+  },
+  "builds": "All four source bindings match; exact build observation times remain in BUILD-app receipts",
+  "payload": {
+    "checkedAt": "2026-11-04T23:18:14.409Z",
+    "passed": true,
+    "origin": "http://www.localhost:3001",
+    "checks": {
+      "articleJavaScript": {
+        "bytes": 169897,
+        "limitBytes": 170000,
+        "passed": true,
+        "legacyNomoduleExcluded": true,
+        "basis": "Document script references before interaction"
+      },
+      "globeGeometry": {
+        "bytes": 147378,
+        "limitBytes": 150000,
+        "passed": true
+      },
+      "initialHome": {
+        "geometryInlined": false,
+        "passed": true
+      }
+    },
+    "measurement": "Production HTTP resources compressed independently with gzip level9; initial modern-browser scripts. Local lab, not field INP/p75."
+  },
+  "newStaffRecoveryResponseTests": 3,
+  "newReaderLayoutTests": 8,
+  "recordedAt": "2026-11-04T22:06:54.200585+00:00",
+  "sourceEvidenceResolution": "Immutable534-file historical snapshot integrity plus mandatory whole-runtime and inherited current bindings; seven executed tamper cases; no workflow/controller or original receipt change.",
+  "additionalBoundaryRegression": "TRANSITION-BOUNDARIES-VERIFICATION.json:32 actual HTTP/record-preservation/owner-link assertions; wired into existing fresh-schema CI",
+  "publicCiRehearsal": "CI-PUBLIC-RENDER-REHEARSAL.json:21 templates/566 body checks with explicit temporary module-on and complete original-setting restoration",
+  "dependencyAudit": {
+    "observedAt": "2026-11-04T23:19:59.242629+00:00",
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "command": "pnpm audit --audit-level high"
+  }
+}

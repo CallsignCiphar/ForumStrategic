@@ -1,0 +1,2 @@
+/** Coarse location label only; no coordinates or address are inferred. */
+export function inboxLocationLabel(row:{country?:string|null;region?:string|null;city?:string|null}){let country='';if(row.country&&/^[A-Z]{2}$/.test(row.country))try{country=new Intl.DisplayNames(['en'],{type:'region'}).of(row.country)||row.country;}catch{country=row.country;}return [...new Set([row.city,row.region,country].filter((v):v is string=>!!v))].join(', ')||'Not available';}

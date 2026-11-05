@@ -1,0 +1,25 @@
+{
+  "observedAt": "2026-11-04T07:51:05.588Z",
+  "passed": true,
+  "checks": 8,
+  "anonymousPreviewStatus": 401,
+  "forgedPreviewStateStatus": 404,
+  "draftExcluded": true,
+  "indexing": false,
+  "authority": "Actual anonymous optimized HTTP requests plus the separately recorded normal-MFA/session-bound native CMS preview",
+  "positiveNativeEvidence": "CARD-PUBLIC-NATIVE-VERIFICATION.json",
+  "fixture": "One previously absent verification draft-only row; no existing stored built-in or published revision replaced",
+  "cleanup": {
+    "cleaned": true,
+    "ownedPreviouslyAbsentDraftRemoved": 1,
+    "publishedBuiltInsOrRevisionsRemoved": 0,
+    "allOriginalCmsPagesUnchanged": true,
+    "productionChanged": false,
+    "stagingChanged": false
+  },
+  "privatePreviewLinkRemoved": true,
+  "normalQaSessionSignedOut": true,
+  "newTrustedDevice": false,
+  "productionChanged": false,
+  "stagingChanged": false
+}

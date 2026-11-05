@@ -1,0 +1,23 @@
+{
+  "authority": "Real isolated HTTP API, scanned image uploads, current role/MFA/CSRF checks, PostgreSQL state and filesystem fault/retry assertions",
+  "environment": "separate-loopback-QA",
+  "observedAt": "2026-11-03T06:49:35.546Z",
+  "passed": true,
+  "checks": 163,
+  "archiveRowsUnchanged": 421,
+  "cardsUnchanged": true,
+  "productionChanged": false,
+  "stagingChanged": false,
+  "coverage": [
+    "parent/child/disjoint/all audience matching on topic and publication slots, invalid page context and gate downgrade",
+    "renames and historical aliases; older client cannot silently widen targeting",
+    "overlap checks, concurrent booking, reserved taxonomy move/merge/delete guards",
+    "soft deletion retains windows and120-day recovery; archive releases reservations",
+    "current roles, cookie Origin, stale versions, typed confirmation and fresh single-use action-bound proof",
+    "minimal audit/tombstone and no public/private resurrection",
+    "shared-file preservation, exclusive physical removal, hidden failure marker and ordinary retry"
+  ],
+  "pending": [
+    "native source fidelity, changed advertising enquiry form, optimized builds/CI/staging acceptance"
+  ]
+}

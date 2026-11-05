@@ -1,0 +1,41 @@
+{
+  "observedAt": "2026-11-04T08:02:00.978202+00:00",
+  "passed": true,
+  "authority": "Independent original row fingerprints and exact owner-role disposable fixture cleanup in the explicit isolated QA database",
+  "preserved": [
+    "All original ID-card rows/tokens/scan counters",
+    "All original posts and421 archive rows",
+    "All original stored CMS pages",
+    "Original account name/email/password hashes/password-change/MFA/status/deletion fields",
+    "Global Watch and module settings"
+  ],
+  "cleanup": {
+    "disposableCardsRemoved": 2,
+    "ownedDetailedAndDailyScanRowsRemaining": 0,
+    "previouslyAbsentDraftOnlyVerificationFixtureRemoved": 1,
+    "publishedBuiltInsOrRevisionsRemoved": 0,
+    "newUsersOrCredentialsForNativeCardFixture": 0,
+    "temporaryPreviewLinkRemoved": true,
+    "faultMode": "off",
+    "normalFrontendApiTargetRestored": "http://127.0.0.1:4000"
+  },
+  "backups": [
+    {
+      "bytes": 1753926,
+      "sha256": "24607aa5a1b76fdb3b9449d0404ff41b2b192fca9bf9c5372176c6705e2b00ed",
+      "catalogueValidated": true
+    },
+    {
+      "bytes": 1759835,
+      "sha256": "a0843fe9ca2c31d27fbfa1c6efe15fa90b70d479401cc0a53e77c92ac0a20ac9",
+      "catalogueValidated": true
+    }
+  ],
+  "backupScope": "Fresh local MVCC dumps before each owned fixture phase; catalogues validated. No new full restore or remote backup is claimed here.",
+  "limits": [
+    "Ordinary QA sign-in/sign-out/session/audit/MFA time-step operations are retained; unchanged operational counters/sessions are not claimed.",
+    "No production/staging article, card, login credential, schema, provider or configuration was changed. Built-in purge remains unavailable; this only removes a proven new unpublished test row with zero revisions."
+  ],
+  "productionChanged": false,
+  "stagingChanged": false
+}

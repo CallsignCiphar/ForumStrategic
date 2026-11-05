@@ -1,7 +1,7 @@
 import {listingMetadata,listingCanonicalPath} from '@/lib/listing-metadata';
 import type {Metadata} from 'next';
 import {JsonLd} from '@/components/JsonLd';
-import {PageHero} from '@/components/PageParts';
+import {CMSPageHero as PageHero} from '@/components/CMSPageHero';
 import {PublicBrowse} from '@/components/PublicBrowse';
 import {api} from '@/lib/api';
 import {loadBrowse,type BrowseParams} from '@/lib/public-browse';

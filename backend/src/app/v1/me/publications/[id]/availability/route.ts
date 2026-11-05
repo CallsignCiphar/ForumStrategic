@@ -1,0 +1,3 @@
+import {z} from 'zod';import {api} from '@/server/route';import {requireUser} from '@/server/session';import {body,ok} from '@/server/http';import {limit} from '@/server/rate-limit';import {AvailabilityAction,readPublicationAvailability,managePublicationAvailability} from '@/server/publication-availability';
+export const GET=api<{id:string}>(async(req,{params})=>ok(await readPublicationAvailability(await requireUser(req,'account.self'),z.uuid().parse(params.id),true)));
+export const POST=api<{id:string}>(async(req,{params})=>{const actor=await requireUser(req,'account.self');await limit('publication-availability:'+actor.id,60,900);return ok(await managePublicationAvailability(req,actor,z.uuid().parse(params.id),await body(req,AvailabilityAction),true));});

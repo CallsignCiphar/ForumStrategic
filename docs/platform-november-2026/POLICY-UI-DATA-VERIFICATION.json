@@ -1,0 +1,19 @@
+{
+  "observedAt": "2026-11-04T09:08:18.679Z",
+  "passed": true,
+  "authority": "Independent current source-byte and original PostgreSQL row fingerprints in the isolated QA database",
+  "preserved": [
+    "All policy definitions and accepted legal-version source bytes",
+    "All original stored CMS pages",
+    "All original posts/archive421",
+    "All original ID-card rows/tokens/counters",
+    "Global Watch/module settings"
+  ],
+  "sourceFiles": {
+    "frontend/src/lib/policies.ts": "74363580f446c0566df6a17274d20a758ea9745590d5f87af275f225b17a8f27",
+    "packages/site-content/src/policies.ts": "c97c70c456268c31fa8949ea40ccecb3847228f30c7b891d94c3985691c69000",
+    "backend/src/lib/legal.ts": "24a0039361cd8685681deebb0658acc1a13f9138c8286540bb74b07692e13e0f"
+  },
+  "productionChanged": false,
+  "stagingChanged": false
+}

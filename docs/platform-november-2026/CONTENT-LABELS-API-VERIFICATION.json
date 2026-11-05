@@ -1,0 +1,23 @@
+{
+  "observedAt": "2026-11-03T10:58:25.571Z",
+  "environment": "owned-loopback-QA",
+  "passed": true,
+  "checks": 115,
+  "verified": [
+    "Fourteen managed labels and real custom-label contributor/CMS creation",
+    "Reserved report/research names cannot bypass family permissions or reviews",
+    "MFA, CSRF, unauthorized, duplicate, old-name reservation and concurrent version checks",
+    "Unicode name aliases, renames/merges and live/staff/search filters",
+    "Real scanner images and independent editorial publication preserve custom labels",
+    "Frozen editions and stored original labels/dates survive taxonomy edits",
+    "Inactive labels disappear from new forms but existing publications remain readable",
+    "A retained-revision-only label cannot be deleted"
+  ],
+  "archiveCount": 421,
+  "archiveAndCardsUnchanged": true,
+  "limits": [
+    "Native source-layout and full platform/staging acceptance remain separate"
+  ],
+  "productionChanged": false,
+  "stagingChanged": false
+}

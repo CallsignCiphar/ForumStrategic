@@ -1,3 +1,5 @@
+import {ResearchModuleControl} from "@/components/workspace/ResearchModuleControl";
+import {LEGACY_ARTICLE_LABELS} from '../../../../../shared/editorial-labels';
 import {TaxonomyFilters} from '@/components/workspace/TaxonomyFilters';
 import {ContentRowActions} from '@/components/workspace/ContentRowActions';
 import {ContentTitlePreview} from '@/components/workspace/ContentTitlePreview';
@@ -11,7 +13,7 @@ import { notFound } from "next/navigation";
 import { FileText } from "lucide-react";
 import { privateApi, requireWorkspaceUser } from "@/lib/account-server";
 import { api } from "@/lib/api";
-import { families, articleLabels, type Family } from "@/lib/submissions";
+import { families, type Family } from "@/lib/submissions";
 import { workspaceDate } from "@/lib/workspace";
 import { formatShortDate } from "@/lib/format";
 import type { ManagedContentList } from "@/lib/editorial";
@@ -27,10 +29,10 @@ export default async function EditorialQueue({params,searchParams}:{params:Promi
   const p=await searchParams,status=p.status??(family==="research"?"submitted,desk_review":"submitted,desk_review,in_review");
   const query=new URLSearchParams({family,status,page:p.page||"1"});
   for(const [key,value] of Object.entries(p))if(value&&key!=="status")query.set(key,value);
-  const [data,topics]=await Promise.all([privateApi<ManagedContentList>("/admin/content?"+query),api.topics()]);
+  const [data,taxonomy]=await Promise.all([privateApi<ManagedContentList>("/admin/content?"+query),api.taxonomy()]);const topics=taxonomy.topics;
   const heading=family==="research"?"Research papers":family==="reports"?"Reports":"Articles";
-  const tabs=family==="research" ? [["","All"],["retracted","Retracted"],["submitted,desk_review","Screening"],["in_review","Under review"],["revisions_requested,returned_formatting,minor_edits","With author"],["editor_decision","Editorial decision"],["awaiting_approval,approved","Final approval"],["published","Published"],["scheduled","Scheduled"],["rejected","Rejected"],["draft,unpublished","Drafts"],["withdrawn","Withdrawn"],["deleted","Deleted"]] : [["","All"],["submitted,desk_review,in_review","Pending review"],["awaiting_approval,approved","Final approval"],["published","Live"],["scheduled","Scheduled"],["revisions_requested,returned_formatting,minor_edits","With author"],["editor_decision","Editorial decision"],["rejected","Rejected"],["draft,unpublished","Drafts"],["withdrawn","Withdrawn"],["deleted","Deleted"]];
-  const types=family==="research"?["Research paper","Policy brief","Emerging Scholars"]:family==="reports"?["Report","OSINT report"]:["News",...articleLabels];
+  const tabs=family==="research" ? [["","All"],["retracted","Retracted"],["submitted,desk_review","Screening"],["in_review","Under review"],["revisions_requested,returned_formatting,minor_edits","With author"],["editor_decision","Editorial decision"],["awaiting_approval,approved","Final approval"],["published","Published"],["scheduled","Scheduled"],["rejected","Rejected"],["draft,unpublished","Drafts"],["withdrawn","Withdrawn"],["inactive","Inactive"],["pending_reactivation","Reactivation requests"],["deleted","Deleted"]] : [["","All"],["submitted,desk_review,in_review","Pending review"],["awaiting_approval,approved","Final approval"],["published","Live"],["scheduled","Scheduled"],["revisions_requested,returned_formatting,minor_edits","With author"],["editor_decision","Editorial decision"],["rejected","Rejected"],["draft,unpublished","Drafts"],["withdrawn","Withdrawn"],["inactive","Inactive"],["pending_reactivation","Reactivation requests"],["deleted","Deleted"]];
+  const types=family==="research"?["Research paper","Policy brief","Emerging Scholars"]:family==="reports"?["Report","OSINT report"]:[...new Set([...(taxonomy.contentLabels||[]).map(label=>label.name),...LEGACY_ARTICLE_LABELS,...data.items.map(item=>item.type),p.type||''].filter(Boolean))];
   const href=(nextStatus=status,page=1)=>"/admin/"+family+"?"+new URLSearchParams({...p,status:nextStatus,page:String(page)});
   const count=(value:string)=>data.counts.filter(c=>!value||value.split(",").includes(c.status)).reduce((n,c)=>n+c.count,0);
   const pending=data.sort==="submitted"&&data.direction==="asc";
@@ -39,6 +41,7 @@ export default async function EditorialQueue({params,searchParams}:{params:Promi
   const date=(value:string|null)=>(value?<time className="editorial-date" dateTime={value} title={workspaceDate(value)}>{formatShortDate(value)}</time>:"—");
   return <>
     <div className="workspace-heading"><div><h1>{heading}</h1><p>{pending?"Oldest submissions first, so work waiting longest receives attention.":"Manage publications and follow new work through editorial review."}</p></div></div>
+    {family==="research"&&<ResearchModuleControl canManage={user.permissions.includes("settings.manage")&&(user.roles.includes("super_admin")||user.platformRoles.some(role=>role.key==="super_admin"))}/>}
     <WorkspaceTabs label="Editorial status" active={status}>{tabs.map(([value,label])=><Link key={value} href={href(value)} aria-current={status===value?"page":undefined}>{label}<span>{count(value)}</span></Link>)}</WorkspaceTabs>
     <TableFilters module={family} query={query.toString()}><form className="content-filters"><input type="hidden" name="view" value={p.view||""}/><input type="hidden" name="columns" value={p.columns||""}/><input type="hidden" name="pageSize" value={p.pageSize||"25"}/>
       <div className="workspace-filters">

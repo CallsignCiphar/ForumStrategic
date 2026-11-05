@@ -1,0 +1,109 @@
+{
+  "observedAt": "2026-11-04T10:33:05.640Z",
+  "passed": true,
+  "checks": 202,
+  "authority": "Actual optimized local website/API and independent row fingerprints. Production challenge-unconfigured paths, not simulated success; no accepted enquiry or external email",
+  "observations": [
+    {
+      "path": "/contact",
+      "status": 200,
+      "fields": [
+        "firstName",
+        "lastName",
+        "email",
+        "reason",
+        "subject",
+        "message",
+        "consent"
+      ],
+      "head": 200,
+      "challengeUnavailable": true
+    },
+    {
+      "path": "/corrections",
+      "status": 200,
+      "fields": [
+        "firstName",
+        "lastName",
+        "email",
+        "itemUrl",
+        "message",
+        "suggestion",
+        "supportingUrl",
+        "file"
+      ],
+      "head": 200,
+      "challengeUnavailable": true
+    },
+    {
+      "path": "/advertise",
+      "status": 200,
+      "fields": [
+        "firstName",
+        "lastName",
+        "email",
+        "phone",
+        "company",
+        "website",
+        "industry",
+        "message",
+        "consent"
+      ],
+      "head": 200,
+      "challengeUnavailable": true
+    },
+    {
+      "path": "/copyright",
+      "status": 200,
+      "fields": [
+        "name",
+        "email",
+        "owner",
+        "itemUrl",
+        "originalUrl",
+        "message",
+        "goodFaith",
+        "signature"
+      ],
+      "head": 200,
+      "challengeUnavailable": true
+    },
+    {
+      "source": "contact",
+      "productionSubmission": 503,
+      "code": "verification_unavailable",
+      "storedThreads": 0,
+      "queuedEmails": 0
+    },
+    {
+      "source": "corrections",
+      "productionSubmission": 503,
+      "code": "verification_unavailable",
+      "storedThreads": 0,
+      "queuedEmails": 0
+    },
+    {
+      "source": "advertise",
+      "productionSubmission": 503,
+      "code": "verification_unavailable",
+      "storedThreads": 0,
+      "queuedEmails": 0
+    },
+    {
+      "source": "copyright",
+      "productionSubmission": 503,
+      "code": "verification_unavailable",
+      "storedThreads": 0,
+      "queuedEmails": 0
+    }
+  ],
+  "ownedRateKeysCleaned": true,
+  "originalDataPreserved": true,
+  "indexing": false,
+  "productionChanged": false,
+  "stagingChanged": false,
+  "limits": [
+    "Native responsive/radio/dirty-guard/artwork checks and existing positive business/scanner/inbox API acceptance have separate receipts.",
+    "Configured real Turnstile, delivered external email, binding takedown submission, full assistive/device/current-source CI/staging acceptance remain separate."
+  ]
+}

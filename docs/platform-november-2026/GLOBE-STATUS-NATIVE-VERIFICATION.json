@@ -1,0 +1,64 @@
+{
+  "observedAt": "2026-11-04T01:22:12.334Z",
+  "passed": true,
+  "authority": "Actual optimized local native create/edit/review/public/end/history interactions; owned fixtures cleaned",
+  "environment": "owned loopback QA only",
+  "verified": [
+    "Existing disposable administrator password/MFA; no trusted-device credential created",
+    "480px desktop editor; full-width375px phone editor with reachable48px-or-larger actions, and content-width adaptive768px cards with visible actions",
+    "Real native creation and linkage to original public archive reporting",
+    "Native explicit review update persists headline/level and appears in the public status-only-country search/brief with current review time",
+    "Native date regression reproduced stale min/state, then repeated with exact saved2020 start/review dates after input-event correction",
+    "Immediate level/region/overdue filters, country ordering, truthful empty state and one-country/two-assessment counts",
+    "Country and regional assessments remain distinct; public related-entry navigation focuses the new heading and states approximate regional reference",
+    "End cancellation restores exact row-menu trigger; actual ending removes both owned assessments from public search",
+    "Ended history remains readable with no input/select/textarea or save action",
+    "Two owned ended assessments removed only after tests; original module/globe settings and421 article/card fingerprints match"
+  ],
+  "screens": [
+    {
+      "file": "admin-globe-compose-375.png",
+      "width": 375,
+      "height": 844
+    },
+    {
+      "file": "admin-globe-adaptive-768.png",
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "file": "admin-globe-end-375.png",
+      "width": 375,
+      "height": 844
+    },
+    {
+      "file": "admin-globe-history-375.png",
+      "width": 375,
+      "height": 844
+    },
+    {
+      "file": "public-globe-assessment-375.png",
+      "width": 375,
+      "height": 844
+    },
+    {
+      "file": "public-globe-regional-375.png",
+      "width": 375,
+      "height": 844
+    }
+  ],
+  "limits": [
+    "Scoped local current-workflow samples only; not complete source/role/state/accessibility/cross-browser/performance/CI or staging acceptance.",
+    "No real provider, external delivery, geographic geometry, permission, production or staging change."
+  ],
+  "productionChanged": false,
+  "stagingChanged": false,
+  "indexing": false,
+  "followUpEvidence": [
+    "GLOBE-STATUS-HISTORY-NATIVE-VERIFICATION.json",
+    "CONTROLLED-DATES-NATIVE-VERIFICATION.json",
+    "GLOBE-STATUS-GROUPING-VERIFICATION.json",
+    "GLOBE-STATUS-API-VERIFICATION.json"
+  ],
+  "followUpObservedAt": "2026-11-04T02:03:09.639602+00:00"
+}

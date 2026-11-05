@@ -25,8 +25,8 @@ const excluded=(req:Request)=>!req.headers.get('user-agent')||/bot|crawl|spider|
 export const AdImpressions=z.object({events:z.array(z.object({placementId:z.uuid(),slideId:z.uuid(),token:z.string().max(1000)}).strict()).min(1).max(10)}).strict();
 async function currentSlide(placementId:string,slideId:string,tx:Pick<typeof db,'select'>=db){
  const s=schema.adPlacementSlides,p=schema.adPlacements,c=schema.adCampaigns,a=schema.adSlots;
- const [row]=await tx.select({campaignId:c.id,slotKey:p.slotKey,url:s.url}).from(s).innerJoin(p,eq(s.placementId,p.id)).innerJoin(c,eq(p.campaignId,c.id)).innerJoin(a,eq(p.slotKey,a.key)).where(and(eq(s.id,slideId),eq(p.id,placementId),isNull(s.removedAt),isNull(p.removedAt),eq(c.state,'active'),eq(a.active,true),sql`${p.startsAt}<=now()`,sql`${p.endsAt}>now()`)).limit(1);
- return row&&(row.slotKey!=='topic_banner'||topicAdvertisingApproved())?row:null;
+ const [row]=await tx.select({campaignId:c.id,slotKey:p.slotKey,topicScope:p.topicScope,url:s.url}).from(s).innerJoin(p,eq(s.placementId,p.id)).innerJoin(c,eq(p.campaignId,c.id)).innerJoin(a,eq(p.slotKey,a.key)).where(and(eq(s.id,slideId),eq(p.id,placementId),isNull(s.removedAt),isNull(p.removedAt),eq(c.state,'active'),isNull(c.deletedAt),isNull(c.purgedAt),eq(a.active,true),sql`${p.startsAt}<=now()`,sql`${p.endsAt}>now()`)).limit(1);
+ return row&&(row.topicScope==='selected'?topicAdvertisingApproved('selected'):row.slotKey!=='topic_banner'||topicAdvertisingApproved('all'))?row:null;
 }
 async function record(req:Request,kind:'ad_impression'|'ad_click',placementId:string,slideId:string,raw:string){
  if(!await analyticsConsented(req)||excluded(req))return false;

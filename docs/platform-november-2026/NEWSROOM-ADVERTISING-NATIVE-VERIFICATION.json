@@ -1,0 +1,98 @@
+{
+  "authority": "Native browser interactions on the actual application; owned disposable local campaign and newsroom records; DOM bounds and private screenshots",
+  "environment": "separate-loopback-QA",
+  "observedAt": "2026-11-03T06:26:59.981953+00:00",
+  "passed": true,
+  "scope": "Scoped newsroom/campaign browser acceptance only; not whole-platform/source-fidelity or staging approval",
+  "newsroom": {
+    "populatedPosts": 3,
+    "filterResultSequence": [
+      3,
+      2,
+      1,
+      0,
+      3
+    ],
+    "filters": [
+      "searchable country checkbox applies without Apply",
+      "type intersects country immediately",
+      "valid custom PKT dates update URL/results",
+      "empty dates response and Clear filters recover",
+      "popup Escape focus restoration"
+    ],
+    "editor": [
+      "type update/save/restore roundtrip versions1\u21922\u21923",
+      "original publication retained",
+      "dirty Cancel warns; Discard restores Edit focus",
+      "375x844 bottom actions48px/0px horizontal overflow"
+    ],
+    "rowMenuViewports": [
+      375,
+      768,
+      1440
+    ],
+    "rowMenuOverflows": [
+      0,
+      0,
+      0
+    ]
+  },
+  "campaign": {
+    "nativeSteps": [
+      "create draft",
+      "reject empty selected targeting",
+      "parent includes and disables child toggles",
+      "select individual subtopic",
+      "real audience-aware availability",
+      "actual scanned desktop and mobile uploads",
+      "mobile confirmation preview",
+      "save actual placement",
+      "soft delete enters read-only Deleted",
+      "inspect typed/fresh-auth permanent form without submitting",
+      "Cancel restores trigger focus immediately",
+      "restore previous Draft",
+      "activate local test campaign",
+      "positive selected Land-page image delivery",
+      "sibling Air-page excludes campaign",
+      "pointer and keyboard topic navigation",
+      "deactivate ends native test in Inactive"
+    ],
+    "confirmationViewports": [
+      375,
+      768,
+      1440
+    ],
+    "confirmationOverflows": [
+      0,
+      0,
+      0
+    ],
+    "phoneConfirmationButtonHeight": 48,
+    "deliveredCreatives": {
+      "desktopNatural": [
+        970,
+        90
+      ],
+      "phoneNatural": [
+        320,
+        100
+      ],
+      "phoneRendered": [
+        317,
+        99.0625
+      ],
+      "phoneHorizontalOverflow": 0
+    },
+    "permanentDeletionNativeFinalSubmitted": false,
+    "permanentDeletionApiEvidence": "ADVERTISING-API-VERIFICATION.json"
+  },
+  "screenshots": "Private workspace reviews/pm-frontend-2026-11-03/local-screens/*.jpg; not published",
+  "productionChanged": false,
+  "stagingChanged": false,
+  "pending": [
+    "complete source/variant comparisons",
+    "other content-family browser cases",
+    "optimized builds and exact-source CI",
+    "staging/provider acceptance"
+  ]
+}

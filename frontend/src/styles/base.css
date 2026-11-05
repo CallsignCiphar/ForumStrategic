@@ -3,11 +3,12 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc
 html.menu-locked,html.search-open{overflow:hidden}
 body{margin:0;background:var(--canvas);color:var(--ink);font:400 16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 h1,h2,h3,h4,p,figure,ul,ol,dl,dd,blockquote{margin:0}
+:where(h1,h2,h3,h4,p,dd,figcaption){overflow-wrap:anywhere}
 :where(ul[role=list],ol[role=list]){list-style:none;padding:0}
 img,svg,video{display:block;max-width:100%;height:auto}
 button,input,select,textarea{font:inherit;color:inherit}button,a{-webkit-tap-highlight-color:transparent}
-button{cursor:pointer}a{color:var(--green-700);text-underline-offset:3px;text-decoration-thickness:1px}
-a:hover{color:var(--green-600)}button,a{transition:color var(--fast),background-color var(--fast),border-color var(--fast)}
+button{cursor:pointer}a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{color:inherit}button,a{transition:color var(--fast),background-color var(--fast),border-color var(--fast)}
 :focus-visible{outline:2px solid var(--green-500);outline-offset:2px}
 .on-dark :focus-visible,.site-footer :focus-visible{outline-color:var(--green-200)}
 ::selection{background:var(--green-100);color:var(--green-900)}main:focus{outline:none}

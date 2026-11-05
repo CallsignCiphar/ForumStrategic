@@ -8,9 +8,10 @@ import { z } from "zod";
 import { PLATFORM_PERMISSIONS, SUPER_ONLY, APPROVER_DENIED } from "./platform-permissions";
 import { forbidden } from "./http";
 import type { AuthUser } from "./session";
-export const RoleInput = z.object({ name: z.string().trim().min(2).max(80), description: z.string().trim().max(500).default(""), permissions: z.array(z.enum(PLATFORM_PERMISSIONS)).min(1).max(55).transform(p => [...new Set(p)]), rank: z.number().int().min(1).max(4), color:z.enum(["green","blue","amber","red","slate","olive"]).default("green") }).strict();
+export const RoleInput = z.object({ name: z.string().trim().min(2).max(80), description: z.string().trim().max(500).default(""), permissions: z.array(z.enum(PLATFORM_PERMISSIONS)).min(1).max(PLATFORM_PERMISSIONS.length).transform(p => [...new Set(p)]), rank: z.number().int().min(1).max(4), color:z.enum(["green","blue","amber","red","slate","olive"]).default("green") }).strict();
 export function mayConfigureRole(actor: AuthUser, role: Pick<z.infer<typeof RoleInput>,"rank"|"permissions">) {
   const superAdmin = actor.roles.includes("super_admin") || actor.platformRoles.some(r => r.key === "super_admin");
+  if(role.permissions.some(p=>p==="roles.view"||p==="roles.manage"))throw forbidden("Role viewing and management are reserved to the Super Admin system role.");
   if (role.rank >= actor.rank) throw forbidden("A role must be ranked below your own account.");
   if (role.permissions.includes("users.impersonate_view")) throw forbidden("Read-only impersonation is not enabled.");
   if (role.permissions.some(p => SUPER_ONLY.has(p)) && !superAdmin) throw forbidden("Only a Super Admin can configure these permissions.");

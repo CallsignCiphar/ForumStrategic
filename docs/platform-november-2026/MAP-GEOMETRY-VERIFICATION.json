@@ -1,0 +1,21 @@
+{
+  "authority": "Pinned owner map policy, primary-source assets and actual local geometry functions",
+  "observedAt": "2026-11-02T22:52:32.621Z",
+  "passed": true,
+  "checks": 16,
+  "countries": 174,
+  "coordinatesCompared": 52018,
+  "maximumRoundingErrorDegrees": 0.00005000000000165983,
+  "gzipBytes": 147378,
+  "limitBytes": 150000,
+  "preserved": [
+    "all country identities",
+    "unaffected Natural Earth vertices/topology",
+    "approved Pakistan main and Junagadh/Manavadar depiction",
+    "166 source LoC dots",
+    "native undefined-frontier gaps",
+    "all editorial location coordinates"
+  ],
+  "scope": "Source geometry and local payload verification; native visuals and staging remain separately pending",
+  "productionChanged": false
+}

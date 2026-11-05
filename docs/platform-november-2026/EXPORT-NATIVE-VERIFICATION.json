@@ -1,0 +1,29 @@
+{
+  "observedAt": "2026-11-03T18:48:16.930630+00:00",
+  "passed": true,
+  "authority": "Actual CUA UI workflows, registered worker and independent openpyxl downloads",
+  "scope": "Owned local users/activity filters and private Excel jobs only",
+  "verified": [
+    "Selected-user request through real UI to registered worker Ready and actual browser download",
+    "Dialog close/reopen, full reload and Recent exports reopen without duplicate request",
+    "User workbook28 columns/1record, filtered activity22columns/11records; independent reader evidence is separate",
+    "Account search combobox selection and q/date filters; filter label shows account name instead of UUID",
+    "Phone351px dialog, tablet/desktop560px,48px actions and no page overflow",
+    "Disclosure remains in forward/reverse Tab order after focus-trap fix",
+    "History copy describes captured snapshot and the active original sign-in requirement; singular1record",
+    "Only own credential-free export metadata included in account data; API regression89 includes cross-account exclusions"
+  ],
+  "privateScreenshots": [
+    "export-users-ready-phone-375.jpg",
+    "export-users-ready-tablet-768-final.jpg",
+    "export-users-ready-desktop-1440-final.jpg",
+    "export-activity-ready-phone-375.jpg"
+  ],
+  "limits": [
+    "Native screenshots verify their scoped states; every failure/expiry variant is not claimed visually accepted",
+    "Optimized runtime performance/current-source CI/staging and owner/legal gates remain separate"
+  ],
+  "productionChanged": false,
+  "stagingChanged": false,
+  "indexing": false
+}

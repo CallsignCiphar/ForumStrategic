@@ -1,0 +1,23 @@
+{
+  "authority": "Actual local PostgreSQL additive migration, before/after original-column comparisons and second execution",
+  "observedAt": "2026-11-02T23:08:15.073Z",
+  "environment": "separate-loopback-QA",
+  "passed": true,
+  "migrations": [
+    "0068_profiles_and_gallery.sql",
+    "0069_gallery_policy_and_roles.sql"
+  ],
+  "priorAttempt": "0068 original-column comparisons completed; assertion caught missing category initialization, corrected additively in0069 without editing0068",
+  "stableTablesCompared": 14,
+  "originalRowsCompared": 425,
+  "originalCardIdentifiersAndTokensUnchanged": true,
+  "existingProfilesApplicationsAndManuscriptsUnchanged": true,
+  "existingAccountsAndRoleAssignmentsUnchanged": true,
+  "intentionalCapabilities": "Only gallery capabilities appended to reserved system Admin/Super Admin role definitions; no grants or accounts created",
+  "newGalleryCategories": 4,
+  "newPhotos": 0,
+  "photographerAccountsGranted": 0,
+  "idempotentSecondMigration": true,
+  "productionChanged": false,
+  "stagingChanged": false
+}

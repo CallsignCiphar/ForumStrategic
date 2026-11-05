@@ -6,7 +6,7 @@ export function BackToTop() {
   const [show, setShow] = useState(false);
   useEffect(() => {
     let frame = 0;
-    const footer = document.querySelector(".site-footer");
+    const footer = document.querySelector("[data-public-footer]");
     const footerRect = footer?.getBoundingClientRect();
     let footerVisible = !!footerRect && footerRect.top < window.innerHeight && footerRect.bottom > 0;
     const onScroll = () => {

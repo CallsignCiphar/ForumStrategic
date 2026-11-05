@@ -1,6 +1,10 @@
+import {isCurrentAuthoring} from '../../../shared/authoring-rules';
+import {hasRequiredReviewSlots,reviewerAuthor,reviewerMetadata,reviewerSlotLabel} from './research-review-model';
+import {eligibleResearchReviewer} from "./research-reviewers";
+import {requireResearchWorkspace,requireResearchEnabled} from './research-module';
 import {numberedReport} from './report-numbers';
 import {canEditManuscript} from './manuscript-access';
-import {deletionControls,recoveryDeadline} from './content-deletion';
+import {deletionControls} from './content-deletion';
 import {presentImageDocument,pinDetailsImages,pinImageDocument} from "./media";
 import {checkLegalAcceptance,type LegalVersionSet} from './legal-versions';
 import {templateDefinition,type EmailTemplateContext,type EmailTemplateKey} from './email-templates';
@@ -8,7 +12,7 @@ import {securityContext} from "./security-context";
 import {readCountSql} from "./readership";
 import {freezeCoauthors,assertCoauthorConsent} from "./coauthors";
 import {notify,notifyStaff} from "./notifications";
-import { Screening } from "./review-content";
+import { Screening,NewScreening } from "./review-content";
 import { invitePreviousReviewers,MIN_RESEARCH_REVIEWS } from "./research-rounds";
 import { tagSnapshot } from "./taxonomy-tags";
 import { taxonomySnapshot } from "./taxonomy";
@@ -52,20 +56,21 @@ export async function loadSubmission(id: string) {
 
 /** Who may see a submission, and how much. */
 export async function accessFor(u: AuthUser, s: Sub): Promise<"author" | "staff" | "reviewer" | null> {
+  if(PEER_REVIEWED.has(s.type))await requireResearchWorkspace(u);
   if (s.status === "removed_ban") return isSuperAdmin(u) ? "staff" : null;
+  if (s.status === "deleted") return canReadAll(u,s.type) && u.mfaEnabled && s.authorId!==u.id ? "staff" : null;
   if (s.authorId === u.id) return "author";
-  if (s.status === "deleted") return canReadAll(u,s.type) && u.mfaEnabled ? "staff" : null;
   if (u.mfaRequired && !u.mfaEnabled) throw new HttpError(403, "mfa_setup_required", "Set up two-factor authentication before using staff or reviewer tools.");
   if (canReadAll(u,s.type)) return "staff";
   if (u.permissions.has("review.perform") && !isCoauthor(s.details, u.email, u.id)) {
-    const [a] = await db.select({ id: schema.reviewAssignments.id }).from(schema.reviewAssignments)
+    const [a] = await db.select({ id: schema.reviewAssignments.id, version:schema.reviewAssignments.version,slot:schema.reviewAssignments.slot }).from(schema.reviewAssignments)
       .where(and(eq(schema.reviewAssignments.submissionId, s.id), eq(schema.reviewAssignments.reviewerId, u.id), ne(schema.reviewAssignments.status, "cancelled"), ne(schema.reviewAssignments.status, "declined"), or(ne(schema.reviewAssignments.status, "invited"), gt(schema.reviewAssignments.createdAt, new Date(Date.now()-5*86400000))))).limit(1);
-    if (a) return "reviewer";
+    if (a && (s.reviewModel!=="academic_psf"||await eligibleResearchReviewer(db,u.id,s,a.version,a.slot))) return "reviewer";
   }
   return null;
 }
 
-/** Full view of a submission, shaped for the viewer. Reviewers never see the author; authors never see reviewers. */
+/** Per-manuscript confidentiality: legacy stays blind; new reviewers see professional author identity. Authors never see reviewer identities. */
 export async function viewSubmission(u: AuthUser, s: Sub) {
   const access = await accessFor(u, s);
   if (!access) throw notFound("Submission not found.");
@@ -80,24 +85,24 @@ export async function viewSubmission(u: AuthUser, s: Sub) {
   const [author] = await db.select({ id: schema.users.id, name: schema.users.name, email: schema.users.email }).from(schema.users).where(eq(schema.users.id, s.authorId));
   const [editor] = s.editorId ? await db.select({ name: schema.users.name }).from(schema.users).where(eq(schema.users.id, s.editorId)) : [];
 
-  const [published] = s.publishedPostId ? await db.select({reads:readCountSql(sql`${schema.posts.id}`),id:schema.posts.id,slug:schema.posts.slug,status:schema.posts.status,retraction:schema.posts.retraction,publishedAt:schema.posts.publishedAt,scheduledAt:schema.posts.scheduledAt}).from(schema.posts).where(eq(schema.posts.id,s.publishedPostId)).limit(1) : [];
+  const [published] = s.publishedPostId ? await db.select({reads:readCountSql(sql`${schema.posts.id}`),id:schema.posts.id,slug:schema.posts.slug,status:schema.posts.status,active:schema.posts.active,reactivationRequestedAt:schema.posts.reactivationRequestedAt,retraction:schema.posts.retraction,publishedAt:schema.posts.publishedAt,scheduledAt:schema.posts.scheduledAt}).from(schema.posts).where(eq(schema.posts.id,s.publishedPostId)).limit(1) : [];
   const [taxonomy,tags]=await Promise.all([taxonomySnapshot(),tagSnapshot()]);const classification=taxonomy.classification(s.areaTopic,s.areaSub),details={...s.details};
   for(const kind of ['report','research'] as const){const value=details[kind+'Category'];if(typeof value==='string'){const category=taxonomy.section(kind,value);if(category)details[kind+'Category']=taxonomy.present(category).path.split('/category/')[1];}}
   const base = {
-    id: s.id, code: s.code, type: s.type, title: s.title, abstract: s.abstract, areaTopic: classification.slug, areaSub: classification.subtopic?.slug||s.areaSub,
+    reviewModel:s.reviewModel,id: s.id, code: s.code, type: s.type, title: s.title, abstract: s.abstract, areaTopic: classification.slug, areaSub: classification.subtopic?.slug||s.areaSub,
     keywords: tags.project(s.keywords), callSlug: s.callSlug, status: displayedSubmissionStatus(s.status,published), currentVersion: s.currentVersion, editRevision:s.editRevision,
-    deletedAt:s.deletedAt, restoreUntil:recoveryDeadline(s.deletedAt), submittedAt: s.submittedAt, createdAt: s.createdAt, updatedAt: s.updatedAt, access, published:published||null,
+    deletedAt:s.deletedAt, restoreUntil:null, submittedAt: s.submittedAt, createdAt: s.createdAt, updatedAt: s.updatedAt, access, published:published||null,
   };
   if (access === "reviewer") {
     const mine = reviews.filter((r) => r.r.reviewerId === u.id && !["cancelled", "declined"].includes(r.r.status) && (r.r.status!=="invited"||r.r.createdAt.getTime()>Date.now()-5*86400000)).map((r) => { const { reviewerId: _reviewer, invitedBy: _inviter, ...review } = r.r; return review; }).sort((a,b) => b.version-a.version);
     const v = versions.find((x) => x.version === (mine[0]?.version ?? s.currentVersion)) ?? versions[0];
     if(!v||isCoauthor(v.metadata?.details as Record<string,unknown>,u.email,u.id))throw notFound("Submission not found.");
-    return { ...base, ...blindMetadata(v?.metadata), currentVersion:v?.version??s.currentVersion, author: null, editor: null, versions: v ? [{ version: v.version, body: v.body, doc:v.doc, createdAt: v.createdAt }] : [], myReviews: mine, reviews: [], events: [] };
+    return { ...base, ...reviewerMetadata(s.reviewModel,v?.metadata), currentVersion:v?.version??s.currentVersion, author: await reviewerAuthor(db,s), editor: null, versions: v ? [{ version: v.version, body: v.body, doc:v.doc, createdAt: v.createdAt }] : [], myReviews: mine, reviews: [], events: [] };
   }
   const reviewVersions=[...new Set(reviews.map(r=>r.r.version))].sort((a,b)=>a-b);
   // Keep each paper's anonymous reviewer identity stable across rounds and replacements.
   const reviewerLabels=new Map([...new Set(reviews.map(row=>row.r.reviewerId))].map((id,index)=>[id,`Reviewer ${index+1}`]));
-  const reviewLabel=(row:typeof reviews[number])=>reviewerLabels.get(row.r.reviewerId)!;
+  const reviewLabel=(row:typeof reviews[number])=>s.reviewModel==="academic_psf"&&row.r.slot?reviewerSlotLabel(row.r.slot):reviewerLabels.get(row.r.reviewerId)!;
   if (access === "author") {
     return {
       ...base, details, author, editor: editor ? { name: editor.name } : null,
@@ -119,7 +124,7 @@ export async function viewSubmission(u: AuthUser, s: Sub) {
 }
 
 /** Server-computed controls keep the workspace consistent with workflow guards. */
-export function editorialActions(u:AuthUser,s:Sub,reviews:{version:number;status:string;recommendation?:string|null}[]) {
+export function editorialActions(u:AuthUser,s:Sub,reviews:{version:number;status:string;recommendation?:string|null;slot?:string|null}[]) {
   const actions:{action:Action;label:string;description:string;requiresNote:boolean;requiresDate?:boolean;disabledReason?:string}[]=[];
   if (s.authorId===u.id || isCoauthor(s.details,u.email,u.id) || u.permissions.has("research.review")) return actions;
   const add=(action:Action,label:string,description:string,permission:Permission,states:string[],requiresNote=false,disabledReason?:string)=>{
@@ -134,9 +139,9 @@ export function editorialActions(u:AuthUser,s:Sub,reviews:{version:number;status
     add("return_formatting","Return for formatting","Ask for formatting or anonymisation fixes. The revised version returns to screening without starting peer review.","pipeline.desk",["submitted","desk_review"],true);
     add("request_minor_edits","Request final minor edits","Ask for small final changes. The revised manuscript returns to independent final approval without another review round.","pipeline.approve",["awaiting_approval"],true,s.editorId===u.id?"A separate editor must request final minor edits.":undefined);
   }
-  if (PEER_REVIEWED.has(s.type)) add("send_to_review","Send to review","Open the current manuscript version for its assigned reviewers.","pipeline.assign",["submitted","desk_review"],false,reviews.filter(r=>r.version===s.currentVersion&&["invited","accepted"].includes(r.status)).length>=MIN_RESEARCH_REVIEWS?undefined:"Invite at least two reviewers first.");
+  if (PEER_REVIEWED.has(s.type)) add("send_to_review","Send to review","Open the current manuscript version for its assigned reviewers.","pipeline.assign",["submitted","desk_review"],false,hasRequiredReviewSlots(s,reviews.filter(r=>r.version===s.currentVersion&&["invited","accepted"].includes(r.status)))?undefined:"Invite at least two reviewers first.");
   const activeReviews=reviews.filter(r=>r.version===s.currentVersion&&!["cancelled","declined"].includes(r.status));
-  const canRecommend=activeReviews.length>=MIN_RESEARCH_REVIEWS&&activeReviews.every(r=>r.status==="submitted")&&(activeReviews.every(r=>r.recommendation==="accept")||s.status==="editor_decision"&&activeReviews.length>=3&&activeReviews.filter(r=>r.recommendation==="accept").length>=MIN_RESEARCH_REVIEWS);
+  const canRecommend=hasRequiredReviewSlots(s,activeReviews)&&activeReviews.every(r=>r.status==="submitted")&&(activeReviews.every(r=>r.recommendation==="accept")||s.reviewModel!=="academic_psf"&&s.status==="editor_decision"&&activeReviews.length>=3&&activeReviews.filter(r=>r.recommendation==="accept").length>=MIN_RESEARCH_REVIEWS);
   add("recommend","Recommend for approval","Send this version to a separate editor for final approval. Resolve any conflicting reviews with an editorial reason.","pipeline.recommend",["desk_review","in_review","editor_decision"],s.status==="editor_decision",PEER_REVIEWED.has(s.type)&&!canRecommend?"Complete the required reviews and resolve recommendations first.":undefined);
   add("approve","Approve","Approve the manuscript for publication. It remains private until published.","pipeline.approve",["awaiting_approval"],false,s.editorId===u.id?"Another editor must give final approval.":undefined);
   add("return_to_editor","Return to editor","Send a private note to the handling editor. The author cannot see this note.","pipeline.approve",["awaiting_approval","approved"],true);
@@ -211,6 +216,7 @@ async function transition(tx:Tx,req:Request,u:AuthUser,s:Sub,action:Action,note?
   let acceptedLegal:LegalVersionSet|null=null;
   if(action==='submit'||action==='resubmit'){
     if(!isAuthor)throw forbidden();
+    if(PEER_REVIEWED.has(s.type))await requireResearchEnabled(tx);
     if(opts.declaration!==true)throw bad('Confirm the author declaration and Contributor Agreement before submitting.');
     acceptedLegal=await checkLegalAcceptance(tx,opts.legalVersions,'agreement');
     if(action==='resubmit')await tx.update(schema.submissions).set({declarationAcceptedAt:new Date(),declarationVersion:acceptedLegal.agreement}).where(eq(schema.submissions.id,s.id));
@@ -220,8 +226,8 @@ async function transition(tx:Tx,req:Request,u:AuthUser,s:Sub,action:Action,note?
       if (!isAuthor) throw forbidden();
       from(s, "draft");
       const [v] = await tx.select().from(schema.submissionVersions).where(and(eq(schema.submissionVersions.submissionId, s.id),eq(schema.submissionVersions.version,s.currentVersion))).limit(1);
-      if (!v || v.body.trim().split(/\s+/).length < 50) throw bad("Add your manuscript (at least 50 words) before submitting.");
-      if (!v.doc && s.abstract.trim().length < 50) throw bad("Add an abstract of at least 50 characters before submitting.");
+      if (!v || !(contentFamily(s.type)==="reports"&&isCurrentAuthoring(s.details))&&v.body.trim().split(/\s+/).length < 50) throw bad("Add your manuscript (at least 50 words) before submitting.");
+      if (!(contentFamily(s.type)==="reports"&&isCurrentAuthoring(s.details))&&!v.doc && s.abstract.trim().length < 50) throw bad("Add an abstract of at least 50 characters before submitting.");
       if (opts.declaration !== true) throw bad("Confirm the author declaration and Contributor Agreement before submitting.");
       await freezeCoauthors(tx,req,u,s,opts);
       await validateReady(s,v,tx);
@@ -253,7 +259,7 @@ async function transition(tx:Tx,req:Request,u:AuthUser,s:Sub,action:Action,note?
       }
       if(PEER_REVIEWED.has(s.type)){
         const prior=await tx.select({id:schema.reviewAssignments.id}).from(schema.reviewAssignments).where(and(eq(schema.reviewAssignments.submissionId,s.id),ne(schema.reviewAssignments.version,s.currentVersion))).limit(1);
-        if(prior.length&&!s.details.responseFileId&&(!(typeof s.details.responseToReviewers==="string")||s.details.responseToReviewers.trim().length<20))throw bad("Add a response of at least 20 characters or upload a response PDF.","responseToReviewers");
+        if(prior.length&&(s.reviewModel==="academic_psf"||!s.details.responseFileId)&&(!(typeof s.details.responseToReviewers==="string")||s.details.responseToReviewers.trim().length<20))throw bad(s.reviewModel==="academic_psf"?"Add a written response of at least 20 characters. An optional PDF can support your response.":"Add a response of at least 20 characters or upload a response PDF.","responseToReviewers");
         const invited=await invitePreviousReviewers(tx,req,u,s);
         return setStatus(tx,req,s,u,invited>=MIN_RESEARCH_REVIEWS?"in_review":"desk_review","resubmitted",note);
       }
@@ -288,10 +294,10 @@ async function transition(tx:Tx,req:Request,u:AuthUser,s:Sub,action:Action,note?
     case "send_to_review": {
       need(u, s, "pipeline.assign");
       from(s, "submitted", "desk_review");
-      const active = await tx.select({ id: schema.reviewAssignments.id }).from(schema.reviewAssignments)
+      const active = await tx.select({ id: schema.reviewAssignments.id,slot:schema.reviewAssignments.slot }).from(schema.reviewAssignments)
         .where(and(eq(schema.reviewAssignments.submissionId, s.id), eq(schema.reviewAssignments.version, s.currentVersion), inArray(schema.reviewAssignments.status, ["invited", "accepted"])));
-      if (active.length < MIN_RESEARCH_REVIEWS) throw bad("Invite at least two independent reviewers first.");
-      const checks=Screening.parse(opts.screening);
+      if (!hasRequiredReviewSlots(s,active)) throw bad(s.reviewModel==="academic_psf"?"Assign one academic and one PSF reviewer before opening review.":"Invite at least two independent reviewers first.");
+      const checks=(s.reviewModel==="academic_psf"?NewScreening:Screening).parse(opts.screening);
       await tx.update(schema.submissions).set({screening:{version:s.currentVersion,checks,by:u.id,at:new Date().toISOString()}}).where(eq(schema.submissions.id,s.id));
       return setStatus(tx,req, s, u, "in_review", "sent_to_review", null, true, { editorId: s.editorId ?? u.id });
     }
@@ -309,9 +315,9 @@ async function transition(tx:Tx,req:Request,u:AuthUser,s:Sub,action:Action,note?
       from(s, "desk_review", "in_review", "editor_decision");
       if (PEER_REVIEWED.has(s.type)) {
         const done = await tx.select().from(schema.reviewAssignments).where(and(eq(schema.reviewAssignments.submissionId,s.id),eq(schema.reviewAssignments.version,s.currentVersion),inArray(schema.reviewAssignments.status,["invited","accepted","submitted"])));
-        if(done.length<MIN_RESEARCH_REVIEWS||done.some(r=>r.status!=="submitted"))throw bad("All assigned reviews must be complete, with at least two independent reviews.");
+        if(!hasRequiredReviewSlots(s,done)||done.some(r=>r.status!=="submitted"))throw bad("All assigned reviews must be complete, with at least two independent reviews.");
         if(done.some(r=>r.recommendation!=="accept")){
-          if(s.status!=="editor_decision"||done.length<3||done.filter(r=>r.recommendation==="accept").length<MIN_RESEARCH_REVIEWS||!note||note.trim().length<20)throw bad("Resolve conflicting reviews with a third review, at least two approvals and an editorial reason, or request revisions.");
+          if(s.reviewModel==="academic_psf"||s.status!=="editor_decision"||done.length<3||done.filter(r=>r.recommendation==="accept").length<MIN_RESEARCH_REVIEWS||!note||note.trim().length<20)throw bad("Resolve conflicting reviews with a third review, at least two approvals and an editorial reason, or request revisions.");
         }
       }
       return setStatus(tx,req, s, u, "awaiting_approval", "recommended", note, true, PEER_REVIEWED.has(s.type)?{reviewedVersion:s.currentVersion}:{});
@@ -367,7 +373,7 @@ async function publish(tx:Tx,req:Request,u:AuthUser,s:Sub,at?:Date,note?:string|
   const publicationDate=at||new Date();
   if(publication.kind==="research")publication=(await publicationPdfRecord(tx,publication,frozen.title,publicationDate,(process.env.SITE_URL||"https://www.forumstrategic.com").replace(/\/$/,"")+"/research/"+slug)).record;
   const doc=frozenDoc||{type:"doc",content:v.body.split(/\n\s*\n/).filter(Boolean).map(text=>({type:"paragraph",content:[{type:"text",text}]}))};
-  const values={slug,source:"studio" as const,status:at?"scheduled" as const:"published" as const,title:frozen.title,summary:frozen.abstract.slice(0,400),format:FORMAT[s.type]??"Analysis",
+  const values={slug,source:"studio" as const,status:at?"scheduled" as const:"published" as const,title:frozen.title,summary:frozen.abstract.slice(0,400),format:FORMAT[frozen.type]??frozen.type,
     topic:frozen.areaTopic,subtopic:frozen.areaSub,tags:frozen.keywords,bodyHtml:paragraphsToHtml(v.body),doc,
     featuredMediaId:typeof frozen.details.cardImageId==="string"?frozen.details.cardImageId:null,
     seoTitle:typeof frozen.details.seoTitle==="string"?frozen.details.seoTitle:null,seoDescription:typeof frozen.details.seoDescription==="string"?frozen.details.seoDescription:null,

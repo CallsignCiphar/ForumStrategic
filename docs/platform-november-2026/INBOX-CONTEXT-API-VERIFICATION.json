@@ -1,0 +1,22 @@
+{
+  "authority": "Actual isolated HTTP, source-address intake, fresh-role-lock race, PostgreSQL trigger and bounded retention execution",
+  "environment": "separate-loopback-QA",
+  "observedAt": "2026-11-03T07:45:01.552Z",
+  "passed": true,
+  "checks": 201,
+  "verified": [
+    "IP visible/searchable only with current users.view_ip; non-IP Inbox permission retained",
+    "Read-time expiry at the configured 1–90day ceiling plus physical redaction",
+    "Immutable originals/legal snapshots, one-way redaction and no historical backfill",
+    "Transient IP filters cannot be persisted as saved views; newer lifecycle/photographer states accepted",
+    "Common reply identity and 10MB proxy intake have their separate265check regression",
+    "No fabricated city/region when the local GeoIP database is unconfigured; no external lookup",
+    "Original archive rows and all issued-card rows unchanged"
+  ],
+  "limits": [
+    "Native Inbox screen/source coverage, final builds, CI and isolated staging remain pending",
+    "Country/city database lookup with a real provisioned licensed dataset remains environment dependent"
+  ],
+  "productionChanged": false,
+  "stagingChanged": false
+}

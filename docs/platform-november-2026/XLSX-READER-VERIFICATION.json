@@ -1,0 +1,28 @@
+{
+  "observedAt": "2026-11-03T18:52:14.896682+00:00",
+  "passed": true,
+  "checks": 24,
+  "scope": "Actual native HTTP and API XLSX downloads independently parsed using openpyxl 3.1.5; only counts, column requirements and file hashes retained",
+  "files": [
+    {
+      "file": "users-export-native.xlsx",
+      "columns": 28,
+      "records": 1,
+      "sha256": "0c5854962aeffb4d43aa0553b1394a66ddab9eb703071a0950ea6a50b4df21ef"
+    },
+    {
+      "file": "activity-export-native.xlsx",
+      "columns": 22,
+      "records": 11,
+      "sha256": "7881da1d0d5ccebd0e902b69ff444fb4dd60a73c54fa7f9c6617b42dc4a12660"
+    },
+    {
+      "file": "users-export-api.xlsx",
+      "columns": 23,
+      "records": 6,
+      "sha256": "1c4e87c0d29f6e2c688a03c20b6216bbae88e605b4e6f6b20d1aef91c1b01484"
+    }
+  ],
+  "productionChanged": false,
+  "stagingChanged": false
+}

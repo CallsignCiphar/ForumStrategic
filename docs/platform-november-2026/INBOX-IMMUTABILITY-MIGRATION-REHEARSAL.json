@@ -1,0 +1,18 @@
+{
+  "authority": "Fresh private backup/catalog inspection; actual isolated PostgreSQL additive migration and original-column fingerprint comparisons; idempotent second execution",
+  "observedAt": "2026-11-03T06:53:32.741Z",
+  "environment": "separate-loopback-QA",
+  "passed": true,
+  "migration": "0077_inbox_original_context_guards.sql",
+  "backup": {
+    "bytes": 1527133,
+    "sha256": "f72db71ddd4101f3e88fd80ff1b16e9b487924559132e9920cda1e38fb32005a",
+    "catalogEntries": 898
+  },
+  "tablesCompared": 21,
+  "originalRowsCompared": 734,
+  "articlesCardsAccountsAndGrantsPreserved": true,
+  "capabilities": "All role definitions and grants unchanged",
+  "productionChanged": false,
+  "stagingChanged": false
+}

@@ -1,0 +1,30 @@
+{
+  "observedAt": "2026-11-04T05:11:49.212Z",
+  "passed": true,
+  "authority": "Independent owned local PostgreSQL assertions after actual browser staff question, applicant scanned response and staff approval",
+  "verified": {
+    "applicationStatus": "approved",
+    "attempt": 1,
+    "version": 4,
+    "originalStatementAndLinksUnchanged": true,
+    "oneAnsweredRequest": true,
+    "oneReadyOwnedRequestBoundAttachment": true,
+    "firstDecisionDeadlineAtMost30Days": true,
+    "onlyExpectedArticleWriterGrant": true,
+    "archive421CardsGlobeAndModulesUnchanged": true
+  },
+  "limits": [
+    "Synthetic existing-account setup only; no native signup Terms, new browser password or real external email/provider acceptance. Root credential/MFA/role fingerprint verified separately by the guarded fixture helper. Cleanup is recorded separately."
+  ],
+  "productionChanged": false,
+  "stagingChanged": false,
+  "indexing": false,
+  "cleanup": {
+    "observedAt": "2026-11-04T05:15:58.497Z",
+    "passed": true,
+    "disposableApplicantAndApplicationRemoved": true,
+    "questionsFilesAndTemporaryCredentialsRemoved": true,
+    "capturedApplicantAndExactApplicationStaffMessagesRemoved": true,
+    "archive421CardsGlobeModulesAndRootCredentialMfaRoleFingerprintsUnchanged": true
+  }
+}

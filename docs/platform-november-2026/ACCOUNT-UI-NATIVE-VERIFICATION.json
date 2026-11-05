@@ -1,0 +1,190 @@
+{
+  "observedAt": "2026-11-04T05:50:30.711249+00:00",
+  "passed": true,
+  "environment": "owned loopback QA; optimized current API/frontend with local mail catcher",
+  "authority": "Actual native role/session/security views, empty-form validation, nested-dialog keep/discard, focus/scroll checks, real navigation and independent DB fingerprints",
+  "verified": [
+    "Admin uses My account/profile entry and actual role badges; Portal uses its own title/dashboard/preferences paths. Both retain existing MFA, sessions, trusted devices, account data/privacy requests, owner-protected deactivation and admin saved views.",
+    "Source-style security rows and380px desktop aside replace the old stacked password form. Exactly one preferences link appears; its actual destination shows stored controls and mandatory non-disableable security messages.",
+    "320/375/768/1440 samples have no document/card/security-row overflow. Long account addresses wrap; desktop password label stays on one line. Phone actions are48px.",
+    "Password form is transient and blank on reopen; required/current/new-password autocomplete/minimum metadata retained. Blank submission stays on the current field without a request. No new password is entered natively.",
+    "Cancel initially focused; Tab wraps to current-password input; Escape restores trigger and body scrolling. Dirty current-field draft opens discard confirmation; Keep retains the parent lock, while closing both dialogs restores visible scrolling and trigger focus.",
+    "Native phone footer ends at567/843 inside568/844-height viewports after correcting the shared confirmation border allowance.",
+    "Shared scroll lock has three actual passing unit cases: child-first, parent-first, duplicate release, independent bodies, previous overflow and reopen. Native nested-dialog proof reproduces and verifies the repair.",
+    "Existing trusted-device dialog and privacy request are opened/cancelled only; recovery controls require password/current code and now advertise one-time-code autofill. Trust loading stays unknown until the actual policy arrives; modal errors focus inside and reads abort on unmount.",
+    "Independent local comparison confirms421 archive/card/globe/module and existing root password/MFA/roles/trust rows unchanged.36 actual optimized password API assertions separately verify validation, session/reset/trust revocation, retained MFA, one notice and credential-free audit, followed by fixture/mail cleanup.",
+    "Owned browser tab has no captured console errors."
+  ],
+  "unitTests": {
+    "file": "tests/modal-scroll-lock.test.ts",
+    "passed": 3,
+    "failed": 0,
+    "authority": "Actual node:test process output in this local run; current helper unchanged since execution"
+  },
+  "screenshotsPrivate": true,
+  "screens": [
+    {
+      "file": "account-admin-1440-before.jpg",
+      "width": 1440,
+      "height": 1000,
+      "mimeType": "image/jpeg",
+      "sha256": "f5858d38f7ed8fb2378d32158660e748b90c29fcc9cfbe5da405d9affc01db57",
+      "capturedAt": "2026-11-04T05:22:03.129066+00:00",
+      "scope": "before account presentation changes"
+    },
+    {
+      "file": "account-admin-1440.jpg",
+      "width": 1440,
+      "height": 1000,
+      "mimeType": "image/jpeg",
+      "sha256": "afc6380608f3afc1b1b7c3a255eb90f515d9138a0bddfbf8a92c34f1cc359710",
+      "capturedAt": "2026-11-04T05:40:20.570578+00:00",
+      "scope": "scoped optimized native checkpoint; later small refinements are documented separately"
+    },
+    {
+      "file": "account-admin-320.jpg",
+      "width": 320,
+      "height": 568,
+      "mimeType": "image/jpeg",
+      "sha256": "56bb9a1e91ba4fa4b6f71a9009f1ed938a7efe5db320959a847ba64ae38959df",
+      "capturedAt": "2026-11-04T05:39:22.738081+00:00",
+      "scope": "scoped optimized native checkpoint; later small refinements are documented separately"
+    },
+    {
+      "file": "account-admin-375-before.jpg",
+      "width": 375,
+      "height": 844,
+      "mimeType": "image/jpeg",
+      "sha256": "cba4767f61f2fd478540b574e4e481d64563167eaace9a86acc2a7c7b605a739",
+      "capturedAt": "2026-11-04T05:22:19.073395+00:00",
+      "scope": "before account presentation changes"
+    },
+    {
+      "file": "account-admin-375.jpg",
+      "width": 375,
+      "height": 844,
+      "mimeType": "image/jpeg",
+      "sha256": "ca38abec7aa6ebb9b8c99bcf17d0e96a27da18d87987f18cf681c5fe1cc5fa90",
+      "capturedAt": "2026-11-04T05:36:53.701242+00:00",
+      "scope": "scoped optimized native checkpoint; later small refinements are documented separately"
+    },
+    {
+      "file": "account-admin-768.jpg",
+      "width": 768,
+      "height": 1024,
+      "mimeType": "image/jpeg",
+      "sha256": "0fff53a7e934da9d25f0c7bc3b9abbc9ac46ad88b1b10f0c8ec1210824ae5e2e",
+      "capturedAt": "2026-11-04T05:40:03.057979+00:00",
+      "scope": "scoped optimized native checkpoint; later small refinements are documented separately"
+    },
+    {
+      "file": "account-password-dialog-1440.jpg",
+      "width": 1440,
+      "height": 1000,
+      "mimeType": "image/jpeg",
+      "sha256": "4b5533ae61422b25d9420dcda827c86e0c19e27c8f9ab177c2dfd63d6caab6ca",
+      "capturedAt": "2026-11-04T05:40:20.895940+00:00",
+      "scope": "scoped optimized native checkpoint; later small refinements are documented separately"
+    },
+    {
+      "file": "account-password-dialog-320.jpg",
+      "width": 320,
+      "height": 568,
+      "mimeType": "image/jpeg",
+      "sha256": "4355abeb6585fc7e1212e852e7d9ff29919ed899b498b463ebcdd866021ca42d",
+      "capturedAt": "2026-11-04T05:39:21.597932+00:00",
+      "scope": "scoped optimized native checkpoint; later small refinements are documented separately"
+    },
+    {
+      "file": "account-password-dialog-375.jpg",
+      "width": 375,
+      "height": 844,
+      "mimeType": "image/jpeg",
+      "sha256": "4e93e8532230002e11b71353237e8dfb3b246178e831db431348fbfe1c5975c9",
+      "capturedAt": "2026-11-04T05:39:50.812917+00:00",
+      "scope": "scoped optimized native checkpoint; later small refinements are documented separately"
+    },
+    {
+      "file": "account-password-dialog-768.jpg",
+      "width": 768,
+      "height": 1024,
+      "mimeType": "image/jpeg",
+      "sha256": "5dc404bf3154e30f171742111175120ec9c1dddc053a2307d0f3023b1f35b37c",
+      "capturedAt": "2026-11-04T05:40:03.350630+00:00",
+      "scope": "scoped optimized native checkpoint; later small refinements are documented separately"
+    },
+    {
+      "file": "account-portal-1440.jpg",
+      "width": 1440,
+      "height": 1000,
+      "mimeType": "image/jpeg",
+      "sha256": "a3908b5c77413393bb76fa8ff0d28f6fce977d5bc414e2355ce7d4a23ca7f25a",
+      "capturedAt": "2026-11-04T05:40:57.458070+00:00",
+      "scope": "scoped optimized native checkpoint; later small refinements are documented separately"
+    },
+    {
+      "file": "account-portal-320.jpg",
+      "width": 320,
+      "height": 568,
+      "mimeType": "image/jpeg",
+      "sha256": "990587a4aa460e9e056529a914dd338de752ece066b91fe5103cf60f2df1cdc9",
+      "capturedAt": "2026-11-04T05:41:16.973178+00:00",
+      "scope": "scoped optimized native checkpoint; later small refinements are documented separately"
+    },
+    {
+      "file": "account-portal-375.jpg",
+      "width": 375,
+      "height": 844,
+      "mimeType": "image/jpeg",
+      "sha256": "9b5f1a5ecbe8153df9a109fbdbb79adb8be994320418d028ec89fe5c2ba0794d",
+      "capturedAt": "2026-11-04T05:41:10.684381+00:00",
+      "scope": "scoped optimized native checkpoint; later small refinements are documented separately"
+    },
+    {
+      "file": "account-portal-768.jpg",
+      "width": 768,
+      "height": 1024,
+      "mimeType": "image/jpeg",
+      "sha256": "7d8f853c2897ddf339961eab85cc9e355f15f4d7ebf34900a464e1f9fbf7c703",
+      "capturedAt": "2026-11-04T05:41:46.995495+00:00",
+      "scope": "scoped optimized native checkpoint; later small refinements are documented separately"
+    },
+    {
+      "file": "account-privacy-dialog-320.jpg",
+      "width": 320,
+      "height": 568,
+      "mimeType": "image/jpeg",
+      "sha256": "dcf3a2e65516d27ac8199f860c81a8969c861e536f8d2744ab07bd04d8768f3e",
+      "capturedAt": "2026-11-04T05:39:50.230678+00:00",
+      "scope": "scoped optimized native checkpoint; later small refinements are documented separately"
+    },
+    {
+      "file": "account-recovery-controls-768.jpg",
+      "width": 768,
+      "height": 1024,
+      "mimeType": "image/jpeg",
+      "sha256": "6237ee832d8b3674f4dc8d872bdeaf65bda57099cf97704329662d1a38c9a557",
+      "capturedAt": "2026-11-04T05:47:49.258475+00:00",
+      "scope": "scoped optimized native checkpoint; later small refinements are documented separately"
+    },
+    {
+      "file": "account-trust-dialog-320.jpg",
+      "width": 320,
+      "height": 568,
+      "mimeType": "image/jpeg",
+      "sha256": "8d2f9d0ff2fb38ff0e8ce3ea67dc01827a0d00ddf9e705b6acc3e16ed45937b1",
+      "capturedAt": "2026-11-04T05:39:37.797873+00:00",
+      "scope": "scoped optimized native checkpoint; later small refinements are documented separately"
+    }
+  ],
+  "limits": [
+    "Existing owned local Super Admin sampled in both Admin and Portal shells. Optional-MFA/unenrolled/recovery-pending/deactivated and every role/device/assistive/browser state are not claimed natively verified.",
+    "No new browser password, authenticator secret, backup-code generation, trust revocation, data export or deactivation was submitted. Native password draft/cancel uses only a disposable current-password-field entry and leaves all new-password fields empty. The positive password API check uses one separate disposable synthetic existing identity and removes it/captured messages.",
+    "Supplied mock backup codes and identity/roles/session locations are not copied. Existing hashed recovery codes cannot be redisplayed; protected replacement/one-time save-confirmation stays intact. Mock query routes never authorize authenticator setup.",
+    "The optional monthly-read-summary switch and self-service authenticator replacement shown in the supplied mock require a separate parity/implementation pass; neither is claimed complete by this account presentation checkpoint.",
+    "All source/role/native final-credential, real provider, full accessibility/performance, exact-source CI and staging acceptance remain separate. Application privacy/version and temporary-rejection decisions remain pending. No remote runtime health is inferred."
+  ],
+  "productionChanged": false,
+  "stagingChanged": false,
+  "indexing": false
+}

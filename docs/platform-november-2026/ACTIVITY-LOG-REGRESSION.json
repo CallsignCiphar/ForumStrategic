@@ -1,0 +1,17 @@
+{
+  "observedAt": "2026-11-03T16:52:07.802Z",
+  "passed": true,
+  "checks": 142,
+  "archiveUnchanged": 421,
+  "productionChanged": false,
+  "coverage": [
+    "Super Admin/current permission/MFA and compatibility guards",
+    "immutable actor role/name snapshots and legacy unknown fields",
+    "safe metadata projection without rewriting legacy rows",
+    "Indexed broad actor/action/target/path/IP search without raw metadata or secrets; bounded Super-only account typeahead; PKT/literal/role/action/result/IP filters and stable pagination",
+    "CSV formula escaping and guarded export audit",
+    "app-role update/delete/truncate denial and transaction rollback",
+    "durable concurrent security aggregation",
+    "permission revoked while list/export/legacy request waits"
+  ]
+}

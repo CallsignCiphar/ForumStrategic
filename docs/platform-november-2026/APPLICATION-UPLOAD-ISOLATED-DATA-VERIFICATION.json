@@ -1,0 +1,179 @@
+{
+  "observedAt": "2026-11-04T21:58:12.843Z",
+  "passed": true,
+  "authority": "Exact owned native actor/application/mail cleanup and independent original protected PostgreSQL table fingerprints",
+  "protectedTables": [
+    {
+      "table": "users",
+      "count": 7,
+      "allRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "profiles",
+      "count": 6,
+      "allRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "user_roles",
+      "count": 2,
+      "allRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "platform_roles",
+      "count": 9,
+      "allRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "platform_role_grants",
+      "count": 1,
+      "allRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "trusted_devices",
+      "count": 2,
+      "allRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "mfa_recovery_codes",
+      "count": 0,
+      "allRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "pending_signups",
+      "count": 0,
+      "allRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "contributor_applications",
+      "count": 3,
+      "allRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "application_info_requests",
+      "count": 0,
+      "allRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "private_files",
+      "count": 1,
+      "allRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "id_cards",
+      "count": 1,
+      "allRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "id_card_scans",
+      "count": 0,
+      "allRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "id_card_scan_days",
+      "count": 0,
+      "allRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "posts",
+      "count": 422,
+      "allRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "post_authors",
+      "count": 1,
+      "allRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "post_revisions",
+      "count": 0,
+      "allRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "site_pages",
+      "count": 1,
+      "allRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "site_page_revisions",
+      "count": 1,
+      "allRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "site_page_media",
+      "count": 2,
+      "allRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "platform_settings",
+      "count": 1,
+      "allRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "globe_settings",
+      "count": 0,
+      "allRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "globe_status_entries",
+      "count": 0,
+      "allRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "inbox_threads",
+      "count": 3,
+      "allRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "inbox_entries",
+      "count": 4,
+      "allRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "gallery_photos",
+      "count": 7,
+      "allRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "gallery_files",
+      "count": 49,
+      "allRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "gallery_reviews",
+      "count": 38,
+      "allRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "notification_preferences",
+      "count": 0,
+      "allRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "submissions",
+      "count": 3,
+      "allRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "submission_versions",
+      "count": 9,
+      "allRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "submission_events",
+      "count": 11,
+      "allRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "review_assignments",
+      "count": 0,
+      "allRowsAndColumnsUnchanged": true
+    }
+  ],
+  "applicationAndActorCleanup": true,
+  "capturedMailCleanup": true,
+  "originalCredentialsCardsArchiveAndAcceptancesUnchanged": true,
+  "scope": "Owned local QA only; not remote backup or release acceptance",
+  "productionChanged": false,
+  "stagingChanged": false,
+  "indexing": false
+}

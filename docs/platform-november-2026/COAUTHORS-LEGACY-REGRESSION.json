@@ -1,0 +1,21 @@
+{
+  "at": "2026-11-03T08:58:58.938Z",
+  "passed": 230,
+  "archiveRows": 421,
+  "archiveChecksumUnchanged": true,
+  "productionChanged": false,
+  "environment": "separate-loopback-QA",
+  "compatibility": "Explicit unmarked historical invitation fixtures; direct new attribution tested separately.",
+  "coverage": [
+    "approved contributor search and private profile filtering",
+    "ownership, MFA, CSRF and direct URL/file denial",
+    "four-author limit, duplicates, order and concurrent state guards",
+    "recipient-only acceptance/decline and stale-draft response protection",
+    "submission warning and removal of unaccepted contributors",
+    "frozen author versions and ordered publication byline",
+    "stable account identity after email change and independent editor enforcement",
+    "revoked contributor access and publication eligibility",
+    "private report/image scope, invitation removal/re-invitation",
+    "notifications, action-needed dashboard and private data export"
+  ]
+}

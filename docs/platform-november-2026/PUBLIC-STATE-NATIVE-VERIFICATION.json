@@ -1,0 +1,362 @@
+{
+  "observedAt": "2026-11-04T07:01:16.834Z",
+  "passed": true,
+  "environment": "owned loopback QA; optimized website and API; bounded public-only local fault proxy",
+  "authority": "Actual native hydrated links, search/Back, real archived-post410, controlled dependency/maintenance error states and Retry recovery; private screenshots inspected",
+  "checkpoints": [
+    {
+      "checkpoint": "hydrated-owned-published-link-to-404",
+      "width": 375,
+      "frame": [
+        1,
+        1,
+        1
+      ],
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "screenshot": "public-recovery-375.jpg"
+    },
+    {
+      "checkpoint": "404-320",
+      "frames": [
+        1,
+        1,
+        1
+      ],
+      "minActionHeight": 48,
+      "overflow": false,
+      "width": 320,
+      "screenshot": "public-recovery-320.jpg"
+    },
+    {
+      "checkpoint": "404-search-to-real-results",
+      "width": 320,
+      "path": "/search?q=Pakistan",
+      "results": "371 results for Pakistan",
+      "horizontalOverflow": false
+    },
+    {
+      "checkpoint": "404-browser-back-tablet",
+      "frames": [
+        1,
+        1,
+        1
+      ],
+      "minActionHeight": 48,
+      "overflow": false,
+      "width": 768,
+      "screenshot": "public-recovery-768.jpg"
+    },
+    {
+      "checkpoint": "404-desktop",
+      "cardWidth": 768,
+      "frames": [
+        1,
+        1,
+        1
+      ],
+      "minActionHeight": 48,
+      "overflow": false,
+      "width": 1440,
+      "screenshot": "public-recovery-1440.jpg"
+    },
+    {
+      "checkpoint": "real-api-gone-desktop",
+      "width": 1440,
+      "heading": "This publication is no longer available.",
+      "screenshot": "public-gone-1440.jpg"
+    },
+    {
+      "checkpoint": "real-api-gone-phone",
+      "actions": [
+        {
+          "height": 48,
+          "label": "Explore latest coverage"
+        },
+        {
+          "height": 48,
+          "label": "Contact PSF"
+        },
+        {
+          "height": 48,
+          "label": "Newsroom"
+        }
+      ],
+      "frames": [
+        1,
+        1,
+        1
+      ],
+      "overflow": false,
+      "width": 375,
+      "screenshot": "public-gone-375.jpg"
+    },
+    {
+      "checkpoint": "owned-custom-dependency-503-phone",
+      "frames": [
+        1,
+        1,
+        1
+      ],
+      "minActionHeight": 48,
+      "overflow": false,
+      "retry": "/nov-public-state-1793773580228-published",
+      "width": 375,
+      "screenshot": "public-temporary-375.jpg"
+    },
+    {
+      "checkpoint": "503-native-retry-restored-real-published-page",
+      "width": 375,
+      "path": "/nov-public-state-1793773580228-published"
+    },
+    {
+      "checkpoint": "bounded-maintenance-503-phone",
+      "frames": [
+        1,
+        1,
+        1
+      ],
+      "minActionHeight": 48,
+      "overflow": false,
+      "width": 375,
+      "screenshot": "public-maintenance-375.jpg"
+    },
+    {
+      "checkpoint": "maintenance-staff-entry",
+      "width": 375,
+      "destination": "/sign-in",
+      "normalEmailPasswordForm": true,
+      "submitted": false
+    },
+    {
+      "checkpoint": "bounded-maintenance-503-desktop",
+      "cardWidth": 768,
+      "frames": [
+        1,
+        1,
+        1
+      ],
+      "overflow": false,
+      "width": 1440,
+      "screenshot": "public-maintenance-1440.jpg"
+    },
+    {
+      "checkpoint": "actual-footer-error-boundary-desktop",
+      "frames": [
+        1,
+        1,
+        1
+      ],
+      "headingFocused": true,
+      "minActionHeight": 48,
+      "overflow": false,
+      "width": 1440,
+      "screenshot": "public-react-error-1440.jpg"
+    },
+    {
+      "checkpoint": "actual-footer-error-boundary-phone",
+      "frames": [
+        1,
+        1,
+        1
+      ],
+      "minActionHeight": 48,
+      "overflow": false,
+      "width": 375,
+      "screenshot": "public-react-error-375.jpg"
+    },
+    {
+      "checkpoint": "react-retry-while-footer-still-fails",
+      "width": 375,
+      "safeErrorRetained": true,
+      "retryAvailable": true
+    },
+    {
+      "checkpoint": "react-retry-restored-real-page",
+      "width": 375,
+      "heading": "Route recovery published"
+    },
+    {
+      "checkpoint": "react-error-final-phone-gutters",
+      "width": 375,
+      "cardWidth": 343,
+      "left": 16,
+      "horizontalOverflow": false,
+      "minActionHeight": 48,
+      "headingFocused": true,
+      "screenshot": "public-react-error-375-final.jpg"
+    },
+    {
+      "checkpoint": "react-error-final-desktop-width",
+      "cardWidth": 768,
+      "left": 336,
+      "overflow": false,
+      "width": 1440,
+      "screenshot": "public-react-error-1440-final.jpg"
+    },
+    {
+      "checkpoint": "final-shared-source-focus-color",
+      "focus": "Topics",
+      "frames": [
+        1,
+        1,
+        1
+      ],
+      "outline": "rgb(27, 138, 75) solid 2px",
+      "overflow": false,
+      "width": 375,
+      "screenshot": "public-recovery-focus-375-final.jpg"
+    }
+  ],
+  "screenshotsPrivate": true,
+  "screens": [
+    {
+      "file": "public-recovery-375.jpg",
+      "width": 375,
+      "height": 1032,
+      "mimeType": "image/jpeg",
+      "sha256": "1530bd22961da27f16c2c4d603dc2620c55009b01e838d40f4f94ccfc683f210",
+      "capturedAt": "2026-11-04T06:48:42.572573+00:00",
+      "scope": "Scoped native local checkpoint; whole-source/role/device/provider/staging acceptance remains separate"
+    },
+    {
+      "file": "public-recovery-320.jpg",
+      "width": 320,
+      "height": 1060,
+      "mimeType": "image/jpeg",
+      "sha256": "06efff35a86862282e8a6e22b70679e4fb33a431829aade5b28f62511058d75d",
+      "capturedAt": "2026-11-04T06:49:22.731417+00:00",
+      "scope": "Scoped native local checkpoint; whole-source/role/device/provider/staging acceptance remains separate"
+    },
+    {
+      "file": "public-recovery-768.jpg",
+      "width": 768,
+      "height": 1024,
+      "mimeType": "image/jpeg",
+      "sha256": "580171728c83c4c32158a3999b31953e3e0c190921af9764f6cd17e2a1847fc2",
+      "capturedAt": "2026-11-04T06:50:38.525107+00:00",
+      "scope": "Scoped native local checkpoint; whole-source/role/device/provider/staging acceptance remains separate"
+    },
+    {
+      "file": "public-recovery-1440.jpg",
+      "width": 1440,
+      "height": 1000,
+      "mimeType": "image/jpeg",
+      "sha256": "5d20db8255ef0e88aac5399ef0dab8d768c99cb6cb18919a1ba7171242adaf87",
+      "capturedAt": "2026-11-04T06:51:34.590780+00:00",
+      "scope": "Scoped native local checkpoint; whole-source/role/device/provider/staging acceptance remains separate"
+    },
+    {
+      "file": "public-gone-1440.jpg",
+      "width": 1440,
+      "height": 1000,
+      "mimeType": "image/jpeg",
+      "sha256": "d20516af2a83c4ff27ba545da9bbb8cb923e557cf7036046101d3b58ca906f2e",
+      "capturedAt": "2026-11-04T06:51:40.693831+00:00",
+      "scope": "Scoped native local checkpoint; whole-source/role/device/provider/staging acceptance remains separate"
+    },
+    {
+      "file": "public-gone-375.jpg",
+      "width": 375,
+      "height": 886,
+      "mimeType": "image/jpeg",
+      "sha256": "e29c2b681f0384897ff948d8c544da200893410b6232c89dab27c3ffd7c61eca",
+      "capturedAt": "2026-11-04T06:52:57.919809+00:00",
+      "scope": "Scoped native local checkpoint; whole-source/role/device/provider/staging acceptance remains separate"
+    },
+    {
+      "file": "public-temporary-375.jpg",
+      "width": 375,
+      "height": 918,
+      "mimeType": "image/jpeg",
+      "sha256": "b75f2f722c2162db0aeeeb058bffeeb8bc814d190c2c71210309e979ab94c6f7",
+      "capturedAt": "2026-11-04T06:56:13.781751+00:00",
+      "scope": "Scoped native local checkpoint; whole-source/role/device/provider/staging acceptance remains separate"
+    },
+    {
+      "file": "public-maintenance-375.jpg",
+      "width": 375,
+      "height": 844,
+      "mimeType": "image/jpeg",
+      "sha256": "129aea9ea833db5f6d5c29867e4cb5546a61577d9cbd22a664a1748704dcbe6c",
+      "capturedAt": "2026-11-04T06:56:47.776644+00:00",
+      "scope": "Scoped native local checkpoint; whole-source/role/device/provider/staging acceptance remains separate"
+    },
+    {
+      "file": "public-maintenance-1440.jpg",
+      "width": 1440,
+      "height": 1000,
+      "mimeType": "image/jpeg",
+      "sha256": "f0ffd0e6221886c9182487084363dcb9e30b0a4e9dc9340c97406044c258bec0",
+      "capturedAt": "2026-11-04T06:57:04.214936+00:00",
+      "scope": "Scoped native local checkpoint; whole-source/role/device/provider/staging acceptance remains separate"
+    },
+    {
+      "file": "public-react-error-1440.jpg",
+      "width": 1440,
+      "height": 1000,
+      "mimeType": "image/jpeg",
+      "sha256": "aa6fa58aa713da0cc4493ba268aad7b05b06b7d45c7ac11e6c0ae3989a122150",
+      "capturedAt": "2026-11-04T06:57:29.814361+00:00",
+      "scope": "Before generic-container sizing correction; superseded by final captures"
+    },
+    {
+      "file": "public-react-error-375.jpg",
+      "width": 375,
+      "height": 963,
+      "mimeType": "image/jpeg",
+      "sha256": "1e4cae6ff889b18649146c3598e8896babb2ea9f676d46425048271ec1291ab5",
+      "capturedAt": "2026-11-04T06:57:38.987104+00:00",
+      "scope": "Before generic-container sizing correction; superseded by final captures"
+    },
+    {
+      "file": "public-react-error-375-final.jpg",
+      "width": 375,
+      "height": 963,
+      "mimeType": "image/jpeg",
+      "sha256": "84e6ee5879378e6346e9662dcc15ed2c30c9a45ced47182cce8cc2c998c74505",
+      "capturedAt": "2026-11-04T07:01:08.139587+00:00",
+      "scope": "Scoped native local checkpoint; whole-source/role/device/provider/staging acceptance remains separate"
+    },
+    {
+      "file": "public-react-error-1440-final.jpg",
+      "width": 1440,
+      "height": 1000,
+      "mimeType": "image/jpeg",
+      "sha256": "353d474a1eac9eaaaefe6278f514acbdf388ac80ad57586bd1c94d14c1967a9a",
+      "capturedAt": "2026-11-04T07:01:16.834414+00:00",
+      "scope": "Scoped native local checkpoint; whole-source/role/device/provider/staging acceptance remains separate"
+    },
+    {
+      "file": "public-recovery-focus-375-final.jpg",
+      "width": 375,
+      "height": 1032,
+      "mimeType": "image/jpeg",
+      "sha256": "c64de1a5c62956dbf01aef1dbb50c8da97d1b3dbb7d9df3faf6e27e04018fac8",
+      "capturedAt": "2026-11-04T07:53:35.368310+00:00",
+      "scope": "Later source green keyboard-focus refinement; previous functional timestamps retained"
+    }
+  ],
+  "verified": [
+    "Hydrated Next Link from the owned published CMS page reaches the404 screen without a duplicate frame or navigation error. The browser address retains the original requested path.",
+    "404 at320/375/768/1440: one header/main/footer, no horizontal overflow,48px actions, real form search to371 Pakistan results and browser Back with query preserved.",
+    "Actual backend archived-post state renders410 without its private title;375/1440 layouts keep the minimal recovery actions.",
+    "Bounded custom lookup failure renders503 with a working same-path Retry. Restoring the dependency and clicking it returns the real published page.",
+    "Bounded Unicode maintenance503 uses managed copy,48px phone actions and working staff sign-in entry; desktop card768px. No account is submitted.",
+    "Actual footer dependency failure reaches the React root error boundary, focuses the heading, retains a safe error on failed Retry and restores the real page when the dependency recovers.",
+    "Screenshot inspection finds and fixes a generic-container cascade override: final375px card is343px with16px gutters and293px-wide48px controls; final1440px card is768px. Visible keyboard focus is retained.",
+    "Before deliberate fault injection, the owned tab has no captured errors. Deliberate footer failures emit the expected minified React441 errors; no blanket zero-console-error claim is made."
+  ],
+  "limitations": [
+    "Native samples cover named recovery states only; not every failure origin, role, assistive technology, browser/device or complete source screen.",
+    "Maintenance/outage modes alter only a bounded loopback dependency view, not saved database settings or a provider. No deployed monitoring/alert delivery is inferred.",
+    "Final source/CI, staging and owner/provider/legal gates remain separate. Screenshots stay private."
+  ],
+  "productionChanged": false,
+  "stagingChanged": false,
+  "indexing": false,
+  "additionalFocusVerification": {
+    "observedAt": "2026-11-04T07:53:35.369Z",
+    "result": "Source green2px focus on Topics; one header/main/footer;375px no horizontal overflow"
+  }
+}

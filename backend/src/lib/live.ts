@@ -1,3 +1,4 @@
+import {researchEnabled} from "@/server/research-module";
 import { sql } from "drizzle-orm";
 import { tagSnapshot } from "@/server/taxonomy-tags";
 import { publicAuthorView } from "@/server/publication-authors";
@@ -29,6 +30,7 @@ async function publicationRevision() {
   const result = await db.execute(sql`select md5(string_agg(part, '|' order by part)) as revision from (
     select 'posts:' || id::text || ':' || xmin::text as part from posts
     union all select 'research:' || id::text || ':' || status::text || ':' || coalesce(published_post_id::text,'') from submissions where type in ('Research paper','Policy brief','Emerging Scholars')
+    union all select 'modules:' || key || ':' || xmin::text from platform_settings where key='modules'
     union all select 'profiles:' || user_id::text || ':' || slug from profiles
     union all select 'authors:' || post_id::text || ':' || position::text || ':' || xmin::text from post_authors
     union all select 'media:' || id::text || ':' || xmin::text from media
@@ -44,11 +46,11 @@ async function rebuild(expectedRevision: string) {
   const startedGeneration = generation;
   const files = archiveArticles();
   try {
-    const rows = await db.select().from(schema.posts);
+    const rows = await db.select().from(schema.posts), researchOn = await researchEnabled();
     const nonpublicResearch = new Set((await db.execute<{post_id:string}>(sql`select published_post_id as post_id from submissions where type in ('Research paper','Policy brief','Emerging Scholars') and status<>'published' and published_post_id is not null`)).rows.map(r=>r.post_id));
     const [taxonomy,tags]=await Promise.all([taxonomySnapshot(),tagSnapshot()]);
     const topicRef=taxonomy.classification;
-    const publication=(value:LiveSnapshot["publication"])=>{const c=value?.category?taxonomy.canonical(value.category.id):undefined;return value&&c?{...value,category:{...value.category!,name:c.name,slug:taxonomy.present(c).path.split("/category/")[1],id:c.id}}:value;};
+    const publication=(value:LiveSnapshot["publication"])=>{if(value?.kind==='article')value={...value,type:taxonomy.labelName(value.type)};const c=value?.category?taxonomy.canonical(value.category.id):undefined;return value&&c?{...value,category:{...value.category!,name:c.name,slug:taxonomy.present(c).path.split("/category/")[1],id:c.id}}:value;};
     const authors = await db.select().from(schema.postAuthors);
     const profiles = new Map((await db.select({userId:schema.profiles.userId,slug:schema.profiles.slug}).from(schema.profiles)).map(p=>[p.userId,p.slug]));
     const bySlug = new Map(rows.map((r) => [r.slug, r]));
@@ -59,17 +61,17 @@ async function rebuild(expectedRevision: string) {
       const publication=value.publication?{...value.publication,authors:value.publication.authors.map((a,i)=>{const owner=indexed.find(x=>x.position===i)?.userId||(i===0?r.authorId:null),slug=owner?profiles.get(owner):null;return slug?{...a,profileSlug:slug}:a;})}:undefined;
       return publicAuthorView({...value,...publication?{publication}:{}},indexed);
     };
-    const published = rows.filter((r) => r.status === "published" && !nonpublicResearch.has(r.id) && (!authors.some(a=>a.postId===r.id)||authors.some(a=>a.postId===r.id&&!a.removedAt)));
+    const published = rows.filter((r) => r.active && !r.deletedAt && !r.purgedAt && r.status === "published" && (researchOn || (r.live?.publication??r.publication)?.kind!=="research" && !["Research paper","Policy brief","Emerging Scholars"].includes(r.format)) && !nonpublicResearch.has(r.id) && (!authors.some(a=>a.postId===r.id)||authors.some(a=>a.postId===r.id&&!a.removedAt)));
     const media = await mediaLookup(published.flatMap((r) => { const v = view(r); return [...docMediaRefs(v.doc as RichNode), ...(v.featuredMediaId ? [{id:v.featuredMediaId,version:v.publication?.cardImageVersion}] : []), ...(v.publication?.heroMediaId?[{id:v.publication.heroMediaId,version:v.publication.heroImageVersion}]:[]), ...(v.publication?.coverMediaId?[{id:v.publication.coverMediaId,version:v.publication.coverImageVersion}]:[])]; }));
     const seo = (v: LiveSnapshot) => (v.seoTitle || v.seoDescription ? { title: v.seoTitle, description: v.seoDescription } : undefined);
     const out: Internal[] = [];
     for (const a of files) {
       const r = bySlug.get(a.slug);
-      if (!r) { out.push({...a,topic:topicRef(a.topic.slug,a.topic.subtopic?.slug),tags:tags.project(a.tags)}); continue; } // not yet imported: archive posts are public by default
-      if (r.status !== "published" || nonpublicResearch.has(r.id)) continue;
+      if (!r) { out.push({...a,format:taxonomy.labelName(a.format) as Internal["format"],topic:topicRef(a.topic.slug,a.topic.subtopic?.slug),tags:tags.project(a.tags)}); continue; } // not yet imported: archive posts are public by default
+      if (!r.active || r.deletedAt || r.purgedAt || r.status !== "published" || nonpublicResearch.has(r.id)) continue;
       const v = view(r);
       out.push({
-        ...a, author:v.byline&&v.byline!==a.author.name?{...a.author,name:bylineDisplay[v.byline]??v.byline}:a.author, title: v.title, summary: v.summary, format: v.format as Internal["format"], topic: topicRef(v.topic, v.subtopic), tags: tags.project(v.tags),
+        ...a, author:v.byline&&v.byline!==a.author.name?{...a.author,name:bylineDisplay[v.byline]??v.byline}:a.author, title: v.title, summary: v.summary, format:taxonomy.labelName(v.format) as Internal["format"], topic: topicRef(v.topic, v.subtopic), tags: tags.project(v.tags),
         image: (v.featuredMediaId && media(v.featuredMediaId,v.publication?.cardImageVersion)) || a.image, seo: seo(v), corrections: r.corrections, modifiedAt:r.publicUpdatedAt?.toISOString()||a.modifiedAt,
       });
     }
@@ -84,7 +86,7 @@ async function rebuild(expectedRevision: string) {
       const published = (r.publishedAt ?? r.createdAt).toISOString();
       const byline = v.byline ?? r.byline ?? "PSF Desk";
       out.push({
-        slug: r.slug, title: v.title, summary: v.summary, format: v.format as Internal["format"], topic: topicRef(v.topic, v.subtopic), tags: tags.project(v.tags),
+        slug: r.slug, title: v.title, summary: v.summary, format:taxonomy.labelName(v.format) as Internal["format"], topic: topicRef(v.topic, v.subtopic), tags: tags.project(v.tags),
         author: { slug: (r.authorId&&profiles.get(r.authorId)) || byline.toLowerCase().replace(/[^a-z0-9]+/g, "-"), name: byline, kind: "person" },
         publishedAt: published, modifiedAt: (r.publicUpdatedAt??r.publishedAt??r.createdAt).toISOString(), readingMinutes: Math.max(1, Math.round(words / 230)), wordCount: words,
         image: v.featuredMediaId ? (()=>{const image=media(v.featuredMediaId!,v.publication?.cardImageVersion);return image?{...image,alt:v.publication?.cardAlt||image.alt}:null;})() : null, status: "full", provenance: { legacyUrl: "", archiveUrl: archiveUrlFor(r.slug), source: "psf" } as Internal["provenance"],

@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "checks": 263,
+  "checkedAt": "2026-11-03T20:51:28.184Z",
+  "scope": [
+    "scanned upload/validation and current-role MFA/CSRF guards",
+    "stable URL alias, immutable versions, metadata history and stale changes",
+    "private historical version denial after publication",
+    "complete metadata reference deletion guards and restricted where-used projections",
+    "private images and documents scoped to current ownership/workflow",
+    "saved image snapshots replace external URLs with protected version URLs",
+    "25/50/100 paging, real filters, safe CSV and saved views",
+    "in-flight permission revocation and unused-file deletion",
+    "actual local website rendering; optimized runtime acceptance recorded separately",
+    "idempotent and simultaneous upload/replacement retries",
+    "restored manuscript and page image version pins",
+    "newly assigned images enforce field dimensions and historic private ownership",
+    "complete paged image history and filtered contributor library"
+  ],
+  "archiveRowsUnchanged": 421,
+  "productionChanged": false,
+  "stagingChanged": false
+}

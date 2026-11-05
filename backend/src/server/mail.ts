@@ -1,7 +1,8 @@
+import {renderStandardEmail} from './standard-email';
 import { and, asc, eq, gt, isNull, lt, lte, sql } from "drizzle-orm";
 import type { Transporter } from "nodemailer";
 import { db, schema } from "@/db/client";
-import {templateFields,templateForMailKind,renderEmailTemplate,type EmailTemplateContext} from './email-templates';
+import {templateFields,templateForMailKind,templateDefinition,renderEmailTemplate,type EmailTemplateContext} from './email-templates';
 import {emailSuppression} from './mail-feedback';
 import {resolveInboxEmail,recordInboxDelivery,reconcileInboxDelivery} from "./inbox-mail";
 
@@ -68,7 +69,7 @@ async function sendOne(id: string): Promise<boolean> {
     const variables=templateKey==="security_notice"?{event:current.subject,dateTime:m.createdAt.toLocaleString("en-GB",{timeZone:"Asia/Karachi"})+" PKT",device:"Not recorded for this event",location:"Not recorded for this event",...m.templateVariables}:m.templateVariables;
     const rendered=m.notificationIds?.length?current:await renderEmailTemplate(templateKey,current.subject,current.body,variables);
     await db.update(schema.emailOutbox).set({provider:process.env.RESEND_API_KEY?"resend":"smtp"}).where(eq(schema.emailOutbox.id,id));
-    const providerId = await deliver({ id: m.id, to: current.to, subject: rendered.subject, text: rendered.body, html: renderHtml(rendered.subject, rendered.body), headers: m.headers ?? undefined, fromAddress:m.fromAddress||undefined, replyToAddress:m.replyToAddress||undefined });
+    const providerId = await deliver({ id: m.id, to: current.to, subject: rendered.subject, text: rendered.body, html: renderStandardEmail(rendered.subject,rendered.body,{label:templateKey?templateDefinition(templateKey).label:'Message from PSF',variables:variables||{}}), headers: m.headers ?? undefined, fromAddress:m.fromAddress||undefined, replyToAddress:m.replyToAddress||undefined });
     await db.update(schema.emailOutbox).set({ sentAt: new Date(), providerId, deliveryState:sql`case when delivery_state='queued' then 'accepted' else delivery_state end`, lastError:sql`case when delivery_state='queued' then null else last_error end` }).where(eq(schema.emailOutbox.id, id));
     if(m.kind.startsWith("inbox_"))await recordInboxDelivery(m.id,"sent").catch(()=>console.warn("[mail] inbox delivery state will reconcile"));
     return true;
@@ -109,18 +110,5 @@ async function deliver(m: Outgoing): Promise<string> {
 /** Provider exceptions can contain addresses, credentials or message text; store only a safe code. */
 function deliveryFailure(error:unknown){const code=(error as {code?:unknown})?.code;return 'Mail delivery failed'+(typeof code==='string'&&/^[A-Z0-9_]{2,40}$/.test(code)?' ('+code+')':'')+'.';}
 
-const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-
-/** Plain, branded HTML twin of the text body. Simple markup and a text part both help deliverability. */
-export function renderHtml(subject: string, text: string) {
-  const paras = text.trim().split(/\n{2,}/).map((p) =>
-    `<p style="margin:0 0 16px">${esc(p).replace(/\n/g, "<br>").replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" style="color:#04411F;word-break:break-all">$1</a>')}</p>`).join("");
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${esc(subject)}</title></head>
-<body style="margin:0;background:#FBF9F4;font-family:Arial,Helvetica,sans-serif;color:#14171A">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FBF9F4;padding:24px 12px"><tr><td align="center">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:4px;overflow:hidden">
-<tr><td style="background:#04411F;padding:18px 28px;color:#ffffff;font-size:15px;font-weight:bold;letter-spacing:.3px">Pakistan Strategic Forum</td></tr>
-<tr><td style="padding:28px;font-size:15px;line-height:1.6">${paras}</td></tr>
-<tr><td style="padding:16px 28px;border-top:1px solid #E4E2DC;font-size:12px;color:#5A6169">This message was sent by Pakistan Strategic Forum. For help, use the contact page on our website.</td></tr>
-</table></td></tr></table></body></html>`;
-}
+/** Compatibility export: all callers use the same code-managed standard frame. */
+export const renderHtml=renderStandardEmail;

@@ -1,0 +1,1439 @@
+{
+  "observedAt": "2026-11-04T12:51:45.877Z",
+  "passed": true,
+  "status": "partial-local-scoped",
+  "environment": "Owned loopback QA only; optimized API/frontend, local captured mail, indexing/preview/migrations off",
+  "authority": "Actual supplied/current native capture comparison, normal existing QA admin password/fresh TOTP with device trust unchecked, real temporary staff decision and existing applicant login; no mocked browser API",
+  "source": {
+    "pinnedSuppliedCode": "b7aae12a/16142e7",
+    "sourcePath": "/admin/applications/APP-2026-0331?role=photographer",
+    "primaryContract": "sources/USER-FLOWS-1.md section4.6 and section6.2; sources/BACKEND-SCHEMA.md"
+  },
+  "verified": [
+    "Source account/background read-only rows, real social-profile cards/declarations,64px header and689px/380px desktop columns; no retired read-only textbox renderer or illustrative location/follower/identity assurances",
+    "Actual stored values and permission/module/privacy controls preserved; dedicated staff review remains private and noindex",
+    "320/375/768/1440 scoped native samples show no document overflow; corrected phone decision grid uses full-width48px actions while desktop rejection actions remain paired",
+    "320x568 dialog has reachable48px actions; short-feedback guard,Tab wrap,Escape and trigger-focus return; real saved decision returns focus to review heading",
+    "Photographer temporary feedback/history and exact PKT availability; no decision action remains on completed temporary state",
+    "Manual check1491ms before the real synthetic server deadline is followed by the scheduled server refresh despite the5second focus throttle; focus transfers from Check availability to Reopen application",
+    "Reopen and Save draft preserve saved social/declaration fields, historical terms version and attempt without granting a role; current agreements remain required and unchecked",
+    "Single auth-card application sections remove duplicate padding/shadows;320px profile inputs grow from191px to233px; complete current agreement text is visible above reachable form actions",
+    "Signed-in applicant direct staff URL returns to own application; signed-out application URL redirects to sign-in; no current-build browser errors observed"
+  ],
+  "shortBoundary": {
+    "before": {
+      "availableAt": "2026-11-04T12:46:17.325Z",
+      "eligible": false,
+      "focus": "Check availability",
+      "observedAt": "2026-11-04T12:46:15.834Z",
+      "remainingMs": 1491
+    },
+    "after": {
+      "focus": "Reopen application",
+      "heading": "You can reapply now",
+      "observedAt": "2026-11-04T12:46:32.647Z",
+      "reopenEnabled": true
+    }
+  },
+  "agreement": {
+    "bottom": 487.28125,
+    "checked": false,
+    "fields": [
+      {
+        "name": "applicationFirstName",
+        "width": 233
+      },
+      {
+        "name": "applicationLastName",
+        "width": 233
+      },
+      {
+        "name": "applicationEmail",
+        "width": 233
+      }
+    ],
+    "required": true,
+    "top": 240.09375,
+    "viewportHeight": 740
+  },
+  "checkpoints": [
+    {
+      "observedAt": "2026-11-04T11:54:19.822Z",
+      "name": "application-photographer-review-source-375",
+      "viewport": 375,
+      "clientWidth": 360,
+      "documentOverflow": false,
+      "actions": [],
+      "screenshot": "application-photographer-review-source-375.jpg",
+      "scope": "Scoped named checkpoint only"
+    },
+    {
+      "observedAt": "2026-11-04T12:26:36.768Z",
+      "name": "application-photographer-review-1440-native-pre-spacing-fix",
+      "viewport": 1440,
+      "clientWidth": 1425,
+      "documentOverflow": false,
+      "columns": "689px 380px",
+      "readonlyInputs": 0,
+      "actions": [
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "Approve"
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "Request more information"
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "Return for changes"
+        },
+        {
+          "disabled": false,
+          "height": 58.375,
+          "label": "Reject temporarily"
+        },
+        {
+          "disabled": false,
+          "height": 58.375,
+          "label": "Reject permanently"
+        }
+      ],
+      "screenshot": "application-photographer-review-1440-native-pre-spacing-fix.jpg",
+      "scope": "Qualified pre-fix/pre-settle observation"
+    },
+    {
+      "observedAt": "2026-11-04T12:32:32.274Z",
+      "name": "application-photographer-review-1440-spacing-final",
+      "viewport": 1440,
+      "clientWidth": 1425,
+      "documentOverflow": false,
+      "columns": "689px 380px",
+      "readonlyInputs": 0,
+      "actions": [
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "Approve"
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "Request more information"
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "Return for changes"
+        },
+        {
+          "disabled": false,
+          "height": 58.375,
+          "label": "Reject temporarily"
+        },
+        {
+          "disabled": false,
+          "height": 58.375,
+          "label": "Reject permanently"
+        }
+      ],
+      "screenshot": "application-photographer-review-1440-spacing-final.jpg",
+      "scope": "Scoped named checkpoint only"
+    },
+    {
+      "observedAt": "2026-11-04T12:33:21.024Z",
+      "name": "application-photographer-review-1440-details-final",
+      "viewport": 1440,
+      "clientWidth": 1425,
+      "documentOverflow": false,
+      "columns": "689px 380px",
+      "readonlyInputs": 0,
+      "actions": [
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "Approve"
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "Request more information"
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "Return for changes"
+        },
+        {
+          "disabled": false,
+          "height": 58.375,
+          "label": "Reject temporarily"
+        },
+        {
+          "disabled": false,
+          "height": 58.375,
+          "label": "Reject permanently"
+        }
+      ],
+      "screenshot": "application-photographer-review-1440-details-final.jpg",
+      "scope": "Scoped named checkpoint only"
+    },
+    {
+      "observedAt": "2026-11-04T12:33:29.813Z",
+      "name": "application-photographer-review-375-native-final",
+      "viewport": 375,
+      "clientWidth": 360,
+      "documentOverflow": false,
+      "columns": "328px",
+      "readonlyInputs": 0,
+      "actions": [
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "Approve"
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "Request more information"
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "Return for changes"
+        },
+        {
+          "disabled": false,
+          "height": 58.375,
+          "label": "Reject temporarily"
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "Reject permanently"
+        }
+      ],
+      "screenshot": "application-photographer-review-375-native-final.jpg",
+      "scope": "Scoped named checkpoint only"
+    },
+    {
+      "observedAt": "2026-11-04T12:33:30.284Z",
+      "name": "application-photographer-review-375-bottom-navigation-check",
+      "viewport": 375,
+      "clientWidth": 360,
+      "documentOverflow": false,
+      "columns": "328px",
+      "readonlyInputs": 0,
+      "actions": [
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "Approve"
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "Request more information"
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "Return for changes"
+        },
+        {
+          "disabled": false,
+          "height": 58.375,
+          "label": "Reject temporarily"
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "Reject permanently"
+        }
+      ],
+      "screenshot": "application-photographer-review-375-bottom-navigation-check.jpg",
+      "scope": "Qualified pre-fix/pre-settle observation"
+    },
+    {
+      "observedAt": "2026-11-04T12:35:30.259Z",
+      "name": "application-photographer-review-375-social-declarations-native-final",
+      "viewport": 375,
+      "clientWidth": 360,
+      "documentOverflow": false,
+      "columns": "328px",
+      "readonlyInputs": 0,
+      "actions": [
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "Approve"
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "Request more information"
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "Return for changes"
+        },
+        {
+          "disabled": false,
+          "height": 58.375,
+          "label": "Reject temporarily"
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "Reject permanently"
+        }
+      ],
+      "screenshot": "application-photographer-review-375-social-declarations-native-final.jpg",
+      "scope": "Scoped named checkpoint only"
+    },
+    {
+      "observedAt": "2026-11-04T12:36:31.645Z",
+      "name": "application-photographer-review-320-top-native-final",
+      "viewport": 320,
+      "clientWidth": 305,
+      "documentOverflow": false,
+      "columns": "273px",
+      "readonlyInputs": 0,
+      "actions": [
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "Approve"
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "Request more information"
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "Return for changes"
+        },
+        {
+          "disabled": false,
+          "height": 58.375,
+          "label": "Reject temporarily"
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "Reject permanently"
+        }
+      ],
+      "screenshot": "application-photographer-review-320-top-native-final.jpg",
+      "scope": "Scoped named checkpoint only"
+    },
+    {
+      "observedAt": "2026-11-04T12:36:39.455Z",
+      "name": "application-photographer-review-320-social-declarations-native-final",
+      "viewport": 320,
+      "clientWidth": 305,
+      "documentOverflow": false,
+      "columns": "273px",
+      "readonlyInputs": 0,
+      "actions": [
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "Approve"
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "Request more information"
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "Return for changes"
+        },
+        {
+          "disabled": false,
+          "height": 58.375,
+          "label": "Reject temporarily"
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "Reject permanently"
+        }
+      ],
+      "screenshot": "application-photographer-review-320-social-declarations-native-final.jpg",
+      "scope": "Scoped named checkpoint only"
+    },
+    {
+      "observedAt": "2026-11-04T12:36:39.838Z",
+      "name": "application-photographer-review-320-decisions-native-final",
+      "viewport": 320,
+      "clientWidth": 305,
+      "documentOverflow": false,
+      "columns": "273px",
+      "readonlyInputs": 0,
+      "actions": [
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "Approve"
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "Request more information"
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "Return for changes"
+        },
+        {
+          "disabled": false,
+          "height": 58.375,
+          "label": "Reject temporarily"
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "Reject permanently"
+        }
+      ],
+      "screenshot": "application-photographer-review-320-decisions-native-final.jpg",
+      "scope": "Pre-fix mixed decision row; superseded by corrected phone/desktop grid captures."
+    },
+    {
+      "observedAt": "2026-11-04T12:42:42.595Z",
+      "name": "application-photographer-review-320-decisions-corrected-final",
+      "viewport": 320,
+      "clientWidth": 305,
+      "documentOverflow": false,
+      "columns": "273px",
+      "readonlyInputs": 0,
+      "actions": [
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "Approve"
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "Request more information"
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "Return for changes"
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "Reject temporarily"
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "Reject permanently"
+        }
+      ],
+      "screenshot": "application-photographer-review-320-decisions-corrected-final.jpg",
+      "scope": "Scoped named checkpoint only"
+    },
+    {
+      "observedAt": "2026-11-04T12:42:57.493Z",
+      "name": "application-photographer-review-375-decisions-corrected-final",
+      "viewport": 375,
+      "clientWidth": 360,
+      "documentOverflow": false,
+      "columns": "328px",
+      "readonlyInputs": 0,
+      "actions": [
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "Approve"
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "Request more information"
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "Return for changes"
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "Reject temporarily"
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "Reject permanently"
+        }
+      ],
+      "screenshot": "application-photographer-review-375-decisions-corrected-final.jpg",
+      "scope": "Scoped named checkpoint only"
+    },
+    {
+      "observedAt": "2026-11-04T12:42:58.048Z",
+      "name": "application-photographer-review-768-decisions-corrected-final",
+      "viewport": 768,
+      "clientWidth": 753,
+      "documentOverflow": false,
+      "columns": "705px",
+      "readonlyInputs": 0,
+      "actions": [
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "Approve"
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "Request more information"
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "Return for changes"
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "Reject temporarily"
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "Reject permanently"
+        }
+      ],
+      "screenshot": "application-photographer-review-768-decisions-corrected-final.jpg",
+      "scope": "Scoped named checkpoint only"
+    },
+    {
+      "observedAt": "2026-11-04T12:42:58.517Z",
+      "name": "application-photographer-review-1440-responsive-final",
+      "viewport": 1440,
+      "clientWidth": 1425,
+      "documentOverflow": false,
+      "columns": "689px 380px",
+      "readonlyInputs": 0,
+      "actions": [
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "Approve"
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "Request more information"
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "Return for changes"
+        },
+        {
+          "disabled": false,
+          "height": 58.375,
+          "label": "Reject temporarily"
+        },
+        {
+          "disabled": false,
+          "height": 58.375,
+          "label": "Reject permanently"
+        }
+      ],
+      "screenshot": "application-photographer-review-1440-responsive-final.jpg",
+      "scope": "Scoped named checkpoint only"
+    },
+    {
+      "observedAt": "2026-11-04T12:43:10.977Z",
+      "name": "application-photographer-review-1440-decisions-final",
+      "viewport": 1440,
+      "clientWidth": 1425,
+      "documentOverflow": false,
+      "columns": "689px 380px",
+      "readonlyInputs": 0,
+      "actions": [
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "Approve"
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "Request more information"
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "Return for changes"
+        },
+        {
+          "disabled": false,
+          "height": 58.375,
+          "label": "Reject temporarily"
+        },
+        {
+          "disabled": false,
+          "height": 58.375,
+          "label": "Reject permanently"
+        }
+      ],
+      "screenshot": "application-photographer-review-1440-decisions-final.jpg",
+      "scope": "Scoped named checkpoint only"
+    },
+    {
+      "observedAt": "2026-11-04T12:43:19.594Z",
+      "name": "application-photographer-review-320-short-dialog-final",
+      "viewport": 320,
+      "clientWidth": 320,
+      "documentOverflow": false,
+      "columns": "288px",
+      "readonlyInputs": 0,
+      "actions": [
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "Approve"
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "Request more information"
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "Return for changes"
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "Reject temporarily"
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "Reject permanently"
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "Cancel"
+        },
+        {
+          "disabled": true,
+          "height": 48,
+          "label": "Temporarily reject application"
+        }
+      ],
+      "screenshot": "application-photographer-review-320-short-dialog-final.jpg",
+      "scope": "Scoped named checkpoint only"
+    },
+    {
+      "observedAt": "2026-11-04T12:43:46.130Z",
+      "name": "application-photographer-review-375-decision-ready-final",
+      "viewport": 375,
+      "clientWidth": 375,
+      "documentOverflow": false,
+      "columns": "343px",
+      "readonlyInputs": 0,
+      "actions": [
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "Approve"
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "Request more information"
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "Return for changes"
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "Reject temporarily"
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "Reject permanently"
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "Cancel"
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "Temporarily reject application"
+        }
+      ],
+      "screenshot": "application-photographer-review-375-decision-ready-final.jpg",
+      "scope": "Scoped named checkpoint only"
+    },
+    {
+      "observedAt": "2026-11-04T12:44:04.181Z",
+      "name": "application-photographer-review-375-temporary-result-final",
+      "viewport": 375,
+      "clientWidth": 360,
+      "documentOverflow": false,
+      "columns": "328px",
+      "readonlyInputs": 0,
+      "actions": [],
+      "screenshot": "application-photographer-review-375-temporary-result-final.jpg",
+      "scope": "Scoped named checkpoint only"
+    },
+    {
+      "observedAt": "2026-11-04T12:44:12.074Z",
+      "name": "application-photographer-review-375-feedback-final",
+      "viewport": 375,
+      "clientWidth": 360,
+      "documentOverflow": false,
+      "columns": "328px",
+      "readonlyInputs": 0,
+      "actions": [],
+      "screenshot": "application-photographer-review-375-feedback-final.jpg",
+      "scope": "Scoped named checkpoint only"
+    },
+    {
+      "observedAt": "2026-11-04T12:44:12.586Z",
+      "name": "application-photographer-review-1440-feedback-final",
+      "viewport": 1440,
+      "clientWidth": 1425,
+      "documentOverflow": false,
+      "columns": "689px 380px",
+      "readonlyInputs": 0,
+      "actions": [],
+      "screenshot": "application-photographer-review-1440-feedback-final.jpg",
+      "scope": "Scoped named checkpoint only"
+    },
+    {
+      "observedAt": "2026-11-04T12:44:52.138Z",
+      "name": "application-photographer-status-1440-top-final",
+      "viewport": 1440,
+      "clientWidth": 1425,
+      "documentOverflow": false,
+      "columns": null,
+      "readonlyInputs": 0,
+      "actions": [
+        {
+          "disabled": true,
+          "height": 48,
+          "label": "Reopen application"
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "Check availability"
+        }
+      ],
+      "screenshot": "application-photographer-status-1440-top-final.jpg",
+      "scope": " Functional status/boundary proof before the final shared auth-section spacing refinement; not current all-state visual acceptance."
+    },
+    {
+      "observedAt": "2026-11-04T12:44:52.521Z",
+      "name": "application-photographer-status-1440-summary-final",
+      "viewport": 1440,
+      "clientWidth": 1425,
+      "documentOverflow": false,
+      "columns": null,
+      "readonlyInputs": 0,
+      "actions": [
+        {
+          "disabled": true,
+          "height": 48,
+          "label": "Reopen application"
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "Check availability"
+        }
+      ],
+      "screenshot": "application-photographer-status-1440-summary-final.jpg",
+      "scope": " Functional status/boundary proof before the final shared auth-section spacing refinement; not current all-state visual acceptance."
+    },
+    {
+      "observedAt": "2026-11-04T12:45:07.155Z",
+      "name": "application-photographer-status-375-top-final",
+      "viewport": 375,
+      "clientWidth": 360,
+      "documentOverflow": false,
+      "columns": null,
+      "readonlyInputs": 0,
+      "actions": [
+        {
+          "disabled": true,
+          "height": 48,
+          "label": "Reopen application"
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "Check availability"
+        }
+      ],
+      "screenshot": "application-photographer-status-375-top-final.jpg",
+      "scope": " Functional status/boundary proof before the final shared auth-section spacing refinement; not current all-state visual acceptance."
+    },
+    {
+      "observedAt": "2026-11-04T12:45:07.454Z",
+      "name": "application-photographer-status-375-summary-final",
+      "viewport": 375,
+      "clientWidth": 360,
+      "documentOverflow": false,
+      "columns": null,
+      "readonlyInputs": 0,
+      "actions": [
+        {
+          "disabled": true,
+          "height": 48,
+          "label": "Reopen application"
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "Check availability"
+        }
+      ],
+      "screenshot": "application-photographer-status-375-summary-final.jpg",
+      "scope": " Functional status/boundary proof before the final shared auth-section spacing refinement; not current all-state visual acceptance."
+    },
+    {
+      "observedAt": "2026-11-04T12:45:30.195Z",
+      "name": "application-photographer-status-320-waiting-final",
+      "viewport": 320,
+      "clientWidth": 305,
+      "documentOverflow": false,
+      "columns": null,
+      "readonlyInputs": 0,
+      "actions": [
+        {
+          "disabled": true,
+          "height": 48,
+          "label": "Reopen application"
+        },
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "Check availability"
+        }
+      ],
+      "screenshot": "application-photographer-status-320-waiting-final.jpg",
+      "scope": " Functional status/boundary proof before the final shared auth-section spacing refinement; not current all-state visual acceptance."
+    },
+    {
+      "observedAt": "2026-11-04T12:46:22.547Z",
+      "name": "application-photographer-status-320-short-boundary-after-final",
+      "viewport": 320,
+      "clientWidth": 305,
+      "documentOverflow": false,
+      "columns": null,
+      "readonlyInputs": 0,
+      "actions": [
+        {
+          "disabled": false,
+          "height": 48,
+          "label": "Reopen application"
+        }
+      ],
+      "screenshot": "application-photographer-status-320-short-boundary-after-final.jpg",
+      "scope": " Functional status/boundary proof before the final shared auth-section spacing refinement; not current all-state visual acceptance."
+    },
+    {
+      "observedAt": "2026-11-04T12:46:45.117Z",
+      "name": "application-photographer-draft-320-reopened-before-spacing-fix",
+      "viewport": 320,
+      "clientWidth": 305,
+      "documentOverflow": false,
+      "columns": null,
+      "readonlyInputs": 1,
+      "actions": [],
+      "screenshot": "application-photographer-draft-320-reopened-before-spacing-fix.jpg",
+      "scope": "Pre-spacing observation; sticky form actions do not establish that agreement content is visible."
+    },
+    {
+      "observedAt": "2026-11-04T12:46:54.162Z",
+      "name": "application-photographer-draft-320-agreements-before-spacing-fix",
+      "viewport": 320,
+      "clientWidth": 305,
+      "documentOverflow": false,
+      "columns": null,
+      "readonlyInputs": 1,
+      "actions": [],
+      "screenshot": "application-photographer-draft-320-agreements-before-spacing-fix.jpg",
+      "scope": "Pre-spacing observation; sticky form actions do not establish that agreement content is visible."
+    },
+    {
+      "observedAt": "2026-11-04T12:46:54.312Z",
+      "name": "application-photographer-draft-375-agreements-before-spacing-fix",
+      "viewport": 375,
+      "clientWidth": 360,
+      "documentOverflow": false,
+      "columns": null,
+      "readonlyInputs": 1,
+      "actions": [],
+      "screenshot": "application-photographer-draft-375-agreements-before-spacing-fix.jpg",
+      "scope": "Pre-spacing observation; sticky form actions do not establish that agreement content is visible."
+    },
+    {
+      "observedAt": "2026-11-04T12:49:30.619Z",
+      "name": "application-photographer-draft-375-frame-corrected-final",
+      "viewport": 375,
+      "clientWidth": 360,
+      "documentOverflow": false,
+      "columns": null,
+      "readonlyInputs": 1,
+      "actions": [],
+      "screenshot": "application-photographer-draft-375-frame-corrected-final.jpg",
+      "scope": "Immediate focus/resize observation before compositor/scroll settlement; final settled named frames provide visible-content proof."
+    },
+    {
+      "observedAt": "2026-11-04T12:49:31.046Z",
+      "name": "application-photographer-draft-375-fields-corrected-final",
+      "viewport": 375,
+      "clientWidth": 360,
+      "documentOverflow": false,
+      "columns": null,
+      "readonlyInputs": 1,
+      "actions": [],
+      "screenshot": "application-photographer-draft-375-fields-corrected-final.jpg",
+      "scope": "Immediate focus/resize observation before compositor/scroll settlement; final settled named frames provide visible-content proof."
+    },
+    {
+      "observedAt": "2026-11-04T12:49:57.882Z",
+      "name": "application-photographer-draft-375-profile-fields-final",
+      "viewport": 375,
+      "clientWidth": 360,
+      "documentOverflow": false,
+      "columns": null,
+      "readonlyInputs": 1,
+      "actions": [],
+      "screenshot": "application-photographer-draft-375-profile-fields-final.jpg",
+      "scope": "Immediate focus/resize observation before compositor/scroll settlement; final settled named frames provide visible-content proof."
+    },
+    {
+      "observedAt": "2026-11-04T12:49:58.083Z",
+      "name": "application-photographer-draft-375-current-agreements-final",
+      "viewport": 375,
+      "clientWidth": 360,
+      "documentOverflow": false,
+      "columns": null,
+      "readonlyInputs": 1,
+      "actions": [],
+      "screenshot": "application-photographer-draft-375-current-agreements-final.jpg",
+      "scope": "Immediate focus/resize observation before compositor/scroll settlement; final settled named frames provide visible-content proof."
+    },
+    {
+      "observedAt": "2026-11-04T12:49:58.651Z",
+      "name": "application-photographer-draft-320-profile-fields-final",
+      "viewport": 320,
+      "clientWidth": 305,
+      "documentOverflow": false,
+      "columns": null,
+      "readonlyInputs": 1,
+      "actions": [],
+      "screenshot": "application-photographer-draft-320-profile-fields-final.jpg",
+      "scope": "Immediate focus/resize observation before compositor/scroll settlement; final settled named frames provide visible-content proof."
+    },
+    {
+      "observedAt": "2026-11-04T12:49:58.821Z",
+      "name": "application-photographer-draft-320-current-agreements-final",
+      "viewport": 320,
+      "clientWidth": 305,
+      "documentOverflow": false,
+      "columns": null,
+      "readonlyInputs": 1,
+      "actions": [],
+      "screenshot": "application-photographer-draft-320-current-agreements-final.jpg",
+      "scope": "Immediate focus/resize observation before compositor/scroll settlement; final settled named frames provide visible-content proof."
+    },
+    {
+      "observedAt": "2026-11-04T12:50:25.232Z",
+      "name": "application-photographer-draft-320-agreements-settled-final",
+      "viewport": 320,
+      "clientWidth": 305,
+      "documentOverflow": false,
+      "columns": null,
+      "readonlyInputs": 1,
+      "actions": [],
+      "screenshot": "application-photographer-draft-320-agreements-settled-final.jpg",
+      "scope": "Scoped named checkpoint only"
+    },
+    {
+      "observedAt": "2026-11-04T12:50:41.011Z",
+      "name": "application-photographer-draft-375-agreements-settled-final",
+      "viewport": 375,
+      "clientWidth": 360,
+      "documentOverflow": false,
+      "columns": null,
+      "readonlyInputs": 1,
+      "actions": [],
+      "screenshot": "application-photographer-draft-375-agreements-settled-final.jpg",
+      "scope": "Scoped named checkpoint only"
+    },
+    {
+      "observedAt": "2026-11-04T12:51:13.006Z",
+      "name": "application-photographer-draft-768-fields-settled-final",
+      "viewport": 768,
+      "clientWidth": 753,
+      "documentOverflow": false,
+      "columns": null,
+      "readonlyInputs": 1,
+      "actions": [],
+      "screenshot": "application-photographer-draft-768-fields-settled-final.jpg",
+      "scope": "Scoped named checkpoint only"
+    },
+    {
+      "observedAt": "2026-11-04T12:51:32.816Z",
+      "name": "application-photographer-draft-1440-fields-settled-final",
+      "viewport": 1440,
+      "clientWidth": 1425,
+      "documentOverflow": false,
+      "columns": null,
+      "readonlyInputs": 1,
+      "actions": [],
+      "screenshot": "application-photographer-draft-1440-fields-settled-final.jpg",
+      "scope": "Scoped named checkpoint only"
+    },
+    {
+      "observedAt": "2026-11-04T12:51:45.284Z",
+      "name": "photographer-direct-admin-url-denied",
+      "passed": true,
+      "details": "Normal signed-in applicant is redirected to own application; no privileged staff screen or role is granted."
+    },
+    {
+      "observedAt": "2026-11-04T12:51:45.877Z",
+      "name": "photographer-signed-out-application-denied",
+      "passed": true,
+      "details": "Signed-out protected application redirects to sign-in without private application content."
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "application-photographer-review-source-375.jpg",
+      "width": 360,
+      "height": 864,
+      "viewport": 375,
+      "clientWidth": 360,
+      "sha256": "517af6ea8dcaf50eb6987b18efa3e3c2c4ac53c505c53d0118259142c285d2da",
+      "private": true,
+      "scope": "Supplied reference only"
+    },
+    {
+      "file": "application-photographer-review-1440-native-pre-spacing-fix.jpg",
+      "width": 1425,
+      "height": 990,
+      "viewport": 1440,
+      "clientWidth": 1425,
+      "sha256": "462eb424505f32550a55cc58720af823ca3d23c7316bcea8cde2c2a0af87601e",
+      "private": true,
+      "scope": "Qualified pre-fix/pre-settle observation; not final visible-content proof"
+    },
+    {
+      "file": "application-photographer-review-1440-spacing-final.jpg",
+      "width": 1425,
+      "height": 990,
+      "viewport": 1440,
+      "clientWidth": 1425,
+      "sha256": "d9e9f1efc93f351b69d940a5679adaddcf5860f743e1b0488a86dd1594dc8754",
+      "private": true,
+      "scope": "Scoped named native checkpoint only"
+    },
+    {
+      "file": "application-photographer-review-1440-details-final.jpg",
+      "width": 1425,
+      "height": 990,
+      "viewport": 1440,
+      "clientWidth": 1425,
+      "sha256": "120a242881bb7ab89eb8b5546c112962edf1fb110f4e01b416ef3731fea93688",
+      "private": true,
+      "scope": "Scoped named native checkpoint only"
+    },
+    {
+      "file": "application-photographer-review-375-native-final.jpg",
+      "width": 360,
+      "height": 864,
+      "viewport": 375,
+      "clientWidth": 360,
+      "sha256": "2284f400bbc858b5ea6977326d8dfa30e0e6e984376344f35e26ee7d031871ac",
+      "private": true,
+      "scope": "Scoped named native checkpoint only"
+    },
+    {
+      "file": "application-photographer-review-375-bottom-navigation-check.jpg",
+      "width": 360,
+      "height": 864,
+      "viewport": 375,
+      "clientWidth": 360,
+      "sha256": "b4eb8c5ab0394833b88c7ea0824d81131a03357f8cdae95feb497fbcb9c77c10",
+      "private": true,
+      "scope": "Qualified pre-fix/pre-settle observation; not final visible-content proof"
+    },
+    {
+      "file": "application-photographer-review-375-social-declarations-native-final.jpg",
+      "width": 360,
+      "height": 864,
+      "viewport": 375,
+      "clientWidth": 360,
+      "sha256": "5130c90db9517c062be905584cf7ebdb510efa7c835a377020c27e8b3fa90fb7",
+      "private": true,
+      "scope": "Scoped named native checkpoint only"
+    },
+    {
+      "file": "application-photographer-review-320-top-native-final.jpg",
+      "width": 305,
+      "height": 705,
+      "viewport": 320,
+      "clientWidth": 305,
+      "sha256": "17309ee6c95dfaead49ff63067225178fdb021870073e83bedeb9ef75987d01c",
+      "private": true,
+      "scope": "Scoped named native checkpoint only"
+    },
+    {
+      "file": "application-photographer-review-320-social-declarations-native-final.jpg",
+      "width": 305,
+      "height": 705,
+      "viewport": 320,
+      "clientWidth": 305,
+      "sha256": "ab8e36bc5ab43faaf1fc0a796da59389e480daf7e631a92a2e5f780dc85b697e",
+      "private": true,
+      "scope": "Scoped named native checkpoint only"
+    },
+    {
+      "file": "application-photographer-review-320-decisions-native-final.jpg",
+      "width": 305,
+      "height": 705,
+      "viewport": 320,
+      "clientWidth": 305,
+      "sha256": "5bd7eb91cb50a873c5c0ecdb0dd8398512f8871926e1879463cca667c28581eb",
+      "private": true,
+      "scope": "Pre-fix mixed decision row; superseded by corrected phone/desktop grid captures."
+    },
+    {
+      "file": "application-photographer-review-320-decisions-corrected-final.jpg",
+      "width": 305,
+      "height": 705,
+      "viewport": 320,
+      "clientWidth": 305,
+      "sha256": "de6aba640c604b271177d2a72004ab313823975e956f4e853bf228469f31612d",
+      "private": true,
+      "scope": "Scoped named native checkpoint only"
+    },
+    {
+      "file": "application-photographer-review-375-decisions-corrected-final.jpg",
+      "width": 360,
+      "height": 780,
+      "viewport": 375,
+      "clientWidth": 360,
+      "sha256": "3b1f77752ef8ad26b01c65fca3ad1b19d7ca8f0a37575fe31a8ce5fdfa626b9d",
+      "private": true,
+      "scope": "Scoped named native checkpoint only"
+    },
+    {
+      "file": "application-photographer-review-768-decisions-corrected-final.jpg",
+      "width": 753,
+      "height": 1004,
+      "viewport": 768,
+      "clientWidth": 753,
+      "sha256": "4b11426dc7cced6abd919ba05f74dce6348c7cca174f5c2b314c2884efde823b",
+      "private": true,
+      "scope": "Scoped named native checkpoint only"
+    },
+    {
+      "file": "application-photographer-review-1440-responsive-final.jpg",
+      "width": 1425,
+      "height": 990,
+      "viewport": 1440,
+      "clientWidth": 1425,
+      "sha256": "f364bdeddc51f490aa6b67efa30b61d1d42e324353b8f8996f1ed25536e6897a",
+      "private": true,
+      "scope": "Scoped named native checkpoint only"
+    },
+    {
+      "file": "application-photographer-review-1440-decisions-final.jpg",
+      "width": 1425,
+      "height": 990,
+      "viewport": 1440,
+      "clientWidth": 1425,
+      "sha256": "dc0aaac54baf0e6ccadb563c6f91d1f11043a0e515c9099a2949ed3e35cfff30",
+      "private": true,
+      "scope": "Scoped named native checkpoint only"
+    },
+    {
+      "file": "application-photographer-review-320-short-dialog-final.jpg",
+      "width": 320,
+      "height": 568,
+      "viewport": 320,
+      "clientWidth": 320,
+      "sha256": "7fc971352ffd3fd3ca182b426437dc464aaf1e68301d28495177976fc90c5e98",
+      "private": true,
+      "scope": "Scoped named native checkpoint only"
+    },
+    {
+      "file": "application-photographer-review-375-decision-ready-final.jpg",
+      "width": 375,
+      "height": 812,
+      "viewport": 375,
+      "clientWidth": 375,
+      "sha256": "093a45c9273fa3e96584dd6a53bc6170e8ed58edc9329e20d982c1cbd2e3dccb",
+      "private": true,
+      "scope": "Scoped named native checkpoint only"
+    },
+    {
+      "file": "application-photographer-review-375-temporary-result-final.jpg",
+      "width": 360,
+      "height": 780,
+      "viewport": 375,
+      "clientWidth": 360,
+      "sha256": "6fc5a3b4b53b4f6c68309724cab3143d2991bfeabfdb26efb654b2b4a4b003e3",
+      "private": true,
+      "scope": "Scoped named native checkpoint only"
+    },
+    {
+      "file": "application-photographer-review-375-feedback-final.jpg",
+      "width": 360,
+      "height": 780,
+      "viewport": 375,
+      "clientWidth": 360,
+      "sha256": "e9ec21b19ec6b4482fb8d5a77f245f20702542e31311494ac9c59dbdeb7451cc",
+      "private": true,
+      "scope": "Scoped named native checkpoint only"
+    },
+    {
+      "file": "application-photographer-review-1440-feedback-final.jpg",
+      "width": 1425,
+      "height": 990,
+      "viewport": 1440,
+      "clientWidth": 1425,
+      "sha256": "87872220bb02e5d0029c369654e95e79f759b60716196c149d32400739aa6292",
+      "private": true,
+      "scope": "Scoped named native checkpoint only"
+    },
+    {
+      "file": "application-photographer-status-1440-top-final.jpg",
+      "width": 1425,
+      "height": 990,
+      "viewport": 1440,
+      "clientWidth": 1425,
+      "sha256": "ddf098f9bda07722570cd38754710b5607497e99f042d1956d72123090228760",
+      "private": true,
+      "scope": " Functional status/boundary proof before the final shared auth-section spacing refinement; not current all-state visual acceptance."
+    },
+    {
+      "file": "application-photographer-status-1440-summary-final.jpg",
+      "width": 1425,
+      "height": 990,
+      "viewport": 1440,
+      "clientWidth": 1425,
+      "sha256": "761111f00c5a0c3511f9a079cc79c9e4d8d594fac5050ed7bca0fb6259dcd330",
+      "private": true,
+      "scope": " Functional status/boundary proof before the final shared auth-section spacing refinement; not current all-state visual acceptance."
+    },
+    {
+      "file": "application-photographer-status-375-top-final.jpg",
+      "width": 360,
+      "height": 780,
+      "viewport": 375,
+      "clientWidth": 360,
+      "sha256": "cff557b285e51796ffe364d5e375ff3bc17341c2771d64b00449171de4b6ee58",
+      "private": true,
+      "scope": " Functional status/boundary proof before the final shared auth-section spacing refinement; not current all-state visual acceptance."
+    },
+    {
+      "file": "application-photographer-status-375-summary-final.jpg",
+      "width": 360,
+      "height": 780,
+      "viewport": 375,
+      "clientWidth": 360,
+      "sha256": "188968671023fd4860a1d2b94ecaab7b1a308684531cf4909f69cbb9dd8d52e5",
+      "private": true,
+      "scope": " Functional status/boundary proof before the final shared auth-section spacing refinement; not current all-state visual acceptance."
+    },
+    {
+      "file": "application-photographer-status-320-waiting-final.jpg",
+      "width": 305,
+      "height": 705,
+      "viewport": 320,
+      "clientWidth": 305,
+      "sha256": "e25bf618439f36cd26a512969037ff79f27a1a26c30fd1888a7c1071cadd8b0a",
+      "private": true,
+      "scope": " Functional status/boundary proof before the final shared auth-section spacing refinement; not current all-state visual acceptance."
+    },
+    {
+      "file": "application-photographer-status-320-short-boundary-after-final.jpg",
+      "width": 305,
+      "height": 705,
+      "viewport": 320,
+      "clientWidth": 305,
+      "sha256": "9b34e802feee4113c18377ef09e2986669331a2d9f2f335f8fd7880d8357f8c0",
+      "private": true,
+      "scope": " Functional status/boundary proof before the final shared auth-section spacing refinement; not current all-state visual acceptance."
+    },
+    {
+      "file": "application-photographer-draft-320-reopened-before-spacing-fix.jpg",
+      "width": 305,
+      "height": 705,
+      "viewport": 320,
+      "clientWidth": 305,
+      "sha256": "f20806d6a5a403b982c11eadb959d743da932f8706a3217abda9d76efa153dae",
+      "private": true,
+      "scope": "Pre-spacing observation; sticky form actions do not establish that agreement content is visible."
+    },
+    {
+      "file": "application-photographer-draft-320-agreements-before-spacing-fix.jpg",
+      "width": 305,
+      "height": 705,
+      "viewport": 320,
+      "clientWidth": 305,
+      "sha256": "78443289f678095d791b32bcc83730b3a0546071e8538b77c844099c67fb6bd7",
+      "private": true,
+      "scope": "Pre-spacing observation; sticky form actions do not establish that agreement content is visible."
+    },
+    {
+      "file": "application-photographer-draft-375-agreements-before-spacing-fix.jpg",
+      "width": 360,
+      "height": 780,
+      "viewport": 375,
+      "clientWidth": 360,
+      "sha256": "2b4961e736953e84a1df3b025416d5e82b93b24a10ddee6ab0c6769aa7d67c25",
+      "private": true,
+      "scope": "Pre-spacing observation; sticky form actions do not establish that agreement content is visible."
+    },
+    {
+      "file": "application-photographer-draft-375-frame-corrected-final.jpg",
+      "width": 360,
+      "height": 780,
+      "viewport": 375,
+      "clientWidth": 360,
+      "sha256": "bae0f75bdc8fc34ff028d6dbd4a9355a2f69077a4814cd3c533814eeabe37a99",
+      "private": true,
+      "scope": "Immediate focus/resize observation before compositor/scroll settlement; final settled named frames provide visible-content proof."
+    },
+    {
+      "file": "application-photographer-draft-375-fields-corrected-final.jpg",
+      "width": 360,
+      "height": 780,
+      "viewport": 375,
+      "clientWidth": 360,
+      "sha256": "420c5474e9f6b515df32dd6a67a049020ce0fcdefa3d9378f2503fe35240926b",
+      "private": true,
+      "scope": "Immediate focus/resize observation before compositor/scroll settlement; final settled named frames provide visible-content proof."
+    },
+    {
+      "file": "application-photographer-draft-375-profile-fields-final.jpg",
+      "width": 360,
+      "height": 780,
+      "viewport": 375,
+      "clientWidth": 360,
+      "sha256": "4ef8fb84b97d3bc358d7a59bbb8250ca5cac6b02d13f547542822d234d4599f0",
+      "private": true,
+      "scope": "Immediate focus/resize observation before compositor/scroll settlement; final settled named frames provide visible-content proof."
+    },
+    {
+      "file": "application-photographer-draft-375-current-agreements-final.jpg",
+      "width": 360,
+      "height": 780,
+      "viewport": 375,
+      "clientWidth": 360,
+      "sha256": "f2b3e7b5b0d1b3b2dbee32de4534e98f766499d54ce6e31eb7797dcd1ba43342",
+      "private": true,
+      "scope": "Immediate focus/resize observation before compositor/scroll settlement; final settled named frames provide visible-content proof."
+    },
+    {
+      "file": "application-photographer-draft-320-profile-fields-final.jpg",
+      "width": 305,
+      "height": 705,
+      "viewport": 320,
+      "clientWidth": 305,
+      "sha256": "b8f9895594d70a8262f8ca3bf9f53bf7edc56fd10d15f290b83f2a251eceb0bb",
+      "private": true,
+      "scope": "Immediate focus/resize observation before compositor/scroll settlement; final settled named frames provide visible-content proof."
+    },
+    {
+      "file": "application-photographer-draft-320-current-agreements-final.jpg",
+      "width": 305,
+      "height": 705,
+      "viewport": 320,
+      "clientWidth": 305,
+      "sha256": "bd7750cdccbacbf216dec0b3cae9a7b7d9609f7bc0bac209c4a49676f8dc7718",
+      "private": true,
+      "scope": "Immediate focus/resize observation before compositor/scroll settlement; final settled named frames provide visible-content proof."
+    },
+    {
+      "file": "application-photographer-draft-320-agreements-settled-final.jpg",
+      "width": 305,
+      "height": 705,
+      "viewport": 320,
+      "clientWidth": 305,
+      "sha256": "2244de8c4fd0ad3fb0a7c3d788d1fb389fbe061fe36212f86eddda519ea6eb40",
+      "private": true,
+      "scope": "Scoped named native checkpoint only"
+    },
+    {
+      "file": "application-photographer-draft-375-agreements-settled-final.jpg",
+      "width": 360,
+      "height": 780,
+      "viewport": 375,
+      "clientWidth": 360,
+      "sha256": "76327b1d377dc832784f03a99cc844419a6792423a8bcfba89a2299562d87595",
+      "private": true,
+      "scope": "Scoped named native checkpoint only"
+    },
+    {
+      "file": "application-photographer-draft-768-fields-settled-final.jpg",
+      "width": 753,
+      "height": 1004,
+      "viewport": 768,
+      "clientWidth": 753,
+      "sha256": "ee646938f74810db91473891040a67124c2b9a55f4d68d6dd40cd5431cfdeb31",
+      "private": true,
+      "scope": "Scoped named native checkpoint only"
+    },
+    {
+      "file": "application-photographer-draft-1440-fields-settled-final.jpg",
+      "width": 1425,
+      "height": 990,
+      "viewport": 1440,
+      "clientWidth": 1425,
+      "sha256": "923a39077e611398ce4f64183e552c8957807ffb896111234928eeb60a4f0886",
+      "private": true,
+      "scope": "Scoped named native checkpoint only"
+    }
+  ],
+  "cleanup": "Only the owned photographer/application/private credential and captured recipient/staff notices were removed. All original applications,421 archive/card/token/CMS/module/globe/root-account fingerprints match; independent28-table and approved-policy preservation receipts pass.",
+  "limits": [
+    "41 observations include source, preparation, pre-fix and pre-settle points; they are not41 independent acceptance tests. Final settled captures identify actual visible content. Classic native scrollbar capture/client/viewport widths are distinct.",
+    "Status captures before the final single-card spacing refinement retain functional/timing scope; final current draft captures verify the shared auth-section layout. No earlier screenshot is relabelled as new all-state proof.",
+    "Only the owned synthetic decision time was advanced twice. This is a clock-boundary fixture, not a product cooldown bypass or30days of live monitoring.",
+    "No browser new credential, final binding agreement, permanent rejection, approval/role grant, profile upload or external social profile visit was performed. API fixtures separately cover protected decisions/current explicit acceptance.",
+    "Full source/role/device/assistive/cross-browser/provider/current-source CI and staging acceptance remain open. No monitoring collector, remote service or production setting changed."
+  ],
+  "productionChanged": false,
+  "stagingChanged": false,
+  "indexing": false
+}

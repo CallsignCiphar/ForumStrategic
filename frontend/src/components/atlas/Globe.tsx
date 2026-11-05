@@ -5,7 +5,7 @@ import {globeBasis} from "./globe-basis";
 import { geoDistance, geoGraticule10, geoInterpolate, geoOrthographic, geoPath } from "d3-geo";
 import {Minus,Pause,Play,Plus,RotateCcw} from "lucide-react";
 import { forwardRef, useCallback, useEffect, useId, useImperativeHandle, useMemo, useRef, useState } from "react";
-import {globeStatusLabels,type GlobePlace} from "@/lib/coverage";
+import {globeStatusColors,groupGlobeStatuses,globeStatusLabels,type GlobePlace} from "@/lib/coverage";
 import type {GlobeStatusEntry} from "@psf/contracts";
 import type { GlobeShapes,GlobeBoundaries } from "@/lib/world-map";
 
@@ -30,11 +30,10 @@ export function buildMask(s: GlobeShapes) {
   x.globalCompositeOperation = "lighter";
   x.fillStyle = "#f00"; x.fill(new Path2D(s.land));
   x.fillStyle = "#0f0"; x.fill(new Path2D(s.pakistan));
-  x.save(); x.beginPath(); x.rect(...s.disputed); x.clip(); x.fillStyle = "#00f"; x.fill(new Path2D(s.india)); x.restore();
   return x.getImageData(0, 0, MASK_W, MASK_H).data;
 }
 
-/** Fibonacci-sphere points that fall on land, as unit vectors. kind: 0 land, 1 Pakistan, 2 disputed. */
+/** Fibonacci-sphere points that fall on land, as unit vectors. kind: 0 land, 1 Pakistan’s official political-map coverage. */
 export function buildDots(mask: Uint8ClampedArray, n: number): DotSet {
   const xyz = new Float32Array(n * 0.4 * 3);
   const kind = new Uint8Array(n * 0.4);
@@ -48,7 +47,7 @@ export function buildDots(mask: Uint8ClampedArray, n: number): DotSet {
     const px = Math.min(MASK_W - 1, ((lon + Math.PI) / (2 * Math.PI)) * MASK_W) | 0;
     const py = Math.min(MASK_H - 1, ((Math.PI / 2 - lat) / Math.PI) * MASK_H) | 0;
     const j = (py * MASK_W + px) * 4;
-    const t = mask[j + 1] > 100 ? 1 : mask[j + 2] > 100 ? 2 : mask[j] > 100 ? 0 : 255;
+    const t = mask[j + 1] > 100 ? 1 : mask[j] > 100 ? 0 : 255;
     if (t === 255) continue;
     const cl = Math.cos(lat);
     xyz[k * 3] = cl * Math.cos(lon); xyz[k * 3 + 1] = cl * Math.sin(lon); xyz[k * 3 + 2] = y;
@@ -78,8 +77,8 @@ type Props = {
 export const Globe = forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
   const {shapes,places,showCover,selPlace,onPlace,onHover,initial,boundaries,showBorders=true,statusEntries=[],selectedStatus,onStatus,rotationSpeed=5}=props;
   const instanceId=useId().replace(/:/g,"");
-  const hatchId="globe-watch-"+instanceId,goldId="globe-gold-"+instanceId;
-  const statusGroups=useMemo(()=>{const groups=new Map<string,GlobeStatusEntry[]>();for(const entry of statusEntries){const group=groups.get(entry.country.id)||[];group.push(entry);groups.set(entry.country.id,group);}const severity={active_conflict:0,high_tension:1,watch:2};return [...groups.values()].map(entries=>entries.toSorted((a,b)=>severity[a.status]-severity[b.status]||a.id.localeCompare(b.id)));},[statusEntries]);
+  const haloId="globe-halo-"+instanceId;
+  const statusGroups=useMemo(()=>groupGlobeStatuses(statusEntries),[statusEntries]);
   const wrap = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const [size, setSize] = useState({ w: 900, h: 600 });
@@ -172,7 +171,7 @@ export const Globe = forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
     const sp = spacing(set.n);
     const dotR = clamp(sp * 0.27, 0.8, 2.6);
     const {forward:[fx,fy,fz],east:[ex,ey],north:[nx,ny,nz]} = globeBasis(lon,lat);
-    const buckets: number[][] = Array.from({ length: 9 }, () => []); // kind × 3 depth bands
+    const buckets: number[][] = Array.from({ length: 6 }, () => []); // kind × 3 depth bands
     const { xyz, kind, count } = set;
     for (let i = 0; i < count; i++) {
       const x = xyz[i * 3], y = xyz[i * 3 + 1], z = xyz[i * 3 + 2];
@@ -184,9 +183,9 @@ export const Globe = forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
       const band = d < 0.3 ? 0 : d < 0.65 ? 1 : 2;
       buckets[kind[i] * 3 + band].push(sx, sy);
     }
-    const colors = [["#24365f", "#2e447a", "#3a5490"], ["#9c7a2b", "#d3a234", "#f1bb3e"], ["#6d5a2a", "#8f7432", "#b98f2d"]];
-    const radius = [dotR, dotR * 1.15, dotR * 1.05];
-    for (let k = 0; k < 3; k++) for (let b = 0; b < 3; b++) {
+    const colors = [["#24365f", "#2e447a", "#3a5490"], ["#10703a", "#34c77b", "#9fe3bd"]];
+    const radius = [dotR, dotR * 1.15];
+    for (let k = 0; k < 2; k++) for (let b = 0; b < 3; b++) {
       const pts = buckets[k * 3 + b];
       if (!pts.length) continue;
       ctx.fillStyle = colors[k][b];
@@ -354,27 +353,27 @@ export const Globe = forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
   const showNames = cam.zoom >= 2.6;
 
   return (
-    <div className="globe" ref={wrap} tabIndex={0} role="application" data-longitude={cam.lon.toFixed(4)} data-latitude={cam.lat.toFixed(4)} data-zoom={cam.zoom.toFixed(4)}
+    <div id={"globe-"+instanceId} className="globe" ref={wrap} tabIndex={0} role="application" data-longitude={cam.lon.toFixed(4)} data-latitude={cam.lat.toFixed(4)} data-zoom={cam.zoom.toFixed(4)}
       aria-label="Interactive globe. Drag or use arrow keys to rotate, scroll or plus and minus to zoom. Published coverage is also available in the location list."
       onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerUp} onPointerEnter={()=>{hovered.current=true;syncAnimation.current?.();}} onPointerLeave={e=>{onPointerUp(e);hovered.current=false;anim.current.idleSince=performance.now();syncAnimation.current?.();}} onFocusCapture={()=>{focused.current=true;syncAnimation.current?.();}} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget as Node)){focused.current=false;anim.current.idleSince=performance.now();syncAnimation.current?.();}}} onDoubleClick={onDoubleClick} onKeyDown={onKey}>
       <canvas ref={canvas} className="globe-canvas" style={{ width: size.w, height: size.h }} aria-hidden="true" />
       {mounted && <svg className="globe-svg" width={size.w} height={size.h} viewBox={`0 0 ${size.w} ${size.h}`}>
         <defs>
-          <radialGradient id={goldId}><stop offset="0%" stopColor="#f1bb3e" stopOpacity="0.55" /><stop offset="100%" stopColor="#f1bb3e" stopOpacity="0" /></radialGradient>
-          <pattern id={hatchId} width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="var(--ink-500)" fillOpacity=".35"/><path d="M0 0V6" stroke="#DCE5E0" strokeWidth="1" opacity=".6"/></pattern>
+          <radialGradient id={haloId}><stop offset="0%" stopColor="#34c77b" stopOpacity="0.55" /><stop offset="100%" stopColor="#34c77b" stopOpacity="0" /></radialGradient>
         </defs>
-        {showBorders&&boundaries&&<path className="globe-country-borders" d={path(boundaries.borders)||""} fill="none" stroke="#C9C2B0" strokeWidth=".5" opacity=".55" aria-hidden="true"/>}
+
         {statusEntries.map(entry=>{
           const geometry=!entry.regionName?boundaries?.countries.find(c=>c.code===entry.country.countryCode)?.geometry:undefined;
-          const fill=entry.status==="active_conflict"?"var(--danger-700)":entry.status==="high_tension"?"var(--warning-700)":`url(#${hatchId})`;
-          return geometry?<path key={entry.id+"-fill"} d={path(geometry)||""} fill={fill} fillOpacity={entry.status==="watch"?1:.35} stroke={fill} strokeWidth="1" className="globe-status-country" aria-hidden="true"/>:null;
+          const fill=globeStatusColors[entry.status];
+          return geometry?<path key={entry.id+"-fill"} d={path(geometry)||""} fill={fill} fillOpacity={entry.status==="watch"?1:.35} stroke="none" className="globe-status-country" aria-hidden="true"/>:null;
         })}
+        {showBorders&&boundaries&&<g aria-hidden="true"><path className="globe-country-borders" d={path(boundaries.borders)||""} fill="none" stroke="#b9c3bd" strokeWidth=".5" opacity=".55"/><path data-official-boundary d={path(boundaries.official.outline)||""} fill="none" stroke="#9fe3bd" strokeWidth=".7" opacity=".8"/><path data-line-of-control d={geoPath(projection).pointRadius(.5)(boundaries.official.lineOfControl)||""} fill="#9fe3bd" opacity=".8"/></g>}
         {statusGroups.map(entries=>{
           const entry=entries.find(e=>e.id===selectedStatus)||entries[0],lead=entries[0],coord:[number,number]=[entry.country.lon,entry.country.lat],v=vis(coord);if(v<.1)return null;
           const projected=projection(coord);if(!projected)return null;const [x,y]=projected;if(x<-22||x>size.w+22||y<-22||y>size.h+22)return null;
           const label=entries.length>1?`${entry.country.name}: ${entries.length} editorial status entries`:`${entry.regionName?entry.regionName+", ":""}${entry.country.name}: ${globeStatusLabels[entry.status]}`;
           return <g key={entry.country.id} className="globe-status-marker" data-status={lead.status} data-status-entry={entry.id} transform={`translate(${x} ${y-30})`} role="button" tabIndex={0} aria-label={label} aria-pressed={entries.some(e=>e.id===selectedStatus)} onClick={click(()=>onStatus?.(entry.id))} onKeyDown={keys(()=>onStatus?.(entry.id))}>
-            <circle r="22" fill="transparent"/><path d="M0 12V30" stroke="#DCE5E0" strokeWidth="1"/><circle r={entries.length>1?12:9} fill={lead.status==="active_conflict"?"var(--danger-700)":lead.status==="high_tension"?"var(--warning-700)":"var(--ink-500)"} stroke="#fff" strokeWidth="1.5"/>{entries.length>1?<text textAnchor="middle" dy=".35em" fill="#fff" fontSize="11">{entries.length}</text>:entry.status==="watch"?<path d="M-4 4L4-4M-4-1L1-6M1 6L6 1" stroke="#fff" strokeWidth="1"/>:<text textAnchor="middle" dy=".35em" fill="#fff" fontSize="12">!</text>}
+            <circle r="22" fill="transparent"/><path d="M0 12V30" stroke="#DCE5E0" strokeWidth="1"/><circle r={entries.length>1?12:9} fill={globeStatusColors[lead.status]} stroke="#fff" strokeWidth="1.5"/>{entries.length>1?<text textAnchor="middle" dy=".35em" fill="#000" fontSize="11">{entries.length}</text>:entry.status==="watch"?<path d="M-4 4L4-4M-4-1L1-6M1 6L6 1" stroke="#000" strokeWidth="1"/>:entry.status==="stable"?<path d="M-4 0L-1 3L5-4" fill="none" stroke="#000" strokeWidth="1.5"/>:<text textAnchor="middle" dy=".35em" fill="#000" fontSize="12">!</text>}
           </g>;
         })}
 
@@ -396,7 +395,7 @@ export const Globe = forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
                 role="button" tabIndex={showCover ? 0 : -1} aria-label={`${p.name}: ${n} ${n === 1 ? "item" : "items"}`} aria-pressed={on}
                 onClick={click(() => onPlace(p))} onKeyDown={keys(() => onPlace(p))} onPointerEnter={() => {setHover(p.id);onHover?.(p);}} onPointerLeave={() => {setHover(null);onHover?.(null);}} onFocus={()=>{setHover(p.id);onHover?.(p);}} onBlur={()=>{setHover(null);onHover?.(null);}}>
                 <circle r={Math.max(22,r+5)} fill="transparent"/>
-                <circle r={r * 2.8} fill={`url(#${goldId})`} className="pin-halo" />
+                <circle r={r * 2.8} fill={`url(#${haloId})`} className="pin-halo" />
                 <circle r={r + 5} className="pin-ring" />
                 <circle r={r} className="pin-core" />
                 {showNames && <text className="pin-n" dy="0.35em" textAnchor="middle">{n}</text>}
@@ -414,7 +413,7 @@ export const Globe = forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
           spinRef.current=!spinRef.current;
           if (!spinRef.current) { anim.current.fly = undefined; anim.current.vel = undefined; }
           setSpin(spinRef.current);syncAnimation.current?.();
-        }} disabled={reducedMotion||rotationSpeed===0} aria-pressed={!spin||rotationSpeed===0} aria-label={rotationSpeed===0?"Automatic rotation disabled":spin ? "Pause rotation" : "Resume rotation"}>{spin?<Pause size={17} aria-hidden="true"/>:<Play size={17} aria-hidden="true"/>}</button>
+        }} disabled={reducedMotion||rotationSpeed===0} aria-controls={"globe-"+instanceId} aria-label={rotationSpeed===0?"Automatic rotation disabled":spin ? "Pause rotation" : "Resume rotation"}>{spin?<Pause size={17} aria-hidden="true"/>:<Play size={17} aria-hidden="true"/>}</button>
         <button type="button" onClick={()=>flyTo([initial.lon,initial.lat],initial.zoom)} aria-label="Reset view"><RotateCcw size={18} aria-hidden="true"/></button>
       </div>
       <p className="globe-hint" aria-hidden="true">Drag to rotate · scroll to zoom · double-click to dive in</p>

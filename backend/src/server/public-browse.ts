@@ -27,7 +27,7 @@ export async function publicBrowse(p:URLSearchParams,options:{includeNewsroom?:b
   if(!row&&a.provenance.source!=="pakstrategic-archive"||row&&(row.researchPublic===false||row.status!=="published"||row.publishedAt&&row.publishedAt>now)||published>now.getTime()||kind&&family!==kind||topic&&a.topic.slug!==topic||subtopic&&a.topic.subtopic?.slug!==subtopic)continue;
   const c=a.publication?.category?taxonomy.canonical(a.publication.category.id):null;
   if(target&&c?.id!==target.id&&c?.parentId!==target.id)continue;
-  const summary={...toSummary(a),retraction:row?.retraction||undefined},publication=a.publication,publicationType=publication?.type||a.format;
+  const summary={...toSummary(a),retraction:row?.retraction||undefined},publication=a.publication,publicationType=family==='article'?taxonomy.labelName(publication?.type||a.format):publication?.type||a.format;
   const item:PublicBrowseItem={kind:family,article:summary,...family==="research"?{research:{...summary,researchType:publicationType,abstract:publication?.abstract||a.summary,receivedAt:publication?.receivedAt||null,acceptedAt:publication?.acceptedAt||null,reviewerCount:publication?.reviewerCount||0}}:{}};
   const authors=publication?.authors.length?publication.authors.map(person=>person.name):[a.author.name];
 

@@ -1,3 +1,4 @@
+import {canReadSummary,monthlyReadPeriod,readSummaryMessage} from './read-summaries';
 import {assertWorkspaceAccess} from './workspace-access';
 import {templateFields,renderEmailTemplate,type EmailTemplateContext} from './email-templates';
 import {randomUUID} from "node:crypto";
@@ -13,24 +14,24 @@ import {ROLES,type Permission,type Role} from "./permissions";
 import {legacyPlatformPermissions} from "./platform-permissions";
 import type {AuthUser} from "./session";
 type Tx=Parameters<Parameters<typeof db.transaction>[0]>[0];
-type Reader=Pick<typeof db,"select">;
-export const NOTIFICATION_CATEGORIES=["submissions","reviews","coauthors","editorial","featured","globe","campaigns","inbox","account"] as const;
+type Reader=Pick<typeof db,"select"|"execute">;
+export const NOTIFICATION_CATEGORIES=["submissions","reviews","coauthors","editorial","featured","globe","campaigns","inbox","readership","account"] as const;
 export const OPTIONAL_CATEGORIES=NOTIFICATION_CATEGORIES.filter(c=>c!=="account");
 type Category=typeof NOTIFICATION_CATEGORIES[number];
 type Audience={id:string;email:string;permissions:Set<Permission>};
-export const PreferenceInput=z.object({version:z.number().int().positive(),email:z.object({submissions:z.boolean(),reviews:z.boolean(),coauthors:z.boolean(),editorial:z.boolean(),featured:z.boolean(),globe:z.boolean(),campaigns:z.boolean(),inbox:z.boolean()}).strict(),dailyDigest:z.boolean()}).strict();
-const DIGEST_PERMISSIONS=["applications.decide","articles.decide","reports.decide","research.screen","research.final_decide"] as const;
+export const PreferenceInput=z.object({version:z.number().int().positive(),email:z.object({submissions:z.boolean(),reviews:z.boolean(),coauthors:z.boolean(),editorial:z.boolean(),featured:z.boolean(),globe:z.boolean(),campaigns:z.boolean(),inbox:z.boolean(),readership:z.boolean().optional()}).strict(),dailyDigest:z.boolean()}).strict();
+const DIGEST_PERMISSIONS=["applications.decide","articles.decide","reports.decide","research.screen","research.final_decide","gallery.decide"] as const;
 const canDigest=(permissions:Set<Permission>)=>DIGEST_PERMISSIONS.some(p=>permissions.has(p));
-const defaults=()=>Object.fromEntries(OPTIONAL_CATEGORIES.map(c=>[c,true]));
+const defaults=()=>Object.fromEntries(OPTIONAL_CATEGORIES.map(c=>[c,c!=="readership"]));
 export async function preferences(userId:string,tx:Reader=db){
  const [row]=await tx.select().from(schema.notificationPreferences).where(eq(schema.notificationPreferences.userId,userId));
  const user=await audience(userId,tx);
- return {canDigest:!!user&&canDigest(user.permissions),email:{...defaults(),...row?.email},dailyDigest:row?.dailyDigest??false,version:row?.version??1,updatedAt:row?.updatedAt??null,mandatory:["account","security"]};
+ return {canDigest:!!user&&canDigest(user.permissions),canReadSummary:!!user&&canReadSummary(user.permissions),email:{...defaults(),...row?.email},dailyDigest:row?.dailyDigest??false,version:row?.version??1,updatedAt:row?.updatedAt??null,mandatory:["account","security"]};
 }
 /** Permission and assignment revocations apply to notification previews as well as destination pages. */
 export function visibleNotifications(u:Audience):SQL{
  const n=schema.notifications,permissions=[...u.permissions];
- return and(eq(n.userId,u.id),u.permissions.has("ads.manage")&&u.permissions.has("ads.view")?undefined:sql`${n.category} <> 'campaigns'`,or(isNull(n.requiresPermission),permissions.length?inArray(n.requiresPermission,permissions):sql`false`),sql`(${n.reviewId} is null or exists (
+ return and(eq(n.userId,u.id),canReadSummary(u.permissions)?undefined:sql`${n.category} <> 'readership'`,u.permissions.has("ads.manage")&&u.permissions.has("ads.view")?undefined:sql`${n.category} <> 'campaigns'`,or(isNull(n.requiresPermission),permissions.length?inArray(n.requiresPermission,permissions):sql`false`),sql`(${n.reviewId} is null or exists (
   select 1 from review_assignments ra join submissions s on s.id=ra.submission_id join submission_versions sv on sv.submission_id=s.id and sv.version=ra.version
   where ra.id=${n.reviewId} and ra.reviewer_id=${u.id} and ra.status in ('invited','accepted','submitted') and s.status not in ('deleted','removed_ban')
    and (ra.status <> 'invited' or ra.created_at > now()-interval '5 days') and s.author_id <> ${u.id}
@@ -41,7 +42,7 @@ export function visibleNotifications(u:Audience):SQL{
 async function audience(userId:string,tx:Reader=db){
  const [user]=await tx.select().from(schema.users).where(eq(schema.users.id,userId));if(!user||!accountIsAvailable(user))return null;
  const rows=await tx.select({role:schema.userRoles.role}).from(schema.userRoles).where(eq(schema.userRoles.userId,userId));
- const access=await accessFor(user.id,["reader",...rows.map(r=>r.role)] as Role[],tx);return {...user,permissions:access.permissions};
+ const access=await accessFor(user.id,["reader",...rows.map(r=>r.role)] as Role[],tx);return {...user,permissions:access.permissions,mfaRequired:access.mfaRequired};
 }
 export type Notice={userId:string;kind:string;category:Category;title:string;body:string;href:string;dedupeKey?:string;permission?:Permission;reviewId?:string;email?:boolean;urgent?:boolean;template?:EmailTemplateContext};
 export async function notify(tx:Tx,input:Notice){
@@ -85,8 +86,11 @@ export async function savePreferences(req:Request,actor:AuthUser,input:z.infer<t
  await tx.insert(schema.notificationPreferences).values({userId:u.id}).onConflictDoNothing();
  const [row]=await tx.select().from(schema.notificationPreferences).where(eq(schema.notificationPreferences.userId,u.id)).for("update");
  if(row.version!==input.version)throw conflict("Your preferences changed in another tab. Reload before saving.");
- await tx.update(schema.notificationPreferences).set({email:input.email,dailyDigest:input.dailyDigest,version:row.version+1,updatedAt:new Date()}).where(eq(schema.notificationPreferences.userId,u.id));
- await audit(req,u,"notifications.preferences_changed",{type:"user",id:u.id},{email:row.email,dailyDigest:row.dailyDigest},{email:input.email,dailyDigest:input.dailyDigest},tx);
+ const email={...row.email,...input.email},enabled=email.readership===true,wasEnabled=row.email.readership===true;
+ if(enabled&&!wasEnabled&&!canReadSummary(u.permissions))throw bad("Monthly reads summaries are available to contributors who can view their readership.","readership");
+ const readSummaryEnabledAt=enabled?(wasEnabled?row.readSummaryEnabledAt:new Date()):null;
+ await tx.update(schema.notificationPreferences).set({email,dailyDigest:input.dailyDigest,readSummaryEnabledAt,readSummaryProcessedMonth:enabled?row.readSummaryProcessedMonth:null,version:row.version+1,updatedAt:new Date()}).where(eq(schema.notificationPreferences.userId,u.id));
+ await audit(req,u,"notifications.preferences_changed",{type:"user",id:u.id},{email:row.email,dailyDigest:row.dailyDigest},{email,dailyDigest:input.dailyDigest},tx);
  return preferences(u.id,tx);
 });}
 /** Rebuild optional mail immediately before delivery using current permissions and preferences. */
@@ -94,6 +98,14 @@ export async function resolveNotificationEmail(userId:string,ids:string[],tx:Rea
  const u=await audience(userId,tx);if(!u)return null;const pref=await preferences(userId,tx);
  const rows=(await tx.select().from(schema.notifications).where(and(visibleNotifications(u),inArray(schema.notifications.id,ids))).orderBy(asc(schema.notifications.createdAt))).filter(n=>n.category==="account"||pref.email[n.category]!==false);
  if(!rows.length)return null;
+ if(rows.some(n=>n.kind==='monthly_reads_summary')){
+  if(rows.length!==1||!canReadSummary(u.permissions)||!u.emailVerifiedAt||u.mfaRequired&&!u.mfaEnabled)return null;
+  const [stored]=await tx.select().from(schema.notificationPreferences).where(eq(schema.notificationPreferences.userId,u.id));
+  const month=rows[0].templateVariables?.month;
+  if(!stored?.readSummaryEnabledAt||stored.readSummaryEnabledAt>rows[0].createdAt||!month)return null;
+  const summary=await readSummaryMessage(tx,u.id,month);if(!summary)return null;
+  return {to:u.email,...await renderEmailTemplate('monthly_reads_summary',summary.title,summary.body+'\n\n'+site()+'/portal\n\nManage optional emails: '+site()+'/portal/notifications/preferences',{},tx)};
+ }
  const current={to:u.email,subject:rows.length===1?rows[0].title:`PSF daily digest · ${rows.length} updates`,body:rows.length===1?noticeText(rows[0]):rows.slice(0,100).map(n=>`${n.title}\n${n.body.slice(0,600)}${n.body.length>600?"…":""}\n${site()}${n.href}`).join("\n\n— — —\n\n")+`\n\n${rows.length>100?`${rows.length-100} further updates are in Notifications.\n`:""}View all updates: ${site()}/admin/notifications\nManage optional emails: ${site()}/admin/notifications/preferences`};
  const key=rows.length===1?rows[0].templateKey:'admin_digest',variables=rows.length===1?rows[0].templateVariables:{date:new Date().toLocaleDateString('en-GB',{timeZone:'Asia/Karachi'}),n:String(rows.length),actionUrl:site()+'/admin/notifications'};
  return {...current,...await renderEmailTemplate(key,current.subject,current.body,variables,tx)};
@@ -124,4 +136,23 @@ export async function queueEditorialReminders(now=new Date()){
   const statuses=await tx.select().from(schema.globeStatusEntries).where(and(isNull(schema.globeStatusEntries.endedAt),lte(schema.globeStatusEntries.reviewBy,now)));
   for(const s of statuses){await notifyStaff(tx,"globe.manage",{kind:"globe_attention",category:"globe",title:"Review the Global Watch status layer",body:`The status entry for ${s.countryId}${s.regionName?" — "+s.regionName:""} has passed its review date. Check its sources and update or end it.`,href:"/admin/global-watch",dedupeKey:`globe:${s.id}:${day}`,email:false});queued++;}
  });return {checked:queued};
+}
+
+/** Opted-in contributors only; first Monday08:00PKT, restart catch-up within this month. */
+export async function queueMonthlyReadSummaries(now=new Date()){
+ const period=monthlyReadPeriod(now);if(!period||now<period.due)return {queued:0,processed:0,due:false};let queued=0,processed=0;
+ await db.transaction(async tx=>{
+  await tx.execute(sql`select pg_advisory_xact_lock(hashtext('psf-role-management'))`);
+  await tx.execute(sql`select pg_advisory_xact_lock(hashtext('psf-monthly-read-summaries'))`);
+  const p=schema.notificationPreferences;const rows=await tx.select().from(p).where(and(sql`${p.email}->>'readership'='true'`,lte(p.readSummaryEnabledAt,period.due),sql`${p.readSummaryProcessedMonth} is distinct from ${period.queueMonth}::date`)).orderBy(asc(p.userId)).limit(100).for('update');
+  for(const pref of rows){
+   const user=await audience(pref.userId,tx);
+   if(user&&user.emailVerifiedAt&&canReadSummary(user.permissions)&&(!user.mfaRequired||user.mfaEnabled)){
+    const summary=await readSummaryMessage(tx,user.id,period.month,now);
+    if(summary){const notice=await notify(tx,{userId:user.id,kind:'monthly_reads_summary',category:'readership',permission:'submission.own',title:summary.title,body:summary.body,href:'/portal',dedupeKey:'read-summary:'+period.month,template:{key:'monthly_reads_summary',variables:{month:period.month}}});if(notice)queued++;}
+   }
+   // Progress past unavailable accounts without starving the bounded next batch.
+   await tx.update(p).set({readSummaryProcessedMonth:period.queueMonth}).where(eq(p.userId,pref.userId));processed++;
+  }
+ });return {queued,processed,due:true};
 }

@@ -30,6 +30,7 @@ async function crawlerRanges(){
  }catch{return null;}
 }
 export async function measurementExcluded(req:Request){
+ if(req.headers.get('dnt')==='1'||req.headers.get('sec-gpc')==='1')return true;
  const ua=req.headers.get('user-agent')||'';
  if(!ua||/bot|crawl|spider|headless|lighthouse|slurp|preview|facebookexternalhit|curl|wget/i.test(ua)||/prefetch|prerender/i.test((req.headers.get('purpose')||'')+' '+(req.headers.get('sec-purpose')||'')))return true;
  const ip=analyticsIp(req);if(!ip)return true;const ranges=await crawlerRanges();return !!ranges?.check(ip,isIP(ip)===4?'ipv4':'ipv6');

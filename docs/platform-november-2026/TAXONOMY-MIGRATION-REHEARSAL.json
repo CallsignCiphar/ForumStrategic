@@ -1,0 +1,18 @@
+{
+  "observedAt": "2026-11-03T10:10:51.131Z",
+  "environment": "owned-loopback-QA; every case rolled back",
+  "passed": true,
+  "checks": 19,
+  "migrationSha256": "71df4b2065978b43f57fe9f5fd48bb247566f3b6d4df60bde4a7413039d2cb2a",
+  "verified": [
+    "Annual Outlook and matching/moved children resolve through retained identities and old aliases",
+    "Frozen editions, original dates, articles/cards/accounts/files and grants stay byte-for-byte unchanged",
+    "Source featured placements end while destination bookings remain",
+    "Fourteen initial content labels and repeat SQL are idempotent",
+    "Inactive, deleted and merged report destinations/children fail closed"
+  ],
+  "originalArchiveCount": 421,
+  "productionChanged": false,
+  "stagingChanged": false,
+  "protectedPostRows": 422
+}

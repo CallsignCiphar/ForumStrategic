@@ -1,0 +1,25 @@
+{
+  "observedAt": "2026-11-04T19:03:28.925Z",
+  "passed": true,
+  "authority": "Actual registered isolated-local scheduler/database row via existing operationsStatus projector; anonymous health404/no-store/noindex checked separately",
+  "environment": "Owned loopback QA only",
+  "job": {
+    "key": "mfa_setups",
+    "label": "Inactive authenticator cleanup",
+    "required": true,
+    "state": "healthy",
+    "intervalSeconds": 60,
+    "startedAt": "2026-11-04T19:02:43.592Z",
+    "heartbeatAt": "2026-11-04T19:02:43.600Z",
+    "succeededAt": "2026-11-04T19:02:43.600Z",
+    "consecutiveFailures": 0,
+    "durationMs": 7
+  },
+  "limits": [
+    "Fixed worker state only. Authenticated health transport is not configured locally and no other job is reclassified.",
+    "No deployed worker/monitor/health credential or external collector is provisioned or inferred."
+  ],
+  "productionChanged": false,
+  "stagingChanged": false,
+  "indexing": false
+}

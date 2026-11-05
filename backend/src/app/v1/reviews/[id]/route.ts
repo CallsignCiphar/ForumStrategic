@@ -1,3 +1,5 @@
+import {reviewerAuthor} from "@/server/research-review-model";
+import {eligibleResearchReviewer} from "@/server/research-reviewers";
 import {presentImageDocument} from "@/server/media";
 import {notifyStaff} from "@/server/notifications";
 import { and,eq,desc,lt,sql } from "drizzle-orm";
@@ -17,6 +19,7 @@ const Id=z.uuid();
 const Scores=z.object({originality:z.number().int().min(1).max(5),methodology:z.number().int().min(1).max(5),evidence:z.number().int().min(1).max(5),clarity:z.number().int().min(1).max(5),relevance:z.number().int().min(1).max(5)});
 const Content=z.object({recommendation:z.enum(["accept","minor_revisions","major_revisions","reject"]).nullable().optional(),annotatedFileId:z.uuid().nullable().optional(),commentsToAuthor:z.string().trim().max(20000).default(""),commentsDoc:z.unknown().optional(),passageComments:z.array(PassageInput).max(100).optional(),commentsToEditor:z.string().trim().max(5000).default(""),scores:Scores.partial().optional(),draftRevision:z.number().int().positive().optional()});
 const Input=z.discriminatedUnion("action",[
+ z.object({action:z.literal("undo_decline")}).strict(),
  z.object({action:z.literal("accept"),declaration:z.literal(true,{message:"Confirm that you have no conflict of interest before accepting."})}),
  z.object({action:z.literal("decline"),reason:z.enum(["conflict","expertise","unavailable","other"]).default("other"),suggestedReviewer:z.string().trim().max(300).optional(),note:z.string().trim().min(5,"Give the editor a reason for declining.").max(1000)}),
  Content.extend({action:z.literal("save"),draftRevision:z.number().int().positive()}),
@@ -30,6 +33,7 @@ export const GET=api<{id:string}>(async(req,{params})=>{
  const [a]=await tx.select().from(schema.reviewAssignments).where(and(eq(schema.reviewAssignments.id,id),eq(schema.reviewAssignments.reviewerId,u.id)));
  if(!a||["cancelled","declined"].includes(a.status))throw notFound("Review not found.");
  const [s]=await tx.select().from(schema.submissions).where(eq(schema.submissions.id,a.submissionId));
+ if(s?.reviewModel==="academic_psf"&&!await eligibleResearchReviewer(tx,u.id,s,a.version,a.slot))throw notFound("Review not found.");
  if(!s||s.authorId===u.id||isCoauthor(s.details,u.email,u.id)||!reviewAvailability(a,s).canOpen)throw notFound("Review not found.");
  const [v]=await tx.select().from(schema.submissionVersions).where(and(eq(schema.submissionVersions.submissionId,s.id),eq(schema.submissionVersions.version,a.version)));
  if(!v||isCoauthor(v.metadata?.details as Record<string,unknown>,u.email,u.id))throw notFound("Review not found.");
@@ -44,7 +48,7 @@ export const GET=api<{id:string}>(async(req,{params})=>{
   if(previousVersion&&!isCoauthor(previousVersion.metadata?.details as Record<string,unknown>,u.email,u.id))previousRound={version:previousVersion.version,body:previousVersion.body,doc:await presentImageDocument(previousVersion.doc,previousVersion.frozenAt||previousVersion.createdAt),files:await reviewFiles(previousVersion.metadata),review:{recommendation:previousAssignment.recommendation,commentsToAuthor:previousAssignment.commentsToAuthor,commentsDoc:previousAssignment.commentsDoc,passageComments:previousAssignment.passageComments,scores:previousAssignment.scores,submittedAt:previousAssignment.submittedAt}};
  }
  const details=snapshot.details as Record<string,unknown>|undefined;
- return {previousRound,responseToReviewers:typeof details?.responseToReviewers==="string"?details.responseToReviewers:null,review:{...review,round,availability:reviewAvailability(a,s)},submission:{id:s.id,code:s.code,title:text("title",s.title),type:text("type",s.type),abstract:text("abstract",s.abstract),areaTopic:text("areaTopic",s.areaTopic),keywords:Array.isArray(snapshot.keywords)?snapshot.keywords:s.keywords,version:a.version,body:v?.body??"",doc:await presentImageDocument(v.doc,v.frozenAt||v.createdAt),files:await reviewFiles(v?.metadata)}};
+ return {previousRound,responseToReviewers:typeof details?.responseToReviewers==="string"?details.responseToReviewers:null,review:{...review,round,availability:reviewAvailability(a,s)},submission:{reviewModel:s.reviewModel,author:await reviewerAuthor(tx,s),id:s.id,code:s.code,title:text("title",s.title),type:text("type",s.type),abstract:text("abstract",s.abstract),areaTopic:text("areaTopic",s.areaTopic),keywords:Array.isArray(snapshot.keywords)?snapshot.keywords:s.keywords,version:a.version,body:v?.body??"",doc:await presentImageDocument(v.doc,v.frozenAt||v.createdAt),files:await reviewFiles(v?.metadata)}};
  }));
 });
 export const POST=api<{id:string}>(async(req,{params})=>{
@@ -57,10 +61,17 @@ export const POST=api<{id:string}>(async(req,{params})=>{
   const [s]=await tx.select().from(schema.submissions).where(eq(schema.submissions.id,ref.submissionId)).for("update");
   const [a]=await tx.select().from(schema.reviewAssignments).where(eq(schema.reviewAssignments.id,id)).for("update");
   if(!s||!a)throw notFound("Review not found.");
+  if(s.reviewModel==="academic_psf"&&!await eligibleResearchReviewer(tx,u.id,s,a.version,a.slot))throw notFound("Review not found.");
   const [version]=await tx.select().from(schema.submissionVersions).where(and(eq(schema.submissionVersions.submissionId,s.id),eq(schema.submissionVersions.version,a.version)));
   if(!version||isCoauthor(version.metadata?.details as Record<string,unknown>,u.email,u.id))throw notFound("Review not found.");
   if(s.authorId===u.id||isCoauthor(s.details,u.email,u.id)||!["submitted","desk_review","in_review"].includes(s.status)||s.currentVersion!==a.version)throw conflict("This assignment is no longer open for review.");
-  if(d.action==="accept"){
+  if(d.action==="undo_decline"){
+   if(a.status!=="declined")throw conflict("Only a declined invitation can be undone.");
+   if(a.createdAt.getTime()+5*86400000<Date.now())throw conflict("This invitation has expired. Ask the editor for a new invitation.");
+   if(!await eligibleResearchReviewer(tx,u.id,s,a.version,a.slot))throw forbidden("Your eligibility for this assignment changed.");
+   if(a.slot){const [replacement]=await tx.select({id:schema.reviewAssignments.id}).from(schema.reviewAssignments).where(and(eq(schema.reviewAssignments.submissionId,s.id),eq(schema.reviewAssignments.version,a.version),eq(schema.reviewAssignments.slot,a.slot),sql`${schema.reviewAssignments.id}<>${a.id} and ${schema.reviewAssignments.status} not in ('cancelled','declined')`));if(replacement)throw conflict("The editor already reassigned this slot.");}
+   await tx.update(schema.reviewAssignments).set({status:"invited",declineReason:null,suggestedReviewer:null,commentsToEditor:null,acceptedAt:null}).where(eq(schema.reviewAssignments.id,id));
+  }else if(d.action==="accept"){
    if(a.status!=="invited")throw conflict("This invitation has already been answered.");
    if(a.createdAt.getTime()+5*86400000<Date.now())throw conflict("This invitation has expired. Contact the editorial team for a new invitation.");
    await tx.update(schema.reviewAssignments).set({status:"accepted",acceptedAt:new Date(),declarationAcceptedAt:new Date()}).where(eq(schema.reviewAssignments.id,id));

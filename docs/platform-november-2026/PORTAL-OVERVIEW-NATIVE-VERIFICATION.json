@@ -1,0 +1,84 @@
+{
+  "observedAt": "2026-11-04T02:41:57.228561+00:00",
+  "passed": true,
+  "authority": "Actual optimized native contributor Overview, real API period switching and safe public/family/editor navigation; owned synthetic fixture cleaned",
+  "environment": "owned loopback QA only; synthetic counters are not real readership",
+  "verified": [
+    "Source-shaped welcome/date/role/actions and retained onboarding remain; no agreement is marked read or accepted",
+    "Article/Report accessible names and routes retained with48px targets; responsive320/375/768/1440 samples have no document overflow",
+    "Real populated92 lifetime reads,21 last30 and27 last90 agree with the synthetic fixture; fixed last30/previous4 comparison displays425 percent",
+    "90 exact daily rows sum to27; keyboard disclosure works",
+    "Actual top article/report links reach the correct public family and retain noindex; Write article reaches an unsaved Article editor without creating or submitting a draft",
+    "Country estimates and accessible meters show Pakistan3,United States2,United Kingdom1,total6; no raw addresses appear",
+    "Mobile line chart309x220 fits and is visually inspected;30/90 buttons remain44px on one line",
+    "Coauthored-work link reaches the real empty list with neutral new-model copy",
+    "Final shared chart accessible description names the available current-period data table and does not promise CSV; zero captured errors/warnings since the final optimized build in that inspection",
+    "Owned publications and synthetic events/item/daily counters are removed; native totals return to zero and original421 article/card/module/globe fingerprints match"
+  ],
+  "screens": [
+    {
+      "file": "portal-overview-320.jpg",
+      "mimeType": "image/jpeg",
+      "width": 320,
+      "height": 568,
+      "sha256": "c430aef21c48cef9a3e6b0a01c72404209f7a63840125ef74268561f4a37b452"
+    },
+    {
+      "file": "portal-overview-375.jpg",
+      "mimeType": "image/jpeg",
+      "width": 375,
+      "height": 844,
+      "sha256": "b4f09be674d09d5550cb380e57cafb82ddfc63ee17dddb869f0211164e41b1e1"
+    },
+    {
+      "file": "portal-overview-768.jpg",
+      "mimeType": "image/jpeg",
+      "width": 768,
+      "height": 1024,
+      "sha256": "f0743c84ef23e03c6fb4b3dcf552d10043ff62e54e77f9b20b9e2c0b67733f41"
+    },
+    {
+      "file": "portal-overview-1440.jpg",
+      "mimeType": "image/jpeg",
+      "width": 1440,
+      "height": 1000,
+      "sha256": "e61b40fc597c0da9597551f5b697075bba541db7e4825d831c1a5e8f932bc3da"
+    },
+    {
+      "file": "portal-readership-375.jpg",
+      "mimeType": "image/jpeg",
+      "width": 375,
+      "height": 844,
+      "sha256": "11d3bd238aabf773af14459164f29a7aa09778f6df00455b131721f6ef796801"
+    },
+    {
+      "file": "portal-readership-768.jpg",
+      "mimeType": "image/jpeg",
+      "width": 768,
+      "height": 1024,
+      "sha256": "cb5477477e6024de9bf5f90dbf95ea88ab16fbbce5325fbcd8d400fb84c27bda"
+    },
+    {
+      "file": "portal-readership-1440.jpg",
+      "mimeType": "image/jpeg",
+      "width": 1440,
+      "height": 1000,
+      "sha256": "8c7eefd3c055fefba9d6602dafae098274a17874b4af5afc86bcb2089f30686b"
+    },
+    {
+      "file": "portal-readership-chart-375.jpg",
+      "mimeType": "image/jpeg",
+      "width": 375,
+      "height": 844,
+      "sha256": "fbedb308b61703e7169f184793211e8dfa526758ac569a4c3e49412b1874e022"
+    }
+  ],
+  "limits": [
+    "Existing disposable owner/multi-permission account and current research-off state only. Reviewer-only, photographer-only, other role/module/loading/error/coauthor-invitation/assistive/cross-browser/source variants remain separate.",
+    "51 companion API checks establish stated publication/module/authorization/concurrency scope; not the complete analytics/privacy suite or current-sourceCI/staging acceptance.",
+    "Last-build chart-label inspection is narrower than the earlier complete populated interaction sample; dates/screens retain their actual scope."
+  ],
+  "productionChanged": false,
+  "stagingChanged": false,
+  "indexing": false
+}

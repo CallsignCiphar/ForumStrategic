@@ -1,0 +1,318 @@
+{
+  "observedAt": "2026-11-03T10:35:25.412Z",
+  "environment": "owned-loopback-QA",
+  "passed": true,
+  "source": "brand/taxonomy/manifest.json",
+  "backup": {
+    "bytes": 668783,
+    "sha256": "5cbc0077d4c5739114665de9e67eb2bb80cdb706bf71468aca974cc6d6c772be",
+    "private": true
+  },
+  "assignments": [
+    {
+      "kind": "topic",
+      "slug": "defence",
+      "assets": [
+        {
+          "field": "heroMediaId",
+          "source": "defence-hero.jpg",
+          "width": 2400,
+          "height": 1000,
+          "sourceSha256": "0283f514cb79bcc649bfbd8fd9d0908f4ce0ced928cbaefbd7e2caa7e33454fc",
+          "storedSha256": "383a8152a1c521cb8d684d82c247026d02970ca04154e72eb269e2d34149b2f0"
+        },
+        {
+          "field": "iconMediaId",
+          "source": "defence-icon.png",
+          "width": 96,
+          "height": 96,
+          "sourceSha256": "82f0b37cc0e82c4693f7816634bd5f0cc012bbae824094562c3b2f924c0a7bd7",
+          "storedSha256": "b1ed4af2c5fe0308c4bf69925505fa0198d61dff4bfcb0c59e8ed5e8ce106363"
+        }
+      ]
+    },
+    {
+      "kind": "subtopic",
+      "slug": "land",
+      "parent": "defence",
+      "assets": [
+        {
+          "field": "iconMediaId",
+          "source": "defence-land-icon.png",
+          "width": 96,
+          "height": 96,
+          "sourceSha256": "38d370796f7ad3094b8a1f2eb85ca894593c28bc4156120b8d8b2aaf8c415a57",
+          "storedSha256": "34601d860e2b6bbe2013eac552e9d9249fdf186c6be988b79a1034388f54192f"
+        }
+      ]
+    },
+    {
+      "kind": "subtopic",
+      "slug": "air",
+      "parent": "defence",
+      "assets": [
+        {
+          "field": "iconMediaId",
+          "source": "defence-air-icon.png",
+          "width": 96,
+          "height": 96,
+          "sourceSha256": "3f556392387f260c66952457361dc3c5bb57f0faade7ff59f53a8caa4014f7f2",
+          "storedSha256": "b4790a2a44d96043b3d29df78e4b69ebd5015fc3ed671f8d7098d23cd1cdfccc"
+        }
+      ]
+    },
+    {
+      "kind": "subtopic",
+      "slug": "sea",
+      "parent": "defence",
+      "assets": [
+        {
+          "field": "iconMediaId",
+          "source": "defence-sea-icon.png",
+          "width": 96,
+          "height": 96,
+          "sourceSha256": "cfc1559f1c0dd6c62eadbb5dacd9cbd73dadecdc397518c894a38128b7daf0f7",
+          "storedSha256": "015abbc5840025ad6ed18a03b647642330adf5564ee3bd5338edd958813e773d"
+        }
+      ]
+    },
+    {
+      "kind": "subtopic",
+      "slug": "strategic-systems",
+      "parent": "defence",
+      "assets": [
+        {
+          "field": "iconMediaId",
+          "source": "defence-strategic-systems-icon.png",
+          "width": 96,
+          "height": 96,
+          "sourceSha256": "d11f798b9c228f211609b96beee1c7c739fe360c9a6e5ed9e00cc85f8fdc85b9",
+          "storedSha256": "28ee42a8e096fdb0b79ee3e4e8a922f57234001e0ed378cc3c91bf2b31efd5bb"
+        }
+      ]
+    },
+    {
+      "kind": "subtopic",
+      "slug": "cyber",
+      "parent": "defence",
+      "assets": [
+        {
+          "field": "iconMediaId",
+          "source": "defence-cyber-icon.png",
+          "width": 96,
+          "height": 96,
+          "sourceSha256": "a0d05d7d6be5819d5e9c36bc669b231940fc306ed634226036a68de4a4c0497b",
+          "storedSha256": "6e370a79ed2d637b95d371cd5511fe18de8a1a55c85c57a292338823193ff42c"
+        }
+      ]
+    },
+    {
+      "kind": "topic",
+      "slug": "geopolitics",
+      "assets": [
+        {
+          "field": "heroMediaId",
+          "source": "geopolitics-hero.jpg",
+          "width": 2400,
+          "height": 1000,
+          "sourceSha256": "0108d1d18a613e13d245947b67ce018e3677e352fe17c75045788bc7b2da86e5",
+          "storedSha256": "35408c7d102b7d2ec28ee96f3b5814f4e4505372718576ff86d9bb37b9d48cba"
+        },
+        {
+          "field": "iconMediaId",
+          "source": "geopolitics-icon.png",
+          "width": 96,
+          "height": 96,
+          "sourceSha256": "66bc87d5e424e0c09149fb26f1533a47042c9cfbfc4f5d0ba3a1afe52a514efc",
+          "storedSha256": "f582a17da8a518edc5c8342bcd5811406e1a9e1cca37ff2f697ea2abe6a528e6"
+        }
+      ]
+    },
+    {
+      "kind": "subtopic",
+      "slug": "south-asia",
+      "parent": "geopolitics",
+      "assets": [
+        {
+          "field": "iconMediaId",
+          "source": "geopolitics-south-asia-icon.png",
+          "width": 96,
+          "height": 96,
+          "sourceSha256": "28ff57ec2cb72715b42379de3fa777f6bd5d39342572a18b14c5bf66c467bd24",
+          "storedSha256": "568aeaa320bb70654742b3f4ce9feab08275e95c308df323f4650e7db5bee610"
+        }
+      ]
+    },
+    {
+      "kind": "subtopic",
+      "slug": "afghanistan",
+      "parent": "geopolitics",
+      "assets": [
+        {
+          "field": "iconMediaId",
+          "source": "geopolitics-afghanistan-icon.png",
+          "width": 96,
+          "height": 96,
+          "sourceSha256": "38d370796f7ad3094b8a1f2eb85ca894593c28bc4156120b8d8b2aaf8c415a57",
+          "storedSha256": "34601d860e2b6bbe2013eac552e9d9249fdf186c6be988b79a1034388f54192f"
+        }
+      ]
+    },
+    {
+      "kind": "subtopic",
+      "slug": "americas",
+      "parent": "geopolitics",
+      "assets": [
+        {
+          "field": "iconMediaId",
+          "source": "geopolitics-americas-icon.png",
+          "width": 96,
+          "height": 96,
+          "sourceSha256": "66bc87d5e424e0c09149fb26f1533a47042c9cfbfc4f5d0ba3a1afe52a514efc",
+          "storedSha256": "f582a17da8a518edc5c8342bcd5811406e1a9e1cca37ff2f697ea2abe6a528e6"
+        }
+      ]
+    },
+    {
+      "kind": "subtopic",
+      "slug": "middle-east",
+      "parent": "geopolitics",
+      "assets": [
+        {
+          "field": "iconMediaId",
+          "source": "geopolitics-middle-east-icon.png",
+          "width": 96,
+          "height": 96,
+          "sourceSha256": "227c00217f23d04a90ce8f37f3963d38a1c30f0ba5531b0f2b8585fbe91f4520",
+          "storedSha256": "39a29970b3eb1f14270f23787039f6f07bf5a304d4fdb3e43b750208571a8c58"
+        }
+      ]
+    },
+    {
+      "kind": "topic",
+      "slug": "national-affairs",
+      "assets": [
+        {
+          "field": "heroMediaId",
+          "source": "national-affairs-hero.jpg",
+          "width": 2400,
+          "height": 1000,
+          "sourceSha256": "c8c364ec7acd29aff467e299450d36dfdf0a4131d54ad7647c9bdbe7a1ecdaa3",
+          "storedSha256": "15073061b1306c69386ba878b70ef155ae649a40d5671725e07761344d1797f3"
+        },
+        {
+          "field": "iconMediaId",
+          "source": "national-affairs-icon.png",
+          "width": 96,
+          "height": 96,
+          "sourceSha256": "bdc13d4405a7cffcc5ed1a048175820dce6ada0cd3953332d9e33f4cb50cf83b",
+          "storedSha256": "53e6877c3967b11fa4d4bd75e27180c2a1de2a799d56d2fbc50069c02f1791cf"
+        }
+      ]
+    },
+    {
+      "kind": "subtopic",
+      "slug": "security",
+      "parent": "national-affairs",
+      "assets": [
+        {
+          "field": "iconMediaId",
+          "source": "national-affairs-security-icon.png",
+          "width": 96,
+          "height": 96,
+          "sourceSha256": "a0d05d7d6be5819d5e9c36bc669b231940fc306ed634226036a68de4a4c0497b",
+          "storedSha256": "6e370a79ed2d637b95d371cd5511fe18de8a1a55c85c57a292338823193ff42c"
+        }
+      ]
+    },
+    {
+      "kind": "subtopic",
+      "slug": "economy",
+      "parent": "national-affairs",
+      "assets": [
+        {
+          "field": "iconMediaId",
+          "source": "national-affairs-economy-icon.png",
+          "width": 96,
+          "height": 96,
+          "sourceSha256": "f7fe10b21a6df2ad097c74e8f5313c56729c0a6a825b8ca044b559a540f2045d",
+          "storedSha256": "2d4a49c1d219b096ca8b528aef6033b3b3c51077452238ba7b2b4c012a08118c"
+        }
+      ]
+    },
+    {
+      "kind": "subtopic",
+      "slug": "policy",
+      "parent": "national-affairs",
+      "assets": [
+        {
+          "field": "iconMediaId",
+          "source": "national-affairs-policy-icon.png",
+          "width": 96,
+          "height": 96,
+          "sourceSha256": "ba996918052069dbb8bc924434208d2bced7762dc3a18f439ea0fea18b1ad495",
+          "storedSha256": "cad2b87ce8d645b07b0c4094bf9efeee1bb9f3d60d18aa8cf00551e4883937e3"
+        }
+      ]
+    },
+    {
+      "kind": "topic",
+      "slug": "history",
+      "assets": [
+        {
+          "field": "heroMediaId",
+          "source": "history-hero.jpg",
+          "width": 2400,
+          "height": 1000,
+          "sourceSha256": "d265ff01831ccb3c32432323f803194a13a57263d15eb6de3b5760d85083111c",
+          "storedSha256": "c76bbc12016f77fbee1aba82b6e3fb17ccc0abf64da4297304c0866d327e084d"
+        },
+        {
+          "field": "iconMediaId",
+          "source": "history-icon.png",
+          "width": 96,
+          "height": 96,
+          "sourceSha256": "939307fd7007c74dbac6508ec15f8f5c58f98f4cbe12ef798dd00f797e6f522f",
+          "storedSha256": "814424d5538e43a50a0d08edf58e20274bc19ab23810f76370f50ea02ec5488a"
+        }
+      ]
+    },
+    {
+      "kind": "subtopic",
+      "slug": "battles",
+      "parent": "history",
+      "assets": [
+        {
+          "field": "iconMediaId",
+          "source": "history-battles-icon.png",
+          "width": 96,
+          "height": 96,
+          "sourceSha256": "a264eda0fe64bc35d9c594ac8b1f6ef90ea8d7b00510fccd2d8d71d0c0af79d1",
+          "storedSha256": "c8b68e4976585dc799820d32d212ceca9dd1fb462419f8f937c5db50200ddaeb"
+        }
+      ]
+    },
+    {
+      "kind": "subtopic",
+      "slug": "profiles",
+      "parent": "history",
+      "assets": [
+        {
+          "field": "iconMediaId",
+          "source": "history-profiles-icon.png",
+          "width": 96,
+          "height": 96,
+          "sourceSha256": "83c1df20c9cac97c74febc53eca16269a24bdfe7d6d85fa162dab863ce5b11e9",
+          "storedSha256": "9941e857d381ed754e28d7f9c50de9a9180ccfed7408e81a3d1fdc338319bcf7"
+        }
+      ]
+    }
+  ],
+  "preservedExistingAssets": [],
+  "archiveCount": 421,
+  "archiveCardsAndGrantsUnchanged": true,
+  "auth": "Existing disposable admin password and fresh TOTP; current permission/CSRF/version guarded APIs",
+  "scanning": "Existing synchronous ClamAV/image preparation path; actual stored dimensions/EXIF and public URLs checked",
+  "productionChanged": false,
+  "stagingChanged": false
+}

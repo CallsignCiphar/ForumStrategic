@@ -1,0 +1,1418 @@
+{
+  "observedAt": "2026-11-04T22:53:21.065Z",
+  "recordedAt": "2026-11-04T22:58:39.481729+00:00",
+  "passed": true,
+  "checks": 599,
+  "routeCases": 196,
+  "environment": "Isolated installed Chrome/Playwright, optimized local apps, loopback-only requests, synthetic role-session fixtures",
+  "roles": [
+    "super_admin",
+    "admin",
+    "editor",
+    "moderator",
+    "article_writer",
+    "research_writer",
+    "photographer",
+    "academic_reviewer",
+    "psf_reviewer",
+    "approver",
+    "expert",
+    "registered",
+    "setup_required",
+    "suspended",
+    "revoked",
+    "anonymous"
+  ],
+  "moduleStates": [
+    "original off",
+    "temporary real audited on",
+    "exact original row restored"
+  ],
+  "widths": [
+    320,
+    375,
+    768,
+    1440
+  ],
+  "captures": 110,
+  "phaseScopes": [
+    {
+      "observedAt": "2026-11-04T22:45:56.363Z",
+      "routeCases": 174,
+      "checks": 517,
+      "captures": 86
+    },
+    {
+      "observedAt": "2026-11-04T22:53:21.065Z",
+      "routeCases": 22,
+      "checks": 82,
+      "captures": 24
+    }
+  ],
+  "cases": [
+    {
+      "role": "super_admin",
+      "route": "/admin",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "super_admin",
+      "route": "/admin/users",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "super_admin",
+      "route": "/admin/users/new",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "super_admin",
+      "route": "/admin/roles",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "super_admin",
+      "route": "/admin/applications",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "super_admin",
+      "route": "/admin/articles",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "super_admin",
+      "route": "/admin/reports",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "super_admin",
+      "route": "/admin/research",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "super_admin",
+      "route": "/admin/gallery",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "super_admin",
+      "route": "/admin/newsroom",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "super_admin",
+      "route": "/admin/featured",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "super_admin",
+      "route": "/admin/taxonomy/topics",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "super_admin",
+      "route": "/admin/taxonomy/tags",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "super_admin",
+      "route": "/admin/taxonomy/gallery-categories",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "super_admin",
+      "route": "/admin/global-watch",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "super_admin",
+      "route": "/admin/ads/campaigns",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "super_admin",
+      "route": "/admin/ads/calendar",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "super_admin",
+      "route": "/admin/inbox",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "super_admin",
+      "route": "/admin/id-cards",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "super_admin",
+      "route": "/admin/cms/pages",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "super_admin",
+      "route": "/admin/cms/media",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "super_admin",
+      "route": "/admin/activity-logs",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "super_admin",
+      "route": "/admin/settings",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "super_admin",
+      "route": "/admin/notifications",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "super_admin",
+      "route": "/admin/account",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "admin",
+      "route": "/admin",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "admin",
+      "route": "/admin/users",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "admin",
+      "route": "/admin/users/new",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "admin",
+      "route": "/admin/applications",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "admin",
+      "route": "/admin/articles",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "admin",
+      "route": "/admin/reports",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "admin",
+      "route": "/admin/research",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "admin",
+      "route": "/admin/gallery",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "admin",
+      "route": "/admin/newsroom",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "admin",
+      "route": "/admin/featured",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "admin",
+      "route": "/admin/taxonomy/topics",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "admin",
+      "route": "/admin/taxonomy/tags",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "admin",
+      "route": "/admin/taxonomy/gallery-categories",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "admin",
+      "route": "/admin/global-watch",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "admin",
+      "route": "/admin/ads/campaigns",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "admin",
+      "route": "/admin/ads/calendar",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "admin",
+      "route": "/admin/inbox",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "admin",
+      "route": "/admin/id-cards",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "admin",
+      "route": "/admin/cms/pages",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "admin",
+      "route": "/admin/cms/media",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "admin",
+      "route": "/admin/notifications",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "admin",
+      "route": "/admin/account",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "editor",
+      "route": "/admin",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "editor",
+      "route": "/admin/articles",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "editor",
+      "route": "/admin/reports",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "editor",
+      "route": "/admin/research",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "editor",
+      "route": "/admin/gallery",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "editor",
+      "route": "/admin/newsroom",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "editor",
+      "route": "/admin/taxonomy/tags",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "editor",
+      "route": "/admin/cms/pages",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "editor",
+      "route": "/admin/users",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "moderator",
+      "route": "/admin",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "moderator",
+      "route": "/admin/articles",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "moderator",
+      "route": "/admin/reports",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "moderator",
+      "route": "/admin/research",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "moderator",
+      "route": "/admin/users",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "moderator",
+      "route": "/admin/applications",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "moderator",
+      "route": "/admin/inbox",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "article_writer",
+      "route": "/portal",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "article_writer",
+      "route": "/portal/notifications",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "article_writer",
+      "route": "/portal/profile",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "article_writer",
+      "route": "/portal/account",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "article_writer",
+      "route": "/portal/articles",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "article_writer",
+      "route": "/portal/reports",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "article_writer",
+      "route": "/portal/coauthors",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "article_writer",
+      "route": "/portal/apply-role",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "research_writer",
+      "route": "/portal",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "research_writer",
+      "route": "/portal/notifications",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "research_writer",
+      "route": "/portal/profile",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "research_writer",
+      "route": "/portal/account",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "research_writer",
+      "route": "/portal/research",
+      "status": 404,
+      "allowed": true
+    },
+    {
+      "role": "research_writer",
+      "route": "/portal/reports",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "research_writer",
+      "route": "/portal/coauthors",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "photographer",
+      "route": "/portal",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "photographer",
+      "route": "/portal/notifications",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "photographer",
+      "route": "/portal/profile",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "photographer",
+      "route": "/portal/account",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "photographer",
+      "route": "/portal/contributions",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "academic_reviewer",
+      "route": "/portal",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "academic_reviewer",
+      "route": "/portal/notifications",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "academic_reviewer",
+      "route": "/portal/profile",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "academic_reviewer",
+      "route": "/portal/account",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "academic_reviewer",
+      "route": "/portal/reviews",
+      "status": 404,
+      "allowed": true
+    },
+    {
+      "role": "psf_reviewer",
+      "route": "/portal",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "psf_reviewer",
+      "route": "/portal/notifications",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "psf_reviewer",
+      "route": "/portal/profile",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "psf_reviewer",
+      "route": "/portal/account",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "psf_reviewer",
+      "route": "/portal/reviews",
+      "status": 404,
+      "allowed": true
+    },
+    {
+      "role": "approver",
+      "route": "/portal",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "approver",
+      "route": "/portal/notifications",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "approver",
+      "route": "/portal/profile",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "approver",
+      "route": "/portal/account",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "approver",
+      "route": "/portal/reviews",
+      "status": 404,
+      "allowed": true
+    },
+    {
+      "role": "approver",
+      "route": "/portal/articles",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "approver",
+      "route": "/portal/reports",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "expert",
+      "route": "/portal",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "expert",
+      "route": "/portal/notifications",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "expert",
+      "route": "/portal/profile",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "expert",
+      "route": "/portal/account",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "expert",
+      "route": "/portal/articles",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "expert",
+      "route": "/portal/reports",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "registered",
+      "route": "/portal/account",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "admin",
+      "route": "/admin/roles",
+      "status": 200,
+      "denied": true,
+      "actual": "/portal",
+      "streamedRedirect": true
+    },
+    {
+      "role": "admin",
+      "route": "/admin/activity-logs",
+      "status": 200,
+      "denied": true,
+      "actual": "/portal",
+      "streamedRedirect": true
+    },
+    {
+      "role": "admin",
+      "route": "/admin/settings",
+      "status": 200,
+      "denied": true,
+      "actual": "/portal",
+      "streamedRedirect": true
+    },
+    {
+      "role": "editor",
+      "route": "/admin/roles",
+      "status": 200,
+      "denied": true,
+      "actual": "/portal",
+      "streamedRedirect": true
+    },
+    {
+      "role": "editor",
+      "route": "/admin/settings",
+      "status": 200,
+      "denied": true,
+      "actual": "/portal",
+      "streamedRedirect": true
+    },
+    {
+      "role": "editor",
+      "route": "/admin/id-cards",
+      "status": 200,
+      "denied": true,
+      "actual": "/portal",
+      "streamedRedirect": true
+    },
+    {
+      "role": "moderator",
+      "route": "/admin/roles",
+      "status": 200,
+      "denied": true,
+      "actual": "/admin",
+      "streamedRedirect": true
+    },
+    {
+      "role": "moderator",
+      "route": "/admin/settings",
+      "status": 200,
+      "denied": true,
+      "actual": "/admin",
+      "streamedRedirect": true
+    },
+    {
+      "role": "moderator",
+      "route": "/admin/id-cards",
+      "status": 200,
+      "denied": true,
+      "actual": "/admin",
+      "streamedRedirect": true
+    },
+    {
+      "role": "moderator",
+      "route": "/admin/cms/pages",
+      "status": 200,
+      "denied": true,
+      "actual": "/admin/cms/pages",
+      "streamedRedirect": false
+    },
+    {
+      "role": "article_writer",
+      "route": "/admin",
+      "status": 200,
+      "denied": true,
+      "actual": "/portal",
+      "streamedRedirect": true
+    },
+    {
+      "role": "article_writer",
+      "route": "/admin/users",
+      "status": 200,
+      "denied": true,
+      "actual": "/portal",
+      "streamedRedirect": true
+    },
+    {
+      "role": "article_writer",
+      "route": "/admin/users/new",
+      "status": 200,
+      "denied": true,
+      "actual": "/portal",
+      "streamedRedirect": true
+    },
+    {
+      "role": "article_writer",
+      "route": "/admin/roles",
+      "status": 200,
+      "denied": true,
+      "actual": "/portal",
+      "streamedRedirect": true
+    },
+    {
+      "role": "article_writer",
+      "route": "/admin/applications",
+      "status": 200,
+      "denied": true,
+      "actual": "/portal",
+      "streamedRedirect": true
+    },
+    {
+      "role": "article_writer",
+      "route": "/admin/articles",
+      "status": 200,
+      "denied": true,
+      "actual": "/portal",
+      "streamedRedirect": true
+    },
+    {
+      "role": "article_writer",
+      "route": "/admin/reports",
+      "status": 200,
+      "denied": true,
+      "actual": "/portal",
+      "streamedRedirect": true
+    },
+    {
+      "role": "article_writer",
+      "route": "/admin/research",
+      "status": 200,
+      "denied": true,
+      "actual": "/portal",
+      "streamedRedirect": true
+    },
+    {
+      "role": "article_writer",
+      "route": "/admin/gallery",
+      "status": 200,
+      "denied": true,
+      "actual": "/portal",
+      "streamedRedirect": true
+    },
+    {
+      "role": "article_writer",
+      "route": "/admin/newsroom",
+      "status": 200,
+      "denied": true,
+      "actual": "/portal",
+      "streamedRedirect": true
+    },
+    {
+      "role": "article_writer",
+      "route": "/admin/featured",
+      "status": 200,
+      "denied": true,
+      "actual": "/portal",
+      "streamedRedirect": true
+    },
+    {
+      "role": "article_writer",
+      "route": "/admin/taxonomy/topics",
+      "status": 200,
+      "denied": true,
+      "actual": "/portal",
+      "streamedRedirect": true
+    },
+    {
+      "role": "article_writer",
+      "route": "/admin/taxonomy/tags",
+      "status": 200,
+      "denied": true,
+      "actual": "/portal",
+      "streamedRedirect": true
+    },
+    {
+      "role": "article_writer",
+      "route": "/admin/taxonomy/gallery-categories",
+      "status": 200,
+      "denied": true,
+      "actual": "/portal",
+      "streamedRedirect": true
+    },
+    {
+      "role": "article_writer",
+      "route": "/admin/global-watch",
+      "status": 200,
+      "denied": true,
+      "actual": "/portal",
+      "streamedRedirect": true
+    },
+    {
+      "role": "article_writer",
+      "route": "/admin/ads/campaigns",
+      "status": 200,
+      "denied": true,
+      "actual": "/portal",
+      "streamedRedirect": true
+    },
+    {
+      "role": "article_writer",
+      "route": "/admin/ads/calendar",
+      "status": 200,
+      "denied": true,
+      "actual": "/portal",
+      "streamedRedirect": true
+    },
+    {
+      "role": "article_writer",
+      "route": "/admin/inbox",
+      "status": 200,
+      "denied": true,
+      "actual": "/portal",
+      "streamedRedirect": true
+    },
+    {
+      "role": "article_writer",
+      "route": "/admin/id-cards",
+      "status": 200,
+      "denied": true,
+      "actual": "/portal",
+      "streamedRedirect": true
+    },
+    {
+      "role": "article_writer",
+      "route": "/admin/cms/pages",
+      "status": 200,
+      "denied": true,
+      "actual": "/portal",
+      "streamedRedirect": true
+    },
+    {
+      "role": "article_writer",
+      "route": "/admin/cms/media",
+      "status": 200,
+      "denied": true,
+      "actual": "/portal",
+      "streamedRedirect": true
+    },
+    {
+      "role": "article_writer",
+      "route": "/admin/activity-logs",
+      "status": 200,
+      "denied": true,
+      "actual": "/portal",
+      "streamedRedirect": true
+    },
+    {
+      "role": "article_writer",
+      "route": "/admin/settings",
+      "status": 200,
+      "denied": true,
+      "actual": "/portal",
+      "streamedRedirect": true
+    },
+    {
+      "role": "article_writer",
+      "route": "/admin/notifications",
+      "status": 200,
+      "denied": true,
+      "actual": "/portal",
+      "streamedRedirect": true
+    },
+    {
+      "role": "research_writer",
+      "route": "/admin/users",
+      "status": 200,
+      "denied": true,
+      "actual": "/portal",
+      "streamedRedirect": true
+    },
+    {
+      "role": "research_writer",
+      "route": "/admin/id-cards",
+      "status": 200,
+      "denied": true,
+      "actual": "/portal",
+      "streamedRedirect": true
+    },
+    {
+      "role": "research_writer",
+      "route": "/admin/settings",
+      "status": 200,
+      "denied": true,
+      "actual": "/portal",
+      "streamedRedirect": true
+    },
+    {
+      "role": "research_writer",
+      "route": "/portal/reviews",
+      "status": 404,
+      "denied": true,
+      "actual": "/portal/reviews",
+      "streamedRedirect": false
+    },
+    {
+      "role": "photographer",
+      "route": "/admin/users",
+      "status": 200,
+      "denied": true,
+      "actual": "/portal",
+      "streamedRedirect": true
+    },
+    {
+      "role": "photographer",
+      "route": "/admin/gallery",
+      "status": 200,
+      "denied": true,
+      "actual": "/portal",
+      "streamedRedirect": true
+    },
+    {
+      "role": "photographer",
+      "route": "/admin/id-cards",
+      "status": 200,
+      "denied": true,
+      "actual": "/portal",
+      "streamedRedirect": true
+    },
+    {
+      "role": "photographer",
+      "route": "/portal/articles",
+      "status": 200,
+      "denied": true,
+      "actual": "/portal/contributions",
+      "streamedRedirect": true
+    },
+    {
+      "role": "photographer",
+      "route": "/portal/research",
+      "status": 404,
+      "denied": true,
+      "actual": "/portal/research",
+      "streamedRedirect": false
+    },
+    {
+      "role": "academic_reviewer",
+      "route": "/admin/research",
+      "status": 200,
+      "denied": true,
+      "actual": "/portal",
+      "streamedRedirect": true
+    },
+    {
+      "role": "academic_reviewer",
+      "route": "/admin/users",
+      "status": 200,
+      "denied": true,
+      "actual": "/portal",
+      "streamedRedirect": true
+    },
+    {
+      "role": "academic_reviewer",
+      "route": "/admin/id-cards",
+      "status": 200,
+      "denied": true,
+      "actual": "/portal",
+      "streamedRedirect": true
+    },
+    {
+      "role": "academic_reviewer",
+      "route": "/portal/articles",
+      "status": 200,
+      "denied": true,
+      "actual": "/portal",
+      "streamedRedirect": true
+    },
+    {
+      "role": "psf_reviewer",
+      "route": "/admin/users",
+      "status": 200,
+      "denied": true,
+      "actual": "/portal",
+      "streamedRedirect": true
+    },
+    {
+      "role": "psf_reviewer",
+      "route": "/admin/research",
+      "status": 200,
+      "denied": true,
+      "actual": "/portal",
+      "streamedRedirect": true
+    },
+    {
+      "role": "psf_reviewer",
+      "route": "/admin/id-cards",
+      "status": 200,
+      "denied": true,
+      "actual": "/portal",
+      "streamedRedirect": true
+    },
+    {
+      "role": "registered",
+      "route": "/admin",
+      "status": 200,
+      "denied": true,
+      "actual": "/portal/account",
+      "streamedRedirect": true
+    },
+    {
+      "role": "registered",
+      "route": "/admin/users",
+      "status": 200,
+      "denied": true,
+      "actual": "/portal/account",
+      "streamedRedirect": true
+    },
+    {
+      "role": "registered",
+      "route": "/admin/id-cards",
+      "status": 200,
+      "denied": true,
+      "actual": "/portal/account",
+      "streamedRedirect": true
+    },
+    {
+      "role": "registered",
+      "route": "/portal/articles",
+      "status": 200,
+      "denied": true,
+      "actual": "/portal/account",
+      "streamedRedirect": true
+    },
+    {
+      "role": "setup_required",
+      "route": "/admin",
+      "status": 200,
+      "denied": true,
+      "actual": "/portal/account",
+      "streamedRedirect": true
+    },
+    {
+      "role": "setup_required",
+      "route": "/admin/users",
+      "status": 200,
+      "denied": true,
+      "actual": "/portal/account",
+      "streamedRedirect": true
+    },
+    {
+      "role": "setup_required",
+      "route": "/admin/id-cards",
+      "status": 200,
+      "denied": true,
+      "actual": "/portal/account",
+      "streamedRedirect": true
+    },
+    {
+      "role": "suspended",
+      "route": "/admin",
+      "status": 200,
+      "denied": true,
+      "actual": "/sign-in",
+      "streamedRedirect": true
+    },
+    {
+      "role": "suspended",
+      "route": "/admin/users",
+      "status": 200,
+      "denied": true,
+      "actual": "/sign-in",
+      "streamedRedirect": true
+    },
+    {
+      "role": "suspended",
+      "route": "/portal/account",
+      "status": 200,
+      "denied": true,
+      "actual": "/sign-in",
+      "streamedRedirect": true
+    },
+    {
+      "role": "revoked",
+      "route": "/admin",
+      "status": 200,
+      "denied": true,
+      "actual": "/sign-in",
+      "streamedRedirect": true
+    },
+    {
+      "role": "revoked",
+      "route": "/admin/users",
+      "status": 200,
+      "denied": true,
+      "actual": "/sign-in",
+      "streamedRedirect": true
+    },
+    {
+      "role": "revoked",
+      "route": "/portal/account",
+      "status": 200,
+      "denied": true,
+      "actual": "/sign-in",
+      "streamedRedirect": true
+    },
+    {
+      "role": "anonymous",
+      "route": "/admin",
+      "status": 200,
+      "denied": true,
+      "actual": "/sign-in",
+      "streamedRedirect": true
+    },
+    {
+      "role": "anonymous",
+      "route": "/admin/users",
+      "status": 200,
+      "denied": true,
+      "actual": "/sign-in",
+      "streamedRedirect": true
+    },
+    {
+      "role": "anonymous",
+      "route": "/admin/id-cards",
+      "status": 200,
+      "denied": true,
+      "actual": "/sign-in",
+      "streamedRedirect": true
+    },
+    {
+      "role": "anonymous",
+      "route": "/portal/articles",
+      "status": 200,
+      "denied": true,
+      "actual": "/sign-in",
+      "streamedRedirect": true
+    },
+    {
+      "role": "super_admin",
+      "route": "/admin/research",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "research_writer",
+      "route": "/portal",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "research_writer",
+      "route": "/portal/research",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "research_writer",
+      "route": "/portal/research/new",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "academic_reviewer",
+      "route": "/portal",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "academic_reviewer",
+      "route": "/portal/reviews",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "psf_reviewer",
+      "route": "/portal",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "psf_reviewer",
+      "route": "/portal/reviews",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "anonymous",
+      "route": "/research",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "anonymous",
+      "route": "/research/papers",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "anonymous",
+      "route": "/research/submit",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "anonymous",
+      "route": "/research/peer-review",
+      "status": 200,
+      "allowed": true
+    },
+    {
+      "role": "academic_reviewer",
+      "route": "/admin/research",
+      "status": 200,
+      "denied": true,
+      "actual": "/portal",
+      "streamedRedirect": true
+    },
+    {
+      "role": "academic_reviewer",
+      "route": "/admin/users",
+      "status": 200,
+      "denied": true,
+      "actual": "/portal",
+      "streamedRedirect": true
+    },
+    {
+      "role": "psf_reviewer",
+      "route": "/admin/research",
+      "status": 200,
+      "denied": true,
+      "actual": "/portal",
+      "streamedRedirect": true
+    },
+    {
+      "role": "psf_reviewer",
+      "route": "/admin/users",
+      "status": 200,
+      "denied": true,
+      "actual": "/portal",
+      "streamedRedirect": true
+    },
+    {
+      "role": "research_writer",
+      "route": "/portal/reviews",
+      "status": 200,
+      "denied": true,
+      "actual": "/portal",
+      "streamedRedirect": true
+    },
+    {
+      "role": "research_writer",
+      "route": "/admin/research",
+      "status": 200,
+      "denied": true,
+      "actual": "/portal",
+      "streamedRedirect": true
+    },
+    {
+      "role": "anonymous",
+      "route": "/admin",
+      "status": 200,
+      "denied": true,
+      "actual": "/sign-in",
+      "streamedRedirect": true
+    },
+    {
+      "role": "anonymous",
+      "route": "/admin/users",
+      "status": 200,
+      "denied": true,
+      "actual": "/sign-in",
+      "streamedRedirect": true
+    },
+    {
+      "role": "anonymous",
+      "route": "/admin/id-cards",
+      "status": 200,
+      "denied": true,
+      "actual": "/sign-in",
+      "streamedRedirect": true
+    },
+    {
+      "role": "anonymous",
+      "route": "/portal/articles",
+      "status": 200,
+      "denied": true,
+      "actual": "/sign-in",
+      "streamedRedirect": true
+    }
+  ],
+  "verified": [
+    "Existing permitted screens complete loading and retain noindex; no measured page overflow or unhandled browser exception. Intentional scrollable tabs/tables are not mistaken for page overflow.",
+    "Real browser completes denied direct-URL navigation for insufficient permission, missing MFA setup, suspended/revoked sessions and anonymous requests; initial streamed200 is not accepted as authorization.",
+    "Public/private research routes and two reviewer roles are exercised in both off/on configuration; writer entry and empty lists use actual current server data.",
+    "Photographer home intentionally resolves to My Contributions. No query parameter grants access or decides a workflow state.",
+    "All15+4 disposable actors/sessions are removed and both original33-table comparisons pass. Real audited module changes are restored to the complete original setting row."
+  ],
+  "visualReview": {
+    "contactSheetsPrivatelyInspected": 8,
+    "detailedFramesInspected": [
+      "role-screen-super_admin-_admin_users-375",
+      "role-screen-super_admin-_admin_activity-logs-375",
+      "role-screen-article_writer-_portal_profile-375",
+      "role-screen-notifications-stable-375",
+      "role-research-research_writer-_portal_research_new-375",
+      "role-research-academic_reviewer-_portal_reviews-375",
+      "role-research-anonymous-_research_submit-375",
+      "role-research-anonymous-_research_papers-1440"
+    ],
+    "limits": "Contact sheets and listed full frames only; not every lower section, state, component or device. Some rapid-resize captures have compositor edge artifacts. Settled375px notifications capture/DOM proves one header and bottom navigation; no product CSS workaround was applied."
+  },
+  "correction": "The blanket double-blind reviewer-list caption is neutralized; final rebuilt proof is REVIEWER-CAPTION-VERIFICATION.json. Earlier captions remain before-fix observations. Confidentiality rules and legal versions are unchanged.",
+  "dataEvidence": [
+    "ROLE-SCREEN-DATA-VERIFICATION.json",
+    "ROLE-RESEARCH-DATA-VERIFICATION.json"
+  ],
+  "limits": [
+    "Explicit synthetic authenticated sessions; not password/MFA enrollment, real email/provider or binding agreement acceptance.",
+    "Existing empty/list data only; populated detail/revision/editorial decisions and race/security APIs keep their separate receipts.",
+    "This sweep does not complete whole-source/device/assistive/performance/current-source CI or staging acceptance. No production state or real credentials changed."
+  ],
+  "productionChanged": false,
+  "stagingChanged": false,
+  "indexing": false
+}

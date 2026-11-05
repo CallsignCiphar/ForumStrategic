@@ -12,7 +12,7 @@ import {emailIsBlocked,lockEmail} from './email-blocklist';
 import {ProfileInput,saveProfile} from './profile-management';
 import {activeTopics} from './taxonomy';
 import {securityPolicy} from './platform-config';
-import {ADMIN_PERMISSIONS,APPROVER_DENIED,type PlatformPermission} from './platform-permissions';
+import {ADMIN_PERMISSIONS,APPROVER_DENIED,effectiveRolePermissions,type PlatformPermission} from './platform-permissions';
 import type {AuthUser} from './session';
 import type {AccountTransaction} from './account-security';
 import {notify} from './notifications';
@@ -26,16 +26,16 @@ export const InvitationInput=z.object({
  institution:z.string().trim().max(120).default(''),designation:z.string().trim().max(80).default(''),description:z.string().trim().max(600).default(''),
  expertise:z.array(z.string().trim().min(2).max(200)).max(5).default([]),
  department:ProfileInput.shape.department,programme:ProfileInput.shape.programme,graduationStatus:ProfileInput.shape.graduationStatus,graduationYear:ProfileInput.shape.graduationYear,
- orcid:ProfileInput.shape.orcid,scholarUrl:ProfileInput.shape.scholarUrl,linkedInUrl:ProfileInput.shape.linkedInUrl,xUrl:ProfileInput.shape.xUrl,website:ProfileInput.shape.website,
+ socialLinks:ProfileInput.shape.socialLinks,affiliationType:ProfileInput.shape.affiliationType,orcid:ProfileInput.shape.orcid,scholarUrl:ProfileInput.shape.scholarUrl,linkedInUrl:ProfileInput.shape.linkedInUrl,xUrl:ProfileInput.shape.xUrl,website:ProfileInput.shape.website,
  photoId:ProfileInput.shape.photoId,isPublic:z.boolean().default(false),requireMfa:z.boolean().default(false),
 }).strict();
 export function invitationRequirements(roles:Pick<InviteRole,'key'|'permissions'>[]){
- const permissions=new Set(roles.flatMap(r=>r.permissions)),reviewer=permissions.has('research.review'),research=roles.some(r=>r.key==='research_writer'),expert=roles.some(r=>r.key==='expert');
+ const permissions=new Set(roles.flatMap(r=>effectiveRolePermissions(r.key,r.permissions))),reviewer=permissions.has('research.review'),research=roles.some(r=>r.key==='research_writer'),expert=roles.some(r=>r.key==='expert');
  const contributor=reviewer||roles.some(r=>['article_writer','research_writer','expert'].includes(r.key));
- return {permissions,reviewer,research,expert,contributor,bioMax:expert?120:reviewer?160:600,mandatoryMfa:reviewer||[...permissions].some(p=>ADMIN_PERMISSIONS.has(p as PlatformPermission))};
+ return {permissions,reviewer,research,expert,contributor,bioMax:expert?120:160,mandatoryMfa:reviewer||[...permissions].some(p=>ADMIN_PERMISSIONS.has(p as PlatformPermission))};
 }
 function grantable(actor:AuthUser,roles:InviteRole[]){
- for(const role of roles)mayConfigureRole(actor,{...role,permissions:role.permissions as PlatformPermission[]});
+ for(const role of roles)mayConfigureRole(actor,{...role,permissions:effectiveRolePermissions(role.key,role.permissions)});
  const requirements=invitationRequirements(roles);
  if(requirements.reviewer&&[...APPROVER_DENIED].some(p=>requirements.permissions.has(p)))throw bad('An Approver cannot also hold editorial identity-access permissions.','roleIds');
  return requirements;
@@ -43,7 +43,7 @@ function grantable(actor:AuthUser,roles:InviteRole[]){
 export async function invitationOptions(actor:AuthUser){return db.transaction(async tx=>{
  const current=await lockRoleManagement(tx,actor,'users.create'),roles=await tx.select().from(schema.platformRoles),policy=await securityPolicy(tx);
  const items=roles.filter(role=>{try{grantable(current,[role]);return true;}catch{return false;}});
- return {items,mandatoryMfaRoleIds:items.filter(r=>invitationRequirements([r]).mandatoryMfa||policy.additionalMfaRoleKeys.includes(r.key)).map(r=>r.id),topics:await activeTopics()};
+ return {items:items.map(role=>({...role,permissions:effectiveRolePermissions(role.key,role.permissions)})),mandatoryMfaRoleIds:items.filter(r=>invitationRequirements([r]).mandatoryMfa||policy.additionalMfaRoleKeys.includes(r.key)).map(r=>r.id),topics:await activeTopics()};
 });}
 export const invitationUrl=(token:string)=>(process.env.SITE_URL||process.env.FRONTEND_PUBLIC_URL||'http://www.localhost:3001').replace(/\/$/,'')+'/set-password?token='+token;
 async function queueInvitation(tx:AccountTransaction,user:{id:string;email:string;name:string},roles:InviteRole[],token:string,inviter:string){
@@ -61,20 +61,21 @@ export async function createInvitation(req:Request,initial:AuthUser,d:z.infer<ty
   if((d.firstName===undefined)!==(d.lastName===undefined)||!d.name&&!d.firstName)throw bad('Provide both first and last names.','firstName');
   const name=d.firstName?d.firstName+' '+d.lastName:d.name!;
   if(d.name&&d.firstName&&d.name!==name)throw bad('The full name must match the first and last names.','firstName');
-  if(rules.contributor&&!d.designation)throw bad('Provide a designation for this contributor.','designation');
+  if((rules.research||rules.reviewer||rules.expert)&&!d.designation)throw bad('Provide a designation for this role.','designation');
+  if(d.orcid)throw bad('ORCID is no longer collected. Use the social and professional links list.','orcid');
   if((rules.research||rules.reviewer)&&!d.institution)throw bad('Provide an institution for this role.','institution');
   if(rules.reviewer&&d.description.length<20)throw bad('Provide a professional description of at least 20 characters.','description');
   if(rules.expert&&!d.description)throw bad('Provide a short professional biography.','description');
   if(d.description.length>rules.bioMax)throw bad(`Use at most ${rules.bioMax} characters for these roles.`,'description');
   if(rules.contributor&&!d.expertise.length)throw bad('Choose 1 to 5 areas of expertise.','expertise');
-  if(!rules.contributor&&(d.isPublic||d.description||d.expertise.length||d.institution||d.orcid||d.scholarUrl||d.linkedInUrl||d.xUrl||d.website||d.department))throw bad('These profile details apply only to contributor roles.','roleIds');
+  if(!rules.contributor&&(d.isPublic||d.description||d.expertise.length||d.institution||d.socialLinks?.length||d.affiliationType||d.orcid||d.scholarUrl||d.linkedInUrl||d.xUrl||d.website||d.department))throw bad('These profile details apply only to contributor roles.','roleIds');
   if(!rules.research&&(d.programme||d.graduationStatus||d.graduationYear))throw bad('Education details apply only to Research Writers.','programme');
   await lockEmail(tx,d.email);const [existing]=await tx.select({id:schema.users.id}).from(schema.users).where(eq(schema.users.email,d.email));
   if(existing||await emailIsBlocked(tx,d.email))throw conflict('This email cannot be invited. Check existing users and applications.','email');
   const [user]=await tx.insert(schema.users).values({name,email:d.email,passwordHash:'!invited',mfaRequiredByAdmin:d.requireMfa}).returning();
   await tx.insert(schema.platformRoleGrants).values(roles.map(r=>({userId:user.id,roleId:r.id,grantedBy:actor.id})));
   if(d.photoId){const [photo]=await tx.select().from(schema.profilePhotos).where(eq(schema.profilePhotos.id,d.photoId)).for('update');if(!photo||photo.userId||photo.uploadedBy!==actor.id||!photo.expiresAt||photo.expiresAt<=new Date())throw bad('Upload a current invitation photo from this account.','photoId');await tx.update(schema.profilePhotos).set({userId:user.id}).where(eq(schema.profilePhotos.id,photo.id));}
-  await saveProfile(tx,user,{platformRoles:roles,permissions:rules.permissions},{firstName:d.firstName,lastName:d.lastName,title:d.designation,affiliation:d.institution,bio:d.description,...d.expertise.length?{expertise:d.expertise}:{},department:d.department,programme:d.programme,graduationStatus:d.graduationStatus,graduationYear:d.graduationYear,orcid:d.orcid,scholarUrl:d.scholarUrl,linkedInUrl:d.linkedInUrl,xUrl:d.xUrl,website:d.website,photoId:d.photoId,isPublic:d.isPublic},undefined,d.isPublic);
+  await saveProfile(tx,user,{platformRoles:roles,permissions:rules.permissions},{firstName:d.firstName,lastName:d.lastName,title:d.designation,affiliation:d.institution,bio:d.description,...d.expertise.length?{expertise:d.expertise}:{},department:d.department,programme:d.programme,graduationStatus:d.graduationStatus,graduationYear:d.graduationYear,socialLinks:d.socialLinks,affiliationType:d.affiliationType||(d.institution?'institution':'independent'),orcid:d.orcid,scholarUrl:d.scholarUrl,linkedInUrl:d.linkedInUrl,xUrl:d.xUrl,website:d.website,photoId:d.photoId,isPublic:d.isPublic},undefined,d.isPublic);
   const nonce=randomToken(),token=invitationToken(id,nonce),expiresAt=new Date(Date.now()+72*3600000);
   await tx.insert(schema.userInvitations).values({id,userId:user.id,tokenHash:sha256(token),linkNonce:nonce,requestHash,expiresAt,invitedBy:actor.id});
   await tx.delete(schema.pendingSignups).where(eq(schema.pendingSignups.email,d.email));

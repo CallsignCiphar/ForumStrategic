@@ -1,0 +1,24 @@
+{
+  "observedAt": "2026-11-03T12:24:41.659Z",
+  "environment": "owned loopback QA; research temporarily enabled for owned fixtures and restored exactly",
+  "passed": true,
+  "checks": 348,
+  "archiveRowsUnchanged": 421,
+  "archiveChecksumUnchanged": true,
+  "productionChanged": false,
+  "coverage": [
+    "weighted FTS, prefixes and trigram typo recovery",
+    "per-query facets and exact tags",
+    "grouped author/topic suggestions and canonical family links",
+    "Most read uses real counts",
+    "60/minute IP rate limit and CORS/Retry-After",
+    "linked research current-state guards across direct URLs/search/exports",
+    "all four publication families and legacy API compatibility",
+    "approved body and abstract search with Unicode terms and relevance",
+    "public coauthors, labels, filters and stable pagination",
+    "draft, scheduled, future, deleted and freshly unpublished exclusion",
+    "working draft fields never replace approved public text",
+    "real original archive date and complete archive checksum",
+    "fresh canonical RSS, main/research sitemaps and LLM exports with withdrawal/deletion exclusion"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "observedAt": "2026-11-04T04:04:24.754Z",
+  "passed": true,
+  "environment": "owned isolated local optimized QA only",
+  "authority": "Independent database comparison after native writer/research/photo draft and withdrawal checks, plus actual private-file metadata HTTP authorization",
+  "verified": [
+    "Writer remains Draft with saved188-character statement and one actual publication URL",
+    "Research remains Draft with professional graduation branch and the ready scanned private attachment",
+    "Photographer is Pending after native withdrawal/draft save and a separate synthetic API resubmission",
+    "No contributor or staff role was granted to any applicant",
+    "New private ID metadata is401 anonymous,404 to the other applicant and200 to its owner",
+    "421 archive rows, card records and globe settings match the pre-fixture fingerprint"
+  ],
+  "limits": [
+    "Synthetic disposable accounts and one non-identifying JPEG only; no real account, new browser password entry, final native declaration/CAPTCHA acceptance or production/staging change"
+  ],
+  "productionChanged": false,
+  "stagingChanged": false,
+  "indexing": false
+}

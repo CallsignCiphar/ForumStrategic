@@ -1,10 +1,11 @@
 import {createHash} from "node:crypto";
-import {and,desc,eq,gte,inArray,lte,or,sql} from "drizzle-orm";
+import {and,desc,eq,gte,inArray,isNull,lte,or,sql} from "drizzle-orm";
 import {z} from "zod";
 import type {CoverageHealthData,CoverageHealthDetail,CoverageHealthItem,CoverageKind,CoverageLocation} from "@psf/contracts";
 import {db,schema} from "@/db/client";
 import {allArticles,findArticle,toSummary} from "@/lib/content";
 import {ensureLive,bustLive} from "@/lib/live";
+import {researchPublicSql} from "./public-visibility";
 import {withPublicationLocations} from "./publication-locations";
 import {addRevision,snapshotOf} from "./publication-snapshots";
 import {stripTags} from "@/lib/sanitize";
@@ -28,7 +29,7 @@ export async function publicCoveragePublication(executor:Pick<typeof db,"select"
   const [row]=await (lock?query.for("update"):query);
   if(!row)throw notFound();return {kind,row};
  }
- const query=executor.select().from(schema.posts).where(and(eq(schema.posts.id,id),eq(schema.posts.status,"published"),lte(schema.posts.publishedAt,now)));
+ const query=executor.select().from(schema.posts).where(and(eq(schema.posts.id,id),eq(schema.posts.status,"published"),researchPublicSql(),isNull(schema.posts.retraction),lte(schema.posts.publishedAt,now)));
  const [row]=await (lock?query.for("update"):query);
  if(!row||postKind(row)!==kind)throw notFound();
  if(kind==="research"){
@@ -54,7 +55,7 @@ export async function coverageHealth(p:URLSearchParams):Promise<CoverageHealthDa
  if(!["missing","mapped","all"].includes(state))throw bad("Choose a valid location state.");
  await ensureLive();const now=new Date();
  const [posts,links,papers,news]=await Promise.all([
-  db.select({id:schema.posts.id,slug:schema.posts.slug,source:schema.posts.source}).from(schema.posts).where(and(eq(schema.posts.status,"published"),lte(schema.posts.publishedAt,now))),
+  db.select({id:schema.posts.id,slug:schema.posts.slug,source:schema.posts.source}).from(schema.posts).where(and(eq(schema.posts.status,"published"),researchPublicSql(),isNull(schema.posts.retraction),lte(schema.posts.publishedAt,now))),
   db.select({kind:schema.contentLocations.contentKind,slug:schema.contentLocations.contentSlug,location:schema.locations}).from(schema.contentLocations).innerJoin(schema.locations,eq(schema.locations.id,schema.contentLocations.locationId)).where(and(eq(schema.contentLocations.confirmed,true),eq(schema.locations.active,true))),
   db.select({id:schema.submissions.publishedPostId}).from(schema.submissions).where(eq(schema.submissions.status,"published")),
   db.select().from(schema.newsroomPosts).where(newsroomVisible(now)),

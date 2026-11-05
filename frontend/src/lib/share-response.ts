@@ -20,6 +20,6 @@ export async function pageShareResponse(key:string){
   const [page,branding,brand]=await Promise.all([sitePage(key),sitePage('branding'),publicationBrand()]);
   if(page.preview||branding.preview)return new Response('Preview unavailable.',{status:404,headers:{'Cache-Control':'private, no-store'}});
   const chosen=page.content.seo.shareImage,asset=chosen?page.media[pageImageKey(chosen)]:null;
-  return renderOg({kind:'static',title:'',kicker:'',meta:'',brandName:brand.name,logoUrl:brand.logo,overrideUrl:asset?.url||pageImage(branding,'defaultShare')?.url,revision:`${page.version}:${branding.version}`});
+  return renderOg({kind:'page',title:page.content.seo.title||template.name,kicker:template.policy?'PSF POLICIES':'PAKISTAN STRATEGIC FORUM',meta:page.content.seo.description,brandName:brand.name,logoUrl:brand.logo,overrideUrl:asset?.url||pageImage(branding,'defaultShare')?.url,revision:`${page.version}:${branding.version}`});
  }catch{return new Response('Share preview is temporarily unavailable.',{status:503,headers:{'Cache-Control':'no-store','Retry-After':'5'}});}
 }

@@ -1,7 +1,9 @@
-import {preload} from "react-dom";
-import {House} from "lucide-react";
+import {ArticleCard as PublicationCard} from "./cards";
+import clsx from "clsx";
+import {Cover} from "./ui";
+import {House,ChevronRight} from "lucide-react";
 import { ReportCard } from "./ReportCard";
-import type { ArticleSummary } from "@psf/contracts";
+import type { ArticleSummary, Image as PublicationImage } from "@psf/contracts";
 import {StaticImage as Image} from "./StaticImage";
 import Link from "next/link";
 import { formatDate } from "@/lib/format";
@@ -11,91 +13,32 @@ import { Byline, Headline, Kicker, StoryImage } from "./Story";
 
 export type Crumb = { name: string; href: string };
 
-export function Breadcrumbs({ items, dark = false, ancestors = false }: { items: Crumb[]; dark?: boolean; ancestors?: boolean }) {
-  return (
-    <nav aria-label="Breadcrumb" className={`breadcrumbs${dark ? " on-dark" : ""}`}>
-      <ol role="list">
-        {items.map((c, i) => (
-          <li key={c.href}>
-            {ancestors || i < items.length - 1 ? <Link href={c.href} aria-label={c.name==='Home'?'Home':undefined}>{c.name==='Home'?<House size={14} aria-hidden/>:c.name}</Link> : <span aria-current="page">{c.name}</span>}
-          </li>
-        ))}
-      </ol>
-    </nav>
-  );
+export function Breadcrumbs({items,dark=false,ancestors=false}:{items:Crumb[];dark?:boolean;ancestors?:boolean}){
+ return <nav aria-label="Breadcrumb" className={clsx('text-[13px]',dark?'text-white/75':'text-ink-500')}><ol role="list" className="flex items-center gap-1.5 flex-wrap">{items.map((item,i)=><li key={item.href} className="inline-flex items-center gap-1.5">{i>0&&<ChevronRight className="size-3.5 opacity-60 shrink-0" aria-hidden/>}{ancestors||i<items.length-1?<Link href={item.href} aria-label={item.name==='Home'?'Home':undefined} className={clsx('inline-flex min-h-9 items-center rounded-full font-medium',item.name==='Home'&&'size-9 justify-center',dark?'hover:bg-white/10 hover:text-white':'hover:bg-brand-50 hover:text-brand-800')}>{item.name==='Home'?<House className="size-3.5" aria-hidden/>:item.name}</Link>:<span className={clsx('font-medium min-h-9 inline-flex items-center',dark?'text-white':'text-ink-900')} aria-current="page">{item.name}</span>}</li>)}</ol></nav>;
 }
 
-/** Shared editorial header for section, author and utility pages. */
-export function PageHero({
-  crumbs,
-  collection = false,
-  narrow = false,
-  plain = false,
-  tone = "dark",
-  illustration,
-  eyebrow,
-  title,
-  accent,
-  lede,
-  metadata,
-  actions,
-  children,
-}: {
-  crumbs: Crumb[];
-  collection?: boolean;
-  narrow?: boolean;
-  plain?: boolean;
-  tone?: "dark" | "mint" | "paper";
-  illustration?: React.ReactNode;
-  eyebrow?: string;
-  title: string;
-  accent?: string;
-  lede?: string;
-  metadata?: React.ReactNode;
-  actions?: React.ReactNode;
-  children?: React.ReactNode;
-}) {
-  preload("/brand/v2-contours.svg", {as:"image",fetchPriority:"high"});
-  if (collection) return <section className="container collection-hero">
-    <div className={"collection-hero-panel hero-tone-"+tone}>
-    <Breadcrumbs items={crumbs} dark={tone==="dark"}/>
-    <div className="collection-hero-layout"><div className="collection-hero-copy">
-      {eyebrow && <p className="page-eyebrow">{eyebrow}</p>}
-      <h1 className="page-title">{title}{accent && <> <em>{accent}</em></>}</h1>
-      {lede && <p className="page-lede">{lede}</p>}
-      {metadata && <p className="collection-hero-meta">{metadata}</p>}
-      {actions&&<div className="collection-hero-actions btn-row">{actions}</div>}
-    </div>{illustration&&<div className="collection-hero-illustration">{illustration}</div>}</div></div>
-    {children && <div className="collection-hero-access">{children}</div>}
-  </section>;
-  return (
-    <section className={"page-hero hero-tone-"+tone+(plain?" page-hero-plain":"")}>
-      <div className="container page-hero-inner" data-narrow={narrow||undefined}>
-        {crumbs.length>0&&<Breadcrumbs items={crumbs} dark={tone==="dark"} />}
-        {eyebrow && <p className="page-eyebrow intro" style={{ "--d": 0 } as React.CSSProperties}>{eyebrow}</p>}
-        <h1 className="page-title intro-solid" style={{ "--d": 1 } as React.CSSProperties}>
-          {title} {accent && <em>{accent}</em>}
-        </h1>
-        {lede && <p className="page-lede intro" style={{ "--d": 2 } as React.CSSProperties}>{lede}</p>}
-        {children && <div className="page-hero-extra intro" style={{ "--d": 3 } as React.CSSProperties}>{children}</div>}
-      </div>
-    </section>
-  );
+/** Supplied inner-page composition; all data/actions remain real and server-authorised. */
+export function PageHero({crumbs,collection=false,compact=false,narrow=false,plain=false,tone='dark',backgroundImage,illustration,eyebrow,title,accent,lede,metadata,actions,children}:{crumbs:Crumb[];collection?:boolean;compact?:boolean;narrow?:boolean;plain?:boolean;tone?:'dark'|'mint'|'paper';backgroundImage?:PublicationImage;illustration?:React.ReactNode;eyebrow?:string;title:string;accent?:string;lede?:string;metadata?:React.ReactNode;actions?:React.ReactNode;children?:React.ReactNode}){
+ const dark=!!backgroundImage||tone==='dark'&&!plain;
+ return <section className="sm:container-site sm:pt-5"><div className={clsx('relative overflow-hidden sm:rounded-[32px]',dark?'bg-brand-900 text-white':tone==='mint'?'bg-mint-100 text-ink-900':'bg-white text-ink-900 shadow-soft')}>
+  {dark&&<>{backgroundImage?<Image src={backgroundImage.url} alt="" width={backgroundImage.width} height={backgroundImage.height} className="absolute inset-0 w-full h-full object-cover" sizes="(max-width:1279px) 100vw, 1280px" priority/>:<Cover seed={3} dark kind="contour" className="absolute inset-0"/>}<div className="absolute inset-0 bg-linear-to-r from-brand-950/85 via-brand-950/50 to-brand-950/10"/></>}
+  {tone==='mint'&&!plain&&!backgroundImage&&<Cover seed={3} kind="contour" className="absolute inset-0 opacity-[0.12]"/>}
+  <div className={clsx('relative px-5 sm:px-10',collection||compact?'py-8 sm:py-10':'py-10 sm:py-14',narrow&&'max-w-4xl mx-auto')}>
+   {crumbs.length>0&&<Breadcrumbs items={crumbs} dark={dark}/>}
+   <div className={clsx('grid gap-8 lg:grid-cols-12 items-end',crumbs.length>0&&'mt-6 sm:mt-8')}><div className={illustration?'lg:col-span-7':'lg:col-span-10'}>
+    {eyebrow&&<p className={clsx('eyebrow mb-3',dark?'text-mint-300':'text-brand-600')}>{eyebrow}</p>}
+    <h1 className={clsx('font-serif font-semibold tracking-[-0.02em] leading-[1.08] text-balance [overflow-wrap:anywhere]',compact?'text-[32px] sm:text-[44px]':'text-[36px] sm:text-[52px]',dark?'text-white':'text-ink-900')}>{title}{accent&&<> <em className="not-italic">{accent}</em></>}</h1>
+    {lede&&<p className={clsx('mt-4 text-[17px] sm:text-lg leading-relaxed max-w-2xl',dark?'text-white/80':'text-ink-600')}>{lede}</p>}
+    {metadata&&<div className={clsx('mt-5 text-sm',dark?'text-white/75':'text-ink-600')}>{metadata}</div>}
+    {actions&&<div className="mt-6 flex flex-wrap gap-3">{actions}</div>}
+   </div>{illustration&&<div className="lg:col-span-5">{illustration}</div>}</div>
+   {children&&<div className="mt-7 sm:mt-8">{children}</div>}
+  </div></div></section>;
 }
 
 /** Vertical card: image, kicker, headline, summary, byline. */
 export function ArticleCard({ article, as = "h3", sizes = "(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 400px" }: { article: ArticleSummary; as?: "h2" | "h3"; sizes?: string }) {
-  return (
-    <article className="card story">
-      <StoryImage article={article} ratio="3x2" sizes={sizes} />
-      <div className="card-body">
-        <Kicker article={article} compact />
-        <Headline article={article} as={as} size="md" />
-        <p className="dek clamp-3">{article.summary}</p>
-        <Byline article={article} short />
-      </div>
-    </article>
-  );
+  return <PublicationCard a={article} headingLevel={as} sizes={sizes}/>;
 }
 
 /** Horizontal list row used in archives and search. */
@@ -124,21 +67,11 @@ export function RiverItem({ article, highlight, priority = false }: { article: A
 export function Pagination({ page, pageCount, hrefFor }: { page: number; pageCount: number; hrefFor: (p: number) => string }) {
   if (pageCount <= 1) return null;
   const pages = Array.from(new Set([1, page - 1, page, page + 1, pageCount])).filter((p) => p > 0 && p <= pageCount).sort((a, b) => a - b);
-  return (
-    <nav className="pagination" aria-label="Pagination">
-      {page > 1 ? (
-        <Link className="btn btn-outline" href={hrefFor(page - 1)} rel="prev">← Previous</Link>
-      ) : (
-        <span />
-      )}
-      <div className="pagination-pages">{pages.map((p, i) => <span key={p}>{i > 0 && p - pages[i - 1] > 1 && <span className="pagination-gap">…</span>}<Link href={hrefFor(p)} aria-label={`Page ${p}`} aria-current={p === page ? "page" : undefined}>{p}</Link></span>)}</div>
-      {page < pageCount ? (
-        <Link className="btn btn-outline" href={hrefFor(page + 1)} rel="next">Next →</Link>
-      ) : (
-        <span />
-      )}
-    </nav>
-  );
+  return <nav aria-label="Pagination" className="mt-10 flex flex-col sm:flex-row items-center justify-between gap-4">
+   <div className="flex flex-wrap items-center justify-center gap-1.5">{page>1?<Link href={hrefFor(page-1)} rel="prev" className="min-h-11 px-3 inline-flex items-center rounded-full ring-1 ring-line text-sm font-semibold text-ink-700 hover:bg-brand-50">← Previous</Link>:<span className="sr-only">First page</span>}
+   {pages.map((value,i)=><span key={value} className="inline-flex items-center gap-1.5">{i>0&&value-pages[i-1]>1&&<span className="text-ink-400 px-1" aria-hidden>…</span>}<Link href={hrefFor(value)} aria-label={`Page ${value}`} aria-current={value===page?'page':undefined} className={clsx('size-11 grid place-items-center rounded-full text-sm font-semibold tabular-nums',value===page?'bg-brand-800 text-white':'ring-1 ring-line text-ink-700 hover:bg-brand-50')}>{value}</Link></span>)}
+   {page<pageCount?<Link href={hrefFor(page+1)} rel="next" className="min-h-11 px-3 inline-flex items-center rounded-full ring-1 ring-line text-sm font-semibold text-ink-700 hover:bg-brand-50">Next →</Link>:<span className="sr-only">Last page</span>}</div>
+  </nav>;
 }
 
 export function FeaturedBand({ article,headingLevel="h2" }: { article: ArticleSummary;headingLevel?:"h2"|"h3" }) {

@@ -17,7 +17,7 @@ RUN pnpm install --frozen-lockfile --filter "@psf/backend..."
 COPY backend backend
 COPY shared shared
 COPY packages/site-content packages/site-content
-RUN pnpm --filter @psf/backend build
+RUN NODE_OPTIONS=--max-old-space-size=1536 pnpm --filter @psf/backend build
 
 FROM node:22-slim AS run
 # Local raster previews keep private identity PDFs behind the download permission.

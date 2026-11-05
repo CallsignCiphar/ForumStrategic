@@ -1,0 +1,1127 @@
+{
+  "observedAt": "2026-11-04T23:19:59.482Z",
+  "passed": true,
+  "checks": 1092,
+  "journeys": 42,
+  "routeBindings": 223,
+  "scope": "Source route/dependency/receipt/worker consistency only; no functional/runtime or release acceptance",
+  "bindings": [
+    {
+      "journey": "trusted_device_signin",
+      "route": "/v1/auth/login",
+      "file": "backend/src/app/v1/auth/login/route.ts"
+    },
+    {
+      "journey": "trusted_device_signin",
+      "route": "/v1/auth/trusted-devices",
+      "file": "backend/src/app/v1/auth/trusted-devices/route.ts"
+    },
+    {
+      "journey": "trusted_device_signin",
+      "route": "/portal/account",
+      "file": "frontend/src/app/portal/account/page.tsx"
+    },
+    {
+      "journey": "research_typed_review",
+      "route": "/v1/submissions",
+      "file": "backend/src/app/v1/submissions/route.ts"
+    },
+    {
+      "journey": "research_typed_review",
+      "route": "/v1/reviews/[id]",
+      "file": "backend/src/app/v1/reviews/[id]/route.ts"
+    },
+    {
+      "journey": "research_typed_review",
+      "route": "/portal/reviews/[id]",
+      "file": "frontend/src/app/portal/reviews/[id]/page.tsx"
+    },
+    {
+      "journey": "profile_cover_privacy",
+      "route": "/v1/me/profile/cover",
+      "file": "backend/src/app/v1/me/profile/cover/route.ts"
+    },
+    {
+      "journey": "profile_cover_privacy",
+      "route": "/v1/me/profile",
+      "file": "backend/src/app/v1/me/profile/route.ts"
+    },
+    {
+      "journey": "profile_cover_privacy",
+      "route": "/v1/profile-photos/[id]",
+      "file": "backend/src/app/v1/profile-photos/[id]/route.ts"
+    },
+    {
+      "journey": "gallery_submit_review_publish",
+      "route": "/v1/me/photos",
+      "file": "backend/src/app/v1/me/photos/route.ts"
+    },
+    {
+      "journey": "gallery_submit_review_publish",
+      "route": "/v1/admin/gallery/[id]/actions",
+      "file": "backend/src/app/v1/admin/gallery/[id]/actions/route.ts"
+    },
+    {
+      "journey": "gallery_submit_review_publish",
+      "route": "/v1/gallery/photos/[slug]",
+      "file": "backend/src/app/v1/gallery/photos/[slug]/route.ts"
+    },
+    {
+      "journey": "gallery_deactivate_privacy",
+      "route": "/v1/me/photos/[id]/actions",
+      "file": "backend/src/app/v1/me/photos/[id]/actions/route.ts"
+    },
+    {
+      "journey": "gallery_deactivate_privacy",
+      "route": "/v1/gallery/media/[id]/[variant]",
+      "file": "backend/src/app/v1/gallery/media/[id]/[variant]/route.ts"
+    },
+    {
+      "journey": "public_enquiry_intake",
+      "route": "/v1/inbox",
+      "file": "backend/src/app/v1/inbox/route.ts"
+    },
+    {
+      "journey": "public_enquiry_intake",
+      "route": "/api/v1/inbox",
+      "file": "backend/src/app/v1/inbox/route.ts"
+    },
+    {
+      "journey": "public_enquiry_intake",
+      "route": "/advertise",
+      "file": "frontend/src/app/(publication)/(info)/advertise/page.tsx"
+    },
+    {
+      "journey": "public_enquiry_intake",
+      "route": "/corrections",
+      "file": "frontend/src/app/(publication)/(info)/corrections/page.tsx"
+    },
+    {
+      "journey": "public_enquiry_intake",
+      "route": "/contact",
+      "file": "frontend/src/app/(publication)/(info)/contact/page.tsx"
+    },
+    {
+      "journey": "public_enquiry_intake",
+      "route": "/copyright",
+      "file": "frontend/src/app/(publication)/(info)/copyright/page.tsx"
+    },
+    {
+      "journey": "public_enquiry_intake",
+      "route": "/v1/inbox/options",
+      "file": "backend/src/app/v1/inbox/options/route.ts"
+    },
+    {
+      "journey": "inbox_network_privacy",
+      "route": "/v1/admin/inbox",
+      "file": "backend/src/app/v1/admin/inbox/route.ts"
+    },
+    {
+      "journey": "inbox_network_privacy",
+      "route": "/v1/admin/inbox/[id]",
+      "file": "backend/src/app/v1/admin/inbox/[id]/route.ts"
+    },
+    {
+      "journey": "inbox_network_privacy",
+      "route": "/v1/admin/listings/export",
+      "file": "backend/src/app/v1/admin/listings/export/route.ts"
+    },
+    {
+      "journey": "inbox_network_privacy",
+      "route": "/admin/inbox",
+      "file": "frontend/src/app/admin/inbox/page.tsx"
+    },
+    {
+      "journey": "inbox_network_privacy",
+      "route": "/admin/inbox/[id]",
+      "file": "frontend/src/app/admin/inbox/[id]/page.tsx"
+    },
+    {
+      "journey": "campaign_contextual_delivery",
+      "route": "/v1/ads",
+      "file": "backend/src/app/v1/ads/route.ts"
+    },
+    {
+      "journey": "campaign_contextual_delivery",
+      "route": "/v1/admin/ads/campaigns/[id]",
+      "file": "backend/src/app/v1/admin/ads/campaigns/[id]/route.ts"
+    },
+    {
+      "journey": "campaign_contextual_delivery",
+      "route": "/topics/[topic]/[subtopic]",
+      "file": "frontend/src/app/(publication)/topics/[topic]/[sub]/page.tsx"
+    },
+    {
+      "journey": "campaign_contextual_delivery",
+      "route": "/articles/[slug]",
+      "file": "frontend/src/app/(publication)/articles/[slug]/page.tsx"
+    },
+    {
+      "journey": "archive_publication_delivery",
+      "route": "/v1/articles/[slug]",
+      "file": "backend/src/app/v1/articles/[slug]/route.ts"
+    },
+    {
+      "journey": "archive_publication_delivery",
+      "route": "/articles/[slug]",
+      "file": "frontend/src/app/(publication)/articles/[slug]/page.tsx"
+    },
+    {
+      "journey": "archive_publication_delivery",
+      "route": "/api/media/pdf/[folder]",
+      "file": "backend/src/app/media/pdf/[folder]/route.ts"
+    },
+    {
+      "journey": "managed_taxonomy_labels",
+      "route": "/v1/admin/taxonomy",
+      "file": "backend/src/app/v1/admin/taxonomy/route.ts"
+    },
+    {
+      "journey": "managed_taxonomy_labels",
+      "route": "/v1/admin/taxonomy/tags",
+      "file": "backend/src/app/v1/admin/taxonomy/tags/route.ts"
+    },
+    {
+      "journey": "managed_taxonomy_labels",
+      "route": "/v1/taxonomy",
+      "file": "backend/src/app/v1/taxonomy/route.ts"
+    },
+    {
+      "journey": "managed_taxonomy_labels",
+      "route": "/topics/[topic]/[subtopic]",
+      "file": "frontend/src/app/(publication)/topics/[topic]/[sub]/page.tsx"
+    },
+    {
+      "journey": "report_authoring_documents",
+      "route": "/v1/submissions",
+      "file": "backend/src/app/v1/submissions/route.ts"
+    },
+    {
+      "journey": "report_authoring_documents",
+      "route": "/v1/submissions/[id]",
+      "file": "backend/src/app/v1/submissions/[id]/route.ts"
+    },
+    {
+      "journey": "report_authoring_documents",
+      "route": "/admin/reports/[id]/edit",
+      "file": "frontend/src/app/admin/[family]/[id]/edit/page.tsx"
+    },
+    {
+      "journey": "report_authoring_documents",
+      "route": "/portal/reports/[id]/edit",
+      "file": "frontend/src/app/portal/[family]/[id]/edit/page.tsx"
+    },
+    {
+      "journey": "registered_coauthor_notifications",
+      "route": "/v1/submissions/[id]/coauthors",
+      "file": "backend/src/app/v1/submissions/[id]/coauthors/route.ts"
+    },
+    {
+      "journey": "registered_coauthor_notifications",
+      "route": "/portal/coauthors",
+      "file": "frontend/src/app/portal/coauthors/page.tsx"
+    },
+    {
+      "journey": "managed_provider_credentials",
+      "route": "/v1/admin/integrations",
+      "file": "backend/src/app/v1/admin/integrations/route.ts"
+    },
+    {
+      "journey": "managed_provider_credentials",
+      "route": "/v1/admin/integrations/[kind]",
+      "file": "backend/src/app/v1/admin/integrations/[kind]/route.ts"
+    },
+    {
+      "journey": "managed_provider_credentials",
+      "route": "/v1/admin/integrations/[kind]/test",
+      "file": "backend/src/app/v1/admin/integrations/[kind]/test/route.ts"
+    },
+    {
+      "journey": "managed_provider_credentials",
+      "route": "/v1/platform/config",
+      "file": "backend/src/app/v1/platform/config/route.ts"
+    },
+    {
+      "journey": "challenge_runtime_validation",
+      "route": "/v1/auth/signup",
+      "file": "backend/src/app/v1/auth/signup/route.ts"
+    },
+    {
+      "journey": "challenge_runtime_validation",
+      "route": "/v1/auth/forgot",
+      "file": "backend/src/app/v1/auth/forgot/route.ts"
+    },
+    {
+      "journey": "challenge_runtime_validation",
+      "route": "/forgot-password",
+      "file": "frontend/src/app/(auth)/forgot-password/page.tsx"
+    },
+    {
+      "journey": "canonical_public_sharing",
+      "route": "/v1/share/[kind]/[slug]",
+      "file": "backend/src/app/v1/share/[kind]/[slug]/route.ts"
+    },
+    {
+      "journey": "canonical_public_sharing",
+      "route": "/share/[kind]/[slug]",
+      "file": "frontend/src/app/share/[kind]/[slug]/route.ts"
+    },
+    {
+      "journey": "canonical_public_sharing",
+      "route": "/og",
+      "file": "frontend/src/app/og/route.ts"
+    },
+    {
+      "journey": "central_gallery_featured",
+      "route": "/v1/admin/featured",
+      "file": "backend/src/app/v1/admin/featured/route.ts"
+    },
+    {
+      "journey": "central_gallery_featured",
+      "route": "/v1/admin/gallery/[id]/actions",
+      "file": "backend/src/app/v1/admin/gallery/[id]/actions/route.ts"
+    },
+    {
+      "journey": "central_gallery_featured",
+      "route": "/v1/gallery/home",
+      "file": "backend/src/app/v1/gallery/home/route.ts"
+    },
+    {
+      "journey": "staff_invitation_authority",
+      "route": "/v1/admin/invitations",
+      "file": "backend/src/app/v1/admin/invitations/route.ts"
+    },
+    {
+      "journey": "staff_invitation_authority",
+      "route": "/admin/users/new",
+      "file": "frontend/src/app/admin/users/new/page.tsx"
+    },
+    {
+      "journey": "staff_invitation_authority",
+      "route": "/admin/users/invite",
+      "file": "frontend/src/app/admin/users/invite/page.tsx"
+    },
+    {
+      "journey": "private_staff_excel",
+      "route": "/v1/admin/exports",
+      "file": "backend/src/app/v1/admin/exports/route.ts"
+    },
+    {
+      "journey": "private_staff_excel",
+      "route": "/v1/admin/exports/[id]",
+      "file": "backend/src/app/v1/admin/exports/[id]/route.ts"
+    },
+    {
+      "journey": "private_staff_excel",
+      "route": "/v1/admin/exports/[id]/download",
+      "file": "backend/src/app/v1/admin/exports/[id]/download/route.ts"
+    },
+    {
+      "journey": "private_staff_excel",
+      "route": "/v1/admin/activity-logs/users",
+      "file": "backend/src/app/v1/admin/activity-logs/users/route.ts"
+    },
+    {
+      "journey": "private_staff_excel",
+      "route": "/admin/activity-logs",
+      "file": "frontend/src/app/admin/activity-logs/page.tsx"
+    },
+    {
+      "journey": "private_staff_excel",
+      "route": "/admin/users",
+      "file": "frontend/src/app/admin/users/page.tsx"
+    },
+    {
+      "journey": "versioned_cms_pages",
+      "route": "/v1/admin/cms/pages",
+      "file": "backend/src/app/v1/admin/cms/pages/route.ts"
+    },
+    {
+      "journey": "versioned_cms_pages",
+      "route": "/v1/admin/cms/pages/[key]",
+      "file": "backend/src/app/v1/admin/cms/pages/[key]/route.ts"
+    },
+    {
+      "journey": "versioned_cms_pages",
+      "route": "/v1/admin/cms/pages/[key]/lifecycle",
+      "file": "backend/src/app/v1/admin/cms/pages/[key]/lifecycle/route.ts"
+    },
+    {
+      "journey": "versioned_cms_pages",
+      "route": "/v1/pages/custom/[slug]",
+      "file": "backend/src/app/v1/pages/custom/[slug]/route.ts"
+    },
+    {
+      "journey": "versioned_cms_pages",
+      "route": "/v1/pages/links",
+      "file": "backend/src/app/v1/pages/links/route.ts"
+    },
+    {
+      "journey": "versioned_cms_pages",
+      "route": "/admin/cms/pages/new",
+      "file": "frontend/src/app/admin/cms/pages/new/page.tsx"
+    },
+    {
+      "journey": "custom_cms_purge",
+      "route": "/v1/admin/reauth",
+      "file": "backend/src/app/v1/admin/reauth/route.ts"
+    },
+    {
+      "journey": "custom_cms_purge",
+      "route": "/v1/admin/cms/pages/[key]/purge",
+      "file": "backend/src/app/v1/admin/cms/pages/[key]/purge/route.ts"
+    },
+    {
+      "journey": "custom_cms_purge",
+      "route": "/admin/cms/pages",
+      "file": "frontend/src/app/admin/cms/pages/page.tsx"
+    },
+    {
+      "journey": "cms_public_composition",
+      "route": "/v1/admin/cms/pages/[key]/preview",
+      "file": "backend/src/app/v1/admin/cms/pages/[key]/preview/route.ts"
+    },
+    {
+      "journey": "cms_public_composition",
+      "route": "/v1/cms/preview",
+      "file": "backend/src/app/v1/cms/preview/route.ts"
+    },
+    {
+      "journey": "cms_public_composition",
+      "route": "/v1/pages/[key]",
+      "file": "backend/src/app/v1/pages/[key]/route.ts"
+    },
+    {
+      "journey": "cms_public_composition",
+      "route": "/admin/cms/pages/[key]",
+      "file": "frontend/src/app/admin/cms/pages/[key]/page.tsx"
+    },
+    {
+      "journey": "about_source_composition",
+      "route": "/about",
+      "file": "frontend/src/app/(publication)/about/page.tsx"
+    },
+    {
+      "journey": "about_source_composition",
+      "route": "/v1/admin/cms/pages/[key]",
+      "file": "backend/src/app/v1/admin/cms/pages/[key]/route.ts"
+    },
+    {
+      "journey": "about_source_composition",
+      "route": "/v1/admin/cms/pages/[key]/publish",
+      "file": "backend/src/app/v1/admin/cms/pages/[key]/publish/route.ts"
+    },
+    {
+      "journey": "research_document_access",
+      "route": "/v1/me/files",
+      "file": "backend/src/app/v1/me/files/route.ts"
+    },
+    {
+      "journey": "research_document_access",
+      "route": "/v1/files/[id]",
+      "file": "backend/src/app/v1/files/[id]/route.ts"
+    },
+    {
+      "journey": "research_document_access",
+      "route": "/v1/files/[id]/content",
+      "file": "backend/src/app/v1/files/[id]/content/route.ts"
+    },
+    {
+      "journey": "research_document_access",
+      "route": "/v1/files/[id]/preview",
+      "file": "backend/src/app/v1/files/[id]/preview/route.ts"
+    },
+    {
+      "journey": "research_document_access",
+      "route": "/v1/reviews/[id]",
+      "file": "backend/src/app/v1/reviews/[id]/route.ts"
+    },
+    {
+      "journey": "public_dependency_recovery",
+      "route": "/photographers/[slug]",
+      "file": "frontend/src/app/(publication)/photographers/[slug]/page.tsx"
+    },
+    {
+      "journey": "public_dependency_recovery",
+      "route": "/v1/pages/[key]",
+      "file": "backend/src/app/v1/pages/[key]/route.ts"
+    },
+    {
+      "journey": "published_coverage_projection",
+      "route": "/",
+      "file": "frontend/src/app/(publication)/page.tsx"
+    },
+    {
+      "journey": "published_coverage_projection",
+      "route": "/global-watch",
+      "file": "frontend/src/app/(publication)/global-watch/page.tsx"
+    },
+    {
+      "journey": "published_coverage_projection",
+      "route": "/v1/globe",
+      "file": "backend/src/app/v1/globe/route.ts"
+    },
+    {
+      "journey": "published_coverage_projection",
+      "route": "/v1/globe/items",
+      "file": "backend/src/app/v1/globe/items/route.ts"
+    },
+    {
+      "journey": "published_coverage_projection",
+      "route": "/v1/submissions/[id]/actions",
+      "file": "backend/src/app/v1/submissions/[id]/actions/route.ts"
+    },
+    {
+      "journey": "published_coverage_projection",
+      "route": "/v1/admin/publications/[id]/editor",
+      "file": "backend/src/app/v1/admin/publications/[id]/editor/route.ts"
+    },
+    {
+      "journey": "published_coverage_projection",
+      "route": "/v1/articles/[slug]",
+      "file": "backend/src/app/v1/articles/[slug]/route.ts"
+    },
+    {
+      "journey": "globe_editorial_assessments",
+      "route": "/admin/global-watch",
+      "file": "frontend/src/app/admin/global-watch/page.tsx"
+    },
+    {
+      "journey": "globe_editorial_assessments",
+      "route": "/global-watch",
+      "file": "frontend/src/app/(publication)/global-watch/page.tsx"
+    },
+    {
+      "journey": "globe_editorial_assessments",
+      "route": "/v1/admin/globe",
+      "file": "backend/src/app/v1/admin/globe/route.ts"
+    },
+    {
+      "journey": "globe_editorial_assessments",
+      "route": "/v1/admin/globe/status",
+      "file": "backend/src/app/v1/admin/globe/status/route.ts"
+    },
+    {
+      "journey": "globe_editorial_assessments",
+      "route": "/v1/admin/globe/status/[id]",
+      "file": "backend/src/app/v1/admin/globe/status/[id]/route.ts"
+    },
+    {
+      "journey": "globe_editorial_assessments",
+      "route": "/v1/admin/globe/status/[id]/end",
+      "file": "backend/src/app/v1/admin/globe/status/[id]/end/route.ts"
+    },
+    {
+      "journey": "globe_editorial_assessments",
+      "route": "/v1/admin/globe/settings",
+      "file": "backend/src/app/v1/admin/globe/settings/route.ts"
+    },
+    {
+      "journey": "globe_editorial_assessments",
+      "route": "/v1/globe/config",
+      "file": "backend/src/app/v1/globe/config/route.ts"
+    },
+    {
+      "journey": "globe_editorial_assessments",
+      "route": "/v1/admin/coverage/[kind]/[id]",
+      "file": "backend/src/app/v1/admin/coverage/[kind]/[id]/route.ts"
+    },
+    {
+      "journey": "globe_editorial_assessments",
+      "route": "/atlas/preview.svg",
+      "file": "frontend/src/app/(publication)/atlas/preview.svg/route.ts"
+    },
+    {
+      "journey": "research_module_availability",
+      "route": "/admin/research",
+      "file": "frontend/src/app/admin/[family]/page.tsx"
+    },
+    {
+      "journey": "research_module_availability",
+      "route": "/v1/admin/settings/[key]",
+      "file": "backend/src/app/v1/admin/settings/[key]/route.ts"
+    },
+    {
+      "journey": "research_module_availability",
+      "route": "/v1/platform/config",
+      "file": "backend/src/app/v1/platform/config/route.ts"
+    },
+    {
+      "journey": "research_module_availability",
+      "route": "/research",
+      "file": "frontend/src/app/(publication)/research/page.tsx"
+    },
+    {
+      "journey": "research_module_availability",
+      "route": "/v1/portal/readership",
+      "file": "backend/src/app/v1/portal/readership/route.ts"
+    },
+    {
+      "journey": "controlled_date_ranges_and_report_drafts",
+      "route": "/admin",
+      "file": "frontend/src/app/admin/page.tsx"
+    },
+    {
+      "journey": "controlled_date_ranges_and_report_drafts",
+      "route": "/admin/analytics",
+      "file": "frontend/src/app/admin/analytics/page.tsx"
+    },
+    {
+      "journey": "controlled_date_ranges_and_report_drafts",
+      "route": "/portal/reports/[id]/edit",
+      "file": "frontend/src/app/portal/[family]/[id]/edit/page.tsx"
+    },
+    {
+      "journey": "controlled_date_ranges_and_report_drafts",
+      "route": "/v1/admin/overview",
+      "file": "backend/src/app/v1/admin/overview/route.ts"
+    },
+    {
+      "journey": "controlled_date_ranges_and_report_drafts",
+      "route": "/v1/admin/analytics",
+      "file": "backend/src/app/v1/admin/analytics/route.ts"
+    },
+    {
+      "journey": "controlled_date_ranges_and_report_drafts",
+      "route": "/v1/submissions/[id]",
+      "file": "backend/src/app/v1/submissions/[id]/route.ts"
+    },
+    {
+      "journey": "contributor_readership_overview",
+      "route": "/portal",
+      "file": "frontend/src/app/portal/page.tsx"
+    },
+    {
+      "journey": "contributor_readership_overview",
+      "route": "/v1/portal/overview",
+      "file": "backend/src/app/v1/portal/overview/route.ts"
+    },
+    {
+      "journey": "contributor_readership_overview",
+      "route": "/v1/portal/readership",
+      "file": "backend/src/app/v1/portal/readership/route.ts"
+    },
+    {
+      "journey": "contributor_readership_overview",
+      "route": "/portal/articles/new",
+      "file": "frontend/src/app/portal/[family]/new/page.tsx"
+    },
+    {
+      "journey": "contributor_readership_overview",
+      "route": "/portal/coauthors",
+      "file": "frontend/src/app/portal/coauthors/page.tsx"
+    },
+    {
+      "journey": "guest_signin_mfa_return",
+      "route": "/sign-in",
+      "file": "frontend/src/app/(auth)/sign-in/page.tsx"
+    },
+    {
+      "journey": "guest_signin_mfa_return",
+      "route": "/v1/auth/login",
+      "file": "backend/src/app/v1/auth/login/route.ts"
+    },
+    {
+      "journey": "guest_signin_mfa_return",
+      "route": "/v1/auth/me",
+      "file": "backend/src/app/v1/auth/me/route.ts"
+    },
+    {
+      "journey": "guest_signin_mfa_return",
+      "route": "/v1/auth/logout",
+      "file": "backend/src/app/v1/auth/logout/route.ts"
+    },
+    {
+      "journey": "guest_signin_mfa_return",
+      "route": "/admin/global-watch",
+      "file": "frontend/src/app/admin/global-watch/page.tsx"
+    },
+    {
+      "journey": "guest_contributor_application",
+      "route": "/join",
+      "file": "frontend/src/app/(auth)/join/page.tsx"
+    },
+    {
+      "journey": "guest_contributor_application",
+      "route": "/join/[track]",
+      "file": "frontend/src/app/(auth)/join/[track]/page.tsx"
+    },
+    {
+      "journey": "guest_contributor_application",
+      "route": "/join/submitted",
+      "file": "frontend/src/app/(auth)/join/submitted/page.tsx"
+    },
+    {
+      "journey": "guest_contributor_application",
+      "route": "/portal/application",
+      "file": "frontend/src/app/portal/application/page.tsx"
+    },
+    {
+      "journey": "guest_contributor_application",
+      "route": "/v1/auth/signup/start",
+      "file": "backend/src/app/v1/auth/signup/start/route.ts"
+    },
+    {
+      "journey": "guest_contributor_application",
+      "route": "/v1/auth/signup/verify",
+      "file": "backend/src/app/v1/auth/signup/verify/route.ts"
+    },
+    {
+      "journey": "guest_contributor_application",
+      "route": "/v1/me/applications/[track]",
+      "file": "backend/src/app/v1/me/applications/[track]/route.ts"
+    },
+    {
+      "journey": "guest_contributor_application",
+      "route": "/v1/me/files",
+      "file": "backend/src/app/v1/me/files/route.ts"
+    },
+    {
+      "journey": "guest_contributor_application",
+      "route": "/v1/files/[id]",
+      "file": "backend/src/app/v1/files/[id]/route.ts"
+    },
+    {
+      "journey": "application_information_followup",
+      "route": "/portal/application",
+      "file": "frontend/src/app/portal/application/page.tsx"
+    },
+    {
+      "journey": "application_information_followup",
+      "route": "/admin/applications",
+      "file": "frontend/src/app/admin/applications/page.tsx"
+    },
+    {
+      "journey": "application_information_followup",
+      "route": "/admin/applications/[id]",
+      "file": "frontend/src/app/admin/applications/[id]/page.tsx"
+    },
+    {
+      "journey": "application_information_followup",
+      "route": "/v1/admin/contributor-applications/[id]",
+      "file": "backend/src/app/v1/admin/contributor-applications/[id]/route.ts"
+    },
+    {
+      "journey": "application_information_followup",
+      "route": "/v1/me/applications/[track]",
+      "file": "backend/src/app/v1/me/applications/[track]/route.ts"
+    },
+    {
+      "journey": "application_information_followup",
+      "route": "/v1/me/applications/[track]/information",
+      "file": "backend/src/app/v1/me/applications/[track]/information/route.ts"
+    },
+    {
+      "journey": "application_information_followup",
+      "route": "/v1/me/applications/[track]/information/[requestId]/files",
+      "file": "backend/src/app/v1/me/applications/[track]/information/[requestId]/files/route.ts"
+    },
+    {
+      "journey": "application_information_followup",
+      "route": "/v1/files/[id]",
+      "file": "backend/src/app/v1/files/[id]/route.ts"
+    },
+    {
+      "journey": "application_information_followup",
+      "route": "/v1/files/[id]/content",
+      "file": "backend/src/app/v1/files/[id]/content/route.ts"
+    },
+    {
+      "journey": "application_information_followup",
+      "route": "/v1/me/export",
+      "file": "backend/src/app/v1/me/export/route.ts"
+    },
+    {
+      "journey": "account_security_management",
+      "route": "/admin/account",
+      "file": "frontend/src/app/admin/account/page.tsx"
+    },
+    {
+      "journey": "account_security_management",
+      "route": "/portal/account",
+      "file": "frontend/src/app/portal/account/page.tsx"
+    },
+    {
+      "journey": "account_security_management",
+      "route": "/portal/profile",
+      "file": "frontend/src/app/portal/profile/page.tsx"
+    },
+    {
+      "journey": "account_security_management",
+      "route": "/admin/notifications/preferences",
+      "file": "frontend/src/app/admin/notifications/preferences/page.tsx"
+    },
+    {
+      "journey": "account_security_management",
+      "route": "/portal/notifications/preferences",
+      "file": "frontend/src/app/portal/notifications/preferences/page.tsx"
+    },
+    {
+      "journey": "account_security_management",
+      "route": "/v1/auth/me",
+      "file": "backend/src/app/v1/auth/me/route.ts"
+    },
+    {
+      "journey": "account_security_management",
+      "route": "/v1/auth/password",
+      "file": "backend/src/app/v1/auth/password/route.ts"
+    },
+    {
+      "journey": "account_security_management",
+      "route": "/v1/auth/sessions",
+      "file": "backend/src/app/v1/auth/sessions/route.ts"
+    },
+    {
+      "journey": "account_security_management",
+      "route": "/v1/auth/trusted-devices",
+      "file": "backend/src/app/v1/auth/trusted-devices/route.ts"
+    },
+    {
+      "journey": "public_failure_recovery",
+      "route": "/[slug]",
+      "file": "frontend/src/app/(publication)/[slug]/page.tsx"
+    },
+    {
+      "journey": "public_failure_recovery",
+      "route": "/content-unavailable",
+      "file": "frontend/src/app/content-unavailable/page.tsx"
+    },
+    {
+      "journey": "public_failure_recovery",
+      "route": "/articles/[slug]",
+      "file": "frontend/src/app/(publication)/articles/[slug]/page.tsx"
+    },
+    {
+      "journey": "public_failure_recovery",
+      "route": "/search",
+      "file": "frontend/src/app/(publication)/search/page.tsx"
+    },
+    {
+      "journey": "public_failure_recovery",
+      "route": "/latest",
+      "file": "frontend/src/app/(publication)/latest/page.tsx"
+    },
+    {
+      "journey": "public_failure_recovery",
+      "route": "/sign-in",
+      "file": "frontend/src/app/(auth)/sign-in/page.tsx"
+    },
+    {
+      "journey": "public_card_verification",
+      "route": "/verify/[token]",
+      "file": "frontend/src/app/verify/[token]/page.tsx"
+    },
+    {
+      "journey": "public_card_verification",
+      "route": "/v1/cards/verify/[token]",
+      "file": "backend/src/app/v1/cards/verify/[token]/route.ts"
+    },
+    {
+      "journey": "public_card_verification",
+      "route": "/admin/cms/pages/[key]",
+      "file": "frontend/src/app/admin/cms/pages/[key]/page.tsx"
+    },
+    {
+      "journey": "public_card_verification",
+      "route": "/v1/admin/cms/pages/[key]/preview",
+      "file": "backend/src/app/v1/admin/cms/pages/[key]/preview/route.ts"
+    },
+    {
+      "journey": "public_card_verification",
+      "route": "/v1/cms/preview",
+      "file": "backend/src/app/v1/cms/preview/route.ts"
+    },
+    {
+      "journey": "public_policy_reader",
+      "route": "/privacy",
+      "file": "frontend/src/app/(publication)/(info)/privacy/page.tsx"
+    },
+    {
+      "journey": "public_policy_reader",
+      "route": "/cookies",
+      "file": "frontend/src/app/(publication)/(info)/cookies/page.tsx"
+    },
+    {
+      "journey": "public_policy_reader",
+      "route": "/terms",
+      "file": "frontend/src/app/(publication)/(info)/terms/page.tsx"
+    },
+    {
+      "journey": "public_policy_reader",
+      "route": "/disclaimer",
+      "file": "frontend/src/app/(publication)/(info)/disclaimer/page.tsx"
+    },
+    {
+      "journey": "public_policy_reader",
+      "route": "/copyright",
+      "file": "frontend/src/app/(publication)/(info)/copyright/page.tsx"
+    },
+    {
+      "journey": "public_policy_reader",
+      "route": "/contributor-agreement",
+      "file": "frontend/src/app/(publication)/(info)/contributor-agreement/page.tsx"
+    },
+    {
+      "journey": "public_policy_reader",
+      "route": "/editorial-policy",
+      "file": "frontend/src/app/(publication)/(info)/editorial-policy/page.tsx"
+    },
+    {
+      "journey": "public_policy_reader",
+      "route": "/corrections-policy",
+      "file": "frontend/src/app/(publication)/(info)/corrections-policy/page.tsx"
+    },
+    {
+      "journey": "public_policy_reader",
+      "route": "/v1/pages/[key]",
+      "file": "backend/src/app/v1/pages/[key]/route.ts"
+    },
+    {
+      "journey": "public_policy_reader",
+      "route": "/admin/cms/pages/[key]",
+      "file": "frontend/src/app/admin/cms/pages/[key]/page.tsx"
+    },
+    {
+      "journey": "public_policy_reader",
+      "route": "/v1/admin/cms/pages/[key]/preview",
+      "file": "backend/src/app/v1/admin/cms/pages/[key]/preview/route.ts"
+    },
+    {
+      "journey": "public_policy_reader",
+      "route": "/v1/cms/preview",
+      "file": "backend/src/app/v1/cms/preview/route.ts"
+    },
+    {
+      "journey": "application_temporary_rejection",
+      "route": "/portal/application",
+      "file": "frontend/src/app/portal/application/page.tsx"
+    },
+    {
+      "journey": "application_temporary_rejection",
+      "route": "/portal/apply-role",
+      "file": "frontend/src/app/portal/apply-role/page.tsx"
+    },
+    {
+      "journey": "application_temporary_rejection",
+      "route": "/admin/applications",
+      "file": "frontend/src/app/admin/applications/page.tsx"
+    },
+    {
+      "journey": "application_temporary_rejection",
+      "route": "/admin/applications/[id]",
+      "file": "frontend/src/app/admin/applications/[id]/page.tsx"
+    },
+    {
+      "journey": "application_temporary_rejection",
+      "route": "/v1/admin/contributor-applications",
+      "file": "backend/src/app/v1/admin/contributor-applications/route.ts"
+    },
+    {
+      "journey": "application_temporary_rejection",
+      "route": "/v1/admin/contributor-applications/[id]",
+      "file": "backend/src/app/v1/admin/contributor-applications/[id]/route.ts"
+    },
+    {
+      "journey": "application_temporary_rejection",
+      "route": "/v1/me/applications/[track]",
+      "file": "backend/src/app/v1/me/applications/[track]/route.ts"
+    },
+    {
+      "journey": "application_temporary_rejection",
+      "route": "/v1/admin/users",
+      "file": "backend/src/app/v1/admin/users/route.ts"
+    },
+    {
+      "journey": "application_temporary_rejection",
+      "route": "/v1/admin/views",
+      "file": "backend/src/app/v1/admin/views/route.ts"
+    },
+    {
+      "journey": "application_temporary_rejection",
+      "route": "/v1/platform/legal-versions",
+      "file": "backend/src/app/v1/platform/legal-versions/route.ts"
+    },
+    {
+      "journey": "application_temporary_rejection",
+      "route": "/privacy",
+      "file": "frontend/src/app/(publication)/(info)/privacy/page.tsx"
+    },
+    {
+      "journey": "application_temporary_rejection",
+      "route": "/v1/pages/[key]",
+      "file": "backend/src/app/v1/pages/[key]/route.ts"
+    },
+    {
+      "journey": "staff_application_review",
+      "route": "/admin/applications",
+      "file": "frontend/src/app/admin/applications/page.tsx"
+    },
+    {
+      "journey": "staff_application_review",
+      "route": "/admin/applications/[id]",
+      "file": "frontend/src/app/admin/applications/[id]/page.tsx"
+    },
+    {
+      "journey": "staff_application_review",
+      "route": "/portal/application",
+      "file": "frontend/src/app/portal/application/page.tsx"
+    },
+    {
+      "journey": "staff_application_review",
+      "route": "/v1/admin/contributor-applications",
+      "file": "backend/src/app/v1/admin/contributor-applications/route.ts"
+    },
+    {
+      "journey": "staff_application_review",
+      "route": "/v1/admin/contributor-applications/[id]",
+      "file": "backend/src/app/v1/admin/contributor-applications/[id]/route.ts"
+    },
+    {
+      "journey": "staff_application_review",
+      "route": "/v1/me/applications/[track]",
+      "file": "backend/src/app/v1/me/applications/[track]/route.ts"
+    },
+    {
+      "journey": "staff_application_review",
+      "route": "/v1/files/[id]",
+      "file": "backend/src/app/v1/files/[id]/route.ts"
+    },
+    {
+      "journey": "staff_application_review",
+      "route": "/v1/files/[id]/content",
+      "file": "backend/src/app/v1/files/[id]/content/route.ts"
+    },
+    {
+      "journey": "monthly_read_summary",
+      "route": "/portal/account",
+      "file": "frontend/src/app/portal/account/page.tsx"
+    },
+    {
+      "journey": "monthly_read_summary",
+      "route": "/portal/notifications/preferences",
+      "file": "frontend/src/app/portal/notifications/preferences/page.tsx"
+    },
+    {
+      "journey": "monthly_read_summary",
+      "route": "/admin/notifications/preferences",
+      "file": "frontend/src/app/admin/notifications/preferences/page.tsx"
+    },
+    {
+      "journey": "monthly_read_summary",
+      "route": "/v1/me/notifications/preferences",
+      "file": "backend/src/app/v1/me/notifications/preferences/route.ts"
+    },
+    {
+      "journey": "monthly_read_summary",
+      "route": "/v1/me/notifications",
+      "file": "backend/src/app/v1/me/notifications/route.ts"
+    },
+    {
+      "journey": "monthly_read_summary",
+      "route": "/v1/portal/readership",
+      "file": "backend/src/app/v1/portal/readership/route.ts"
+    },
+    {
+      "journey": "monthly_read_summary",
+      "route": "/v1/health/jobs",
+      "file": "backend/src/app/v1/health/jobs/route.ts"
+    },
+    {
+      "journey": "authenticator_replacement",
+      "route": "/admin/account",
+      "file": "frontend/src/app/admin/account/page.tsx"
+    },
+    {
+      "journey": "authenticator_replacement",
+      "route": "/portal/account",
+      "file": "frontend/src/app/portal/account/page.tsx"
+    },
+    {
+      "journey": "authenticator_replacement",
+      "route": "/v1/auth/mfa/replacement",
+      "file": "backend/src/app/v1/auth/mfa/replacement/route.ts"
+    },
+    {
+      "journey": "authenticator_replacement",
+      "route": "/v1/auth/mfa/replacement/confirm",
+      "file": "backend/src/app/v1/auth/mfa/replacement/confirm/route.ts"
+    },
+    {
+      "journey": "authenticator_replacement",
+      "route": "/v1/auth/mfa/recovery-codes/confirm",
+      "file": "backend/src/app/v1/auth/mfa/recovery-codes/confirm/route.ts"
+    },
+    {
+      "journey": "authenticator_replacement",
+      "route": "/v1/auth/sessions",
+      "file": "backend/src/app/v1/auth/sessions/route.ts"
+    },
+    {
+      "journey": "authenticator_replacement",
+      "route": "/v1/health/jobs",
+      "file": "backend/src/app/v1/health/jobs/route.ts"
+    },
+    {
+      "journey": "staff_authenticator_recovery",
+      "route": "/admin/users/[id]",
+      "file": "frontend/src/app/admin/users/[id]/page.tsx"
+    },
+    {
+      "journey": "staff_authenticator_recovery",
+      "route": "/v1/admin/users/[id]/mfa-reset",
+      "file": "backend/src/app/v1/admin/users/[id]/mfa-reset/route.ts"
+    },
+    {
+      "journey": "staff_authenticator_recovery",
+      "route": "/v1/auth/login",
+      "file": "backend/src/app/v1/auth/login/route.ts"
+    },
+    {
+      "journey": "staff_authenticator_recovery",
+      "route": "/v1/auth/me",
+      "file": "backend/src/app/v1/auth/me/route.ts"
+    },
+    {
+      "journey": "staff_authenticator_recovery",
+      "route": "/v1/me/notifications/preferences",
+      "file": "backend/src/app/v1/me/notifications/preferences/route.ts"
+    },
+    {
+      "journey": "application_approval_card_setup",
+      "route": "/admin/applications/[id]",
+      "file": "frontend/src/app/admin/applications/[id]/page.tsx"
+    },
+    {
+      "journey": "application_approval_card_setup",
+      "route": "/admin/id-cards",
+      "file": "frontend/src/app/admin/id-cards/page.tsx"
+    },
+    {
+      "journey": "application_approval_card_setup",
+      "route": "/v1/admin/contributor-applications/[id]",
+      "file": "backend/src/app/v1/admin/contributor-applications/[id]/route.ts"
+    },
+    {
+      "journey": "application_approval_card_setup",
+      "route": "/v1/admin/id-cards",
+      "file": "backend/src/app/v1/admin/id-cards/route.ts"
+    },
+    {
+      "journey": "application_approval_card_setup",
+      "route": "/v1/admin/id-cards/[id]",
+      "file": "backend/src/app/v1/admin/id-cards/[id]/route.ts"
+    },
+    {
+      "journey": "application_approval_card_setup",
+      "route": "/verify/[token]",
+      "file": "frontend/src/app/verify/[token]/page.tsx"
+    },
+    {
+      "journey": "application_approval_card_setup",
+      "route": "/v1/cards/verify/[token]",
+      "file": "backend/src/app/v1/cards/verify/[token]/route.ts"
+    }
+  ],
+  "productionChanged": false,
+  "stagingChanged": false
+}

@@ -1,3 +1,4 @@
+import {notFound} from 'next/navigation';
 import {site,siteUrl} from './site';
 import {publicPageMetadata} from './public-metadata';
 import {pageImageKey} from '@psf/site-content';
@@ -13,6 +14,7 @@ export const sitePage=cache(async(key:string):Promise<PageSnapshot>=>{
  const forward:Record<string,string>={};for(const name of ['x-forwarded-for','x-real-ip',...(process.env.CLIENT_IP_HEADER?[process.env.CLIENT_IP_HEADER]:[])]){const value=incoming.get(name);if(value)forward[name]=value;}
  if(preview){const jar=await cookies();forward.cookie=jar.getAll().filter(c=>['psf_session','__Secure-psf_session','__Host-psf_session'].includes(c.name)).map(c=>c.name+'='+c.value).join('; ');}
  const response=await fetch((process.env.API_URL||'http://localhost:4000').replace(/\/$/,'')+'/v1/'+(preview?'cms/preview?token='+encodeURIComponent(preview):'pages/'+encodeURIComponent(key)),{headers:forward,cache:'no-store',signal:AbortSignal.timeout(10000)});
+ if(response.status===404&&!preview)notFound();
  if(!response.ok)throw Error(preview?'This preview is no longer available. Open a new preview from the CMS.':'This page is temporarily unavailable. Please try again.');return response.json();
 });
 export async function pageMetadata(key:string):Promise<Metadata>{

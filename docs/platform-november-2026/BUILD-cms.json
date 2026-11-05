@@ -1,0 +1,22 @@
+{
+  "observedAt": "2026-11-05T01:33:46.586Z",
+  "startedAt": "2026-11-05T01:33:43.227Z",
+  "app": "cms",
+  "command": "NODE_OPTIONS=--max-old-space-size=1536 next build",
+  "passed": true,
+  "exitCode": 0,
+  "sourceUnchangedDuringBuild": true,
+  "source": {
+    "sha256": "1be70031abc99ab93de8e89e296a3f37d27655f35a04a15a581ff7cc5dda0d6d",
+    "files": 95
+  },
+  "environment": "owned local QA; production build mode",
+  "flags": {
+    "indexing": false,
+    "preview": false,
+    "runMigrations": false
+  },
+  "scope": "Build-only1536MiB per-process old-space trial; all compiler checks enabled; optimized build checkpoint only; not browser/performance/CI/staging or production acceptance",
+  "productionChanged": false,
+  "stagingChanged": false
+}

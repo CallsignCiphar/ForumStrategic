@@ -8,13 +8,14 @@ import type { EditorialReview } from "@/lib/editorial";
 import { ReviewFeedback } from "./ReviewFeedback";
 import { StatusBadge } from "./StatusBadge";
 import { PrivateFileList } from "./PrivateFileField";
-type Reviewer={id:string;name:string;email:string;title:string|null;affiliation:string|null;expertise:string[]|null;active:number;completed:number;overdue:number;averageDays:number|null};
-export function ReviewerAssignments({id,version,reviews,canAssign,openForAssignment}:{id:string;version:number;reviews:EditorialReview[];canAssign:boolean;openForAssignment:boolean}) {
+type Reviewer={slots:("academic"|"psf")[];id:string;name:string;email:string;title:string|null;affiliation:string|null;expertise:string[]|null;active:number;completed:number;overdue:number;averageDays:number|null};
+export function ReviewerAssignments({id,version,reviews,canAssign,openForAssignment,reviewModel="legacy_double_blind"}:{reviewModel?:"legacy_double_blind"|"academic_psf";id:string;version:number;reviews:EditorialReview[];canAssign:boolean;openForAssignment:boolean}) {
+  const [slot,setSlot]=useState<"academic"|"psf">("academic");
   const [dueDays,setDueDays]=useState(21),noticeRef=useRef<HTMLParagraphElement>(null);
   const router=useRouter(),[dialog,setDialog]=useState<"invite"|EditorialReview|null>(null),[reviewers,setReviewers]=useState<Reviewer[]>([]),[q,setQ]=useState(""),[selected,setSelected]=useState(""),[loading,setLoading]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState(""),[retry,setRetry]=useState(0),[notice,setNotice]=useState("");
   useEffect(()=>{if(dialog!=="invite")return;let active=true;setLoading(true);setError("");accountApi<{reviewers:Reviewer[];defaultDueDays:number}>("/staff/reviewers").then(d=>{if(active){setReviewers(d.reviewers);setDueDays(d.defaultDueDays);}}).catch(e=>{if(active)setError(e.message);}).finally(()=>{if(active)setLoading(false);});return()=>{active=false;};},[dialog,retry]);
   const assigned=new Set(reviews.filter(r=>r.version===version&&!["cancelled","declined"].includes(r.status)).map(r=>r.reviewerId));
-  const visible=reviewers.filter(r=>(r.name+" "+r.affiliation+" "+r.expertise?.join(" ")).toLowerCase().includes(q.toLowerCase()));
+  const visible=reviewers.filter(r=>(reviewModel!=="academic_psf"||r.slots.includes(slot))&&(r.name+" "+r.affiliation+" "+r.expertise?.join(" ")).toLowerCase().includes(q.toLowerCase()));
   return <section className="workspace-panel"><div className="workspace-panel-header"><h2>Peer review</h2>{canAssign&&openForAssignment&&<button className="btn btn-outline" onClick={()=>{setError("");setSelected("");setQ("");setDialog("invite");}}>Invite reviewer</button>}</div>
     {notice&&<p ref={noticeRef} tabIndex={-1} role="status" className="auth-success">{notice}</p>}{error&&!dialog&&<p role="alert" className="auth-error">{error}</p>}
     {!reviews.length?<p>No reviewers assigned yet.</p>:<ul className="workspace-activity" role="list">{reviews.map((r,i)=><li key={r.id||i}>
@@ -33,9 +34,9 @@ export function ReviewerAssignments({id,version,reviews,canAssign,openForAssignm
     </li>)}</ul>}
     {dialog&&<Modal title={dialog==="invite"?"Invite a reviewer":"Cancel this assignment?"} onClose={()=>{if(!busy)setDialog(null);}}><form method="post" className="auth-form" onSubmit={async e=>{
       e.preventDefault();setBusy(true);setError("");const form=new FormData(e.currentTarget);
-      try{await accountApi("/submissions/"+id+"/reviewers","POST",dialog==="invite"?{reviewerId:selected,dueInDays:Number(form.get("days"))}:{reviewerId:dialog.reviewerId,cancel:true});setDialog(null);router.refresh();}catch(e){setError((e as Error).message);}finally{setBusy(false);}
+      try{await accountApi("/submissions/"+id+"/reviewers","POST",dialog==="invite"?{reviewerId:selected,...(reviewModel==="academic_psf"?{slot}:{}),dueInDays:Number(form.get("days"))}:{reviewerId:dialog.reviewerId,cancel:true});setDialog(null);router.refresh();}catch(e){setError((e as Error).message);}finally{setBusy(false);}
     }}>{dialog==="invite"?<>
-      <p>The reviewer receives version {version} without author identities. Authors and co-authors cannot be assigned.</p>
+      <p>{reviewModel==="academic_psf"?"The reviewer can see the author’s name and institution. Authors cannot see reviewer identities.":`The reviewer receives version ${version} without author identities.`} Authors and co-authors cannot be assigned.</p>{reviewModel==="academic_psf"&&<label>Reviewer slot<select value={slot} onChange={e=>{setSlot(e.target.value as "academic"|"psf");setSelected("");}}><option value="academic">Reviewer 1 (academic)</option><option value="psf">Reviewer 2 (PSF)</option></select></label>}
       <label>Find a reviewer<input type="search" value={q} onChange={e=>setQ(e.target.value)} placeholder="Name, institution or expertise"/></label>
       {loading?<p role="status">Loading reviewers…</p>:<fieldset className="reviewer-options"><legend>Choose reviewer</legend>{visible.map(r=><label className="reviewer-option" key={r.id}><input type="radio" name="reviewer" value={r.id} checked={selected===r.id} disabled={assigned.has(r.id)} onChange={()=>setSelected(r.id)} required/><span><strong>{r.name}</strong>{assigned.has(r.id)&&<small>Already assigned to this version</small>}<small>{[r.title,r.affiliation].filter(Boolean).join(" · ")}</small><small>{r.active} open {r.active===1?"review":"reviews"}{r.overdue?` · ${r.overdue} overdue`:""}{r.averageDays!==null?` · ${r.averageDays} days average turnaround`:""}{r.expertise?.length?" · "+r.expertise.join(", "):""}</small></span></label>)}{!visible.length&&<p>No matching reviewers. Check the name or invite an approver through Users.</p>}</fieldset>}
       <label>Review due in days<input name="days" type="number" min={7} max={60} value={dueDays} onChange={e=>setDueDays(Number(e.target.value))} required/><small>7–60 days. Unaccepted invitations expire after five days.</small></label>

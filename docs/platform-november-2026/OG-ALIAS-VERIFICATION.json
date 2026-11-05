@@ -1,0 +1,8 @@
+{
+  "observedAt": "2026-11-03T17:06:36.988Z",
+  "passed": true,
+  "checks": 21,
+  "scope": "Actual local record-backed /og adapter, authoritative original/archive and static-page JPEG bytes, 1200x630 under300KB, no arbitrary branded text/URLs, wrong family/missing/duplicate query denial",
+  "productionChanged": false,
+  "stagingChanged": false
+}

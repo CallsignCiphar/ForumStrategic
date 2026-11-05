@@ -1,0 +1,2 @@
+ALTER TABLE "ad_creatives" ADD COLUMN "deleted_at" timestamp with time zone;--> statement-breakpoint
+CREATE INDEX "ad_creative_pending_delete_idx" ON "ad_creatives" USING btree ("deleted_at") WHERE "ad_creatives"."deleted_at" is not null;

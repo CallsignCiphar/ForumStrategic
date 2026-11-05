@@ -1,4 +1,5 @@
 "use client";
+import {trapModalTab} from '@/lib/modal-focus';
 import Image from "next/image";
 import Link from "next/link";
 import {useEffect,useRef,useState,useTransition} from "react";
@@ -24,7 +25,7 @@ function LocationReview({item,countries,trigger,onClose,onSaved}:{item:CoverageH
  const invalid=ids.some(id=>!id)||new Set(ids).size!==ids.length||item.kind==="newsroom"&&ids.length!==1;
  const add=(id="")=>{if(ids.length>=max||ids.includes(id)&&id)return;changed([...ids,id]);requestAnimationFrame(()=>dialog.current?.querySelector<HTMLElement>(`[data-location-index="${ids.length}"] select`)?.focus());};
  async function save(e:React.FormEvent){e.preventDefault();if(!detail||busy||loading||stale||!confirmed||invalid)return;setBusy(true);setError("");try{await accountApi<CoverageHealthDetail>(path,"PUT",{revision:detail.revision,locationIds:ids,confirmed:true});onSaved(ids.length?`Confirmed ${ids.length===1?"one location":ids.length+" locations"} for “${item.title}”.`:`Removed the location tags from “${item.title}”.`);}catch(e){setError((e as Error).message);if(e instanceof AccountError&&e.code==="conflict")setStale(true);}finally{setBusy(false);}}
- return createPortal(<dialog ref={dialog} className="workspace-dialog coverage-review-dialog" aria-labelledby="coverage-review-title" aria-describedby="coverage-review-help" onCancel={e=>{e.preventDefault();if(!busy)onClose();}}><form method="post" onSubmit={save}>
+ return createPortal(<dialog onKeyDown={e=>trapModalTab(e.currentTarget,e.nativeEvent)} ref={dialog} className="workspace-dialog coverage-review-dialog" aria-labelledby="coverage-review-title" aria-describedby="coverage-review-help" onCancel={e=>{e.preventDefault();if(!busy)onClose();}}><form method="post" onSubmit={save}>
   <header className="coverage-review-header"><p className="eyebrow">{family[item.kind]} · Location review</p><h2 ref={heading} id="coverage-review-title" tabIndex={-1}>{item.title}</h2><p id="coverage-review-help">Confirm the places this publication covers. Its text, publication date and images stay unchanged.</p></header>
   <div className="coverage-review-body" aria-busy={loading}>
    {error&&<p ref={errorRef} className="auth-error" role="alert" tabIndex={-1}>{error}</p>}

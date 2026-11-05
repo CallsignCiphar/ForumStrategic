@@ -1,0 +1,75 @@
+{
+  "observedAt": "2026-11-03T18:48:16.930630+00:00",
+  "passed": true,
+  "authority": "Native CUA browser interactions on owned loopback QA; saved screenshots private",
+  "scope": "Custom SECTIONS CMS editor and actual public page, not every CMS/source variant",
+  "sizes": [
+    {
+      "width": 375,
+      "height": 844,
+      "documentWidth": 360,
+      "actionHeights": [
+        48,
+        48,
+        48,
+        48
+      ],
+      "focusedFieldBottom": 451.47,
+      "actionBarTop": 651
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "documentWidth": 753
+    },
+    {
+      "width": 1440,
+      "height": 1000,
+      "documentWidth": 1425,
+      "blockListWidth": 407.59,
+      "fieldsWidth": 611.41,
+      "selectedColor": "#04411f"
+    }
+  ],
+  "verified": [
+    "Template chooser, required title/address/reason, real draft creation",
+    "Two-block add/edit/reorder/return, retained hero/body and unsaved-exit Keep editing",
+    "Native file chooser, crop/metadata, real scan/upload/use and saved hero",
+    "Incomplete draft cannot publish; valid saved draft can preview",
+    "Actual session-bound iframe with hero and body at375px preview width",
+    "351px phone publication confirmation with48px actions, actual publication and revision4",
+    "One public H1, canonical/OG metadata, loaded responsive image and noindex at375/768/1440",
+    "Actual automatic About-menu and footer links from published flags",
+    "Reversible Move to Deleted: public not-found and automatic links absent",
+    "Actual Restore returns public page and link, then Deactivate leaves the owned page inactive",
+    "Focused status announcement after lifecycle action",
+    "Observed wrapped-link centre hit the table cell; flex44px title target fixes it and actual click reaches editor"
+  ],
+  "fixes": [
+    "Custom-page desktop uses supplied block-list/field composition, preview below; fixed-page layout retained",
+    "White cards and exact supplied selected-state color, phone actions and field scroll margins",
+    "Missing default-policy editor capacity and HTML-like cookie placeholder corrected without relaxing sanitisation",
+    "Optional consent prompt suppressed inside measurement-disabled staff previews",
+    "Clear lifecycle feedback and read-only Deleted guidance"
+  ],
+  "privateScreenshots": [
+    "cms-new-template-phone-375.jpg",
+    "cms-block-fields-phone-375-final.jpg",
+    "cms-block-fields-tablet-768-final.jpg",
+    "cms-block-fields-desktop-1440-final.jpg",
+    "cms-publish-confirm-phone-375.jpg",
+    "cms-public-phone-375.jpg",
+    "cms-public-tablet-768.jpg",
+    "cms-public-desktop-1440.jpg"
+  ],
+  "fixtureState": "Only an owned local page and scanned QA image; page left Inactive. No real external mail, account, collaborator or provider added.",
+  "limits": [
+    "All source variants for fixed About/settings/header/footer/images/collaborators still need their own complete native pass",
+    "Existing About remains a fixed content editor; matching the source block-based About and module-dependent guidance is still being completed",
+    "Whole-platform browser/performance/CI/staging gates remain open",
+    "Permanent custom-page purge remains blocked pending the separately requested specific owner decision"
+  ],
+  "productionChanged": false,
+  "stagingChanged": false,
+  "indexing": false
+}

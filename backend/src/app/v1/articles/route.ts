@@ -18,7 +18,7 @@ export async function GET(req: Request) {
   const topic = sp.get("topic")?classification.slug:null;
   const subtopic = sp.get("subtopic")?classification.subtopic?.slug||sp.get("subtopic"):null;
   const category=sp.get("category"),categoryId=category&&["report","research"].includes(sp.get("family")||"")?taxonomy.section(sp.get("family") as "report"|"research",category)?.id:null;
-  const format = sp.get("format"),family=sp.get("family");
+  const format = sp.get("format")?taxonomy.labelName(sp.get("format")!):null,family=sp.get("family");
   const authorSlug = sp.get("author");
   const page = intParam(sp.get("page"), 1, 1, 10_000);
   const pageSize = intParam(sp.get("pageSize"), 12, 1, 50);

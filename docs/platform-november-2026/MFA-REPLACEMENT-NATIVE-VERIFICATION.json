@@ -1,0 +1,1600 @@
+{
+  "observedAt": "2026-11-04T18:37:19.938Z",
+  "passed": true,
+  "status": "partial-local-scoped",
+  "authority": "Actual optimized local Chrome native normal sign-in/current-factor preparation/cancel/error/expiry, keyboard/responsive private captures and independent data proof",
+  "environment": "Owned loopback QA only",
+  "verified": [
+    "Normal existing disposable admin password+TOTP sign-in with trust declined",
+    "Current-factor preparation shows an inactive local QR/manual key; no new code is entered or confirmed",
+    "First-stage partial-code blocking, required-password focus and real wrong-password feedback focus",
+    "Heading-focused QR stage keeps the complete220px QR visible at320x568 and375x812 without code-field autofocus",
+    "Manual key wraps without printing it in evidence; focus wraps, nested Keep/Discard/Escape and trigger/body-scroll restoration pass",
+    "Final320px six44.5px code cells with4px gaps and all final phone footer actions48px;375/768/1440 responsive samples fit",
+    "Real ten-minute expiry removes QR/key/fields/confirmation, focuses feedback and Start again restores current-factor requirements",
+    "A normal sign-in with the original authenticator succeeds after the real expiry; no new trusted credential",
+    "Existing password dialog remains usable after inherited-margin correction; no new password is entered"
+  ],
+  "checkpoints": [
+    {
+      "label": "desktop-blank",
+      "filename": "mfa-replacement-01-desktop-blank.png",
+      "observedAt": "2026-11-04T18:07:29.065Z",
+      "metrics": {
+        "actions": [
+          {
+            "disabled": false,
+            "height": 48,
+            "text": "Cancel",
+            "width": 91.796875,
+            "x": 671.390625,
+            "y": 764.578125
+          },
+          {
+            "disabled": true,
+            "height": 48,
+            "text": "Prepare replacement",
+            "width": 191.8125,
+            "x": 775.1875,
+            "y": 764.578125
+          }
+        ],
+        "body": {
+          "clientHeight": 467,
+          "scrollHeight": 467
+        },
+        "bodyOverflow": "hidden",
+        "clientWidth": 1440,
+        "dialog": {
+          "height": 667.171875,
+          "width": 560,
+          "x": 440,
+          "y": 166.40625
+        },
+        "documentWidth": 1440,
+        "focus": "Cancel",
+        "height": 1000,
+        "inputs": [
+          {
+            "fontSize": "16px",
+            "height": 50,
+            "label": "password",
+            "width": 494,
+            "x": 473,
+            "y": 429.1875
+          },
+          {
+            "fontSize": "24px",
+            "height": 64,
+            "label": "Current authenticator code digit 1 of 6",
+            "width": 72.328125,
+            "x": 473,
+            "y": 523.984375
+          },
+          {
+            "fontSize": "24px",
+            "height": 64,
+            "label": "Current authenticator code digit 2 of 6",
+            "width": 72.328125,
+            "x": 557.328125,
+            "y": 523.984375
+          },
+          {
+            "fontSize": "24px",
+            "height": 64,
+            "label": "Current authenticator code digit 3 of 6",
+            "width": 72.34375,
+            "x": 641.65625,
+            "y": 523.984375
+          },
+          {
+            "fontSize": "24px",
+            "height": 64,
+            "label": "Current authenticator code digit 4 of 6",
+            "width": 72.328125,
+            "x": 726,
+            "y": 523.984375
+          },
+          {
+            "fontSize": "24px",
+            "height": 64,
+            "label": "Current authenticator code digit 5 of 6",
+            "width": 72.328125,
+            "x": 810.328125,
+            "y": 523.984375
+          },
+          {
+            "fontSize": "24px",
+            "height": 64,
+            "label": "Current authenticator code digit 6 of 6",
+            "width": 72.34375,
+            "x": 894.65625,
+            "y": 523.984375
+          }
+        ],
+        "width": 1440
+      },
+      "capturedPixels": {
+        "width": 1440,
+        "height": 1000,
+        "format": "jpeg"
+      },
+      "scope": "Pre-fix: inherited standalone auth margin."
+    },
+    {
+      "label": "phone-320-blank",
+      "filename": "mfa-replacement-02-phone-320-blank.png",
+      "observedAt": "2026-11-04T18:08:14.877Z",
+      "metrics": {
+        "actions": [
+          {
+            "disabled": false,
+            "height": 48,
+            "text": "Cancel",
+            "width": 278,
+            "x": 21,
+            "y": 507
+          },
+          {
+            "disabled": true,
+            "height": 48,
+            "text": "Prepare replacement",
+            "width": 278,
+            "x": 21,
+            "y": 447
+          }
+        ],
+        "body": {
+          "clientHeight": 295,
+          "scrollHeight": 546
+        },
+        "bodyOverflow": "hidden",
+        "clientWidth": 320,
+        "dialog": {
+          "height": 511.1875,
+          "width": 320,
+          "x": 0,
+          "y": 56.8125
+        },
+        "documentWidth": 320,
+        "focus": "Cancel",
+        "height": 568,
+        "inputs": [
+          {
+            "fontSize": "16px",
+            "height": 50,
+            "label": "password",
+            "width": 271,
+            "x": 17,
+            "y": 327.390625
+          },
+          {
+            "fontSize": "24px",
+            "height": 48,
+            "label": "Current authenticator code digit 1 of 6",
+            "width": 44,
+            "x": 17,
+            "y": 422.1875
+          },
+          {
+            "fontSize": "24px",
+            "height": 48,
+            "label": "Current authenticator code digit 2 of 6",
+            "width": 44,
+            "x": 62.828125,
+            "y": 422.1875
+          },
+          {
+            "fontSize": "24px",
+            "height": 48,
+            "label": "Current authenticator code digit 3 of 6",
+            "width": 44,
+            "x": 108.65625,
+            "y": 422.1875
+          },
+          {
+            "fontSize": "24px",
+            "height": 48,
+            "label": "Current authenticator code digit 4 of 6",
+            "width": 44,
+            "x": 154.484375,
+            "y": 422.1875
+          },
+          {
+            "fontSize": "24px",
+            "height": 48,
+            "label": "Current authenticator code digit 5 of 6",
+            "width": 44,
+            "x": 200.328125,
+            "y": 422.1875
+          },
+          {
+            "fontSize": "24px",
+            "height": 48,
+            "label": "Current authenticator code digit 6 of 6",
+            "width": 44,
+            "x": 246.15625,
+            "y": 422.1875
+          }
+        ],
+        "width": 320
+      },
+      "capturedPixels": {
+        "width": 320,
+        "height": 568,
+        "format": "jpeg"
+      },
+      "scope": "Pre-fix: inherited margin and scrollbar-squeezed code-cell gaps."
+    },
+    {
+      "label": "phone-dirty-discard",
+      "filename": "mfa-replacement-03-phone-dirty-discard.png",
+      "observedAt": "2026-11-04T18:09:13.485Z",
+      "metrics": {
+        "actions": [
+          {
+            "disabled": false,
+            "height": 48,
+            "text": "Cancel",
+            "width": 278,
+            "x": 21,
+            "y": 507
+          },
+          {
+            "disabled": true,
+            "height": 48,
+            "text": "Prepare replacement",
+            "width": 278,
+            "x": 21,
+            "y": 447
+          }
+        ],
+        "body": {
+          "clientHeight": 295,
+          "scrollHeight": 546
+        },
+        "bodyOverflow": "hidden",
+        "clientWidth": 320,
+        "dialog": {
+          "height": 511.1875,
+          "width": 320,
+          "x": 0,
+          "y": 56.8125
+        },
+        "documentWidth": 320,
+        "focus": "Keep editing",
+        "height": 568,
+        "inputs": [
+          {
+            "fontSize": "16px",
+            "height": 50,
+            "label": "password",
+            "width": 271,
+            "x": 17,
+            "y": 168.390625
+          },
+          {
+            "fontSize": "24px",
+            "height": 48,
+            "label": "Current authenticator code digit 1 of 6",
+            "width": 44,
+            "x": 17,
+            "y": 263.1875
+          },
+          {
+            "fontSize": "24px",
+            "height": 48,
+            "label": "Current authenticator code digit 2 of 6",
+            "width": 44,
+            "x": 62.828125,
+            "y": 263.1875
+          },
+          {
+            "fontSize": "24px",
+            "height": 48,
+            "label": "Current authenticator code digit 3 of 6",
+            "width": 44,
+            "x": 108.65625,
+            "y": 263.1875
+          },
+          {
+            "fontSize": "24px",
+            "height": 48,
+            "label": "Current authenticator code digit 4 of 6",
+            "width": 44,
+            "x": 154.484375,
+            "y": 263.1875
+          },
+          {
+            "fontSize": "24px",
+            "height": 48,
+            "label": "Current authenticator code digit 5 of 6",
+            "width": 44,
+            "x": 200.328125,
+            "y": 263.1875
+          },
+          {
+            "fontSize": "24px",
+            "height": 48,
+            "label": "Current authenticator code digit 6 of 6",
+            "width": 44,
+            "x": 246.15625,
+            "y": 263.1875
+          }
+        ],
+        "width": 320
+      },
+      "capturedPixels": {
+        "width": 320,
+        "height": 568,
+        "format": "jpeg"
+      },
+      "scope": "Nested dirty-dialog capture; reported metrics describe the underlying parent, while Keep editing receives focus. Direct actions verify Keep/Discard/scroll restoration."
+    },
+    {
+      "label": "phone-320-final-blank",
+      "filename": "mfa-replacement-04-phone-320-final-blank.png",
+      "observedAt": "2026-11-04T18:14:16.325Z",
+      "metrics": {
+        "actions": [
+          {
+            "disabled": false,
+            "height": 48,
+            "text": "Cancel",
+            "width": 278,
+            "x": 21,
+            "y": 507
+          },
+          {
+            "disabled": true,
+            "height": 48,
+            "text": "Prepare replacement",
+            "width": 278,
+            "x": 21,
+            "y": 447
+          }
+        ],
+        "body": {
+          "clientHeight": 319,
+          "scrollHeight": 546
+        },
+        "bodyOverflow": "hidden",
+        "clientWidth": 320,
+        "dialog": {
+          "height": 511.1875,
+          "width": 320,
+          "x": 0,
+          "y": 56.8125
+        },
+        "documentWidth": 320,
+        "focus": "Cancel",
+        "height": 568,
+        "inputs": [
+          {
+            "fontSize": "16px",
+            "height": 50,
+            "label": "password",
+            "width": 271,
+            "x": 17,
+            "y": 303.390625
+          },
+          {
+            "fontSize": "24px",
+            "height": 48,
+            "label": "Current authenticator code digit 1 of 6",
+            "width": 44,
+            "x": 9,
+            "y": 398.1875
+          },
+          {
+            "fontSize": "24px",
+            "height": 48,
+            "label": "Current authenticator code digit 2 of 6",
+            "width": 44,
+            "x": 54.828125,
+            "y": 398.1875
+          },
+          {
+            "fontSize": "24px",
+            "height": 48,
+            "label": "Current authenticator code digit 3 of 6",
+            "width": 44,
+            "x": 100.65625,
+            "y": 398.1875
+          },
+          {
+            "fontSize": "24px",
+            "height": 48,
+            "label": "Current authenticator code digit 4 of 6",
+            "width": 44,
+            "x": 146.484375,
+            "y": 398.1875
+          },
+          {
+            "fontSize": "24px",
+            "height": 48,
+            "label": "Current authenticator code digit 5 of 6",
+            "width": 44,
+            "x": 192.328125,
+            "y": 398.1875
+          },
+          {
+            "fontSize": "24px",
+            "height": 48,
+            "label": "Current authenticator code digit 6 of 6",
+            "width": 44,
+            "x": 238.15625,
+            "y": 398.1875
+          }
+        ],
+        "width": 320
+      },
+      "capturedPixels": {
+        "width": 320,
+        "height": 568,
+        "format": "jpeg"
+      },
+      "scope": "Intermediate: modal margin fixed; grid still capped by the previous max-width."
+    },
+    {
+      "label": "phone-320-final-cells",
+      "filename": "mfa-replacement-05-phone-320-final-cells.png",
+      "observedAt": "2026-11-04T18:16:48.201Z",
+      "metrics": {
+        "actions": [
+          {
+            "disabled": false,
+            "height": 48,
+            "text": "Cancel",
+            "width": 278,
+            "x": 21,
+            "y": 507
+          },
+          {
+            "disabled": true,
+            "height": 48,
+            "text": "Prepare replacement",
+            "width": 278,
+            "x": 21,
+            "y": 447
+          }
+        ],
+        "body": {
+          "clientHeight": 319,
+          "scrollHeight": 546
+        },
+        "bodyOverflow": "hidden",
+        "clientWidth": 320,
+        "dialog": {
+          "height": 511.1875,
+          "width": 320,
+          "x": 0,
+          "y": 56.8125
+        },
+        "documentWidth": 320,
+        "focus": "Cancel",
+        "height": 568,
+        "inputs": [
+          {
+            "fontSize": "16px",
+            "height": 50,
+            "label": "password",
+            "width": 271,
+            "x": 17,
+            "y": 303.390625
+          },
+          {
+            "fontSize": "24px",
+            "height": 48,
+            "label": "Current authenticator code digit 1 of 6",
+            "width": 44.5,
+            "x": 9,
+            "y": 398.1875
+          },
+          {
+            "fontSize": "24px",
+            "height": 48,
+            "label": "Current authenticator code digit 2 of 6",
+            "width": 44.5,
+            "x": 57.5,
+            "y": 398.1875
+          },
+          {
+            "fontSize": "24px",
+            "height": 48,
+            "label": "Current authenticator code digit 3 of 6",
+            "width": 44.5,
+            "x": 106,
+            "y": 398.1875
+          },
+          {
+            "fontSize": "24px",
+            "height": 48,
+            "label": "Current authenticator code digit 4 of 6",
+            "width": 44.5,
+            "x": 154.5,
+            "y": 398.1875
+          },
+          {
+            "fontSize": "24px",
+            "height": 48,
+            "label": "Current authenticator code digit 5 of 6",
+            "width": 44.5,
+            "x": 203,
+            "y": 398.1875
+          },
+          {
+            "fontSize": "24px",
+            "height": 48,
+            "label": "Current authenticator code digit 6 of 6",
+            "width": 44.5,
+            "x": 251.5,
+            "y": 398.1875
+          }
+        ],
+        "width": 320
+      },
+      "capturedPixels": {
+        "width": 320,
+        "height": 568,
+        "format": "jpeg"
+      },
+      "scope": "Final first-stage320px cells44.5px with4px gaps; QR-stage heading refinement follows separately."
+    },
+    {
+      "label": "phone-375-pending-only",
+      "filename": "mfa-replacement-06-phone-375-pending-only.png",
+      "observedAt": "2026-11-04T18:17:10.497Z",
+      "metrics": {
+        "actions": [
+          {
+            "disabled": false,
+            "height": 48,
+            "text": "Cancel",
+            "width": 333,
+            "x": 21,
+            "y": 747
+          },
+          {
+            "disabled": true,
+            "height": 48,
+            "text": "Confirm new authenticator",
+            "width": 333,
+            "x": 21,
+            "y": 687
+          }
+        ],
+        "body": {
+          "clientHeight": 514,
+          "scrollHeight": 697
+        },
+        "bodyOverflow": "hidden",
+        "clientWidth": 375,
+        "dialog": {
+          "height": 730.796875,
+          "width": 375,
+          "x": 0,
+          "y": 81.203125
+        },
+        "documentWidth": 375,
+        "focus": "New authenticator code digit 1 of 6",
+        "height": 812,
+        "inputs": [
+          {
+            "fontSize": "24px",
+            "height": 48,
+            "label": "New authenticator code digit 1 of 6",
+            "width": 51,
+            "x": 17,
+            "y": 561.875
+          },
+          {
+            "fontSize": "24px",
+            "height": 48,
+            "label": "New authenticator code digit 2 of 6",
+            "width": 51,
+            "x": 72,
+            "y": 561.875
+          },
+          {
+            "fontSize": "24px",
+            "height": 48,
+            "label": "New authenticator code digit 3 of 6",
+            "width": 51,
+            "x": 127,
+            "y": 561.875
+          },
+          {
+            "fontSize": "24px",
+            "height": 48,
+            "label": "New authenticator code digit 4 of 6",
+            "width": 51,
+            "x": 182,
+            "y": 561.875
+          },
+          {
+            "fontSize": "24px",
+            "height": 48,
+            "label": "New authenticator code digit 5 of 6",
+            "width": 51,
+            "x": 237,
+            "y": 561.875
+          },
+          {
+            "fontSize": "24px",
+            "height": 48,
+            "label": "New authenticator code digit 6 of 6",
+            "width": 51,
+            "x": 292,
+            "y": 561.875
+          }
+        ],
+        "width": 375
+      },
+      "capturedPixels": {
+        "width": 375,
+        "height": 812,
+        "format": "jpeg"
+      },
+      "scope": "Pre-refinement: new code auto-focused after preparation; not final QR-stage focus acceptance."
+    },
+    {
+      "label": "phone-320-pending-before-focus-fix",
+      "filename": "mfa-replacement-07-phone-320-pending-before-focus-fix.png",
+      "observedAt": "2026-11-04T18:17:46.011Z",
+      "metrics": {
+        "actions": [
+          {
+            "disabled": false,
+            "height": 48,
+            "text": "Cancel",
+            "width": 278,
+            "x": 21,
+            "y": 507
+          },
+          {
+            "disabled": true,
+            "height": 48,
+            "text": "Confirm new authenticator",
+            "width": 278,
+            "x": 21,
+            "y": 447
+          }
+        ],
+        "body": {
+          "clientHeight": 319,
+          "scrollHeight": 737
+        },
+        "bodyOverflow": "hidden",
+        "clientWidth": 320,
+        "dialog": {
+          "height": 511.1875,
+          "width": 320,
+          "x": 0,
+          "y": 56.8125
+        },
+        "documentWidth": 320,
+        "focus": "New authenticator code digit 1 of 6",
+        "height": 568,
+        "inputs": [
+          {
+            "fontSize": "24px",
+            "height": 48,
+            "label": "New authenticator code digit 1 of 6",
+            "width": 44.5,
+            "x": 9,
+            "y": 541.375
+          },
+          {
+            "fontSize": "24px",
+            "height": 48,
+            "label": "New authenticator code digit 2 of 6",
+            "width": 44.5,
+            "x": 57.5,
+            "y": 541.375
+          },
+          {
+            "fontSize": "24px",
+            "height": 48,
+            "label": "New authenticator code digit 3 of 6",
+            "width": 44.5,
+            "x": 106,
+            "y": 541.375
+          },
+          {
+            "fontSize": "24px",
+            "height": 48,
+            "label": "New authenticator code digit 4 of 6",
+            "width": 44.5,
+            "x": 154.5,
+            "y": 541.375
+          },
+          {
+            "fontSize": "24px",
+            "height": 48,
+            "label": "New authenticator code digit 5 of 6",
+            "width": 44.5,
+            "x": 203,
+            "y": 541.375
+          },
+          {
+            "fontSize": "24px",
+            "height": 48,
+            "label": "New authenticator code digit 6 of 6",
+            "width": 44.5,
+            "x": 251.5,
+            "y": 541.375
+          }
+        ],
+        "width": 320
+      },
+      "capturedPixels": {
+        "width": 320,
+        "height": 568,
+        "format": "jpeg"
+      },
+      "scope": "Pre-refinement: short-phone pending stage before the explanatory-heading focus change."
+    },
+    {
+      "label": "phone-320-qr-heading-final",
+      "filename": "mfa-replacement-08-phone-320-qr-heading-final.png",
+      "observedAt": "2026-11-04T18:19:50.469Z",
+      "metrics": {
+        "actions": [
+          {
+            "disabled": false,
+            "height": 48,
+            "text": "Cancel",
+            "width": 278,
+            "x": 21,
+            "y": 507
+          },
+          {
+            "disabled": true,
+            "height": 48,
+            "text": "Confirm new authenticator",
+            "width": 278,
+            "x": 21,
+            "y": 447
+          }
+        ],
+        "body": {
+          "clientHeight": 319,
+          "scrollHeight": 782
+        },
+        "bodyOverflow": "hidden",
+        "clientWidth": 320,
+        "dialog": {
+          "height": 511.1875,
+          "width": 320,
+          "x": 0,
+          "y": 56.8125
+        },
+        "documentWidth": 320,
+        "focus": "Add the replacement app",
+        "height": 568,
+        "inputs": [
+          {
+            "fontSize": "24px",
+            "height": 48,
+            "label": "New authenticator code digit 1 of 6",
+            "width": 44.5,
+            "x": 9,
+            "y": 622.5625
+          },
+          {
+            "fontSize": "24px",
+            "height": 48,
+            "label": "New authenticator code digit 2 of 6",
+            "width": 44.5,
+            "x": 57.5,
+            "y": 622.5625
+          },
+          {
+            "fontSize": "24px",
+            "height": 48,
+            "label": "New authenticator code digit 3 of 6",
+            "width": 44.5,
+            "x": 106,
+            "y": 622.5625
+          },
+          {
+            "fontSize": "24px",
+            "height": 48,
+            "label": "New authenticator code digit 4 of 6",
+            "width": 44.5,
+            "x": 154.5,
+            "y": 622.5625
+          },
+          {
+            "fontSize": "24px",
+            "height": 48,
+            "label": "New authenticator code digit 5 of 6",
+            "width": 44.5,
+            "x": 203,
+            "y": 622.5625
+          },
+          {
+            "fontSize": "24px",
+            "height": 48,
+            "label": "New authenticator code digit 6 of 6",
+            "width": 44.5,
+            "x": 251.5,
+            "y": 622.5625
+          }
+        ],
+        "width": 320
+      },
+      "capturedPixels": {
+        "width": 320,
+        "height": 568,
+        "format": "jpeg"
+      },
+      "scope": "Final short-phone initial QR stage: heading focus and complete220px QR inside319px scrolling body."
+    },
+    {
+      "label": "pending-375-final",
+      "filename": "mfa-replacement-09-pending-375-final.png",
+      "observedAt": "2026-11-04T18:20:31.444Z",
+      "metrics": {
+        "actions": [
+          {
+            "disabled": false,
+            "height": 48,
+            "text": "Cancel",
+            "width": 333,
+            "x": 21,
+            "y": 747
+          },
+          {
+            "disabled": true,
+            "height": 48,
+            "text": "Confirm new authenticator",
+            "width": 333,
+            "x": 21,
+            "y": 687
+          }
+        ],
+        "body": {
+          "clientHeight": 514,
+          "scrollHeight": 742
+        },
+        "bodyOverflow": "hidden",
+        "clientWidth": 375,
+        "dialog": {
+          "height": 730.796875,
+          "width": 375,
+          "x": 0,
+          "y": 81.203125
+        },
+        "documentWidth": 375,
+        "focus": "Cancel",
+        "height": 812,
+        "inputs": [
+          {
+            "fontSize": "24px",
+            "height": 48,
+            "label": "New authenticator code digit 1 of 6",
+            "width": 51,
+            "x": 17,
+            "y": 562.0625
+          },
+          {
+            "fontSize": "24px",
+            "height": 48,
+            "label": "New authenticator code digit 2 of 6",
+            "width": 51,
+            "x": 72,
+            "y": 562.0625
+          },
+          {
+            "fontSize": "24px",
+            "height": 48,
+            "label": "New authenticator code digit 3 of 6",
+            "width": 51,
+            "x": 127,
+            "y": 562.0625
+          },
+          {
+            "fontSize": "24px",
+            "height": 48,
+            "label": "New authenticator code digit 4 of 6",
+            "width": 51,
+            "x": 182,
+            "y": 562.0625
+          },
+          {
+            "fontSize": "24px",
+            "height": 48,
+            "label": "New authenticator code digit 5 of 6",
+            "width": 51,
+            "x": 237,
+            "y": 562.0625
+          },
+          {
+            "fontSize": "24px",
+            "height": 48,
+            "label": "New authenticator code digit 6 of 6",
+            "width": 51,
+            "x": 292,
+            "y": 562.0625
+          }
+        ],
+        "width": 375
+      },
+      "capturedPixels": {
+        "width": 375,
+        "height": 812,
+        "format": "jpeg"
+      },
+      "scope": "Final375px controls after deliberate keyboard/manual-key navigation and resize; preserved scroll can clip the top of QR. Initial QR visibility is verified separately at15."
+    },
+    {
+      "label": "pending-768-final",
+      "filename": "mfa-replacement-10-pending-768-final.png",
+      "observedAt": "2026-11-04T18:20:31.487Z",
+      "metrics": {
+        "actions": [
+          {
+            "disabled": false,
+            "height": 48,
+            "text": "Cancel",
+            "width": 91.796875,
+            "x": 293.734375,
+            "y": 882.578125
+          },
+          {
+            "disabled": true,
+            "height": 48,
+            "text": "Confirm new authenticator",
+            "width": 233.46875,
+            "x": 397.53125,
+            "y": 882.578125
+          }
+        ],
+        "body": {
+          "clientHeight": 703,
+          "scrollHeight": 703
+        },
+        "bodyOverflow": "hidden",
+        "clientWidth": 768,
+        "dialog": {
+          "height": 879.15625,
+          "width": 560,
+          "x": 104,
+          "y": 72.421875
+        },
+        "documentWidth": 768,
+        "focus": "Cancel",
+        "height": 1024,
+        "inputs": [
+          {
+            "fontSize": "24px",
+            "height": 64,
+            "label": "New authenticator code digit 1 of 6",
+            "width": 72.328125,
+            "x": 137,
+            "y": 729.78125
+          },
+          {
+            "fontSize": "24px",
+            "height": 64,
+            "label": "New authenticator code digit 2 of 6",
+            "width": 72.328125,
+            "x": 221.328125,
+            "y": 729.78125
+          },
+          {
+            "fontSize": "24px",
+            "height": 64,
+            "label": "New authenticator code digit 3 of 6",
+            "width": 72.34375,
+            "x": 305.65625,
+            "y": 729.78125
+          },
+          {
+            "fontSize": "24px",
+            "height": 64,
+            "label": "New authenticator code digit 4 of 6",
+            "width": 72.328125,
+            "x": 390,
+            "y": 729.78125
+          },
+          {
+            "fontSize": "24px",
+            "height": 64,
+            "label": "New authenticator code digit 5 of 6",
+            "width": 72.328125,
+            "x": 474.328125,
+            "y": 729.78125
+          },
+          {
+            "fontSize": "24px",
+            "height": 64,
+            "label": "New authenticator code digit 6 of 6",
+            "width": 72.34375,
+            "x": 558.65625,
+            "y": 729.78125
+          }
+        ],
+        "width": 768
+      },
+      "capturedPixels": {
+        "width": 768,
+        "height": 1024,
+        "format": "jpeg"
+      },
+      "scope": "Final tablet pending stage; blank new code,64px fields and48px actions."
+    },
+    {
+      "label": "pending-1440-final",
+      "filename": "mfa-replacement-11-pending-1440-final.png",
+      "observedAt": "2026-11-04T18:20:31.540Z",
+      "metrics": {
+        "actions": [
+          {
+            "disabled": false,
+            "height": 48,
+            "text": "Cancel",
+            "width": 91.796875,
+            "x": 629.734375,
+            "y": 870.578125
+          },
+          {
+            "disabled": true,
+            "height": 48,
+            "text": "Confirm new authenticator",
+            "width": 233.46875,
+            "x": 733.53125,
+            "y": 870.578125
+          }
+        ],
+        "body": {
+          "clientHeight": 703,
+          "scrollHeight": 703
+        },
+        "bodyOverflow": "hidden",
+        "clientWidth": 1440,
+        "dialog": {
+          "height": 879.15625,
+          "width": 560,
+          "x": 440,
+          "y": 60.421875
+        },
+        "documentWidth": 1440,
+        "focus": "Cancel",
+        "height": 1000,
+        "inputs": [
+          {
+            "fontSize": "24px",
+            "height": 64,
+            "label": "New authenticator code digit 1 of 6",
+            "width": 72.328125,
+            "x": 473,
+            "y": 717.78125
+          },
+          {
+            "fontSize": "24px",
+            "height": 64,
+            "label": "New authenticator code digit 2 of 6",
+            "width": 72.328125,
+            "x": 557.328125,
+            "y": 717.78125
+          },
+          {
+            "fontSize": "24px",
+            "height": 64,
+            "label": "New authenticator code digit 3 of 6",
+            "width": 72.34375,
+            "x": 641.65625,
+            "y": 717.78125
+          },
+          {
+            "fontSize": "24px",
+            "height": 64,
+            "label": "New authenticator code digit 4 of 6",
+            "width": 72.328125,
+            "x": 726,
+            "y": 717.78125
+          },
+          {
+            "fontSize": "24px",
+            "height": 64,
+            "label": "New authenticator code digit 5 of 6",
+            "width": 72.328125,
+            "x": 810.328125,
+            "y": 717.78125
+          },
+          {
+            "fontSize": "24px",
+            "height": 64,
+            "label": "New authenticator code digit 6 of 6",
+            "width": 72.34375,
+            "x": 894.65625,
+            "y": 717.78125
+          }
+        ],
+        "width": 1440
+      },
+      "capturedPixels": {
+        "width": 1440,
+        "height": 1000,
+        "format": "jpeg"
+      },
+      "scope": "Final desktop pending stage; blank new code and full source-themed dialog."
+    },
+    {
+      "label": "desktop-validation-error",
+      "filename": "mfa-replacement-12-desktop-validation-error.png",
+      "observedAt": "2026-11-04T18:21:53.667Z",
+      "metrics": {
+        "actions": [
+          {
+            "disabled": false,
+            "height": 48,
+            "text": "Cancel",
+            "width": 91.796875,
+            "x": 671.390625,
+            "y": 799.375
+          },
+          {
+            "disabled": false,
+            "height": 48,
+            "text": "Prepare replacement",
+            "width": 191.8125,
+            "x": 775.1875,
+            "y": 799.375
+          }
+        ],
+        "body": {
+          "clientHeight": 560,
+          "scrollHeight": 560
+        },
+        "bodyOverflow": "hidden",
+        "clientWidth": 1440,
+        "dialog": {
+          "height": 736.765625,
+          "width": 560,
+          "x": 440,
+          "y": 131.609375
+        },
+        "documentWidth": 1440,
+        "focus": "Check your password and enter a fresh code from your current authenticator. Reco",
+        "height": 1000,
+        "inputs": [
+          {
+            "fontSize": "16px",
+            "height": 50,
+            "label": "password",
+            "width": 494,
+            "x": 473,
+            "y": 463.984375
+          },
+          {
+            "fontSize": "24px",
+            "height": 64,
+            "label": "Current authenticator code digit 1 of 6",
+            "width": 72.328125,
+            "x": 473,
+            "y": 558.78125
+          },
+          {
+            "fontSize": "24px",
+            "height": 64,
+            "label": "Current authenticator code digit 2 of 6",
+            "width": 72.328125,
+            "x": 557.328125,
+            "y": 558.78125
+          },
+          {
+            "fontSize": "24px",
+            "height": 64,
+            "label": "Current authenticator code digit 3 of 6",
+            "width": 72.34375,
+            "x": 641.65625,
+            "y": 558.78125
+          },
+          {
+            "fontSize": "24px",
+            "height": 64,
+            "label": "Current authenticator code digit 4 of 6",
+            "width": 72.328125,
+            "x": 726,
+            "y": 558.78125
+          },
+          {
+            "fontSize": "24px",
+            "height": 64,
+            "label": "Current authenticator code digit 5 of 6",
+            "width": 72.328125,
+            "x": 810.328125,
+            "y": 558.78125
+          },
+          {
+            "fontSize": "24px",
+            "height": 64,
+            "label": "Current authenticator code digit 6 of 6",
+            "width": 72.34375,
+            "x": 894.65625,
+            "y": 558.78125
+          }
+        ],
+        "width": 1440
+      },
+      "capturedPixels": {
+        "width": 1440,
+        "height": 1000,
+        "format": "jpeg"
+      },
+      "scope": "Final real wrong-current-password validation/error focus; old factor unchanged."
+    },
+    {
+      "label": "phone-375-validation-error",
+      "filename": "mfa-replacement-13-phone-375-validation-error.png",
+      "observedAt": "2026-11-04T18:21:53.720Z",
+      "metrics": {
+        "actions": [
+          {
+            "disabled": false,
+            "height": 48,
+            "text": "Cancel",
+            "width": 333,
+            "x": 21,
+            "y": 747
+          },
+          {
+            "disabled": false,
+            "height": 48,
+            "text": "Prepare replacement",
+            "width": 333,
+            "x": 21,
+            "y": 687
+          }
+        ],
+        "body": {
+          "clientHeight": 514,
+          "scrollHeight": 671
+        },
+        "bodyOverflow": "hidden",
+        "clientWidth": 375,
+        "dialog": {
+          "height": 730.796875,
+          "width": 375,
+          "x": 0,
+          "y": 81.203125
+        },
+        "documentWidth": 375,
+        "focus": "Check your password and enter a fresh code from your current authenticator. Reco",
+        "height": 812,
+        "inputs": [
+          {
+            "fontSize": "16px",
+            "height": 50,
+            "label": "password",
+            "width": 326,
+            "x": 17,
+            "y": 488.875
+          },
+          {
+            "fontSize": "24px",
+            "height": 48,
+            "label": "Current authenticator code digit 1 of 6",
+            "width": 51,
+            "x": 17,
+            "y": 583.671875
+          },
+          {
+            "fontSize": "24px",
+            "height": 48,
+            "label": "Current authenticator code digit 2 of 6",
+            "width": 51,
+            "x": 72,
+            "y": 583.671875
+          },
+          {
+            "fontSize": "24px",
+            "height": 48,
+            "label": "Current authenticator code digit 3 of 6",
+            "width": 51,
+            "x": 127,
+            "y": 583.671875
+          },
+          {
+            "fontSize": "24px",
+            "height": 48,
+            "label": "Current authenticator code digit 4 of 6",
+            "width": 51,
+            "x": 182,
+            "y": 583.671875
+          },
+          {
+            "fontSize": "24px",
+            "height": 48,
+            "label": "Current authenticator code digit 5 of 6",
+            "width": 51,
+            "x": 237,
+            "y": 583.671875
+          },
+          {
+            "fontSize": "24px",
+            "height": 48,
+            "label": "Current authenticator code digit 6 of 6",
+            "width": 51,
+            "x": 292,
+            "y": 583.671875
+          }
+        ],
+        "width": 375
+      },
+      "capturedPixels": {
+        "width": 375,
+        "height": 812,
+        "format": "jpeg"
+      },
+      "scope": "Final real375px validation/error presentation with48px footer actions."
+    },
+    {
+      "label": "phone-password-margin-regression",
+      "filename": "mfa-replacement-14-phone-password-margin-regression.png",
+      "observedAt": "2026-11-04T18:21:54.650Z",
+      "metrics": {
+        "actions": [
+          {
+            "disabled": false,
+            "height": 48,
+            "text": "Cancel",
+            "width": 333,
+            "x": 21,
+            "y": 747
+          },
+          {
+            "disabled": false,
+            "height": 48,
+            "text": "Change password",
+            "width": 333,
+            "x": 21,
+            "y": 687
+          }
+        ],
+        "body": {
+          "clientHeight": 443,
+          "scrollHeight": 443
+        },
+        "bodyOverflow": "hidden",
+        "clientWidth": 375,
+        "dialog": {
+          "height": 659.484375,
+          "width": 375,
+          "x": 0,
+          "y": 152.515625
+        },
+        "documentWidth": 375,
+        "focus": "Cancel",
+        "height": 812,
+        "inputs": [
+          {
+            "fontSize": "16px",
+            "height": 50,
+            "label": "current",
+            "width": 333,
+            "x": 21,
+            "y": 371.40625
+          },
+          {
+            "fontSize": "16px",
+            "height": 50,
+            "label": "next",
+            "width": 333,
+            "x": 21,
+            "y": 470.40625
+          },
+          {
+            "fontSize": "16px",
+            "height": 50,
+            "label": "confirmPassword",
+            "width": 333,
+            "x": 21,
+            "y": 596
+          }
+        ],
+        "width": 375
+      },
+      "capturedPixels": {
+        "width": 375,
+        "height": 812,
+        "format": "jpeg"
+      },
+      "scope": "Existing password dialog regression after shared margin ownership correction; new-password fields stay empty."
+    },
+    {
+      "label": "phone-375-new-stage-heading",
+      "filename": "mfa-replacement-15-phone-375-new-stage-heading.png",
+      "observedAt": "2026-11-04T18:22:57.722Z",
+      "metrics": {
+        "actions": [
+          {
+            "disabled": false,
+            "height": 48,
+            "text": "Cancel",
+            "width": 333,
+            "x": 21,
+            "y": 747
+          },
+          {
+            "disabled": true,
+            "height": 48,
+            "text": "Confirm new authenticator",
+            "width": 333,
+            "x": 21,
+            "y": 687
+          }
+        ],
+        "body": {
+          "clientHeight": 514,
+          "scrollHeight": 742
+        },
+        "bodyOverflow": "hidden",
+        "clientWidth": 375,
+        "dialog": {
+          "height": 730.796875,
+          "width": 375,
+          "x": 0,
+          "y": 81.203125
+        },
+        "documentWidth": 375,
+        "focus": "Add the replacement app",
+        "height": 812,
+        "inputs": [
+          {
+            "fontSize": "24px",
+            "height": 48,
+            "label": "New authenticator code digit 1 of 6",
+            "width": 51,
+            "x": 17,
+            "y": 790.0625
+          },
+          {
+            "fontSize": "24px",
+            "height": 48,
+            "label": "New authenticator code digit 2 of 6",
+            "width": 51,
+            "x": 72,
+            "y": 790.0625
+          },
+          {
+            "fontSize": "24px",
+            "height": 48,
+            "label": "New authenticator code digit 3 of 6",
+            "width": 51,
+            "x": 127,
+            "y": 790.0625
+          },
+          {
+            "fontSize": "24px",
+            "height": 48,
+            "label": "New authenticator code digit 4 of 6",
+            "width": 51,
+            "x": 182,
+            "y": 790.0625
+          },
+          {
+            "fontSize": "24px",
+            "height": 48,
+            "label": "New authenticator code digit 5 of 6",
+            "width": 51,
+            "x": 237,
+            "y": 790.0625
+          },
+          {
+            "fontSize": "24px",
+            "height": 48,
+            "label": "New authenticator code digit 6 of 6",
+            "width": 51,
+            "x": 292,
+            "y": 790.0625
+          }
+        ],
+        "width": 375
+      },
+      "capturedPixels": {
+        "width": 375,
+        "height": 812,
+        "format": "jpeg"
+      },
+      "scope": "Final375px fresh pending stage receives heading focus with complete QR visible; new-code fields blank."
+    },
+    {
+      "label": "phone-375-real-expiry",
+      "filename": "mfa-replacement-16-phone-375-real-expiry.png",
+      "observedAt": "2026-11-04T18:33:15.393Z",
+      "metrics": {
+        "actions": [
+          {
+            "disabled": false,
+            "height": 48,
+            "text": "Cancel",
+            "width": 333,
+            "x": 21,
+            "y": 747
+          }
+        ],
+        "body": {
+          "clientHeight": 305,
+          "scrollHeight": 305
+        },
+        "bodyOverflow": "hidden",
+        "clientWidth": 375,
+        "dialog": {
+          "height": 461.28125,
+          "width": 375,
+          "x": 0,
+          "y": 350.71875
+        },
+        "documentWidth": 375,
+        "focus": "This setup expired. Your current authenticator still works. Start again with a f",
+        "height": 812,
+        "inputs": [],
+        "width": 375
+      },
+      "capturedPixels": {
+        "width": 375,
+        "height": 812,
+        "format": "jpeg"
+      },
+      "scope": "Actual ten-minute server boundary: QR/key/input/confirmation removed and expiry feedback focused."
+    },
+    {
+      "label": "phone-320-real-expiry",
+      "filename": "mfa-replacement-17-phone-320-real-expiry.png",
+      "observedAt": "2026-11-04T18:33:15.438Z",
+      "metrics": {
+        "actions": [
+          {
+            "disabled": false,
+            "height": 48,
+            "text": "Cancel",
+            "width": 278,
+            "x": 21,
+            "y": 507
+          }
+        ],
+        "body": {
+          "clientHeight": 344,
+          "scrollHeight": 344
+        },
+        "bodyOverflow": "hidden",
+        "clientWidth": 320,
+        "dialog": {
+          "height": 476.96875,
+          "width": 320,
+          "x": 0,
+          "y": 91.03125
+        },
+        "documentWidth": 320,
+        "focus": "This setup expired. Your current authenticator still works. Start again with a f",
+        "height": 568,
+        "inputs": [],
+        "width": 320
+      },
+      "capturedPixels": {
+        "width": 320,
+        "height": 568,
+        "format": "jpeg"
+      },
+      "scope": "Actual expired state resized to320px;48px Cancel remains within568px viewport."
+    }
+  ],
+  "serverExpiry": "2026-11-04T18:32:49.882Z",
+  "expiryObservedAt": "2026-11-04T18:32:52.398Z",
+  "normalOriginalFactorLoginAfterExpiry": true,
+  "credentialsChanged": false,
+  "limits": [
+    "No native final new-credential entry/confirmation or active factor rotation. Full server rotation/recovery acknowledgement is separately verified with disposable API actors.",
+    "Pre-fix/intermediate/preserved-scroll frames retain their exact stated scope; capture count does not mean all source screens are accepted.",
+    "Native uncertain-confirmation transport failure, all roles/enrollment/recovery/assistive/physical-device/provider/current-source CI/staging acceptance remain open.",
+    "No external screenshot sharing, remote health assertion or launch/indexing activation."
+  ],
+  "productionChanged": false,
+  "stagingChanged": false,
+  "indexing": false
+}

@@ -3,6 +3,7 @@ import { docText,type RichNode } from "@/lib/richtext";
 import { parseDocument } from "./submission-document";
 import { bad } from "./http";
 
+export const NewScreening=z.object({inScope:z.literal(true),formatting:z.literal(true),references:z.literal(true),wordCount:z.literal(true)});
 export const Screening=z.object({inScope:z.literal(true),anonymised:z.literal(true),formatting:z.literal(true),references:z.literal(true),wordCount:z.literal(true)});
 export const PassageInput=z.object({id:z.uuid(),block:z.number().int().min(0).max(20000),start:z.number().int().min(0).max(120000),end:z.number().int().positive().max(120000),comment:z.string().trim().min(5).max(3000)});
 export function reviewFeedback(value:unknown,plain:string){

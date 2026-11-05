@@ -1,0 +1,56 @@
+{
+  "observedAt": "2026-11-03T12:34:44.795978+00:00",
+  "environment": "owned local QA; native in-app browser",
+  "passed": true,
+  "scope": "Provider cards and sensitive-action dialog, not every Settings/source state",
+  "viewports": [
+    {
+      "width": 375,
+      "height": 844,
+      "pageOverflow": false,
+      "cardWidth": 328,
+      "primaryActionHeight": 48,
+      "secretVisibilityControl": 44,
+      "dialogWidth": 351,
+      "dialogActionHeight": 48,
+      "paragraphToFieldGap": 20
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "pageOverflow": false,
+      "columns": 1,
+      "dialogWidth": 560,
+      "dialogActionHeight": 48
+    },
+    {
+      "width": 1440,
+      "height": 1000,
+      "pageOverflow": false,
+      "columns": 2,
+      "dialogWidth": 560,
+      "dialogActionHeight": 48
+    }
+  ],
+  "verified": [
+    "Actual server-backed loading/unconfigured cards and honest GA configured status",
+    "Exact accessible names remain stable after editing; helpers linked as descriptions",
+    "Dirty navigation opens one native dialog; Keep editing retains input",
+    "Current password and fresh authenticator required for actual local save/disconnect",
+    "A disposable format-valid GA identifier saved and then disconnected through the real UI; no external property verified",
+    "Empty reason rejected without applying a change",
+    "Cancelling security verification restores focus to Connect and does not save",
+    "Fixed cramped paragraph/password spacing and wrapped action text; old unused email-template styles removed"
+  ],
+  "privacy": [
+    "No real provider key was entered or provisioned",
+    "No real Google property, newsletter recipient or transactional email was added",
+    "Screenshots retained privately outside Git"
+  ],
+  "limits": [
+    "Provider account acceptance, Turnstile rotation, optional-analytics network/withdrawal and full Settings variants remain pending",
+    "Optimized builds, exact-source CI and staging acceptance remain separate"
+  ],
+  "productionChanged": false,
+  "stagingChanged": false
+}

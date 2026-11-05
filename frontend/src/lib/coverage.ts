@@ -1,4 +1,4 @@
-import type {CoverageData,CoverageFilters,CoverageKind,CoveragePoint} from "@psf/contracts";
+import type {CoverageData,CoverageFilters,CoverageKind,CoveragePoint,GlobeStatusEntry} from "@psf/contracts";
 export type GlobePlace={id:string;name:string;theatre:string;coord:[number,number];label:"right"|"left"|"above";stories:{slug:string;title:string;topic:string;format:string;date:string;image:string|null;href?:string}[];count?:number;countryCode?:string;countryName?:string;recency?:"breaking"|"week"|"month"|"older"};
 export const coverageKinds:Record<CoverageKind,string>={article:"Articles",report:"Reports",research:"Research",newsroom:"Newsroom"};
 export const coverageRegions=[
@@ -16,7 +16,15 @@ export const coverageRegions=[
 export function coverageQuery(filters:CoverageFilters){const q=new URLSearchParams({range:filters.range,types:filters.types.join(",")});for(const field of ["topic","subtopic","region","country","from","to"] as const)if(filters[field])q.set(field,filters[field]);return q;}
 export function globePlace(point:CoveragePoint):GlobePlace{return {id:point.id,name:point.name,countryName:point.countryName,countryCode:point.countryCode,theatre:coverageRegions.find(r=>r.id===point.region)?.name||point.region,coord:[point.lon,point.lat],label:"right",count:point.count,recency:point.recency,stories:[{slug:point.latest.slug,title:point.latest.title,topic:point.latest.topic.name,format:point.latest.format,date:point.latest.publishedAt,image:point.latest.image?.url||null,href:point.latest.href}]};}
 
-export const globeStatusLabels={active_conflict:"Active conflict",high_tension:"High tension",watch:"Watch"} as const;
+export const globeStatusLabels={active_conflict:"Crisis",high_tension:"Elevated",watch:"Watch",stable:"Stable"} as const;
+export const globeStatusOrder={active_conflict:0,high_tension:1,watch:2,stable:3} as const;
+export const globeStatusColors={active_conflict:"#d9534a",high_tension:"#34c77b",watch:"#86cba1",stable:"#bfe3cc"} as const;
+/** Country shading uses its own assessment; shared markers lead with the most severe regional/country entry. */
+export function groupGlobeStatuses(entries:GlobeStatusEntry[]):GlobeStatusEntry[][]{
+ const countries=new Map<string,GlobeStatusEntry[]>();
+ for(const entry of entries){const group=countries.get(entry.country.id)||[];group.push(entry);countries.set(entry.country.id,group);}
+ return Array.from(countries.values()).map(group=>group.toSorted((a,b)=>globeStatusOrder[a.status]-globeStatusOrder[b.status]||a.id.localeCompare(b.id)));
+}
 export type GlobeLayers={coverage:boolean;status:boolean;borders:boolean};
 
 /** Dependent filters are cleared together, so an automatic update never sends a stale child. */

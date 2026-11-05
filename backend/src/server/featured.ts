@@ -57,7 +57,7 @@ async function candidateView(post:Post,u:AuthUser){
  const image=published?toSummary(published).image:view.featuredMediaId?(await mediaLookup([view.featuredMediaId],{privateUrls:true}))(view.featuredMediaId):null;
  return {id:post.id,title:view.title,summary:view.summary,slug:post.slug,href:publicPath(post),kind,status:post.status,scheduledAt:post.scheduledAt,publishedAt:post.publishedAt,author:identities?view.byline:null,topic:view.topic,subtopic:view.subtopic,image};
 }
-function canSelect(u:AuthUser,post:Post){if(post.retraction)return false;if(post.status==="published")return true;const family=featuredKind(post)==="research"?"research":featuredKind(post)==="report"?"reports":"articles";return post.status==="scheduled"&&!u.permissions.has("research.review")&&u.permissions.has(`${family}.view_all` as Permission);}
+function canSelect(u:AuthUser,post:Post){if(!post.active||post.deletedAt||post.purgedAt||post.retraction)return false;if(post.status==="published")return true;const family=featuredKind(post)==="research"?"research":featuredKind(post)==="report"?"reports":"articles";return post.status==="scheduled"&&!u.permissions.has("research.review")&&u.permissions.has(`${family}.view_all` as Permission);}
 export async function featuredCandidates(u:AuthUser,slotKey:string,q:string,selectedId?:string){
  const taxonomy=await taxonomySnapshot();
  const slot=featuredSlots(taxonomy.topics(),taxonomy.publicData().reportCategories).find(s=>s.key===slotKey);if(!slot)throw bad("Choose a valid featured slot.","slotKey");

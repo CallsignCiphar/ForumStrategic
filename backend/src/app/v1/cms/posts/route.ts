@@ -1,10 +1,13 @@
+import {lockRoleManagement} from "@/server/role-management";
+import {bad} from "@/server/http";
+import {validateArticleLabel} from "@/server/content-labels";
 import {cmsVisiblePosts} from "@/server/publication-access";
 import { isSuperAdmin } from "@/server/publication-authors";
 import { and, desc, eq, ilike, isNull, ne, or, sql } from "drizzle-orm";
 import { z } from "zod";
 import { db, schema } from "@/db/client";
 import { audit } from "@/server/audit";
-import { FORMATS, uniqueSlug } from "@/server/cms";
+import { uniqueSlug } from "@/server/cms";
 import { intParam } from "@/lib/http";
 import { body, ok } from "@/server/http";
 import { api } from "@/server/route";
@@ -47,7 +50,7 @@ export const GET = api(async (req) => {
 
 const Create = z.object({
   title: z.string().trim().min(1).max(220),
-  format: z.enum(FORMATS).default("News"),
+  format: z.string().trim().min(2).max(40).default("Analysis"),
   topic: z.string().trim().max(80).default("national-affairs"),
 });
 
@@ -55,11 +58,13 @@ const Create = z.object({
 export const POST = api(async (req) => {
   const u = await requireUser(req, "posts.create");
   const input = await body(req, Create);
-  const [p] = await db.insert(schema.posts).values({
+  if(["Research paper","Policy brief","Emerging Scholars"].includes(input.format))throw bad("Use the protected research submission and review workflow.","format");
+  const p=await db.transaction(async tx=>{const actor=await lockRoleManagement(tx,u,"posts.create");await validateArticleLabel(input.format,tx);
+  const [p] = await tx.insert(schema.posts).values({
     slug: `draft-${await uniqueSlug(input.title)}`, source: "studio", status: "draft", title: input.title, format: input.format, topic: input.topic,
     byline: u.name, authorId: u.id, createdBy: u.id, updatedBy: u.id,
     doc: { type: "doc", content: [{ type: "paragraph" }] },
   }).returning();
-  await audit(req, u, "post.created", { type: "post", id: p.slug });
+  await audit(req, actor, "post.created", { type: "post", id: p.slug },undefined,undefined,tx);return p;});
   return ok({ post: p }, { status: 201 });
 });

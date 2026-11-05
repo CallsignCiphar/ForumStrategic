@@ -6,7 +6,9 @@ import { z } from "zod";
 import { db,schema } from "@/db/client";
 import { accessFor } from "./access";
 import { accountIsAvailable } from "./account-state";
-import { type AccountTransaction } from "./account-security";
+import { type AccountTransaction,lockAccount } from "./account-security";
+import {verifyPassword} from "./password";
+import {verifyFreshTotp} from "./fresh-totp";
 import { targetUser } from "./guard";
 import { bad,clientIp,conflict } from "./http";
 import { deliverQueuedEmail,mailConfigured } from "./mail";
@@ -18,6 +20,7 @@ async function managed(tx:AccountTransaction,actor:AuthUser,id:string){
  const current=await lockRoleManagement(tx,actor,"users.edit");
  const {roles}=await targetUser(current,id,false,tx);
  const [user]=await tx.select().from(schema.users).where(eq(schema.users.id,id)).for("update");
+ if(user.deletedAt)throw conflict("Restore this account before editing it.");
  return {current,user,access:await accessFor(id,roles,tx)};
 }
 export async function managedProfile(actor:AuthUser,id:string){
@@ -53,23 +56,28 @@ export async function addAccountNote(req:Request,actor:AuthUser,id:string,input:
   return {ok:true,id:input.requestId};
  });
 }
-const securityRevision=(u:typeof schema.users.$inferSelect)=>createHash("sha256").update(JSON.stringify([u.id,u.email,u.statusVersion,u.mfaEnabled,u.mfaSecret,u.mfaResetRequired,u.mfaRequiredByAdmin,u.mfaRecoveryReceiptHash,u.passwordChangedAt])).digest("hex");
+export const securityRevision=(u:typeof schema.users.$inferSelect)=>createHash("sha256").update(JSON.stringify([u.id,u.email,u.statusVersion,u.mfaEnabled,u.mfaSecret,u.mfaResetRequired,u.mfaRequiredByAdmin,u.mfaRecoveryReceiptHash,u.passwordChangedAt])).digest("hex");
 export async function securityPreview(actor:AuthUser,id:string){
  const {user}=await targetUser(actor,id);
  const [count]=await db.select({n:sql<number>`count(*)::int`}).from(schema.sessions).where(and(eq(schema.sessions.userId,id),isNull(schema.sessions.revokedAt),gt(schema.sessions.expiresAt,new Date()),gt(schema.sessions.idleExpiresAt,new Date())));
  return {token:securityRevision(user),enabled:user.mfaEnabled,resetRequired:user.mfaResetRequired,canReset:accountIsAvailable(user)&&user.mfaEnabled,sessions:count.n,mailConfigured:mailConfigured()};
 }
-export const ResetMfaInput=z.object({token:z.string().regex(/^[a-f0-9]{64}$/),email:z.string().trim().toLowerCase().max(254),reason:z.string().trim().min(10).max(1000)}).strict();
+export const ResetMfaInput=z.object({token:z.string().regex(/^[a-f0-9]{64}$/),email:z.string().trim().toLowerCase().max(254),reason:z.string().trim().min(10).max(1000),password:z.string().min(1).max(128),code:z.string().trim().regex(/^\d{6}$/)}).strict();
 export async function resetManagedMfa(req:Request,actor:AuthUser,id:string,input:z.infer<typeof ResetMfaInput>){
  const mailId=await db.transaction(async tx=>{
   const {current,user}=await managed(tx,actor,id);
   if(input.token!==securityRevision(user))throw conflict("Account security changed. Reload this review before trying again.");
   if(!accountIsAvailable(user)||!user.mfaEnabled)throw conflict("Only an active account with two-factor authentication can be reset.");
   if(input.email!==user.email.toLowerCase())throw bad("Enter this account’s email address to confirm.","email");
+  const authorizer=await lockAccount(tx,current);
+  if(!authorizer.mfaEnabled||!authorizer.mfaSecret||!await verifyPassword(authorizer.passwordHash,input.password)||!await verifyFreshTotp(authorizer.id,authorizer.mfaSecret,input.code,tx))throw bad("Check your own password and enter a fresh code from your authenticator. Wait for the next code if you just signed in.","code");
   const now=new Date();
   await tx.update(schema.users).set({mfaEnabled:false,mfaSecret:null,mfaRecoveryReceiptHash:null,mfaResetRequired:true,updatedAt:now}).where(eq(schema.users.id,id));
+  await tx.update(schema.trustedDevices).set({revokedAt:now}).where(eq(schema.trustedDevices.userId,id));
   await tx.delete(schema.mfaRecoveryCodes).where(eq(schema.mfaRecoveryCodes.userId,id));
   await tx.delete(schema.emailChanges).where(eq(schema.emailChanges.userId,id));
+  await tx.delete(schema.mfaReplacements).where(eq(schema.mfaReplacements.userId,id));
+  await tx.delete(schema.reauthentications).where(eq(schema.reauthentications.userId,id));
   await tx.delete(schema.authTokens).where(eq(schema.authTokens.userId,id));
   await tx.update(schema.sessions).set({revokedAt:now}).where(and(eq(schema.sessions.userId,id),isNull(schema.sessions.revokedAt)));
   await appendAudit(req,{actorId:current.id,actorEmail:current.email,action:"user.mfa_reset",targetType:"user",targetId:id,after:{reason:input.reason,enrolmentRequired:true},ip:clientIp(req)},tx);

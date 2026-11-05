@@ -1,0 +1,29 @@
+{
+  "observedAt": "2026-11-03T18:25:51.337Z",
+  "passed": true,
+  "checks": 4,
+  "environment": "owned loopback QA only",
+  "scope": "Read-only aggregate status of the registered staff-export background worker; native jobs were prepared without manually invoking its handler",
+  "worker": {
+    "key": "admin_exports",
+    "label": "Staff Excel exports",
+    "required": true,
+    "state": "healthy",
+    "intervalSeconds": 30,
+    "startedAt": "2026-11-03T18:25:24.552Z",
+    "heartbeatAt": "2026-11-03T18:25:24.565Z",
+    "succeededAt": "2026-11-03T18:25:24.565Z",
+    "consecutiveFailures": 0,
+    "durationMs": 13
+  },
+  "queues": {
+    "delayed_admin_exports": 0,
+    "failed_admin_exports": 0
+  },
+  "wholeLocalHealth": "healthy",
+  "otherJobProblems": [],
+  "otherNonzeroQueues": {},
+  "externalMonitorConfigured": false,
+  "productionChanged": false,
+  "stagingChanged": false
+}

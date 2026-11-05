@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import type {GlobeStatusEntry,GlobeStatus} from '../backend/contracts/src/index.ts';
+import {groupGlobeStatuses} from '../frontend/src/lib/coverage.ts';
+let checks=0;const equal=(a:unknown,b:unknown)=>{assert.deepEqual(a,b);checks++;};
+const make=(id:string,countryCode:string,status:GlobeStatus,regionName=''):GlobeStatusEntry=>({id,country:{id:'country-'+countryCode.toLowerCase(),countryCode,countryName:'Owned fixture '+countryCode,name:'Owned fixture '+countryCode,region:'fixture',lon:0,lat:0},regionName,status,headline:null,note:'Owned grouping fixture',startsAt:'2020-01-01T00:00:00Z',reviewBy:'2026-11-04T00:00:00Z',reviewedAt:null,links:[]});
+equal(groupGlobeStatuses([]),[]);
+const input=[make('stable','PK','stable'),make('elevated','PK','high_tension','Owned south'),make('crisis','PK','active_conflict','Owned north'),make('watch','US','watch')],snapshot=JSON.stringify(input),groups=groupGlobeStatuses(input);
+equal(groups.length,2);equal(groups[0].map(entry=>entry.status),['active_conflict','high_tension','stable']);equal(groups[0][0].regionName,'Owned north');equal(groups[0].find(entry=>!entry.regionName)?.status,'stable');equal(groups[1].map(entry=>entry.country.countryCode),['US']);equal(JSON.stringify(input),snapshot);
+const tied=groupGlobeStatuses([make('z','PK','watch','Second'),make('a','PK','watch','First')]);equal(tied[0].map(entry=>entry.id),['a','z']);equal(groupGlobeStatuses([make('only-region','PK','active_conflict','Only region')])[0].find(entry=>!entry.regionName),undefined);
+const receipt={observedAt:new Date().toISOString(),passed:true,checks,scope:'Shared country/regional marker severity, country-only shading selection, deterministic ties, absence of invented status and immutable input grouping. Rendering/API/native acceptance is separate.',network:false,geometryChanged:false,productionChanged:false,stagingChanged:false};await fs.writeFile(new URL('../docs/platform-november-2026/GLOBE-STATUS-GROUPING-VERIFICATION.json',import.meta.url),JSON.stringify(receipt,null,2)+'\n');console.log(JSON.stringify(receipt));

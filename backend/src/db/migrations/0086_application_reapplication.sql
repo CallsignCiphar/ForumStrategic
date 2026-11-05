@@ -1,0 +1,1 @@
+ALTER TABLE "contributor_applications" ADD CONSTRAINT "contributor_applications_temporary_decision" CHECK ("contributor_applications"."status" <> 'temporarily_rejected' OR "contributor_applications"."decided_at" IS NOT NULL);

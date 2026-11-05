@@ -4,14 +4,14 @@ import { useEffect,useRef,useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { accountApi,AccountError } from "@/lib/auth-client";
-export function ApplyRoleForm({track}:{track:"article"|"research"}){
+export function ApplyRoleForm({track}:{track:"article"|"research"|"photographer"}){
   const router=useRouter(),feedback=useRef<HTMLParagraphElement>(null);
   const [busy,setBusy]=useState(false),[error,setError]=useState(""),[profileRequired,setProfileRequired]=useState(false);
   useEffect(()=>{if(error)feedback.current?.focus();},[error]);
   return <form method="post" className="auth-form" onSubmit={async e=>{
     e.preventDefault();setBusy(true);setError("");setProfileRequired(false);
     try{await accountApi("/me/applications/"+track,"POST",{acceptTerms:new FormData(e.currentTarget).has("acceptTerms"),legalVersions:formLegalVersions(new FormData(e.currentTarget))});router.push("/portal/application?track="+track);router.refresh();}
-    catch(err){setError((err as Error).message);setProfileRequired(err instanceof AccountError&&err.field==="profile");setBusy(false);}
+    catch(err){setError((err as Error).message);setProfileRequired(err instanceof AccountError&&!!err.field?.startsWith("profile"));setBusy(false);}
   }}>
     {error&&<p ref={feedback} tabIndex={-1} className="auth-error" role="alert">{error}{profileRequired&&<> <Link href="/portal/profile">Update your profile</Link>.</>}</p>}
     <LegalAcknowledgement name="acceptTerms" disabled={busy}/>

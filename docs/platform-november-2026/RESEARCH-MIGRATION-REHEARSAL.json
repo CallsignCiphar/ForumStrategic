@@ -1,0 +1,13 @@
+{
+  "observedAt": "2026-11-02T22:09:30.673Z",
+  "environment": "separate-loopback-QA",
+  "passed": true,
+  "sourceMigration": "0067_research_model_and_module_gates",
+  "existingManuscriptFieldsUnchanged": true,
+  "existingManuscriptModel": "legacy_double_blind",
+  "cardIdentifierAndTokenUnchanged": true,
+  "archiveRowsUnchanged": 421,
+  "idempotentSecondMigration": true,
+  "productionChanged": false,
+  "stagingChanged": false
+}

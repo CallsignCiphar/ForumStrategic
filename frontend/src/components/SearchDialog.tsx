@@ -1,4 +1,5 @@
 "use client";
+import {trapModalTab} from '@/lib/modal-focus';
 
 import type { SearchOverlay } from "@psf/contracts";
 import Image from "next/image";
@@ -134,7 +135,7 @@ export default function SearchDialog({ apiBase, autoOpen = false }: { apiBase: s
   }
 
   return (
-    <dialog
+    <dialog onKeyDown={e=>trapModalTab(e.currentTarget,e.nativeEvent)}
       ref={dialogRef}
       className="search-dialog"
       aria-label="Search Pakistan Strategic Forum"

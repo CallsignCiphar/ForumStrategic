@@ -1,3 +1,7 @@
+import {isResearchType,requireResearchEnabled} from '@/server/research-module';
+import {validateArticleLabel} from "@/server/content-labels";
+import {isCurrentAuthoring,AUTHORING_MODEL} from '../../../../../../shared/authoring-rules';
+import {validateAuthoringFields} from "@/server/submission-document";
 import {checkManagedCoauthors} from "@/server/coauthors";
 import { and, desc, eq } from "drizzle-orm";
 import { z } from "zod";
@@ -19,7 +23,7 @@ export const GET=api<P>(async(req,{params})=>{
 });
 const Patch=z.object({
  editRevision:z.number().int().positive(),saveKind:z.enum(["auto","manual"]).default("manual"),
- type:z.enum(SUBMISSION_TYPES).optional(),title:z.string().trim().min(1).max(220).optional(),
+ type:z.string().trim().min(2).max(40).optional(),title:z.string().trim().min(1).max(220).optional(),
  abstract:z.string().trim().max(5000).optional(),areaTopic:z.string().trim().max(80).optional(),areaSub:z.string().trim().max(80).nullable().optional(),
  keywords:z.array(z.string().trim().min(1).max(40)).max(10).optional(),body:z.string().max(120000).optional(),doc:z.unknown().optional(),
  coverNote:z.string().trim().max(5000).optional(),details:SubmissionDetails.optional(),
@@ -35,7 +39,9 @@ export const PATCH=api<P>(async(req,{params})=>{
   if(s.editRevision!==d.editRevision)throw conflict("This draft changed in another tab. Your changes are preserved on this device; reload the latest version before saving.");
   if(s.status!=="draft"&&d.type&&d.type!==s.type)throw conflict("The submission type cannot change during revision. Start a new draft for a different type.");
   if(!canSubmitType(u,d.type??s.type))throw forbidden("Your contributor role does not allow this submission type.");
-  checkManagedCoauthors(d.type??s.type,d.details??s.details,s.details);
+  if(isResearchType(d.type??s.type))await requireResearchEnabled(tx);
+  await validateArticleLabel(d.type??s.type,tx,s.type);
+  checkManagedCoauthors(d.type??s.type,d.details??s.details,s.details);validateAuthoringFields(d.type??s.type,d.details??s.details,isCurrentAuthoring(s.details));
   await validateClassification(d.areaTopic??s.areaTopic,d.areaSub===undefined?s.areaSub:d.areaSub,tx);await validateSectionCategory(d.type??s.type,d.details??s.details,tx);
   const [latest]=await tx.select().from(schema.submissionVersions).where(and(eq(schema.submissionVersions.submissionId,id),eq(schema.submissionVersions.version,s.currentVersion)));
   const [asked]=await tx.select({at:schema.submissionEvents.createdAt}).from(schema.submissionEvents).where(and(eq(schema.submissionEvents.submissionId,id),eq(schema.submissionEvents.kind,"revisions_requested"))).orderBy(desc(schema.submissionEvents.createdAt)).limit(1);
@@ -45,6 +51,7 @@ export const PATCH=api<P>(async(req,{params})=>{
   else if(d.abstract!==undefined&&d.abstract!==s.abstract&&s.details.summaryDoc)meta.details={...(d.details??s.details),summaryDoc:null};
   const rich=doc!==undefined?parseDocument(doc):null;
   await validateSubmissionMedia(u.id,rich?.doc??latest?.doc as import("@/lib/richtext").RichNode|null,d.details??s.details,tx,{doc:latest?.doc as import("@/lib/richtext").RichNode|null,details:s.details,type:s.type},d.type??s.type);
+  if(meta.details){if(isCurrentAuthoring(s.details))meta.details={...meta.details,authoringModel:AUTHORING_MODEL};else delete meta.details.authoringModel;}
   const next={...s,...meta,editRevision:s.editRevision+1,currentVersion:s.currentVersion+(frozen?1:0)};
   const values={body:rich?.body??text??latest?.body??"",doc:rich?.doc??(text!==undefined?null:latest?.doc),coverNote:coverNote??latest?.coverNote,metadata:snapshotMetadata(next),frozenAt:saveKind==="manual"?new Date():null};
   if(frozen||!latest)await tx.insert(schema.submissionVersions).values({submissionId:id,version:next.currentVersion,...values});
@@ -62,6 +69,6 @@ export const DELETE=api<P>(async(req,{params})=>{
   if(s.editRevision!==input.editRevision)throw conflict("This draft changed. Reload it before deleting.");
   await audit(req,u,"submission.draft_deleted",{type:"submission",id}, {code:s.code},undefined,tx);
   await tx.update(schema.submissions).set({status:"deleted",deletedAt:new Date(),deletedBy:u.id,deletedFromStatus:s.status,editRevision:s.editRevision+1,updatedAt:new Date()}).where(eq(schema.submissions.id,id));
-  await tx.insert(schema.submissionEvents).values({submissionId:id,actorId:u.id,kind:"draft_deleted",note:"Draft moved to Deleted. An editor can restore it within 30 days."});
+  await tx.insert(schema.submissionEvents).values({submissionId:id,actorId:u.id,kind:"draft_deleted",note:"Draft moved to Deleted. An authorised editor can restore it."});
  });return ok({ok:true});
 });

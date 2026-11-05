@@ -1,0 +1,162 @@
+@theme inline {
+  --font-sans: var(--font-psf-sans), Inter, system-ui, sans-serif;
+  --font-serif: var(--font-psf-serif), "Source Serif 4", Georgia, serif;
+}
+@theme {
+  --color-brand-950: #021f10;
+  --color-brand-900: #022c15;
+  --color-brand-800: #04411f;
+  --color-brand-700: #0a5a2d;
+  --color-brand-600: #10703a;
+  --color-brand-500: #1b8a4b;
+  --color-brand-400: #3fa96a;
+  --color-brand-300: #86cba1;
+  --color-brand-200: #bfe3cc;
+  --color-brand-100: #dff1e6;
+  --color-brand-50: #f0f8f3;
+  --color-mint-500: #34c77b;
+  --color-mint-300: #9fe3bd;
+  --color-mint-200: #c9f0da;
+  --color-mint-100: #e4f7ec;
+  --color-ink-900: #111a15;
+  --color-ink-700: #2b3630;
+  --color-ink-600: #45524b;
+  --color-ink-500: #5d6a63;
+  --color-ink-400: #87938c;
+  --color-ink-300: #b9c3bd;
+  --color-line: #e3e9e5;
+  --color-line-strong: #cfd8d2;
+  --color-canvas: #f5f8f6;
+  --color-paper: #ffffff;
+  --color-danger-700: #b42318;
+  --color-danger-50: #fdecea;
+  --color-info-700: #1d5fb8;
+  --color-info-50: #e9f1fc;
+  --color-attn-700: #5b3fc4;
+  --color-attn-50: #f1edfc;
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+  --radius-3xl: 32px;
+  --shadow-soft: 0 1px 2px rgb(4 65 31 / 0.05), 0 6px 20px -8px rgb(4 65 31 / 0.14);
+  --shadow-lift: 0 2px 4px rgb(4 65 31 / 0.05), 0 16px 36px -12px rgb(4 65 31 / 0.24);
+  --shadow-pop: 0 24px 64px -16px rgb(2 31 16 / 0.35);
+  --animate-pulse-dot: pulse-dot 2s ease-in-out infinite;
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-fade-in: fade-in 160ms ease-out;
+}
+@keyframes pulse-dot {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgb(52 199 123 / 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgb(52 199 123 / 0);
+  }
+}
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+html {
+  -webkit-text-size-adjust: 100%;
+}
+html[data-text="sm"] {
+  font-size: 93.75%;
+}
+html[data-text="lg"] {
+  font-size: 112.5%;
+}
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink-900);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+:focus-visible {
+  outline: 2px solid var(--color-brand-500);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+::selection {
+  background: var(--color-mint-200);
+}
+:where(.grid) > * {
+  min-width: 0;
+}
+@utility container-site {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: 1rem;
+  @media (min-width: 640px) {
+    padding-inline: 1.5rem;
+  }
+  @media (min-width: 1024px) {
+    padding-inline: 2rem;
+  }
+}
+@utility card {
+  background: var(--color-paper);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-soft);
+}
+@utility card-hover {
+  transition: box-shadow .2s ease, transform .2s ease;
+  &:hover {
+    box-shadow: var(--shadow-lift);
+    transform: translateY(-2px);
+  }
+}
+@utility eyebrow {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+select:not([multiple]):not([size]) {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%235d6a63' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='m6 9 6 6 6-6'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 18px;
+  padding-right: 2.25rem !important;
+  cursor: pointer;
+}
+@layer compatibility {
+  h1,h2,h3,h4,h5,h6 {
+    color: inherit;
+  }
+}
+.cms-write-band{position:relative;isolation:isolate;overflow:hidden}.cms-write-band-image,.cms-write-band-shade{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;pointer-events:none}.cms-write-band-shade{background:linear-gradient(100deg,rgba(0,30,18,.92),rgba(0,30,18,.75))}

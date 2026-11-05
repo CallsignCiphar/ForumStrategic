@@ -1,0 +1,33 @@
+{
+  "checkedAt": "2026-11-04T13:41:46.176Z",
+  "passed": true,
+  "origin": "http://www.localhost:3001",
+  "checks": {
+    "articleJavaScript": {
+      "bytes": 169887,
+      "limitBytes": 170000,
+      "passed": true,
+      "legacyNomoduleExcluded": true,
+      "basis": "Document script references before interaction"
+    },
+    "globeGeometry": {
+      "bytes": 147378,
+      "limitBytes": 150000,
+      "passed": true
+    },
+    "initialHome": {
+      "geometryInlined": false,
+      "passed": true
+    }
+  },
+  "measurement": "Production HTTP resources compressed independently with gzip level9; initial modern-browser scripts. Local lab, not field INP/p75.",
+  "observedAt": "2026-11-04T13:41:46.176Z",
+  "authority": "Unmodified deploy/lighthouse/budgets.mjs against owned optimized loopback next start",
+  "environment": "Owned local QA only",
+  "limits": [
+    "Compressed-resource limits only; not a new Lighthouse/field/load measurement. Limits/controller unchanged."
+  ],
+  "productionChanged": false,
+  "stagingChanged": false,
+  "indexing": false
+}

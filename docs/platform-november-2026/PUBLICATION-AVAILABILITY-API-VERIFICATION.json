@@ -1,0 +1,21 @@
+{
+  "authority": "Actual isolated HTTP owner/editor decisions, warm public queries, concurrency, frozen-edition tamper and real viewing-PDF checks",
+  "observedAt": "2026-11-03T03:31:18.864Z",
+  "environment": "separate-loopback-QA",
+  "passed": true,
+  "checks": 88,
+  "verified": [
+    "Owner/current-role/CSRF/version/record guards and independent admin approval",
+    "Inactive and pending states preserve approved content, status and original date",
+    "Warm home/search/coverage remove hidden content and restore only after approval",
+    "Concurrent owner requests, frozen-edition mismatch and coauthor decision guards",
+    "Research-off owner gates with retained staff controls",
+    "Real PDF access ends while inactive or pending and resumes only after independent approval",
+    "Original421 archive records and issued-card fingerprints unchanged"
+  ],
+  "limits": [
+    "Native owner/admin availability dialogs, remaining content families, explicit permanent deletion, exact-source CI/builds and staging acceptance pending"
+  ],
+  "productionChanged": false,
+  "stagingChanged": false
+}

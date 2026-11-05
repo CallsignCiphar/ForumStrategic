@@ -1,3 +1,5 @@
+import {galleryVisible} from './gallery-domain';
+import {PROFILE_PLATFORMS} from '../../../shared/profile-links';
 import {accessFor} from './access';
 import {and,eq,isNull,or,sql} from 'drizzle-orm';
 import type {PublicAuthorProfile} from '@psf/contracts';
@@ -8,7 +10,8 @@ import {activeTopics} from './taxonomy';
 import {HttpError,notFound} from './http';
 
 type Reader=Pick<typeof db,'select'>;
-async function profileReady(user:typeof schema.users.$inferSelect,reader:Reader=db){
+export async function profileReady(user:typeof schema.users.$inferSelect,reader:Reader=db){
+ if(user.deletedAt)return false;
  if(!user.emailVerifiedAt||user.passwordHash==='!invited'||user.mfaRecoveryReceiptHash)return false;
  const roles=await reader.select({role:schema.userRoles.role}).from(schema.userRoles).where(eq(schema.userRoles.userId,user.id));
  const access=await accessFor(user.id,['reader',...roles.map(r=>r.role)],reader);return !access.mfaRequired||user.mfaEnabled;
@@ -20,8 +23,10 @@ export async function publishedUserSlugs(id:string,reader:Reader=db){
 }
 /** Being listed without published work needs the account's opt-in and a staff approval for eligible roles. */
 export async function publicPhoto(id:string,reader:Reader=db){
- const [row]=await reader.select({photo:schema.profilePhotos,profile:schema.profiles,user:schema.users}).from(schema.profilePhotos).innerJoin(schema.profiles,eq(schema.profiles.photoId,schema.profilePhotos.id)).innerJoin(schema.users,eq(schema.users.id,schema.profiles.userId)).where(and(eq(schema.profilePhotos.id,id),eq(schema.profiles.isPublic,true)));
+ const [row]=await reader.select({photo:schema.profilePhotos,profile:schema.profiles,user:schema.users}).from(schema.profilePhotos).innerJoin(schema.profiles,or(eq(schema.profiles.photoId,schema.profilePhotos.id),eq(schema.profiles.coverPhotoId,schema.profilePhotos.id))).innerJoin(schema.users,eq(schema.users.id,schema.profiles.userId)).where(and(eq(schema.profilePhotos.id,id),eq(schema.profiles.isPublic,true)));
  if(!row||row.user.status==='banned'||!await profileReady(row.user,reader))return null;
+ const [publishedPhoto]=await reader.select({id:schema.galleryPhotos.id}).from(schema.galleryPhotos).where(and(eq(schema.galleryPhotos.ownerId,row.user.id),galleryVisible())).limit(1);
+ if(publishedPhoto)return row.photo;
  const published=await publishedUserSlugs(row.user.id,reader);
  if(published.size&&(await currentPublicArticles()).some(a=>published.has(a.slug)))return row.photo;
  if(row.user.status!=='active'||!row.profile.publicListingApproved)return null;
@@ -57,6 +62,7 @@ export async function publicAuthor(slug:string,query:URLSearchParams,options:{pr
  const filtered=family==='all'?items:items.filter(a=>kind(a)===family),pageCount=Math.max(1,Math.ceil(filtered.length/12)),page=Math.min(pageCount,Math.max(1,Math.floor(Number(query.get('page'))||1)));
  const topics=full?await activeTopics():[],labels=new Map(topics.flatMap(t=>[[t.slug,t.name],...t.subtopics.map(s=>[t.slug+'/'+s.slug,t.name+' / '+s.name])] as [string,string][]));
  const [photo]=full&&p?.photoId?await db.select({id:schema.profilePhotos.id,alt:schema.profilePhotos.alt,credit:schema.profilePhotos.credit}).from(schema.profilePhotos).where(eq(schema.profilePhotos.id,p.photoId)):[];
- const links=full&&p?[{label:'ORCID',url:p.orcid?'https://orcid.org/'+p.orcid:null},{label:'Google Scholar',url:p.scholarUrl},{label:'LinkedIn',url:p.linkedInUrl},{label:'X',url:p.xUrl},{label:'Website',url:p.website}].filter((v):v is {label:string;url:string}=>!!v.url):[];
- return {slug:p?.slug||slug,name,kind:!row&&items[0]?.author.kind==='desk'?'desk':'person',publicDetails:full,title:full?p?.title||null:null,affiliation:full?p?.affiliation||null:null,department:full?p?.department||null:null,bio:full?p?.bio||null:null,expertise:full?(p?.expertise||[]).map(slug=>({slug,name:labels.get(slug)||slug})):[],links,badges,photo:photo?{url:'/api/v1/profile-photos/'+photo.id,alt:photo.alt,credit:photo.credit}:null,counts,items:filtered.slice((page-1)*12,page*12).map(toSummary),family,page,pageCount,total:filtered.length,eligible,...alias&&p?{redirect:p.slug}:{}};
+ const [cover]=full&&p?.coverPhotoId?await db.select({id:schema.profilePhotos.id,alt:schema.profilePhotos.alt,credit:schema.profilePhotos.credit}).from(schema.profilePhotos).where(eq(schema.profilePhotos.id,p.coverPhotoId)):[];
+ const links=full&&p?.socialLinks?p.socialLinks.map(link=>({label:PROFILE_PLATFORMS[link.platform],url:link.url})):full&&p?[{label:'Google Scholar',url:p.scholarUrl},{label:'LinkedIn',url:p.linkedInUrl},{label:'X',url:p.xUrl},{label:'Website',url:p.website}].filter((v):v is {label:string;url:string}=>!!v.url):[];
+ return {slug:p?.slug||slug,name,cover:cover?{url:'/api/v1/profile-photos/'+cover.id,alt:cover.alt,credit:cover.credit}:null,fullBio:full?p?.fullBio||null:null,email:full&&p?.showEmail?row?.user.email||null:null,kind:!row&&items[0]?.author.kind==='desk'?'desk':'person',publicDetails:full,title:full?p?.title||null:null,affiliation:full?p?.affiliation||null:null,department:full?p?.department||null:null,bio:full?p?.bio||null:null,expertise:full?(p?.expertise||[]).map(slug=>({slug,name:labels.get(slug)||slug})):[],links,badges,photo:photo?{url:'/api/v1/profile-photos/'+photo.id,alt:photo.alt,credit:photo.credit}:null,counts,items:filtered.slice((page-1)*12,page*12).map(toSummary),family,page,pageCount,total:filtered.length,eligible,...alias&&p?{redirect:p.slug}:{}};
 }

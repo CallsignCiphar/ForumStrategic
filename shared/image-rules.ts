@@ -14,18 +14,22 @@ export type ImageRule = {
 const mb = 1024 * 1024, raster = ['jpeg','png','webp'] as const;
 export const IMAGE_RULES = {
   profile: {label:'Profile picture',formats:raster,maxBytes:2*mb,minimum:{width:200,height:200},recommended:{width:400,height:400},ratio:[1,1],outputMax:400},
-  card: {label:'Card image',formats:raster,maxBytes:5*mb,minimum:{width:900,height:600},recommended:{width:1200,height:800},ratio:[3,2],outputMax:2560},
-  cover: {label:'Cover image',formats:raster,maxBytes:8*mb,minimum:{width:1600,height:900},recommended:{width:1920,height:1080},ratio:[16,9],outputMax:2560},
+  'profile-cover': {label:'Profile cover',formats:raster,maxBytes:5*mb,minimum:{width:1600,height:400},recommended:{width:1600,height:400},ratio:[4,1],outputMax:1600},
+  'gallery-photo': {label:'Photograph',formats:raster,maxBytes:10*mb,minimum:{width:800,height:800},recommended:{width:2048},outputMax:8000},
+  card: {label:'Card image',formats:raster,maxBytes:5*mb,minimum:{width:1200,height:800},recommended:{width:1200,height:800},ratio:[3,2],outputMax:2560},
+  cover: {label:'Cover image',formats:raster,maxBytes:5*mb,minimum:{width:1920,height:1080},recommended:{width:1920,height:1080},ratio:[16,9],outputMax:2560},
   body: {label:'Inline image',formats:[...raster,'gif'],maxBytes:8*mb,minimum:{width:800,height:1},recommended:{width:1600},outputMax:2560,animated:true},
   infographic: {label:'Infographic',formats:raster,maxBytes:12*mb,minimum:{width:1600,height:1},recommended:{width:2400},outputMax:3200},
   gallery: {label:'Gallery image',formats:raster,maxBytes:8*mb,minimum:{width:800,height:1},recommended:{width:1600},outputMax:2560},
   share: {label:'Share image',formats:['jpeg','png'],maxBytes:mb,minimum:{width:1200,height:630},recommended:{width:1200,height:630},ratio:[1200,630],outputMax:1200},
   'report-cover': {label:'Report portrait cover',formats:['jpeg','png'],maxBytes:5*mb,minimum:{width:620,height:877},recommended:{width:1240,height:1754},ratio:[620,877],outputMax:2560},
   newsroom: {label:'Newsroom thumbnail',formats:raster,maxBytes:3*mb,minimum:{width:640,height:360},recommended:{width:800,height:450},ratio:[16,9],outputMax:2560},
-  'topic-hero': {label:'Topic or category hero',formats:raster,maxBytes:8*mb,minimum:{width:1600,height:667},recommended:{width:2400,height:1000},ratio:[12,5],outputMax:2560},
+  'topic-hero': {label:'Topic or category hero',formats:raster,maxBytes:8*mb,minimum:{width:2400,height:1000},recommended:{width:2400,height:1000},ratio:[12,5],outputMax:2560},
   'topic-icon': {label:'Topic or subtopic icon',formats:['svg','png'],maxBytes:200*1024,minimum:{width:48,height:48},recommended:{width:96,height:96},ratio:[1,1],outputMax:96,vector:true},
   'cms-hero': {label:'Page hero image',formats:raster,maxBytes:8*mb,minimum:{width:1600,height:800},recommended:{width:2400,height:1200},ratio:[2,1],outputMax:2560},
   'cms-section': {label:'Page section image',formats:raster,maxBytes:5*mb,minimum:{width:800,height:600},recommended:{width:1600,height:1200},ratio:[4,3],outputMax:2560},
+  'cms-flex': {label:'CMS section image',formats:raster,maxBytes:16*mb,minimum:{width:400,height:400},recommended:{width:2400,height:1200},outputMax:2560},
+  'collaborator-logo': {label:'Collaborator logo',formats:['svg','png'],maxBytes:2*mb,minimum:{width:480,height:160},recommended:{width:480,height:160},ratio:[3,1],outputMax:1440,vector:true},
   timeline: {label:'Timeline image',formats:raster,maxBytes:3*mb,minimum:{width:400,height:300},recommended:{width:800,height:600},ratio:[4,3],outputMax:2560},
   logo: {label:'Logo',formats:['svg','png'],maxBytes:500*1024,minimum:{width:512,height:1},recommended:{width:512},outputMax:2560,vector:true},
   favicon: {label:'Favicon',formats:['png'],maxBytes:500*1024,minimum:{width:512,height:512},recommended:{width:512,height:512},ratio:[1,1],outputMax:512},
@@ -55,7 +59,9 @@ export function imageMatchesRule(image:{mime:string;bytes:number;width:number;he
  return rule.formats.includes(format as ImageFormat)&&image.bytes<=rule.maxBytes&&(vector||image.width>=rule.minimum.width&&image.height>=rule.minimum.height)&&(!rule.ratio||vector||Math.abs(image.width*rule.ratio[1]-image.height*rule.ratio[0])<=Math.max(...rule.ratio));
 }
 
-export function pageImageKind(field:{key:string;mimes?:readonly string[];exactWidth?:number;minWidth?:number;ratio?:number}):ImageKind{
+export function pageImageKind(field:{key:string;imageKind?:'cms-flex';mimes?:readonly string[];exactWidth?:number;minWidth?:number;ratio?:number}):ImageKind{
+ if(field.imageKind)return field.imageKind;
+ if(field.key==='logo')return 'collaborator-logo';
  if(field.key==='shareImage'||field.minWidth===1200||field.ratio&&Math.abs(field.ratio-1200/630)<.001)return 'share';
  if(field.mimes?.includes('image/svg+xml'))return 'logo';
  if(field.exactWidth===512)return 'favicon';

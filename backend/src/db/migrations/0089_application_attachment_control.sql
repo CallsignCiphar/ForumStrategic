@@ -1,0 +1,1 @@
+ALTER TABLE "application_info_requests" ADD COLUMN "allow_attachments" boolean DEFAULT true NOT NULL;

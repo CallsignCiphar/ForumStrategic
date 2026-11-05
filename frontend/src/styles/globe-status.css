@@ -1,4 +1,5 @@
-.globe-status-badge{display:inline-flex;font:500 12px/1.5 var(--sans);padding:6px 10px;border:1px solid currentColor;border-radius:var(--radius-sm);white-space:nowrap}
+.globe-status-badge{display:inline-flex;font:500 12px/1.5 var(--sans);padding:6px 10px;border:1px solid currentColor;border-radius:999px;white-space:nowrap}
 .globe-status-badge[data-status=active_conflict]{color:var(--danger-700);background:var(--danger-50)}
-.globe-status-badge[data-status=high_tension]{color:var(--warning-700);background:var(--warning-50)}
-.globe-status-badge[data-status=watch]{color:var(--ink-500);background:var(--ivory-50)}
+.globe-status-badge[data-status=high_tension]{color:var(--green-700);background:#34c77b33}
+.globe-status-badge[data-status=watch]{color:var(--green-700);background:#86cba133}
+.globe-status-badge[data-status=stable]{color:var(--green-700);background:#bfe3cc66}

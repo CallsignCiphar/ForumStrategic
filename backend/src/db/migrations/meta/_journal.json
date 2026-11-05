@@ -463,6 +463,174 @@
       "when": 1792368881560,
       "tag": "0065_background_job_health",
       "breakpoints": true
+    },
+    {
+      "idx": 66,
+      "version": "7",
+      "when": 1793656310114,
+      "tag": "0066_trusted_devices_and_action_proofs",
+      "breakpoints": true
+    },
+    {
+      "idx": 67,
+      "version": "7",
+      "when": 1793657150970,
+      "tag": "0067_research_model_and_module_gates",
+      "breakpoints": true
+    },
+    {
+      "idx": 68,
+      "version": "7",
+      "when": 1793660718543,
+      "tag": "0068_profiles_and_gallery",
+      "breakpoints": true
+    },
+    {
+      "idx": 69,
+      "version": "7",
+      "when": 1793660862371,
+      "tag": "0069_gallery_policy_and_roles",
+      "breakpoints": true
+    },
+    {
+      "idx": 70,
+      "version": "7",
+      "when": 1793661885996,
+      "tag": "0070_profile_cover_image_contract",
+      "breakpoints": true
+    },
+    {
+      "idx": 71,
+      "version": "7",
+      "when": 1793671531890,
+      "tag": "0071_user_lifecycle",
+      "breakpoints": true
+    },
+    {
+      "idx": 72,
+      "version": "7",
+      "when": 1793675106974,
+      "tag": "0072_content_availability",
+      "breakpoints": true
+    },
+    {
+      "idx": 73,
+      "version": "7",
+      "when": 1793679862898,
+      "tag": "0073_newsroom_and_campaign_lifecycle",
+      "breakpoints": true
+    },
+    {
+      "idx": 74,
+      "version": "7",
+      "when": 1793684492320,
+      "tag": "0074_ad_creative_removal_queue",
+      "breakpoints": true
+    },
+    {
+      "idx": 75,
+      "version": "7",
+      "when": 1793685587269,
+      "tag": "0075_campaign_state_and_deactivation",
+      "breakpoints": true
+    },
+    {
+      "idx": 76,
+      "version": "7",
+      "when": 1793687405940,
+      "tag": "0076_inbox_context_and_consent",
+      "breakpoints": true
+    },
+    {
+      "idx": 77,
+      "version": "7",
+      "when": 1793688784607,
+      "tag": "0077_inbox_original_context_guards",
+      "breakpoints": true
+    },
+    {
+      "idx": 78,
+      "version": "7",
+      "when": 1793698849521,
+      "tag": "0078_november_content_labels",
+      "breakpoints": true
+    },
+    {
+      "idx": 79,
+      "version": "7",
+      "when": 1793705443149,
+      "tag": "0079_provider_integrations",
+      "breakpoints": true
+    },
+    {
+      "idx": 80,
+      "version": "7",
+      "when": 1793713489682,
+      "tag": "0080_admin_export_jobs",
+      "breakpoints": true
+    },
+    {
+      "idx": 81,
+      "version": "7",
+      "when": 1793727852009,
+      "tag": "0081_november_cms_pages",
+      "breakpoints": true
+    },
+    {
+      "idx": 82,
+      "version": "7",
+      "when": 1793729003894,
+      "tag": "0082_cms_path_index_snapshot_alignment",
+      "breakpoints": true
+    },
+    {
+      "idx": 83,
+      "version": "7",
+      "when": 1793735370652,
+      "tag": "0083_cms_custom_page_purge",
+      "breakpoints": true
+    },
+    {
+      "idx": 84,
+      "version": "7",
+      "when": 1793752737758,
+      "tag": "0084_globe_source_status",
+      "breakpoints": true
+    },
+    {
+      "idx": 85,
+      "version": "7",
+      "when": 1793765901792,
+      "tag": "0085_application_info_requests",
+      "breakpoints": true
+    },
+    {
+      "idx": 86,
+      "version": "7",
+      "when": 1793790169117,
+      "tag": "0086_application_reapplication",
+      "breakpoints": true
+    },
+    {
+      "idx": 87,
+      "version": "7",
+      "when": 1793797434287,
+      "tag": "0087_monthly_read_summaries",
+      "breakpoints": true
+    },
+    {
+      "idx": 88,
+      "version": "7",
+      "when": 1793814498138,
+      "tag": "0088_mfa_replacement",
+      "breakpoints": true
+    },
+    {
+      "idx": 89,
+      "version": "7",
+      "when": 1793825466745,
+      "tag": "0089_application_attachment_control",
+      "breakpoints": true
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "observedAt": "2026-11-04T10:40:36.946Z",
+  "passed": true,
+  "authority": "Independent current policy/version/upload-rule source bytes and original PostgreSQL row fingerprints in the isolated QA database",
+  "preserved": [
+    "All policy definitions, accepted legal-version and upload-rule source bytes",
+    "All original stored CMS pages",
+    "All original posts/archive421",
+    "All original ID-card rows/tokens/counters",
+    "All original media and versions",
+    "All inbox threads and captured email-outbox rows",
+    "Global Watch/module/general settings"
+  ],
+  "sourceFiles": {
+    "packages/site-content/src/policies.ts": "c97c70c456268c31fa8949ea40ccecb3847228f30c7b891d94c3985691c69000",
+    "backend/src/lib/legal.ts": "24a0039361cd8685681deebb0658acc1a13f9138c8286540bb74b07692e13e0f",
+    "shared/enquiry-rules.ts": "ad5a71a4a96b1b7f35eb852cc8d7a8bcaf8991efb30bd2519839bd7f747fb8ce"
+  },
+  "productionChanged": false,
+  "stagingChanged": false
+}

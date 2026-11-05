@@ -1,3 +1,4 @@
+import {AUDIT_SEARCH_EXPRESSION} from '../../../shared/audit-search';
 import {TablePageSize} from './list-controls';
 import { and, desc, eq, gte, ilike, inArray, lt, or, sql, type SQL } from 'drizzle-orm';
 import { z } from 'zod';
@@ -10,10 +11,11 @@ import { isSuperAdmin } from './publication-authors';
 import { limit } from './rate-limit';
 export const LOG_GROUPS={auth:['auth.'],users:['users.','user.','account.','role.','invitation.'],applications:['application.','signup.'],content:['post.','submission.','publication.','document.'],research:['research.','review.'],newsroom:['newsroom.'],featured:['featured.'],taxonomy:['taxonomy.'],globe:['globe.','coverage.'],ads:['ad.'],inbox:['inbox.'],cards:['card.'],cms:['cms.','media.','navigation.'],settings:['settings.','notifications.'],analytics:['analytics.'],security:['security.']} as const;
 const escapeLike=(v:string)=>v.replace(/[\\%_]/g,'\\$&');
-const filterSchema=z.object({pageSize:TablePageSize,user:z.union([z.literal(''),z.uuid()]).default(''),actor:z.string().trim().max(150).default(''),role:z.string().trim().max(100).default(''),action:z.string().trim().max(100).default(''),group:z.enum(['',...Object.keys(LOG_GROUPS)]).default(''),targetType:z.string().trim().max(80).default(''),targetId:z.string().trim().max(200).default(''),result:z.enum(['','success','failed','unknown']).default(''),ip:z.string().trim().max(45).default(''),country:z.string().regex(/^(?:[A-Z]{2}|unknown)?$/).default(''),from:z.string().default(''),to:z.string().default(''),before:z.string().default('')});
+const filterSchema=z.object({q:z.string().trim().max(150).default(''),pageSize:TablePageSize,user:z.union([z.literal(''),z.uuid()]).default(''),actor:z.string().trim().max(150).default(''),role:z.string().trim().max(100).default(''),action:z.string().trim().max(100).default(''),group:z.enum(['',...Object.keys(LOG_GROUPS)]).default(''),targetType:z.string().trim().max(80).default(''),targetId:z.string().trim().max(200).default(''),result:z.enum(['','success','failed','unknown']).default(''),ip:z.string().trim().max(45).default(''),country:z.string().regex(/^(?:[A-Z]{2}|unknown)?$/).default(''),from:z.string().default(''),to:z.string().default(''),before:z.string().default('')});
 export async function requireLogUser(req:Request,exporting=false){const u=await requireUser(req,'logs.view');if(!isSuperAdmin(u)||exporting&&!u.permissions.has('logs.export'))throw forbidden();return u;}
 export function logFilters(req:Request){
  const entries=Object.fromEntries(new URL(req.url).searchParams);const f=filterSchema.parse(entries);const a=schema.auditLog,where:SQL[]=[];
+ if(f.q)where.push(sql`(${sql.raw(AUDIT_SEARCH_EXPRESSION)}) ilike ${'%'+escapeLike(f.q)+'%'}`);
  for(const key of ['from','to'] as const){if(f[key]){const date=new Date(f[key]+'T00:00:00+05:00');if(!/^\d{4}-\d{2}-\d{2}$/.test(f[key])||isNaN(+date)||new Date(+date+5*3600000).toISOString().slice(0,10)!==f[key])throw bad('Choose a valid date.',key);where.push(key==='from'?gte(a.createdAt,date):lt(a.createdAt,new Date(+date+86400000)));}}
  if(f.from&&f.to&&f.from>f.to)throw bad('End date must be on or after start date.','to');
  if(f.user)where.push(or(eq(a.actorId,f.user),and(eq(a.targetType,'user'),eq(a.targetId,f.user)),sql`(${a.targetType}='application' and ${a.targetId} in(select ca.id::text from contributor_applications ca where ca.user_id=${f.user}::uuid))`)!);
@@ -28,7 +30,7 @@ export function logFilters(req:Request){
  if(f.before){if(!/^\d+$/.test(f.before)||!Number.isSafeInteger(+f.before)||+f.before<=0)throw bad('Invalid page cursor.','before');where.push(lt(a.id,+f.before));}
  return {filters:f,where:and(...where)};
 }
-const ACTIONS:Record<string,string>={'auth.login':'Signed in','auth.logout':'Signed out','auth.login_failed':'Sign-in failed','auth.account_locked':'Sign-in temporarily locked','auth.email_verified':'Verified email','application.approved':'Approved application','application.returned':'Returned application','application.permanently_rejected':'Permanently rejected application','user.banned':'Permanently restricted account','user.deactivated':'Deactivated account','user.reactivated':'Reactivated account','security.permission_denied':'Denied protected request','security.rate_limited':'Blocked excessive requests','security.verification_failed':'Browser verification failed','analytics.logs_exported':'Exported activity log'};
+const ACTIONS:Record<string,string>={'auth.login':'Signed in','auth.logout':'Signed out','auth.login_failed':'Sign-in failed','auth.account_locked':'Sign-in temporarily locked','auth.email_verified':'Verified email','application.approved':'Approved application','application.returned':'Returned application','application.temporarily_rejected':'Temporarily rejected application','application.reapplied':'Reopened application after waiting period','application.permanently_rejected':'Permanently rejected application','user.banned':'Permanently restricted account','user.deactivated':'Deactivated account','user.reactivated':'Reactivated account','security.permission_denied':'Denied protected request','security.rate_limited':'Blocked excessive requests','security.verification_failed':'Browser verification failed','analytics.logs_exported':'Exported activity log'};
 export function actionLabel(action:string){return ACTIONS[action]||action.split('.').map((v,i)=>v.replace(/_/g,' ').replace(/^./,c=>i?c:c.toUpperCase())).join(': ');}
 export function safeLogEntry(row:typeof schema.auditLog.$inferSelect){return {...row,logId:'LOG-'+String(row.id).padStart(7,'0'),actionLabel:actionLabel(row.action),before:safeAuditDetails(row.before),after:safeAuditDetails(row.after)};}
 async function contentLinks(rows:(typeof schema.auditLog.$inferSelect)[]){
@@ -46,8 +48,8 @@ export async function listActivity(req:Request){
  const rows=await db.select().from(a).where(where).orderBy(desc(a.id)).limit(filters.pageSize+1);
  const facets=await db.select({targetType:a.targetType,country:a.country}).from(a).groupBy(a.targetType,a.country).limit(3000);
  const roles=await db.execute<{key:string;name:string}>(sql`select distinct r->>'key' as key,r->>'name' as name from audit_log cross join lateral jsonb_array_elements(coalesce(actor_roles,'[]'::jsonb)) r order by name limit 200`);
- const links=await contentLinks(rows.slice(0,filters.pageSize));const fresh=await requireLogUser(req);
- return {entries:rows.slice(0,filters.pageSize).map(r=>({...safeLogEntry(r),targetHref:links.get(r.targetType+":"+r.targetId)||null})),pageSize:filters.pageSize,next:rows.length>filters.pageSize?String(rows[filters.pageSize-1].id):null,filters,canExport:fresh.permissions.has('logs.export'),facets:{roles:roles.rows,countries:[...new Set(facets.map(x=>x.country).filter(Boolean))].sort(),targetTypes:[...new Set(facets.map(x=>x.targetType).filter(Boolean))].sort()}};
+ const links=await contentLinks(rows.slice(0,filters.pageSize));const [selectedUser]=filters.user?await db.select({id:schema.users.id,name:schema.users.name,email:schema.users.email}).from(schema.users).where(eq(schema.users.id,filters.user)):[];const fresh=await requireLogUser(req);
+ return {entries:rows.slice(0,filters.pageSize).map(r=>({...safeLogEntry(r),targetHref:links.get(r.targetType+":"+r.targetId)||null})),pageSize:filters.pageSize,next:rows.length>filters.pageSize?String(rows[filters.pageSize-1].id):null,filters,canExport:fresh.permissions.has('logs.export'),selectedUser:selectedUser||null,facets:{roles:roles.rows,countries:[...new Set(facets.map(x=>x.country).filter(Boolean))].sort(),targetTypes:[...new Set(facets.map(x=>x.targetType).filter(Boolean))].sort()}};
 }
 export const pktSeconds=(d:Date)=>new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Karachi',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(d)+' PKT';
 const csvCell=(value:unknown)=>{let s=value==null?'':String(value);if(/^[\s]*[=+@\-]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';};
@@ -61,4 +63,12 @@ export async function exportActivity(req:Request){
  const csv='\uFEFF'+[headings,...rows.map(raw=>{const r=safeLogEntry(raw);return [r.logId,pktSeconds(r.createdAt),r.actorType||'Not recorded',r.actorName,r.actorEmail,r.actorRoles?.map(x=>x.name).join('; '),r.action,r.targetType,r.targetId,r.targetLabel,r.url,r.method,r.ip,r.country,r.city,r.browser,r.os,r.result||'Not recorded',JSON.stringify(r.before),JSON.stringify(r.after)];})].map(r=>r.map(csvCell).join(',')).join('\r\n');
  const fresh=await requireLogUser(req,true);await audit(req,fresh,'analytics.logs_exported',undefined,undefined,{filters,count:rows.length});await requireLogUser(req,true);
  return new Response(csv,{headers:{'Content-Type':'text/csv; charset=utf-8','Content-Disposition':'attachment; filename="psf-activity-log.csv"','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'}});
+}
+
+/** Super-Admin-only bounded typeahead includes retained accounts for historical actions. */
+export async function activityUserOptions(req:Request){
+ await requireLogUser(req);const query=z.object({q:z.string().trim().max(100).default('')}).strict().parse(Object.fromEntries(new URL(req.url).searchParams));
+ if(query.q.length<2)return {items:[]};const term='%'+escapeLike(query.q)+'%';
+ const items=await db.select({id:schema.users.id,name:schema.users.name,email:schema.users.email}).from(schema.users).where(or(ilike(schema.users.name,term),ilike(schema.users.email,term))).orderBy(schema.users.name,schema.users.id).limit(25);
+ await requireLogUser(req);return {items};
 }

@@ -1,0 +1,64 @@
+{
+  "observedAt": "2026-11-03T23:12:21.139Z",
+  "passed": true,
+  "authority": "Actual CUA native navigation/keyboard/settings/search/download plus independent PDF decoding and rendered DOM checks",
+  "environment": "owned optimized loopback QA only",
+  "sizes": [
+    {
+      "width": 375,
+      "height": 844
+    },
+    {
+      "width": 1440,
+      "height": 1000
+    }
+  ],
+  "verified": [
+    "Temporary isolated public configuration uses only the official PSF YouTube URL supplied by the owner. Desktop utility, mobile drawer and footer preserve correct link destination,noopener/noreferrer and new-tab label without navigating externally. Exact original local social row restored after verification.",
+    "Desktop Topics menu top125px equals actual header bottom125px; no horizontal overflow. Mobile Menu fits375x844, main becomes inert, Write for PSF remains48px at y780–828, forward Tab wraps and Escape restores the menu trigger/main interactivity.",
+    "Lazy search opens, real Chawinda query returns three actual archive matches, Escape closes and returns Search focus.",
+    "Cookie settings keyboard Tab wraps Save choices→Close; local analytics on with no configured provider does not create an external analytics frame. Reject non-essential restores all three optional switches off.375px dialog/body/actions fit, Escape closes; no warnings/errors observed in the inspected final browser log.",
+    "Actual native archival PDF download completes and remains on the article route; independently decoded PDF bytes match the public archive response exactly.",
+    "Scoped375px article semantic check: one main/H1, en-GB, no horizontal overflow, no missing image alt attributes and no unnamed visible buttons/links. This does not replace assistive-technology/Lighthouse audits."
+  ],
+  "download": {
+    "nativeBrowserDownload": true,
+    "matchesActualPublicArchiveBytes": true,
+    "bytes": 727291,
+    "pages": 6,
+    "sha256": "a23e0dfad00c01e71719268db6d37577c3e2a11115de12f11c31e741b0eb50af"
+  },
+  "privateScreenshots": [
+    {
+      "file": "public-header-social-final-1440.jpg",
+      "width": 1440,
+      "height": 1000,
+      "bytes": 99265,
+      "sha256": "d4f69ab932c470f0f1740b869b32e38c00ef2b053d9c1e76fcc96260301112b6",
+      "private": true
+    },
+    {
+      "file": "public-header-social-final-375.jpg",
+      "width": 375,
+      "height": 844,
+      "bytes": 22284,
+      "sha256": "c2b7a1bf2e214e1d5b14cc489ef399ad7c91d6cd035e82f5b494665653289675",
+      "private": true
+    },
+    {
+      "file": "public-consent-final-375.jpg",
+      "width": 375,
+      "height": 844,
+      "bytes": 46907,
+      "sha256": "2239421557b1f3301fcc6a77bdf6c6e8c6eebca26c7220bd56f617b5817da887",
+      "private": true
+    }
+  ],
+  "limits": [
+    "No real Google provider/network collection or cross-browser/assistive-technology/Lighthouse/staging acceptance is claimed.",
+    "Only supplied public YouTube link appeared temporarily in owned local QA; no external posting/mail or production/staging configuration change."
+  ],
+  "productionChanged": false,
+  "stagingChanged": false,
+  "indexing": false
+}

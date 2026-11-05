@@ -1,0 +1,18 @@
+{
+  "authority": "Fresh private backup/catalog inspection; actual isolated PostgreSQL additive migration and original-column fingerprint comparisons; idempotent second execution",
+  "observedAt": "2026-11-03T04:25:37.382Z",
+  "environment": "separate-loopback-QA",
+  "passed": true,
+  "migration": "0073_newsroom_and_campaign_lifecycle.sql",
+  "backup": {
+    "bytes": 1486051,
+    "sha256": "0c932ec598d0c82e04ff3cae3b313e455740e241819bd213480b211a770eea22",
+    "catalogEntries": 892
+  },
+  "tablesCompared": 16,
+  "originalRowsCompared": 477,
+  "articlesCardsAccountsAndGrantsPreserved": true,
+  "capabilities": "Only seven new lifecycle capabilities added to reserved Admin/Super Admin definitions; custom roles/grants unchanged",
+  "productionChanged": false,
+  "stagingChanged": false
+}

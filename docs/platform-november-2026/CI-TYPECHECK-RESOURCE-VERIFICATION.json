@@ -1,0 +1,74 @@
+{
+  "observedAt": "2026-11-05T00:53:48.756635+00:00",
+  "diagnosis": {
+    "environment": "approved isolated self-hosted VPS runner21",
+    "memoryHighBytes": 3221225472,
+    "memoryMaxBytes": 4294967296,
+    "cpuQuotaMicroseconds": 200000,
+    "cpuPeriodMicroseconds": 100000,
+    "memoryHighEvents": 10419523,
+    "someMemoryPressurePercent": 82.61,
+    "fullMemoryPressurePercent": 33.41,
+    "oomEvents": 0,
+    "hostCpuStealPercent": 0,
+    "symptom": "Parallel TypeScript compilers and database health probes stall in memory reclaim."
+  },
+  "change": {
+    "file": "package.json",
+    "before": "pnpm -r typecheck",
+    "after": "pnpm -r --workspace-concurrency=1 typecheck",
+    "sameWorkspaceScope": true,
+    "sameCompilerArgumentsAndFailureBehavior": true,
+    "workflowUnchanged": true,
+    "releaseControllersUnchanged": true,
+    "ciLimitsUnchanged": true
+  },
+  "localVerification": {
+    "passed": true,
+    "actualTypecheckProjects": [
+      "contracts",
+      "portal",
+      "backend",
+      "cms",
+      "frontend"
+    ],
+    "allFourOptimizedBuildsPassed": true,
+    "scope": "Local execution/scope proof only; actual new-head self-hosted source CI must pass before merge or staging."
+  },
+  "productionChanged": false,
+  "stagingChanged": false,
+  "indexing": false,
+  "containerFollowup": {
+    "observedAt": "2026-11-05T01:19:09.935202+00:00",
+    "priorExactHead": "97a2d2fd63daaff0214caf4e779e88bfcfbda551",
+    "priorPrVerifyJob": 126976457601,
+    "priorPrAllSubstantiveVerifyStepsPassed": true,
+    "remainingContainerBuildSustainedReclaim": true,
+    "dockerdRssKiB": 833488,
+    "compilerRssKiB": 1396424,
+    "buildParentRssKiB": 576380,
+    "change": "Each Dockerfile RUN scopes NODE_OPTIONS=--max-old-space-size=1024 to its build command only.",
+    "runtimeMemorySettingsUnchanged": true,
+    "compilerChecksStillEnabled": true,
+    "approvedCiLimitsUnchanged": true,
+    "allFourActualLocalConstrainedBuildsPassed": true,
+    "independentReview": "Source propagation and fail-closed behavior confirmed; per-process old-space cap is not an aggregate-memory guarantee and Next static prerender workers use independent heaps.",
+    "containerCiAcceptance": "Failed actual Linux Docker job126984585287 at1024MiB V8 old-space; both359 source runs cancelled. No partial run is accepted."
+  },
+  "currentContainerRemedy": {
+    "observedAt": "2026-11-05T01:35:10.548478+00:00",
+    "buildOnlyOldSpaceMiB": 1536,
+    "allFourLocalBuildsPassedAfterIncrementalTypecheckCacheRemoval": true,
+    "priorLinux1024MiBFailureRetained": true,
+    "effectiveMemoryHighBytes": 3758096384,
+    "effectiveMemoryMaxBytes": 4294967296,
+    "effectiveCpuMax": "200000 100000",
+    "effectiveSwapMaxBytes": 0,
+    "runtimeOnlyThreshold": "Same3.5GiB soft-pressure remedy documented30October; persistent provisioning remains3GiB.",
+    "runtimeApplicationMemorySettingsUnchanged": true,
+    "approvedHardLimitsAndIsolationUnchanged": true,
+    "workflowAndReleaseControllersUnchanged": true,
+    "dockerRunnerApplicationDatabaseRestarts": false,
+    "acceptance": "New exact-source push/PR CI and real deployable container builds remain mandatory."
+  }
+}

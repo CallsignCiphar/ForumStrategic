@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PageHero } from "@/components/PageParts";
+import {CMSPageHero as PageHero} from '@/components/CMSPageHero';
 
 export const metadata: Metadata = { title: "Briefing subscription", robots: { index: false, follow: false } };
 

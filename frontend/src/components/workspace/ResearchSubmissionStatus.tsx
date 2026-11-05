@@ -13,9 +13,9 @@ const EDITABLE=new Set(['draft','revisions_requested','returned_formatting','min
 const DECISIONS=new Set(['revisions_requested','returned_formatting','minor_edits','rejected','approved','awaiting_approval','closed','declined']);
 const guidance:Record<string,string>={
  draft:'Your paper is a private draft. Complete the manuscript, files and declarations before submitting it.',
- submitted:'Your manuscript has been received. The editorial team will check its scope, format and anonymisation.',
+ submitted:'Your manuscript has been received. The editorial team will check its scope, format and required files.',
  desk_review:'Your paper is in editorial screening. The manuscript is locked while the editors check it.',
- in_review:'Your paper is under anonymous peer review. The submitted manuscript remains locked.',
+ in_review:'Your paper is under peer review. Reviewer identities remain confidential and the submitted manuscript is locked.',
  editor_decision:'The reviews have been returned. The editorial team is considering the next decision.',
  revisions_requested:'Revisions requested. Read the feedback below and include a response when you resubmit. Editing is unlocked.',
  returned_formatting:'Formatting changes requested. Read the editorial note and update your manuscript or files before resubmitting.',

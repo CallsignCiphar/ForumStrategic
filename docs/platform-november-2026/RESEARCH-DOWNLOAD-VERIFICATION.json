@@ -1,0 +1,19 @@
+{
+  "observedAt": "2026-11-03T22:32:37.190Z",
+  "passed": true,
+  "authority": "Actual native reviewer download through direct anchor; independently decoded Office package and compared with authorized stored viewing/original bytes",
+  "environment": "owned local QA only",
+  "bytes": 1173,
+  "sha256": "907d0f61ceff5be49b1185f4b6bd2b746c59e78aea80eff0cfa35ab3887ab9d3",
+  "matchesSanitisedViewingCopy": true,
+  "differsFromPrivateOriginal": true,
+  "authorMetadataReplaced": true,
+  "archiveRowsUnchanged": 421,
+  "cardsFingerprintUnchanged": true,
+  "limits": [
+    "No native final reviewer legal acceptance, whole-source/CI/staging or production acceptance"
+  ],
+  "productionChanged": false,
+  "stagingChanged": false,
+  "indexing": false
+}

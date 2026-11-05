@@ -1,6 +1,6 @@
 import {pageTemplate,type LinkValue} from '@psf/site-content';
 import Link from 'next/link';
-import {PageHero} from '@/components/PageParts';
+import {CMSPageHero as PageHero} from '@/components/CMSPageHero';
 import {PageCopy} from '@/components/PageCopy';
 import {sitePage} from '@/lib/page-content';
 import {pageValues,type CopySection} from '@/lib/page-values';

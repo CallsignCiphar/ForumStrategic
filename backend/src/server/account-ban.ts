@@ -37,9 +37,11 @@ async function banPlan(tx: Tx, user: User, persist: boolean) {
   const removedSubs = [...new Map([...owned,...linkedSubs].map(s=>[s.id,s])).values()].filter(s=>s.status!=="removed_ban" && !(s.status==="published"&&s.publishedPostId&&retainedLive.has(s.publishedPostId)));
   const linked = new Set(removedPosts.map(a=>a.post.id));
   const unpublished = removedSubs.filter(s=>!s.publishedPostId||!linked.has(s.publishedPostId));
-  const counts = {published:removedPosts.filter(a=>a.post.status==="published").length,inReview:unpublished.filter(s=>["submitted","desk_review","in_review","revisions_requested","returned_formatting","minor_edits","editor_decision","awaiting_approval","approved"].includes(s.status)).length,drafts:unpublished.filter(s=>s.status==="draft").length,coauthoredLive:affected.filter(a=>!a.remove&&a.post.status==="published").length,totalRemoved:removedPosts.length+unpublished.length};
-  const fingerprint={user:user.id,version:user.statusVersion,posts:affected.map(a=>[a.post.id,a.post.version,a.post.status,a.positions,a.remove]),submissions:removedSubs.map(s=>[s.id,s.editRevision,s.status]).sort((a,b)=>String(a[0]).localeCompare(String(b[0])))};
-  return {affected,removedSubs,removedPosts,counts,impactToken:signValue("ban-impact",JSON.stringify(fingerprint))};
+  const gallery=await tx.select().from(schema.galleryPhotos).where(eq(schema.galleryPhotos.ownerId,user.id)).orderBy(schema.galleryPhotos.id);
+  const removedGallery=gallery.filter(photo=>photo.status!=='removed_ban');
+  const counts = {gallery:removedGallery.length,published:removedPosts.filter(a=>a.post.status==="published").length,inReview:unpublished.filter(s=>["submitted","desk_review","in_review","revisions_requested","returned_formatting","minor_edits","editor_decision","awaiting_approval","approved"].includes(s.status)).length,drafts:unpublished.filter(s=>s.status==="draft").length,coauthoredLive:affected.filter(a=>!a.remove&&a.post.status==="published").length,totalRemoved:removedPosts.length+unpublished.length+removedGallery.length};
+  const fingerprint={user:user.id,version:user.statusVersion,gallery:removedGallery.map(photo=>[photo.id,photo.version,photo.status,photo.active]),posts:affected.map(a=>[a.post.id,a.post.version,a.post.status,a.positions,a.remove]),submissions:removedSubs.map(s=>[s.id,s.editRevision,s.status]).sort((a,b)=>String(a[0]).localeCompare(String(b[0])))};
+  return {affected,removedSubs,removedPosts,removedGallery,counts,impactToken:signValue("ban-impact",JSON.stringify(fingerprint))};
 }
 export async function banImpact(actor:AuthUser,id:string) {
   return db.transaction(async tx=>{
@@ -73,6 +75,7 @@ export async function permanentlyRestrictAccount(tx:Tx,req:Request,actor:AuthUse
     if(item.remove)await endFeaturedForPost(tx,item.post.id);
     if(item.remove)await tx.update(schema.posts).set({status:"removed_ban",scheduledAt:null,moderationNote:input.reason,version:item.post.version+1,statusChangedBy:actor.id,statusChangedAt:now,updatedAt:now}).where(eq(schema.posts.id,item.post.id));
   }
+  for(const photo of plan.removedGallery){await tx.update(schema.galleryPhotos).set({status:'removed_ban',active:false,featuredHome:false,approvedVersion:null,version:photo.version+1,updatedAt:now}).where(eq(schema.galleryPhotos.id,photo.id));await tx.insert(schema.galleryReviews).values({photoId:photo.id,actorId:actor.id,action:'removed_ban',version:photo.version+1,note:'Removed following a permanent account restriction.'});}
   const removedIds=plan.removedSubs.map(s=>s.id);
   for(const s of plan.removedSubs){
     await tx.update(schema.submissions).set({status:"removed_ban",editRevision:s.editRevision+1,updatedAt:now}).where(eq(schema.submissions.id,s.id));
@@ -81,7 +84,7 @@ export async function permanentlyRestrictAccount(tx:Tx,req:Request,actor:AuthUse
   const open=await tx.select().from(schema.reviewAssignments).where(and(inArray(schema.reviewAssignments.status,["invited","accepted"]),or(eq(schema.reviewAssignments.reviewerId,id),removedIds.length?inArray(schema.reviewAssignments.submissionId,removedIds):undefined))).for("update");
   for(const review of open)await tx.update(schema.reviewAssignments).set({status:"cancelled",reassignmentReason:removedIds.includes(review.submissionId)?"submission_removed":"reviewer_banned"}).where(eq(schema.reviewAssignments.id,review.id));
   for(const submissionId of new Set(open.filter(r=>!removedIds.includes(r.submissionId)).map(r=>r.submissionId)))await tx.insert(schema.submissionEvents).values({submissionId,actorId:actor.id,kind:"reviewer_unavailable",note:"An assigned reviewer’s account was permanently restricted. The assignment was cancelled and needs a replacement.",visibleToAuthor:false});
-  await appendAudit(req,{actorId:actor.id,actorEmail:actor.email,action:"user.banned",targetType:"user",targetId:id,before:{status:user.status,version:user.statusVersion},after:{status:"banned",version:user.statusVersion+1,reason:input.reason,...plan.counts,removedPostIds:plan.removedPosts.map(p=>p.post.id),removedSubmissionIds:removedIds,coauthoredPostIds:plan.affected.filter(p=>!p.remove).map(p=>p.post.id),cancelledReviews:open.map(r=>r.id),notified:!!input.notify},ip:clientIp(req)},tx);
+  await appendAudit(req,{actorId:actor.id,actorEmail:actor.email,action:"user.banned",targetType:"user",targetId:id,before:{status:user.status,version:user.statusVersion},after:{status:"banned",version:user.statusVersion+1,reason:input.reason,...plan.counts,removedPostIds:plan.removedPosts.map(p=>p.post.id),removedSubmissionIds:removedIds,removedGalleryIds:plan.removedGallery.map(photo=>photo.id),coauthoredPostIds:plan.affected.filter(p=>!p.remove).map(p=>p.post.id),cancelledReviews:open.map(r=>r.id),notified:!!input.notify},ip:clientIp(req)},tx);
   let mailId:string|undefined;
   if(input.notify){const [mail]=await tx.insert(schema.emailOutbox).values({...templateFields({key:"account_status",variables:{firstName:user.name.split(" ")[0],status:"permanently restricted",reasonLine:input.reason}}),to:user.email,kind:"account_banned",subject:"Your PSF account has been permanently restricted",body:`Hello ${user.name},\n\nYour Pakistan Strategic Forum account has been permanently restricted and your signed-in sessions have ended.\n\nReason: ${input.reason}\n\nContact PSF through our website if you believe this decision was made in error.`}).returning({id:schema.emailOutbox.id});mailId=mail.id;}
   return {ok:true,version:user.statusVersion+1,...plan.counts,mailId};
@@ -93,7 +96,7 @@ export async function banAccount(req:Request,actor:AuthUser,id:string,input:z.in
     if(input.confirmEmail.trim().toLowerCase()!==user.email.toLowerCase())throw bad("Type the account’s exact email address to confirm.","confirmEmail");
     return permanentlyRestrictAccount(tx,req,current,id,{version:input.version,impactToken:input.impactToken,reason:BAN_REASONS[input.reason]+(input.note?": "+input.note:""),notify:input.notify});
   });
-  bustLive();await revalidateSite(["articles","home","topics","research","atlas","newsroom","coverage"]);
+  bustLive();await revalidateSite(["articles","home","topics","research","atlas","newsroom","coverage","gallery","authors"]);
   if(result.mailId)await deliverQueuedEmail(result.mailId);
   const {mailId:_,...safe}=result;return safe;
 }

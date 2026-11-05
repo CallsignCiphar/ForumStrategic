@@ -1,3 +1,4 @@
+import {hasRequiredReviewSlots} from "./research-review-model";
 import {notify,notifyStaff} from "./notifications";
 import {researchSettings} from "./research-settings";
 import { and,desc,eq,inArray,lt } from "drizzle-orm";
@@ -16,7 +17,7 @@ export async function researchNotice(tx:Tx,s:Submission,subject:string,message:s
 export async function completeResearchRound(tx:Tx,req:Request,actor:AuthUser|null,s:Submission){
  if(!PEER_REVIEWED.has(s.type)||s.status!=="in_review")return;
  const rows=await tx.select().from(schema.reviewAssignments).where(and(eq(schema.reviewAssignments.submissionId,s.id),eq(schema.reviewAssignments.version,s.currentVersion),inArray(schema.reviewAssignments.status,["invited","accepted","submitted"])));
- if(rows.length<MIN_RESEARCH_REVIEWS||rows.some(r=>r.status!=="submitted"||!r.recommendation))return;
+ if(!hasRequiredReviewSlots(s,rows)||rows.some(r=>r.status!=="submitted"||!r.recommendation))return;
  const status=rows.some(r=>r.recommendation==="reject")?"editor_decision":rows.some(r=>r.recommendation!=="accept")?"revisions_requested":"awaiting_approval";
  const note=status==="editor_decision"?"The completed reviews require an editorial decision.":status==="revisions_requested"?"Please revise the manuscript in response to the anonymous reviews and include a response to reviewers.":"Peer review is complete. The manuscript is awaiting independent final editorial approval.";
  await tx.update(schema.submissions).set({status,reviewedVersion:status==="awaiting_approval"?s.currentVersion:s.reviewedVersion,editRevision:s.editRevision+1,updatedAt:new Date()}).where(eq(schema.submissions.id,s.id));
@@ -32,9 +33,9 @@ export async function invitePreviousReviewers(tx:Tx,req:Request,actor:AuthUser,s
  const candidates=previous.filter(a=>a.version===version&&(["submitted","accepted"].includes(a.status)&&!a.reassignmentReason||a.status==="cancelled"&&a.reassignmentReason==="round_closed_for_revision"));
  let invited=0;
  for(const candidate of candidates){
-  const reviewer=await eligibleResearchReviewer(tx,candidate.reviewerId,s);if(!reviewer)continue;
+  const reviewer=await eligibleResearchReviewer(tx,candidate.reviewerId,s,s.currentVersion,candidate.slot);if(!reviewer)continue;
   const dueAt=new Date(Date.now()+(await researchSettings(tx)).settings.reviewDueDays*86400000);
-  const [assignment]=await tx.insert(schema.reviewAssignments).values({submissionId:s.id,reviewerId:reviewer.id,version:s.currentVersion,invitedBy:s.editorId,dueAt}).onConflictDoNothing().returning();
+  const [assignment]=await tx.insert(schema.reviewAssignments).values({submissionId:s.id,reviewerId:reviewer.id,slot:candidate.slot,version:s.currentVersion,invitedBy:s.editorId,dueAt}).onConflictDoNothing().returning();
   if(!assignment)continue;
   invited++;
   await notify(tx,{userId:reviewer.id,kind:"review_invite",template:{key:"revised_ready",variables:{refId:s.code,round:String(s.currentVersion)}},category:"reviews",title:`Revised manuscript: ${s.code}`,body:`A revised manuscript is ready. Respond to this review invitation within five days. The deadline is ${dueAt.toISOString().slice(0,10)}. Your previous review and the anonymous response are in the workspace.`,href:`/portal/reviews/${assignment.id}`,permission:"research.review",reviewId:assignment.id,dedupeKey:`invite:${assignment.id}:${assignment.createdAt.toISOString()}`});

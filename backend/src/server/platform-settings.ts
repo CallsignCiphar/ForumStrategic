@@ -1,3 +1,5 @@
+import {bustLive} from '@/lib/live';
+import {revalidateSite} from './revalidate';
 import {eq,inArray,sql} from 'drizzle-orm';
 import {z} from 'zod';
 import {db,schema} from '@/db/client';
@@ -10,15 +12,17 @@ import {ROLES} from './permissions';
 import {CONFIG_SCHEMAS,CONFIG_DEFAULTS,readConfig,inRanges,type ConfigKey,type ConfigValue} from './platform-config';
 import {geoIpStatus} from './geoip';
 import {stat} from 'node:fs/promises';
+import {consumeReauthentication} from './reauthentication';
 export const SettingChange=z.object({version:z.number().int().positive(),value:z.unknown(),reason:z.string().trim().min(20).max(1000)}).strict();
 export const BumpConsent=z.object({version:z.number().int().positive(),reason:z.string().trim().min(20).max(1000),confirm:z.literal('REPROMPT')}).strict();
 export async function requireSettingsUser(req:Request){const u=await requireUser(req,'settings.manage');if(!isSuperAdmin(u))throw forbidden();return u;}
 export async function lockedSettingsUser(tx:Parameters<Parameters<typeof db.transaction>[0]>[0],actor:AuthUser){const fresh=await lockRoleManagement(tx,actor,'settings.manage');if(!isSuperAdmin(fresh))throw forbidden();return fresh;}
-export async function settingsOverview(req:Request){await requireSettingsUser(req);const data=Object.fromEntries(await Promise.all((Object.keys(CONFIG_SCHEMAS) as ConfigKey[]).map(async key=>[key,await readConfig(key)])));const integrations=await integrationStatus(),roles=await db.select({key:schema.platformRoles.key,name:schema.platformRoles.name}).from(schema.platformRoles);await requireSettingsUser(req);return {settings:data,integrations,mfaRoles:[...roles,...ROLES.filter(k=>!roles.some(r=>r.key===k)).map(k=>({key:k,name:k.replace(/_/g,' ').replace(/\b\w/g,c=>c.toUpperCase())}))],timezone:'Asia/Karachi',currentIp:clientIp(req),fixed:{minimumIndependentReviews:2,mandatoryMfa:'Staff and peer reviewers',loginWindowMinutes:15,activityLogRetention:'Pending owner decision; no deletion',deletedContentRetention:'30-day recovery; daily purge retains removed-URL tombstones and immutable audit history'}};}
+export async function settingsOverview(req:Request){await requireSettingsUser(req);const data=Object.fromEntries(await Promise.all((Object.keys(CONFIG_SCHEMAS) as ConfigKey[]).map(async key=>[key,await readConfig(key)])));const integrations=await integrationStatus(),roles=await db.select({key:schema.platformRoles.key,name:schema.platformRoles.name}).from(schema.platformRoles);await requireSettingsUser(req);return {settings:data,integrations,mfaRoles:[...roles,...ROLES.filter(k=>!roles.some(r=>r.key===k)).map(k=>({key:k,name:k.replace(/_/g,' ').replace(/\b\w/g,c=>c.toUpperCase())}))],timezone:'Asia/Karachi',currentIp:clientIp(req),fixed:{minimumIndependentReviews:2,mandatoryMfa:'Staff and peer reviewers',loginWindowMinutes:15,activityLogRetention:'Retained indefinitely; append-only',deletedContentRetention:'Recoverable until authorised permanent deletion; removed-URL tombstones and immutable audit history remain'}};}
 export async function saveSetting(req:Request,actor:AuthUser,key:ConfigKey,input:z.infer<typeof SettingChange>){
+ if(key==='general'||(await readConfig(key)).locked)throw forbidden('These settings are locked and cannot be changed here.');
  if(key==='consent')throw bad('Use the consent-version action to request new choices.');
  const value=CONFIG_SCHEMAS[key].parse(input.value);
- return db.transaction(async tx=>{
+ const saved=await db.transaction(async tx=>{
   const fresh=await lockedSettingsUser(tx,actor);
   if(key==='security'){
    const p=value as ConfigValue<'security'>,ip=clientIp(req);
@@ -28,7 +32,9 @@ export async function saveSetting(req:Request,actor:AuthUser,key:ConfigKey,input
   }
   await tx.insert(schema.platformSettings).values({key,value:CONFIG_DEFAULTS[key]}).onConflictDoNothing();
   const [row]=await tx.select().from(schema.platformSettings).where(eq(schema.platformSettings.key,key)).for('update');
+  if(row.locked)throw forbidden('These settings are locked and cannot be changed here.');
   if(row.version!==input.version)throw conflict('These settings changed. Reload the current version before saving.');
+  if(key==='maintenance'||key==='security')await consumeReauthentication(tx,req,fresh,key==='maintenance'?'settings:maintenance':'settings:security');
   await tx.update(schema.platformSettings).set({value,version:row.version+1,updatedBy:fresh.id,updatedAt:new Date()}).where(eq(schema.platformSettings.key,key));
   if(key==='retention'){
    // A tighter policy shortens existing deadlines; a later increase never extends a stored deadline.
@@ -38,6 +44,8 @@ export async function saveSetting(req:Request,actor:AuthUser,key:ConfigKey,input
   await audit(req,fresh,key==='maintenance'?'settings.maintenance_updated':'settings.'+key+'_updated',{type:'settings',id:key},row.value,{value,reason:input.reason},tx);
   return readConfig(key,tx);
  });
+ if(key==='modules'){bustLive();await revalidateSite(['articles','home','topics','research','atlas']);}
+ return saved;
 }
 export async function bumpConsent(req:Request,actor:AuthUser,input:z.infer<typeof BumpConsent>){return db.transaction(async tx=>{const fresh=await lockedSettingsUser(tx,actor);await tx.execute(sql`select pg_advisory_xact_lock(hashtext('psf-consent-policy'))`);await tx.insert(schema.platformSettings).values({key:'consent',value:CONFIG_DEFAULTS.consent}).onConflictDoNothing();const row=await readConfig('consent',tx);const [locked]=await tx.select().from(schema.platformSettings).where(eq(schema.platformSettings.key,'consent')).for('update');if(locked.version!==input.version)throw conflict('The cookie policy version changed. Reload before requesting new choices.');const revision=row.value.revision+1,value={revision,version:CONFIG_DEFAULTS.consent.version+'.'+revision};await tx.update(schema.platformSettings).set({value,version:locked.version+1,updatedBy:fresh.id,updatedAt:new Date()}).where(eq(schema.platformSettings.key,'consent'));await audit(req,fresh,'settings.cookie_version_bumped',{type:'settings',id:'consent'},locked.value,{...value,reason:input.reason},tx);return readConfig('consent',tx);});}
 async function modifiedAt(file:string|undefined){if(!file)return null;try{const info=await stat(file);return info.isFile()?info.mtime.toISOString():null;}catch{return null;}}

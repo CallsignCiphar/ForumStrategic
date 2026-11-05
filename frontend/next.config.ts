@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import {CARD_VERIFICATION_FONTS} from "./src/lib/card-verification-fonts";
 
 import {imageApiOrigins} from '../shared/image-sources';
 const apiOrigins=imageApiOrigins().map(origin=>new URL(origin));
@@ -43,6 +44,7 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
+      ...CARD_VERIFICATION_FONTS.map(source=>({source,headers:[{key:"Cache-Control",value:"public, max-age=31536000, immutable"}]})),
       {
         source: "/:path*",
         headers: [

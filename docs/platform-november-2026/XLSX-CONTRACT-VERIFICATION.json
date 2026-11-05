@@ -1,0 +1,7 @@
+{
+  "observedAt": "2026-11-03T13:43:45.448Z",
+  "passed": true,
+  "checks": 25,
+  "scope": "Fixed OOXML ZIP contract, explicit inline strings, XML/Unicode safety, bounded rows/columns/bytes, no formulas/macros/external relationships",
+  "externalNetwork": false
+}

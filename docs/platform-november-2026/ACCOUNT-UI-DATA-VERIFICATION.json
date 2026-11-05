@@ -1,0 +1,11 @@
+{
+  "observedAt": "2026-11-04T05:43:53.671Z",
+  "passed": true,
+  "authority": "Independent local PostgreSQL fingerprint comparison before/after read-only native account and cancel-dialog checks",
+  "archiveRows": 421,
+  "archiveCardsGlobeModulesUnchanged": true,
+  "existingAccountPasswordMfaRolesAndTrustedDeviceRowsUnchanged": true,
+  "scope": "No native new password, recovery generation, MFA reset, trust revocation, export or deactivation was submitted; active session timestamps are normal browsing activity and are not claimed unchanged",
+  "productionChanged": false,
+  "stagingChanged": false
+}

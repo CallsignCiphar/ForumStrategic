@@ -1,0 +1,765 @@
+{
+  "observedAt": "2026-11-04T09:18:06.554Z",
+  "passed": true,
+  "status": "partial-local-scoped",
+  "authority": "Actual optimized local pages and existing QA account through normal password/MFA/session-bound CMS preview; no mocked browser events, new password, trust credential, CAPTCHA solution, binding declaration or publication",
+  "checkpoints": [
+    {
+      "checkpoint": "editorial-desktop-frame",
+      "width": 1440,
+      "heroWidth": 1215.99,
+      "heroLeft": 112,
+      "bodyWidth": 794.66,
+      "bodyLeft": 428,
+      "horizontalOverflow": false,
+      "updatedIcon": true,
+      "disabledResearchRelatedLink": false,
+      "screenshot": "policy-local-editorial-1440.jpg",
+      "at": "2026-11-04T08:49:26.682Z"
+    },
+    {
+      "at": "2026-11-04T09:00:04.122Z",
+      "name": "Phone contents and labelled table",
+      "width": 375,
+      "source": "real keyboard Enter and real Formats link",
+      "scope": [
+        "48px summary and links",
+        "section anchor clears sticky header",
+        "single343px reading track",
+        "table names exclude duplicated visual column label"
+      ],
+      "screenshot": "policy-table-375.jpg"
+    },
+    {
+      "at": "2026-11-04T09:00:37.701Z",
+      "name": "Responsive policy reader",
+      "asideMode": "static",
+      "body": {
+        "bottom": 8646.328125,
+        "height": 8029.9921875,
+        "left": 16,
+        "right": 304,
+        "top": 616.3359375,
+        "width": 288,
+        "x": 16,
+        "y": 616.3359375
+      },
+      "grid": "288px",
+      "h1": "32px",
+      "hero": {
+        "bottom": 464.3359375,
+        "height": 347.3359375,
+        "left": 0,
+        "right": 320,
+        "top": 117,
+        "width": 320,
+        "x": 0,
+        "y": 117
+      },
+      "overflow": false,
+      "width": 320,
+      "screenshot": "policy-local-editorial-320.jpg"
+    },
+    {
+      "at": "2026-11-04T09:00:37.737Z",
+      "name": "Responsive policy reader",
+      "asideMode": "static",
+      "body": {
+        "bottom": 4847.59375,
+        "height": 4217.484375,
+        "left": 24,
+        "right": 744,
+        "top": 630.109375,
+        "width": 720,
+        "x": 24,
+        "y": 630.109375
+      },
+      "grid": "720px",
+      "h1": "44px",
+      "hero": {
+        "bottom": 478.109375,
+        "height": 333.109375,
+        "left": 24,
+        "right": 744,
+        "top": 145,
+        "width": 720,
+        "x": 24,
+        "y": 145
+      },
+      "overflow": false,
+      "width": 768,
+      "screenshot": "policy-local-editorial-768.jpg"
+    },
+    {
+      "at": "2026-11-04T09:00:37.788Z",
+      "name": "Responsive policy reader",
+      "asideMode": "sticky",
+      "body": {
+        "bottom": 4764.59375,
+        "height": 4246.484375,
+        "left": 284,
+        "right": 992,
+        "top": 518.109375,
+        "width": 708,
+        "x": 284,
+        "y": 518.109375
+      },
+      "grid": "36px 36px 36px 36px 36px 36px 36px 36px 36px 36px 36px 36px",
+      "h1": "44px",
+      "hero": {
+        "bottom": 478.109375,
+        "height": 333.109375,
+        "left": 32,
+        "right": 992,
+        "top": 145,
+        "width": 960,
+        "x": 32,
+        "y": 145
+      },
+      "overflow": false,
+      "width": 1024,
+      "screenshot": "policy-local-editorial-1024.jpg"
+    },
+    {
+      "at": "2026-11-04T09:00:37.829Z",
+      "name": "Responsive policy reader",
+      "asideMode": "sticky",
+      "body": {
+        "bottom": 4446.59375,
+        "height": 3928.484375,
+        "left": 348,
+        "right": 1142.6640625,
+        "top": 518.109375,
+        "width": 794.6640625,
+        "x": 348,
+        "y": 518.109375
+      },
+      "grid": "57.3281px 57.3281px 57.3281px 57.3281px 57.3281px 57.3281px 57.3281px 57.3281px 57.3281px 57.3281px 57.3281px 57.3281px",
+      "h1": "44px",
+      "hero": {
+        "bottom": 478.109375,
+        "height": 333.109375,
+        "left": 32,
+        "right": 1247.9921875,
+        "top": 145,
+        "width": 1215.9921875,
+        "x": 32,
+        "y": 145
+      },
+      "overflow": false,
+      "width": 1280,
+      "screenshot": "policy-local-editorial-1280.jpg"
+    },
+    {
+      "at": "2026-11-04T09:00:37.872Z",
+      "name": "Responsive policy reader",
+      "asideMode": "sticky",
+      "body": {
+        "bottom": 4446.59375,
+        "height": 3928.484375,
+        "left": 668,
+        "right": 1462.6640625,
+        "top": 518.109375,
+        "width": 794.6640625,
+        "x": 668,
+        "y": 518.109375
+      },
+      "grid": "57.3281px 57.3281px 57.3281px 57.3281px 57.3281px 57.3281px 57.3281px 57.3281px 57.3281px 57.3281px 57.3281px 57.3281px",
+      "h1": "44px",
+      "hero": {
+        "bottom": 478.109375,
+        "height": 333.109375,
+        "left": 352,
+        "right": 1567.9921875,
+        "top": 145,
+        "width": 1215.9921875,
+        "x": 352,
+        "y": 145
+      },
+      "overflow": false,
+      "width": 1920,
+      "screenshot": "policy-local-editorial-1920.jpg"
+    },
+    {
+      "at": "2026-11-04T09:02:26.746Z",
+      "name": "Reading text preference",
+      "width": 1280,
+      "result": "Real A+ changes policy body20→23px (1.15); Default restores20px; no overflow"
+    },
+    {
+      "at": "2026-11-04T09:03:39.374Z",
+      "name": "Cookie policy native preference dialog",
+      "width": 375,
+      "result": "Opens with Essential on and optional categories off; both Tab wrap directions and Escape/trigger return work; choices unchanged",
+      "screenshot": "policy-cookie-settings-375.jpg"
+    },
+    {
+      "at": "2026-11-04T09:05:25.610Z",
+      "name": "Authorized saved-draft policy artwork",
+      "width": 375,
+      "result": "Real normal-MFA CMS preview, existing2400x1200 public image read-only; one loaded image fills header; white copy and contrast overlay; unchanged actual privacy dates/content; no publication",
+      "screenshot": "policy-art-preview-375.jpg"
+    },
+    {
+      "at": "2026-11-04T09:07:09.420Z",
+      "name": "Authorized saved-draft policy artwork",
+      "width": 1440,
+      "result": "Hero/image rectangles match1216px, art is contained before contents/reading card; current source copy preserved and no overflow; no publication",
+      "screenshot": "policy-art-preview-1440.jpg"
+    },
+    {
+      "at": "2026-11-04T09:07:59.082Z",
+      "name": "Preview permission after logout",
+      "width": 1440,
+      "result": "Same actual saved-draft URL refuses anonymous access after normal Sign out; no draft content"
+    },
+    {
+      "at": "2026-11-04T09:09:08.411Z",
+      "name": "Retained copyright request",
+      "width": 375,
+      "result": "Real Takedown request contents link reaches#message; current required fields and48px text controls retained; local CAPTCHA unavailable fails closed; no declaration accepted or request sent",
+      "screenshot": "policy-copyright-form-375.jpg",
+      "presentationScope": "Before removal of duplicate inner-card padding; anchor/field/challenge checks remain valid. Final spacing has a separate checkpoint."
+    },
+    {
+      "at": "2026-11-04T09:15:34.551Z",
+      "name": "Final takedown form width",
+      "width": 375,
+      "result": "Duplicate inner card removed; fields303px within343px reader,48px inputs; no overflow or declaration submission",
+      "screenshot": "policy-copyright-form-375-final.jpg"
+    },
+    {
+      "at": "2026-11-04T09:15:34.977Z",
+      "name": "Actual policy route phone",
+      "bodyWidth": 343,
+      "brokenAnchors": 0,
+      "hero": {
+        "bottom": 437.140625,
+        "height": 320.140625,
+        "left": 0,
+        "right": 375,
+        "top": 117,
+        "width": 375,
+        "x": 0,
+        "y": 117
+      },
+      "overflow": false,
+      "path": "/privacy",
+      "title": "Privacy Policy",
+      "width": 375,
+      "screenshot": "policy-privacy-375-final.jpg"
+    },
+    {
+      "at": "2026-11-04T09:15:35.123Z",
+      "name": "Actual policy route phone",
+      "bodyWidth": 343,
+      "brokenAnchors": 0,
+      "hero": {
+        "bottom": 437.140625,
+        "height": 320.140625,
+        "left": 0,
+        "right": 375,
+        "top": 117,
+        "width": 375,
+        "x": 0,
+        "y": 117
+      },
+      "overflow": false,
+      "path": "/cookies",
+      "title": "Cookie Policy",
+      "width": 375,
+      "screenshot": "policy-cookies-375-final.jpg"
+    },
+    {
+      "at": "2026-11-04T09:15:35.275Z",
+      "name": "Actual policy route phone",
+      "bodyWidth": 343,
+      "brokenAnchors": 0,
+      "hero": {
+        "bottom": 437.140625,
+        "height": 320.140625,
+        "left": 0,
+        "right": 375,
+        "top": 117,
+        "width": 375,
+        "x": 0,
+        "y": 117
+      },
+      "overflow": false,
+      "path": "/terms",
+      "title": "Terms of Use",
+      "width": 375,
+      "screenshot": "policy-terms-375-final.jpg"
+    },
+    {
+      "at": "2026-11-04T09:15:35.402Z",
+      "name": "Actual policy route phone",
+      "bodyWidth": 343,
+      "brokenAnchors": 0,
+      "hero": {
+        "bottom": 437.140625,
+        "height": 320.140625,
+        "left": 0,
+        "right": 375,
+        "top": 117,
+        "width": 375,
+        "x": 0,
+        "y": 117
+      },
+      "overflow": false,
+      "path": "/disclaimer",
+      "title": "Disclaimer",
+      "width": 375,
+      "screenshot": "policy-disclaimer-375-final.jpg"
+    },
+    {
+      "at": "2026-11-04T09:15:35.551Z",
+      "name": "Actual policy route phone",
+      "bodyWidth": 343,
+      "brokenAnchors": 0,
+      "hero": {
+        "bottom": 471.6953125,
+        "height": 354.6953125,
+        "left": 0,
+        "right": 375,
+        "top": 117,
+        "width": 375,
+        "x": 0,
+        "y": 117
+      },
+      "overflow": false,
+      "path": "/copyright",
+      "title": "Copyright & Takedown",
+      "width": 375,
+      "screenshot": "policy-copyright-375-final.jpg"
+    },
+    {
+      "at": "2026-11-04T09:15:35.702Z",
+      "name": "Actual policy route phone",
+      "bodyWidth": 343,
+      "brokenAnchors": 0,
+      "hero": {
+        "bottom": 471.6953125,
+        "height": 354.6953125,
+        "left": 0,
+        "right": 375,
+        "top": 117,
+        "width": 375,
+        "x": 0,
+        "y": 117
+      },
+      "overflow": false,
+      "path": "/contributor-agreement",
+      "title": "Contributor Agreement",
+      "width": 375,
+      "screenshot": "policy-contributor-agreement-375-final.jpg"
+    },
+    {
+      "at": "2026-11-04T09:15:35.872Z",
+      "name": "Actual policy route phone",
+      "bodyWidth": 343,
+      "brokenAnchors": 0,
+      "hero": {
+        "bottom": 464.3359375,
+        "height": 347.3359375,
+        "left": 0,
+        "right": 375,
+        "top": 117,
+        "width": 375,
+        "x": 0,
+        "y": 117
+      },
+      "overflow": false,
+      "path": "/editorial-policy",
+      "title": "Editorial Policy",
+      "width": 375,
+      "screenshot": "policy-editorial-policy-375-final.jpg"
+    },
+    {
+      "at": "2026-11-04T09:15:35.995Z",
+      "name": "Actual policy route phone",
+      "bodyWidth": 343,
+      "brokenAnchors": 0,
+      "hero": {
+        "bottom": 409.9453125,
+        "height": 292.9453125,
+        "left": 0,
+        "right": 375,
+        "top": 117,
+        "width": 375,
+        "x": 0,
+        "y": 117
+      },
+      "overflow": false,
+      "path": "/corrections-policy",
+      "title": "Corrections",
+      "width": 375,
+      "screenshot": "policy-corrections-policy-375-final.jpg"
+    },
+    {
+      "at": "2026-11-04T09:16:57.874Z",
+      "name": "Long privacy table reflow",
+      "width": 320,
+      "result": "Actual multi-column policy tables reflow into248px named cards inside288px reader; no document overflow, existing data retained",
+      "screenshot": "policy-privacy-table-320.jpg"
+    },
+    {
+      "at": "2026-11-04T09:18:05.351Z",
+      "name": "Actual policy route desktop",
+      "bodyWidth": 794.6640625,
+      "heroWidth": 1215.9921875,
+      "overflow": false,
+      "path": "/privacy",
+      "title": "Privacy Policy",
+      "width": 1440,
+      "screenshot": "policy-privacy-1440-final.jpg"
+    },
+    {
+      "at": "2026-11-04T09:18:05.518Z",
+      "name": "Actual policy route desktop",
+      "bodyWidth": 794.6640625,
+      "heroWidth": 1215.9921875,
+      "overflow": false,
+      "path": "/cookies",
+      "title": "Cookie Policy",
+      "width": 1440,
+      "screenshot": "policy-cookies-1440-final.jpg"
+    },
+    {
+      "at": "2026-11-04T09:18:05.698Z",
+      "name": "Actual policy route desktop",
+      "bodyWidth": 794.6640625,
+      "heroWidth": 1215.9921875,
+      "overflow": false,
+      "path": "/terms",
+      "title": "Terms of Use",
+      "width": 1440,
+      "screenshot": "policy-terms-1440-final.jpg"
+    },
+    {
+      "at": "2026-11-04T09:18:05.868Z",
+      "name": "Actual policy route desktop",
+      "bodyWidth": 794.6640625,
+      "heroWidth": 1215.9921875,
+      "overflow": false,
+      "path": "/disclaimer",
+      "title": "Disclaimer",
+      "width": 1440,
+      "screenshot": "policy-disclaimer-1440-final.jpg"
+    },
+    {
+      "at": "2026-11-04T09:18:06.039Z",
+      "name": "Actual policy route desktop",
+      "bodyWidth": 794.6640625,
+      "heroWidth": 1215.9921875,
+      "overflow": false,
+      "path": "/copyright",
+      "title": "Copyright & Takedown",
+      "width": 1440,
+      "screenshot": "policy-copyright-1440-final.jpg"
+    },
+    {
+      "at": "2026-11-04T09:18:06.209Z",
+      "name": "Actual policy route desktop",
+      "bodyWidth": 794.6640625,
+      "heroWidth": 1215.9921875,
+      "overflow": false,
+      "path": "/contributor-agreement",
+      "title": "Contributor Agreement",
+      "width": 1440,
+      "screenshot": "policy-contributor-agreement-1440-final.jpg"
+    },
+    {
+      "at": "2026-11-04T09:18:06.377Z",
+      "name": "Actual policy route desktop",
+      "bodyWidth": 794.6640625,
+      "heroWidth": 1215.9921875,
+      "overflow": false,
+      "path": "/editorial-policy",
+      "title": "Editorial Policy",
+      "width": 1440,
+      "screenshot": "policy-editorial-policy-1440-final.jpg"
+    },
+    {
+      "at": "2026-11-04T09:18:06.551Z",
+      "name": "Actual policy route desktop",
+      "bodyWidth": 794.6640625,
+      "heroWidth": 1215.9921875,
+      "overflow": false,
+      "path": "/corrections-policy",
+      "title": "Corrections",
+      "width": 1440,
+      "screenshot": "policy-corrections-policy-1440-final.jpg"
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "policy-local-editorial-1440.jpg",
+      "width": 1440,
+      "height": 1000,
+      "sha256": "5b36d1d5022adace67e98ea1bb6698438e643d6d943094d58e77314158f6330c",
+      "capturedAt": "2026-11-04T08:49:26.682Z",
+      "private": true
+    },
+    {
+      "file": "policy-table-375.jpg",
+      "width": 375,
+      "height": 844,
+      "sha256": "7a77d81558f2dc4a2683cb759579335705a5940b752326866ba3363d2842536f",
+      "capturedAt": "2026-11-04T09:00:04.123Z",
+      "private": true
+    },
+    {
+      "file": "policy-local-editorial-320.jpg",
+      "width": 320,
+      "height": 900,
+      "sha256": "02c93a0abab55596ab24afefbaa44cb347d9ecea1e20bb2246c52c2bbc979ae3",
+      "capturedAt": "2026-11-04T09:00:37.701Z",
+      "private": true
+    },
+    {
+      "file": "policy-local-editorial-768.jpg",
+      "width": 768,
+      "height": 900,
+      "sha256": "27b8a62f6b07e3613268e99bf68ecc73d307a086e8b557b24f8563b9b0e37b3f",
+      "capturedAt": "2026-11-04T09:00:37.737Z",
+      "private": true
+    },
+    {
+      "file": "policy-local-editorial-1024.jpg",
+      "width": 1024,
+      "height": 900,
+      "sha256": "8313de7df8057d4a1541d5d41598ba2ce6cbb4e94c7b298dce1cc56d7aff0121",
+      "capturedAt": "2026-11-04T09:01:33.809Z",
+      "private": true
+    },
+    {
+      "file": "policy-local-editorial-1280.jpg",
+      "width": 1280,
+      "height": 900,
+      "sha256": "d2b85950e78339074e25882cac8c096234cdddf885fcd7747dbb907dde92824d",
+      "capturedAt": "2026-11-04T09:02:26.190Z",
+      "private": true
+    },
+    {
+      "file": "policy-local-editorial-1920.jpg",
+      "width": 1920,
+      "height": 900,
+      "sha256": "d3b9e8972af760ba4c8eb06d223deb84186fa9a21c97abf1b88cc894ee83f56d",
+      "capturedAt": "2026-11-04T09:00:37.872Z",
+      "private": true
+    },
+    {
+      "file": "policy-cookie-settings-375.jpg",
+      "width": 375,
+      "height": 844,
+      "sha256": "66b59f11af0626e9b8a4ff5bf2474527be959f6ba16710d393cc9f5dc444ba5c",
+      "capturedAt": "2026-11-04T09:03:39.331Z",
+      "private": true
+    },
+    {
+      "file": "policy-art-preview-375.jpg",
+      "width": 375,
+      "height": 844,
+      "sha256": "445a9eca1b6a269c1c170b9ee94af5bb573bd13f44fa5ce9f0f79703749d3b07",
+      "capturedAt": "2026-11-04T09:05:25.611Z",
+      "private": true
+    },
+    {
+      "file": "policy-art-preview-1440.jpg",
+      "width": 1440,
+      "height": 900,
+      "sha256": "cdc0228c5cb90d89310bcc247323ce2ebedd8db3ecf93afb66f967637292d3f7",
+      "capturedAt": "2026-11-04T09:07:09.420Z",
+      "private": true
+    },
+    {
+      "file": "policy-copyright-form-375.jpg",
+      "width": 375,
+      "height": 844,
+      "sha256": "2844a9b51dbb3a0eb22fa93a0df340d50a856e62fce9f64760588ddd5af39bdd",
+      "capturedAt": "2026-11-04T09:09:08.412Z",
+      "private": true
+    },
+    {
+      "file": "policy-copyright-form-375-final.jpg",
+      "width": 375,
+      "height": 844,
+      "sha256": "4dee9a826a1081554ef34757ec60b5f1a2cffd74b14498dd88533efbd66fc76a",
+      "capturedAt": "2026-11-04T09:15:34.551Z",
+      "private": true
+    },
+    {
+      "file": "policy-privacy-375-final.jpg",
+      "width": 375,
+      "height": 844,
+      "sha256": "f8886e0092f4973ee7b75b14cc4cbfbf3c6ef89ba344979c3167bf9e85451077",
+      "capturedAt": "2026-11-04T09:15:34.977Z",
+      "private": true
+    },
+    {
+      "file": "policy-cookies-375-final.jpg",
+      "width": 375,
+      "height": 844,
+      "sha256": "b38306275e2e5438cb612990aaff40ae766a7761831b8022437f6261c4a73183",
+      "capturedAt": "2026-11-04T09:15:35.123Z",
+      "private": true
+    },
+    {
+      "file": "policy-terms-375-final.jpg",
+      "width": 375,
+      "height": 844,
+      "sha256": "1dc649c6150a2b295e76e1a73fb7b0cb0f36fb14af6e413d4238f171cf10269d",
+      "capturedAt": "2026-11-04T09:15:35.275Z",
+      "private": true
+    },
+    {
+      "file": "policy-disclaimer-375-final.jpg",
+      "width": 375,
+      "height": 844,
+      "sha256": "8d3719461500109c69cb860b25550bcf566bd6127d371a38f08c1a14a760cbe4",
+      "capturedAt": "2026-11-04T09:15:35.403Z",
+      "private": true
+    },
+    {
+      "file": "policy-copyright-375-final.jpg",
+      "width": 375,
+      "height": 844,
+      "sha256": "5a9c792bcb23df8408f30aea998d5d1a258b7d5ed284bb2d889344424bf50272",
+      "capturedAt": "2026-11-04T09:15:35.551Z",
+      "private": true
+    },
+    {
+      "file": "policy-contributor-agreement-375-final.jpg",
+      "width": 375,
+      "height": 844,
+      "sha256": "a1d6490c4fc89e988095c323dcc1ecb79550d1fd66e617903f24202ade5330eb",
+      "capturedAt": "2026-11-04T09:15:35.702Z",
+      "private": true
+    },
+    {
+      "file": "policy-editorial-policy-375-final.jpg",
+      "width": 375,
+      "height": 844,
+      "sha256": "a0ada91ccbe1018abdf305d3e886d8d1678607826fe9f83c0efe5ffdd38ac835",
+      "capturedAt": "2026-11-04T09:15:35.873Z",
+      "private": true
+    },
+    {
+      "file": "policy-corrections-policy-375-final.jpg",
+      "width": 375,
+      "height": 844,
+      "sha256": "592e018ec916595228b79e31ee7e8f7e3bfd4e29973dad70074c5db71561728a",
+      "capturedAt": "2026-11-04T09:15:35.995Z",
+      "private": true
+    },
+    {
+      "file": "policy-privacy-table-320.jpg",
+      "width": 320,
+      "height": 844,
+      "sha256": "75eaaa9e7a25b94a9a451e982627972b4fb1a06d821138039d39bca430bfc142",
+      "capturedAt": "2026-11-04T09:16:57.874Z",
+      "private": true
+    },
+    {
+      "file": "policy-privacy-1440-final.jpg",
+      "width": 1440,
+      "height": 900,
+      "sha256": "76d36783f3e0987e58c587994d2bd919758f3a5604935505e1e1d3bf92780a1a",
+      "capturedAt": "2026-11-04T09:18:05.352Z",
+      "private": true
+    },
+    {
+      "file": "policy-cookies-1440-final.jpg",
+      "width": 1440,
+      "height": 900,
+      "sha256": "5c6873d777f6ed5064535e8f71ed2abe091da85c6ad394cfd35e005106924d09",
+      "capturedAt": "2026-11-04T09:18:05.518Z",
+      "private": true
+    },
+    {
+      "file": "policy-terms-1440-final.jpg",
+      "width": 1440,
+      "height": 900,
+      "sha256": "51900779436c53224552f9b6eff51745e8301ea86ae1a2dfe595a486adf159a5",
+      "capturedAt": "2026-11-04T09:18:05.698Z",
+      "private": true
+    },
+    {
+      "file": "policy-disclaimer-1440-final.jpg",
+      "width": 1440,
+      "height": 900,
+      "sha256": "77f5243a316db76b7a3ec8f8dd479f503f15a430651ee6e2843de7982aeb2b43",
+      "capturedAt": "2026-11-04T09:18:05.869Z",
+      "private": true
+    },
+    {
+      "file": "policy-copyright-1440-final.jpg",
+      "width": 1440,
+      "height": 900,
+      "sha256": "cd4a9b20892dc7eef0be05e40ef4d968a597a808130d374758563d8a5126e773",
+      "capturedAt": "2026-11-04T09:18:06.039Z",
+      "private": true
+    },
+    {
+      "file": "policy-contributor-agreement-1440-final.jpg",
+      "width": 1440,
+      "height": 900,
+      "sha256": "258b060339ae2184e6158d1eccfa8cb715c3bd6f96f63e54bdf4490cdc820a52",
+      "capturedAt": "2026-11-04T09:18:06.210Z",
+      "private": true
+    },
+    {
+      "file": "policy-editorial-policy-1440-final.jpg",
+      "width": 1440,
+      "height": 900,
+      "sha256": "a9e77f7e6d774d2a0123a341d487b2c4bf570c987a18570ed7043798252f41a4",
+      "capturedAt": "2026-11-04T09:18:06.377Z",
+      "private": true
+    },
+    {
+      "file": "policy-corrections-policy-1440-final.jpg",
+      "width": 1440,
+      "height": 900,
+      "sha256": "34376db614e534707fb9af9fd8acd3c6f2ef692afea3e66b3f3676626bd6f45b",
+      "capturedAt": "2026-11-04T09:18:06.552Z",
+      "private": true
+    }
+  ],
+  "source": {
+    "reference": "https://psf-prototype.vercel.app/policies/editorial",
+    "comparisonWidths": [
+      375,
+      1440
+    ],
+    "pinnedSuppliedCode": "b7aae12a/16142e7",
+    "scope": "Common document layout and actual eight policy routes; approved content/dates retained instead of illustrative source legal promises."
+  },
+  "privacy": {
+    "screenshotsShared": false,
+    "newTracking": false
+  },
+  "consoleErrors": [],
+  "artPreview": {
+    "draftOnly": true,
+    "previouslyAbsentRegistry": true,
+    "existingPublicImageReadOnly": true,
+    "newUploads": 0,
+    "backup": {
+      "file": "before-nov-policy-art-1793782995573.dump",
+      "bytes": 1765073,
+      "sha256": "fd4017dea074a8a6bab240a3b82cefa1898fc89e865a0fb9b67a016dabed73f2",
+      "catalogueValidated": true
+    },
+    "cleaned": true,
+    "publishedBuiltInsChanged": 0
+  },
+  "limits": [
+    "Only common editorial reference visuals and supplied code were compared; no claim of per-frame Figma or every source variant acceptance.",
+    "Cookie native optional choices stayed off. Takedown remains fail-closed with local Turnstile unconfigured; no legal declaration or request was submitted.",
+    "Real assistive technology, Safari/physical-device/print, peer-review module-on, complete role/provider/current-source CI and isolated staging acceptance remain separate."
+  ],
+  "indexing": false,
+  "productionChanged": false,
+  "stagingChanged": false
+}

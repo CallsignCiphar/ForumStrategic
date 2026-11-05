@@ -1,0 +1,1 @@
+import {api} from '@/server/route';import {ok,body} from '@/server/http';import {pageLifecycle,PageLifecycle} from '@/server/page-content';export const POST=api<{key:string}>(async(req,{params})=>ok(await pageLifecycle(req,params.key,await body(req,PageLifecycle))));

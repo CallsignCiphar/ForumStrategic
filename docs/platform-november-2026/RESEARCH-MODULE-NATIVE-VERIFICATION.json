@@ -1,0 +1,77 @@
+{
+  "observedAt": "2026-11-04T02:03:09.639602+00:00",
+  "passed": true,
+  "environment": "owned isolated optimized local QA only",
+  "productionChanged": false,
+  "stagingChanged": false,
+  "indexing": false,
+  "authority": "Actual owner UI, existing disposable login/MFA, two real audited writes, public route reads and exact state restoration",
+  "verified": [
+    "Admin Research remains available while disabled; navigation says Research papers (off)",
+    "Fresh protected settings read before confirmation; blank/short reasons disable submission",
+    "Cancel returns focus to Switch on; keyboard wraps between live modal controls",
+    "Actual Switch on updates state/navigation; public research200 with noindex",
+    "Actual Switch off restores state/off label; public research404 with noindex",
+    "Both actual audit rows retain reasons; original default-off setting restored exactly",
+    "375/768/1440 page samples have no document overflow;375px actions48px high",
+    "320x568 confirmation measures296x544 with footer bottom555px;359px body scrolls534px content",
+    "Original archive/card/globe fingerprints unchanged"
+  ],
+  "screens": [
+    {
+      "file": "admin-research-module-off-1440.jpg",
+      "mimeType": "image/jpeg",
+      "width": 1440,
+      "height": 1000,
+      "sha256": "7c996d219a7e5c215d1e005e868e7f9695d65d9932129c1a408cf90a8af8009e"
+    },
+    {
+      "file": "admin-research-module-off-375.jpg",
+      "mimeType": "image/jpeg",
+      "width": 375,
+      "height": 844,
+      "sha256": "0b96c0fca9c6025da5524633a87df740f9d6705887543d734cfab77a9230e05e"
+    },
+    {
+      "file": "admin-research-module-on-768.jpg",
+      "mimeType": "image/jpeg",
+      "width": 768,
+      "height": 1024,
+      "sha256": "b714158df024710b488996e2bbe43ff3c426cd70b0b34439909719e3be4f2e88"
+    },
+    {
+      "file": "admin-research-module-confirm-375.jpg",
+      "mimeType": "image/jpeg",
+      "width": 375,
+      "height": 844,
+      "sha256": "ef711dffe6e07833e1e4bb4645ce9ae9971f25a513ebc4c8c0882a381e9bed79"
+    },
+    {
+      "file": "admin-research-module-confirm-320.jpg",
+      "mimeType": "image/jpeg",
+      "width": 320,
+      "height": 568,
+      "sha256": "5402714c935fa5e16f63c002cf0b754971a7622d40df74704e8eb96520bf21ee"
+    }
+  ],
+  "limits": [
+    "Owner module control states only; complete queue/item/reviewer/source/role/assistive/performance variants remain separate.",
+    "Companion API receipt records51 authorization/concurrency/revocation/preservation checks. No new permission or role is granted."
+  ],
+  "apiFollowUp": {
+    "receipt": "RESEARCH-MODULE-API-VERIFICATION.json",
+    "checks": 51,
+    "scope": "Additional own-readership publication/legacy-format guards and correct legacy research family link"
+  },
+  "accessibleReasonFollowUp": {
+    "observedAt": "2026-11-04T02:41:57.228561+00:00",
+    "label": "Reason for this change",
+    "helpIsSeparateDescription": true,
+    "shortPhoneDialog": {
+      "width": 296,
+      "height": 544,
+      "footerBottom": 555
+    },
+    "cancelRestoresTrigger": true
+  }
+}

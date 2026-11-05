@@ -1,0 +1,12 @@
+{
+  "observedAt": "2026-11-03T23:02:08.270Z",
+  "passed": true,
+  "checks": 53,
+  "scope": "Code-managed optional analytics document contract, public-path allowlist, no query/fragment/private routes, bounded lifetime, denied advertising flags and nonce-safe metadata",
+  "externalNetwork": false,
+  "limits": [
+    "Real Google property collection, withdrawal browser/network acceptance and provider configuration remain separate checks."
+  ],
+  "productionChanged": false,
+  "stagingChanged": false
+}

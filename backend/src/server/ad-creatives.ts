@@ -2,7 +2,7 @@ import {randomUUID,createHash} from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
-import {and,eq,sql} from "drizzle-orm";
+import {and,asc,eq,inArray,isNotNull,sql} from "drizzle-orm";
 import {z} from "zod";
 import {db,schema} from "@/db/client";
 import {adSlot,topicAdvertisingApproved} from "./ads-registry";
@@ -50,16 +50,37 @@ export async function uploadAdCreative(req:Request,user:AuthUser){
 export async function adCreativeFile(req:Request,id:string,user?:AuthUser){
  return db.transaction(async tx=>{
   if(user)await lockRoleManagement(tx,user,'ads.view');
-  const [creative]=await tx.select().from(schema.adCreatives).where(eq(schema.adCreatives.id,id));if(!creative)throw notFound();
-  if(!user){if(creative.slotKey==='topic_banner'&&!topicAdvertisingApproved())throw notFound();const result=await tx.execute(sql`select 1 from ad_placement_slides s join ad_placements p on p.id=s.placement_id join ad_campaigns c on c.id=p.campaign_id join ad_slots a on a.key=p.slot_key where (s.desktop_id=${id}::uuid or s.mobile_id=${id}::uuid) and s.removed_at is null and p.removed_at is null and c.state='active' and a.active=true and p.starts_at<=now() and p.ends_at>now() limit 1`);if(!result.rowCount)throw notFound();}
+  const [creative]=await tx.select().from(schema.adCreatives).where(eq(schema.adCreatives.id,id));if(!creative||creative.deletedAt)throw notFound();
+  if(!user){if(creative.slotKey==='topic_banner'&&!topicAdvertisingApproved())throw notFound();const result=await tx.execute(sql`select 1 from ad_placement_slides s join ad_placements p on p.id=s.placement_id join ad_campaigns c on c.id=p.campaign_id join ad_slots a on a.key=p.slot_key where (s.desktop_id=${id}::uuid or s.mobile_id=${id}::uuid) and s.removed_at is null and p.removed_at is null and (p.topic_scope='all' or ${topicAdvertisingApproved('selected')}) and c.state='active' and c.deleted_at is null and c.purged_at is null and a.active=true and p.starts_at<=now() and p.ends_at>now() limit 1`);if(!result.rowCount)throw notFound();}
   let data=await fs.readFile(path.join(MEDIA_DIR,creative.storageKey)).catch(()=>null);if(!data)throw notFound();let mime=creative.mime;
   if(new URL(req.url).searchParams.get("still")==="1"&&creative.frames>1){data=await sharp(data,{limitInputPixels:70000000}).png().toBuffer();mime="image/png";}
   return new Response(new Uint8Array(data),{headers:{'Content-Type':mime,'Content-Length':String(data.length),'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','Content-Security-Policy':"default-src 'none'; sandbox"}});
  });
 }
-/** A referenced creative remains available for authorized review; unused uploads expire in seven days. */
-export async function purgeUnusedAdCreatives(){return db.transaction(async tx=>{
- await tx.execute(sql`select pg_advisory_xact_lock(hashtext('psf-role-management'))`);
- const rows=await tx.select().from(schema.adCreatives).where(sql`${schema.adCreatives.createdAt}<now()-interval '7 days' and not exists(select 1 from ad_placement_slides s where s.desktop_id=${schema.adCreatives.id} or s.mobile_id=${schema.adCreatives.id})`).for('update');
- for(const row of rows){await fs.unlink(path.join(MEDIA_DIR,row.storageKey)).catch(e=>{if(e.code!=='ENOENT')throw e;});await tx.delete(schema.adCreatives).where(eq(schema.adCreatives.id,row.id));}return rows.length;
-});}
+type Tx=Parameters<Parameters<typeof db.transaction>[0]>[0];
+const noCreativeReferences=(id:typeof schema.adCreatives.id|string)=>sql`not exists(select 1 from ad_placement_slides s where s.desktop_id=${id} or s.mobile_id=${id})`;
+/** Mark inside the record-removal transaction; shared creatives remain reviewable. */
+export async function markSelectedAdCreatives(tx:Tx,ids:string[]){
+ const unique=[...new Set(ids)].sort();if(!unique.length)return [];
+ const rows=await tx.select({id:schema.adCreatives.id}).from(schema.adCreatives).where(inArray(schema.adCreatives.id,unique)).orderBy(asc(schema.adCreatives.id)).for('update'),marked:string[]=[];
+ for(const row of rows){const result=await tx.update(schema.adCreatives).set({deletedAt:new Date()}).where(and(eq(schema.adCreatives.id,row.id),noCreativeReferences(row.id))).returning({id:schema.adCreatives.id});if(result.length)marked.push(row.id);}return marked;
+}
+/** Referenced files are retained. Ordinary orphan uploads expire after seven days. */
+export async function purgeUnusedAdCreatives(){
+ const ids=await db.transaction(async tx=>{
+  await tx.execute(sql`select pg_advisory_xact_lock(hashtext('psf-role-management'))`);
+  const rows=await tx.select({id:schema.adCreatives.id}).from(schema.adCreatives).where(sql`(${schema.adCreatives.deletedAt} is not null or ${schema.adCreatives.createdAt}<now()-interval '7 days') and ${noCreativeReferences(schema.adCreatives.id)}`).orderBy(asc(schema.adCreatives.id)).limit(200).for('update');
+  return markSelectedAdCreatives(tx,rows.map(r=>r.id));
+ });
+ const removed=await purgeSelectedAdCreatives(ids);return{removed,pending:ids.length-removed};
+}
+/** A failed removal remains inaccessible and marked for the ordinary retention retry. */
+export async function purgeSelectedAdCreatives(ids:string[]){let removed=0;for(const id of [...new Set(ids)].sort()){
+ try{removed+=await db.transaction(async tx=>{
+  const [row]=await tx.select().from(schema.adCreatives).where(and(eq(schema.adCreatives.id,id),isNotNull(schema.adCreatives.deletedAt))).for('update');if(!row)return 0;
+  const [unused]=await tx.select({safe:noCreativeReferences(schema.adCreatives.id)}).from(schema.adCreatives).where(eq(schema.adCreatives.id,id));if(!unused?.safe)return 0;
+  const full=path.resolve(MEDIA_DIR,row.storageKey);if(!full.startsWith(path.resolve(MEDIA_DIR)+path.sep))throw Error('Invalid creative storage');
+  await fs.unlink(full).catch(e=>{if(e.code!=='ENOENT')throw e;});
+  return(await tx.delete(schema.adCreatives).where(and(eq(schema.adCreatives.id,id),isNotNull(schema.adCreatives.deletedAt),noCreativeReferences(schema.adCreatives.id))).returning({id:schema.adCreatives.id})).length;
+ });}catch{console.warn('[ad creatives] explicit removal queued for retention retry');}
+}return removed;}

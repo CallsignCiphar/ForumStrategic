@@ -1,0 +1,10 @@
+{
+  "observedAt": "2026-11-04T01:28:03.553Z",
+  "passed": true,
+  "checks": 9,
+  "scope": "Shared country/regional marker severity, country-only shading selection, deterministic ties, absence of invented status and immutable input grouping. Rendering/API/native acceptance is separate.",
+  "network": false,
+  "geometryChanged": false,
+  "productionChanged": false,
+  "stagingChanged": false
+}

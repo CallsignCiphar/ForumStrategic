@@ -1,0 +1,9 @@
+{
+  "observedAt": "2026-11-03T13:42:48.803Z",
+  "passed": true,
+  "checks": 186,
+  "archiveRows": 421,
+  "archiveUnchanged": true,
+  "productionChanged": false,
+  "scope": "Independent current publisher, family/reviewer/MFA/CSRF gates; image dimensions/privacy/version pinning; CAS/concurrency/permission and session revocation after waiting; unchanged dates/working-copy separation; full family/static/author JPEG and bot metadata; hidden/deleted/future copied URL denial."
+}

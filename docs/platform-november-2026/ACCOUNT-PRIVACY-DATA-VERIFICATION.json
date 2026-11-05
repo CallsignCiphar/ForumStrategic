@@ -1,0 +1,203 @@
+{
+  "observedAt": "2026-11-04T23:19:02.347Z",
+  "passed": true,
+  "checks": 60,
+  "authority": "Exact owner-approved paragraph/row source diff, actual optimized public policy/version API and independent protected PostgreSQL fingerprints",
+  "approvedDraftSha256": "13df0cc789bbd5adbb6d8ce40c10bef15c334c494b99a7ae46cb50ae80289c06",
+  "version": "2026-11-04-account-controls",
+  "privacyUpdated": "2026-11-04",
+  "agreementUnchanged": "2026-11-03",
+  "contributorDisplayedUpdatedUnchanged": "2026-10-08",
+  "onlyExactApprovedSourceChanges": true,
+  "oldAcceptanceAndPolicyRevisionsPreserved": true,
+  "cookiePolicyUnchanged": true,
+  "backup": {
+    "bytes": 1763016,
+    "sha256": "f43e8a2b166c547de2c5ea76f5e8bc4916ed1f937efcb32996b47510e954ea06",
+    "catalogueValidated": true
+  },
+  "protectedTables": [
+    {
+      "table": "application_info_requests",
+      "count": 0,
+      "allRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "applications",
+      "count": 0,
+      "allRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "contributor_applications",
+      "count": 3,
+      "allRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "gallery_files",
+      "count": 49,
+      "allRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "gallery_photos",
+      "count": 7,
+      "allRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "gallery_reviews",
+      "count": 38,
+      "allRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "globe_settings",
+      "count": 0,
+      "allRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "globe_status_entries",
+      "count": 0,
+      "allRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "id_card_scan_days",
+      "count": 0,
+      "allRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "id_card_scans",
+      "count": 0,
+      "allRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "id_cards",
+      "count": 1,
+      "allRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "inbox_entries",
+      "count": 4,
+      "allRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "inbox_threads",
+      "count": 3,
+      "allRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "mfa_recovery_codes",
+      "count": 0,
+      "allRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "notification_preferences",
+      "count": 0,
+      "allRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "pending_signups",
+      "count": 0,
+      "allRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "platform_role_grants",
+      "count": 1,
+      "allRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "platform_roles",
+      "count": 9,
+      "allRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "platform_settings",
+      "count": 1,
+      "allRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "post_authors",
+      "count": 1,
+      "allRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "post_revisions",
+      "count": 0,
+      "allRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "posts",
+      "count": 422,
+      "allRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "private_files",
+      "count": 1,
+      "allRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "profile_photos",
+      "count": 0,
+      "allRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "profiles",
+      "count": 6,
+      "allRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "review_assignments",
+      "count": 0,
+      "allRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "site_page_media",
+      "count": 2,
+      "allRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "site_page_revisions",
+      "count": 1,
+      "allRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "site_pages",
+      "count": 1,
+      "allRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "submission_events",
+      "count": 11,
+      "allRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "submission_versions",
+      "count": 9,
+      "allRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "submissions",
+      "count": 3,
+      "allRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "trusted_devices",
+      "count": 2,
+      "allRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "user_roles",
+      "count": 2,
+      "allRowsAndColumnsUnchanged": true
+    },
+    {
+      "table": "users",
+      "count": 7,
+      "allRowsAndColumnsUnchanged": true
+    }
+  ],
+  "limits": [
+    "Catalogue-validated isolated local backup; not a new restore drill or remote data proof.",
+    "Optimized policy HTML/current-acceptance/native and source/CI/staging acceptance are separate receipts; C1–C10 decisions are not inferred."
+  ],
+  "productionChanged": false,
+  "stagingChanged": false,
+  "indexing": false
+}

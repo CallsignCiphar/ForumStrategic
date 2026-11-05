@@ -1,0 +1,20 @@
+{
+  "authority": "Actual isolated HTTP create/update/filter/deactivate/restore/purge requests, warm public projections, permission/CSRF/version/proof rejection and PostgreSQL preservation",
+  "observedAt": "2026-11-03T04:53:13.006Z",
+  "environment": "separate-loopback-QA",
+  "passed": true,
+  "checks": 87,
+  "verified": [
+    "Update/Press release/Event types including compatibility with older PATCH clients",
+    "Multi-value CSV/repeated-field filter unions and intersection across groups",
+    "Current permissions, cookie CSRF, stale versions and simultaneous mutation",
+    "Warm feed/search/Global Watch exclusion and retained approved text/date",
+    "Indefinite recovery after120days and explicit protected permanent deletion",
+    "Original421 archive rows and issued-card records unchanged"
+  ],
+  "limits": [
+    "Native populated popup/editor/menu checks, campaign targeting/lifecycle, optimized builds/exact-source CI/staging remain pending"
+  ],
+  "productionChanged": false,
+  "stagingChanged": false
+}

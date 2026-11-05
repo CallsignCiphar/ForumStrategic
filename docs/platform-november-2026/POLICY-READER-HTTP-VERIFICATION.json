@@ -1,0 +1,201 @@
+{
+  "observedAt": "2026-11-04T19:54:47.701Z",
+  "passed": true,
+  "checks": 895,
+  "authority": "Actual optimized local frontend and public API, independently preserved PostgreSQL fingerprints; no fixture, policy publication or database mutation",
+  "observations": [
+    {
+      "path": "/privacy",
+      "status": 200,
+      "sections": 10,
+      "blocks": 80,
+      "tables": 2,
+      "publishedAt": null,
+      "effective": "2026-10-08",
+      "updated": "2026-11-04"
+    },
+    {
+      "path": "/cookies",
+      "status": 200,
+      "sections": 4,
+      "blocks": 8,
+      "tables": 2,
+      "publishedAt": null,
+      "effective": "2026-10-08",
+      "updated": "2026-11-03"
+    },
+    {
+      "path": "/terms",
+      "status": 200,
+      "sections": 13,
+      "blocks": 29,
+      "tables": 0,
+      "publishedAt": null,
+      "effective": "2026-10-08",
+      "updated": "2026-10-18"
+    },
+    {
+      "path": "/disclaimer",
+      "status": 200,
+      "sections": 8,
+      "blocks": 11,
+      "tables": 0,
+      "publishedAt": null,
+      "effective": "2026-10-08",
+      "updated": "2026-11-03"
+    },
+    {
+      "path": "/copyright",
+      "status": 200,
+      "sections": 5,
+      "blocks": 7,
+      "tables": 0,
+      "publishedAt": null,
+      "effective": "2026-10-08",
+      "updated": "2026-10-18"
+    },
+    {
+      "path": "/contributor-agreement",
+      "status": 200,
+      "sections": 6,
+      "blocks": 14,
+      "tables": 0,
+      "publishedAt": null,
+      "effective": "2026-10-08",
+      "updated": "2026-10-08"
+    },
+    {
+      "path": "/editorial-policy",
+      "status": 200,
+      "sections": 9,
+      "blocks": 11,
+      "tables": 1,
+      "publishedAt": null,
+      "effective": "2026-10-08",
+      "updated": "2026-11-04"
+    },
+    {
+      "path": "/corrections-policy",
+      "status": 200,
+      "sections": 4,
+      "blocks": 5,
+      "tables": 1,
+      "publishedAt": null,
+      "effective": "2026-10-08",
+      "updated": "2026-11-03"
+    },
+    {
+      "linkedDestination": "/",
+      "status": 200,
+      "fragment": null
+    },
+    {
+      "linkedDestination": "/api/v1/locations/dataset",
+      "status": 200,
+      "fragment": null
+    },
+    {
+      "linkedDestination": "/contact",
+      "status": 200,
+      "fragment": null
+    },
+    {
+      "linkedDestination": "/contact",
+      "status": 200,
+      "fragment": "#message"
+    },
+    {
+      "linkedDestination": "/contact?reason=Editorial",
+      "status": 200,
+      "fragment": "#message"
+    },
+    {
+      "linkedDestination": "/contact?reason=General+enquiry",
+      "status": 200,
+      "fragment": "#message"
+    },
+    {
+      "linkedDestination": "/contact?reason=Technical+issue",
+      "status": 200,
+      "fragment": "#message"
+    },
+    {
+      "linkedDestination": "/contributor-agreement",
+      "status": 200,
+      "fragment": null
+    },
+    {
+      "linkedDestination": "/cookies",
+      "status": 200,
+      "fragment": null
+    },
+    {
+      "linkedDestination": "/copyright",
+      "status": 200,
+      "fragment": null
+    },
+    {
+      "linkedDestination": "/copyright",
+      "status": 200,
+      "fragment": "#message"
+    },
+    {
+      "linkedDestination": "/corrections",
+      "status": 200,
+      "fragment": null
+    },
+    {
+      "linkedDestination": "/corrections",
+      "status": 200,
+      "fragment": "#message"
+    },
+    {
+      "linkedDestination": "/data/country-numeric-codes.json",
+      "status": 200,
+      "fragment": null
+    },
+    {
+      "linkedDestination": "/disclaimer",
+      "status": 200,
+      "fragment": null
+    },
+    {
+      "linkedDestination": "/editorial-policy",
+      "status": 200,
+      "fragment": null
+    },
+    {
+      "linkedDestination": "/privacy",
+      "status": 200,
+      "fragment": null
+    },
+    {
+      "linkedDestination": "/terms",
+      "status": 200,
+      "fragment": null
+    },
+    {
+      "linkedDestination": "/terms",
+      "status": 200,
+      "fragment": "#indemnity"
+    },
+    {
+      "linkedDestination": "/terms",
+      "status": 200,
+      "fragment": "#our-content"
+    },
+    {
+      "linkedDestination": "/terms",
+      "status": 200,
+      "fragment": "#warranty"
+    }
+  ],
+  "originalDataPreserved": true,
+  "indexing": false,
+  "productionChanged": false,
+  "stagingChanged": false,
+  "limits": [
+    "Responsive, keyboard, source artwork and cookie dialog checks have separate native evidence.",
+    "This does not prove assistive technology, physical device, legal approval, exact-source CI or staging release acceptance."
+  ]
+}

@@ -1,0 +1,7 @@
+# Local QA recovery
+
+## Recovered-runtime verification checkpoint
+
+The persistent local runtime is restored. Fresh actual authoring (172), coauthor (171), public browsing (40), manuscript editing (106), content-label (115) and retained-taxonomy (185) checks pass with the appropriate backend TypeScript module resolution. Migration0078 is applied twice locally after its own private backup and rollback-only rehearsal;14 protected tables and421 original archive rows match. New22 taxonomy assets were uploaded through actual authenticated scanning/guarded APIs and their stored bytes/dimensions were checked.
+
+The earlier temporary-media loss still affects old disposable native gallery/report fixtures. Their old screenshots do not prove current file delivery. A read-only copy of staging’s public article volume is now retained privately:1,639 files/214,539,556 uncompressed bytes; compressed SHA256dfc8abbd9751e262fdb4751c8e7a788bf262030ea38f303307179cfb03f85458. No private database, accounts, cards or media volume was copied. The clean expanded local crawl passed6,833 checks:all421 API article bodies and rendered HTML pages, original publication instants,464 referenced images and421 PDFs. One earlier development response failure did not recur on the full clean repeat. Archive rows and local card fingerprints are unchanged. ARCHIVE-CORPUS-VERIFICATION.json records the dated result. This is not optimized-build or native whole-archive acceptance. No production or staging data was restored or changed during recovery.

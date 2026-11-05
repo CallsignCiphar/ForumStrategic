@@ -1,0 +1,22 @@
+{
+  "authority": "Actual isolated HTTP lifecycle, credential revocation, issued-card preservation and PostgreSQL state checks",
+  "observedAt": "2026-11-03T02:34:11.584Z",
+  "environment": "separate-loopback-QA",
+  "passed": true,
+  "checks": 57,
+  "verified": [
+    "Owner/self/rank/permission guards and permanent-user-delete denial",
+    "Recoverable removal, accurate Deleted directory, role/password/MFA retention",
+    "All sessions/trust/links revoked; public profile hidden",
+    "Restoration remains deactivated; old credentials never revive",
+    "Separate reactivation and ban preservation",
+    "Authenticated self-deactivation, explicit acknowledgement and fresh MFA when enabled",
+    "Actual issued card row/issuer/token unchanged and421 archive/card fingerprints preserved",
+    "Protected append-only lifecycle snapshots without credentials"
+  ],
+  "limits": [
+    "Native lifecycle dialogs, full review-assignment fixture, builds, exact-source CI and staging remain pending"
+  ],
+  "productionChanged": false,
+  "stagingChanged": false
+}

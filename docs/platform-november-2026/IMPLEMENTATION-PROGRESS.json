@@ -1150,15 +1150,15 @@
     "stageCardCount": 0
   },
   "acceptance": {
-    "allSourceRoutes": "partially_implemented_and_scoped_verified; whole_source_acceptance_pending",
-    "allRequiredApiFlows": "pending",
-    "desktopAndMobileVisual": "Qualified local four-size and essential staging64-case/320-assertion samples pass; selected private frames inspected. Whole112-source/component/state/assistive/device acceptance is not established.",
-    "accessibilityAndPerformance": "Local 185 role cases/564 checks/48 axe pages and16 public cases/53 checks pass; initial actual staging12 audits fail Global Watch accessibility0.95 from unsupported input aria-expanded. Fix is locally verified; unchanged final staging gates remain required.",
-    "exactSourceCi": "305b376 feature push41949635856 and PR41949651409: all6 executed jobs pass on runner21; exact staging289c push41951484602 all6 pass. New accessibility/confirmation follow-up source requires fresh CI.",
-    "stagingDeployment": "First November staging289c completed in API\u2192Portal\u2192CMS\u2192website order with exact source, preserved configuration,102 original business tables/421 articles/1639 files,90 migrations and19 healthy workers. Follow-up accessibility rollout pending.",
-    "productionPreservation": "Readonly baseline and public Coming soon/noindex checked; final exact source/encrypted env/account/card/article comparison pending."
+    "allSourceRoutes": "All112 source screens accounted for;111 have qualified local browser/state evidence. SCREEN-045 native signup OTP remains human/provider dependent; all161 variants are not accepted.",
+    "allRequiredApiFlows": "Current source passes both feature CI and exact merged-staging CI: all6 jobs/substantive steps on21; fresh90-migration API/transition/permission tests remain scoped, not every production journey.",
+    "desktopAndMobileVisual": "Current four-width qualified local/public/role samples and selected staging captures inspected; source/state/device/assistive limitations are explicit in per-screen receipts.",
+    "accessibilityAndPerformance": "Final unchanged staging12 mobile Lighthouse gates pass: all accessibility1/CLS0; performance medians98\u201399, LCP medians<=2.5s and TBT medians<=200ms. Strict current staging185/566/48axe passes; payload169941/170000 and geometry147378/150000 pass.",
+    "exactSourceCi": "Passed feature b0e85dd push41960224383/PR41960270299 and staging8d9d76c push41961679308,6 executed jobs each on21. Unchanged merge guard accepted PR44 exact head/base.",
+    "stagingDeployment": "8d9d76c deployed in API\u2192Portal\u2192CMS\u2192website order; all healthy; configuration/original data preserved; temporary task adapters/permits and test containers/credential input removed.",
+    "productionPreservation": "Final read-only comparison passes: main07aeb9a Coming soon,421 articles,17 cards, credentials/MFA/roles/settings/migrations and encrypted env fingerprints unchanged; public noindex/Disallow-all confirmed."
   },
-  "updatedAt": "2026-11-05T03:12:11.399640+00:00",
+  "updatedAt": "2026-11-05T04:09:28.706333+00:00",
   "presentation": {
     "status": "in_progress",
     "sourceRef": "b7aae12a635004f3c5317d60d24509384bb4bf3a",
@@ -1275,22 +1275,22 @@
     "staffRecovery": "Existing staff authenticator recovery hardened with fresh acting-admin password/single-use TOTP after role/rank/version checks;265 actual API assertions, three response tests and15 qualified native captures incl shared self-replacement regression pass. Both native targets and all API fixtures are cleaned with original30-table comparison. No native successful credential reset or full release acceptance."
   },
   "screenRoleSweep": {
-    "status": "partial-local-scoped",
-    "checks": 599,
-    "routeCases": 196,
-    "captures": 110,
+    "status": "verified-current-staging-scoped",
+    "checks": 566,
+    "routeCases": 185,
+    "captures": 98,
     "rolesAndStates": 16,
     "evidence": [
-      "ROLE-SCREEN-BROWSER-VERIFICATION.json",
-      "ROLE-SCREEN-DATA-VERIFICATION.json",
-      "ROLE-RESEARCH-DATA-VERIFICATION.json",
-      "REVIEWER-CAPTION-VERIFICATION.json"
+      "STAGING-ROLE-BROWSER-VERIFICATION.json",
+      "REMAINING-SCREEN-BROWSER-VERIFICATION.json"
     ],
-    "remaining": "Complete current-source follow-up CI/ordered staging and repeated role/axe/performance gates; full populated/source/assistive/physical-device/provider acceptance remains separate.",
+    "remaining": "Human signup CAPTCHA/OTP, complete161-source-state/physical/assistive/provider and owner production review remain separate.",
     "followupEvidence": [
       "DASHBOARD-ACCESSIBILITY-FOLLOWUP.json",
       "PUBLIC-ACCESSIBILITY-FOLLOWUP.json",
       "RESEARCH-CONFIRMATION-VERIFICATION.json"
     ]
-  }
+  },
+  "currentReleaseEvidence": "STAGING-ROLLOUT-2026-11-05.json",
+  "checkpointReconciliation": "Earlier per-requirement local constraints retain their dated scope. Current exact-source staging acceptance is in STAGING-ROLLOUT-2026-11-05.json; no whole-source/provider/production approval is inferred."
 }

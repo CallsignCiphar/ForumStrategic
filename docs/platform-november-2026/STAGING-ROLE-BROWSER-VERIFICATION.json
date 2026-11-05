@@ -1,0 +1,39 @@
+{
+  "observedAt": "2026-11-05T03:56:33.230Z",
+  "passed": true,
+  "environment": "isolated staging",
+  "sha": "8d9d76cbbb031dcf48ecd181f1c997ad78ef8d9c",
+  "assertions": 566,
+  "routeCases": 185,
+  "frames": 98,
+  "automatedAccessibilityPages": 48,
+  "findings": 0,
+  "pageErrors": 0,
+  "allAutomatedAccessibilityViolations": 0,
+  "viewportWidths": [
+    320,
+    375,
+    768,
+    1440
+  ],
+  "accessStates": 16,
+  "credentialsStayedOnVps": true,
+  "temporaryContainerRemoved": true,
+  "ownedActorsRemoved": 15,
+  "originalProtectedTablesMatch": 33,
+  "scope": "Actual role-session route/denial/responsive/automated-WCAG sweep on exact staging source. Synthetic sessions do not establish real password/MFA enrollment or all populated states, device/assistive/provider acceptance.",
+  "selectedPrivateFramesInspected": 18,
+  "canonicalPhotoUploadFormVerified": true,
+  "errorBoundaryFallbacksExplicitlyRejected": true,
+  "initialProgrammaticPassRejectedAfterVisualInspection": {
+    "passed": false,
+    "reason": "Visual inspection found an error boundary counted as a successful photographer screen because the harness used /portal/contributions/new instead of the canonical /portal/contributions/upload.",
+    "fix": "Use the real upload route, assert its heading/file control and reject all error-boundary fallbacks in allowed screens. No application route alias or feature guard is changed.",
+    "priorProgrammaticPassRejected": true
+  },
+  "limitations": [
+    "Existing/empty states and selected phone/desktop viewport captures; not every populated variant or physical/assistive-device acceptance.",
+    "Research remains intentionally OFF on staging; separate local ON-model/scanned-manuscript tests retain their own scope.",
+    "No password/MFA enrollment or live email/CAPTCHA acceptance is inferred from synthetic sessions."
+  ]
+}

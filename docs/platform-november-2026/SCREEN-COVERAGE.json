@@ -88,14 +88,18 @@
       "candidateIsVerified": true,
       "implementationStatus": "partial",
       "apiStatus": "partial",
-      "visualStatus": "partial",
-      "browserStatus": "partial",
+      "visualStatus": "verified-local-scoped",
+      "browserStatus": "verified-local-scoped",
       "evidence": [
         "PUBLIC-BROWSING-API-VERIFICATION.json",
         "PUBLIC-ROUTES-VERIFICATION.json",
         "Private local-screens:375/768/1440 correction/guide/video-empty captures; not staging acceptance.",
         "NEWSROOM-ADVERTISING-NATIVE-VERIFICATION.json",
-        "NEWSROOM-API-VERIFICATION.json"
+        "NEWSROOM-API-VERIFICATION.json",
+        "ESSENTIAL-SCREEN-BROWSER-VERIFICATION.json"
+      ],
+      "limitations": [
+        "5November: four-width existing/empty or invalid-token rendering and top-section phone/desktop contact sheets verified. Form success, Cloudflare/provider, all lower sections/states, physical devices, exact-source CI and staging remain separate; see essential-screen receipt."
       ]
     },
     {
@@ -636,12 +640,16 @@
       "candidateIsVerified": true,
       "implementationStatus": "partial",
       "apiStatus": "partial",
-      "visualStatus": "partial",
-      "browserStatus": "partial",
+      "visualStatus": "verified-local-scoped",
+      "browserStatus": "verified-local-scoped",
       "evidence": [
         "PUBLIC-BROWSING-API-VERIFICATION.json",
         "PUBLIC-ROUTES-VERIFICATION.json",
-        "Private local-screens:375/768/1440 correction/guide/video-empty captures; not staging acceptance."
+        "Private local-screens:375/768/1440 correction/guide/video-empty captures; not staging acceptance.",
+        "ESSENTIAL-SCREEN-BROWSER-VERIFICATION.json"
+      ],
+      "limitations": [
+        "5November: four-width existing/empty or invalid-token rendering and top-section phone/desktop contact sheets verified. Form success, Cloudflare/provider, all lower sections/states, physical devices, exact-source CI and staging remain separate; see essential-screen receipt."
       ]
     },
     {
@@ -662,14 +670,18 @@
       "candidateIsVerified": true,
       "implementationStatus": "partial",
       "apiStatus": "partial",
-      "visualStatus": "partial",
-      "browserStatus": "partial",
+      "visualStatus": "verified-local-scoped",
+      "browserStatus": "verified-local-scoped",
       "evidence": [
         "POLICY-READER-CONTRACT.md",
         "POLICY-READER-HTTP-VERIFICATION.json:888 actual optimized content/date/anchor/linked-fragment/HEAD/noindex/preservation checks across eight policy routes.",
         "POLICY-READER-NATIVE-VERIFICATION.json:31 scoped native checkpoints, actual375/1440 for all eight routes; common frame320/768/1024/1280/1920, keyboard/cookie/table and real authorized artwork preview.",
         "POLICY-UI-DATA-VERIFICATION.json:all original policy/version bytes, CMS/archive/cards/globe/module fingerprints match.",
-        "Full source variants, module-on peer-review, assistive/physical-device/print/role/provider/current-source CI/staging remain open."
+        "Full source variants, module-on peer-review, assistive/physical-device/print/role/provider/current-source CI/staging remain open.",
+        "ESSENTIAL-SCREEN-BROWSER-VERIFICATION.json"
+      ],
+      "limitations": [
+        "5November: four-width existing/empty or invalid-token rendering and top-section phone/desktop contact sheets verified. Form success, Cloudflare/provider, all lower sections/states, physical devices, exact-source CI and staging remain separate; see essential-screen receipt."
       ]
     },
     {
@@ -690,14 +702,18 @@
       "candidateIsVerified": true,
       "implementationStatus": "partial",
       "apiStatus": "partial",
-      "visualStatus": "partial",
-      "browserStatus": "partial",
+      "visualStatus": "verified-local-scoped",
+      "browserStatus": "verified-local-scoped",
       "evidence": [
         "POLICY-READER-CONTRACT.md",
         "POLICY-READER-HTTP-VERIFICATION.json:888 actual optimized content/date/anchor/linked-fragment/HEAD/noindex/preservation checks across eight policy routes.",
         "POLICY-READER-NATIVE-VERIFICATION.json:31 scoped native checkpoints, actual375/1440 for all eight routes; common frame320/768/1024/1280/1920, keyboard/cookie/table and real authorized artwork preview.",
         "POLICY-UI-DATA-VERIFICATION.json:all original policy/version bytes, CMS/archive/cards/globe/module fingerprints match.",
-        "Full source variants, module-on peer-review, assistive/physical-device/print/role/provider/current-source CI/staging remain open."
+        "Full source variants, module-on peer-review, assistive/physical-device/print/role/provider/current-source CI/staging remain open.",
+        "ESSENTIAL-SCREEN-BROWSER-VERIFICATION.json"
+      ],
+      "limitations": [
+        "5November: four-width existing/empty or invalid-token rendering and top-section phone/desktop contact sheets verified. Form success, Cloudflare/provider, all lower sections/states, physical devices, exact-source CI and staging remain separate; see essential-screen receipt."
       ]
     },
     {
@@ -718,8 +734,8 @@
       "candidateIsVerified": true,
       "implementationStatus": "partial",
       "apiStatus": "partial",
-      "visualStatus": "partial",
-      "browserStatus": "partial",
+      "visualStatus": "verified-local-scoped",
+      "browserStatus": "verified-local-scoped",
       "evidence": [
         "POLICY-READER-CONTRACT.md",
         "POLICY-READER-HTTP-VERIFICATION.json:888 actual optimized content/date/anchor/linked-fragment/HEAD/noindex/preservation checks across eight policy routes.",
@@ -729,7 +745,11 @@
         "ACCOUNT-PRIVACY-DATA-VERIFICATION.json",
         "ACCOUNT-PRIVACY-NATIVE-VERIFICATION.json",
         "POLICY-READER-HTTP-VERIFICATION.json",
-        "APPLICATION-REAPPLICATION-API-VERIFICATION.json"
+        "APPLICATION-REAPPLICATION-API-VERIFICATION.json",
+        "ESSENTIAL-SCREEN-BROWSER-VERIFICATION.json"
+      ],
+      "limitations": [
+        "5November: four-width existing/empty or invalid-token rendering and top-section phone/desktop contact sheets verified. Form success, Cloudflare/provider, all lower sections/states, physical devices, exact-source CI and staging remain separate; see essential-screen receipt."
       ]
     },
     {
@@ -750,14 +770,18 @@
       "candidateIsVerified": true,
       "implementationStatus": "partial",
       "apiStatus": "partial",
-      "visualStatus": "partial",
-      "browserStatus": "partial",
+      "visualStatus": "verified-local-scoped",
+      "browserStatus": "verified-local-scoped",
       "evidence": [
         "POLICY-READER-CONTRACT.md",
         "POLICY-READER-HTTP-VERIFICATION.json:888 actual optimized content/date/anchor/linked-fragment/HEAD/noindex/preservation checks across eight policy routes.",
         "POLICY-READER-NATIVE-VERIFICATION.json:31 scoped native checkpoints, actual375/1440 for all eight routes; common frame320/768/1024/1280/1920, keyboard/cookie/table and real authorized artwork preview.",
         "POLICY-UI-DATA-VERIFICATION.json:all original policy/version bytes, CMS/archive/cards/globe/module fingerprints match.",
-        "Full source variants, module-on peer-review, assistive/physical-device/print/role/provider/current-source CI/staging remain open."
+        "Full source variants, module-on peer-review, assistive/physical-device/print/role/provider/current-source CI/staging remain open.",
+        "ESSENTIAL-SCREEN-BROWSER-VERIFICATION.json"
+      ],
+      "limitations": [
+        "5November: four-width existing/empty or invalid-token rendering and top-section phone/desktop contact sheets verified. Form success, Cloudflare/provider, all lower sections/states, physical devices, exact-source CI and staging remain separate; see essential-screen receipt."
       ]
     },
     {
@@ -778,14 +802,18 @@
       "candidateIsVerified": true,
       "implementationStatus": "partial",
       "apiStatus": "partial",
-      "visualStatus": "partial",
-      "browserStatus": "partial",
+      "visualStatus": "verified-local-scoped",
+      "browserStatus": "verified-local-scoped",
       "evidence": [
         "POLICY-READER-CONTRACT.md",
         "POLICY-READER-HTTP-VERIFICATION.json:888 actual optimized content/date/anchor/linked-fragment/HEAD/noindex/preservation checks across eight policy routes.",
         "POLICY-READER-NATIVE-VERIFICATION.json:31 scoped native checkpoints, actual375/1440 for all eight routes; common frame320/768/1024/1280/1920, keyboard/cookie/table and real authorized artwork preview.",
         "POLICY-UI-DATA-VERIFICATION.json:all original policy/version bytes, CMS/archive/cards/globe/module fingerprints match.",
-        "Full source variants, module-on peer-review, assistive/physical-device/print/role/provider/current-source CI/staging remain open."
+        "Full source variants, module-on peer-review, assistive/physical-device/print/role/provider/current-source CI/staging remain open.",
+        "ESSENTIAL-SCREEN-BROWSER-VERIFICATION.json"
+      ],
+      "limitations": [
+        "5November: four-width existing/empty or invalid-token rendering and top-section phone/desktop contact sheets verified. Form success, Cloudflare/provider, all lower sections/states, physical devices, exact-source CI and staging remain separate; see essential-screen receipt."
       ]
     },
     {
@@ -806,14 +834,18 @@
       "candidateIsVerified": true,
       "implementationStatus": "partial",
       "apiStatus": "partial",
-      "visualStatus": "partial",
-      "browserStatus": "partial",
+      "visualStatus": "verified-local-scoped",
+      "browserStatus": "verified-local-scoped",
       "evidence": [
         "POLICY-READER-CONTRACT.md",
         "POLICY-READER-HTTP-VERIFICATION.json:888 actual optimized content/date/anchor/linked-fragment/HEAD/noindex/preservation checks across eight policy routes.",
         "POLICY-READER-NATIVE-VERIFICATION.json:31 scoped native checkpoints, actual375/1440 for all eight routes; common frame320/768/1024/1280/1920, keyboard/cookie/table and real authorized artwork preview.",
         "POLICY-UI-DATA-VERIFICATION.json:all original policy/version bytes, CMS/archive/cards/globe/module fingerprints match.",
-        "Full source variants, module-on peer-review, assistive/physical-device/print/role/provider/current-source CI/staging remain open."
+        "Full source variants, module-on peer-review, assistive/physical-device/print/role/provider/current-source CI/staging remain open.",
+        "ESSENTIAL-SCREEN-BROWSER-VERIFICATION.json"
+      ],
+      "limitations": [
+        "5November: four-width existing/empty or invalid-token rendering and top-section phone/desktop contact sheets verified. Form success, Cloudflare/provider, all lower sections/states, physical devices, exact-source CI and staging remain separate; see essential-screen receipt."
       ]
     },
     {
@@ -863,8 +895,8 @@
       "candidateIsVerified": true,
       "implementationStatus": "partial",
       "apiStatus": "partial",
-      "visualStatus": "partial",
-      "browserStatus": "partial",
+      "visualStatus": "verified-local-scoped",
+      "browserStatus": "verified-local-scoped",
       "evidence": [
         "PUBLIC-BROWSING-API-VERIFICATION.json",
         "PUBLIC-ROUTES-VERIFICATION.json",
@@ -874,7 +906,11 @@
         "ENQUIRY-UI-NATIVE-VERIFICATION.json:36 scoped observations, with pre-fix/pre-settle evidence distinguished from final responsive/keyboard/dirty/repeated-anchor/native chooser/private-artwork checks.",
         "ENQUIRY-UI-DATA-VERIFICATION.json:original pages/media/inbox/captured-mail/articles/cards/settings and policy/version/upload-rule bytes match.",
         "ENQUIRY-UI-CLEANUP-VERIFICATION.json:550 static Next/import roots, no unreferenced frontend component-file candidates, eight retired selector families removed.",
-        "Complete source variants, configured contact/provider/final submissions, OS drag/drop, assistive/device/current-source CI/staging remain open."
+        "Complete source variants, configured contact/provider/final submissions, OS drag/drop, assistive/device/current-source CI/staging remain open.",
+        "ESSENTIAL-SCREEN-BROWSER-VERIFICATION.json"
+      ],
+      "limitations": [
+        "5November: four-width existing/empty or invalid-token rendering and top-section phone/desktop contact sheets verified. Form success, Cloudflare/provider, all lower sections/states, physical devices, exact-source CI and staging remain separate; see essential-screen receipt."
       ]
     },
     {
@@ -895,14 +931,18 @@
       "candidateIsVerified": true,
       "implementationStatus": "partial",
       "apiStatus": "partial",
-      "visualStatus": "partial",
-      "browserStatus": "partial",
+      "visualStatus": "verified-local-scoped",
+      "browserStatus": "verified-local-scoped",
       "evidence": [
         "POLICY-READER-CONTRACT.md",
         "POLICY-READER-HTTP-VERIFICATION.json:888 actual optimized content/date/anchor/linked-fragment/HEAD/noindex/preservation checks across eight policy routes.",
         "POLICY-READER-NATIVE-VERIFICATION.json:31 scoped native checkpoints, actual375/1440 for all eight routes; common frame320/768/1024/1280/1920, keyboard/cookie/table and real authorized artwork preview.",
         "POLICY-UI-DATA-VERIFICATION.json:all original policy/version bytes, CMS/archive/cards/globe/module fingerprints match.",
-        "Full source variants, module-on peer-review, assistive/physical-device/print/role/provider/current-source CI/staging remain open."
+        "Full source variants, module-on peer-review, assistive/physical-device/print/role/provider/current-source CI/staging remain open.",
+        "ESSENTIAL-SCREEN-BROWSER-VERIFICATION.json"
+      ],
+      "limitations": [
+        "5November: four-width existing/empty or invalid-token rendering and top-section phone/desktop contact sheets verified. Form success, Cloudflare/provider, all lower sections/states, physical devices, exact-source CI and staging remain separate; see essential-screen receipt."
       ]
     },
     {
@@ -923,12 +963,16 @@
       "candidateIsVerified": true,
       "implementationStatus": "partial",
       "apiStatus": "partial",
-      "visualStatus": "partial",
-      "browserStatus": "partial",
+      "visualStatus": "verified-local-scoped",
+      "browserStatus": "verified-local-scoped",
       "evidence": [
         "PUBLIC-BROWSING-API-VERIFICATION.json",
         "PUBLIC-ROUTES-VERIFICATION.json",
-        "Private local-screens:375/768/1440 correction/guide/video-empty captures; not staging acceptance."
+        "Private local-screens:375/768/1440 correction/guide/video-empty captures; not staging acceptance.",
+        "ESSENTIAL-SCREEN-BROWSER-VERIFICATION.json"
+      ],
+      "limitations": [
+        "5November: four-width existing/empty or invalid-token rendering and top-section phone/desktop contact sheets verified. Form success, Cloudflare/provider, all lower sections/states, physical devices, exact-source CI and staging remain separate; see essential-screen receipt."
       ]
     },
     {
@@ -949,15 +993,19 @@
       "candidateIsVerified": true,
       "implementationStatus": "partial",
       "apiStatus": "partial",
-      "visualStatus": "partial",
-      "browserStatus": "partial",
+      "visualStatus": "verified-local-scoped",
+      "browserStatus": "verified-local-scoped",
       "evidence": [
         "ENQUIRY-UI-CONTRACT.md",
         "ENQUIRY-UI-HTTP-VERIFICATION.json:202 actual optimized public form/options/links/query/HEAD/noindex/CSRF/private-route/fail-closed/preservation checks.",
         "ENQUIRY-UI-NATIVE-VERIFICATION.json:36 scoped observations, with pre-fix/pre-settle evidence distinguished from final responsive/keyboard/dirty/repeated-anchor/native chooser/private-artwork checks.",
         "ENQUIRY-UI-DATA-VERIFICATION.json:original pages/media/inbox/captured-mail/articles/cards/settings and policy/version/upload-rule bytes match.",
         "ENQUIRY-UI-CLEANUP-VERIFICATION.json:550 static Next/import roots, no unreferenced frontend component-file candidates, eight retired selector families removed.",
-        "Complete source variants, configured contact/provider/final submissions, OS drag/drop, assistive/device/current-source CI/staging remain open."
+        "Complete source variants, configured contact/provider/final submissions, OS drag/drop, assistive/device/current-source CI/staging remain open.",
+        "ESSENTIAL-SCREEN-BROWSER-VERIFICATION.json"
+      ],
+      "limitations": [
+        "5November: four-width existing/empty or invalid-token rendering and top-section phone/desktop contact sheets verified. Form success, Cloudflare/provider, all lower sections/states, physical devices, exact-source CI and staging remain separate; see essential-screen receipt."
       ]
     },
     {
@@ -978,8 +1026,8 @@
       "candidateIsVerified": true,
       "implementationStatus": "partial",
       "apiStatus": "partial",
-      "visualStatus": "partial",
-      "browserStatus": "partial",
+      "visualStatus": "verified-local-scoped",
+      "browserStatus": "verified-local-scoped",
       "evidence": [
         "ENQUIRY-INBOX-NATIVE-VERIFICATION.json",
         "INBOX-REGRESSION.json",
@@ -989,10 +1037,14 @@
         "ENQUIRY-UI-NATIVE-VERIFICATION.json:36 scoped observations, with pre-fix/pre-settle evidence distinguished from final responsive/keyboard/dirty/repeated-anchor/native chooser/private-artwork checks.",
         "ENQUIRY-UI-DATA-VERIFICATION.json:original pages/media/inbox/captured-mail/articles/cards/settings and policy/version/upload-rule bytes match.",
         "ENQUIRY-UI-CLEANUP-VERIFICATION.json:550 static Next/import roots, no unreferenced frontend component-file candidates, eight retired selector families removed.",
-        "Complete source variants, configured contact/provider/final submissions, OS drag/drop, assistive/device/current-source CI/staging remain open."
+        "Complete source variants, configured contact/provider/final submissions, OS drag/drop, assistive/device/current-source CI/staging remain open.",
+        "ESSENTIAL-SCREEN-BROWSER-VERIFICATION.json"
       ],
       "limits": [
         "Source-wide final states/build/CI/staging not accepted; no production rollout."
+      ],
+      "limitations": [
+        "5November: four-width existing/empty or invalid-token rendering and top-section phone/desktop contact sheets verified. Form success, Cloudflare/provider, all lower sections/states, physical devices, exact-source CI and staging remain separate; see essential-screen receipt."
       ]
     },
     {
@@ -1718,12 +1770,17 @@
         "path": "/set-password",
         "file": "frontend/src/app/(auth)/set-password/page.tsx"
       },
-      "candidateIsVerified": false,
+      "candidateIsVerified": true,
       "implementationStatus": "pending",
       "apiStatus": "pending",
-      "visualStatus": "pending",
-      "browserStatus": "pending",
-      "evidence": []
+      "visualStatus": "verified-local-scoped",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "ESSENTIAL-SCREEN-BROWSER-VERIFICATION.json"
+      ],
+      "limitations": [
+        "5November: four-width existing/empty or invalid-token rendering and top-section phone/desktop contact sheets verified. Form success, Cloudflare/provider, all lower sections/states, physical devices, exact-source CI and staging remain separate; see essential-screen receipt."
+      ]
     },
     {
       "id": "SCREEN-054",
@@ -1744,12 +1801,17 @@
         "path": "/forgot-password",
         "file": "frontend/src/app/(auth)/forgot-password/page.tsx"
       },
-      "candidateIsVerified": false,
+      "candidateIsVerified": true,
       "implementationStatus": "pending",
       "apiStatus": "pending",
-      "visualStatus": "pending",
-      "browserStatus": "pending",
-      "evidence": []
+      "visualStatus": "verified-local-scoped",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "ESSENTIAL-SCREEN-BROWSER-VERIFICATION.json"
+      ],
+      "limitations": [
+        "5November: four-width existing/empty or invalid-token rendering and top-section phone/desktop contact sheets verified. Form success, Cloudflare/provider, all lower sections/states, physical devices, exact-source CI and staging remain separate; see essential-screen receipt."
+      ]
     },
     {
       "id": "SCREEN-055",
@@ -1766,12 +1828,17 @@
         "path": "/reset-password",
         "file": "frontend/src/app/(auth)/reset-password/page.tsx"
       },
-      "candidateIsVerified": false,
+      "candidateIsVerified": true,
       "implementationStatus": "pending",
       "apiStatus": "pending",
-      "visualStatus": "pending",
-      "browserStatus": "pending",
-      "evidence": []
+      "visualStatus": "verified-local-scoped",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "ESSENTIAL-SCREEN-BROWSER-VERIFICATION.json"
+      ],
+      "limitations": [
+        "5November: four-width existing/empty or invalid-token rendering and top-section phone/desktop contact sheets verified. Form success, Cloudflare/provider, all lower sections/states, physical devices, exact-source CI and staging remain separate; see essential-screen receipt."
+      ]
     },
     {
       "id": "SCREEN-056",

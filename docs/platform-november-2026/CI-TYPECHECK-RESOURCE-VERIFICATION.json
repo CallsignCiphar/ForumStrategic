@@ -37,5 +37,22 @@
   },
   "productionChanged": false,
   "stagingChanged": false,
-  "indexing": false
+  "indexing": false,
+  "containerFollowup": {
+    "observedAt": "2026-11-05T01:19:09.935202+00:00",
+    "priorExactHead": "97a2d2fd63daaff0214caf4e779e88bfcfbda551",
+    "priorPrVerifyJob": 126976457601,
+    "priorPrAllSubstantiveVerifyStepsPassed": true,
+    "remainingContainerBuildSustainedReclaim": true,
+    "dockerdRssKiB": 833488,
+    "compilerRssKiB": 1396424,
+    "buildParentRssKiB": 576380,
+    "change": "Each Dockerfile RUN scopes NODE_OPTIONS=--max-old-space-size=1024 to its build command only.",
+    "runtimeMemorySettingsUnchanged": true,
+    "compilerChecksStillEnabled": true,
+    "approvedCiLimitsUnchanged": true,
+    "allFourActualLocalConstrainedBuildsPassed": true,
+    "independentReview": "Source propagation and fail-closed behavior confirmed; per-process old-space cap is not an aggregate-memory guarantee and Next static prerender workers use independent heaps.",
+    "containerCiAcceptance": "New exact-source push/PR runs still required; no prior/cancelled/container partial run accepted."
+  }
 }

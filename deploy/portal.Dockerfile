@@ -23,7 +23,7 @@ ARG NEXT_PUBLIC_SITE_URL
 ARG NEXT_PUBLIC_CMS_URL
 ENV API_URL=$API_URL NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL NEXT_PUBLIC_CMS_URL=$NEXT_PUBLIC_CMS_URL
 COPY packages/site-content packages/site-content
-RUN pnpm --filter @psf/portal build
+RUN NODE_OPTIONS=--max-old-space-size=1024 pnpm --filter @psf/portal build
 
 FROM node:22-slim AS run
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=3002

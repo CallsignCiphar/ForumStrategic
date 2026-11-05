@@ -1,0 +1,50 @@
+{
+  "observedAt": "2026-11-05T01:19:09.935202+00:00",
+  "passed": true,
+  "environment": "owned optimized local QA",
+  "browser": "Actual installed Google Chrome via Playwright",
+  "viewportWidths": [
+    320,
+    375,
+    768,
+    1440
+  ],
+  "pages": [
+    "/advertise",
+    "/contact",
+    "/contributor-agreement",
+    "/cookies",
+    "/copyright",
+    "/corrections",
+    "/disclaimer",
+    "/editorial-policy",
+    "/forgot-password",
+    "/newsroom",
+    "/privacy",
+    "/reset-password",
+    "/set-password",
+    "/terms",
+    "/videos",
+    "/write-for-psf"
+  ],
+  "responsiveCases": 64,
+  "assertions": 320,
+  "horizontalOverflow": false,
+  "brokenImages": 0,
+  "missingPrimaryHeadings": 0,
+  "unnamedEnabledControlsDetected": 0,
+  "unhandledBrowserErrors": 0,
+  "privateScreenshots": 32,
+  "privatelyReviewedContactSheets": 8,
+  "visualScope": "Top1100px of each phone/desktop full-page capture, including initial consent-banner state; not every lower policy/form section. Existing policy/API body regressions remain separately scoped.",
+  "formSubmissionOrMailSent": false,
+  "limitations": [
+    "Local provider requests are deliberately blocked; the forgot-password Turnstile unavailable/fail-closed state is expected and is not provider success.",
+    "Reset/set-password captures are invalid-token states, not successful token consumption.",
+    "Existing-data/empty newsroom/videos states only; no new production publishing/provider/device claim.",
+    "Exact-source CI, staging and full source-state/assistive coverage remain separate."
+  ],
+  "productionChanged": false,
+  "stagingChanged": false,
+  "indexing": false
+}

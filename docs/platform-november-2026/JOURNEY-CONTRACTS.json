@@ -3630,9 +3630,10 @@
       "docs/platform-november-2026/TRANSITION-BOUNDARIES-VERIFICATION.json",
       "docs/platform-november-2026/CI-PUBLIC-RENDER-REHEARSAL.json",
       "docs/platform-november-2026/PRELAUNCH-CONTACT-VERIFICATION.json",
-      "docs/platform-november-2026/PUBLIC-DISCOVERY-SCREEN-VERIFICATION.json"
+      "docs/platform-november-2026/PUBLIC-DISCOVERY-SCREEN-VERIFICATION.json",
+      "docs/platform-november-2026/POPULATED-ROLE-DETAIL-VERIFICATION.json"
     ],
-    "sourceDigest": "1ca9757fca574e29f05d91f282c430bb143b5beaf75682b114c3d2612ccc6ca8",
-    "reviewedDigest": "ba5326b2f53d057dc4972e432be1b34390d6398c0e99b44ff3d35ef3606f8a26"
+    "sourceDigest": "39d47bc2cf8dd457c5236ae0f60b2960b8f1537df32c950f0d1ae92a0ae32033",
+    "reviewedDigest": "09c05bc2b00d88738261b00c492f80c491275bcc213a588b497d1db86146ce32"
   }
 }

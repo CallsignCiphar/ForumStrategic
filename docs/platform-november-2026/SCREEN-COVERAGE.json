@@ -1862,12 +1862,16 @@
       "candidateIsVerified": true,
       "implementationStatus": "partial",
       "apiStatus": "verified-local-scoped",
-      "visualStatus": "pending",
-      "browserStatus": "pending",
+      "visualStatus": "partial",
+      "browserStatus": "verified-local-scoped",
       "evidence": [
         "AUTHORING-API-VERIFICATION.json",
         "COAUTHORS-API-VERIFICATION.json",
-        "AUTHORING-COMPATIBILITY.md"
+        "AUTHORING-COMPATIBILITY.md",
+        "POPULATED-ROLE-DETAIL-VERIFICATION.json"
+      ],
+      "limitations": [
+        "Actual owned-draft/role-editor/preview phone-tablet-desktop samples only. All source/populated/editorial transition, assistive/device/provider/current-source CI/staging states remain separate."
       ]
     },
     {
@@ -1897,12 +1901,17 @@
         "path": "/portal/[family]/[id]",
         "file": "frontend/src/app/portal/[family]/[id]/page.tsx"
       },
-      "candidateIsVerified": false,
+      "candidateIsVerified": true,
       "implementationStatus": "pending",
       "apiStatus": "pending",
-      "visualStatus": "pending",
-      "browserStatus": "pending",
-      "evidence": []
+      "visualStatus": "partial",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "POPULATED-ROLE-DETAIL-VERIFICATION.json"
+      ],
+      "limitations": [
+        "Actual owned-draft/role-editor/preview phone-tablet-desktop samples only. All source/populated/editorial transition, assistive/device/provider/current-source CI/staging states remain separate."
+      ]
     },
     {
       "id": "SCREEN-060",
@@ -1955,14 +1964,18 @@
       "candidateIsVerified": true,
       "implementationStatus": "partial",
       "apiStatus": "verified-local-scoped",
-      "visualStatus": "verified-local-scoped",
+      "visualStatus": "partial",
       "browserStatus": "verified-local-scoped",
       "evidence": [
         "AUTHORING-API-VERIFICATION.json",
         "COAUTHORS-API-VERIFICATION.json",
         "AUTHORING-COMPATIBILITY.md",
         "AUTHORING-NATIVE-VERIFICATION.json",
-        "CONTROLLED-DATES-NATIVE-VERIFICATION.json"
+        "CONTROLLED-DATES-NATIVE-VERIFICATION.json",
+        "POPULATED-ROLE-DETAIL-VERIFICATION.json"
+      ],
+      "limitations": [
+        "Actual owned-draft/role-editor/preview phone-tablet-desktop samples only. All source/populated/editorial transition, assistive/device/provider/current-source CI/staging states remain separate."
       ]
     },
     {
@@ -1992,12 +2005,17 @@
         "path": "/portal/[family]/[id]",
         "file": "frontend/src/app/portal/[family]/[id]/page.tsx"
       },
-      "candidateIsVerified": false,
+      "candidateIsVerified": true,
       "implementationStatus": "pending",
       "apiStatus": "pending",
-      "visualStatus": "pending",
-      "browserStatus": "pending",
-      "evidence": []
+      "visualStatus": "partial",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "POPULATED-ROLE-DETAIL-VERIFICATION.json"
+      ],
+      "limitations": [
+        "Actual owned-draft/role-editor/preview phone-tablet-desktop samples only. All source/populated/editorial transition, assistive/device/provider/current-source CI/staging states remain separate."
+      ]
     },
     {
       "id": "SCREEN-063",
@@ -2727,12 +2745,16 @@
       "candidateIsVerified": true,
       "implementationStatus": "partial",
       "apiStatus": "verified-local",
-      "visualStatus": "pending",
-      "browserStatus": "pending",
+      "visualStatus": "partial",
+      "browserStatus": "verified-local-scoped",
       "evidence": [
         "INVITATIONS-API-REGRESSION.json",
         "ROLES-API-REGRESSION.json",
-        "INVITATIONS-NATIVE-VERIFICATION.json:invitation only; remaining user/role native variants pending."
+        "INVITATIONS-NATIVE-VERIFICATION.json:invitation only; remaining user/role native variants pending.",
+        "POPULATED-ROLE-DETAIL-VERIFICATION.json"
+      ],
+      "limitations": [
+        "Actual owned-draft/role-editor/preview phone-tablet-desktop samples only. All source/populated/editorial transition, assistive/device/provider/current-source CI/staging states remain separate."
       ]
     },
     {
@@ -2808,12 +2830,17 @@
         "path": "/admin/[family]/[id]",
         "file": "frontend/src/app/admin/[family]/[id]/page.tsx"
       },
-      "candidateIsVerified": false,
+      "candidateIsVerified": true,
       "implementationStatus": "pending",
       "apiStatus": "pending",
-      "visualStatus": "pending",
-      "browserStatus": "pending",
-      "evidence": []
+      "visualStatus": "partial",
+      "browserStatus": "verified-local-scoped",
+      "evidence": [
+        "POPULATED-ROLE-DETAIL-VERIFICATION.json"
+      ],
+      "limitations": [
+        "Actual owned-draft/role-editor/preview phone-tablet-desktop samples only. All source/populated/editorial transition, assistive/device/provider/current-source CI/staging states remain separate."
+      ]
     },
     {
       "id": "SCREEN-089",

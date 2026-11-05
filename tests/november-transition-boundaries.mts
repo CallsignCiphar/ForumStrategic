@@ -21,6 +21,9 @@ export async function verifyNovemberTransitionBoundaries(db:any,apiBase:string,m
      assert.deepEqual((await db.query('select to_jsonb(v) value from submission_versions v where submission_id=$1 order by version',[id])).rows,versions);checks++;
     }
     await request('/submissions/'+id,200,a,'PATCH',{editRevision:before.edit_revision,title:marker+' normal edit'});
+    const web=new URL(webBase);assert.ok(['localhost','www.localhost'].includes(web.hostname)&&['3001','3011'].includes(web.port));
+    const detail=await fetch(web.origin+'/portal/'+(type==='Report'?'reports':'articles')+'/'+id,{headers:{Cookie:'__Host-psf_session='+a.token},redirect:'manual'});assert.equal(detail.status,200);const html=await detail.text();assert.equal((html.match(/<h1(?:\s|>)/g)||[]).length,1,'Workspace has one primary heading');assert.match(html,/<h2[^>]*class="article-title intro-solid"/,'Embedded manuscript title remains a subordinate heading');checks+=3;
+    const standalone=await fetch(web.origin+'/publication-preview/'+id+'?revision='+(before.edit_revision+1),{headers:{Cookie:'__Host-psf_session='+a.token},redirect:'manual'});assert.equal(standalone.status,200);const standaloneHtml=await standalone.text();assert.equal((standaloneHtml.match(/<h1(?:\s|>)/g)||[]).length,1,'Standalone preview retains one primary heading');assert.match(standaloneHtml,/<h1[^>]*class="article-title intro-solid"/);checks+=3;
    }
   }
   if(mode!=='research'){
@@ -40,5 +43,5 @@ export async function verifyNovemberTransitionBoundaries(db:any,apiBase:string,m
   const ids=actors.map(a=>a.id);await db.query('delete from email_outbox where "to"=any($1::text[])',[actors.map(a=>a.email)]);await db.query('delete from users where id=any($1::uuid[])',[ids]);
   assert.deepEqual((await db.query("select (select md5(coalesce(string_agg(to_jsonb(p)::text,'' order by id),'')) from posts p) posts,(select md5(coalesce(string_agg(to_jsonb(c)::text,'' order by id),'')) from id_cards c) cards")).rows[0],baseline);checks++;
  }
- return {passed:true,checks,mode,ownedFixturesCleaned:true,originalPostsAndCardsUnchanged:true,scope:'Real HTTP module-conversion and independent owner-reactivation boundaries on synthetic local/fresh-CI rows; no media scan or publication flow acceptance'};
+ return {passed:true,checks,mode,ownedFixturesCleaned:true,originalPostsAndCardsUnchanged:true,scope:'Real HTTP module-conversion, workspace/standalone heading hierarchy and independent owner-reactivation boundaries on synthetic local/fresh-CI rows; no media scan or publication flow acceptance'};
 }

@@ -27,7 +27,8 @@ import { contentHref, articleHref, authorHref, siteUrl, topicHref } from "@/lib/
 
 const slugId = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
-export async function ArticleReader({ article: a, canonicalPath, publicationKind = "article", label, extraTools, bodyIntro,preview=false,previewPublished=false }: { article: ArticleDetail; canonicalPath?: string; publicationKind?: "article" | "research" | "report"; label?: string; extraTools?: React.ReactNode; bodyIntro?: React.ReactNode;preview?:boolean;previewPublished?:boolean }) {
+export async function ArticleReader({ article: a, canonicalPath, publicationKind = "article", label, extraTools, bodyIntro,preview=false,previewPublished=false,headingLevel=1 }: { article: ArticleDetail; canonicalPath?: string; publicationKind?: "article" | "research" | "report"; label?: string; extraTools?: React.ReactNode; bodyIntro?: React.ReactNode;preview?:boolean;previewPublished?:boolean;headingLevel?:1|2 }) {
+  const TitleHeading=headingLevel===2?"h2":"h1";
   const authors = a.publication?.authors.length ? a.publication.authors : [{name:a.author.name,profileSlug:a.author.slug}];
   const [mostRead,more, authorFeed, profiles] = await Promise.all([api.mostRead().catch(()=>({items:[]})),
     preview?[]:api.related(a.slug).then(r=>r.items).catch(()=>[]),
@@ -76,7 +77,7 @@ export async function ArticleReader({ article: a, canonicalPath, publicationKind
           {publicationKind==='research'&&(record?.reviewerCount||0)>0&&<span className="research-reviewed-label">Peer reviewed</span>}<span className="format">{label || a.format}</span>{publicationKind==='research'&&record?.category&&<Link href={'/research/category/'+record.category.slug}>{record.category.name}</Link>}
           <Link href={topicHref(a.topic.slug, sub?.slug)}>{sub ? `${a.topic.name} · ${sub.name}` : a.topic.name}</Link>
         </p>
-        <h1 className="article-title intro-solid" style={{ "--d": 1 } as React.CSSProperties}>{a.title}</h1>
+        <TitleHeading className="article-title intro-solid" style={{ "--d": 1 } as React.CSSProperties}>{a.title}</TitleHeading>
         {a.retraction&&<section className="retraction-notice" aria-labelledby="retraction-title" id="retraction"><h2 id="retraction-title">This paper has been retracted</h2><p><time dateTime={a.retraction.at}><PublicationDate value={a.retraction.at}/></time></p><p className="preserve-lines">{a.retraction.text}</p><p>The paper remains available as part of the scholarly record. Its downloadable PDF is marked RETRACTED.</p></section>}
         {publicationKind!=="report"&&<p className="article-dek intro" style={{ "--d": 2 } as React.CSSProperties}>{shortSummary}</p>}
         {a.publication?.kind==='report'&&<dl className="report-meta-strip">{a.publication.reportNumber&&<div><dt>Report number</dt><dd>{a.publication.reportNumber}</dd></div>}{a.publication.category&&<div><dt>Category</dt><dd><Link href={'/reports/category/'+a.publication.category.slug}>{a.publication.category.name}</Link></dd></div>}<div><dt>Published</dt><dd>{preview&&!previewPublished?'Assigned on publication':<PublicationDate value={a.publishedAt}/>}</dd></div>{pdf?.pageCount&&<div><dt>Length</dt><dd>{pdf.pageCount} {pdf.pageCount===1?'page':'pages'}</dd></div>}{pdf&&<div><dt>PDF size</dt><dd>{pdf.bytes>=1048576?(pdf.bytes/1048576).toFixed(1)+' MB':Math.ceil(pdf.bytes/1024)+' KB'}</dd></div>}</dl>}

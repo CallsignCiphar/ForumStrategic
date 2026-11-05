@@ -1,0 +1,67 @@
+{
+  "observedAt": "2026-11-05T00:23:41.672527+00:00",
+  "passed": true,
+  "browser": {
+    "responsiveCases": 36,
+    "assertions": 144,
+    "widths": [
+      320,
+      375,
+      768,
+      1440
+    ],
+    "roles": [
+      "article_writer",
+      "super_admin"
+    ],
+    "deniedForeignRoles": [
+      "expert",
+      "academic_reviewer",
+      "registered"
+    ],
+    "screenKinds": [
+      "article editor",
+      "article writer detail",
+      "report editor",
+      "report writer detail",
+      "independent admin article review",
+      "independent admin report review",
+      "role editor",
+      "standalone article preview",
+      "standalone report preview"
+    ],
+    "horizontalOverflow": false,
+    "runtimeErrors": 0,
+    "privateFramesReviewed": 16,
+    "frameScope": "Viewport samples only; the two standalone previews share a retained capture filename, so16 distinct final frames remain. Both families retain separate actual runtime assertions."
+  },
+  "fixed": {
+    "before": "Embedded reader added a second H1. Generic workspace H2 typography then needed explicit embedded-reader ownership.",
+    "after": "Embedded reader title H2; standalone/public title defaults H1. Embedded serif title34px desktop/32px mobile."
+  },
+  "realHttpRegressions": {
+    "checks": 44,
+    "existingModuleAndIndependentOwnerBoundariesRetained": true,
+    "bothHeadingContextsWiredIntoExistingFreshCi": true
+  },
+  "cleanup": {
+    "observedAt": "2026-11-05T00:22:07.640Z",
+    "passed": true,
+    "actorsRemoved": 15,
+    "protectedTables": 33,
+    "originalRowsAndColumnsUnchanged": true,
+    "backup": {
+      "bytes": 1777217,
+      "sha256": "c27168ca79eb802e5828bcc6966e85738567bb75000f0cf4981b9788d0806d70",
+      "catalogueValidated": true
+    },
+    "scope": "Only owned local role fixtures; no data copied to staging/production",
+    "productionChanged": false,
+    "stagingChanged": false,
+    "indexing": false
+  },
+  "scope": "Fresh synthetic authenticated sessions and real private draft creation/read/preview only. Not MFA enrollment, all saved/edit/submission/decision/publication transitions, assistive devices or provider acceptance. No original account/draft/article/card/role is modified. Exact final-head CI/staging remain separate.",
+  "productionChanged": false,
+  "stagingChanged": false,
+  "indexing": false
+}

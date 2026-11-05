@@ -3631,9 +3631,10 @@
       "docs/platform-november-2026/CI-PUBLIC-RENDER-REHEARSAL.json",
       "docs/platform-november-2026/PRELAUNCH-CONTACT-VERIFICATION.json",
       "docs/platform-november-2026/PUBLIC-DISCOVERY-SCREEN-VERIFICATION.json",
-      "docs/platform-november-2026/POPULATED-ROLE-DETAIL-VERIFICATION.json"
+      "docs/platform-november-2026/POPULATED-ROLE-DETAIL-VERIFICATION.json",
+      "docs/platform-november-2026/CI-TYPECHECK-RESOURCE-VERIFICATION.json"
     ],
-    "sourceDigest": "fb3dfe06efed877703afced1e3ca147738100d5cb51262de6cd307c8b31eaf9b",
-    "reviewedDigest": "5094210a4f156db6310acce1b637f1af4ae4082dadc0e6a1b8edfec563f4c643"
+    "sourceDigest": "0792193dbaedc8f16a07818b45a618625f98dc235b5a9f2df454c4de81c437da",
+    "reviewedDigest": "400ce1dcd854e54a86a68f96bb27fc98e206e8d0f710290205cd0a779bf7439f"
   }
 }

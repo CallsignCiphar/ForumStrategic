@@ -1,13 +1,13 @@
 {
-  "observedAt": "2026-11-04T19:53:56.016Z",
-  "startedAt": "2026-11-04T19:53:52.984Z",
+  "observedAt": "2026-11-05T00:51:28.933Z",
+  "startedAt": "2026-11-05T00:51:26.468Z",
   "app": "portal",
   "command": "next build",
   "passed": true,
   "exitCode": 0,
   "sourceUnchangedDuringBuild": true,
   "source": {
-    "sha256": "2e4b66f75bf14bde2e0937a5420f41656623caa2e7ea12727079db1a0ec93394",
+    "sha256": "6f510d7b4e828f40601c92f25dc170a3ddd1600300877f82d8f1ccf97c34a535",
     "files": 109
   },
   "environment": "owned local QA; production build mode",

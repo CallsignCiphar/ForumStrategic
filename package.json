@@ -7,7 +7,7 @@
     "dev:backend": "pnpm --filter @psf/backend dev",
     "dev:frontend": "pnpm --filter @psf/frontend dev",
     "build": "pnpm --filter @psf/backend build && pnpm --filter @psf/frontend build && pnpm --filter @psf/portal build && pnpm --filter @psf/cms build",
-    "typecheck": "pnpm -r typecheck",
+    "typecheck": "pnpm -r --workspace-concurrency=1 typecheck",
     "dev:portal": "pnpm --filter @psf/portal dev",
     "dev:cms": "pnpm --filter @psf/cms dev"
   }

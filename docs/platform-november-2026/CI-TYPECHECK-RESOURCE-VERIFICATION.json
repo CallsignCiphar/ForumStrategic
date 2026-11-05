@@ -1,0 +1,41 @@
+{
+  "observedAt": "2026-11-05T00:53:48.756635+00:00",
+  "diagnosis": {
+    "environment": "approved isolated self-hosted VPS runner21",
+    "memoryHighBytes": 3221225472,
+    "memoryMaxBytes": 4294967296,
+    "cpuQuotaMicroseconds": 200000,
+    "cpuPeriodMicroseconds": 100000,
+    "memoryHighEvents": 10419523,
+    "someMemoryPressurePercent": 82.61,
+    "fullMemoryPressurePercent": 33.41,
+    "oomEvents": 0,
+    "hostCpuStealPercent": 0,
+    "symptom": "Parallel TypeScript compilers and database health probes stall in memory reclaim."
+  },
+  "change": {
+    "file": "package.json",
+    "before": "pnpm -r typecheck",
+    "after": "pnpm -r --workspace-concurrency=1 typecheck",
+    "sameWorkspaceScope": true,
+    "sameCompilerArgumentsAndFailureBehavior": true,
+    "workflowUnchanged": true,
+    "releaseControllersUnchanged": true,
+    "ciLimitsUnchanged": true
+  },
+  "localVerification": {
+    "passed": true,
+    "actualTypecheckProjects": [
+      "contracts",
+      "portal",
+      "backend",
+      "cms",
+      "frontend"
+    ],
+    "allFourOptimizedBuildsPassed": true,
+    "scope": "Local execution/scope proof only; actual new-head self-hosted source CI must pass before merge or staging."
+  },
+  "productionChanged": false,
+  "stagingChanged": false,
+  "indexing": false
+}

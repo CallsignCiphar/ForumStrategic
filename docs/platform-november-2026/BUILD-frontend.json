@@ -1,13 +1,13 @@
 {
-  "observedAt": "2026-11-05T00:34:19.701Z",
-  "startedAt": "2026-11-05T00:34:15.195Z",
+  "observedAt": "2026-11-05T00:50:25.973Z",
+  "startedAt": "2026-11-05T00:50:20.349Z",
   "app": "frontend",
   "command": "next build",
   "passed": true,
   "exitCode": 0,
   "sourceUnchangedDuringBuild": true,
   "source": {
-    "sha256": "e3e2a2acb462cc9bad2792340dd3262b06d43b84be222961f49caf00400329bb",
+    "sha256": "d24edf7fcc87f7add0076292c11c61f498be36f640cee0cd335b91bfeadb293e",
     "files": 673
   },
   "environment": "owned local QA; production build mode",

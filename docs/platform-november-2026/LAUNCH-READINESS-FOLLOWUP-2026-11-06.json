@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "observedAt": "2026-11-05T23:28:46.986680+00:00",
+  "observedAt": "2026-11-06T01:04:59.528016+00:00",
   "sourceBaseRevision": "299031051a29c7f5287796a68bc781057a4706da",
-  "status": "private_navigation_regressions_locally_verified_awaiting_exact_source_ci_and_staging",
+  "status": "current_staging_browser_and_preservation_verified_performance_pending",
   "reviewedFiles": {
     "frontend/src/components/workspace/ReviewerSummary.tsx": "a180170092eb4aaff07c79911c3ba0e1ded9ad36670bc5bd559052a4180586da",
     "frontend/src/styles/workspace.css": "37eb588e4e2d9e31d7ebd256fc2ac2331a3c2c239c379030915630a9fbe7ec9f",
@@ -29,70 +29,80 @@
       "trigger": "Research enabled; academic reviewer opens Overview",
       "before": "Serious WCAG definition-list violation: metric notes are siblings of dt/dd.",
       "after": "Notes remain inside their metric definitions; original spacing retained.",
-      "regression": "Actual Firefox research-on WCAG failure and executed ui-workflows metric-rendering test observed failing before the fix and passing afterward."
+      "historicalRegressionCheckpoint": "Actual Firefox research-on WCAG failure and executed ui-workflows metric-rendering test observed failing before the fix and passing afterward.",
+      "currentStagingVerification": "Current ca00a1d public/responsive, actual delayed-globe and four-mode role/permission checks pass with zero findings/unhandled errors; exact scoped counts are in stagingAcceptance. This does not declare performance, every source state, provider or production acceptance."
     },
     {
       "id": "NEWSROOM-WEBKIT-320",
       "trigger": "WebKit newsroom at320px",
       "before": "Document width422px because the generic layered mobile label rule forces100percent width inside the newsroom grid.",
       "after": "The generic mobile flex-label rule excludes the newsroom grid; all four tested widths fit.",
-      "regression": "Actual WebKit responsive assertion failed before correction; both complete public browser sweeps now pass."
+      "historicalRegressionCheckpoint": "Actual WebKit responsive assertion failed before correction; both complete public browser sweeps now pass.",
+      "currentStagingVerification": "Current ca00a1d public/responsive, actual delayed-globe and four-mode role/permission checks pass with zero findings/unhandled errors; exact scoped counts are in stagingAcceptance. This does not declare performance, every source state, provider or production acceptance."
     },
     {
       "id": "PKT-DATE-HYDRATION",
       "trigger": "WebKit hydrates Global Watch or workspace date/time text",
       "before": "Server renders comma; browser ICU renders at, causing React418 and client recovery.",
       "after": "PKT numeric parts are assembled with explicit stable punctuation; no hydration-warning suppression.",
-      "regression": "Actual server/browser time comparison and executed ICU-punctuation test observed red then green, with PKT year/leap-day/September/null checks."
+      "historicalRegressionCheckpoint": "Actual server/browser time comparison and executed ICU-punctuation test observed red then green, with PKT year/leap-day/September/null checks.",
+      "currentStagingVerification": "Current ca00a1d public/responsive, actual delayed-globe and four-mode role/permission checks pass with zero findings/unhandled errors; exact scoped counts are in stagingAcceptance. This does not declare performance, every source state, provider or production acceptance."
     },
     {
       "id": "GLOBE-EAGER-LOADING-CONTRAST",
       "trigger": "Cold or slow globe implementation JS/CSS loads on Global Watch",
       "before": "White loading text inherits a transparent frame before lazy atlas CSS arrives; actual contrast1.06:1, below4.5:1. Both HTTPS Firefox and WebKit fail.",
       "after": "The fallback owns its dark background and corner radius; the eager frame owns position/overflow so loading controls stay contained. Loaded globe geometry/theme unchanged.",
-      "regression": "Actual HTTPS failures retained. With only globe JS/CSS held locally, the original real color-contrast assertion fails before correction and passes after an optimized rebuild; no incomplete/untestable contrast nodes or rule exclusions."
+      "historicalRegressionCheckpoint": "Actual HTTPS failures retained. With only globe JS/CSS held locally, the original real color-contrast assertion fails before correction and passes after an optimized rebuild; no incomplete/untestable contrast nodes or rule exclusions.",
+      "currentStagingVerification": "Current ca00a1d public/responsive, actual delayed-globe and four-mode role/permission checks pass with zero findings/unhandled errors; exact scoped counts are in stagingAcceptance. This does not declare performance, every source state, provider or production acceptance."
     },
     {
       "id": "COVERAGE-HEALTH-TAB-CONTEXT",
       "trigger": "Coverage health filters, reset, next/previous pagination or empty-state recovery",
       "before": "Navigation omits view=health; the server defaults to Status layer, so the reader leaves the intended management workflow.",
       "after": "GET submissions include a hidden health view; pagination preserves it alongside every independent filter, and reset/empty recovery remain in health.",
-      "regression": "Actual rendered-component GET-context assertion observed false before correction and true afterward.25 actual Firefox browser checks cover four responsive/WCAG widths, filtering, next/previous, empty recovery, reset and reviewer guidance; all15 owned local fixtures removed and original33 tables/module match."
+      "historicalRegressionCheckpoint": "Actual rendered-component GET-context assertion observed false before correction and true afterward.25 actual Firefox browser checks cover four responsive/WCAG widths, filtering, next/previous, empty recovery, reset and reviewer guidance; all15 owned local fixtures removed and original33 tables/module match.",
+      "currentStagingVerification": "Current ca00a1d public/responsive, actual delayed-globe and four-mode role/permission checks pass with zero findings/unhandled errors; exact scoped counts are in stagingAcceptance. This does not declare performance, every source state, provider or production acceptance."
     },
     {
       "id": "OVERVIEW-CALENDAR-HYDRATION",
       "trigger": "WebKit admin Overview; ICU weekday punctuation differs from Node",
       "before": "Actual HTTPS server formats Friday,6November while browser formats Friday6November; hydration418 triggers recovery across staff roles. Client/server clocks can also cross a day boundary.",
       "after": "Use numeric PKT date parts with explicit weekday punctuation and the same API asOf snapshot for heading, preset selection and date limits. Interactive refresh still retrieves current data.",
-      "regression": "Actual HTTPS mismatch and failing local ICU-variant protected-page regression retained. Stable formatter edge tests and actual optimized local role regression pass after the fix; no warning suppression."
+      "historicalRegressionCheckpoint": "Actual HTTPS mismatch and failing local ICU-variant protected-page regression retained. Stable formatter edge tests and actual optimized local role regression pass after the fix; no warning suppression.",
+      "currentStagingVerification": "Current ca00a1d public/responsive, actual delayed-globe and four-mode role/permission checks pass with zero findings/unhandled errors; exact scoped counts are in stagingAcceptance. This does not declare performance, every source state, provider or production acceptance."
     },
     {
       "id": "EDITOR-TITLE-RESIZE-DELIVERY",
       "trigger": "Resize writer article/report title field between phone and desktop",
       "before": "Actual Linux WebKit observer traces identify draft-title synchronously changing its observed height and raising an undelivered-notifications loop error.",
       "after": "Only width changes schedule title fitting on the next animation frame; obsolete frames are cancelled on subsequent changes and unmount. Initial sizing and title edits retain immediate fitting.",
-      "regression": "Actual HTTPS failure with observer target/creation trace retained. Optimized local title-fit checks pass at320/375/768/1440px; actual HTTPS WebKit green confirmation remains pending its own CI/deployment."
+      "historicalRegressionCheckpoint": "Actual HTTPS failure with observer target/creation trace retained. Optimized local title-fit checks pass at320/375/768/1440px; actual HTTPS WebKit green confirmation remains pending its own CI/deployment.",
+      "currentStagingVerification": "Current ca00a1d public/responsive, actual delayed-globe and four-mode role/permission checks pass with zero findings/unhandled errors; exact scoped counts are in stagingAcceptance. This does not declare performance, every source state, provider or production acceptance."
     },
     {
       "id": "PHOTOGRAPHER-EARLY-LANDING-REDIRECT",
       "trigger": "Photographer opens /portal and lands at /portal/contributions",
       "before": "Actual local response200 contains outgoing workspace shell before streaming redirect; HTTPS WebKit reports cancelled private requests/prefetch errors during that transition.",
       "after": "Resolve the same landing redirect in the protected layout before shell rendering. MFA/recovery setup remains prior, page authority guards stay in place, and the proxy overwrites the pathname header.",
-      "regression": "Actual outgoing-shell regression fails before correction and passes after:307 Location /portal/contributions with no outgoing workspace shell. Existing authenticated destination and zero local page errors verified; no auth or error gate is bypassed."
+      "historicalRegressionCheckpoint": "Actual outgoing-shell regression fails before correction and passes after:307 Location /portal/contributions with no outgoing workspace shell. Existing authenticated destination and zero local page errors verified; no auth or error gate is bypassed.",
+      "currentStagingVerification": "Current ca00a1d public/responsive, actual delayed-globe and four-mode role/permission checks pass with zero findings/unhandled errors; exact scoped counts are in stagingAcceptance. This does not declare performance, every source state, provider or production acceptance."
     },
     {
       "id": "WORKSPACE-INTENT-NAVIGATION",
       "trigger": "WebKit resolves a denied private URL while workspace chrome starts automatic RSC prefetches",
       "before": "Expanded actual HTTPS sweep reaches193 route cases/817 assertions with zero route/layout/WCAG findings, but25 uncaught prefetch access-control errors on denied-route transitions. Earlier calendar/resize failures are absent. Local network regression measures41 unnecessary speculative requests.",
       "after": "Use documented Next Link prefetch=false for workspace chrome, action-centre and recovery/landing shortcuts. URLs, text, styles, event handlers, data permission guards and normal client navigation remain unchanged; public reading/discovery prefetch is unchanged. No browser errors are filtered or reclassified as accepted.",
-      "regression": "Actual local production-mode test first fails on41 speculative requests. A partial correction retains one action-centre request and is kept as a failed checkpoint. Complete correction passes14 checks with zero speculative requests/errors, real admin/photographer link clicks and original permission denials. All15 actors removed and33 original tables/modules match."
+      "historicalRegressionCheckpoint": "Actual local production-mode test first fails on41 speculative requests. A partial correction retains one action-centre request and is kept as a failed checkpoint. Complete correction passes14 checks with zero speculative requests/errors, real admin/photographer link clicks and original permission denials. All15 actors removed and33 original tables/modules match.",
+      "currentStagingVerification": "Current ca00a1d public/responsive, actual delayed-globe and four-mode role/permission checks pass with zero findings/unhandled errors; exact scoped counts are in stagingAcceptance. This does not declare performance, every source state, provider or production acceptance."
     },
     {
       "id": "STAFF-EARLY-LANDING",
       "trigger": "Staff-only user opens /portal and the existing page redirects to /admin",
       "before": "Actual local response200 renders the outgoing contributor shell before the redirect, starting unnecessary private requests.",
       "after": "Resolve the same existing permission-based landing in the layout before shell rendering; retain the page-level guard for client navigations and all MFA/recovery checks.",
-      "regression": "Actual server/browser regression observed failing before correction; now307 Location /admin with no outgoing workspace shell. This changes timing only, not role grants or the authorized destination."
+      "historicalRegressionCheckpoint": "Actual server/browser regression observed failing before correction; now307 Location /admin with no outgoing workspace shell. This changes timing only, not role grants or the authorized destination.",
+      "currentStagingVerification": "Current ca00a1d public/responsive, actual delayed-globe and four-mode role/permission checks pass with zero findings/unhandled errors; exact scoped counts are in stagingAcceptance. This does not declare performance, every source state, provider or production acceptance."
     }
   ],
   "localVerification": {
@@ -362,63 +372,179 @@
     "rollbackCompatibilityOfPreNovemberImages": "Not certified against all new post-upgrade data; do not assume retained images are a universal one-click rollback."
   },
   "stagingAcceptance": {
-    "status": "299_deployed_and_preserved_but_denial_prefetch_errors_block_full_acceptance",
-    "activeRuntime": "299031051a29c7f5287796a68bc781057a4706da",
-    "featurePr": 48,
-    "featureHead": "38963702e185ade7c4998d0de6490984a0b45d8a",
-    "featurePushCi": 42120041520,
-    "featurePrCi": 42120049328,
-    "mergedCi": 42121904114,
+    "status": "browser_and_preservation_verified_both_frozen_lighthouse_cohorts_failed",
+    "activeRuntime": "ca00a1ddf32b64260c7f98f8c7f11ec6aa9fa1ae",
+    "featurePr": 49,
+    "featureHead": "f891662c256fc07e0e901cf6e1ee1fe0bcc91b76",
+    "featurePushCi": 42130468451,
+    "featurePrCi": 42130515633,
+    "mergedCi": 42132224707,
     "allThreeSixExecutedJobsAndSteps": true,
     "fourAppOrderedRollout": true,
+    "deploymentObservedAt": "2026-11-06T00:10:16.603Z",
     "original102TableBusinessColumnsPreserved": true,
-    "original15StableTablesMatchImmediatelyAfterRollout": true,
     "originalFilesPreserved": 1639,
-    "requiredWorkersHealthy": 19,
-    "queuesDelayedOrFailed": 0,
+    "archiveArticles": 421,
     "migrations": 90,
+    "requiredWorkersHealthy": 19,
+    "operationsQueues": {
+      "failed_mail": 0,
+      "delayed_mail": 0,
+      "delayed_scans": 0,
+      "delayed_admin_exports": 0,
+      "failed_admin_exports": 0,
+      "delayed_gallery": 0,
+      "failed_gallery": 0,
+      "delayed_gallery_cleanup": 0,
+      "late_publications": 0
+    },
     "actualHttpsPayload": {
-      "articleJavaScriptBytes": 169941,
-      "limit": 170000,
-      "geometryBytes": 147378,
-      "geometryLimit": 150000,
-      "passed": true
+      "articleJavaScript": {
+        "bytes": 169941,
+        "limitBytes": 170000,
+        "passed": true,
+        "legacyNomoduleExcluded": true,
+        "basis": "Document script references before interaction"
+      },
+      "globeGeometry": {
+        "bytes": 147378,
+        "limitBytes": 150000,
+        "passed": true
+      },
+      "initialHome": {
+        "geometryInlined": false,
+        "passed": true
+      }
     },
-    "expandedProtectedWebkit": {
-      "routeCases": 193,
-      "assertionsReached": 817,
-      "allAllowedRolesAtFourWidths": true,
-      "routeLayoutAndWcagFindings": 0,
-      "calendarHydrationErrors": 0,
-      "editorResizeErrors": 0,
-      "prefetchAccessControlErrors": 25,
-      "accepted": false,
-      "actorsRemoved": 15,
-      "original33TablesAndModuleSettingMatch": true,
-      "credentialsStayedOnVps": true
+    "protectedBrowsers": [
+      {
+        "engine": "webkit",
+        "version": "27.2",
+        "researchEnabled": false,
+        "routeCases": 193,
+        "assertions": 818,
+        "wcagPages": 116,
+        "findings": 0,
+        "pageErrors": 0
+      },
+      {
+        "engine": "firefox",
+        "version": "157.0",
+        "researchEnabled": false,
+        "routeCases": 193,
+        "assertions": 818,
+        "wcagPages": 116,
+        "findings": 0,
+        "pageErrors": 0
+      },
+      {
+        "engine": "webkit",
+        "version": "27.2",
+        "researchEnabled": true,
+        "routeCases": 197,
+        "assertions": 846,
+        "wcagPages": 125,
+        "findings": 0,
+        "pageErrors": 0
+      },
+      {
+        "engine": "firefox",
+        "version": "157.0",
+        "researchEnabled": true,
+        "routeCases": 197,
+        "assertions": 846,
+        "wcagPages": 125,
+        "findings": 0,
+        "pageErrors": 0
+      }
+    ],
+    "protectedTotals": {
+      "routeCases": 780,
+      "assertions": 3328,
+      "wcagAudits": 482
     },
-    "focusedResearchOnWebkit": {
-      "source": "299031051a29c7f5287796a68bc781057a4706da",
-      "routeCases": 10,
-      "assertions": 65,
-      "wcagPages": 10,
-      "findings": 0,
+    "allAllowedRolesAtFourWidths": true,
+    "publicBrowsers": [
+      {
+        "engine": "firefox",
+        "version": "156.0",
+        "routeWidthCases": 132,
+        "assertions": 729,
+        "wcagPages": 33,
+        "findings": 0,
+        "pageErrors": 0
+      },
+      {
+        "engine": "webkit",
+        "version": "26.6",
+        "routeWidthCases": 132,
+        "assertions": 729,
+        "wcagPages": 33,
+        "findings": 0,
+        "pageErrors": 0
+      }
+    ],
+    "coldLoading": {
+      "passed": true,
+      "cases": 8,
+      "actualGlobeJsAndCssDelayed": true,
+      "everyContrastNodeTested": true,
+      "violations": 0,
+      "incomplete": 0,
       "pageErrors": 0,
-      "publicAcademicAndPsfModelTextVerified": true,
-      "researchEditorAtAllFourWidths": true,
-      "freshEncryptedBackupBeforeFixture": true,
-      "actorsRemoved": 15,
-      "original33TablesAndModuleSettingMatch": true,
-      "scope": "Research-on allowed surfaces only. This does not replace the failed full denial sweep or establish full release acceptance."
+      "earlierCopiedSourceLabelRetainedAndCorrectSourceRerunPassed": true
     },
-    "currentNavigationFixRequiresOwnCiAndRollout": true
+    "fixtureCleanup": {
+      "observedAt": "2026-11-06T00:41:00.920929+00:00",
+      "passed": true,
+      "environment": "isolated staging",
+      "sha": "ca00a1ddf32b64260c7f98f8c7f11ec6aa9fa1ae",
+      "ownedActorsRemoved": 15,
+      "originalProtectedTables": 33,
+      "allOriginalFingerprintsMatch": true,
+      "productionChanged": false,
+      "scope": "Owned synthetic role fixtures only; audit and security operational append-only rows are retained."
+    },
+    "temporaryCleanup": {
+      "observedAt": "2026-11-06T00:58:38.870577+00:00",
+      "passed": true,
+      "temporaryFixedStagingAdapterAndPermitRemoved": 2,
+      "temporaryNoNetworkQaImageLeaseRemoved": true,
+      "testActorsRemoved": 15,
+      "testInputsAndContainersRemoved": true,
+      "allOriginal33TablesAndModuleSettingMatch": true,
+      "retainedEncryptedRecoveryCheckpointAndPreviousImages": true,
+      "indexing": false,
+      "productionChanged": false
+    },
+    "finalHttpChecks": {
+      "observedAt": "2026-11-06T00:58:06.528Z",
+      "passed": true,
+      "checks": 19,
+      "scope": "Read-only public HTTP visibility/noindex/access/health checks; exact source, private originals and configuration are independently verified in the VPS preservation receipts.",
+      "mainComingSoon": true,
+      "mainArchiveRows": 421,
+      "stagingProtected": true,
+      "originalResearchSettingRestored": true,
+      "hostOnlyLoginCookies": true,
+      "indexing": false,
+      "productionChanged": false
+    },
+    "performanceAccepted": false,
+    "ownerLaunchApproval": false,
+    "scope": "Existing-role sessions, allowed/denied routes and listed current states only. No raw credentials exported. All161 source states, native credential/provider/device/assistive and business/owner launch acceptance remain separate."
   },
   "production": {
     "source": "07aeb9a101e798c9097cb12154a4d07a70e9d5e0",
     "mode": "coming_soon",
     "changed": false,
     "originalArticles": 421,
-    "originalCards": 17
+    "originalCards": 17,
+    "verifiedAt": "2026-11-06T00:58:38.546568+00:00",
+    "readOnlyPreservationPassed": true,
+    "sourceAndEncryptedEnvsUnchanged": true,
+    "originalArticlesAccountsCredentialsRolesCardsSettingsUnchanged": true,
+    "migrationsUnchanged": true
   },
   "privacy": {
     "newPersonalDataCollection": false,
@@ -430,11 +556,12 @@
   "indexing": false,
   "preview": false,
   "remaining": [
-    "Successful native signup/CAPTCHA/new-password/agreement/email-OTP acceptance remains separate from the196-check local API signup proof.",
-    "All161 source variants, physical/assistive and owner visual acceptance remain qualified; scoped routes and API fixtures do not establish every native journey.",
-    "Actual production-provider mail journeys and delivery/bounce/complaint/removal acceptance require an approved real message; staging remains SMTP-capture only.",
-    "Unapproved legal/editorial/operational decisions, monitored inbox/alert contacts and offsite/PITR storage/retention/budget remain owner-dependent.",
-    "Only staging may receive this follow-up; main stays Coming soon with indexing/preview/automatic release off."
+    "Specific owner authorization for the proposed audit-tool pin; both unchanged full12-run cohorts currently fail Global Watch median simulated LCP. Do not waive, hide or retry until green.",
+    "Successful native signup/CAPTCHA/new-password/agreement/email-OTP and approved real provider delivery/feedback/removal acceptance remain separate from the196-check local API signup proof.",
+    "Owner staging/design/module opening approval and explicit production promotion/opening approval; current production remains Coming soon.",
+    "All161 source variants, physical-device and assistive acceptance remain qualified; current route/role fixtures do not accept every populated/native journey.",
+    "Unapproved operating/legal/contact decisions, monitored inbox/alert ownership and offsite/PITR region/retention/budget/key custody need owner input.",
+    "421 archive publications still need individually confirmed editorial locations before appearing on Global Watch; never guess or rewrite original articles/dates."
   ],
   "additionalStagingFailure": {
     "source": "e0b9fcc8b4beff134fc110d6c2242a785ff4638a",
@@ -457,12 +584,19 @@
     "finding": "Loading-state color-contrast; never excluded from audit or counted as accepted."
   },
   "stagingArchiveCrawl": {
-    "source": "299031051a29c7f5287796a68bc781057a4706da",
+    "sourceSha": "ca00a1ddf32b64260c7f98f8c7f11ec6aa9fa1ae",
+    "observedAt": "2026-11-06T00:23:32.356Z",
     "passed": true,
-    "apiArticles": 421,
-    "htmlPages": 421,
-    "referencedAssets": 885,
-    "historicalPublicationDatesPreserved": true
+    "environment": "isolated staging",
+    "archiveApiArticles": 421,
+    "archiveHtmlPages": 421,
+    "uniquePublicAssets": 885,
+    "assetsChecked": 885,
+    "indexing": false,
+    "readOnly": true,
+    "productionChanged": false,
+    "scope": "All421 mapped public archive API/HTML and referenced image/PDF HEAD requests. Dates are historical; exact original-column preservation is separately verified on VPS. HTTP lab observations are not browser/field performance or every-article visual acceptance.",
+    "failures": []
   },
   "ciRuntimeMaintenance": {
     "reason": "Actual CI account sustained reclaim at effective3GiB soft threshold; previously documented runtime3.5GiB restored.",
@@ -556,15 +690,551 @@
         "credentialsStayedOnVps": true
       },
       "currentFollowupRequiresOwnCiAndRollout": true
+    },
+    {
+      "status": "299_deployed_and_preserved_but_denial_prefetch_errors_block_full_acceptance",
+      "activeRuntime": "299031051a29c7f5287796a68bc781057a4706da",
+      "featurePr": 48,
+      "featureHead": "38963702e185ade7c4998d0de6490984a0b45d8a",
+      "featurePushCi": 42120041520,
+      "featurePrCi": 42120049328,
+      "mergedCi": 42121904114,
+      "allThreeSixExecutedJobsAndSteps": true,
+      "fourAppOrderedRollout": true,
+      "original102TableBusinessColumnsPreserved": true,
+      "original15StableTablesMatchImmediatelyAfterRollout": true,
+      "originalFilesPreserved": 1639,
+      "requiredWorkersHealthy": 19,
+      "queuesDelayedOrFailed": 0,
+      "migrations": 90,
+      "actualHttpsPayload": {
+        "articleJavaScriptBytes": 169941,
+        "limit": 170000,
+        "geometryBytes": 147378,
+        "geometryLimit": 150000,
+        "passed": true
+      },
+      "expandedProtectedWebkit": {
+        "routeCases": 193,
+        "assertionsReached": 817,
+        "allAllowedRolesAtFourWidths": true,
+        "routeLayoutAndWcagFindings": 0,
+        "calendarHydrationErrors": 0,
+        "editorResizeErrors": 0,
+        "prefetchAccessControlErrors": 25,
+        "accepted": false,
+        "actorsRemoved": 15,
+        "original33TablesAndModuleSettingMatch": true,
+        "credentialsStayedOnVps": true
+      },
+      "focusedResearchOnWebkit": {
+        "source": "299031051a29c7f5287796a68bc781057a4706da",
+        "routeCases": 10,
+        "assertions": 65,
+        "wcagPages": 10,
+        "findings": 0,
+        "pageErrors": 0,
+        "publicAcademicAndPsfModelTextVerified": true,
+        "researchEditorAtAllFourWidths": true,
+        "freshEncryptedBackupBeforeFixture": true,
+        "actorsRemoved": 15,
+        "original33TablesAndModuleSettingMatch": true,
+        "scope": "Research-on allowed surfaces only. This does not replace the failed full denial sweep or establish full release acceptance."
+      },
+      "currentNavigationFixRequiresOwnCiAndRollout": true
     }
   ],
   "editorialReadiness": {
-    "source": "4730258be5436eea55751c71a60eec04b7a12394",
-    "readOnlyApiVerified": true,
-    "publishedItems": 421,
-    "withoutConfirmedLocation": 421,
-    "mapped": 0,
-    "action": "Editorial confirmation in /admin/global-watch?view=health; do not bulk-guess archive locations.",
+    "observedAt": "2026-11-06T00:20:43.560500+00:00",
+    "source": "ca00a1ddf32b64260c7f98f8c7f11ec6aa9fa1ae",
+    "readOnly": true,
+    "publicPublicationCounts": {
+      "total": 421,
+      "missing": 421,
+      "mapped": 0,
+      "archiveMissing": 421
+    },
+    "publicAllTimeMapTotals": {
+      "items": 0,
+      "locations": 0,
+      "countries": 0,
+      "lastPublishedAt": null
+    },
+    "workflow": "/admin/global-watch?view=health",
+    "editorialAction": "Review and confirm relevant locations; never assign guessed tags or rewrite original article text/dates.",
     "productionChanged": false
+  },
+  "testedStagingRevision": "ca00a1ddf32b64260c7f98f8c7f11ec6aa9fa1ae",
+  "historicalArchiveCrawls": [
+    {
+      "source": "299031051a29c7f5287796a68bc781057a4706da",
+      "passed": true,
+      "apiArticles": 421,
+      "htmlPages": 421,
+      "referencedAssets": 885,
+      "historicalPublicationDatesPreserved": true
+    }
+  ],
+  "freshRecovery": {
+    "observedAt": "2026-11-05T23:40:51.494131+00:00",
+    "passed": true,
+    "previousCommit": "299031051a29c7f5287796a68bc781057a4706da",
+    "archiveRows": 421,
+    "stableTables": 15,
+    "files": 1639,
+    "migrations": "90",
+    "checkpointSha256": "c3c9e66a090d986ead606e06009eabec876daaef4b6cac79d24ee84f8f1c2bbb",
+    "checkpointBytes": 187906000,
+    "previousImages": 4,
+    "previousImagesSha256": "211f846ec0537f76208046dc0f31a878153935590f22ce8bd0d40ab70f0b1af4",
+    "guardedApiResumed": true,
+    "encryptedRoundTripAndFileHashes": true,
+    "networkIsolatedScratchRestore": true,
+    "restoredCredentialRoleArticleConfigurationFingerprints": true,
+    "leastPrivilegeAndAuditAppendOnly": true,
+    "scratchRemoved": true,
+    "productionDataRestored": false,
+    "offsiteOrPitrAccepted": false
+  },
+  "performanceFollowup": {
+    "status": "failed_pending_narrow_audit_tool_update_authorization",
+    "cohorts": [
+      {
+        "cohort": "initial",
+        "passed": false,
+        "reportSha256": "743f85ecd5bf1b9282c0b0b3cf32790961329a73350d7251bf3793ab9fe0791c",
+        "measurements": [
+          {
+            "path": "/",
+            "fetchTime": "2026-11-06T00:42:12.370Z",
+            "performance": 0.63,
+            "accessibility": 1,
+            "bestPractices": 1,
+            "seo": 0.69,
+            "fcp": 1380,
+            "lcp": 2880,
+            "cls": 0,
+            "tbt": 2288,
+            "errorsInConsole": 1,
+            "failedAccessibility": []
+          },
+          {
+            "path": "/",
+            "fetchTime": "2026-11-06T00:42:31.950Z",
+            "performance": 0.98,
+            "accessibility": 1,
+            "bestPractices": 1,
+            "seo": 0.69,
+            "fcp": 1598.6685,
+            "lcp": 2048.6684999999998,
+            "cls": 0,
+            "tbt": 9,
+            "errorsInConsole": 1,
+            "failedAccessibility": []
+          },
+          {
+            "path": "/",
+            "fetchTime": "2026-11-06T00:42:51.060Z",
+            "performance": 0.99,
+            "accessibility": 1,
+            "bestPractices": 1,
+            "seo": 0.69,
+            "fcp": 1438.7439,
+            "lcp": 2038.7439,
+            "cls": 0,
+            "tbt": 6.5,
+            "errorsInConsole": 1,
+            "failedAccessibility": []
+          },
+          {
+            "path": "/articles/the-story-of-the-blown-up-generation-2",
+            "fetchTime": "2026-11-06T00:43:11.123Z",
+            "performance": 0.99,
+            "accessibility": 1,
+            "bestPractices": 1,
+            "seo": 0.69,
+            "fcp": 1503.5837000000001,
+            "lcp": 2103.5837,
+            "cls": 0,
+            "tbt": 5,
+            "errorsInConsole": 1,
+            "failedAccessibility": []
+          },
+          {
+            "path": "/articles/the-story-of-the-blown-up-generation-2",
+            "fetchTime": "2026-11-06T00:43:26.830Z",
+            "performance": 0.99,
+            "accessibility": 1,
+            "bestPractices": 1,
+            "seo": 0.69,
+            "fcp": 1430.4036,
+            "lcp": 2030.4036,
+            "cls": 0,
+            "tbt": 8,
+            "errorsInConsole": 1,
+            "failedAccessibility": []
+          },
+          {
+            "path": "/articles/the-story-of-the-blown-up-generation-2",
+            "fetchTime": "2026-11-06T00:43:42.010Z",
+            "performance": 0.99,
+            "accessibility": 1,
+            "bestPractices": 1,
+            "seo": 0.69,
+            "fcp": 1287.9634,
+            "lcp": 1887.9634,
+            "cls": 0,
+            "tbt": 19,
+            "errorsInConsole": 1,
+            "failedAccessibility": []
+          },
+          {
+            "path": "/topics/defence",
+            "fetchTime": "2026-11-06T00:43:58.820Z",
+            "performance": 0.98,
+            "accessibility": 1,
+            "bestPractices": 1,
+            "seo": 0.69,
+            "fcp": 1430.7495,
+            "lcp": 2255.7495,
+            "cls": 0,
+            "tbt": 8,
+            "errorsInConsole": 1,
+            "failedAccessibility": []
+          },
+          {
+            "path": "/topics/defence",
+            "fetchTime": "2026-11-06T00:44:19.576Z",
+            "performance": 0.97,
+            "accessibility": 1,
+            "bestPractices": 1,
+            "seo": 0.69,
+            "fcp": 1445.8198,
+            "lcp": 2420.8198,
+            "cls": 0,
+            "tbt": 18.5,
+            "errorsInConsole": 1,
+            "failedAccessibility": []
+          },
+          {
+            "path": "/topics/defence",
+            "fetchTime": "2026-11-06T00:44:37.075Z",
+            "performance": 0.98,
+            "accessibility": 1,
+            "bestPractices": 1,
+            "seo": 0.69,
+            "fcp": 1430.6245,
+            "lcp": 2255.6245,
+            "cls": 0,
+            "tbt": 6,
+            "errorsInConsole": 1,
+            "failedAccessibility": []
+          },
+          {
+            "path": "/global-watch",
+            "fetchTime": "2026-11-06T00:44:57.171Z",
+            "performance": 0.95,
+            "accessibility": 1,
+            "bestPractices": 1,
+            "seo": 0.69,
+            "fcp": 1566.6851,
+            "lcp": 2766.6850999999997,
+            "cls": 0,
+            "tbt": 25.5,
+            "errorsInConsole": 1,
+            "failedAccessibility": []
+          },
+          {
+            "path": "/global-watch",
+            "fetchTime": "2026-11-06T00:45:10.609Z",
+            "performance": 0.98,
+            "accessibility": 1,
+            "bestPractices": 1,
+            "seo": 0.69,
+            "fcp": 1576.0201,
+            "lcp": 2026.0201,
+            "cls": 0,
+            "tbt": 42,
+            "errorsInConsole": 1,
+            "failedAccessibility": []
+          },
+          {
+            "path": "/global-watch",
+            "fetchTime": "2026-11-06T00:45:24.455Z",
+            "performance": 0.96,
+            "accessibility": 1,
+            "bestPractices": 1,
+            "seo": 0.69,
+            "fcp": 1603.5822,
+            "lcp": 2653.5822,
+            "cls": 0,
+            "tbt": 29.5,
+            "errorsInConsole": 1,
+            "failedAccessibility": []
+          }
+        ]
+      },
+      {
+        "cohort": "bounded_replication",
+        "passed": false,
+        "reportSha256": "f6e399c87ae7151fdbafbb0f6c493e15c9d1e39abd6e2929e03ece720584de8c",
+        "measurements": [
+          {
+            "path": "/",
+            "fetchTime": "2026-11-06T00:52:53.489Z",
+            "performance": 0.95,
+            "accessibility": 1,
+            "bestPractices": 1,
+            "seo": 0.69,
+            "fcp": 1448.613,
+            "lcp": 2798.6130000000003,
+            "cls": 0,
+            "tbt": 25,
+            "errorsInConsole": 1,
+            "failedAccessibility": []
+          },
+          {
+            "path": "/",
+            "fetchTime": "2026-11-06T00:53:11.272Z",
+            "performance": 0.98,
+            "accessibility": 1,
+            "bestPractices": 1,
+            "seo": 0.69,
+            "fcp": 1618.9959,
+            "lcp": 2218.9959,
+            "cls": 0,
+            "tbt": 10,
+            "errorsInConsole": 1,
+            "failedAccessibility": []
+          },
+          {
+            "path": "/",
+            "fetchTime": "2026-11-06T00:53:32.521Z",
+            "performance": 0.97,
+            "accessibility": 1,
+            "bestPractices": 1,
+            "seo": 0.69,
+            "fcp": 1602.9344,
+            "lcp": 2202.9344,
+            "cls": 0,
+            "tbt": 25.5,
+            "errorsInConsole": 1,
+            "failedAccessibility": []
+          },
+          {
+            "path": "/articles/the-story-of-the-blown-up-generation-2",
+            "fetchTime": "2026-11-06T00:53:54.779Z",
+            "performance": 0.99,
+            "accessibility": 1,
+            "bestPractices": 1,
+            "seo": 0.69,
+            "fcp": 1458.4661,
+            "lcp": 1908.4661,
+            "cls": 0,
+            "tbt": 22,
+            "errorsInConsole": 1,
+            "failedAccessibility": []
+          },
+          {
+            "path": "/articles/the-story-of-the-blown-up-generation-2",
+            "fetchTime": "2026-11-06T00:54:10.297Z",
+            "performance": 0.99,
+            "accessibility": 1,
+            "bestPractices": 1,
+            "seo": 0.69,
+            "fcp": 1283.5221000000001,
+            "lcp": 1958.5221000000001,
+            "cls": 0,
+            "tbt": 11,
+            "errorsInConsole": 1,
+            "failedAccessibility": []
+          },
+          {
+            "path": "/articles/the-story-of-the-blown-up-generation-2",
+            "fetchTime": "2026-11-06T00:54:25.887Z",
+            "performance": 0.99,
+            "accessibility": 1,
+            "bestPractices": 1,
+            "seo": 0.69,
+            "fcp": 1415.6336999999999,
+            "lcp": 2015.6336999999999,
+            "cls": 0,
+            "tbt": 19.5,
+            "errorsInConsole": 1,
+            "failedAccessibility": []
+          },
+          {
+            "path": "/topics/defence",
+            "fetchTime": "2026-11-06T00:54:42.807Z",
+            "performance": 0.94,
+            "accessibility": 1,
+            "bestPractices": 1,
+            "seo": 0.69,
+            "fcp": 1463.6318999999999,
+            "lcp": 2975.6319,
+            "cls": 0,
+            "tbt": 18.5,
+            "errorsInConsole": 1,
+            "failedAccessibility": []
+          },
+          {
+            "path": "/topics/defence",
+            "fetchTime": "2026-11-06T00:55:01.306Z",
+            "performance": 0.98,
+            "accessibility": 1,
+            "bestPractices": 1,
+            "seo": 0.69,
+            "fcp": 1438.1774,
+            "lcp": 2263.1774,
+            "cls": 0,
+            "tbt": 11,
+            "errorsInConsole": 1,
+            "failedAccessibility": []
+          },
+          {
+            "path": "/topics/defence",
+            "fetchTime": "2026-11-06T00:55:18.693Z",
+            "performance": 0.98,
+            "accessibility": 1,
+            "bestPractices": 1,
+            "seo": 0.69,
+            "fcp": 1423.6375,
+            "lcp": 2323.6375,
+            "cls": 0,
+            "tbt": 14,
+            "errorsInConsole": 1,
+            "failedAccessibility": []
+          },
+          {
+            "path": "/global-watch",
+            "fetchTime": "2026-11-06T00:55:37.891Z",
+            "performance": 0.93,
+            "accessibility": 1,
+            "bestPractices": 1,
+            "seo": 0.69,
+            "fcp": 1865.0056,
+            "lcp": 2915.0056,
+            "cls": 0,
+            "tbt": 17.5,
+            "errorsInConsole": 1,
+            "failedAccessibility": []
+          },
+          {
+            "path": "/global-watch",
+            "fetchTime": "2026-11-06T00:55:54.893Z",
+            "performance": 0.99,
+            "accessibility": 1,
+            "bestPractices": 1,
+            "seo": 0.69,
+            "fcp": 1560.9321,
+            "lcp": 2010.9321,
+            "cls": 0,
+            "tbt": 59.5,
+            "errorsInConsole": 1,
+            "failedAccessibility": []
+          },
+          {
+            "path": "/global-watch",
+            "fetchTime": "2026-11-06T00:56:08.316Z",
+            "performance": 0.96,
+            "accessibility": 1,
+            "bestPractices": 1,
+            "seo": 0.69,
+            "fcp": 1642.3988,
+            "lcp": 2542.3988,
+            "cls": 0,
+            "tbt": 45.5,
+            "errorsInConsole": 1,
+            "failedAccessibility": []
+          }
+        ]
+      }
+    ],
+    "all24Accessibility100": true,
+    "all24BestPractices100": true,
+    "all24ClsZero": true,
+    "allFailedSamplesAndInitialHome63OutlierRetained": true,
+    "requiredGlobalWatchMedianLcpMs": 2500,
+    "failedGlobalWatchMediansMs": [
+      2653.5822,
+      2542.3988
+    ],
+    "estimatorInvestigation": {
+      "observedAt": "2026-11-06T00:52:02.622196+00:00",
+      "sha": "ca00a1ddf32b64260c7f98f8c7f11ec6aa9fa1ae",
+      "initialTwelveRunGatePassed": false,
+      "globalWatchMedianLcp": 2653.5822,
+      "requiredMedianLimit": 2500,
+      "samples": [
+        {
+          "file": "lhr-1793925936560.json",
+          "fetched": "2026-11-06T00:45:24.455Z",
+          "observedFcp": 1047,
+          "observedLcp": 1047,
+          "simulatedFcp": 1604,
+          "simulatedLcp": 2654,
+          "lcpElement": "cookie banner text",
+          "lighthouseVersion": "12.6.1"
+        },
+        {
+          "file": "lhr-1793925922940.json",
+          "fetched": "2026-11-06T00:45:10.609Z",
+          "observedFcp": 1057,
+          "observedLcp": 1057,
+          "simulatedFcp": 1576,
+          "simulatedLcp": 2026,
+          "lcpElement": "cookie banner text",
+          "lighthouseVersion": "12.6.1"
+        },
+        {
+          "file": "lhr-1793925909082.json",
+          "fetched": "2026-11-06T00:44:57.171Z",
+          "observedFcp": 1071,
+          "observedLcp": 1071,
+          "simulatedFcp": 1567,
+          "simulatedLcp": 2767,
+          "lcpElement": "cookie banner text",
+          "lighthouseVersion": "12.6.1"
+        }
+      ],
+      "sameObservedFirstAndLargestPaint": true,
+      "interpretation": "Measured first and largest text paint occur together; simulated estimator separates them. Upstream16539 describes this known limitation. No declaration of site cause or gate acceptance is made.",
+      "upstream": "https://github.com/GoogleChrome/lighthouse/issues/16539",
+      "controllerThresholdThrottlingAndIndexingChanges": false
+    },
+    "proposal": {
+      "applied": false,
+      "lhciFrom": "0.15.1",
+      "lhciTo": "0.16.0",
+      "includedLighthouse": "13.6.0",
+      "auditNodeMinimum": "22.19.0",
+      "existingThresholdsMeasurementsConsentIndexingAndAssertionsUnchanged": true,
+      "reviewLocation": "PRODUCTION-PROMOTION-CHECKLIST-2026-11-06.md",
+      "specificWorkflowOwnerAuthorizationPending": true
+    },
+    "fieldPerformanceEstablished": false
+  },
+  "qaEnvironmentRepair": {
+    "observedMissingImageAfterRollout": true,
+    "preciseRemovalCauseNotEstablished": true,
+    "originalDockerfileAndImmutableBasePreserved": true,
+    "rebuiltImage": "sha256:59038004efe56120206183a8291019be82838c2b6844e4c9dfb197a678171015",
+    "freshChromiumFirefoxWebkitSmokePassed": true,
+    "samePackageVersionsAndSeccomp": true,
+    "zeroCapabilitiesNoNewPrivilegesAndOrdinaryChrootDenialReverified": true,
+    "noHostSecurityChanged": true,
+    "temporaryNoNetworkNoMountLeaseRemoved": true,
+    "receiptSha256": "30ff0995de15152e7b5d6f206f53d91bf7f797a7277e5179508e30b7dc75a923"
+  },
+  "selectedCurrentVisualInspection": {
+    "publicHomeAndGlobalWatchTopFrames": 4,
+    "reviewerPhoneDesktopTopFrames": 4,
+    "reviewerImageSha256": {
+      "webkit-reviewer-overview-375.png": "559d2ffe26d623395ae19cba8ba22d40fde59b3f9557d369b55aa422836b4a2f",
+      "webkit-reviewer-overview-1440.png": "deede2d08743f19ba10eccc38e7b8ee080cd17f8d042440aa9b51b654e0c382f",
+      "firefox-reviewer-overview-375.png": "42a489cbf8e15b7b31e8133b9c11cc0a42f2e43f44bebcdfcaa44c5b2fe7a4b8",
+      "firefox-reviewer-overview-1440.png": "64f470631c0723a5e400568da7e972a2f4517d5dc0a7c016913309934a763c80"
+    },
+    "scope": "Private top-viewport spacing, typography, wrapping and thumb navigation only; all112 screens/161 states and physical assistive acceptance are not inferred."
   }
 }

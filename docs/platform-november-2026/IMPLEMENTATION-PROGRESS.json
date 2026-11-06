@@ -1153,20 +1153,23 @@
     "allSourceRoutes": "All112 source screens accounted for;111 have qualified local browser/state evidence. SCREEN-045 native signup OTP remains human/provider dependent; all161 variants are not accepted.",
     "allRequiredApiFlows": "Current source passes both feature CI and exact merged-staging CI: all6 jobs/substantive steps on21; fresh90-migration API/transition/permission tests remain scoped, not every production journey.",
     "desktopAndMobileVisual": "Current four-width qualified local/public/role samples and selected staging captures inspected; source/state/device/assistive limitations are explicit in per-screen receipts.",
-    "accessibilityAndPerformance": "Final unchanged staging12 mobile Lighthouse gates pass: all accessibility1/CLS0; performance medians98\u201399, LCP medians<=2.5s and TBT medians<=200ms. Strict current staging185/566/48axe passes; payload169941/170000 and geometry147378/150000 pass.",
-    "exactSourceCi": "Passed feature b0e85dd push41960224383/PR41960270299 and staging8d9d76c push41961679308,6 executed jobs each on21. Unchanged merge guard accepted PR44 exact head/base.",
-    "stagingDeployment": "8d9d76c deployed in API\u2192Portal\u2192CMS\u2192website order; all healthy; configuration/original data preserved; temporary task adapters/permits and test containers/credential input removed.",
-    "productionPreservation": "Final read-only comparison passes: main07aeb9a Coming soon,421 articles,17 cards, credentials/MFA/roles/settings/migrations and encrypted env fingerprints unchanged; public noindex/Disallow-all confirmed.",
+    "accessibilityAndPerformance": "Current ca00a1d public264 route-width cases/66 WCAG and four role modes780 routes/3328 assertions/482 WCAG pass with zero findings/page errors. Payload169941/170000 and geometry147378/150000 pass. Both frozen12-run Lighthouse cohorts FAIL Global Watch median simulated LCP2653.58/2542.40ms >2500ms; all24 accessibility/best-practices1 and CLS0. Audit tool authorization pending; no gate waiver.",
+    "exactSourceCi": "Feature f891662 push42130468451/PR42130515633 and stagingca00a1d push42132224707 pass all6 executed jobs/substantive steps on21. Unchanged merge guard accepted PR49 exact head/base. This documentation-only follow-up still needs its own current-source CI/guard.",
+    "stagingDeployment": "Current ca00a1d deployed API\u2192Portal\u2192CMS\u2192website; all healthy. Original business data/configuration/files preserved.15 actors, browser inputs/containers, temporary staging adapter/permit and no-network QA image lease removed. Research restored to original disabled state; full performance acceptance remains pending.",
+    "productionPreservation": "6November00:58UTC read-only comparison passes: main07aeb9a Coming soon,421 articles,17 cards, original account credentials/MFA/roles/settings/migrations/encrypted env hashes unchanged. Final19 HTTP checks confirm main/staging noindex, access protection and host-only cookies.",
     "latestLaunchFollowup": {
       "evidence": "LAUNCH-READINESS-FOLLOWUP-2026-11-06.json",
-      "status": "Current navigation source awaiting its own CI/staging/browser/performance acceptance. Earlier8d9d76c and other dated proofs remain historical; no all161-variant or human/provider/production acceptance is inferred.",
-      "currentDeployedStaging": "299031051a29c7f5287796a68bc781057a4706da",
-      "expandedWebkitAccepted": false,
+      "status": "Current ca00a1d browser/data/cleanup checks verified; performance pending specific audit-tool update authorization after both complete frozen-tool cohorts failed. Historical proofs retain dated scope; all161 variants/native/provider/owner launch acceptance remain separate.",
+      "currentDeployedStaging": "ca00a1ddf32b64260c7f98f8c7f11ec6aa9fa1ae",
+      "expandedWebkitAccepted": true,
       "productionComingSoonUnchanged": true,
-      "indexing": false
+      "indexing": false,
+      "fourModeRoleBrowsersPassed": true,
+      "performanceAccepted": false,
+      "metadataCurrentSourceCiRequired": true
     }
   },
-  "updatedAt": "2026-11-05T19:25:14.220976+00:00",
+  "updatedAt": "2026-11-06T01:04:59.528016+00:00",
   "presentation": {
     "status": "in_progress",
     "sourceRef": "b7aae12a635004f3c5317d60d24509384bb4bf3a",
@@ -1304,11 +1307,25 @@
   "currentWorkEvidence": "LAUNCH-READINESS-FOLLOWUP-2026-11-06.json",
   "implementationStatusInterpretation": "All37 change areas have resolvable implementation/test evidence. Existing partial statuses retain incomplete acceptance scope; they are not a declaration that every state/provider/production journey is finished.",
   "followupAcceptance": {
-    "status": "loading_and_coverage_health_locally_verified_awaiting_new_source_ci_and_staging",
+    "status": "current_staging_browser_and_preservation_verified_performance_pending",
     "sourceBaseRevision": "359df930c2ba3f4082c21158c0c3a384f65b22b2",
     "evidence": "LAUNCH-READINESS-FOLLOWUP-2026-11-06.json",
     "productionChanged": false,
     "indexing": false,
-    "latestBaseRevision": "e0b9fcc8b4beff134fc110d6c2242a785ff4638a"
-  }
+    "latestBaseRevision": "ca00a1ddf32b64260c7f98f8c7f11ec6aa9fa1ae",
+    "latestRuntimeRevision": "ca00a1ddf32b64260c7f98f8c7f11ec6aa9fa1ae",
+    "currentBrowserAndPreservationChecksPassed": true,
+    "performanceAccepted": false,
+    "auditToolAuthorizationPending": true,
+    "sourceMetadataCiAndMergeRemainRequired": true
+  },
+  "historicalAcceptanceCheckpoints": [
+    {
+      "runtime": "8d9d76cbbb031dcf48ecd181f1c997ad78ef8d9c",
+      "scope": "Dated5November checkpoint retained; not current-source acceptance.",
+      "accessibilityAndPerformance": "Final unchanged staging12 mobile Lighthouse gates pass: all accessibility1/CLS0; performance medians98\u201399, LCP medians<=2.5s and TBT medians<=200ms. Strict current staging185/566/48axe passes; payload169941/170000 and geometry147378/150000 pass.",
+      "exactSourceCi": "Passed feature b0e85dd push41960224383/PR41960270299 and staging8d9d76c push41961679308,6 executed jobs each on21. Unchanged merge guard accepted PR44 exact head/base.",
+      "stagingDeployment": "8d9d76c deployed in API\u2192Portal\u2192CMS\u2192website order; all healthy; configuration/original data preserved; temporary task adapters/permits and test containers/credential input removed."
+    }
+  ]
 }

@@ -35,7 +35,7 @@ function psf_native_digest(array $state): string {
 }
 
 function psf_protected_digest(array $state): string {
-    $prefix=$state['serviceUuid']==='yvfjwt6ulrbgp22zzae3z2jg'?'PSF_STAGE_':'PSF_PROD_';
+    $prefix=$state['serviceUuid']==='yvfjwt6ulrbgp22zzae3z2jg'?'PSF_STAGE_':'PSF_';
     foreach (['api','portal','cms','website'] as $kind) {
         unset($state['compose']['services'][$kind]['image']);
         // Only inert copies of the existing service-wide interpolation names may be added.
@@ -72,7 +72,7 @@ function psf_active_work(\App\Models\Service $s): array {
 
 function psf_service_rpc(array $request): array {
     $environment=$request['environment']??'';$s=psf_service($environment);$action=$request['action']??null;
-    $prefix=$environment==='staging'?'PSF_STAGE_':'PSF_PROD_';
+    $prefix=$environment==='staging'?'PSF_STAGE_':'PSF_';
     if ($action==='active') return ['activities'=>psf_active_work($s)];
     if ($action==='snapshot') {
         $stage=psf_native_state(psf_service('staging'));$production=psf_native_state(psf_service('production'));

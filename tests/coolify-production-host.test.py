@@ -60,7 +60,7 @@ class ProductionHostTests(unittest.TestCase):
         self.assertTrue(callable(getattr(host,'service_inventory',None)),'Missing-app recovery inventory is implemented')
         plan=self.plan();service=plan['serviceUuid'];source='a'*40;old='b'*40
         prior={'Name':'/api-'+service,'Id':'old-id','Image':'sha256:'+'1'*64,'Config':{'Env':['SOURCE_COMMIT='+old,'COOKIE_DOMAIN=']},'HostConfig':{'Memory':100},'NetworkSettings':{'Networks':{'owned':{}}},'Mounts':[],'State':{'Running':True}}
-        target={'compose':{'services':{'api':{'image':'psf-production-release/api:'+source}}},'variables':{'PSF_PROD_API_SOURCE_COMMIT':{'value':source}}}
+        target={'compose':{'services':{'api':{'image':'psf-production-release/api:'+source}}},'variables':{'PSF_API_SOURCE_COMMIT':{'value':source}}}
         baseline={'environment':'production','serviceUuid':service,'runtimeBefore':[prior],'targets':[{'kind':'api','imageId':prior['Image'],'commit':old}],'events':[{'action':'deploy','kind':'api'}],'candidateManifest':{'images':{'api':{'id':'sha256:'+'2'*64}}}}
         names=['api','portal','cms','website','postgres','scanner'];present=[dict(prior,Name='/'+k+'-'+service) for k in names if k!='api']
         def command(args,**options):
@@ -94,5 +94,31 @@ class ProductionHostTests(unittest.TestCase):
             with self.assertRaises(host.ReleaseError):host.private_blob_digest(p,base,os.getuid())
             p.chmod(0o600);q=base/'link';q.symlink_to(p)
             with self.assertRaises(host.ReleaseError):host.private_blob_digest(q,base,os.getuid())
+
+    def test_installed_production_interpolation_namespace_and_secret_copies(self):
+        self.assertEqual(host.RESOURCES['production']['variablePrefix'],'PSF_')
+        self.assertTrue(callable(getattr(host,'native_value',None)),'Installed native binding lookup is implemented')
+        state={'serviceUuid':host.RESOURCES['production']['serviceUuid'],'variables':{'PSF_API_COOKIE_DOMAIN':{'value':''},'PSF_WEBSITE_ALLOW_INDEXING':{'value':'false'}}}
+        self.assertEqual(host.native_value(state,'api','COOKIE_DOMAIN'),'')
+        self.assertEqual(host.native_value(state,'website','ALLOW_INDEXING'),'false')
+        self.assertIsNone(host.native_value(state,'website','NEXT_PUBLIC_SHOW_PREVIEW'))
+        with self.assertRaises(host.ReleaseError):host.native_value(dict(state,serviceUuid='foreign'),'api','COOKIE_DOMAIN')
+        self.assertFalse(host.scoped_environment({'PSF_API_SESSION_SECRET':'synthetic-runtime-copy'},'website','production'))
+        self.assertFalse(host.scoped_environment({'PSF_API_SESSION_SECRET':'synthetic-runtime-copy'},'api','production'))
+        self.assertTrue(host.scoped_environment({'PSF_API_SESSION_SECRET':'PSF_SCOPED','SESSION_SECRET':'expected-api-only'},'api','production'))
+
+    def test_rebuildable_search_refresh_does_not_mask_or_change_business_preservation(self):
+        values={t:'original' for t in ['users','user_roles','id_cards','posts','private_files','public_search_state','public_search_documents','public_search_terms']}
+        def rows(service,database,sql):
+            if 'jsonb_object_agg' in sql:return json.dumps({t:['id'] for t in values if "'"+t+"'" not in sql})
+            tables=__import__('re').findall(r'from public\.([a-z_]+)\)',sql)
+            return '\n'.join(['BEGIN']+[json.dumps({'table':t,'rows':1,'digest':hashlib.sha256(values[t].encode()).hexdigest()}) for t in tables]+['COMMIT'])
+        with patch.object(host,'database_rows',side_effect=rows):
+            first,projection=host.business_state('owned','owned')
+            for t in ['public_search_state','public_search_documents','public_search_terms']:values[t]='fresh rebuild'
+            self.assertEqual(host.business_state('owned','owned')[0],first,'Five-minute derived cache refresh must not appear to alter original records')
+            values['posts']='changed authoritative content'
+            self.assertNotEqual(host.business_state('owned','owned')[0],first)
+            self.assertIn('private_files',projection);self.assertIn('id_cards',projection)
 
 if __name__=='__main__':unittest.main()

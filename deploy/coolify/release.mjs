@@ -134,15 +134,21 @@ async function checkApp(app,plan){
 }
 async function main(){
  const config=JSON.parse(process.env.PSF_RELEASE_CONFIG||'{}'),plan=planRelease(config,process.env.RELEASE_SHA,process.env.RELEASE_BRANCH);
- if(!process.argv.includes('--execute')&&!process.argv.includes('--preflight')){console.log(JSON.stringify({validated:true,environment:plan.environment,commit:plan.sha,order:ORDER,productionChanged:false}));return;}
+ const rollbackAt=process.argv.indexOf('--rollback'),recovery=rollbackAt===-1?undefined:process.argv[rollbackAt+1];
+ requireValue([process.argv.includes('--execute'),process.argv.includes('--preflight'),rollbackAt!==-1].filter(Boolean).length<=1,'conflicting_release_modes');
+ if(rollbackAt!==-1)requireValue(typeof recovery==='string'&&/^attempt-[a-z0-9_]{8,32}$/.test(recovery),'bounded_recovery_attempt_required');
+ if(!process.argv.includes('--execute')&&!process.argv.includes('--preflight')&&!recovery){console.log(JSON.stringify({validated:true,environment:plan.environment,commit:plan.sha,order:ORDER,productionChanged:false}));return;}
  if(plan.transport==='coolify-service'){
   const {openServiceClient}=await import('./service-client.mjs');
   const inspect=process.argv.includes('--preflight');
   if(!inspect)requireValue(process.env.PSF_DEPLOY_ENABLED==='true','deployment_not_enabled');
-  const host=await openServiceClient(plan,{inspect});
+  const host=await openServiceClient(plan,{inspect,recovery});
   try{
    if(inspect){validateServiceSnapshot(plan,await host.request('snapshot'));console.log('Native service read-only preflight passed.');return;}
-   console.log(JSON.stringify(await deployServicePlan(plan,host.manifest,host.approval,host.request,{pollLimit:600,progress:kind=>console.log(kind+' native staging activity passed.')})));
+   if(recovery){
+    const {rollbackServicePlan}=await import('./service-rollback.mjs');
+    console.log(JSON.stringify(await rollbackServicePlan(plan,recovery,host.request,{pollLimit:600,progress:kind=>console.log(kind+' native '+plan.environment+' recovery passed.')})));
+   }else console.log(JSON.stringify(await deployServicePlan(plan,host.manifest,host.approval,host.request,{authorization:host.authorization,evidence:host.evidence,pollLimit:600,progress:kind=>console.log(kind+' native '+plan.environment+' activity passed.')})));
   }finally{host.close();}
   return;
  }

@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "environment": "staging",
+  "observedAt": "2026-11-08T13:30:56.425964+00:00",
+  "passed": true,
+  "controllerCommit": "0c80adf2767dd1ceaeadc14d44d70c03e38d872c",
+  "candidateCommit": "c1d41d928e89abd4e0d1ffcd60569f62b242620c",
+  "priorCommit": "5ff32f188ef430da50a8182b1a13abad039496b2",
+  "steps": [
+    {
+      "attemptId": "attempt-adbmflj2",
+      "phase": "completed_api",
+      "activities": [
+        {
+          "activityId": 14,
+          "kind": "api"
+        }
+      ]
+    },
+    {
+      "attemptId": "attempt-adbmflj2",
+      "phase": "recovered",
+      "activities": [
+        {
+          "activityId": 15,
+          "kind": "api"
+        }
+      ]
+    },
+    {
+      "attemptId": "attempt-lvi_sxep",
+      "phase": "finished",
+      "activities": [
+        {
+          "activityId": 16,
+          "kind": "api"
+        },
+        {
+          "activityId": 17,
+          "kind": "portal"
+        },
+        {
+          "activityId": 18,
+          "kind": "cms"
+        },
+        {
+          "activityId": 19,
+          "kind": "website"
+        }
+      ]
+    },
+    {
+      "attemptId": "attempt-lvi_sxep",
+      "phase": "recovered",
+      "activities": [
+        {
+          "activityId": 20,
+          "kind": "website"
+        },
+        {
+          "activityId": 21,
+          "kind": "cms"
+        },
+        {
+          "activityId": 22,
+          "kind": "portal"
+        },
+        {
+          "activityId": 23,
+          "kind": "api"
+        }
+      ]
+    },
+    {
+      "attemptId": "attempt-rdlyev8t",
+      "phase": "finished",
+      "activities": [
+        {
+          "activityId": 24,
+          "kind": "api"
+        },
+        {
+          "activityId": 25,
+          "kind": "portal"
+        },
+        {
+          "activityId": 26,
+          "kind": "cms"
+        },
+        {
+          "activityId": 27,
+          "kind": "website"
+        }
+      ]
+    }
+  ],
+  "partialApiOnly": true,
+  "missingApiRecoveredOffline": true,
+  "postReleaseWritePreserved": true,
+  "ownedFixtureRemoved": true,
+  "currentDataPreserved": true,
+  "filesPreserved": true,
+  "infrastructurePreserved": true,
+  "productionPreserved": true,
+  "before": {
+    "dataDigest": "81b387ad41ad1d559fdfbd94be7333f8b61f2be389c45d883a2adac5ccb589f5",
+    "filesDigest": "1535a12957e91694b471d73672b64a2a637f3d5548a6387607033e02fb0ab17e",
+    "productionDigest": "82a00acbed05948644306544573c68154210edc5c3dd0fb81481529060b27318",
+    "infrastructure": {
+      "postgres": "784080c612f09f15c858bfc585ce7fe2a3fa5678b9a3b7ca88981af7eb2c5e88",
+      "scanner": "c45f7d83391378119f247d2ff72ece682c26c9d809db836b9270bcd53cdd30f6",
+      "mailpit": "c9ec19b8b6b2e71cbaf2619585094a1c4dcc06fde9b0f9030734580f39a2fe5e"
+    },
+    "protectedConfigurationDigest": "4c82593bf38522bf5608ff2e258c1fbba8cdb84f37095a1b4176712d0df8edfa",
+    "schemaDigest": "5ed59b2c2401a7594ded3d72c6b20f41410c624eece4b38b9058530409a73728"
+  },
+  "after": {
+    "dataDigest": "81b387ad41ad1d559fdfbd94be7333f8b61f2be389c45d883a2adac5ccb589f5",
+    "filesDigest": "1535a12957e91694b471d73672b64a2a637f3d5548a6387607033e02fb0ab17e",
+    "productionDigest": "82a00acbed05948644306544573c68154210edc5c3dd0fb81481529060b27318",
+    "infrastructure": {
+      "postgres": "784080c612f09f15c858bfc585ce7fe2a3fa5678b9a3b7ca88981af7eb2c5e88",
+      "scanner": "c45f7d83391378119f247d2ff72ece682c26c9d809db836b9270bcd53cdd30f6",
+      "mailpit": "c9ec19b8b6b2e71cbaf2619585094a1c4dcc06fde9b0f9030734580f39a2fe5e"
+    },
+    "protectedConfigurationDigest": "4c82593bf38522bf5608ff2e258c1fbba8cdb84f37095a1b4176712d0df8edfa",
+    "schemaDigest": "5ed59b2c2401a7594ded3d72c6b20f41410c624eece4b38b9058530409a73728"
+  },
+  "finalApps": [
+    {
+      "kind": "api",
+      "uuid": "1qw2xlmfhcbddoiqwdlcpoej",
+      "url": "https://psf-api-test.103.73.102.158.sslip.io",
+      "port": 4000,
+      "imageId": "sha256:2d7367073c6553b6d47a1c4636b679049da03cca534f46c9827e8797bf418148",
+      "sourceCommit": "c1d41d928e89abd4e0d1ffcd60569f62b242620c",
+      "scopedEnvironment": true,
+      "nativeImage": "psf-staging-release/api:c1d41d928e89abd4e0d1ffcd60569f62b242620c",
+      "nativeSourceCommit": "c1d41d928e89abd4e0d1ffcd60569f62b242620c",
+      "healthy": true
+    },
+    {
+      "kind": "portal",
+      "uuid": "ezu5bnm4fgghwnrdgec1gowj",
+      "url": "https://psf-portal-test.103.73.102.158.sslip.io",
+      "port": 3002,
+      "imageId": "sha256:3d1962960e38d91abdf0d80aa3b40975a6cc75c2a6294abedc0994d32184de90",
+      "sourceCommit": "c1d41d928e89abd4e0d1ffcd60569f62b242620c",
+      "scopedEnvironment": true,
+      "nativeImage": "psf-staging-release/portal:c1d41d928e89abd4e0d1ffcd60569f62b242620c",
+      "nativeSourceCommit": "c1d41d928e89abd4e0d1ffcd60569f62b242620c",
+      "healthy": true
+    },
+    {
+      "kind": "cms",
+      "uuid": "hmnrihq6gurbrgflanbrzlfa",
+      "url": "https://psf-cms-test.103.73.102.158.sslip.io",
+      "port": 3003,
+      "imageId": "sha256:38f229f1a1ea90152954a65c98a26634575f7b243f939a5a8fc6d6a50239b563",
+      "sourceCommit": "c1d41d928e89abd4e0d1ffcd60569f62b242620c",
+      "scopedEnvironment": true,
+      "nativeImage": "psf-staging-release/cms:c1d41d928e89abd4e0d1ffcd60569f62b242620c",
+      "nativeSourceCommit": "c1d41d928e89abd4e0d1ffcd60569f62b242620c",
+      "healthy": true
+    },
+    {
+      "kind": "website",
+      "uuid": "cbp2pig9wyrvbnbc0r6dggin",
+      "url": "https://staging.forumstrategic.com",
+      "port": 3001,
+      "imageId": "sha256:628e581cb605a4ffe7408b346f30b8f91c43571586920b179835bd63bf600a9f",
+      "sourceCommit": "c1d41d928e89abd4e0d1ffcd60569f62b242620c",
+      "scopedEnvironment": true,
+      "nativeImage": "psf-staging-release/website:c1d41d928e89abd4e0d1ffcd60569f62b242620c",
+      "nativeSourceCommit": "c1d41d928e89abd4e0d1ffcd60569f62b242620c",
+      "healthy": true
+    }
+  ],
+  "cleanupNote": "All14 native activities passed. The harness expected only a returned key; psql also emitted DELETE1, causing its cleanup assertion after the owned marker was already removed. Independent final verification proves zero owned rows and exact initial data/files/peer/infrastructure fingerprints. Original failed harness log is retained.",
+  "indexing": false,
+  "productionDeployment": false,
+  "productionPermitCreated": false,
+  "scope": "Actual native staging acceptance failure, removed-API recovery, full release/reverse rollback/final release. Final independent preservation after fixture cleanup. Not production promotion or public launch acceptance."
+}

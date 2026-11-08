@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "pullRequest": 58,
+  "acceptedMain": "eb7cb69d8c910d6547f8dc9895eb57a6b665a0c0",
+  "guard": {
+    "schemaVersion": 1,
+    "mergePermitted": true,
+    "repository": "yaseenayub97/ForumStrategic",
+    "pullRequest": 58,
+    "head": "e8c703c4e0ad0ecff2baf81f87b58009bc4d0a9b",
+    "base": "0c80adf2767dd1ceaeadc14d44d70c03e38d872c",
+    "baseBranch": "main",
+    "ciRuns": [
+      {
+        "event": "push",
+        "run": 42487846886,
+        "conclusion": "success",
+        "jobs": 6,
+        "runner": 21
+      },
+      {
+        "event": "pull_request",
+        "run": 42487851593,
+        "conclusion": "success",
+        "jobs": 6,
+        "runner": 21
+      }
+    ],
+    "observedAt": "2026-11-08T14:12:38.130Z",
+    "nativeBranchProtection": false,
+    "scope": "Read-only manual preflight. Caller must pass this expected head to the merge API and review the diff. GitHub Free does not enforce this process."
+  },
+  "archiveSha256": "c82545cddc3dc7c807ab8766c67814bbe67dbd0d9c5259c780cb865bf728d2ad",
+  "installedFiles": 17,
+  "rootOnly": true,
+  "phpStaticLint": true,
+  "productionApplicationTreeUnchanged": true,
+  "productionDeployment": false,
+  "scope": "Exact-head six-job push/PR acceptance, final merged-main six-job CI and immutable controller-only default-main installation. No production application or runtime change.",
+  "postMergeMainCi": {
+    "run": 42488760031,
+    "commit": "eb7cb69d8c910d6547f8dc9895eb57a6b665a0c0",
+    "passed": true,
+    "executedJobs": 6,
+    "substantiveStepsPassed": true,
+    "runner": 21
+  }
+}

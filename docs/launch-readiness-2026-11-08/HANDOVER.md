@@ -1,5 +1,7 @@
 # Staging launch-readiness handover — 8 November 2026
 
+H42 follow-up: the newer controls/recovery handover is [production-controls-2026-11-08/HANDOVER.md](../production-controls-2026-11-08/HANDOVER.md). The5ff checkpoint below retains its own source/date; staging now runsc1d41d9 after activities14–27. The guarded production path exists but no production execution permit is issued.
+
 The approved follow-up is deployed only to [isolated staging](https://staging.forumstrategic.com). Production still serves the supplied Coming soon announcement. Indexing, preview and automatic deployment remain off. This is scoped technical staging acceptance, not an approval to launch.
 
 ## Deployed and preserved

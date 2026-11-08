@@ -1,3 +1,9 @@
+# Deployment and rollback controls — H42
+
+The fixed native adapter now includes guarded production planning and a separate offline image-recovery path. This task tests staging only; production application promotion and launch remain unauthorized. Use [production-controls-2026-11-08/OPERATIONS.md](production-controls-2026-11-08/OPERATIONS.md) for current paths, fresh checkpoint/compatibility requirements and bounded rollback commands. Installation/runtime acceptance is tracked in H42, separately from the implemented source. Both auto flags and indexing stay off.
+
+The following H41 receipt and paths describe the earlier staging-only controller; its `<sha>.json` approval path is historical. H42 uses environment-prefixed approvals and a separate one-use operation permit.
+
 # Native Coolify staging release —8 November2026
 
 This manual root-operator path targets only service `yvfjwt6ulrbgp22zzae3z2jg`, environment2 on103.73.102.156. Production is inspection-only. Old standalone application execution is retired; its offline planner/tests remain for historical comparison. Direct auto-deploy and both GitHub release variables remain off. This is not an automatic one-click release.

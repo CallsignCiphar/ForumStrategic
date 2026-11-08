@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-11-08T14:18:52.910620+00:00",
+  "passed": true,
+  "matchesIndependentOriginalReview": true,
+  "migrations": 66,
+  "coreFingerprints": {
+    "users": {
+      "rows": 5,
+      "sha256": "f1dbbcdc69f45942ae65ad72dffb21245c3b2aa42e5f44d6323f012cb62babc1"
+    },
+    "user_roles": {
+      "rows": 1,
+      "sha256": "2d207bd234686794e9540dce047d793561eb1bc2e60c98134847e7c7b299107d"
+    },
+    "id_cards": {
+      "rows": 17,
+      "sha256": "eae651a257b709f7e4e469a2dbbcf92528c28d431d8b124310e36b9215739bcd"
+    },
+    "posts": {
+      "rows": 421,
+      "sha256": "5ffcaae5dd5d173d4e10a90ba3d60c05db2eee6a8fcde8b363bffc2691a0cb28"
+    }
+  },
+  "productionDeployment": false,
+  "scope": "Final read-only exact original accounts/assignment/card/article row fingerprints; no legitimate housekeeping/session changes are claimed frozen indefinitely."
+}

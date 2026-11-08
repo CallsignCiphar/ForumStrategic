@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-11-08T14:35:42.007827+00:00",
+  "scope": "Bounded approved psf-ci rootless Docker/runner maintenance after cancellation of only own PR59 runs. No production/staging/root-Coolify mutation, resource-limit increase, credential rotation or CI bypass.",
+  "cancelledRuns": [
+    42489398655,
+    42489430123
+  ],
+  "cancelledSource": "30419a1966c629d9e49267b1736efd13dab1ee3e",
+  "before": {
+    "memoryCurrent": 4262977536,
+    "reclaimSomeAvg10": 99.43,
+    "reclaimFullAvg10": 98.57,
+    "oomKills": 0
+  },
+  "after": {
+    "memoryCurrent": 462786560,
+    "memoryHigh": 4026531840,
+    "memoryMax": 4294967296,
+    "swapMax": 0,
+    "cpuQuota": 200000,
+    "cpuPeriod": 100000,
+    "reclaimSomeAvg10": 0.01,
+    "reclaimFullAvg10": 0.01,
+    "oomKills": 0
+  },
+  "runner": {
+    "id": 21,
+    "name": "psf-vps-rootless-01",
+    "status": "online",
+    "busy": false
+  },
+  "servicesRestarted": [
+    "psf-ci:docker.service",
+    "psf-ci:psf-ci-runner.service"
+  ],
+  "productionChanged": false,
+  "scopeUnchanged": true,
+  "fullCurrentHeadCiStillRequired": true
+}

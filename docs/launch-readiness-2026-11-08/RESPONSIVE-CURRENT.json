@@ -1,0 +1,50 @@
+{
+  "observedAt": "2026-11-08T04:35:15.629731+00:00",
+  "sha": "5ff32f188ef430da50a8182b1a13abad039496b2",
+  "passed": true,
+  "scope": "Native IAB rendering through a loopback-only fixed staging public GET/HEAD viewer. No account cookies or writes forwarded. Scoped rendering and navigation, not all-role/provider/physical-device acceptance.",
+  "viewports": [
+    {
+      "width": 1440,
+      "height": 1000,
+      "checks": [
+        "Home and open Topics mega-menu spacing inspected",
+        "Document width equals1440"
+      ]
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "checks": [
+        "Home and full-height mobile menu inspected",
+        "Sign-in/Write actions anchored at bottom",
+        "Global Watch341x485 canvas fits375 document",
+        "Article checkbox uncheck navigates to report,newsroom and recheck restores article without Apply",
+        "Filter dialog remains open until Done"
+      ]
+    },
+    {
+      "width": 320,
+      "height": 740,
+      "checks": [
+        "Global Watch header/hero/filter controls inspected",
+        "Document width equals320"
+      ]
+    },
+    {
+      "width": 1024,
+      "height": 900,
+      "checks": [
+        "Article heading/metadata/action spacing inspected",
+        "Document width equals1024; one H1"
+      ]
+    }
+  ],
+  "cleanup": {
+    "viewportReset": true,
+    "agentTabClosed": true,
+    "viewerStopped": true
+  },
+  "productionChanged": false,
+  "indexing": false
+}

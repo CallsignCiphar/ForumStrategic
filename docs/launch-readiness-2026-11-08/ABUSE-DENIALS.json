@@ -1,0 +1,28 @@
+{
+  "observedAt": "2026-11-08T04:31:34.292Z",
+  "passed": true,
+  "sha": "5ff32f188ef430da50a8182b1a13abad039496b2",
+  "results": [
+    {
+      "path": "/api/v1/auth/forgot",
+      "status": 400,
+      "field": "challengeToken",
+      "code": "bad_request"
+    },
+    {
+      "path": "/api/v1/auth/signup/start",
+      "status": 400,
+      "field": "challengeToken",
+      "code": "bad_request"
+    },
+    {
+      "path": "/api/v1/auth/signup",
+      "status": 410,
+      "field": null,
+      "code": "signup_moved"
+    }
+  ],
+  "scope": "Reserved nonexistent address; missing-challenge signup/reset refusal and retired legacy signup. No challenge solved, password persisted, account created or external email sent. This does not accept the real provider/OTP happy path.",
+  "indexing": false,
+  "productionChanged": false
+}

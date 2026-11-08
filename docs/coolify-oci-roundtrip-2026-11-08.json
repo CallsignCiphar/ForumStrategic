@@ -1,0 +1,17 @@
+{
+  "observedAt": "2026-11-08T03:39:49.591392+00:00",
+  "passed": true,
+  "sourceCommit": "5ff32f188ef430da50a8182b1a13abad039496b2",
+  "validatorSha256": "d6ef68b170b80746b84737e43c0fb4d2ad1ca69df32f012cc5ea8575dfaba052",
+  "canonicalBundleSha256": "d64a88e38185edc98ee7bf0246a8f7b4906f8ac129c768b2174dc665335fdf4a",
+  "originalBundleSha256": "b9f5cca6a23c877e11b0568ea29499c7b053bbbc53e4ba8b72e1b116ac7256dd",
+  "rootlessOnly": true,
+  "productionChanged": false,
+  "fourApplicationChecks": [
+    {"kind": "api", "imageIdMatched": true, "containerImageIdMatched": true, "labelsMatched": true, "neverStarted": true},
+    {"kind": "portal", "imageIdMatched": true, "containerImageIdMatched": true, "labelsMatched": true, "neverStarted": true},
+    {"kind": "cms", "imageIdMatched": true, "containerImageIdMatched": true, "labelsMatched": true, "neverStarted": true},
+    {"kind": "website", "imageIdMatched": true, "containerImageIdMatched": true, "labelsMatched": true, "neverStarted": true}
+  ],
+  "scope": "Actual Docker29 containerd export, complete bounded OCI graph/layer validation, canonical import and never-started disposable container identity checks on the isolated builder. Probe containers removed. No application rollout or native/provider/browser/Lighthouse acceptance is established by this receipt."
+}

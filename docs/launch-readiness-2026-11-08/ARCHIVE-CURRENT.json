@@ -1,0 +1,30 @@
+{
+  "observedAt": "2026-11-08T04:28:23.458Z",
+  "passed": true,
+  "environment": "isolated staging",
+  "archiveApiArticles": 421,
+  "archiveHtmlPages": 421,
+  "editorial": {
+    "missingFeaturedImage": 158,
+    "missingTags": 6,
+    "missingConfirmedLocations": 421,
+    "featuredImagesWithoutExplicitCredit": 260,
+    "topics": {
+      "geopolitics": 33,
+      "national-affairs": 211,
+      "defence": 144,
+      "history": 33
+    }
+  },
+  "uniquePublicAssets": 885,
+  "assetsChecked": 885,
+  "indexing": false,
+  "readOnly": true,
+  "productionChanged": false,
+  "scope": "All421 mapped public archive API/HTML and referenced image/PDF HEAD requests. Dates are historical; exact original-column preservation is separately verified on VPS. HTTP lab observations are not browser/field performance or every-article visual acceptance.",
+  "httpLatencyMs": {
+    "p50": 477,
+    "p95": 672
+  },
+  "failures": []
+}

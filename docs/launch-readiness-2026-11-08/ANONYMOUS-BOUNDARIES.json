@@ -1,0 +1,564 @@
+{
+  "observedAt": "2026-11-08T04:25:05.456Z",
+  "sha": "5ff32f188ef430da50a8182b1a13abad039496b2",
+  "environment": "isolated staging",
+  "component": "api",
+  "passed": true,
+  "actualAdminGetRoutes": 110,
+  "results": [
+    {
+      "path": "/v1/admin/actions",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/activity-logs",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/activity-logs/export",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/activity-logs/users",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/ads/availability",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/ads/calendar",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/ads/campaigns",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/ads/campaigns/00000000-0000-4000-8000-000000000000",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/ads/campaigns/00000000-0000-4000-8000-000000000000/analytics",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/ads/campaigns/00000000-0000-4000-8000-000000000000/report",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/ads/creatives/00000000-0000-4000-8000-000000000000",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/ads/from-enquiry/00000000-0000-4000-8000-000000000000",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/ads/options",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/analytics",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/analytics/export",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/analytics/visitors",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/applications",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/audit",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/cms/media",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/cms/media/00000000-0000-4000-8000-000000000000",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/cms/media/00000000-0000-4000-8000-000000000000/file",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/cms/pages",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/cms/pages/00000000-0000-4000-8000-000000000000",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/cms/pages/00000000-0000-4000-8000-000000000000/revisions",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/cms/pages/media",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/cms/social",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/cms/videos",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/content",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/content/publication/00000000-0000-4000-8000-000000000000/authors/00000000-0000-4000-8000-000000000000/photo",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/contributor-applications",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/contributor-applications/00000000-0000-4000-8000-000000000000",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/contributor-applications/00000000-0000-4000-8000-000000000000/photo",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/coverage",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/coverage/00000000-0000-4000-8000-000000000000/00000000-0000-4000-8000-000000000000",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/exports",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/exports/00000000-0000-4000-8000-000000000000",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/exports/00000000-0000-4000-8000-000000000000/download",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/featured",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/flashpoints",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/gallery",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/gallery/00000000-0000-4000-8000-000000000000",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/gallery/00000000-0000-4000-8000-000000000000/original",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/gallery/00000000-0000-4000-8000-000000000000/preview",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/gallery/00000000-0000-4000-8000-000000000000/published-preview",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/globe",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/id-cards",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/id-cards/00000000-0000-4000-8000-000000000000",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/inbox",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/inbox/00000000-0000-4000-8000-000000000000",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/inbox/00000000-0000-4000-8000-000000000000/attachment",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/inbox/staff",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/integrations",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/invitations",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/invitations/photos/00000000-0000-4000-8000-000000000000",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/locations",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/newsroom",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/newsroom/00000000-0000-4000-8000-000000000000",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/newsroom/00000000-0000-4000-8000-000000000000/availability",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/newsroom/00000000-0000-4000-8000-000000000000/share",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/newsroom/media/00000000-0000-4000-8000-000000000000",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/newsroom/pin-plan",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/overview",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/overview/export",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/overview/live",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/posts",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/posts/00000000-0000-4000-8000-000000000000",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/publications/00000000-0000-4000-8000-000000000000",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/publications/00000000-0000-4000-8000-000000000000/availability",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/publications/00000000-0000-4000-8000-000000000000/editor",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/publications/00000000-0000-4000-8000-000000000000/editor/revisions",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/publications/00000000-0000-4000-8000-000000000000/editor/revisions/00000000-0000-4000-8000-000000000000",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/publications/00000000-0000-4000-8000-000000000000/metadata",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/publications/00000000-0000-4000-8000-000000000000/pdf",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/publications/00000000-0000-4000-8000-000000000000/preview",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/publications/00000000-0000-4000-8000-000000000000/share",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/publications/00000000-0000-4000-8000-000000000000/updates",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/reports",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/roles",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/roles/00000000-0000-4000-8000-000000000000",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/roles/options",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/settings",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/settings/00000000-0000-4000-8000-000000000000",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/settings/consent",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/settings/email",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/settings/email/00000000-0000-4000-8000-000000000000",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/settings/email/delivery",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/settings/operations",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/settings/operations/mail-failures",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/settings/redirects",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/settings/redirects/00000000-0000-4000-8000-000000000000",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/settings/research",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/stats",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/submissions/00000000-0000-4000-8000-000000000000/editor",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/submissions/00000000-0000-4000-8000-000000000000/inspection",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/taxonomy",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/taxonomy/00000000-0000-4000-8000-000000000000/merge",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/taxonomy/tags",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/taxonomy/tags/00000000-0000-4000-8000-000000000000",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/users",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/users/00000000-0000-4000-8000-000000000000",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/users/00000000-0000-4000-8000-000000000000/ban",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/users/00000000-0000-4000-8000-000000000000/email",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/users/00000000-0000-4000-8000-000000000000/mfa-reset",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/users/00000000-0000-4000-8000-000000000000/notes",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/users/00000000-0000-4000-8000-000000000000/photo",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/users/00000000-0000-4000-8000-000000000000/platform-roles",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/users/00000000-0000-4000-8000-000000000000/profile",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/users/requests",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/users/requests/00000000-0000-4000-8000-000000000000",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "path": "/v1/admin/views",
+      "status": 401,
+      "passed": true
+    }
+  ],
+  "findings": [],
+  "scope": "No-cookie GET denial for actual current admin route inventory. Dynamic IDs are valid-shaped nonexistent UUIDs;401/403/404 are safe outcomes. This does not establish every authenticated permission/action or existing-record no-leak state.",
+  "productionChanged": false,
+  "indexing": false
+}

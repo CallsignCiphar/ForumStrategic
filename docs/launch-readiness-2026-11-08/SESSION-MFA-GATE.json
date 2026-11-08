@@ -1,0 +1,18 @@
+{
+  "observedAt": "2026-11-08T04:29:09.193Z",
+  "sha": "5ff32f188ef430da50a8182b1a13abad039496b2",
+  "passed": true,
+  "environment": "isolated staging",
+  "checks": [
+    "Known staging-only account signs in through the gated same-origin proxy",
+    "Session resolves to its existing account without changing password, role or MFA",
+    "API rejects staff access before MFA enrollment",
+    "Direct Admin/Cards URLs redirect before the staff shell; Portal exposes only its restricted account shell and streams the Account security redirect",
+    "Account security route renders its client account panel shell; actual hydrated MFA controls require browser acceptance",
+    "Logout revokes the tested session; replay resolves to signed out"
+  ],
+  "externalMail": false,
+  "productionChanged": false,
+  "newCredentialCreated": false,
+  "scope": "Existing private staging account password/session/MFA gate/logout only. Normal login/security audit, rate-limit, local notification and last-login metadata may be retained. No password/MFA/role change or real-provider/fully-enrolled staff acceptance."
+}

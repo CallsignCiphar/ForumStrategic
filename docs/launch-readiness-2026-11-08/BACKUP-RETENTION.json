@@ -1,0 +1,11 @@
+{
+  "observedAt": "2026-11-08T03:09:15.063593+00:00",
+  "passed": true,
+  "scriptSha256": "83d383c38e1147d1478ef1883f86e6eddcdf9dfdb33d38f1481742b38450fa53",
+  "dailyPruneUtc": "03:45",
+  "weeklyCaptureUtc": "Sunday03:30",
+  "retention": "29 complete days with daily pruning; existing30-day policy",
+  "freshEncryptedCaptureVerified": true,
+  "originalCurrentBackupsPreserved": true,
+  "productionChanged": false
+}

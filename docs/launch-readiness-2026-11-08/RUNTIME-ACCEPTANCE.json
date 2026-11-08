@@ -1,0 +1,85 @@
+{
+  "observedAt": "2026-11-08T04:25:53.950694+00:00",
+  "passed": true,
+  "healthyContainers": 7,
+  "safety": {
+    "hostOnlyCookies": true,
+    "productionHostOnlyCookies": true,
+    "productionComingSoon": true,
+    "productionIndexingOff": true,
+    "indexingOff": true,
+    "previewOff": true,
+    "mailCatcherOnly": true,
+    "separateSecrets": true,
+    "separateNetworks": true,
+    "restrictedDatabase": true,
+    "appendOnlyAudit": true,
+    "privateGate": true,
+    "resourceBudget": true,
+    "autoDeploymentOff": true
+  },
+  "productionDigestUnchanged": true,
+  "allSevenPrefixedEnvironmentCopiesRedacted": true,
+  "apps": [
+    {
+      "kind": "api",
+      "uuid": "1qw2xlmfhcbddoiqwdlcpoej",
+      "url": "https://psf-api-test.103.73.102.158.sslip.io",
+      "port": 4000,
+      "imageId": "sha256:17ed988cc2fe81887ad74c3db9f7690f459b52927835fd91855b8cc57ed18ff7",
+      "sourceCommit": "5ff32f188ef430da50a8182b1a13abad039496b2",
+      "scopedEnvironment": true,
+      "healthy": true
+    },
+    {
+      "kind": "portal",
+      "uuid": "ezu5bnm4fgghwnrdgec1gowj",
+      "url": "https://psf-portal-test.103.73.102.158.sslip.io",
+      "port": 3002,
+      "imageId": "sha256:93c997e6ef40941051362bc4ebe4fee6245990e8cce1022ad091bfeb88cf2c02",
+      "sourceCommit": "5ff32f188ef430da50a8182b1a13abad039496b2",
+      "scopedEnvironment": true,
+      "healthy": true
+    },
+    {
+      "kind": "cms",
+      "uuid": "hmnrihq6gurbrgflanbrzlfa",
+      "url": "https://psf-cms-test.103.73.102.158.sslip.io",
+      "port": 3003,
+      "imageId": "sha256:23ac99c8a63dda6ec67428f312dd85d4afddfbf60348c3191663cfae80fd3c09",
+      "sourceCommit": "5ff32f188ef430da50a8182b1a13abad039496b2",
+      "scopedEnvironment": true,
+      "healthy": true
+    },
+    {
+      "kind": "website",
+      "uuid": "cbp2pig9wyrvbnbc0r6dggin",
+      "url": "https://staging.forumstrategic.com",
+      "port": 3001,
+      "imageId": "sha256:b2e2e75e1babf4c0e82f20224c3c8654e885e944a99cfa2abd212360659744e9",
+      "sourceCommit": "5ff32f188ef430da50a8182b1a13abad039496b2",
+      "scopedEnvironment": true,
+      "healthy": true
+    }
+  ],
+  "apiWebsiteCacheHop": {
+    "missingAuthorizationStatus": 401,
+    "validBearerStatus": 200
+  },
+  "contentFiles": {
+    "production": {
+      "files": 3222,
+      "bytes": 419016135,
+      "originalEntriesMatch": true,
+      "beforeManifestSha256": "445b7489c16e7809c87e77f0901664b37833c09093a457b8002e860770c91e68"
+    },
+    "staging": {
+      "files": 1639,
+      "bytes": 214539556,
+      "originalEntriesMatch": true,
+      "beforeManifestSha256": "828fb0cd5a412ef3d1dd00b4df850f4e13cf259da279bd93b73c9670c9a0bf2c"
+    },
+    "passed": true,
+    "observedAt": "2026-11-08T04:24:53.051392+00:00"
+  }
+}

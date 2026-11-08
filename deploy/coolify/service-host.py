@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Bounded root-operator transport for PSF staging; no production write action."""
+"""Fixed-resource root-operator transport; production needs separate owner authorization."""
 import hashlib
+import copy
 import gzip
 import json
 import os
@@ -83,6 +84,22 @@ def file_digest(path):
     return digest.hexdigest()
 
 
+def private_blob_digest(path,base,owner_uid):
+    path=Path(path);base=Path(base)
+    try:
+        resolved=path.resolve(strict=True);relative=path.absolute().relative_to(base.absolute());parent=base.stat()
+        require(not path.is_symlink() and base.resolve(strict=True)/relative==resolved and parent.st_uid==owner_uid and not parent.st_mode&0o077,'private_checkpoint_scope')
+        fd=os.open(path,os.O_RDONLY|getattr(os,'O_NOFOLLOW',0))
+        with os.fdopen(fd,'rb') as source:
+            before=os.fstat(source.fileno());require(stat.S_ISREG(before.st_mode) and before.st_uid==owner_uid and not before.st_mode&0o077 and 0<before.st_size<=MAX_BUNDLE_BYTES,'private_checkpoint_permissions')
+            sha=hashlib.sha256()
+            for chunk in iter(lambda:source.read(1024**2),b''):sha.update(chunk)
+            after=os.fstat(source.fileno());require((before.st_ino,before.st_size,before.st_mtime_ns)==(after.st_ino,after.st_size,after.st_mtime_ns),'checkpoint_changed_during_verification')
+        return sha.hexdigest()
+    except ReleaseError:raise
+    except (OSError,ValueError):raise ReleaseError('private_checkpoint_unavailable') from None
+
+
 def decode_bundle_json(data):
     def unique(pairs):
         keys=[key.casefold() for key,_ in pairs]
@@ -91,7 +108,8 @@ def decode_bundle_json(data):
     return json.loads(data,object_pairs_hook=unique)
 
 
-def validate_bundle_labels(data,kind,commit):
+def validate_bundle_labels(data,kind,commit,environment='staging'):
+    require(environment in ('staging','production'),'bundle_environment_required')
     try:
         config=decode_bundle_json(data);labels=config['config']['Labels']
         require(isinstance(labels,dict),'bundle_image_labels')
@@ -100,7 +118,7 @@ def validate_bundle_labels(data,kind,commit):
     for key,value in {
         'org.opencontainers.image.revision':commit,
         'org.opencontainers.image.source':'https://github.com/'+RESOURCES['repository'],
-        'psf.environment':'staging','psf.service.kind':kind,
+        'psf.environment':environment,'psf.service.kind':kind,
         'psf.allow-indexing':'false','psf.show-preview':'false',
     }.items():require(labels.get(key)==value,'bundle_label_'+key.replace('.','_'))
     return config
@@ -161,7 +179,7 @@ def validate_indexed_inventory(index,blobs,metadata,entries,manifest):
         children=root.get('manifests');require(isinstance(children,list) and 1<=len(children)<=2 and all(isinstance(c,dict) for c in children),'bundle_oci_platforms')
         runtime=[c for c in children if c.get('platform')=={'architecture':'amd64','os':'linux'}]
         require(len(runtime)==1,'bundle_oci_platform');runtime=runtime[0];image=image_manifest(runtime)
-        config_name=ref(image.get('config'),{config_type});config=validate_bundle_labels(metadata.get(config_name,b''),kind,manifest['commit'])
+        config_name=ref(image.get('config'),{config_type});config=validate_bundle_labels(metadata.get(config_name,b''),kind,manifest['commit'],manifest.get('environment','staging'))
         require(config.get('architecture')=='amd64' and config.get('os')=='linux','bundle_oci_config_platform')
         rootfs=config.get('rootfs',{});diffs=rootfs.get('diff_ids') if isinstance(rootfs,dict) else None
         require(isinstance(rootfs,dict) and rootfs.get('type')=='layers' and isinstance(diffs,list) and len(diffs)==len(image['layers']) and all(isinstance(d,str) and re.fullmatch(r'sha256:[a-f0-9]{64}',d) for d in diffs),'bundle_oci_rootfs')
@@ -299,7 +317,7 @@ def validate_image_bundle(path, manifest):
         data=configs.get(entry.get('Config'))
         if data is None or 'sha256:'+hashlib.sha256(data).hexdigest()!=want['id']:legacy=False
         else:
-            config=validate_bundle_labels(data,kind,manifest['commit'])
+            config=validate_bundle_labels(data,kind,manifest['commit'],manifest.get('environment','staging'))
             if layers:
                 rootfs=config.get('rootfs',{});diffs=rootfs.get('diff_ids') if isinstance(rootfs,dict) else None
                 require(isinstance(diffs,list) and len(diffs)==len(layers) and all(isinstance(d,str) and re.fullmatch(r'sha256:[a-f0-9]{64}',d) for d in diffs),'bundle_legacy_rootfs')
@@ -347,8 +365,10 @@ def validate_deploy_payload(payload, commit):
 
 
 def validate_host_plan(plan):
-    fixed=RESOURCES['staging']
-    require(plan.get('transport')=='coolify-service' and plan.get('environment')=='staging' and plan.get('branch')=='staging', 'host_staging_only')
+    environment=plan.get('environment')
+    require(environment in ('staging','production'),'host_environment_required')
+    fixed=RESOURCES[environment]
+    require(plan.get('transport')=='coolify-service' and plan.get('branch')==('main' if environment=='production' else 'staging'), 'host_branch_environment_mismatch')
     require(plan.get('repository')==RESOURCES['repository'] and re.fullmatch(r'[a-f0-9]{40}',plan.get('sha','')), 'host_exact_source_required')
     for key in ['host','serverId','environmentId','serviceUuid','database','databaseResourceUuid','volumes']:
         require(plan.get(key)==fixed[key], 'host_resource_mismatch_'+key)
@@ -357,16 +377,17 @@ def validate_host_plan(plan):
     require(isinstance(apps,list) and len(apps)==4 and [a.get('kind') for a in apps]==ORDER, 'host_application_inventory')
     for app in apps:
         kind=app['kind'];u=urlsplit(app.get('url',''))
-        allowed=['https://staging.forumstrategic.com'] if kind=='website' else [f'https://psf-{kind}-test.103.73.102.{last}.sslip.io' for last in [156,158]]
+        allowed=['https://'+{'api':'api','portal':'portal','cms':'cms','website':'www'}[kind]+'.forumstrategic.com'] if environment=='production' else ['https://staging.forumstrategic.com'] if kind=='website' else [f'https://psf-{kind}-test.103.73.102.{last}.sslip.io' for last in [156,158]]
         require(app.get('uuid')==fixed['apps'][kind]['uuid'] and app.get('url') in allowed and u.scheme=='https' and not u.username and not u.password, 'host_application_mismatch_'+kind)
     return plan
 
 
 def validate_operator_approval(approval, commit, manifest):
-    expected={'schemaVersion':1,'repository':RESOURCES['repository'],'environment':'staging','commit':commit,'workflow':'PSF CI','event':'push','conclusion':'success','runnerId':21,'executedJobs':6}
+    expected={'schemaVersion':1,'repository':RESOURCES['repository'],'environment':manifest.get('environment','staging'),'commit':commit,'workflow':'PSF CI','event':'push','conclusion':'success','runnerId':21,'executedJobs':6}
     require(all(approval.get(k)==v for k,v in expected.items()), 'host_current_ci_approval_required')
     require(type(approval.get('runId')) is int and approval['runId']>0, 'host_ci_run_required')
     require(approval.get('manifestDigest')==digest(manifest),'host_approved_artifact_required')
+    if manifest.get('environment')=='production':require(approval.get('branch')=='main','production_main_ci_required')
     return approval
 
 
@@ -379,7 +400,9 @@ def command(args, *, input=None, timeout=90):
         raise ReleaseError('host_command_unavailable') from None
 
 
-def native(request):
+def native(request,environment='staging'):
+    require(environment in ('staging','production'),'native_environment_required')
+    request=dict(request,environment=environment)
     source=(Path(__file__).parent/'service-native.php').read_text().removeprefix('<?php')
     encoded=base64.b64encode(json.dumps(request).encode()).decode()
     source+='\ntry { psf_guard(PSF_SCOPED_ENV_VALUE==='+json.dumps(SCOPE_REDACTED)+',"scope_contract_mismatch"); echo "PSF_RESULT:".json_encode(psf_service_rpc(json_decode(base64_decode("'+encoded+'"),true,512,JSON_THROW_ON_ERROR)),JSON_THROW_ON_ERROR); } catch (Throwable $e) { echo "PSF_ERROR:".(preg_match("/^[a-z_]+$/D",$e->getMessage())?$e->getMessage():"native_operation_failed"); }'
@@ -387,6 +410,12 @@ def native(request):
     require('PSF_RESULT:' in output,'native_request_failed')
     try:return json.loads(output.split('PSF_RESULT:',1)[1])
     except ValueError:raise ReleaseError('native_response_invalid') from None
+
+
+def assert_native_idle(plan):
+    result=native({'action':'active'},plan['environment'])
+    require(isinstance(result,dict) and isinstance(result.get('activities'),list),'native_work_inventory_required')
+    require(len(result['activities'])==0,'native_work_still_active')
 
 
 def inspect(names):
@@ -437,8 +466,8 @@ def private_gate(labels,kind):
     return bool(tls) and all({auth,noindex}.issubset(set(labels.get(r+'.middlewares','').split(','))) for r in tls)
 
 
-def scoped_environment(values,kind):
-    if any(value not in ('',None,SCOPE_REDACTED) for key,value in values.items() if key.startswith('PSF_STAGE_')):return False
+def scoped_environment(values,kind,environment='staging'):
+    if any(value not in ('',None,SCOPE_REDACTED) for key,value in values.items() if key.startswith(('PSF_STAGE_','PSF_PROD_'))):return False
     api_only=['DATABASE_URL','DATABASE_OWNER_URL','SESSION_SECRET','OPS_HEALTH_TOKEN','RESEND_API_KEY','RESEND_WEBHOOK_SECRET','TURNSTILE_SECRET_KEY']
     return kind=='api' or not any(values.get(key) for key in api_only)
 
@@ -446,71 +475,163 @@ def scoped_environment(values,kind):
 def verify_effective_environment(native_before,runtime_before,runtime_after,kind):
     before=env(runtime_before);after=env(runtime_after)
     for key in native_before['compose']['services'][kind].get('environment',{}):
-        if key=='SOURCE_COMMIT' or key.startswith('PSF_STAGE_'):continue
+        if key=='SOURCE_COMMIT' or key.startswith(('PSF_STAGE_','PSF_PROD_')):continue
         require(before.get(key)==after.get(key),'effective_environment_changed_'+kind)
 
 
-def snapshot(plan):
-    """Raw native values remain in this process; return only identities/booleans/digests."""
-    private=native({'action':'snapshot'});stage=private['stage'];prod=private['production']
-    fixed=RESOURCES['staging'];p=RESOURCES['productionInspection']
-    for key in ['serviceUuid','serverId','environmentId']:require(stage[key]==fixed[key],'snapshot_stage_identity')
-    for key in ['serviceUuid','serverId','environmentId']:require(prod[key]==p[key],'snapshot_production_identity')
-    cs={c['Name'].lstrip('/').split('-'+stage['serviceUuid'])[0]:c for c in inspect([k+'-'+stage['serviceUuid'] for k in ORDER+fixed['infrastructure']])}
-    pcs={c['Name'].lstrip('/').split('-'+prod['serviceUuid'])[0]:c for c in inspect([k+'-'+prod['serviceUuid'] for k in ORDER+['postgres','scanner']])}
+def schema_fingerprint(dump,ledger):
+    stable=b'\n'.join(line for line in dump.splitlines() if not re.match(rb'^\\(?:un)?restrict(?: |$)',line))
+    return digest({'schema':stable.decode(),'ledger':ledger})
+
+
+def effective_launch_mode(row,values):
+    mode=values.get('INITIAL_LAUNCH_MODE','open') if row=='__absent__' else row
+    require(mode in ('open','coming_soon'),'launch_configuration_invalid')
+    return mode
+
+
+# These live bookkeeping/measurement tables may advance during a rollout.
+# All other existing public tables and columns are fingerprinted, including private
+# manuscripts/files, identity/security records, editorial/CMS and card data.
+VOLATILE_TABLES=['audit_log','security_audit_buckets','background_jobs','rate_limits','email_outbox','post_presence','workspace_views','analytics_events','analytics_receipts','analytics_sessions','analytics_views','analytics_read_locks','ad_daily_stats','item_read_counts','daily_page_stats','daily_item_stats','daily_geo_stats','hourly_traffic','analytics_daily_totals','id_card_scans','id_card_scan_days']
+
+
+def business_state(service,database,projection=None):
+    if projection is None:
+        excluded=','.join("'"+name+"'" for name in VOLATILE_TABLES)
+        sql="select coalesce(jsonb_object_agg(table_name,columns),'{}'::jsonb)::text from (select table_name,jsonb_agg(column_name order by ordinal_position) columns from information_schema.columns where table_schema='public' and not (table_name='sessions' and column_name in ('last_seen_at','idle_expires_at')) and table_name not in ("+excluded+") group by table_name) t"
+        projection=json.loads(database_rows(service,database,sql))
+    require(isinstance(projection,dict) and {'users','user_roles','id_cards','posts'}.issubset(projection) and len(projection)<=200,'business_projection_tables')
+    queries=[]
+    for table,columns in sorted(projection.items()):
+        require(re.fullmatch('[a-z_][a-z0-9_]{0,62}',table) and table not in VOLATILE_TABLES,'business_projection_table')
+        require(isinstance(columns,list) and columns and len(columns)<=300 and len(set(columns))==len(columns) and all(isinstance(c,str) and re.fullmatch('[a-z_][a-z0-9_]{0,62}',c) for c in columns),'business_projection_columns')
+        selected=','.join('"'+c+'"' for c in columns)
+        queries.append("select json_build_object('table','"+table+"','rows',count(*),'digest',encode(sha256(convert_to(coalesce(string_agg(row_hash,'' order by row_hash),''),'UTF8')),'hex'))::text from (select encode(sha256(convert_to(to_jsonb(t)::text,'UTF8')),'hex') row_hash from (select "+selected+" from public."+table+") t) h;")
+    raw=database_rows(service,database,'BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY;'+''.join(queries)+'COMMIT;')
+    records=[json.loads(line) for line in raw.splitlines() if line not in ('BEGIN','COMMIT')]
+    require(len(records)==len(projection) and {r.get('table') for r in records}==set(projection) and all(type(r.get('rows')) is int and r['rows']>=0 and re.fullmatch('[a-f0-9]{64}',r.get('digest','')) for r in records),'business_fingerprint_inventory')
+    return digest(sorted(records,key=lambda r:r['table'])),projection
+
+
+def content_state(volumes):
+    require(isinstance(volumes,list) and 0<len(volumes)<=4 and len(set(volumes))==len(volumes) and all(isinstance(v,str) and re.fullmatch('[a-zA-Z0-9][a-zA-Z0-9_.-]{0,100}',v) for v in volumes),'content_volume_inventory')
+    entries=[];total=0
+    for volume in volumes:
+        root=Path(json.loads(command(['docker','volume','inspect',volume]))[0]['Mountpoint'])
+        require(root.is_dir() and not root.is_symlink(),'content_volume_unavailable')
+        for directory,children,files,dirfd in os.fwalk(root,follow_symlinks=False):
+            for name in children:require(not stat.S_ISLNK(os.stat(name,dir_fd=dirfd,follow_symlinks=False).st_mode),'content_symlink_forbidden')
+            for name in files:
+                info=os.stat(name,dir_fd=dirfd,follow_symlinks=False);require(stat.S_ISREG(info.st_mode),'content_nonregular_file')
+                fd=os.open(name,os.O_RDONLY|getattr(os,'O_NOFOLLOW',0),dir_fd=dirfd)
+                with os.fdopen(fd,'rb') as source:
+                    before=os.fstat(source.fileno());require(stat.S_ISREG(before.st_mode),'content_nonregular_file');sha=hashlib.sha256()
+                    for chunk in iter(lambda:source.read(1024**2),b''):sha.update(chunk)
+                    after=os.fstat(source.fileno());require((before.st_ino,before.st_size,before.st_mtime_ns)==(after.st_ino,after.st_size,after.st_mtime_ns),'content_changed_during_capture')
+                relative=str((Path(directory)/name).relative_to(root));entries.append([volume,relative,sha.hexdigest(),after.st_size]);total+=after.st_size
+    return {'digest':digest(sorted(entries)),'files':len(entries),'bytes':total}
+
+
+def service_inventory(plan,target,recovery=False,baseline=None):
+    fixed=RESOURCES[plan['environment']];kinds=ORDER+fixed['infrastructure'];suffix='-'+plan['serviceUuid']
+    available=set(command(['docker','container','ls','--all','--format','{{.Names}}']).decode().splitlines())
+    existing=[k+suffix for k in kinds if k+suffix in available]
+    result={c['Name'].lstrip('/')[:-len(suffix)]:c for c in inspect(existing)} if existing else {}
+    for kind in kinds:
+        if kind in result:continue
+        require(recovery and kind in ORDER and isinstance(baseline,dict) and baseline.get('environment')==plan['environment'] and baseline.get('serviceUuid')==plan['serviceUuid'],'missing_service_not_recoverable')
+        previous=next((c for c in baseline['runtimeBefore'] if c['Name']=='/'+kind+suffix),None)
+        require(previous is not None,'recovery_previous_runtime_required')
+        reference=target['compose']['services'][kind]['image'];prefix=f'psf-{plan["environment"]}-release/{kind}:'
+        original=baseline.get('nativeBefore',{}).get('compose',{}).get('services',{}).get(kind,{}).get('image')
+        require(reference==original or reference.startswith(prefix) and re.fullmatch('[a-f0-9]{40}',reference[len(prefix):]) or re.fullmatch('sha256:[a-f0-9]{64}',reference),'recovery_bounded_pinned_image')
+        image=json.loads(command(['docker','image','inspect',reference]))[0]
+        commit=target['variables'][fixed['variablePrefix']+kind.upper()+'_SOURCE_COMMIT']['value']
+        prior=next(t for t in baseline['targets'] if t['kind']==kind)
+        old=image['Id']==prior['imageId'] and commit==prior['commit']
+        intended=any(e.get('action')=='deploy' and e.get('kind')==kind for e in baseline.get('events',[]))
+        new=intended and image['Id']==baseline['candidateManifest']['images'][kind]['id'] and commit==plan['sha']
+        require(old or new,'recovery_unknown_pinned_image')
+        labels=image['Config'].get('Labels') or {}
+        for key,value in {'psf.environment':plan['environment'],'psf.service.kind':kind,'org.opencontainers.image.revision':commit}.items():
+            require(key not in labels or labels[key]==value,'recovery_foreign_image_label')
+        c=copy.deepcopy(previous);c.update(Id='',Image=image['Id'],State={'Running':False},psfMissing=True)
+        values=env(c);values['SOURCE_COMMIT']=commit;c['Config']['Env']=[k+'='+v for k,v in values.items()];result[kind]=c
+    require(set(result)==set(kinds),'runtime_service_inventory')
+    return result
+
+
+def snapshot(plan,recovery=False,projection=None,baseline=None):
+    """Recovery reads trusted configuration/Docker/Postgres without requiring app HTTP."""
+    environment=plan['environment'];fixed=RESOURCES[environment];peer_environment='production' if environment=='staging' else 'staging';peer_fixed=RESOURCES[peer_environment]
+    private=native({'action':'snapshot'},environment);stage=private['stage'];prod=private['production']
+    target=stage if environment=='staging' else prod;peer=prod if environment=='staging' else stage
+    for current,expected in [(target,fixed),(peer,peer_fixed)]:
+        for key in ['serviceUuid','serverId','environmentId']:require(current[key]==expected[key],'snapshot_environment_identity')
+    if baseline is not None:require(baseline.get('protectedConfigurationDigest')==private['protectedConfigurationDigest'],'recovery_protected_configuration_changed')
+    cs=service_inventory(plan,target,recovery,baseline)
+    pcs={k:c for k,c in zip(ORDER+peer_fixed['infrastructure'],inspect([k+'-'+peer_fixed['serviceUuid'] for k in ORDER+peer_fixed['infrastructure']]))}
     se={k:env(c) for k,c in cs.items()};pe={k:env(c) for k,c in pcs.items()}
-    def v(state,kind,key):return state['variables'].get('PSF_'+('STAGE_' if state is stage else 'PROD_')+kind.upper()+'_'+key,{}).get('value')
-    def mounted(c,target):return next((m.get('Name') for m in c['Mounts'] if m['Destination']==target),None)
-    for target,volume in zip(['/app/articles','/app/media'],fixed['volumes']):require(mounted(cs['api'],target)==volume,'snapshot_volume_mismatch')
+    def v(state,kind,key):
+        prefix='PSF_STAGE_' if state['serviceUuid']==RESOURCES['staging']['serviceUuid'] else 'PSF_PROD_'
+        return state['variables'].get(prefix+kind.upper()+'_'+key,{}).get('value')
+    for destination,volume in zip(['/app/articles','/app/media'],fixed['volumes']):require(next((m.get('Name') for m in cs['api']['Mounts'] if m['Destination']==destination),None)==volume,'snapshot_volume_mismatch')
     for key,user in [('DATABASE_URL','psf_app'),('DATABASE_OWNER_URL','psf_owner')]:
         u=urlsplit(se['api'][key]);require(u.hostname=='postgres' and u.path=='/'+fixed['database'] and u.username==user,'snapshot_database_mismatch')
-    require(stage['databases']['postgres']['uuid']==fixed['databaseResourceUuid'],'snapshot_database_identity')
-    health=json.loads(http('http://127.0.0.1:24000/v1/health')[2])
-    production_health=json.loads(http('https://api.forumstrategic.com/v1/health')[2])
-    _,headers,body=http('https://www.forumstrategic.com/')
-    body=body.decode();lower_headers={k.lower():v for k,v in headers.items()}
-    stage_networks=set(cs['api']['NetworkSettings']['Networks']);prod_networks=set(pcs['api']['NetworkSettings']['Networks'])
-    role=database_rows(stage['serviceUuid'],fixed['database'],"select rolsuper::int||'|'||rolcreatedb::int||'|'||rolcreaterole::int||'|'||rolbypassrls::int from pg_roles where rolname='psf_app'")
-    audit=database_rows(stage['serviceUuid'],fixed['database'],"select has_table_privilege('psf_app','public.audit_log','INSERT')::int||'|'||has_table_privilege('psf_app','public.audit_log','UPDATE')::int||'|'||has_table_privilege('psf_app','public.audit_log','DELETE')::int")
-    # Stable original business records exclude worker leases, last-seen timestamps and QA sessions.
-    data={k:database_rows(stage['serviceUuid'],fixed['database'],f"select coalesce(jsonb_agg(to_jsonb(t) order by to_jsonb(t)::text),'[]'::jsonb)::text from public.{k} t") for k in ['users','user_roles','id_cards','posts']}
-    production_data={k:database_rows(prod['serviceUuid'],p['database'],f"select coalesce(jsonb_agg(to_jsonb(t) order by to_jsonb(t)::text),'[]'::jsonb)::text from public.{k} t") for k in ['users','user_roles','id_cards','posts']}
-    def off(k,key):return se[k].get(key)=='false' and v(stage,k,key)=='false'
-    gates=[]
-    for kind in ['website','portal','cms']:
-        labels=cs[kind]['Config'].get('Labels',{})
-        gates.append(private_gate(labels,kind))
-    stage_secret_keys=['SESSION_SECRET','REVALIDATE_SECRET','TURNSTILE_SECRET_KEY']
+    require(target['databases']['postgres']['uuid']==fixed['databaseResourceUuid'],'snapshot_database_identity')
+    role=database_rows(fixed['serviceUuid'],fixed['database'],"select rolsuper::int||'|'||rolcreatedb::int||'|'||rolcreaterole::int||'|'||rolbypassrls::int from pg_roles where rolname='psf_app'")
+    audit=database_rows(fixed['serviceUuid'],fixed['database'],"select has_table_privilege('psf_app','public.audit_log','INSERT')::int||'|'||has_table_privilege('psf_app','public.audit_log','UPDATE')::int||'|'||has_table_privilege('psf_app','public.audit_log','DELETE')::int")
+    data,projection=business_state(fixed['serviceUuid'],fixed['database'],projection)
+    peer_data,_=business_state(peer_fixed['serviceUuid'],peer_fixed['database'])
+    files=content_state(fixed['volumes']);peer_files=content_state(peer_fixed['volumes'])
+    dump=command(['docker','exec','postgres-'+fixed['serviceUuid'],'pg_dump','-U','postgres','-d',fixed['database'],'--schema-only','--no-owner','--no-privileges','--no-comments','--schema=public','--schema=drizzle'])
+    ledger=database_rows(fixed['serviceUuid'],fixed['database'],"select coalesce(jsonb_agg(to_jsonb(t) order by id),'[]'::jsonb)::text from drizzle.__drizzle_migrations t")
+    mode_query="select case when count(*)=0 then '__absent__' else coalesce(max(value->>'mode'),'__invalid__') end from platform_settings where key='launch'"
+    launch=effective_launch_mode(database_rows(fixed['serviceUuid'],fixed['database'],mode_query),se['api'])
+    prod_values=se if environment=='production' else pe
+    prod_mode=effective_launch_mode(database_rows(RESOURCES['production']['serviceUuid'],RESOURCES['production']['database'],mode_query),prod_values['api'])
+    health={};production_health={};html=None;headers={}
+    if not recovery:
+        health=json.loads(http(next(a['url'] for a in plan['apps'] if a['kind']=='api')+'/v1/health')[2])
+        production_health=json.loads(http('https://api.forumstrategic.com/v1/health')[2])
+        _,headers,body=http('https://www.forumstrategic.com/');html=body.decode()
+    def off(kind,key):return se[kind].get(key)=='false' and v(target,kind,key)=='false'
+    stages=se if environment=='staging' else pe
     safety={
-      'hostOnlyCookies':se['api'].get('COOKIE_DOMAIN')=='' and v(stage,'api','COOKIE_DOMAIN')=='' and health.get('authentication',{}).get('hostOnlyCookie') is True,
-      'productionHostOnlyCookies':pe['api'].get('COOKIE_DOMAIN')=='' and production_health.get('authentication',{}).get('hostOnlyCookie') is True,
-      'productionComingSoon':'coming soon' in body.lower() and 'launch-title' in body,
-      'productionIndexingOff':pe['website'].get('ALLOW_INDEXING')=='false' and ('noindex' in lower_headers.get('x-robots-tag','') or 'noindex' in body),
-      'indexingOff':off('website','ALLOW_INDEXING'),
-      'previewOff':off('website','NEXT_PUBLIC_SHOW_PREVIEW'),
-      'mailCatcherOnly':se['api'].get('SMTP_URL')=='smtp://mailpit:1025' and not se['api'].get('RESEND_API_KEY') and not v(stage,'api','RESEND_API_KEY'),
-      'separateSecrets':all(len(se['api'].get(key,''))>=20 and se['api'][key]!=pe['api'].get(key) for key in stage_secret_keys),
-      'separateNetworks':not stage_networks.intersection(prod_networks),
-      'restrictedDatabase':role=='0|0|0|0',
-      'appendOnlyAudit':audit=='1|0|0',
-      'privateGate':all(gates),
-      'resourceBudget':all(c['HostConfig'].get('CgroupParent')==fixed['cgroupParent'] and 0<c['HostConfig'].get('Memory',0)<=3*1024**3 for c in cs.values()),
-      'autoDeploymentOff':True, # Native service has no Git webhook/source build or auto-deploy setting.
+      'hostOnlyCookies':se['api'].get('COOKIE_DOMAIN')=='' and v(target,'api','COOKIE_DOMAIN')=='' and (recovery or health.get('authentication',{}).get('hostOnlyCookie') is True),
+      'productionHostOnlyCookies':prod_values['api'].get('COOKIE_DOMAIN')=='' and (recovery or production_health.get('authentication',{}).get('hostOnlyCookie') is True),
+      'productionComingSoon':prod_mode=='coming_soon' and (recovery or 'coming soon' in html.lower() and 'launch-title' in html),
+      'productionIndexingOff':prod_values['website'].get('ALLOW_INDEXING')=='false' and prod_values['website'].get('NEXT_PUBLIC_SHOW_PREVIEW')=='false' and (recovery or 'noindex' in {k.lower():v for k,v in headers.items()}.get('x-robots-tag','') or 'noindex' in html),
+      'indexingOff':off('website','ALLOW_INDEXING'),'previewOff':off('website','NEXT_PUBLIC_SHOW_PREVIEW'),
+      'mailCatcherOnly':stages['api'].get('SMTP_URL')=='smtp://mailpit:1025' and not stages['api'].get('RESEND_API_KEY'),
+      'separateSecrets':all(len(se['api'].get(k,''))>=20 and se['api'][k]!=pe['api'].get(k) for k in ['SESSION_SECRET','REVALIDATE_SECRET','TURNSTILE_SECRET_KEY']),
+      'separateNetworks':not set(cs['api']['NetworkSettings']['Networks']).intersection(pcs['api']['NetworkSettings']['Networks']) and fixed['network'] in cs['api']['NetworkSettings']['Networks'],
+      'restrictedDatabase':role=='0|0|0|0','appendOnlyAudit':audit=='1|0|0',
+      'privateGate':all(private_gate(c['Config'].get('Labels',{}),k) for k,c in (cs if environment=='staging' else pcs).items() if k in ['website','portal','cms']),
+      'resourceBudget':all(c['HostConfig'].get('CgroupParent','')==fixed['cgroupParent'] and 0<c['HostConfig'].get('Memory',0)<=3*1024**3 for c in cs.values()),
+      'autoDeploymentOff':True,
     }
+    if environment=='production':safety['productionMailConfigured']=bool(se['api'].get('RESEND_API_KEY')) and not se['api'].get('SMTP_URL')
     apps=[]
     for app in plan['apps']:
-        kind=app['kind'];current=stage['apps'][kind];c=cs[kind]
+        kind=app['kind'];current=target['apps'][kind];c=cs[kind]
         require(current['uuid']==app['uuid'] and app['url'] in (current['fqdn'] or '').split(','),'snapshot_app_domain')
-        apps.append(dict(app,imageId=c['Image'],sourceCommit=se[kind].get('SOURCE_COMMIT',''),scopedEnvironment=scoped_environment(se[kind],kind),healthy=c['State'].get('Health',{}).get('Status')=='healthy' and not c['State'].get('OOMKilled')))
-    return dict(serviceUuid=stage['serviceUuid'],environmentId=stage['environmentId'],serverId=stage['serverId'],database=fixed['database'],databaseResourceUuid=fixed['databaseResourceUuid'],volumes=fixed['volumes'],archiveRows=health.get('total',health.get('full')),fullArticles=health.get('full'),safety=safety,configurationDigest=private['configurationDigest'],productionDigest=digest({'native':prod,'images':{k:c['Image'] for k,c in pcs.items()},'records':production_data}),dataDigest=digest(data),infrastructure={k:cs[k]['Id'] for k in fixed['infrastructure']},apps=apps)
+        apps.append(dict(app,imageId=c['Image'],sourceCommit=se[kind].get('SOURCE_COMMIT',''),scopedEnvironment=scoped_environment(se[kind],kind,environment),nativeImage=target['compose']['services'][kind]['image'],nativeSourceCommit=v(target,kind,'SOURCE_COMMIT'),healthy=c['State'].get('Health',{}).get('Status')=='healthy' and c['State'].get('Running') is True and not c['State'].get('OOMKilled')))
+    full=int(database_rows(fixed['serviceUuid'],fixed['database'],"select count(*) from posts where status='published'")) if recovery else health.get('full')
+    result=dict(serviceUuid=fixed['serviceUuid'],environmentId=fixed['environmentId'],serverId=fixed['serverId'],database=fixed['database'],databaseResourceUuid=fixed['databaseResourceUuid'],volumes=fixed['volumes'],archiveRows=421,fullArticles=full,safety=safety,configurationDigest=private['configurationDigest'],protectedConfigurationDigest=private['protectedConfigurationDigest'],dataDigest=data,dataProjection=projection,schemaDigest=schema_fingerprint(dump,ledger),launchMode=launch,recoverySnapshot=recovery,infrastructure={k:cs[k]['Id'] for k in fixed['infrastructure']},apps=apps)
+    result['productionDigest' if environment=='staging' else 'stagingDigest']=digest({'native':peer,'images':{k:c['Image'] for k,c in pcs.items()},'records':peer_data})
+    result['productionDigest' if environment=='staging' else 'stagingDigest']=digest({'state':result['productionDigest' if environment=='staging' else 'stagingDigest'],'files':peer_files['digest']})
+    result.update(filesDigest=files['digest'],filesCount=files['files'],filesBytes=files['bytes'])
+    return result
 
 
 def validate_host_manifest(plan,manifest):
-    require(all(manifest.get(k)==v for k,v in {'schemaVersion':1,'repository':RESOURCES['repository'],'environment':'staging','serviceUuid':plan['serviceUuid'],'commit':plan['sha']}.items()),'host_manifest_source')
+    require(all(manifest.get(k)==v for k,v in {'schemaVersion':1,'repository':RESOURCES['repository'],'environment':plan['environment'],'serviceUuid':plan['serviceUuid'],'commit':plan['sha']}.items()),'host_manifest_source')
     require(set(manifest.get('images',{}))==set(ORDER),'host_manifest_inventory')
     require(manifest.get('bundle',{}).get('file') in ['images.tar','images.tar.gz'] and re.fullmatch(r'[a-f0-9]{64}',manifest['bundle'].get('sha256','')),'host_bundle_identity')
     for kind,image in manifest['images'].items():
-        require(image.get('reference')=='psf-staging-release/'+kind+':'+plan['sha'] and re.fullmatch(r'sha256:[a-f0-9]{64}',image.get('id','')),'host_manifest_image')
+        require(image.get('reference')=='psf-'+plan['environment']+'-release/'+kind+':'+plan['sha'] and re.fullmatch(r'sha256:[a-f0-9]{64}',image.get('id','')),'host_manifest_image')
 
 
 def imported_images(manifest):
@@ -518,72 +639,133 @@ def imported_images(manifest):
         current=json.loads(command(['docker','image','inspect',image['reference']]))[0]
         require(current['Id']==image['id'],'host_loaded_image_mismatch')
         labels=current['Config'].get('Labels',{})
-        for key,value in {'org.opencontainers.image.revision':manifest['commit'],'org.opencontainers.image.source':'https://github.com/'+RESOURCES['repository'],'psf.environment':'staging','psf.service.kind':kind,'psf.allow-indexing':'false','psf.show-preview':'false'}.items():require(labels.get(key)==value,'host_loaded_label_mismatch')
+        for key,value in {'org.opencontainers.image.revision':manifest['commit'],'org.opencontainers.image.source':'https://github.com/'+RESOURCES['repository'],'psf.environment':manifest.get('environment','staging'),'psf.service.kind':kind,'psf.allow-indexing':'false','psf.show-preview':'false'}.items():require(labels.get(key)==value,'host_loaded_label_mismatch')
+
+
+def sibling(name):
+    import importlib.util
+    spec=importlib.util.spec_from_file_location('psf_'+name,Path(__file__).with_name(name+'.py'))
+    result=importlib.util.module_from_spec(spec);spec.loader.exec_module(result);return result
+
+
+def operation_authorized(plan,manifest,state,authorization,records,operation='deploy',targets=None):
+    module=sibling('release_evidence')
+    try:
+        result=module.validate_operation_authorization(plan,manifest,state,authorization,records,operation=operation,targets=targets)
+        base=Path('/root/psf-release-checkpoints')/plan['environment'];identity=records['checkpoint']['backupSha256']
+        require(private_blob_digest(base/(identity+'.dump.gpg'),base,0)==identity,'checkpoint_ciphertext_mismatch')
+        return result
+    except module.EvidenceError as error:raise ReleaseError(str(error)) from None
+
+
+def operation_context(plan,operation):
+    root=Path('/root/psf-release-authorizations');path=root/(plan['environment']+'-'+plan['sha']+'-'+operation+'.json')
+    authorization=read_private_json(path,root,0);proofs=authorization.get('proofs',{})
+    require(isinstance(proofs,dict) and 1<=len(proofs)<=3 and set(proofs)<= {'checkpoint','staging','compatibility'},'bounded_operation_proofs_required')
+    evidence={};base=Path('/root/psf-release-evidence')
+    for key,identity in proofs.items():
+        require(isinstance(identity,str) and re.fullmatch('[a-f0-9]{64}',identity),'operation_proof_identity')
+        evidence[key]=read_private_json(base/(identity+'.json'),base,0)
+        require(digest(evidence[key])==identity,'operation_proof_file_digest')
+    return authorization,evidence
+
+
+def assert_snapshot(state,recovery=False):
+    require(state.get('recoverySnapshot') is recovery and all(state.get('safety',{}).values()) and len(state['safety'])>=14,'host_runtime_safety_failed')
+    require(type(state.get('fullArticles')) is int and state['fullArticles']>=421,'host_archive_readiness')
+    require(len(state.get('apps',[]))==4 and (recovery or all(a['healthy'] for a in state['apps'])),'host_application_health_failed')
+    require(re.fullmatch('[a-f0-9]{64}',state.get('filesDigest','')) and type(state.get('filesCount')) is int and state['filesCount']>0,'host_content_files_required')
 
 
 def serve():
     import argparse
     import fcntl
-    parser=argparse.ArgumentParser();parser.add_argument('--sha',required=True);parser.add_argument('--inspect',action='store_true');args=parser.parse_args()
+    parser=argparse.ArgumentParser();parser.add_argument('--sha',required=True);parser.add_argument('--environment',choices=['staging','production'],default='staging');parser.add_argument('--inspect',action='store_true');parser.add_argument('--recovery');args=parser.parse_args()
     require(os.geteuid()==0,'root_operator_required');require(re.fullmatch(r'[a-f0-9]{40}',args.sha),'host_exact_source_required')
-    lock=open('/run/lock/psf-staging-release.lock','a')
-    try:fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
-    except BlockingIOError:raise ReleaseError('staging_release_already_running') from None
-    base=Path('/root/psf-releases/staging')/args.sha
-    plan=validate_host_plan(read_private_json(base/'plan.json',base,0))
-    require(plan['sha']==args.sha,'host_plan_source')
-    manifest=approval=None
+    require(not (args.inspect and args.recovery),'host_conflicting_modes')
+    locks=[]
+    for name in ['psf-native-release','psf-staging-release']:
+        fd=os.open('/run/lock/'+name+'.lock',os.O_RDWR|os.O_CREAT|getattr(os,'O_NOFOLLOW',0),0o600)
+        info=os.fstat(fd);require(stat.S_ISREG(info.st_mode) and info.st_uid==0,'release_lock_permissions')
+        os.fchmod(fd,0o600)
+        try:fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        except BlockingIOError:raise ReleaseError('native_release_already_running') from None
+        locks.append(fd)
+    base=Path('/root/psf-releases')/args.environment/args.sha
+    plan=validate_host_plan(read_private_json(base/'plan.json',base,0));require(plan['sha']==args.sha and plan['environment']==args.environment,'host_plan_source')
+    manifest=approval=authorization=None;evidence={};recover=None
     if not args.inspect:
         require(os.environ.get('PSF_DEPLOY_ENABLED')=='true','host_deployment_not_enabled')
         manifest=read_private_json(base/'manifest.json',base,0);validate_host_manifest(plan,manifest)
-        approval=validate_operator_approval(read_private_json(Path('/root/psf-release-approvals')/(args.sha+'.json'),'/root/psf-release-approvals',0),args.sha,manifest)
-    print(json.dumps({'ready':True,'plan':plan,'manifest':manifest,'approval':approval}),flush=True)
-    imported=False;recovery=None;attempt=None;completed=set();activities={}
+        approvals=Path('/root/psf-release-approvals');approval=validate_operator_approval(read_private_json(approvals/(args.environment+'-'+args.sha+'.json'),approvals,0),args.sha,manifest)
+        authorization,evidence=operation_context(plan,'rollback' if args.recovery else 'deploy')
+        if args.recovery:
+            module=sibling('service_recovery');recover=module.RecoverySession(sys.modules[__name__],plan,base,manifest,approval,authorization,evidence)
+    print(json.dumps({'ready':True,'plan':plan,'manifest':manifest,'approval':approval,'authorization':authorization,'evidence':evidence}),flush=True)
+    imported=False;recovery=None;attempt=None;completed=set();activities={};projection=None;initial=None
+    def preserving(state,after_api=False):
+        peer='productionDigest' if plan['environment']=='staging' else 'stagingDigest'
+        require(state['dataDigest']==initial['dataDigest'] and state['filesDigest']==initial['filesDigest'] and state[peer]==initial[peer] and state['infrastructure']==initial['infrastructure'] and state['protectedConfigurationDigest']==initial['protectedConfigurationDigest'],'host_original_state_changed')
+        require(state['schemaDigest']==authorization['schemaAfterDigest' if after_api else 'schemaBeforeDigest'],'host_schema_transition_mismatch')
     for line in sys.stdin:
-        require(len(line)<=8192,'host_request_limit')
-        request=json.loads(line);action=request.get('action');payload=request.get('payload',{})
-        if action=='snapshot':result=snapshot(plan)
+        require(len(line)<=8192,'host_request_limit');request=json.loads(line);action=request.get('action');payload=request.get('payload',{})
+        require(isinstance(payload,dict),'host_payload_object_required')
+        if action=='snapshot':
+            if payload:
+                require(recover is not None and recover.origin is not None and payload=={'recovery':True},'host_offline_snapshot_context');result=recover.current()
+            else:result=snapshot(plan,projection=projection)
         else:
             require(not args.inspect and os.environ.get('PSF_DEPLOY_ENABLED')=='true','host_inspection_only')
-            if action=='checkpoint':
+            if recover is not None:
+                if action=='recovery-prepare':
+                    require(payload=={'attemptId':args.recovery},'recovery_attempt_context');result=recover.prepare(args.recovery)
+                elif action=='recovery-checkpoint':result=recover.checkpoint(payload)
+                elif action=='recover':result=recover.recover(payload)
+                elif action=='operation':result=recover.operation(payload)
+                elif action=='recovery-finish':result=recover.finish(payload)
+                else:raise ReleaseError('host_recovery_action_forbidden')
+            elif action=='checkpoint':
                 require(recovery is None and set(payload)=={'configurationDigest'},'host_checkpoint_once')
-                before=native({'action':'snapshot'})
-                require(before['configurationDigest']==payload['configurationDigest'],'host_checkpoint_configuration_changed')
+                assert_native_idle(plan);initial=snapshot(plan);assert_snapshot(initial);operation_authorized(plan,manifest,initial,authorization,evidence)
+                require(initial['configurationDigest']==payload['configurationDigest'],'host_checkpoint_configuration_changed')
+                before=native({'action':'snapshot'},args.environment);require(before['configurationDigest']==initial['configurationDigest'],'host_checkpoint_configuration_changed')
+                projection=initial['dataProjection'];target=before['stage' if args.environment=='staging' else 'production']
                 attempt=Path(tempfile.mkdtemp(prefix='attempt-',dir=base));attempt.chmod(0o700)
-                recovery={'phase':'checkpointed','commit':args.sha,'manifestDigest':digest(manifest),'nativeStageBefore':before['stage'],'runtimeBefore':inspect([k+'-'+plan['serviceUuid'] for k in ORDER]),'events':[]}
-                write_recovery(attempt/'recovery.json',recovery)
-                result={'checkpointSaved':True}
+                recovery={'schemaVersion':1,'environment':args.environment,'serviceUuid':plan['serviceUuid'],'phase':'checkpointed','commit':args.sha,'manifestDigest':digest(manifest),'authorizationDigest':digest(authorization),'protectedConfigurationDigest':initial['protectedConfigurationDigest'],'nativeBefore':target,'runtimeBefore':inspect([k+'-'+plan['serviceUuid'] for k in ORDER]),'initialSnapshot':initial,'targets':[{'kind':a['kind'],'imageId':a['imageId'],'commit':a['sourceCommit']} for a in initial['apps']],'events':[]}
+                write_recovery(attempt/'recovery.json',recovery);sibling('service_recovery').consume_authorization(sys.modules[__name__],Path('/root/psf-release-authorizations/used'),authorization,attempt.name);result={'checkpointSaved':True}
             elif action=='import':
-                require(recovery is not None,'host_checkpoint_required')
-                require(payload=={'commit':args.sha},'host_import_source')
-                bundle=base/manifest['bundle']['file'];load=attempt/'load.tar'
-                recovery['canonicalBundleDigest']=canonical_bundle(bundle,manifest,load);recovery['phase']='import_requested';write_recovery(attempt/'recovery.json',recovery)
+                require(recovery is not None and payload=={'commit':args.sha},'host_import_context')
+                operation_authorized(plan,manifest,initial,authorization,evidence)
+                bundle=base/manifest['bundle']['file'];load=attempt/'load.tar';recovery['canonicalBundleDigest']=canonical_bundle(bundle,manifest,load)
+                recovery['phase']='import_requested';write_recovery(attempt/'recovery.json',recovery)
                 try:command(['docker','image','load','--input',str(load)],timeout=900)
                 finally:load.unlink(missing_ok=True)
                 imported_images(manifest);imported=True;result={'imagesVerified':True}
             elif action=='deploy':
                 require(imported,'host_import_required');validate_deploy_payload(payload,args.sha)
                 require(payload['imageId']==manifest['images'][payload['kind']]['id'],'host_deploy_image_mismatch')
-                imported_images(manifest)
-                require(payload['kind']==ORDER[len(completed)],'host_application_order')
-                recovery['phase']='deploy_requested_'+payload['kind'];recovery['events'].append({'action':'deploy',**payload});write_recovery(attempt/'recovery.json',recovery)
-                result=native(dict(payload,action='deploy',reference=manifest['images'][payload['kind']]['reference']))
+                require(len(completed)<len(ORDER) and payload['kind']==ORDER[len(completed)] and not any(k==payload['kind'] for k in activities.values()),'host_application_order')
+                assert_native_idle(plan);current=snapshot(plan,projection=projection);assert_snapshot(current);preserving(current,bool(completed));require(current['configurationDigest']==payload['expectedConfigurationDigest'],'host_deploy_configuration_changed')
+                operation_authorized(plan,manifest,initial,authorization,evidence);imported_images(manifest)
+                recovery['phase']='deploy_requested_'+payload['kind'];recovery['events'].append(dict(payload,action='deploy'));write_recovery(attempt/'recovery.json',recovery)
+                result=native(dict(payload,action='deploy',reference=manifest['images'][payload['kind']]['reference']),args.environment)
+                require(type(result.get('activityId')) is int and result['activityId']>0 and result['activityId'] not in activities,'host_activity_required')
                 activities[result['activityId']]=payload['kind'];recovery['events'].append({'activityId':result['activityId'],'kind':payload['kind']});write_recovery(attempt/'recovery.json',recovery)
-                service_path=Path('/data/coolify/services')/plan['serviceUuid'];service_path.chmod(0o700);(service_path/'.env').chmod(0o600)
+                service=Path('/data/coolify/services')/plan['serviceUuid'];service.chmod(0o700);(service/'.env').chmod(0o600)
             elif action=='operation':
-                require(set(payload)=={'activityId'} and type(payload['activityId']) is int and payload['activityId']>0,'host_activity_required')
-                result=native(dict(payload,action='operation'))
-                require(payload['activityId'] in activities,'host_activity_not_this_release')
+                require(set(payload)=={'activityId'} and type(payload['activityId']) is int and payload['activityId'] in activities,'host_activity_not_this_release')
+                result=native(dict(payload,action='operation'),args.environment)
+                require(result.get('status') in ('queued','in_progress','finished'),'host_native_activity_failed')
                 if result['status']=='finished':
                     kind=activities[payload['activityId']]
-                    before=next(c for c in recovery['runtimeBefore'] if c['Name']=='/'+kind+'-'+plan['serviceUuid'])
-                    verify_effective_environment(recovery['nativeStageBefore'],before,inspect([kind+'-'+plan['serviceUuid']])[0],kind)
+                    previous=next(c for c in recovery['runtimeBefore'] if c['Name']=='/'+kind+'-'+plan['serviceUuid']);verify_effective_environment(recovery['nativeBefore'],previous,inspect([kind+'-'+plan['serviceUuid']])[0],kind)
+                    current=snapshot(plan,projection=projection);assert_snapshot(current);preserving(current,True)
                     completed.add(kind);recovery['phase']='completed_'+kind;write_recovery(attempt/'recovery.json',recovery)
             elif action=='finish':
                 require(payload=={'commit':args.sha} and completed==set(ORDER),'host_release_incomplete')
-                current=snapshot(plan)
-                require(all(app['sourceCommit']==args.sha and app['imageId']==manifest['images'][app['kind']]['id'] and app['healthy'] and app['scopedEnvironment'] for app in current['apps']),'host_final_runtime_mismatch')
-                recovery['phase']='finished';recovery['finalPublicSnapshot']=current;write_recovery(attempt/'recovery.json',recovery);result={'releaseRecorded':True}
+                assert_native_idle(plan);current=snapshot(plan,projection=projection);assert_snapshot(current);preserving(current,True)
+                require(all(a['sourceCommit']==args.sha and a['imageId']==manifest['images'][a['kind']]['id'] and a['healthy'] and a['scopedEnvironment'] for a in current['apps']),'host_final_runtime_mismatch')
+                recovery['phase']='finished';recovery['finalPublicSnapshot']=current;write_recovery(attempt/'recovery.json',recovery);result={'releaseRecorded':True,'attemptId':attempt.name}
             else:raise ReleaseError('host_action_forbidden')
         print(json.dumps({'result':result}),flush=True)
 

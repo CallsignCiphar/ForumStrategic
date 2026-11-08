@@ -51,12 +51,16 @@ jobs:
         run: |
           python3 tests/self-hosted-runner.test.py
           python3 tests/coolify-service-host.test.py
+          python3 tests/coolify-production-host.test.py
+          python3 tests/coolify-release-evidence.test.py
+          python3 tests/coolify-service-recovery.test.py
+          python3 tests/coolify-checkpoint-retention.test.py
           node --test tests/self-hosted-merge-guard.test.mjs
           node --import ./backend/node_modules/tsx/dist/loader.mjs --test tests/ui-workflows.test.ts tests/platform-seo.test.ts tests/platform-launch-hardening.test.ts
           node --import ./backend/node_modules/tsx/dist/loader.mjs tests/platform-request-body.mts
           node --import ./backend/node_modules/tsx/dist/loader.mjs tests/platform-profile-live-preview.mts
           node --import ./backend/node_modules/tsx/dist/loader.mjs tests/platform-analytics-summary.mts
-          node --test tests/coolify-release.test.mjs tests/coolify-service-release.test.mjs tests/platform-evidence.test.mjs
+          node --test tests/coolify-release.test.mjs tests/coolify-service-release.test.mjs tests/coolify-production-controls.test.mjs tests/coolify-release-evidence.test.mjs tests/coolify-service-rollback.test.mjs tests/coolify-image-build.test.mjs tests/platform-evidence.test.mjs
       - name: Isolated staging database bootstrap
         run: node tests/platform-staging-bootstrap.mjs
       - name: Build every app

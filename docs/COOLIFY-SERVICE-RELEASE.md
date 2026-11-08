@@ -1,3 +1,9 @@
+# Deployment and rollback controls — H42
+
+The fixed native adapter now includes guarded production planning and a separate offline image-recovery path. This task tests staging only; production application promotion and launch remain unauthorized. Use [production-controls-2026-11-08/OPERATIONS.md](production-controls-2026-11-08/OPERATIONS.md) for current paths, fresh checkpoint/compatibility requirements and bounded rollback commands. Installation/runtime acceptance is tracked in H42, separately from the implemented source. Both auto flags and indexing stay off.
+
+The following H41 receipt and paths describe the earlier staging-only controller; its `<sha>.json` approval path is historical. H42 uses environment-prefixed approvals and a separate one-use operation permit.
+
 # Native Coolify staging release —8 November2026
 
 This manual root-operator path targets only service `yvfjwt6ulrbgp22zzae3z2jg`, environment2 on103.73.102.156. Production is inspection-only. Old standalone application execution is retired; its offline planner/tests remain for historical comparison. Direct auto-deploy and both GitHub release variables remain off. This is not an automatic one-click release.
@@ -29,10 +35,14 @@ Each native activity changes only its application's pinned image/source and copi
 
 Before creating the canonical output, runtime layer contents are streamed without extraction. Plain/gzip layers must match every uncompressed `rootfs.diff_id`; cumulative expanded bytes cannot exceed16GiB. Unsupported compression, sparse formats, PAX size overrides, tar metadata above1MiB, excessive file headers and malformed/trailing nonzero tar content are rejected before Docker import. This prevents a small compressed archive from bypassing the stored-byte budget. Modern Docker attestations may use a verified inline empty config and a subject bound to the approved runtime; neither can introduce another image name or runnable platform.
 
-After each activity the host compares effective mapped runtime values with the checkpoint, including dollar-containing secrets, and checks exact image/source, app health, scoped environment, unchanged infrastructure IDs, original business-record digests and production config/image/data digest. A failure stops later apps. There is no seed/reset/down migration or automatic data restore. Use the private journal and known-compatible prior images for operator rollback after checking schema compatibility. No infrastructure restart or cleanup is implicit. Prefixed copies already present in infrastructure remain a separately tracked maintenance issue.
+After each activity the host compares effective mapped runtime values with the checkpoint, including dollar-containing secrets, and checks exact image/source, app health, scoped environment, unchanged infrastructure IDs, original business-record digests and production config/image/data digest. A failure stops later apps. There is no seed/reset/down migration or automatic data restore. Use the private journal and known-compatible prior images for operator rollback after checking schema compatibility. No infrastructure restart or cleanup is implicit. On8November the separately authorized supporting-service maintenance (native activity9) also scoped the three infrastructure containers. All seven effective environments now verify the inert prefixed copies; encrypted values and mapped plain variables remain intact. The application release itself never restarts infrastructure.
 
 ## Acceptance
 
 Run the existing complete CI/API/browser/role/archive suites against the deployed source. For private lab audits set `PSF_STAGING_ACCESS_FILE` to the existing owner-only local gate file; the Lighthouse collector primes origin-scoped HTTP authentication on a temporary page that rejects foreign-origin requests. Never use global extraHeaders, credential-valued URLs or publish raw private LHR settings. Payload requests use same-origin authentication and reject redirects. LHCI0.16.0/Lighthouse13.6 requires Node22.19+; collect all four routes×three cold mobile measurements and keep every assertion and payload limit. Publish only the sanitized summary. Noindex intentionally lowers aggregate SEO.
 
 Existing-runtime measurements, source binding, CI, deployed runtime health and full launch acceptance are distinct. A manual pass does not create an automated `psf-release` event or authorize production/indexing. Main stays Coming soon until the owner explicitly launches.
+
+## Actual acceptance —8November2026
+
+Accepted controller-only main98598e8/PR54 executes the unchanged staging5ff32f1 artifacts approved by actual final push42440539999. Native activities10–13 finish in order, retain original image index identities and preserve production/business/infrastructure fingerprints. Private failed zero-operation attempt/recovery remains. Current archive, boundary, session/MFA, cache, payload,12-sample Lighthouse and scoped responsive receipts are in launch-readiness-2026-11-08. This does not enable automatic deployment, production writes, launch visibility or indexing.

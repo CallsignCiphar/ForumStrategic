@@ -3,7 +3,7 @@
   "projectId": "psf",
   "baseRevision": "30c22a78727f15e57cc824279434dea3f77b859d",
   "environment": "isolated-local",
-  "scope": "November additions only. Historical journey/provider/production timestamps retain their original scope. H41 accepted main98598e8/PR54 and staging5ff32f1 native activities10–13 have separate8November archive/access/cache/performance/scoped responsive receipts in docs/launch-readiness-2026-11-08; this is not whole-platform launch acceptance. H42 adds production control and offline recovery contracts under review, with controller CI/installation and actual staging failure/recovery rehearsal pending. No production application promotion or execution permit, public launch, indexing or automatic deployment.",
+  "scope": "November additions only; historical journey/provider/production timestamps retain their scope. H41 staging5ff32f1 native activities10–13 have separate8November runtime/archive/access/performance receipts. H42 controller-only main7bd6423/PR56 passed exact-head push/PR six-job CI and the manual guard; production apps remain07aeb9a/66 migrations/17 cards. Actual staging14guards, full authenticated scratch restore and zero-mutation negative cases pass. Production namespace and derived five-minute cache preservation corrections are in PR57 under current-source CI. Full staging fault/recovery and final current-runtime acceptance remain pending. No production execution permit, application promotion, launch/indexing/preview or automatic deployment.",
   "components": [
     {
       "id": "website",
@@ -3755,7 +3755,7 @@
       "tools/generate-email-template.mjs",
       "tools/november-evidence.mjs"
     ],
-    "sourceDigest": "702a0f1bd9a054793f9cb5a4203b9870b31f93905e554da389413428697a194d",
-    "reviewedDigest": "916ea01e6e9bbf2d4eb4af0a87164b7b2188a3b371488cb3b5e79a352ab79be3"
+    "sourceDigest": "60844ae29ea0372d0fd148dd0035ecc9a4f073911c228611d3c8a1f24e843c42",
+    "reviewedDigest": "cc6305e9cd666fe0b63f1502cca0f642b93483adb59cda277f03556cf7536f8f"
   }
 }

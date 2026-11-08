@@ -1,5 +1,6 @@
 """Exercise real local files and Docker archive metadata without touching Docker."""
 import hashlib
+import gzip
 import importlib.util
 import io
 import json
@@ -144,6 +145,88 @@ class ServiceHostTests(unittest.TestCase):
                 self.assertEqual(set(tar.getnames()),{'manifest.json',*[f'blobs/sha256/{v["id"][7:]}' for v in manifest['images'].values()]})
                 self.assertEqual({tag for item in json.load(tar.extractfile('manifest.json')) for tag in item['RepoTags']},{v['reference'] for v in manifest['images'].values()})
             self.assertEqual(target.stat().st_mode&0o777,0o600)
+
+    def make_indexed_bundle(self, path, defect=None):
+        """Docker29: image ID is an OCI index digest, not its config digest."""
+        blobs={};images={};entries=[];roots=[];revision='a'*40
+        index_type='application/vnd.oci.image.index.v1+json'
+        manifest_type='application/vnd.oci.image.manifest.v1+json'
+        config_type='application/vnd.oci.image.config.v1+json'
+        def blob(data,media):
+            data=json.dumps(data,separators=(',',':')).encode() if isinstance(data,dict) else data
+            digest='sha256:'+hashlib.sha256(data).hexdigest();blobs['blobs/sha256/'+digest[7:]]=data
+            return {'mediaType':media,'digest':digest,'size':len(data)}
+        for kind in ['api','portal','cms','website']:
+            ref='psf-staging-release/'+kind+':'+revision
+            raw=io.BytesIO()
+            with tarfile.open(fileobj=raw,mode='w') as t:
+                payload=b'0'*(2*1024**2) if defect=='bomb' and kind=='api' else kind.encode()
+                info=tarfile.TarInfo('probe');info.size=len(payload);t.addfile(info,io.BytesIO(payload))
+            raw=raw.getvalue();compressed=kind=='api' and defect in ['gzip','bomb','hidden_compression','zstd']
+            payload=gzip.compress(raw) if compressed else raw
+            media='application/vnd.oci.image.layer.v1.tar'+('+zstd' if defect=='zstd' and kind=='api' else '+gzip' if compressed and defect!='hidden_compression' else '')
+            layer=blob(payload,media);diff='sha256:'+hashlib.sha256(raw).hexdigest()
+            if defect=='diff_id' and kind=='api':diff='sha256:'+'0'*64
+            config=blob({'architecture':'amd64','os':'windows' if defect=='platform' and kind=='api' else 'linux',
+                'rootfs':{'type':'layers','diff_ids':[diff]},'config':{'Labels':{
+                'org.opencontainers.image.revision':revision,'org.opencontainers.image.source':'https://github.com/yaseenayub97/ForumStrategic',
+                'psf.environment':'staging','psf.service.kind':kind,'psf.allow-indexing':'false','psf.show-preview':'false'}}},config_type)
+            runtime=blob({'schemaVersion':2,'mediaType':manifest_type,'config':config,'layers':[layer]},manifest_type)
+            runtime['platform']={'architecture':'amd64','os':'linux'}
+            if defect=='nested_name' and kind=='api':runtime['annotations']={'io.containerd.image.name':'foreign/image:latest'}
+            if defect=='nested_alias' and kind=='api':runtime['Annotations']={'io.containerd.image.name':'foreign/image:latest'}
+            empty=blob({},'application/vnd.oci.empty.v1+json');empty['data']='e30='
+            attest=blob({'schemaVersion':2,'mediaType':manifest_type,'artifactType':'application/vnd.docker.attestation.manifest.v1+json','config':empty,
+                'layers':[blob(b'{"statement":"provenance"}','application/vnd.in-toto+json')],
+                'subject':{k:v for k,v in runtime.items() if k in ['mediaType','digest','size']}},manifest_type)
+            attest.update(platform={'architecture':'unknown','os':'unknown'},annotations={
+                'vnd.docker.reference.type':'attestation-manifest','vnd.docker.reference.digest':'sha256:'+'0'*64 if defect=='attestation' and kind=='api' else runtime['digest']})
+            root=blob({'schemaVersion':2,'mediaType':index_type,'manifests':[runtime,attest]},index_type)
+            images[kind]={'reference':ref,'id':root['digest']}
+            root['annotations']={'io.containerd.image.name':'docker.io/'+ref,'org.opencontainers.image.ref.name':revision};roots.append(root)
+            entries.append({'Config':'blobs/sha256/'+config['digest'][7:],'RepoTags':[ref], 'Layers':['blobs/sha256/'+layer['digest'][7:]]})
+            if defect=='missing' and kind=='api':del blobs['blobs/sha256/'+layer['digest'][7:]]
+            if defect=='corrupt' and kind=='api':blobs['blobs/sha256/'+config['digest'][7:]]+=b' '
+        if defect=='foreign_root':roots.append(dict(roots[0],annotations={'io.containerd.image.name':'foreign/image:latest'}))
+        if defect=='legacy_tag':entries[0]['RepoTags']=['foreign/image:latest']
+        junk=blob(b'unreferenced foreign content','unused')
+        with tarfile.open(path,'w') as tar:
+            values={'manifest.json':json.dumps(entries).encode(),'oci-layout':b'{"imageLayoutVersion":"1.0.0"}',
+                'index.json':json.dumps({'schemaVersion':2,'mediaType':index_type,'manifests':roots}).encode(),
+                'repositories':b'{"foreign/image":{"latest":"untrusted"}}',**blobs}
+            for name,data in values.items():
+                info=tarfile.TarInfo(name);info.size=len(data);tar.addfile(info,io.BytesIO(data))
+        return {'commit':revision,'images':images,'bundle':{'file':path.name,'sha256':self.host.file_digest(path)}},'blobs/sha256/'+junk['digest'][7:]
+
+    def test_real_docker29_index_identity_survives_a_canonical_oci_archive(self):
+        with tempfile.TemporaryDirectory() as td:
+            source=Path(td)/'images.tar';manifest,junk=self.make_indexed_bundle(source);target=Path(td)/'load.tar'
+            self.host.canonical_bundle(source,manifest,target)
+            with tarfile.open(target) as tar:
+                self.assertNotIn('manifest.json',tar.getnames());self.assertNotIn('repositories',tar.getnames());self.assertNotIn(junk,tar.getnames())
+                roots=json.load(tar.extractfile('index.json'))['manifests']
+                self.assertEqual({r['digest'] for r in roots},{i['id'] for i in manifest['images'].values()})
+                self.assertEqual({r['annotations']['io.containerd.image.name'] for r in roots},{'docker.io/'+i['reference'] for i in manifest['images'].values()})
+                for root in roots:
+                    data=tar.extractfile('blobs/sha256/'+root['digest'][7:]).read();self.assertEqual('sha256:'+hashlib.sha256(data).hexdigest(),root['digest'])
+
+    def test_indexed_oci_rejects_foreign_names_corruption_missing_blobs_and_wrong_platform(self):
+        with tempfile.TemporaryDirectory() as td:
+            for defect in ['foreign_root','nested_name','nested_alias','legacy_tag','corrupt','missing','platform','attestation','diff_id','hidden_compression','zstd']:
+                source=Path(td)/'images.tar';manifest,_=self.make_indexed_bundle(source,defect)
+                with self.subTest(defect=defect),self.assertRaises(self.host.ReleaseError):self.host.canonical_bundle(source,manifest,Path(td)/('load-'+defect+'.tar'))
+
+    def test_gzip_layers_are_verified_and_expansion_is_bounded_before_import(self):
+        with tempfile.TemporaryDirectory() as td:
+            source=Path(td)/'images.tar';manifest,_=self.make_indexed_bundle(source,'gzip')
+            self.host.canonical_bundle(source,manifest,Path(td)/'valid.tar')
+            manifest,_=self.make_indexed_bundle(source,'bomb')
+            with tarfile.open(source) as archive:self.assertLess(sum(m.size for m in archive),100000)
+            limit=self.host.MAX_LAYER_BYTES
+            try:
+                self.host.MAX_LAYER_BYTES=100000
+                with self.assertRaisesRegex(self.host.ReleaseError,'bundle_expanded_layer_limit'):self.host.canonical_bundle(source,manifest,Path(td)/'bomb.tar')
+            finally:self.host.MAX_LAYER_BYTES=limit
 
     def test_recovery_journal_is_private_atomic_and_retains_previous_state_on_failure(self):
         with tempfile.TemporaryDirectory() as td:

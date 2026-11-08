@@ -1400,7 +1400,7 @@
     },
     {
       "path": "docs/STATUS.md",
-      "sha256": "6fbb36b8b564d60bcb68dee8fe478de370559c473bc7bb6c976cba94ed52abe5"
+      "sha256": "1a33dd13f9ea0ac37c5700bc27d45a75c95d532a4a560f3669d5022bbfd67822"
     },
     {
       "path": "docs/manual-ci-policy-2026-10-28.json",
@@ -2674,7 +2674,7 @@
     },
     {
       "path": "docs/STATUS.md",
-      "sha256": "6fbb36b8b564d60bcb68dee8fe478de370559c473bc7bb6c976cba94ed52abe5"
+      "sha256": "1a33dd13f9ea0ac37c5700bc27d45a75c95d532a4a560f3669d5022bbfd67822"
     },
     {
       "path": "docs/coolify-oci-roundtrip-2026-11-08.json",
@@ -3210,7 +3210,7 @@
     },
     {
       "path": "docs/production-controls-2026-11-08/PROGRESS.md",
-      "sha256": "5e3401087b9822b1ae8819b563e9eea4f64aac600404305c2f978db5de335c4e"
+      "sha256": "a28a5abf61ed423196466b3e659890127b7b1c3a1c05046b2302a67fbb11c33c"
     },
     {
       "path": "docs/production-controls-2026-11-08/STAGING-RECOVERY.json",
@@ -3643,5 +3643,5 @@
     "publicLaunchApproved": false,
     "runtimeIntegration": "Actual accepted0c80 staging fourteen native activities and independent preservation pass; offline78-table66→90 report preserves75 originals and core accounts/cards/articles,3 expected catalogues change. Fixed migration source/semantic contract under current-source CI; no production permit/deployment/launch."
   },
-  "reviewedDigest": "d4e751163d8845d1b4926d0fc89b508cae79e028984324bcf6457f192e3c5055"
+  "reviewedDigest": "4465659e6210432214b3e2efc53753cd43164bbc85682838b3483d23a919173e"
 }

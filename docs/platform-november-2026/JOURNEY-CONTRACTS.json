@@ -2454,6 +2454,7 @@
       "docs/VPS-MIGRATION-2026-11-07.md",
       "docs/backend-architecture.md",
       "docs/launch-readiness-2026-11-08/ARCHIVE-BASELINE.json",
+      "docs/launch-readiness-2026-11-08/CONTROLLER-BOOTSTRAP.json",
       "docs/launch-readiness-2026-11-08/LIGHTHOUSE-BASELINE.json",
       "docs/launch-readiness-2026-11-08/MIGRATION-REHEARSAL.json",
       "docs/launch-readiness-2026-11-08/PAYLOAD-BASELINE.json",
@@ -3669,7 +3670,7 @@
       "tools/generate-email-template.mjs",
       "tools/november-evidence.mjs"
     ],
-    "sourceDigest": "2f38c096367438dbe636abc64b5f42c33970d1196574cbb6b0ddd340033711c0",
-    "reviewedDigest": "80759e7a4173a88b17e3d250e2ba1bde9fb7dd031f060368919355905ce2c4b6"
+    "sourceDigest": "82aafdcc199b91d81e8266e372442c2c4a5fc19a244eb4666b2da648df8a8146",
+    "reviewedDigest": "e81a7cdeda149f2b836f4e0f55abcf59859f760890ba597ef944629bf07c6c78"
   }
 }

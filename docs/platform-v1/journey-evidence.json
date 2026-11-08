@@ -1332,11 +1332,11 @@
     },
     {
       "path": "deploy/coolify/service-host.py",
-      "sha256": "3402dcfc21b093d80a793154f6a0d176e9282b131dc967fddf724f1c6a48e56e"
+      "sha256": "89defea08f38c2b01589327b3bd48fde7ac6c7be4a4eb90ecdb8f20f66f85263"
     },
     {
       "path": "deploy/coolify/service-native.php",
-      "sha256": "1d913b1da71da94c8a84305812e7bdfdcf54a6a259893e159a4e4888733508ed"
+      "sha256": "1a7fa8ed1f8ffc6b4013cb736761a1e817ac6a837cb7672c37ffed58974f403d"
     },
     {
       "path": "deploy/coolify/service-release.mjs",
@@ -1344,7 +1344,7 @@
     },
     {
       "path": "deploy/coolify/service-resources.json",
-      "sha256": "626661d144b3dfb659a9e0f6e983fef5c18b1543821fa896d7acc81f676a6fa1"
+      "sha256": "b33107ea2e98a27a0b7f6fa55b12241ba3dfbbe67c915b5681f1f62b7532d31c"
     },
     {
       "path": "deploy/coolify/service-rollback.mjs",
@@ -1392,7 +1392,7 @@
     },
     {
       "path": "docs/STATUS.md",
-      "sha256": "c8e24ee9ff7670e2ee02646f2a6c69504537de5c9f1329242656694fb6b03054"
+      "sha256": "2ce9733d0b98e0a636275bc9cb652e33f7c121306928654503033b77ff47ecce"
     },
     {
       "path": "docs/manual-ci-policy-2026-10-28.json",
@@ -2380,7 +2380,7 @@
     },
     {
       "path": "tests/coolify-production-host.test.py",
-      "sha256": "3e101c41fef14c2be083ed206ab476e15a67f5f24cddf6947bcb7abb1e0b2ceb"
+      "sha256": "baad4197cb632346fec8a1867cdb8214e209414845091f4c2d34231f2a8e358f"
     },
     {
       "path": "tests/coolify-release-evidence.test.mjs",
@@ -2662,7 +2662,7 @@
     },
     {
       "path": "docs/STATUS.md",
-      "sha256": "c8e24ee9ff7670e2ee02646f2a6c69504537de5c9f1329242656694fb6b03054"
+      "sha256": "2ce9733d0b98e0a636275bc9cb652e33f7c121306928654503033b77ff47ecce"
     },
     {
       "path": "docs/coolify-oci-roundtrip-2026-11-08.json",
@@ -3194,7 +3194,7 @@
     },
     {
       "path": "docs/production-controls-2026-11-08/PROGRESS.md",
-      "sha256": "502e921549c13883789b6d38830b2a3660ff62310754570096ef404735c82ff6"
+      "sha256": "21bde9709943d18172490e7b48f60a1e82285cc87f5a28d271771cf0b3725372"
     },
     {
       "path": "docs/production-deployment-verification-2026-10-27.json",
@@ -3616,7 +3616,8 @@
     "productionExecutionPermit": false,
     "productionApplicationChanged": false,
     "indexing": false,
-    "publicLaunchApproved": false
+    "publicLaunchApproved": false,
+    "runtimeIntegration": "staging14guardsPass; production correctly fails closed on observed namespace mismatch; fix under current-source CI, no production mutation"
   },
-  "reviewedDigest": "52a55856f356e0c1ada352ddeba60bd776be3a23718b8d13c95cb88fb42546d8"
+  "reviewedDigest": "651abf29329fa6276e131986351aea1c83df60351eb6349eef03c32708edfa05"
 }

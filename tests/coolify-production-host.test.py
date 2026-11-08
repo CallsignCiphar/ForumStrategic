@@ -60,7 +60,7 @@ class ProductionHostTests(unittest.TestCase):
         self.assertTrue(callable(getattr(host,'service_inventory',None)),'Missing-app recovery inventory is implemented')
         plan=self.plan();service=plan['serviceUuid'];source='a'*40;old='b'*40
         prior={'Name':'/api-'+service,'Id':'old-id','Image':'sha256:'+'1'*64,'Config':{'Env':['SOURCE_COMMIT='+old,'COOKIE_DOMAIN=']},'HostConfig':{'Memory':100},'NetworkSettings':{'Networks':{'owned':{}}},'Mounts':[],'State':{'Running':True}}
-        target={'compose':{'services':{'api':{'image':'psf-production-release/api:'+source}}},'variables':{'PSF_PROD_API_SOURCE_COMMIT':{'value':source}}}
+        target={'compose':{'services':{'api':{'image':'psf-production-release/api:'+source}}},'variables':{'PSF_API_SOURCE_COMMIT':{'value':source}}}
         baseline={'environment':'production','serviceUuid':service,'runtimeBefore':[prior],'targets':[{'kind':'api','imageId':prior['Image'],'commit':old}],'events':[{'action':'deploy','kind':'api'}],'candidateManifest':{'images':{'api':{'id':'sha256:'+'2'*64}}}}
         names=['api','portal','cms','website','postgres','scanner'];present=[dict(prior,Name='/'+k+'-'+service) for k in names if k!='api']
         def command(args,**options):
@@ -94,5 +94,17 @@ class ProductionHostTests(unittest.TestCase):
             with self.assertRaises(host.ReleaseError):host.private_blob_digest(p,base,os.getuid())
             p.chmod(0o600);q=base/'link';q.symlink_to(p)
             with self.assertRaises(host.ReleaseError):host.private_blob_digest(q,base,os.getuid())
+
+    def test_installed_production_interpolation_namespace_and_secret_copies(self):
+        self.assertEqual(host.RESOURCES['production']['variablePrefix'],'PSF_')
+        self.assertTrue(callable(getattr(host,'native_value',None)),'Installed native binding lookup is implemented')
+        state={'serviceUuid':host.RESOURCES['production']['serviceUuid'],'variables':{'PSF_API_COOKIE_DOMAIN':{'value':''},'PSF_WEBSITE_ALLOW_INDEXING':{'value':'false'}}}
+        self.assertEqual(host.native_value(state,'api','COOKIE_DOMAIN'),'')
+        self.assertEqual(host.native_value(state,'website','ALLOW_INDEXING'),'false')
+        self.assertIsNone(host.native_value(state,'website','NEXT_PUBLIC_SHOW_PREVIEW'))
+        with self.assertRaises(host.ReleaseError):host.native_value(dict(state,serviceUuid='foreign'),'api','COOKIE_DOMAIN')
+        self.assertFalse(host.scoped_environment({'PSF_API_SESSION_SECRET':'synthetic-runtime-copy'},'website','production'))
+        self.assertFalse(host.scoped_environment({'PSF_API_SESSION_SECRET':'synthetic-runtime-copy'},'api','production'))
+        self.assertTrue(host.scoped_environment({'PSF_API_SESSION_SECRET':'PSF_SCOPED','SESSION_SECRET':'expected-api-only'},'api','production'))
 
 if __name__=='__main__':unittest.main()

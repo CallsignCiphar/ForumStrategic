@@ -467,7 +467,7 @@ def private_gate(labels,kind):
 
 
 def scoped_environment(values,kind,environment='staging'):
-    if any(value not in ('',None,SCOPE_REDACTED) for key,value in values.items() if key.startswith(('PSF_STAGE_','PSF_PROD_'))):return False
+    if any(value not in ('',None,SCOPE_REDACTED) for key,value in values.items() if key.startswith('PSF_')):return False
     api_only=['DATABASE_URL','DATABASE_OWNER_URL','SESSION_SECRET','OPS_HEALTH_TOKEN','RESEND_API_KEY','RESEND_WEBHOOK_SECRET','TURNSTILE_SECRET_KEY']
     return kind=='api' or not any(values.get(key) for key in api_only)
 
@@ -475,7 +475,7 @@ def scoped_environment(values,kind,environment='staging'):
 def verify_effective_environment(native_before,runtime_before,runtime_after,kind):
     before=env(runtime_before);after=env(runtime_after)
     for key in native_before['compose']['services'][kind].get('environment',{}):
-        if key=='SOURCE_COMMIT' or key.startswith(('PSF_STAGE_','PSF_PROD_')):continue
+        if key=='SOURCE_COMMIT' or key.startswith('PSF_'):continue
         require(before.get(key)==after.get(key),'effective_environment_changed_'+kind)
 
 
@@ -562,6 +562,12 @@ def service_inventory(plan,target,recovery=False,baseline=None):
     return result
 
 
+def native_value(state,kind,key):
+    fixed=next((RESOURCES[e] for e in ('staging','production') if RESOURCES[e]['serviceUuid']==state['serviceUuid']),None)
+    require(fixed is not None and kind in ORDER,'native_value_resource_required')
+    return state['variables'].get(fixed['variablePrefix']+kind.upper()+'_'+key,{}).get('value')
+
+
 def snapshot(plan,recovery=False,projection=None,baseline=None):
     """Recovery reads trusted configuration/Docker/Postgres without requiring app HTTP."""
     environment=plan['environment'];fixed=RESOURCES[environment];peer_environment='production' if environment=='staging' else 'staging';peer_fixed=RESOURCES[peer_environment]
@@ -573,9 +579,7 @@ def snapshot(plan,recovery=False,projection=None,baseline=None):
     cs=service_inventory(plan,target,recovery,baseline)
     pcs={k:c for k,c in zip(ORDER+peer_fixed['infrastructure'],inspect([k+'-'+peer_fixed['serviceUuid'] for k in ORDER+peer_fixed['infrastructure']]))}
     se={k:env(c) for k,c in cs.items()};pe={k:env(c) for k,c in pcs.items()}
-    def v(state,kind,key):
-        prefix='PSF_STAGE_' if state['serviceUuid']==RESOURCES['staging']['serviceUuid'] else 'PSF_PROD_'
-        return state['variables'].get(prefix+kind.upper()+'_'+key,{}).get('value')
+    v=native_value
     for destination,volume in zip(['/app/articles','/app/media'],fixed['volumes']):require(next((m.get('Name') for m in cs['api']['Mounts'] if m['Destination']==destination),None)==volume,'snapshot_volume_mismatch')
     for key,user in [('DATABASE_URL','psf_app'),('DATABASE_OWNER_URL','psf_owner')]:
         u=urlsplit(se['api'][key]);require(u.hostname=='postgres' and u.path=='/'+fixed['database'] and u.username==user,'snapshot_database_mismatch')

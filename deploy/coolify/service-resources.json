@@ -33,7 +33,7 @@
     "infrastructure": ["postgres", "scanner"],
     "network": "psf-production-compat",
     "cgroupParent": "",
-    "variablePrefix": "PSF_PROD_",
+    "variablePrefix": "PSF_",
     "turnstileSiteKey": "0x4AAAAAAFoTT38E66zo5hKv",
     "apps": {
       "api": {"uuid": "1les0in5pdv9shqqogxtvt6w", "port": 4000},

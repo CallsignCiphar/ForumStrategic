@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Bounded root-operator transport for PSF staging; no production write action."""
 import hashlib
+import gzip
 import json
 import os
 from pathlib import Path
@@ -28,6 +29,26 @@ class ReleaseError(Exception):
 def require(condition, code):
     if not condition:
         raise ReleaseError(code)
+
+
+class BoundedTarInfo(tarfile.TarInfo):
+    """Tarfile consumes extension headers before yielding ordinary members."""
+    def metadata_budget(self,archive):
+        require(0<=self.size<=2*1024**2,'bundle_tar_metadata_limit')
+        archive._psf_metadata_bytes=getattr(archive,'_psf_metadata_bytes',0)+self.size
+        archive._psf_metadata_headers=getattr(archive,'_psf_metadata_headers',0)+1
+        require(archive._psf_metadata_bytes<=64*1024**2 and archive._psf_metadata_headers<=128,'bundle_tar_metadata_limit')
+
+    def _proc_pax(self,archive):
+        self.metadata_budget(archive);return super()._proc_pax(archive)
+
+    def _proc_gnulong(self,archive):
+        self.metadata_budget(archive);return super()._proc_gnulong(archive)
+
+    def _proc_sparse(self,*args):raise ReleaseError('bundle_unsafe_sparse_member')
+    def _proc_gnusparse_00(self,*args):raise ReleaseError('bundle_unsafe_sparse_member')
+    def _proc_gnusparse_01(self,*args):raise ReleaseError('bundle_unsafe_sparse_member')
+    def _proc_gnusparse_10(self,*args):raise ReleaseError('bundle_unsafe_sparse_member')
 
 
 def read_private_json(path, base, owner_uid):
@@ -62,6 +83,166 @@ def file_digest(path):
     return digest.hexdigest()
 
 
+def decode_bundle_json(data):
+    def unique(pairs):
+        keys=[key.casefold() for key,_ in pairs]
+        require(len(keys)==len(set(keys)),'bundle_duplicate_json_key')
+        return dict(pairs)
+    return json.loads(data,object_pairs_hook=unique)
+
+
+def validate_bundle_labels(data,kind,commit):
+    try:
+        config=decode_bundle_json(data);labels=config['config']['Labels']
+        require(isinstance(labels,dict),'bundle_image_labels')
+    except (ValueError,KeyError,TypeError):
+        raise ReleaseError('bundle_image_labels') from None
+    for key,value in {
+        'org.opencontainers.image.revision':commit,
+        'org.opencontainers.image.source':'https://github.com/'+RESOURCES['repository'],
+        'psf.environment':'staging','psf.service.kind':kind,
+        'psf.allow-indexing':'false','psf.show-preview':'false',
+    }.items():require(labels.get(key)==value,'bundle_label_'+key.replace('.','_'))
+    return config
+
+
+def validate_indexed_inventory(index,blobs,metadata,entries,manifest):
+    """Bind Docker29 index IDs to a complete local, nameless descendant graph."""
+    index_type='application/vnd.oci.image.index.v1+json'
+    manifest_type='application/vnd.oci.image.manifest.v1+json'
+    config_type='application/vnd.oci.image.config.v1+json'
+    name_keys={'io.containerd.image.name','org.opencontainers.image.ref.name'}
+    required=set();roots=[];seen=set();layer_diffs={}
+    def unnamed(value):
+        if isinstance(value,dict):
+            annotations=value.get('annotations',{})
+            require(isinstance(annotations,dict) and not name_keys.intersection(annotations),'bundle_oci_nested_name')
+            require('urls' not in value,'bundle_oci_external_content')
+            for child in value.values():unnamed(child)
+        elif isinstance(value,list):
+            for child in value:unnamed(child)
+    def ref(desc,media):
+        require(isinstance(desc,dict) and desc.get('mediaType') in media,'bundle_oci_descriptor')
+        require(set(desc)<= {'mediaType','digest','size','platform','annotations','data'},'bundle_oci_descriptor_fields')
+        require(isinstance(desc.get('digest'),str) and re.fullmatch(r'sha256:[a-f0-9]{64}',desc['digest']),'bundle_oci_digest')
+        name='blobs/sha256/'+desc['digest'][7:]
+        require(name in blobs and type(desc.get('size')) is int and desc['size']==blobs[name],'bundle_oci_missing_content')
+        if 'data' in desc:
+            inline=desc['data'];require(isinstance(inline,str) and len(inline)<=2*1024**2 and name in metadata,'bundle_oci_inline_content')
+            try:decoded=base64.b64decode(inline,validate=True)
+            except ValueError:raise ReleaseError('bundle_oci_inline_content') from None
+            require(decoded==metadata[name],'bundle_oci_inline_content')
+        require('urls' not in desc,'bundle_oci_external_content');required.add(name);return name
+    def obj(name):
+        require(name in metadata,'bundle_oci_metadata_limit')
+        try:value=decode_bundle_json(metadata[name])
+        except ValueError:raise ReleaseError('bundle_oci_json') from None
+        require(isinstance(value,dict),'bundle_oci_json');return value
+    def image_manifest(desc,attestation=False):
+        name=ref(desc,{manifest_type});value=obj(name);unnamed(value)
+        allowed={'schemaVersion','mediaType','config','layers','annotations'}|({'artifactType','subject'} if attestation else set())
+        require(set(value)<=allowed,'bundle_oci_manifest_fields')
+        require(value.get('schemaVersion')==2 and value.get('mediaType')==manifest_type,'bundle_oci_manifest')
+        require(isinstance(value.get('layers'),list) and len(value['layers'])<=256,'bundle_oci_layers')
+        return value
+    require(isinstance(index,dict) and index.get('schemaVersion')==2 and index.get('mediaType')==index_type,'bundle_oci_index')
+    require(set(index)<= {'schemaVersion','mediaType','manifests'},'bundle_oci_index_fields')
+    require(isinstance(index.get('manifests'),list) and len(index['manifests'])==4,'bundle_oci_root_count')
+    expected={'docker.io/'+v['reference']:(k,v) for k,v in manifest['images'].items()}
+    compat={e['RepoTags'][0]:e for e in entries}
+    for desc in index['manifests']:
+        require(isinstance(desc,dict) and isinstance(desc.get('annotations'),dict),'bundle_oci_root_name')
+        annotations=desc['annotations'];name=annotations.get('io.containerd.image.name')
+        require(name in expected and name not in seen and set(annotations)==name_keys and annotations['org.opencontainers.image.ref.name']==manifest['commit'],'bundle_oci_root_name');seen.add(name)
+        kind,want=expected[name];require(desc.get('digest')==want['id'],'bundle_oci_root_digest')
+        root_name=ref(desc,{index_type});root=obj(root_name);unnamed(root)
+        require(set(root)<= {'schemaVersion','mediaType','manifests','annotations'},'bundle_oci_image_index_fields')
+        require(root.get('schemaVersion')==2 and root.get('mediaType')==index_type,'bundle_oci_image_index')
+        children=root.get('manifests');require(isinstance(children,list) and 1<=len(children)<=2 and all(isinstance(c,dict) for c in children),'bundle_oci_platforms')
+        runtime=[c for c in children if c.get('platform')=={'architecture':'amd64','os':'linux'}]
+        require(len(runtime)==1,'bundle_oci_platform');runtime=runtime[0];image=image_manifest(runtime)
+        config_name=ref(image.get('config'),{config_type});config=validate_bundle_labels(metadata.get(config_name,b''),kind,manifest['commit'])
+        require(config.get('architecture')=='amd64' and config.get('os')=='linux','bundle_oci_config_platform')
+        rootfs=config.get('rootfs',{});diffs=rootfs.get('diff_ids') if isinstance(rootfs,dict) else None
+        require(isinstance(rootfs,dict) and rootfs.get('type')=='layers' and isinstance(diffs,list) and len(diffs)==len(image['layers']) and all(isinstance(d,str) and re.fullmatch(r'sha256:[a-f0-9]{64}',d) for d in diffs),'bundle_oci_rootfs')
+        layers=[ref(d,{'application/vnd.oci.image.layer.v1.tar','application/vnd.oci.image.layer.v1.tar+gzip','application/vnd.oci.image.layer.v1.tar+zstd','application/vnd.docker.image.rootfs.diff.tar.gzip'}) for d in image['layers']]
+        for layer,diff,descriptor in zip(layers,diffs,image['layers']):
+            layer_expectation={'diffId':diff,'mediaType':descriptor['mediaType']}
+            require(layer not in layer_diffs or layer_diffs[layer]==layer_expectation,'bundle_oci_layer_conflict');layer_diffs[layer]=layer_expectation
+        require(compat[want['reference']]['Config']==config_name and compat[want['reference']]['Layers']==layers,'bundle_oci_legacy_mismatch')
+        for child in children:
+            if child is runtime:continue
+            require(child.get('platform')=={'architecture':'unknown','os':'unknown'} and child.get('annotations')=={'vnd.docker.reference.type':'attestation-manifest','vnd.docker.reference.digest':runtime['digest']},'bundle_oci_attestation')
+            attestation=image_manifest(child,attestation=True)
+            require('artifactType' not in attestation or attestation['artifactType']=='application/vnd.docker.attestation.manifest.v1+json','bundle_oci_attestation_type')
+            if 'subject' in attestation:
+                subject=attestation['subject'];ref(subject,{manifest_type});require(subject['digest']==runtime['digest'] and subject['size']==runtime['size'],'bundle_oci_attestation_subject')
+            require(obj(ref(attestation.get('config'),{config_type,'application/vnd.oci.empty.v1+json'}))=={},'bundle_oci_attestation_config')
+            for layer in attestation['layers']:ref(layer,{'application/vnd.in-toto+json'})
+        roots.append({'mediaType':index_type,'digest':want['id'],'size':blobs[root_name],'annotations':{'io.containerd.image.name':name,'org.opencontainers.image.ref.name':manifest['commit']}})
+    require(seen==set(expected),'bundle_oci_image_inventory')
+    return {'ociIndex':{'schemaVersion':2,'mediaType':index_type,'manifests':roots},'required':required,'layerDiffs':layer_diffs}
+
+
+def validate_layer_content(path,layers):
+    """Bound decompression, tar metadata and sparse expansion without extracting."""
+    if not layers:return
+    expanded=headers=0;seen=set()
+    compressed_magic=(b'\x1f\x8b',b'\x28\xb5\x2f\xfd',b'BZh',b'\xfd7zXZ\x00')
+    try:
+        with tarfile.open(path,'r|*',tarinfo=BoundedTarInfo) as archive:
+            for member in archive:
+                if member.name not in layers:continue
+                require(member.name not in seen,'bundle_duplicate_layer');seen.add(member.name)
+                expected=layers[member.name];source=archive.extractfile(member);magic=source.peek(6)[:6];media=expected['mediaType']
+                gz=media in ['application/vnd.oci.image.layer.v1.tar+gzip','application/vnd.docker.image.rootfs.diff.tar.gzip'] or media=='auto' and magic.startswith(b'\x1f\x8b')
+                require(gz or media in ['auto','application/vnd.oci.image.layer.v1.tar'],'bundle_layer_compression')
+                require(magic.startswith(b'\x1f\x8b') if gz else not magic.startswith(compressed_magic),'bundle_layer_compression')
+                stream=gzip.GzipFile(fileobj=source) if gz else source;hashed=hashlib.sha256()
+                def read(size):
+                    nonlocal expanded
+                    require(0<=size<=1024**2,'bundle_layer_read_limit')
+                    data=stream.read(size);expanded+=len(data)
+                    require(expanded<=MAX_LAYER_BYTES,'bundle_expanded_layer_limit');hashed.update(data);return data
+                def exact(size):
+                    data=read(size);require(len(data)==size,'bundle_layer_truncated');return data
+                def skip(size):
+                    while size:
+                        amount=min(size,1024**2);exact(amount);size-=amount
+                while True:
+                    header=read(512)
+                    if not header:break
+                    require(len(header)==512,'bundle_layer_tar_header')
+                    if header==b'\0'*512:
+                        while True:
+                            padding=read(1024**2)
+                            if not padding:break
+                            require(not padding.strip(b'\0'),'bundle_layer_trailing_content')
+                        break
+                    headers+=1;require(headers<=1000000,'bundle_layer_file_count')
+                    info=tarfile.TarInfo.frombuf(header,'utf-8','surrogateescape')
+                    require(info.type!=b'S','bundle_layer_sparse')
+                    require(0<=info.size<=MAX_LAYER_BYTES-expanded,'bundle_expanded_layer_limit')
+                    if info.type in [b'x',b'g',b'L',b'K']:
+                        require(info.size<=1024**2,'bundle_layer_tar_metadata_limit');payload=exact(info.size)
+                        if info.type in [b'x',b'g']:
+                            position=0
+                            while position<len(payload):
+                                space=payload.find(b' ',position);require(space>position and payload[position:space].isdigit(),'bundle_layer_pax')
+                                length=int(payload[position:space]);require(0<length<=len(payload)-position,'bundle_layer_pax')
+                                record=payload[space+1:position+length];require(record.endswith(b'\n') and b'=' in record,'bundle_layer_pax')
+                                key,value=record[:-1].split(b'=',1);key=key.lower()
+                                require(key!=b'size' and not key.startswith(b'gnu.sparse') and key!=b'schily.realsize' and not(key==b'schily.filetype' and value.lower()==b'sparse'),'bundle_layer_sparse_or_size_override')
+                                position+=length
+                        skip((-info.size)%512)
+                    else:skip((info.size+511)//512*512)
+                require('sha256:'+hashed.hexdigest()==expected['diffId'],'bundle_layer_diff_digest')
+                stream.close()
+        require(seen==set(layers),'bundle_missing_layer_content')
+    except ReleaseError:raise
+    except (OSError,EOFError,ValueError,tarfile.TarError):raise ReleaseError('bundle_layer_invalid') from None
+
+
 def validate_image_bundle(path, manifest):
     """Inspect rather than extract; reject foreign tags/configs before Docker load."""
     path=Path(path)
@@ -70,21 +251,33 @@ def validate_image_bundle(path, manifest):
     require(file_digest(path)==manifest['bundle']['sha256'], 'bundle_checksum')
     configs={}
     config_names={name for image in manifest['images'].values() for name in [image['id'][7:]+'.json','blobs/sha256/'+image['id'][7:]]}
-    entries=None
-    total=count=0
+    entries=None;index=None;blobs={};member_names=set()
+    total=count=metadata_bytes=0
     try:
-        with tarfile.open(path,'r|*') as archive:
+        with tarfile.open(path,'r|*',tarinfo=BoundedTarInfo) as archive:
             for member in archive:
                 count+=1;total+=member.size
                 require(count<=10000 and total<=MAX_LAYER_BYTES, 'bundle_archive_limit')
                 require(member.isfile() or member.isdir(), 'bundle_unsafe_member')
                 require(not member.name.startswith('/') and '..' not in Path(member.name).parts, 'bundle_unsafe_path')
-                if member.name=='manifest.json' or member.name in config_names:
+                require(member.name not in member_names,'bundle_duplicate_member');member_names.add(member.name)
+                is_blob=bool(re.fullmatch(r'blobs/sha256/[a-f0-9]{64}',member.name)) and member.isfile()
+                if is_blob:
+                    source=archive.extractfile(member);hashed=hashlib.sha256();small=[]
+                    for chunk in iter(lambda:source.read(1024**2),b''):
+                        hashed.update(chunk)
+                        if member.size<=2*1024**2:small.append(chunk)
+                    require(hashed.hexdigest()==member.name.rsplit('/',1)[1],'bundle_blob_digest');blobs[member.name]=member.size
+                    if member.size<=2*1024**2:
+                        metadata_bytes+=member.size;require(metadata_bytes<=64*1024**2,'bundle_metadata_total_limit');configs[member.name]=b''.join(small)
+                elif member.name in ['manifest.json','index.json'] or member.name in config_names:
                     require(member.size<=2*1024**2, 'bundle_metadata_limit')
+                    metadata_bytes+=member.size;require(metadata_bytes<=64*1024**2,'bundle_metadata_total_limit')
                     data=archive.extractfile(member).read()
                     if member.name=='manifest.json':
                         require(entries is None, 'bundle_duplicate_manifest')
-                        entries=json.loads(data)
+                        entries=decode_bundle_json(data)
+                    elif member.name=='index.json':index=decode_bundle_json(data)
                     else:
                         require(member.name not in configs, 'bundle_duplicate_config')
                         configs[member.name]=data
@@ -95,6 +288,7 @@ def validate_image_bundle(path, manifest):
     require(isinstance(entries,list) and len(entries)==4, 'bundle_image_count')
     expected={value['reference']:(kind,value) for kind,value in manifest['images'].items()}
     seen=set()
+    legacy=True;legacy_layers={}
     for entry in entries:
         require(isinstance(entry,dict),'bundle_manifest_entry')
         tags=entry.get('RepoTags')
@@ -103,32 +297,34 @@ def validate_image_bundle(path, manifest):
         layers=entry.get('Layers')
         require(isinstance(layers,list) and len(layers)<=256 and all(isinstance(name,str) and re.fullmatch(r'(?:[a-f0-9]{64}/layer\.tar|blobs/sha256/[a-f0-9]{64})',name) for name in layers),'bundle_layer_inventory')
         data=configs.get(entry.get('Config'))
-        require(data is not None and 'sha256:'+hashlib.sha256(data).hexdigest()==want['id'], 'bundle_image_digest')
-        try:
-            labels=json.loads(data)['config']['Labels']
-        except (ValueError,KeyError,TypeError):
-            raise ReleaseError('bundle_image_labels') from None
-        for key,value in {
-            'org.opencontainers.image.revision':manifest['commit'],
-            'org.opencontainers.image.source':'https://github.com/'+RESOURCES['repository'],
-            'psf.environment':'staging','psf.service.kind':kind,
-            'psf.allow-indexing':'false','psf.show-preview':'false',
-        }.items():
-            require(labels.get(key)==value, 'bundle_label_'+key.replace('.','_'))
+        if data is None or 'sha256:'+hashlib.sha256(data).hexdigest()!=want['id']:legacy=False
+        else:
+            config=validate_bundle_labels(data,kind,manifest['commit'])
+            if layers:
+                rootfs=config.get('rootfs',{});diffs=rootfs.get('diff_ids') if isinstance(rootfs,dict) else None
+                require(isinstance(diffs,list) and len(diffs)==len(layers) and all(isinstance(d,str) and re.fullmatch(r'sha256:[a-f0-9]{64}',d) for d in diffs),'bundle_legacy_rootfs')
+                for layer,diff in zip(layers,diffs):
+                    value={'diffId':diff,'mediaType':'auto'};require(layer not in legacy_layers or legacy_layers[layer]==value,'bundle_legacy_layer_conflict');legacy_layers[layer]=value
     require(seen==set(expected), 'bundle_image_inventory')
-    return entries
+    if not legacy:return validate_indexed_inventory(index,blobs,configs,entries,manifest)
+    return {'legacyEntries':entries,'layerDiffs':legacy_layers}
 
 
 def canonical_bundle(path,manifest,target):
-    """Docker sees ONLY a validated legacy inventory, never candidate OCI metadata."""
-    entries=validate_image_bundle(path,manifest)
-    required={entry['Config'] for entry in entries}|{name for entry in entries for name in entry['Layers']}
+    """Docker sees one canonical validated representation, never extra names/graphs."""
+    inventory=validate_image_bundle(path,manifest)
+    validate_layer_content(path,inventory['layerDiffs'])
+    if 'ociIndex' in inventory:
+        required=inventory['required'];headers={'oci-layout':{'imageLayoutVersion':'1.0.0'},'index.json':inventory['ociIndex']}
+    else:
+        entries=inventory['legacyEntries'];required={entry['Config'] for entry in entries}|{name for entry in entries for name in entry['Layers']};headers={'manifest.json':entries}
     target=Path(target);fd=os.open(target,os.O_WRONLY|os.O_CREAT|os.O_EXCL|getattr(os,'O_NOFOLLOW',0),0o600)
     try:
         with os.fdopen(fd,'wb') as output,tarfile.open(fileobj=output,mode='w') as canonical:
-            data=json.dumps(entries,separators=(',',':')).encode();info=tarfile.TarInfo('manifest.json');info.size=len(data);info.mode=0o444;canonical.addfile(info,io.BytesIO(data))
+            for name,value in headers.items():
+                data=json.dumps(value,separators=(',',':')).encode();info=tarfile.TarInfo(name);info.size=len(data);info.mode=0o444;canonical.addfile(info,io.BytesIO(data))
             seen=set()
-            with tarfile.open(path,'r|*') as source:
+            with tarfile.open(path,'r|*',tarinfo=BoundedTarInfo) as source:
                 for member in source:
                     if member.name not in required:continue
                     require(member.isfile() and member.name not in seen,'bundle_duplicate_required_member')

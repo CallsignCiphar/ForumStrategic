@@ -1,4 +1,5 @@
 <?php
+const PSF_SCOPED_ENV_VALUE='PSF_SCOPED';
 /** Invoked only over the root operator's private pipe; never expose this as an endpoint. */
 function psf_guard($condition, string $code): void {
     if (!$condition) throw new RuntimeException($code);
@@ -36,10 +37,10 @@ function psf_native_digest(array $state): string {
 function psf_protected_digest(array $state): string {
     foreach (['api','portal','cms','website'] as $kind) {
         unset($state['compose']['services'][$kind]['image']);
-        // Only empty copies of the existing service-wide interpolation names may be added.
+        // Only inert copies of the existing service-wide interpolation names may be added.
         // Their actual encrypted variables and each app's explicit runtime values stay bound.
         foreach ($state['variables'] as $name=>$entry) {
-            if (str_starts_with($name,'PSF_STAGE_')&&($state['compose']['services'][$kind]['environment'][$name]??null)==='') {
+            if (str_starts_with($name,'PSF_STAGE_')&&in_array($state['compose']['services'][$kind]['environment'][$name]??null,['',PSF_SCOPED_ENV_VALUE],true)) {
                 unset($state['compose']['services'][$kind]['environment'][$name]);
             }
         }
@@ -83,11 +84,12 @@ function psf_service_rpc(array $request): array {
         $before=psf_native_state($locked);
         psf_guard(hash_equals(psf_native_digest($before),$request['expectedConfigurationDigest']),'native_configuration_changed');
         $raw=$before['compose'];$raw['services'][$kind]['image']=$image;
-        // Coolify4.6 always injects its complete .env through env_file. Explicit empty
-        // values override those prefixed copies inside this app, while Compose still
+        // Coolify4.6 replaces empty values with the encrypted database value.
+        // A fixed non-secret literal survives that parser and overrides the prefixed
+        // copies from env_file, while Compose still
         // resolves its approved unprefixed runtime variables from the private .env.
         foreach ($before['variables'] as $name=>$entry) {
-            if (str_starts_with($name,'PSF_STAGE_')) $raw['services'][$kind]['environment'][$name]='';
+            if (str_starts_with($name,'PSF_STAGE_')) $raw['services'][$kind]['environment'][$name]=PSF_SCOPED_ENV_VALUE;
         }
         $locked->docker_compose_raw=json_encode($raw,JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR);$locked->save();
         $variable=$locked->environment_variables()->where('is_preview',false)->where('key','PSF_STAGE_'.strtoupper($kind).'_SOURCE_COMMIT')->sole();

@@ -491,9 +491,11 @@ def effective_launch_mode(row,values):
 
 
 # These live bookkeeping/measurement tables may advance during a rollout.
+# Rebuildable search projections refresh every five minutes; authoritative source
+# publications, profiles and taxonomy remain in the protected projection.
 # All other existing public tables and columns are fingerprinted, including private
 # manuscripts/files, identity/security records, editorial/CMS and card data.
-VOLATILE_TABLES=['audit_log','security_audit_buckets','background_jobs','rate_limits','email_outbox','post_presence','workspace_views','analytics_events','analytics_receipts','analytics_sessions','analytics_views','analytics_read_locks','ad_daily_stats','item_read_counts','daily_page_stats','daily_item_stats','daily_geo_stats','hourly_traffic','analytics_daily_totals','id_card_scans','id_card_scan_days']
+VOLATILE_TABLES=['public_search_state','public_search_documents','public_search_terms','audit_log','security_audit_buckets','background_jobs','rate_limits','email_outbox','post_presence','workspace_views','analytics_events','analytics_receipts','analytics_sessions','analytics_views','analytics_read_locks','ad_daily_stats','item_read_counts','daily_page_stats','daily_item_stats','daily_geo_stats','hourly_traffic','analytics_daily_totals','id_card_scans','id_card_scan_days']
 
 
 def business_state(service,database,projection=None):

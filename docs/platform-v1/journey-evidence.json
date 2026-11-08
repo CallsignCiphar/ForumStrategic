@@ -1332,7 +1332,7 @@
     },
     {
       "path": "deploy/coolify/service-host.py",
-      "sha256": "89defea08f38c2b01589327b3bd48fde7ac6c7be4a4eb90ecdb8f20f66f85263"
+      "sha256": "4ed4ff230e7826bbb21e16888273cb977fb6dd940bc891ed172abb902a4c10d6"
     },
     {
       "path": "deploy/coolify/service-native.php",
@@ -1392,7 +1392,7 @@
     },
     {
       "path": "docs/STATUS.md",
-      "sha256": "2ce9733d0b98e0a636275bc9cb652e33f7c121306928654503033b77ff47ecce"
+      "sha256": "77bfebf91a5080741aa3e104a3a8181f22097f58e2ad32f4dbdfdd47d2728744"
     },
     {
       "path": "docs/manual-ci-policy-2026-10-28.json",
@@ -2380,7 +2380,7 @@
     },
     {
       "path": "tests/coolify-production-host.test.py",
-      "sha256": "baad4197cb632346fec8a1867cdb8214e209414845091f4c2d34231f2a8e358f"
+      "sha256": "a1cbc6debf238d49116e12a74dfee1dcd058a32d09ba246a902f3ae6a7921ad7"
     },
     {
       "path": "tests/coolify-release-evidence.test.mjs",
@@ -2662,7 +2662,7 @@
     },
     {
       "path": "docs/STATUS.md",
-      "sha256": "2ce9733d0b98e0a636275bc9cb652e33f7c121306928654503033b77ff47ecce"
+      "sha256": "77bfebf91a5080741aa3e104a3a8181f22097f58e2ad32f4dbdfdd47d2728744"
     },
     {
       "path": "docs/coolify-oci-roundtrip-2026-11-08.json",
@@ -3190,11 +3190,11 @@
     },
     {
       "path": "docs/production-controls-2026-11-08/OPERATIONS.md",
-      "sha256": "848cfa42019ce56c7c7ca9f214ea3eba6d7b9f0fbe4e3f932adbb7e39b47b0c8"
+      "sha256": "bd92e3dbb8ef66628a55b26730d6ddd536d945402742a5db911678f1b504d10a"
     },
     {
       "path": "docs/production-controls-2026-11-08/PROGRESS.md",
-      "sha256": "21bde9709943d18172490e7b48f60a1e82285cc87f5a28d271771cf0b3725372"
+      "sha256": "50c03b2add0fd1e7eb4875d6611e8fb74b71986a77172f316fcba28b013f418f"
     },
     {
       "path": "docs/production-deployment-verification-2026-10-27.json",
@@ -3617,7 +3617,7 @@
     "productionApplicationChanged": false,
     "indexing": false,
     "publicLaunchApproved": false,
-    "runtimeIntegration": "staging14guardsPass; production correctly fails closed on observed namespace mismatch; fix under current-source CI, no production mutation"
+    "runtimeIntegration": "staging14guardsPass; full authenticated checkpoint restore and zero-mutation rejection cases pass; fixed installed production namespace and separated derived search refresh from authoritative records; current source CI/recovery pending"
   },
-  "reviewedDigest": "651abf29329fa6276e131986351aea1c83df60351eb6349eef03c32708edfa05"
+  "reviewedDigest": "9dd9c184da60652e1d70a21eabb320832215cce4e095bd4648c979cb57dcd71c"
 }

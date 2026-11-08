@@ -18,6 +18,7 @@ RESOURCES = json.loads((Path(__file__).parent/'service-resources.json').read_tex
 ORDER = RESOURCES['order']
 MAX_BUNDLE_BYTES = 8*1024**3
 MAX_LAYER_BYTES = 16*1024**3
+SCOPE_REDACTED = 'PSF_SCOPED'
 
 
 class ReleaseError(Exception):
@@ -185,7 +186,7 @@ def command(args, *, input=None, timeout=90):
 def native(request):
     source=(Path(__file__).parent/'service-native.php').read_text().removeprefix('<?php')
     encoded=base64.b64encode(json.dumps(request).encode()).decode()
-    source+='\ntry { echo "PSF_RESULT:".json_encode(psf_service_rpc(json_decode(base64_decode("'+encoded+'"),true,512,JSON_THROW_ON_ERROR)),JSON_THROW_ON_ERROR); } catch (Throwable $e) { echo "PSF_ERROR:".(preg_match("/^[a-z_]+$/D",$e->getMessage())?$e->getMessage():"native_operation_failed"); }'
+    source+='\ntry { psf_guard(PSF_SCOPED_ENV_VALUE==='+json.dumps(SCOPE_REDACTED)+',"scope_contract_mismatch"); echo "PSF_RESULT:".json_encode(psf_service_rpc(json_decode(base64_decode("'+encoded+'"),true,512,JSON_THROW_ON_ERROR)),JSON_THROW_ON_ERROR); } catch (Throwable $e) { echo "PSF_ERROR:".(preg_match("/^[a-z_]+$/D",$e->getMessage())?$e->getMessage():"native_operation_failed"); }'
     output=command(['docker','exec','-i','coolify','php','artisan','tinker','--execute','eval(stream_get_contents(STDIN));'],input=source.encode()).decode()
     require('PSF_RESULT:' in output,'native_request_failed')
     try:return json.loads(output.split('PSF_RESULT:',1)[1])
@@ -241,7 +242,7 @@ def private_gate(labels,kind):
 
 
 def scoped_environment(values,kind):
-    if any(value for key,value in values.items() if key.startswith('PSF_STAGE_')):return False
+    if any(value not in ('',None,SCOPE_REDACTED) for key,value in values.items() if key.startswith('PSF_STAGE_')):return False
     api_only=['DATABASE_URL','DATABASE_OWNER_URL','SESSION_SECRET','OPS_HEALTH_TOKEN','RESEND_API_KEY','RESEND_WEBHOOK_SECRET','TURNSTILE_SECRET_KEY']
     return kind=='api' or not any(values.get(key) for key in api_only)
 

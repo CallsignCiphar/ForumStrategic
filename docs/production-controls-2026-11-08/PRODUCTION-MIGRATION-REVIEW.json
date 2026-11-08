@@ -1,0 +1,64 @@
+{
+  "observedAt": "2026-11-08T12:51:10.958098+00:00",
+  "passed": true,
+  "scope": "Private offline production-shape66→90 full original-table review and idempotent rerun. Only disposable copies changed; no production migration or live permission activation.",
+  "sourceApiImage": "sha256:17ed988cc2fe81887ad74c3db9f7690f459b52927835fd91855b8cc57ed18ff7",
+  "productionMigrationsBeforeAfter": 66,
+  "scratchMigrations": 90,
+  "protectedCoreFingerprints": {
+    "users": {
+      "rows": 5,
+      "sha256": "f1dbbcdc69f45942ae65ad72dffb21245c3b2aa42e5f44d6323f012cb62babc1"
+    },
+    "user_roles": {
+      "rows": 1,
+      "sha256": "2d207bd234686794e9540dce047d793561eb1bc2e60c98134847e7c7b299107d"
+    },
+    "id_cards": {
+      "rows": 17,
+      "sha256": "eae651a257b709f7e4e469a2dbbcf92528c28d431d8b124310e36b9215739bcd"
+    },
+    "posts": {
+      "rows": 421,
+      "sha256": "5ffcaae5dd5d173d4e10a90ba3d60c05db2eee6a8fcde8b363bffc2691a0cb28"
+    }
+  },
+  "scratchCoreMatchesOriginals": true,
+  "intentionalMetadataTransitionsRequiringContract": {
+    "platform_roles": {
+      "before": {
+        "rows": 6,
+        "sha256": "58cfd665af482f516e02110e1b0fd742049f0236688905cde830c4951b75ccb4"
+      },
+      "after": {
+        "rows": 9,
+        "sha256": "acd1cd16c144dfa16ca0cd7c6941f50c542a45894d593ffe8be0257d911e8022"
+      }
+    },
+    "taxonomy_aliases": {
+      "before": {
+        "rows": 21,
+        "sha256": "27ea7aba917fbc643856d4a05b4c42c02a58c4116e296e8151a1ad9e9053b101"
+      },
+      "after": {
+        "rows": 41,
+        "sha256": "a3968121f22082959cfbe20707288093acc2963f4d4a4dd0e2ef09bca9b0744e"
+      }
+    },
+    "taxonomy_categories": {
+      "before": {
+        "rows": 21,
+        "sha256": "a62acc574dd8b61c9ad714be45c267220a4c1a5b151ac035c04cd9c34e8042e4"
+      },
+      "after": {
+        "rows": 44,
+        "sha256": "93cb3a1a4fb7508418378e501e34c80eb1c2eccc576cf4dc80708b56c58d3ca6"
+      }
+    }
+  },
+  "allBusinessTablesUnchanged": false,
+  "originalTableCount": 78,
+  "privateNetworkOnly": true,
+  "temporaryCapabilities": "none",
+  "productionModified": false
+}

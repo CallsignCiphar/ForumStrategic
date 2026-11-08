@@ -18,6 +18,7 @@ from urllib.parse import urlsplit
 
 RESOURCES = json.loads((Path(__file__).parent/'service-resources.json').read_text())
 ORDER = RESOURCES['order']
+MIGRATION_CONTRACT=json.loads((Path(__file__).parent/'migration-contract.json').read_text())
 MAX_BUNDLE_BYTES = 8*1024**3
 MAX_LAYER_BYTES = 16*1024**3
 SCOPE_REDACTED = 'PSF_SCOPED'
@@ -564,13 +565,30 @@ def service_inventory(plan,target,recovery=False,baseline=None):
     return result
 
 
+def migration_preservation_state(service,database,projection,identities=None):
+    protected={table:columns for table,columns in projection.items() if table not in MIGRATION_CONTRACT['transformedTables']}
+    value,_=business_state(service,database,protected)
+    return dict(migration_catalogue_state(service,database,identities),migrationPreservationDigest=value,migrationProjectionDigest=digest(protected),migrationProtectedTableCount=len(protected))
+
+
+def migration_catalogue_state(service,database,identities=None):
+    module=sibling('migration_catalogue');rows={}
+    for table in MIGRATION_CONTRACT['transformedTables']:
+        raw=database_rows(service,database,"select coalesce(jsonb_agg(to_jsonb(t)),'[]'::jsonb)::text from (select * from public."+table+" limit 10001) t")
+        require(len(raw.encode())<=2*1024**2,'migration_catalogue_size');rows[table]=json.loads(raw)
+    try:
+        original=module.identities(rows) if identities is None else identities
+        return {'migrationIdentities':original,'migrationIdentitiesDigest':digest(original),'migrationCatalogDigest':module.catalogue_digest(rows,original)}
+    except ValueError:raise ReleaseError('migration_catalogue_invalid') from None
+
+
 def native_value(state,kind,key):
     fixed=next((RESOURCES[e] for e in ('staging','production') if RESOURCES[e]['serviceUuid']==state['serviceUuid']),None)
     require(fixed is not None and kind in ORDER,'native_value_resource_required')
     return state['variables'].get(fixed['variablePrefix']+kind.upper()+'_'+key,{}).get('value')
 
 
-def snapshot(plan,recovery=False,projection=None,baseline=None):
+def snapshot(plan,recovery=False,projection=None,baseline=None,migration_identities=None,migration_metadata=False):
     """Recovery reads trusted configuration/Docker/Postgres without requiring app HTTP."""
     environment=plan['environment'];fixed=RESOURCES[environment];peer_environment='production' if environment=='staging' else 'staging';peer_fixed=RESOURCES[peer_environment]
     private=native({'action':'snapshot'},environment);stage=private['stage'];prod=private['production']
@@ -628,6 +646,8 @@ def snapshot(plan,recovery=False,projection=None,baseline=None):
     result=dict(serviceUuid=fixed['serviceUuid'],environmentId=fixed['environmentId'],serverId=fixed['serverId'],database=fixed['database'],databaseResourceUuid=fixed['databaseResourceUuid'],volumes=fixed['volumes'],archiveRows=421,fullArticles=full,safety=safety,configurationDigest=private['configurationDigest'],protectedConfigurationDigest=private['protectedConfigurationDigest'],dataDigest=data,dataProjection=projection,schemaDigest=schema_fingerprint(dump,ledger),launchMode=launch,recoverySnapshot=recovery,infrastructure={k:cs[k]['Id'] for k in fixed['infrastructure']},apps=apps)
     result['productionDigest' if environment=='staging' else 'stagingDigest']=digest({'native':peer,'images':{k:c['Image'] for k,c in pcs.items()},'records':peer_data})
     result['productionDigest' if environment=='staging' else 'stagingDigest']=digest({'state':result['productionDigest' if environment=='staging' else 'stagingDigest'],'files':peer_files['digest']})
+    result['migrationCount']=len(json.loads(ledger))
+    if environment=='production' and migration_metadata and (result['migrationCount']==MIGRATION_CONTRACT['fromMigrationCount'] or migration_identities is not None):result.update(migration_preservation_state(fixed['serviceUuid'],fixed['database'],projection,migration_identities))
     result.update(filesDigest=files['digest'],filesCount=files['files'],filesBytes=files['bytes'])
     return result
 
@@ -667,7 +687,7 @@ def operation_authorized(plan,manifest,state,authorization,records,operation='de
 def operation_context(plan,operation):
     root=Path('/root/psf-release-authorizations');path=root/(plan['environment']+'-'+plan['sha']+'-'+operation+'.json')
     authorization=read_private_json(path,root,0);proofs=authorization.get('proofs',{})
-    require(isinstance(proofs,dict) and 1<=len(proofs)<=3 and set(proofs)<= {'checkpoint','staging','compatibility'},'bounded_operation_proofs_required')
+    require(isinstance(proofs,dict) and 1<=len(proofs)<=3 and set(proofs)<= {'checkpoint','staging','compatibility','migration'},'bounded_operation_proofs_required')
     evidence={};base=Path('/root/psf-release-evidence')
     for key,identity in proofs.items():
         require(isinstance(identity,str) and re.fullmatch('[a-f0-9]{64}',identity),'operation_proof_identity')
@@ -708,18 +728,26 @@ def serve():
         if args.recovery:
             module=sibling('service_recovery');recover=module.RecoverySession(sys.modules[__name__],plan,base,manifest,approval,authorization,evidence)
     print(json.dumps({'ready':True,'plan':plan,'manifest':manifest,'approval':approval,'authorization':authorization,'evidence':evidence}),flush=True)
-    imported=False;recovery=None;attempt=None;completed=set();activities={};projection=None;initial=None
+    forward_metadata=not args.recovery and (args.inspect or (manifest or {}).get('migrationDigest')==MIGRATION_CONTRACT['migrationDigest'])
+    imported=False;recovery=None;attempt=None;completed=set();activities={};projection=None;initial=None;migration_identities=None
     def preserving(state,after_api=False):
         peer='productionDigest' if plan['environment']=='staging' else 'stagingDigest'
-        require(state['dataDigest']==initial['dataDigest'] and state['filesDigest']==initial['filesDigest'] and state[peer]==initial[peer] and state['infrastructure']==initial['infrastructure'] and state['protectedConfigurationDigest']==initial['protectedConfigurationDigest'],'host_original_state_changed')
+        transition=plan['environment']=='production' and authorization['schemaBeforeDigest']!=authorization['schemaAfterDigest']
+        key='migrationPreservationDigest' if transition else 'dataDigest'
+        require(state[key]==initial[key] and state['filesDigest']==initial['filesDigest'] and state[peer]==initial[peer] and state['infrastructure']==initial['infrastructure'] and state['protectedConfigurationDigest']==initial['protectedConfigurationDigest'],'host_original_state_changed')
         require(state['schemaDigest']==authorization['schemaAfterDigest' if after_api else 'schemaBeforeDigest'],'host_schema_transition_mismatch')
+        if transition:
+            if after_api:
+                require(state['migrationCount']==MIGRATION_CONTRACT['toMigrationCount'],'host_migration_ledger_mismatch')
+                require(state['migrationCatalogDigest']==evidence['migration']['afterCatalogDigest'] and state['migrationIdentitiesDigest']==initial['migrationIdentitiesDigest'],'host_migration_catalogue_mismatch')
+            else:require(state['dataDigest']==initial['dataDigest'],'host_pre_migration_data_changed')
     for line in sys.stdin:
         require(len(line)<=8192,'host_request_limit');request=json.loads(line);action=request.get('action');payload=request.get('payload',{})
         require(isinstance(payload,dict),'host_payload_object_required')
         if action=='snapshot':
             if payload:
                 require(recover is not None and recover.origin is not None and payload=={'recovery':True},'host_offline_snapshot_context');result=recover.current()
-            else:result=snapshot(plan,projection=projection)
+            else:result=snapshot(plan,projection=projection,migration_identities=migration_identities,migration_metadata=forward_metadata)
         else:
             require(not args.inspect and os.environ.get('PSF_DEPLOY_ENABLED')=='true','host_inspection_only')
             if recover is not None:
@@ -732,10 +760,10 @@ def serve():
                 else:raise ReleaseError('host_recovery_action_forbidden')
             elif action=='checkpoint':
                 require(recovery is None and set(payload)=={'configurationDigest'},'host_checkpoint_once')
-                assert_native_idle(plan);initial=snapshot(plan);assert_snapshot(initial);operation_authorized(plan,manifest,initial,authorization,evidence)
+                assert_native_idle(plan);initial=snapshot(plan,migration_metadata=forward_metadata);assert_snapshot(initial);operation_authorized(plan,manifest,initial,authorization,evidence)
                 require(initial['configurationDigest']==payload['configurationDigest'],'host_checkpoint_configuration_changed')
                 before=native({'action':'snapshot'},args.environment);require(before['configurationDigest']==initial['configurationDigest'],'host_checkpoint_configuration_changed')
-                projection=initial['dataProjection'];target=before['stage' if args.environment=='staging' else 'production']
+                projection=initial['dataProjection'];migration_identities=initial.get('migrationIdentities');target=before['stage' if args.environment=='staging' else 'production']
                 attempt=Path(tempfile.mkdtemp(prefix='attempt-',dir=base));attempt.chmod(0o700)
                 recovery={'schemaVersion':1,'environment':args.environment,'serviceUuid':plan['serviceUuid'],'phase':'checkpointed','commit':args.sha,'manifestDigest':digest(manifest),'authorizationDigest':digest(authorization),'protectedConfigurationDigest':initial['protectedConfigurationDigest'],'nativeBefore':target,'runtimeBefore':inspect([k+'-'+plan['serviceUuid'] for k in ORDER]),'initialSnapshot':initial,'targets':[{'kind':a['kind'],'imageId':a['imageId'],'commit':a['sourceCommit']} for a in initial['apps']],'events':[]}
                 write_recovery(attempt/'recovery.json',recovery);sibling('service_recovery').consume_authorization(sys.modules[__name__],Path('/root/psf-release-authorizations/used'),authorization,attempt.name);result={'checkpointSaved':True}
@@ -751,7 +779,7 @@ def serve():
                 require(imported,'host_import_required');validate_deploy_payload(payload,args.sha)
                 require(payload['imageId']==manifest['images'][payload['kind']]['id'],'host_deploy_image_mismatch')
                 require(len(completed)<len(ORDER) and payload['kind']==ORDER[len(completed)] and not any(k==payload['kind'] for k in activities.values()),'host_application_order')
-                assert_native_idle(plan);current=snapshot(plan,projection=projection);assert_snapshot(current);preserving(current,bool(completed));require(current['configurationDigest']==payload['expectedConfigurationDigest'],'host_deploy_configuration_changed')
+                assert_native_idle(plan);current=snapshot(plan,projection=projection,migration_identities=migration_identities,migration_metadata=forward_metadata);assert_snapshot(current);preserving(current,bool(completed));require(current['configurationDigest']==payload['expectedConfigurationDigest'],'host_deploy_configuration_changed')
                 operation_authorized(plan,manifest,initial,authorization,evidence);imported_images(manifest)
                 recovery['phase']='deploy_requested_'+payload['kind'];recovery['events'].append(dict(payload,action='deploy'));write_recovery(attempt/'recovery.json',recovery)
                 result=native(dict(payload,action='deploy',reference=manifest['images'][payload['kind']]['reference']),args.environment)
@@ -765,11 +793,11 @@ def serve():
                 if result['status']=='finished':
                     kind=activities[payload['activityId']]
                     previous=next(c for c in recovery['runtimeBefore'] if c['Name']=='/'+kind+'-'+plan['serviceUuid']);verify_effective_environment(recovery['nativeBefore'],previous,inspect([kind+'-'+plan['serviceUuid']])[0],kind)
-                    current=snapshot(plan,projection=projection);assert_snapshot(current);preserving(current,True)
+                    current=snapshot(plan,projection=projection,migration_identities=migration_identities,migration_metadata=forward_metadata);assert_snapshot(current);preserving(current,True)
                     completed.add(kind);recovery['phase']='completed_'+kind;write_recovery(attempt/'recovery.json',recovery)
             elif action=='finish':
                 require(payload=={'commit':args.sha} and completed==set(ORDER),'host_release_incomplete')
-                assert_native_idle(plan);current=snapshot(plan,projection=projection);assert_snapshot(current);preserving(current,True)
+                assert_native_idle(plan);current=snapshot(plan,projection=projection,migration_identities=migration_identities,migration_metadata=forward_metadata);assert_snapshot(current);preserving(current,True)
                 require(all(a['sourceCommit']==args.sha and a['imageId']==manifest['images'][a['kind']]['id'] and a['healthy'] and a['scopedEnvironment'] for a in current['apps']),'host_final_runtime_mismatch')
                 recovery['phase']='finished';recovery['finalPublicSnapshot']=current;write_recovery(attempt/'recovery.json',recovery);result={'releaseRecorded':True,'attemptId':attempt.name}
             else:raise ReleaseError('host_action_forbidden')

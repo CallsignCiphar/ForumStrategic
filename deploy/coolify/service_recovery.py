@@ -56,7 +56,7 @@ class RecoverySession:
         self.origin=None;self.journal=None;self.directory=None;self.activities={};self.completed=set();self.pending=[]
 
     def current(self,recovery=True):
-        state=self.h.snapshot(self.plan,recovery=recovery,projection=self.initial.get('dataProjection') if hasattr(self,'initial') else None,baseline=self.baseline)
+        state=self.h.snapshot(self.plan,recovery=recovery,projection=self.initial.get('dataProjection') if hasattr(self,'initial') else None,baseline=self.baseline,migration_metadata=False)
         for app in state['apps']:
             target=next(t for t in self.origin['targets'] if t['kind']==app['kind'])
             app['nativeTargetMatches']=native_target_matches(app,target,self.origin['nativeBefore']['compose']['services'][app['kind']]['image'])

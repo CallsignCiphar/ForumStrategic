@@ -53,6 +53,7 @@ jobs:
           python3 tests/coolify-service-host.test.py
           python3 tests/coolify-production-host.test.py
           python3 tests/coolify-release-evidence.test.py
+          python3 tests/coolify-migration-catalogue.test.py
           python3 tests/coolify-service-recovery.test.py
           python3 tests/coolify-checkpoint-retention.test.py
           node --test tests/self-hosted-merge-guard.test.mjs

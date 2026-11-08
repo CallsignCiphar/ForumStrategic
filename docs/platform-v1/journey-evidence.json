@@ -980,7 +980,7 @@
     },
     {
       "path": ".github/workflows/ci.yml",
-      "sha256": "a176e1a11f84c552cbdcac9a1a7bc0d3abc1a72fe9fa124ef79f88726ad2a30a"
+      "sha256": "5b1495660df0f585d17e4da17e27cd9866fe3681f150884660b434c45e483df2"
     },
     {
       "path": ".github/workflows/release.yml",
@@ -1304,11 +1304,19 @@
     },
     {
       "path": "deploy/coolify/image-build.mjs",
-      "sha256": "40a2a27b47579c62a5a3e94a8db876ce584a535cef0916cb4864041604ac797d"
+      "sha256": "a1427d72546bc693bcd10d89a88ac90ecaa1fe7858c894a5256b5ef3b87854d0"
+    },
+    {
+      "path": "deploy/coolify/migration-contract.json",
+      "sha256": "558da3c5e11a2069d13c12ab2182f4894c25c9fb9cdc8cb6569526a07bf319f5"
+    },
+    {
+      "path": "deploy/coolify/migration_catalogue.py",
+      "sha256": "b416f7fdaa957570046703dcd40a10034dc155114e2fe2aa086b8dc40c261022"
     },
     {
       "path": "deploy/coolify/package-service-images.mjs",
-      "sha256": "7b8b664bcfc54464a4733a101be6f1b2ecbf4936ebfd272219ae8a65804f805c"
+      "sha256": "c2aeb72719b91e7e81dfd8597cfa6a8871a9228b15e2009761b1441430739796"
     },
     {
       "path": "deploy/coolify/prune-checkpoints.py",
@@ -1316,7 +1324,7 @@
     },
     {
       "path": "deploy/coolify/release-evidence.mjs",
-      "sha256": "eb5c9700b39c0ba234ddbd080e82dbdc926079ccd2776191fac7276218553420"
+      "sha256": "0aa5e910f24650644e0b089c2b5621892aed8201d9e0ad610aae254327508564"
     },
     {
       "path": "deploy/coolify/release.mjs",
@@ -1324,7 +1332,7 @@
     },
     {
       "path": "deploy/coolify/release_evidence.py",
-      "sha256": "d946471906912257afedfd70cabac3a8830ae17faf67a3a0f7670e388fcbc9ec"
+      "sha256": "4eb50c77ae2ca77157a9e45a8881d508b0c26c1d679a2da78ac47b441fb5ac3b"
     },
     {
       "path": "deploy/coolify/service-client.mjs",
@@ -1332,7 +1340,7 @@
     },
     {
       "path": "deploy/coolify/service-host.py",
-      "sha256": "4ed4ff230e7826bbb21e16888273cb977fb6dd940bc891ed172abb902a4c10d6"
+      "sha256": "5e97805c784e2623cfd568b679d127e36a04dd8f13deb581043a2213b2de8e3a"
     },
     {
       "path": "deploy/coolify/service-native.php",
@@ -1340,7 +1348,7 @@
     },
     {
       "path": "deploy/coolify/service-release.mjs",
-      "sha256": "cb5172435f433bac0be8edde755960b86fc7f646163777ace01c549b5658295f"
+      "sha256": "2deb031f290669a44bd5245e85a87f4d08f57e634bb2c820591107080ef3b3a4"
     },
     {
       "path": "deploy/coolify/service-resources.json",
@@ -1352,7 +1360,7 @@
     },
     {
       "path": "deploy/coolify/service_recovery.py",
-      "sha256": "fa362effa2b8f8c25955cff7b60a5ab100d9d0ca0d8023ef3fb1408d6076a160"
+      "sha256": "58e8a8bf1d37fe349d037dcfa9242f8a996a4395f51d5b3678b2eec60d8001b3"
     },
     {
       "path": "deploy/lighthouse/budgets.mjs",
@@ -1380,7 +1388,7 @@
     },
     {
       "path": "docs/LEGAL-COMPLIANCE.md",
-      "sha256": "987492bf66426dc987adcd2ab530dd4e51899ef76dff6af3caa141e7c640d3f6"
+      "sha256": "8ed55c9c63fcdb78b0852e3a44660ff1a5647680eb129ac81406b5506f64b9bc"
     },
     {
       "path": "docs/RELEASE.md",
@@ -1392,7 +1400,7 @@
     },
     {
       "path": "docs/STATUS.md",
-      "sha256": "77bfebf91a5080741aa3e104a3a8181f22097f58e2ad32f4dbdfdd47d2728744"
+      "sha256": "1a33dd13f9ea0ac37c5700bc27d45a75c95d532a4a560f3669d5022bbfd67822"
     },
     {
       "path": "docs/manual-ci-policy-2026-10-28.json",
@@ -2372,23 +2380,27 @@
     },
     {
       "path": "tests/coolify-image-build.test.mjs",
-      "sha256": "3a13ea9a0e78e0416dc2cc13061bba7063e5b3a93d0a1f4e494327185e821250"
+      "sha256": "a4efdd92f8fd0d5e8309f0d2039396578be33e00fc710dd66b67132b3d94d323"
+    },
+    {
+      "path": "tests/coolify-migration-catalogue.test.py",
+      "sha256": "80e295a596b585f5b0a463558bb2504828032b1b0bf7ac76a316de0760855349"
     },
     {
       "path": "tests/coolify-production-controls.test.mjs",
-      "sha256": "83412a2ed50c71808130f2a6546c82904d8640925db9cf061fff47f3c51ec4f1"
+      "sha256": "13131fa07e69a851ab424183d5c45e31791137fcb9350414892dd756b6a52d26"
     },
     {
       "path": "tests/coolify-production-host.test.py",
-      "sha256": "a1cbc6debf238d49116e12a74dfee1dcd058a32d09ba246a902f3ae6a7921ad7"
+      "sha256": "fd9673163f3c4e3bc4f10ccd20e2ba5f0a6997b5cadb4329a8e821f9c4223c35"
     },
     {
       "path": "tests/coolify-release-evidence.test.mjs",
-      "sha256": "f9b6bb37f17b41a8f56f712f6aa2383baa07a6e73cb64fd154223166348946f6"
+      "sha256": "f2cfe83a3862ebce7b68e0657e5046f5998fb70de03b42efac35e7bc8c66d2a0"
     },
     {
       "path": "tests/coolify-release-evidence.test.py",
-      "sha256": "7a8ea33fde55879c111d59c0d9d46eead19f75f91dbad9d7b61729e5b690f24e"
+      "sha256": "517b855765df2d177ac03c6e01146321c9fa229dddc6ca2e65842bd09dd94227"
     },
     {
       "path": "tests/coolify-release.test.mjs",
@@ -2400,7 +2412,7 @@
     },
     {
       "path": "tests/coolify-service-recovery.test.py",
-      "sha256": "f69e1375c50c8ae0f7c80027f891ccfd4d434c0e2d8827e8bb5c0d8079da9a3c"
+      "sha256": "7b2adc1612b3945e4816f83a790fccd05332c3d3b8121c355aa6b89fac7ae173"
     },
     {
       "path": "tests/coolify-service-release.test.mjs",
@@ -2416,7 +2428,7 @@
     },
     {
       "path": "tests/helpers/release-control-fixtures.mjs",
-      "sha256": "270c904e394d6a5e78e81202eb220c39dae94785043a844ee79360940daa1393"
+      "sha256": "79cdfc2581681494ed36361957e98b2ad1d4daebd8cb09a2dd80821d565b509d"
     },
     {
       "path": "tests/platform-admin-overview-api.mts",
@@ -2650,7 +2662,7 @@
     },
     {
       "path": "docs/LEGAL-COMPLIANCE.md",
-      "sha256": "987492bf66426dc987adcd2ab530dd4e51899ef76dff6af3caa141e7c640d3f6"
+      "sha256": "8ed55c9c63fcdb78b0852e3a44660ff1a5647680eb129ac81406b5506f64b9bc"
     },
     {
       "path": "docs/PRODUCTION-HANDOFF-2026-10-27.md",
@@ -2662,7 +2674,7 @@
     },
     {
       "path": "docs/STATUS.md",
-      "sha256": "77bfebf91a5080741aa3e104a3a8181f22097f58e2ad32f4dbdfdd47d2728744"
+      "sha256": "1a33dd13f9ea0ac37c5700bc27d45a75c95d532a4a560f3669d5022bbfd67822"
     },
     {
       "path": "docs/coolify-oci-roundtrip-2026-11-08.json",
@@ -3190,11 +3202,19 @@
     },
     {
       "path": "docs/production-controls-2026-11-08/OPERATIONS.md",
-      "sha256": "bd92e3dbb8ef66628a55b26730d6ddd536d945402742a5db911678f1b504d10a"
+      "sha256": "c8c8432d0b65883a74cc2587bad4995fbd7c472685c383df083106057bae5f45"
+    },
+    {
+      "path": "docs/production-controls-2026-11-08/PRODUCTION-MIGRATION-REVIEW.json",
+      "sha256": "6bc37e920e70a69ce56512d139b913ae04a1e4eaf3dd33bc4a696aa8311419d7"
     },
     {
       "path": "docs/production-controls-2026-11-08/PROGRESS.md",
-      "sha256": "50c03b2add0fd1e7eb4875d6611e8fb74b71986a77172f316fcba28b013f418f"
+      "sha256": "a28a5abf61ed423196466b3e659890127b7b1c3a1c05046b2302a67fbb11c33c"
+    },
+    {
+      "path": "docs/production-controls-2026-11-08/STAGING-RECOVERY.json",
+      "sha256": "e9d507021c55f4f7f74e0f71c390a30055c0d2b151d1e136af1de7c56b32f2ab"
     },
     {
       "path": "docs/production-deployment-verification-2026-10-27.json",
@@ -3231,6 +3251,10 @@
     {
       "path": "docs/staging-launch-hardening-verification-2026-10-28.json",
       "sha256": "b5a77514b46e0076c576d7034ee8c878916e2a1e61ea22c4f184974d00025a01"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-11-08-production-migration-contract.md",
+      "sha256": "164772f465dabd64b1933cc802f174a3058fec77435604d90f72955529b03ef0"
     },
     {
       "path": "docs/superpowers/plans/2026-11-08-production-release-controls.md",
@@ -3617,7 +3641,7 @@
     "productionApplicationChanged": false,
     "indexing": false,
     "publicLaunchApproved": false,
-    "runtimeIntegration": "staging14guardsPass; full authenticated checkpoint restore and zero-mutation rejection cases pass; fixed installed production namespace and separated derived search refresh from authoritative records; current source CI/recovery pending"
+    "runtimeIntegration": "Actual accepted0c80 staging fourteen native activities and independent preservation pass; offline78-table66→90 report preserves75 originals and core accounts/cards/articles,3 expected catalogues change. Fixed migration source/semantic contract under current-source CI; no production permit/deployment/launch."
   },
-  "reviewedDigest": "9dd9c184da60652e1d70a21eabb320832215cce4e095bd4648c979cb57dcd71c"
+  "reviewedDigest": "4465659e6210432214b3e2efc53753cd43164bbc85682838b3483d23a919173e"
 }

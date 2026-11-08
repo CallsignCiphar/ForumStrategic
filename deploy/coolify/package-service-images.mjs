@@ -4,7 +4,7 @@ import path from 'node:path';
 import {execFileSync,spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {planServiceRelease,requireServiceValue} from './service-release.mjs';
-import {imageBuildSpec,applicationSourceDigest} from './image-build.mjs';
+import {imageBuildSpec,applicationSourceDigest,migrationSourceDigest} from './image-build.mjs';
 
 const run=(args,options={})=>execFileSync(args[0],args.slice(1),{encoding:'utf8',stdio:['ignore','pipe','pipe'],...options});
 const plan=planServiceRelease(JSON.parse(process.env.PSF_RELEASE_CONFIG||'{}'),process.env.RELEASE_SHA,process.env.RELEASE_BRANCH);
@@ -30,7 +30,7 @@ for(const kind of ['api','portal','cms','website']){
 }
 const bundle=path.join(output,'images.tar');run(['docker','image','save','--output',bundle,...Object.values(images).map(a=>a.reference)],{timeout:900000});fs.chmodSync(bundle,0o600);
 const hash=createHash('sha256');for await(const chunk of fs.createReadStream(bundle))hash.update(chunk);
-const manifest={schemaVersion:1,repository:plan.repository,environment:plan.environment,serviceUuid:plan.serviceUuid,commit:plan.sha,applicationDigest:applicationSourceDigest(process.cwd()),bundle:{file:'images.tar',sha256:hash.digest('hex')},images};
+const manifest={schemaVersion:1,repository:plan.repository,environment:plan.environment,serviceUuid:plan.serviceUuid,commit:plan.sha,applicationDigest:applicationSourceDigest(process.cwd()),migrationDigest:migrationSourceDigest(process.cwd()),bundle:{file:'images.tar',sha256:hash.digest('hex')},images};
 fs.writeFileSync(path.join(output,'manifest.json'),JSON.stringify(manifest,null,2)+'\n',{mode:0o600,flag:'wx'});
 fs.writeFileSync(path.join(output,'plan.json'),JSON.stringify(plan,null,2)+'\n',{mode:0o600,flag:'wx'});
 console.log(JSON.stringify({packaged:true,environment:plan.environment,commit:plan.sha,output,controlCredentialsPresent:false}));

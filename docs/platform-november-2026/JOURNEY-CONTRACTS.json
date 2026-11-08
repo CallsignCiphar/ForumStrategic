@@ -3,7 +3,7 @@
   "projectId": "psf",
   "baseRevision": "30c22a78727f15e57cc824279434dea3f77b859d",
   "environment": "isolated-local",
-  "scope": "November additions only. These source/API receipts do not refresh historical journey/provider/production acceptance. 8November2026 H41 follow-up binds reviewed native staging controller/LHCI controls and migrated-host receipts. Existing-runtime lab/archive checks and private66→90 rehearsal are separate scoped evidence. New source CI/deployment/native mutation and full human/provider/production launch acceptance remain pending; historical journey timestamps are not refreshed. H41 native parser correction and staging-only backup pruning bind reviewed source; real native rollback and disposable deletion checks are scoped, with actual release and whole-platform provider acceptance still pending.",
+  "scope": "November additions only. Historical journey/provider/production timestamps retain their original scope. H41 accepted main98598e8/PR54 and staging5ff32f1 native activities10–13 have separate8November archive/access/cache/performance/scoped responsive receipts in docs/launch-readiness-2026-11-08; this is not whole-platform launch acceptance. H42 adds production control and offline recovery contracts under review, with controller CI/installation and actual staging failure/recovery rehearsal pending. No production application promotion or execution permit, public launch, indexing or automatic deployment.",
   "components": [
     {
       "id": "website",
@@ -77,6 +77,11 @@
     {
       "id": "mfa_setups",
       "kind": "background-job"
+    },
+    {
+      "id": "native_release_controls",
+      "kind": "root-private-fixed-resource-operator",
+      "failureSemantics": "No product request dependency or network listener. Durable before-mutation journals; failure stops later apps. Recovery requires independently verified current checkpoint/compatibility."
     }
   ],
   "journeys": [
@@ -1509,6 +1514,26 @@
         "lastScopedResult": "passed",
         "reason": "Scoped owned synthetic local accounts/card only. No new monitor, collector, worker, schedule, credentials or scan of an original card. Complete source/role/device/assistive/provider/current-source CI/staging and retained V1 evidence acceptance remain separate; remote runtime is unknown."
       }
+    },
+    {
+      "id": "operations.native-deploy-rollback",
+      "routes": [],
+      "dependencies": [
+        "native_release_controls",
+        "database",
+        "private_media",
+        "article_archive"
+      ],
+      "evidence": "../production-controls-2026-11-08/PROGRESS.md",
+      "runbook": "docs/production-controls-2026-11-08/OPERATIONS.md",
+      "runtimeStatus": "unknown",
+      "nativeStatus": "pending-staging-rehearsal",
+      "authority": "Reviewed source and explicit owner staging-only authorization; runtime acceptance remains separate",
+      "observedAt": null,
+      "freshUntil": null,
+      "confidence": "low",
+      "reasonCode": "new_controller_not_accepted_or_rehearsed",
+      "privacyClassification": "Only environment/release/image/activity/hash/count metadata in public receipts. Native credentials/journals/checkpoints remain root-private; no account identifiers or raw rows."
     }
   ],
   "signals": [
@@ -1690,6 +1715,32 @@
       "cardinalityBudget": "one fixed worker key",
       "runbook": "docs/platform-november-2026/MFA-REPLACEMENT-CONTRACT.md",
       "evidence": "MFA-REPLACEMENT-JOB-VERIFICATION.json"
+    },
+    {
+      "id": "operations.native-release-state",
+      "source": "root-private-release-journal",
+      "endpoint": null,
+      "authorization": "root operator only; no network adapter or collector",
+      "owner": "PSF platform maintainer",
+      "environment": "staging",
+      "unit": "bounded operation phase",
+      "freshnessBudgetSeconds": 86400,
+      "runtimeStatus": "unknown",
+      "cadenceStatus": "Manual release/recovery only; no periodic collector or automatic remedy",
+      "failureSemantics": [
+        "authorization_rejected",
+        "activity_failed",
+        "identity_mismatch",
+        "checkpoint_stale",
+        "compatibility_unknown",
+        "not_reached"
+      ],
+      "alertRoute": "none configured; manual maintainer review",
+      "cardinalityBudget": "fixed environments and four app kinds; no free text or account IDs",
+      "privacyClassification": "metadata-only sanitized receipt; no raw journal/config/record export",
+      "retention": "Existing private operational journal, encrypted DB checkpoints pruned at29 complete days; no public PII store",
+      "runbook": "docs/production-controls-2026-11-08/OPERATIONS.md",
+      "evidence": "../production-controls-2026-11-08/PROGRESS.md"
     }
   ],
   "privacy": "No account/job/content identifiers, emails, searches, submitted text, credentials, ciphertext, precise location or auth values are metric labels. Signals use fixed worker/provider-kind keys and guarded aggregate counts only. Optional readership follows consent/crawler/DNT/GPC exclusion; signed health remains private/no-store. Synthetic mutations, exports and test mail use isolated owned local data. No production mutable probe, external monitor or new telemetry provider is configured.",
@@ -2429,13 +2480,19 @@
       "deploy/ci/provision-vps-runner.py",
       "deploy/ci/register-vps-runner.py",
       "deploy/ci/runner-guard.py",
+      "deploy/coolify/image-build.mjs",
       "deploy/coolify/package-service-images.mjs",
+      "deploy/coolify/prune-checkpoints.py",
+      "deploy/coolify/release-evidence.mjs",
       "deploy/coolify/release.mjs",
+      "deploy/coolify/release_evidence.py",
       "deploy/coolify/service-client.mjs",
       "deploy/coolify/service-host.py",
       "deploy/coolify/service-native.php",
       "deploy/coolify/service-release.mjs",
       "deploy/coolify/service-resources.json",
+      "deploy/coolify/service-rollback.mjs",
+      "deploy/coolify/service_recovery.py",
       "deploy/lighthouse/budgets.mjs",
       "deploy/lighthouse/lighthouserc.cjs",
       "deploy/lighthouse/private-access.cjs",
@@ -2837,6 +2894,8 @@
       "docs/prelaunch-rollout-2026-10-30.json",
       "docs/prelaunch-verification-2026-10-30.json",
       "docs/production-browser-verification-2026-10-27.json",
+      "docs/production-controls-2026-11-08/OPERATIONS.md",
+      "docs/production-controls-2026-11-08/PROGRESS.md",
       "docs/production-deployment-verification-2026-10-27.json",
       "docs/production-email-feedback-verification-2026-10-28.json",
       "docs/production-email-verification-2026-10-25.json",
@@ -2846,7 +2905,9 @@
       "docs/staging-admin-access-verification-2026-10-27.json",
       "docs/staging-deployment-verification-2026-10-27.json",
       "docs/staging-launch-hardening-verification-2026-10-28.json",
+      "docs/superpowers/plans/2026-11-08-production-release-controls.md",
       "docs/superpowers/plans/2026-11-08-staging-launch-readiness.md",
+      "docs/superpowers/specs/2026-11-08-production-release-controls-design.md",
       "docs/superpowers/specs/2026-11-08-staging-launch-readiness-design.md",
       "docs/turnstile-source-deployment-2026-10-28.json",
       "docs/turnstile-verification-2026-10-28.json",
@@ -3542,11 +3603,20 @@
       "shared/workspace-access.ts",
       "shared/workspace-tables.ts",
       "tests/authenticator-replacement.test.ts",
+      "tests/coolify-checkpoint-retention.test.py",
+      "tests/coolify-image-build.test.mjs",
+      "tests/coolify-production-controls.test.mjs",
+      "tests/coolify-production-host.test.py",
+      "tests/coolify-release-evidence.test.mjs",
+      "tests/coolify-release-evidence.test.py",
       "tests/coolify-release.test.mjs",
       "tests/coolify-service-host.test.py",
+      "tests/coolify-service-recovery.test.py",
       "tests/coolify-service-release.test.mjs",
+      "tests/coolify-service-rollback.test.mjs",
       "tests/editorial-fixture.mts",
       "tests/evidence-generation-cases.mjs",
+      "tests/helpers/release-control-fixtures.mjs",
       "tests/isolated-platform-target.mts",
       "tests/mfa-recovery-review.test.ts",
       "tests/modal-scroll-lock.test.ts",
@@ -3685,7 +3755,7 @@
       "tools/generate-email-template.mjs",
       "tools/november-evidence.mjs"
     ],
-    "sourceDigest": "9e6b03d42268ab39da1f70a1eff003ea8800389dde4a7cda380f70c2fa0f863f",
-    "reviewedDigest": "3c659e05996aeb51000630273f0a67a9d2d4c0fc009ec2cdc844d542433814c4"
+    "sourceDigest": "702a0f1bd9a054793f9cb5a4203b9870b31f93905e554da389413428697a194d",
+    "reviewedDigest": "916ea01e6e9bbf2d4eb4af0a87164b7b2188a3b371488cb3b5e79a352ab79be3"
   }
 }

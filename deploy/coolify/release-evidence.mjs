@@ -1,0 +1,40 @@
+/** Independent operator evidence, never authority supplied by a candidate artifact. */
+import {manifestDigest,requireServiceValue as check} from './service-release.mjs';
+const digest=value=>typeof value==='string'&&/^[a-f0-9]{64}$/.test(value);
+const time=value=>typeof value==='string'&&/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{1,6})?(?:Z|[+-]\d\d:\d\d)$/.test(value)?Date.parse(value):NaN;
+const fresh=(value,now,age)=>Number.isFinite(time(value))&&time(value)<=now&&now-time(value)<=age;
+const HOUR=3600000;
+export function validateOperationAuthorization(plan,manifest,state,permit,records,{operation='deploy',now=Date.now(),targets}={}){
+ check(['deploy','rollback'].includes(operation),'operation_required');
+ check(permit?.schemaVersion===1&&permit.environment===plan.environment&&permit.serviceUuid===plan.serviceUuid&&permit.operation===operation&&permit.commit===plan.sha,'operation_authorization_context');
+ check(permit.manifestDigest===manifestDigest(manifest),'operation_authorization_artifact');
+ check(permit.authorizer===(plan.environment==='production'?'owner':'staging-rehearsal'),'operation_authorizer_required');
+ const issued=time(permit.issuedAt),expires=time(permit.expiresAt);
+ check(Number.isFinite(issued)&&Number.isFinite(expires)&&issued<=now&&now<expires&&expires>issued&&expires-issued<=4*HOUR,'operation_authorization_expired');
+ check(digest(state.schemaDigest)&&permit.schemaBeforeDigest===state.schemaDigest&&digest(permit.schemaAfterDigest),'operation_schema_mismatch');
+ if(plan.environment==='production')check(state.launchMode==='coming_soon','production_must_remain_coming_soon');
+ const record=(key,kind,age,environment=plan.environment,serviceUuid=plan.serviceUuid)=>{
+  const value=records?.[key];
+  check(value?.schemaVersion===1&&value.kind===kind&&value.environment===environment&&value.serviceUuid===serviceUuid,'operation_proof_context_'+key);
+  check(digest(permit.proofs?.[key])&&manifestDigest(value)===permit.proofs[key],'operation_proof_digest_'+key);
+  check(fresh(value.observedAt,now,age),'operation_proof_stale_'+key);return value;
+ };
+ const checkpoint=record('checkpoint','checkpoint',HOUR);
+ check(checkpoint.schemaDigest===state.schemaDigest&&checkpoint.dataDigest===state.dataDigest&&digest(checkpoint.backupSha256)&&digest(state.filesDigest)&&checkpoint.filesDigest===state.filesDigest&&checkpoint.completeAuthentication===true&&checkpoint.restored===true,'verified_current_checkpoint_required');
+ if(operation==='deploy'&&plan.environment==='production'){
+  const stage=record('staging','staging-acceptance',24*HOUR,'staging','yvfjwt6ulrbgp22zzae3z2jg');
+  check(digest(manifest.applicationDigest)&&stage.applicationDigest===manifest.applicationDigest&&stage.passed===true&&stage.lighthousePassed===true&&Number.isSafeInteger(stage.ciRunId)&&stage.ciRunId>0,'same_application_staging_acceptance_required');
+ }
+ if(operation==='rollback'){
+  check(permit.schemaAfterDigest===state.schemaDigest,'rollback_schema_changes_forbidden');
+  const proof=record('compatibility','rollback-compatibility',24*HOUR);
+  check(proof.passed===true&&proof.schemaDigest===state.schemaDigest&&Array.isArray(targets)&&targets.length===4&&manifestDigest(proof.targets)===manifestDigest(targets),'rollback_exact_compatibility_required');
+  check(digest(manifest.applicationDigest)&&proof.sourceApplicationDigest===manifest.applicationDigest&&digest(proof.targetApplicationDigest),'rollback_application_binding_required');
+  if(proof.method==='identical-application-tree')check(proof.sourceApplicationDigest===proof.targetApplicationDigest,'rollback_different_application_trees');
+  else{
+   check(proof.method==='isolated-compatibility'&&digest(proof.verificationDigest),'rollback_verified_isolated_compatibility_required');
+   for(const key of ['schemaReadWrite','rolesAndSessions','privateFiles','currentContent','migrationNoOp','apiContract'])check(proof.checks?.[key]===true,'rollback_compatibility_'+key);
+  }
+ }
+ return permit;
+}

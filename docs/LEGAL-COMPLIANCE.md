@@ -28,6 +28,8 @@ Privacy disclosure now names Resend and Namecheap and describes separate mailbox
 
 ## Privacy Policy (`/privacy`)
 
+8November2026 H42 controls: release/recovery checkpoints reuse the existing encrypted hosting backup purpose. Root-private journals contain native secret configuration and metadata hashes, never public receipts/raw record data. New encrypted staging database checkpoint ciphertexts are limited to29 complete days by the staging-only daily pruner, enforcing the existing30-day promise. No product personal-data field/cookie/provider/disclosure/acceptance-version change. Real installation and restore verification remain separately recorded in H42. Production retention maintenance is not silently performed.
+
 8November2026 H41 staging follow-up: the fixed-resource encrypted file-backup script now implements daily pruning of only its own dated regular archives after29 complete days, enforcing the existing30-day promise. Symlinks, nested files, foreign names, recovery checkpoints, live volumes and production backups are excluded. Disposable-fixture regression passes; actual staging installation/cron verification remains separately recorded. No retention promise, processor, account record or policy acceptance version changes.
 
 | ID | Promise | Status | What makes it true / what's missing |

@@ -14,11 +14,32 @@
     "network": "psf-staging-compat",
     "cgroupParent": "psf-staging.slice",
     "variablePrefix": "PSF_STAGE_",
+    "turnstileSiteKey": "0x4AAAAAAFshcpF3NzQ8ng6N",
     "apps": {
       "api": {"uuid": "1qw2xlmfhcbddoiqwdlcpoej", "port": 4000},
       "portal": {"uuid": "ezu5bnm4fgghwnrdgec1gowj", "port": 3002},
       "cms": {"uuid": "hmnrihq6gurbrgflanbrzlfa", "port": 3003},
       "website": {"uuid": "cbp2pig9wyrvbnbc0r6dggin", "port": 3001}
+    }
+  },
+  "production": {
+    "host": "103.73.102.156",
+    "serverId": 0,
+    "environmentId": 1,
+    "serviceUuid": "ladkkcaxy1sopnxczr7fl9yv",
+    "databaseResourceUuid": "yunrb0owxoshbpf6ylh82smg",
+    "database": "psf_cutover_20261107",
+    "volumes": ["psf-production-articles-20261107", "psf-production-media-20261107"],
+    "infrastructure": ["postgres", "scanner"],
+    "network": "psf-production-compat",
+    "cgroupParent": "",
+    "variablePrefix": "PSF_PROD_",
+    "turnstileSiteKey": "0x4AAAAAAFoTT38E66zo5hKv",
+    "apps": {
+      "api": {"uuid": "1les0in5pdv9shqqogxtvt6w", "port": 4000},
+      "portal": {"uuid": "lwnswnsxnt0swkysrj4uqhgz", "port": 3002},
+      "cms": {"uuid": "gedsojuqkzvrdpqdaiwamgdb", "port": 3003},
+      "website": {"uuid": "xlzpsfs69s68oggvhzvflysu", "port": 3001}
     }
   },
   "productionInspection": {

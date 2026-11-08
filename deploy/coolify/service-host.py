@@ -31,6 +31,26 @@ def require(condition, code):
         raise ReleaseError(code)
 
 
+class BoundedTarInfo(tarfile.TarInfo):
+    """Tarfile consumes extension headers before yielding ordinary members."""
+    def metadata_budget(self,archive):
+        require(0<=self.size<=2*1024**2,'bundle_tar_metadata_limit')
+        archive._psf_metadata_bytes=getattr(archive,'_psf_metadata_bytes',0)+self.size
+        archive._psf_metadata_headers=getattr(archive,'_psf_metadata_headers',0)+1
+        require(archive._psf_metadata_bytes<=64*1024**2 and archive._psf_metadata_headers<=128,'bundle_tar_metadata_limit')
+
+    def _proc_pax(self,archive):
+        self.metadata_budget(archive);return super()._proc_pax(archive)
+
+    def _proc_gnulong(self,archive):
+        self.metadata_budget(archive);return super()._proc_gnulong(archive)
+
+    def _proc_sparse(self,*args):raise ReleaseError('bundle_unsafe_sparse_member')
+    def _proc_gnusparse_00(self,*args):raise ReleaseError('bundle_unsafe_sparse_member')
+    def _proc_gnusparse_01(self,*args):raise ReleaseError('bundle_unsafe_sparse_member')
+    def _proc_gnusparse_10(self,*args):raise ReleaseError('bundle_unsafe_sparse_member')
+
+
 def read_private_json(path, base, owner_uid):
     """CLI callers always use uid0; the generic helper also tests real owner files."""
     path, base = Path(path), Path(base)
@@ -170,7 +190,7 @@ def validate_layer_content(path,layers):
     expanded=headers=0;seen=set()
     compressed_magic=(b'\x1f\x8b',b'\x28\xb5\x2f\xfd',b'BZh',b'\xfd7zXZ\x00')
     try:
-        with tarfile.open(path,'r|*') as archive:
+        with tarfile.open(path,'r|*',tarinfo=BoundedTarInfo) as archive:
             for member in archive:
                 if member.name not in layers:continue
                 require(member.name not in seen,'bundle_duplicate_layer');seen.add(member.name)
@@ -234,7 +254,7 @@ def validate_image_bundle(path, manifest):
     entries=None;index=None;blobs={};member_names=set()
     total=count=metadata_bytes=0
     try:
-        with tarfile.open(path,'r|*') as archive:
+        with tarfile.open(path,'r|*',tarinfo=BoundedTarInfo) as archive:
             for member in archive:
                 count+=1;total+=member.size
                 require(count<=10000 and total<=MAX_LAYER_BYTES, 'bundle_archive_limit')
@@ -304,7 +324,7 @@ def canonical_bundle(path,manifest,target):
             for name,value in headers.items():
                 data=json.dumps(value,separators=(',',':')).encode();info=tarfile.TarInfo(name);info.size=len(data);info.mode=0o444;canonical.addfile(info,io.BytesIO(data))
             seen=set()
-            with tarfile.open(path,'r|*') as source:
+            with tarfile.open(path,'r|*',tarinfo=BoundedTarInfo) as source:
                 for member in source:
                     if member.name not in required:continue
                     require(member.isfile() and member.name not in seen,'bundle_duplicate_required_member')

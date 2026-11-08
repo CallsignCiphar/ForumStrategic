@@ -228,6 +228,15 @@ class ServiceHostTests(unittest.TestCase):
                 with self.assertRaisesRegex(self.host.ReleaseError,'bundle_expanded_layer_limit'):self.host.canonical_bundle(source,manifest,Path(td)/'bomb.tar')
             finally:self.host.MAX_LAYER_BYTES=limit
 
+    def test_hidden_outer_pax_metadata_is_bounded_before_stdlib_decoding(self):
+        with tempfile.TemporaryDirectory() as td:
+            source=Path(td)/'images.tar';manifest=self.make_bundle(source)
+            with tarfile.open(source,'a') as archive:
+                info=tarfile.TarInfo('unused');info.size=1;info.pax_headers={'unused.padding':'x'*(2*1024**2)}
+                archive.addfile(info,io.BytesIO(b'x'))
+            manifest['bundle']['sha256']=self.host.file_digest(source)
+            with self.assertRaisesRegex(self.host.ReleaseError,'bundle_tar_metadata_limit'):self.host.canonical_bundle(source,manifest,Path(td)/'load.tar')
+
     def test_recovery_journal_is_private_atomic_and_retains_previous_state_on_failure(self):
         with tempfile.TemporaryDirectory() as td:
             p=Path(td)/'recovery.json';original={'phase':'checkpointed','previous':{'api':'original-image'},'events':[]}

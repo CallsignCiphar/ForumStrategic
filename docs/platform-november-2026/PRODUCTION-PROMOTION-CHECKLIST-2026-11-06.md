@@ -1,6 +1,6 @@
 # Production promotion preparation — 6 November 2026
 
-**8November follow-up:** owner authorization for the controller/Lighthouse update is now received. Controller-only PR51/main7c030e9 is accepted; current ca00a1d passes a separate complete LH13.6 cohort with unchanged assertions and payloads. The dated6November proposal/failure history below remains historical. See H41 and docs/launch-readiness-2026-11-08 for current-source/native rollout progress; this does not authorize production promotion or indexing.
+**8November follow-up:** owner authorization for controller/Lighthouse maintenance is received. Controller-only main98598e8/PR54 is accepted with no production application-tree change. Original immutable staging5ff32f1 artifacts now deploy successfully through native activities10–13 with all14 safety checks, exact data/file preservation and seven healthy containers. Current runtime/archive/denial/session evidence is in docs/launch-readiness-2026-11-08. The dated6November audit proposal/failure history below remains historical and is superseded by this accepted maintenance; it does not authorize production promotion or indexing.
 
 This is a preparation checklist, not approval to deploy or open production. The current application is being verified on isolated staging. Production remains the owner-supplied Coming soon page. Indexing, preview and automatic release stay disabled.
 

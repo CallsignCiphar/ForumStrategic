@@ -58,7 +58,7 @@ jobs:
         if: github.event.workflow_run.head_branch == 'staging'
         run: |
           node deploy/lighthouse/budgets.mjs
-          npm exec --yes --package @lhci/cli@0.15.1 -- lhci autorun --config=deploy/lighthouse/lighthouserc.cjs
+          npm exec --yes --package @lhci/cli@0.16.0 -- lhci autorun --config=deploy/lighthouse/lighthouserc.cjs
       - name: Retain staging audit evidence
         if: always() && github.event.workflow_run.head_branch == 'staging'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2

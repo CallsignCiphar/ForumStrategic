@@ -1,0 +1,58 @@
+# PSF staging migration — 7 November 2026
+
+Owner authorization: bring the existing isolated staging environment onto the new VPS, in separate native Coolify resources. This supersedes keeping staging on the old host. Production remains Coming soon; indexing, previews and automatic deployments stay off.
+
+## Plan and acceptance ledger
+
+1. Inventory current staging images/configuration/data and new-host capacity. Preserve exact accepted images; do not promote newer code or change release gates.
+2. Create staging-only Coolify environment, PostgreSQL cluster, volumes, scanner, mail catcher, application containers, resource limits and private network. Retain independent staging secrets and access gate. No production data or secrets are copied into staging.
+3. Freeze staging writers briefly, capture and checksum database/roles/files/configuration, transfer via pinned SSH, restore and compare original rows/files. Encrypt recoverable snapshots.
+4. Start API, Portal/CMS and website in order; verify isolation, health, valid TLS, access gate, proxy connectivity, archive/media, permissions, noindex and responsive browser samples. Verify production remains unchanged.
+5. Route old staging traffic to the new host during DNS caching, save only the staging A record, verify authoritative/public DNS and normal HTTPS. Retain the frozen old copy for controlled rollback; do not run two writable copies.
+6. Configure/test staging backups and record Coolify identities, capacity, cleanup, operator handover and remaining deployment-controller mapping limitations.
+
+Status: migration and H40 acceptance complete. Production migration H39 remains complete. This is infrastructure migration of accepted staging, not a new source release or waiver of H37/H38 launch acceptance.
+
+## Completed migration receipt
+
+- Source: existing staging `ca00a1ddf32b64260c7f98f8c7f11ec6aa9fa1ae`; seven exact image IDs preserved. No application source, schema, merge, release gate or production promotion changed.
+- Destination: `103.73.102.156`, Coolify project **Pakistan Strategic Forum**, environment **staging** (ID `2`), managed service **PSF isolated staging** (`yvfjwt6ulrbgp22zzae3z2jg`). Production remains in environment `1`, service `ladkkcaxy1sopnxczr7fl9yv`.
+- Seven healthy staging containers: website/admin, API, legacy Portal, legacy CMS, PostgreSQL, ClamAV and Mailpit. Stage API health reports 421 complete articles. All three frontend same-origin API proxies pass.
+- Database: independent PostgreSQL container `postgres-yvfjwt6ulrbgp22zzae3z2jg`, database `psf_staging`; native database UUID `flijunautbjwq5gbqk4qkbex`. Independent roles/passwords, sessions, revalidation and Turnstile secrets retained. No production accounts, cards or mail key copied.
+- Volumes: `psf-staging-postgres-20261107`, `psf-staging-articles-20261107`, `psf-staging-media-20261107`, `psf-staging-scanner-20261107`, `psf-staging-mailpit-20261107`. Private networks are `psf-staging-compat` and the staging service network; neither overlaps the production API networks. Private compatibility aliases preserve the baked frontend rewrites without rebuilding images.
+- Final frozen snapshot: `2026-11-07T17:56:45.400116Z`, 116 matched tables and 1,646 matched files, including the original one staging account, zero production cards and 90 migrations. SHA256 `44715822d04bc4a4217c7bf2b1f25b24f8a42a2ee5790de4190b9b515407ea27`. Restored row digests, file sizes/hashes, restricted application role and append-only audit permissions pass before restarting writers.
+- Staging has its own aggregate systemd slice, `psf-staging.slice`: 3 GiB maximum, 2500 MiB memory-high threshold, 150% CPU quota, lower I/O weight and per-container limits. Observed staging usage about 1.9 GiB; host available memory about 3.5 GiB after startup. This is bounded coexistence, not a load-test guarantee.
+- Existing staging gate credentials remain valid. Coolify's repeated Compose escaping doubled bcrypt dollar signs during preflight. The corrected persistent middleware uses root-private usersfiles under `/data/coolify/proxy/psf-staging-auth`, mounted through the existing Traefik directory. Exact source gate hashes and attached auth/noindex middleware pass; no gate was removed or weakened.
+- Five staging certificates were transferred, preserving all production certificates and the new host's ACME account. Fresh valid-TLS checks pass without certificate bypasses. Native Coolify owns the routes. The old VPS forwards exactly `staging.forumstrategic.com` and its four existing `psf-*-test.103.73.102.158.sslip.io` compatibility hosts to the new origin with upstream certificate/SNI verification.
+- Only the Namecheap **staging** A record changed in this task. Both authoritative nameservers plus Cloudflare and Google DNS now return `103.73.102.156`; production and mail records were retained. The private gate returns 401 without credentials and 200 with the existing gate. Old-IP forwarding handles cached requests.
+- Twenty-four HTTPS smoke cases pass across both the direct new IP and old forwarding path: homepage, canonical `/sign-in`, robots, Global Watch, anonymous Admin redirect, access-gate denial, API health and legacy sign-in/proxy compatibility. The first probe incorrectly used `/login` for the public site and got 404; the collector was corrected to `/sign-in` without changing application code.
+- Browser smoke inspection used a temporary localhost-only GET/HEAD viewer which authenticated to the real staging host using the existing gate and validated upstream TLS. It allowed no POSTs and copied no app sessions. Home and Global Watch were inspected at 1440 and 375 px; no horizontal overflow, no broken loaded home images, hydrated controls and a loaded globe canvas were observed, with no captured console errors. The viewer was stopped and removed and viewport overrides reset. This is scoped rendering evidence, not a fresh real-account MFA or provider-success workflow acceptance.
+- The preserved staging snapshot has zero `content_locations` and zero editorial globe status rows. Its all-time coverage state is therefore empty, as before migration. No synthetic pins or production mappings were added to hide that test-data state.
+- API acceptance at `2026-11-07T18:18:31Z`: seven healthy services, anonymous Admin API 401, production-origin staging POST 403, protected jobs health 200, correct stage counts and all frontend API proxies. Private ClamAV returns PONG; private Mailpit returns its SMTP greeting. The retained staging Turnstile secret reaches Siteverify and rejects the invalid test token. No email was sent and no account/password/MFA was changed for these checks.
+- Production images/runtime configuration and original user/role/card digests remain unchanged; all 17 cards remain. Production continues showing Coming soon. Both environments retain noindex/robots exclusion, `ALLOW_INDEXING=false`, `NEXT_PUBLIC_SHOW_PREVIEW=false` and disabled automatic deployment.
+
+## Backups and rollback
+
+- Native Coolify scheduled database backup ID `2`: daily at `02:30 UTC`, staging database only, 30-copy/30-day local retention settings. Its first actual 5,401,317-byte backup restored into a disposable staging database with the expected account/card/migration counts; the scratch database was removed.
+- Independent weekly encrypted article/media backup: `/usr/local/sbin/psf-staging-backup-volumes.sh`, `/etc/cron.d/psf-staging-files`, Sundays `03:30 UTC`; first decrypt/catalogue check passes. Files are retained under `/root/backups/psf-staging-files`.
+- Encrypted migration/control-plane recovery: `/root/psf-staging-migration-20261107/staging-recovery.tar.gpg` on both VPSs, SHA256 `3eeae9b974cb6766a8ae78f5e124267937bc846ee6df54a5af2e8a99484a0718`, 303,543,252 bytes. The decrypt/catalogue check and identical off-host checksum pass. It includes the final database/files, Coolify instance database/configuration, stage service, private proxy auth/certificates and resource/backup configuration. The original decryption key remains root-private on the new VPS; an owner-approved local copy was added on 8 November as recorded below. PSF team-vault custody and independent-provider offsite storage remain pending.
+- Old staging apps, scanner and mail catcher remain stopped with restart policy disabled. The frozen old staging database has `ALLOW_CONNECTIONS=false` to prevent accidental old writers. No old project or CI worker was removed.
+- Recovery is not a DNS-only flip after new writes. Freeze new staging writers and capture/sync the latest staging data first. To reuse the old cluster, explicitly re-enable connections from its `postgres` database, restore/sync the approved checkpoint, restore the captured restart policies and remove only the staging forwarding file after route/health verification. Keep production recovery separate.
+
+## Operator handover and remaining work
+
+Use the new **staging** environment in Coolify for logs, health, start/stop and retained-image operations. Existing gate and staging account credentials remain in the ignored `deploy/staging-access.local.md`; production credentials do not belong on staging.
+
+The old VPS is still required for its isolated CI worker, unrelated projects, encrypted recovery copy and legacy sslip.io forwarding. The purchased staging hostname now resolves directly to the new host. Do not retire the old VPS until those dependencies are moved or deliberately removed. Legacy hostname/certificate renewal compatibility needs to be retired through a separately verified canonical-host rebuild or explicitly maintained; it is not a fully independent replacement for the old-IP aliases.
+
+The guarded release controller still describes the old standalone staging/production resources. A separate controller/resource-mapping update and its required checks are needed before the next source deployment through that path. Automatic release flags remain disabled; this migration does not bypass its checks or claim the controller was adapted.
+
+H37/H38's existing launch, performance, editorial, native-device/provider and owner-dependent acceptance remains pending at its recorded scope. This completes H40 infrastructure migration only.
+
+Final read-only review found no blocking migration issue and identified one stale current-summary hostname; DEPLOYMENT.md now correctly distinguishes completed H39/H40. At that review, automatic approval review rejected a temporary hmd6-readable key transfer; the owner subsequently approved the exact mechanism and local destination. The completed 8 November handover is recorded below. Existing root-only key storage remains unchanged.
+
+## Owner recovery-key custody · 8 November 2026
+
+The owner specifically approved a local recovery-key copy. It is saved at `/Users/yaseenayub/dev_work/ForumStrategic/deploy/psf-vps-backup-key-20261107.local.md`, owned by the local user with permissions `600`, excluded by the existing `*.local.md` Git rule and not tracked. Its SHA256 matched the original during transfer; key contents were not displayed. The temporary `/home/hmd6/.psf-migration-backup-key.local` transfer file was removed immediately after verification. The original `/root/psf-coolify-recovery/migration-backup-key` remains root-only with permissions `600`. The SSH session was closed.
+
+This provides owner-held key custody outside the VPS. The encrypted recovery archives remain on the two documented VPSs; no archive was copied to the Mac by this step. Shared PSF team-vault custody and independent-provider backup storage remain pending. No website, database, card, provider, indexing or deployment setting changed.

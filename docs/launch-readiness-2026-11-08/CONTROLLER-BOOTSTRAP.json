@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "mainMerge": "7c030e96663ff09d387f780913f6482dc4e45640",
+  "guard": {
+    "schemaVersion": 1,
+    "mergePermitted": true,
+    "repository": "yaseenayub97/ForumStrategic",
+    "pullRequest": 51,
+    "head": "b5a31e5767b980471bbbbca226a43689e6189941",
+    "base": "07aeb9a101e798c9097cb12154a4d07a70e9d5e0",
+    "baseBranch": "main",
+    "ciRuns": [
+      {
+        "event": "push",
+        "run": 42433845904,
+        "conclusion": "success",
+        "jobs": 6,
+        "runner": 21
+      },
+      {
+        "event": "pull_request",
+        "run": 42433881146,
+        "conclusion": "success",
+        "jobs": 6,
+        "runner": 21
+      }
+    ],
+    "observedAt": "2026-11-08T01:44:28.462Z",
+    "nativeBranchProtection": false,
+    "scope": "Read-only manual preflight. Caller must pass this expected head to the merge API and review the diff. GitHub Free does not enforce this process."
+  },
+  "productionApplicationTreeUnchanged": true,
+  "productionDeployment": false,
+  "scope": "Controller-only bootstrap and source ancestry; not staging-native rollout or whole-platform launch acceptance."
+}

@@ -1,0 +1,18 @@
+{
+  "observedAt": "2026-11-08T01:22:46.398Z",
+  "passed": true,
+  "environment": "isolated staging",
+  "archiveApiArticles": 421,
+  "archiveHtmlPages": 421,
+  "uniquePublicAssets": 885,
+  "assetsChecked": 885,
+  "indexing": false,
+  "readOnly": true,
+  "productionChanged": false,
+  "scope": "All421 mapped public archive API/HTML and referenced image/PDF HEAD requests. Dates are historical; exact original-column preservation is separately verified on VPS. HTTP lab observations are not browser/field performance or every-article visual acceptance.",
+  "httpLatencyMs": {
+    "p50": 490,
+    "p95": 764
+  },
+  "failures": []
+}

@@ -1,0 +1,169 @@
+"""Exercise real local files and Docker archive metadata without touching Docker."""
+import hashlib
+import importlib.util
+import io
+import json
+import os
+from pathlib import Path
+import tarfile
+import tempfile
+import unittest
+
+MODULE = Path(__file__).resolve().parents[1] / 'deploy/coolify/service-host.py'
+
+
+class ServiceHostTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.host = None
+        if MODULE.exists():
+            spec = importlib.util.spec_from_file_location('psf_service_host', MODULE)
+            cls.host = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(cls.host)
+
+    def test_host_validation_module_exists(self):
+        self.assertIsNotNone(self.host, 'The native host adapter is not implemented')
+
+    def test_private_operator_record_requires_owner_only_regular_file(self):
+        self.assertIsNotNone(self.host)
+        with tempfile.TemporaryDirectory() as td:
+            base = Path(td)
+            p = base / 'approval.json'
+            p.write_text('{"approved":true}')
+            p.chmod(0o600)
+            self.assertEqual(self.host.read_private_json(p, base, os.getuid()), {'approved': True})
+            for mode in [0o644, 0o640, 0o666]:
+                p.chmod(mode)
+                with self.assertRaises(self.host.ReleaseError):
+                    self.host.read_private_json(p, base, os.getuid())
+            p.chmod(0o600)
+            with self.assertRaises(self.host.ReleaseError):
+                self.host.read_private_json(p, base, os.getuid()+1)
+            link = base / 'link.json'
+            link.symlink_to(p)
+            with self.assertRaises(self.host.ReleaseError):
+                self.host.read_private_json(link, base, os.getuid())
+            directory_link=base/'linked-directory'
+            directory_link.symlink_to(base, target_is_directory=True)
+            with self.assertRaises(self.host.ReleaseError):
+                self.host.read_private_json(directory_link/p.name, base, os.getuid())
+            with self.assertRaises(self.host.ReleaseError):
+                self.host.read_private_json(p, base/'other', os.getuid())
+
+    def make_bundle(self, path, *, bad_tag=False, bad_revision=False, foreign=False, symlink=False, oci=False):
+        revision = 'a'*40
+        expected = {}
+        entries = []
+        configs = {}
+        for kind in ['api', 'portal', 'cms', 'website']:
+            config = json.dumps({'config': {'Labels': {
+                'org.opencontainers.image.revision': 'b'*40 if bad_revision else revision,
+                'org.opencontainers.image.source': 'https://github.com/yaseenayub97/ForumStrategic',
+                'psf.environment': 'staging', 'psf.service.kind': kind,
+                'psf.allow-indexing': 'false', 'psf.show-preview': 'false',
+            }}}).encode()
+            digest = hashlib.sha256(config).hexdigest()
+            reference = f'psf-staging-release/{kind}:{revision}'
+            config_name='blobs/sha256/'+digest if oci else digest+'.json'
+            entries.append({'Config': config_name, 'RepoTags': ['psf-migration/api:20261107' if bad_tag else reference], 'Layers': []})
+            expected[kind] = {'reference': reference, 'id': 'sha256:'+digest}
+            configs[config_name] = config
+        if foreign:
+            entries.append(dict(entries[0], RepoTags=['foreign/image:latest']))
+        with tarfile.open(path, 'w') as tar:
+            data=json.dumps(entries).encode();info=tarfile.TarInfo('manifest.json');info.size=len(data);tar.addfile(info,io.BytesIO(data))
+            for name,data in configs.items():
+                info=tarfile.TarInfo(name);info.size=len(data);tar.addfile(info,io.BytesIO(data))
+            if symlink:
+                info=tarfile.TarInfo('escape');info.type=tarfile.SYMTYPE;info.linkname='/root/secret';tar.addfile(info)
+        return {'commit': revision, 'images': expected, 'bundle': {'file': path.name, 'sha256': hashlib.sha256(path.read_bytes()).hexdigest()}}
+
+    def test_bundle_verifies_every_config_digest_revision_and_bounded_tag(self):
+        self.assertIsNotNone(self.host)
+        with tempfile.TemporaryDirectory() as td:
+            p=Path(td)/'images.tar';manifest=self.make_bundle(p)
+            self.host.validate_image_bundle(p,manifest)
+            manifest=self.make_bundle(p,oci=True)
+            self.host.validate_image_bundle(p,manifest)
+            manifest['bundle']['sha256']='0'*64
+            with self.assertRaises(self.host.ReleaseError):self.host.validate_image_bundle(p,manifest)
+            for key in ['bad_tag','bad_revision','foreign','symlink']:
+                manifest=self.make_bundle(p,**{key:True})
+                with self.assertRaises(self.host.ReleaseError):self.host.validate_image_bundle(p,manifest)
+
+    def test_deploy_payload_has_no_arbitrary_service_command_or_image_path(self):
+        self.assertIsNotNone(self.host)
+        good={'kind':'api','commit':'a'*40,'imageId':'sha256:'+'1'*64,'expectedConfigurationDigest':'d'*64}
+        self.host.validate_deploy_payload(good, 'a'*40)
+        for patch in [{'kind':'postgres'},{'kind':'api; touch /tmp/x'},{'commit':'main'},{'imageId':'latest'},{'expectedConfigurationDigest':''},{'command':'docker rm postgres'}]:
+            with self.assertRaises(self.host.ReleaseError):self.host.validate_deploy_payload(dict(good,**patch),'a'*40)
+
+    def test_gate_definition_must_protect_every_tls_router_and_remove_credentials(self):
+        prefix='traefik.http.middlewares.psf-stage-website-'
+        labels={prefix+'basic-auth.basicauth.usersfile':'/traefik/psf-staging-auth/website.htpasswd',prefix+'basic-auth.basicauth.removeheader':'true',prefix+'noindex.headers.customresponseheaders.X-Robots-Tag':'noindex, nofollow, noarchive'}
+        router='traefik.http.routers.https-stage'
+        labels.update({router+'.rule':'Host(`staging.forumstrategic.com`)',router+'.tls':'true',router+'.middlewares':'psf-stage-website-noindex,psf-stage-website-basic-auth'})
+        self.assertTrue(self.host.private_gate(labels,'website'))
+        for patch in [{router+'.middlewares':'psf-stage-website-noindex'},{prefix+'basic-auth.basicauth.removeheader':'false'},{router+'.middlewares':'psf-stage-website-basic-auth'},{'traefik.http.routers.other.rule':'Host(`other.example`)', 'traefik.http.routers.other.tls':'true','traefik.http.routers.other.middlewares':''}]:
+            self.assertFalse(self.host.private_gate(dict(labels,**patch),'website'))
+
+    def test_application_environment_excludes_service_wide_secret_copies(self):
+        good={'API_URL':'http://api:4000','REVALIDATE_SECRET':'website-only','PSF_STAGE_API_SESSION_SECRET':''}
+        self.assertTrue(self.host.scoped_environment(good,'website'))
+        self.assertTrue(self.host.scoped_environment(dict(good,PSF_STAGE_API_SESSION_SECRET='PSF_SCOPED'),'website'))
+        self.assertFalse(self.host.scoped_environment(dict(good,PSF_STAGE_API_SESSION_SECRET='PSF_SCOPED_not_exact'),'website'))
+        self.assertTrue(self.host.scoped_environment({'DATABASE_URL':'private','SESSION_SECRET':'api-only'},'api'))
+        for key in ['PSF_STAGE_API_SESSION_SECRET','DATABASE_URL','SESSION_SECRET','RESEND_API_KEY','TURNSTILE_SECRET_KEY','OPS_HEALTH_TOKEN']:
+            self.assertFalse(self.host.scoped_environment(dict(good,**{key:'private'}),'website'))
+
+    def test_host_independently_rejects_nonstaging_plan_and_untrusted_ci_approval(self):
+        self.assertIsNotNone(self.host)
+        fixed=self.host.RESOURCES['staging']
+        plan=dict(fixed,transport='coolify-service',environment='staging',repository=self.host.RESOURCES['repository'],sha='a'*40,branch='staging',archiveRows=421)
+        plan['apps']=[dict(kind=k,uuid=fixed['apps'][k]['uuid'],url='https://staging.forumstrategic.com' if k=='website' else f'https://psf-{k}-test.103.73.102.156.sslip.io') for k in self.host.ORDER]
+        self.host.validate_host_plan(plan)
+        for patch in [{'environment':'production'},{'environmentId':1},{'serviceUuid':'ladkkcaxy1sopnxczr7fl9yv'},{'sha':'main'},{'branch':'main'},{'volumes':['psf-articles','psf-media']}]:
+            with self.assertRaises(self.host.ReleaseError):self.host.validate_host_plan(dict(plan,**patch))
+        manifest={'commit':plan['sha'],'bundle':{'sha256':'1'*64}}
+        approval={'schemaVersion':1,'repository':self.host.RESOURCES['repository'],'environment':'staging','commit':plan['sha'],'workflow':'PSF CI','event':'push','conclusion':'success','runnerId':21,'executedJobs':6,'runId':123,'manifestDigest':self.host.digest(manifest)}
+        self.host.validate_operator_approval(approval,plan['sha'],manifest)
+        for patch in [{'runnerId':22},{'executedJobs':5},{'conclusion':'skipped'},{'commit':'b'*40},{'event':'pull_request'}]:
+            with self.assertRaises(self.host.ReleaseError):self.host.validate_operator_approval(dict(approval,**patch),plan['sha'],manifest)
+        with self.assertRaises(self.host.ReleaseError):self.host.validate_operator_approval(approval,plan['sha'],dict(manifest,bundle={'sha256':'2'*64}))
+
+    def test_docker_receives_only_canonical_legacy_inventory_without_foreign_oci_tags(self):
+        with tempfile.TemporaryDirectory() as td:
+            source=Path(td)/'images.tar';manifest=self.make_bundle(source,oci=True)
+            with tarfile.open(source,'a') as tar:
+                for name,value in [('oci-layout',{'imageLayoutVersion':'1.0.0'}),('index.json',{'schemaVersion':2,'manifests':[{'annotations':{'io.containerd.image.name':'foreign/production:latest'}}]})]:
+                    data=json.dumps(value).encode();info=tarfile.TarInfo(name);info.size=len(data);tar.addfile(info,io.BytesIO(data))
+            manifest['bundle']['sha256']=self.host.file_digest(source)
+            target=Path(td)/'load.tar';self.host.canonical_bundle(source,manifest,target)
+            with tarfile.open(target) as tar:
+                self.assertNotIn('index.json',tar.getnames());self.assertNotIn('oci-layout',tar.getnames())
+                self.assertEqual(set(tar.getnames()),{'manifest.json',*[f'blobs/sha256/{v["id"][7:]}' for v in manifest['images'].values()]})
+                self.assertEqual({tag for item in json.load(tar.extractfile('manifest.json')) for tag in item['RepoTags']},{v['reference'] for v in manifest['images'].values()})
+            self.assertEqual(target.stat().st_mode&0o777,0o600)
+
+    def test_recovery_journal_is_private_atomic_and_retains_previous_state_on_failure(self):
+        with tempfile.TemporaryDirectory() as td:
+            p=Path(td)/'recovery.json';original={'phase':'checkpointed','previous':{'api':'original-image'},'events':[]}
+            self.host.write_recovery(p,original)
+            self.assertEqual(p.stat().st_mode&0o777,0o600)
+            original['phase']='deploy_requested_api';original['events'].append({'kind':'api'})
+            self.host.write_recovery(p,original)
+            self.assertEqual(json.loads(p.read_text())['previous'],{'api':'original-image'})
+            self.assertEqual(json.loads(p.read_text())['phase'],'deploy_requested_api')
+            self.assertEqual([x.name for x in Path(td).iterdir()],['recovery.json'])
+
+    def test_effective_mapped_values_preserve_dollar_signs_and_credentials(self):
+        native={'compose':{'services':{'api':{'environment':{'SESSION_SECRET':'${PSF_STAGE_API_SESSION_SECRET}','SOURCE_COMMIT':'${PSF_STAGE_API_SOURCE_COMMIT}'}}}}}
+        before={'Config':{'Env':['SESSION_SECRET=a$B${OTHER}$$end','SOURCE_COMMIT=old']}}
+        after={'Config':{'Env':['SESSION_SECRET=a$B${OTHER}$$end','SOURCE_COMMIT=new','PSF_STAGE_API_SESSION_SECRET=']}}
+        self.host.verify_effective_environment(native,before,after,'api')
+        after['Config']['Env'][0]='SESSION_SECRET=a$$B$${OTHER}$$$$end'
+        with self.assertRaises(self.host.ReleaseError):self.host.verify_effective_environment(native,before,after,'api')
+
+
+if __name__ == '__main__':
+    unittest.main()

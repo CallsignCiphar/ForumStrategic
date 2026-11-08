@@ -1,11 +1,13 @@
 /** Guarded Coolify release: exact commit, all-resource preflight, ordered rollout. */
 import {pathToFileURL} from 'node:url';
+import {planServiceRelease,validateServiceSnapshot,deployServicePlan} from './service-release.mjs';
 const PRODUCTION_API={uuid:'ctj9wg3yas0wrrlvdzswzk6y',environmentId:5};
 const CUSTOM_STAGE={environmentId:8,database:'9gytisnljyqg1vrlc4yquwgf',api:'rnv5ewtujkr7qihjgdkfz0kw',portal:'cf3bhjr5tkcrbshs9ftsxpe2',cms:'upbuhgs707wjovfi9eojh8vh',website:'7qf1rk5i9vz96ir8bfczpf0n'};
 const REPOSITORY='yaseenayub97/ForumStrategic',ORDER=['api','portal','cms','website'];
 const requireValue=(value,code)=>{if(!value)throw new Error(code);};
 const origin=value=>{const u=new URL(value);requireValue(u.protocol==='https:'&&!u.username&&!u.password&&!u.search&&!u.hash&&u.pathname==='/','https_origin_required');return u.origin;};
 export function planRelease(config,sha,branch){
+ if(config.transport==='coolify-service')return planServiceRelease(config,sha,branch);
  requireValue(/^[a-f0-9]{40}$/.test(sha||''),'exact_commit_required');
  requireValue(['staging','production'].includes(config.environment),'environment_required');
  requireValue(branch===(config.environment==='production'?'main':'staging'),'branch_environment_mismatch');
@@ -133,6 +135,18 @@ async function checkApp(app,plan){
 async function main(){
  const config=JSON.parse(process.env.PSF_RELEASE_CONFIG||'{}'),plan=planRelease(config,process.env.RELEASE_SHA,process.env.RELEASE_BRANCH);
  if(!process.argv.includes('--execute')&&!process.argv.includes('--preflight')){console.log(JSON.stringify({validated:true,environment:plan.environment,commit:plan.sha,order:ORDER,productionChanged:false}));return;}
+ if(plan.transport==='coolify-service'){
+  const {openServiceClient}=await import('./service-client.mjs');
+  const inspect=process.argv.includes('--preflight');
+  if(!inspect)requireValue(process.env.PSF_DEPLOY_ENABLED==='true','deployment_not_enabled');
+  const host=await openServiceClient(plan,{inspect});
+  try{
+   if(inspect){validateServiceSnapshot(plan,await host.request('snapshot'));console.log('Native service read-only preflight passed.');return;}
+   console.log(JSON.stringify(await deployServicePlan(plan,host.manifest,host.approval,host.request,{pollLimit:600,progress:kind=>console.log(kind+' native staging activity passed.')})));
+  }finally{host.close();}
+  return;
+ }
+ requireValue(false,'retired_application_transport_execution_forbidden');
  const request=client(plan.coolifyApi,process.env.COOLIFY_TOKEN);
  if(process.argv.includes('--preflight')){await preflight(plan,request);console.log('Read-only preflight passed. No deployment queued.');return;}
  requireValue(process.env.PSF_DEPLOY_ENABLED==='true','deployment_not_enabled');

@@ -50,3 +50,7 @@ output/playwright/
 
 # Private pre-launch screenshots, logs and temporary verification helpers.
 /reviews/prelaunch-2026-10-30/
+# Private, disposable launch QA logs and authentication transport code.
+output/launch-readiness-*.local/
+
+output/staging-images-*.local/

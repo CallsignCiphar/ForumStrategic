@@ -1,0 +1,32 @@
+{
+  "observedAt": "2026-11-08T01:26:21.401325+00:00",
+  "passed": true,
+  "scope": "Private scratch production-shape66\u219290 migration and idempotent rerun, not a production migration or browser acceptance.",
+  "sourceApiImage": "sha256:67bf7358bb103cc97e65b44a3c604ffaed727661b474cdefa835b403b652c538",
+  "productionMigrationsBeforeAfter": 66,
+  "scratchMigrations": 90,
+  "originalColumnFingerprints": {
+    "users": {
+      "rows": 5,
+      "sha256": "1057e5c161f7126199eb5729ff512fdcd5bbda915f946e82117d51443e0e4cb0"
+    },
+    "user_roles": {
+      "rows": 1,
+      "sha256": "4e9c2f0c5679da384c220530687b6c3362ef06c33895b6234fc5d23a25ce9018"
+    },
+    "id_cards": {
+      "rows": 17,
+      "sha256": "ba224354c5e63fb71d6a3b536c2392a82c581e2adb5ee8705afa9c516c81f955"
+    },
+    "posts": {
+      "rows": 421,
+      "sha256": "140166559f0a48073954d6ed2eb0d54d96fe436724a46e0e40691656b62a0669"
+    }
+  },
+  "scratchMatchesOriginals": true,
+  "privateNetworkOnly": true,
+  "temporaryCapabilities": "none",
+  "productionModified": false,
+  "disposableContainersRemoved": true,
+  "plaintextDumpRemoved": true
+}

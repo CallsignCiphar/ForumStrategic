@@ -1,0 +1,290 @@
+{
+  "verifiedAtUtc": "2026-11-07T18:07:53.396358+00:00",
+  "checks": [
+    {
+      "ip": "103.73.102.156",
+      "host": "staging.forumstrategic.com",
+      "path": "/",
+      "status": 200,
+      "expected": 200,
+      "validTLS": true,
+      "noindex": true,
+      "fullPlatformVisible": true
+    },
+    {
+      "ip": "103.73.102.156",
+      "host": "staging.forumstrategic.com",
+      "path": "/sign-in",
+      "status": 200,
+      "expected": 200,
+      "validTLS": true,
+      "noindex": true
+    },
+    {
+      "ip": "103.73.102.156",
+      "host": "staging.forumstrategic.com",
+      "path": "/api/v1/health",
+      "status": 200,
+      "expected": 200,
+      "validTLS": true,
+      "noindex": true,
+      "health": {
+        "ok": true,
+        "authentication": {
+          "hostOnlyCookie": true
+        },
+        "articles": 421,
+        "full": 421
+      }
+    },
+    {
+      "ip": "103.73.102.156",
+      "host": "staging.forumstrategic.com",
+      "path": "/robots.txt",
+      "status": 200,
+      "expected": 200,
+      "validTLS": true,
+      "noindex": true,
+      "robotsExcluded": true
+    },
+    {
+      "ip": "103.73.102.156",
+      "host": "staging.forumstrategic.com",
+      "path": "/global-watch?range=all",
+      "status": 200,
+      "expected": 200,
+      "validTLS": true,
+      "noindex": true
+    },
+    {
+      "ip": "103.73.102.156",
+      "host": "staging.forumstrategic.com",
+      "path": "/admin",
+      "status": 307,
+      "expected": 307,
+      "validTLS": true,
+      "noindex": true
+    },
+    {
+      "ip": "103.73.102.156",
+      "host": "staging.forumstrategic.com",
+      "path": "/",
+      "status": 401,
+      "expected": 401,
+      "validTLS": true,
+      "noindex": true
+    },
+    {
+      "ip": "103.73.102.156",
+      "host": "psf-api-test.103.73.102.158.sslip.io",
+      "path": "/v1/health",
+      "status": 200,
+      "expected": 200,
+      "validTLS": true,
+      "noindex": true,
+      "health": {
+        "ok": true,
+        "authentication": {
+          "hostOnlyCookie": true
+        },
+        "articles": 421,
+        "full": 421
+      }
+    },
+    {
+      "ip": "103.73.102.156",
+      "host": "psf-portal-test.103.73.102.158.sslip.io",
+      "path": "/login",
+      "status": 200,
+      "expected": 200,
+      "validTLS": true,
+      "noindex": true
+    },
+    {
+      "ip": "103.73.102.156",
+      "host": "psf-portal-test.103.73.102.158.sslip.io",
+      "path": "/api/v1/health",
+      "status": 200,
+      "expected": 200,
+      "validTLS": true,
+      "noindex": true,
+      "health": {
+        "ok": true,
+        "authentication": {
+          "hostOnlyCookie": true
+        },
+        "articles": 421,
+        "full": 421
+      }
+    },
+    {
+      "ip": "103.73.102.156",
+      "host": "psf-cms-test.103.73.102.158.sslip.io",
+      "path": "/login",
+      "status": 200,
+      "expected": 200,
+      "validTLS": true,
+      "noindex": true
+    },
+    {
+      "ip": "103.73.102.156",
+      "host": "psf-cms-test.103.73.102.158.sslip.io",
+      "path": "/api/v1/health",
+      "status": 200,
+      "expected": 200,
+      "validTLS": true,
+      "noindex": true,
+      "health": {
+        "ok": true,
+        "authentication": {
+          "hostOnlyCookie": true
+        },
+        "articles": 421,
+        "full": 421
+      }
+    },
+    {
+      "ip": "103.73.102.158",
+      "host": "staging.forumstrategic.com",
+      "path": "/",
+      "status": 200,
+      "expected": 200,
+      "validTLS": true,
+      "noindex": true,
+      "fullPlatformVisible": true
+    },
+    {
+      "ip": "103.73.102.158",
+      "host": "staging.forumstrategic.com",
+      "path": "/sign-in",
+      "status": 200,
+      "expected": 200,
+      "validTLS": true,
+      "noindex": true
+    },
+    {
+      "ip": "103.73.102.158",
+      "host": "staging.forumstrategic.com",
+      "path": "/api/v1/health",
+      "status": 200,
+      "expected": 200,
+      "validTLS": true,
+      "noindex": true,
+      "health": {
+        "ok": true,
+        "authentication": {
+          "hostOnlyCookie": true
+        },
+        "articles": 421,
+        "full": 421
+      }
+    },
+    {
+      "ip": "103.73.102.158",
+      "host": "staging.forumstrategic.com",
+      "path": "/robots.txt",
+      "status": 200,
+      "expected": 200,
+      "validTLS": true,
+      "noindex": true,
+      "robotsExcluded": true
+    },
+    {
+      "ip": "103.73.102.158",
+      "host": "staging.forumstrategic.com",
+      "path": "/global-watch?range=all",
+      "status": 200,
+      "expected": 200,
+      "validTLS": true,
+      "noindex": true
+    },
+    {
+      "ip": "103.73.102.158",
+      "host": "staging.forumstrategic.com",
+      "path": "/admin",
+      "status": 307,
+      "expected": 307,
+      "validTLS": true,
+      "noindex": true
+    },
+    {
+      "ip": "103.73.102.158",
+      "host": "staging.forumstrategic.com",
+      "path": "/",
+      "status": 401,
+      "expected": 401,
+      "validTLS": true,
+      "noindex": true
+    },
+    {
+      "ip": "103.73.102.158",
+      "host": "psf-api-test.103.73.102.158.sslip.io",
+      "path": "/v1/health",
+      "status": 200,
+      "expected": 200,
+      "validTLS": true,
+      "noindex": true,
+      "health": {
+        "ok": true,
+        "authentication": {
+          "hostOnlyCookie": true
+        },
+        "articles": 421,
+        "full": 421
+      }
+    },
+    {
+      "ip": "103.73.102.158",
+      "host": "psf-portal-test.103.73.102.158.sslip.io",
+      "path": "/login",
+      "status": 200,
+      "expected": 200,
+      "validTLS": true,
+      "noindex": true
+    },
+    {
+      "ip": "103.73.102.158",
+      "host": "psf-portal-test.103.73.102.158.sslip.io",
+      "path": "/api/v1/health",
+      "status": 200,
+      "expected": 200,
+      "validTLS": true,
+      "noindex": true,
+      "health": {
+        "ok": true,
+        "authentication": {
+          "hostOnlyCookie": true
+        },
+        "articles": 421,
+        "full": 421
+      }
+    },
+    {
+      "ip": "103.73.102.158",
+      "host": "psf-cms-test.103.73.102.158.sslip.io",
+      "path": "/login",
+      "status": 200,
+      "expected": 200,
+      "validTLS": true,
+      "noindex": true
+    },
+    {
+      "ip": "103.73.102.158",
+      "host": "psf-cms-test.103.73.102.158.sslip.io",
+      "path": "/api/v1/health",
+      "status": 200,
+      "expected": 200,
+      "validTLS": true,
+      "noindex": true,
+      "health": {
+        "ok": true,
+        "authentication": {
+          "hostOnlyCookie": true
+        },
+        "articles": 421,
+        "full": 421
+      }
+    }
+  ],
+  "earlierProbeCorrection": "The public sign-in route is /sign-in; the initial /login probe correctly returned404 and was corrected rather than changing the application."
+}

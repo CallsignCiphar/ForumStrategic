@@ -1,5 +1,7 @@
 # Production promotion preparation — 6 November 2026
 
+**8November follow-up:** owner authorization for the controller/Lighthouse update is now received. Controller-only PR51/main7c030e9 is accepted; current ca00a1d passes a separate complete LH13.6 cohort with unchanged assertions and payloads. The dated6November proposal/failure history below remains historical. See H41 and docs/launch-readiness-2026-11-08 for current-source/native rollout progress; this does not authorize production promotion or indexing.
+
 This is a preparation checklist, not approval to deploy or open production. The current application is being verified on isolated staging. Production remains the owner-supplied Coming soon page. Indexing, preview and automatic release stay disabled.
 
 1. Finish exact-source staging acceptance. Retain the actual six-job push/PR and merged-staging CI records, manual merge guard, ordered four-app deployment, current browser/performance checks and data-preservation proof. Do not substitute an older passing commit or a fixture-only API test for a real provider/native journey.

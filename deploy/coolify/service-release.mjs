@@ -17,10 +17,11 @@ function exactOrigin(value){
 }
 
 export function planServiceRelease(config,sha,branch){
- const fixed=SERVICE_RESOURCES.staging;
+ requireServiceValue(['staging','production'].includes(config.environment),'service_environment_required');
+ const environment=config.environment,fixed=SERVICE_RESOURCES[environment];
  requireServiceValue(config.transport==='coolify-service','service_transport_required');
  requireServiceValue(exactCommit(sha),'exact_commit_required');
- requireServiceValue(config.environment==='staging'&&branch==='staging','service_staging_only');
+ requireServiceValue(branch===(environment==='production'?'main':'staging'),'service_branch_environment_mismatch');
  for(const key of ['host','serverId','environmentId','serviceUuid','database','databaseResourceUuid'])
   requireServiceValue(config[key]===fixed[key],'service_resource_mismatch_'+key);
  requireServiceValue(config.archiveRows===421,'archive_baseline_required');
@@ -30,41 +31,48 @@ export function planServiceRelease(config,sha,branch){
   const app=config.apps[kind];
   requireServiceValue(app?.uuid===fixed.apps[kind].uuid,'service_application_mismatch_'+kind);
   const url=exactOrigin(app.url);
-  const allowed=kind==='website'?['https://staging.forumstrategic.com']:
-   ['156','158'].map(last=>'https://psf-'+kind+'-test.103.73.102.'+last+'.sslip.io');
+  const allowed=environment==='production'?['https://'+({api:'api',portal:'portal',cms:'cms',website:'www'}[kind])+'.forumstrategic.com']:
+   kind==='website'?['https://staging.forumstrategic.com']:['156','158'].map(last=>'https://psf-'+kind+'-test.103.73.102.'+last+'.sslip.io');
   requireServiceValue(allowed.includes(url),'service_domain_mismatch_'+kind);
   return{kind,uuid:app.uuid,url,port:fixed.apps[kind].port};
  });
- return{transport:'coolify-service',environment:'staging',host:fixed.host,serverId:fixed.serverId,environmentId:fixed.environmentId,serviceUuid:fixed.serviceUuid,database:fixed.database,databaseResourceUuid:fixed.databaseResourceUuid,volumes:[...fixed.volumes],archiveRows:421,sha,branch,repository:SERVICE_RESOURCES.repository,apps};
+ return{transport:'coolify-service',environment,host:fixed.host,serverId:fixed.serverId,environmentId:fixed.environmentId,serviceUuid:fixed.serviceUuid,database:fixed.database,databaseResourceUuid:fixed.databaseResourceUuid,volumes:[...fixed.volumes],archiveRows:421,sha,branch,repository:SERVICE_RESOURCES.repository,apps};
 }
 
 /** The host separately requires a root-owned approval file outside the candidate bundle. */
 export function validateServiceManifest(plan,manifest,approval){
- requireServiceValue(manifest?.schemaVersion===1&&manifest.repository===plan.repository&&manifest.environment==='staging'&&manifest.serviceUuid===plan.serviceUuid&&manifest.commit===plan.sha,'service_manifest_source_mismatch');
+ requireServiceValue(manifest?.schemaVersion===1&&manifest.repository===plan.repository&&manifest.environment===plan.environment&&manifest.serviceUuid===plan.serviceUuid&&manifest.commit===plan.sha,'service_manifest_source_mismatch');
  requireServiceValue(['images.tar','images.tar.gz'].includes(manifest.bundle?.file)&&/^[a-f0-9]{64}$/.test(manifest.bundle?.sha256||''),'service_bundle_identity_required');
  requireServiceValue(manifest.images&&Object.keys(manifest.images).sort().join(',')===[...SERVICE_RESOURCES.order].sort().join(','),'service_image_inventory_required');
  for(const kind of SERVICE_RESOURCES.order){
   const image=manifest.images[kind];
-  requireServiceValue(exactImage(image?.id)&&image.reference==='psf-staging-release/'+kind+':'+plan.sha,'service_image_identity_required_'+kind);
+  requireServiceValue(exactImage(image?.id)&&image.reference==='psf-'+plan.environment+'-release/'+kind+':'+plan.sha,'service_image_identity_required_'+kind);
  }
- requireServiceValue(approval?.schemaVersion===1&&approval.repository===plan.repository&&approval.environment==='staging'&&approval.commit===plan.sha&&approval.workflow==='PSF CI'&&approval.event==='push'&&approval.conclusion==='success'&&approval.runnerId===21&&approval.executedJobs===6&&Number.isSafeInteger(approval.runId)&&approval.runId>0,'separate_current_ci_approval_required');
+ requireServiceValue(approval?.schemaVersion===1&&approval.repository===plan.repository&&approval.environment===plan.environment&&approval.commit===plan.sha&&approval.workflow==='PSF CI'&&approval.event==='push'&&approval.conclusion==='success'&&approval.runnerId===21&&approval.executedJobs===6&&Number.isSafeInteger(approval.runId)&&approval.runId>0,'separate_current_ci_approval_required');
  requireServiceValue(approval.manifestDigest===manifestDigest(manifest),'approved_artifact_manifest_required');
+ if(plan.environment==='production')requireServiceValue(approval.branch==='main','production_main_ci_required');
  return manifest;
 }
 
 const SAFETY=['hostOnlyCookies','productionHostOnlyCookies','productionComingSoon','productionIndexingOff','indexingOff','previewOff','mailCatcherOnly','separateSecrets','separateNetworks','restrictedDatabase','appendOnlyAudit','privateGate','resourceBudget','autoDeploymentOff'];
-export function validateServiceSnapshot(plan,state){
+export function validateServiceSnapshot(plan,state,{recovery=false}={}){
  for(const key of ['serviceUuid','environmentId','serverId','databaseResourceUuid','database'])
   requireServiceValue(state?.[key]===plan[key],'service_snapshot_mismatch_'+key);
  requireServiceValue(JSON.stringify(state.volumes)===JSON.stringify(plan.volumes),'service_snapshot_volume_mismatch');
- requireServiceValue(state.archiveRows===421&&state.fullArticles===421,'service_archive_readiness');
+ requireServiceValue(state.archiveRows===421&&Number.isSafeInteger(state.fullArticles)&&state.fullArticles>=421,'service_archive_readiness');
+ requireServiceValue(recovery?state.recoverySnapshot===true:state.recoverySnapshot!==true,'service_snapshot_probe_mode');
  for(const key of SAFETY)requireServiceValue(state.safety?.[key]===true,'service_safety_'+key);
- for(const key of ['configurationDigest','productionDigest','dataDigest'])requireServiceValue(/^[a-f0-9]{64}$/.test(state[key]||''),'service_digest_required_'+key);
- requireServiceValue(state.infrastructure&&Object.keys(state.infrastructure).sort().join(',')==='mailpit,postgres,scanner'&&Object.values(state.infrastructure).every(id=>typeof id==='string'&&id.length>5),'service_infrastructure_required');
+ for(const key of ['configurationDigest',plan.environment==='staging'?'productionDigest':'stagingDigest','dataDigest'])requireServiceValue(/^[a-f0-9]{64}$/.test(state[key]||''),'service_digest_required_'+key);
+ if(plan.environment==='production'){
+  requireServiceValue(state.launchMode==='coming_soon','production_must_remain_coming_soon');
+  requireServiceValue(state.safety.productionMailConfigured===true,'production_mail_configuration_required');
+  requireServiceValue(/^[a-f0-9]{64}$/.test(state.schemaDigest||''),'production_schema_fingerprint_required');
+ }
+ requireServiceValue(state.infrastructure&&Object.keys(state.infrastructure).sort().join(',')===[...SERVICE_RESOURCES[plan.environment].infrastructure].sort().join(',')&&Object.values(state.infrastructure).every(id=>typeof id==='string'&&id.length>5),'service_infrastructure_required');
  requireServiceValue(Array.isArray(state.apps)&&state.apps.length===4,'service_snapshot_apps_required');
  for(const app of plan.apps){
   const current=state.apps.filter(a=>a.kind===app.kind);
-  requireServiceValue(current.length===1&&current[0].uuid===app.uuid&&current[0].url===app.url&&current[0].healthy===true&&exactImage(current[0].imageId)&&exactCommit(current[0].sourceCommit),'service_snapshot_app_mismatch_'+app.kind);
+  requireServiceValue(current.length===1&&current[0].uuid===app.uuid&&current[0].url===app.url&&(recovery||current[0].healthy===true)&&exactImage(current[0].imageId)&&exactCommit(current[0].sourceCommit),'service_snapshot_app_mismatch_'+app.kind);
  }
  return state;
 }
@@ -73,6 +81,10 @@ export function validateServiceSnapshot(plan,state){
 export async function deployServicePlan(plan,manifest,approval,request,options={}){
  validateServiceManifest(plan,manifest,approval);
  let state=validateServiceSnapshot(plan,await request('snapshot'));
+ if(plan.environment==='production'||options.authorization){
+  const {validateOperationAuthorization}=await import('./release-evidence.mjs');
+  validateOperationAuthorization(plan,manifest,state,options.authorization,options.evidence,options.now===undefined?undefined:{now:options.now});
+ }
  const initial=structuredClone(state),expectedImages=Object.fromEntries(state.apps.map(a=>[a.kind,a.imageId]));
  requireServiceValue((await request('checkpoint',{configurationDigest:state.configurationDigest}))?.checkpointSaved===true,'service_recovery_checkpoint_required');
  const imported=await request('import',{commit:plan.sha});
@@ -90,7 +102,9 @@ export async function deployServicePlan(plan,manifest,approval,request,options={
   }
   requireServiceValue(complete,'service_native_operation_timeout_'+app.kind);
   const next=validateServiceSnapshot(plan,await request('snapshot'));
-  requireServiceValue(next.productionDigest===initial.productionDigest&&next.dataDigest===initial.dataDigest,'service_original_data_changed');
+  const peer=plan.environment==='staging'?'productionDigest':'stagingDigest';
+  requireServiceValue(next[peer]===initial[peer]&&next.dataDigest===initial.dataDigest,'service_original_data_changed');
+  if(options.authorization)requireServiceValue(next.schemaDigest===options.authorization.schemaAfterDigest,'service_post_migration_schema_mismatch');
   requireServiceValue(JSON.stringify(next.infrastructure)===JSON.stringify(initial.infrastructure),'service_infrastructure_recreated');
   expectedImages[app.kind]=manifest.images[app.kind].id;
   for(const current of next.apps){
@@ -105,5 +119,5 @@ export async function deployServicePlan(plan,manifest,approval,request,options={
   state=next;options.progress?.(app.kind);
  }
  requireServiceValue((await request('finish',{commit:plan.sha}))?.releaseRecorded===true,'service_final_record_required');
- return{environment:'staging',commit:plan.sha,serviceUuid:plan.serviceUuid,previous:initial.apps.map(a=>({kind:a.kind,imageId:a.imageId,commit:a.sourceCommit})),infrastructure:initial.infrastructure,finished};
+ return{environment:plan.environment,commit:plan.sha,serviceUuid:plan.serviceUuid,previous:initial.apps.map(a=>({kind:a.kind,imageId:a.imageId,commit:a.sourceCommit})),infrastructure:initial.infrastructure,finished};
 }

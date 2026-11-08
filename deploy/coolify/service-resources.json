@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "repository": "yaseenayub97/ForumStrategic",
+  "order": ["api", "portal", "cms", "website"],
+  "staging": {
+    "host": "103.73.102.156",
+    "serverId": 0,
+    "environmentId": 2,
+    "serviceUuid": "yvfjwt6ulrbgp22zzae3z2jg",
+    "database": "psf_staging",
+    "databaseResourceUuid": "flijunautbjwq5gbqk4qkbex",
+    "volumes": ["psf-staging-articles-20261107", "psf-staging-media-20261107"],
+    "infrastructure": ["postgres", "scanner", "mailpit"],
+    "network": "psf-staging-compat",
+    "cgroupParent": "psf-staging.slice",
+    "variablePrefix": "PSF_STAGE_",
+    "apps": {
+      "api": {"uuid": "1qw2xlmfhcbddoiqwdlcpoej", "port": 4000},
+      "portal": {"uuid": "ezu5bnm4fgghwnrdgec1gowj", "port": 3002},
+      "cms": {"uuid": "hmnrihq6gurbrgflanbrzlfa", "port": 3003},
+      "website": {"uuid": "cbp2pig9wyrvbnbc0r6dggin", "port": 3001}
+    }
+  },
+  "productionInspection": {
+    "host": "103.73.102.156",
+    "serverId": 0,
+    "environmentId": 1,
+    "serviceUuid": "ladkkcaxy1sopnxczr7fl9yv",
+    "databaseResourceUuid": "yunrb0owxoshbpf6ylh82smg",
+    "database": "psf_cutover_20261107"
+  }
+}

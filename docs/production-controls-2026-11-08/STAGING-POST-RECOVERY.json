@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "runtimeSource": "c1d41d928e89abd4e0d1ffcd60569f62b242620c",
+  "scope": "Actual post-rehearsal isolated-staging read-only archive and no-cookie administrator GET denials. Not authenticated role/action or whole-source visual acceptance.",
+  "archive": {
+    "observedAt": "2026-11-08T14:05:16.840Z",
+    "passed": true,
+    "environment": "isolated staging",
+    "archiveApiArticles": 421,
+    "archiveHtmlPages": 421,
+    "editorial": {
+      "missingFeaturedImage": 158,
+      "missingTags": 6,
+      "missingConfirmedLocations": 421,
+      "featuredImagesWithoutExplicitCredit": 260,
+      "topics": {
+        "national-affairs": 211,
+        "geopolitics": 33,
+        "defence": 144,
+        "history": 33
+      }
+    },
+    "uniquePublicAssets": 885,
+    "assetsChecked": 885,
+    "indexing": false,
+    "readOnly": true,
+    "productionChanged": false,
+    "scope": "All421 mapped public archive API/HTML and referenced image/PDF HEAD requests. Dates are historical; exact original-column preservation is separately verified on VPS. HTTP lab observations are not browser/field performance or every-article visual acceptance.",
+    "httpLatencyMs": {
+      "p50": 484,
+      "p95": 775
+    },
+    "failures": []
+  },
+  "anonymousAdminDenials": {
+    "observedAt": "2026-11-08T14:01:29.782Z",
+    "sha": "c1d41d928e89abd4e0d1ffcd60569f62b242620c",
+    "environment": "isolated staging",
+    "component": "api",
+    "passed": true,
+    "actualAdminGetRoutes": 110,
+    "findings": [],
+    "scope": "No-cookie GET denial for actual current admin route inventory. Dynamic IDs are valid-shaped nonexistent UUIDs;401/403/404 are safe outcomes. This does not establish every authenticated permission/action or existing-record no-leak state.",
+    "productionChanged": false,
+    "indexing": false
+  },
+  "indexing": false,
+  "productionChanged": false
+}

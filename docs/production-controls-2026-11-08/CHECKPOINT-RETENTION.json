@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-11-08T14:08:36.831537+00:00",
+  "stagingOnly": true,
+  "controllerCommit": "0c80adf2767dd1ceaeadc14d44d70c03e38d872c",
+  "scriptSha256": "66f297f8e01ae504d5932428827e8099bbdda36d764989b4507d9e680153638a",
+  "dailyUtc": "03:50",
+  "maxRetentionDays": 30,
+  "expiryAtCompleteDays": 29,
+  "expiredFilesRemoved": 0,
+  "cronFile": "/etc/cron.d/psf-staging-release-checkpoints",
+  "productionMaintenance": false,
+  "scope": "Actual root-owned accepted-source daily encrypted staging release checkpoint expiry. No production schedule or live database changes."
+}

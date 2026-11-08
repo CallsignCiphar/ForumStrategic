@@ -26,34 +26,34 @@
 ### Task1 — fixed targets and production preflight
 **Files:** service-resources.json, service-release.mjs, service-host.py, service-native.php, service-client.mjs, current tests and H42 ledger.
 **Interface:** planServiceRelease(config,sha,branch) returns only a fixed environment plan; snapshot(plan,recovery=false) reports bounded safety/data/schema/config fingerprints.
-- [ ] Write/run failing tests for complete production identity/branch/domain validation, partial-resource swaps and offline recovery snapshots.
-- [ ] Implement explicit per-environment mappings and native selectors, preserving existing staging contracts.
-- [ ] Run all controller/host/evidence regressions and compare actual read-only production preflight with installed state.
+- [x] Write/run failing tests for complete production identity/branch/domain validation, partial-resource swaps and offline recovery snapshots.
+- [x] Implement explicit per-environment mappings and native selectors, preserving existing staging contracts.
+- [x] Run all controller/host/evidence regressions and compare actual read-only production preflight with installed state.
 
 ### Task2 — release evidence and durable authorization
 **Files:** new release-evidence.mjs/release-evidence.py, existing orchestrator/host and new regression tests.
 **Interface:** validateOperationAuthorization(plan,manifest,state,permit,evidence,now) rejects missing/stale/mismatched operation, artifact, backup, schema and production staging-acceptance proof before import.
-- [ ] Write/run RED cases for stale/tampered/context-swapped evidence and an actual valid production plan without a permit.
-- [ ] Implement Node and host-side independent checks; preserve source/artifact approval and add pre/post-schema validation plus durable environment-specific journals.
-- [ ] Run real-file permission/path/freshness/known-transition regressions and unchanged staging tests.
+- [x] Write/run RED cases for stale/tampered/context-swapped evidence and an actual valid production plan without a permit.
+- [x] Implement Node and host-side independent checks; preserve source/artifact approval and add pre/post-schema validation plus durable environment-specific journals.
+- [x] Run real-file permission/path/freshness/known-transition regressions and unchanged staging tests.
 
 ### Task3 — bounded rollback
 **Files:** new service-rollback.mjs, existing host/native/client/CLI and tests.
 **Interface:** rollbackServicePlan(plan,attemptId,request,options) selects trusted journal targets, validates compatibility/current state, restores reverse order and writes durable progress; no arbitrary shell/config restore.
-- [ ] Write/run RED cases for stopped apps, new post-release business rows, unknown partial transitions, arbitrary attempts/targets, schema mismatch, duplicate/failed activities and recovery interruption.
-- [ ] Implement offline recovery snapshot/prepare and exact-image reverse updates, skipping unchanged apps; verify final healthy state and current-data/peer/infrastructure preservation.
-- [ ] Run all regression suites; document recovery prerequisites and operator commands.
+- [x] Write/run RED cases for stopped apps, new post-release business rows, unknown partial transitions, arbitrary attempts/targets, schema mismatch, duplicate/failed activities and recovery interruption.
+- [x] Implement offline recovery snapshot/prepare and exact-image reverse updates, skipping unchanged apps; verify final healthy state and current-data/peer/infrastructure preservation.
+- [x] Run all regression suites; document recovery prerequisites and operator commands.
 
 ### Task4 — review and controller acceptance
 **Files:** design/runbook, source binding, H42 and reviewed controller-only bootstrap.
-- [ ] Obtain fresh whole-branch review; fix important findings with regression tests.
-- [ ] Verify all four typechecks, full CI, current source-evidence binding and secret boundary.
-- [ ] Land controller-only main via exact CI/guard without application promotion; reconcile into staging via its own CI/guard. Install only trusted accepted code.
+- [x] Obtain fresh whole-branch review; fix important findings with regression tests.
+- [x] Verify all four typechecks, full CI, current source-evidence binding and secret boundary.
+- [x] Land controller-only main via exact CI/guard without application promotion; reconcile into staging via its own CI/guard. Install only trusted accepted code.
 
 ### Task5 — real staging release/failure/recovery rehearsal
 **Files:** ignored private harness plus sanitized docs/production-controls-2026-11-08 receipts and H42.
-- [ ] Build immutable acceptedc1d41d9 candidate on isolated rootless builder; capture verified staging DB/files checkpoint and production/card baseline.
-- [ ] Test rejection paths, actual API-only acceptance failure and stopped-API rollback; finally restore a known healthy staging state on failure.
-- [ ] Execute full release → reverse rollback → final release, comparing current data/files/config/peer/infrastructure and all card identities.
-- [ ] Run current archive/access/cache/health/payload/Lighthouse checks as applicable; preserve historical scope of prior visual/role tests.
-- [ ] Commit/CI/guard the final sanitized receipts, record exact remaining owner/production-only work, clean own test resources and close sessions. Never launch production.
+- [x] Build immutable acceptedc1d41d9 candidate on isolated rootless builder; capture verified staging DB/files checkpoint and production/card baseline.
+- [x] Test rejection paths, actual API-only acceptance failure and stopped-API rollback; finally restore a known healthy staging state on failure.
+- [x] Execute full release → reverse rollback → final release, comparing current data/files/config/peer/infrastructure and all card identities.
+- [x] Run current archive/access/cache/health/payload/Lighthouse checks as applicable; preserve historical scope of prior visual/role tests.
+- [ ] Final staging source publication/current-head CI/guard and post-merge CI; close private SSH sessions after final read-only verification. Sanitized receipts and owner/production-only work are prepared, all owned scratch/plaintext removed. Never launch production.

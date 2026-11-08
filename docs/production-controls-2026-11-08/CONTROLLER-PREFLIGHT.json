@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-11-08T14:16:51.546267+00:00",
+  "acceptedMain": "eb7cb69d8c910d6547f8dc9895eb57a6b665a0c0",
+  "passed": true,
+  "checks": [
+    {
+      "environment": "production",
+      "passed": true,
+      "safety": {
+        "hostOnlyCookies": true,
+        "productionHostOnlyCookies": true,
+        "productionComingSoon": true,
+        "productionIndexingOff": true,
+        "indexingOff": true,
+        "previewOff": true,
+        "mailCatcherOnly": true,
+        "separateSecrets": true,
+        "separateNetworks": true,
+        "restrictedDatabase": true,
+        "appendOnlyAudit": true,
+        "privateGate": true,
+        "resourceBudget": true,
+        "autoDeploymentOff": true,
+        "productionMailConfigured": true
+      },
+      "migrations": 66,
+      "fullArticles": 421,
+      "filesCount": 3222,
+      "dataDigest": "c4cfe447a2347c2dd02b99791c1cb9893bd761112b240bbd7c66880e3a1d0090",
+      "schemaDigest": "9f219ce768319e63b2d5b50c7a548e467240e0a912622c4dd17993af5341d3b0",
+      "filesDigest": "017ae7399fb85fda2eee61954fc78f8a54670b547774da32937b28dd04f641d0",
+      "protectedConfigurationDigest": "9d34ef05b54ccd9be01a9e062ba7575f7c336927b99300495280ee8a89578161",
+      "apps": [
+        {
+          "kind": "api",
+          "sourceCommit": "07aeb9a101e798c9097cb12154a4d07a70e9d5e0",
+          "healthy": true,
+          "scopedEnvironment": false
+        },
+        {
+          "kind": "portal",
+          "sourceCommit": "07aeb9a101e798c9097cb12154a4d07a70e9d5e0",
+          "healthy": true,
+          "scopedEnvironment": false
+        },
+        {
+          "kind": "cms",
+          "sourceCommit": "07aeb9a101e798c9097cb12154a4d07a70e9d5e0",
+          "healthy": true,
+          "scopedEnvironment": false
+        },
+        {
+          "kind": "website",
+          "sourceCommit": "07aeb9a101e798c9097cb12154a4d07a70e9d5e0",
+          "healthy": true,
+          "scopedEnvironment": false
+        }
+      ],
+      "nativeWorkIdle": true,
+      "migrationProtectedTableCount": 75
+    },
+    {
+      "environment": "staging",
+      "passed": true,
+      "safety": {
+        "hostOnlyCookies": true,
+        "productionHostOnlyCookies": true,
+        "productionComingSoon": true,
+        "productionIndexingOff": true,
+        "indexingOff": true,
+        "previewOff": true,
+        "mailCatcherOnly": true,
+        "separateSecrets": true,
+        "separateNetworks": true,
+        "restrictedDatabase": true,
+        "appendOnlyAudit": true,
+        "privateGate": true,
+        "resourceBudget": true,
+        "autoDeploymentOff": true
+      },
+      "migrations": 90,
+      "fullArticles": 421,
+      "filesCount": 1639,
+      "dataDigest": "81b387ad41ad1d559fdfbd94be7333f8b61f2be389c45d883a2adac5ccb589f5",
+      "schemaDigest": "5ed59b2c2401a7594ded3d72c6b20f41410c624eece4b38b9058530409a73728",
+      "filesDigest": "1535a12957e91694b471d73672b64a2a637f3d5548a6387607033e02fb0ab17e",
+      "protectedConfigurationDigest": "4c82593bf38522bf5608ff2e258c1fbba8cdb84f37095a1b4176712d0df8edfa",
+      "apps": [
+        {
+          "kind": "api",
+          "sourceCommit": "c1d41d928e89abd4e0d1ffcd60569f62b242620c",
+          "healthy": true,
+          "scopedEnvironment": true
+        },
+        {
+          "kind": "portal",
+          "sourceCommit": "c1d41d928e89abd4e0d1ffcd60569f62b242620c",
+          "healthy": true,
+          "scopedEnvironment": true
+        },
+        {
+          "kind": "cms",
+          "sourceCommit": "c1d41d928e89abd4e0d1ffcd60569f62b242620c",
+          "healthy": true,
+          "scopedEnvironment": true
+        },
+        {
+          "kind": "website",
+          "sourceCommit": "c1d41d928e89abd4e0d1ffcd60569f62b242620c",
+          "healthy": true,
+          "scopedEnvironment": true
+        }
+      ],
+      "nativeWorkIdle": true,
+      "migrationProtectedTableCount": null
+    }
+  ],
+  "productionExecutionPermitCreated": false,
+  "productionRuntimeChanged": false,
+  "scope": "Actual read-only Node and independent host preflight/native idle checks. Production legacy unused-prefixed copies are reported, not silently changed."
+}

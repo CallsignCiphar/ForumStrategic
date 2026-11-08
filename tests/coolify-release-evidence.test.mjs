@@ -32,3 +32,17 @@ test('authorization timestamps require an explicit zone and rollback proof binds
   const c=context('staging','rollback');mutate(c);for(const key of Object.keys(c.permit.proofs))c.permit.proofs[key]=manifestDigest(c.records[key]);assert.throws(()=>validate(c));
  }
 });
+
+test('a production schema transition requires a reviewed data transformation contract before mutation',()=>{
+ const c=context();c.permit.schemaAfterDigest=digest(9);assert.throws(()=>validate(c));
+});
+test('the reviewed 66-to-90 transition cannot exclude accounts, cards or arbitrary tables',async()=>{
+ const profile=JSON.parse((await import('node:fs')).readFileSync(new URL('../deploy/coolify/migration-contract.json',import.meta.url),'utf8'));
+ function transition(){const c=context();c.manifest.migrationDigest=profile.migrationDigest;c.permit.manifestDigest=manifestDigest(c.manifest);c.permit.schemaAfterDigest=digest(9);Object.assign(c.state,{migrationCount:66,migrationPreservationDigest:digest(4),migrationProjectionDigest:digest(5),migrationProtectedTableCount:75,migrationCatalogDigest:digest(7),migrationIdentitiesDigest:digest(8)});c.records.migration={schemaVersion:1,kind:'production-data-transition',environment:'production',serviceUuid:c.plan.serviceUuid,observedAt:new Date(now-1000).toISOString(),contractId:profile.id,normalizationVersion:profile.normalizationVersion,migrationDigest:profile.migrationDigest,applicationDigest:c.manifest.applicationDigest,fromMigrationCount:66,toMigrationCount:90,beforeSchemaDigest:c.state.schemaDigest,afterSchemaDigest:c.permit.schemaAfterDigest,beforeDataDigest:c.state.dataDigest,preservationDigest:c.state.migrationPreservationDigest,projectionDigest:c.state.migrationProjectionDigest,protectedTableCount:75,beforeCatalogDigest:c.state.migrationCatalogDigest,afterCatalogDigest:digest(8),identitiesDigest:c.state.migrationIdentitiesDigest,transformedTables:profile.transformedTables,verificationDigest:digest(6),checks:Object.fromEntries(profile.checks.map(k=>[k,true])),passed:true};c.permit.proofs.migration=manifestDigest(c.records.migration);return c;}
+ assert.doesNotThrow(()=>validate(transition()));
+ for(const mutate of [r=>r.transformedTables=['platform_roles','users'],r=>r.migrationDigest=digest(9),r=>r.applicationDigest=digest(9),r=>r.beforeSchemaDigest=digest(9),r=>r.afterSchemaDigest=digest(8),r=>r.beforeDataDigest=digest(9),r=>r.preservationDigest=digest(9),r=>r.projectionDigest=digest(9),r=>r.beforeCatalogDigest=digest(9),r=>r.afterCatalogDigest='',r=>r.identitiesDigest=digest(9),r=>r.protectedTableCount=4,r=>r.fromMigrationCount=65,r=>r.toMigrationCount=91,r=>r.passed=false,r=>r.observedAt=new Date(now-3600001).toISOString(),...profile.checks.map(k=>r=>r.checks[k]=false)]){const c=transition();mutate(c.records.migration);c.permit.proofs.migration=manifestDigest(c.records.migration);assert.throws(()=>validate(c));}
+});
+test('a known pending migration cannot be hidden by declaring an unchanged schema',async()=>{
+ const p=JSON.parse((await import('node:fs')).readFileSync(new URL('../deploy/coolify/migration-contract.json',import.meta.url),'utf8'));
+ const c=context();c.manifest.migrationDigest=p.migrationDigest;c.state.migrationCount=66;c.permit.manifestDigest=manifestDigest(c.manifest);assert.throws(()=>validate(c));
+});

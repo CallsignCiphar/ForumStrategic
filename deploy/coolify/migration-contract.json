@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "psf-november-66-90",
+  "fromMigrationCount": 66,
+  "toMigrationCount": 90,
+  "migrationDigest": "9912957a3336298e3a8c0d6d38418e5504662cd7ed1009a461f184d4541e68ff",
+  "transformedTables": [
+    "platform_roles",
+    "taxonomy_aliases",
+    "taxonomy_categories"
+  ],
+  "checks": [
+    "accountAssignmentsUnchanged",
+    "cardsUnchanged",
+    "articlesUnchanged",
+    "allOtherOriginalTablesUnchanged",
+    "idempotentRerun",
+    "isolatedCopyOnly"
+  ],
+  "normalizationVersion": 1,
+  "baselineMigrationDigest": "6dc862d8f15e16b869e843e0397472ce6bd3b074fa263b7cfb0f62ceed6bdcf8"
+}

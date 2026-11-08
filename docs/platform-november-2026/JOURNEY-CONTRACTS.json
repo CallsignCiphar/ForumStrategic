@@ -3,7 +3,7 @@
   "projectId": "psf",
   "baseRevision": "30c22a78727f15e57cc824279434dea3f77b859d",
   "environment": "isolated-local",
-  "scope": "November additions only; historical journey/provider/production timestamps retain their scope. H41 staging5ff32f1 native activities10–13 have separate8November runtime/archive/access/performance receipts. H42 controller-only main7bd6423/PR56 passed exact-head push/PR six-job CI and the manual guard; production apps remain07aeb9a/66 migrations/17 cards. Actual staging14guards, full authenticated scratch restore and zero-mutation negative cases pass. Production namespace and derived five-minute cache preservation corrections are in PR57 under current-source CI. Full staging fault/recovery and final current-runtime acceptance remain pending. No production execution permit, application promotion, launch/indexing/preview or automatic deployment.",
+  "scope": "November implementation plus H42 fixed-resource release/recovery controls. Actual accepted-main0c80adf staging activities14–27 prove partial missing-API recovery, full release/reverse rollback/final release and exact current-data/files/peer/infrastructure preservation for c1d41d9/5ff32f1 images. Historical source/visual/provider timestamps retain their scopes. New66→90 semantic profile has passed focused review and local regressions; PR58 exact-source CI/accepted installation/semantic certification remain pending. No production permit/deployment, launch/indexing/preview or automatic release.",
   "components": [
     {
       "id": "website",
@@ -1526,14 +1526,15 @@
       ],
       "evidence": "../production-controls-2026-11-08/PROGRESS.md",
       "runbook": "docs/production-controls-2026-11-08/OPERATIONS.md",
-      "runtimeStatus": "unknown",
-      "nativeStatus": "pending-staging-rehearsal",
-      "authority": "Reviewed source and explicit owner staging-only authorization; runtime acceptance remains separate",
-      "observedAt": null,
-      "freshUntil": null,
-      "confidence": "low",
-      "reasonCode": "new_controller_not_accepted_or_rehearsed",
-      "privacyClassification": "Only environment/release/image/activity/hash/count metadata in public receipts. Native credentials/journals/checkpoints remain root-private; no account identifiers or raw rows."
+      "runtimeStatus": "partial",
+      "nativeStatus": "staging-rehearsal-passed",
+      "authority": "Accepted-main0c80adf and actual independent staging receipt; later migration profile acceptance remains separate",
+      "observedAt": "2026-11-08T13:30:56.425964+00:00",
+      "freshUntil": "2026-11-09T13:30:56.425964+00:00",
+      "confidence": "medium",
+      "reasonCode": "staging_recovery_passed_production_unapproved",
+      "privacyClassification": "Only environment/release/image/activity/hash/count metadata in public receipts. Native credentials/journals/checkpoints remain root-private; no account identifiers or raw rows.",
+      "runtimeEvidence": "docs/production-controls-2026-11-08/STAGING-RECOVERY.json"
     }
   ],
   "signals": [
@@ -2481,6 +2482,8 @@
       "deploy/ci/register-vps-runner.py",
       "deploy/ci/runner-guard.py",
       "deploy/coolify/image-build.mjs",
+      "deploy/coolify/migration-contract.json",
+      "deploy/coolify/migration_catalogue.py",
       "deploy/coolify/package-service-images.mjs",
       "deploy/coolify/prune-checkpoints.py",
       "deploy/coolify/release-evidence.mjs",
@@ -2895,7 +2898,9 @@
       "docs/prelaunch-verification-2026-10-30.json",
       "docs/production-browser-verification-2026-10-27.json",
       "docs/production-controls-2026-11-08/OPERATIONS.md",
+      "docs/production-controls-2026-11-08/PRODUCTION-MIGRATION-REVIEW.json",
       "docs/production-controls-2026-11-08/PROGRESS.md",
+      "docs/production-controls-2026-11-08/STAGING-RECOVERY.json",
       "docs/production-deployment-verification-2026-10-27.json",
       "docs/production-email-feedback-verification-2026-10-28.json",
       "docs/production-email-verification-2026-10-25.json",
@@ -2905,6 +2910,7 @@
       "docs/staging-admin-access-verification-2026-10-27.json",
       "docs/staging-deployment-verification-2026-10-27.json",
       "docs/staging-launch-hardening-verification-2026-10-28.json",
+      "docs/superpowers/plans/2026-11-08-production-migration-contract.md",
       "docs/superpowers/plans/2026-11-08-production-release-controls.md",
       "docs/superpowers/plans/2026-11-08-staging-launch-readiness.md",
       "docs/superpowers/specs/2026-11-08-production-release-controls-design.md",
@@ -3605,6 +3611,7 @@
       "tests/authenticator-replacement.test.ts",
       "tests/coolify-checkpoint-retention.test.py",
       "tests/coolify-image-build.test.mjs",
+      "tests/coolify-migration-catalogue.test.py",
       "tests/coolify-production-controls.test.mjs",
       "tests/coolify-production-host.test.py",
       "tests/coolify-release-evidence.test.mjs",
@@ -3755,7 +3762,7 @@
       "tools/generate-email-template.mjs",
       "tools/november-evidence.mjs"
     ],
-    "sourceDigest": "60844ae29ea0372d0fd148dd0035ecc9a4f073911c228611d3c8a1f24e843c42",
-    "reviewedDigest": "cc6305e9cd666fe0b63f1502cca0f642b93483adb59cda277f03556cf7536f8f"
+    "sourceDigest": "01c94b6797f14c6107ca389875f606dc17121f1f5b765a9a127ec7bfe80962ab",
+    "reviewedDigest": "e23fdb26cb266c8af060713e8f1a37c46faf31d8a45fb03f33c2e6ec928bbb20"
   }
 }

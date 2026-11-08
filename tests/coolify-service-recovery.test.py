@@ -126,4 +126,35 @@ class RecoveryTests(unittest.TestCase):
             self.assertTrue(all(c.args[0]['action']=='active' for c in native.call_args_list))
             self.assertEqual(list(Path(td).iterdir()),[])
 
+    def test_authorized_recovery_preserves_invalid_catalogue_and_restores_compatible_image(self):
+        import datetime
+        self.plan['environment']='production';self.plan['serviceUuid']=host.RESOURCES['production']['serviceUuid'];now=datetime.datetime.now(datetime.timezone.utc);stamp=now.isoformat()
+        catalogue=host.sibling('migration_catalogue');rows={'platform_roles':[],'taxonomy_categories':[{'id':'cycle','kind':'topic','slug':'cycle','parent_id':'cycle'}],'taxonomy_aliases':[]};identities=catalogue.identities(rows)
+        state={'protectedConfigurationDigest':'c'*64,'configurationDigest':'c'*64,'dataDigest':host.digest(rows),'filesDigest':'8'*64,'filesCount':1,'schemaDigest':'2'*64,'stagingDigest':'f'*64,'launchMode':'coming_soon','infrastructure':{'postgres':'unchanged'},'fullArticles':421,'safety':{str(i):True for i in range(15)},'apps':[dict(t,sourceCommit=t['commit'],nativeImage=t['imageId'],nativeSourceCommit=t['commit'],healthy=True,scopedEnvironment=True) for t in self.targets]}
+        state['apps'][0].update(imageId=self.manifest['images']['api']['id'],sourceCommit=self.plan['sha'],nativeImage='candidate-api',nativeSourceCommit=self.plan['sha']);self.manifest['images']['api']['reference']='candidate-api';self.manifest['applicationDigest']='1'*64
+        original={'compose':{'services':{t['kind']:{'image':t['imageId']} for t in self.targets}}};native_state=copy.deepcopy(original);native_state['compose']['services']['api']['image']='candidate-api'
+        self.journal.update(environment='production',serviceUuid=self.plan['serviceUuid'],nativeBefore=original,runtimeBefore=[{'Name':'/'+k+'-'+self.plan['serviceUuid'],'Config':{'Env':[]}} for k in host.ORDER])
+        base={'schemaVersion':1,'environment':'production','serviceUuid':self.plan['serviceUuid'],'observedAt':stamp}
+        records={'checkpoint':dict(base,kind='checkpoint',schemaDigest=state['schemaDigest'],dataDigest=state['dataDigest'],filesDigest=state['filesDigest'],backupSha256='7'*64,completeAuthentication=True,restored=True),'compatibility':dict(base,kind='rollback-compatibility',schemaDigest=state['schemaDigest'],method='identical-application-tree',sourceApplicationDigest='1'*64,targetApplicationDigest='1'*64,targets=self.targets,passed=True)}
+        permit=dict(base,operation='rollback',commit=self.plan['sha'],manifestDigest=host.digest(self.manifest),authorizer='owner',issuedAt=stamp,expiresAt=(now+datetime.timedelta(hours=1)).isoformat(),schemaBeforeDigest=state['schemaDigest'],schemaAfterDigest=state['schemaDigest'],attemptId='attempt-test0001',proofs={k:host.digest(v) for k,v in records.items()})
+        validator=host.sibling('release_evidence');mutations=[];probes=[]
+        def snapshot(plan,recovery=False,**kw):
+            probes.append((recovery,kw.get('migration_metadata',True)))
+            if kw.get('migration_metadata',True):catalogue.catalogue_digest(rows,identities)
+            return dict(copy.deepcopy(state),recoverySnapshot=recovery)
+        def native(request,environment):
+            if request['action']=='active':return {'activities':[]}
+            if request['action']=='snapshot':return {'production':native_state,'configurationDigest':'c'*64}
+            if request['action']=='operation':return {'status':'finished'}
+            mutations.append(request['kind']);target=next(t for t in self.targets if t['kind']==request['kind']);app=next(a for a in state['apps'] if a['kind']==target['kind']);app.update(imageId=target['imageId'],sourceCommit=target['commit'],nativeImage=target['imageId'],nativeSourceCommit=target['commit']);native_state['compose']['services'][target['kind']]['image']=target['imageId'];return {'activityId':701}
+        def authorize(plan,manifest,current,authorization,evidence,**kw):return validator.validate_operation_authorization(plan,manifest,current,authorization,evidence,**kw)
+        def image(args,**kw):return json.dumps([{'Id':args[-1],'Config':{'Labels':{}}}]).encode()
+        with tempfile.TemporaryDirectory() as td:
+            (Path(td)/'attempt-test0001').mkdir()
+            with patch.object(self.r,'load_recovery_attempt',return_value=self.journal),patch.object(host,'snapshot',side_effect=snapshot),patch.object(host,'native',side_effect=native),patch.object(host,'operation_authorized',side_effect=authorize),patch.object(host,'command',side_effect=image),patch.object(host,'inspect',return_value=[{'Config':{'Env':[]}}]),patch.object(host,'verify_effective_environment'),patch.object(self.r,'consume_authorization'),patch.object(host.Path,'chmod'):
+                session=self.r.RecoverySession(host,self.plan,td,self.manifest,{},permit,records);prepared=session.prepare('attempt-test0001');session.checkpoint({'attemptId':'attempt-test0001','configurationDigest':'c'*64})
+                session.recover(dict(self.targets[0],expectedConfigurationDigest='c'*64));session.operation({'activityId':701});result=session.finish({'attemptId':'attempt-test0001'})
+                self.assertTrue(result['rollbackRecorded']);self.assertEqual(result['snapshot']['dataDigest'],host.digest(rows));self.assertEqual(mutations,['api']);self.assertTrue(all(enabled is False for _,enabled in probes));self.assertIn(False,[recovery for recovery,_ in probes])
+        with self.assertRaises(ValueError):catalogue.catalogue_digest(rows,identities)
+
 if __name__=='__main__':unittest.main()

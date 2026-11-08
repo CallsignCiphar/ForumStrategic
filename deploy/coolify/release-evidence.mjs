@@ -1,4 +1,6 @@
 /** Independent operator evidence, never authority supplied by a candidate artifact. */
+import {readFileSync} from 'node:fs';
+const migrationContract=JSON.parse(readFileSync(new URL('./migration-contract.json',import.meta.url),'utf8'));
 import {manifestDigest,requireServiceValue as check} from './service-release.mjs';
 const digest=value=>typeof value==='string'&&/^[a-f0-9]{64}$/.test(value);
 const time=value=>typeof value==='string'&&/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{1,6})?(?:Z|[+-]\d\d:\d\d)$/.test(value)?Date.parse(value):NaN;
@@ -21,9 +23,23 @@ export function validateOperationAuthorization(plan,manifest,state,permit,record
  };
  const checkpoint=record('checkpoint','checkpoint',HOUR);
  check(checkpoint.schemaDigest===state.schemaDigest&&checkpoint.dataDigest===state.dataDigest&&digest(checkpoint.backupSha256)&&digest(state.filesDigest)&&checkpoint.filesDigest===state.filesDigest&&checkpoint.completeAuthentication===true&&checkpoint.restored===true,'verified_current_checkpoint_required');
+ let transitionRequired=false;
  if(operation==='deploy'&&plan.environment==='production'){
+  const targetCount=manifest.migrationDigest===migrationContract.migrationDigest?migrationContract.toMigrationCount:manifest.migrationDigest===migrationContract.baselineMigrationDigest?migrationContract.fromMigrationCount:undefined;
+  check(Number.isSafeInteger(state.migrationCount)&&Number.isSafeInteger(targetCount)&&targetCount>=state.migrationCount,'production_migration_inventory_required');
+  transitionRequired=targetCount>state.migrationCount;
+  check(transitionRequired===(permit.schemaAfterDigest!==state.schemaDigest),'production_migration_schema_outcome_mismatch');
   const stage=record('staging','staging-acceptance',24*HOUR,'staging','yvfjwt6ulrbgp22zzae3z2jg');
   check(digest(manifest.applicationDigest)&&stage.applicationDigest===manifest.applicationDigest&&stage.passed===true&&stage.lighthousePassed===true&&Number.isSafeInteger(stage.ciRunId)&&stage.ciRunId>0,'same_application_staging_acceptance_required');
+ }
+ if(transitionRequired){
+  const proof=record('migration','production-data-transition',HOUR),profile=migrationContract;
+  check(proof.contractId===profile.id&&proof.normalizationVersion===profile.normalizationVersion&&manifest.migrationDigest===profile.migrationDigest&&proof.migrationDigest===profile.migrationDigest&&proof.applicationDigest===manifest.applicationDigest,'production_migration_source_contract_required');
+  check(state.migrationCount===profile.fromMigrationCount&&proof.fromMigrationCount===profile.fromMigrationCount&&proof.toMigrationCount===profile.toMigrationCount&&proof.beforeSchemaDigest===state.schemaDigest&&proof.afterSchemaDigest===permit.schemaAfterDigest,'production_migration_schema_contract_required');
+  check(proof.beforeDataDigest===state.dataDigest&&digest(state.migrationPreservationDigest)&&proof.preservationDigest===state.migrationPreservationDigest&&digest(state.migrationProjectionDigest)&&proof.projectionDigest===state.migrationProjectionDigest&&Number.isSafeInteger(state.migrationProtectedTableCount)&&state.migrationProtectedTableCount>=4&&proof.protectedTableCount===state.migrationProtectedTableCount,'production_migration_preservation_contract_required');
+  check(digest(state.migrationCatalogDigest)&&proof.beforeCatalogDigest===state.migrationCatalogDigest&&digest(proof.afterCatalogDigest)&&digest(state.migrationIdentitiesDigest)&&proof.identitiesDigest===state.migrationIdentitiesDigest,'production_migration_catalogue_contract_required');
+  check(JSON.stringify(proof.transformedTables)===JSON.stringify(profile.transformedTables)&&proof.passed===true&&digest(proof.verificationDigest),'production_migration_table_contract_required');
+  for(const key of profile.checks)check(proof.checks?.[key]===true,'production_migration_'+key);
  }
  if(operation==='rollback'){
   check(permit.schemaAfterDigest===state.schemaDigest,'rollback_schema_changes_forbidden');

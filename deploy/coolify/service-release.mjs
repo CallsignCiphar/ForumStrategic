@@ -85,6 +85,7 @@ export async function deployServicePlan(plan,manifest,approval,request,options={
   const {validateOperationAuthorization}=await import('./release-evidence.mjs');
   validateOperationAuthorization(plan,manifest,state,options.authorization,options.evidence,options.now===undefined?undefined:{now:options.now});
  }
+ const transition=plan.environment==='production'&&options.authorization?.schemaAfterDigest!==state.schemaDigest,preservedKey=transition?'migrationPreservationDigest':'dataDigest';
  const initial=structuredClone(state),expectedImages=Object.fromEntries(state.apps.map(a=>[a.kind,a.imageId]));
  requireServiceValue((await request('checkpoint',{configurationDigest:state.configurationDigest}))?.checkpointSaved===true,'service_recovery_checkpoint_required');
  const imported=await request('import',{commit:plan.sha});
@@ -103,8 +104,9 @@ export async function deployServicePlan(plan,manifest,approval,request,options={
   requireServiceValue(complete,'service_native_operation_timeout_'+app.kind);
   const next=validateServiceSnapshot(plan,await request('snapshot'));
   const peer=plan.environment==='staging'?'productionDigest':'stagingDigest';
-  requireServiceValue(next[peer]===initial[peer]&&next.dataDigest===initial.dataDigest,'service_original_data_changed');
+  requireServiceValue(next[peer]===initial[peer]&&next[preservedKey]===initial[preservedKey]&&next.filesDigest===initial.filesDigest&&next.protectedConfigurationDigest===initial.protectedConfigurationDigest,'service_original_data_changed');
   if(options.authorization)requireServiceValue(next.schemaDigest===options.authorization.schemaAfterDigest,'service_post_migration_schema_mismatch');
+  if(transition){requireServiceValue(next.migrationCount===options.evidence.migration.toMigrationCount,'service_migration_ledger_mismatch');requireServiceValue(next.migrationCatalogDigest===options.evidence.migration.afterCatalogDigest&&next.migrationIdentitiesDigest===initial.migrationIdentitiesDigest,'service_migration_catalogue_mismatch');}
   requireServiceValue(JSON.stringify(next.infrastructure)===JSON.stringify(initial.infrastructure),'service_infrastructure_recreated');
   expectedImages[app.kind]=manifest.images[app.kind].id;
   for(const current of next.apps){

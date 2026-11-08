@@ -121,4 +121,15 @@ class ProductionHostTests(unittest.TestCase):
             self.assertNotEqual(host.business_state('owned','owned')[0],first)
             self.assertIn('private_files',projection);self.assertIn('id_cards',projection)
 
+    def test_migration_preservation_projection_is_fixed_and_keeps_private_identity_content(self):
+        self.assertTrue(callable(getattr(host,'migration_preservation_state',None)),'Bounded migration projection is implemented')
+        projection={t:['id'] for t in ['users','user_roles','id_cards','posts','private_files','sessions','platform_roles','taxonomy_aliases','taxonomy_categories']}
+        def business(service,database,selected):
+            self.assertEqual(set(selected),set(projection)-{'platform_roles','taxonomy_aliases','taxonomy_categories'})
+            return 'a'*64,selected
+        with patch.object(host,'business_state',side_effect=business),patch.object(host,'migration_catalogue_state',return_value={}):
+            state=host.migration_preservation_state('fixed','fixed',projection)
+            self.assertEqual(state['migrationPreservationDigest'],'a'*64);self.assertEqual(state['migrationProtectedTableCount'],6)
+            self.assertEqual(state['migrationProjectionDigest'],host.digest({k:v for k,v in projection.items() if k not in ['platform_roles','taxonomy_aliases','taxonomy_categories']}))
+
 if __name__=='__main__':unittest.main()

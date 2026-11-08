@@ -16,8 +16,15 @@ export function applicationDigestFromEntries(entries){
  check(selected.length>0&&new Set(selected.map(e=>e[0])).size===selected.length,'application_source_inventory_required');
  return manifestDigest(selected);
 }
-export function applicationSourceDigest(root,revision='HEAD'){
+function sourceEntries(root,revision='HEAD'){
  check(revision==='HEAD'||/^[a-f0-9]{40}$/.test(revision),'application_exact_revision_required');
  const output=execFileSync('git',['ls-tree','-r','-z','--full-tree',revision],{cwd:root,encoding:'utf8',maxBuffer:16*1024*1024});
- return applicationDigestFromEntries(output.split('\0').filter(Boolean).map(line=>{const split=line.indexOf('\t');check(split>0,'git_source_inventory_invalid');return[line.slice(split+1),line.slice(0,split)];}));
+ return output.split('\0').filter(Boolean).map(line=>{const split=line.indexOf('\t');check(split>0,'git_source_inventory_invalid');return[line.slice(split+1),line.slice(0,split)];});
 }
+
+export function applicationSourceDigest(root,revision='HEAD'){return applicationDigestFromEntries(sourceEntries(root,revision));}
+export function migrationDigestFromEntries(entries){
+ const selected=entries.filter(([p])=>p==='backend/src/db/migrate.ts'||/^backend\/src\/db\/migrations\/(?:[^/]+\.sql|meta\/_journal\.json)$/.test(p)||['backend/package.json','package.json','pnpm-lock.yaml','pnpm-workspace.yaml','deploy/backend.Dockerfile','deploy/backend-entrypoint.sh'].includes(p)).sort(([a],[b])=>a<b?-1:a>b?1:0);
+ check(selected.length>2&&new Set(selected.map(e=>e[0])).size===selected.length,'migration_source_inventory_required');return manifestDigest(selected);
+}
+export function migrationSourceDigest(root,revision='HEAD'){return migrationDigestFromEntries(sourceEntries(root,revision));}

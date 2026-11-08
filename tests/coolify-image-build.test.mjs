@@ -15,3 +15,9 @@ test('application-source digest ignores controller/docs evidence but detects cod
  const expected=build.applicationDigestFromEntries(entries);assert.equal(build.applicationDigestFromEntries([...entries,['docs/status.md','different'],['deploy/coolify/service-host.py','different']]),expected);
  for(const path of entries.map(e=>e[0]))assert.notEqual(build.applicationDigestFromEntries(entries.map(e=>e[0]===path?[e[0],'changed']:e)),expected);
 });
+test('migration-source digest binds SQL, migrator and dependencies independently of UI and controller changes',()=>{
+ assert.equal(typeof build.migrationDigestFromEntries,'function');
+ const entries=[['backend/src/db/migrate.ts','1'],['backend/src/db/migrations/0000_start.sql','2'],['backend/src/db/migrations/meta/_journal.json','3'],['pnpm-lock.yaml','4'],['backend/package.json','5']];
+ const digest=build.migrationDigestFromEntries(entries);assert.equal(build.migrationDigestFromEntries([...entries,['frontend/app.ts','different'],['deploy/coolify/service-host.py','different']]),digest);
+ for(const p of entries.map(e=>e[0]))assert.notEqual(build.migrationDigestFromEntries(entries.map(e=>e[0]===p?[e[0],'changed']:e)),digest);
+});

@@ -28,6 +28,8 @@ Privacy disclosure now names Resend and Namecheap and describes separate mailbox
 
 ## Privacy Policy (`/privacy`)
 
+8November2026 H41 staging follow-up: the fixed-resource encrypted file-backup script now implements daily pruning of only its own dated regular archives after29 complete days, enforcing the existing30-day promise. Symlinks, nested files, foreign names, recovery checkpoints, live volumes and production backups are excluded. Disposable-fixture regression passes; actual staging installation/cron verification remains separately recorded. No retention promise, processor, account record or policy acceptance version changes.
+
 | ID | Promise | Status | What makes it true / what's missing |
 |---|---|---|---|
 | P1 | No sale or rental of personal data; optional analytics and external media require consent. Editorial fonts/images/scripts served from PSF domains | 🟡 | `CookieConsent.tsx`/`consent.ts` default-deny gates and equally weighted choices implemented locally. Consent-gated first-party campaign measurement is now implemented locally; optional readership uses a signed first-party psf_vid cookie only with current Analytics consent; no external measurement provider is activated. Consent acceptance passes180 boundary checks and responsive browser tests; each future provider integration still requires verification. |

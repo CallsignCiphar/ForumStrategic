@@ -110,6 +110,8 @@ class ServiceHostTests(unittest.TestCase):
     def test_application_environment_excludes_service_wide_secret_copies(self):
         good={'API_URL':'http://api:4000','REVALIDATE_SECRET':'website-only','PSF_STAGE_API_SESSION_SECRET':''}
         self.assertTrue(self.host.scoped_environment(good,'website'))
+        self.assertTrue(self.host.scoped_environment(dict(good,PSF_STAGE_API_SESSION_SECRET='PSF_SCOPED'),'website'))
+        self.assertFalse(self.host.scoped_environment(dict(good,PSF_STAGE_API_SESSION_SECRET='PSF_SCOPED_not_exact'),'website'))
         self.assertTrue(self.host.scoped_environment({'DATABASE_URL':'private','SESSION_SECRET':'api-only'},'api'))
         for key in ['PSF_STAGE_API_SESSION_SECRET','DATABASE_URL','SESSION_SECRET','RESEND_API_KEY','TURNSTILE_SECRET_KEY','OPS_HEALTH_TOKEN']:
             self.assertFalse(self.host.scoped_environment(dict(good,**{key:'private'}),'website'))

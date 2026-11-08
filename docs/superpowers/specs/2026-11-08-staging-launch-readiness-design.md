@@ -18,4 +18,6 @@ Complete meaningful API/browser/role and accessibility regressions using disposa
 
 ## Completion
 
+8November native-runtime refinement: the application release still cannot restart infrastructure. A separate one-off staging security maintenance may recreate only PostgreSQL/scanner/Mailpit at their unchanged pinned images to replace redundant prefixed secret copies with the exact nonsecret literal PSF_SCOPED. Stop the staging API briefly, capture/verify an encrypted database checkpoint, compare all116 table fingerprints while frozen, preserve volumes/mapped values/encrypted variables/budgets and resume the API in a finally block. Record its distinct native activity and failures before establishing the application-release infrastructure baseline. Production is excluded. Empty overrides are ineffective in Coolify4.6 and must not be accepted as isolation.
+
 Passing exact-source CI/merge checks precede staging rollout. Final acceptance includes current-source API/browser/payload/Lighthouse checks, native tracked deployment evidence, original staging and production fingerprints, noindex and Coming soon. Record H41 progress and explicit owner-dependent work. An incomplete/blocked acceptance stays partial.

@@ -3,7 +3,7 @@
   "projectId": "psf",
   "baseRevision": "30c22a78727f15e57cc824279434dea3f77b859d",
   "environment": "isolated-local",
-  "scope": "November additions only. These source/API receipts do not refresh historical journey/provider/production acceptance. 8November2026 H41 follow-up binds reviewed native staging controller/LHCI controls and migrated-host receipts. Existing-runtime lab/archive checks and private66→90 rehearsal are separate scoped evidence. New source CI/deployment/native mutation and full human/provider/production launch acceptance remain pending; historical journey timestamps are not refreshed.",
+  "scope": "November additions only. These source/API receipts do not refresh historical journey/provider/production acceptance. 8November2026 H41 follow-up binds reviewed native staging controller/LHCI controls and migrated-host receipts. Existing-runtime lab/archive checks and private66→90 rehearsal are separate scoped evidence. New source CI/deployment/native mutation and full human/provider/production launch acceptance remain pending; historical journey timestamps are not refreshed. H41 native parser correction and staging-only backup pruning bind reviewed source; real native rollback and disposable deletion checks are scoped, with actual release and whole-platform provider acceptance still pending.",
   "components": [
     {
       "id": "website",
@@ -3668,9 +3668,11 @@
       "tools/build-taxonomy-art.mjs",
       "tools/evidence-generations.mjs",
       "tools/generate-email-template.mjs",
-      "tools/november-evidence.mjs"
+      "tools/november-evidence.mjs",
+      "deploy/staging-backup-volumes.sh",
+      "tests/staging-backup-retention.test.py"
     ],
-    "sourceDigest": "82aafdcc199b91d81e8266e372442c2c4a5fc19a244eb4666b2da648df8a8146",
-    "reviewedDigest": "e81a7cdeda149f2b836f4e0f55abcf59859f760890ba597ef944629bf07c6c78"
+    "sourceDigest": "4c29865f40cc9e08704f64173d08edf38c100d8d776702b055d5628d3279468c",
+    "reviewedDigest": "d879374390ba4fde8f975648fc6c9064d6ae6698ba01ed77ff512ac48fb9f22b"
   }
 }

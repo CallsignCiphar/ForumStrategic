@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "environment": "staging",
+  "observedAt": "2026-11-12T20:52:24.239057+00:00",
+  "syntheticUsersRemoved": 3,
+  "syntheticRolesRemoved": 3,
+  "syntheticSubmissionsRemoved": 1,
+  "syntheticPublicationsRemoved": 1,
+  "syntheticMediaRemoved": 2,
+  "auditRecordsRetained": true,
+  "originalDataPreservation": "verified separately by final fingerprints",
+  "syntheticCoverageLinksRemoved": 1
+}

@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "productionTargetImage": "sha256:0efcf76f803bd6dc911922aaac212732ad1dc7cad431494411cf65948e024e18",
+  "restoredProductionMigrations": 90,
+  "protectedOriginalTables": 75,
+  "originalAccountsAndCardsPreserved": true,
+  "idempotent": true,
+  "scope": "Fresh authenticated production restore migrated only in its isolated network-none container"
+}

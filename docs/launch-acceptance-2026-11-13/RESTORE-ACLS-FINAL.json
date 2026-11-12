@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "observedAt": "2026-11-12T21:10:04.107211+00:00",
+  "environment": "network-none restored legacy66/current90 copies",
+  "restoreHelperSha256": "7d76903979fe86ac5f35d9c297e6a109757a0ac8eb2e5de62c9d6d3737435689",
+  "checks": [
+    {
+      "migrations": 66,
+      "passed": true,
+      "owner": "psf_owner",
+      "deliveryUpdate": true,
+      "bodyUpdate": false,
+      "functions": [
+        {
+          "name": "psf_ensure_analytics_partitions",
+          "appExecute": true,
+          "publicExecute": false
+        },
+        {
+          "name": "psf_media_version_before",
+          "appExecute": false,
+          "publicExecute": false
+        },
+        {
+          "name": "psf_media_version_after",
+          "appExecute": false,
+          "publicExecute": false
+        }
+      ]
+    },
+    {
+      "migrations": 90,
+      "passed": true,
+      "owner": "psf_owner",
+      "deliveryUpdate": true,
+      "bodyUpdate": false,
+      "functions": [
+        {
+          "name": "psf_ensure_analytics_partitions",
+          "appExecute": true,
+          "publicExecute": false
+        },
+        {
+          "name": "psf_media_version_after",
+          "appExecute": false,
+          "publicExecute": false
+        },
+        {
+          "name": "psf_media_version_before",
+          "appExecute": false,
+          "publicExecute": false
+        },
+        {
+          "name": "psf_purge_custom_page",
+          "appExecute": true,
+          "publicExecute": false
+        }
+      ]
+    }
+  ],
+  "productionChanged": false
+}

@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "observedAt": "2026-11-12T21:06:29.848469+00:00",
+  "environment": "network-none restored production copy",
+  "source": "07aeb9a101e798c9097cb12154a4d07a70e9d5e0",
+  "images": {
+    "api": "sha256:0aa36b5f8f05bc2db9d5b066e69fae30cb0ada9e643254055b5e805cd19d10d3",
+    "portal": "sha256:a851ce82ecf19977b369b1878dd90e9784038b977a5aff51fe1b81933f6c791e",
+    "cms": "sha256:4105aa445d6becd1ce520d38d32630e2e827ec8b7ea06979069192cc7fc38e0c",
+    "website": "sha256:e5c2994be8e2c991712bfd8ab93ee504bc83e670f7832c4b3b4125064040236a"
+  },
+  "checks": [
+    {
+      "app": "portal",
+      "path": "/",
+      "status": 307,
+      "noindex": true,
+      "location": "/dashboard",
+      "comingSoon": false,
+      "bytes": 6240
+    },
+    {
+      "app": "cms",
+      "path": "/",
+      "status": 307,
+      "noindex": true,
+      "location": "/dashboard",
+      "comingSoon": false,
+      "bytes": 7005
+    },
+    {
+      "app": "website",
+      "path": "/",
+      "status": 200,
+      "noindex": true,
+      "location": null,
+      "comingSoon": true,
+      "bytes": 38690
+    },
+    {
+      "app": "website",
+      "path": "/articles (closed)",
+      "status": 307,
+      "noindex": true,
+      "location": "https://www.forumstrategic.com/",
+      "comingSoon": false,
+      "bytes": 31
+    },
+    {
+      "app": "website",
+      "path": "/sign-in",
+      "status": 200,
+      "noindex": true,
+      "location": null,
+      "comingSoon": false,
+      "bytes": 31813
+    },
+    {
+      "app": "website",
+      "path": "/portal",
+      "status": 307,
+      "noindex": true,
+      "location": "/sign-in?next=%2Fportal",
+      "comingSoon": false,
+      "bytes": 20658
+    },
+    {
+      "app": "website",
+      "path": "/admin",
+      "status": 307,
+      "noindex": true,
+      "location": "/sign-in?next=%2Fadmin",
+      "comingSoon": false,
+      "bytes": 20408
+    },
+    {
+      "app": "website",
+      "path": "/robots.txt",
+      "status": 200,
+      "noindex": true,
+      "location": null,
+      "comingSoon": false,
+      "bytes": 27
+    },
+    {
+      "app": "website",
+      "path": "/ (isolated open copy)",
+      "status": 200,
+      "noindex": true,
+      "location": null,
+      "comingSoon": false,
+      "bytes": 280587
+    },
+    {
+      "app": "website",
+      "path": "/latest (isolated open copy)",
+      "status": 200,
+      "noindex": true,
+      "location": null,
+      "comingSoon": false,
+      "bytes": 182965
+    },
+    {
+      "app": "website",
+      "path": "/global-watch?range=all (isolated open copy)",
+      "status": 200,
+      "noindex": true,
+      "location": null,
+      "comingSoon": false,
+      "bytes": 268995
+    }
+  ],
+  "productionChanged": false,
+  "publicPortsPublished": false,
+  "providerEgressPossible": false
+}

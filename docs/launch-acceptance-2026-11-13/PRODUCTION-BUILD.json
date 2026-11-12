@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "repository": "yaseenayub97/ForumStrategic",
+  "environment": "production",
+  "serviceUuid": "ladkkcaxy1sopnxczr7fl9yv",
+  "commit": "6086b83712c068236b695fe27a331286a93e7df5",
+  "applicationDigest": "a7fcd47f4128205290c19d2d6ca3d60bab94eb5f7f39e6ed26c603d5ec48bef1",
+  "migrationDigest": "9912957a3336298e3a8c0d6d38418e5504662cd7ed1009a461f184d4541e68ff",
+  "bundle": {
+    "file": "images.tar",
+    "sha256": "9324afb3be69ee21698f547e369735249a50c985e785ec5777681e8060b0e2d0"
+  },
+  "images": {
+    "api": {
+      "reference": "psf-production-release/api:6086b83712c068236b695fe27a331286a93e7df5",
+      "id": "sha256:0efcf76f803bd6dc911922aaac212732ad1dc7cad431494411cf65948e024e18"
+    },
+    "portal": {
+      "reference": "psf-production-release/portal:6086b83712c068236b695fe27a331286a93e7df5",
+      "id": "sha256:677f9e264bc4b1fd12c321379d04c8dcced18fa2cc71c2dce0ed7eff970cb4ef"
+    },
+    "cms": {
+      "reference": "psf-production-release/cms:6086b83712c068236b695fe27a331286a93e7df5",
+      "id": "sha256:c9fec86e3fa7509b1a691614ec3936e6d980a159fed9ca90e8e4b57eb3558ef8"
+    },
+    "website": {
+      "reference": "psf-production-release/website:6086b83712c068236b695fe27a331286a93e7df5",
+      "id": "sha256:e8b567591f525866707f6fecb57a4fa76adde18cfa5c5d2194a10f6080c46db8"
+    }
+  }
+}

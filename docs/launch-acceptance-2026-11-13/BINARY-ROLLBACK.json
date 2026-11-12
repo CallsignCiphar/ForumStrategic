@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "observedAt": "2026-11-12T20:44:22.228646+00:00",
+  "environment": "network-none restored production copy",
+  "candidateImage": "sha256:0efcf76f803bd6dc911922aaac212732ad1dc7cad431494411cf65948e024e18",
+  "retainedImage": "sha256:0aa36b5f8f05bc2db9d5b066e69fae30cb0ada9e643254055b5e805cd19d10d3",
+  "migrations": 90,
+  "currentChecks": 28,
+  "retainedChecks": 22,
+  "totalChecks": 52,
+  "realPasswordAndMfa": true,
+  "currentSessionAcceptedByRetainedImage": true,
+  "newDraftReadAndWrittenByRetainedImage": true,
+  "rollbackWritePreservedOnReupgrade": true,
+  "oldMigratorNoOp": true,
+  "cardsChecked": 17,
+  "cardChecksUseHead": true,
+  "archiveRecords": 421,
+  "productionChanged": false,
+  "limits": [
+    "API compatibility and isolated binary swap. Real public routing is separately guarded."
+  ]
+}

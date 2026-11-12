@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-11-12T20:23:40.203195+00:00",
+  "passed": true,
+  "controllerCommit": "eb7cb69d8c910d6547f8dc9895eb57a6b665a0c0",
+  "scope": "Accepted-helper full isolated production-copy66\u219290 semantic certification and idempotent rerun. Not a production operation permit or old-binary compatibility proof.",
+  "sourceApiImage": "sha256:2d7367073c6553b6d47a1c4636b679049da03cca534f46c9827e8797bf418148",
+  "contractId": "psf-november-66-90",
+  "migrationDigest": "9912957a3336298e3a8c0d6d38418e5504662cd7ed1009a461f184d4541e68ff",
+  "normalizationVersion": 1,
+  "productionMigrations": 66,
+  "scratchMigrations": 90,
+  "originalTableCount": 78,
+  "protectedTableCount": 75,
+  "beforeDataDigest": "fd24d86937b4bec5aa020a57b3573d00c753e9d0b12a77539802cae8e01c3adc",
+  "schemaBeforeDigest": "9f219ce768319e63b2d5b50c7a548e467240e0a912622c4dd17993af5341d3b0",
+  "schemaAfterDigest": "5ed59b2c2401a7594ded3d72c6b20f41410c624eece4b38b9058530409a73728",
+  "beforeCatalogDigest": "1eb60cdd2d2b61e0efe2d7a1a535f32f8670df742f4b894f0822ea5fab5f0007",
+  "afterCatalogDigest": "4d851f33f955d68c4aad8b46da5c1c64d6bbd13ac79cdfdc441fec5fa20060e5",
+  "identitiesDigest": "94b12c21824719ce7a46f832de466be25e51369e227bd08f4c77c5a9622447ca",
+  "projectionDigest": "9c00b5308a16080d70f4b2c90c2dfc7b8ff8fbbe372b122a0fb3b0fa744fc753",
+  "preservationDigest": "1e4d23bd6fe9dd7db34c4b0f5f4d737235ff0ed31203e9a7702c465946d06f49",
+  "checks": {
+    "accountAssignmentsUnchanged": true,
+    "cardsUnchanged": true,
+    "articlesUnchanged": true,
+    "allOtherOriginalTablesUnchanged": true,
+    "idempotentRerun": true,
+    "isolatedCopyOnly": true
+  },
+  "helperHashes": {
+    "service-host.py": "5e97805c784e2623cfd568b679d127e36a04dd8f13deb581043a2213b2de8e3a",
+    "migration_catalogue.py": "b416f7fdaa957570046703dcd40a10034dc155114e2fe2aa086b8dc40c261022",
+    "migration-contract.json": "558da3c5e11a2069d13c12ab2182f4894c25c9fb9cdc8cb6569526a07bf319f5"
+  },
+  "productionModified": false,
+  "productionPermitCreated": false
+}

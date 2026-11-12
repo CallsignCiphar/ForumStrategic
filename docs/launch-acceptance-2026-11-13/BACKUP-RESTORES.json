@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "environments": [
+    {
+      "schemaVersion": 1,
+      "environment": "staging",
+      "observedAt": "2026-11-12T20:05:47.284493+00:00",
+      "passed": true,
+      "databaseBackupSha256": "6159bfcc53bad57c873b4525babaa577db84e8466e3ca27e63cdee8048894ce1",
+      "completeAuthentication": true,
+      "restored": true,
+      "rolesAndAuditPermissionsPreserved": true,
+      "migrationCount": 90,
+      "core": {
+        "users": 2,
+        "cards": 0,
+        "archive": 421
+      },
+      "dataDigest": "3a68ed3ceec319b91fdc46357b3f1bbdb0d4219742a3dd2eed8aaea051ddd130",
+      "schemaDigest": "5ed59b2c2401a7594ded3d72c6b20f41410c624eece4b38b9058530409a73728",
+      "volumes": [
+        {
+          "kind": "articles",
+          "files": 1639,
+          "bytes": 214539556,
+          "backupSha256": "8696cc59c783817fb84601b71f48e530fe9ed292f3c917b7aee1cbafdcd667ce",
+          "restored": true
+        },
+        {
+          "kind": "media",
+          "files": 0,
+          "bytes": 0,
+          "backupSha256": "3ecd53beecaa4a55edfefb4847f12e891a8e69adb44d1fa222f11f423c71daa8",
+          "restored": true
+        }
+      ],
+      "liveDataChanged": false,
+      "scratchContainer": "psf-qa-restore-20261113-staging",
+      "retainedForCompatibility": false
+    },
+    {
+      "schemaVersion": 1,
+      "environment": "production",
+      "observedAt": "2026-11-12T20:06:24.412945+00:00",
+      "passed": true,
+      "databaseBackupSha256": "a2fb587a71152f62065fcb6b0156d0c31ea6906bf1fbbcc926f2eec4f95a464a",
+      "completeAuthentication": true,
+      "restored": true,
+      "rolesAndAuditPermissionsPreserved": true,
+      "migrationCount": 66,
+      "core": {
+        "users": 5,
+        "cards": 17,
+        "archive": 421
+      },
+      "dataDigest": "fd24d86937b4bec5aa020a57b3573d00c753e9d0b12a77539802cae8e01c3adc",
+      "schemaDigest": "9f219ce768319e63b2d5b50c7a548e467240e0a912622c4dd17993af5341d3b0",
+      "volumes": [
+        {
+          "kind": "articles",
+          "files": 3222,
+          "bytes": 419016135,
+          "backupSha256": "971710dd3e00b63acd03cb97f72bd97f3e6701b8918949d54f2d0dfb94f53f73",
+          "restored": true
+        },
+        {
+          "kind": "media",
+          "files": 0,
+          "bytes": 0,
+          "backupSha256": "191223557fb8872d9f62255f3d2eac5a997d4c6ebf25f769cb39cb01911f3ada",
+          "restored": true
+        }
+      ],
+      "liveDataChanged": false,
+      "scratchContainer": "psf-qa-restore-20261113-production",
+      "retainedForCompatibility": true
+    }
+  ]
+}

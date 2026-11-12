@@ -54,7 +54,19 @@ try{
  assert.notEqual(docker(bootstrap,sql).status,0,'Bootstrap must refuse existing roles');checks++;
  assert.equal((await app.query('select count(*)::int n from users')).rows[0].n,1);checks++;
  assert.deepEqual((await owner.query(query)).rows[0],first);checks++;
- const result={checkedAt:new Date().toISOString(),passed:true,checks,migrations:first.n,isolatedDockerCluster:true,loopbackOnly:true,socketOnlyInitializationRejected:true,tcpReadinessRequired:true,secondMigrationUnchanged:true,existingRoleRefused:true,productionChanged:false};
+ // A replacement database may initially belong to the bootstrap administrator.
+ // Restoring must recover migration ownership without widening app history grants.
+ success(docker(['exec',name,'psql','-X','-U','postgres','-d','postgres','--set=ON_ERROR_STOP=1','-c','ALTER DATABASE psf_staging OWNER TO postgres']),'Simulate a bootstrap-owned restored database');
+ const restoreSql=readFileSync(resolve(root,'deploy/postgres-restore-grants.sql'),'utf8');
+ success(docker(['exec','-i',name,'psql','-X','-U','postgres','-d','psf_staging','--set=ON_ERROR_STOP=1'],restoreSql),'Apply real restore permissions');
+ assert.equal((await app.query("select pg_get_userbyid(datdba) owner from pg_database where datname=current_database()")).rows[0].owner,'psf_owner','Restored database must belong to the migration owner');checks++;
+ const restoredGrants=(await app.query("select has_schema_privilege(current_user,'public','CREATE') ddl,has_table_privilege(current_user,'audit_log','INSERT') audit_insert,has_table_privilege(current_user,'audit_log','UPDATE') audit_update,has_table_privilege(current_user,'audit_log','DELETE') audit_delete,has_table_privilege(current_user,'audit_log','TRUNCATE') audit_truncate,has_table_privilege(current_user,'site_page_revisions','UPDATE') page_history_update,has_table_privilege(current_user,'media_versions','DELETE') media_history_delete")).rows[0];
+ assert.deepEqual(restoredGrants,grants,'Restoring must retain append-only history restrictions');checks++;
+ for(const [table,denied] of [['application_info_requests',['DELETE','TRUNCATE']],['inbox_threads',['DELETE']],['inbox_entries',['UPDATE','DELETE']],['site_page_revisions',['UPDATE','DELETE']],['media_versions',['INSERT','UPDATE','DELETE','TRUNCATE']]]){
+  for(const permission of denied){assert.equal((await app.query('select has_table_privilege(current_user,$1,$2) allowed',[table,permission])).rows[0].allowed,false,table+' '+permission+' remains denied after restore');checks++;}
+ }
+ migrate();assert.deepEqual((await owner.query(query)).rows[0],first);checks++;
+ const result={checkedAt:new Date().toISOString(),passed:true,checks,migrations:first.n,isolatedDockerCluster:true,loopbackOnly:true,socketOnlyInitializationRejected:true,tcpReadinessRequired:true,secondMigrationUnchanged:true,existingRoleRefused:true,restoredMigrationOwnership:true,restoredHistoryPermissions:true,productionChanged:false};
  if(!process.env.GITHUB_ACTIONS)writeFileSync(resolve(root,'docs/platform-v1/staging-bootstrap-verification.json'),JSON.stringify(result,null,2)+'\n');
  console.log(JSON.stringify(result));
 }finally{

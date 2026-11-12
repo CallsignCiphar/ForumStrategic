@@ -216,7 +216,7 @@ Database passwords use `-hex` because they go inside connection URLs.
 
 ### Restoring a Coolify dump safely
 
-Coolify 4.3.23 runs `pg_dump --format=custom --no-acl --no-owner`. A dump contains the data and schema but does **not** preserve PSF ownership, app grants or the audit-log privilege restrictions. Restoring as `postgres` alone is insufficient.
+Coolify 4.3.23 runs `pg_dump --format=custom --no-acl --no-owner`. A dump contains the data and schema but does **not** preserve PSF ownership, app grants or the audit, inbox, CMS and media-history privilege restrictions. Restoring as `postgres` alone is insufficient.
 
 On the same server, with `psf_owner` and `psf_app` already present:
 
@@ -232,7 +232,7 @@ docker exec -i "$DB_CONTAINER" psql -U postgres -v ON_ERROR_STOP=1 \
   -d psf_restore_verify < deploy/postgres-restore-grants.sql
 ```
 
-Compare archive, flashpoint, user and audit row counts with the snapshot, and check the SQL file's privilege result is `t / f / f / f / f`. Check that table ownership is `psf_owner`. Delete **only the scratch database** after verification, and remove the copied temporary dump. On a replacement server, bootstrap the roles first with new credentials and set the API connection strings accordingly. For a real recovery, restore the matching file-volume backup as well, then validate before redirecting the API to the restored database.
+Compare archive, flashpoint, user and audit row counts with the snapshot, and check the SQL file's privilege result is `t / f / f / f / f`. Check that database and table ownership are `psf_owner`. The restore helper corrects a bootstrap-owned database and conditionally restores the history restrictions present in that backup: application reply DELETE/TRUNCATE; inbox thread DELETE; inbox entry UPDATE/DELETE; CMS revision UPDATE/DELETE; and media-version INSERT/UPDATE/DELETE/TRUNCATE must be denied to `psf_app`. Rerun migrations as `psf_owner` and confirm the migration ledger remains unchanged. Verify that the non-root API can read the restored archive directory and write its media directory; matching file hashes alone do not prove runtime permissions. Delete **only the scratch database** after verification, and remove the copied temporary dump. On a replacement server, bootstrap the roles first with new credentials and set the API connection strings accordingly. For a real recovery, restore the matching file-volume backup as well, then validate before redirecting the API to the restored database.
 
 The 9 October 2026 scratch restore passed with 421 archive rows, 17 flashpoints, 1 user and 11 audit rows; audit UPDATE/DELETE/TRUNCATE and app schema CREATE were denied. Evidence: [`deployment-verification-2026-10-09.json`](deployment-verification-2026-10-09.json).
 
@@ -589,7 +589,7 @@ At17:09UTC, API health, website, robots and legacy Portal/CMS `/login` returned2
 | `deploy/backend.Dockerfile`, `deploy/frontend.Dockerfile`, `deploy/portal.Dockerfile`, `deploy/cms.Dockerfile` | Images (build context = repo root) |
 | `deploy/postgres-roles.sql` | Database users, database and extensions (same SQL as §5) |
 | `deploy/backup-volumes.sh` | Root-only article/media backup; weekly capture and daily age pruning configured on VPS |
-| `deploy/postgres-restore-grants.sql` | Reapply owner/app privileges after a Coolify dump restore; preserves append-only audit access |
+| `deploy/postgres-restore-grants.sql` | Reapply database/schema ownership and app privileges after a Coolify dump restore; preserves audit and newer immutable history restrictions |
 | `deploy/archive/package-archive.sh` | Builds the archive bundle on the owner's Mac |
 | `backend/src/db/import-archive.ts` | Registers archive articles in the database |
 | `backend/.env.example`, `frontend/.env.example`, `portal/.env.example` | Every variable, explained |

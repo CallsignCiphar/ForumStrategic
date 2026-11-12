@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "observedAt": "2026-11-12T20:57:56.190439+00:00",
+  "environment": "network-none restored copies",
+  "checks": [
+    {
+      "migrations": 66,
+      "databaseOwnerRestored": true,
+      "deniedHistoryPermissions": 12,
+      "migrationRerunUnchanged": true,
+      "coolifyNoOwnerNoAclRestore": true
+    },
+    {
+      "migrations": 90,
+      "databaseOwnerRestored": true,
+      "deniedHistoryPermissions": 14,
+      "migrationRerunUnchanged": true,
+      "coolifyNoOwnerNoAclRestore": false
+    }
+  ],
+  "productionChanged": false
+}

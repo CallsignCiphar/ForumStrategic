@@ -3770,9 +3770,25 @@
       "tools/build-taxonomy-art.mjs",
       "tools/evidence-generations.mjs",
       "tools/generate-email-template.mjs",
-      "tools/november-evidence.mjs"
+      "tools/november-evidence.mjs",
+      "deploy/postgres-restore-grants.sql",
+      "tests/platform-staging-bootstrap.mjs",
+      "docs/launch-acceptance-2026-11-13/PRODUCTION-RUNTIME.json",
+      "docs/launch-acceptance-2026-11-13/EDITORIAL-HISTORY.json",
+      "docs/launch-acceptance-2026-11-13/MIGRATION-CERTIFICATION.json",
+      "docs/launch-acceptance-2026-11-13/PRESERVATION.json",
+      "docs/launch-acceptance-2026-11-13/RESTORE-REGRESSION.json",
+      "docs/launch-acceptance-2026-11-13/PROGRESS.md",
+      "docs/launch-acceptance-2026-11-13/BINARY-ROLLBACK.json",
+      "docs/launch-acceptance-2026-11-13/RESTORE-PERMISSIONS.json",
+      "docs/launch-acceptance-2026-11-13/EDITORIAL-BROWSER.json",
+      "docs/launch-acceptance-2026-11-13/PRODUCTION-BUILD.json",
+      "docs/launch-acceptance-2026-11-13/PRODUCTION-COPY-MIGRATION.json",
+      "docs/launch-acceptance-2026-11-13/FIXTURE-CLEANUP.json",
+      "docs/launch-acceptance-2026-11-13/HANDOVER.md",
+      "docs/launch-acceptance-2026-11-13/BACKUP-RESTORES.json"
     ],
-    "sourceDigest": "217fdd9385575734bc726117aff6318ef2ed40fd34b96f4459a266fcbde78235",
-    "reviewedDigest": "d4085726be3a6ccc7d739f6804ad635881a058be30208ca6f4d7436384b3dff9"
+    "sourceDigest": "97bcf34029f466354667d677190da16a6351fdbc2730e992bd32b5b5c85aa70c",
+    "reviewedDigest": "1e7ac0d3d897ab7bc5b8218290809c0fb03a104fdad090279671430283fe44e0"
   }
 }

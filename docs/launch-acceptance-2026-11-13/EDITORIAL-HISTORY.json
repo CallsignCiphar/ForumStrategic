@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "environment": "staging",
+  "source": "c1d41d928e89abd4e0d1ffcd60569f62b242620c",
+  "observedAt": "2026-11-12T20:52:24.103402+00:00",
+  "events": [
+    {
+      "kind": "created",
+      "actorRole": "author"
+    },
+    {
+      "kind": "submitted",
+      "actorRole": "author"
+    },
+    {
+      "kind": "editor_assigned",
+      "actorRole": "editor"
+    },
+    {
+      "kind": "revisions_requested",
+      "actorRole": "editor"
+    },
+    {
+      "kind": "resubmitted",
+      "actorRole": "author"
+    },
+    {
+      "kind": "recommended",
+      "actorRole": "editor"
+    },
+    {
+      "kind": "approved",
+      "actorRole": "publisher"
+    },
+    {
+      "kind": "published",
+      "actorRole": "publisher"
+    },
+    {
+      "kind": "unpublished",
+      "actorRole": "publisher"
+    }
+  ],
+  "submittedVersions": 2,
+  "separateHandlingEditorAndApprover": true,
+  "singleInitialPublication": true
+}

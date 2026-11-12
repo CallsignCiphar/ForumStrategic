@@ -26,11 +26,31 @@ BEGIN
   IF to_regclass('public.inbox_entries') IS NOT NULL THEN
     REVOKE UPDATE, DELETE ON public.inbox_entries FROM psf_app;
   END IF;
+  IF EXISTS (SELECT 1 FROM information_schema.columns
+             WHERE table_schema='public' AND table_name='inbox_entries'
+               AND column_name='delivery_state') THEN
+    GRANT UPDATE(delivery_state) ON public.inbox_entries TO psf_app;
+  END IF;
   IF to_regclass('public.site_page_revisions') IS NOT NULL THEN
     REVOKE UPDATE, DELETE ON public.site_page_revisions FROM psf_app;
   END IF;
   IF to_regclass('public.media_versions') IS NOT NULL THEN
     REVOKE INSERT, UPDATE, DELETE, TRUNCATE ON public.media_versions FROM psf_app;
+  END IF;
+  -- A no-ACL restore also recreates PostgreSQL's PUBLIC function defaults.
+  IF to_regprocedure('public.psf_ensure_analytics_partitions()') IS NOT NULL THEN
+    REVOKE ALL ON FUNCTION public.psf_ensure_analytics_partitions() FROM PUBLIC;
+    GRANT EXECUTE ON FUNCTION public.psf_ensure_analytics_partitions() TO psf_app;
+  END IF;
+  IF to_regprocedure('public.psf_media_version_before()') IS NOT NULL THEN
+    REVOKE ALL ON FUNCTION public.psf_media_version_before() FROM PUBLIC, psf_app;
+  END IF;
+  IF to_regprocedure('public.psf_media_version_after()') IS NOT NULL THEN
+    REVOKE ALL ON FUNCTION public.psf_media_version_after() FROM PUBLIC, psf_app;
+  END IF;
+  IF to_regprocedure('public.psf_purge_custom_page(text,integer)') IS NOT NULL THEN
+    REVOKE ALL ON FUNCTION public.psf_purge_custom_page(text,integer) FROM PUBLIC;
+    GRANT EXECUTE ON FUNCTION public.psf_purge_custom_page(text,integer) TO psf_app;
   END IF;
 END
 $$;

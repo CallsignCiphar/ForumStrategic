@@ -1,6 +1,6 @@
 # Staging publication and recovery handover
 
-The requested staging publication and isolated production build/restore/compatibility checks pass. The test found and fixes a recovery helper that could leave the database owned by the bootstrap administrator and restore overly broad application writes to protected history. No applied migration or application permission rule was changed. Source delivery is tracked by the feature PR and its exact-head CI; production remains unchanged.
+The requested staging publication and isolated production build/restore/compatibility checks pass. The test found and fixes a recovery helper that could leave the database owned by the bootstrap administrator and restore overly broad application writes to protected history. The real no-ACL regression also verifies the legitimate inbox delivery-status column grant and restricted function ACLs. No applied migration or application permission rule was changed. Source delivery is tracked by the feature PR and its exact-head CI; production remains unchanged.
 
 ## Verified scope
 
@@ -26,4 +26,4 @@ No additional owner login was required for these synthetic staging, build or rec
 
 ## Recovery scope
 
-See `BINARY-ROLLBACK.json` for today's 52 isolated API assertions, `PRODUCTION-RUNTIME.json` for all four current artifacts and `../production-controls-2026-11-08/OPERATIONS.md` for the installed native controller. Native four-app failure/recovery remains the dated H42 rehearsal. There is no public one-click launch button or unattended production promotion. A compatible image rollback retains all current data and needs a fresh authenticated checkpoint and exact target-image checks.
+See `BINARY-ROLLBACK.json` for today's 52 isolated API assertions, `PRODUCTION-RUNTIME.json` and `RETAINED-RUNTIME.json` for all four current and retained artifacts and `../production-controls-2026-11-08/OPERATIONS.md` for the installed native controller. Native four-app failure/recovery remains the dated H42 rehearsal. There is no public one-click launch button or unattended production promotion. A compatible image rollback retains all current data and needs a fresh authenticated checkpoint and exact target-image checks.

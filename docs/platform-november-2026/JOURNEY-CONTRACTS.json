@@ -3786,9 +3786,11 @@
       "docs/launch-acceptance-2026-11-13/PRODUCTION-COPY-MIGRATION.json",
       "docs/launch-acceptance-2026-11-13/FIXTURE-CLEANUP.json",
       "docs/launch-acceptance-2026-11-13/HANDOVER.md",
-      "docs/launch-acceptance-2026-11-13/BACKUP-RESTORES.json"
+      "docs/launch-acceptance-2026-11-13/BACKUP-RESTORES.json",
+      "docs/launch-acceptance-2026-11-13/RETAINED-RUNTIME.json",
+      "docs/launch-acceptance-2026-11-13/RESTORE-ACLS-FINAL.json"
     ],
-    "sourceDigest": "97bcf34029f466354667d677190da16a6351fdbc2730e992bd32b5b5c85aa70c",
-    "reviewedDigest": "1e7ac0d3d897ab7bc5b8218290809c0fb03a104fdad090279671430283fe44e0"
+    "sourceDigest": "a3ed91810e8152b5e5aaa16c31917771c192f96335519f6c4f400658aea2a30c",
+    "reviewedDigest": "e32a0ace4a79e81e658261dd847711a743f78ba0c5975a7ddf694e1060164969"
   }
 }

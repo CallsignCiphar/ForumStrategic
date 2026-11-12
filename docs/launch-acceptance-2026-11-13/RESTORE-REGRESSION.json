@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-11-12T20:49:21.985Z",
+  "checkedAt": "2026-11-12T21:09:19.058Z",
   "passed": true,
-  "checks": 37,
+  "checks": 52,
   "migrations": 90,
   "isolatedDockerCluster": true,
   "loopbackOnly": true,
@@ -11,5 +11,8 @@
   "existingRoleRefused": true,
   "restoredMigrationOwnership": true,
   "restoredHistoryPermissions": true,
+  "noAclDumpActuallyRestored": true,
+  "deliveryColumnWritePreserved": true,
+  "restrictedFunctionPermissionsPreserved": true,
   "productionChanged": false
 }

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "environment": "staging source delivery",
+  "pullRequest": "https://github.com/yaseenayub97/ForumStrategic/pull/60",
+  "mergeCommit": "37e6188a68fd65287b4f8ac96f7cbc87a72f2ffd",
+  "guard": {
+    "schemaVersion": 1,
+    "mergePermitted": true,
+    "repository": "yaseenayub97/ForumStrategic",
+    "pullRequest": 60,
+    "head": "f65dc5d6332e55d58657254f212736d48add131c",
+    "base": "6086b83712c068236b695fe27a331286a93e7df5",
+    "baseBranch": "staging",
+    "ciRuns": [
+      {
+        "event": "push",
+        "run": 43307886574,
+        "conclusion": "success",
+        "jobs": 6,
+        "runner": 21
+      },
+      {
+        "event": "pull_request",
+        "run": 43307897119,
+        "conclusion": "success",
+        "jobs": 6,
+        "runner": 21
+      }
+    ],
+    "observedAt": "2026-11-12T21:28:43.984Z",
+    "nativeBranchProtection": false,
+    "scope": "Read-only manual preflight. Caller must pass this expected head to the merge API and review the diff. GitHub Free does not enforce this process."
+  },
+  "applicationRolloutPerformed": false,
+  "reason": "Recovery SQL, its test and evidence changed; staged app/Dockerfile/healthcheck source is unchanged. Production/main remain untouched."
+}

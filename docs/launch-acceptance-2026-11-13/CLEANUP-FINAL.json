@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "observedAt": "2026-11-12T21:32:14.343059+00:00",
+  "scope": "Only owned temporary QA resources",
+  "isolatedDatabaseContainersRemoved": 2,
+  "restoredFileTreesRemoved": 2,
+  "temporaryEncryptedQaExportsRemoved": true,
+  "temporaryCredentialFilesRemoved": true,
+  "privateQaSnapshotsAndLogsRemoved": true,
+  "existingOperationalBackupsChanged": false,
+  "existingRecoveryKeysChanged": false,
+  "liveDatabasesAndVolumesChanged": false,
+  "operationalRecoveryImagesRetained": true
+}

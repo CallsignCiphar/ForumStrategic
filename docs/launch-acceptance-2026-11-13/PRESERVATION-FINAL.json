@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "environments": [
+    {
+      "environment": "staging",
+      "passed": true,
+      "observedAt": "2026-11-12T21:30:27.707545+00:00",
+      "matches": {
+        "dataDigest": true,
+        "schemaDigest": true,
+        "filesDigest": true,
+        "protectedConfigurationDigest": true,
+        "infrastructure": true
+      },
+      "dataDigest": "3a68ed3ceec319b91fdc46357b3f1bbdb0d4219742a3dd2eed8aaea051ddd130",
+      "schemaDigest": "5ed59b2c2401a7594ded3d72c6b20f41410c624eece4b38b9058530409a73728",
+      "filesDigest": "1535a12957e91694b471d73672b64a2a637f3d5548a6387607033e02fb0ab17e",
+      "source": "c1d41d928e89abd4e0d1ffcd60569f62b242620c",
+      "allSafetyPredicatesPassed": true,
+      "originalAppImagesUnchanged": true
+    },
+    {
+      "environment": "production",
+      "passed": true,
+      "observedAt": "2026-11-12T21:30:35.861612+00:00",
+      "matches": {
+        "dataDigest": true,
+        "schemaDigest": true,
+        "filesDigest": true,
+        "protectedConfigurationDigest": true,
+        "infrastructure": true
+      },
+      "dataDigest": "fd24d86937b4bec5aa020a57b3573d00c753e9d0b12a77539802cae8e01c3adc",
+      "schemaDigest": "9f219ce768319e63b2d5b50c7a548e467240e0a912622c4dd17993af5341d3b0",
+      "filesDigest": "017ae7399fb85fda2eee61954fc78f8a54670b547774da32937b28dd04f641d0",
+      "source": "07aeb9a101e798c9097cb12154a4d07a70e9d5e0",
+      "allSafetyPredicatesPassed": true,
+      "originalAppImagesUnchanged": true
+    }
+  ],
+  "publicBoundaries": [
+    {
+      "url": "https://www.forumstrategic.com/",
+      "status": 200,
+      "noindex": true
+    },
+    {
+      "url": "https://www.forumstrategic.com/robots.txt",
+      "status": 200,
+      "noindex": true
+    },
+    {
+      "url": "https://www.forumstrategic.com/sitemap.xml",
+      "status": 503,
+      "noindex": true
+    },
+    {
+      "url": "https://api.forumstrategic.com/v1/health",
+      "status": 200,
+      "noindex": false
+    },
+    {
+      "url": "https://staging.forumstrategic.com/",
+      "status": 401,
+      "noindex": true
+    }
+  ],
+  "productionChanged": false
+}

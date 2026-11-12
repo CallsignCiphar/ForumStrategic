@@ -1,13 +1,13 @@
 # Staging publication and recovery handover
 
-The requested staging publication and isolated production build/restore/compatibility checks pass. The test found and fixes a recovery helper that could leave the database owned by the bootstrap administrator and restore overly broad application writes to protected history. The real no-ACL regression also verifies the legitimate inbox delivery-status column grant and restricted function ACLs. No applied migration or application permission rule was changed. Source delivery is tracked by the feature PR and its exact-head CI; production remains unchanged.
+The requested staging publication and isolated production build/restore/compatibility checks pass. The test found and fixes a recovery helper that could leave the database owned by the bootstrap administrator and restore overly broad application writes to protected history. The real no-ACL regression also verifies the legitimate inbox delivery-status column grant and restricted function ACLs. No applied migration or application permission rule was changed. The reviewed fix/evidence merged to staging in PR60 after both exact-head six-job CI runs and the unchanged merge guard. No app rollout was needed because app/Dockerfile/healthcheck source matches the deployed version. Production remains unchanged.
 
 ## Verified scope
 
 - Independent writer/editor/publisher password and MFA sessions; revision loop, separate final approval, publication, private correction, preview/republication, coverage changes and withdrawal. Denied roles, stale versions and cross-origin writes reject. Three responsive publication widths fit without horizontal document overflow.
 - All four production-target images build and start in an isolated restored environment. Coming Soon and workspace boundaries work there. A fresh 66→90 semantic migration preserves existing accounts, all 17 cards, all 421 archive publications and protected historical data.
 - Current/retained/current API swaps preserve the same authenticated test session and draft writes. The old migrator leaves the current schema intact. No old database is restored over a live database.
-- Complete encrypted database/file restores match their source. The corrected restore helper passes against both current and legacy schemas. Exact original production/staging row and file fingerprints match after fixture cleanup; all audit records remain.
+- Complete encrypted database/file restores match their source. Owned temporary validation exports and restored copies were removed afterwards; existing operational backups/keys/images remain unchanged. The corrected restore helper passes against both current and legacy schemas. Exact original production/staging row and file fingerprints match after fixture cleanup; all audit records remain.
 
 ## What still needs the owner or a separately approved production phase
 

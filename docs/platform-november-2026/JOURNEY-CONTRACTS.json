@@ -3788,9 +3788,13 @@
       "docs/launch-acceptance-2026-11-13/HANDOVER.md",
       "docs/launch-acceptance-2026-11-13/BACKUP-RESTORES.json",
       "docs/launch-acceptance-2026-11-13/RETAINED-RUNTIME.json",
-      "docs/launch-acceptance-2026-11-13/RESTORE-ACLS-FINAL.json"
+      "docs/launch-acceptance-2026-11-13/RESTORE-ACLS-FINAL.json",
+      "docs/launch-acceptance-2026-11-13/APPLICATION-SOURCE-EQUIVALENCE.json",
+      "docs/launch-acceptance-2026-11-13/CI-DELIVERY.json",
+      "docs/launch-acceptance-2026-11-13/CLEANUP-FINAL.json",
+      "docs/launch-acceptance-2026-11-13/PRESERVATION-FINAL.json"
     ],
-    "sourceDigest": "a3ed91810e8152b5e5aaa16c31917771c192f96335519f6c4f400658aea2a30c",
-    "reviewedDigest": "e32a0ace4a79e81e658261dd847711a743f78ba0c5975a7ddf694e1060164969"
+    "sourceDigest": "f6b09f89b93dafcdb4610f7acdf47badacc0156e4d41a5c8eddad835ceb7df8d",
+    "reviewedDigest": "5a9058e20fb45df0f6a65065df1adbb6e762736a50ca0e3075043ef2c524ce4d"
   }
 }

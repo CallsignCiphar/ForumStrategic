@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "observedAt": "2026-11-12T21:34:05.782173+00:00",
+  "deployedStagingSource": "c1d41d928e89abd4e0d1ffcd60569f62b242620c",
+  "reviewedHead": "f65dc5d6332e55d58657254f212736d48add131c",
+  "pathsCompared": [
+    "backend",
+    "frontend",
+    "portal",
+    "cms",
+    "shared",
+    "packages",
+    "deploy/frontend.Dockerfile",
+    "deploy/backend.Dockerfile",
+    "deploy/portal.Dockerfile",
+    "deploy/cms.Dockerfile",
+    "deploy/healthcheck.mjs"
+  ],
+  "changedFiles": [],
+  "scope": "Application code, Dockerfiles and runtime healthcheck only. Does not equate all build inputs, privileged control files, images or commit identities."
+}

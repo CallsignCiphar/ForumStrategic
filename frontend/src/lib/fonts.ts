@@ -1,5 +1,16 @@
-import {Inter,Source_Serif_4} from "next/font/google";
-export const serif=Source_Serif_4({subsets:["latin"],variable:"--font-psf-serif",display:"swap"});
-export const serifItalic=Source_Serif_4({subsets:["latin"],variable:"--font-psf-serif-italic",display:"swap",style:"italic",weight:"400",preload:false});
-export const sans=Inter({subsets:["latin"],variable:"--font-psf-sans",display:"swap",preload:true});
-export const fontVariables=`${serif.variable} ${serifItalic.variable} ${sans.variable}`;
+import localFont from "next/font/local";
+
+// Inter and Source Serif 4 are bundled from PSF's existing licensed assets.
+export const serif = localFont({
+  src: "../../public/brand/fonts/source-serif-4-latin-variable-8e38e3fbd74d.woff2",
+  weight: "200 900",
+  variable: "--font-psf-serif",
+  display: "swap",
+});
+export const sans = localFont({
+  src: "../../public/brand/fonts/inter-latin-variable-c940764593d0.woff2",
+  weight: "100 900",
+  variable: "--font-psf-sans",
+  display: "swap",
+});
+export const fontVariables = `${serif.variable} ${sans.variable}`;

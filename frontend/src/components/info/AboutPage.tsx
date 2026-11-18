@@ -9,7 +9,7 @@ import {publicPlatformConfig} from '@/lib/platform-config';
 import {pageValues,type CopySection} from '@/lib/page-values';
 import {api} from '@/lib/api';
 import {topicHref} from '@/lib/site';
-import {PageHero} from '../PageParts';
+import {PageHero,StatTiles} from '../PageParts';
 import {PageCopy} from '../PageCopy';
 import {StaticImage} from '../StaticImage';
 import {ButtonLink,Cover,SectionHeader} from '../ui';
@@ -34,8 +34,10 @@ export async function AboutPage(){
  </div>;
 }
 function AboutHero({context:{page,hero}}:{context:Context}){
- const v=pageValues(page),image=hero||pageImage(page,'heroImage'),facts=[{label:'Founded',value:v.text('founded')},...(v.flag('showNumbers')?page.statistics?.items||[]:[])].slice(0,4);
- return <PageHero crumbs={[{name:'Home',href:'/'},{name:'About us',href:'/about'}]} eyebrow={v.text('eyebrow')} title={v.text('title')} accent={v.text('accent')} lede={v.text('lede')} backgroundImage={image?{...image,width:image.width||2400,height:image.height||1200}:undefined} actions={<><ButtonLink href="/editorial-policy" variant="light" className="rounded-full">Our editorial policy<ArrowRight className="size-4" aria-hidden/></ButtonLink><ButtonLink href="/contact" variant="outline-light" className="rounded-full">Contact us</ButtonLink></>} illustration={<div><dl className="about-stat-tiles">{facts.map(fact=><div key={fact.label}><dt>{fact.label}</dt><dd>{fact.value}</dd></div>)}</dl>{v.flag('showNumbers')&&!!page.statistics?.items.length&&<p className="mt-4 text-xs leading-relaxed text-white/75">{page.statistics.source}</p>}</div>}/>;
+ const v=pageValues(page),image=hero||pageImage(page,'heroImage');
+ const published=v.flag('showNumbers')?page.statistics:null;
+ const facts:[string,string][]=[[v.text('founded'),'Founded'],...(published?.items||[]).slice(0,3).map(({value,label}):[string,string]=>[value,label])];
+ return <PageHero crumbs={[{name:'Home',href:'/'},{name:'About us',href:'/about'}]} eyebrow={v.text('eyebrow')} title={v.text('title')} accent={v.text('accent')} lede={v.text('lede')} backgroundImage={image?{...image,width:image.width||2400,height:image.height||1200}:undefined} actions={<><ButtonLink href="/editorial-policy" variant="light" className="rounded-full">Our editorial policy<ArrowRight className="size-4" aria-hidden/></ButtonLink><ButtonLink href="/contact" variant="outline-light" className="rounded-full">Contact us</ButtonLink></>} illustration={<div><StatTiles items={facts} onDark/>{!!published?.items.length&&<p className="mt-4 text-xs leading-relaxed text-white/75">{published.source}</p>}</div>}/>;
 }
 function AboutStandards({context:{page,research}}:{context:Context}){
  const v=pageValues(page),icons=[FileCheck2,SearchCheck,ShieldCheck,BookOpen];

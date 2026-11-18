@@ -9,6 +9,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { type Policy, type PolicyBlock } from "@/lib/policies";
 import { breadcrumbSchema, graph } from "@/lib/schema";
 import { siteUrl } from "@/lib/site";
+import {btn} from '@/components/ui';
 import "./policy.css";
 
 /** Inline markup: **bold** and [text](href). Content is our own, but nothing is injected as raw HTML. */
@@ -44,7 +45,7 @@ export function PolicyBlockView({ b,labelledBy }: { b: PolicyBlock;labelledBy?:s
 export async function PolicyView({policy:baseline,additional=[],path}:{policy:Policy;path?:string;additional?:{id:string;label:string;content:ReactNode}[]}){
  const [p,heroImage]=await Promise.all([currentPolicy(baseline.slug),sectionImage('policies.hero')]),currentPath=path||`/${p.slug}`,crumbs=[{name:'Home',href:'/'},{name:p.title,href:currentPath}];
  return <>
-  <DocumentPage backgroundImage={heroImage} currentHref={currentPath} title={p.title} summary={p.summary} updated={p.updated} effective={p.effective} items={[...p.sections.map((s,i)=>({id:s.id,label:`${i+1}. ${s.title}`})),...additional.map(s=>({id:s.id,label:s.label}))]}>
+  <DocumentPage backgroundImage={heroImage} currentHref={currentPath} title={p.title} summary={p.summary} updated={p.updated} effective={p.effective} actions={p.slug==='cookies'&&<CookieSettingsButton label="Change cookie settings" className={btn(heroImage?'light':'primary','md','rounded-full')}/>} items={[...p.sections.map((s,i)=>({id:s.id,label:`${i+1}. ${s.title}`})),...additional.map(s=>({id:s.id,label:s.label}))]}>
    <section className="pol-short" aria-labelledby="pol-short-h"><h2 id="pol-short-h">In short</h2><ul>{p.inShort.map(x=><li key={x}><Inline text={x}/></li>)}</ul></section>
    {p.sections.map((s,i)=><section key={s.id} id={s.id} className="pol-sec" aria-labelledby={`${s.id}-h`}><h2 id={`${s.id}-h`}><span className="pol-num">{i+1}.</span> {s.title}</h2>{s.body.map((b,j)=><PolicyBlockView key={j} b={b} labelledBy={`${s.id}-h`}/>)}{p.slug==='cookies'&&s.id==='control'&&<CookieSettingsButton label="Change cookie settings" className="btn btn-outline"/>}</section>)}
    {additional.map(s=><div key={s.id} className="pol-extra">{s.content}</div>)}

@@ -18,11 +18,12 @@ import { ArrowRight, InfoIcon } from "@/components/Icons";
 import { JsonLd } from "@/components/JsonLd";
 import { ArticleCard, Breadcrumbs, type Crumb } from "@/components/PageParts";
 import { api } from "@/lib/api";
-import {SectionHeader} from "./ui";
+import {Cover,Pill,SectionHeader,btn} from "./ui";
+import {BadgeCheck,Bookmark,CalendarDays,Clock,Download,FileText,Layers,MapPin} from 'lucide-react';
 import {ArticleRow} from "./cards";
 import { wasUpdated } from "@/lib/format";
 import { articleSchema, breadcrumbSchema, graph } from "@/lib/schema";
-import { contentHref, articleHref, authorHref, siteUrl, topicHref } from "@/lib/site";
+import { articleHref, authorHref, siteUrl, topicHref } from "@/lib/site";
 
 
 const slugId = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -38,7 +39,11 @@ export async function ArticleReader({ article: a, canonicalPath, publicationKind
   const authorMore = authorFeed?.items.filter(item=>!item.retraction&&item.slug!==a.slug&&!more.some(related=>related.slug===item.slug)).slice(0,3)||[];
   const correction=a.corrections?.filter(note=>note.kind==="correction").at(-1);
   const correctionNotice=correction&&<section className="reader-correction-notice" aria-label="Correction notice"><p><strong>Correction, <time dateTime={correction.at}><PublicationDate value={correction.at}/></time>:</strong> {correction.text}</p><a href="#corrections">Read the correction record</a></section>;
-  const mostReadSection=mostRead.items.some(item=>item.slug!==a.slug)&&<section className="reader-most-read"><h2>Most read this week</h2><ol>{mostRead.items.filter(item=>item.slug!==a.slug).slice(0,5).map(item=><li key={item.slug}><Link href={contentHref(item)}>{item.title}</Link></li>)}</ol></section>;
+  const ranked=mostRead.items.filter(item=>item.slug!==a.slug).slice(0,4);
+  const mostReadSection=ranked.length>0&&<section className="reader-ranking card p-5 sm:p-6">
+    <h2 className="flex items-center gap-2 font-semibold text-[17px]"><Bookmark className="size-4 text-brand-600" aria-hidden/>Most read this week</h2>
+    <ol className="mt-5 space-y-6" role="list">{ranked.map((item,index)=><li key={item.slug}><ArticleRow a={item} index={index+1} headingLevel="h3"/></li>)}</ol>
+  </section>;
   const portraitFallback=a.publication?.kind==='report'&&!a.heroImage,cover=(a.publication?.kind==='report'?a.heroImage:null)||a.coverImage||a.image,pdf=a.publication?.files.find(f=>['report','research_manuscript','research_publisher_pdf'].includes(f.purpose)),pdfUrl=pdf?.url||a.pdfUrl;
   const url = siteUrl(canonicalPath || articleHref(a.slug));
   const sub = a.topic.subtopic;
@@ -68,45 +73,94 @@ export async function ArticleReader({ article: a, canonicalPath, publicationKind
   const tocTitle=publicationKind === "article" ? "In this article" : "Contents";
   const baseLevel = Math.min(...a.blocks.filter((b) => b.type === "heading").map((b) => b.type === "heading" ? b.level : 2), 4);
   const firstParagraph = a.blocks.findIndex((b) => b.type === "paragraph" && !(legacyHeadings&&isHeading(b)));
+  const publicationTime=<time dateTime={preview&&!previewPublished?undefined:a.publishedAt}>{preview&&!previewPublished?'Publication date assigned on publication':<PublicationDate value={a.publishedAt} withTime={publicationKind!=='article'}/>}</time>;
+  const modificationTime=wasUpdated(a.publishedAt,a.modifiedAt)&&<time dateTime={a.modifiedAt}><PublicationDate value={a.modifiedAt}/></time>;
+  const readingTime=`${a.readingMinutes} min read`;
+  const downloadReport=(dark:boolean)=>pdfUrl&&<PublicationDownload className={btn(dark?'light':'primary','lg','rounded-full '+(dark?'w-full':''))} url={pdfUrl} path={new URL(url).pathname}>
+   <Download className="size-4" aria-hidden/>Download PDF{dark&&pdf?` · ${pdf.bytes>=1048576?(pdf.bytes/1048576).toFixed(1)+' MB':Math.ceil(pdf.bytes/1024)+' KB'}`:''}
+  </PublicationDownload>;
 
-  const header = (
-      <header className="article-head">
-        <Breadcrumbs items={crumbs.slice(0, -1)} ancestors />
-        {publicationKind==="article"&&correctionNotice}
-        <p className="kicker intro" style={{ "--d": 0 } as React.CSSProperties}>
-          {publicationKind==='research'&&(record?.reviewerCount||0)>0&&<span className="research-reviewed-label">Peer reviewed</span>}<span className="format">{label || a.format}</span>{publicationKind==='research'&&record?.category&&<Link href={'/research/category/'+record.category.slug}>{record.category.name}</Link>}
-          <Link href={topicHref(a.topic.slug, sub?.slug)}>{sub ? `${a.topic.name} · ${sub.name}` : a.topic.name}</Link>
-        </p>
-        <TitleHeading className="article-title intro-solid" style={{ "--d": 1 } as React.CSSProperties}>{a.title}</TitleHeading>
-        {a.retraction&&<section className="retraction-notice" aria-labelledby="retraction-title" id="retraction"><h2 id="retraction-title">This paper has been retracted</h2><p><time dateTime={a.retraction.at}><PublicationDate value={a.retraction.at}/></time></p><p className="preserve-lines">{a.retraction.text}</p><p>The paper remains available as part of the scholarly record. Its downloadable PDF is marked RETRACTED.</p></section>}
-        {publicationKind!=="report"&&<p className="article-dek intro" style={{ "--d": 2 } as React.CSSProperties}>{shortSummary}</p>}
-        {a.publication?.kind==='report'&&<dl className="report-meta-strip">{a.publication.reportNumber&&<div><dt>Report number</dt><dd>{a.publication.reportNumber}</dd></div>}{a.publication.category&&<div><dt>Category</dt><dd><Link href={'/reports/category/'+a.publication.category.slug}>{a.publication.category.name}</Link></dd></div>}<div><dt>Published</dt><dd>{preview&&!previewPublished?'Assigned on publication':<PublicationDate value={a.publishedAt}/>}</dd></div>{pdf?.pageCount&&<div><dt>Length</dt><dd>{pdf.pageCount} {pdf.pageCount===1?'page':'pages'}</dd></div>}{pdf&&<div><dt>PDF size</dt><dd>{pdf.bytes>=1048576?(pdf.bytes/1048576).toFixed(1)+' MB':Math.ceil(pdf.bytes/1024)+' KB'}</dd></div>}</dl>}
-        <div className="article-meta intro" style={{ "--d": 3 } as React.CSSProperties}>
-          <div className="author-chip">
-            <AuthorAvatar name={authors[0].name} src={profiles[0]?.photo?.url}/>
-            <span>
-              <span className="publication-byline">{authors.map((author,i)=><span key={i}>{author.profileSlug?<Link href={authorHref(author.profileSlug)} rel="author">{author.name}</Link>:author.name}{profiles[i]?.badges.includes("PSF Expert")&&<span className="reader-author-badge">PSF Expert</span>}</span>)}</span>
-              <span className="author-sub">
-                <time dateTime={preview&&!previewPublished?undefined:a.publishedAt}>{preview&&!previewPublished?"Publication date assigned on publication":<PublicationDate value={a.publishedAt} withTime/>}</time>
-                {wasUpdated(a.publishedAt, a.modifiedAt) && (
-                  <> · Updated <time dateTime={a.modifiedAt}><PublicationDate value={a.modifiedAt}/></time></>
-                )}
-                {!(publicationKind==='report'&&a.wordCount===0)&&<> · {a.readingMinutes} min read</>}
-              </span>
-            </span>
-          </div>
-          <div className="article-tools">{pdfUrl && <PublicationDownload className={publicationKind==='report'?'btn btn-primary':'btn btn-outline btn-sm'} url={pdfUrl} path={new URL(url).pathname}>{a.retraction?"Download retracted PDF":"Download PDF"}</PublicationDownload>}{extraTools}<span className="article-share-menu"><ShareMenu url={url} title={a.title} disabled={preview} /></span></div>
-        </div>
-        {publicationKind==='research'&&(record?.receivedAt||record?.acceptedAt)&&<dl className="research-publication-dates">{record.receivedAt&&<div><dt>Received</dt><dd><PublicationDate value={record.receivedAt}/></dd></div>}{record.acceptedAt&&<div><dt>Accepted</dt><dd><PublicationDate value={record.acceptedAt}/></dd></div>}</dl>}
-        {publicationKind==="article"&&<div className="article-inline-sharing"><ShareRail url={url} title={a.title} disabled={preview} inline/></div>}
-        {!!a.locations?.length&&<nav className="article-locations" aria-label="Places covered"><ul className="chips" role="list">{a.locations.map(location=><li key={location.id}><Link className="chip" href={'/global-watch?'+new URLSearchParams({range:'all',loc:location.id,...location.countryCode?{country:location.countryCode}:{}})}>{location.name===location.countryName?location.name:location.name+', '+location.countryName}</Link></li>)}</ul></nav>}
-        {publicationKind!=="article"&&correctionNotice}
-      </header>
-  );
+  const reportHeader=publicationKind==='report'&&<header className="sm:container-site sm:pt-5">
+   <div className="relative overflow-hidden sm:rounded-[32px] bg-brand-900 text-white">
+    {cover&&!portraitFallback?<Image src={cover.url} unoptimized={cover.url.startsWith('/api/v1/me/media/')} alt={cover.alt||''} fill priority sizes="100vw" className="object-cover"/>:<Cover seed={a.slug.length+40} kind="radar" dark className="absolute inset-0"/>}
+    <div className="absolute inset-0 bg-linear-to-r from-brand-950/95 via-brand-950/80 to-brand-950/50" aria-hidden/>
+    <div className="relative px-5 sm:px-10 py-10 sm:py-14 grid lg:grid-cols-12 gap-8 items-end">
+     <div className="lg:col-span-8 min-w-0">
+      <Breadcrumbs items={[...crumbs.slice(0,-1),...(record?.category?[{name:record.category.name,href:'/reports/category/'+record.category.slug}]:[])]} dark ancestors/>
+      <Pill tone="dark" className="mt-6">{record?.category?.name||a.sectionCategory?.name||label||a.format}</Pill>
+      <TitleHeading className={preview?'article-title intro-solid':'mt-3 font-serif text-[32px] sm:text-[48px] leading-[1.08] font-semibold tracking-[-0.02em] text-balance [overflow-wrap:anywhere]'}>{a.title}</TitleHeading>
+      {a.summary&&<p className="mt-4 text-lg text-white/80 max-w-2xl">{a.summary}</p>}
+      <div className="report-meta-strip text-sm text-white/80" aria-label="Publication details">
+       <span className="inline-flex items-center gap-1.5"><CalendarDays className="size-4" aria-hidden/>{publicationTime}</span>
+       {pdf?.pageCount&&<span className="inline-flex items-center gap-1.5"><FileText className="size-4" aria-hidden/>{pdf.pageCount} {pdf.pageCount===1?'page':'pages'}</span>}
+       <span className="inline-flex items-start gap-1.5"><Layers className="size-4 shrink-0" aria-hidden/><span>{authors.map((author,i)=><span key={i}>{i>0&&', '}{author.profileSlug?<Link href={authorHref(author.profileSlug)} rel="author" className="hover:underline">{author.name}</Link>:author.name}</span>)}</span></span>
+       {record?.reportNumber&&<span>{record.reportNumber}</span>}
+       <span className="inline-flex items-center gap-1.5"><Clock className="size-4" aria-hidden/>{readingTime}</span>
+       {modificationTime&&<span>Updated {modificationTime}</span>}
+      </div>
+     </div>
+     {pdfUrl&&<div className="lg:col-span-4">{downloadReport(true)}</div>}
+    </div>
+   </div>
+  </header>;
+
+  const paperFacts:Array<[string,React.ReactNode]>=[
+    ['Received',record?.receivedAt&&<PublicationDate value={record.receivedAt}/>],
+    ['Accepted',record?.acceptedAt&&<PublicationDate value={record.acceptedAt}/>],
+    ['Published',publicationTime],['Updated',modificationTime],['Reference',record?.doi||record?.reportNumber],
+    ['Volume and issue',[record?.volume,record?.issue].filter(Boolean).join(' · ')],
+    ['Length',pdf?.pageCount?`${pdf.pageCount} ${pdf.pageCount===1?'page':'pages'}`:record?.pages],['Reading time',readingTime],
+  ];
+  const paperHeader=<header className="container-site pt-6 sm:pt-10">
+   <Breadcrumbs items={[...crumbs.slice(0,-1),...(record?.category?[{name:record.category.name,href:'/research/category/'+record.category.slug}]:[])]} ancestors/>
+   {a.retraction&&<section className="retraction-notice mt-6" aria-labelledby="retraction-title" id="retraction"><h2 id="retraction-title">This paper has been retracted</h2><p><time dateTime={a.retraction.at}><PublicationDate value={a.retraction.at}/></time></p><p className="preserve-lines">{a.retraction.text}</p><p>The paper remains available as part of the scholarly record. Its downloadable PDF is marked RETRACTED.</p></section>}
+   <div className="mt-6 grid lg:grid-cols-12 gap-8">
+    <div className="lg:col-span-8 min-w-0">
+     <div className="flex items-center gap-2 flex-wrap">{(record?.reviewerCount||0)>0&&<Pill><BadgeCheck className="size-3.5" aria-hidden/>Peer-reviewed</Pill>}<Pill tone="neutral">{label||a.format}</Pill>{record?.category&&<Link className="eyebrow text-ink-500" href={'/research/category/'+record.category.slug}>{record.category.name}</Link>}</div>
+     <TitleHeading className={preview?'article-title intro-solid':'mt-4 font-serif text-[30px] sm:text-[44px] leading-[1.1] font-semibold tracking-[-0.015em] text-balance [overflow-wrap:anywhere] '+(a.retraction?'text-ink-500':'')}>{a.title}</TitleHeading>
+     {shortSummary&&!bodyIntro&&<p className="mt-4 leading-relaxed text-ink-600">{shortSummary}</p>}
+     <ul className="mt-6 flex flex-wrap gap-3" role="list" aria-label="Authors">{authors.map((author,i)=>{
+       const institution=('institution' in author?author.institution:undefined)||profiles[i]?.affiliation;
+       return <li key={i} className="paper-author-card flex min-w-0 items-center gap-3 rounded-2xl bg-white shadow-soft pl-2 pr-4 py-2"><AuthorAvatar name={author.name} src={profiles[i]?.photo?.url}/><span className="min-w-0"><span className="block font-semibold text-sm">{author.profileSlug?<Link href={authorHref(author.profileSlug)} rel="author" className="hover:text-brand-700">{author.name}</Link>:author.name}</span>{institution&&<span className="block text-xs text-ink-500">{institution}</span>}</span></li>;
+     })}</ul>
+    </div>
+    <aside className="lg:col-span-4 card p-5" aria-label="Publication record">
+     <dl className="grid grid-cols-2 gap-x-4 gap-y-3 text-sm">{paperFacts.filter(([,value])=>!!value).map(([label,value])=><div key={label}><dt className="text-ink-500 text-[13px]">{label}</dt><dd className="mt-0.5 font-semibold text-ink-900 [overflow-wrap:anywhere]">{value}</dd></div>)}</dl>
+     {pdfUrl&&<div className="mt-5"><PublicationDownload className={btn('primary','md','w-full rounded-full')} url={pdfUrl} path={new URL(url).pathname}><Download className="size-4" aria-hidden/>{a.retraction?'Download retracted PDF':'Download PDF'}</PublicationDownload></div>}
+     {extraTools&&<div className="mt-3">{extraTools}</div>}
+    </aside>
+   </div>
+   <div className="mt-6 pb-6 border-b border-line"><ShareRail url={url} title={a.title} inline disabled={preview}/></div>
+  </header>;
+
+  const header = <header className="article-head">
+    <Breadcrumbs items={crumbs.slice(0,-1)} ancestors/>
+    {correctionNotice}
+    <p className="kicker intro"><span className="format">{label||a.format}</span><Link href={topicHref(a.topic.slug,sub?.slug)}>{sub?`${a.topic.name} · ${sub.name}`:a.topic.name}</Link></p>
+    <TitleHeading className="article-title intro-solid">{a.title}</TitleHeading>
+    <p className="article-dek intro">{shortSummary}</p>
+    <div className="article-meta intro">
+     <div className="author-chip">
+      <AuthorAvatar name={authors[0].name} src={profiles[0]?.photo?.url}/>
+      <span><span className="publication-byline">{authors.map((author,i)=><span key={i}>{author.profileSlug?<Link href={authorHref(author.profileSlug)} rel="author">{author.name}</Link>:author.name}{profiles[i]?.badges.includes('PSF Expert')&&<span className="reader-author-badge">PSF Expert</span>}</span>)}</span>
+       {profiles[0]?.title&&<span className="author-sub">{profiles[0].title}</span>}
+      </span>
+     </div>
+     <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-ink-600">
+      {publicationTime}<span className="inline-flex items-center gap-1"><Clock className="size-4" aria-hidden/>{readingTime}</span>
+      {a.locations?.length===1&&<span className="inline-flex items-center gap-1"><MapPin className="size-4" aria-hidden/>{a.locations[0].name}</span>}
+      {modificationTime&&<span>Updated {modificationTime}</span>}
+     </div>
+     <div className="article-tools">{pdfUrl&&<PublicationDownload url={pdfUrl} path={new URL(url).pathname}>Download PDF</PublicationDownload>}{extraTools}<span className="article-share-menu"><ShareMenu url={url} title={a.title} disabled={preview}/></span></div>
+    </div>
+    <div className="article-inline-sharing"><ShareRail url={url} title={a.title} disabled={preview} inline/></div>
+  </header>;
+
+  const locations=!!a.locations?.length&&<nav className="article-locations" aria-label="Places covered"><ul className="chips" role="list">{a.locations.map(location=><li key={location.id}><Link className="chip" href={'/global-watch?'+new URLSearchParams({range:'all',loc:location.id,...location.countryCode?{country:location.countryCode}:{}})}>{location.name===location.countryName?location.name:location.name+', '+location.countryName}</Link></li>)}</ul></nav>;
 
   const hero = (
 (publicationKind!=="research"||!!a.coverImage)&&<figure className={"article-hero"+(portraitFallback?' article-report-hero':'')}>
-        {portraitFallback?<div className="article-report-cover"><ReportCover cover={cover} title={a.title} number={a.publication?.reportNumber} year={new Date(a.publishedAt).getUTCFullYear()} priority/></div>:cover ? <div className="article-hero-media"><Image src={cover.url} unoptimized={cover.url.startsWith("/api/v1/me/media/")} alt={cover.alt || ""} width={cover.width} height={cover.height} priority sizes={publicationKind==='article'?"(max-width: 767px) calc(100vw - 32px), (max-width: 1279px) calc(100vw - 64px), 1216px":"(max-width: 1023px) 100vw, 850px"}/></div> : <div className="article-no-image" aria-hidden="true"><span>{label || a.format} · {a.topic.name}</span><strong>{a.topic.name.slice(0,1)}</strong><i/></div>}
+        {portraitFallback?<div className="article-report-cover"><ReportCover cover={cover} title={a.title} number={a.publication?.reportNumber} year={new Date(a.publishedAt).getUTCFullYear()} priority/></div>:cover ? <div className="article-hero-media"><Image src={cover.url} unoptimized={cover.url.startsWith("/api/v1/me/media/")} alt={cover.alt || ""} width={cover.width} height={cover.height} priority sizes={publicationKind==='article'?"(max-width: 767px) calc(100vw - 32px), (max-width: 1279px) calc(100vw - 64px), 1216px":"(max-width: 1023px) 100vw, 850px"}/></div> : publicationKind==='article'?<Cover seed={a.slug.length+40} dark kind="contour" className="aspect-[16/9] sm:aspect-[21/9] rounded-[28px]"/>:<div className="article-no-image" aria-hidden="true"><span>{label || a.format} · {a.topic.name}</span><strong>{a.topic.name.slice(0,1)}</strong><i/></div>}
         {cover && (cover.caption || cover.credit) && <figcaption>{cover.caption}{cover.caption && cover.credit ? " · " : ""}{cover.credit && <span className="credit-text">Image: {cover.credit}</span>}</figcaption>}
       </figure>
   );
@@ -211,21 +265,38 @@ export async function ArticleReader({ article: a, canonicalPath, publicationKind
     <aside className="article-share-rail" aria-label="Share this publication"><ShareRail url={url} title={a.title} disabled={preview}/></aside>
   );
 
-  return (
-    <article className={"article article-kind-"+publicationKind}>
-      <div className={"container article-layout"+(publicationKind!=="research"?" article-with-ad-slots":"")}>
-        {publicationKind === "article" ? <>
-          {header}
-          {hero}
-          <div className="article-body-layout">{shareRail}{body}{rail}</div>
-          {related}
-        </> : <>
-          {shareRail}
-          <div className="article-editorial">{header}{hero}{body}{related}</div>
-          {rail}
-        </>}
-      </div>
-      {!preview&&<JsonLd data={graph(articleSchema(a, canonicalPath), breadcrumbSchema(crumbs))} />}
-    </article>
-  );
+  if(publicationKind==='report')return <article className="article article-kind-report">
+   {reportHeader}
+   <div className="container-site mt-6 flex flex-wrap items-center justify-between gap-4"><ShareRail url={url} title={a.title} disabled={preview} inline/>{extraTools}</div>
+   <div className="container-site mt-10 grid lg:grid-cols-12 gap-8 lg:gap-12">
+    <div className="report-reader-aside lg:col-span-3 min-w-0">{rail}</div>
+    <div className="report-reader-body lg:col-span-9 min-w-0">
+     {correctionNotice}{locations}
+     {portraitFallback&&cover?<details className="card mb-6 p-5"><summary className="cursor-pointer font-semibold">Report cover</summary>{hero}</details>:cover&&(cover.caption||cover.credit)&&<p className="mb-6 text-sm text-ink-500">{[cover.caption,cover.credit&&`Image: ${cover.credit}`].filter(Boolean).join(' · ')}</p>}
+     {body}
+     {pdfUrl&&<div className="card mt-10 flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:p-6"><span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-mint-100 text-brand-800"><FileText className="size-6" aria-hidden/></span><div className="flex-1"><p className="font-semibold">Read the full report</p>{pdf?.pageCount&&<p className="text-sm text-ink-600">{pdf.pageCount} {pdf.pageCount===1?'page':'pages'}</p>}</div>{downloadReport(false)}</div>}
+    </div>
+   </div>
+   <div className="container-site">{related}</div>
+   {!preview&&<JsonLd data={graph(articleSchema(a,canonicalPath),breadcrumbSchema(crumbs))}/>}
+  </article>;
+
+  if(publicationKind==='research')return <article className="article article-kind-research">
+   {paperHeader}
+   <div className="container-site mt-10 grid lg:grid-cols-12 gap-8 lg:gap-12">
+    <div className="report-reader-aside lg:col-span-3 min-w-0">{rail}</div>
+    <div className="report-reader-body lg:col-span-9 min-w-0">{correctionNotice}{locations}{hero}{body}</div>
+   </div>
+   <div className="container-site">{related}</div>
+   {!preview&&<JsonLd data={graph(articleSchema(a,canonicalPath),breadcrumbSchema(crumbs))}/>}
+  </article>;
+
+  return <article className="article article-kind-article">
+   <div className="container article-layout article-with-ad-slots">
+    {header}{locations}{hero}
+    <div className="article-body-layout">{shareRail}{body}{rail}</div>
+    {related}
+   </div>
+   {!preview&&<JsonLd data={graph(articleSchema(a,canonicalPath),breadcrumbSchema(crumbs))}/>}
+  </article>;
 }

@@ -2,7 +2,8 @@
 import Link from 'next/link';
 import {useCallback,useEffect,useState,useTransition} from 'react';
 import {usePathname,useRouter,useSearchParams} from 'next/navigation';
-import {Camera,Clock,Download,Eye,Images,Search,Upload,Users} from 'lucide-react';
+import {Camera,Clock,Download,Eye,Images,Info,Pencil,Search,Upload,Users} from 'lucide-react';
+import {Empty,Note,Person,Stat,Tag} from '@/components/workspace/WorkspaceKit';
 import {GALLERY_STATUS,type GalleryQueue as Queue} from '@/lib/gallery-workspace';
 import {workspaceDate} from '@/lib/workspace';
 import {Pagination} from '@/components/PageParts';
@@ -25,17 +26,98 @@ export function GalleryQueue({initial,admin=false}:{initial:Queue;admin?:boolean
  const extraTabs=[['pending_reactivation','Reactivation requests',count('pending_reactivation')],['approved','Publishing',count('approved')],['withdrawn','Withdrawn',count('withdrawn')],['unpublished','Unpublished',count('unpublished')],['removed_ban','Removed',count('removed_ban')]] as const;
  const visibleTabs=[...tabs.slice(0,-1),...extraTabs.filter(([value,,total])=>total>0||params.get('status')===value),tabs[tabs.length-1]];
  return <div aria-busy={pending}>
-  {admin&&<div className="mb-6 grid grid-cols-2 gap-3 lg:grid-cols-4">{[[Clock,count('pending_review')+count('pending_reactivation'),'Waiting for review'],[Images,count('published'),'Published photos'],[Users,initial.photographers.length,'Contributing photographers'],[Eye,initial.views30d,'Views, 30 days']].map(([I,value,label])=>{const Icon=I as typeof Eye;return <div key={label as string} className="rounded-[22px] bg-white p-4 shadow-soft sm:p-5"><Icon className="size-5 text-brand-600" aria-hidden/><p className="mt-3 font-serif text-3xl font-semibold tabular-nums">{(value as number).toLocaleString('en-GB')}</p><p className="mt-2 text-sm text-ink-500">{label as string}</p></div>;})}</div>}
-  {!admin&&initial.quota&&<div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-[22px] bg-white p-5 shadow-soft"><p className="text-sm text-ink-600"><strong className="font-semibold text-ink-900">{initial.quota.used} of {initial.quota.limit}</strong> uploads used this month. Maximum 10 MB per photo.</p><Link prefetch={false} href="/portal/contributions/upload" className={btn('primary','md','rounded-full')}><Upload className="size-4" aria-hidden/>Upload a photo</Link></div>}
+  {admin&&<div className="mb-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
+   <Stat label="Waiting for review" value={count('pending_review')+count('pending_reactivation')} icon={Clock} tone="brand"/>
+   <Stat label="Published photos" value={count('published')} icon={Images}/>
+   <Stat label="Contributing photographers" value={initial.photographers.length} icon={Users}/>
+   <Stat label="Views, 30 days" value={initial.views30d.toLocaleString('en-GB')} icon={Eye}/>
+  </div>}
+  {!admin&&all>0&&<div className="mb-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
+   <Stat label="Live in the gallery" value={count('published')} icon={Images} tone="brand"/>
+   <Stat label="In review" value={count('pending_review')+count('pending_reactivation')} icon={Clock}/>
+   <Stat label="Views, 30 days" value={initial.views30d.toLocaleString('en-GB')} icon={Eye}/>
+   {initial.quota&&<Stat label="Monthly uploads" value={initial.quota.used+' / '+initial.quota.limit} icon={Upload}/>}
+  </div>}
   <div className="mb-5 flex gap-2 overflow-x-auto pb-1" role="group" aria-label="Photograph status">{visibleTabs.map(([value,label,total])=><button key={value} type="button" aria-pressed={(params.get('status')||'all')===value} onClick={()=>change({status:value==='all'?null:value,q:query||null})} className={'inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full px-4 text-sm font-semibold '+((params.get('status')||'all')===value?'bg-brand-800 text-white':'bg-white text-ink-600 shadow-soft hover:text-brand-800')}>{label}{total!==null&&<span className="text-xs tabular-nums opacity-70">{total}</span>}</button>)}</div>
   <div className="rounded-[22px] bg-white p-4 shadow-soft"><div className="grid items-end gap-3 sm:grid-cols-2 xl:grid-cols-4"><label className="min-w-0 text-xs font-semibold text-ink-600">Search photographs<span className="relative mt-2 block"><Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-ink-400" aria-hidden/><input type="search" value={query} maxLength={200} onChange={event=>setQuery(event.target.value)} placeholder={admin?'Title, ID or photographer':'Title or ID'} className={inputCls+' pl-10'}/></span></label>
    <label className="text-xs font-semibold text-ink-600">Category<select className={inputCls+' mt-2'} value={params.get('category')||''} onChange={event=>change({category:event.target.value||null,q:query||null})}><option value="">All categories</option>{initial.categories.map(category=><option key={category.id} value={category.id}>{category.name}</option>)}</select></label>
    {admin&&<label className="text-xs font-semibold text-ink-600">Photographer<select className={inputCls+' mt-2'} value={params.get('photographer')||''} onChange={event=>change({photographer:event.target.value||null,q:query||null})}><option value="">All photographers</option>{initial.photographers.map(person=><option key={person.id} value={person.id}>{person.name}</option>)}</select></label>}
    <label className="text-xs font-semibold text-ink-600">Sort<select className={inputCls+' mt-2'} value={params.get('sort')||(admin?'oldest':'newest')} onChange={event=>change({sort:event.target.value,q:query||null})}><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select></label>
-  </div><p role="status" className="mt-4 text-sm text-ink-500">{pending?'Updating photographs…':initial.total+' '+(initial.total===1?'photograph':'photographs')}</p></div>
-  {initial.items.length===0?<div className="mt-5 rounded-[22px] bg-white px-5 py-16 text-center shadow-soft"><Camera className="mx-auto size-10 text-brand-600" aria-hidden/><h2 className="mt-4 text-lg font-semibold">No photographs {all?'match these filters':'yet'}</h2><p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-ink-600">{admin?'Photographer submissions will appear here for editorial review.':'Upload your first photograph. It stays private until editorial approval and publication.'}</p>{all>0&&<button type="button" className={btn('secondary','md','mt-5 rounded-full')} onClick={()=>{setQuery('');startTransition(()=>router.replace(pathname));}}>Clear filters</button>}</div>:
-   <div className={admin?'mt-5 overflow-hidden rounded-[22px] bg-white shadow-soft':'mt-5 grid gap-5 sm:grid-cols-2 xl:grid-cols-3'}>{initial.items.map(photo=>admin?<article key={photo.id} className="grid gap-3 border-b border-line p-4 last:border-0 sm:grid-cols-[100px_minmax(0,1fr)_160px] sm:items-center sm:gap-5 sm:p-5"><Link href={href(photo.id)} tabIndex={-1} aria-hidden className="relative block aspect-[3/2] w-24 overflow-hidden rounded-xl bg-canvas"><img src={'/api/v1/admin/gallery/'+photo.id+'/preview'} alt="" className="h-full w-full object-cover" loading="lazy"/></Link><div><p className="text-xs tabular-nums text-ink-500">{photo.reference}</p><h2 className="mt-1"><Link href={href(photo.id)} className="text-[15px] font-semibold leading-snug hover:text-brand-700">{photo.title}</Link></h2><p className="mt-2 text-xs text-ink-500">{initial.categories.find(category=>category.id===photo.categoryId)?.name||'Category unavailable'} · {workspaceDate(photo.createdAt)}</p></div><div className="space-y-2"><GalleryStatus status={photo.status} active={photo.active} deleted={!!photo.deletedAt}/>{photo.lastError&&<p className="text-xs text-danger-700">Publication needs attention</p>}<Link href={href(photo.id)} className="flex min-h-11 items-center text-sm font-semibold text-brand-800">{photo.status==='pending_review'?'Review photograph':'View details'} →</Link></div></article>:
-    <article key={photo.id} className="flex flex-col overflow-hidden rounded-[22px] bg-white shadow-soft"><Link href={href(photo.id)} className="relative block aspect-[3/2] bg-canvas" aria-label={photo.title}><img src={'/api/v1/me/photos/'+photo.id+'/preview'} alt="" className="h-full w-full object-cover" loading="lazy"/><span className="absolute left-3 top-3"><GalleryStatus status={photo.status} active={photo.active} deleted={!!photo.deletedAt}/></span></Link><div className="flex flex-1 flex-col p-4"><p className="font-mono text-xs text-ink-500">{photo.reference}</p><h2 className="mt-2"><Link href={href(photo.id)} className="text-[15px] font-semibold leading-snug hover:text-brand-700">{photo.title}</Link></h2><div className="mt-auto flex flex-wrap items-center gap-3 pt-4 text-xs text-ink-500"><span>{workspaceDate(photo.createdAt)}</span>{photo.status==='published'&&<><span className="inline-flex items-center gap-1"><Eye className="size-3.5" aria-hidden/>{photo.views}</span><span className="inline-flex items-center gap-1"><Download className="size-3.5" aria-hidden/>{photo.downloads}</span></>}<Link href={href(photo.id)} className="ml-auto inline-flex min-h-11 items-center font-semibold text-brand-800">View details →</Link></div></div></article>)}</div>}
+  </div>{admin&&<details className="mt-4 border-t border-line pt-2" open={params.has('from')||params.has('to')||undefined}>
+   <summary className="cursor-pointer py-2 font-semibold">Created date (PKT)</summary>
+   <div className="grid gap-3 sm:grid-cols-2">
+    <label className="text-xs font-semibold text-ink-600">From<input type="date" className={inputCls+' mt-2'} value={params.get('from')||''} max={params.get('to')||undefined} onChange={event=>change({from:event.target.value||null,q:query||null})}/></label>
+    <label className="text-xs font-semibold text-ink-600">To<input type="date" className={inputCls+' mt-2'} value={params.get('to')||''} min={params.get('from')||undefined} onChange={event=>change({to:event.target.value||null,q:query||null})}/></label>
+   </div>
+  </details>}<p role="status" className="mt-4 text-sm text-ink-500">{pending?'Updating photographs…':initial.total+' '+(initial.total===1?'photograph':'photographs')}</p></div>
+  {initial.items.length===0?<div className="mt-5 rounded-[22px] bg-white shadow-soft"><Empty icon={Camera}
+   title={params.has('q')||params.has('category')||all>0?'No photographs match these filters':'No photographs yet'}
+   desc={admin?'Photographer submissions will appear here for editorial review.':'Every photograph stays private until editorial approval and publication.'}
+   action={all>0||params.has('q')||params.has('category')||params.has('status')?<button type="button" className={btn('secondary','md','rounded-full')} onClick={()=>{setQuery('');startTransition(()=>router.replace(pathname));}}>Clear filters</button>:!admin?<Link prefetch={false} href="/portal/contributions/upload" className={btn('primary','lg','rounded-full')}><Upload className="size-4" aria-hidden />Upload a photo</Link>:undefined}/></div>:
+   admin?<AdminGalleryRows data={initial}/>:
+   <div className="mt-5 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">{initial.items.map(photo=>
+    <article key={photo.id} className="flex flex-col overflow-hidden rounded-[22px] bg-white shadow-soft">
+     <Link prefetch={false} href={href(photo.id)} className="relative block aspect-[3/2] bg-brand-950" aria-label={photo.title}>
+      <img src={'/api/v1/me/photos/'+photo.id+'/preview'} alt="" className="h-full w-full object-cover" loading="lazy"/>
+      <span className="absolute left-3 top-3"><GalleryStatus status={photo.status} active={photo.active} deleted={!!photo.deletedAt}/></span>
+     </Link>
+     <div className="flex flex-1 flex-col p-4">
+      <p className="font-mono text-xs text-ink-600">{photo.reference} · {initial.categories.find(category=>category.id===photo.categoryId)?.name||'Category unavailable'}</p>
+      <h2 className="mt-1"><Link prefetch={false} href={href(photo.id)} className="text-[15.5px] font-semibold leading-snug hover:text-brand-700 wrap-anywhere">{photo.title}</Link></h2>
+      <div className="mt-auto flex flex-wrap items-center gap-3 pt-4 text-[13px] text-ink-600">
+       <span>{workspaceDate(photo.createdAt)}</span>
+       {photo.status==='published'&&<><span className="inline-flex items-center gap-1 tabular-nums"><Eye className="size-3.5" aria-hidden/>{photo.views.toLocaleString('en-GB')}<span className="sr-only"> views</span></span><span className="inline-flex items-center gap-1 tabular-nums"><Download className="size-3.5" aria-hidden/>{photo.downloads.toLocaleString('en-GB')}<span className="sr-only"> downloads</span></span></>}
+       <span className="ml-auto inline-flex flex-wrap items-center gap-2">
+        {!photo.deletedAt&&['draft','changes_requested'].includes(photo.status)&&<Link prefetch={false} href={'/portal/contributions/upload?edit='+photo.id} className={btn('primary','sm','min-h-11 rounded-full')}><Pencil className="size-3.5" aria-hidden />Edit<span className="sr-only"> {photo.title}</span></Link>}
+        <Link prefetch={false} href={href(photo.id)} className="inline-flex min-h-11 items-center font-semibold text-brand-800 hover:underline">View details<span className="sr-only"> for {photo.title}</span> →</Link>
+       </span>
+      </div>
+     </div>
+    </article>)}</div>}
   <Pagination page={initial.page} pageCount={initial.pageCount} hrefFor={pageHref}/>
+  {!admin&&initial.quota&&<div className="mt-6"><Note icon={Info} title={'Upload rules: JPEG, PNG or WebP, up to '+(initial.quota.maxBytes/1048576)+' MB'}>
+   One photo at a time. The long side must be 1,200 to 8,000 px and the short side at least 800 px. Your allowance is {initial.quota.limit} uploads a month. PSF adds the credit strip after approval.
+  </Note></div>}
+
  </div>;
+}
+
+
+function AdminGalleryRows({data}:{data:Queue}){
+ const category=(id:string)=>data.categories.find(entry=>entry.id===id)?.name||'Category unavailable';
+ return <div className="mt-5 overflow-hidden rounded-[22px] bg-white shadow-soft">
+  <div className="relative hidden overflow-x-auto md:block" tabIndex={0} role="region" aria-label="Gallery photographs">
+   <table className="min-w-[680px] w-full text-left text-[14px]">
+    <thead className="bg-canvas text-[12.5px] text-ink-600"><tr>{['Photo','Photographer','Category','Created (PKT)','Status','Actions'].map(label=><th key={label} scope="col" className="px-4 py-3 font-semibold">{label}</th>)}</tr></thead>
+    <tbody className="divide-y divide-line">{data.items.map(photo=><tr key={photo.id}>
+     <th scope="row" className="px-4 py-3 font-normal"><AdminPhotoTitle photo={photo}/></th>
+     <td className="px-4 py-3">{photo.ownerName?<Person i={photo.ownerName.trim().split(/\s+/).slice(0,2).map(word=>word[0]).join('')} name={photo.ownerName}/>:<span className="text-ink-500">—</span>}</td>
+     <td className="px-4 py-3"><Tag>{category(photo.categoryId)}</Tag></td>
+     <td className="px-4 py-3"><time dateTime={photo.createdAt}>{workspaceDate(photo.createdAt)}</time></td>
+     <td className="px-4 py-3"><GalleryStatus status={photo.status} active={photo.active} deleted={!!photo.deletedAt}/>{photo.lastError&&<p className="mt-1 text-xs text-danger-700">Publication needs attention</p>}</td>
+     <td className="px-4 py-3"><GalleryReviewLink photo={photo}/></td>
+    </tr>)}</tbody>
+   </table>
+  </div>
+  <ul className="divide-y divide-line md:hidden" aria-label="Gallery photographs">{data.items.map(photo=><li key={photo.id} className="px-4 py-3">
+   <AdminPhotoTitle photo={photo}/>
+   <div className="mt-2 flex flex-wrap items-center gap-2 text-[12.5px] text-ink-600">
+    <GalleryStatus status={photo.status} active={photo.active} deleted={!!photo.deletedAt}/><Tag>{category(photo.categoryId)}</Tag>
+    {photo.ownerName&&<span>{photo.ownerName}</span>}<time dateTime={photo.createdAt}>{workspaceDate(photo.createdAt)}</time>
+   </div>
+   {photo.lastError&&<p className="mt-1 text-xs text-danger-700">Publication needs attention</p>}
+   <div className="mt-2"><GalleryReviewLink photo={photo}/></div>
+  </li>)}</ul>
+ </div>;
+}
+
+function AdminPhotoTitle({photo}:{photo:Queue['items'][number]}){
+ return <Link prefetch={false} href={'/admin/gallery/'+photo.id} className="flex items-center gap-3 rounded-xl hover:text-brand-700">
+  <span className="block aspect-[3/2] w-20 shrink-0 overflow-hidden rounded-xl bg-brand-950 md:w-24"><img src={'/api/v1/admin/gallery/'+photo.id+'/preview'} alt="" className="h-full w-full object-cover" loading="lazy"/></span>
+  <span className="min-w-0"><span className="block text-[14.5px] leading-snug font-semibold wrap-anywhere">{photo.title}</span><span className="block font-mono text-[12px] text-ink-500">{photo.reference}</span></span>
+ </Link>;
+}
+function GalleryReviewLink({photo}:{photo:Queue['items'][number]}){
+ const review=['pending_review','pending_reactivation'].includes(photo.status)&&!photo.deletedAt;
+ return <Link prefetch={false} href={'/admin/gallery/'+photo.id} className={btn(review?'primary':'secondary','sm','rounded-full')}>{review?'Review':'View details'}<span className="sr-only"> {photo.title}</span></Link>;
 }

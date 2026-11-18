@@ -7,21 +7,30 @@ import {ApplicationFields,ApplicationSocialLinks,ApplicationDeclarations} from '
 import {PrivateFileList} from '@/components/workspace/PrivateFileField';
 import {StatusBadge} from '@/components/workspace/StatusBadge';
 import {workspaceDate} from '@/lib/workspace';
+import type {ReactNode} from 'react';
 export function applicationExpertise(topics:Topic[],values:string[]){const names=new Map(topics.flatMap(topic=>[[topic.slug,topic.name],...topic.subtopics.map(sub=>[topic.slug+'/'+sub.slug,topic.name+' / '+sub.name])] as [string,string][]));return values.map(value=>names.get(value)||value.split('/').map(part=>part.replaceAll('-',' ').replace(/^./,letter=>letter.toUpperCase())).join(' / '));}
 export function ApplicationRecordHeader({item,user,topics,photo,showStatus=true,mayEdit=true,currentTrack=null,profileMode=false}:{item:Record;user:ApplicationView['user']|null;topics:Topic[];photo?:ProfilePhoto|null;showStatus?:boolean;mayEdit?:boolean;currentTrack?:ContributorTrack|null;profileMode?:boolean}){
  const name=[item.profile.firstName,item.profile.lastName].filter(Boolean).join(' ')||user?.name,label=CONTRIBUTOR_NAMES[item.track];
  const email=user&&<span className="application-record-email">{user.email}</span>,verification=user?.emailVerified!==undefined&&<span className={'application-verification'+(profileMode?' application-verification-badge':'')} data-verified={user.emailVerified}>{user.emailVerified?'Email verified':'Email not verified'}</span>;
+ const facts:[string,ReactNode][]=[
+  ['Reference',<span className="font-mono wrap-anywhere">{item.id}{item.attempt>0&&<> · Attempt {item.attempt}</>}</span>],
+  ['Track',label],
+  ['Submitted',item.submittedAt?<time dateTime={item.submittedAt}>{workspaceDate(item.submittedAt)}</time>:'Not submitted'],
+  ['Email',<>{email}{verification&&<span className="block">{verification}</span>}</>],
+  ['Name',<span className="flex flex-wrap items-center gap-2">{photo&&<img className="size-8 rounded-full object-cover" src={photo.url} alt={photo.alt} width={32} height={32}/>}<span>{name}</span></span>],
+  ...(currentTrack?[['Current role',CONTRIBUTOR_NAMES[currentTrack]]] as [string,string][]:[]),
+ ];
  return <>
   {showStatus&&<p className="application-status-banner" role="status" data-status={item.status}>{item.status==='pending'?'Your application is under review.':item.status==='info_requested'?'The application team needs more information. Read and reply below.':item.status==='returned'?'Your application needs changes.':item.status==='withdrawn'?mayEdit?'Your application has been withdrawn. You can edit it before resubmitting.':'Your application has been withdrawn.':item.status==='approved'?'Your application has been approved.':item.status==='temporarily_rejected'?'This application has not been accepted. Read the feedback and reapplication date below.':item.status==='permanently_rejected'?'This application has not been accepted and cannot be resubmitted.':'Your application is a saved draft.'}</p>}
   {profileMode&&<h2 className="application-track-heading">{label} application</h2>}
   <section className="workspace-panel application-panel application-record-card">
-   <div className="application-record-title"><h2>{profileMode?'Your profile':label+' application'}</h2><StatusBadge status={item.status}/></div>
-   <p className="application-reference">Application reference: <span>{item.id}</span>{item.attempt>0&&<> · Attempt {item.attempt}</>}</p>
-   {item.submittedAt&&<p className="application-record-date">Submitted <time dateTime={item.submittedAt}>{workspaceDate(item.submittedAt)}</time></p>}
-   <div className="application-record-person">
-    {photo?<img src={photo.url} alt={photo.alt} width={64} height={64}/>:profileMode?<span className="application-person-initials" aria-hidden>{name?.trim().split(/\s+/).map(part=>[...part][0]).slice(0,2).join('').toUpperCase()||'PSF'}</span>:null}
-    <div>{profileMode?<><strong>{name}</strong><div className="application-record-contact">{email}{verification}</div></>:<><div className="application-record-contact"><strong>{name}</strong>{email}</div>{verification}</>}{currentTrack&&<span className="application-current-track">Current role: {CONTRIBUTOR_NAMES[currentTrack]}</span>}</div>
-   </div>
+   {profileMode&&<div className="application-record-title"><h2>Your profile</h2><StatusBadge status={item.status}/></div>}
+   {profileMode&&<><p className="application-reference">Application reference: <span>{item.id}</span>{item.attempt>0&&<> · Attempt {item.attempt}</>}</p>
+    {item.submittedAt&&<p className="application-record-date">Submitted <time dateTime={item.submittedAt}>{workspaceDate(item.submittedAt)}</time></p>}</>}
+   {profileMode?<div className="application-record-person">
+    {photo?<img src={photo.url} alt={photo.alt} width={64} height={64}/>:<span className="application-person-initials" aria-hidden>{name?.trim().split(/\s+/).map(part=>[...part][0]).slice(0,2).join('').toUpperCase()||'PSF'}</span>}
+    <div><strong>{name}</strong><div className="application-record-contact">{email}{verification}</div>{currentTrack&&<span className="application-current-track">Current role: {CONTRIBUTOR_NAMES[currentTrack]}</span>}</div>
+   </div>:<dl className="grid grid-cols-2 gap-3" aria-label="Application details">{facts.map(([key,value])=><div key={key} className="min-w-0 rounded-2xl bg-canvas p-3 sm:p-4"><dt className="text-[13px] text-ink-600">{key}</dt><dd className="mt-0.5 text-[15px] font-semibold wrap-anywhere">{value}</dd></div>)}</dl>}
    {(item.profile.designation||item.profile.institution)&&<p>{[item.profile.designation,item.profile.institution].filter(Boolean).join(' · ')}</p>}
    {item.track!=='photographer'&&<p className="application-record-expertise">Expertise: {applicationExpertise(topics,Array.isArray(item.profile.expertise)?item.profile.expertise:[]).join(' · ')||'Not supplied'}</p>}
   </section>

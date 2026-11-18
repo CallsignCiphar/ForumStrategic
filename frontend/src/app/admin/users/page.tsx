@@ -1,4 +1,7 @@
 import Link from 'next/link';
+import { UserPlus } from 'lucide-react';
+import { PageHead } from '@/components/workspace/WorkspaceKit';
+import { btn } from '@/components/ui';
 import {TableSelection,TableRowSelect,TableSelectAll} from '@/components/workspace/TableSelection';
 import {TableFilters,TableViewFields} from '@/components/workspace/TableFilters';
 import {TableViewControls} from '@/components/workspace/TableViewControls';
@@ -14,7 +17,7 @@ import {StatusBadge} from '@/components/workspace/StatusBadge';
 import {UserActionsMenu} from '@/components/workspace/UserActionsMenu';
 type User={deletedAt:string|null;id:string;name:string;email:string;status:string;displayStatus:string;invited:boolean;roles:string[];platformRoles:{id:string;name:string;rank:number;color?:string}[];createdAt:string;lastActiveAt:string|null;mfaEnabled:boolean;institution:string|null;designation:string|null;published:number;pending:number;statusChangedAt:string|null;statusReason:string|null;statusChangedByName:string|null;banRemovedCount:number;signupCountry?:string;photoUrl:string|null;isPublic:boolean;programme:string|null;graduationStatus:string|null;graduationYear:number|null;orcid:string|null;reviewWorkload?:{open:number;completed:number;overdue:number;average_days:number|null}};
 type Result={users:User[];roleOptions:{key:string;name:string}[];countries?:string[];total:number;page:number;pageCount:number};
-const views=[['All users',''],['Article Writers','role=article_writer'],['Research Writers','role=research_writer'],['Approvers','role=approver'],['Experts','role=expert'],['Photographers','role=photographer'],['Staff and admins','access=staff'],['Invited','status=invited'],['Deactivated','status=deactivated'],['Deleted','status=deleted'],['Banned','status=banned'],['Permanently rejected','status=permanently_rejected']];
+const views=[['All',''],['Article Writers','role=article_writer'],['Research Writers','role=research_writer'],['Approvers','role=approver'],['Experts','role=expert'],['Photographers','role=photographer'],['Staff and admins','access=staff'],['Invited','status=invited'],['Deactivated','status=deactivated'],['Deleted','status=deleted'],['Banned','status=banned'],['Permanently rejected','status=permanently_rejected']];
 const region=new Intl.DisplayNames(['en'],{type:'region'});
 function UserDate({value}:{value:string|null}){if(!value)return <>—</>;const [day,...clock]=workspaceDate(value).split(', ');return <time className="user-directory-date" dateTime={value}><span>{day}</span>{' '}<span>{clock.join(', ')}</span></time>;}
 export default async function Page({searchParams}:{searchParams:Promise<Record<string,string|string[]|undefined>>}){
@@ -26,8 +29,13 @@ export default async function Page({searchParams}:{searchParams:Promise<Record<s
  const rank=accountRank(actor),canIp=actor.permissions.includes('users.view_ip'),canReviews=actor.permissions.includes('research.assign')&&!actor.permissions.includes('research.review');
  const columns=[['user','User'],['roles','Roles'],['status','Status'],['institution','Institution / designation'],['published','Published'],['pending','Pending'],['joined','Joined'],['active','Last active'],...canIp?[['country','Signup country']]:[],...canReviews?[['reviews','Reviewer workload']]:[],['public','Public profile'],['education','Research education / ORCID'],['decision','Account decision'],['action','Actions']];
  return <>
-  <div className="workspace-heading"><div><h1>{selectedView?.[0]||'Users'}</h1><p>Accounts, contributor roles and access to PSF.</p></div>{actor.permissions.includes('users.create')&&<Link className="btn btn-primary" href="/admin/users/new">Invite user</Link>}</div>
-  <nav className="workspace-user-views" aria-label="User views">{views.map(([name,query])=><Link key={name} href={'/admin/users'+(query?'?'+query:'')} aria-current={query===selectedView?.[1]?'page':undefined}>{name}</Link>)}</nav>
+  <PageHead title={selectedView?.[1]?selectedView[0]:'Users'} desc="Writers, approvers, experts and staff" actions={
+   actor.permissions.includes('users.create')&&<Link className={btn('primary','md','rounded-full')} href="/admin/users/new"><UserPlus className="size-4" aria-hidden/>Invite user</Link>
+  }/>
+  <nav className="mb-5 flex flex-wrap gap-2" aria-label="User views">{views.map(([name,query])=><Link key={name} href={'/admin/users'+(query?'?'+query:'')}
+   className={btn(query===selectedView?.[1]?'primary':'secondary','md','rounded-full')} aria-current={query===selectedView?.[1]?'page':undefined}>{name}
+   {query===selectedView?.[1]&&<span className="rounded-full bg-white/15 px-2 text-[12px] tabular-nums">{data.total}</span>}
+  </Link>)}</nav>
 
   <TableViewControls module="users" query={filters.toString()} permissions={actor.permissions} filters={<TableFilters module="users" query={filters.toString()}><form className="user-filter-form">
    <TableViewFields query={filters.toString()}/>{value('access')==='staff'&&<input type="hidden" name="access" value="staff"/>}

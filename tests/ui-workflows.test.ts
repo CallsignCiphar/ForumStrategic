@@ -1,3 +1,5 @@
+import type { SearchOverlay } from "../backend/contracts/src/index.ts";
+import { searchRows, searchResultsHref } from "../frontend/src/lib/source-search.ts";
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { flushChanges, localDateTime, type QueueRefs } from '../cms/src/lib/save-queue';
@@ -213,4 +215,22 @@ test('workspace calendar headings ignore ICU punctuation and use the supplied sn
  assert.equal(workspaceFullDate(new Date('2024-02-29T18:59:00Z')),'Thursday, 29 February 2024');
  assert.equal(workspaceFullDate('2024-09-01T00:00:00Z'),'Sunday, 1 September 2024');
  assert.equal(workspaceFullDate(null),'—');
+});
+
+const publications: SearchOverlay["groups"] = (["article", "report", "research", "newsroom", "author", "topic"] as const).map((kind) => ({
+  kind, label: kind, total: 1, items: [{ key: kind, title: kind, description: "PSF Desk", href: "/" + kind, label: "PSF" }],
+}));
+
+test("the prototype tabs show the corresponding real API records", () => {
+  assert.deepEqual(searchRows(publications, [{ title: "Wings", slug: "wings", location: "Pakistan" }], "all", false).map((row) => row.kind), ["articles", "reports", "newsroom", "gallery", "authors", "topics"]);
+  assert.deepEqual(searchRows(publications.filter(group => group.kind === "author" || group.kind === "topic"), [], "all", true).map(row => row.href), ["/author", "/topic"]);
+  assert.deepEqual(searchRows(publications, [], "research", false), []);
+  assert.deepEqual(searchRows(publications, [], "research", true).map((row) => row.kind), ["research"]);
+  assert.deepEqual(searchRows(publications, [], "reports", true).map((row) => row.title), ["report"]);
+});
+
+test("the source footer keeps scope and query on an existing results route", () => {
+  assert.equal(searchResultsHref("defence & diplomacy", "articles"), "/search?q=defence+%26+diplomacy&kind=article");
+  assert.equal(searchResultsHref("defence", "all"), "/search?q=defence");
+  assert.equal(searchResultsHref("air", "gallery"), "/gallery?q=air");
 });

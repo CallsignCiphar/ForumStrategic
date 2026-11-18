@@ -13,7 +13,7 @@ type Submission=typeof schema.submissions.$inferSelect;
 const day=86400000;
 
 export async function reviewerStillEligible(tx:Tx,a:Assignment,s:Submission){
- return eligibleResearchReviewer(tx,a.reviewerId,s,a.version);
+ return eligibleResearchReviewer(tx,a.reviewerId,s,a.version,a.slot);
 }
 export async function queueReviewReminder(tx:Tx,req:Request,a:Assignment,s:Submission,actor:AuthUser|null,now=new Date(),key?:string){
  if(a.version!==s.currentVersion||!["submitted","desk_review","in_review"].includes(s.status)||!["invited","accepted"].includes(a.status))throw conflict("This assignment is no longer open.");

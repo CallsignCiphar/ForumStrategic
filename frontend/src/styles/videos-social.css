@@ -18,3 +18,35 @@
 /* Supplied video composition: a responsive featured card and unfiltered catalogue. */
 .video-card h3{font:600 16px/1.5 var(--sans);margin-bottom:4px}.video-card-copy{padding-top:12px}.video-card h3 button{min-height:44px}.video-card h3 button:hover{color:var(--green-700)}.video-open{border-radius:16px;box-shadow:var(--shadow-sm)}.video-grid{gap:24px}.video-spotlight{margin-bottom:48px}.video-feature-button{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:0;width:100%;padding:0;border:0;border-radius:28px;overflow:hidden;background:var(--green-900);color:white;text-align:left;cursor:pointer;box-shadow:var(--shadow-lg)}.video-feature-button>.video-thumbnail{height:100%;min-height:260px}.video-feature-button .video-play{width:80px;height:80px}.video-feature-button .video-play svg{width:32px;height:32px}.video-feature-copy{padding:32px;display:flex;flex-direction:column;justify-content:center;gap:16px;min-width:0}.video-feature-title{font:600 30px/1.2 var(--serif);overflow-wrap:anywhere}.video-feature-description{font:16px/1.6 var(--sans);color:rgba(255,255,255,.8)}.video-feature-meta{font:13px/1.5 var(--sans);color:rgba(255,255,255,.7)}.video-feature-copy .eyebrow{color:var(--mint-300,#9ae9b0);margin:0}.video-feature-button:hover .video-feature-title{text-decoration:underline;text-underline-offset:4px}.video-empty{border:0;border-radius:24px;box-shadow:var(--shadow-sm)}.video-dialog .video-player{min-height:0;border-radius:16px;overflow:hidden}.video-dialog .consent-placeholder{border-radius:16px}.video-spotlight .video-thumbnail img{object-fit:cover}
 @media(max-width:1023px){.video-feature-button{grid-template-columns:minmax(0,1fr)}.video-feature-button>.video-thumbnail{aspect-ratio:16/9;min-height:0}.video-feature-copy{padding:24px}}@media(min-width:640px) and (max-width:1023px){.video-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:639px){.video-feature-title{font-size:26px}.video-feature-copy{padding:24px}.video-spotlight{margin-bottom:40px}.video-feature-button .video-play{width:64px;height:64px}.video-dialog .consent-placeholder{min-height:180px}.video-grid{grid-template-columns:minmax(0,1fr)}}
+/* Source video tiles share one accessible player trigger across the thumbnail and title. */
+.videos-body { padding-block: 32px 0; }
+#video-list-title { font-size: 26px; margin-bottom: 20px; }
+.video-card-trigger { display: block; width: 100%; border-radius: 16px; text-align: left; cursor: pointer; }
+.video-card-trigger .video-thumbnail { border-radius: 16px; box-shadow: var(--shadow-soft); }
+.video-thumbnail img { transition: transform 500ms; }
+.video-play { width: 56px; height: 56px; border: 0; color: var(--color-brand-800); background: rgb(255 255 255 / .95); box-shadow: var(--shadow-lift); transition: transform 200ms; }
+.video-play svg { transform: translateX(2px); }
+.video-card-trigger:hover .video-play, .video-feature-button:hover .video-play { transform: scale(1.1); }
+.video-card-trigger:hover img, .video-feature-button:hover img { transform: scale(1.05); }
+.video-card-title { display: block; margin-top: 12px; font-size: 16px; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+.video-card-trigger:hover .video-card-title { color: var(--color-brand-700); }
+.video-card-trigger .video-meta { gap: 6px; align-items: center; margin-top: 4px; }
+.video-feature-button .video-play { background: white; box-shadow: var(--shadow-pop); }
+.video-feature-button > .video-thumbnail { min-height: 0; }
+.video-feature-copy { gap: 12px; }
+.video-feature-meta { margin-top: 8px; }
+.video-player-dialog .workspace-modal-header { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+.video-player-dialog::backdrop { background: rgb(17 26 21 / .8); }
+.video-player-dialog .workspace-modal-inner { position: relative; }
+.video-player-dialog .video-dialog { padding-top: 64px; }
+.video-player-dialog .video-player-dismiss { position: absolute; z-index: 1; right: 16px; top: 10px; width: 44px; height: 44px; border-radius: 50%; background: var(--color-brand-50); color: var(--color-brand-900); display: grid; place-items: center; cursor: pointer; }
+.video-player-dialog .video-player-title { margin-top: 16px; font-size: 18px; font-weight: 600; }
+@media (min-width: 640px) {
+  .videos-body { padding-top: 40px; }
+}
+@media (max-width: 639px) {
+  .video-feature-button .video-play { width: 80px; height: 80px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .video-thumbnail img, .video-play { transition: none; }
+}

@@ -112,6 +112,12 @@ await req('/submissions',404,author,{type:'Research paper',title:marker,areaTopi
  await req('/submissions/'+complete.id+'/actions',200,editor,{action:'claim'});
  const fullAssignments=[];for(const [reviewer,slot]of [[academic,'academic'],[psf,'psf']] as const){const assignment=(await req('/submissions/'+complete.id+'/reviewers',201,editor,{reviewerId:reviewer.id,slot})).assignment;fullAssignments.push({assignment,reviewer});await req('/reviews/'+assignment.id,200,reviewer,{action:'accept',declaration:true});}
  await req('/submissions/'+complete.id+'/actions',200,editor,{action:'send_to_review',screening:{inScope:true,formatting:true,references:true,wordCount:true}});
+ for(const {assignment,reviewer} of fullAssignments){
+  const reminderPath='/submissions/'+complete.id+'/reviewers/'+assignment.id+'/remind';
+  await req(reminderPath,200,editor,{});
+  await req(reminderPath,409,editor,{});
+  assert.equal((await req('/reviews/'+assignment.id,200,reviewer)).review.status,'accepted');checks++;
+ }
  for(const {assignment,reviewer}of fullAssignments){const response=await req('/reviews/'+assignment.id,200,reviewer);assert.ok(response.submission.files.some((file:any)=>file.id===fullManuscript));assert.ok(response.submission.files.some((file:any)=>file.id===supplement));assert.ok(!JSON.stringify(response.submission.files).includes(imageEthics));checks+=3;await req('/reviews/'+assignment.id,200,reviewer,{action:'submit',draftRevision:response.review.draftRevision,scores:score,recommendation:reviewer.id===academic.id?'minor_revisions':'accept',commentsToAuthor:'Please document how the evidence selection criteria influence the interpretation and discuss the limits of comparing observations from different contexts.',commentsToEditor:'PRIVATE EDITORIAL NOTE '+reviewer.id,declaration:true});}
  working=(await req('/submissions/'+complete.id,200,author)).submission;assert.equal(working.status,'revisions_requested');checks++;
  const responsePdf=await scanned('research_response',author);

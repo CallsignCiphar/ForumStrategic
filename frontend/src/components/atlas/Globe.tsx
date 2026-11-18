@@ -4,7 +4,7 @@ import {globeFrame} from "./globe-layout";
 import {globeBasis} from "./globe-basis";
 import { geoDistance, geoGraticule10, geoInterpolate, geoOrthographic, geoPath } from "d3-geo";
 import {Minus,Pause,Play,Plus,RotateCcw} from "lucide-react";
-import { forwardRef, useCallback, useEffect, useId, useImperativeHandle, useMemo, useRef, useState } from "react";
+import { forwardRef, useCallback, useEffect, useId, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState } from "react";
 import {globeStatusColors,groupGlobeStatuses,globeStatusLabels,type GlobePlace} from "@/lib/coverage";
 import type {GlobeStatusEntry} from "@psf/contracts";
 import type { GlobeShapes,GlobeBoundaries } from "@/lib/world-map";
@@ -81,7 +81,7 @@ export const Globe = forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
   const statusGroups=useMemo(()=>groupGlobeStatuses(statusEntries),[statusEntries]);
   const wrap = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
-  const [size, setSize] = useState({ w: 900, h: 600 });
+  const [size, setSize] = useState({ w: 1, h: 1 });
   const [cam, setCam] = useState<Cam>(initial);
   const [spin, setSpin] = useState(true);
   const spinRef=useRef(true),hovered=useRef(false),focused=useRef(false);
@@ -108,9 +108,14 @@ export const Globe = forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
   );
 
   /* size */
-  useEffect(() => {
+  useLayoutEffect(() => {
     const el = wrap.current;
     if (!el) return;
+    const resize = (w: number, h: number) => {
+      // List view hides the globe without resetting its camera or its measured frame.
+      if(w>0&&h>0)setSize(previous=>previous.w===w&&previous.h===h?previous:{w,h});
+    };
+    resize(el.clientWidth,el.clientHeight);
     setMounted(true);
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const onMotion = () => {
@@ -124,9 +129,7 @@ export const Globe = forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
     onMotion();
     motion.addEventListener("change", onMotion);
     const ro = new ResizeObserver(([e]) => {
-      const w=Math.round(e.contentRect.width),h=Math.round(e.contentRect.height);
-      // The accessible list hides, rather than remounts, the globe. Ignore its zero-size frame.
-      if(w>0&&h>0)setSize(previous=>previous.w===w&&previous.h===h?previous:{w,h});
+      resize(Math.round(e.contentRect.width),Math.round(e.contentRect.height));
     });
     ro.observe(el);
     return () => { ro.disconnect(); motion.removeEventListener("change", onMotion); };

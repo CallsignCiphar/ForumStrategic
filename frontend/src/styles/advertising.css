@@ -16,3 +16,13 @@
 
 /* A short viewport cannot fit the campaign heading and sticky action bar. */
 @media(max-height:600px){.ad-save-bar{position:static}}
+
+
+.ad-calendar-swatch { display:block; width:20px; height:12px; border:1px solid var(--line); border-radius:4px; }
+.ad-calendar-bar[data-state=booked], .ad-calendar-swatch[data-state=booked] { background:var(--brand-700); color:white; border-color:var(--brand-700); }
+.ad-calendar-bar[data-state=scheduled], .ad-calendar-swatch[data-state=scheduled] { background:var(--info-50); color:var(--info-700); border-color:var(--info-700); }
+.ad-calendar-bar[data-state=hold], .ad-calendar-swatch[data-state=hold] { background:var(--attn-50); color:var(--attn-700); border-color:var(--attn-700); }
+@media(min-width:1280px) {
+  .ad-source-editor { grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; gap:20px; }
+  .ad-source-editor .ad-save-bar { grid-column:1/-1; }
+}

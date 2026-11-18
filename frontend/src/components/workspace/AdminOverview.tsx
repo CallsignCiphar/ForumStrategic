@@ -1,16 +1,24 @@
 "use client";
 import {useEffect,useRef,useState} from 'react';
-import {RefreshCw} from 'lucide-react';
+import clsx from 'clsx';
+import { AlarmClock, ArrowRight, CalendarClock, ClipboardList, Eye, FileClock, Globe2, GraduationCap,
+ Inbox, Images, MousePointerClick, Radio, RefreshCw, ScrollText, Star, Timer, UserMinus, UserPlus, Users, type LucideIcon } from 'lucide-react';
 import Link from 'next/link';
-import type {AdminOverview as Overview,AnalyticsSection,OverviewTraffic,OverviewExportSection} from '@psf/contracts';
+import type {AdminOverview as Overview,OverviewTraffic,OverviewExportSection} from '@psf/contracts';
 import {accountApi} from '@/lib/auth-client';
 import {workspaceDate,workspaceFullDate,STATUS_LABEL} from '@/lib/workspace';
-import {ReportChart} from './ReportChart';
+import { formatDateRange, formatShortDate } from '@/lib/format';
+import { BarList, Card, PageHead, Stat, Status } from './WorkspaceKit';
+import { AreaChart } from './WorkspaceAreaChart';
+import { OverviewChoropleth } from './OverviewChoropleth';
 import './admin-overview.css';
 const number=(n:number)=>new Intl.NumberFormat('en-GB',{maximumFractionDigits:1}).format(n);
 const day=(d=new Date())=>new Date(d.getTime()+5*3600000).toISOString().slice(0,10);
 const country=(code:string)=>code==='ZZ'?'Unknown':new Intl.DisplayNames(['en'],{type:'region'}).of(code)||code;
-const duration=(value:number)=>{const seconds=Math.max(0,Math.round(value)),hours=Math.floor(seconds/3600),minutes=Math.floor(seconds%3600/60);return (hours?String(hours).padStart(2,'0')+':':'')+String(minutes).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');};
+const duration=(value:number)=>{
+ const seconds=Math.max(0,Math.round(value)),hours=Math.floor(seconds/3600),minutes=Math.floor((seconds%3600)/60);
+ return (hours?hours+'h ':'')+minutes+'m '+String(seconds%60).padStart(2,'0')+'s';
+};
 const family=(f:string)=>f==='research'?'Research':f==='reports'?'Reports':'Articles';
 export function AdminOverview({initial,canExport=false,canViewIp=false}:{initial:Overview;canExport?:boolean;canViewIp?:boolean}){
  const [data,setData]=useState<Overview|null>(initial),[from,setFrom]=useState(initial.from),[to,setTo]=useState(initial.to),[busy,setBusy]=useState(false),[error,setError]=useState(''),[customDates,setCustomDates]=useState(false);const request=useRef<AbortController|null>(null),errorRef=useRef<HTMLParagraphElement>(null);
@@ -25,26 +33,249 @@ export function AdminOverview({initial,canExport=false,canViewIp=false}:{initial
  }
  const exports=(id:OverviewExportSection,label:string,chart=false)=>canExport?<div className="overview-exports" role="group" aria-label={label+' downloads'}>{(['csv',...(chart?['png']:[])] as ('csv'|'png')[]).map(format=><button key={format} type="button" className="btn btn-outline" aria-label={'Export '+label+' as '+format.toUpperCase()} disabled={busy||!!exporting} onClick={()=>void download(id,format)}>{exporting===id+format?'Preparing…':format.toUpperCase()}</button>)}</div>:null;
  async function load(a=from,b=to){request.current?.abort();const c=new AbortController();request.current=c;setBusy(true);setError('');try{const result=await accountApi<Overview>('/admin/overview?'+new URLSearchParams({from:a,to:b}),'GET',undefined,c.signal);if(!c.signal.aborted){setData(result);setFrom(a);setTo(b);}}catch(e){if(!c.signal.aborted){setData(null);setError((e as Error).message);}}finally{if(!c.signal.aborted)setBusy(false);}}
- const actionCard=(a:Overview['actions'][number])=><li key={a.key}><Link prefetch={false} href={a.href} data-attention={a.key==='overdue'?'danger':a.key==='featured'||a.key==='campaigns'?'warning':undefined}><strong>{number(a.count)}</strong><div className="overview-action-copy"><span>{a.label}</span>{a.oldestAt&&a.count>0&&<small>Oldest: {workspaceDate(a.oldestAt)}</small>}</div><span className="overview-action-arrow" aria-hidden>›</span></Link></li>;
+ const snapshotDate = new Date(data?.asOf || initial.asOf);
+ const snapshotDay = day(snapshotDate);
+ const presets = [[1, 'Today'], [7, '7d'], [30, 'Last 30 days']] as const;
+ const actions = <div className="flex flex-wrap items-start gap-2">
+  {initial.traffic && <form className="relative max-w-full" onSubmit={event => { event.preventDefault(); void load(); }}>
+   <div className="overview-period" role="group" aria-label="Traffic period">
+    {presets.map(([days, label]) => <button key={days} type="button" aria-pressed={data?.to === snapshotDay && data?.from === day(new Date(snapshotDate.getTime() - (days - 1) * 86400000))}
+     disabled={busy} onClick={() => { setCustomDates(false); void load(day(new Date(Date.now() - (days - 1) * 86400000)), day()); }}>{label}</button>)}
+    <button type="button" aria-expanded={customDates} aria-controls="overview-custom-dates" onClick={() => setCustomDates(value => !value)}>Custom</button>
+   </div>
+   <div id="overview-custom-dates" className="overview-custom-fields auth-form" hidden={!customDates}>
+    <label>From (PKT)<input type="date" disabled={busy} value={from} max={to || snapshotDay} min="2020-01-01" required onInput={event => setFrom(event.currentTarget.value)} onChange={event => setFrom(event.target.value)} /></label>
+    <label>To (PKT)<input type="date" disabled={busy} value={to} min={from} max={snapshotDay} required onInput={event => setTo(event.currentTarget.value)} onChange={event => setTo(event.target.value)} /></label>
+    <button className="btn btn-primary" disabled={busy}>Apply dates</button>
+    <button type="button" className="btn btn-outline" disabled={busy} onClick={()=>{
+     setCustomDates(false);
+     void load(day(new Date(Date.now()-89*86400000)),day());
+    }}>Last 90 days</button>
+    <p>Dates apply to the visitors chart and geography. Other blocks show their labelled periods.</p>
+   </div>
+  </form>}
+  <button type="button" className="btn btn-outline overview-refresh" aria-label="Refresh overview" title="Refresh overview" disabled={busy} onClick={() => void load()}>
+   <RefreshCw size={16} aria-hidden /><span className="sr-only">{busy ? 'Refreshing…' : 'Refresh overview'}</span>
+  </button>
+ </div>;
 
- const snapshotDate=new Date(data?.asOf||initial.asOf),snapshotDay=day(snapshotDate);
- const total=(key:'published'|'live'|'submitted'|'approved'|'decided')=>data?.content.reduce((n,v)=>n+v[key],0)||0;
- return <div className="admin-overview"><header className="workspace-heading"><div><h1>Overview</h1><p>{workspaceFullDate(snapshotDate)} · all times PKT</p></div><div className="overview-heading-tools">{initial.traffic&&<form className="auth-form overview-dates" onSubmit={e=>{e.preventDefault();void load();}}><div className="overview-presets" role="group" aria-label="Traffic period">{[[1,'Today'],[7,'7 days'],[30,'30 days'],[90,'90 days']].map(([n,label])=><button key={n} type="button" className="btn btn-outline" aria-pressed={data?.to===snapshotDay&&data?.from===day(new Date(snapshotDate.getTime()-(Number(n)-1)*86400000))} disabled={busy} onClick={()=>{const b=day(),a=day(new Date(Date.now()-(Number(n)-1)*86400000));void load(a,b);}}>{label}</button>)}<button type="button" className="btn btn-outline" aria-expanded={customDates} aria-controls="overview-custom-dates" onClick={()=>setCustomDates(v=>!v)}>Custom dates</button></div><div id="overview-custom-dates" className="overview-custom-fields" hidden={!customDates}><label>From (PKT)<input type="date" disabled={busy} value={from} max={to||snapshotDay} min="2020-01-01" required onInput={e=>setFrom(e.currentTarget.value)} onChange={e=>setFrom(e.target.value)}/></label><label>To (PKT)<input type="date" disabled={busy} value={to} min={from} max={snapshotDay} required onInput={e=>setTo(e.currentTarget.value)} onChange={e=>setTo(e.target.value)}/></label><button className="btn btn-primary" disabled={busy}>Apply dates</button><p>Dates apply to the visitors chart and geography. Other blocks show their labelled periods.</p></div></form>}<button className="btn btn-outline overview-refresh" aria-label="Refresh overview" title="Refresh overview" disabled={busy} onClick={()=>load()}><RefreshCw size={18} aria-hidden/><span className="sr-only">{busy?'Refreshing…':'Refresh overview'}</span></button></div></header>
+ const traffic = data?.traffic;
+ const publishing = data && (data.content.length > 0 || data.contributors !== null);
 
- {error&&<section className="workspace-panel"><p role="alert" tabIndex={-1} ref={errorRef} className="auth-error">{error}</p><button className="btn btn-outline" onClick={()=>load()}>Try again</button></section>}
- {exportError&&<p ref={exportFeedback} role="alert" tabIndex={-1} className="auth-error overview-export-feedback">{exportError}</p>}
- {data&&<div aria-busy={busy}><p className="overview-updated">Updated {workspaceDate(data.asOf)}</p><section className="overview-actions"><h2>Action centre</h2>{data.actions.length?<ul role="list">{data.actions.map(actionCard)}</ul>:<div className="workspace-empty"><p>No editorial queues are included in your current permissions.</p><Link href="/admin/account">Open your account</Link></div>}</section>
- {data.traffic&&<><dl className="overview-kpis">{([['visitors','Visitors'],['views','Page views'],['reads','Reads'],['averageTime','Avg. time on page']] as const).map(([key,label])=>{const value=data.traffic!.today[key],previous=data.traffic!.previous[key];return <div key={key}><dt>{label} · Today</dt><dd>{key==='averageTime'?duration(value):number(value)}<small>{previous?`${value>=previous?'+':'−'}${key==='averageTime'?duration(Math.abs(value-previous)):number(Math.abs((value-previous)/previous*100))+'%'} vs same time last week`:'No previous baseline'}</small></dd></div>;})}</dl><div className="overview-two-columns overview-traffic-columns"><TrafficChart traffic={data.traffic} exports={exports('traffic','Visitors and page views',true)}/><Heatmap hours={data.traffic.hours} exports={exports('heatmap','Visitors by hour and day',true)}/></div><Geography traffic={data.traffic} exports={exports}/></>}
- {(data.content.length>0||data.contributors!==null)&&<section className="overview-content" aria-label="Publication activity"><dl className="overview-kpis">{data.content.length>0&&<><div><dt>Published this month</dt><dd>{number(total('published'))}<small>{data.content.map(c=>family(c.family)+' '+number(c.published)).join(' · ')}</small></dd></div><div><dt>Total live items</dt><dd>{number(total('live'))}<small>Submissions this month: {number(total('submitted'))}</small></dd></div></>}{data.contributors!==null&&<div><dt>Active contributors</dt><dd>{number(data.contributors)}<small>Signed in or submitted this calendar month · PKT</small></dd></div>}{data.content.length>0&&<div><dt>Approval rate</dt><dd>{total('decided')?number(total('approved')/total('decided')*100)+'%':'—'}<small>{total('decided')?`${number(total('approved'))} approved / ${number(total('decided'))} final decisions`:'No final decisions yet'} · submissions from this calendar month</small></dd></div>}</dl><p className="overview-source">Publication totals cover the sections available to your role. Dates use PKT.</p></section>}
- <div className="overview-two-columns overview-list-columns">{data.traffic&&<section className="workspace-panel overview-panel"><div className="overview-panel-heading"><h2>Top content</h2><div className="overview-panel-tools"><Link href="/admin/analytics">Analytics</Link>{exports('top-content','Top content')}</div></div><p>Last 7 PKT days · measured reads</p>{data.traffic.top.length?<div className="workspace-table-wrap" tabIndex={0} role="region" aria-label="Top content"><table className="workspace-table"><thead><tr><th>Title and author</th><th>Type</th><th>Reads</th></tr></thead><tbody>{data.traffic.top.map(p=><tr key={p.id}><td><Link href={p.href}>{p.title}</Link><small>{p.author}</small></td><td>{p.type}</td><td>{number(p.reads)}</td></tr>)}</tbody></table></div>:<p className="overview-empty">No measured reads in this period.</p>}</section>}
- {data.content.length>0&&<section className="workspace-panel overview-panel"><div className="overview-panel-heading"><h2>Recent submissions</h2>{exports('recent-submissions','Recent submissions')}</div><p>Latest 10 · sections available to your role · submitted dates in PKT</p>{data.recent.length?<div className="workspace-table-wrap" tabIndex={0} role="region" aria-label="Recent submissions"><table className="workspace-table overview-recent-table"><thead><tr><th>Title and type</th><th>Status</th>{canViewIp&&<th>IP country</th>}</tr></thead><tbody>{data.recent.map(s=><tr key={s.id}><td><Link href={s.href}>{s.title}</Link><small>{s.type} · {s.code}<br/>{workspaceDate(s.submittedAt)}</small></td><td><span className="workspace-badge" data-status={s.status}>{STATUS_LABEL[s.status]||s.status}</span></td>{canViewIp&&<td>{s.country?country(s.country):'Unknown'}</td>}</tr>)}</tbody></table></div>:<p className="overview-empty">No submissions yet in your sections.</p>}</section>}</div>
- {data.traffic&&<><LiveNow key={data.asOf} initial={data.traffic.live} initialAsOf={data.traffic.asOf} exports={exports('live','Live now')}/><section className="overview-method"><h2>About these measurements</h2>{data.traffic.notes.map(n=><p key={n}>{n}</p>)}</section></>}
- </div>}</div>;
+ return <div className="admin-overview">
+  <PageHead title="Overview" desc={workspaceFullDate(snapshotDate) + ' · all times PKT'} actions={actions} />
+  {error && <Card><p role="alert" tabIndex={-1} ref={errorRef} className="auth-error">{error}</p><button className="btn btn-outline" onClick={() => void load()}>Try again</button></Card>}
+  {exportError && <p ref={exportFeedback} role="alert" tabIndex={-1} className="auth-error mb-5">{exportError}</p>}
+  {data && <div aria-busy={busy}>
+   <ActionCentre actions={data.actions} asOf={snapshotDate.getTime()} />
+   {traffic && <>
+    <OverviewStats traffic={traffic} />
+    <div className="mt-5 grid gap-5 xl:grid-cols-3">
+     <TrafficChart traffic={traffic} exports={exports('traffic', 'Visitors and page views', true)} />
+     <LiveNow key={data.asOf} initial={traffic.live} initialAsOf={traffic.asOf} exports={exports('live', 'Live now')} />
+    </div>
+    <div className="mt-5 grid gap-5 xl:grid-cols-5">
+     <Card className="xl:col-span-3" title="Geography" desc={formatDateRange(traffic.from, traffic.to) + ' · Daily unique visitors'} action={exports('country-map', 'Visitors by country', true)}>
+      <OverviewChoropleth countries={traffic.countries} />
+     </Card>
+     <Card className="xl:col-span-2" title="Top countries and cities">
+      <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-1">
+       <div>
+        <BarList rows={traffic.countries.slice(0, 10).map(({ code, visitors }) => [country(code), visitors])} />
+        {!traffic.countries.length && <p className="text-[13px] text-ink-500">No country data in this period.</p>}
+        <div className="mt-2">{exports('countries', 'Top countries')}</div>
+       </div>
+       <div>
+        <BarList rows={traffic.cities.map(entry => [[entry.city, entry.region, country(entry.country)].filter(Boolean).join(', '), entry.visitors])} />
+        {!traffic.cities.length && <p className="text-[13px] text-ink-500">No city data in this period.</p>}
+        <div className="mt-2">{exports('cities', 'Top cities')}</div>
+       </div>
+      </div>
+     </Card>
+    </div>
+   </>}
+   {(traffic || publishing) && <div className="mt-5 grid gap-5 xl:grid-cols-5">
+    {traffic && <Heatmap hours={traffic.hours} exports={exports('heatmap', 'Visitors by hour and day', true)} />}
+    {publishing && <Publishing data={data} />}
+   </div>}
+   {(traffic || data.content.length > 0) && <div className="mt-5 grid gap-5 xl:grid-cols-2">
+    {traffic && <Card title="Top content, last 7 days" action={<div className="flex flex-wrap items-center gap-2">
+     <Link href="/admin/analytics" className="text-sm font-semibold text-brand-700">Analytics</Link>{exports('top-content', 'Top content')}
+    </div>} pad={false}>
+     {traffic.top.length ? <ul className="px-3 pt-1 pb-3">{traffic.top.map((item, index) => (
+      <li key={item.id}><Link href={item.href} className="flex items-center gap-4 rounded-2xl px-3 py-3 hover:bg-canvas">
+       <span className="grid size-8 shrink-0 place-items-center rounded-full bg-canvas text-[13px] font-bold text-ink-500 tabular-nums">{index + 1}</span>
+       <span className="min-w-0 flex-1"><span className="block truncate text-[14.5px] font-semibold">{item.title}</span><span className="block text-[12.5px] text-ink-500">{item.author} · {item.type}</span></span>
+       <span className="font-semibold tabular-nums" aria-label={number(item.reads) + ' reads'}>{number(item.reads)}</span>
+      </Link></li>
+     ))}</ul> : <p className="p-6 text-[13px] text-ink-500">No measured reads in this period.</p>}
+    </Card>}
+    {data.content.length > 0 && <Card title="Recent submissions" desc="Latest 10 · areas available to your role" action={exports('recent-submissions', 'Recent submissions')} pad={false}>
+     {data.recent.length ? <ul className="px-3 pt-1 pb-3">{data.recent.map(item => (
+      <li key={item.id}><Link href={item.href} className="flex flex-wrap items-center gap-3 rounded-2xl px-3 py-3 hover:bg-canvas">
+       <FileClock className="size-5 shrink-0 text-brand-600" aria-hidden />
+       <span className="min-w-0 flex-1"><span className="block truncate text-[14.5px] font-semibold">{item.title}</span><span className="block text-[12px] text-ink-500">
+        {item.code} · {item.type} · {workspaceDate(item.submittedAt)}{canViewIp && <> · {item.country ? country(item.country) : 'Unknown'}</>}
+       </span></span><Status s={STATUS_LABEL[item.status] || item.status} />
+      </Link></li>
+     ))}</ul> : <p className="p-6 text-[13px] text-ink-500">No submissions yet in your sections.</p>}
+    </Card>}
+   </div>}
+   {traffic && <details className="mt-6 text-[13px] text-ink-500"><summary className="cursor-pointer font-semibold">About these measurements</summary>
+    <p className="mt-2">Updated {workspaceDate(data.asOf)}</p>
+    {traffic.notes.map(note => <p key={note} className="mt-2">{note}</p>)}
+   </details>}
+  </div>}
+ </div>;
 }
-function TrafficChart({traffic:t,exports}:{traffic:OverviewTraffic;exports:React.ReactNode}){const section:AnalyticsSection={id:'traffic',tab:'Audience',title:'Visitors and page views',columns:[{key:'day',label:'Day'},{key:'visitors',label:'Visitors'},{key:'views',label:'Page views'}],rows:t.series,chart:{label:'day',value:'visitors'}};return <section className="workspace-panel overview-panel"><div className="overview-panel-heading"><h2>{section.title}</h2>{exports}</div><p>{t.from} – {t.to} · PKT</p><ReportChart section={section} comparison={t.series.map(d=>d.views)} comparisonLabel="Page views"/><p className="overview-source">Source: PSF first-party analytics</p><details><summary>View exact daily values</summary><div className="workspace-table-wrap"><table className="workspace-table"><thead><tr><th>Day · PKT</th><th>Visitors</th><th>Page views</th></tr></thead><tbody>{t.series.map(d=><tr key={d.day}><th scope="row">{d.day}</th><td>{number(d.visitors)}</td><td>{number(d.views)}</td></tr>)}</tbody></table></div></details></section>;}
-function Heatmap({hours,exports}:{hours:OverviewTraffic['hours'];exports:React.ReactNode}){const peak=Math.max(1,...hours.map(h=>h.visitors)),days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];return <section className="workspace-panel overview-panel"><div className="overview-panel-heading"><h2>Visitors by hour and day</h2>{exports}</div><p>Last 4 weeks · PKT · Daily unique visitors</p><div className="overview-heatmap-wrap" tabIndex={0} role="region" aria-label="Hourly visitor heatmap"><table className="overview-heatmap"><caption className="sr-only">Measured visitors by day of week and hour, over the last four weeks. Zero means no recorded visits.</caption><thead><tr><th scope="col">Day</th>{Array.from({length:24},(_,h)=><th key={h} scope="col" aria-label={String(h).padStart(2,'0')+':00'}>{h%6===0||h===23?String(h).padStart(2,'0'):null}</th>)}</tr></thead><tbody>{days.map((name,i)=><tr key={name}><th scope="row">{name}</th>{hours.filter(h=>h.weekday===i+1).map(h=><td key={h.hour} style={{background:h.visitors?`rgba(4,65,31,${.18+.82*h.visitors/peak})`:'#F5F1E8'}} title={name+' '+String(h.hour).padStart(2,'0')+':00 · '+number(h.visitors)}><span className="sr-only">{number(h.visitors)}</span></td>)}</tr>)}</tbody></table></div><p className="overview-heatmap-legend">Fewer <span aria-hidden="true"/> More</p>{!hours.some(h=>h.visitors)&&<p>No measured visits in the last four weeks.</p>}</section>;}
-function Geography({traffic:t,exports}:{traffic:OverviewTraffic;exports:(id:OverviewExportSection,label:string,chart?:boolean)=>React.ReactNode}){
- const s:AnalyticsSection={id:'country',tab:'Geography',title:'Visitor geography',columns:[{key:'code',label:'Country'},{key:'visitors',label:'Visitors'}],rows:t.countries,chart:{label:'code',value:'visitors'}};
- return <section className="overview-geography" aria-label="Visitor geography"><div className="overview-geography-tables"><section className="workspace-panel overview-panel"><div className="overview-panel-heading"><h2>Top 10 countries</h2>{exports('countries','Top countries')}</div><p>{t.from} – {t.to} · PKT · Daily unique visitors</p><table className="workspace-table"><thead><tr><th>Country</th><th>Visitors</th></tr></thead><tbody>{t.countries.slice(0,10).map(c=><tr key={c.code}><th scope="row">{country(c.code)}</th><td>{number(c.visitors)}</td></tr>)}</tbody></table>{!t.countries.length&&<p className="overview-empty">No country data in this period.</p>}</section><section className="workspace-panel overview-panel"><div className="overview-panel-heading"><h2>Top 10 cities</h2>{exports('cities','Top cities')}</div><p>{t.from} – {t.to} · PKT · Daily unique visitors</p><table className="workspace-table"><thead><tr><th>City</th><th>Country</th><th>Visitors</th></tr></thead><tbody>{t.cities.map((c,i)=><tr key={i}><th scope="row">{c.city}{c.region&&<small>{c.region}</small>}</th><td>{country(c.country)}</td><td>{number(c.visitors)}</td></tr>)}</tbody></table>{!t.cities.length&&<p className="overview-empty">No city data in this period.</p>}</section></div><section className="workspace-panel overview-panel"><div className="overview-panel-heading"><h2>Visitors by country</h2>{exports('country-map','Visitors by country',true)}</div><p>{t.from} – {t.to} · PKT · Daily unique visitors</p><ReportChart section={s}/></section></section>;
+
+const actionIcons: Record<string, LucideIcon> = {
+ 'deletion-requests': UserMinus, applications: UserPlus, articles: ClipboardList, reports: ScrollText, 'research-new': GraduationCap,
+ 'research-decisions': GraduationCap, 'research-approval': GraduationCap, gallery: Images, overdue: AlarmClock, inbox: Inbox, featured: Star,
+ campaigns: CalendarClock, globe: Globe2,
+};
+const actionOrder = ['applications', 'articles', 'reports', 'research-new', 'research-decisions', 'research-approval', 'gallery', 'overdue', 'inbox', 'featured', 'campaigns', 'globe'];
+const primaryActions = new Set(actionOrder);
+function ActionCentre({ actions, asOf }: { actions: Overview['actions']; asOf: number }) {
+ const waitLabel=(value:string)=>{
+  const hours=Math.floor(Math.max(0,asOf-Date.parse(value))/3600000);
+  const days=Math.floor(hours/24);
+  return days?days+(days===1?' day':' days'):hours?hours+(hours===1?' hour':' hours'):'less than an hour';
+ };
+ const primary = actionOrder.flatMap(key => actions.filter(action => action.key === key));
+ const other = actions.filter(action => !primaryActions.has(action.key));
+ const tiles = (items: Overview['actions']) => <ul className="mt-4 grid grid-cols-2 gap-2 lg:grid-cols-3 2xl:grid-cols-4">
+  {items.map(action => {
+   const Icon = actionIcons[action.key] ?? FileClock;
+   const urgent = ['overdue', 'featured', 'globe'].includes(action.key) && action.count > 0;
+   return <li key={action.key}><Link prefetch={false} href={action.href} className="group flex h-full flex-col items-start gap-2.5 rounded-2xl bg-white/6 p-3 ring-1 ring-white/10 transition hover:bg-white/12 sm:flex-row sm:items-center sm:gap-3">
+    <span className={clsx("grid size-11 shrink-0 place-items-center rounded-xl font-serif text-[20px] font-semibold tabular-nums", urgent ? "bg-danger-700 text-white" : "bg-white text-brand-900")}>{number(action.count)}</span>
+    <span className="min-w-0 flex-1"><span className="block text-[13px] leading-snug font-semibold sm:text-[14px]">{action.label}</span>
+     {action.oldestAt && action.count > 0 && <time className="block text-[12px] text-white/65" dateTime={action.oldestAt} title={workspaceDate(action.oldestAt)}>Oldest waiting {waitLabel(action.oldestAt)}</time>}
+    </span><Icon className="hidden size-4 shrink-0 text-white/45 group-hover:text-mint-300 sm:block" aria-hidden />
+   </Link></li>;
+  })}
+ </ul>;
+ return <section className="rounded-[28px] bg-brand-900 p-5 text-white sm:p-6" aria-labelledby="overview-action-title">
+  <h2 className="flex items-center gap-2 text-[17px] font-semibold" id="overview-action-title">Action centre
+   <span className="grid h-6 place-items-center rounded-full bg-mint-500 px-2 text-[12px] font-bold text-brand-950">{number(actions.reduce((total, action) => total + action.count, 0))}</span>
+  </h2>
+  {primary.length > 0 && tiles(primary)}
+  {other.length > 0 && (!primary.length ? tiles(other) : <details className="mt-3 text-[13px]"><summary className="cursor-pointer rounded-lg font-semibold text-mint-300">More queues · {number(other.reduce((total, action) => total + action.count, 0))} need attention</summary>{tiles(other)}</details>)}
+  {!actions.length && <div className="mt-4 rounded-2xl bg-white/6 p-4"><p>No editorial queues are included in your current permissions.</p><Link className="text-mint-300 underline" href="/admin/account">Open your account</Link></div>}
+ </section>;
 }
-function LiveNow({initial,initialAsOf,exports}:{initial:OverviewTraffic['live'];initialAsOf:string;exports:React.ReactNode}){const [data,setData]=useState(initial),[error,setError]=useState(''),[at,setAt]=useState(initialAsOf),request=useRef<AbortController|null>(null);async function refresh(){if(document.visibilityState==='hidden')return;request.current?.abort();const c=new AbortController();request.current=c;try{const r=await accountApi<{live:OverviewTraffic['live'];asOf:string}>('/admin/overview/live','GET',undefined,c.signal);if(!c.signal.aborted){setData(r.live);setAt(r.asOf);setError('');}}catch(e){if(!c.signal.aborted)setError((e as Error).message);}}useEffect(()=>{const timer=setInterval(()=>void refresh(),30000),focus=()=>void refresh();window.addEventListener('focus',focus);return()=>{clearInterval(timer);request.current?.abort();window.removeEventListener('focus',focus);};},[]);return <section className="workspace-panel overview-panel overview-live"><div className="overview-panel-heading"><h2>Live now</h2>{exports}</div>{error?<><p role="alert">{error}</p><button className="btn btn-outline" onClick={()=>refresh()}>Try again</button></>:<><p className="overview-live-summary"><strong>{number(data.visitors)}</strong><span>Measured browsers active in the last 5 minutes<br/><small>Updated {workspaceDate(at)} · refreshes every 30 seconds</small></span></p><div className="overview-live-table" tabIndex={0} role="region" aria-label="Currently active pages"><table className="workspace-table"><thead><tr><th>Current page</th><th>Visitors</th></tr></thead><tbody>{data.pages.map(p=><tr key={p.path}><td><Link href={p.path}>{p.path}</Link></td><td>{number(p.visitors)}</td></tr>)}{!data.pages.length&&<tr><td colSpan={2}>No measured active pages.</td></tr>}</tbody></table></div></>}</section>;}
+
+function OverviewStats({ traffic }: { traffic: OverviewTraffic }) {
+ const metrics = [['visitors', 'Visitors', Users], ['views', 'Page views', Eye], ['reads', 'Reads', MousePointerClick], ['averageTime', 'Avg. time on page', Timer]] as const;
+ return <div className="mt-5 grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4" aria-label="Today's traffic">
+  {metrics.map(([key, label, icon]) => {
+   const value = traffic.today[key], previous = traffic.previous[key];
+   const delta = previous ? (value >= previous ? '+' : '−') + number(Math.abs((value - previous) / previous * 100)) + '%' : undefined;
+   return <Stat key={key} label={label} value={key === 'averageTime' ? duration(value) : number(value)} icon={icon} delta={delta}
+    sub={delta ? 'vs same time last week' : 'No previous baseline'} />;
+  })}
+ </div>;
+}
+
+function TrafficChart({ traffic, exports }: { traffic: OverviewTraffic; exports: React.ReactNode }) {
+ const series = traffic.series;
+ return <Card className="xl:col-span-2" title="Visitors and page views" desc={formatDateRange(traffic.from, traffic.to) + ' · PKT'}
+  action={<div className="flex flex-wrap items-center gap-2"><Link href="/admin/analytics" className="inline-flex items-center gap-1 text-sm font-semibold text-brand-700">Analytics<ArrowRight className="size-4" aria-hidden /></Link>{exports}</div>}>
+  <AreaChart labels={series.map(row => formatShortDate(row.day + 'T12:00:00Z').split(' ').slice(0, 2).join(' '))}
+   series={[{ name: 'Page views', values: series.map(row => row.views) }, { name: 'Visitors', values: series.map(row => row.visitors) }]} />
+  <p className="mt-2 text-[12px] text-ink-500">Source: Pakistan Strategic Forum first-party analytics</p>
+  <details className="mt-3 text-[13px]"><summary className="cursor-pointer">View exact daily values</summary>
+   <div className="workspace-table-wrap mt-2" tabIndex={0} role="region" aria-label="Exact daily traffic values"><table className="workspace-table"><thead><tr><th>Day · PKT</th><th>Visitors</th><th>Page views</th></tr></thead>
+    <tbody>{series.map(row => <tr key={row.day}><th scope="row">{row.day}</th><td>{number(row.visitors)}</td><td>{number(row.views)}</td></tr>)}</tbody>
+   </table></div>
+  </details>
+ </Card>;
+}
+
+function Heatmap({ hours, exports }: { hours: OverviewTraffic['hours']; exports: React.ReactNode }) {
+ const peak = Math.max(1, ...hours.map(hour => hour.visitors));
+ const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+ const ramp = ['#f0f8f3', '#dff1e6', '#bfe3cc', '#86cba1', '#3fa96a', '#10703a', '#04411f'];
+ const [hover, setHover] = useState('');
+ return <Card className="xl:col-span-3" title="Visitors by hour and day" desc="Last 4 weeks · PKT" action={exports}>
+  <div className="relative overflow-x-auto" tabIndex={0} role="region" aria-label="Hourly visitor heatmap">
+   <table className="w-full min-w-[520px] table-fixed border-separate border-spacing-[2px]">
+    <caption className="sr-only">Measured daily unique visitors by hour and day of week. Zero means no recorded visits.</caption>
+    <thead className="sr-only"><tr><th scope="col">Day</th>{Array.from({ length: 24 }, (_, hour) => <th key={hour} scope="col">{String(hour).padStart(2, '0')}:00</th>)}</tr></thead>
+    <tbody>{days.map((name, index) => <tr key={name}>
+     <th scope="row" className="w-10 text-left text-[12px] font-normal text-ink-500">{name}</th>
+     {hours.filter(hour => hour.weekday === index + 1).map(hour => {
+      const label = name + ' ' + String(hour.hour).padStart(2, '0') + ':00 · ' + number(hour.visitors) + ' visitors';
+      return <td key={hour.hour} onPointerEnter={() => setHover(label)} onPointerLeave={() => setHover('')}
+       className="h-6 rounded-[4px]" style={{ background: ramp[Math.min(6, Math.floor(hour.visitors / peak * 6.99))] }}><span className="sr-only">{number(hour.visitors)}</span></td>;
+     })}
+    </tr>)}</tbody>
+    <tfoot aria-hidden="true"><tr><td />{['00', '06', '12', '18'].map(hour => <td key={hour} colSpan={6} className="text-[11px] text-ink-500">{hour}</td>)}</tr></tfoot>
+   </table>
+  </div>
+  <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[12px] text-ink-500">
+   <span>{hover || 'Hover a cell for the count'}</span>
+   <span className="flex items-center gap-1.5">Fewer{ramp.map(color => <span key={color} className="size-3 rounded-[3px]" style={{ background: color }} />)}More</span>
+  </div>
+  {!hours.some(hour => hour.visitors) && <p className="mt-2 text-[13px] text-ink-500">No measured visits in the last four weeks.</p>}
+ </Card>;
+}
+
+function Publishing({ data }: { data: Overview }) {
+ const total = (key: 'published' | 'live' | 'submitted' | 'approved' | 'decided') => data.content.reduce((sum, item) => sum + item[key], 0);
+ const metrics = [
+  ...(data.content.length ? [['Total live items', number(total('live'))]] : []),
+  ...(data.contributors !== null ? [['Active contributors', number(data.contributors)]] : []),
+  ...(data.content.length ? [['Approval rate', total('decided') ? number(total('approved') / total('decided') * 100) + '%' : '—'], ['Submissions this month', number(total('submitted'))]] : []),
+ ];
+ return <Card className="xl:col-span-2" title="Publishing">
+  <dl className="grid grid-cols-2 gap-3">
+   {data.content.length > 0 && <div className="col-span-2 rounded-2xl bg-mint-100 p-4">
+    <dt className="text-[13px] text-ink-600">Published this month</dt><dd className="font-serif text-[34px] leading-tight font-semibold tabular-nums">{number(total('published'))}</dd>
+    <dd className="text-[12.5px] text-ink-600">{data.content.map(item => number(item.published) + ' ' + family(item.family).toLowerCase()).join(' · ')}</dd>
+   </div>}
+   {metrics.map(([label, value]) => <div key={label} className="rounded-2xl bg-canvas p-4"><dt className="text-[12.5px] text-ink-500">{label}</dt><dd className="font-serif text-[24px] font-semibold tabular-nums">{value}</dd></div>)}
+  </dl>
+  <p className="mt-3 text-[12px] text-ink-500">Publication totals cover the sections available to your role. Dates use PKT.</p>
+ </Card>;
+}
+
+function LiveNow({ initial, initialAsOf, exports }: { initial: OverviewTraffic['live']; initialAsOf: string; exports: React.ReactNode }) {
+ const [data, setData] = useState(initial);
+ const [error, setError] = useState('');
+ const [at, setAt] = useState(initialAsOf);
+ const request = useRef<AbortController | null>(null);
+ async function refresh() {
+  if (document.hidden) return;
+  request.current?.abort();
+  const controller = new AbortController();
+  request.current = controller;
+  try {
+   const result = await accountApi<{live: OverviewTraffic['live']; asOf: string}>('/admin/overview/live', 'GET', undefined, controller.signal);
+   if (!controller.signal.aborted) { setData(result.live); setAt(result.asOf); setError(''); }
+  } catch (cause) {
+   if (!controller.signal.aborted) setError((cause as Error).message);
+  }
+ }
+ useEffect(() => {
+  const timer = window.setInterval(refresh, 30000);
+  window.addEventListener('focus', refresh);
+  return () => { clearInterval(timer); request.current?.abort(); window.removeEventListener('focus', refresh); };
+ }, []);
+ return <Card title="Live now" desc="Visitors in the last 5 minutes" action={<div className="flex flex-wrap items-center gap-2">
+  {!error && <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-brand-700"><span className="size-2 animate-pulse-dot rounded-full bg-mint-500" />Live</span>}
+  {exports}
+ </div>}>
+  {error ? <><p role="alert">{error}</p><button className="btn btn-outline mt-3" onClick={() => void refresh()}>Try again</button></> : <>
+   <p className="font-serif text-[48px] leading-none font-semibold tabular-nums">{number(data.visitors)}</p>
+   {data.pages.length ? <ul className="mt-5 space-y-2.5" aria-label="Currently active pages">
+    {data.pages.map(page => <li key={page.path} className="flex items-center gap-3 text-[13.5px]">
+     <Radio className="size-4 shrink-0 text-brand-500" aria-hidden /><Link href={page.path} className="flex-1 truncate font-mono text-[12.5px] text-ink-700" title={page.path}>{page.path}</Link>
+     <span className="font-semibold tabular-nums">{number(page.visitors)}</span>
+    </li>)}
+   </ul> : <p className="mt-5 text-[13px] text-ink-500">No measured active pages.</p>}
+   <p className="mt-4 text-[12px] text-ink-500">Updated {workspaceDate(at)} · refreshes every 30 seconds</p>
+  </>}
+ </Card>;
+}

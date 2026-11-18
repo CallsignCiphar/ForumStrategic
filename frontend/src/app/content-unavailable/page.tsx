@@ -4,6 +4,8 @@ import {headers} from 'next/headers';
 import {notFound} from 'next/navigation';
 import {localStateDestination,publicStateCopy,type PublicFailureState} from '@/lib/public-state-response';
 import {site} from '@/lib/site';
+import {FailureCard} from '@/components/FailureCard';
+import {ButtonLink} from '@/components/ui';
 import {publicPlatformConfig} from '@/lib/platform-config';
 
 /** Proxy alone supplies the state. Direct requests cannot choose a status or disclose hidden content. */
@@ -26,20 +28,11 @@ export default async function PublicStateDocument(){
  return <div className="public-failure-document">
   <a className="skip" href="#main">Skip to main content</a>
   <header><a className="brand" href="/"><img src="/brand/psf-emblem-64.png" srcSet="/brand/psf-emblem-64.png 1x, /brand/psf-emblem-300.png 2x" alt="" width={56} height={56}/><span>{site.name}</span></a></header>
-  <main id="main" className="public-state" tabIndex={-1}>
-   <span className="public-state-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 8v5m0 3h.01"/></svg></span>
-   <p className="public-state-code" aria-hidden="true">{status}</p>
-   {typeof fields.eyebrow==='string'&&fields.eyebrow!==String(status)&&<p className="eyebrow">{fields.eyebrow}</p>}
-   <h1>{title}</h1><p>{description}</p>
-   {status===404&&<form className="public-state-search" action="/search" method="get" role="search"><label htmlFor="state-search">Search PSF</label><div><input id="state-search" name="q" type="search" maxLength={120} required/><button type="submit" className="btn btn-primary">Search</button></div></form>}
-   <nav className="btn-row" aria-label="Explore PSF">
-    {status===503&&<a className="btn btn-primary" href={returnPath}>Try again</a>}
-    {state==='maintenance'?<a className="btn btn-outline" href="/sign-in">Staff sign in</a>:<>
-     <a className="btn btn-outline" href={localStateDestination(primary?.href,'/latest')}>{primary?.label||'Explore latest coverage'}</a>
-     <a className="btn btn-outline" href={localStateDestination(secondary?.href,'/contact')}>{secondary?.label||'Contact PSF'}</a>
-     <a className="btn btn-outline" href="/newsroom">Newsroom</a>
-    </>}
-   </nav>
+  <main id="main" tabIndex={-1}>
+   <FailureCard code={state==='maintenance'?'Maintenance':String(status)} eyebrow={typeof fields.eyebrow==='string'?fields.eyebrow:undefined} title={title} description={description} search={status===404}
+    retry={status===503&&<ButtonLink href={returnPath} size="lg" className="rounded-full">Try again</ButtonLink>}
+    primary={state==='maintenance'?{href:'/sign-in',label:'Staff sign in'}:{href:localStateDestination(primary?.href,'/latest'),label:primary?.label||'Explore latest coverage'}}
+    secondary={state!=='maintenance'?{href:localStateDestination(secondary?.href,'/contact'),label:secondary?.label||'Contact PSF'}:undefined}/>
   </main>
   <footer>© 2019–{new Intl.DateTimeFormat('en-GB',{year:'numeric',timeZone:'Asia/Karachi'}).format(new Date())} {site.name}. All rights reserved.</footer>
  </div>;

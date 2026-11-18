@@ -3,6 +3,9 @@ import {ExecutiveSummary} from "@/components/ExecutiveSummary";
 import {EditorialInspection,type Inspection} from '@/components/workspace/EditorialInspection';
 import {CoauthorEditor} from "@/components/workspace/Coauthors";
 import Link from "next/link";
+import { ArrowUpRight, UserRoundCheck } from "lucide-react";
+import { Card, PageHead, Tag } from "@/components/workspace/WorkspaceKit";
+import { btn } from "@/components/ui";
 import {ResearchPublication} from "@/components/workspace/ResearchPublication";
 import { ContentRecovery } from "@/components/workspace/ContentRecovery";
 import { notFound,redirect } from "next/navigation";
@@ -27,17 +30,43 @@ export default async function EditorialDetail({params,searchParams}:{params:Prom
   const inspection=await privateApi<Inspection>('/admin/submissions/'+id+'/inspection');
   const v=s.versions.find(v=>v.version===s.currentVersion)||s.versions[0],files=submissionFileIds(s.details);
   const metadata=Object.entries(detailLabels).filter(([key])=>{const value=s.details[key as keyof SubmissionDetails];return value!==undefined&&value!==null&&value!=="";});
+  const completedReviews=s.reviews.filter(review=>review.version===s.currentVersion&&review.status==="submitted");
+  const round=completedReviews[0]?.round??s.reviews.find(review=>review.version===s.currentVersion)?.round;
+  const scores=[
+    ["originality","Originality"],["methodology","Methodological rigour"],["evidence","Evidence and sourcing"],
+    ["clarity","Clarity of writing"],["relevance","Relevance to PSF readers"],
+  ].flatMap(([key,label])=>{
+    const values=completedReviews.flatMap(review=>typeof review.scores?.[key]==="number"?[review.scores[key]]:[]);
+    return values.length?[[label,new Intl.NumberFormat("en-GB",{maximumFractionDigits:1}).format(values.reduce((total,value)=>total+value,0)/values.length)]]:[];
+  });
+  const canClaim=s.actions.some(action=>action.action==="claim"&&!action.disabledReason);
+  const familyTitle=family==="research"?"Research papers":family[0].toUpperCase()+family.slice(1);
   return <>
-    <Link className="workspace-backlink" href={"/admin/"+family}>← {family==="research"?"Research papers":family[0].toUpperCase()+family.slice(1)}</Link>
-    <div className="workspace-heading"><div><p className="eyebrow">{s.code}</p><h1>{s.title}</h1><div className="workspace-badges"><StatusBadge status={s.status}/><span>{s.type} · Version {s.currentVersion}</span></div></div>{s.published?.status==="published"&&<Link className="btn btn-outline" href={(family==="research"?"/research/":family==="reports"?"/reports/":"/articles/")+s.published.slug} target="_blank">View on site ↗</Link>}</div>
-    <div className="editorial-detail-grid" data-actions={s.actions.length>0}><div>
+    <PageHead title={s.title} crumbs={[{label:familyTitle,href:"/admin/"+family},{label:s.code}]}
+     badge={<StatusBadge status={s.status}/>} desc={<><Tag>{s.type}</Tag> <span>Version {s.currentVersion}{round!==undefined&&" · Round "+round} · Submitted {workspaceDate(s.submittedAt)}</span></>}
+     actions={<>{canClaim&&<Link href={`#decision-${id}-claim`} className={btn("primary","md","rounded-full")}><UserRoundCheck className="size-4" aria-hidden/>Claim as editor</Link>}{s.published?.status==="published"&&<Link className={btn("secondary","md","rounded-full")} href={(family==="research"?"/research/":family==="reports"?"/reports/":"/articles/")+s.published.slug} target="_blank" prefetch={false}>View on site<ArrowUpRight className="size-4" aria-hidden/></Link>}</>}/>
+    {family==="research"&&<nav aria-label="Research submission sections" className="mb-5 flex flex-wrap gap-2">
+     <Link href="#submission-overview" className={btn("secondary","md","rounded-full")}>Overview</Link>
+     <Link href="#submission-reviewers" className={btn("secondary","md","rounded-full")}>Reviewers</Link>
+     {files.length>0&&<Link href="#submission-files" className={btn("secondary","md","rounded-full")}>Files</Link>}
+     <Link href="#content-history" className={btn("secondary","md","rounded-full")}>History</Link>
+    </nav>}
+
+    <div id="submission-overview" className="editorial-detail-grid scroll-mt-24" data-actions={s.actions.length>0}><div>
       <section className="workspace-panel"><h2>{family==="research"?"Abstract":family==="reports"?(isCurrentAuthoring(s.details)?"Summary":"Executive summary"):"Standfirst"}</h2><ExecutiveSummary doc={family==="reports"?s.details.summaryDoc:null} text={s.abstract||"No summary provided."}/></section>
       <section className="workspace-panel"><div className="workspace-heading"><h2>Manuscript</h2>{s.canEdit&&<Link className="btn btn-outline" href={`/admin/${family}/${id}/edit`}>Edit manuscript</Link>}</div>{v?.body.trim()?<Manuscript doc={v.doc} body={v.body}/>:family==="reports"&&isCurrentAuthoring(s.details)?<p>This report uses the uploaded PDF. A separate web manuscript is optional.</p>:<p>No manuscript saved.</p>}</section>
       {!!s.details.takeaways?.length&&<section className="workspace-panel"><h2>{family==="reports"&&!isCurrentAuthoring(s.details)?"Key findings":"Key takeaways"}</h2><ul className="editorial-bullets">{s.details.takeaways.map((t,i)=><li key={i}>{t}</li>)}</ul></section>}
       {!!s.details.references?.length&&<section className="workspace-panel"><h2>References</h2><ol className="editorial-bullets">{s.details.references.map((ref,i)=><li key={i}>{ref.text}{ref.url&&<> <a href={ref.url} target="_blank" rel="noopener noreferrer">Source ↗</a></>}</li>)}</ol></section>}
-      {files.length>0&&<section className="workspace-panel"><h2>Files</h2><PrivateFileList ids={files}/></section>}
+      {files.length>0&&<section id="submission-files" className="workspace-panel scroll-mt-24"><h2>Files</h2><PrivateFileList ids={files}/></section>}
       {family==="research"&&!!s.details.suggestedReviewers?.length&&<section className="workspace-panel"><h2>Author’s reviewer suggestions</h2><p>These are suggestions only. Check expertise and conflicts before making an independent assignment.</p><ul className="workspace-activity" role="list">{s.details.suggestedReviewers.map((person,index)=><li key={index}><strong>{person.name}</strong><small>{person.institution}</small><small>{person.email}</small></li>)}</ul></section>}
-      {family==="research"&&<ReviewerAssignments reviewModel={s.reviewModel} id={id} version={s.currentVersion} reviews={s.reviews} canAssign={s.canAssign} openForAssignment={["submitted","desk_review","in_review","editor_decision"].includes(s.status)}/>}
+      {family==="research"&&scores.length>0&&<div className="mb-5">
+        <Card title="Review summary" desc={completedReviews.length+" completed reviews for version "+s.currentVersion}>
+          <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3">{scores.map(([label,value])=><div key={label} className="rounded-2xl bg-canvas p-4">
+            <dt className="text-[12.5px] text-ink-500">{label}</dt><dd className="font-serif text-[24px] font-semibold tabular-nums">{value}<span className="ml-1 text-[13px] font-normal text-ink-600">/ 5</span></dd>
+          </div>)}</dl>
+        </Card>
+      </div>}
+      {family==="research"&&<div id="submission-reviewers" className="scroll-mt-24"><ReviewerAssignments reviewModel={s.reviewModel} id={id} version={s.currentVersion} reviews={s.reviews} canAssign={s.canAssign} openForAssignment={["submitted","desk_review","in_review","editor_decision"].includes(s.status)}/></div>}
       {s.details.responseToReviewers&&<section className="workspace-panel"><h2>Response to reviewers</h2><p className="preserve-lines">{s.details.responseToReviewers}</p></section>}
       <section className="workspace-panel" id="content-history"><h2>Saved versions</h2><div className="editorial-versions">{s.versions.map(version=><details key={version.version}><summary>Version {version.version} · {workspaceDate(version.createdAt)}{version.editedBy?" · Edited by "+(version.editedByName||"PSF editorial staff"):version.frozenAt?" · Locked snapshot":""}</summary><div className="editorial-version-body"><Manuscript doc={version.doc} body={version.body}/></div></details>)}</div></section>
     </div><aside>

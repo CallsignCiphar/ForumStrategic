@@ -14,7 +14,7 @@
   --info-700:var(--color-info-700); --info-50:var(--color-info-50); --attn-700:var(--color-attn-700); --attn-50:var(--color-attn-50);
   --success-700:var(--brand-600); --success-50:var(--green-50);
   --serif:var(--font-serif),"Source Serif 4",Georgia,serif;
-  --serif-italic:var(--font-psf-serif-italic),var(--serif);
+  --serif-italic:var(--serif);
   --sans:var(--font-sans),Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
   --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:20px;
   --space-6:24px; --space-8:32px; --space-10:40px; --space-12:48px; --space-16:64px;

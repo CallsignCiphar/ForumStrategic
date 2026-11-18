@@ -6,3 +6,17 @@
 @media(max-width:1199px){.cards-layout{grid-template-columns:minmax(0,1fr)}.cards-preview{position:static;width:100%;max-width:480px}.cards-preview .id-card-face{max-width:400px}}@media(max-width:767px){.cards-preview{padding:24px 20px}.id-card-face{padding:20px}.id-card-face-designation>strong{font-size:22px}.cards-layout{gap:16px}}
 
 .id-card-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-width:240px;max-width:320px;padding:0;border:0}.id-card-controls .btn{flex:0 0 auto;min-height:44px;white-space:nowrap}.id-card-controls small{flex-basis:100%}.card-preview-select{max-width:240px;overflow-wrap:anywhere;white-space:normal}
+
+
+.cards-catalogue .id-card-controls { min-width:0; }
+.id-card-control { display:grid; place-items:center; width:40px; height:40px; flex:none; border-radius:50%; }
+.id-card-control:disabled { opacity:.5; }
+.id-card-control:not(:disabled):hover { background:var(--canvas); }
+.id-card-control.text-danger-700:not(:disabled):hover { background:var(--danger-50); }
+.id-card-control.text-brand-700:not(:disabled):hover { background:var(--mint-100); }
+.card-preview-select { font-family:var(--font-mono,monospace); font-weight:600; }
+@media (min-width:1280px) {
+  .cards-layout { grid-template-columns:minmax(0,1fr) 380px; gap:20px; }
+}
+
+.workspace-modal.id-card-editor-dialog { width:min(840px,calc(100vw - 32px)); }

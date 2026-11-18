@@ -1,11 +1,13 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { AlertCircle,Smartphone,KeyRound } from "lucide-react";
+import { AlertCircle,ArrowLeft,ArrowRight,Smartphone,KeyRound,Lock,LogIn } from "lucide-react";
 import {OtpCode} from "./OtpCode";
 import { accountApi, AccountError, safeAccountDestination, type AccountUser } from "@/lib/auth-client";
 import { Challenge,useChallengeAvailability } from "./Challenge";
 import { PasswordField } from "./PasswordField";
+import { AuthTitle, IconBadge } from "./AuthPresentation";
+import { btn } from "@/components/ui";
 
 export function SignInForm({ next }: { next: string | null }) {
   const feedback = useRef<HTMLParagraphElement>(null), email = useRef<HTMLInputElement>(null), codeInput = useRef<HTMLInputElement>(null), exportToken = useRef<string|null>(null);
@@ -26,11 +28,11 @@ export function SignInForm({ next }: { next: string | null }) {
     requestAnimationFrame(() => email.current?.focus());
   }
   return <>
-    {mfa&&<span className="auth-mfa-icon" aria-hidden="true">{recovery?<KeyRound size={24}/>:<Smartphone size={24}/>}</span>}
-    <h1>{mfa ? recovery ? "Use a recovery code" : "Enter your code" : "Sign in"}</h1>
-    {!mfa && <p>Use the email you registered with Pakistan Strategic Forum.</p>}
-    {mfa && <p>{recovery ? "Enter one of the recovery codes saved when you set up two-factor authentication. Each code can be used once." : "Open your authenticator app and enter the six-digit code for PSF."}</p>}
-    <form method="post" className="auth-form auth-sign-in" aria-busy={busy} onSubmit={async e => {
+    <section className="auth-panel source-auth-card">
+    <AuthTitle title={mfa ? recovery ? "Use a recovery code" : "Enter your code" : "Sign in"}
+      icon={mfa ? <IconBadge icon={recovery ? KeyRound : Smartphone} /> : undefined}
+      desc={mfa ? recovery ? "Enter one of the recovery codes saved when you set up two-factor authentication. Each code can be used once." : "Open your authenticator app and enter the six-digit code for PSF." : "Use the email you registered with Pakistan Strategic Forum."} />
+    <form method="post" className="auth-form auth-sign-in source-credential-form" data-mfa={mfa || undefined} aria-busy={busy} onSubmit={async e => {
       e.preventDefault(); if (busy) return;
       const form = new FormData(e.currentTarget); setBusy(true); setError(""); setErrorField(undefined); setErrorCode("");
       try {
@@ -51,10 +53,10 @@ export function SignInForm({ next }: { next: string | null }) {
         setBusy(false);
       }
     }}>
-      {error && <p id="sign-in-error" ref={feedback} tabIndex={-1} className="auth-error" role="alert"><AlertCircle size={16} aria-hidden/><span>{error}{errorCode==="unauthorized"&&<small className="auth-invitation-help">If you were invited to PSF, use the invitation link in your email to finish setting up your account.</small>}{["suspended","banned"].includes(errorCode)&&<Link className="auth-feedback-action" href="/contact">Contact PSF</Link>}</span></p>}
+      {error && <p id="sign-in-error" ref={feedback} tabIndex={-1} className="source-credential-alert" data-locked={locked || undefined} role="alert">{locked ? <Lock className="size-5 shrink-0" aria-hidden /> : <AlertCircle className="size-5 shrink-0" aria-hidden />}<span>{error}{errorCode==="unauthorized"&&<small className="auth-invitation-help">If you were invited to PSF, use the invitation link in your email to finish setting up your account.</small>}{["suspended","banned"].includes(errorCode)&&<Link className="auth-feedback-action" href="/contact">Contact PSF</Link>}</span></p>}
       <div className="auth-credentials" hidden={mfa}>
-        <label>Email<input ref={email} type="email" name="email" autoComplete="username" maxLength={254} required/></label>
-        <PasswordField/>
+        <label>Email<input ref={email} type="email" name="email" autoComplete="username" maxLength={254} aria-invalid={errorCode === "unauthorized" || errorField === "email" || undefined} aria-describedby={errorCode === "unauthorized" || errorField === "email" ? "sign-in-error" : undefined} required/></label>
+        <PasswordField source />
         <fieldset className="auth-session"><legend>Session</legend><div className="auth-options"><label className="auth-check"><input type="checkbox" name="remember"/>Keep me signed in</label><Link className="auth-forgot" href="/forgot-password">Forgot password?</Link></div></fieldset>
       </div>
       {needsCode && <>
@@ -63,9 +65,13 @@ export function SignInForm({ next }: { next: string | null }) {
       {needsCode && !recovery && <label className="auth-check"><input type="checkbox" name="trustDevice" checked={trustDevice} onChange={e=>setTrustDevice(e.target.checked)} disabled={busy}/>Trust this device for up to two days, if permitted by site settings. Only use this on a device you control.</label>}
       {locked&&!mfa&&<p id="sign-in-lock-help" className="auth-code-help">If you use two-factor authentication, enter a current code to verify now. Otherwise leave this blank and try again after the lock expires. Locks last up to 15 minutes.</p>}
       {needsChallenge && !verificationUnavailable && <Challenge action="login" attempt={attempt}/>}
-      <button className="btn btn-primary" disabled={!ready || busy || verificationUnavailable || !canVerify}>{busy ? mfa ? "Verifying…" : "Signing in…" : mfa ? "Verify" : "Sign in"}</button>
-      {needsCode && <div className="auth-mfa-actions"><button className="text-button" type="button" disabled={busy} onClick={() => { setRecovery(v => !v); setCode(""); setError(""); setErrorField(undefined); setErrorCode(""); }}>{recovery ? "Use an authenticator code" : "Use a recovery code instead"}</button><button className="text-button" type="button" disabled={busy} onClick={back}>Back to sign in</button></div>}
+      <button className={btn("primary", "lg", mfa ? "w-full rounded-full" : "w-full rounded-full h-13")} disabled={!ready || busy || verificationUnavailable || !canVerify}>{!mfa && <LogIn className="size-5 shrink-0" aria-hidden />}{busy ? mfa ? "Verifying…" : "Signing in…" : mfa ? "Verify" : "Sign in"}</button>
+      {needsCode && <div className="auth-mfa-actions"><button className="source-mfa-mode" type="button" disabled={busy} onClick={() => { setRecovery(v => !v); setCode(""); setError(""); setErrorField(undefined); setErrorCode(""); }}>{recovery ? <Smartphone className="size-4 shrink-0" aria-hidden /> : <KeyRound className="size-4 shrink-0" aria-hidden />}{recovery ? "Use an authenticator code" : "Use a recovery code instead"}</button><button className="source-mfa-back" type="button" disabled={busy} onClick={back}><ArrowLeft className="size-4 shrink-0" aria-hidden />Back to sign in</button></div>}
     </form>
-    {!mfa && <p className="auth-link-note">New to PSF? <Link href="/join">Write for PSF</Link></p>}
+    </section>
+    {!mfa && <Link href="/join" className="mt-5 flex items-center justify-between gap-3 rounded-[22px] bg-mint-100 px-5 py-4 group">
+      <span><span className="block text-sm text-ink-600">New to Pakistan Strategic Forum?</span><span className="block font-semibold text-brand-800">Write for us</span></span>
+      <span className="size-10 shrink-0 rounded-full bg-white text-brand-800 grid place-items-center shadow-soft transition group-hover:translate-x-0.5"><ArrowRight className="size-5" aria-hidden /></span>
+    </Link>}
   </>;
 }

@@ -2,6 +2,7 @@
 
 import {PublicAd} from "@/components/PublicAd";
 import {NewsroomTypeLabel} from './NewsroomTypeLabel';
+import {ArrowRight, RefreshCw} from "lucide-react";
 import {Fragment,useEffect,useRef,useState} from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -43,25 +44,27 @@ export function NewsroomStream({initial,query,newsroomUrl}:{initial:NewsroomFeed
   const fifth=groups.flatMap(g=>g.items)[4]?.id;
   return <div className="newsroom-stream">
     <h2 className="sr-only">Newsroom updates</h2>
-    <p className="result-count">{data.total} {data.total===1?"update":"updates"}</p>
     {groups.map(group=><section className="newsroom-day" key={group.label} aria-label={group.label}>
       <h2 className="newsroom-day-heading">{group.label}</h2>
       <ol role="list" className="newsroom-updates">{group.items.map(n=>{
         const l=n.locationDetails,location=l?[...new Set([coverageRegions.find(r=>r.id===l.region)?.name,l.countryName,l.name].filter(Boolean))].join(" › "):n.location;
-        return <Fragment key={n.id}><li><article className={"newsroom-update"+(n.pinned?" newsroom-update-pinned":"")}>
-          <time dateTime={n.publishedAt} className="newsroom-update-time" title={date.format(new Date(n.publishedAt))+" · PKT"}>{time.format(new Date(n.publishedAt))}<span>PKT</span>{n.pinned&&<span className="status-label">Pinned</span>}</time>
+        return <Fragment key={n.id}><li><article className={"newsroom-update card"+(n.pinned?" newsroom-update-pinned":"")} data-breaking={n.breaking||undefined}>
           <div className="newsroom-update-copy">
-            <div className="newsroom-meta"><NewsroomTypeLabel type={n.type}/>{n.breaking&&<span className="breaking-label">Breaking</span>}{location&&<span>{location}</span>}{n.topic&&<Link href={"/topics/"+n.topic.slug}>{n.topic.name}</Link>}</div>
+            <div className="newsroom-meta">
+              <time dateTime={n.publishedAt} title={date.format(new Date(n.publishedAt))+" · PKT"}>{time.format(new Date(n.publishedAt))} PKT</time>
+              {n.breaking&&<span className="breaking-label">Breaking</span>}{n.pinned&&<span className="status-label">Pinned</span>}
+              <NewsroomTypeLabel type={n.type}/>{location&&<span>{location}</span>}{n.topic&&<Link href={"/topics/"+n.topic.slug}>{n.topic.name}</Link>}
+            </div>
             {n.image&&<Link className="newsroom-update-image" href={"/newsroom/"+n.slug} tabIndex={-1} aria-hidden="true"><Image src={n.image.url} width={n.image.width} height={n.image.height} alt="" sizes="96px"/></Link>}
             <h3 id={"news-update-"+n.id} tabIndex={-1}><Link href={"/newsroom/"+n.slug}>{n.headline}</Link></h3>
             <div className="newsroom-summary" dangerouslySetInnerHTML={{__html:n.summary}}/>
-            <div className="newsroom-update-actions">{n.sourceUrl&&<a href={n.sourceUrl} target="_blank" rel="noopener noreferrer">Source: {n.sourceLabel||"Original statement"}</a>}<Link href={"/newsroom/"+n.slug}>Permalink</Link><ShareMenu title={n.headline} url={newsroomUrl+n.slug}/></div>
+            <div className="newsroom-update-actions">{n.sourceUrl&&<a href={n.sourceUrl} target="_blank" rel="noopener noreferrer">Source: {n.sourceLabel||"Original statement"}</a>}<Link href={"/newsroom/"+n.slug} className="newsroom-read-update">Read update<ArrowRight size={16} aria-hidden /></Link><ShareMenu title={n.headline} url={newsroomUrl+n.slug}/></div>
           </div>
         </article></li>{n.id===fifth&&<li className="newsroom-ad-item"><PublicAd slotKey="newsroom_sidebar" display="mobile"/></li>}</Fragment>;
       })}</ol>
     </section>)}
     {error&&<p ref={alert} tabIndex={-1} role="alert" className="auth-error">{error}</p>}
     <p role="status" className="sr-only">{busy?"Loading more updates…":notice}</p>
-    {data.page<data.pageCount&&<Link className="btn btn-outline newsroom-load-more" href={"/newsroom?"+nextQuery} aria-disabled={busy} onClick={e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();void more();}}>{busy?"Loading…":error?"Try loading again":"Load more"}</Link>}
+    {data.page<data.pageCount&&<Link className="btn btn-outline newsroom-load-more" href={"/newsroom?"+nextQuery} aria-disabled={busy} onClick={e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();void more();}}><RefreshCw size={16} aria-hidden />{busy?"Loading…":error?"Try loading again":"Load older updates"}</Link>}
   </div>;
 }

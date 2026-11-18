@@ -1,8 +1,10 @@
 "use client";
+import Image from 'next/image';
 import Link from 'next/link';
+import {Camera,Check,CircleAlert,CircleCheck,ExternalLink,PenLine,Send,X} from 'lucide-react';
+import clsx from 'clsx';
 import {useEffect,useRef,useState} from 'react';
 import {useRouter} from 'next/navigation';
-import {Check,ChevronLeft,ExternalLink,PenLine,Send,X} from 'lucide-react';
 import {accountApi,type AccountUser} from '@/lib/auth-client';
 import {GALLERY_STATUS,type GalleryDetail as Detail} from '@/lib/gallery-workspace';
 import {accountRank} from '@/lib/roles';
@@ -15,6 +17,7 @@ import {SettingsLeaveGuard} from '@/components/workspace/SettingsLeaveGuard';
 import {useSensitiveAction} from '@/components/auth/SensitiveAction';
 import {GalleryForm} from './GalleryForm';
 import {GalleryStatus} from './GalleryQueue';
+import {Card,KV,PageHead,Person,Status} from '@/components/workspace/WorkspaceKit';
 const reasons=[['not_own_work','Not the photographer’s own work'],['sensitive_content','Restricted or operational detail'],['quality','Quality too low'],['duplicate','Duplicate photograph'],['out_of_scope','Outside the gallery’s scope'],['other','Other']] as const;
 export function GalleryDetail({initial,user,admin=false}:{initial:Detail;user:AccountUser;admin?:boolean}){
  const [detail,setDetail]=useState(initial),[busy,setBusy]=useState(false),[error,setError]=useState(''),[message,setMessage]=useState(''),[decision,setDecision]=useState('approve'),[note,setNote]=useState(''),[reasonCode,setReason]=useState(''),[dirty,setDirty]=useState(false),[dialog,setDialog]=useState<string|null>(null),[confirmation,setConfirmation]=useState(''),[original,setOriginal]=useState(false);
@@ -39,22 +42,82 @@ export function GalleryDetail({initial,user,admin=false}:{initial:Detail;user:Ac
  const open=(action:string)=>{trigger.current=document.activeElement as HTMLElement;setConfirmation('');setDialog(action);};
  const hasPublished=detail.files.some(file=>file.variant==='display_2048'&&file.format==='jpeg'),preview=original?detail.originalUrl:hasPublished?'/api/v1'+base+p.id+'/published-preview':'/api/v1'+base+p.id+'/preview';
  const previewFile=detail.files.find(file=>original?file.variant==='original':hasPublished?file.variant==='display_2048'&&file.format==='jpeg':file.variant==='thumb_800'&&file.format==='webp');
+ const originalFile=detail.files.find(file=>file.variant==='original');
+ const credit=p.creditName||detail.owner?.name||'Photographer';
+ const cameraFields=Object.entries(p.camera);
+ const viewOptions=[{label:admin?(hasPublished?'Published copy':'Framed preview'):(hasPublished?'Published copy':'Private preview'),original:false},{label:'Original',original:true}];
  const canDecide=admin&&permission('gallery.decide')&&permission('gallery.publish')&&['pending_review','pending_reactivation'].includes(p.status)&&p.ownerId!==user.id&&!p.deletedAt;
- return <><SettingsLeaveGuard dirty={dirty||busy||canDecide&&(!!note.trim()||!!reasonCode||decision!=='approve')}/><div className="mb-6"><Link href={admin?'/admin/gallery':'/portal/contributions'} className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-brand-800"><ChevronLeft className="size-4" aria-hidden/>{admin?'Gallery queue':'My Contributions'}</Link><div className="mt-3 flex flex-wrap items-start justify-between gap-4"><div className="min-w-0 max-w-full"><div className="mb-3 flex flex-wrap items-center gap-3"><span className="font-mono text-xs text-ink-500">{p.reference}</span><GalleryStatus status={p.status} active={p.active} deleted={!!p.deletedAt}/></div><h1 className="break-words font-serif text-[28px] font-semibold leading-tight sm:text-[34px]">{p.title}</h1><p className="mt-3 text-sm text-ink-500">{detail.categories.find(c=>c.id===p.categoryId)?.name||'Category unavailable'}</p></div>{p.status==='published'&&p.active&&!p.deletedAt&&<Link href={'/gallery/'+p.slug} className={btn('secondary','md','rounded-full')}><ExternalLink className="size-4" aria-hidden/>View in gallery</Link>}</div></div>
+ const category=detail.categories.find(c=>c.id===p.categoryId)?.name||'Category unavailable';
+ const canViewLive=p.status==='published'&&p.active&&!p.deletedAt;
+ const editHref='/portal/contributions/upload?edit='+p.id;
+ const viewLive=canViewLive&&<Link prefetch={false} href={'/gallery/'+p.slug} className={btn('secondary','md','rounded-full')}><ExternalLink className="size-4" aria-hidden/>View in gallery</Link>;
+ return <><SettingsLeaveGuard dirty={dirty||busy||canDecide&&(!!note.trim()||!!reasonCode||decision!=='approve')}/>
+  <div className={admin?'max-sm:[&_h1]:basis-full':undefined}><PageHead title={p.title} crumbs={[{label:admin?'Gallery':'My Contributions',href:admin?'/admin/gallery':'/portal/contributions'},{label:p.reference}]}
+   desc={admin?[p.reference,p.submittedAt&&'Submitted '+workspaceDate(p.submittedAt)].filter(Boolean).join(' · '):category}
+   badge={admin&&p.status==='pending_review'&&!p.deletedAt?<Status s="Pending review"/>:<GalleryStatus status={p.status} active={p.active} deleted={!!p.deletedAt}/>}
+   actions={(viewLive||!admin&&editable)?<>{viewLive}{!admin&&editable&&<Link prefetch={false} href={editHref} className={btn('primary','md','rounded-full')}><PenLine className="size-4" aria-hidden/>{p.status==='changes_requested'?'Edit and resubmit':'Continue editing'}</Link>}</>:undefined}/></div>
+
   {error&&!dialog&&<p ref={feedback} tabIndex={-1} role="alert" className="mb-5 rounded-2xl bg-danger-50 p-4 text-sm text-danger-700">{error}</p>}{message&&<p role="status" className="mb-5 rounded-2xl bg-mint-100 p-4 text-sm leading-relaxed text-brand-900">{message}</p>}{p.lastError&&<p role="alert" className="mb-5 rounded-2xl bg-attn-50 p-4 text-sm leading-relaxed text-attn-700">The photograph could not be published automatically. It remains private and needs an editor’s attention.</p>}
-  <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_360px]"><div className="min-w-0 space-y-5"><div className="rounded-3xl bg-white p-4 shadow-soft"><div className="mb-4 flex flex-wrap gap-2" role="group" aria-label="Photograph preview"><button type="button" aria-pressed={!original} onClick={()=>setOriginal(false)} className={btn(!original?'primary':'secondary','md','rounded-full')}>{hasPublished?'Published copy':'Private preview'}</button><button type="button" aria-pressed={original} onClick={()=>setOriginal(true)} className={btn(original?'primary':'secondary','md','rounded-full')}>Original</button></div><div className="overflow-hidden rounded-2xl bg-brand-950"><img key={preview} src={preview} alt={p.alt||'Private photograph'} width={previewFile?.width||p.width} height={previewFile?.height||p.height} className="max-h-[70dvh] w-full object-contain"/></div>{!hasPublished&&!original&&<p className="mt-3 text-xs leading-relaxed text-ink-500">Private review preview. The credit strip and final publication copies are created only after approval.</p>}</div>
-   {(!admin||!editable)&&<section className="rounded-3xl bg-white p-5 shadow-soft"><h2 className="font-semibold">Photo description</h2><dl className="mt-4 space-y-4 text-sm">{[['Caption',p.caption||'No caption added'],['Alt text',p.alt||'No description added'],...(p.metaTitle?[['Meta title',p.metaTitle]]:[]),...(p.metaDescription?[['Meta description',p.metaDescription]]:[])].map(([label,value])=><div key={label}><dt className="font-semibold text-ink-800">{label}</dt><dd className="mt-2 whitespace-pre-line break-words leading-relaxed text-ink-600">{value}</dd></div>)}</dl></section>}
+  <div className={admin?"grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_400px]":"grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_360px]"}>
+   <div className="min-w-0 space-y-5">
+    <div className={admin?'':'rounded-3xl bg-white p-4 shadow-soft'}>
+     <div className={admin?'mb-3 inline-flex max-w-full flex-wrap rounded-full bg-white p-1 shadow-soft':'mb-4 flex flex-wrap gap-2'} role="group" aria-label="Photograph preview">
+      {viewOptions.map(option=><button type="button" key={option.label} aria-pressed={original===option.original} onClick={()=>setOriginal(option.original)} className={admin?clsx('min-h-10 rounded-full px-4 text-[13px] font-semibold',original===option.original?'bg-brand-800 text-white':'text-ink-600 hover:bg-brand-50'):btn(original===option.original?'primary':'secondary','md','rounded-full')}>{option.label}</button>)}
+     </div>
+     <figure className={clsx('overflow-hidden rounded-2xl bg-brand-950',admin&&'shadow-soft')}>
+      <img key={preview} src={preview} alt={p.alt||'Private photograph'} width={previewFile?.width||p.width} height={previewFile?.height||p.height} className="block max-h-[70dvh] w-full object-contain"/>
+      {admin&&!original&&!hasPublished&&<figcaption className="flex items-center justify-between gap-1.5 bg-brand-900 px-2 py-1 text-[10px] font-medium text-white sm:gap-3 sm:px-4 sm:py-2 sm:text-xs">
+       <span className="flex min-w-0 items-center gap-1.5"><Image src="/brand/psf-emblem-300.png" width={18} height={18} alt="" className="shrink-0 rounded-full bg-white"/><span className="hidden shrink-0 font-serif font-semibold sm:inline">Pakistan Strategic Forum</span><span className="truncate">© {credit}</span></span>
+       <span className="shrink-0 text-mint-300">forumstrategic.com</span>
+      </figcaption>}
+     </figure>
+     {!hasPublished&&!original&&<p className="mt-2 text-xs leading-relaxed text-ink-600">{admin?'Private preview. The server adds the final credit strip after approval.':'Private review preview. The credit strip and final publication copies are created only after approval.'}</p>}
+    </div>
+   {admin&&<div className="grid gap-5 md:grid-cols-2">
+    <Card title="Automatic checks">
+     <ul className="space-y-2.5 text-[14px]">
+      {[['File',[originalFile?.format.toUpperCase(),(p.originalBytes/1048576).toFixed(2)+' MB of '+detail.quota.maxBytes/1048576+' MB'].filter(Boolean).join(' · '),!originalFile],
+        ['Dimensions',p.width+' × '+p.height+' px',false],
+        ['EXIF data',cameraFields.length?'Camera details available below':'No camera metadata is available',!cameraFields.length],
+        ['Similar uploads',detail.nearDuplicates.length?detail.nearDuplicates.length+' potential matches to inspect':'No close image-hash matches found',detail.nearDuplicates.length>0],
+       ].map(([label,value,warning])=><li key={String(label)} className="flex gap-2.5">
+        {warning?<CircleAlert className="size-5 shrink-0 text-attn-700" aria-hidden/>:<CircleCheck className="size-5 shrink-0 text-brand-600" aria-hidden/>}
+        <span><strong className="block font-semibold">{label}</strong><span className={warning?'text-attn-700':'text-ink-600'}>{value}</span></span>
+       </li>)}
+     </ul>
+     {detail.nearDuplicates.length>0&&<ul className="mt-3 space-y-2 border-t border-line pt-3">{detail.nearDuplicates.map(match=><li key={match.id}><Link prefetch={false} href={'/admin/gallery/'+match.id} className="inline-flex items-center text-sm font-semibold text-brand-800 underline">{match.reference} — {match.title}</Link></li>)}</ul>}
+    </Card>
+    <Card title="EXIF"><KV items={[
+     ...cameraFields.map(([label,value]):[string,string]=>[label.replace(/([a-z])([A-Z])/g,'$1 $2').replace(/^./,character=>character.toUpperCase()),String(value)]),
+     ['Reported date',p.takenOn?formatShortDate(p.takenOn):'Not supplied'],
+     ['Public metadata','GPS and serial numbers are removed from public copies.'],
+    ]}/></Card>
+   </div>}
+
+   {(!admin||!editable)&&<section className="rounded-3xl bg-white p-5 shadow-soft"><h2 className="font-semibold">Photo description</h2><dl className="mt-4 space-y-4 text-sm">{[['Caption',p.caption||'No caption added'],['Alt text',p.alt||'No description added'],...(admin&&p.metaTitle?[['Meta title',p.metaTitle]]:[]),...(admin&&p.metaDescription?[['Meta description',p.metaDescription]]:[])].map(([label,value])=><div key={label}><dt className="font-semibold text-ink-800">{label}</dt><dd className="mt-2 whitespace-pre-line break-words leading-relaxed text-ink-600">{value}</dd></div>)}</dl></section>}
    {p.lastNote&&['changes_requested','rejected','unpublished'].includes(p.status)&&<section className="rounded-3xl bg-attn-50 p-5"><h2 className="font-semibold">Editor feedback</h2><p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-ink-700">{p.lastNote}</p></section>}
-   {admin&&<section className="rounded-3xl bg-white p-5 shadow-soft"><h2 className="font-semibold">File checks</h2><ul className="mt-4 grid gap-3 text-sm sm:grid-cols-2" role="list"><li><strong className="block font-semibold">Original</strong><span className="text-ink-600">{p.width} × {p.height} px · {(p.originalBytes/1048576).toFixed(2)} MB</span></li><li><strong className="block font-semibold">Security</strong><span className="text-ink-600">Scanned on upload; checked again before publication.</span></li><li><strong className="block font-semibold">Public metadata</strong><span className="text-ink-600">GPS and serial numbers are removed from public copies.</span></li><li><strong className="block font-semibold">Similar uploads</strong><span className="text-ink-600">{detail.nearDuplicates.length?detail.nearDuplicates.length+' potential matches to inspect':'No close image-hash matches found'}</span></li></ul>{detail.nearDuplicates.length>0&&<ul className="mt-4 space-y-2 border-t border-line pt-4" role="list">{detail.nearDuplicates.map(match=><li key={match.id}><Link href={'/admin/gallery/'+match.id} className="inline-flex min-h-11 items-center text-sm font-semibold text-brand-800 underline">{match.reference} — {match.title}</Link></li>)}</ul>}{Object.keys(p.camera).length>0&&<><h3 className="mt-6 border-t border-line pt-5 font-semibold">Camera metadata</h3><dl className="mt-3 grid grid-cols-2 gap-3 text-sm">{Object.entries(p.camera).map(([key,value])=><div key={key}><dt className="text-ink-500">{key}</dt><dd className="mt-1 break-words font-medium">{value}</dd></div>)}</dl></>}</section>}
    {admin&&editable&&<GalleryForm key={p.id+':'+p.version} initial={detail} categories={detail.categories} quota={detail.quota} credit={detail.owner?.name||p.creditName||'Photographer'} admin onDirtyChange={setDirty} onSaved={next=>{setDetail(next);setDirty(false);setMessage('Corrections saved.');router.refresh();}}/>}
-   {!admin&&editable&&<Link href={'/portal/contributions/upload?edit='+p.id} className={btn('primary','lg','rounded-full')}><PenLine className="size-4" aria-hidden/>{p.status==='changes_requested'?'Edit and resubmit':'Continue editing'}</Link>}
+
   </div><aside className="min-w-0 space-y-5 xl:sticky xl:top-24">
    {canDecide&&<section className="rounded-3xl bg-white p-5 shadow-soft ring-2 ring-mint-500"><h2 className="mb-4 text-base font-semibold">Decision</h2><form onSubmit={event=>{event.preventDefault();void act(decision,{note,...decision==='reject'?{reasonCode}:{}});}} className="space-y-4"><fieldset disabled={busy||dirty} className="grid grid-cols-3 gap-2 border-0 p-0"><legend className="sr-only">Editorial decision</legend>{[['approve','Approve',Check],['request_changes','Request changes',PenLine],['reject','Reject',X]].map(([value,label,I])=>{const Icon=I as typeof Check;return <label key={value as string} className={'cursor-pointer rounded-2xl p-3 text-xs font-semibold ring-1 '+(decision===value?'bg-mint-100 text-brand-900 ring-brand-600':'text-ink-700 ring-line-strong')}><input type="radio" className="mb-2 mr-2 accent-brand-800" name="decision" value={value as string} checked={decision===value} onChange={()=>setDecision(value as string)}/><Icon className="mb-2 size-5" aria-hidden/>{label as string}</label>;})}</fieldset>
     {decision==='reject'&&<Field label="Reason" required htmlFor="gallery-reason"><select id="gallery-reason" required className={inputCls} value={reasonCode} disabled={busy||dirty} onChange={event=>setReason(event.target.value)}><option value="">Choose reason</option>{reasons.map(([value,label])=><option value={value} key={value}>{label}</option>)}</select></Field>}
     <Field label={'Note to photographer'+(decision==='approve'?' (optional)':'')} required={decision!=='approve'} htmlFor="gallery-note"><TextArea id="gallery-note" value={note} disabled={busy||dirty} required={decision!=='approve'} minLength={decision==='approve'?undefined:10} maxLength={2000} rows={3} onChange={event=>setNote(event.target.value)}/></Field>
     <p className="text-xs leading-relaxed text-ink-500">{dirty?'Save your corrections before recording a decision.':decision==='approve'?'Approval queues the photograph for a fresh security check, credit framing and publication.':'The photographer receives this decision and your note.'}</p><button disabled={busy||dirty} className={btn(decision==='reject'?'danger':'primary','lg','w-full rounded-full')}><Send className="size-4" aria-hidden/>{busy?'Saving…':decision==='approve'?'Approve and publish':'Send decision'}</button>
    </form></section>}
-   <section className="rounded-3xl bg-white p-5 shadow-soft"><h2 className="font-semibold">Details</h2><dl className="mt-4 space-y-4 text-sm">{[['Photographer',detail.owner?.name||p.creditName||'Contributor'],['Location',p.location||'—'],['Date taken',p.takenOn?formatShortDate(p.takenOn):'—'],['Created',workspaceDate(p.createdAt)],['Submitted',workspaceDate(p.submittedAt)],['Published',workspaceDate(p.publishedAt)],['Tags',p.tags.join(', ')||'—']].map(([label,value])=><div key={label}><dt className="text-ink-500">{label}</dt><dd className="mt-1 break-words font-medium">{value}</dd></div>)}</dl></section>
+   {!admin&&<Card title="Status"><KV items={[
+    ['Status',<GalleryStatus status={p.status} active={p.active} deleted={!!p.deletedAt}/>],
+    ['Submitted',workspaceDate(p.submittedAt)],['Decision',workspaceDate(p.decidedAt)],['Published',workspaceDate(p.publishedAt)],
+    ...canViewLive?[['Views',p.views.toLocaleString('en-GB')],['Downloads',p.downloads.toLocaleString('en-GB')]] as [string,string][]:[],
+   ]}/></Card>}
+   {admin&&(detail.owner||p.creditName)&&<Card title="Photographer" action={<Camera className="size-5 text-brand-600" aria-hidden/>}>
+    <Person i={(detail.owner?.name||p.creditName||'').trim().split(/\s+/).slice(0,2).map(word=>word[0]).join('')} name={
+     detail.owner&&permission('users.view')?<Link prefetch={false} href={'/admin/users/'+p.ownerId} className="hover:text-brand-700">{detail.owner.name}</Link>:detail.owner?.name||p.creditName
+    }/>
+    <p className="mt-3 text-[13px] text-ink-500">{detail.quota.used} of {detail.quota.limit} uploads this month.{p.submittedAt&&' Submitted '+workspaceDate(p.submittedAt)+'.'}</p>
+   </Card>}
+   <Card title="Details"><KV items={[['Photographer',detail.owner?.name||p.creditName||'Contributor'],['Category',category],['Location',p.location||'—'],['Date taken',p.takenOn?formatShortDate(p.takenOn):'—'],['Created',workspaceDate(p.createdAt)],...admin?[['Submitted',workspaceDate(p.submittedAt)],['Published',workspaceDate(p.publishedAt)]] as [string,string][]:[],['Tags',p.tags.join(', ')||'—']]}/></Card>
+   {!admin&&(p.metaTitle||p.metaDescription)&&<Card title="Search and sharing"><KV items={[['Meta title',p.metaTitle||p.title],['Meta description',p.metaDescription||p.caption]]}/></Card>}
+
    {admin&&permission('gallery.publish')&&!p.deletedAt&&<section className="rounded-3xl bg-white p-5 shadow-soft"><h2 className="font-semibold">Placement</h2><label className="mt-4 flex min-h-11 items-center justify-between gap-4 text-sm"><span>Allow framed downloads</span><input type="checkbox" checked={p.allowDownload} disabled={busy||dirty||p.status==='approved'||!permission('gallery.edit_any')} onChange={event=>void act('downloads',{allowDownload:event.target.checked})} className="size-5 accent-brand-800"/></label>{p.status==='published'&&p.active&&permission('featured.manage')&&<label className="mt-3 flex min-h-11 items-center justify-between gap-4 border-t border-line pt-3 text-sm"><span>Feature on the homepage</span><input type="checkbox" checked={p.featuredHome} disabled={busy||dirty} onChange={event=>void act('feature',{featured:event.target.checked})} className="size-5 accent-brand-800"/></label>}</section>}
    <section className="rounded-3xl bg-white p-5 shadow-soft"><h2 className="font-semibold">Actions</h2><div className="mt-4 flex flex-col gap-3">
     {!p.deletedAt&&['draft','pending_review','changes_requested'].includes(p.status)&&!admin&&<button type="button" disabled={busy||dirty} onClick={()=>open('withdraw')} className={btn('secondary','md','rounded-full')}>Withdraw photograph</button>}

@@ -60,6 +60,8 @@ export const api = {
   article: (slug: string, fresh=true) => get<ArticleDetail>(`/v1/articles/${encodeURIComponent(slug)}`, fresh?0:300, ["articles", `article:${slug}`]),
   searchFull: (p: Record<string, string | number>) =>
     get<PublicSearchFeed>(`/v1/search?scope=all&${new URLSearchParams(Object.entries(p).map(([k, v]) => [k, String(v)]))}`, 0),
+  searchCounts: (q: string) =>
+    get<import("@psf/contracts").SearchOverlay>("/v1/search?" + new URLSearchParams({ mode: "overlay", q }), 0),
 };
 
 export const PUBLIC_API = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000").replace(/\/+$/, "");

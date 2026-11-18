@@ -12,6 +12,7 @@ export const RETIRED_SOURCES={
  'frontend/src/app/(publication)/where-we-are/page.tsx':['shared/public-route-aliases.ts'],
  'frontend/src/styles/card-verification.css':['frontend/src/lib/card-verification-style.ts','frontend/src/app/verify/[token]/page.tsx'],
  'frontend/src/components/auth/EmailChangeForm.tsx':['frontend/src/components/workspace/UserEmailChange.tsx'],
+ 'frontend/src/app/maintenance/maintenance.css':['frontend/src/components/FailureCard.tsx','frontend/src/app/maintenance/page.tsx'],
  'frontend/src/components/info/InstitutionalPages.tsx':['frontend/src/components/info/InfoPage.tsx','frontend/src/components/info/AboutPage.tsx','frontend/src/components/info/GuidancePage.tsx','frontend/src/components/info/PeerReviewPage.tsx'],
  'frontend/src/components/info/institutional.css':['frontend/src/components/info/about-page.css']
 };

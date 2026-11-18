@@ -13,14 +13,14 @@
 .pol-toc a{display:flex;align-items:flex-start;gap:6px;min-height:44px;padding:10px 12px;font:400 14px/1.5 var(--sans);color:var(--ink-700);text-decoration:none;overflow-wrap:anywhere;border-radius:12px}
 .pol-toc a:hover,.pol-toc a[aria-current]{background:var(--green-50);color:var(--green-700)}.pol-toc a[aria-current]{font-weight:600}
 .pol-toc-number{flex:none;color:var(--green-400);font-variant-numeric:tabular-nums}.pol-related{margin-top:24px}.pol-toc-narrow{display:none}
-.pol-body{grid-column:4/span 9;grid-row:2;min-width:0;padding:40px;background:white;border-radius:24px;box-shadow:var(--shadow-sm);font:400 calc(20px * var(--reader-scale))/1.65 var(--serif);color:var(--ink);overflow-wrap:anywhere}
+.pol-body{grid-column:4/span 9;grid-row:2;min-width:0;padding:40px;background:white;border-radius:24px;box-shadow:var(--shadow-sm);font:400 calc(19px * var(--reader-scale))/1.7 var(--serif);color:var(--ink-700);overflow-wrap:anywhere}
 .pol-body p+p,.pol-body ul+p,.pol-body p+ul{margin-top:20px}.pol-body a:not(.btn){color:var(--green-700);text-underline-offset:3px}.pol-body strong{font-weight:600}
 .pol-introduction{margin-bottom:32px}
 .pol-short{margin:0 0 40px;padding:24px;background:var(--mint-100);border-radius:20px}
 .pol-short h2{font:600 20px/1.3 var(--serif);margin-bottom:16px}.pol-short ul{padding-left:22px;list-style:disc;display:grid;gap:12px}
 .pol-sec{scroll-margin-top:0;margin-bottom:40px}
 .pol-sec > .btn{margin-top:24px;min-height:44px}
-.pol-sec h2{font:600 30px/1.25 var(--serif);margin-bottom:16px}.pol-num{font-weight:600}
+.pol-sec h2{font:600 30px/1.2 var(--serif);margin-bottom:16px;color:var(--ink-900)}.pol-num{font-weight:600}
 .pol-list{display:grid;gap:12px;padding-left:22px;list-style:disc;margin-block:20px}.pol-note{padding:16px 20px;border-left:2px solid var(--green-700);background:var(--green-50);font:400 16px/1.6 var(--sans);margin-block:24px}
 .pol-cell-label{display:none}
 .pol-table { margin: 4px 0 24px; overflow-x: auto; border: 1px solid var(--rule); border-radius: var(--radius-sm); background: var(--surface); }

@@ -1,6 +1,8 @@
 'use client';
 import Link from 'next/link';
-import {Check} from 'lucide-react';
+import {ArrowLeft,Eye,Plus} from 'lucide-react';
+import {btn} from '@/components/ui';
+import {SubmissionReceiptPanel} from './SubmissionReceiptPanel';
 import {useEffect,useRef} from 'react';
 import type {Family,Submission} from '@/lib/submissions';
 import {workspaceDate} from '@/lib/workspace';
@@ -9,6 +11,30 @@ export type SubmissionReceipt=Pick<Submission,'id'|'code'|'type'|'title'|'status
 export function SubmissionReceived({item,family,topic,category,canWrite}:{item:SubmissionReceipt;family:Family;topic:string;category:string|null;canWrite:boolean}){
  const heading=useRef<HTMLHeadingElement>(null),revised=item.events.some(event=>event.kind==='resubmitted'),at=[...item.events].reverse().find(event=>event.kind===(revised?'resubmitted':'submitted'))?.at||item.submittedAt||item.createdAt,noun=family==='research'?'paper':family==='reports'?'report':'article',label=family==='research'?'Research':family==='reports'?'Reports':'Articles';
  useEffect(()=>{heading.current?.focus({preventScroll:true});},[]);
- // Recheck private workflow state through a fresh document request after submission.
- return <section className="submission-received" aria-labelledby="submission-received-heading"><div className="submission-received-check" aria-hidden="true"><Check size={28} strokeWidth={1.5}/></div><h1 id="submission-received-heading" tabIndex={-1} ref={heading}>{revised?'Your revision has been submitted.':'Your '+noun+' has been submitted.'}</h1><p>{family==='research'?'Your manuscript is with the editorial team. Follow its screening and peer-review progress in My Research.':'Your '+noun+' is now in the editorial review queue.'}</p><article className="submission-received-record"><div><p className="eyebrow">{family==='research'?item.details.paperType||item.type:item.type}</p><StatusBadge status={item.status}/></div><h2>{item.title}</h2><dl><div><dt>Topic</dt><dd>{topic||'Not specified'}</dd></div>{category&&<div><dt>{family==='reports'?'Report':'Research'} category</dt><dd>{category}</dd></div>}<div><dt>{revised?'Revision submitted':'Submitted'}</dt><dd><time dateTime={at}>{workspaceDate(at)}</time></dd></div><div><dt>Reference ID</dt><dd><strong>{item.code}</strong></dd></div></dl></article><section className="submission-received-next"><h2>What happens next</h2>{family==='research'?<ol><li><h3>Editorial screening</h3><p>{item.reviewModel==='legacy_double_blind'?'Editors check scope, anonymisation, formatting and basic quality.':'Editors check scope, formatting and basic quality.'}</p></li><li><h3>{item.reviewModel==='legacy_double_blind'?'Double-blind peer review':'Peer review'}</h3><p>{item.reviewModel==='academic_psf'?'One academic reviewer and one PSF reviewer assess your paper. They can see your author details; their identities remain confidential to you.':item.reviewModel==='legacy_double_blind'?'Independent reviewers assess your paper without seeing your identity.':'Independent reviewers assess your paper under its recorded confidentiality rules. Follow review feedback and revision requests in your portal.'}</p></li><li><h3>Decision and revisions</h3><p>Follow the decision and any requested changes in your portal. Respond to each review point when you revise.</p></li><li><h3>Final approval and publication</h3><p>An editor gives final approval before publication. Follow each stage in My Research.</p></li></ol>:<p>An editor will review your {noun}. The decision and any requested changes will appear in your portal.</p>}<p className="editor-help">Your saved submission is locked while it is in review. <a href={'/portal/'+family+'/'+item.id}>View this submission’s status</a>.</p>{family==='reports'&&<p className="editor-help">Your report number is assigned at publication. The reference ID above identifies this submission.</p>}</section><div className="submission-received-actions"><Link className="btn btn-primary" href={'/portal/'+family}>Go to My {label}</Link>{canWrite&&<Link className="btn btn-outline" href={'/portal/'+family+'/new'}>{family==='research'?'Submit another paper':'Write another'}</Link>}</div></section>;
+ const researchSteps = [
+  {title:'Editorial screening',description:item.reviewModel==='legacy_double_blind'?'Editors check scope, anonymisation, formatting and basic quality.':'Editors check scope, formatting and basic quality.'},
+  {title:item.reviewModel==='legacy_double_blind'?'Double-blind peer review':'Peer review',description:item.reviewModel==='academic_psf'?'One academic reviewer and one PSF reviewer assess your paper. They can see your author details; their identities remain confidential to you.':item.reviewModel==='legacy_double_blind'?'Independent reviewers assess your paper without seeing your identity.':'Independent reviewers assess your paper under its recorded confidentiality rules.'},
+  {title:'Decision and revisions',description:'Follow the decision and requested changes in your portal. Respond to each review point when you revise.'},
+  {title:'Final approval and publication',description:'An editor gives final approval before publication.'},
+ ];
+ const editorialSteps = [
+  {title:'Editorial review',description:'An editor reviews your '+noun+'.'},
+  {title:'Decision',description:'Find the editorial decision and requested changes in your portal.'},
+  {title:'Publication',description:family==='reports'?'Your report number is assigned at publication.':'Approved articles go live when they are published.'},
+ ];
+ const base='/portal/'+family;
+ return <SubmissionReceiptPanel headingRef={heading} title={revised?'Your revision has been submitted.':'Your '+noun+' has been submitted.'} description={<>Your {noun}, <strong>{item.title}</strong>, is with the editorial team. Your saved submission is locked while it is in review.</>} reference={item.code} steps={family==='research'?researchSteps:editorialSteps}
+  actions={<>
+   <Link prefetch={false} className={btn('primary','lg','rounded-full')} href={base+'/'+item.id}><Eye className="size-4" aria-hidden />View submission</Link>
+   <Link prefetch={false} className={btn('secondary','lg','rounded-full')} href={base}><ArrowLeft className="size-4" aria-hidden />Back to My {label}</Link>
+   {canWrite&&<Link prefetch={false} className={btn('ghost','lg','rounded-full')} href={base+'/new'}><Plus className="size-4" aria-hidden />{family==='research'?'Submit another paper':'Write another'}</Link>}
+  </>}>
+  <dl className="mt-5 flex flex-wrap justify-center items-center gap-x-4 gap-y-2 text-sm text-ink-600">
+   <div><dt className="sr-only">Status</dt><dd><StatusBadge status={item.status}/></dd></div>
+   <div><dt className="sr-only">Submission type</dt><dd>{family==='research'?item.details.paperType||item.type:item.type}</dd></div>
+   <div><dt className="sr-only">Topic</dt><dd>{topic||'Not specified'}</dd></div>
+   {category&&<div><dt className="sr-only">{family==='reports'?'Report':'Research'} category</dt><dd>{category}</dd></div>}
+   <div><dt className="sr-only">Submitted</dt><dd><time dateTime={at}>{workspaceDate(at)}</time></dd></div>
+  </dl>
+ </SubmissionReceiptPanel>;
 }

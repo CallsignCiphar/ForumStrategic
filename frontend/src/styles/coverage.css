@@ -39,7 +39,7 @@
 .coverage-refresh:hover{background:var(--green-50);border-radius:var(--radius-sm)}.coverage-refresh:disabled{opacity:.65;cursor:wait}
 .coverage-refresh-error{margin:0 0 20px;padding:16px 20px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--ivory-50);font:400 14px/1.6 var(--sans);color:var(--ink-500)}
 .coverage-preview-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px 16px}
-.coverage-preview{position:relative;isolation:isolate;overflow:hidden}.coverage-band-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.12;z-index:-1;pointer-events:none}/* Supplied lg breakpoint: full-width tablet map with bounded filters/brief dialogs. */@media (max-width:1023px){.coverage-explorer-toolbar{justify-content:space-between;flex-wrap:wrap}.coverage-mobile-filter{display:inline-flex;min-height:48px;padding-inline:12px}.coverage-desktop-filters{display:none}.coverage-explorer-grid{display:block}.coverage-mobile-drawer{position:fixed;inset:auto 12px max(12px,env(safe-area-inset-bottom));margin:0;width:calc(100% - 24px);max-width:none;max-height:calc(100dvh - 24px);height:min(720px,calc(100dvh - 24px));padding:0;overflow:clip}.coverage-mobile-drawer:not([open]){display:none}.coverage-status-content{position:relative}}
+.coverage-preview{position:relative;isolation:isolate;overflow:hidden}/* Supplied lg breakpoint: full-width tablet map with bounded filters/brief dialogs. */@media (max-width:1023px){.coverage-explorer-toolbar{justify-content:space-between;flex-wrap:wrap}.coverage-mobile-filter{display:inline-flex;min-height:48px;padding-inline:12px}.coverage-desktop-filters{display:none}.coverage-explorer-grid{display:block}.coverage-mobile-drawer{position:fixed;inset:auto 12px max(12px,env(safe-area-inset-bottom));margin:0;width:calc(100% - 24px);max-width:none;max-height:calc(100dvh - 24px);height:min(720px,calc(100dvh - 24px));padding:0;overflow:clip}.coverage-mobile-drawer:not([open]){display:none}.coverage-status-content{position:relative}}
 
 /* Supplied horizontal filters; existing country/date/subtopic/layer controls remain in All filters. */
 .coverage-quick-filters{border:1px solid var(--line);border-radius:20px;background:var(--paper);padding:20px;}
@@ -61,7 +61,7 @@
 .coverage-fullscreen{left:auto;right:16px;min-height:48px}.coverage-world .globe-ctrl button{min-width:48px;min-height:48px}.coverage-table-hint{display:block}
 @media(max-width:1023px){.coverage-location-empty{display:none}.coverage-world{display:block}}
 
-.coverage-page-hero .coverage-summary{margin:0;padding-block:24px 0;border-bottom:0}.coverage-page-hero .coverage-summary dt{color:inherit;opacity:.8}
+
 
 .coverage-fullscreen{display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .coverage-filter-dialog .coverage-filter-actions button{min-height:48px}

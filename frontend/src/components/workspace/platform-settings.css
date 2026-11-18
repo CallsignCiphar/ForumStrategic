@@ -10,3 +10,13 @@
 .mail-failure-review>p,.mail-review-controls{margin-block:20px}.mail-review-controls label{display:grid;gap:8px;max-width:360px;font-weight:600}.mail-review-controls select{min-height:44px;padding:10px 12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:400 16px/1.5 var(--sans);width:100%}.mail-review-pagination{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:24px;flex-wrap:wrap}.mail-failure-review .workspace-table .btn{min-height:44px;white-space:normal}.mail-review-dialog .workspace-modal-body>p{margin-bottom:20px}.mail-review-dialog .workspace-modal-body .editor-help{margin-block:12px 0}
 
 .mail-review-reference{display:block;margin-top:6px;color:var(--ink-500);font:400 12px/1.5 var(--sans)}
+
+
+.platform-settings .settings-tabs { gap:6px; border:0; padding:0 0 6px; margin:0; }
+.platform-settings .settings-tabs a { min-height:40px; padding:8px 16px; border-radius:999px; background:var(--paper); font-weight:600; }
+.platform-settings .settings-tabs a[aria-current=page] { color:white; background:var(--brand-800); }
+@media (min-width:1024px) {
+  .platform-settings .settings-tabs { position:sticky; top:96px; max-height:calc(100dvh - 112px); flex-direction:column; }
+  .platform-settings .settings-tabs a { justify-content:flex-start; border-radius:12px; background:transparent; }
+  .platform-settings .settings-tabs a:not([aria-current=page]):hover { background:var(--paper); }
+}

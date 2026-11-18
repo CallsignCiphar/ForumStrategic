@@ -47,7 +47,7 @@ export default async function WriteForPsf() {
   ];
   return (
     <>
-      <PageHero crumbs={[{ name: "About", href: "/about" }, { name: "How to write for us",href:"/write-for-psf" }]} eyebrow={String(hero.eyebrow||"Contributor guide")} title={String(hero.title||"How to write for Pakistan Strategic Forum")}
+      <PageHero art={46} cmsKey="guide.hero" crumbs={[{ name: "About", href: "/about" }, { name: "How to write for us",href:"/write-for-psf" }]} eyebrow={String(hero.eyebrow||"Contributor guide")} title={String(hero.title||"How to write for Pakistan Strategic Forum")}
         lede={String(hero.lede||"Everything you need to go from first idea to published piece: who can contribute, how to apply, how to submit and what happens next.")}
         actions={<><Link href="/join?choose=1" className={btn("light", "md", "rounded-full")}>Start your application<ArrowRight className="size-4" /></Link><Link href="/sign-in" className={btn("outline-light", "md", "rounded-full")}>Sign in</Link></>} />
 

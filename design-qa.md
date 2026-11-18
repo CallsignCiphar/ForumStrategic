@@ -1,5 +1,7 @@
 # Platform v1 design QA
 
+Current visual acceptance: see [H44 source UI parity](docs/platform-november-2026/SOURCE-UI-PARITY.md). **Staging acceptance is pending.** The checks below record earlier scoped work.
+
 Latest checkpoint: **18 October2026 — rebuild incomplete, not release-ready**. See [the current QA report](docs/platform-v1/QA-2026-10-18.md) for fixes,21 suites/2,111 assertions, build results and the exact remaining gates. The dated17October evidence below remains historical, including superseded extension and layout issues.
 
 ## References and method

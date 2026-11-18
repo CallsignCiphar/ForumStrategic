@@ -1,224 +1,204 @@
 "use client";
-import {trapModalTab} from '@/lib/modal-focus';
 
-import type { SearchOverlay } from "@psf/contracts";
-import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useId, useRef, useState } from "react";
-import { ArrowRight, CloseIcon, SearchIcon } from "./Icons";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import clsx from "clsx";
+import { ArrowRight, Camera, CornerDownLeft, FileText, GraduationCap, Newspaper, ScrollText, Search, Tags, UserRound, X } from "lucide-react";
+import type { GalleryFeed, SearchOverlay } from "@psf/contracts";
+import { trapModalTab } from "@/lib/modal-focus";
+import { searchRows, searchResultsHref, type SearchScope as Scope } from "@/lib/source-search";
+import { SEARCH_EVENT } from "./SearchLauncher";
+import { useFeatures } from "@/components/FeaturesProvider";
 
-import {recentSearches,rememberSearch,clearSearches} from "@/lib/search-history";
-import { SEARCH_EVENT as EVENT } from "./SearchLauncher";
+const ICON = { articles: FileText, reports: ScrollText, research: GraduationCap, newsroom: Newspaper, gallery: Camera, authors: UserRound, topics: Tags };
 
-const SUGGESTIONS = ["Pakistan Navy", "JF-17", "Missiles", "Afghanistan", "Chawinda"];
-const dateFmt = new Intl.DateTimeFormat("en-GB", { month: "short", year: "numeric" });
-
-type State =
-  | { kind: "idle" }
-  | { kind: "loading" }
-  | { kind: "done"; data: SearchOverlay }
-  | { kind: "error"; message:string };
+/* Presentation from PSF prototype UI commit 16142e7, wired to live public feeds. */
+type SearchState =
+  | { kind: "idle" | "loading" }
+  | { kind: "error"; message: string }
+  | { kind: "ready"; groups: SearchOverlay["groups"]; photos: GalleryFeed["items"]; partial: boolean };
 
 export default function SearchDialog({ apiBase, autoOpen = false }: { apiBase: string; autoOpen?: boolean }) {
-  const router = useRouter();
-  const dialogRef = useRef<HTMLDialogElement>(null);
-  const inputRef = useRef<HTMLInputElement>(null);
-  const opener = useRef<HTMLElement|null>(null);
-  const listId = useId();
+  const { research } = useFeatures();
   const [q, setQ] = useState("");
-  const [state, setState] = useState<State>({ kind: "idle" });
-  const [active, setActive] = useState(-1);
-  const [recent,setRecent]=useState<string[]>([]);
+  const [scope, setScope] = useState<Scope>("all");
+  const [cursor, setCursor] = useState(0);
+  const [shown, setShown] = useState(false);
   const [retry, setRetry] = useState(0);
-
-  function updateQuery(value: string) {
-    if (value === q) return;
-    setQ(value);
-    setActive(-1);
-    setState({ kind: value.trim().length >= 2 ? "loading" : "idle" });
-  }
-
-  useEffect(() => {
-    if (active >= 0) document.getElementById(`${listId}-${active}`)?.scrollIntoView({ block: "nearest" });
-  }, [active, listId]);
+  const [state, setState] = useState<SearchState>({ kind: "idle" });
+  const input = useRef<HTMLInputElement>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const opener = useRef<HTMLElement | null>(null);
+  const router = useRouter();
 
   const open = useCallback(() => {
-    const d = dialogRef.current;
-    if (!d || d.open) return;
-    setActive(-1);
-    setRecent(recentSearches());
-    opener.current=document.activeElement instanceof HTMLElement?document.activeElement:null;
-    d.showModal();
+    if (!dialog.current) return;
+    if (dialog.current.open) {
+      document.documentElement.classList.add("search-open");
+      return;
+    }
+    opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    dialog.current.showModal();
     document.documentElement.classList.add("search-open");
-    requestAnimationFrame(() => inputRef.current?.select());
+    setShown(true);
+    input.current?.focus();
   }, []);
 
-  const close = useCallback(() => {
-    const d = dialogRef.current;
-    if (!d?.open) return;
-    d.close();
+  const onClose = useCallback(() => {
+    if (!dialog.current?.open) return;
+    dialog.current.close();
     document.documentElement.classList.remove("search-open");
-    const target=opener.current?.isConnected&&opener.current.getClientRects().length?opener.current:document.querySelector<HTMLElement>('.hdr button[aria-label="Search"]');
-    target?.focus({preventScroll:true});
+    setShown(false);
+    setQ("");
+    setScope("all");
+    setCursor(0);
+    const target = opener.current;
+    if (target?.isConnected && target.getClientRects().length) target.focus({ preventScroll: true });
+    else document.querySelector<HTMLElement>('header button[aria-label="Search"]')?.focus({ preventScroll: true });
   }, []);
 
   useEffect(() => {
     if (autoOpen) open();
-  }, [autoOpen, open]);
-
-  // Global shortcuts: "/" or Cmd/Ctrl+K.
-  useEffect(() => {
-    const onOpen = () => open();
-    const onKey = (e: KeyboardEvent) => {
-      const t = e.target as HTMLElement;
-      const typing = t.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(t.tagName);
-      if ((e.key === "k" && (e.metaKey || e.ctrlKey)) || (e.key === "/" && !typing)) {
-        e.preventDefault();
+    const onKey = (event: KeyboardEvent) => {
+      const target = event.target;
+      const typing = target instanceof HTMLElement && (target.isContentEditable || target.matches("input, textarea, select"));
+      if ((event.key === "k" && (event.ctrlKey || event.metaKey)) || (event.key === "/" && !typing)) {
+        event.preventDefault();
         open();
       }
     };
-    window.addEventListener(EVENT, onOpen);
+    window.addEventListener(SEARCH_EVENT, open);
     window.addEventListener("keydown", onKey);
     return () => {
-      window.removeEventListener(EVENT, onOpen);
+      window.removeEventListener(SEARCH_EVENT, open);
       window.removeEventListener("keydown", onKey);
+      document.documentElement.classList.remove("search-open");
     };
-  }, [open]);
+  }, [autoOpen, open]);
 
-  // Debounced live search against the API.
+  const scopes: { key: Scope; label: string }[] = [
+    { key: "all", label: "All" }, { key: "articles", label: "Articles" }, { key: "reports", label: "Reports" },
+    ...(research ? [{ key: "research" as const, label: "Research" }] : []),
+    { key: "newsroom", label: "Newsroom" }, { key: "gallery", label: "Gallery" },
+  ];
+  const term = q.trim();
+  const selectedScope = !research && scope === "research" ? "all" : scope;
+  const needsPhotos = selectedScope === "all" || selectedScope === "gallery";
+  const needsPublications = selectedScope !== "gallery";
+
   useEffect(() => {
-    const term = q.trim();
-    if (term.length < 2) {
+    if (!shown || term.length < 2) {
       setState({ kind: "idle" });
       return;
     }
-    const ctl = new AbortController();
+    const controller = new AbortController();
+    const { signal } = controller;
     setState({ kind: "loading" });
-    const t = setTimeout(async () => {
-      try {
-        const res = await fetch(`${apiBase}/v1/search?mode=overlay&q=${encodeURIComponent(term)}`, { signal: ctl.signal, cache:"no-store" });
-        if (!res.ok) throw new Error(res.status===429?"Search limit reached. Please wait a minute before trying again.":"We couldn’t load your results. Check your connection and try again.");
-        const data = (await res.json()) as SearchOverlay;
-        if (!ctl.signal.aborted) { setState({ kind: "done", data }); setActive(-1); }
-      } catch (err) {
-        if (!ctl.signal.aborted && (err as Error).name !== "AbortError") setState({ kind: "error",message:(err as Error).message.startsWith("Search limit reached")?(err as Error).message:"We couldn’t load your results. Check your connection and try again." });
+    const request = async <T,>(url: string): Promise<T> => {
+      const response = await fetch(url, { cache: "no-store", signal });
+      if (response.status === 429) throw new Error("Search limit reached. Please wait a minute before trying again.");
+      if (!response.ok) throw new Error("Search couldn’t load. Please try again.");
+      return response.json() as Promise<T>;
+    };
+    const timer = window.setTimeout(async () => {
+      const input = new URLSearchParams({ q: term, mode: "overlay" });
+      const gallery = new URLSearchParams({ q: term, pageSize: "8" });
+      const [publications, photos] = await Promise.allSettled([
+        needsPublications ? request<SearchOverlay>(apiBase + "/v1/search?" + input) : Promise.resolve(null),
+        needsPhotos ? request<GalleryFeed>("/api/v1/gallery/photos?" + gallery) : Promise.resolve(null),
+      ]);
+      if (signal.aborted) return;
+      const groups = publications.status === "fulfilled" ? publications.value?.groups : undefined;
+      const galleryItems = photos.status === "fulfilled" ? photos.value?.items : undefined;
+      const partial = publications.status === "rejected" || photos.status === "rejected";
+      if (!groups && !galleryItems && partial) {
+        const error = publications.status === "rejected" ? publications.reason : photos.status === "rejected" ? photos.reason : null;
+        setState({ kind: "error", message: error instanceof Error ? error.message : "Search couldn’t load. Please try again." });
+      } else {
+        setState({ kind: "ready", groups: groups || [], photos: galleryItems || [], partial });
       }
     }, 200);
-    return () => {
-      clearTimeout(t);
-      ctl.abort();
-    };
-  }, [q, apiBase, retry]);
+    return () => { window.clearTimeout(timer); controller.abort(); };
+  }, [apiBase, needsPhotos, needsPublications, retry, shown, term]);
 
-  const results = state.kind === "done" ? state.data.groups.flatMap(group=>group.items) : [];
+  const results = useMemo(() => state.kind === "ready" ? searchRows(state.groups, state.photos, selectedScope, research) : [], [state, selectedScope, research]);
+  useEffect(() => { setCursor(0); }, [term, selectedScope, results]);
+  useEffect(() => { document.getElementById("sr-" + cursor)?.scrollIntoView({ block: "nearest" }); }, [cursor]);
 
   function go(href: string) {
-    rememberSearch(q);
-    close();
+    onClose();
     router.push(href);
   }
-
-  function onKeyDown(e: React.KeyboardEvent) {
-    if(e.key==="Escape"){e.preventDefault();e.stopPropagation();close();return;}
-    if (e.key === "ArrowDown" && results.length) {
-      e.preventDefault();
-      setActive((i) => (i + 1) % results.length);
-    } else if (e.key === "ArrowUp" && results.length) {
-      e.preventDefault();
-      setActive((i) => i <= 0 ? results.length - 1 : i - 1);
-    } else if (e.key === "Enter") {
-      e.preventDefault();
-      if (results[active]) go(results[active].href);
-      else if (q.trim().length>=2) go(`/search?q=${encodeURIComponent(q.trim())}`);
+  function submit() { if (term.length >= 2) go(searchResultsHref(term, selectedScope)); }
+  function changeQuery(value: string) {
+    setQ(value);
+    if (value.trim() !== term) setState({ kind: value.trim().length < 2 ? "idle" : "loading" });
+  }
+  function onKeyDown(event: React.KeyboardEvent) {
+    if (event.key === "ArrowDown" && results.length) {
+      event.preventDefault();
+      setCursor((i) => Math.min(i + 1, results.length - 1));
+    } else if (event.key === "ArrowUp" && results.length) {
+      event.preventDefault();
+      setCursor((i) => Math.max(i - 1, 0));
+    } else if (event.key === "Enter" && results[cursor]) {
+      event.preventDefault();
+      go(results[cursor].href);
     }
   }
 
   return (
-    <dialog onKeyDown={e=>trapModalTab(e.currentTarget,e.nativeEvent)}
-      ref={dialogRef}
-      className="search-dialog"
-      aria-label="Search Pakistan Strategic Forum"
-      onCancel={(e) => {
-        e.preventDefault();
-        close();
-      }}
-      onClose={()=>document.documentElement.classList.remove("search-open")}
-      onClick={(e) => e.target === dialogRef.current && close()}
-    >
-      <div className="search-panel">
-        <div className="search-bar">
-          <SearchIcon size={20} className="search-bar-icon" />
-          <input
-            ref={inputRef}
-            type="search"
-            className="search-field"
-            placeholder="Search articles, reports, research, newsroom"
-            value={q}
-            onChange={(e) => updateQuery(e.target.value)}
-            aria-label="Search PSF"
-            maxLength={120}
-            onKeyDown={onKeyDown}
-            role="combobox"
-            aria-expanded={results.length > 0}
-            aria-controls={listId}
-            aria-activedescendant={results[active] ? `${listId}-${active}` : undefined}
-            aria-autocomplete="list"
-            autoComplete="off"
-            spellCheck={false}
-            enterKeyHint="search"
-          />
-          {state.kind === "loading" && <span className="spinner" aria-hidden="true" />}
-          {q&&<button type="button" className="search-clear" aria-label="Clear search" onClick={()=>{updateQuery('');setRecent(recentSearches());inputRef.current?.focus();}}>Clear</button>}
-          <button type="button" className="icon-btn search-close" onClick={close}>
-            <CloseIcon size={20} />
-            <span className="sr-only">Close search</span>
-          </button>
-        </div>
+    <dialog ref={dialog} aria-label="Search" data-public-search className="fixed inset-0 m-0 h-full w-full max-h-none max-w-none bg-transparent p-0 backdrop:bg-transparent"
+      onCancel={(event) => { event.preventDefault(); onClose(); }}
+      onKeyDown={(event) => trapModalTab(event.currentTarget, event.nativeEvent)}>
+      <div className="absolute inset-0 bg-brand-950/55 backdrop-blur-[2px] animate-fade-in" onClick={onClose} />
+      <div className="relative mx-auto w-full sm:max-w-[640px] sm:px-4 sm:mt-[10vh] h-full sm:h-auto animate-fade-in">
+        <div className="bg-white sm:rounded-3xl shadow-pop overflow-hidden h-full sm:h-auto flex flex-col">
+          <form onSubmit={(e) => { e.preventDefault(); submit(); }} className="flex items-center gap-3 px-4 sm:px-5 h-16 sm:h-[68px]">
+            <Search className="size-5 text-brand-700 shrink-0" aria-hidden />
+            <input ref={input} value={q} onChange={(e) => changeQuery(e.target.value)} onKeyDown={onKeyDown} placeholder="Search Pakistan Strategic Forum" aria-label="Search"
+              role="combobox" aria-expanded={results.length > 0} aria-controls={results.length ? "search-results" : undefined} aria-activedescendant={results[cursor] ? `sr-${cursor}` : undefined}
+              style={{ outline: "none" }} className="flex-1 min-w-0 h-full bg-transparent text-[17px] sm:text-lg placeholder:text-ink-400" />
+            {q && <button type="button" onClick={() => { changeQuery(""); input.current?.focus(); }} aria-label="Clear search" className="size-9 grid place-items-center rounded-full text-ink-500 hover:bg-canvas hover:text-ink-900"><X className="size-4" /></button>}
+            <button type="button" onClick={onClose} className="h-8 px-2.5 rounded-lg ring-1 ring-line text-xs font-semibold text-ink-500 hover:text-ink-900">Esc</button>
+          </form>
+          <div className="flex gap-1.5 px-4 sm:px-5 pb-3 overflow-x-auto no-scrollbar border-b border-line" role="tablist" aria-label="Search in">
+            {scopes.map((s) => (
+              <button key={s.key} role="tab" aria-selected={selectedScope === s.key} onClick={() => setScope(s.key)}
+                className={clsx("h-8 px-3 rounded-full text-[13px] font-semibold whitespace-nowrap transition", selectedScope === s.key ? "bg-brand-800 text-white" : "text-ink-600 hover:bg-canvas hover:text-brand-800")}>{s.label}</button>
+            ))}
+          </div>
 
-        <div className="search-body">
-          {state.kind === "idle" && (
-            <div className="search-hint">
-              {recent.length>0&&<div className="search-recent"><div className="search-group-heading"><h2>Recent searches</h2><button type="button" onClick={()=>{clearSearches();setRecent([]);inputRef.current?.focus();}}>Clear history</button></div><ul role="list">{recent.map(term=><li key={term}><button type="button" onClick={()=>{updateQuery(term);inputRef.current?.focus();}}>{term}<ArrowRight size={16}/></button></li>)}</ul></div>}
-              <p className="search-hint-title">Try searching for</p>
-              <ul className="chips" role="list">
-                {SUGGESTIONS.map((s) => (
-                  <li key={s}>
-                    <button type="button" className="chip" onClick={() => { updateQuery(s); inputRef.current?.focus(); }}>{s}</button>
+          <div className="flex-1 overflow-y-auto sm:max-h-[52vh]">
+            {term.length < 2 ? (
+              <p className="px-5 py-10 text-center text-[15px] text-ink-500">Search articles, reports, news and photos by title, author or place.</p>
+            ) : state.kind === "idle" || state.kind === "loading" ? (
+              <p role="status" className="px-5 py-10 text-center text-[15px] text-ink-500">Searching…</p>
+            ) : state.kind === "error" ? (
+              <p role="alert" className="px-5 py-10 text-center text-[15px] text-ink-500">{state.message} <button type="button" className="font-semibold text-brand-800 underline" onClick={() => setRetry((value) => value + 1)}>Retry</button></p>
+            ) : results.length ? (
+              <ul id="search-results" role="listbox" className="p-2">
+                {results.map((r, i) => { const Icon = ICON[r.kind]; return (
+                  <li key={r.href} id={`sr-${i}`} role="option" aria-selected={i === cursor}>
+                    <Link href={r.href} onClick={(event) => { if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) onClose(); }} onMouseEnter={() => setCursor(i)} className={clsx("group flex items-center gap-3 rounded-2xl px-3 py-2.5", i === cursor && "bg-brand-50")}>
+                      <span className="size-9 shrink-0 grid place-items-center rounded-xl bg-canvas text-brand-800"><Icon className="size-[18px]" /></span>
+                      <span className="min-w-0 flex-1"><span className="block font-medium text-[15px] text-ink-900 line-clamp-1">{r.title}</span><span className="block text-[13px] text-ink-500 truncate">{r.meta}</span></span>
+                      <ArrowRight className={clsx("size-4 text-brand-700 shrink-0", i === cursor ? "opacity-100" : "opacity-0")} />
+                    </Link>
                   </li>
-                ))}
+                ); })}
               </ul>
-            </div>
+            ) : state.kind === "ready" && state.partial ? null : (
+              <p className="px-5 py-10 text-center text-ink-500">No matches for &ldquo;{q}&rdquo;. Try fewer words or another section.</p>
+            )}
+            {state.kind === "ready" && state.partial && <p role="status" className="px-5 py-4 text-center text-[15px] text-ink-500">Some search results couldn’t load. <button type="button" className="font-semibold text-brand-800 underline" onClick={() => setRetry((value) => value + 1)}>Retry</button></p>}
+          </div>
+          {term.length >= 2 && (
+            <button onClick={submit} className="flex items-center justify-between gap-3 px-5 h-12 border-t border-line text-[14px] font-semibold text-brand-800 hover:bg-brand-50">
+              <span className="truncate">See all results for &ldquo;{q}&rdquo;</span><span className="flex items-center gap-1 text-xs text-ink-500 font-medium shrink-0"><CornerDownLeft className="size-3.5" />Enter</span>
+            </button>
           )}
-
-          {state.kind === "error" && <div className="search-empty" role="alert"><p>{state.message}</p><button type="button" className="btn btn-outline" onClick={() => {setRetry((n) => n + 1);inputRef.current?.focus();}}>Try again</button></div>}
-
-          {state.kind === "done" && results.length === 0 && (
-            <p className="search-empty">
-              No results match “{state.data.query}”. Try a broader term, such as a service, region or platform.
-            </p>
-          )}
-
-          <p className="sr-only" role="status" aria-live="polite">{state.kind === "loading" ? "Searching…" : state.kind === "done" ? `${state.data.total} results` : ""}</p>
-          <ul id={listId} className="search-results" role="listbox" aria-label="Results" hidden={!results.length}>
-            {state.kind==='done'&&state.data.groups.map(group=><li key={group.kind} role="group" aria-labelledby={listId+'-'+group.kind}><div className="search-group-heading" id={listId+'-'+group.kind}><span>{group.label}</span><span>{group.total}</span></div><ul role="presentation">{group.items.map(a=>{const i=results.findIndex(result=>result.key===a.key);return <li key={a.key} id={`${listId}-${i}`} role="option" aria-selected={i===active} className="search-result"><Link href={a.href} prefetch={false} onClick={e=>{e.preventDefault();go(a.href);}} tabIndex={-1}>
-             <span className="search-thumb">{a.image?<Image src={a.image.url} alt="" width={96} height={64} sizes="72px"/>:<Image src="/brand/psf-emblem-64.png" alt="" width={32} height={32}/>}</span>
-             <span className="search-meta">{a.label&&<span className="search-kicker">{a.label}</span>}<span className="search-title">{a.title}</span><span className="search-date">{a.publishedAt&&<>{dateFmt.format(new Date(a.publishedAt))} · </>}{a.description}</span></span><ArrowRight className="search-go"/>
-            </Link></li>;})}</ul></li>)}
-          </ul>
-        </div>
-
-        <div className="search-actions">
-        <button type="button" className="search-dismiss" onClick={close}><CloseIcon size={18} /> Close</button>
-        {q.trim().length >= 2 && <button className="search-all" type="button" onClick={() => go(`/search?q=${encodeURIComponent(q.trim())}`)}>
-          {state.kind === "done" ? `See all ${state.data.publicationTotal} publications` : "Search all publications"}<ArrowRight size={16} />
-        </button>}
-        </div>
-        <div className="search-foot" aria-hidden="true">
-          <span><kbd className="kbd">↑</kbd><kbd className="kbd">↓</kbd> to navigate</span>
-          <span><kbd className="kbd">↵</kbd> to open</span>
-          <span><kbd className="kbd">esc</kbd> to close</span>
-          {state.kind === "done" && state.data.total > 0 && <span className="search-count">{state.data.total} result{state.data.total === 1 ? "" : "s"}</span>}
         </div>
       </div>
     </dialog>

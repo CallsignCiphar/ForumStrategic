@@ -1,4 +1,5 @@
 "use client";
+import { PageHead } from './WorkspaceKit';
 import {TableViewControls} from './TableViewControls';
 import {TableFilters,TableViewFields} from './TableFilters';
 import {useEffect,useRef,useState} from 'react';
@@ -27,7 +28,7 @@ export function ActivityLog(){
 
  const roleOptions=Array.from(new Set(result?.facets.roles.map(r=>r.key)||[])).map(key=>({key,name:[...new Set(result!.facets.roles.filter(r=>r.key===key).map(r=>roleLabel(r.name)))].join(' / ')}));
  const knownCountries=result?.facets.countries||[],selectedCountry=sp.get('country')||'',countries=[...new Set([...knownCountries,...selectedCountry&&selectedCountry!=='unknown'?[selectedCountry]:[]])];
- return <div className="activity-log"><header className="workspace-heading"><div><p className="eyebrow">Administration</p><h1 ref={heading} tabIndex={-1}>Activity log</h1><p>Account, editorial and security actions. Times are shown in Pakistan Standard Time.</p></div><div className="activity-actions"><button className="btn btn-outline" onClick={()=>setRetry(v=>v+1)} disabled={loading}><RefreshCw size={16} aria-hidden/>Refresh</button>{result?.canExport&&<QueuedExport kind="ACTIVITY_LOGS" query={query}/>}</div></header>
+ return <div className="activity-log"><PageHead title="Activity log" headingRef={heading} desc="Account, editorial and security actions. All times are PKT." actions={<div className="activity-actions"><button className="btn btn-outline" onClick={()=>setRetry(v=>v+1)} disabled={loading}><RefreshCw size={16} aria-hidden/>Refresh</button>{result?.canExport&&<QueuedExport kind="ACTIVITY_LOGS" query={query}/>}</div>}/>
  <p className="activity-integrity"><ShieldCheck size={18} aria-hidden/>Activity records are read-only. Roles and names reflect the recorded action; older entries may have fewer details.</p>
  <TableFilters module="logs" query={query}><form key={query} className="activity-filters" onSubmit={e=>{e.preventDefault();apply(new FormData(e.currentTarget));}}><TableViewFields query={query}/>
  <label>From date<input type="date" name="from" defaultValue={sp.get('from')||''}/></label><label>To date<input type="date" name="to" defaultValue={sp.get('to')||''}/></label>

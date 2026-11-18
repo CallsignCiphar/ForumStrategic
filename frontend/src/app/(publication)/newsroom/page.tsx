@@ -1,40 +1,88 @@
-import {hasNewsroomFilters} from '../../../../../shared/newsroom-filters';
-import {NewsroomRegions} from '@/components/newsroom/NewsroomRegions';
-import {listingMetadata} from '@/lib/listing-metadata';
-import type {BrowseParams as MetadataQuery} from '@/lib/browse-params';
-import {sitePage,pageMetadata} from '@/lib/page-content';
-import {pageValues} from '@/lib/page-values';
 import Link from "next/link";
-import type {Metadata} from "next";
+import {ArrowRight, Radio} from "lucide-react";
 import type {NewsroomFeed} from "@psf/contracts";
-import {api,ApiRequestError} from "@/lib/api";
-import {EmptyState} from '@/components/PageParts';
-import {CMSPageHero as PageHero} from '@/components/CMSPageHero';
-import {NewsroomFilters,type NewsroomQuery} from "@/components/newsroom/NewsroomFilters";
-import {NewsroomStream} from "@/components/newsroom/NewsroomStream";
+import {hasNewsroomFilters} from "../../../../../shared/newsroom-filters";
+import {listingMetadata} from "@/lib/listing-metadata";
+import type {BrowseParams} from "@/lib/browse-params";
+import {sitePage, pageMetadata} from "@/lib/page-content";
+import {pageValues} from "@/lib/page-values";
+import {api, ApiRequestError} from "@/lib/api";
 import {siteUrl} from "@/lib/site";
+import {CMSPageHero as PageHero} from "@/components/CMSPageHero";
+import {NewsroomFilters, type NewsroomQuery} from "@/components/newsroom/NewsroomFilters";
+import {NewsroomStream} from "@/components/newsroom/NewsroomStream";
+import {NewsroomRegions} from "@/components/newsroom/NewsroomRegions";
 import "@/styles/newsroom.css";
 
-export async function generateMetadata({searchParams}:{searchParams:Promise<MetadataQuery>}){return listingMetadata('/newsroom',await searchParams,await pageMetadata('newsroom'),{});}
-export const revalidate=30;
-export default async function NewsroomPage({searchParams}:{searchParams:Promise<Record<string,string|string[]|undefined>>}){
-  const v=pageValues(await sitePage('newsroom')),coverageLink=v.link('coverageLink');
-  const input=await searchParams;
-  const query=Object.fromEntries(Object.entries(input).filter(([k,v])=>["q","topic","type","region","country","range","from","to","breaking","page"].includes(k)&&(typeof v==="string"||Array.isArray(v))).map(([k,v])=>[k,Array.isArray(v)?v.join(','):v])) as NewsroomQuery;
-  const params=new URLSearchParams(query as Record<string,string>);
-  let data:NewsroomFeed|null=null,invalid=false;
-  const [topics,countries]=await Promise.all([api.topics().catch(()=>[]),api.locationCountries().catch(()=>[])]);
-  try{data=await api.newsroom({...query,pageSize:20,includeSummary:"true"});}catch(e){invalid=e instanceof ApiRequestError&&e.status===400;}
-  const filtered=hasNewsroomFilters(query);
+const time = new Intl.DateTimeFormat("en-GB", {hour: "2-digit", minute: "2-digit", timeZone: "Asia/Karachi"});
+const updateTime = new Intl.DateTimeFormat("en-GB", {
+  day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Karachi",
+});
+const fields = ["q", "topic", "type", "region", "country", "range", "from", "to", "breaking", "page"];
+export const revalidate = 30;
+
+export async function generateMetadata({searchParams}: {searchParams: Promise<BrowseParams>}) {
+  return listingMetadata("/newsroom", await searchParams, await pageMetadata("newsroom"), {});
+}
+
+export default async function NewsroomPage({searchParams}: {searchParams: Promise<BrowseParams>}) {
+  const query = Object.fromEntries(Object.entries(await searchParams).flatMap(([name, value]) =>
+    fields.includes(name) && value !== undefined ? [[name, Array.isArray(value) ? value.join(",") : value]] : [],
+  )) as NewsroomQuery;
+  const params = new URLSearchParams(query as Record<string, string>);
+  const filtered = hasNewsroomFilters(query);
+  let invalid = false;
+  const [snapshot, topics, countries, data, breaking] = await Promise.all([
+    sitePage("newsroom"), api.topics().catch(() => []), api.locationCountries().catch(() => []),
+    api.newsroom({...query, pageSize: 20, includeSummary: "true"}).catch(error => {
+      invalid = error instanceof ApiRequestError && error.status === 400;
+      return null;
+    }),
+    !filtered && (!query.page || query.page === "1") ? api.newsroom({breaking: "true", active: "true", pageSize: 4}).catch(() => null) : null,
+  ]);
+  const v = pageValues(snapshot);
   return <>
-    <div className="newsroom-header"><PageHero plain tone="mint" crumbs={[{name:"Home",href:"/"},{name:"Newsroom",href:"/newsroom"}]} eyebrow={v.text('eyebrow')} title={v.text('title')} accent={v.text('accent')} lede={v.text('lede')}/></div>
-    <div className="container page-body">
-      {data?.lastUpdated&&<p className="newsroom-last-updated">Last updated <time dateTime={data.lastUpdated}>{new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",timeZone:"Asia/Karachi"}).format(new Date(data.lastUpdated))} PKT</time></p>}
-      <NewsroomFilters query={query} countries={countries} topics={topics}/>
-      {!data?<EmptyState title={invalid?"Check the selected dates and filters":"Updates are temporarily unavailable"}><p>{invalid?"Choose a valid date range, or reset the filters to see all updates.":"Please try again in a moment."}</p><Link className="btn btn-outline" href={invalid?"/newsroom":"/newsroom?"+params}>{invalid?"Reset filters":"Try again"}</Link></EmptyState>:
-      <div className="newsroom-layout"><div>{data.items.length?<NewsroomStream key={params.toString()} initial={data} query={params.toString()} newsroomUrl={siteUrl("/newsroom/")}/>:<EmptyState title={filtered?"No newsroom posts match these filters":"The PSF newsroom"}><p>{filtered?"Try another keyword or adjust the selected dates and locations.":"New statements, developments and short updates will appear here."}</p><Link className="btn btn-outline" href={filtered?"/newsroom":"/latest"}>{filtered?"Reset filters":"Read our latest articles"}</Link></EmptyState>}</div>
-        <NewsroomRegions regions={data.regions} title={v.text('regionsTitle')} empty={v.text('regionsEmpty')} link={coverageLink}/>
+    <PageHero compact art={3} crumbs={[{name: "Home", href: "/"}, {name: "Newsroom", href: "/newsroom"}]}
+      eyebrow={v.text("eyebrow")} title={v.text("title")} accent={v.text("accent")} lede={v.text("lede")} />
+    <div className="container-site mt-8 grid lg:grid-cols-12 gap-8">
+      <div className="min-w-0 lg:col-span-8">
+        {!!breaking?.items.length && <LiveUpdates items={breaking.items} />}
+        <NewsroomFilters query={query} countries={countries} topics={topics} count={data?.total} lastUpdated={data?.lastUpdated} />
+        {data?.items.length ? (
+          <NewsroomStream key={params.toString()} initial={data} query={params.toString()} newsroomUrl={siteUrl("/newsroom/")} />
+        ) : (
+          <div className="mt-6 card p-10 text-center">
+            <h2 className="font-semibold text-lg">{!data ? invalid ? "Check the selected dates and filters" : "Updates are temporarily unavailable"
+              : filtered ? "No newsroom posts match these filters" : "The PSF newsroom"}</h2>
+            <p className="mt-1 text-ink-500">{!data ? invalid ? "Choose a valid date range or reset the filters to see all updates." : "Please try again in a moment."
+              : filtered ? "Try another keyword or adjust the selected dates and locations." : "New statements, developments and short updates will appear here."}</p>
+            <Link className="btn btn-outline mt-4" href={!data && !invalid ? "/newsroom?" + params : invalid || filtered ? "/newsroom" : "/latest"}>
+              {!data && !invalid ? "Try again" : invalid || filtered ? "Reset filters" : "Read our latest articles"}
+            </Link>
+          </div>
+        )}
+      </div>
+      {data && <div className="min-w-0 lg:col-span-4">
+        <NewsroomRegions regions={data.regions} title={v.text("regionsTitle")} empty={v.text("regionsEmpty")} link={v.link("coverageLink")} />
       </div>}
     </div>
   </>;
+}
+
+function LiveUpdates({items}: {items: NewsroomFeed["items"]}) {
+  const [lead, ...others] = items;
+  return <section className="rounded-3xl bg-brand-900 text-white p-5 sm:p-6 mb-6 shadow-soft" aria-labelledby="newsroom-live">
+    <div className="flex flex-wrap items-center gap-2 text-sm">
+      <span className="inline-flex items-center gap-1.5 h-7 px-3 rounded-full bg-danger-700 font-semibold text-xs uppercase tracking-wider"><Radio className="size-3.5" aria-hidden />Live</span>
+      <span className="text-white/75">Updated <time title={updateTime.format(new Date(lead.updatedAt)) + " PKT"} dateTime={lead.updatedAt}>{time.format(new Date(lead.updatedAt))} PKT</time></span>
+    </div>
+    <h2 id="newsroom-live" className="mt-3 font-serif text-2xl sm:text-[28px] leading-tight font-semibold">
+      <Link href={"/newsroom/" + lead.slug} className="hover:underline decoration-mint-300 underline-offset-4">{lead.headline}</Link>
+    </h2>
+    <ol role="list" className="mt-4 space-y-2.5">{others.map(item => <li className="flex gap-3 text-[15px] text-white/85" key={item.id}>
+      <time className="font-semibold text-mint-300 tabular-nums shrink-0" dateTime={item.publishedAt}>{time.format(new Date(item.publishedAt))}</time>
+      <Link href={"/newsroom/" + item.slug} className="hover:underline">{item.headline}</Link>
+    </li>)}</ol>
+    <Link href={"/newsroom/" + lead.slug} className="mt-3 min-h-9 inline-flex items-center gap-1.5 text-sm font-semibold text-mint-300">Read the latest update<ArrowRight className="size-4" aria-hidden /></Link>
+  </section>;
 }

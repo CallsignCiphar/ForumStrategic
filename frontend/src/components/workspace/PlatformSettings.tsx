@@ -11,6 +11,7 @@ import {OperationsStatus} from './OperationsStatus';
 import {StandardEmailSettings} from './StandardEmailSettings';
 import {ProviderIntegrations} from './ProviderIntegrations';
 import {SettingsLeaveGuard} from './SettingsLeaveGuard';
+import { PageHead, Tag } from './WorkspaceKit';
 import './platform-settings.css';
 type SettingKey='gallery'|'modules'|'general'|'security'|'retention'|'launch'|'maintenance'|'integrations'|'institution_domains'|'consent';
 type Value={ [key:string]:unknown }|{institution:string;domains:string[]|string}[];
@@ -23,7 +24,17 @@ export function PlatformSettings({initial,research}:{initial:SettingsOverview;re
  const [integrationDirty,setIntegrationDirty]=useState(false);
  const sp=useSearchParams(),selected=sp.get('tab')||'general',tab=TABS.some(t=>t[0]===selected)?selected:'general';
  useEffect(()=>{const nav=document.querySelector<HTMLElement>('.settings-tabs');if(!nav)return;const reveal=()=>{const active=nav.querySelector<HTMLElement>('[aria-current=page]');if(!active)return;const a=active.getBoundingClientRect(),n=nav.getBoundingClientRect();if(a.left<n.left)nav.scrollLeft-=n.left-a.left;else if(a.right>n.right)nav.scrollLeft+=a.right-n.right;};reveal();const observer=new ResizeObserver(reveal);observer.observe(nav);return()=>observer.disconnect();},[tab]);
- return <div className="platform-settings"><header className="workspace-heading"><div><p className="eyebrow">Administration</p><h1>Settings</h1><p>Manage publication settings, operational controls and security policies.</p></div></header><nav className="settings-tabs" aria-label="Settings sections">{TABS.map(([key,label])=><Link key={key} href={'/admin/settings?tab='+key} aria-current={tab===key?'page':undefined}>{label}</Link>)}</nav>{tab==='research'?<ResearchSettings initial={research} embedded/>:tab==='redirects'?<RedirectSettings/>:tab==='email'?<StandardEmailSettings/>:tab==='operations'?<OperationsStatus/>:tab==='integrations'?<><ProviderIntegrations onDirty={setIntegrationDirty}/><SettingEditor externalDirty={integrationDirty} group="integrations" initial={initial.settings.integrations} overview={initial}/></>:<SettingEditor key={tab} group={tab as SettingKey} initial={initial.settings[tab as SettingKey]} overview={initial}/>}</div>;
+ return <div className="platform-settings">
+  <PageHead title="Settings" badge={<Tag tone="dark">Super Admin only</Tag>} desc="Manage publication settings, operational controls and security policies." />
+  <div className="grid items-start gap-6 lg:grid-cols-[220px_minmax(0,1fr)]">
+   <nav className="settings-tabs" aria-label="Settings sections">
+    {TABS.map(([key,label])=><Link key={key} href={'/admin/settings?tab='+key} aria-current={tab===key?'page':undefined}>{label}</Link>)}
+   </nav>
+   <div className="min-w-0">
+    {tab==='research'?<ResearchSettings initial={research} embedded/>:tab==='redirects'?<RedirectSettings/>:tab==='email'?<StandardEmailSettings/>:tab==='operations'?<OperationsStatus/>:tab==='integrations'?<><ProviderIntegrations onDirty={setIntegrationDirty}/><SettingEditor externalDirty={integrationDirty} group="integrations" initial={initial.settings.integrations} overview={initial}/></>:<SettingEditor key={tab} group={tab as SettingKey} initial={initial.settings[tab as SettingKey]} overview={initial}/>}
+   </div>
+  </div>
+ </div>;
 }
 function SettingEditor({group,initial,overview,externalDirty=false}:{externalDirty?:boolean;group:SettingKey;initial:Setting;overview:SettingsOverview}){
  const sensitive=useSensitiveAction();

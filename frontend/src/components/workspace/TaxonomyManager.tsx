@@ -70,10 +70,26 @@ function CategoryEditor({item,kind,parentId,items,onStateChange,onClose,onSaved}
  {!['gallery_category','content_label'].includes(kind)&&<div className="taxonomy-assets">{['topic','report_category'].includes(kind)&&<TaxonomyAsset kind="hero" required={kind==='topic'&&data.active} value={hero} disabled={busy||uploading||stale} onBusy={setUploading} onPending={v=>setPendingAssets(p=>({...p,hero:v}))} onChange={v=>{setHero(v);update({heroMediaId:v?.id||null});}}/>}<TaxonomyAsset kind="icon" required={['topic','subtopic'].includes(kind)&&data.active} value={icon} disabled={busy||uploading||stale} onBusy={setUploading} onPending={v=>setPendingAssets(p=>({...p,icon:v}))} onChange={v=>{setIcon(v);update({iconMediaId:v?.id||null});}}/></div>}
  {kind!=='content_label'&&<fieldset disabled={busy||uploading||stale} className="taxonomy-fields auth-form taxonomy-seo"><legend>Search appearance</legend><label>SEO title (optional)<input name="seoTitle" value={data.seoTitle} maxLength={60} onChange={e=>update({seoTitle:e.target.value})}/></label><label>SEO description (optional)<textarea name="seoDescription" value={data.seoDescription} maxLength={160} onChange={e=>update({seoDescription:e.target.value})}/></label></fieldset>}
  <fieldset disabled={busy||uploading||stale} className="taxonomy-fields auth-form taxonomy-visibility">
- <div className="taxonomy-flags"><label className="auth-check"><input name="active" type="checkbox" checked={data.active} onChange={e=>update({active:e.target.checked})}/>Active</label>{kind!=='content_label'&&<label className="auth-check"><input type="checkbox" checked={data.showInNav} onChange={e=>update({showInNav:e.target.checked})}/>Show in navigation</label>}{kind==='topic'&&<><label className="auth-check"><input type="checkbox" checked={data.showQuickAccess} onChange={e=>update({showQuickAccess:e.target.checked})}/>Show in home quick access</label><label className="auth-check"><input type="checkbox" checked={data.showHomeDesk} onChange={e=>update({showHomeDesk:e.target.checked})}/>Show as home desk</label></>}</div>
+ <div className="taxonomy-flags">
+  <VisibilitySwitch name="active" checked={data.active} onChange={active=>update({active})} label="Active"
+   desc={kind==='gallery_category'?'Available for new photo uploads and gallery browsing.':undefined}/>
+  {kind!=='content_label'&&<VisibilitySwitch checked={data.showInNav} onChange={showInNav=>update({showInNav})} label="Show in navigation"/>}
+  {kind==='topic'&&<>
+   <VisibilitySwitch checked={data.showQuickAccess} onChange={showQuickAccess=>update({showQuickAccess})} label="Show in home quick access"/>
+   <VisibilitySwitch checked={data.showHomeDesk} onChange={showHomeDesk=>update({showHomeDesk})} label="Show as home desk"/>
+  </>}
+ </div>
  <p className="taxonomy-help">Inactive categories are hidden from navigation and new submissions. Existing publications and their addresses remain available.</p>
  </fieldset>
  </div><footer className="taxonomy-editor-actions">{discard&&<p role="alert">You have unsaved changes. <button type="button" className="text-link" disabled={busy||uploading} onClick={onClose}>Discard changes</button></p>}<div className="btn-row"><button data-dialog-cancel type="button" className="btn btn-outline" disabled={busy||uploading} onClick={close}>Cancel</button><button className="btn btn-primary" disabled={busy||uploading||stale}>{busy?'Saving…':'Save'}</button></div></footer></form></section>;
+}
+
+function VisibilitySwitch({name,checked,onChange,label,desc}:{name?:string;checked:boolean;onChange:(checked:boolean)=>void;label:string;desc?:string}){
+ return <label className="taxonomy-switch">
+  <span><span className="block text-[14px] font-semibold">{label}</span>{desc&&<small className="block text-[12px] text-ink-600">{desc}</small>}</span>
+  <input className="peer sr-only" name={name} type="checkbox" role="switch" checked={checked} onChange={event=>onChange(event.target.checked)}/>
+  <span aria-hidden className="relative h-6 w-11 shrink-0 rounded-full bg-line-strong transition-colors peer-checked:bg-brand-800 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand-600 after:absolute after:top-1 after:left-1 after:size-4 after:rounded-full after:bg-white after:shadow-soft after:transition-transform peer-checked:after:translate-x-5"/>
+ </label>;
 }
 
 function TaxonomyAsset({kind,value,required=false,disabled,onBusy,onPending,onChange}:{kind:'hero'|'icon';required?:boolean;value:Asset|null;disabled:boolean;onBusy:(busy:boolean)=>void;onPending:(pending:boolean)=>void;onChange:(value:Asset|null)=>void}) {

@@ -108,6 +108,67 @@ class ServiceHostTests(unittest.TestCase):
         for patch in [{router+'.middlewares':'psf-stage-website-noindex'},{prefix+'basic-auth.basicauth.removeheader':'false'},{router+'.middlewares':'psf-stage-website-basic-auth'},{'traefik.http.routers.other.rule':'Host(`other.example`)', 'traefik.http.routers.other.tls':'true','traefik.http.routers.other.middlewares':''}]:
             self.assertFalse(self.host.private_gate(dict(labels,**patch),'website'))
 
+    def public_website_labels(self):
+        prefix='traefik.http.middlewares.psf-stage-website-'
+        labels={'psf.staging.website-access':'public',prefix+'basic-auth.basicauth.usersfile':'/traefik/psf-staging-auth/website.htpasswd',prefix+'basic-auth.basicauth.removeheader':'true',prefix+'noindex.headers.customresponseheaders.X-Robots-Tag':'noindex, nofollow, noarchive'}
+        for identifier,host in [('canonical','staging.forumstrategic.com'),('legacy','psf-website-test.103.73.102.158.sslip.io')]:
+            router='traefik.http.routers.https-'+identifier
+            chain='gzip-sse,psf-stage-website-noindex,psf-stage-website-basic-auth'
+            labels.update({router+'.rule':'Host(`'+host+'`) && PathPrefix(`/`)',router+'.tls':'true',router+'.entryPoints':'https',router+'.middlewares':chain})
+            router='traefik.http.routers.http-'+identifier
+            labels.update({router+'.rule':'Host(`'+host+'`) && PathPrefix(`/`)',router+'.entryPoints':'http',router+'.middlewares':'redirect-to-https'})
+        router='traefik.http.routers.psf-stage-website-public'
+        labels.update({
+            router+'.rule':'Host(`staging.forumstrategic.com`) && PathPrefix(`/`)',router+'.entryPoints':'https',
+            router+'.tls':'true',router+'.tls.certresolver':'letsencrypt',router+'.priority':'1000',
+            router+'.service':'psf-stage-website-public',router+'.middlewares':'gzip-sse,psf-stage-website-noindex',
+            'traefik.http.services.psf-stage-website-public.loadbalancer.server.port':'3001',
+        })
+        return labels
+
+    def test_public_website_opens_only_the_declared_canonical_https_router(self):
+        labels=self.public_website_labels()
+        mode=self.host.staging_website_access(labels)
+        self.assertEqual(mode,'public')
+        self.assertFalse(self.host.private_gate(labels,'website'))
+        public='traefik.http.routers.psf-stage-website-public'
+        for patch in [
+            {public+'.priority':'0'},
+            {public+'.service':'another-service'},
+            {'traefik.http.services.psf-stage-website-public.loadbalancer.server.port':'4000'},
+            {'traefik.http.routers.https-canonical.priority':'1100'},
+            {'psf.staging.website-access':''},
+            {public+'.rule':'Host(`www.forumstrategic.com`)'},
+            {public+'.rule':'Host(`staging.forumstrategic.com`) || Host(`other.invalid`)'},
+            {public+'.middlewares':'gzip-sse'},
+            {public+'.middlewares':'psf-stage-website-noindex,psf-stage-website-basic-auth'},
+            {'traefik.http.routers.https-legacy.middlewares':'psf-stage-website-noindex'},
+            {'traefik.http.routers.http-canonical.middlewares':''},
+            {'traefik.http.routers.https-legacy.extra':'ignored','traefik.http.routers.unclassified.rule':'Host(`another.invalid`)'},
+        ]: self.assertIsNone(self.host.staging_website_access(dict(labels,**patch)))
+        private={key:value for key,value in labels.items() if key!='psf.staging.website-access' and not key.startswith(public+'.')}
+        self.assertEqual(self.host.staging_website_access(private),'private')
+
+    def test_public_website_requires_actual_noindex_and_workspace_authentication(self):
+        noindex={'X-Robots-Tag':'noindex, nofollow, noarchive'}
+        pages={
+            '/':(200,noindex,b'PSF'),
+            '/robots.txt':(200,noindex,b'User-Agent: *\nDisallow: /\n'),
+            '/admin':(307,dict(noindex,Location='/sign-in?next=%2Fadmin'),b''),
+            '/portal':(307,dict(noindex,Location='/sign-in?next=%2Fportal'),b''),
+            '/api/v1/admin/overview':(401,noindex,b''),
+        }
+        self.assertTrue(self.host.public_staging_website_is_protected(pages.__getitem__))
+        for path,result in [
+            ('/',(401,noindex,b'')),
+            ('/',(200,{},b'')),
+            ('/robots.txt',(200,noindex,b'User-Agent: *\nAllow: /\n')),
+            ('/admin',(200,noindex,b'')),
+            ('/admin',(307,dict(noindex,Location='https://www.forumstrategic.com/sign-in'),b'')),
+            ('/portal',(307,dict(noindex,Location='/'),b'')),
+            ('/api/v1/admin/overview',(200,noindex,b'')),
+        ]: self.assertFalse(self.host.public_staging_website_is_protected(dict(pages,**{path:result}).__getitem__))
+
     def test_application_environment_excludes_service_wide_secret_copies(self):
         good={'API_URL':'http://api:4000','REVALIDATE_SECRET':'website-only','PSF_STAGE_API_SESSION_SECRET':''}
         self.assertTrue(self.host.scoped_environment(good,'website'))

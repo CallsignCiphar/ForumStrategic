@@ -467,6 +467,108 @@ def private_gate(labels,kind):
     return bool(tls) and all({auth,noindex}.issubset(set(labels.get(r+'.middlewares','').split(','))) for r in tls)
 
 
+STAGING_WEBSITE_HOST='staging.forumstrategic.com'
+STAGING_WEBSITE_ORIGIN='https://'+STAGING_WEBSITE_HOST
+STAGING_WEBSITE_LEGACY_HOSTS={
+    'psf-website-test.103.73.102.156.sslip.io',
+    'psf-website-test.103.73.102.158.sslip.io',
+}
+
+
+STAGING_PUBLIC_ROUTER='psf-stage-website-public'
+
+
+def staging_public_route_labels():
+    router='traefik.http.routers.'+STAGING_PUBLIC_ROUTER
+    return {
+        'psf.staging.website-access':'public',
+        router+'.rule':'Host(`'+STAGING_WEBSITE_HOST+'`) && PathPrefix(`/`)',
+        router+'.entryPoints':'https',
+        router+'.tls':'true',
+        router+'.tls.certresolver':'letsencrypt',
+        router+'.priority':'1000',
+        router+'.service':STAGING_PUBLIC_ROUTER,
+        router+'.middlewares':'gzip-sse,psf-stage-website-noindex',
+        'traefik.http.services.'+STAGING_PUBLIC_ROUTER+'.loadbalancer.server.port':'3001',
+    }
+
+
+def staging_website_access(labels):
+    """Public access must be explicit and limited to the canonical TLS router."""
+    mode=labels.get('psf.staging.website-access')
+    if mode is None:
+        return 'private' if private_gate(labels,'website') else None
+    if mode!='public' or any(labels.get(key)!=value for key,value in staging_public_route_labels().items()):
+        return None
+    auth='psf-stage-website-basic-auth';noindex='psf-stage-website-noindex'
+    prefix='traefik.http.middlewares.'
+    if labels.get(prefix+auth+'.basicauth.usersfile')!='/traefik/psf-staging-auth/website.htpasswd':
+        return None
+    if labels.get(prefix+auth+'.basicauth.removeheader')!='true':
+        return None
+    if not re.search(r'\bnoindex\b',labels.get(prefix+noindex+'.headers.customresponseheaders.X-Robots-Tag','')):
+        return None
+    public_router='traefik.http.routers.'+STAGING_PUBLIC_ROUTER
+    for key,rule in labels.items():
+        if not key.startswith('traefik.http.routers.') or not key.endswith('.rule'):
+            continue
+        router=key[:-5]
+        if router==public_router:
+            continue
+        match=re.fullmatch(r'Host\(`([a-z0-9.-]+)`\)(?: && PathPrefix\(`/`\))?',rule)
+        if not match:
+            return None
+        host=match[1]
+        if host!=STAGING_WEBSITE_HOST and host not in STAGING_WEBSITE_LEGACY_HOSTS:
+            return None
+        middleware=set(labels.get(router+'.middlewares','').split(','))
+        entry=labels.get(router+'.entryPoints')
+        if entry=='http' and not labels.get(router+'.tls') and middleware=={'redirect-to-https'}:
+            continue
+        if entry!='https' or labels.get(router+'.tls')!='true':
+            return None
+        priority=labels.get(router+'.priority','0')
+        if not re.fullmatch(r'[0-9]{1,3}',priority) or not {auth,noindex}.issubset(middleware):
+            return None
+    return 'public'
+
+
+def public_staging_response(path):
+    from urllib.error import HTTPError
+    from urllib.request import HTTPRedirectHandler, build_opener
+
+    class ObserveRedirect(HTTPRedirectHandler):
+        def redirect_request(self, req, fp, code, msg, headers, newurl):
+            return None
+
+    try:
+        with build_opener(ObserveRedirect()).open(STAGING_WEBSITE_ORIGIN+path,timeout=20) as response:
+            return response.status,dict(response.headers),response.read(16384) if path=='/robots.txt' else b''
+    except HTTPError as response:
+        with response:
+            return response.code,dict(response.headers),b''
+    except OSError:
+        raise ReleaseError('host_public_staging_http_failed') from None
+
+
+def public_staging_website_is_protected(request=public_staging_response):
+    from urllib.parse import urljoin, urlsplit
+    for path,statuses in (
+        ('/',{200}),('/robots.txt',{200}),('/admin',{302,303,307,308}),
+        ('/portal',{302,303,307,308}),('/api/v1/admin/overview',{401,403}),
+    ):
+        status,headers,body=request(path)
+        headers={k.lower():v for k,v in headers.items()}
+        if status not in statuses or not re.search(r'\bnoindex\b',headers.get('x-robots-tag','')):
+            return False
+        if path=='/robots.txt' and not re.search(rb'^Disallow:[ \t]*/[ \t]*\r?$',body,re.I|re.M):
+            return False
+        if path in ('/admin','/portal'):
+            redirect=urlsplit(urljoin(STAGING_WEBSITE_ORIGIN,headers.get('location','')))
+            if (redirect.scheme,redirect.netloc,redirect.path)!=('https',STAGING_WEBSITE_HOST,'/sign-in'):
+                return False
+    return True
+
 def scoped_environment(values,kind,environment='staging'):
     if any(value not in ('',None,SCOPE_REDACTED) for key,value in values.items() if key.startswith('PSF_')):return False
     api_only=['DATABASE_URL','DATABASE_OWNER_URL','SESSION_SECRET','OPS_HEALTH_TOKEN','RESEND_API_KEY','RESEND_WEBHOOK_SECRET','TURNSTILE_SECRET_KEY']
@@ -622,6 +724,9 @@ def snapshot(plan,recovery=False,projection=None,baseline=None,migration_identit
         _,headers,body=http('https://www.forumstrategic.com/');html=body.decode()
     def off(kind,key):return se[kind].get(key)=='false' and v(target,kind,key)=='false'
     stages=se if environment=='staging' else pe
+    stage_apps=cs if environment=='staging' else pcs
+    website_access=staging_website_access(stage_apps['website']['Config'].get('Labels',{}))
+    website_boundary=website_access is not None and (recovery or website_access=='private' or public_staging_website_is_protected())
     safety={
       'hostOnlyCookies':se['api'].get('COOKIE_DOMAIN')=='' and v(target,'api','COOKIE_DOMAIN')=='' and (recovery or health.get('authentication',{}).get('hostOnlyCookie') is True),
       'productionHostOnlyCookies':prod_values['api'].get('COOKIE_DOMAIN')=='' and (recovery or production_health.get('authentication',{}).get('hostOnlyCookie') is True),
@@ -632,7 +737,7 @@ def snapshot(plan,recovery=False,projection=None,baseline=None,migration_identit
       'separateSecrets':all(len(se['api'].get(k,''))>=20 and se['api'][k]!=pe['api'].get(k) for k in ['SESSION_SECRET','REVALIDATE_SECRET','TURNSTILE_SECRET_KEY']),
       'separateNetworks':not set(cs['api']['NetworkSettings']['Networks']).intersection(pcs['api']['NetworkSettings']['Networks']) and fixed['network'] in cs['api']['NetworkSettings']['Networks'],
       'restrictedDatabase':role=='0|0|0|0','appendOnlyAudit':audit=='1|0|0',
-      'privateGate':all(private_gate(c['Config'].get('Labels',{}),k) for k,c in (cs if environment=='staging' else pcs).items() if k in ['website','portal','cms']),
+      'privateGate':website_boundary and all(private_gate(stage_apps[k]['Config'].get('Labels',{}),k) for k in ('portal','cms')),
       'resourceBudget':all(c['HostConfig'].get('CgroupParent','')==fixed['cgroupParent'] and 0<c['HostConfig'].get('Memory',0)<=3*1024**3 for c in cs.values()),
       'autoDeploymentOff':True,
     }

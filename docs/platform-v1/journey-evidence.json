@@ -1340,7 +1340,7 @@
     },
     {
       "path": "deploy/coolify/service-host.py",
-      "sha256": "5e97805c784e2623cfd568b679d127e36a04dd8f13deb581043a2213b2de8e3a"
+      "sha256": "a62bbb969dcc58ee1036b33a1ec296adef9e0b370a86476e80d1ea8eff3510c2"
     },
     {
       "path": "deploy/coolify/service-native.php",
@@ -1384,7 +1384,7 @@
     },
     {
       "path": "docs/DEPLOYMENT.md",
-      "sha256": "d988aa8b741b760a96587dd49be12160c74f9a16adeb29e1368008cb268e96cc"
+      "sha256": "671f2c9017d8e41e6d496dc17a41efec60ed3b54f1a3ab703285239877fb74a8"
     },
     {
       "path": "docs/LEGAL-COMPLIANCE.md",
@@ -1400,7 +1400,7 @@
     },
     {
       "path": "docs/STATUS.md",
-      "sha256": "1a33dd13f9ea0ac37c5700bc27d45a75c95d532a4a560f3669d5022bbfd67822"
+      "sha256": "49fae919656a11767cbffbfb458b1c0c35dc957b87880f43ad6d5e31fea3a441"
     },
     {
       "path": "docs/manual-ci-policy-2026-10-28.json",
@@ -2408,7 +2408,7 @@
     },
     {
       "path": "tests/coolify-service-host.test.py",
-      "sha256": "49807b0a273930892ff91adf95c2b83b0dbd68ee187d45cecc8738c3b7895015"
+      "sha256": "ffffa01b4401f845af21b88c49581ece9d9586292b1498abdbe52c3827875c93"
     },
     {
       "path": "tests/coolify-service-recovery.test.py",
@@ -2658,7 +2658,7 @@
     },
     {
       "path": "docs/DEPLOYMENT.md",
-      "sha256": "d988aa8b741b760a96587dd49be12160c74f9a16adeb29e1368008cb268e96cc"
+      "sha256": "671f2c9017d8e41e6d496dc17a41efec60ed3b54f1a3ab703285239877fb74a8"
     },
     {
       "path": "docs/LEGAL-COMPLIANCE.md",
@@ -2674,7 +2674,7 @@
     },
     {
       "path": "docs/STATUS.md",
-      "sha256": "1a33dd13f9ea0ac37c5700bc27d45a75c95d532a4a560f3669d5022bbfd67822"
+      "sha256": "49fae919656a11767cbffbfb458b1c0c35dc957b87880f43ad6d5e31fea3a441"
     },
     {
       "path": "docs/coolify-oci-roundtrip-2026-11-08.json",
@@ -3202,7 +3202,7 @@
     },
     {
       "path": "docs/production-controls-2026-11-08/OPERATIONS.md",
-      "sha256": "c8c8432d0b65883a74cc2587bad4995fbd7c472685c383df083106057bae5f45"
+      "sha256": "e8f9ce633a779615bd6863e2ae59906018b5b08f690c3a80bc2fabc92e119f45"
     },
     {
       "path": "docs/production-controls-2026-11-08/PRODUCTION-MIGRATION-REVIEW.json",
@@ -3643,5 +3643,5 @@
     "publicLaunchApproved": false,
     "runtimeIntegration": "Actual accepted0c80 staging fourteen native activities and independent preservation pass; offline78-table66→90 report preserves75 originals and core accounts/cards/articles,3 expected catalogues change. Fixed migration source/semantic contract under current-source CI; no production permit/deployment/launch."
   },
-  "reviewedDigest": "4465659e6210432214b3e2efc53753cd43164bbc85682838b3483d23a919173e"
+  "reviewedDigest": "f884bd794c88fc79a65d7ce959124c157d374c4519e2936063fdfff6ae660028"
 }

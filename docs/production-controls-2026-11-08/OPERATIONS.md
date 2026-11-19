@@ -26,6 +26,12 @@ Checkpoint proof must be at most one hour old and bind the current schema, curre
 
 Production deploy additionally requires at most24-hour staging acceptance of the same application-source digest, a real successful six-job staging CI run, completed acceptance and all unchanged Lighthouse gates. H42 staging-only rehearsal is not a production authorization.
 
+## Canonical staging website access
+
+The controller accepts the original private mode or an owner-authorized explicit public route on the fixed staging Website resource. Keep the generated routers and their existing access middleware. The exact labels from `staging_public_route_labels()` add a TLS-only higher-priority route for `staging.forumstrategic.com` to website port 3001 with noindex. The alternate website host and the standalone Portal and CMS retain their browser gates.
+
+Apply the routing change only after installing the accepted default-branch controller. Preserve the root-private original native configuration, limit the change to the staging Website Compose labels, verify the generated labels and recreate only that service with its current pinned image. Verify the anonymous home and robots file, Admin and Portal redirects to same-origin PSF sign-in, protected API denial and noindex throughout. The host repeats those checks during live public-mode preflight and releases. Offline recovery validates the native labels while the app may be unavailable. Take a fresh checkpoint after the routing change before the separate app deployment.
+
 ## Execute a release
 
 Set the nonsecret fixed PSF_RELEASE_CONFIG, RELEASE_BRANCH and exact RELEASE_SHA in a root operator shell. Use the installed accepted controller directory:

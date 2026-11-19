@@ -798,3 +798,7 @@ The owner approved promoting V2 to main/live and preserving final V1 separately.
 ## November enquiries configuration — pending staging acceptance
 
 `MAIL_INBOX_REPLY_FROM` must name a verified, routed and monitored common staff identity; empty disables replies while preserving enquiry intake. The requested plural editors@ is not yet a configured receiving route. Do not replace per-form acknowledgement senders or copy local Mailpit identities into a remote environment. New optional Inbox IP/region/city values use existing trusted-proxy and local GEOIP_COUNTRY_DB/GEOIP_CITY_DB configuration, with no external lookup. Read-time expiry and bounded cleanup follow retention.rawIpDays (1–90); the new migration never fabricates old network/consent context. Recheck actual proxy header replacement and API isolation before staging acceptance. Anonymous correction uploads now permit10MB; the existing52MB Next proxy ceiling remains bounded for the larger report flow. All November migrations remain local-only until fresh remote backups, exact-source CI, additive rehearsal and ordered isolated staging rollout pass.
+
+## Approved public staging website access
+
+The fixed staging website can use an explicit public HTTPS route with noindex and PSF workspace sign-in. Use the staged access procedure in [the release operations guide](production-controls-2026-11-08/OPERATIONS.md#canonical-staging-website-access). The staging Portal and CMS service gates and the pre-launch production boundary are separate.

@@ -34,7 +34,7 @@ export async function manageNewsroomLifecycle(req:Request,actor:AuthUser,id:stri
    await consumeReauthentication(tx,req,current,'bulk-hard-delete:newsroom');
    await audit(req,current,'newsroom.hard_deleted',{type:'newsroom',id},{title:row.headline,ownerId:row.createdBy,slug:row.slug,status:row.status,version:row.version},{permanent:true,reason},tx);
    await tx.delete(schema.publicationShareImages).where(eq(schema.publicationShareImages.newsroomId,id));
-   patch={headline:'Removed content',summary:'',summaryDoc:null,locationId:null,topicSlug:null,sourceUrl:null,sourceLabel:null,imageId:null,createdBy:null,updatedBy:null,active:false,deactivatedAt:null,deactivatedBy:null,pinnedAt:null,pinnedUntil:null,breakingUntil:null,scheduledAt:null,expiresAt:null,deletedFromStatus:null,deletedScheduledAt:null,purgedAt:now};
+   patch={headline:'Removed content',summary:'',summaryDoc:null,body:null,archivedAt:null,locationId:null,topicSlug:null,sourceUrl:null,sourceLabel:null,imageId:null,createdBy:null,updatedBy:null,active:false,deactivatedAt:null,deactivatedBy:null,pinnedAt:null,pinnedUntil:null,breakingUntil:null,scheduledAt:null,expiresAt:null,deletedFromStatus:null,deletedScheduledAt:null,purgedAt:now};
   }else if(input.action==='delete'){
    if(!controls.canDelete)throw conflict('This post is already in Deleted.');if(input.at||input.expiresAt!==undefined)throw bad('Scheduling applies only to restoration.');
    patch={status:'deleted',deletedAt:now,deletedFromStatus:row.status,deletedScheduledAt:row.scheduledAt,scheduledAt:null,pinnedAt:null,pinnedUntil:null,breakingUntil:null};

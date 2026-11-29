@@ -1,8 +1,8 @@
 {
-  "observedAt": "2026-11-03T13:41:36.318Z",
+  "observedAt": "2026-11-29T20:47:37.752Z",
   "passed": true,
-  "checks": 101,
-  "archiveRowsUnchanged": 421,
+  "checks": 115,
+  "archiveRowsUnchanged": 412,
   "archiveChecksumUnchanged": true,
   "coverage": [
     "permission/MFA/CSRF and private scheduled-content limits",

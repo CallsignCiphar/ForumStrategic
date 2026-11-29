@@ -2,7 +2,7 @@ import {sectionImage} from '@/lib/cms-public';
 import {Collaborators} from '@/components/Collaborators';
 import {headers} from "next/headers";
 import Link from "next/link";
-import {ArrowRight,CalendarDays,ChevronRight,Globe,Shield,Landmark,BookOpen,PenLine,Camera} from "lucide-react";
+import {ArrowRight,CalendarDays,ChevronRight,ExternalLink,Globe,Shield,Landmark,BookOpen,PenLine,Camera} from "lucide-react";
 import {publicPlatformConfig} from "@/lib/platform-config";
 import {sitePage,pageMetadata} from "@/lib/page-content";
 import {pageValues} from "@/lib/page-values";
@@ -24,6 +24,7 @@ import {HomeGallery} from '@/components/gallery/HomeGallery';
 import {CoveragePreview} from "@/components/home/CoveragePreview";
 import {HomeReports} from "@/components/home/HomeReports";
 import {ResearchCard} from "@/components/research/ResearchCard";
+import {homeStoryKey} from '../../../../shared/home-story';
 export const revalidate=120;
 export const generateMetadata=async()=>{const config=await publicPlatformConfig(await headers());return config.launch.mode==="coming_soon"?{title:"Coming soon",description:config.launch.message,alternates:{canonical:"/"},robots:{index:false,follow:false}}:pageMetadata("home");};
 
@@ -34,7 +35,7 @@ export default async function HomePage(){
  if(configuration.launch.mode==="coming_soon")return <ComingSoon launch={configuration.launch}/>;
  const [page,feed,coverage,newsroom,videos,social,gallery]=await Promise.all([sitePage("home"),api.home(),api.coverage().catch(()=>null),api.newsroom({pageSize:4,active:"true"}).then(r=>({...r,unavailable:false})).catch(()=>({items:[],unavailable:true})),api.videos().catch(()=>null),api.social().catch(()=>({channels:[]})),api.galleryHome()]);
  const v=pageValues(page),lead=feed.lead,top=feed.secondary,latest=feed.latest,research=feed.featured.home_research_featured;
- const used=[lead,...top,...latest].flatMap(item=>item?[item.slug]:[]),justPublished=feed.justPublished.filter(item=>!used.includes(item.slug)),icons={defence:Shield,geopolitics:Globe,"national-affairs":Landmark,history:BookOpen};
+ const used=[lead,...top,...latest].flatMap(item=>item?[homeStoryKey(item)]:[]),justPublished=feed.justPublished.filter(item=>!used.includes(homeStoryKey(item))),icons={defence:Shield,geopolitics:Globe,"national-affairs":Landmark,history:BookOpen};
  return <>
   <section className="sm:container-site sm:pt-5" aria-label="Lead story and newsroom"><div className="relative overflow-hidden sm:rounded-[32px] bg-brand-900 text-white"><HeroArt/>
    <div className="relative grid lg:grid-cols-12 gap-8 px-5 sm:px-10 pt-10 sm:pt-14 pb-8 sm:pb-10">
@@ -51,7 +52,7 @@ export default async function HomePage(){
       <span className="size-11 shrink-0 rounded-2xl bg-mint-100 text-brand-800 grid place-items-center">{topic.icon?<img src={topic.icon.url} alt="" width={28} height={28} className="size-7 object-contain"/>:<Icon className="size-5" aria-hidden/>}</span>
       <div className="min-w-0 flex-1">
        <Link className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 font-semibold text-ink-900 hover:text-brand-700" href={topicHref(topic.slug)}>{topic.name}<span className="text-xs font-medium text-ink-500 tabular-nums">{count} {count===1?'article':'articles'}</span></Link>
-       <p className="mt-1 text-[13px] text-ink-500">{topic.subtopics.slice(0,4).map((sub,i)=><span key={sub.slug}>{i>0&&<span className="mx-1 text-ink-300" aria-hidden>·</span>}<Link href={topicHref(topic.slug,sub.slug)} className="hover:text-brand-700">{sub.name}</Link></span>)}</p>
+       <p className="mt-1 flex flex-wrap items-center gap-y-1 text-[13px] text-ink-500">{topic.subtopics.slice(0,4).map((sub,i)=><span key={sub.slug} className="inline-flex max-w-full items-baseline">{i>0&&<span className="mx-1 shrink-0 text-ink-300" aria-hidden>·</span>}<Link href={topicHref(topic.slug,sub.slug)} className="hover:text-brand-700 [word-break:normal] [overflow-wrap:normal]">{sub.name}</Link></span>)}</p>
       </div>
      </div>;
     })}
@@ -67,7 +68,7 @@ export default async function HomePage(){
   {v.flag("showReports")&&<HomeReports reports={feed.reports} title={v.text("reportsTitle")}/>}
   {configuration.modules?.research.enabled&&v.flag("showResearch")&&<section className="container-site mt-14 sm:mt-20"><SectionHeader eyebrow="Peer-reviewed" title={v.text("researchTitle")} href="/research"/><p className="text-ink-600 mb-6">Original papers assessed by an academic and a PSF reviewer before independent final approval.</p>{research.length>0?<div className="grid md:grid-cols-3 gap-6">{research.map(item=><ResearchCard key={item.slug} paper={item}/>)}</div>:<p className="text-ink-600">Research papers will appear here when published.</p>}</section>}
   <div className="container-site mt-14"><PublicAd slotKey="home_sponsor_carousel"/></div>
-  {v.flag("showVideos")&&!!videos?.items.length&&<section className="container-site mt-14 sm:mt-20"><SectionHeader eyebrow="From our YouTube channel" title={v.text("videosTitle")} href="/videos"/><VideoCards items={videos.items.slice(0,4)}/></section>}
+  {v.flag("showVideos")&&videos&&(videos.items.length>0||videos.channelUrl)&&<section className="container-site mt-14 sm:mt-20"><SectionHeader eyebrow="From our YouTube channel" title={v.text("videosTitle")} href="/videos"/>{videos.items.length>0?<VideoCards items={videos.items.slice(0,4)}/>:<div className="card flex flex-wrap items-center justify-between gap-4 p-5 sm:p-6"><p className="text-ink-700">Watch PSF’s explainers, interviews and discussions.</p><a className="btn btn-outline" href={videos.channelUrl!} target="_blank" rel="noopener noreferrer">Watch on YouTube<span className="sr-only"> (opens in a new tab)</span><ExternalLink size={16} aria-hidden /></a></div>}</section>}
   <Collaborators/>
   {v.flag("showSocial")&&social.channels.some(channel=>channel.directory||channel.postUrls.length>0)&&<section className="container-site mt-14 sm:mt-20"><SectionHeader eyebrow="Stay in touch" title={v.text("socialTitle")}/><SocialFeed channels={social.channels}/></section>}
   {v.flag("showContribute")&&<section className="container-site mt-14 sm:mt-20 mb-14 sm:mb-20" aria-label="Contribute to PSF"><div className="grid md:grid-cols-2 gap-5"><div className="rounded-3xl bg-brand-900 text-white p-7 sm:p-10 cms-write-band">{writeBandImage&&<><img src={writeBandImage.url} width={writeBandImage.width} height={writeBandImage.height} alt="" className="cms-write-band-image" loading="lazy"/><div className="cms-write-band-shade"/></>}<PenLine className="size-7 text-mint-300" aria-hidden/><h2 className="mt-5 font-serif text-3xl font-semibold">Write for us</h2><p className="mt-3 text-white/75">Analysis, explainers and opinion on defence, security and strategy, edited by our team.</p><ButtonLink href="/join/article" variant="light" className="mt-6 rounded-full">Apply as a writer<ArrowRight className="size-4" aria-hidden/></ButtonLink></div><div className="rounded-3xl bg-mint-100 text-brand-900 p-7 sm:p-10"><Camera className="size-7 text-brand-700" aria-hidden/><h2 className="mt-5 font-serif text-3xl font-semibold">Share your photographs</h2><p className="mt-3 text-ink-600">Contribute original photographs and share your perspective with PSF’s readers.</p><ButtonLink href="/join/photographer" className="mt-6 rounded-full">Apply as a photographer<ArrowRight className="size-4" aria-hidden/></ButtonLink></div></div></section>}

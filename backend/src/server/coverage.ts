@@ -8,7 +8,7 @@ import {ensureLive} from "@/lib/live";
 import {taxonomySnapshot} from "./taxonomy";
 import {bad} from "./http";
 import {globeSettings,publicGlobeConfig} from "./globe-management";
-import {newsroomPublic} from "./newsroom";
+import {newsroomPublic,newsroomActive} from "./newsroom";
 
 export const COVERAGE_KINDS:CoverageKind[]=["article","report","research","newsroom"];
 export const COVERAGE_REGIONS=["south-asia","middle-east","central-asia","east-asia","southeast-asia","europe","africa","north-america","latin-america","oceania"];
@@ -55,7 +55,7 @@ async function collect(p:URLSearchParams){
   filters.types.includes("newsroom")?db.select({post:schema.newsroomPosts,location:schema.locations}).from(schema.newsroomPosts)
    .innerJoin(schema.locations,eq(schema.locations.id,schema.newsroomPosts.locationId))
    .leftJoin(schema.users,eq(schema.users.id,schema.newsroomPosts.createdBy))
-   .where(and(eq(schema.newsroomPosts.status,"published"),eq(schema.newsroomPosts.active,true),isNull(schema.newsroomPosts.purgedAt),isNull(schema.newsroomPosts.deletedAt),lte(schema.newsroomPosts.publishedAt,now),eq(schema.locations.active,true),or(isNull(schema.newsroomPosts.expiresAt),sql`${schema.newsroomPosts.expiresAt} > ${now}`),or(isNull(schema.newsroomPosts.createdBy),sql`${schema.users.status} <> 'banned'`))):Promise.resolve([]),
+   .where(and(newsroomActive(now),eq(schema.locations.active,true))):Promise.resolve([]),
  ]);
  const papers=new Set(research.map(r=>r.postId)),bySlug=new Map(allArticles().map(a=>[a.slug,a])),articles=new Map<string,CoverageItem>();
  for(const {link,location,postId,slug} of linked){

@@ -2,7 +2,7 @@ import {pageStatistics} from './public-page-statistics';
 import {TablePageSize,LIST_EXPORT_ROW_LIMIT} from './list-controls';
 import {and,desc,eq,inArray,lt,sql} from 'drizzle-orm';
 import {z} from 'zod';
-import {CMS_SECTION_PREVIEW_PATHS,BLOCK_TYPES,blockFields,customPageKey,customTemplate,PAGE_TEMPLATES,completePageDocument,pageImageKey,pageMediaRefs,pageEditPermission,pageTemplate,copyDocument,pageMediaIds,changedPageFields,type ContentField,type PageDocument,type PageSnapshot} from '@psf/site-content';
+import {CMS_SECTION_PREVIEW_PATHS,BLOCK_TYPES,blockFields,customPageKey,customTemplate,PAGE_TEMPLATES,isCMSCataloguePage,completePageDocument,pageImageKey,pageMediaRefs,pageEditPermission,pageTemplate,copyDocument,pageMediaIds,changedPageFields,type ContentField,type PageDocument,type PageSnapshot} from '@psf/site-content';
 import {db,schema} from '@/db/client';
 import {audit} from './audit';
 import {bad,conflict,forbidden,notFound} from './http';
@@ -80,7 +80,7 @@ export async function pageList(req:Request,exportAll=false){
   const actor=await lockRoleManagement(tx,u,u.permissions.has('cms.edit')?'cms.edit':'navigation.manage');
   const rows=await tx.select({page:schema.sitePages,name:schema.users.name}).from(schema.sitePages).leftJoin(schema.users,eq(schema.users.id,schema.sitePages.updatedBy));
   const templates=[...PAGE_TEMPLATES,...rows.filter(r=>!r.page.purgedAt).map(r=>customTemplate(r.page.key)).filter((t):t is NonNullable<typeof t>=>!!t)];
-  const items=templates.filter(t=>actor.permissions.has(pageEditPermission(t.key))).map(t=>{
+  const items=templates.filter(t=>isCMSCataloguePage(t.key)&&actor.permissions.has(pageEditPermission(t.key))).map(t=>{
    const row=rows.find(r=>r.page.key===t.key);return{key:t.key,name:t.custom?String((row?.page.draft||row?.page.published)?.fields.title||t.name):t.name,path:t.path,policy:!!t.policy,custom:!!t.custom,isActive:row?.page.isActive!==false,deletedAt:row?.page.deletedAt?.toISOString()||null,version:row?.page.version||1,hasDraft:!!row?.page.draft,updatedAt:row?.page.updatedAt.toISOString()||null,updatedBy:row?.name||null,publishedAt:row?.page.publishedAt?.toISOString()||null};
   }).filter(p=>{
    if(q.q&&![p.name,p.path].join(' ').toLowerCase().includes(q.q.toLowerCase()))return false;
@@ -129,11 +129,35 @@ async function revisionPage(reader:Pick<typeof db,'select'>,key:string,before?:n
 export async function pageHistory(req:Request,key:string){const actor=await requireUser(req,pageEditPermission(key));if(!pageTemplate(key))throw notFound();const query=z.object({before:z.coerce.number().int().positive().optional()}).strict().parse(Object.fromEntries(new URL(req.url).searchParams));return db.transaction(async tx=>{await lockRoleManagement(tx,actor,pageEditPermission(key));return revisionPage(tx,key,query.before);});}
 
 const RESERVED_PAGE_ROOTS=new Set(['admin','portal','api','share','og','policies','verify','sign-in','join','forgot-password','reset-password','set-password','verify-email','application-status','sign-out','_next','articles','authors','photographers','gallery','topics','reports','research','newsroom','global-watch','search','latest','atlas','publication-preview','cms-state','content-unavailable','where-we-are','publish-with-us','health','opengraph-image','sitemap.xml','robots.txt',...PAGE_TEMPLATES.map(t=>t.path.split('/')[1]).filter(Boolean)]);
-export const NewPage=z.object({template:z.enum(['POLICY','SECTIONS']),title:plain(1,160),slug:z.string().regex(/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/).max(55),reason}).strict();
+export const NewPage=z.object({template:z.enum(['POLICY','SECTIONS']),title:plain(1,160),slug:z.string().regex(/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/).max(55),reason,copyFrom:z.object({key:z.string().max(82),version:z.number().int().positive()}).strict().optional()}).strict();
 export async function createPage(req:Request,input:z.infer<typeof NewPage>){
- const actor=await requireUser(req,'cms.edit');if(RESERVED_PAGE_ROOTS.has(input.slug))throw conflict('This URL is reserved for an existing platform page. Choose another address.');await limit('cms:new-page:'+actor.id,20,3600);
- const key=customPageKey(input.template,input.slug),content=copyDocument(key);content.fields.title=input.title;content.seo.title=input.title;
- return db.transaction(async tx=>{const current=await lockRoleManagement(tx,actor,'cms.edit');await tx.execute(sql`select pg_advisory_xact_lock(hashtext('psf-custom-page-paths'))`);const [{count}]=await tx.select({count:sql<number>`count(*)::int`}).from(schema.sitePages).where(sql`${schema.sitePages.key} like 'custom-%'`);if(count>=500)throw bad('The custom-page limit has been reached.');const [existing]=await tx.select({key:schema.sitePages.key}).from(schema.sitePages).where(sql`regexp_replace(${schema.sitePages.key}, '^custom-(policy|sections)..', '')=${input.slug}`);if(existing)throw conflict('This URL is already reserved by a page, including deleted pages.');await tx.insert(schema.sitePages).values({key,draft:content,updatedBy:current.id});await audit(req,current,'cms.page_created',{type:'page',id:key},undefined,{template:input.template,path:'/'+input.slug,title:input.title,reason:input.reason},tx);return{key,path:'/'+input.slug};});
+ const actor=await requireUser(req,'cms.edit');
+ if(RESERVED_PAGE_ROOTS.has(input.slug))throw conflict('This URL is reserved for an existing platform page. Choose another address.');
+ await limit('cms:new-page:'+actor.id,20,3600);
+ const key=customPageKey(input.template,input.slug);
+ return db.transaction(async tx=>{
+  const current=await lockRoleManagement(tx,actor,'cms.edit');
+  await tx.execute(sql`select pg_advisory_xact_lock(hashtext('psf-custom-page-paths'))`);
+  const [{count}]=await tx.select({count:sql<number>`count(*)::int`}).from(schema.sitePages).where(sql`${schema.sitePages.key} like 'custom-%'`);
+  if(count>=500)throw bad('The custom-page limit has been reached.');
+  const [existing]=await tx.select({key:schema.sitePages.key}).from(schema.sitePages).where(sql`regexp_replace(${schema.sitePages.key}, '^custom-(policy|sections)..', '')=${input.slug}`);
+  if(existing)throw conflict('This URL is already reserved by a page, including deleted pages.');
+  let content=copyDocument(key);
+  if(input.copyFrom){
+   const sourceKey=input.copyFrom.key,sourceTemplate=customTemplate(sourceKey);
+   if(!sourceTemplate||sourceTemplate.policy!==(input.template==='POLICY'))throw bad('Choose a custom page with the same template.');
+   const source=await lockedPage(tx,sourceKey,input.copyFrom.version);
+   content=completePageDocument(sourceKey,source.draft||source.published);
+   if('showInHeader' in content.fields)content.fields.showInHeader=false;
+   if('showInFooter' in content.fields)content.fields.showInFooter=false;
+  }
+  content.fields.title=input.title;
+  content.seo.title=input.title;
+  await tx.insert(schema.sitePages).values({key,draft:content,updatedBy:current.id});
+  if(input.copyFrom)await references(tx,key,'draft',content,content);
+  await audit(req,current,input.copyFrom?'cms.page_duplicated':'cms.page_created',{type:'page',id:key},undefined,{template:input.template,path:'/'+input.slug,title:input.title,reason:input.reason,...(input.copyFrom?{sourceKey:input.copyFrom.key}:{})},tx);
+  return {key,path:'/'+input.slug};
+ });
 }
 export const PageLifecycle=z.object({action:z.enum(['deactivate','reactivate','delete','restore']),version:z.number().int().positive(),reason}).strict();
 export async function pageLifecycle(req:Request,key:string,input:z.infer<typeof PageLifecycle>){

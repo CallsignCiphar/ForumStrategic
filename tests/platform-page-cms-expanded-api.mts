@@ -3,7 +3,7 @@ import {randomUUID,randomBytes,createHash} from 'node:crypto';
 import {createRequire} from 'node:module';
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import {PAGE_TEMPLATES,copyDocument} from '../packages/site-content/src/index.ts';
+import {PAGE_TEMPLATES,isCMSCataloguePage,copyDocument} from '../packages/site-content/src/index.ts';
 import {validatePage,safePageLink} from '../backend/src/server/page-content.ts';
 import {MEDIA_DIR} from '../backend/src/server/media.ts';
 import {pool as appPool} from '../backend/src/db/client.ts';
@@ -21,7 +21,7 @@ async function web(route:string,user?:any){const r=await fetch('http://www.local
 async function upload(user:any,kind:string,bytes:Buffer,name:string,status:number){const form=new FormData();form.set('kind',kind);form.set('alt','Local CMS test image');form.set('credit','Local QA illustration');form.set('file',new File([new Uint8Array(bytes)],name));const r=await fetch('http://localhost:4000/v1/admin/cms/pages/assets',{method:'POST',headers:{Origin:'http://www.localhost:3001',...(user?{Authorization:'Bearer '+user.token}:{})},body:form}),data=await r.json();if(r.ok&&data.id)assets.push(data.id);assert.equal(r.status,status,JSON.stringify(data));checks++;return data;}
 try{
  const editor=await person(['cms.edit','navigation.manage']),publisher=await person(['cms.edit','cms.publish','navigation.manage','media.manage']),reader=await person([]),pageOnly=await person(['cms.edit','cms.publish']),navOnly=await person(['navigation.manage']),navPublisher=await person(['navigation.manage','cms.publish']);
- eq((await req('/admin/cms/pages?pageSize=100',200,pageOnly)).items.length,PAGE_TEMPLATES.length-2);eq((await req('/admin/cms/pages',200,navOnly)).items.map((p:any)=>p.key),['footer','navigation']);
+ eq((await req('/admin/cms/pages?pageSize=100',200,pageOnly)).items.length,PAGE_TEMPLATES.filter(t=>isCMSCataloguePage(t.key)).length);eq((await req('/admin/cms/pages',200,navOnly)).items,[]);for(const key of ['navigation','footer'])await req('/admin/cms/pages/'+key,200,navOnly);
  for(const k of ['navigation','footer']){await req('/admin/cms/pages/'+k,403,pageOnly);await req('/admin/cms/pages/'+k,403,pageOnly,'PUT',{version:1,reason,content:copyDocument(k)});await req('/admin/cms/pages/'+k+'/revisions',403,pageOnly);await req('/admin/cms/pages/'+k+'/preview',403,pageOnly,'POST',{version:1});await req('/admin/cms/pages/'+k+'/publish',403,pageOnly,'POST',{version:1,reason});}
  await req('/admin/cms/pages/about',403,navOnly);await req('/admin/cms/pages/about',403,navOnly,'PUT',{version:1,reason,content:copyDocument('about')});
  for(const route of ['/admin/cms/pages/home/revisions','/admin/cms/pages/assets']){if(route.endsWith('assets')){await req(route,401,undefined,'POST',{});await req(route,403,reader,'POST',{});await req(route,403,editor,'POST',{});}else{await req(route,401);await req(route,403,reader);}}

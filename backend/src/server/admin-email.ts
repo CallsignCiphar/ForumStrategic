@@ -21,7 +21,7 @@ export const ManagedEmailInput=z.object({revision:z.string().regex(/^[a-f0-9]{64
 export async function changeManagedEmail(req:Request,actor:AuthUser,id:string,input:z.infer<typeof ManagedEmailInput>){
  if(!mailConfigured())throw new HttpError(503,'email_unavailable','Configure transactional email before changing an account address.');
  const result=await db.transaction(async tx=>{
-  const current=await lockRoleManagement(tx,actor,'users.edit'),acting=await lockAccount(tx,current);
+  const current=await lockRoleManagement(tx,actor,'users.change_email'),acting=await lockAccount(tx,current);
   await targetUser(current,id,false,tx);
   const [user]=await tx.select().from(schema.users).where(eq(schema.users.id,id)).for('update');
   if(user.deletedAt)throw conflict('Restore this account before correcting its email.');

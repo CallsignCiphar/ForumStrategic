@@ -2,6 +2,7 @@ import {inArray} from 'drizzle-orm';
 import {db,schema} from '@/db/client';
 import {allArticles,type Internal} from '@/lib/content';
 import {ensureLive} from '@/lib/live';
+import {stagingMediaPath} from '../../../shared/image-sources';
 import {isCurrentPublicArticle,researchPublicSql} from './public-visibility';
 
 const paths=new WeakMap<Internal,Set<string>>();
@@ -9,7 +10,14 @@ const paths=new WeakMap<Internal,Set<string>>();
 export function archiveAssetPaths(article:Internal){
  const cached=paths.get(article);if(cached)return cached;
  const result=new Set<string>();
- const add=(url?:string)=>{if(!url)return;try{const path=new URL(url).pathname;if(/^\/media\/(?:posts|catalog)\//.test(path))result.add(path);}catch{/* Invalid source references cannot grant public access. */}};
+ const add=(url?:string)=>{
+  if(!url)return;
+  try{
+   const target=new URL(url);
+   const path=stagingMediaPath(target)??target.pathname;
+   if(/^\/media\/(?:posts|catalog)\//.test(path))result.add(path);
+  }catch{/* Invalid source references cannot grant public access. */}
+ };
  add(article.image?.url);add(article.coverImage?.url);
  for(const block of article.blocks){if(block.type==='image')add(block.image.url);if(block.type==='gallery')for(const image of block.images)add(image.url);}
  paths.set(article,result);return result;

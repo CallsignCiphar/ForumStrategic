@@ -1,6 +1,6 @@
 "use client";
 import Link from 'next/link';
-import {useCallback,useEffect,useState,useTransition} from 'react';
+import {useCallback,useEffect,useState,useTransition,type FormEvent} from 'react';
 import {usePathname,useRouter,useSearchParams} from 'next/navigation';
 import {Camera,Clock,Download,Eye,Images,Info,Pencil,Search,Upload,Users} from 'lucide-react';
 import {Empty,Note,Person,Stat,Tag} from '@/components/workspace/WorkspaceKit';
@@ -9,12 +9,15 @@ import {workspaceDate} from '@/lib/workspace';
 import {Pagination} from '@/components/PageParts';
 import {inputCls} from '@/components/form';
 import {btn} from '@/components/ui';
+import {accountApi} from '@/lib/auth-client';
+import {RowActionsMenu} from '@/components/workspace/RowActionsMenu';
+import {WorkspaceDialog} from '@/components/workspace/WorkspaceDialog';
 export function GalleryStatus({status,active,deleted}:{status:string;active:boolean;deleted?:boolean}){
  const text=deleted?'Deleted':!active&&status==='published'?'Inactive':GALLERY_STATUS[status]||status;
  const colour=deleted||status==='rejected'||status==='removed_ban'?'bg-danger-50 text-danger-700':status==='published'&&active?'bg-mint-100 text-brand-800':status==='changes_requested'||status==='pending_review'?'bg-attn-50 text-attn-700':'bg-canvas text-ink-700';
  return <span className={'inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold '+colour}>{text}</span>;
 }
-export function GalleryQueue({initial,admin=false}:{initial:Queue;admin?:boolean}){
+export function GalleryQueue({initial,admin=false,actorPermissions=[]}:{initial:Queue;admin?:boolean;actorPermissions?:string[]}){
  const params=useSearchParams(),pathname=usePathname(),router=useRouter(),[pending,startTransition]=useTransition(),[query,setQuery]=useState(params.get('q')||'');
  const change=useCallback((values:Record<string,string|null>)=>{const next=new URLSearchParams(params.toString());for(const [key,value] of Object.entries(values))value?next.set(key,value):next.delete(key);next.delete('page');startTransition(()=>router.replace(pathname+(next.size?'?'+next:''),{scroll:false}));},[params,pathname,router]);
  useEffect(()=>{if(query===(params.get('q')||''))return;const timeout=setTimeout(()=>change({q:query||null}),300);return()=>clearTimeout(timeout);},[query,params,change]);
@@ -54,7 +57,7 @@ export function GalleryQueue({initial,admin=false}:{initial:Queue;admin?:boolean
    title={params.has('q')||params.has('category')||all>0?'No photographs match these filters':'No photographs yet'}
    desc={admin?'Photographer submissions will appear here for editorial review.':'Every photograph stays private until editorial approval and publication.'}
    action={all>0||params.has('q')||params.has('category')||params.has('status')?<button type="button" className={btn('secondary','md','rounded-full')} onClick={()=>{setQuery('');startTransition(()=>router.replace(pathname));}}>Clear filters</button>:!admin?<Link prefetch={false} href="/portal/contributions/upload" className={btn('primary','lg','rounded-full')}><Upload className="size-4" aria-hidden />Upload a photo</Link>:undefined}/></div>:
-   admin?<AdminGalleryRows data={initial}/>:
+   admin?<AdminGalleryRows key={params.toString()} data={initial} permissions={actorPermissions}/>:
    <div className="mt-5 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">{initial.items.map(photo=>
     <article key={photo.id} className="flex flex-col overflow-hidden rounded-[22px] bg-white shadow-soft">
      <Link prefetch={false} href={href(photo.id)} className="relative block aspect-[3/2] bg-brand-950" aria-label={photo.title}>
@@ -83,31 +86,86 @@ export function GalleryQueue({initial,admin=false}:{initial:Queue;admin?:boolean
 }
 
 
-function AdminGalleryRows({data}:{data:Queue}){
+type PhotoRow = Queue['items'][number];
+const galleryActions=[
+ {key:'assign',label:'Assign to me',permission:'gallery.decide',eligible:(photo:PhotoRow)=>['pending_review','pending_reactivation'].includes(photo.status)},
+ {key:'move_category',label:'Move category',permission:'gallery.edit_any',eligible:(photo:PhotoRow)=>photo.status!=='approved'},
+ {key:'deactivate',label:'Deactivate',permission:'gallery.deactivate',eligible:(photo:PhotoRow)=>photo.status==='published'&&photo.active},
+ {key:'delete',label:'Move to Deleted',permission:'gallery.delete',eligible:()=>true},
+] as const;
+type GalleryAction = (typeof galleryActions)[number];
+
+function AdminGalleryRows({data,permissions}:{data:Queue;permissions:string[]}){
+ const router=useRouter();
+ const [selected,setSelected]=useState<string[]>([]);
+ const [dialog,setDialog]=useState<{action:GalleryAction;photos:PhotoRow[];trigger:HTMLElement}|null>(null);
+ const [busy,setBusy]=useState(false),[error,setError]=useState(''),[message,setMessage]=useState('');
  const category=(id:string)=>data.categories.find(entry=>entry.id===id)?.name||'Category unavailable';
- return <div className="mt-5 overflow-hidden rounded-[22px] bg-white shadow-soft">
+ const canApply=(action:GalleryAction,photo:PhotoRow)=>permissions.includes(action.permission)&&!photo.deletedAt&&photo.status!=='removed_ban'&&action.eligible(photo);
+ const selectable=data.items.filter(photo=>galleryActions.some(action=>canApply(action,photo)));
+ const chosen=selectable.filter(photo=>selected.includes(photo.id));
+ const toggle=(id:string)=>setSelected(ids=>ids.includes(id)?ids.filter(entry=>entry!==id):[...ids,id]);
+ const choose=(action:GalleryAction,photos:PhotoRow[],trigger:HTMLElement)=>{setError('');setDialog({action,photos,trigger});};
+ const rowSelect=(photo:PhotoRow)=>selectable.some(row=>row.id===photo.id)&&<input type="checkbox" aria-label={'Select '+photo.title} checked={selected.includes(photo.id)} onChange={()=>toggle(photo.id)}/>;
+ async function confirm(event:FormEvent<HTMLFormElement>){
+  event.preventDefault();
+  if(!dialog||busy)return;
+  const form=new FormData(event.currentTarget),action=dialog.action.key;
+  setBusy(true);setError('');setMessage('');
+  try{
+   const {count}=await accountApi<{count:number}>('/admin/gallery/queue-actions','POST',{
+    action,selection:dialog.photos.map(({id,version})=>({id,version})),
+    ...(action==='move_category'?{categoryId:form.get('category')}:action==='delete'?{note:form.get('note')}:{}),
+   });
+   setDialog(null);setSelected([]);setMessage(count?count+' '+(count===1?'photograph updated.':'photographs updated.'):'The selected photographs already match this action.');router.refresh();
+  } catch(e){setError((e as Error).message);}finally{setBusy(false);}
+ }
+ const actions=(photo:PhotoRow)=><div className="flex flex-wrap items-center gap-2"><GalleryReviewLink photo={photo}/><RowActionsMenu name={photo.title} actions={[
+  {label:'View photograph',href:'/admin/gallery/'+photo.id},
+  ...galleryActions.filter(action=>canApply(action,photo)).map(action=>({label:action.label,run:(trigger:HTMLButtonElement)=>choose(action,[photo],trigger),danger:action.key==='delete'})),
+ ]}/></div>;
+ return <div className="mt-5 rounded-[22px] bg-white shadow-soft">
+  {selectable.length>0&&<div className="flex flex-wrap items-center gap-3 border-b border-line p-4">
+   <label className="flex items-center gap-2"><input type="checkbox" checked={chosen.length===selectable.length} onChange={()=>setSelected(chosen.length===selectable.length?[]:selectable.map(photo=>photo.id))}/>Select all on this page</label>
+   {chosen.length>0&&<><span role="status">{chosen.length} selected</span>
+    {galleryActions.filter(action=>permissions.includes(action.permission)).map(action=><button key={action.key} className="btn btn-outline" type="button" disabled={!chosen.every(photo=>canApply(action,photo))} onClick={event=>choose(action,chosen,event.currentTarget)}>{action.label}</button>)}
+   </>}
+  </div>}
+  {message&&<p className="auth-success m-4" role="status">{message}</p>}
   <div className="relative hidden overflow-x-auto md:block" tabIndex={0} role="region" aria-label="Gallery photographs">
    <table className="min-w-[680px] w-full text-left text-[14px]">
-    <thead className="bg-canvas text-[12.5px] text-ink-600"><tr>{['Photo','Photographer','Category','Created (PKT)','Status','Actions'].map(label=><th key={label} scope="col" className="px-4 py-3 font-semibold">{label}</th>)}</tr></thead>
+    <thead className="bg-canvas text-[12.5px] text-ink-600"><tr><th scope="col" className="pl-4"><span className="sr-only">Select photograph</span></th>{['Photo','Photographer','Category','Created (PKT)','Status','Actions'].map(label=><th key={label} scope="col" className="px-4 py-3 font-semibold">{label}</th>)}</tr></thead>
     <tbody className="divide-y divide-line">{data.items.map(photo=><tr key={photo.id}>
+     <td className="pl-4">{rowSelect(photo)}</td>
      <th scope="row" className="px-4 py-3 font-normal"><AdminPhotoTitle photo={photo}/></th>
      <td className="px-4 py-3">{photo.ownerName?<Person i={photo.ownerName.trim().split(/\s+/).slice(0,2).map(word=>word[0]).join('')} name={photo.ownerName}/>:<span className="text-ink-500">—</span>}</td>
      <td className="px-4 py-3"><Tag>{category(photo.categoryId)}</Tag></td>
      <td className="px-4 py-3"><time dateTime={photo.createdAt}>{workspaceDate(photo.createdAt)}</time></td>
      <td className="px-4 py-3"><GalleryStatus status={photo.status} active={photo.active} deleted={!!photo.deletedAt}/>{photo.lastError&&<p className="mt-1 text-xs text-danger-700">Publication needs attention</p>}</td>
-     <td className="px-4 py-3"><GalleryReviewLink photo={photo}/></td>
+     <td className="px-4 py-3">{actions(photo)}{photo.assignedTo&&<p className="mt-1 text-xs text-ink-600">Assigned to {photo.assignedTo}</p>}</td>
     </tr>)}</tbody>
    </table>
   </div>
   <ul className="divide-y divide-line md:hidden" aria-label="Gallery photographs">{data.items.map(photo=><li key={photo.id} className="px-4 py-3">
-   <AdminPhotoTitle photo={photo}/>
+   <div className="flex items-center gap-3">{rowSelect(photo)}<AdminPhotoTitle photo={photo}/></div>
    <div className="mt-2 flex flex-wrap items-center gap-2 text-[12.5px] text-ink-600">
     <GalleryStatus status={photo.status} active={photo.active} deleted={!!photo.deletedAt}/><Tag>{category(photo.categoryId)}</Tag>
     {photo.ownerName&&<span>{photo.ownerName}</span>}<time dateTime={photo.createdAt}>{workspaceDate(photo.createdAt)}</time>
    </div>
    {photo.lastError&&<p className="mt-1 text-xs text-danger-700">Publication needs attention</p>}
-   <div className="mt-2"><GalleryReviewLink photo={photo}/></div>
+   <div className="mt-2">{actions(photo)}{photo.assignedTo&&<p className="mt-1 text-xs text-ink-600">Assigned to {photo.assignedTo}</p>}</div>
   </li>)}</ul>
+  {dialog&&<WorkspaceDialog title={dialog.action.label} trigger={dialog.trigger} onClose={()=>{if(!busy)setDialog(null);}}>
+   <form onSubmit={confirm}>
+    <div className="workspace-modal-body space-y-4">
+     <p>{dialog.photos.length===1?dialog.photos[0].title:dialog.photos.length+' selected photographs'}</p>
+     {dialog.action.key==='move_category'&&<label className="block">Destination category<select className={inputCls+' mt-2'} name="category" required defaultValue=""><option value="" disabled>Choose a category</option>{data.categories.map(item=><option key={item.id} value={item.id}>{item.name}</option>)}</select></label>}
+     {dialog.action.key==='delete'&&<label className="block">Reason <span className="text-sm text-ink-600">(at least 10 characters)</span><textarea className={inputCls+' mt-2'} name="note" required minLength={10} maxLength={2000} rows={3}/></label>}
+     {error&&<p className="auth-error" role="alert">{error}</p>}
+    </div>
+    <footer className="workspace-modal-actions"><div className="btn-row"><button className="btn btn-outline" type="button" data-dialog-cancel disabled={busy} onClick={()=>setDialog(null)}>Cancel</button><button className="btn btn-primary" disabled={busy}>{busy?'Saving…':dialog.action.label}</button></div></footer>
+   </form>
+  </WorkspaceDialog>}
  </div>;
 }
 

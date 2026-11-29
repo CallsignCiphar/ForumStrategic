@@ -10,7 +10,7 @@ const require = createRequire(new URL('../backend/package.json', import.meta.url
 const { Client } = require('pg'), sharp = require('sharp');
 const url = new URL(process.env.DATABASE_OWNER_URL!);
 assert.equal(url.hostname, '127.0.0.1'); assert.equal(url.port, '15433'); assert.equal(url.pathname, '/psf_platform_v1');
-assert.ok(process.env.MEDIA_DIR?.startsWith('/private/tmp/psf-november-integration-'));
+assert.match(process.env.MEDIA_DIR||'',/^(?:\/private)?\/tmp\/psf-(?:november-integration-[^/]+|portal-qa\.[A-Za-z0-9]+)\/media$/);
 const db = new Client({ connectionString: url.href }); await db.connect();
 const marker = 'nov-gallery-' + Date.now(), people: string[] = [], photos: string[] = [];
 const base = 'http://127.0.0.1:4000/v1'; let checks = 0, requestNumber = 0;
@@ -75,10 +75,13 @@ try {
   await req('/me/photos', 401); await req('/me/photos', 403, { actor: reader });
   await req('/admin/gallery', 403, { actor: photographer });
   const bytes = await image(), details = metadata(marker + '-first'), uploadId = randomUUID();
+  const incomplete=await req('/me/photos',400,{actor:photographer,method:'POST',data:form(bytes,{...details,categoryId:''})});
+  check(incomplete.value.error.message==='Choose a gallery category.', 'Incomplete draft gives a clear category message');
   await req('/me/photos', 403, { actor: photographer, cookie: true, origin: 'https://untrusted.invalid', method: 'POST', data: form(bytes, details) });
   await req('/me/photos', 400, { actor: photographer, method: 'POST', data: form(await image('#333333', 600, 400), details) });
   const uploaded = (await req('/me/photos', 201, { actor: photographer, method: 'POST', data: form(bytes, details, uploadId) })).value;
   photos.push(uploaded.id); check(uploaded.quota.used === 1 && uploaded.status === 'draft', 'Draft uses one monthly upload');
+  await action(photographer,uploaded.id,'withdraw',false,{},409);
   const replay = (await req('/me/photos', 201, { actor: photographer, method: 'POST', data: form(bytes, details, uploadId) })).value;
   check(replay.replayed && replay.quota.used === 1, 'Idempotent upload consumes no extra quota');
   await req('/me/photos', 409, { actor: photographer, method: 'POST', data: form(bytes, details) });
@@ -94,6 +97,8 @@ try {
   await req('/me/photos/'+uploaded.id+'/actions',409,{actor:photographer,method:'POST',data:{action:'submit',version:privateDetail.photo.version,declarations,legalVersions:{...legalVersions,agreement:'obsolete'}}});
   await action(photographer, uploaded.id, 'submit', false, { declarations: { ...declarations, ownWork: false } }, 400);
   await action(photographer, uploaded.id, 'submit', false, { declarations });
+  const submissionNotices=(await req('/me/notifications?category=submissions',200,{actor:photographer})).value.items;
+  check(submissionNotices.some((notice:any)=>notice.title==='Photograph submitted for review'&&notice.href==='/portal/contributions/'+uploaded.id),'Submission in-app receipt links to the photograph');
   await req('/me/photos/' + uploaded.id + '/file', 409, { actor: photographer, method: 'POST', data: form(bytes, { ...details, version: 2 }) });
   await req('/me/photos/' + uploaded.id, 409, { actor: photographer, method: 'PATCH', data: { ...details, version: 1 } });
   await action(admin, uploaded.id, 'request_changes', true, { note: 'Short' }, 400);
@@ -161,6 +166,11 @@ try {
   await action(photographer, uploaded.id, 'reactivate'); await req('/gallery/photos/' + details.title, 410);
   const reactivation = (await req('/me/photos/' + uploaded.id, 200, { actor: photographer })).value;
   check(reactivation.photo.status === 'pending_reactivation' && !reactivation.photo.active, 'Owner reactivation requires approval');
+  await action(photographer,uploaded.id,'delete');
+  await action(photographer,uploaded.id,'restore');
+  const restored=(await req('/me/photos?status=inactive',200,{actor:photographer})).value;
+  check(restored.items.some((row:any)=>row.id===uploaded.id&&row.status==='published'&&!row.active),'Restoration cancels the pending reactivation and puts the photograph back in Inactive');
+  await action(photographer,uploaded.id,'reactivate');
   await action(admin, uploaded.id, 'approve', true); await processGalleryPublications(); await req(mediaPath, 200);
   await action(photographer, uploaded.id, 'delete'); await req('/gallery/photos/' + details.title, 410);
   check((await req('/me/photos?status=deleted', 200, { actor: photographer })).value.total === 1, 'Soft deletion remains restorable');

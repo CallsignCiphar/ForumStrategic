@@ -11,6 +11,7 @@ import {pageValues,type CopySection} from '@/lib/page-values';
 import {PageCopy} from '@/components/PageCopy';
 import Link from "next/link";
 import type {FormOptions} from "@psf/contracts";
+import {researchDestination} from '@psf/site-content';
 import {EnquiryForm} from "./EnquiryForm";
 import {PolicyView} from "@/components/policy/PolicyView";
 import {getPolicy} from "@/lib/policies";
@@ -35,7 +36,8 @@ function ContactRouteCard({route, secondary = false}: {route: ContactRoute; seco
 export async function ContactPage({options, reason = ""}: {options: FormOptions; reason?: string}) {
  const [page, configuration] = await Promise.all([sitePage('contact'), publicPlatformConfig(await headers()).catch(() => null)]);
  const v = pageValues(page), directEmail = configuration?.general.contactEmails.contact;
- const routes = v.rows<ContactRoute>('routes');
+ const routes = v.rows<ContactRoute>('routes').filter(route=>configuration?.modules.research.enabled||
+   (!researchDestination(route.action.href)&&!/^research submissions$/i.test(route.title)));
  return <>
   <PageHero compact art={40} cmsKey="contact.hero" crumbs={[{name: 'Home', href: '/'}, {name: 'Contact', href: '/contact'}]}
    eyebrow={v.text('eyebrow') || 'Get in touch'} title={v.text('title')} accent={v.text('accent')} lede={v.text('lede')} />

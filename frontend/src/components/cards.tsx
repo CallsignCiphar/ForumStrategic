@@ -9,9 +9,9 @@ import {formatShortDate} from "@/lib/format";
 const authorName=(a:Article)=>a.publicationAuthors?.map(p=>p.name).join(", ")||a.author.name;
 const initials=(name:string)=>name.trim().split(/\s+/).map(part=>part[0]).slice(0,2).join("");
 const artSeed=(slug:string)=>[...slug].reduce((sum,char)=>(sum*31+char.charCodeAt(0))>>>0,1)%10000;
-export function CardCover({a,className,sizes="(max-width:639px) 100vw, (max-width:1023px) 50vw, 640px",priority=false}:{a:Article;className?:string;sizes?:string;priority?:boolean}){
+export function CardCover({a,className,sizes="(max-width:639px) 100vw, (max-width:1023px) 50vw, 640px",priority=false,fill=false}:{a:Article;className?:string;sizes?:string;priority?:boolean;fill?:boolean}){
  const image=a.image||a.publicationCover;
- return image?<div className={clsx("relative overflow-hidden",className)}><StaticImage src={image.url} alt={image.alt||""} fill sizes={sizes} priority={priority} className="object-cover"/></div>:<Cover seed={artSeed(a.slug)} className={className}/>;
+ return <div className={clsx("overflow-hidden",fill?"absolute inset-0":"relative",className)}>{image?<StaticImage src={image.url} alt={image.alt||""} fill sizes={sizes} priority={priority} className="object-cover"/>:<Cover seed={artSeed(a.slug)} className="absolute inset-0"/>}</div>;
 }
 import { Avatar, Cover, Label, Pill } from "./ui";
 
@@ -41,7 +41,7 @@ export function TopicCrumb({ a, onDark }: { a: Article; onDark?: boolean }) {
 export function FeatureCard({ a, className, size = "lg" }: { a: Article; className?: string; size?: "lg" | "md" }) {
   return (
     <Link href={contentHref(a)} className={clsx("group relative flex overflow-hidden rounded-3xl card-hover shadow-soft", size === "lg" ? "min-h-[380px] sm:min-h-[460px]" : "min-h-[260px]", className)}>
-      <CardCover a={a} className="absolute inset-0 transition-transform duration-500 group-hover:scale-[1.03]" />
+      <CardCover a={a} fill className="transition-transform duration-500 group-hover:scale-[1.03]" />
       <span className="absolute inset-0 bg-gradient-to-t from-brand-950 via-brand-950/55 to-brand-950/0" />
       <div className={clsx("relative mt-auto w-full", size === "lg" ? "p-6 sm:p-8" : "p-5")}>
         <TopicCrumb a={a} onDark />
@@ -91,7 +91,7 @@ export function ReportCard({ r, className }: { r: Article; className?: string })
   return (
     <Link href={contentHref(r)} className={clsx("group card card-hover overflow-hidden flex flex-col", className)}>
       <div className="relative aspect-[4/3]">
-        <CardCover a={r} className="absolute inset-0" />
+        <CardCover a={r} fill />
         <span className="absolute left-4 top-4"><Pill tone="dark">{r.sectionCategory?.name||r.publicationLabel||"Report"}</Pill></span>
         {r.publicationDownload&&<span className="absolute right-4 bottom-4 inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-white/95 text-brand-800 text-xs font-semibold"><FileText className="size-3.5" />PDF{r.publicationDownload.pageCount?` · ${r.publicationDownload.pageCount} pages`:""}</span>}
       </div>

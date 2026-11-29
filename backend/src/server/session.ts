@@ -64,7 +64,7 @@ export async function getUser(req: Request): Promise<AuthUser | null> {
     .limit(1);
   if (!row) return null;
   const { s, u } = row;
-  if (u.status === "banned") return null;
+  if (u.status === "banned" || u.passwordHash === "!invited") return null;
   if (u.status === "suspended" && (!u.suspendedUntil || u.suspendedUntil > now)) return null;
   const roleRows = await db.select({ role: schema.userRoles.role }).from(schema.userRoles).where(eq(schema.userRoles.userId, u.id));
   const roles = (["reader", ...roleRows.map((r) => r.role)] as Role[]).filter((r, i, a) => a.indexOf(r) === i);

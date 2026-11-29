@@ -1,11 +1,13 @@
 "use client";
 import {useEffect,useRef,useState} from "react";
 import {useConsent} from "./CookieConsent";
+import {AD_DEFAULT_ROTATION_SECONDS} from '../../../shared/advertising-config';
 import {browserConsent} from "@/lib/consent";
 import type {PublicAdPlacement,PublicAdResponse} from "@psf/contracts";
 /** Ads are first-party images. Measurement is separately consent-gated. */
 export function PublicAd({slotKey,display="all",topic,subtopic}:{slotKey:string;display?:"all"|"desktop"|"mobile"|"wide";topic?:string;subtopic?:string}){
  const [placement,setPlacement]=useState<PublicAdPlacement|null>(null),[index,setIndex]=useState(0),[paused,setPaused]=useState(false),[hover,setHover]=useState(false),[focused,setFocused]=useState(false),[reduced,setReduced]=useState(true),[visible,setVisible]=useState(false);
+ const rotationSeconds=placement?.rotationSeconds??AD_DEFAULT_ROTATION_SECONDS;
  const host=useRef<HTMLDivElement>(null),expires=useRef(0),current=useRef<string|null>(null);
  useEffect(()=>{const mq=matchMedia('(prefers-reduced-motion: reduce)'),update=()=>setReduced(mq.matches);update();mq.addEventListener('change',update);return()=>mq.removeEventListener('change',update);},[]);
  useEffect(()=>{
@@ -24,7 +26,7 @@ export function PublicAd({slotKey,display="all",topic,subtopic}:{slotKey:string;
   const refresh=()=>{if(!media.matches){clear();setPlacement(null);setVisible(false);}else void load();};media.addEventListener('change',refresh);document.addEventListener('visibilitychange',refresh);
   return()=>{stopped=true;clear();observer.disconnect();media.removeEventListener('change',refresh);document.removeEventListener('visibilitychange',refresh);};
  },[slotKey,display,topic,subtopic]);
- useEffect(()=>{if(!placement||placement.slides.length<2||paused||hover||focused||reduced||!visible)return;const timer=setInterval(()=>{if(performance.now()<expires.current)setIndex(i=>(i+1)%placement.slides.length);},6000);return()=>clearInterval(timer);},[placement?.id,placement?.slides.length,paused,hover,focused,reduced,visible]);
+ useEffect(()=>{if(!placement||placement.slides.length<2||paused||hover||focused||reduced||!visible)return;const timer=setInterval(()=>{if(performance.now()<expires.current)setIndex(i=>(i+1)%placement.slides.length);},rotationSeconds*1000);return()=>clearInterval(timer);},[placement?.id,placement?.slides.length,rotationSeconds,paused,hover,focused,reduced,visible]);
  const slide=placement?.slides[index%placement.slides.length];
  return <div ref={host} className={"public-ad-slot public-ad-display-"+display} data-slot={slotKey}>{placement&&slide&&<aside className="public-ad" aria-label="Advertisement" onMouseEnter={()=>setHover(true)} onMouseLeave={()=>setHover(false)} onFocusCapture={()=>setFocused(true)} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget))setFocused(false);}}><div className="public-ad-label">Advertisement</div><AdImage key={slide.id} slide={slide} placement={placement} reduced={reduced} onUnavailable={()=>setPlacement(null)}/>{placement.slides.length>1&&<div className="public-ad-controls"><button type="button" onClick={()=>{setPaused(true);setIndex(i=>(i+placement.slides.length-1)%placement.slides.length);}} aria-label="Previous advertisement">←</button><div className="public-ad-dots">{placement.slides.map((s,i)=><button key={s.id} type="button" aria-label={`Show advertisement ${i+1} of ${placement.slides.length}`} aria-pressed={i===index} onClick={()=>{setPaused(true);setIndex(i);}}><span/></button>)}</div><button type="button" onClick={()=>{setPaused(true);setIndex(i=>(i+1)%placement.slides.length);}} aria-label="Next advertisement">→</button>{!reduced&&<button type="button" className="public-ad-pause" aria-pressed={paused} onClick={()=>setPaused(p=>!p)}>{paused?'Play slides':'Pause slides'}</button>}<span className="sr-only" aria-live={paused?'polite':'off'}>Advertisement {index+1} of {placement.slides.length}</span></div>}</aside>}</div>;
 }

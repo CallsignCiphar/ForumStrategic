@@ -30,7 +30,14 @@ export function logFilters(req:Request){
  if(f.before){if(!/^\d+$/.test(f.before)||!Number.isSafeInteger(+f.before)||+f.before<=0)throw bad('Invalid page cursor.','before');where.push(lt(a.id,+f.before));}
  return {filters:f,where:and(...where)};
 }
-const ACTIONS:Record<string,string>={'auth.login':'Signed in','auth.logout':'Signed out','auth.login_failed':'Sign-in failed','auth.account_locked':'Sign-in temporarily locked','auth.email_verified':'Verified email','application.approved':'Approved application','application.returned':'Returned application','application.temporarily_rejected':'Temporarily rejected application','application.reapplied':'Reopened application after waiting period','application.permanently_rejected':'Permanently rejected application','user.banned':'Permanently restricted account','user.deactivated':'Deactivated account','user.reactivated':'Reactivated account','security.permission_denied':'Denied protected request','security.rate_limited':'Blocked excessive requests','security.verification_failed':'Browser verification failed','analytics.logs_exported':'Exported activity log'};
+const ACTIONS:Record<string,string>={
+ 'users.bulk_roles_changed':'Changed roles for selected accounts',
+ 'users.bulk_soft_deleted':'Moved selected accounts to Deleted',
+ 'user.password_reset_queued':'Queued password reset',
+ 'featured.reordered':'Reordered Featured placements',
+ 'newsroom.archived':'Archived Newsroom post',
+ 'newsroom.returned_to_feed':'Returned Newsroom post to feed',
+ 'auth.login':'Signed in','auth.logout':'Signed out','auth.login_failed':'Sign-in failed','auth.account_locked':'Sign-in temporarily locked','auth.email_verified':'Verified email','application.approved':'Approved application','application.returned':'Returned application','application.temporarily_rejected':'Temporarily rejected application','application.reapplied':'Reopened application after waiting period','application.permanently_rejected':'Permanently rejected application','user.banned':'Permanently restricted account','user.deactivated':'Deactivated account','user.reactivated':'Reactivated account','security.permission_denied':'Denied protected request','security.rate_limited':'Blocked excessive requests','security.verification_failed':'Browser verification failed','analytics.logs_exported':'Exported activity log'};
 export function actionLabel(action:string){return ACTIONS[action]||action.split('.').map((v,i)=>v.replace(/_/g,' ').replace(/^./,c=>i?c:c.toUpperCase())).join(': ');}
 export function safeLogEntry(row:typeof schema.auditLog.$inferSelect){return {...row,logId:'LOG-'+String(row.id).padStart(7,'0'),actionLabel:actionLabel(row.action),before:safeAuditDetails(row.before),after:safeAuditDetails(row.after)};}
 async function contentLinks(rows:(typeof schema.auditLog.$inferSelect)[]){

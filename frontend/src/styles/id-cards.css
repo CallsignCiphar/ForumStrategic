@@ -20,3 +20,17 @@
 }
 
 .workspace-modal.id-card-editor-dialog { width:min(840px,calc(100vw - 32px)); }
+
+.cards-layout { grid-template-columns:minmax(0,1fr); }
+.cards-preview { position:static; max-width:480px; }
+@media (max-width: 639px) {
+ .cards-table-wrap { overflow:visible; }
+ .cards-table-wrap .workspace-table { display:block; min-width:0; width:100%; }
+ .cards-table-wrap thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+ .cards-table-wrap tbody { display:grid; gap:12px; }
+ .cards-table-wrap tbody tr { display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; padding:12px 14px; border:1px solid var(--line); border-radius:14px; }
+ .cards-table-wrap tbody td { min-width:0; border:none; padding:4px 0; white-space:normal; overflow-wrap:anywhere; }
+ .cards-table-wrap tbody td.table-select-cell { padding-right:10px; }
+ .cards-table-wrap tbody td[data-label], .cards-table-wrap tbody td[data-column="action"] { grid-column:2; }
+ .cards-table-wrap tbody td[data-label]::before { content:attr(data-label) " · "; font-weight:600; color:var(--ink-600); }
+}

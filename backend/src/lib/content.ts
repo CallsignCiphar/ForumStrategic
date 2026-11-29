@@ -1,9 +1,12 @@
+import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import type { ArticleDetail, ArticleSummary, AuthorRef, Block, Format, Image } from "@psf/contracts";
 import { blockText } from "./blocks";
 import { getSubtopic, getTopic, LEGACY_CATEGORY_MAP } from "./taxonomy";
 import { apiUrl, archiveUrlFor, bylineDisplay } from "./site";
+import { archivePlainText } from '../../../shared/archive-text';
+import reviewedArchiveImages from '../../data/archive-image-descriptions.json';
 
 /**
  * All article data lives in the top-level `articles/` folder, separate from the code:
@@ -72,8 +75,8 @@ function fromIndex(e: IndexEntry): Internal {
   return {
     slug: e.slug,
     publicationKind: "article",
-    title: e.title,
-    summary: e.summary,
+    title: archivePlainText(e.title),
+    summary: archivePlainText(e.summary),
     format: e.format as Format,
     topic: topicRef(e.topic, e.subtopic),
     tags: e.tags,
@@ -107,7 +110,7 @@ type MigratedPost = {
   source_url: string;
   archive_url?: string;
   featured_asset_id?: string;
-  assets: { id: string; local_path: string; width: number; height: number; alt?: string; caption?: string; credit?: string; status?: string }[];
+  assets: { id: string; local_path: string; width: number; height: number; alt?: string; caption?: string; credit?: string; status?: string; sha256?: string }[];
   blocks: RawBlock[];
   body_text?: string;
   word_count_whitespace?: number;
@@ -162,13 +165,39 @@ function stripLegacy(html: string, known: Set<string>): string {
       return `<a href="${to}">${label || "read the article"}</a>`;
     })
     .replace(LEGACY_URL, (url) => { const to = legacyTarget(url, known); return to ? `<a href="${to}">read the article</a>` : ""; });
-  return out.replace(/:\s*(?:&nbsp;|\u00a0)?\s*$/, "").trim();
+  return out.replace(/&(?:amp;)+(#[xX]0*27;|#0*39;|apos;)/g,'&$1').replace(/:\s*(?:&nbsp;|\u00a0)?\s*$/, "").trim();
 }
-const stripLegacyText = (t: string) => t.replace(LEGACY_URL, "").replace(/[:\s\u00a0]+$/, "").trim();
+const stripLegacyText = (t: string) => archivePlainText(t.replace(LEGACY_URL, "").replace(/[:\s\u00a0]+$/, "").trim());
 const strip = (h: string) => h.replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").trim();
 
+function archiveAssetFile(localPath: string) {
+  return localPath.replace(/^assets\//, "");
+}
+
 function mediaUrl(folder: string, localPath: string) {
-  return apiUrl(`/media/posts/${encodeURIComponent(folder)}/${encodeURIComponent(localPath.replace(/^assets\//, ""))}`);
+  return apiUrl(`/media/posts/${encodeURIComponent(folder)}/${encodeURIComponent(archiveAssetFile(localPath))}`);
+}
+
+function reviewedAlt(folder: string, localPath: string, metadataHash?: string) {
+  const descriptions: Record<string, string> = reviewedArchiveImages.descriptions;
+  const paths: Record<string, string> = reviewedArchiveImages.paths;
+  const file = archiveAssetFile(localPath);
+  const reviewedHash = paths[`${folder}/${file}`];
+  if (metadataHash && (!reviewedHash || metadataHash === reviewedHash) && Object.hasOwn(descriptions, metadataHash)) {
+    return descriptions[metadataHash];
+  }
+  if (!reviewedHash) return undefined;
+
+  // Older captures may omit the checksum. Verify bytes only for individually reviewed paths.
+  const full = path.join(POSTS_DIR, folder, "assets", file);
+  try {
+    const info = fs.lstatSync(full);
+    if (!info.isFile() || info.blocks === 0 || info.size > 12 * 1024 * 1024) return undefined;
+    const hash = createHash("sha256").update(fs.readFileSync(full)).digest("hex");
+    return hash === reviewedHash ? descriptions[hash] : undefined;
+  } catch {
+    return undefined;
+  }
 }
 
 function mapLegacy(cats: { name: string }[] = []) {
@@ -193,7 +222,7 @@ function fromMigrated(folder: string, p: MigratedPost, listing: Internal | undef
   const assets = new Map(p.assets.filter((a) => a.status !== "missing").map((a) => [a.id, a]));
   const img = (id: string, caption = "", alt = ""): Image | null => {
     const a = assets.get(id);
-    return a ? { url: mediaUrl(folder, a.local_path), width: a.width, height: a.height, alt: alt || a.alt || caption || a.caption || "", caption: caption || a.caption || "", ...(a.credit?{credit:a.credit}:{}) } : null;
+    return a ? { url: mediaUrl(folder, a.local_path), width: a.width, height: a.height, alt: archivePlainText(alt?.trim() || a.alt?.trim() || caption?.trim() || a.caption?.trim() || reviewedAlt(folder, a.local_path, a.sha256) || ""), caption: caption || a.caption || "", ...(a.credit?{credit:a.credit}:{}) } : null;
   };
   const blocks: Block[] = [];
   for (const b of p.blocks) {
@@ -250,8 +279,8 @@ function fromMigrated(folder: string, p: MigratedPost, listing: Internal | undef
   return {
     slug: p.slug,
     publicationKind: "article",
-    title: listing?.title ?? p.title,
-    summary: listing?.summary ?? p.source_description ?? "",
+    title: listing?.title ?? archivePlainText(p.title),
+    summary: listing?.summary ?? archivePlainText(p.source_description ?? ""),
     format: listing?.format ?? "Analysis",
     topic: listing?.topic ?? topicRef(mapped.topic, mapped.subtopic),
     tags: listing?.tags ?? p.tags ?? [],

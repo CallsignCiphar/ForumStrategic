@@ -2851,12 +2851,11 @@ export const ADDITIONAL_PAGE_TEMPLATES:PageTemplate[]=[
             "kind": "image",
             "mimes": [
               "image/png",
-              "image/jpeg",
-              "image/webp"
+              "image/jpeg"
             ],
             "minWidth": 1200,
             "minHeight": 630,
-            "hint": "1200 × 630 pixels or larger, JPG, PNG or WebP."
+            "hint": "1200 × 630 pixels, JPG or PNG, up to 1 MB."
           }
         ]
       }

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {randomUUID,randomBytes,createHash} from 'node:crypto';
 import {createRequire} from 'node:module';
 import {writeFile} from 'node:fs/promises';
-import {copyDocument,PAGE_TEMPLATES,richTextToBlocks,blocksToRichText} from '../packages/site-content/src/index.ts';
+import {copyDocument,isCMSCataloguePage,PAGE_TEMPLATES,richTextToBlocks,blocksToRichText} from '../packages/site-content/src/index.ts';
 import {POLICIES} from '../packages/site-content/src/policies.ts';
 import {validatePage,safePageLink} from '../backend/src/server/page-content.ts';
 import {signValue} from '../backend/src/server/crypto.ts';
@@ -27,7 +27,7 @@ try{
  for(const link of ['javascript:alert(1)','//example.com','https://user:password@example.com','https://127.0.0.1/a','/about?cmsPreview=secret','/\\evil.example'])yes(!safePageLink(link));
  const publisher=await person(['cms.edit','cms.publish','media.manage']),editor=await person(['cms.edit']),publishOnly=await person(['cms.publish']),reader=await person(),noMfa=await person(['cms.edit','cms.publish'],false),other=await person(['cms.edit']);
  for(const path of ['/admin/cms/pages','/admin/cms/pages/about','/admin/cms/pages/media']){await req(path,401);await req(path,403,reader);await req(path,403,noMfa);await req(path,403,publishOnly);}
- const listed=(await req('/admin/cms/pages?pageSize=100',200,editor)).items;for(const template of PAGE_TEMPLATES.filter(template=>!['navigation','footer'].includes(template.key)))yes(listed.some((page:any)=>page.key===template.key));yes(!listed.some((page:any)=>['navigation','footer'].includes(page.key)));await req('/pages/not-a-template',404);await req('/admin/cms/pages/not-a-template',404,editor);
+ const listed=(await req('/admin/cms/pages?pageSize=100',200,editor)).items;for(const template of PAGE_TEMPLATES.filter(template=>isCMSCataloguePage(template.key)))yes(listed.some((page:any)=>page.key===template.key));yes(!listed.some((page:any)=>!isCMSCataloguePage(page.key)));await req('/pages/not-a-template',404);await req('/admin/cms/pages/not-a-template',404,editor);
  const original=await req('/pages/about',200),draft=copyDocument('about');draft.fields.title=marker+' first draft';
  let page=await req('/admin/cms/pages/about',200,editor);eq(page.version,1);eq(page.hasDraft,false);
  const csrf=await raw('/admin/cms/pages/about',undefined,'PUT',{version:1,content:draft,reason},{Cookie:'__Host-psf_session='+editor.token,Origin:'https://other.invalid'});eq(csrf.status,403);

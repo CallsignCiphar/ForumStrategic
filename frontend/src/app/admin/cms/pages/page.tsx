@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CMS_SYSTEM_TEMPLATE_KEYS, pageTemplate } from "@psf/site-content";
 import { Plus, Settings2 } from "lucide-react";
 import { privateApi, requireWorkspaceUser } from "@/lib/account-server";
 import { PageCMSIndex, type PageListData } from "@/components/workspace/PageCMSIndex";
@@ -19,7 +20,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
   const secondary = btn("secondary", "md", "rounded-full");
 
   return <>
-    <PageHead title="Pages" desc="Create and edit policy and section pages, navigation, section images and collaborators. Saved drafts stay private until published."
+    <div className="cms-pages-heading"><PageHead title="Pages" desc="Create and edit publication and policy pages. Saved drafts stay private until published."
       actions={<>
         {canManageNavigation && <>
           <Link href="/admin/cms/pages/navigation" className={secondary}><Settings2 className="size-4" aria-hidden />Header navigation</Link>
@@ -31,7 +32,12 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
           <Link href="/admin/cms/pages/branding" className={secondary}>Brand artwork</Link>
           <Link href="/admin/cms/pages/new" className={btn("primary", "md", "rounded-full")}><Plus className="size-4" aria-hidden />New page</Link>
         </>}
-      </>} />
+      </>} /></div>
     <PageCMSIndex data={data} query={params.toString()} permissions={user.permissions} />
+    {canEdit && <details className="workspace-panel mt-5"><summary className="cursor-pointer font-semibold">System templates</summary>
+      <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-3" role="list">{CMS_SYSTEM_TEMPLATE_KEYS.map(key=><li key={key}>
+        <Link className="text-link" href={'/admin/cms/pages/'+key}>{pageTemplate(key)?.name}</Link>
+      </li>)}</ul>
+    </details>}
   </>;
 }

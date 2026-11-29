@@ -14,7 +14,7 @@ const essentialDocuments=new Map<string,string>([
 const essentialDocumentKeys=new Set(essentialDocuments.values());
 const essentialPages=new Set(['/newsletter','/opengraph-image',...essentialDocuments.keys()]);
 export function prelaunchPageAllowed(path:string){
- return path==='/verify-email'||essentialPages.has(path)||path.startsWith('/share/page/')&&essentialDocumentKeys.has(path.slice('/share/page/'.length))||path==='/robots.txt'||path==='/.well-known/security.txt'||/^\/(?:_next|api|brand|images|media|icon\.png|favicon\.ico|apple-icon|admin|portal|sign-in|set-password|reset-password|forgot-password|account-export|verify)(?:\/|$)/.test(path);
+ return path==='/verify-email'||essentialPages.has(path)||path.startsWith('/share/page/')&&essentialDocumentKeys.has(path.slice('/share/page/'.length))||path==='/robots.txt'||path==='/.well-known/security.txt'||/^\/(?:_next|api|brand|images|media|icon\.png|favicon\.ico|apple-icon|admin|portal|sign-in|set-password|reset-password|forgot-password|account-export|application-status|verify)(?:\/|$)/.test(path);
 }
 export function prelaunchFeed(path:string){return /^\/(?:rss\.xml|sitemap\.xml|research\/(?:robots\.txt|sitemap\.xml))$/.test(path);}
 /** Only public publication reads and new public signup are closed. Protected workspace checks still run. */

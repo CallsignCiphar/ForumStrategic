@@ -35,11 +35,11 @@ export async function createDeletionRequest(req:Request,actor:AuthUser,input:z.i
  if(input.email.toLowerCase()!==account.email.toLowerCase())throw bad('Enter your current account email to confirm.','email');
  const [same]=await tx.select().from(s.accountRequests).where(eq(s.accountRequests.id,input.requestId));
  if(same){if(same.userId!==u.id)throw notFound();if(same.reason!==input.reason)throw conflict('This request was already submitted with different details.');return detail(tx,same.id);}
- const [open]=await tx.select().from(s.accountRequests).where(and(eq(s.accountRequests.userId,u.id),inArray(s.accountRequests.state,OPEN)));if(open)throw conflict('You already have an open deletion request. Review it in Account.');
+ const [open]=await tx.select().from(s.accountRequests).where(and(eq(s.accountRequests.userId,u.id),inArray(s.accountRequests.state,OPEN)));if(open)throw conflict('You already have an open privacy request. Review it in Account.');
  await tx.insert(s.accountRequests).values({id:input.requestId,userId:u.id,reason:input.reason});
  await tx.insert(s.accountRequestEvents).values({id:randomUUID(),requestId:input.requestId,actorId:u.id,kind:'requested',message:'Deletion requested. Account access and published work remain unchanged while PSF reviews the request.'});
  await audit(req,u,'user.deletion_requested',{type:'user',id:u.id},undefined,{caseId:input.requestId},tx);
- await notify(tx,{userId:u.id,kind:'account_deletion_requested',category:'account',title:'Account deletion request received',body:'PSF will review your request and respond in Account. This request does not itself remove your account or published work.',href:'/portal/account',dedupeKey:'deletion-request:'+input.requestId});
+ await notify(tx,{userId:u.id,kind:'account_deletion_requested',category:'account',title:'Privacy review request received',body:'PSF will review your request and respond in Account. This request does not itself remove your account or published work.',href:'/portal/account',dedupeKey:'deletion-request:'+input.requestId});
  await notifyStaff(tx,'users.edit',{kind:'account_deletion_review',category:'account',title:'Account deletion request needs review',body:'A new account deletion request is waiting in the protected account-request queue.',href:'/admin/users/requests',dedupeKey:'deletion-review:'+input.requestId,email:false});
  return detail(tx,input.requestId);
 });}
@@ -70,6 +70,6 @@ export async function reviewDeletion(req:Request,actor:AuthUser,id:string,input:
  await tx.update(s.accountRequests).set({state:input.action,version:row.version+1,updatedAt:new Date()}).where(eq(s.accountRequests.id,id));
  await tx.insert(s.accountRequestEvents).values({id:randomUUID(),requestId:id,actorId:u.id,kind:input.action,message:input.message});
  await audit(req,u,action,{type:'user',id:row.userId},{state:row.state},{state:input.action,caseId:id,requestId:input.requestId,inputDigest:hash,result:{ok:true},message:input.message},tx);
- await notify(tx,{userId:row.userId,kind:'account_deletion_response',category:'account',title:'An update on your account deletion request',body:input.message+'\n\n'+(input.action==='closed'?'This request is closed. Closing the request does not delete your account.':'Your account and published work remain unchanged during review.'),href:'/portal/account',dedupeKey:'deletion-response:'+id+':'+(row.version+1)});
+ await notify(tx,{userId:row.userId,kind:'account_deletion_response',category:'account',title:'An update on your privacy review request',body:input.message+'\n\n'+(input.action==='closed'?'This request is closed. Closing the request does not delete your account.':'Your account and published work remain unchanged during review.'),href:'/portal/account',dedupeKey:'deletion-response:'+id+':'+(row.version+1)});
  return detail(tx,id);
 });}

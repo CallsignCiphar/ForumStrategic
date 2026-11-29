@@ -1,0 +1,1 @@
+ALTER TABLE "newsroom_posts" ADD COLUMN "archived_at" timestamp with time zone;

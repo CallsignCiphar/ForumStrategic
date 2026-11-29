@@ -2,7 +2,7 @@ import sharp from 'sharp';
 import {and,eq,isNull,sql} from 'drizzle-orm';import {z} from 'zod';import {parse as exifParse} from 'exifr';
 import {db,schema} from '@/db/client';import {slugify} from '@/lib/content';
 import {GalleryMetadata,GalleryDeclarations,galleryCategory,galleryQuota,consumeGalleryQuota,validateGalleryReady,invalidateGallery,lockGalleryPhoto,galleryVersion,type GalleryPhoto} from './gallery-domain';
-import {imageUpload} from './image-upload';import {bad,conflict,notFound} from './http';import {limit} from './rate-limit';import {audit} from './audit';import {lockRoleManagement} from './role-management';import type {AuthUser} from './session';import {securityContext} from './security-context';import {notifyStaff} from './notifications';
+import {imageUpload} from './image-upload';import {bad,conflict,notFound} from './http';import {limit} from './rate-limit';import {audit} from './audit';import {lockRoleManagement} from './role-management';import type {AuthUser} from './session';import {securityContext} from './security-context';import {notify,notifyStaff} from './notifications';
 import {LegalVersions,checkLegalAcceptance} from './legal-versions';import {galleryHash,writeGalleryBytes,removeUncommittedGalleryFiles} from './gallery-storage';import {galleryPerceptualHash} from './gallery-frame';
 const UploadMetadata=GalleryMetadata.extend({version:z.number().int().positive().optional(),submit:z.boolean().default(false),declarations:GalleryDeclarations.optional(),legalVersions:LegalVersions.optional()}).strict().superRefine((data,context)=>{if(data.submit&&!data.legalVersions)context.addIssue({code:'custom',path:['legalVersions'],message:'Review and accept the current Contributor Agreement before submitting.'});});
 const keys=['title','caption','categoryId','location','takenOn','tags','alt','metaTitle','metaDescription'] as const;
@@ -37,7 +37,12 @@ export async function uploadGalleryPhoto(req:Request,actor:AuthUser,replaceId?:s
    const previewHash=galleryHash(preview.data),previewKey=`gallery/originals/${id}/${previewHash}-thumb_800.webp`;await writeGalleryBytes(previewKey,preview.data);written.push(previewKey);await tx.insert(schema.galleryFiles).values({photoId:id,variant:'thumb_800',format:'webp',storageKey:previewKey,isPublic:false,width:preview.info.width,height:preview.info.height,bytes:preview.data.length,sha256:previewHash});
    await tx.insert(schema.galleryReviews).values({photoId:id,actorId:current.id,action:replaceId?'file_replaced':'uploaded',version,note:''});
    await audit(req,current,replaceId?'gallery.photo_file_replaced':'gallery.photo_uploaded',{type:'gallery_photo',id},existing?{version:existing.version,sha256:existing.sha256}:null,{reference:photo.reference,version,sha256:sha,month:quota.month,quotaUsed:quota.used},tx);
-   if(input.submit){await tx.insert(schema.galleryReviews).values({photoId:id,actorId:current.id,action:'submitted',version,note:''});await notifyStaff(tx,'gallery.decide',{kind:'gallery_photo_submitted',category:'editorial',title:'A new photograph is ready for review',body:photo.title,href:'/admin/gallery/'+id,dedupeKey:'gallery-review:'+id+':'+version});await audit(req,current,'gallery.photo_submitted',{type:'gallery_photo',id},null,{reference:photo.reference,version,agreementVersion:legal!.agreement},tx);}
+   if(input.submit){
+    await tx.insert(schema.galleryReviews).values({photoId:id,actorId:current.id,action:'submitted',version,note:''});
+    await notify(tx,{userId:current.id,kind:'gallery_submission_received',category:'submissions',email:false,title:'Photograph submitted for review',body:`${photo.reference} · ${photo.title}`,href:'/portal/contributions/'+id,permission:'gallery.submit',dedupeKey:`gallery-receipt:${id}:${version}`});
+    await notifyStaff(tx,'gallery.decide',{kind:'gallery_photo_submitted',category:'editorial',title:'A new photograph is ready for review',body:photo.title,href:'/admin/gallery/'+id,dedupeKey:'gallery-review:'+id+':'+version});
+    await audit(req,current,'gallery.photo_submitted',{type:'gallery_photo',id},null,{reference:photo.reference,version,agreementVersion:legal!.agreement},tx);
+   }
    return {id,reference:photo.reference,status:photo.status,version,replayed:false};
   });
   return {...saved,quota:await galleryQuota(actor.id)};

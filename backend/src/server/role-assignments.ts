@@ -7,7 +7,7 @@ import {targetUser} from './guard';
 import {bad,conflict,forbidden,notFound} from './http';
 import {lockRoleManagement,mayConfigureRole} from './role-management';
 import {ROLES,RANK,permissionsFor,type Role} from './permissions';
-import {PLATFORM_PERMISSIONS,legacyPlatformPermissions,effectiveRolePermissions,APPROVER_DENIED,type PlatformPermission} from './platform-permissions';
+import {PLATFORM_PERMISSIONS,legacyPlatformPermissions,effectiveRolePermissions,isRetiredSystemRole,APPROVER_DENIED,type PlatformPermission} from './platform-permissions';
 import {ProfileInput,saveProfile} from './profile-management';
 import {activeTopics} from './taxonomy';
 import {invitationRequirements} from './invitations';
@@ -49,16 +49,24 @@ function legacyGrant(actor:AuthUser,role:Role){if(role==='super_admin'||RANK[rol
 async function assignmentState(tx:Tx,actor:AuthUser,id:string){
  const {user,roles:legacy}=await targetUser(actor,id,false,tx);if(user.deletedAt)throw conflict('Restore this account before changing its roles.');if(user.status==='banned')throw conflict('Permanently restricted accounts are read-only.');
  const [locked]=await tx.select().from(schema.users).where(eq(schema.users.id,id)).for('update');
+ if(locked.passwordHash==='!invited'){
+  const [invitation]=await tx.select({revokedAt:schema.userInvitations.revokedAt}).from(schema.userInvitations).where(eq(schema.userInvitations.userId,id));
+  if(invitation?.revokedAt)throw conflict('This invitation has been revoked.');
+ }
  const assigned=await assignedFor(tx,id),all=await tx.select().from(schema.platformRoles),[profile]=await tx.select().from(schema.profiles).where(eq(schema.profiles.userId,id));
  const revision=digest([locked.statusVersion,legacy.slice().sort(),assigned.map(r=>r.id).sort(),all.map(r=>[r.id,r.version]).sort(),profile||null]);
  return {user:locked,legacy,assigned,all,profile,revision};
 }
 export async function assignmentOptions(initial:AuthUser,id:string){return db.transaction(async tx=>{
  const actor=await lockRoleManagement(tx,initial,'users.assign_roles'),s=await assignmentState(tx,actor,id),policy=await securityPolicy(tx);
- return {name:s.user.name,revision:s.revision,assigned:s.assigned.map(r=>r.id),legacyRoles:s.legacy.filter(r=>r!=='reader'),legacyAssignable:Object.fromEntries(s.legacy.filter(r=>r!=='reader').map(r=>{try{legacyGrant(actor,r);return [r,true];}catch{return [r,false];}})),legacyPermissions:Object.fromEntries(s.legacy.filter(r=>r!=='reader').map(r=>[r,[...rawPermissions([], [r])]])),roles:s.all.filter(r=>canAssign(actor,r)||s.assigned.some(a=>a.id===r.id)).map(r=>({...r,permissions:effectiveRolePermissions(r.key,r.permissions),assignable:canAssign(actor,r)})),profile:{title:s.profile?.title||'',affiliation:s.profile?.affiliation||'',bio:s.profile?.bio||'',expertise:s.profile?.expertise||[]},topics:await activeTopics(),extraMfaRoleKeys:policy.additionalMfaRoleKeys,mfaRequiredByAdmin:s.user.mfaRequiredByAdmin,canEditProfile:actor.permissions.has('users.edit')};
+ return {name:s.user.name,revision:s.revision,assigned:s.assigned.map(r=>r.id),legacyRoles:s.legacy.filter(r=>r!=='reader'),legacyAssignable:Object.fromEntries(s.legacy.filter(r=>r!=='reader').map(r=>{try{legacyGrant(actor,r);return [r,true];}catch{return [r,false];}})),legacyPermissions:Object.fromEntries(s.legacy.filter(r=>r!=='reader').map(r=>[r,[...rawPermissions([], [r])]])),roles:s.all.filter(r=>!isRetiredSystemRole(r.key)&&canAssign(actor,r)||s.assigned.some(a=>a.id===r.id)).map(r=>({...r,permissions:effectiveRolePermissions(r.key,r.permissions),assignable:canAssign(actor,r)})),profile:{title:s.profile?.title||'',affiliation:s.profile?.affiliation||'',bio:s.profile?.bio||'',expertise:s.profile?.expertise||[]},topics:await activeTopics(),extraMfaRoleKeys:policy.additionalMfaRoleKeys,mfaRequiredByAdmin:s.user.mfaRequiredByAdmin,canEditProfile:actor.permissions.has('users.edit')};
 });}
-export async function replaceAssignments(req:Request,initial:AuthUser,id:string,data:z.infer<typeof AssignmentInput>|{roleId?:string;role?:Role;grant:boolean;profile?:z.infer<typeof RoleProfileInput>;reason?:string}){return db.transaction(async tx=>{
- const actor=await lockRoleManagement(tx,initial,'users.assign_roles'),s=await assignmentState(tx,actor,id),modern='roleIds' in data;
+type AssignmentChange=z.infer<typeof AssignmentInput>|{roleId?:string;role?:Role;grant:boolean;profile?:z.infer<typeof RoleProfileInput>;reason?:string};
+export async function replaceAssignments(req:Request,initial:AuthUser,id:string,data:AssignmentChange){
+ return db.transaction(async tx=>replaceAssignmentsInTransaction(req,tx,await lockRoleManagement(tx,initial,'users.assign_roles'),id,data));
+}
+export async function replaceAssignmentsInTransaction(req:Request,tx:Tx,actor:AuthUser,id:string,data:AssignmentChange){
+ const s=await assignmentState(tx,actor,id),modern='roleIds' in data;
  const inputDigest=digest(data),requestId=modern?data.requestId:undefined;
  const replay=await roleOperation(tx,actor,requestId,inputDigest,'user.roles_changed',id);if(replay)return {...replay,replayed:true};
  if(modern&&s.revision!==data.revision)throw conflict('Roles or profile details changed while you were editing. Reload the saved record before trying again.');
@@ -69,6 +77,7 @@ export async function replaceAssignments(req:Request,initial:AuthUser,id:string,
  legacy=[...new Set(legacy)];if(modern&&legacy.some(r=>!s.legacy.includes(r)))throw bad('Legacy roles can only be removed here. Choose a current role instead.','legacyRoles');
  const changedRoles=s.all.filter(r=>s.assigned.some(a=>a.id===r.id)!==next.some(a=>a.id===r.id));for(const role of changedRoles)mayConfigureRole(actor,{...role,permissions:effectiveRolePermissions(role.key,role.permissions)});
  for(const role of [...new Set([...s.legacy,...legacy])])if(s.legacy.includes(role)!==legacy.includes(role))legacyGrant(actor,role);
+ if(changedRoles.some(r=>isRetiredSystemRole(r.key)&&next.some(n=>n.id===r.id)))throw bad('Choose the Academic or PSF Reviewer role instead of the former Approver role.','roleIds');
  validRoleUnion(next,legacy);if(s.user.passwordHash==='!invited'&&!next.length&&legacy.length<=1)throw bad('An unused invitation must keep at least one role. Revoke the invitation to remove its access.','roleIds');
  if(data.profile&&Object.keys(data.profile).length&&!actor.permissions.has('users.edit')){
   // Role setup permits contributor fields for a newly added contributor and newly required track fields; unrelated profile edits stay guarded.
@@ -85,4 +94,4 @@ export async function replaceAssignments(req:Request,initial:AuthUser,id:string,
  }
  const result={ok:true,changed};if(changed||data.profile&&Object.keys(data.profile).length)await appendAudit(req,{actorId:actor.id,actorEmail:actor.email,action:'user.roles_changed',targetType:'user',targetId:id,before:{roles:s.assigned.map(r=>({id:r.id,name:r.name})),legacy:s.legacy.filter(r=>r!=='reader')},after:{roles:next.map(r=>({id:r.id,name:r.name})),legacy:legacy.filter(r=>r!=='reader'),reason:data.reason||'',profileFields:Object.keys(data.profile||{}),requestId,inputDigest,result}},tx);
  return result;
-});}
+}

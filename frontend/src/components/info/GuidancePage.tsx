@@ -1,4 +1,5 @@
-import {pageTemplate,type LinkValue} from '@psf/site-content';
+import {pageTemplate,researchDestination,withoutResearchSentences,type LinkValue} from '@psf/site-content';
+import {headers} from 'next/headers';
 import Link from 'next/link';
 import {ArrowRight,BookMarked,FileCheck2,FileText,LogIn,ShieldCheck,UserPlus} from 'lucide-react';
 import {CMSPageHero as PageHero} from '@/components/CMSPageHero';
@@ -6,12 +7,20 @@ import {PageCopy} from '@/components/PageCopy';
 import {ButtonLink,SectionHeader} from '@/components/ui';
 import {sitePage} from '@/lib/page-content';
 import {pageValues,type CopySection} from '@/lib/page-values';
+import {publicPlatformConfig} from '@/lib/platform-config';
 
 export async function GuidancePage({pageKey,research=false}:{pageKey:string;research?:boolean}){
+ const hideResearch=pageKey==='collaborations'&&!(await publicPlatformConfig(await headers())).modules.research.enabled;
  const v=pageValues(await sitePage(pageKey)),primary=v.link('primary'),secondary=v.link('secondary');
  const pathname=(action:LinkValue)=>new URL(action.href,'https://www.forumstrategic.com').pathname;
  const signIn=[primary,secondary].find(action=>pathname(action)==='/sign-in')||{label:'Sign in to submit',href:'/sign-in?next=%2Fportal%2Fresearch%2Fnew'};
- const sections=v.rows<CopySection>('sections'),faqs=v.rows<CopySection>('faqs')??[],links=v.rows<{action:LinkValue}>('relatedLinks')??[];
+ const sections=v.rows<CopySection>('sections').flatMap(section=>{
+  if(!hideResearch)return [section];
+  const title=section.title.replace(/^Research,\s*/i,'').replace(/^./,letter=>letter.toUpperCase());
+  const body=withoutResearchSentences(section.body);
+  return body?[{title,body}]:[];
+ }),faqs=(v.rows<CopySection>('faqs')??[]).filter(faq=>!hideResearch||!/(?:research|peer[ -]review)/i.test(faq.title)),
+ links=(v.rows<{action:LinkValue}>('relatedLinks')??[]).filter(({action})=>!hideResearch||!researchDestination(action.href));
  const more=<>
   {v.flag('showLengths')&&<section><h2>{v.text('lengthsTitle')}</h2><div className="pol-table" role="region" aria-label={v.text('lengthsTitle')} tabIndex={0}><table><thead><tr><th scope="col">Format</th><th scope="col">Length guidance</th></tr></thead><tbody>{v.rows<{format:string;length:string}>('lengths').map((row,i)=><tr key={i}><th scope="row">{row.format}</th><td>{row.length}</td></tr>)}</tbody></table></div></section>}
   {faqs.length>0&&<section className="research-guidance-faq"><h2>{v.text('faqTitle')}</h2>{faqs.map((faq,i)=><details key={i} open><summary>{faq.title}</summary><div><PageCopy text={faq.body}/></div></details>)}</section>}
@@ -38,6 +47,6 @@ export async function GuidancePage({pageKey,research=false}:{pageKey:string;rese
  }
  return <>{hero}<div className="container page-body info-sections"><article className="static-prose">
   {sections.map((section,i)=><section key={i}><h2>{section.title}</h2><PageCopy text={section.body}/></section>)}
-  {more}<div className="btn-row"><ButtonLink href={primary.href}>{primary.label}</ButtonLink><ButtonLink href={secondary.href} variant="secondary">{secondary.label}</ButtonLink></div>
+  {more}<div className="btn-row">{[primary,secondary].filter(action=>!hideResearch||!researchDestination(action.href)).map((action,index)=><ButtonLink key={action.href} href={action.href} variant={index?'secondary':undefined}>{hideResearch&&action.label==='Contribute research or analysis'?'Contribute analysis':action.label}</ButtonLink>)}</div>
  </article></div></>;
 }

@@ -11,6 +11,7 @@ import {appendAudit} from './audit';
 import {conflict,forbidden,notFound} from './http';
 import {snapshotMetadata} from './submission-document';
 import {limit} from './rate-limit';
+import {nextSubmissionReference} from './submission-reference';
 export const DuplicateSubmission=z.object({requestId:z.uuid(),editRevision:z.number().int().positive()}).strict();
 /** Copy only the author's source manuscript. Review decisions, consent, invitations and response files do not carry over. */
 export async function duplicateSubmission(req:Request,id:string,input:z.infer<typeof DuplicateSubmission>){
@@ -30,7 +31,8 @@ export async function duplicateSubmission(req:Request,id:string,input:z.infer<ty
   // Managed byline invitations belong to a particular submission and require new acceptance.
   if(isCurrentAuthoring(source.details)||!['Research paper','Policy brief','Emerging Scholars'].includes(source.type))delete details.coauthors;
   else if(Array.isArray(details.coauthors))details.coauthors=details.coauthors.map(a=>{const {userId:_u,requestId:_r,requestVersion:_v,...person}=a;return person;});
-  const [copy]=await tx.insert(schema.submissions).values({reviewModel:"academic_psf",authorId:actor.id,type:source.type,title:source.title.slice(0,213)+' (copy)',abstract:source.abstract,areaTopic:source.areaTopic,areaSub:source.areaSub,keywords:source.keywords,details,code:undefined as unknown as string}).returning();
+  const code=await nextSubmissionReference(tx,source.type);
+  const [copy]=await tx.insert(schema.submissions).values({reviewModel:"academic_psf",authorId:actor.id,type:source.type,title:source.title.slice(0,213)+' (copy)',abstract:source.abstract,areaTopic:source.areaTopic,areaSub:source.areaSub,keywords:source.keywords,details,code}).returning();
   await tx.insert(schema.submissionVersions).values({submissionId:copy.id,version:1,body:v.body,doc:v.doc,metadata:snapshotMetadata(copy),coverNote:null});
   await tx.insert(schema.submissionEvents).values({submissionId:copy.id,actorId:actor.id,kind:'created'});
   const result={submission:{id:copy.id,code:copy.code,editRevision:copy.editRevision}};

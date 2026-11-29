@@ -1,9 +1,11 @@
 import type { NextConfig } from "next";
 import {CARD_VERIFICATION_FONTS} from "./src/lib/card-verification-fonts";
 
-import {imageApiOrigins} from '../shared/image-sources';
+import {imageApiOrigins,publicMediaCollections,stagingMediaOrigin} from '../shared/image-sources';
 const apiOrigins=imageApiOrigins().map(origin=>new URL(origin));
 const apiIsLocal=apiOrigins.some(o=>['localhost','127.0.0.1','::1'].includes(o.hostname));
+const stagingMedia=stagingMediaOrigin();
+const proxiedMedia=stagingMedia?publicMediaCollections:['publications','documents','pdf'];
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
@@ -21,12 +23,12 @@ const nextConfig: NextConfig = {
     // A compact set of widths keeps srcset markup small while covering phones to large desktops.
     deviceSizes: [320, 640, 960, 1280, 1920, 2400],
     imageSizes: [96, 160, 256, 384],
-    remotePatterns: apiOrigins.map((o) => ({
+    remotePatterns: [...apiOrigins.map((o) => ({
       protocol: o.protocol.replace(":", "") as "http" | "https",
       hostname: o.hostname,
       port: o.port,
       pathname: "/media/**",
-    })),
+    })), ...(stagingMedia ? [{protocol: 'https' as const, hostname: new URL(stagingMedia).hostname, pathname: '/api/media/**'}] : [])],
     // Only needed while the API runs on localhost during development.
     dangerouslyAllowLocalIP: apiIsLocal,
   },
@@ -35,9 +37,7 @@ const nextConfig: NextConfig = {
     return [
       // Same-origin proxy to the backend so account cookies stay first-party.
       { source: "/api/v1/:path*", destination: `${api}/v1/:path*` },
-      { source: "/api/media/publications/:path*", destination: `${api}/media/publications/:path*` },
-      { source: "/api/media/documents/:path*", destination: `${api}/media/documents/:path*` },
-      { source: "/api/media/pdf/:path*", destination: `${api}/media/pdf/:path*` },
+      ...proxiedMedia.map(collection=>({source:`/api/media/${collection}/:path*`,destination:`${api}/media/${collection}/:path*`})),
       // Markdown twin of every article for LLMs and other machine readers.
       { source: "/articles/:slug([a-z0-9-]+).md", destination: "/articles/:slug/markdown" },
     ];

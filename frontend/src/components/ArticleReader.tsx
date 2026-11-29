@@ -8,6 +8,7 @@ import {PublicationDate} from '@/components/PublicationSettings';
 import {PublicationDownload} from "./PublicationDownload";
 import {PublicAd} from "./PublicAd";
 import { ArticleBlocks, isArticleHeading as isHeading } from "@/components/ArticleBlocks";
+import { ReadingProgress } from "@/components/ReadingProgress";
 import type { ArticleDetail } from "@psf/contracts";
 import {StaticImage as Image} from "./StaticImage";
 import Link from "next/link";
@@ -19,7 +20,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { ArticleCard, Breadcrumbs, type Crumb } from "@/components/PageParts";
 import { api } from "@/lib/api";
 import {Cover,Pill,SectionHeader,btn} from "./ui";
-import {BadgeCheck,Bookmark,CalendarDays,Clock,Download,FileText,Layers,MapPin} from 'lucide-react';
+import {BadgeCheck,Bookmark,CalendarDays,Clock,Download,Eye,FileText,Layers,MapPin} from 'lucide-react';
 import {ArticleRow} from "./cards";
 import { wasUpdated } from "@/lib/format";
 import { articleSchema, breadcrumbSchema, graph } from "@/lib/schema";
@@ -31,7 +32,7 @@ const slugId = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replac
 export async function ArticleReader({ article: a, canonicalPath, publicationKind = "article", label, extraTools, bodyIntro,preview=false,previewPublished=false,headingLevel=1 }: { article: ArticleDetail; canonicalPath?: string; publicationKind?: "article" | "research" | "report"; label?: string; extraTools?: React.ReactNode; bodyIntro?: React.ReactNode;preview?:boolean;previewPublished?:boolean;headingLevel?:1|2 }) {
   const TitleHeading=headingLevel===2?"h2":"h1";
   const authors = a.publication?.authors.length ? a.publication.authors : [{name:a.author.name,profileSlug:a.author.slug}];
-  const [mostRead,more, authorFeed, profiles] = await Promise.all([api.mostRead().catch(()=>({items:[]})),
+  const [mostRead,more, authorFeed, profiles] = await Promise.all([preview?{items:[]}:api.mostRead().catch(()=>null),
     preview?[]:api.related(a.slug).then(r=>r.items).catch(()=>[]),
     authors[0].profileSlug ? api.articles({author:authors[0].profileSlug,pageSize:8}).catch(()=>null) : null,
     Promise.all(authors.map(author=>author.profileSlug?api.author(author.profileSlug).catch(()=>null):null)),
@@ -39,10 +40,10 @@ export async function ArticleReader({ article: a, canonicalPath, publicationKind
   const authorMore = authorFeed?.items.filter(item=>!item.retraction&&item.slug!==a.slug&&!more.some(related=>related.slug===item.slug)).slice(0,3)||[];
   const correction=a.corrections?.filter(note=>note.kind==="correction").at(-1);
   const correctionNotice=correction&&<section className="reader-correction-notice" aria-label="Correction notice"><p><strong>Correction, <time dateTime={correction.at}><PublicationDate value={correction.at}/></time>:</strong> {correction.text}</p><a href="#corrections">Read the correction record</a></section>;
-  const ranked=mostRead.items.filter(item=>item.slug!==a.slug).slice(0,4);
-  const mostReadSection=ranked.length>0&&<section className="reader-ranking card p-5 sm:p-6">
+  const ranked=mostRead?.items.filter(item=>item.slug!==a.slug).slice(0,4)||[];
+  const mostReadSection=!preview&&(ranked.length>0||publicationKind==='article')&&<section className="reader-ranking card p-5 sm:p-6">
     <h2 className="flex items-center gap-2 font-semibold text-[17px]"><Bookmark className="size-4 text-brand-600" aria-hidden/>Most read this week</h2>
-    <ol className="mt-5 space-y-6" role="list">{ranked.map((item,index)=><li key={item.slug}><ArticleRow a={item} index={index+1} headingLevel="h3"/></li>)}</ol>
+    {ranked.length>0?<ol className="mt-5 space-y-6" role="list">{ranked.map((item,index)=><li key={item.slug}><ArticleRow a={item} index={index+1} headingLevel="h3"/></li>)}</ol>:<p className="mt-3 text-sm text-ink-600">{mostRead?'Rankings appear once we have readership data for the week.':'Rankings are temporarily unavailable.'} <Link href="/latest" className="text-link">Browse the latest articles</Link>.</p>}
   </section>;
   const portraitFallback=a.publication?.kind==='report'&&!a.heroImage,cover=(a.publication?.kind==='report'?a.heroImage:null)||a.coverImage||a.image,pdf=a.publication?.files.find(f=>['report','research_manuscript','research_publisher_pdf'].includes(f.purpose)),pdfUrl=pdf?.url||a.pdfUrl;
   const url = siteUrl(canonicalPath || articleHref(a.slug));
@@ -142,12 +143,17 @@ export async function ArticleReader({ article: a, canonicalPath, publicationKind
     <div className="article-meta intro">
      <div className="author-chip">
       <AuthorAvatar name={authors[0].name} src={profiles[0]?.photo?.url}/>
-      <span><span className="publication-byline">{authors.map((author,i)=><span key={i}>{author.profileSlug?<Link href={authorHref(author.profileSlug)} rel="author">{author.name}</Link>:author.name}{profiles[i]?.badges.includes('PSF Expert')&&<span className="reader-author-badge">PSF Expert</span>}</span>)}</span>
-       {profiles[0]?.title&&<span className="author-sub">{profiles[0].title}</span>}
-      </span>
+      <span className="publication-byline">{authors.map((author,i)=>{
+       const profile=profiles[i],title=profile?.title,expert=profile?.badges.includes("PSF Expert");
+       return <span className="reader-byline-person" key={author.profileSlug||author.name+'-'+i}>
+        <span>{author.profileSlug?<Link href={authorHref(author.profileSlug)} rel="author">{author.name}</Link>:author.name}</span>
+        {(title||expert)&&<span className="author-sub">{title}{title&&expert?' · ':null}{expert&&<span className="reader-author-badge">PSF Expert</span>}</span>}
+       </span>;
+      })}</span>
      </div>
      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-ink-600">
       {publicationTime}<span className="inline-flex items-center gap-1"><Clock className="size-4" aria-hidden/>{readingTime}</span>
+      {!preview&&typeof a.readCount==='number'&&<span className="inline-flex items-center gap-1"><Eye className="size-4" aria-hidden/>{a.readCount.toLocaleString('en-GB')} {a.readCount===1?'read':'reads'}</span>}
       {a.locations?.length===1&&<span className="inline-flex items-center gap-1"><MapPin className="size-4" aria-hidden/>{a.locations[0].name}</span>}
       {modificationTime&&<span>Updated {modificationTime}</span>}
      </div>
@@ -166,7 +172,7 @@ export async function ArticleReader({ article: a, canonicalPath, publicationKind
   );
 
   const body = (
-        <div className="article-main">
+        <div className="article-main" id={!preview&&publicationKind==='article'?'article-reading-content':undefined}>
           {contents.length > 1 && <ArticleContents headings={contents} title={tocTitle} mobile/>}
           {bodyIntro&&<div id="publication-intro" tabIndex={-1}>{bodyIntro}</div>}
           {publicationKind==='research'&&a.tags.length>0&&<section id="publication-keywords" tabIndex={-1} className="research-keywords"><h2>Keywords</h2><ul role="list" className="chips">{a.tags.map(tag=><li key={tag}><Link className="chip" href={'/search?tag='+encodeURIComponent(tag)}>{tag}</Link></li>)}</ul></section>}
@@ -292,6 +298,7 @@ export async function ArticleReader({ article: a, canonicalPath, publicationKind
   </article>;
 
   return <article className="article article-kind-article">
+   {!preview&&a.status==='full'&&<ReadingProgress target="article-reading-content"/>}
    <div className="container article-layout article-with-ad-slots">
     {header}{locations}{hero}
     <div className="article-body-layout">{shareRail}{body}{rail}</div>

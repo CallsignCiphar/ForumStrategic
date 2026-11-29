@@ -1,0 +1,4 @@
+export const AD_DEFAULT_ROTATION_SECONDS = 6;
+export const AD_MIN_ROTATION_SECONDS = 5;
+export const AD_MAX_ROTATION_SECONDS = 30;
+export const AD_MAX_IMPRESSION_GOAL = 1_000_000_000;

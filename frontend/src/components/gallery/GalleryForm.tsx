@@ -35,6 +35,7 @@ export function GalleryForm({initial,categories,quota,credit,admin=false,onSaved
   setError('');setField('');setBusy(true);const controller=new AbortController();request.current=controller;
   try{
    if(!data.title.trim())throw new AccountError('invalid','Add a title.','title');
+   if(!data.categoryId)throw new AccountError('invalid','Choose a gallery category.','categoryId');
    if(!initial&&!picked)throw new AccountError('invalid','Choose your photograph first.','file');
    if(picked&&!validFile)throw new AccountError('invalid','Choose a photograph that passes all upload checks.','file');
    if(submit&&!legal)throw new AccountError('invalid','Read and confirm the current Contributor Agreement.','agreements');
@@ -92,7 +93,7 @@ export function GalleryForm({initial,categories,quota,credit,admin=false,onSaved
     <p className="mt-4 text-sm leading-relaxed text-ink-500">Use a 1200–8000 px long side and at least 800 px on the short side, no wider than 3:1. Upload the final photograph without borders. PSF adds the credit strip after approval.</p>
     <div className="mt-5 border-t border-line pt-5 xl:hidden"><h3 className="font-semibold">Upload checks</h3><UploadChecks checks={checks} selected={!!source}/></div>
    </section>}
-   <section className="rounded-3xl bg-white p-5 shadow-soft sm:p-7"><h2 className="mb-2 text-[17px] font-semibold">{admin?'Photograph details':'2. About the photo'}</h2><p className="mb-6 text-sm text-ink-500">Fields marked * are required before submitting for review. Drafts may be incomplete.</p>
+   <section className="rounded-3xl bg-white p-5 shadow-soft sm:p-7"><h2 className="mb-2 text-[17px] font-semibold">{admin?'Photograph details':'2. About the photo'}</h2><p className="mb-6 text-sm text-ink-500">A draft needs a photograph, title and category. Complete all fields marked * before submitting for review.</p>
     <fieldset disabled={busy} className="grid gap-5 border-0 p-0 sm:grid-cols-2">
      <Field label="Title" required htmlFor={uid+'-title'} counter={data.title.length+'/100'} error={field==='title'?error:undefined} className="sm:col-span-2"><TextInput id={uid+'-title'} name="title" required maxLength={100} value={data.title} onChange={event=>update('title',event.target.value)}/></Field>
      <Field label="Caption" required htmlFor={uid+'-caption'} counter={data.caption.length+'/500'} error={field==='caption'?error:undefined} className="sm:col-span-2"><TextArea id={uid+'-caption'} name="caption" required maxLength={500} rows={3} value={data.caption} onChange={event=>update('caption',event.target.value)}/></Field>

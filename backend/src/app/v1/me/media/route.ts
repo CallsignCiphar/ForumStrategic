@@ -20,6 +20,6 @@ export const GET=api(async req=>{
   const media=await tx.select().from(m).where(where).orderBy(desc(m.createdAt),desc(m.id)).limit(q.pageSize).offset((page-1)*q.pageSize);return ok({media:media.map(present),page,pageCount,pageSize:q.pageSize,total});
  });
 });
-export const POST=api(async req=>{const u=await requireUser(req,'submission.create');await limit('contributor:media:'+u.id,60,3600);const upload=await imageUpload(req,kinds,'body');let stored:MediaRow|undefined;
+export const POST=api(async req=>{const u=await requireUser(req,'submission.create');await limit('contributor:media:'+u.id,60,3600);const upload=await imageUpload(req,kinds,'body',{contributorMetadata:true});let stored:MediaRow|undefined;
  try{const result=await db.transaction(async tx=>{const actor=await lockRoleManagement(tx,u,'submission.create');stored=await storePreparedImage(upload.file,upload.prepared,actor.id,upload.meta,{id:upload.uploadId,private:true,executor:tx});if(!stored.replayed)await audit(req,actor,'media.contributor_uploaded',{type:'media',id:stored.id},null,{kind:upload.kind,bytes:stored.bytes},tx);return present(stored);});return ok({media:result},{status:201});}catch(e){await removeUncommittedImage(stored);throw e;}
 });

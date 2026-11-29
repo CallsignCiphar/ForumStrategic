@@ -12,7 +12,7 @@ export async function browseQuery(p:URLSearchParams,search=false){
  if(country&&!/^[A-Z]{2}$/.test(country))throw bad("Choose a valid country.","country");
  if(year&&(!/^\d{4}$/.test(year)||Number(year)<1000))throw bad("Choose a valid publication year.","year");
  if(!["all","1","7","30","90","365","custom"].includes(range))throw bad("Choose a valid date range.","range");
- if(!(search?["latest","newest","relevance","most-read"]:["latest"]).includes(sort))throw bad("Choose a valid sort order.","sort");
+ if(!(search?["latest","newest","oldest","relevance","most-read"]:["latest"]).includes(sort))throw bad("Choose a valid sort order.","sort");
  let from=range==="custom"?date(p.get("from")||"","from"):range==="all"?null:Date.parse(new Date(now.getTime()+PKT).toISOString().slice(0,10)+"T00:00:00+05:00")-(Number(range)-1)*day;
  let to=range==="custom"?date(p.get("to")||"","to")+day:null;
  if(from!==null&&to!==null&&from>=to)throw bad("The end date must be on or after the start date.","to");

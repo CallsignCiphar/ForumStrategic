@@ -80,6 +80,10 @@ export default async function SearchPage({searchParams}: {searchParams: Promise<
         {research ? "Find analysis, reports and research" : "Find analysis, reports and news"}
       </h1>
       <div className="mt-6 sm:mt-8"><SearchField key={q} values={values} research={research} invalid={field === "q"} /></div>
+      {(!q||!data.items.length)&&topics.length>0&&<nav aria-label="Suggested searches" className="mt-4 flex flex-wrap items-center gap-2">
+        <span className="text-sm text-ink-600">Try searching for</span>
+        {topics.slice(0,5).map(topic=><Link key={topic.slug} href={browseHref("/search",{q:topic.name},1)} prefetch={false} className="chip">{topic.name}</Link>)}
+      </nav>}
       {!error && <SearchMeasurement term={q} total={data.total} />}
       <nav aria-label="Content type" className="mt-5 flex gap-2 overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 discovery-chip-row">
         {tabs.map(tab => {
@@ -102,7 +106,7 @@ export default async function SearchPage({searchParams}: {searchParams: Promise<
             dateChoices,
             {name: "author", label: "Author", options: (data.facets.authors || []).map(author => ({value: author, label: author}))},
           ]}
-          sort={{name: "sort", label: "Sort", options: [{value: "relevance", label: "Relevance"}, {value: "newest", label: "Newest"}, {value: "most-read", label: "Most read"}]}}
+          sort={{name: "sort", label: "Sort", options: [{value: "relevance", label: "Relevance"}, {value: "newest", label: "Newest"}, {value: "oldest", label: "Oldest"}, {value: "most-read", label: "Most read"}]}}
           count={<><strong>{data.total}</strong> {data.total === 1 ? "result" : "results"}{q && <> for “{q}”</>}{values.tag && <> tagged “{values.tag}”</>}</>} />
         {!error && <>
           {!!data.expandedTerms?.length && <p className="mt-4 text-sm text-ink-600">Includes close spellings: {data.expandedTerms.join(", ")}.</p>}

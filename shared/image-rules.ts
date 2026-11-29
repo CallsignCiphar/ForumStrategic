@@ -23,7 +23,7 @@ export const IMAGE_RULES = {
   gallery: {label:'Gallery image',formats:raster,maxBytes:8*mb,minimum:{width:800,height:1},recommended:{width:1600},outputMax:2560},
   share: {label:'Share image',formats:['jpeg','png'],maxBytes:mb,minimum:{width:1200,height:630},recommended:{width:1200,height:630},ratio:[1200,630],outputMax:1200},
   'report-cover': {label:'Report portrait cover',formats:['jpeg','png'],maxBytes:5*mb,minimum:{width:620,height:877},recommended:{width:1240,height:1754},ratio:[620,877],outputMax:2560},
-  newsroom: {label:'Newsroom thumbnail',formats:raster,maxBytes:3*mb,minimum:{width:640,height:360},recommended:{width:800,height:450},ratio:[16,9],outputMax:2560},
+  newsroom: {label:'Newsroom thumbnail',formats:raster,maxBytes:5*mb,minimum:{width:640,height:360},recommended:{width:800,height:450},ratio:[16,9],outputMax:2560},
   'topic-hero': {label:'Topic or category hero',formats:raster,maxBytes:8*mb,minimum:{width:2400,height:1000},recommended:{width:2400,height:1000},ratio:[12,5],outputMax:2560},
   'topic-icon': {label:'Topic or subtopic icon',formats:['svg','png'],maxBytes:200*1024,minimum:{width:48,height:48},recommended:{width:96,height:96},ratio:[1,1],outputMax:96,vector:true},
   'cms-hero': {label:'Page hero image',formats:raster,maxBytes:8*mb,minimum:{width:1600,height:800},recommended:{width:2400,height:1200},ratio:[2,1],outputMax:2560},
@@ -39,11 +39,11 @@ export type ImageCrop = {x:number;y:number;width:number;height:number};
 export type ImageEdits = {crop?:ImageCrop|null;rotation?:0|90|180|270;focalPoint?:{x:number;y:number}};
 export const isImageKind=(value:string):value is ImageKind=>Object.hasOwn(IMAGE_RULES,value);
 export function imageAccept(rule:ImageRule){return rule.formats.map(f=>'image/'+(f==='svg'?'svg+xml':f)).join(',');}
-export function imageRuleHint(rule:ImageRule){
+export function imageRuleHint(rule:ImageRule,showRecommendation=true){
   const size=rule.maxBytes>=mb?`${rule.maxBytes/mb} MB`:`${rule.maxBytes/1024} KB`;
   const recommended=rule.recommended.height?`${rule.recommended.width} × ${rule.recommended.height}`:`${rule.recommended.width}px wide`;
   const minimum=rule.minimum.height>1?`${rule.minimum.width} × ${rule.minimum.height}`:`${rule.minimum.width}px wide`;
-  return `Recommended ${recommended}. Minimum ${minimum}${rule.vector?' for raster images':''}. ${rule.ratio?`Crop ratio ${rule.ratio[0]}:${rule.ratio[1]}. `:''}${rule.formats.map(f=>f==='jpeg'?'JPG':f.toUpperCase()).join(', ')} · up to ${size}.`;
+  return `${showRecommendation?`Recommended ${recommended}. `:''}Minimum ${minimum}${rule.vector?' for raster images':''}. ${rule.ratio?`Crop ratio ${rule.ratio[0]}:${rule.ratio[1]}. `:''}${rule.formats.map(f=>f==='jpeg'?'JPG':f.toUpperCase()).join(', ')} · up to ${size}.`;
 }
 /** Coordinates are in the oriented/rotated source, never in the scaled preview. */
 export function cropFromControls(width:number,height:number,ratio:number,zoom=1,x=50,y=50):ImageCrop{

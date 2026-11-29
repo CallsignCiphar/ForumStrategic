@@ -8,6 +8,7 @@ import { ArrowRight } from "lucide-react";
 import type {HomeFeed} from "@psf/contracts";
 import { TOPIC_ICONS } from "@/components/ui";
 import { ArticleRow, FeatureCard } from "@/components/cards";
+import { homeStoryKey } from '../../../../shared/home-story';
 
 /* Latest coverage per desk. Topic names and subtopic links already sit in the quick-access strip at the top of the
    home page, so this block shows content only (no repeated subtopic chips or counts) and skips the hero lead story. */
@@ -15,7 +16,7 @@ export function TopicDesks({desks,exclude=[]}:{desks:HomeFeed["desks"];exclude?:
   const [active,setActive]=useState(desks[0]?.topic.slug),id=useId(),tabs=useRef<HTMLDivElement>(null);
   const selected=desks.find(d=>d.topic.slug===active)||desks[0];
   if(!selected)return null;
-  const topic=selected.topic,items=selected.stories.filter(a=>!exclude.includes(a.slug)),[lead,...rest]=items;
+  const topic=selected.topic,items=selected.stories.filter(a=>!exclude.includes(homeStoryKey(a))),[lead,...rest]=items;
   return (
     <div>
       <div ref={tabs} role="tablist" aria-label="Topics" onKeyDown={event=>{if(!["ArrowLeft","ArrowRight","Home","End"].includes(event.key))return;event.preventDefault();const buttons=Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>("[role=tab]")),current=buttons.indexOf(document.activeElement as HTMLButtonElement),next=event.key==="Home"?0:event.key==="End"?buttons.length-1:(current+(event.key==="ArrowRight"?1:-1)+buttons.length)%buttons.length;buttons[next]?.click();buttons[next]?.focus();}} className="flex gap-2 overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 pb-1 snap-x">

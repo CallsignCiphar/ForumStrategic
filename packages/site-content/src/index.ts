@@ -31,6 +31,9 @@ export const PAGE_TEMPLATES:PageTemplate[]=[
  ABOUT_TEMPLATE,
  simple('videos','Videos','/videos','','Videos','Explainers, interviews and discussions.',[{key:'actions',label:'Channel action',fields:[text('subscribeLabel','Subscribe label',60)]}],{subscribeLabel:'Subscribe on YouTube'}),
 ].map(withPageNavigation);
+export const CMS_SYSTEM_TEMPLATE_KEYS=['not-found','gone','server-error','verification','maintenance'] as const;
+const CMS_UTILITY_KEYS=new Set<string>(['navigation','footer','section-images','collaborators','branding',...CMS_SYSTEM_TEMPLATE_KEYS]);
+export const isCMSCataloguePage=(key:string)=>!CMS_UTILITY_KEYS.has(key);
 export const pageTemplate=(key:string)=>PAGE_TEMPLATES.find(t=>t.key===key)||customTemplate(key);
 export const copyDocument=(key:string):PageDocument=>{const template=pageTemplate(key);if(!template)throw Error('Unknown page template');return structuredClone(template.defaults);};
 export function pageMediaIds(content:PageDocument):string[]{const ids=new Set<string>();function visit(v:unknown){if(!v||typeof v!=='object')return;if('mediaId'in v&&typeof v.mediaId==='string')ids.add(v.mediaId);for(const x of Object.values(v))visit(x);}visit(content);return [...ids].sort();}

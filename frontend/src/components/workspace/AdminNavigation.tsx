@@ -12,7 +12,7 @@ type Group=Item&{icon:LucideIcon;children?:Item[];match?:string[]};
 const editorial=(family:string,research=false):Item[]=>[
  {label:'All',href:`/admin/${family}?status=`},
  ...(research?[{label:'New submissions',status:'submitted,desk_review',badge:['research-new']},{label:'Under review',status:'in_review'},{label:'Revisions requested',status:'revisions_requested,returned_formatting,minor_edits'},{label:'Editor decision needed',status:'editor_decision',badge:['research-decisions']},{label:'Awaiting final approval',status:'awaiting_approval,approved',badge:['research-approval']}]:[{label:'Pending review',status:'submitted,desk_review,in_review',badge:[family]}]).map(({status,...rest})=>({...rest,href:`/admin/${family}?status=${status}`})),
- ...[['Published', 'published'],['Scheduled','scheduled'],...research?[]:[['Changes requested','revisions_requested,returned_formatting,minor_edits']],['Rejected','rejected'],['Drafts','draft,unpublished'],...research?[['Withdrawn','withdrawn']]:[],['Deleted','deleted']].map(([label,status])=>({label:!research&&label==='Published'?'Live':label,href:`/admin/${family}?status=${status}`})),
+ ...[['Published', 'published'],['Scheduled','scheduled'],...research?[]:[['With author','revisions_requested,returned_formatting,minor_edits']],['Rejected','rejected'],['Drafts','draft,unpublished'],...research?[['Withdrawn','withdrawn']]:[],['Deleted','deleted']].map(([label,status])=>({label:!research&&label==='Published'?'Live':label,href:`/admin/${family}?status=${status}`})),
  ...research?[{label:'Overdue reviews',href:'/admin/research?status=&review=overdue',badge:['overdue']}]:[]
 ];
 const groups:Group[]=[
@@ -22,9 +22,9 @@ const groups:Group[]=[
   {label:'All users',href:'/admin/users',permission:'users.view'},
   {label:'Account deletion requests',href:'/admin/users/requests',allPermissions:['users.view','users.edit'],badge:['deletion-requests']},
   {label:'Pending applications',href:'/admin/applications?status=pending',permission:'applications.view',badge:['applications']},
-  ...[['Article Writers','article_writer'],['Research Writers','research_writer'],['Approvers','approver'],['Experts','expert'],['Photographers','photographer']].map(([label,role])=>({label,href:'/admin/users?role='+role,permission:'users.view'})),
+  ...[['Article Writers','article_writer'],['Research Writers','research_writer'],['Reviewers','academic_reviewer&role=psf_reviewer&role=approver&role=reviewer'],['Experts','expert'],['Photographers','photographer']].map(([label,role])=>({label,href:'/admin/users?role='+role,permission:'users.view'})),
   {label:'Staff and admins',href:'/admin/users?access=staff',permission:'users.view'},
-  ...[['Invited','invited'],['Deactivated','deactivated'],['Banned','banned'],['Permanently rejected','permanently_rejected']].map(([label,status])=>({label,href:'/admin/users?status='+status,permission:'users.view'}))]},
+  ...[['Invited','invited'],['Invitation revoked','invite_revoked'],['Deactivated','deactivated'],['Banned','banned'],['Permanently rejected','permanently_rejected']].map(([label,status])=>({label,href:'/admin/users?status='+status,permission:'users.view'}))]},
  {label:'Roles and permissions',href:'/admin/roles',permission:'roles.view',icon:UserCog},
  {label:'Articles',href:'/admin/articles',permission:'articles.view_all',icon:FileText,badge:['articles'],children:editorial('articles')},
  {label:'Reports',href:'/admin/reports',permission:'reports.view_all',icon:ScrollText,badge:['reports'],children:editorial('reports')},
@@ -75,7 +75,11 @@ export function AdminNavigation({ user, counts, collapsed, onExpand, onNavigate 
  const { research } = useFeatures();
  const path = usePathname();
  const search = useSearchParams();
- const items = adminNavigation(user);
+ const items = adminNavigation(user).map(item => {
+  if (research) return item;
+  if (item.href === '/admin/research') return { ...item, children: undefined };
+  return { ...item, children: item.children?.filter(child => !child.href.includes('role=research_writer')&&!child.href.includes('role=academic_reviewer')&&child.href!=='/admin/taxonomy/research-categories') };
+ });
  const current = items.find(group => (group.match || [group.href]).some(href => pathMatches(path, href)));
  const [expanded, setExpanded] = useState<Record<string, boolean>>({});
 

@@ -70,7 +70,7 @@ export function ArticleBlocks({blocks,omitLeadingImage=false,numberedFigures=fal
                     return <hr key={i} />;
                   case "paragraph":
                     if (legacyHeadings&&isArticleHeading(b)) return <h2 key={i} id={headingIds.get(i)} tabIndex={-1}>{b.text.replace(/:\s*$/, "")}</h2>;
-                    return <p key={i} className={i === firstParagraph ? "lead-para" : undefined} dangerouslySetInnerHTML={{ __html: b.html }} />;
+                    return <p key={i} className={[i===firstParagraph?"lead-para":"",legacyHeadings&&b.text.includes("\n")&&b.html.includes("\n")?"archive-line-breaks":""].filter(Boolean).join(" ")||undefined} dangerouslySetInnerHTML={{ __html: b.html }} />;
                   default:
                     return null;
                 }

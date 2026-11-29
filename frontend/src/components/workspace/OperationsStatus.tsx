@@ -5,7 +5,7 @@ import {MailFailureReview} from './MailFailureReview';
 import {workspaceDate} from '@/lib/workspace';
 type Status={ok:boolean;checkedAt:string;monitorConfigured:boolean;jobs:{key:string;label:string;required:boolean;state:string;intervalSeconds:number;succeededAt:string|null;consecutiveFailures:number;durationMs:number|null}[];queues:Record<string,number>;history?:{reviewedExpiredMail:number}};
 const stateLabels:Record<string,string>={healthy:'Healthy',running:'Running',failed:'Failed',stalled:'Stalled',overdue:'Overdue',pending:'Waiting for first run',not_configured:'Not configured'};
-const queueLabels:Record<string,string>={failed_mail:'Messages needing delivery review',delayed_mail:'Messages delayed over 15 minutes',delayed_scans:'Documents processing over 10 minutes',late_publications:'Publications delayed over 5 minutes'};
+const queueLabels:Record<string,string>={delayed_admin_exports:'Administrator exports delayed',failed_mail:'Messages needing delivery review',delayed_mail:'Messages delayed over 15 minutes',delayed_scans:'Documents processing over 10 minutes',late_publications:'Publications delayed over 5 minutes'};
 export function OperationsStatus(){
  const [data,setData]=useState<Status|null>(null),[error,setError]=useState(''),[busy,setBusy]=useState(true),[attempt,setAttempt]=useState(0);
  useEffect(()=>{const c=new AbortController();setBusy(true);setError('');accountApi<Status>('/admin/settings/operations','GET',undefined,c.signal).then(v=>{if(!c.signal.aborted)setData(v);}).catch(e=>{if(!c.signal.aborted)setError((e as Error).message);}).finally(()=>{if(!c.signal.aborted)setBusy(false);});return()=>c.abort();},[attempt]);

@@ -185,6 +185,15 @@ const need=(u:AuthUser,s:Sub,p:Permission)=>{
  if(u.mfaRequired&&!u.mfaEnabled)throw new HttpError(403,"mfa_setup_required","Set up two-factor authentication before using staff or reviewer tools.");
 };
 const from = (s: Sub, ...allowed: Sub["status"][]) => { if (!allowed.includes(s.status)) throw conflict(`This action isn’t available while the submission is “${s.status.replace(/_/g, " ")}”.`); };
+const HANDLING_STATES:Sub['status'][]=["submitted","desk_review","in_review","editor_decision"];
+export function assertCanHandleSubmission(editor:Pick<AuthUser,'id'|'email'>,submission:Sub){
+  from(submission,...HANDLING_STATES);
+  if(editor.id===submission.authorId||isCoauthor(submission.details,editor.email,editor.id))throw forbidden('A separate editor must handle this submission.');
+}
+export function assignHandlingEditor(tx:Tx,req:Request,actor:AuthUser,submission:Sub,editor:Pick<AuthUser,'id'|'email'|'name'>){
+  assertCanHandleSubmission(editor,submission);
+  return setStatus(tx,req,submission,actor,submission.status==='submitted'?'desk_review':submission.status,'editor_assigned',`Handled by ${editor.name}`,true,{editorId:editor.id});
+}
 
 export type Action =
   | "submit" | "withdraw" | "resubmit"
@@ -267,8 +276,7 @@ async function transition(tx:Tx,req:Request,u:AuthUser,s:Sub,action:Action,note?
     }
     case "claim":
       need(u, s, "pipeline.desk");
-      from(s, "submitted", "desk_review", "in_review", "editor_decision");
-      return setStatus(tx,req, s, u, s.status === "submitted" ? "desk_review" : s.status, "editor_assigned", `Handled by ${u.name}`, true, { editorId: u.id });
+      return assignHandlingEditor(tx,req,u,s,u);
     case "desk_reject": {
       need(u, s, "pipeline.desk");
       from(s, "submitted", "desk_review");

@@ -1,7 +1,7 @@
 "use client";
 import {CONTRIBUTOR_NAMES,type ContributorTrack} from '../../../../shared/contributor-tracks';
 import type {Topic} from '@psf/contracts';
-import type {ApplicationRecord as Record,ApplicationView} from '@/lib/applications';
+import {applicationReference,type ApplicationRecord as Record,type ApplicationView} from '@/lib/applications';
 import type {ProfilePhoto} from '@/components/workspace/ProfileFields';
 import {ApplicationFields,ApplicationSocialLinks,ApplicationDeclarations} from '@/components/workspace/ApplicationFields';
 import {PrivateFileList} from '@/components/workspace/PrivateFileField';
@@ -10,10 +10,10 @@ import {workspaceDate} from '@/lib/workspace';
 import type {ReactNode} from 'react';
 export function applicationExpertise(topics:Topic[],values:string[]){const names=new Map(topics.flatMap(topic=>[[topic.slug,topic.name],...topic.subtopics.map(sub=>[topic.slug+'/'+sub.slug,topic.name+' / '+sub.name])] as [string,string][]));return values.map(value=>names.get(value)||value.split('/').map(part=>part.replaceAll('-',' ').replace(/^./,letter=>letter.toUpperCase())).join(' / '));}
 export function ApplicationRecordHeader({item,user,topics,photo,showStatus=true,mayEdit=true,currentTrack=null,profileMode=false}:{item:Record;user:ApplicationView['user']|null;topics:Topic[];photo?:ProfilePhoto|null;showStatus?:boolean;mayEdit?:boolean;currentTrack?:ContributorTrack|null;profileMode?:boolean}){
- const name=[item.profile.firstName,item.profile.lastName].filter(Boolean).join(' ')||user?.name,label=CONTRIBUTOR_NAMES[item.track];
+ const name=[item.profile.firstName,item.profile.lastName].filter(Boolean).join(' ')||user?.name,label=CONTRIBUTOR_NAMES[item.track],reference=applicationReference(item);
  const email=user&&<span className="application-record-email">{user.email}</span>,verification=user?.emailVerified!==undefined&&<span className={'application-verification'+(profileMode?' application-verification-badge':'')} data-verified={user.emailVerified}>{user.emailVerified?'Email verified':'Email not verified'}</span>;
  const facts:[string,ReactNode][]=[
-  ['Reference',<span className="font-mono wrap-anywhere">{item.id}{item.attempt>0&&<> · Attempt {item.attempt}</>}</span>],
+  ['Reference',<span className="font-mono wrap-anywhere">{reference}{item.attempt>0&&<> · Attempt {item.attempt}</>}</span>],
   ['Track',label],
   ['Submitted',item.submittedAt?<time dateTime={item.submittedAt}>{workspaceDate(item.submittedAt)}</time>:'Not submitted'],
   ['Email',<>{email}{verification&&<span className="block">{verification}</span>}</>],
@@ -25,7 +25,7 @@ export function ApplicationRecordHeader({item,user,topics,photo,showStatus=true,
   {profileMode&&<h2 className="application-track-heading">{label} application</h2>}
   <section className="workspace-panel application-panel application-record-card">
    {profileMode&&<div className="application-record-title"><h2>Your profile</h2><StatusBadge status={item.status}/></div>}
-   {profileMode&&<><p className="application-reference">Application reference: <span>{item.id}</span>{item.attempt>0&&<> · Attempt {item.attempt}</>}</p>
+   {profileMode&&<><p className="application-reference">Application reference: <span>{reference}</span>{item.attempt>0&&<> · Attempt {item.attempt}</>}</p>
     {item.submittedAt&&<p className="application-record-date">Submitted <time dateTime={item.submittedAt}>{workspaceDate(item.submittedAt)}</time></p>}</>}
    {profileMode?<div className="application-record-person">
     {photo?<img src={photo.url} alt={photo.alt} width={64} height={64}/>:<span className="application-person-initials" aria-hidden>{name?.trim().split(/\s+/).map(part=>[...part][0]).slice(0,2).join('').toUpperCase()||'PSF'}</span>}

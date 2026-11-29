@@ -1,7 +1,7 @@
 import {headers} from 'next/headers';
 import {publicPlatformConfig} from '@/lib/platform-config';
 import {ArrowRight,ClipboardCheck,FileText,ListChecks,PenLine,Send,UserPlus} from "lucide-react";
-import {Card,Tag} from "@/components/workspace/WorkspaceKit";
+import {Card,PageHead,Tag} from "@/components/workspace/WorkspaceKit";
 import {btn} from "@/components/ui";
 import type {PortalReviewSummary} from "@psf/contracts";
 import {ReviewerSummary} from "@/components/workspace/ReviewerSummary";
@@ -33,8 +33,21 @@ export default async function Portal() {
   const allowed=(permission:string)=>(!permission.startsWith('research.')||researchOn)&&user.permissions.includes(permission);
   const isReviewer=allowed('research.review'),canWrite=['articles.submit','reports.submit','research.submit'].some(allowed);
   if(!canWrite&&!isReviewer){
-    if(user.permissions.includes('gallery.submit'))redirect('/portal/contributions');
-    return <section className="workspace-panel"><h1>Your contributor workspace</h1><p>The research module is currently unavailable. Your account and retained submissions are preserved.</p><Link prefetch={false} className="btn btn-outline" href="/portal/account">Your account</Link></section>;
+    const photographer=user.permissions.includes('gallery.submit');
+    return <>
+      <PageHead title="Overview" desc={'Welcome, '+user.name+'.'}/>
+      <div className="grid gap-4 sm:grid-cols-2">
+        {photographer&&<Card title="My contributions" desc="Upload photographs and follow their review status.">
+          <Link prefetch={false} className={btn('primary','md','rounded-full')} href="/portal/contributions">Open my contributions<ArrowRight size={16} aria-hidden/></Link>
+        </Card>}
+        <Card title="Notifications" desc="Read updates about your work and account.">
+          <Link prefetch={false} className={btn('secondary','md','rounded-full')} href="/portal/notifications">View notifications<ArrowRight size={16} aria-hidden/></Link>
+        </Card>
+        <Card title="Your account" desc="Manage your password and security settings.">
+          <Link prefetch={false} className={btn('secondary','md','rounded-full')} href="/portal/account">Open account<ArrowRight size={16} aria-hidden/></Link>
+        </Card>
+      </div>
+    </>;
   }
   const data=await privateApi<Overview>('/portal/overview');
   const onboarding=canWrite?await privateApi<OnboardingData>('/me/onboarding'):null;

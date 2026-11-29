@@ -18,6 +18,7 @@ export const NewsroomInput = z.object({
   headline: z.string().trim().min(10).max(110),
   summary: z.string().trim().max(10000).default(""),
   summaryDoc:z.unknown().nullable().default(null),
+  body: z.string().trim().max(12000, "Use 12,000 characters or fewer for the body.").nullable().optional(),
   pinned:z.boolean().optional(),
   breaking:z.boolean().optional(),
   replacePin:z.object({id:z.uuid(),version:z.number().int().positive()}).nullable().optional(),
@@ -66,6 +67,9 @@ export const newsroomAuthorAvailable = () => sql<boolean>`not exists (select 1 f
 export const newsroomVisible = (now: Date) => and(eq(schema.newsroomPosts.active,true),isNull(schema.newsroomPosts.purgedAt),isNull(schema.newsroomPosts.deletedAt),
   eq(schema.newsroomPosts.status, "published"), lte(schema.newsroomPosts.publishedAt, now), newsroomAuthorAvailable());
 
+export const newsroomActive = (now:Date) => and(newsroomVisible(now),isNull(schema.newsroomPosts.archivedAt),
+  or(isNull(schema.newsroomPosts.expiresAt),gt(schema.newsroomPosts.expiresAt,now)));
+
 /** Public availability only; no private title, author identity or moderation reason. */
 export async function newsroomAvailability(slug:string,now=new Date()){
  const [row]=await db.select({status:schema.newsroomPosts.status,active:schema.newsroomPosts.active,publishedAt:schema.newsroomPosts.publishedAt,deletedAt:schema.newsroomPosts.deletedAt,authorAvailable:newsroomAuthorAvailable()}).from(schema.newsroomPosts).where(eq(schema.newsroomPosts.slug,slug)).limit(1);
@@ -113,8 +117,7 @@ export async function listNewsroom(p: URLSearchParams): Promise<NewsroomFeed> {
   if(topicsSelected.some(v=>!/^([a-z0-9]+(?:-[a-z0-9]+)*)$/.test(v)))throw bad('Choose valid topics.','topic');
   const taxonomy=await taxonomySnapshot(),targets=topicsSelected.map(t=>taxonomy.resolve('/topics/'+t)).filter(t=>t?.kind==='topic');
   const topicSlugs=taxonomy.aliases.filter(a=>/^\/topics\/[^/]+$/.test(a.path)&&targets.some(t=>taxonomy.canonical(a.categoryId)?.id===t!.id)).map(a=>a.path.slice(8));
-  const where = and(newsroomVisible(now),
-    p.get("active") === "true" ? or(isNull(schema.newsroomPosts.expiresAt), gt(schema.newsroomPosts.expiresAt, now)) : undefined,
+  const where = and(p.get("active") === "true" ? newsroomActive(now) : newsroomVisible(now),
     topicsSelected.length ? (topicSlugs.length?inArray(schema.newsroomPosts.topicSlug,topicSlugs):sql`false`) : undefined,
     p.get("location") ? eq(schema.newsroomPosts.locationId, p.get("location")!) : undefined,
     p.get("exclude") ? sql`${schema.newsroomPosts.slug} <> ${p.get("exclude")!.slice(0,160)}` : undefined,

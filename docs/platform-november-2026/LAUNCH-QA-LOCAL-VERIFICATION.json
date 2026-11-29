@@ -72,6 +72,12 @@
       "checks": 316,
       "test": "tests/platform-ci.mts",
       "scope": "Optimized loopback API and website with disposable PostgreSQL. Verifies exact 82-capability inventory and all five named additions, 96 migrations with a no-op second run, public rendering and denied entry points."
+    },
+    {
+      "id": "workspace_public_media_regression",
+      "checks": 2,
+      "test": "tests/ui-workflows.test.ts",
+      "scope": "Cross-application media URL checks and homepage deduplication run in the existing workspace CI suite. Four frontend-rendering assertions still run independently."
     }
   ],
   "stagingAcceptance": "pending",

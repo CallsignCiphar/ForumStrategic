@@ -3723,6 +3723,7 @@
       "frontend/src/styles/videos-social.css",
       "frontend/src/styles/workspace-modal.css",
       "frontend/src/styles/workspace.css",
+      "frontend/tests/public-media.test.ts",
       "packages/editor/src/EditorDialogs.tsx",
       "packages/editor/src/ImageUpload.tsx",
       "packages/editor/src/Modal.tsx",
@@ -3987,7 +3988,7 @@
       "tools/generate-email-template.mjs",
       "tools/november-evidence.mjs"
     ],
-    "sourceDigest": "cb1c81d9ebb51ba21eb8fbf13a4bd8ab0233ff35c2d428b56abf745ab0d68c98",
-    "reviewedDigest": "0d172c3a04539a664358d98e06cdb8910206d29b5b3fc134a25d3b03a774d898"
+    "sourceDigest": "0c3278cee8490fb1927b6be855b3731a1f0fdf45b2d317ba48acfe4cd413c6fa",
+    "reviewedDigest": "0c926ebd3d30a2099a76f13a3e46912d4d346aea3fe18fe1aaf89093bac98604"
   }
 }

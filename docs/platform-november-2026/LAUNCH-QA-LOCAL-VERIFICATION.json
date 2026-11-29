@@ -7,7 +7,7 @@
   "cases": [
     {
       "id": "admin_account_bulk",
-      "checks": 42,
+      "checks": 43,
       "test": "tests/platform-admin-identity-qa-api.mts",
       "scope": "Guarded account roles and recoverable removal, protected password recovery and invitation revocation. Mixed stale selections leave all selected accounts unchanged."
     },
@@ -60,6 +60,12 @@
       "missingDescriptionsOnPreviousStage": 65,
       "test": "tests/platform-november-archive-corpus.mts",
       "scope": "Read-only staging inventory and local loader replay with exact image bytes, including legacy metadata without checksums. This does not verify the new code on staging."
+    },
+    {
+      "id": "admin_staff_exports",
+      "checks": 94,
+      "test": "tests/platform-november-exports-api.mts",
+      "scope": "Real local workbook preparation and protected delivery, human activity and country labels, authorized worksheet contents and two viewport downloads with Pakistan-local dates."
     }
   ],
   "stagingAcceptance": "pending",

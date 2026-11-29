@@ -3987,7 +3987,7 @@
       "tools/generate-email-template.mjs",
       "tools/november-evidence.mjs"
     ],
-    "sourceDigest": "8985095d694bb601d72ee5a595f4f3a33f3fed497b9cf4977307d5ae60e05ed9",
-    "reviewedDigest": "8f83880b1c099f395bc3d2ad4200a6f6213f4b53db38a82f5984870a29ce4f70"
+    "sourceDigest": "b3eb4596a5373f731711db331c9676a4845ce00744763456669c0758b30783b9",
+    "reviewedDigest": "d38fbacefeeb3fa9a5af9856722827ce6426b3fe49e41e2dff1eff22050e49b8"
   }
 }

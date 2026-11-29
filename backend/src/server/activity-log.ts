@@ -37,6 +37,11 @@ const ACTIONS:Record<string,string>={
  'featured.reordered':'Reordered Featured placements',
  'newsroom.archived':'Archived Newsroom post',
  'newsroom.returned_to_feed':'Returned Newsroom post to feed',
+ 'export.users_requested':'Requested users export',
+ 'export.users_downloaded':'Downloaded users export',
+ 'export.logs_requested':'Requested activity log export',
+ 'export.logs_downloaded':'Downloaded activity log export',
+ 'export.ready':'Prepared staff export',
  'auth.login':'Signed in','auth.logout':'Signed out','auth.login_failed':'Sign-in failed','auth.account_locked':'Sign-in temporarily locked','auth.email_verified':'Verified email','application.approved':'Approved application','application.returned':'Returned application','application.temporarily_rejected':'Temporarily rejected application','application.reapplied':'Reopened application after waiting period','application.permanently_rejected':'Permanently rejected application','user.banned':'Permanently restricted account','user.deactivated':'Deactivated account','user.reactivated':'Reactivated account','security.permission_denied':'Denied protected request','security.rate_limited':'Blocked excessive requests','security.verification_failed':'Browser verification failed','analytics.logs_exported':'Exported activity log'};
 export function actionLabel(action:string){return ACTIONS[action]||action.split('.').map((v,i)=>v.replace(/_/g,' ').replace(/^./,c=>i?c:c.toUpperCase())).join(': ');}
 export function safeLogEntry(row:typeof schema.auditLog.$inferSelect){return {...row,logId:'LOG-'+String(row.id).padStart(7,'0'),actionLabel:actionLabel(row.action),before:safeAuditDetails(row.before),after:safeAuditDetails(row.after)};}

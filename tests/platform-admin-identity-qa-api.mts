@@ -79,6 +79,10 @@ try{
   assert.deepEqual(user.user.platformRoles,[]);
   const revoked=await request('/admin/users?status=invite_revoked&q='+encodeURIComponent(inviteEmail),200,admin.token);
   assert.equal(revoked.total,1);
+  const allViews=await request('/admin/users?viewCounts=true',200,admin.token);
+  assert.equal(typeof allViews.viewCounts['status=invited'],'number');
+  assert.ok(allViews.viewCounts['status=invite_revoked']>=1);
+
   const pending=await request('/admin/users?status=invited&q='+encodeURIComponent(inviteEmail),200,admin.token);
   assert.equal(pending.total,0);
   const after=await request('/admin/search',200,admin.token,'POST',{query:inviteEmail});

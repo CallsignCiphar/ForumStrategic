@@ -54,7 +54,7 @@ const directoryCounts=Object.fromEntries(USER_DIRECTORY_VIEWS.map(([,query],inde
 
 export async function userDirectory(req:Request,exportAll=false){
  const actor=await requireUser(req,'users.view'),sp=new URL(req.url).searchParams,raw:Record<string,unknown>={};
- for(const [key,value] of sp){if(['columns','view'].includes(key)||key==='role'||!value)continue;raw[key]=value;}
+ for(const [key,value] of sp){if(['columns','view','viewCounts'].includes(key)||key==='role'||!value)continue;raw[key]=value;}
  const q=querySchema.parse({...raw,role:sp.getAll('role').filter(Boolean)}),conds:SQL[]=[viewCondition(q.status,q.role,q.access)];
  if(q.country&&!actor.permissions.has('users.view_ip'))throw forbidden();
  for(const [from,to] of [[q.joinedFrom,q.joinedTo],[q.activeFrom,q.activeTo]])if(from&&to&&from>to)throw bad('The end date must not precede the start date.');

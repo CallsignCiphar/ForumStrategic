@@ -3,7 +3,7 @@
   "projectId": "psf",
   "baseRevision": "30c22a78727f15e57cc824279434dea3f77b859d",
   "environment": "isolated-local",
-  "scope": "November implementation plus H42 release/recovery controls. Accepted-main eb7cb69/PR58 has exact-head six-job push/PR acceptance, verified root-only installation and actual independent Node/host production/staging preflight. Actual0c80 staging activities14–27 prove missing-API/current-write-preserving recovery, full release/reverse rollback/final release ofc1d/5ff images. Accepted-helper isolated66→90 semantic certification preserves75 original non-catalogue tables and independently predicted3-catalogue results; production remains07a/66/17cards. Currentc1d archive/access/payload/all12 mobile audits pass. Staged publication requires its own exact-source CI/guard; historical source/visual/provider observations retain their dates. No production execution permit/deployment, launch/indexing/preview or automatic release.",
+  "scope": "November implementation plus H42 release/recovery controls. Accepted-main eb7cb69/PR58 has exact-head six-job push/PR acceptance, verified root-only installation and actual independent Node/host production/staging preflight. Actual0c80 staging activities14–27 prove missing-API/current-write-preserving recovery, full release/reverse rollback/final release ofc1d/5ff images. Accepted-helper isolated66→90 semantic certification preserves75 original non-catalogue tables and independently predicted3-catalogue results; production remains07a/66/17cards. Currentc1d archive/access/payload/all12 mobile audits pass. Staged publication requires its own exact-source CI/guard; historical source/visual/provider observations retain their dates. No production execution permit/deployment, launch/indexing/preview or automatic release. The 30 November H47 source binds the new QA routes and locally observed checks. Staging inspection was performed on the existing release and does not accept the candidate. Refer to LAUNCH-QA-LOCAL-VERIFICATION.json for scope and evidence.",
   "components": [
     {
       "id": "website",
@@ -304,7 +304,8 @@
         "/v1/ads",
         "/v1/admin/ads/campaigns/[id]",
         "/topics/[topic]/[subtopic]",
-        "/articles/[slug]"
+        "/articles/[slug]",
+        "/v1/admin/ads/enquiries"
       ],
       "dependencies": [
         "api",
@@ -324,7 +325,11 @@
         "status": "unknown",
         "lastScopedResult": "passed",
         "reason": "Scoped local tests/native samples only; not whole-journey/current-source release acceptance or current runtime health."
-      }
+      },
+      "supportingEvidence": [
+        "LAUNCH-QA-LOCAL-VERIFICATION.json"
+      ],
+      "currentSourceVerification": "Locally exercised QA changes and bounded corpus evidence are in LAUNCH-QA-LOCAL-VERIFICATION.json. Release CI and exact staged acceptance are separate."
     },
     {
       "id": "archive_publication_delivery",
@@ -342,7 +347,7 @@
       "evidence": "ARCHIVE-CORPUS-VERIFICATION.json",
       "runtimeStatus": "unknown",
       "implementationStatus": "partial",
-      "currentSourceVerification": "Original corpus and new587-check frozen API/HTML projection pass locally;37 qualified native frames include expressly labelled before-fix findings. Whole-source variants/current-source CI/staging acceptance pending.",
+      "currentSourceVerification": "Locally exercised QA changes and bounded corpus evidence are in LAUNCH-QA-LOCAL-VERIFICATION.json. Release CI and exact staged acceptance are separate.",
       "nativeStatus": "partial-local-scoped",
       "localVerification": {
         "authority": "Actual optimized isolated corpus receipt and synthetic insert-only import regression",
@@ -356,7 +361,8 @@
       "supportingEvidence": [
         "ARCHIVE-IMPORT-VERIFICATION.json",
         "ARTICLE-READER-HTTP-VERIFICATION.json",
-        "ARTICLE-READER-NATIVE-VERIFICATION.json"
+        "ARTICLE-READER-NATIVE-VERIFICATION.json",
+        "LAUNCH-QA-LOCAL-VERIFICATION.json"
       ]
     },
     {
@@ -365,7 +371,8 @@
         "/v1/admin/taxonomy",
         "/v1/admin/taxonomy/tags",
         "/v1/taxonomy",
-        "/topics/[topic]/[subtopic]"
+        "/topics/[topic]/[subtopic]",
+        "/v1/admin/taxonomy/tags/bulk-merge"
       ],
       "dependencies": [
         "api",
@@ -376,7 +383,7 @@
       "evidence": "CONTENT-LABELS-API-VERIFICATION.json",
       "runtimeStatus": "unknown",
       "implementationStatus": "partial",
-      "currentSourceVerification": "pending exact-source rerun and release CI",
+      "currentSourceVerification": "Locally exercised QA changes and bounded corpus evidence are in LAUNCH-QA-LOCAL-VERIFICATION.json. Release CI and exact staged acceptance are separate.",
       "nativeEvidence": "TAXONOMY-NATIVE-VERIFICATION.json",
       "nativeStatus": "verified-local-scoped",
       "localVerification": {
@@ -387,7 +394,10 @@
         "status": "unknown",
         "lastScopedResult": "passed",
         "reason": "Scoped local tests/native samples only; not whole-journey/current-source release acceptance or current runtime health."
-      }
+      },
+      "supportingEvidence": [
+        "LAUNCH-QA-LOCAL-VERIFICATION.json"
+      ]
     },
     {
       "id": "report_authoring_documents",
@@ -406,7 +416,7 @@
       "evidence": "AUTHORING-API-VERIFICATION.json",
       "runtimeStatus": "unknown",
       "implementationStatus": "partial",
-      "currentSourceVerification": "pending exact-source rerun and release CI",
+      "currentSourceVerification": "Locally exercised QA changes and bounded corpus evidence are in LAUNCH-QA-LOCAL-VERIFICATION.json. Release CI and exact staged acceptance are separate.",
       "nativeEvidence": "AUTHORING-NATIVE-VERIFICATION.json",
       "nativeStatus": "verified-local-scoped",
       "localVerification": {
@@ -417,7 +427,10 @@
         "status": "unknown",
         "lastScopedResult": "passed",
         "reason": "Scoped local tests/native samples only; not whole-journey/current-source release acceptance or current runtime health."
-      }
+      },
+      "supportingEvidence": [
+        "LAUNCH-QA-LOCAL-VERIFICATION.json"
+      ]
     },
     {
       "id": "registered_coauthor_notifications",
@@ -574,7 +587,7 @@
       "evidence": "INVITATIONS-API-REGRESSION.json",
       "runtimeStatus": "unknown",
       "implementationStatus": "partial",
-      "currentSourceVerification": "pending exact-source rerun and release CI",
+      "currentSourceVerification": "Locally exercised QA changes and bounded corpus evidence are in LAUNCH-QA-LOCAL-VERIFICATION.json. Release CI and exact staged acceptance are separate.",
       "nativeEvidence": "INVITATIONS-NATIVE-VERIFICATION.json",
       "nativeStatus": "verified-local-scoped",
       "localVerification": {
@@ -590,7 +603,8 @@
         "ROLE-SCREEN-BROWSER-VERIFICATION.json",
         "ROLE-SCREEN-DATA-VERIFICATION.json",
         "ROLE-RESEARCH-DATA-VERIFICATION.json",
-        "REVIEWER-CAPTION-VERIFICATION.json"
+        "REVIEWER-CAPTION-VERIFICATION.json",
+        "LAUNCH-QA-LOCAL-VERIFICATION.json"
       ]
     },
     {
@@ -638,7 +652,8 @@
         "/v1/admin/cms/pages/[key]/lifecycle",
         "/v1/pages/custom/[slug]",
         "/v1/pages/links",
-        "/admin/cms/pages/new"
+        "/admin/cms/pages/new",
+        "/admin/cms/pages/[key]"
       ],
       "dependencies": [
         "website",
@@ -650,7 +665,7 @@
       "evidence": "CMS-API-VERIFICATION.json",
       "runtimeStatus": "unknown",
       "implementationStatus": "partial",
-      "currentSourceVerification": "pending exact-source rerun and release CI",
+      "currentSourceVerification": "Locally exercised QA changes and bounded corpus evidence are in LAUNCH-QA-LOCAL-VERIFICATION.json. Release CI and exact staged acceptance are separate.",
       "nativeEvidence": "CMS-NATIVE-VERIFICATION.json",
       "nativeStatus": "verified-local-scoped",
       "localVerification": {
@@ -661,7 +676,10 @@
         "status": "unknown",
         "lastScopedResult": "passed",
         "reason": "Scoped local tests/native samples only; not whole-journey/current-source release acceptance or current runtime health."
-      }
+      },
+      "supportingEvidence": [
+        "LAUNCH-QA-LOCAL-VERIFICATION.json"
+      ]
     },
     {
       "id": "custom_cms_purge",
@@ -840,7 +858,7 @@
       "runtimeStatus": "unknown",
       "nativeStatus": "verified-local-scoped",
       "implementationStatus": "partial",
-      "currentSourceVerification": "Scoped current-contract API/native evidence only; full source/performance/release CI/staging acceptance pending",
+      "currentSourceVerification": "Locally exercised QA changes and bounded corpus evidence are in LAUNCH-QA-LOCAL-VERIFICATION.json. Release CI and exact staged acceptance are separate.",
       "localVerification": {
         "authority": "Actual local52-check publication lifecycle and scoped native interface observations",
         "observedAt": "2026-11-03T23:43:44.158Z",
@@ -849,7 +867,10 @@
         "status": "unknown",
         "lastScopedResult": "passed",
         "reason": "Scoped local receipts are not a current runtime-health or whole-release acceptance claim."
-      }
+      },
+      "supportingEvidence": [
+        "LAUNCH-QA-LOCAL-VERIFICATION.json"
+      ]
     },
     {
       "id": "globe_editorial_assessments",
@@ -1535,6 +1556,117 @@
       "reasonCode": "staging_recovery_verified_production_execution_unapproved",
       "privacyClassification": "Only environment/release/image/activity/hash/count metadata in public receipts. Native credentials/journals/checkpoints remain root-private; no account identifiers or raw rows.",
       "runtimeEvidence": "docs/production-controls-2026-11-08/STAGING-RECOVERY.json"
+    },
+    {
+      "id": "staff_bulk_account_management",
+      "routes": [
+        "/admin/users",
+        "/v1/admin/users/bulk",
+        "/v1/admin/users/bulk/preview",
+        "/v1/admin/users/[id]/password-reset"
+      ],
+      "dependencies": [
+        "website",
+        "api",
+        "database",
+        "outbound_mail"
+      ],
+      "evidence": "LAUNCH-QA-LOCAL-VERIFICATION.json",
+      "runtimeStatus": "unknown",
+      "nativeStatus": "pending-exact-source-staging",
+      "implementationStatus": "implemented",
+      "currentSourceVerification": "Local API checked rank and permission denial, recoverable removal and reviewed versions.",
+      "localVerification": {
+        "authority": "Isolated QA receipt LAUNCH-QA-LOCAL-VERIFICATION.json",
+        "observedAt": "2026-11-29T20:58:08.147Z",
+        "freshUntil": "2026-11-30T20:58:08.147Z",
+        "confidence": "medium",
+        "status": "unknown",
+        "lastScopedResult": "passed",
+        "reason": "Local API checked rank and permission denial, recoverable removal and reviewed versions. Runtime and release acceptance are pending."
+      }
+    },
+    {
+      "id": "staff_bulk_editor_assignment",
+      "routes": [
+        "/admin/articles",
+        "/admin/reports",
+        "/v1/admin/content/bulk"
+      ],
+      "dependencies": [
+        "website",
+        "api",
+        "database"
+      ],
+      "evidence": "LAUNCH-QA-LOCAL-VERIFICATION.json",
+      "runtimeStatus": "unknown",
+      "nativeStatus": "pending-exact-source-staging",
+      "implementationStatus": "implemented",
+      "currentSourceVerification": "Local API and desktop/mobile Chrome checked current editor eligibility, role separation and preserved content.",
+      "localVerification": {
+        "authority": "Isolated QA receipt LAUNCH-QA-LOCAL-VERIFICATION.json",
+        "observedAt": "2026-11-29T20:58:08.147Z",
+        "freshUntil": "2026-11-30T20:58:08.147Z",
+        "confidence": "medium",
+        "status": "unknown",
+        "lastScopedResult": "passed",
+        "reason": "Local API and desktop/mobile Chrome checked current editor eligibility, role separation and preserved content. Runtime and release acceptance are pending."
+      }
+    },
+    {
+      "id": "featured_placement_order",
+      "routes": [
+        "/admin/featured",
+        "/v1/admin/featured",
+        "/v1/featured"
+      ],
+      "dependencies": [
+        "website",
+        "api",
+        "database"
+      ],
+      "evidence": "LAUNCH-QA-LOCAL-VERIFICATION.json",
+      "runtimeStatus": "unknown",
+      "nativeStatus": "pending-exact-source-staging",
+      "implementationStatus": "implemented",
+      "currentSourceVerification": "Local API checked reorder, concurrent schedule denial, stale versions and public slots.",
+      "localVerification": {
+        "authority": "Isolated QA receipt LAUNCH-QA-LOCAL-VERIFICATION.json",
+        "observedAt": "2026-11-29T20:58:08.147Z",
+        "freshUntil": "2026-11-30T20:58:08.147Z",
+        "confidence": "medium",
+        "status": "unknown",
+        "lastScopedResult": "passed",
+        "reason": "Local API checked reorder, concurrent schedule denial, stale versions and public slots. Runtime and release acceptance are pending."
+      }
+    },
+    {
+      "id": "newsroom_archive_lifecycle",
+      "routes": [
+        "/admin/newsroom",
+        "/v1/admin/newsroom/[id]/archive",
+        "/newsroom/[slug]",
+        "/v1/globe"
+      ],
+      "dependencies": [
+        "website",
+        "api",
+        "database"
+      ],
+      "evidence": "LAUNCH-QA-LOCAL-VERIFICATION.json",
+      "runtimeStatus": "unknown",
+      "nativeStatus": "pending-exact-source-staging",
+      "implementationStatus": "implemented",
+      "currentSourceVerification": "Local API checked public link preservation, history, active feeds and Global Watch.",
+      "localVerification": {
+        "authority": "Isolated QA receipt LAUNCH-QA-LOCAL-VERIFICATION.json",
+        "observedAt": "2026-11-29T20:58:08.147Z",
+        "freshUntil": "2026-11-30T20:58:08.147Z",
+        "confidence": "medium",
+        "status": "unknown",
+        "lastScopedResult": "passed",
+        "reason": "Local API checked public link preservation, history, active feeds and Global Watch. Runtime and release acceptance are pending."
+      }
     }
   ],
   "signals": [
@@ -1749,7 +1881,7 @@
     "production": "not-established",
     "staging": "not-established",
     "allSourceScreens": "pending",
-    "optimizedBuilds": "All four optimized builds and the workspace typecheck were run locally for the H44 checkpoint. Exact-head CI and staging acceptance remain pending.",
+    "optimizedBuilds": "Prior H47 optimized builds and current workspace typechecks completed locally. Candidate CI is pending.",
     "exactSourceCI": "pending",
     "indexing": false,
     "automaticDeployment": false,
@@ -1759,7 +1891,7 @@
       "The owner-approved30-day temporary rule and exact application correspondence privacy/version payload are implemented and scoped locally verified; other legal/release decisions and exact-source CI/staging acceptance remain open."
     ],
     "additionalAccountPrivacy": "Exact owner-approved account-controls payload is applied and scoped locally verified in its separate source/API/native/data receipts; old acceptances and policy revisions are untouched. Other legal/release decisions remain separate.",
-    "currentVisualQA": "H44 in progress. The deployed visual audit lists all 161 catalogue entries, with live captures for 35 and protected workspace findings from source only. Full staged parity and authenticated workspace acceptance remain pending."
+    "currentVisualQA": "H47 includes desktop and 375 px QA evidence. Current-source staging browser acceptance remains separate."
   },
   "reviewBinding": {
     "purpose": "Explicit source and canonical-claim consistency checkpoint only. It does not authenticate historical receipts, prove current-source tests, approve a release, or replace exact-source CI/staging acceptance. Source edits after this checkpoint make the binding drift until reviewed again.",
@@ -1795,6 +1927,7 @@
       "backend/src/app/v1/admin/ads/campaigns/route.ts",
       "backend/src/app/v1/admin/ads/creatives/[id]/route.ts",
       "backend/src/app/v1/admin/ads/creatives/route.ts",
+      "backend/src/app/v1/admin/ads/enquiries/route.ts",
       "backend/src/app/v1/admin/ads/from-enquiry/[id]/route.ts",
       "backend/src/app/v1/admin/ads/options/route.ts",
       "backend/src/app/v1/admin/analytics/export/route.ts",
@@ -1844,6 +1977,7 @@
       "backend/src/app/v1/admin/gallery/[id]/preview/route.ts",
       "backend/src/app/v1/admin/gallery/[id]/published-preview/route.ts",
       "backend/src/app/v1/admin/gallery/[id]/route.ts",
+      "backend/src/app/v1/admin/gallery/queue-actions/route.ts",
       "backend/src/app/v1/admin/gallery/route.ts",
       "backend/src/app/v1/admin/globe/route.ts",
       "backend/src/app/v1/admin/globe/settings/route.ts",
@@ -1866,6 +2000,7 @@
       "backend/src/app/v1/admin/invitations/route.ts",
       "backend/src/app/v1/admin/listings/export/route.ts",
       "backend/src/app/v1/admin/locations/route.ts",
+      "backend/src/app/v1/admin/newsroom/[id]/archive/route.ts",
       "backend/src/app/v1/admin/newsroom/[id]/availability/route.ts",
       "backend/src/app/v1/admin/newsroom/[id]/duplicate/route.ts",
       "backend/src/app/v1/admin/newsroom/[id]/route.ts",
@@ -1923,12 +2058,14 @@
       "backend/src/app/v1/admin/taxonomy/reorder/route.ts",
       "backend/src/app/v1/admin/taxonomy/route.ts",
       "backend/src/app/v1/admin/taxonomy/tags/[id]/route.ts",
+      "backend/src/app/v1/admin/taxonomy/tags/bulk-merge/route.ts",
       "backend/src/app/v1/admin/taxonomy/tags/route.ts",
       "backend/src/app/v1/admin/users/[id]/availability/route.ts",
       "backend/src/app/v1/admin/users/[id]/ban/route.ts",
       "backend/src/app/v1/admin/users/[id]/email/route.ts",
       "backend/src/app/v1/admin/users/[id]/mfa-reset/route.ts",
       "backend/src/app/v1/admin/users/[id]/notes/route.ts",
+      "backend/src/app/v1/admin/users/[id]/password-reset/route.ts",
       "backend/src/app/v1/admin/users/[id]/photo/route.ts",
       "backend/src/app/v1/admin/users/[id]/platform-roles/route.ts",
       "backend/src/app/v1/admin/users/[id]/profile/cover/route.ts",
@@ -2136,6 +2273,12 @@
       "backend/src/db/migrations/0087_monthly_read_summaries.sql",
       "backend/src/db/migrations/0088_mfa_replacement.sql",
       "backend/src/db/migrations/0089_application_attachment_control.sql",
+      "backend/src/db/migrations/0090_editorial_system_role.sql",
+      "backend/src/db/migrations/0091_active_seeded_research_categories.sql",
+      "backend/src/db/migrations/0092_newsroom_announcements.sql",
+      "backend/src/db/migrations/0093_newsroom_body.sql",
+      "backend/src/db/migrations/0094_ad_rotation_and_goals.sql",
+      "backend/src/db/migrations/0095_newsroom_archive.sql",
       "backend/src/db/migrations/meta/0066_snapshot.json",
       "backend/src/db/migrations/meta/0067_snapshot.json",
       "backend/src/db/migrations/meta/0068_snapshot.json",
@@ -2247,6 +2390,7 @@
       "backend/src/server/gallery-management.ts",
       "backend/src/server/gallery-public.ts",
       "backend/src/server/gallery-publisher.ts",
+      "backend/src/server/gallery-queue-actions.ts",
       "backend/src/server/gallery-storage.ts",
       "backend/src/server/gallery-upload.ts",
       "backend/src/server/generated/email-template.ts",
@@ -2375,6 +2519,7 @@
       "backend/src/server/submission-duplication.ts",
       "backend/src/server/submission-media.ts",
       "backend/src/server/submission-publication-state.ts",
+      "backend/src/server/submission-reference.ts",
       "backend/src/server/tag-management.ts",
       "backend/src/server/taxonomy-management.ts",
       "backend/src/server/taxonomy-media.ts",
@@ -2679,6 +2824,7 @@
       "docs/platform-november-2026/INVITATIONS-API-REGRESSION.json",
       "docs/platform-november-2026/INVITATIONS-NATIVE-VERIFICATION.json",
       "docs/platform-november-2026/JOURNEY-ROUTE-VERIFICATION.json",
+      "docs/platform-november-2026/LAUNCH-QA-LOCAL-VERIFICATION.json",
       "docs/platform-november-2026/LAUNCH-READINESS-FOLLOWUP-2026-11-06.json",
       "docs/platform-november-2026/LEGACY-EVIDENCE-GATE-OBSERVATION.json",
       "docs/platform-november-2026/LOCAL-QA-RECOVERY.md",
@@ -2981,6 +3127,7 @@
       "frontend/public/brand/v2-contours.svg",
       "frontend/public/brand/v2-hero.svg",
       "frontend/src/app/(auth)/account-export/[id]/page.tsx",
+      "frontend/src/app/(auth)/application-status/page.tsx",
       "frontend/src/app/(auth)/forgot-password/page.tsx",
       "frontend/src/app/(auth)/join/[track]/page.tsx",
       "frontend/src/app/(auth)/join/page.tsx",
@@ -3055,6 +3202,7 @@
       "frontend/src/app/admin/[family]/published/[id]/edit/page.tsx",
       "frontend/src/app/admin/[family]/published/[id]/page.tsx",
       "frontend/src/app/admin/account/page.tsx",
+      "frontend/src/app/admin/account/profile/page.tsx",
       "frontend/src/app/admin/activity-logs/page.tsx",
       "frontend/src/app/admin/ads/calendar/page.tsx",
       "frontend/src/app/admin/ads/campaigns/[id]/analytics/page.tsx",
@@ -3205,6 +3353,7 @@
       "frontend/src/components/ReaderAnalytics.tsx",
       "frontend/src/components/ReaderAnalyticsGate.tsx",
       "frontend/src/components/ReaderTextSize.tsx",
+      "frontend/src/components/ReadingProgress.tsx",
       "frontend/src/components/ReportButton.tsx",
       "frontend/src/components/ReportCard.tsx",
       "frontend/src/components/ReportCover.tsx",
@@ -3321,6 +3470,7 @@
       "frontend/src/components/workspace/ActivityUserFilter.tsx",
       "frontend/src/components/workspace/AdAnalyticsReport.tsx",
       "frontend/src/components/workspace/AdCampaignEditor.tsx",
+      "frontend/src/components/workspace/AdEnquiryPicker.tsx",
       "frontend/src/components/workspace/AdPlacementDialog.tsx",
       "frontend/src/components/workspace/AdminNavigation.tsx",
       "frontend/src/components/workspace/AdminOverview.tsx",
@@ -3330,6 +3480,7 @@
       "frontend/src/components/workspace/ApplicationDecision.tsx",
       "frontend/src/components/workspace/ApplicationFields.tsx",
       "frontend/src/components/workspace/ApplyRoleForm.tsx",
+      "frontend/src/components/workspace/BulkTagMerge.tsx",
       "frontend/src/components/workspace/CMSSettingsFields.tsx",
       "frontend/src/components/workspace/Coauthors.tsx",
       "frontend/src/components/workspace/ContentAvailability.tsx",
@@ -3442,7 +3593,9 @@
       "frontend/src/components/workspace/UserAvatar.tsx",
       "frontend/src/components/workspace/UserBan.tsx",
       "frontend/src/components/workspace/UserBulkActions.tsx",
+      "frontend/src/components/workspace/UserDirectoryFilters.tsx",
       "frontend/src/components/workspace/UserEmailChange.tsx",
+      "frontend/src/components/workspace/UserPasswordReset.tsx",
       "frontend/src/components/workspace/UserProfileEditor.tsx",
       "frontend/src/components/workspace/UserProfileVisibility.tsx",
       "frontend/src/components/workspace/UserRemoval.tsx",
@@ -3471,6 +3624,7 @@
       "frontend/src/components/workspace/row-actions-menu.css",
       "frontend/src/components/workspace/table-views.css",
       "frontend/src/components/workspace/topic-targeting.css",
+      "frontend/src/components/workspace/user-directory.css",
       "frontend/src/components/workspace/video-management.css",
       "frontend/src/lib/account-data.ts",
       "frontend/src/lib/account-server.ts",
@@ -3528,6 +3682,7 @@
       "frontend/src/lib/source-search.ts",
       "frontend/src/lib/submissions.ts",
       "frontend/src/lib/text-diff.ts",
+      "frontend/src/lib/workspace-date-filters.ts",
       "frontend/src/lib/workspace.ts",
       "frontend/src/lib/world-map.ts",
       "frontend/src/lib/youtube-player.ts",
@@ -3629,12 +3784,16 @@
       "portal/src/lib/session.tsx",
       "portal/src/lib/shell-data.ts",
       "portal/src/proxy.ts",
+      "shared/ad-report-presentation.ts",
       "shared/ad-targeting.ts",
+      "shared/advertising-config.ts",
       "shared/analytics-donut.ts",
       "shared/analytics-kpis.ts",
       "shared/analytics-plot.ts",
       "shared/analytics-trends.ts",
       "shared/application-reapplication.ts",
+      "shared/archive-permalinks.ts",
+      "shared/archive-text.ts",
       "shared/audit-search.ts",
       "shared/auth-links.ts",
       "shared/authoring-rules.ts",
@@ -3645,6 +3804,7 @@
       "shared/editor-content.ts",
       "shared/editorial-labels.ts",
       "shared/enquiry-rules.ts",
+      "shared/home-story.ts",
       "shared/image-rules.ts",
       "shared/image-sources.ts",
       "shared/inbox-context.ts",
@@ -3665,6 +3825,7 @@
       "shared/security-headers.ts",
       "shared/share-links.ts",
       "shared/story.ts",
+      "shared/user-directory-views.ts",
       "shared/workspace-access.ts",
       "shared/workspace-tables.ts",
       "tests/authenticator-replacement.test.ts",
@@ -3688,6 +3849,7 @@
       "tests/modal-scroll-lock.test.ts",
       "tests/november-transition-boundaries.mts",
       "tests/platform-activity-log-api.mts",
+      "tests/platform-admin-identity-qa-api.mts",
       "tests/platform-admin-overview-api.mts",
       "tests/platform-admin-overview-export-api.mts",
       "tests/platform-advertising-api.mts",
@@ -3701,6 +3863,8 @@
       "tests/platform-ci.mts",
       "tests/platform-coauthors-api.mts",
       "tests/platform-consent.mts",
+      "tests/platform-content-bulk-api.mts",
+      "tests/platform-content-listings-api.mts",
       "tests/platform-content-recovery-api.mts",
       "tests/platform-coverage-api.mts",
       "tests/platform-coverage-lifecycle.mts",
@@ -3799,6 +3963,7 @@
       "tests/platform-staging-bootstrap.mjs",
       "tests/platform-submission-receipts-api.mts",
       "tests/platform-submission-reference-api.mts",
+      "tests/platform-tags-api.mts",
       "tests/platform-taxonomy-api.mts",
       "tests/platform-upload-ingress-api.mts",
       "tests/platform-v2-document-controls.mts",
@@ -3822,7 +3987,7 @@
       "tools/generate-email-template.mjs",
       "tools/november-evidence.mjs"
     ],
-    "sourceDigest": "3061ce33bff73f12e8705b8efdd29f90b6a004611e0c1cd3ab00563c03109bc6",
-    "reviewedDigest": "6dfe3b0915af781935f24b3c619aaf186dd5a22072c95c5a2a71ff8ff28923e5"
+    "sourceDigest": "8985095d694bb601d72ee5a595f4f3a33f3fed497b9cf4977307d5ae60e05ed9",
+    "reviewedDigest": "8f83880b1c099f395bc3d2ad4200a6f6213f4b53db38a82f5984870a29ce4f70"
   }
 }

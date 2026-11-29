@@ -1,9 +1,9 @@
 'use client';
 
-import {useEffect,useRef,useTransition,type ReactNode} from 'react';
+import {useEffect,useRef,useTransition,type FormHTMLAttributes} from 'react';
 import {useRouter} from 'next/navigation';
 
-export function UserDirectoryFilters({children}:{children:ReactNode}){
+export function UserDirectoryFilters({children,id,className,action,method}:FormHTMLAttributes<HTMLFormElement>){
  const router=useRouter(),[pending,startTransition]=useTransition(),timer=useRef<ReturnType<typeof setTimeout>|null>(null);
  useEffect(()=>()=>{if(timer.current)clearTimeout(timer.current);},[]);
  function apply(form:HTMLFormElement,delay=0){
@@ -18,7 +18,7 @@ export function UserDirectoryFilters({children}:{children:ReactNode}){
   if(delay)timer.current=setTimeout(navigate,delay);
   else navigate();
  }
- return <form action="/admin/users" className="user-filter-form" aria-busy={pending||undefined} onSubmit={event=>{
+ return <form id={id} action={action||"/admin/users"} method={method||"get"} className={`user-filter-form ${className||""}`} aria-busy={pending||undefined} onSubmit={event=>{
   event.preventDefault();
   apply(event.currentTarget);
  }} onChange={event=>{

@@ -1,13 +1,13 @@
 {
-  "observedAt": "2026-11-03T12:49:34.022Z",
+  "observedAt": "2026-11-29T20:38:03.411Z",
   "environment": "owned loopback QA; Mailpit only",
   "passed": true,
-  "checks": 158,
-  "archiveRowsUnchanged": 421,
+  "checks": 175,
+  "archiveRowsUnchanged": 412,
   "archiveChecksumUnchanged": true,
   "productionChanged": false,
   "coverage": [
-    "scoped invite options without roles.view",
+    "scoped invite options without roles.view and private personal message in the initial email",
     "fresh rank/grant/MFA/CSRF and in-flight revocation",
     "role union fields, private education, ordered six-link list, retired ORCID and expertise",
     "atomic account/queue and idempotent retry",

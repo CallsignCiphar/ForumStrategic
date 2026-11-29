@@ -1,3 +1,5 @@
+import {publicArchiveSlug} from '../../../shared/archive-permalinks';
+
 export const site = {
   name: "Pakistan Strategic Forum",
   shortName: "PSF",
@@ -20,7 +22,7 @@ export function indexingAllowed(): boolean {
   return process.env.ALLOW_INDEXING === "true";
 }
 
-export const articleHref = (slug: string) => `/articles/${slug}`;
+export const articleHref = (slug: string) => `/articles/${publicArchiveSlug(slug)}`;
 export const topicHref = (topic: string, sub?: string) => (sub ? `/topics/${topic}/${sub}` : `/topics/${topic}`);
 export const authorHref = (slug: string) => `/authors/${slug}`;
 
@@ -39,4 +41,4 @@ export const researchUrl = (p = "/") => siteUrl(researchHref(p));
  */
 export const siteHref = (path: string) => (RESEARCH_ORIGIN && path.startsWith("/") ? siteUrl(path) : path);
 
-export const contentHref=(a:{slug:string;publicationKind?:string})=>`/${a.publicationKind==="research"?"research":a.publicationKind==="report"?"reports":"articles"}/${a.slug}`;
+export const contentHref=(a:{slug:string;publicationKind?:string})=>a.publicationKind==="research"?'/research/'+a.slug:a.publicationKind==="report"?'/reports/'+a.slug:articleHref(a.slug);

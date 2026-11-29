@@ -3,6 +3,7 @@ import {join} from 'node:path';
 import {createHash} from 'node:crypto';
 import sharp from 'sharp';
 import {ImageResponse} from 'next/og';
+import {stagingMediaPath} from '../../../shared/image-sources';
 
 export const OG_SIZE={width:1200,height:630};
 const green='#022C15',pale='#DCE5E0',accent='#198348';
@@ -24,6 +25,8 @@ export function shareAssetUrl(raw:string):URL|null{
   const allowed=[api,process.env.NEXT_PUBLIC_API_URL?new URL(process.env.NEXT_PUBLIC_API_URL):api];
   const url=new URL(raw);
   if(url.username||url.password||url.hash||!['http:','https:'].includes(url.protocol))return null;
+  const stagingPath=stagingMediaPath(url);
+  if(stagingPath&&/^\/media\/(?:uploads|posts|catalog|publications)\//.test(stagingPath))return new URL(stagingPath+url.search,api);
   if(!allowed.some(a=>a.origin===url.origin)||!/^\/(?:media\/(?:uploads|posts|articles|images|publications)\/|v1\/profile-photos\/)/.test(url.pathname))return null;
   return url;
  }catch{return null;}

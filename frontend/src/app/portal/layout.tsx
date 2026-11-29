@@ -27,10 +27,8 @@ export default async function PortalLayout({children}:{children:React.ReactNode}
  const setupRequired=!!user.mfaRecoveryPending||user.mfaRequired&&!user.mfaEnabled;
  // Resolve this existing landing redirect before mounting a shell that starts private requests.
  // The page retains its authority checks; the proxy overwrites this pathname header.
- const canWriteOrReview=['articles.submit','reports.submit',...(researchEnabled?['research.submit','research.review']:[])].some(permission=>user.permissions.includes(permission));
  if(!setupRequired&&incoming.get('x-psf-current-path')==='/portal'){
   if(!hasContributorWorkspace(user))redirect('/admin');
-  if(user.permissions.includes('gallery.submit')&&!canWriteOrReview)redirect('/portal/contributions');
  }
  return <WorkspaceShell researchEnabled={researchEnabled} brand={await publicationBrand()} user={user} restricted={!active||setupRequired} canAdmin={hasAdminAccess(user)}>{children}</WorkspaceShell>;
 }

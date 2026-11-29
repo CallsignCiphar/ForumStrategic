@@ -1,7 +1,7 @@
 import {TablePageSize} from './list-controls';
 import { appendAudit } from "@/server/audit";
 import {randomBytes} from "node:crypto";
-import {and,desc,eq,gte,lte,sql} from "drizzle-orm";
+import {and,asc,desc,eq,gte,lte,sql} from "drizzle-orm";
 import {z} from "zod";
 import {db,schema} from "@/db/client";
 import type {IdCard,IdCards,CardVerification} from "@psf/contracts";
@@ -17,7 +17,7 @@ export const CardCreate=z.object({requestId:z.uuid(),cardId:label(40),designatio
 export const CardEdit=z.object({version:z.number().int().positive(),cardId:label(40),designation:label(80)}).strict();
 export const CardStatus=z.object({version:z.number().int().positive(),active:z.boolean(),reason:z.string().trim().max(500,"Use 500 characters or fewer for the reason.").default("")}).strict();
 const date=z.union([z.literal(""),z.iso.date()]).default("");
-export const CardQuery=z.object({pageSize:TablePageSize,q:z.string().trim().max(80).default(""),status:z.enum(["all","active","inactive"]).default("all"),from:date,to:date,page:z.coerce.number().int().min(1).max(100000).default(1)}).refine(v=>!v.from||!v.to||v.from<=v.to,{message:"The end date must be on or after the start date.",path:["to"]});
+export const CardQuery=z.object({pageSize:TablePageSize,q:z.string().trim().max(80).default(""),status:z.enum(["all","active","inactive"]).default("all"),from:date,to:date,sort:z.enum(["newest","oldest","card_id","designation"]).default("newest"),page:z.coerce.number().int().min(1).max(100000).default(1)}).refine(v=>!v.from||!v.to||v.from<=v.to,{message:"The end date must be on or after the start date.",path:["to"]});
 function baseUrl(){
  const u=new URL(process.env.SITE_URL||"http://www.localhost:3001");
  if(process.env.NODE_ENV==="production"&&u.protocol!=="https:"&&!["localhost","www.localhost","127.0.0.1"].includes(u.hostname))throw new Error("SITE_URL requires HTTPS");
@@ -33,7 +33,8 @@ export async function listCards(query:z.infer<typeof CardQuery>):Promise<IdCards
  return db.transaction(async tx=>{
   const [{total}]=await tx.select({total:sql<number>`count(*)::integer`}).from(c).where(where);
   const pageCount=Math.max(1,Math.ceil(total/query.pageSize)),page=Math.min(query.page,pageCount);
-  const rows=await tx.select({card:c,creator:schema.users.name}).from(c).leftJoin(schema.users,eq(schema.users.id,c.createdBy)).where(where).orderBy(desc(c.createdAt),desc(c.id)).limit(query.pageSize).offset((page-1)*query.pageSize);
+  const order=query.sort==="oldest"?asc(c.createdAt):query.sort==="card_id"?asc(c.cardId):query.sort==="designation"?asc(sql`lower(${c.designation})`):desc(c.createdAt);
+  const rows=await tx.select({card:c,creator:schema.users.name}).from(c).leftJoin(schema.users,eq(schema.users.id,c.createdBy)).where(where).orderBy(order,desc(c.id)).limit(query.pageSize).offset((page-1)*query.pageSize);
   return {items:rows.map(r=>dto(r.card,r.creator)),total,page,pageCount,pageSize:query.pageSize,geoIp:await geoIpStatus()};
  },{isolationLevel:"repeatable read",accessMode:"read only"});
 }

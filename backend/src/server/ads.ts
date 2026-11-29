@@ -1,3 +1,4 @@
+import {AD_DEFAULT_ROTATION_SECONDS,AD_MAX_IMPRESSION_GOAL,AD_MAX_ROTATION_SECONDS,AD_MIN_ROTATION_SECONDS} from '../../../shared/advertising-config';
 import {isContextualAdSlot} from '../../../shared/ad-targeting';
 import {HardDeletionInput} from './hard-deletion-input';
 import {consumeReauthentication} from './reauthentication';
@@ -12,7 +13,7 @@ import {db,schema} from "@/db/client";
 import {AD_SLOTS,adSlot,topicAdvertisingApproved} from "./ads-registry";
 import {audit} from "./audit";
 import {bad,conflict,forbidden,notFound} from "./http";
-import {adTrackingToken,campaignMetricTotals} from "./ad-measurement";
+import {adReportingPage,adTrackingToken,campaignMetricTotals} from "./ad-measurement";
 import {signValue} from "./crypto";
 import {lockRoleManagement} from "./role-management";
 import type {AuthUser} from "./session";
@@ -22,8 +23,8 @@ type Campaign=typeof schema.adCampaigns.$inferSelect;
 const text=(min:number,max:number)=>z.string().trim().min(min).max(max).refine(v=>!/[\x00-\x1f\x7f\u202a-\u202e\u2066-\u2069]/.test(v),"Use a single line without control characters.");
 const url=z.string().trim().max(2000).refine(v=>{if(!v)return true;try{const u=new URL(v);return u.protocol==='https:'&&!!u.hostname&&!u.username&&!u.password&&!/[\x00-\x20\x7f\\]/.test(v);}catch{return false;}},"Use a complete HTTPS destination without credentials.");
 const Slide=z.object({id:z.uuid(),desktopId:z.uuid(),mobileId:z.uuid().nullable(),alt:text(2,300),url:url.default(""),newTab:z.boolean().default(true)}).strict();
-const Placement=z.object({...TargetFields,id:z.uuid(),slotKey:z.string().max(80),startsAt:z.iso.datetime({offset:true}),endsAt:z.iso.datetime({offset:true}),slides:z.array(Slide).min(1).max(5)}).strict();
-const Fields=z.object({number:text(0,40).regex(/^[A-Za-z0-9_-]*$/,"Use letters, numbers, underscores or hyphens.").default(""),brand:text(2,160),name:text(2,160),notes:z.string().trim().max(5000).default(""),contactName:text(0,101).default(""),contactEmail:z.union([z.literal(""),z.email().max(254)]).default(""),enquiryId:z.uuid().nullable().default(null),placements:z.array(Placement).max(24).default([])}).strict();
+const Placement=z.object({...TargetFields,id:z.uuid(),slotKey:z.string().max(80),startsAt:z.iso.datetime({offset:true}),endsAt:z.iso.datetime({offset:true}),rotationSeconds:z.number().int().min(AD_MIN_ROTATION_SECONDS).max(AD_MAX_ROTATION_SECONDS).optional(),slides:z.array(Slide).min(1).max(5)}).strict();
+const Fields=z.object({number:text(0,40).regex(/^[A-Za-z0-9_-]*$/,"Use letters, numbers, underscores or hyphens.").default(""),brand:text(2,160),name:text(2,160),notes:z.string().trim().max(5000).default(""),contactName:text(0,101).default(""),contactEmail:z.union([z.literal(""),z.email().max(254)]).default(""),enquiryId:z.uuid().nullable().default(null),impressionGoal:z.number().int().positive().max(AD_MAX_IMPRESSION_GOAL).nullable().optional(),placements:z.array(Placement).max(24).default([])}).strict();
 export const CampaignCreate=Fields.extend({requestId:z.uuid()});
 export const CampaignUpdate=Fields.extend({version:z.number().int().positive()});
 export const CampaignAction=z.union([z.object({version:z.number().int().positive(),action:z.enum(["activate","pause","resume","archive","delete","restore"]),reason:text(3,500)}).strict(),HardDeletionInput]);
@@ -36,7 +37,7 @@ export function campaignPhase(row:Pick<Campaign,"state">,placements:{startsAt:Da
  return placements.some(p=>p.startsAt<=now&&p.endsAt>now)?"live":placements.some(p=>p.endsAt>now)?"scheduled":"ended";
 }
 const overlap=(a:{startsAt:string;endsAt:string},b:{startsAt:string;endsAt:string})=>new Date(a.startsAt)<new Date(b.endsAt)&&new Date(b.startsAt)<new Date(a.endsAt);
-const clean=(c:Campaign)=>({id:c.id,number:c.number,brand:c.brand,name:c.name,notes:c.notes,contactName:c.contactName,contactEmail:c.contactEmail,enquiryId:c.enquiryId,state:c.state,version:c.version,createdAt:c.createdAt,updatedAt:c.updatedAt});
+const clean=(c:Campaign)=>({id:c.id,number:c.number,brand:c.brand,name:c.name,notes:c.notes,contactName:c.contactName,contactEmail:c.contactEmail,enquiryId:c.enquiryId,impressionGoal:c.impressionGoal,state:c.state,version:c.version,createdAt:c.createdAt,updatedAt:c.updatedAt});
 export async function campaignDetail(id:string,tx:Pick<Tx,"select">=db){
  const [c]=await tx.select().from(schema.adCampaigns).where(eq(schema.adCampaigns.id,id));if(!c||c.purgedAt)throw notFound("Campaign not found.");
  const placements=await tx.select().from(schema.adPlacements).where(and(eq(schema.adPlacements.campaignId,id),isNull(schema.adPlacements.removedAt))).orderBy(asc(schema.adPlacements.startsAt),asc(schema.adPlacements.id));
@@ -81,7 +82,7 @@ async function validate(tx:Tx,input:z.infer<typeof Fields>,existing?:Campaign){
 }
 async function writePlacements(tx:Tx,id:string,placements:z.infer<typeof Placement>[]){
  const at=new Date();await tx.update(schema.adPlacements).set({removedAt:at,updatedAt:at}).where(and(eq(schema.adPlacements.campaignId,id),isNull(schema.adPlacements.removedAt)));
- for(const p of placements){const values={campaignId:id,slotKey:p.slotKey,topicScope:p.topicScope||'all',topicSlugs:p.topicSlugs||[],subtopicPaths:p.subtopicPaths||[],startsAt:new Date(p.startsAt),endsAt:new Date(p.endsAt),removedAt:null,updatedAt:at};await tx.insert(schema.adPlacements).values({id:p.id,...values}).onConflictDoUpdate({target:schema.adPlacements.id,set:values});
+ for(const p of placements){const values={campaignId:id,slotKey:p.slotKey,topicScope:p.topicScope||'all',topicSlugs:p.topicSlugs||[],subtopicPaths:p.subtopicPaths||[],startsAt:new Date(p.startsAt),endsAt:new Date(p.endsAt),rotationSeconds:p.rotationSeconds??AD_DEFAULT_ROTATION_SECONDS,removedAt:null,updatedAt:at};await tx.insert(schema.adPlacements).values({id:p.id,...values}).onConflictDoUpdate({target:schema.adPlacements.id,set:values});
   await tx.update(schema.adPlacementSlides).set({removedAt:at}).where(and(eq(schema.adPlacementSlides.placementId,p.id),isNull(schema.adPlacementSlides.removedAt)));
   for(let i=0;i<p.slides.length;i++){const {id:slideId,...s}=p.slides[i],values={...s,placementId:p.id,position:i+1,removedAt:null};await tx.insert(schema.adPlacementSlides).values({id:slideId,...values}).onConflictDoUpdate({target:schema.adPlacementSlides.id,set:values});}
  }
@@ -94,17 +95,23 @@ export async function saveCampaign(req:Request,actor:AuthUser,input:z.infer<type
   const requestHash=signValue("ad-campaign",JSON.stringify(input));let existing:Campaign|undefined;
   if(id){[existing]=await tx.select().from(schema.adCampaigns).where(eq(schema.adCampaigns.id,id)).for("update");if(!existing||existing.purgedAt)throw notFound();if(existing.deletedAt)throw conflict("Restore this campaign before editing.");if(existing.state==="archived")throw conflict("Archived campaigns cannot be edited.");if(!("version"in input)||existing.version!==input.version)throw conflict("This campaign changed. Reload before saving; keep your draft.");}
   else {id=(input as z.infer<typeof CampaignCreate>).requestId;const [prior]=await tx.select().from(schema.adCampaigns).where(eq(schema.adCampaigns.id,id));if(prior){if(prior.createdBy!==user.id||prior.requestHash!==requestHash)throw conflict("This creation request was already used. Start a new campaign.");return campaignDetail(id,tx);}}
-  if(input.enquiryId){if(!user.permissions.has("inbox.view"))throw forbidden("Inbox access is required to link an enquiry.");const [thread]=await tx.select().from(schema.inboxThreads).where(eq(schema.inboxThreads.id,input.enquiryId));if(!thread||thread.source!=="advertise"||thread.status==="spam")throw bad("Choose an available advertising enquiry.","enquiryId");}
+  if((existing?.enquiryId??null)!==input.enquiryId){
+   if(!user.permissions.has("inbox.view"))throw forbidden("Inbox access is required to change the linked enquiry.");
+   if(input.enquiryId){
+    const [thread]=await tx.select({source:schema.inboxThreads.source,status:schema.inboxThreads.status}).from(schema.inboxThreads).where(eq(schema.inboxThreads.id,input.enquiryId)).for("share");
+    if(!thread||thread.source!=="advertise"||thread.status==="spam")throw bad("Choose an available advertising enquiry.","enquiryId");
+   }
+  }
   const priorTargets=input.placements.length?await tx.select().from(schema.adPlacements).where(inArray(schema.adPlacements.id,input.placements.map(p=>p.id))):[],taxonomy=await taxonomySnapshot(tx);
-  input={...input,placements:input.placements.map(p=>{const old=priorTargets.find(v=>v.id===p.id);if(p.topicScope===undefined&&(p.topicSlugs!==undefined||p.subtopicPaths!==undefined))throw bad('Choose the targeting mode.','placements');return {...p,...canonicalAdTargets(taxonomy,p.topicScope===undefined&&old?old:p,true)};})};
+  input={...input,placements:input.placements.map(p=>{const old=priorTargets.find(v=>v.id===p.id);if(p.topicScope===undefined&&(p.topicSlugs!==undefined||p.subtopicPaths!==undefined))throw bad('Choose the targeting mode.','placements');return {...p,rotationSeconds:p.rotationSeconds??old?.rotationSeconds??AD_DEFAULT_ROTATION_SECONDS,...canonicalAdTargets(taxonomy,p.topicScope===undefined&&old?old:p,true)};})};
   await validate(tx,input,existing);if(existing?.state==="active")activeAllowed(input);
   let number=input.number||existing?.number,sequence:number|undefined;
   if(!number){const row=(await tx.execute<{n:string}>(sql`select nextval(pg_get_serial_sequence('ad_campaigns','sequence'))::text as n`)).rows[0];sequence=Number(row.n);number=`CMP-${new Intl.DateTimeFormat('en',{year:'numeric',timeZone:'Asia/Karachi'}).format(new Date())}-${String(sequence).padStart(4,'0')}`;}
-  const values={number,brand:input.brand,name:input.name,notes:input.notes,contactName:input.contactName,contactEmail:input.contactEmail,enquiryId:input.enquiryId,updatedBy:user.id,updatedAt:new Date()};
+  const values={number,brand:input.brand,name:input.name,notes:input.notes,contactName:input.contactName,contactEmail:input.contactEmail,enquiryId:input.enquiryId,impressionGoal:input.impressionGoal===undefined?existing?.impressionGoal??null:input.impressionGoal,updatedBy:user.id,updatedAt:new Date()};
   const before=existing?await campaignDetail(id,tx):null;
   if(existing)await tx.update(schema.adCampaigns).set({...values,version:existing.version+1}).where(eq(schema.adCampaigns.id,id));else await tx.insert(schema.adCampaigns).values({id,sequence,...values,createdBy:user.id,requestHash});
-  await writePlacements(tx,id,input.placements);await audit(req,user,existing?"ad.campaign_updated":"ad.campaign_created",{type:"ad_campaign",id},before?{number:before.number,title:before.name,brand:before.brand,state:before.state,version:before.version}:undefined,{number:values.number,title:values.name,brand:values.brand,version:existing?existing.version+1:1,placements:input.placements},tx);
-  const shape=(p:{topicScope?:'all'|'selected';topicSlugs?:string[];subtopicPaths?:string[];id:string;slotKey:string;startsAt:string|Date;endsAt:string|Date;slides:{id:string;desktopId:string;mobileId:string|null;alt:string;url:string;newTab:boolean}[]})=>({id:p.id,slotKey:p.slotKey,topicScope:p.topicScope||'all',topicSlugs:p.topicSlugs||[],subtopicPaths:p.subtopicPaths||[],startsAt:new Date(p.startsAt).toISOString(),endsAt:new Date(p.endsAt).toISOString(),slides:p.slides.map(s=>({id:s.id,desktopId:s.desktopId,mobileId:s.mobileId,alt:s.alt,url:s.url,newTab:s.newTab}))});
+  await writePlacements(tx,id,input.placements);await audit(req,user,existing?"ad.campaign_updated":"ad.campaign_created",{type:"ad_campaign",id},before?{number:before.number,title:before.name,brand:before.brand,impressionGoal:before.impressionGoal,state:before.state,version:before.version}:undefined,{number:values.number,title:values.name,brand:values.brand,impressionGoal:values.impressionGoal,version:existing?existing.version+1:1,placements:input.placements},tx);
+  const shape=(p:{topicScope?:'all'|'selected';topicSlugs?:string[];subtopicPaths?:string[];id:string;slotKey:string;startsAt:string|Date;endsAt:string|Date;rotationSeconds?:number;slides:{id:string;desktopId:string;mobileId:string|null;alt:string;url:string;newTab:boolean}[]})=>({id:p.id,slotKey:p.slotKey,topicScope:p.topicScope||'all',topicSlugs:p.topicSlugs||[],subtopicPaths:p.subtopicPaths||[],startsAt:new Date(p.startsAt).toISOString(),endsAt:new Date(p.endsAt).toISOString(),rotationSeconds:p.rotationSeconds??AD_DEFAULT_ROTATION_SECONDS,slides:p.slides.map(s=>({id:s.id,desktopId:s.desktopId,mobileId:s.mobileId,alt:s.alt,url:s.url,newTab:s.newTab}))});
   for(const old of before?.placements||[])if(!input.placements.some(p=>p.id===old.id))await audit(req,user,"ad.placement_removed",{type:"ad_placement",id:old.id},shape(old),{campaignId:id},tx);
   for(const p of input.placements){const old=before?.placements.find(t=>t.id===p.id);if(!old||JSON.stringify(shape(old))!==JSON.stringify(shape(p)))await audit(req,user,old?"ad.placement_updated":"ad.placement_added",{type:"ad_placement",id:p.id},old?shape(old):undefined,{campaignId:id,...shape(p)},tx);}
   return campaignDetail(id,tx);
@@ -124,7 +131,7 @@ export async function actOnCampaign(req:Request,actor:AuthUser,id:string,input:z
    await audit(req,user,'ad.campaign_hard_deleted',{type:'ad_campaign',id},{number:row.number,title:row.name,ownerId:row.createdBy,state:row.state,version:row.version},{permanent:true,reason:input.reason},tx);
    const placements=await tx.select({id:schema.adPlacements.id}).from(schema.adPlacements).where(eq(schema.adPlacements.campaignId,id)),ids=placements.map(p=>p.id),slides=ids.length?await tx.select().from(schema.adPlacementSlides).where(inArray(schema.adPlacementSlides.placementId,ids)):[],creativeIds=[...new Set(slides.flatMap(s=>[s.desktopId,s.mobileId].filter((v):v is string=>!!v)))];
    if(ids.length)await tx.delete(schema.adPlacementSlides).where(inArray(schema.adPlacementSlides.placementId,ids));await tx.delete(schema.adPlacements).where(eq(schema.adPlacements.campaignId,id));
-   await tx.update(schema.adCampaigns).set({brand:'Removed campaign',name:'Removed campaign',notes:'',contactName:'',contactEmail:'',enquiryId:null,requestHash:'removed',createdBy:null,updatedBy:null,deletedBy:null,deletedFromState:null,purgedAt:now,version:row.version+1,updatedAt:now}).where(eq(schema.adCampaigns.id,id));
+   await tx.update(schema.adCampaigns).set({brand:'Removed campaign',name:'Removed campaign',notes:'',contactName:'',contactEmail:'',enquiryId:null,impressionGoal:null,requestHash:'removed',createdBy:null,updatedBy:null,deletedBy:null,deletedFromState:null,purgedAt:now,version:row.version+1,updatedAt:now}).where(eq(schema.adCampaigns.id,id));
    const marked=await markSelectedAdCreatives(tx,creativeIds);return {permanent:true as const,id,creativeIds:marked};
   }
   if(input.action==='delete'){
@@ -156,6 +163,18 @@ export async function campaignFromEnquiry(actor:AuthUser,id:string){
  return {enquiryId:t.id,brand:String(t.fields.company||""),contactName:t.name,contactEmail:t.email,notes:String(t.fields.message||""),name:"",number:"",placements:[]};
 }
 
+export const CampaignEnquiryQuery = z.string().trim().max(120);
+export async function campaignEnquiries(actor:AuthUser, query:string){
+ if(!actor.permissions.has('ads.view')||!actor.permissions.has('ads.manage')||!actor.permissions.has('inbox.view'))throw forbidden();
+ const thread=schema.inboxThreads;
+ const code=(number:number)=>'MSG-'+String(number).padStart(6,'0');
+ const match=query?sql`position(lower(${query}) in lower(${thread.subject} || ' MSG-' || lpad(${thread.number}::text,6,'0'))) > 0`:undefined;
+ const rows=await db.select({id:thread.id,number:thread.number,subject:thread.subject}).from(thread)
+  .where(and(eq(thread.source,'advertise'),ne(thread.status,'spam'),match))
+  .orderBy(desc(thread.createdAt),desc(thread.id)).limit(30);
+ return rows.map(row=>({id:row.id,code:code(row.number),subject:row.subject}));
+}
+
 /** Public projection deliberately excludes campaign identity, contacts, notes and private storage. */
 export async function liveAdvertising(slotKey:string,req?:Request){
  const slot=adSlot(slotKey);if(!slot)throw bad("Choose a valid advertising slot.","slotKey");
@@ -164,10 +183,11 @@ export async function liveAdvertising(slotKey:string,req?:Request){
  const params=req?new URL(req.url).searchParams:new URLSearchParams(),match=isContextualAdSlot(slotKey)?publicAdTargetMatch(await taxonomySnapshot(),params.get('topic')||'',params.get('subtopic')||''):null;
  if(slotKey==='topic_banner'&&!match)return {placement:null,asOf:new Date(),nextChangeAt:null};
  const target=isContextualAdSlot(slotKey)?and(match||eq(p.topicScope,'all'),topicAdvertisingApproved('selected')?undefined:eq(p.topicScope,'all')):undefined;
- const [placement]=await db.select({id:p.id,endsAt:p.endsAt}).from(p).innerJoin(c,eq(p.campaignId,c.id)).innerJoin(a,eq(p.slotKey,a.key)).where(and(eq(p.slotKey,slotKey),isNull(p.removedAt),isNull(c.deletedAt),isNull(c.purgedAt),target,eq(c.state,"active"),eq(a.active,true),sql`${p.startsAt}<=now()`,sql`${p.endsAt}>now()`)).limit(1);
+ const [placement]=await db.select({id:p.id,endsAt:p.endsAt,rotationSeconds:p.rotationSeconds}).from(p).innerJoin(c,eq(p.campaignId,c.id)).innerJoin(a,eq(p.slotKey,a.key)).where(and(eq(p.slotKey,slotKey),isNull(p.removedAt),isNull(c.deletedAt),isNull(c.purgedAt),target,eq(c.state,"active"),eq(a.active,true),sql`${p.startsAt}<=now()`,sql`${p.endsAt}>now()`)).limit(1);
  if(!placement){const [next]=await db.select({startsAt:p.startsAt}).from(p).innerJoin(c,eq(p.campaignId,c.id)).innerJoin(a,eq(p.slotKey,a.key)).where(and(eq(p.slotKey,slotKey),isNull(p.removedAt),isNull(c.deletedAt),isNull(c.purgedAt),target,eq(c.state,"active"),eq(a.active,true),sql`${p.startsAt}>now()`)).orderBy(asc(p.startsAt)).limit(1);return {placement:null,asOf:new Date(),nextChangeAt:next?.startsAt||null};}
  const slides=await db.select({id:schema.adPlacementSlides.id,desktopId:schema.adPlacementSlides.desktopId,mobileId:schema.adPlacementSlides.mobileId,alt:schema.adPlacementSlides.alt,url:schema.adPlacementSlides.url,newTab:schema.adPlacementSlides.newTab,desktopAnimated:sql<boolean>`(select frames>1 from ad_creatives where id=${schema.adPlacementSlides.desktopId})`,mobileAnimated:sql<boolean>`coalesce((select frames>1 from ad_creatives where id=${schema.adPlacementSlides.mobileId}),false)`}).from(schema.adPlacementSlides).where(and(eq(schema.adPlacementSlides.placementId,placement.id),isNull(schema.adPlacementSlides.removedAt))).orderBy(asc(schema.adPlacementSlides.position));
- return {asOf:new Date(),nextChangeAt:placement.endsAt,placement:{id:placement.id,slotKey,endsAt:placement.endsAt,desktopSize:slot.desktopSize,mobileSize:slot.mobileSize,slides:slides.map(s=>({...s,trackingToken:req?adTrackingToken(req,placement.id,s.id):undefined,desktopUrl:`/api/v1/ads/creatives/${s.desktopId}`,mobileUrl:s.mobileId?`/api/v1/ads/creatives/${s.mobileId}`:null}))}};
+ const page=req?await adReportingPage(req,slotKey).catch(()=>undefined):undefined;
+ return {asOf:new Date(),nextChangeAt:placement.endsAt,placement:{id:placement.id,slotKey,endsAt:placement.endsAt,rotationSeconds:placement.rotationSeconds,desktopSize:slot.desktopSize,mobileSize:slot.mobileSize,slides:slides.map(s=>({...s,trackingToken:req?adTrackingToken(req,placement.id,s.id,page):undefined,desktopUrl:`/api/v1/ads/creatives/${s.desktopId}`,mobileUrl:s.mobileId?`/api/v1/ads/creatives/${s.mobileId}`:null}))}};
 }
 
 export const AvailabilityQuery=z.object({topicScope:z.enum(['all','selected']).default('all'),topicSlugs:z.string().max(8000).default(''),subtopicPaths:z.string().max(16000).default(''),slotKey:z.string().max(80),startsAt:z.iso.datetime({offset:true}),endsAt:z.iso.datetime({offset:true}),excludeCampaign:z.uuid().optional()}).refine(v=>new Date(v.endsAt)>new Date(v.startsAt),{message:"End time must be after start time."});

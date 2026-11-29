@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "environment": "isolated-local with separate read-only staging inventory",
+  "observedAt": "2026-11-29T20:58:08.147Z",
+  "freshUntil": "2026-11-30T20:58:08.147Z",
+  "authority": "Actual guarded API tests and isolated native Chrome scenarios summarized in the 30 November QA work",
+  "cases": [
+    {
+      "id": "admin_account_bulk",
+      "checks": 43,
+      "test": "tests/platform-admin-identity-qa-api.mts",
+      "scope": "Guarded account roles and recoverable removal, protected password recovery and invitation revocation. Mixed stale selections leave all selected accounts unchanged."
+    },
+    {
+      "id": "featured_order",
+      "checks": 115,
+      "test": "tests/platform-featured-api.mts",
+      "scope": "Authorized reorder, concurrent schedule and version conflict denial, public slot order and preserved archived articles."
+    },
+    {
+      "id": "newsroom_archive",
+      "checks": 119,
+      "test": "tests/platform-november-newsroom-api.mts",
+      "scope": "Archive and return to feed, retained public links, history tab, Global Watch exclusion and version/permission checks."
+    },
+    {
+      "id": "editorial_bulk",
+      "checks": 139,
+      "test": "tests/platform-content-bulk-api.mts",
+      "scope": "Atomic editor assignment and availability actions with current permissions, rank, conflicts and preserved original records."
+    },
+    {
+      "id": "editorial_listing",
+      "checks": 160,
+      "test": "tests/platform-content-listings-api.mts",
+      "scope": "Editorial references, visible-column exports and contributor listings."
+    },
+    {
+      "id": "report_authoring",
+      "checks": 174,
+      "test": "tests/platform-november-authoring-api.mts",
+      "scope": "Contributor media caption validation, optional credit and independent article and report publication."
+    },
+    {
+      "id": "ads_scope",
+      "checks": 88,
+      "test": "tests/platform-advertising-api.mts",
+      "scope": "Isolated browser/API scenario with rotation timing, viewable goals and schedule pacing, actual consented counts, campaign enquiry linkage and PDF/CSV."
+    },
+    {
+      "id": "taxonomy_cms",
+      "checks": 75,
+      "test": "tests/platform-tags-api.mts",
+      "scope": "Isolated browser/API scenarios cover reviewed tag merges, data preservation, CMS catalogue scope and protected unpublish at 1440 and 375 px."
+    },
+    {
+      "id": "archive_corpus",
+      "articles": 421,
+      "images": 372,
+      "missingDescriptionsOnPreviousStage": 65,
+      "test": "tests/platform-november-archive-corpus.mts",
+      "scope": "Read-only staging inventory and local loader replay with exact image bytes, including legacy metadata without checksums. This does not verify the new code on staging."
+    },
+    {
+      "id": "admin_staff_exports",
+      "checks": 94,
+      "test": "tests/platform-november-exports-api.mts",
+      "scope": "Real local workbook preparation and protected delivery, human activity and country labels, authorized worksheet contents and two viewport downloads with Pakistan-local dates."
+    },
+    {
+      "id": "fresh_database_release_boundaries",
+      "checks": 316,
+      "test": "tests/platform-ci.mts",
+      "scope": "Optimized loopback API and website with disposable PostgreSQL. Verifies exact 82-capability inventory and all five named additions, 96 migrations with a no-op second run, public rendering and denied entry points."
+    },
+    {
+      "id": "workspace_public_media_regression",
+      "checks": 2,
+      "test": "tests/ui-workflows.test.ts",
+      "scope": "Cross-application media URL checks and homepage deduplication run in the existing workspace CI suite. Four frontend-rendering assertions still run independently."
+    }
+  ],
+  "stagingAcceptance": "pending",
+  "productionAcceptance": "unchanged"
+}

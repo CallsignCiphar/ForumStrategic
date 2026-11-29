@@ -1,10 +1,13 @@
-import type { SearchOverlay } from "../backend/contracts/src/index.ts";
+import type { ArticleSummary, SearchOverlay } from "../backend/contracts/src/index.ts";
 import { searchRows, searchResultsHref } from "../frontend/src/lib/source-search.ts";
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { flushChanges, localDateTime, type QueueRefs } from '../cms/src/lib/save-queue';
 import {isPsfPublicationAddress} from '../backend/src/server/inbox-publication-url';
 import { safeReturnTo } from '../portal/src/lib/navigation';
+import { homeComposition } from '../backend/src/server/home-composition';
+import { apiUrl } from '../backend/src/lib/site';
+import { publicImageSource } from '../shared/image-sources';
 const refs = (patch = { title: 'First' }): QueueRefs<{title:string}> => ({ pending:{current:patch}, inflight:{current:null}, blocked:{current:null} });
 test('failed save rejects publication gate and retains the newest edit for retry', async () => {
  const r=refs(); let published=false;
@@ -233,4 +236,32 @@ test("the source footer keeps scope and query on an existing results route", () 
   assert.equal(searchResultsHref("defence & diplomacy", "articles"), "/search?q=defence+%26+diplomacy&kind=article");
   assert.equal(searchResultsHref("defence", "all"), "/search?q=defence");
   assert.equal(searchResultsHref("air", "gallery"), "/gallery?q=air");
+});
+
+test('staging public assets use the PSF site with bounded archive source validation', () => {
+  const site = process.env.SITE_URL, api = process.env.API_PUBLIC_URL;
+  process.env.SITE_URL = 'https://staging.forumstrategic.com';
+  process.env.API_PUBLIC_URL = 'https://psf-api-test.103.73.102.156.sslip.io';
+  try {
+    const image = '/media/posts/2026-11-01__example/featured.jpg';
+    const link = apiUrl(image);
+    assert.equal(link, 'https://staging.forumstrategic.com/api' + image);
+    assert.deepEqual(publicImageSource(link), {path: image});
+    assert.equal(publicImageSource('https://external.invalid/api' + image), null);
+    assert.equal(publicImageSource('https://staging.forumstrategic.com/api/media/anything/else'), null);
+    assert.equal(apiUrl('/media/pdf/example'), 'https://staging.forumstrategic.com/api/media/pdf/example');
+    assert.equal(apiUrl('/v1/health'), process.env.API_PUBLIC_URL + '/v1/health');
+  } finally {
+    if (site === undefined) delete process.env.SITE_URL;
+    else process.env.SITE_URL = site;
+    if (api === undefined) delete process.env.API_PUBLIC_URL;
+    else process.env.API_PUBLIC_URL = api;
+  }
+});
+
+test('the home edition does not repeat an archived headline already in the featured slots', () => {
+  const story = {slug: 'older', title: 'The Story of the Blown Up Generation', publishedAt: '2023-12-31',
+    topic: {slug: 'history'}, provenance: {source: 'pakstrategic-archive'}} as ArticleSummary;
+  const featured = {...story, slug: 'newer', publishedAt: '2024-05-30'};
+  assert.deepEqual(homeComposition([story, featured], [], {home_hero_lead: [featured]}).justPublished, []);
 });

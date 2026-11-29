@@ -1,0 +1,100 @@
+.workspace-user-menu[data-anchored] {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  width: min(304px, calc(100vw - 24px));
+  padding: 16px;
+}
+
+@media (max-width: 767px) {
+  .user-directory-wrap {
+    overflow: visible;
+    border: 0;
+  }
+
+  .user-directory-wrap .user-accounts-table { min-width: 0; }
+
+  .user-accounts-table,
+  .user-accounts-table thead,
+  .user-accounts-table tbody {
+    display: block;
+    width: 100%;
+  }
+
+  .user-accounts-table thead tr {
+    display: flex;
+  }
+
+  .user-accounts-table thead th:not(.table-select-cell) {
+    display: none;
+  }
+
+  .user-accounts-table thead .table-select-cell {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 0;
+  }
+
+  .user-accounts-table thead .table-select-cell::after {
+    content: "Select all on this page";
+    font-size: .875rem;
+  }
+
+  .user-accounts-table tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--paper);
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+
+  .user-accounts-table tbody td,
+  .user-accounts-table tbody td[data-column] {
+    grid-column: 1 / -1;
+    min-width: 0;
+    max-width: none;
+    padding: 4px 0;
+    border: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .user-accounts-table :is(th, td):first-child {
+    position: static;
+    box-shadow: none;
+    background: transparent;
+  }
+
+  .user-accounts-table tbody .table-select-cell {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .user-accounts-table tbody td[data-column="user"] {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .user-accounts-table tbody td[data-column="action"] {
+    justify-self: end;
+  }
+
+  .user-accounts-table td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--ink-500);
+    font-size: .75rem;
+    font-weight: 600;
+    margin-bottom: 3px;
+  }
+
+  .user-directory-identity > div,
+  .user-directory-identity small {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}

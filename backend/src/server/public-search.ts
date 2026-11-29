@@ -51,6 +51,7 @@ export async function publicSearch(p:URLSearchParams,options:{includeNewsroom?:b
   if(q.to!==null)conditions.push(sql`m.published_at<${new Date(q.to)}`);
   const reads=q.sort==='most-read'?sql`coalesce((select sum(reads) from item_read_counts where item_id=d.content_id),0)`:sql`0`;
   const sorting=q.sort==='most-read'?sql`reads desc,` : q.sort==='relevance'&&query?sql`score desc,`:sql``;
+  const dateOrder=q.sort==='oldest'?sql`published_at asc nulls last`:sql`published_at desc nulls last`;
   const result=await executeSearch<{data:PublicBrowseFeed&{topicKeys:{topic:string;subtopic:string}[]}}>(sql`
    with matches as materialized(
     select d.key,d.kind,d.published_at,d.label,d.topic,d.subtopic,d.category_id,d.category_parent_id,d.authors,d.institutions,d.countries,d.tags,${score} as score,${reads} as reads
@@ -58,7 +59,7 @@ export async function publicSearch(p:URLSearchParams,options:{includeNewsroom?:b
    ), filtered as materialized(select * from matches m where ${sql.join(conditions,sql` and `)}),
    stats as(select count(*) as total,greatest(1,ceil(count(*)::numeric/${size}))::int as pages from filtered),
    page as(select least(${requestedPage},pages)::int as value from stats),
-   chosen as(select key,row_number() over(order by ${sorting} published_at desc,key) as position from filtered order by ${sorting} published_at desc,key limit ${size} offset (select (value-1)*${size} from page))
+   chosen as(select key,row_number() over(order by ${sorting} ${dateOrder},key) as position from filtered order by ${sorting} ${dateOrder},key limit ${size} offset (select (value-1)*${size} from page))
    select json_build_object(
     'items',coalesce((select json_agg(d.payload order by c.position) from chosen c join public_search_documents d using(key)),'[]'::json),
     'total',(select total from stats),'page',(select value from page),'pageCount',(select pages from stats),'pageSize',${size}::int,
@@ -74,7 +75,7 @@ export async function publicSearch(p:URLSearchParams,options:{includeNewsroom?:b
   if(!await indexStillCurrent())continue;
   const {topicKeys,...data}=result.rows[0].data;
   data.facets.topics=q.taxonomy.topics().filter(t=>topicKeys.some(k=>k.topic===t.slug)).map(t=>({...t,subtopics:t.subtopics.filter(s=>topicKeys.some(k=>k.topic===t.slug&&k.subtopic===s.slug))}));
-  return {...data,query,terms,sort:q.sort==='most-read'?'most-read':q.sort==='relevance'&&query?'relevance':'newest',...expandedTerms.length?{expandedTerms}:{}};
+  return {...data,query,terms,sort:q.sort==='most-read'||q.sort==='oldest'?q.sort:q.sort==='relevance'&&query?'relevance':'newest',...expandedTerms.length?{expandedTerms}:{}};
  }
  throw new HttpError(503,'search_updating','Search is updating. Please try again shortly.');
 }

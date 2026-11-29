@@ -72,7 +72,10 @@ export default async function NewsroomPostPage({params}: Props) {
             sizes="(max-width: 767px) 100vw, 768px" preload className="w-full aspect-video object-cover rounded-3xl" />
           {post.image.credit && <figcaption className="mt-2 text-[13px] text-ink-500">{post.image.credit}</figcaption>}
         </figure>}
-        <div className="prose newsroom-post-body mt-8" dangerouslySetInnerHTML={{__html: post.summary}} />
+        <div className="prose newsroom-post-body mt-8">
+          <div dangerouslySetInnerHTML={{__html: post.summary}} />
+          {post.body && <p className="whitespace-pre-wrap break-words">{post.body}</p>}
+        </div>
         {post.sourceUrl && <p className="mt-6 text-sm text-ink-600">Source: <a className="text-brand-700 underline underline-offset-4" href={post.sourceUrl} target="_blank" rel="noopener noreferrer">{post.sourceLabel || "Original statement"}</a></p>}
         <div className="mt-8 card p-5 flex flex-wrap items-center gap-4">
           <span className="size-14 rounded-2xl overflow-hidden shrink-0"><Cover seed={12} kind="grid" dark className="size-full" /></span>

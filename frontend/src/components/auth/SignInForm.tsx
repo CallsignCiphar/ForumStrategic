@@ -9,7 +9,7 @@ import { PasswordField } from "./PasswordField";
 import { AuthTitle, IconBadge } from "./AuthPresentation";
 import { btn } from "@/components/ui";
 
-export function SignInForm({ next }: { next: string | null }) {
+export function SignInForm({ next, accountReady=false, accountDeactivated=false }: { next: string | null; accountReady?:boolean; accountDeactivated?:boolean }) {
   const feedback = useRef<HTMLParagraphElement>(null), email = useRef<HTMLInputElement>(null), codeInput = useRef<HTMLInputElement>(null), exportToken = useRef<string|null>(null);
   const [attempt, setAttempt] = useState(0), [needsChallenge, setNeedsChallenge] = useState(false);
   const [error, setError] = useState(""), [errorField, setErrorField] = useState<string>(), [errorCode,setErrorCode]=useState("");
@@ -49,11 +49,20 @@ export function SignInForm({ next }: { next: string | null }) {
         if (err instanceof AccountError && err.code === "challenge_required") setNeedsChallenge(true);
         if (err instanceof AccountError && err.code === "locked") setLocked(true);
         if (err instanceof AccountError && err.code === "mfa_required") { setMfa(true); setLocked(false); }
-        else { setError(err instanceof AccountError&&err.code==="challenge_required"&&challengeUnavailable?"Verification is temporarily unavailable. Please try again later.":err instanceof AccountError&&err.code==="locked"?"Sign-in is temporarily locked.":(err as Error).message); setErrorField(err instanceof AccountError ? err.field : undefined); setErrorCode(err instanceof AccountError ? err.code : ""); }
+        else {
+          const reason=err instanceof AccountError?err.code:"";
+          const message=reason==="challenge_required"&&challengeUnavailable?"Verification is temporarily unavailable. Please try again later."
+            :reason==="locked"?"Sign-in is temporarily locked."
+            :reason==="mfa_invalid"&&recovery?"That recovery code didn’t work. Enter an unused recovery code."
+            :(err as Error).message;
+          setError(message); setErrorField(err instanceof AccountError ? err.field : undefined); setErrorCode(reason);
+        }
         setBusy(false);
       }
     }}>
-      {error && <p id="sign-in-error" ref={feedback} tabIndex={-1} className="source-credential-alert" data-locked={locked || undefined} role="alert">{locked ? <Lock className="size-5 shrink-0" aria-hidden /> : <AlertCircle className="size-5 shrink-0" aria-hidden />}<span>{error}{errorCode==="unauthorized"&&<small className="auth-invitation-help">If you were invited to PSF, use the invitation link in your email to finish setting up your account.</small>}{["suspended","banned"].includes(errorCode)&&<Link className="auth-feedback-action" href="/contact">Contact PSF</Link>}</span></p>}
+      {!error&&!needsCode&&accountDeactivated&&<p className="auth-success" role="status">Your account is deactivated. <Link href="/contact" className="text-link">Contact PSF</Link> to request reactivation.</p>}
+      {!error&&!needsCode&&!accountDeactivated&&accountReady&&<p className="auth-success" role="status">Account setup is complete. Sign in to continue.</p>}
+      {error && <p id="sign-in-error" ref={feedback} tabIndex={-1} className="source-credential-alert" data-locked={locked || undefined} role="alert">{locked ? <Lock className="size-5 shrink-0" aria-hidden /> : <AlertCircle className="size-5 shrink-0" aria-hidden />}<span>{error}{errorCode==="unauthorized"&&<small className="auth-invitation-help">If you were invited to PSF, use the invitation link in your email to finish setting up your account.</small>}{["suspended","banned"].includes(errorCode)&&<> <Link className="auth-feedback-action" href="/contact">Contact PSF</Link></>}</span></p>}
       <div className="auth-credentials" hidden={mfa}>
         <label>Email<input ref={email} type="email" name="email" autoComplete="username" maxLength={254} aria-invalid={errorCode === "unauthorized" || errorField === "email" || undefined} aria-describedby={errorCode === "unauthorized" || errorField === "email" ? "sign-in-error" : undefined} required/></label>
         <PasswordField source />

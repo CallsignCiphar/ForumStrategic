@@ -7,10 +7,11 @@ import { db,schema } from "@/db/client";
 import { accessFor } from "./access";
 import { accountIsAvailable } from "./account-state";
 import { type AccountTransaction,lockAccount } from "./account-security";
+import { queueAccountLink } from "./accounts";
 import {verifyPassword} from "./password";
 import {verifyFreshTotp} from "./fresh-totp";
 import { targetUser } from "./guard";
-import { bad,clientIp,conflict } from "./http";
+import { bad,clientIp,conflict,HttpError } from "./http";
 import { deliverQueuedEmail,mailConfigured } from "./mail";
 import { ProfileInput,profileView,saveProfile } from "./profile-management";
 import { lockRoleManagement } from "./role-management";
@@ -60,17 +61,43 @@ export const securityRevision=(u:typeof schema.users.$inferSelect)=>createHash("
 export async function securityPreview(actor:AuthUser,id:string){
  const {user}=await targetUser(actor,id);
  const [count]=await db.select({n:sql<number>`count(*)::int`}).from(schema.sessions).where(and(eq(schema.sessions.userId,id),isNull(schema.sessions.revokedAt),gt(schema.sessions.expiresAt,new Date()),gt(schema.sessions.idleExpiresAt,new Date())));
- return {token:securityRevision(user),enabled:user.mfaEnabled,resetRequired:user.mfaResetRequired,canReset:accountIsAvailable(user)&&user.mfaEnabled,sessions:count.n,mailConfigured:mailConfigured()};
+ return {token:securityRevision(user),enabled:user.mfaEnabled,resetRequired:user.mfaResetRequired,canReset:accountIsAvailable(user)&&user.mfaEnabled,canSendPasswordReset:accountIsAvailable(user)&&!!user.emailVerifiedAt&&user.passwordHash.startsWith('$argon2'),sessions:count.n,mailConfigured:mailConfigured()};
 }
 export const ResetMfaInput=z.object({token:z.string().regex(/^[a-f0-9]{64}$/),email:z.string().trim().toLowerCase().max(254),reason:z.string().trim().min(10).max(1000),password:z.string().min(1).max(128),code:z.string().trim().regex(/^\d{6}$/)}).strict();
+async function requireFreshSecurityProof(tx:AccountTransaction,current:AuthUser,input:{password:string;code:string}){
+ const authorizer=await lockAccount(tx,current);
+ if(!authorizer.mfaEnabled||!authorizer.mfaSecret||!await verifyPassword(authorizer.passwordHash,input.password)||!await verifyFreshTotp(authorizer.id,authorizer.mfaSecret,input.code,tx)){
+  throw bad("Check your own password and enter a fresh code from your authenticator. Wait for the next code if you just signed in.","code");
+ }
+}
+
+export async function sendManagedPasswordReset(req:Request,actor:AuthUser,id:string,input:z.infer<typeof ResetMfaInput>){
+ const mailId=await db.transaction(async tx=>{
+  const {current,user}=await managed(tx,actor,id);
+  if(!mailConfigured())throw new HttpError(503,'email_unavailable','Password reset email is currently unavailable.');
+  if(input.token!==securityRevision(user))throw conflict("Account security changed. Reload this review before trying again.");
+  if(!accountIsAvailable(user)||!user.emailVerifiedAt||!user.passwordHash.startsWith('$argon2'))throw conflict('Only an active account with a verified email and an existing password can receive a password reset.');
+  if(input.email!==user.email.toLowerCase())throw bad("Enter this account’s email address to confirm.","email");
+  const [existing]=await tx.select({id:schema.authTokens.id}).from(schema.authTokens).where(and(
+   eq(schema.authTokens.userId,id),eq(schema.authTokens.kind,'reset_password'),isNull(schema.authTokens.usedAt),gt(schema.authTokens.expiresAt,new Date())
+  )).limit(1);
+  if(existing)throw conflict('A current password reset link has already been issued to this account.');
+  await requireFreshSecurityProof(tx,current,input);
+  const queued=await queueAccountLink(tx,user,'reset_password');
+  await appendAudit(req,{actorId:current.id,actorEmail:current.email,action:'user.password_reset_queued',targetType:'user',targetId:id,after:{reason:input.reason},ip:clientIp(req)},tx);
+  return queued;
+ });
+ await deliverQueuedEmail(mailId);
+ return {ok:true,queued:true};
+}
+
 export async function resetManagedMfa(req:Request,actor:AuthUser,id:string,input:z.infer<typeof ResetMfaInput>){
  const mailId=await db.transaction(async tx=>{
   const {current,user}=await managed(tx,actor,id);
   if(input.token!==securityRevision(user))throw conflict("Account security changed. Reload this review before trying again.");
   if(!accountIsAvailable(user)||!user.mfaEnabled)throw conflict("Only an active account with two-factor authentication can be reset.");
   if(input.email!==user.email.toLowerCase())throw bad("Enter this account’s email address to confirm.","email");
-  const authorizer=await lockAccount(tx,current);
-  if(!authorizer.mfaEnabled||!authorizer.mfaSecret||!await verifyPassword(authorizer.passwordHash,input.password)||!await verifyFreshTotp(authorizer.id,authorizer.mfaSecret,input.code,tx))throw bad("Check your own password and enter a fresh code from your authenticator. Wait for the next code if you just signed in.","code");
+  await requireFreshSecurityProof(tx,current,input);
   const now=new Date();
   await tx.update(schema.users).set({mfaEnabled:false,mfaSecret:null,mfaRecoveryReceiptHash:null,mfaResetRequired:true,updatedAt:now}).where(eq(schema.users.id,id));
   await tx.update(schema.trustedDevices).set({revokedAt:now}).where(eq(schema.trustedDevices.userId,id));

@@ -631,6 +631,48 @@
       "when": 1793825466745,
       "tag": "0089_application_attachment_control",
       "breakpoints": true
+    },
+    {
+      "idx": 90,
+      "version": "7",
+      "when": 1795983694520,
+      "tag": "0090_editorial_system_role",
+      "breakpoints": true
+    },
+    {
+      "idx": 91,
+      "version": "7",
+      "when": 1795983895562,
+      "tag": "0091_active_seeded_research_categories",
+      "breakpoints": true
+    },
+    {
+      "idx": 92,
+      "version": "7",
+      "when": 1795983981304,
+      "tag": "0092_newsroom_announcements",
+      "breakpoints": true
+    },
+    {
+      "idx": 93,
+      "version": "7",
+      "when": 1795984515839,
+      "tag": "0093_newsroom_body",
+      "breakpoints": true
+    },
+    {
+      "idx": 94,
+      "version": "7",
+      "when": 1795985325774,
+      "tag": "0094_ad_rotation_and_goals",
+      "breakpoints": true
+    },
+    {
+      "idx": 95,
+      "version": "7",
+      "when": 1795985459262,
+      "tag": "0095_newsroom_archive",
+      "breakpoints": true
     }
   ]
 }

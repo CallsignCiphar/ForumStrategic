@@ -28,6 +28,7 @@ try{
  let result=await get({q:marker});equal(result.total,5);equal(new Set(result.items.map((i:any)=>i.kind)).size,4);equal(result.query,marker);equal(result.sort,'relevance');
  for(const secret of [hidden.slug,scheduled.slug,future.slug,'PRIVATESEARCHPERSON'])ok(!JSON.stringify(result).includes(secret));
  equal(slugs(await get({q:marker+' hierarchy'})),[title.slug,body.slug]);equal(slugs(await get({q:marker+' hierarchy',sort:'newest'})),[body.slug,title.slug]);equal(slugs(await get({q:marker+' ecole'})),[paper.slug]);equal(slugs(await get({q:marker+' پاکستان'})),[paper.slug]);equal((await get({q:marker+' impossibleterm'})).total,0);
+ const oldest=await get({q:marker+' hierarchy',sort:'oldest'});equal(oldest.sort,'oldest');equal(slugs(oldest),[title.slug,body.slug]);
  equal(slugs(await get({q:marker+' hierachy'})),[title.slug,body.slug]);ok((await get({q:marker+' hierachy'})).expandedTerms.includes('hierarchy'));
  equal(slugs(await get({q:marker+' hierar'})),[title.slug,body.slug]);equal((await get({q:marker+' \' | ! :* <script>'})).total,0);
  equal((await get({q:'unfindabletoken'+marker})).facets.authors,[]);equal((await get({q:marker,kind:'report'})).facets.kinds.sort(),['article','newsroom','report','research']);
@@ -36,6 +37,7 @@ try{
  const writer=await get({mode:'overlay',q:'Search Public Writer'});ok(writer.groups.some((g:any)=>g.kind==='author'&&g.items.some((a:any)=>a.title==='Search Public Writer')));
  const topic=await get({mode:'overlay',q:'Defence'});ok(topic.groups.some((g:any)=>g.kind==='topic'&&g.items.some((a:any)=>a.href==='/topics/defence')));
  await db.query("insert into item_read_counts(item_id,item_kind,reads) values($1,'article',99)",[body.id]);equal(slugs(await get({q:marker,sort:'most-read'}))[0],body.slug);
+ equal((await (await fetch('http://localhost:4000/v1/articles/'+body.slug)).json()).readCount,99);
 
  equal((await get({q:marker,author:'search coauthor'})).total,4);ok(result.facets.authors.includes('Search Coauthor'));ok(result.facets.authors.includes('PSF Newsroom'));
  equal((await get({q:marker,kind:'report'})).items[0].article.slug,report.slug);const research=(await get({q:marker,kind:'research'})).items[0];equal(research.article.publicationAuthors.length,2);equal(research.article.publicationReview.reviewerCount,2);equal(research.article.publicationAbstract,'École پاکستان public abstract.');

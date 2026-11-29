@@ -93,7 +93,11 @@ export async function listGallery(actor: AuthUser, params: URLSearchParams, admi
       status: g.status, active: g.active, version: g.version, views: g.views, downloads: g.downloads,
       createdAt: g.createdAt, publishedAt: g.publishedAt, deletedAt: g.deletedAt,
       lastError: g.lastError, featuredHome: g.featuredHome, categoryId: g.categoryId,
-      ownerName: schema.users.name }).from(g).innerJoin(schema.users, eq(schema.users.id, g.ownerId))
+      ownerName: schema.users.name,
+      ...(admin ? {assignedTo: sql<string | null>`(select case when r.action='assign' then u.name end
+        from gallery_reviews r left join users u on u.id=r.actor_id
+        where r.photo_id=${g.id} and r.action in ('assign','submit','reopen','restore','reactivate')
+        order by r.version desc limit 1)`} : {}) }).from(g).innerJoin(schema.users, eq(schema.users.id, g.ownerId))
       .where(where).orderBy(input.sort==='oldest'?g.createdAt:desc(g.createdAt),desc(g.id)).limit(24).offset((page - 1) * 24);
     const queueStatus=sql<string>`case when ${g.status}='published' and not ${g.active} then 'inactive' else ${g.status} end`;
     const counts=await tx.select({status:queueStatus,count:sql<number>`count(*)::int`}).from(g).where(and(admin?undefined:eq(g.ownerId,current.id),isSuperAdmin(current)?undefined:sql`${g.status}<>'removed_ban'`,isNull(g.deletedAt))).groupBy(queueStatus);
@@ -133,7 +137,8 @@ export async function actOnGallery(req: Request, actor: AuthUser, id: string, in
     const permission = !admin ? 'gallery.submit' : input.action === 'hard_delete' ? 'gallery.hard_delete' :
       ['delete', 'restore'].includes(input.action) ? 'gallery.delete' :
       ['approve', 'request_changes', 'reject'].includes(input.action) ? 'gallery.decide' :
-      input.action === 'feature' ? 'featured.manage' : input.action === 'unpublish' ? 'gallery.publish' : 'gallery.edit_any';
+      input.action === 'feature' ? 'featured.manage' : input.action === 'unpublish' ? 'gallery.publish' :
+      ['deactivate', 'reactivate'].includes(input.action) ? 'gallery.deactivate' : 'gallery.edit_any';
     const { current, photo } = await lockGalleryPhoto(tx, actor, id, { admin, permission, includeDeleted: true });
     galleryVersion(photo, input.version);
     if (photo.deletedAt && !['restore', 'hard_delete'].includes(input.action))
@@ -163,7 +168,7 @@ export async function actOnGallery(req: Request, actor: AuthUser, id: string, in
         break;
       }
       case 'withdraw':
-        expect(['draft', 'pending_review', 'changes_requested']);
+        expect(['pending_review', 'changes_requested']);
         changes.status = 'withdrawn'; changes.active = false; changes.approvedVersion = null; break;
       case 'reopen':
         expect(['rejected', 'withdrawn', 'unpublished']);
@@ -208,13 +213,15 @@ export async function actOnGallery(req: Request, actor: AuthUser, id: string, in
         }
         break;
       case 'delete':
+        if (admin) noteRequired();
         if (photo.deletedAt) throw conflict('This photograph is already in deleted items.');
         changes.deletedAt = now; changes.deletedBy = current.id; changes.active = false;
         changes.featuredHome = false; changes.approvedVersion = null; break;
       case 'restore':
         if (!photo.deletedAt) throw conflict('This photograph is not deleted.');
         changes.deletedAt = null; changes.deletedBy = null; changes.active = false;
-        // Restoration never silently publishes an approved queue entry.
+        // Publication requires a separate action. A cancelled reactivation can be requested again.
+        if (photo.status === 'pending_reactivation') changes.status = 'published';
         if (photo.status === 'approved') changes.status = 'pending_review';
         break;
       case 'hard_delete': {
@@ -254,6 +261,11 @@ export async function actOnGallery(req: Request, actor: AuthUser, id: string, in
       { status: photo.status, active: photo.active, version: photo.version },
       { title: photo.title, reference: photo.reference, status: updated.status, active: updated.active,
         version: updated.version, note: input.note }, tx);
+    if (input.action === 'submit')
+      await notify(tx, { userId: photo.ownerId, kind: 'gallery_submission_received', category: 'submissions', email:false,
+        title: 'Photograph submitted for review', body: `${updated.reference} · ${updated.title}`,
+        href: '/portal/contributions/' + id, permission: 'gallery.submit',
+        dedupeKey: `gallery-receipt:${id}:${updated.version}` });
     if (input.action === 'submit' || input.action === 'reactivate' && !updated.active)
       await notifyStaff(tx, 'gallery.decide', { kind: 'gallery_photo_submitted', category: 'editorial',
         title: 'A photograph is ready for review', body: photo.title, href: '/admin/gallery/' + id,

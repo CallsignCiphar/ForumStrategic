@@ -13,7 +13,7 @@ import {Card,PageHead} from './WorkspaceKit';
 import {Save} from 'lucide-react';
 import {btn} from '@/components/ui';
 export type {ProfileData} from './ProfileFields';
-export function ProfileForm({data,topics}:{data:ProfileData;topics:Topic[]}){
+export function ProfileForm({data,topics,researchEnabled=true,photographer=false}:{data:ProfileData;topics:Topic[];researchEnabled?:boolean;photographer?:boolean}){
  const errorId=useId(),formId=errorId+'-profile';const [errorField,setErrorField]=useState<string>();
  const [previewDraft,setPreviewDraft]=useState(()=>publicProfileDraft(data.profile||{},data.name));
  const router=useRouter(),[record,setRecord]=useState(data),[busy,setBusy]=useState(false),[error,setError]=useState(''),[saved,setSaved]=useState(false),[stale,setStale]=useState(false),[expertise,setExpertise]=useState(data.profile?.expertise||[]),[photo,setPhoto]=useState<ProfilePhoto|null>(data.photo||null),[cover,setCover]=useState<ProfilePhoto|null>(data.cover||null),[key,setKey]=useState(0),[dirty,setDirty]=useState(false),[discard,setDiscard]=useState<'reset'|'reload'|null>(null);
@@ -34,6 +34,6 @@ export function ProfileForm({data,topics}:{data:ProfileData;topics:Topic[]}){
  {(error||saved)&&<p id={errorId} ref={feedback} tabIndex={-1} role={error?'alert':'status'} className={error?'auth-error':'auth-success'}>{error||'Your profile has been saved.'}</p>}
  {stale&&<p className="profile-conflict">Your edits remain here. <button className="text-link" type="button" disabled={busy} onClick={()=>setDiscard('reload')}>Reload saved profile</button></p>}
 
- <p className="text-sm text-ink-600" aria-live="polite">{dirty?'Unsaved changes':'Changes are recorded in your account history.'}</p></form></div><ProfileLivePreview draft={previewDraft} photo={photo} cover={cover} expertise={expertise} topics={topics} hasSaved={!!record.profile} revision={record.revision} dirty={dirty}/></div>
+ <p className="text-sm text-ink-600" aria-live="polite">{dirty?'Unsaved changes':'Changes are recorded in your account history.'}</p></form></div><ProfileLivePreview draft={previewDraft} photo={photo} cover={cover} expertise={expertise} topics={topics} hasSaved={!!record.profile} revision={record.revision} dirty={dirty} researchEnabled={researchEnabled} photographer={photographer}/></div>
  {discard&&<WorkspaceDialog title="Discard unsaved profile changes?" onClose={()=>setDiscard(null)}><div className="workspace-modal-body"><p>Your unsaved text and photo selection will be discarded. {discard==='reload'?'The latest saved profile will be loaded.':'Your last saved profile will be restored.'}</p></div><footer className="workspace-modal-actions"><button type="button" className="btn btn-outline" data-dialog-cancel onClick={()=>setDiscard(null)}>Keep editing</button><button type="button" className="btn btn-primary" onClick={()=>void discardChanges()}>Discard changes</button></footer></WorkspaceDialog>}</>;
 }

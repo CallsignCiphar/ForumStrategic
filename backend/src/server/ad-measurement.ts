@@ -11,17 +11,40 @@ import {getUser} from "./session";
 import {countryForIp} from "./geoip";
 import {limit} from "./rate-limit";
 import {topicAdvertisingApproved} from "./ads-registry";
+import {analyticsContent} from './analytics-content';
 
 const dayKey=(at=new Date())=>new Date(at.getTime()+5*3600000).toISOString().slice(0,10);
 const binding=(req:Request)=>signValue('ad-browser',clientIp(req)+'\n'+(req.headers.get('user-agent')||'').slice(0,500));
-const Token=z.object({v:z.literal(1),placement:z.uuid(),slide:z.uuid(),nonce:z.uuid(),issued:z.number().int(),expires:z.number().int(),browser:z.string().length(32)}).strict();
-export function adTrackingToken(req:Request,placement:string,slide:string){const now=Date.now(),payload=Buffer.from(JSON.stringify({v:1,placement,slide,nonce:randomUUID(),issued:now,expires:now+3600000,browser:binding(req)})).toString('base64url');return payload+'.'+signValue('ad-view',payload);}
+const PagePath=z.string().max(300).regex(/^\/(?:[a-z0-9-]+(?:\/[a-z0-9-]+)*)?$/);
+const Token=z.object({v:z.literal(1),placement:z.uuid(),slide:z.uuid(),nonce:z.uuid(),issued:z.number().int(),expires:z.number().int(),browser:z.string().length(32),page:PagePath.optional()}).strict();
+export function adTrackingToken(req:Request,placement:string,slide:string,page?:string){const now=Date.now(),payload=Buffer.from(JSON.stringify({v:1,placement,slide,nonce:randomUUID(),issued:now,expires:now+3600000,browser:binding(req),page})).toString('base64url');return payload+'.'+signValue('ad-view',payload);}
 function verifiedToken(req:Request,raw:string,placement:string,slide:string){
  if(raw.length>1000)return null;const [payload,sig,...extra]=raw.split('.');if(extra.length||!payload||!sig||!safeEqual(signValue('ad-view',payload),sig))return null;
  try{const value=Token.parse(JSON.parse(Buffer.from(payload,'base64url').toString('utf8')));return value.placement===placement&&value.slide===slide&&value.browser===binding(req)&&value.issued<=Date.now()&&value.expires>Date.now()&&value.expires-value.issued===3600000?value:null;}catch{return null;}
 }
 export {analyticsConsented} from './analytics-privacy';
-const excluded=(req:Request)=>!req.headers.get('user-agent')||/bot|crawl|spider|headless|lighthouse|slurp|preview|facebookexternalhit|curl|wget/i.test(req.headers.get('user-agent')||'')||/prefetch|prerender/i.test((req.headers.get('purpose')||'')+' '+(req.headers.get('sec-purpose')||''));
+const excluded=(req:Request)=>req.headers.get('dnt')==='1'||req.headers.get('sec-gpc')==='1'||!req.headers.get('user-agent')||/bot|crawl|spider|headless|lighthouse|slurp|preview|facebookexternalhit|curl|wget/i.test(req.headers.get('user-agent')||'')||/prefetch|prerender/i.test((req.headers.get('purpose')||'')+' '+(req.headers.get('sec-purpose')||''));
+
+/** Report only supported public inventory. Ignore missing referrers, private routes and URL parameters. */
+export async function adReportingPage(req:Request,slotKey:string){
+ const raw=req.headers.get('referer');if(!raw||raw.length>8192||excluded(req))return undefined;
+ let referrer:URL;try{referrer=new URL(raw);}catch{return undefined;}
+ const origins=(process.env.APP_ORIGINS||'').split(',').map(value=>value.trim());
+ if(referrer.username||referrer.password||!origins.includes(referrer.origin))return undefined;
+ const path=referrer.pathname==='/'?'/':referrer.pathname.replace(/\/$/,'');
+ if(!PagePath.safeParse(path).success)return undefined;
+ const fixed={home_leaderboard_1:'/',home_sponsor_carousel:'/',reports_banner:'/reports',global_watch_banner:'/global-watch'} as Record<string,string>;
+ if(fixed[slotKey]&&fixed[slotKey]!==path)return undefined;
+ switch(slotKey){
+  case 'topic_banner': if(!/^\/topics\/[a-z0-9-]+(?:\/[a-z0-9-]+)?$/.test(path))return undefined;break;
+  case 'article_inline': case 'article_sidebar': if(!/^\/(?:articles|reports)\/[a-z0-9-]+$/.test(path))return undefined;break;
+  case 'newsroom_sidebar': if(!/^\/newsroom(?:\/[a-z0-9-]+)?$/.test(path))return undefined;break;
+  default: if(!fixed[slotKey])return undefined;
+ }
+ if(!req.headers.get('cookie')?.includes('psf_consent=')||!await analyticsConsented(req))return undefined;
+ if(fixed[slotKey]||path==='/newsroom')return path;
+ return (await analyticsContent(path))?.path;
+}
 export const AdImpressions=z.object({events:z.array(z.object({placementId:z.uuid(),slideId:z.uuid(),token:z.string().max(1000)}).strict()).min(1).max(10)}).strict();
 async function currentSlide(placementId:string,slideId:string,tx:Pick<typeof db,'select'>=db){
  const s=schema.adPlacementSlides,p=schema.adPlacements,c=schema.adCampaigns,a=schema.adSlots;
@@ -42,7 +65,14 @@ async function record(req:Request,kind:'ad_impression'|'ad_click',placementId:st
   await tx.execute(sql`select pg_advisory_xact_lock_shared(hashtext('psf-consent-policy'))`);if(!await analyticsConsented(req,tx))return false;
   const active=await currentSlide(placementId,slideId,tx);if(!active)return false;
   const key=signValue('ad-receipt',kind+':'+token.nonce),inserted=await tx.insert(schema.analyticsReceipts).values({key,expiresAt:new Date(token.expires+3600000)}).onConflictDoNothing().returning({key:schema.analyticsReceipts.key});if(!inserted.length)return false;
-  const at=new Date();await tx.insert(schema.analyticsEvents).values({kind,at,campaignId:active.campaignId,placementId,slideId,visitorHash:signValue('analytics-daily:'+dayKey(at),ip+'\n'+ua),ip,country,device});return true;
+  const at=new Date();await tx.insert(schema.analyticsEvents).values({kind,at,campaignId:active.campaignId,placementId,slideId,visitorHash:signValue('analytics-daily:'+dayKey(at),ip+'\n'+ua),ip,country,device});
+  if(token.page){
+   const stats=schema.adDailyStats,impressions=Number(kind==='ad_impression'),clicks=Number(kind==='ad_click');
+   // Aggregate at ingestion, so there is never a persisted page-to-reader relation.
+   await tx.insert(stats).values({day:dayKey(at),campaignId:active.campaignId,dimension:'page',key:token.page,impressions,clicks})
+    .onConflictDoUpdate({target:[stats.day,stats.campaignId,stats.dimension,stats.key],set:{impressions:sql`${stats.impressions}+${impressions}`,clicks:sql`${stats.clicks}+${clicks}`}});
+  }
+  return true;
  });
 }
 export async function recordAdImpressions(req:Request,input:z.infer<typeof AdImpressions>){for(const e of input.events)await record(req,'ad_impression',e.placementId,e.slideId,e.token);return {received:true};}
@@ -81,7 +111,7 @@ export async function maintainAdMeasurement(now=new Date()){
 export async function campaignMetricTotals(ids:string[]){
  if(!ids.length)return new Map<string,{impressions:number;clicks:number;ctr:number}>();
  const today=dayKey(),boundary=new Date(today+'T00:00:00+05:00');
- const raw=adRollupSql(sql`e.campaign_id in (${sql.join(ids.map(id=>sql`${id}::uuid`),sql`,`)}) and (at>=${boundary} or not exists(select 1 from ad_daily_stats d where d.campaign_id=e.campaign_id and d.day=(e.at at time zone 'Asia/Karachi')::date))`);
+ const raw=adRollupSql(sql`e.campaign_id in (${sql.join(ids.map(id=>sql`${id}::uuid`),sql`,`)}) and (at>=${boundary} or not exists(select 1 from ad_daily_stats d where d.campaign_id=e.campaign_id and d.day=(e.at at time zone 'Asia/Karachi')::date and d.dimension='total'))`);
  const rows=(await db.execute<{campaign_id:string;impressions:string;clicks:string}>(sql`select campaign_id,sum(impressions)::text as impressions,sum(clicks)::text as clicks from (
   select campaign_id,impressions,clicks from ad_daily_stats where campaign_id in (${sql.join(ids.map(id=>sql`${id}::uuid`),sql`,`)}) and dimension='total' and day<${today}::date
   union all select campaign_id,impressions,clicks from (${raw}) r where dimension='total'

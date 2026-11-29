@@ -30,7 +30,7 @@ export default async function Page({searchParams}:{searchParams:Promise<{track?:
     const Icon=icons[value],active=current.includes(value);
     const content=<><span className="size-11 grid place-items-center rounded-xl bg-mint-100 text-brand-800"><Icon className="size-5" aria-hidden /></span>
       <span className="mt-3 block font-semibold">{CONTRIBUTOR_NAMES[value]}</span><span className="mt-1 block text-sm text-ink-600">{descriptions[value]}</span></>;
-    return <li key={value}>{active?<div className="relative h-full rounded-[22px] bg-white p-5 shadow-soft">{content}<span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-ink-600"><Lock className="size-4" aria-hidden />Current role</span></div>:
+    return <li key={value}>{active?<div className="relative h-full rounded-[22px] bg-white p-5 shadow-soft">{content}<span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-ink-600"><Lock className="size-4" aria-hidden />{value==='article'&&user.platformRoles.some(role=>role.key==='expert')&&!user.platformRoles.some(role=>role.key==='article_writer')?'Available through Expert':'Current role'}</span></div>:
       <Link prefetch={false} href={'/portal/apply-role?track='+value} className="block h-full rounded-[22px] bg-white p-5 shadow-soft hover:ring-2 hover:ring-brand-400">
        {content}<span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700">Apply<ArrowRight className="size-4" aria-hidden /></span>
       </Link>}</li>;

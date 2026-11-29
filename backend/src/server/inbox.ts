@@ -2,6 +2,7 @@ import {isIP} from 'node:net';
 import {INBOX_ATTACHMENT_MAX_BYTES,ADVERTISING_INDUSTRY_MAX,isInternationalPhone} from '../../../shared/enquiry-rules';
 import {inboxContextCutoff,inboxContextProjection,presentInboxContext} from './inbox-context';
 import {researchPublicSql} from './public-visibility';
+import {researchEnabled} from './research-module';
 import {postFamily} from './publication-family';
 import {TablePageSize} from "@/server/list-controls";
 import {LegalVersions,checkLegalAcceptance} from './legal-versions';
@@ -214,4 +215,7 @@ export async function inboxAttachment(req:Request,user:AuthUser,id:string){
   return new Response(new Uint8Array(bytes),{headers:{"Content-Type":file.mime,"Content-Length":String(bytes.length),"Content-Disposition":`attachment; filename="supporting-document${path.extname(file.originalName).replace(/[^.a-z0-9]/gi,"")}"; filename*=UTF-8''${encodeURIComponent(file.originalName)}`,"Cache-Control":"private, no-store","X-Content-Type-Options":"nosniff","Content-Security-Policy":"sandbox; default-src 'none'","Referrer-Policy":"no-referrer","X-Frame-Options":"DENY"}});
  });
 }
-export async function publicFormOptions(){const active=await db.select({key:schema.adSlots.key}).from(schema.adSlots).where(eq(schema.adSlots.active,true));return {placements:AD_SLOTS.filter(s=>active.some(a=>a.key===s.key)),reasons:CONTACT_REASONS};}
+export async function publicFormOptions(){
+ const [active,research]=await Promise.all([db.select({key:schema.adSlots.key}).from(schema.adSlots).where(eq(schema.adSlots.active,true)),researchEnabled()]);
+ return {placements:AD_SLOTS.filter(s=>active.some(a=>a.key===s.key)).map(s=>!research&&s.key==='home_sponsor_carousel'?{...s,location:'Home, below the editorial sections'}:s),reasons:CONTACT_REASONS.filter(reason=>research||reason!=='Research and peer review')};
+}

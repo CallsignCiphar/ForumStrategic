@@ -7,7 +7,7 @@ const date=(v:string)=>/^\d{4}-\d{2}-\d{2}$/.test(v)&&Number.isFinite(Date.parse
 export default async function Page({searchParams}:{searchParams:Promise<Query>}){
  const user=await requireWorkspaceUser("cards.view"),raw=await searchParams;
  const value=(k:string)=>typeof raw[k]==="string"?raw[k] as string:"";
- const filters={pageSize:["50","100"].includes(value("pageSize"))?value("pageSize"):"25",q:value("q").slice(0,80),status:["active","inactive"].includes(value("status"))?value("status"):"all",from:date(value("from")),to:date(value("to"))};
+ const filters={pageSize:["50","100"].includes(value("pageSize"))?value("pageSize"):"25",q:value("q").slice(0,80),status:["active","inactive"].includes(value("status"))?value("status"):"all",sort:["oldest","card_id","designation"].includes(value("sort"))?value("sort"):"newest",from:date(value("from")),to:date(value("to"))};
  if(filters.from&&filters.to&&filters.to<filters.from)filters.to="";
  const page=/^\d{1,6}$/.test(value("page"))?Math.min(100000,Math.max(1,Number(value("page")))):1;
  const initial=await privateApi<IdCards>("/admin/id-cards?"+new URLSearchParams({...filters,page:String(page)}));

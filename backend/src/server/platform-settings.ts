@@ -9,21 +9,32 @@ import {requireUser,type AuthUser} from './session';
 import {isSuperAdmin} from './publication-authors';
 import {lockRoleManagement} from './role-management';
 import {ROLES} from './permissions';
+import {isRetiredSystemRole} from './platform-permissions';
 import {CONFIG_SCHEMAS,CONFIG_DEFAULTS,readConfig,inRanges,type ConfigKey,type ConfigValue} from './platform-config';
 import {geoIpStatus} from './geoip';
 import {stat} from 'node:fs/promises';
 import {consumeReauthentication} from './reauthentication';
-export const SettingChange=z.object({version:z.number().int().positive(),value:z.unknown(),reason:z.string().trim().min(20).max(1000)}).strict();
-export const BumpConsent=z.object({version:z.number().int().positive(),reason:z.string().trim().min(20).max(1000),confirm:z.literal('REPROMPT')}).strict();
+export const SettingChange=z.object({version:z.number().int().positive(),value:z.unknown(),reason:z.string().trim().min(20,'Enter a reason of at least 20 characters.').max(1000,'Use at most 1,000 characters for the reason.')}).strict();
+export const BumpConsent=z.object({version:z.number().int().positive(),reason:z.string().trim().min(20,'Enter a reason of at least 20 characters.').max(1000,'Use at most 1,000 characters for the reason.'),confirm:z.literal('REPROMPT')}).strict();
 export async function requireSettingsUser(req:Request){const u=await requireUser(req,'settings.manage');if(!isSuperAdmin(u))throw forbidden();return u;}
+export async function requireSettingUser(req:Request,key:ConfigKey){
+ if(key==='modules')return requireUser(req,'settings.modules');
+ if(key==='maintenance'){
+  const actor=await requireUser(req,'settings.maintenance');
+  if(!isSuperAdmin(actor))throw forbidden();
+  return actor;
+ }
+ return requireSettingsUser(req);
+}
 export async function lockedSettingsUser(tx:Parameters<Parameters<typeof db.transaction>[0]>[0],actor:AuthUser){const fresh=await lockRoleManagement(tx,actor,'settings.manage');if(!isSuperAdmin(fresh))throw forbidden();return fresh;}
-export async function settingsOverview(req:Request){await requireSettingsUser(req);const data=Object.fromEntries(await Promise.all((Object.keys(CONFIG_SCHEMAS) as ConfigKey[]).map(async key=>[key,await readConfig(key)])));const integrations=await integrationStatus(),roles=await db.select({key:schema.platformRoles.key,name:schema.platformRoles.name}).from(schema.platformRoles);await requireSettingsUser(req);return {settings:data,integrations,mfaRoles:[...roles,...ROLES.filter(k=>!roles.some(r=>r.key===k)).map(k=>({key:k,name:k.replace(/_/g,' ').replace(/\b\w/g,c=>c.toUpperCase())}))],timezone:'Asia/Karachi',currentIp:clientIp(req),fixed:{minimumIndependentReviews:2,mandatoryMfa:'Staff and peer reviewers',loginWindowMinutes:15,activityLogRetention:'Retained indefinitely; append-only',deletedContentRetention:'Recoverable until authorised permanent deletion; removed-URL tombstones and immutable audit history remain'}};}
+export async function settingsOverview(req:Request){await requireSettingsUser(req);const data=Object.fromEntries(await Promise.all((Object.keys(CONFIG_SCHEMAS) as ConfigKey[]).map(async key=>[key,await readConfig(key)])));const integrations=await integrationStatus(),roles=await db.select({key:schema.platformRoles.key,name:schema.platformRoles.name}).from(schema.platformRoles);await requireSettingsUser(req);return {settings:data,integrations,mfaRoles:roles.filter(role=>!isRetiredSystemRole(role.key)).sort((a,b)=>a.name.localeCompare(b.name)),timezone:'Asia/Karachi',currentIp:clientIp(req),fixed:{minimumIndependentReviews:2,mandatoryMfa:'Staff and peer reviewers',loginWindowMinutes:15,activityLogRetention:'Retained indefinitely; append-only',deletedContentRetention:'Recoverable until authorised permanent deletion; removed-URL tombstones and immutable audit history remain'}};}
 export async function saveSetting(req:Request,actor:AuthUser,key:ConfigKey,input:z.infer<typeof SettingChange>){
  if(key==='general'||(await readConfig(key)).locked)throw forbidden('These settings are locked and cannot be changed here.');
  if(key==='consent')throw bad('Use the consent-version action to request new choices.');
  const value=CONFIG_SCHEMAS[key].parse(input.value);
  const saved=await db.transaction(async tx=>{
-  const fresh=await lockedSettingsUser(tx,actor);
+  const fresh=key==='modules'?await lockRoleManagement(tx,actor,'settings.modules'):key==='maintenance'?await lockRoleManagement(tx,actor,'settings.maintenance'):await lockedSettingsUser(tx,actor);
+  if(key==='maintenance'&&!isSuperAdmin(fresh))throw forbidden();
   if(key==='security'){
    const p=value as ConfigValue<'security'>,ip=clientIp(req);
    if(inRanges(ip,p.blockedIpRanges))throw bad('The blocklist includes your current address. Remove that range before saving.','value.blockedIpRanges');

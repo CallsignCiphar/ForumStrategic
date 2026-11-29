@@ -18,7 +18,11 @@ export async function applicationList(req:Request,exportAll=false){
  if(q.from&&q.to&&q.from>q.to)throw bad('The end date must follow the start date.','to');
  const a=schema.contributorApplications,country=sql<string>`coalesce(${a.signupContext}->>'country','ZZ')`,conditions:SQL[]=[];
  if(q.status!=='all')conditions.push(eq(a.status,q.status));if(q.track)conditions.push(eq(a.track,q.track));if(q.kind)conditions.push(eq(a.kind,q.kind));if(q.country)conditions.push(sql`${country}=${q.country}`);
- if(q.q)conditions.push(sql`(exists(select 1 from users u where u.id=${a.userId} and (strpos(lower(u.name),${q.q.toLowerCase()})>0 or strpos(lower(u.email::text),${q.q.toLowerCase()})>0)) or ${a.id}::text=${q.q})`);
+ if(q.q){
+  const reference=q.q.toUpperCase();
+  if(/^APP-\d{4}-[0-9A-F]{12}$/.test(reference)) conditions.push(sql`concat('APP-',to_char(${a.createdAt} at time zone 'Asia/Karachi','YYYY'),'-',upper(left(replace(${a.id}::text,'-',''),12)))=${reference}`);
+  else conditions.push(sql`(exists(select 1 from users u where u.id=${a.userId} and (strpos(lower(u.name),${q.q.toLowerCase()})>0 or strpos(lower(u.email::text),${q.q.toLowerCase()})>0)) or ${a.id}::text=${q.q})`);
+ }
  if(q.institution)conditions.push(sql`coalesce(${a.details}->>'institution',${a.profile}->>'institution','') ilike ${'%'+escape(q.institution)+'%'}`);
  if(q.from)conditions.push(sql`${a.submittedAt}>=${new Date(q.from+'T00:00:00+05:00')}`);if(q.to)conditions.push(sql`${a.submittedAt}<${new Date(Date.parse(q.to+'T00:00:00+05:00')+86400000)}`);
  const where=and(...conditions),pageSize=exportAll?(LIST_EXPORT_ROW_LIMIT+1):q.pageSize;const [total]=await db.select({n:sql<number>`count(*)::int`}).from(a).where(where);const page=Math.min(q.page,Math.max(1,Math.ceil(total.n/pageSize)));

@@ -16,9 +16,19 @@ import { isSuperAdmin } from "./publication-authors";
 import type { AuthUser } from "./session";
 import type { Permission } from "./permissions";
 import { revalidateSite } from "./revalidate";
+import { homeStoryKey } from "../../../shared/home-story";
+import { researchEnabled } from "./research-module";
 
 type Tx=Parameters<Parameters<typeof db.transaction>[0]>[0];
 type Placement=typeof schema.featuredPlacements.$inferSelect;
+async function availableSlots(taxonomy:TaxonomySnapshot,reader:Pick<typeof db,"select">=db){
+ const slots=featuredSlots(taxonomy.topics(),taxonomy.publicData().reportCategories);
+ if(await researchEnabled(reader))return slots;
+ return slots.flatMap(slot=>{
+  const kinds=slot.kinds.filter(kind=>kind!=="research");
+  return kinds.length?[{...slot,kinds}]:[];
+ });
+}
 export const PlacementInput=z.object({slotKey:z.string().min(1).max(240),position:z.number().int().min(1).max(4),postId:z.uuid(),startsAt:z.iso.datetime({offset:true}),endsAt:z.iso.datetime({offset:true}).nullable(),replace:z.array(z.object({id:z.uuid(),version:z.number().int().positive()})).max(20).default([])});
 type Input=z.infer<typeof PlacementInput>;
 export const featuredKind=(post:Post)=>post.live?.publication?.kind||post.publication?.kind||(post.source!=="archive"&&post.format==="Report"?"report":"article");
@@ -60,7 +70,7 @@ async function candidateView(post:Post,u:AuthUser){
 function canSelect(u:AuthUser,post:Post){if(!post.active||post.deletedAt||post.purgedAt||post.retraction)return false;if(post.status==="published")return true;const family=featuredKind(post)==="research"?"research":featuredKind(post)==="report"?"reports":"articles";return post.status==="scheduled"&&!u.permissions.has("research.review")&&u.permissions.has(`${family}.view_all` as Permission);}
 export async function featuredCandidates(u:AuthUser,slotKey:string,q:string,selectedId?:string){
  const taxonomy=await taxonomySnapshot();
- const slot=featuredSlots(taxonomy.topics(),taxonomy.publicData().reportCategories).find(s=>s.key===slotKey);if(!slot)throw bad("Choose a valid featured slot.","slotKey");
+ const slot=(await availableSlots(taxonomy)).find(s=>s.key===slotKey);if(!slot)throw bad("Choose a valid featured slot.","slotKey");
  const rows=await db.select().from(schema.posts).where(inArray(schema.posts.status,["published","scheduled"])).orderBy(desc(schema.posts.publishedAt),desc(schema.posts.updatedAt));
  if(selectedId)z.uuid().parse(selectedId);
  const query=q.trim().toLowerCase().slice(0,100);const found=rows.filter(p=>canSelect(u,p)&&matches(slot,p,taxonomy)&&(!query||((p.live?.title||p.title)+" "+p.slug).toLowerCase().includes(query))).slice(0,25);
@@ -70,7 +80,7 @@ export async function featuredCandidates(u:AuthUser,slotKey:string,q:string,sele
 }
 async function validate(tx:Tx,u:AuthUser,input:Input,except?:Placement){
  const taxonomy=await taxonomySnapshot(tx);
- const slot=featuredSlots(taxonomy.topics(),taxonomy.publicData().reportCategories).find(s=>s.key===input.slotKey);if(!slot||input.position>slot.positions)throw bad("Choose a valid slot position.","position");
+ const slot=(await availableSlots(taxonomy,tx)).find(s=>s.key===input.slotKey);if(!slot||input.position>slot.positions)throw bad("Choose a valid slot position.","position");
  const startsAt=new Date(input.startsAt),endsAt=input.endsAt?new Date(input.endsAt):null;
  if(endsAt&&endsAt<=startsAt)throw bad("The end must be later than the start.","endsAt");
  const [post]=await tx.select().from(schema.posts).where(eq(schema.posts.id,input.postId));
@@ -112,17 +122,58 @@ export async function savePlacement(req:Request,u:AuthUser,input:Input,id?:strin
  });
  await revalidateSite(["featured","home","topics","research"]);return {id:saved.id,version:saved.version};
 }
+export const PlacementOrderInput=z.object({
+ slotKey:z.string().min(1).max(240),
+ order:z.array(z.object({id:z.uuid(),version:z.number().int().positive()}).strict()).min(2).max(4),
+}).strict();
+
+export async function reorderPlacements(req:Request,user:AuthUser,input:z.infer<typeof PlacementOrderInput>){
+ const changed=await db.transaction(async tx=>{
+  const actor=await lockRoleManagement(tx,user,'featured.manage'),now=new Date();
+  const taxonomy=await taxonomySnapshot(tx);
+  const slot=(await availableSlots(taxonomy,tx)).find(candidate=>candidate.key===input.slotKey);
+  if(!slot)throw notFound('Featured section not found.');
+  await reconcile(tx,now);
+  const rows=(await tx.select().from(schema.featuredPlacements)
+   .where(and(eq(schema.featuredPlacements.slotKey,slot.key),isNull(schema.featuredPlacements.endedAt))).for('update')).filter(open);
+  const current=rows.filter(row=>row.startsAt<=now).sort((a,b)=>a.position-b.position);
+  const byId=new Map(current.map(row=>[row.id,row]));
+  const versions=new Map(input.order.map(row=>[row.id,row.version]));
+  if(versions.size!==input.order.length||versions.size!==current.length||current.some(row=>versions.get(row.id)!==row.version)){
+   throw conflict('The current placements changed. Reload the section before saving its order.');
+  }
+  const positions=current.map(row=>row.position);
+  const planned=input.order.map((entry,index)=>({row:byId.get(entry.id)!,position:positions[index]}));
+  const future=rows.filter(row=>row.startsAt>now);
+  if(planned.some(({row,position})=>position!==row.position&&future.some(other=>other.position===position&&overlap(row,other)))){
+   throw conflict('This order overlaps a future placement. Review the schedule and choose another order.');
+  }
+  let count=0;
+  for(const {row,position} of planned){
+   if(row.position===position)continue;
+   await tx.update(schema.featuredPlacements).set({position,updatedAt:now,updatedBy:actor.id,version:row.version+1})
+    .where(eq(schema.featuredPlacements.id,row.id));
+   await audit(req,actor,'featured.reordered',{type:'featured_placement',id:row.id},
+    {slotKey:slot.key,position:row.position,version:row.version},{slotKey:slot.key,position,version:row.version+1},tx);
+   count++;
+  }
+  return count;
+ });
+ if(changed)await revalidateSite(['featured','home','topics','research']);
+ return {changed};
+}
+
 export async function removePlacement(req:Request,u:AuthUser,id:string,version:number){
  await db.transaction(async tx=>{const actor=await lockRoleManagement(tx,u,"featured.manage");const [row]=await tx.select().from(schema.featuredPlacements).where(eq(schema.featuredPlacements.id,id)).for("update");if(!row)throw notFound();if(!open(row)||row.version!==version)throw conflict("This placement changed. Reload it before removing it.");const state=row.startsAt>new Date()?"cancelled":"ended";await tx.update(schema.featuredPlacements).set({state,endedAt:new Date(),endReason:"removed_by_editor",version:row.version+1,updatedBy:actor.id,updatedAt:new Date()}).where(eq(schema.featuredPlacements.id,id));await audit(req,actor,"featured.removed",{type:"featured_placement",id},row,{state},tx);});await revalidateSite(["featured","home","topics","research"]);
 }
 
 export async function featuredOverview(u:AuthUser,slotKey?:string){
  const taxonomy=await taxonomySnapshot();
- const slots=featuredSlots(taxonomy.topics(),taxonomy.publicData().reportCategories);if(slotKey&&!slots.some(s=>s.key===slotKey))throw notFound("Featured slot not found.");
+ const slots=await availableSlots(taxonomy);if(slotKey&&!slots.some(s=>s.key===slotKey))throw notFound("Featured slot not found.");
  const now=new Date(),cutoff=new Date(Date.now()-30*86400000),rows=await db.select({placement:schema.featuredPlacements,post:schema.posts}).from(schema.featuredPlacements).innerJoin(schema.posts,eq(schema.posts.id,schema.featuredPlacements.postId)).orderBy(desc(schema.featuredPlacements.startsAt));
  const publicSlots=await featuredContent(),publicBySlug=new Map(allArticles().map(a=>[a.slug,toSummary(a)]));
  return {slots:slots.filter(s=>!slotKey||s.key===slotKey).map(slot=>({...slot,positions:Array.from({length:slot.positions},(_,i)=>{
-   const list=rows.filter(r=>r.placement.slotKey===slot.key&&r.placement.position===i+1&&(open(r.placement)||r.placement.endedAt&&r.placement.endedAt>=cutoff));
+   const list=rows.filter(r=>slot.kinds.includes(featuredKind(r.post))&&r.placement.slotKey===slot.key&&r.placement.position===i+1&&(open(r.placement)||r.placement.endedAt&&r.placement.endedAt>=cutoff));
    const current=list.find(r=>open(r.placement)&&r.placement.startsAt<=now&&validAt(r.placement,r.post,slot,now,taxonomy));
    const next=list.filter(r=>open(r.placement)&&r.placement.startsAt>now&&validAt(r.placement,r.post,slot,now,taxonomy)).sort((a,b)=>a.placement.startsAt.getTime()-b.placement.startsAt.getTime())[0];
    return {position:i+1,state:current?phase(current.placement,now):"fallback",current:current?present(current):null,next:next?present(next):null,fallback:publicSlots.positions[slot.key]?.[i]||null,history:list.map(present)};
@@ -141,23 +192,26 @@ export async function featuredContent(keys?:string[],excluded:string[]=[]){
  const byId=new Map(posts.map(p=>[p.id,p])),bySlug=new Map(posts.map(p=>[p.slug,p]));
  const researchIds=new Set((await db.select({id:schema.submissions.publishedPostId}).from(schema.submissions).where(eq(schema.submissions.status,"published"))).map(s=>s.id));
  const publicArticles=allArticles().filter(a=>{const p=bySlug.get(a.slug);return !p?.retraction&&isCurrentPublicArticle(a,p,now.getTime())&&(!p||featuredKind(p)!=="research"||researchIds.has(p.id));});
- const publicBySlug=new Map(publicArticles.map(a=>[a.slug,toSummary(a)])),out:Record<string,ArticleSummary[]>={},positions:Record<string,(ArticleSummary|null)[]>={},homeUsed=new Set(excluded);
+ const publicBySlug=new Map(publicArticles.map(a=>[a.slug,toSummary(a)])),out:Record<string,ArticleSummary[]>={},positions:Record<string,(ArticleSummary|null)[]>={},homeUsed=new Set(excluded.map(slug=>{const item=publicBySlug.get(slug);return item?homeStoryKey(item):'slug:'+slug;}));
  for(const slot of slots){
-  const used=new Set(slot.page==="Home"?homeUsed:excluded),items:ArticleSummary[]=[],chosenByPosition=new Map<number,ArticleSummary>();
+  const home=slot.page==="Home",keyOf=home?homeStoryKey:(a:Pick<ArticleSummary,'slug'>)=>a.slug;
+  const mayRepeat=(article:ArticleSummary)=>!home||article.provenance.source!=='pakstrategic-archive';
+  const used=new Set(home?homeUsed:excluded),items:ArticleSummary[]=[],chosenByPosition=new Map<number,ArticleSummary>();
   for(let position=1;position<=slot.positions;position++){
     const placement=placements.find(r=>r.slotKey===slot.key&&r.position===position&&r.startsAt<=now&&open(r)&&validAt(r,byId.get(r.postId),slot,now,taxonomy));
     const post=placement?byId.get(placement.postId):undefined,chosen=post?publicBySlug.get(post.slug):undefined;
     if(chosen)chosenByPosition.set(position,chosen);
   }
-  const reserved=new Set([...chosenByPosition.values()].map(a=>a.slug));
+  const reserved=new Set([...chosenByPosition.values()].map(keyOf));
   const fallback=publicArticles.filter(a=>{const p=bySlug.get(a.slug);return p&&matches(slot,p,taxonomy)&&(slot.key!=="home_hero_lead"&&slot.key!=="home_top_stories"||featuredKind(p)==="article");});
   const placed:(ArticleSummary|null)[]=[];
   for(let position=1;position<=slot.positions;position++){
     const chosen=chosenByPosition.get(position);
-    const free=fallback.filter(a=>!reserved.has(a.slug)&&!items.some(i=>i.slug===a.slug));
-    const candidate=chosen&&!items.some(i=>i.slug===chosen.slug)?chosen:free.find(a=>!used.has(a.slug))||(slot.key!=="home_top_stories"?free[0]:undefined);
+    const free=fallback.filter(a=>!reserved.has(keyOf(a))&&!items.some(i=>keyOf(i)===keyOf(a)));
+    const selected=chosen&&!items.some(i=>keyOf(i)===keyOf(chosen))&&(mayRepeat(chosen)||!used.has(keyOf(chosen)))?chosen:undefined;
+    const candidate=selected??free.find(a=>!used.has(keyOf(a)))??(slot.key!=="home_top_stories"?free.find(mayRepeat):undefined);
     const summary=candidate?publicBySlug.get(candidate.slug)!:null;placed.push(summary);
-    if(summary){items.push(summary);used.add(summary.slug);if(slot.page==="Home")homeUsed.add(summary.slug);}
+    if(summary){const key=keyOf(summary);items.push(summary);used.add(key);if(home)homeUsed.add(key);}
   }out[slot.key]=items;positions[slot.key]=placed;
  }return {slots:out,positions,generatedAt:now.toISOString()};
 }

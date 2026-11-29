@@ -1,6 +1,7 @@
 import {manageableRequestUsers} from './account-requests';
 import {sql,type SQL} from 'drizzle-orm';
-import {db} from '@/db/client';
+import {db,schema} from '@/db/client';
+import {PAGE_TEMPLATES,customTemplate,pageEditPermission} from '@psf/site-content';
 import {z} from 'zod';
 import type {AdminAction,AdminOverview,OverviewTraffic,AdminSearchResult,AdminSearchItem} from '@psf/contracts';
 import type {AuthUser} from './session';
@@ -8,6 +9,8 @@ import {requireUser} from './session';
 import {ADMIN_PERMISSIONS,type PlatformPermission} from './platform-permissions';
 import {lockRoleManagement} from './role-management';
 import {forbidden} from './http';
+import {revokedInvitationSql} from './account-state';
+import {researchEnabled} from './research-module';
 import {isSuperAdmin} from './publication-authors';
 import {contentRows} from './content-management';
 import {AnalyticsQuery,reportRange,reportDays} from './analytics-report';
@@ -15,7 +18,7 @@ import {analyticsDay} from './analytics-privacy';
 import {type AnalyticsDay,emptyMetrics,metricKeys} from './analytics-aggregate';
 
 const families=['articles','reports','research'] as const;
-export function adminFamilies(user:AuthUser){return user.permissions.has('research.review')?[]:families.filter(f=>user.permissions.has(`${f}.view_all`));}
+function adminFamilies(user:AuthUser,research:boolean){return user.permissions.has('research.review')?[]:families.filter(f=>(f!=='research'||research)&&user.permissions.has(`${f}.view_all`));}
 export function assertAdmin(user:AuthUser){if(![...user.permissions].some(p=>ADMIN_PERMISSIONS.has(p as PlatformPermission)))throw forbidden();}
 const allowed=(family:SQL,scope:readonly string[])=>scope.length?sql`${family} in (${sql.join(scope.map(f=>sql`${f}`),sql`,`)})`:sql`false`;
 const subFamily=sql`case when s.type in ('Research paper','Policy brief','Emerging Scholars') then 'research' when s.type in('Report','OSINT report') then 'reports' else 'articles' end`;
@@ -32,7 +35,7 @@ export async function adminActions(actor:AuthUser):Promise<AdminAction[]>{return
  async function add(permission:string,key:string,label:string,href:string,query:SQL){if(!user.permissions.has(permission as never))return;const row=(await tx.execute<{count:number;oldest_at?:string|null}>(query)).rows[0];actions.push({key,label,href,count:Number(row?.count||0),oldestAt:row?.oldest_at||null});}
  if(user.permissions.has('users.view'))await add('users.edit','deletion-requests','Account deletion requests','/admin/users/requests',sql`select count(*)::int count,min(created_at)::text oldest_at from account_requests where state in('pending','in_review','waiting_owner') and ${manageableRequestUsers(user,sql`account_requests.user_id`)}`);
  await add('applications.view','applications','Pending applications','/admin/applications?status=pending',sql`select count(*)::int count,min(submitted_at)::text oldest_at from contributor_applications where status='pending'`);
- for(const family of adminFamilies(user)){
+ for(const family of adminFamilies(user,await researchEnabled(tx))){
   if(family!=='research'||user.permissions.has('research.see_identities'))await add(family==='research'?'research.final_decide':family+'.edit_any',family+'-updates',family==='articles'?'Article update requests':family==='reports'?'Report update requests':'Research update requests','/admin/'+family+'?status=&updates=yes',sql`select count(*)::int count,min(ur.created_at)::text oldest_at from publication_update_requests ur join posts p on p.id=ur.post_id where ${postFamily}=${family} and p.purged_at is null and p.status not in('removed_ban','deleted') and p.retraction is null and ur.state in('open','in_progress')`);
 
   if(family==='research'){
@@ -65,7 +68,7 @@ async function overviewTraffic(from:string,to:string):Promise<OverviewTraffic>{
 }
 export const OverviewQuery=z.object({from:z.string().optional(),to:z.string().optional()}).strict();
 export async function adminOverview(actor:AuthUser,q:z.infer<typeof OverviewQuery>):Promise<AdminOverview>{
- if(!actor.permissions.has('dashboard.view'))throw forbidden();const {from,to}=reportRange(AnalyticsQuery.parse(q)),scope=adminFamilies(actor),now=new Date(),month=analyticsDay().slice(0,7)+'-01',monthStart=new Date(month+'T00:00:00+05:00');
+ if(!actor.permissions.has('dashboard.view'))throw forbidden();const {from,to}=reportRange(AnalyticsQuery.parse(q)),scope=adminFamilies(actor,await researchEnabled()),now=new Date(),month=analyticsDay().slice(0,7)+'-01',monthStart=new Date(month+'T00:00:00+05:00');
  const actions=await adminActions(actor);const content=scope.length?(await db.execute<{family:string;published:number;live:number;submitted:number;approved:number;decided:number}>(sql`with publications as(select ${postFamily} family,count(*)::int live,count(*) filter(where p.published_at>=${monthStart})::int published from posts p where p.status='published' and p.published_at<=now() and ${allowed(postFamily,scope)} group by 1),submitted as(select ${subFamily} family,count(*)::int submitted,count(*) filter(where s.status in('approved','published'))::int approved,count(*) filter(where s.status in('approved','published','rejected'))::int decided from submissions s where s.submitted_at>=${monthStart} and ${allowed(subFamily,scope)} group by 1) select coalesce(p.family,s.family) family,coalesce(p.published,0)::int published,coalesce(p.live,0)::int live,coalesce(s.submitted,0)::int submitted,coalesce(s.approved,0)::int approved,coalesce(s.decided,0)::int decided from publications p full join submitted s on s.family=p.family order by 1`)).rows:[];
  const counts=scope.map(f=>content.find(c=>c.family===f)||{family:f,published:0,live:0,submitted:0,approved:0,decided:0});
  const recent=scope.length?(await db.execute<{id:string;code:string;title:string;type:string;status:string;submittedAt:string;country:string|null;family:string}>(sql`select s.id,s.code,s.title,s.type,s.status,s.submitted_at::text as "submittedAt",${actor.permissions.has('users.view_ip')?sql`s.submission_context->>'country'`:sql`null::text`} country,${subFamily} family from submissions s where s.submitted_at is not null and s.status<>'deleted' and ${allowed(subFamily,scope)} order by s.submitted_at desc,s.id desc limit 10`)).rows.map(r=>({...r,href:itemHref(r)})):[];
@@ -76,11 +79,25 @@ export const AdminSearch=z.object({query:z.string().trim().min(2).max(100).refin
 export async function searchAdmin(actor:AuthUser,query:string):Promise<AdminSearchResult>{return db.transaction(async tx=>{
  const user=await lockRoleManagement(tx,actor,'account.self');assertAdmin(user);const groups:AdminSearchResult['groups']=[],term=query.toLowerCase();
  async function group(permission:string,key:string,label:string,href:string,q:SQL){if(!user.permissions.has(permission as never))return;const items=(await tx.execute<AdminSearchItem>(q)).rows;groups.push({key,label,items:items.slice(0,5).map(item=>key==='cards'?{...item,href:'/admin/id-cards?q='+encodeURIComponent(item.label)}:item),hasMore:items.length>5,href});}
- await group('users.view','users','Users','/admin/users?q='+encodeURIComponent(query),sql`select id,name label,email detail,status::text status,'/admin/users/'||id::text href from users where strpos(lower(name||' '||email||' '||id::text),${term})>0 order by lower(name),id limit 6`);
- const scope=adminFamilies(user);for(const family of scope){const identity=family!=='research'||user.permissions.has('research.see_identities');await group(family+'.view_all',family,family==='research'?'Research papers':family==='reports'?'Reports':'Articles','/admin/'+family+'?status=&q='+encodeURIComponent(query),sql`${contentRows} select id,title label,code detail,status,'/admin/'||family||case when kind='publication' then '/published/' else '/' end||id::text href from content where family=${family} and (${isSuperAdmin(user)} or status<>'removed_ban') and strpos(lower(title||' '||code||' '||id::text||' '||coalesce(slug,'')${identity?sql`||' '||coalesce(author,'')`:sql``}),${term})>0 order by updated_at desc,id limit 6`);}
+ await group('users.view','users','Users','/admin/users?q='+encodeURIComponent(query),sql`select id,name label,email detail,case when deleted_at is not null then 'deleted' when status='banned' then 'banned' when password_hash='!invited' and ${revokedInvitationSql(sql`users.id`)} then 'invite_revoked' when password_hash='!invited' and status='active' then 'invited' when status='suspended' and suspended_until<=now() then 'active' else status::text end status,'/admin/users/'||id::text href from users where strpos(lower(name||' '||email||' '||id::text),${term})>0 order by lower(name),id limit 6`);
+ const scope=adminFamilies(user,await researchEnabled(tx));for(const family of scope){const identity=family!=='research'||user.permissions.has('research.see_identities');await group(family+'.view_all',family,family==='research'?'Research papers':family==='reports'?'Reports':'Articles','/admin/'+family+'?status=&q='+encodeURIComponent(query),sql`${contentRows} select id,title label,code detail,status,'/admin/'||family||case when kind='publication' then '/published/' else '/' end||id::text href from content where family=${family} and (${isSuperAdmin(user)} or status<>'removed_ban') and strpos(lower(title||' '||code||' '||id::text||' '||coalesce(slug,'')${identity?sql`||' '||coalesce(author,'')`:sql``}),${term})>0 order by updated_at desc,id limit 6`);}
  await group('ads.view','campaigns','Campaigns','/admin/ads/campaigns?q='+encodeURIComponent(query),sql`select id,name label,number||' · '||brand detail,state status,'/admin/ads/campaigns/'||id::text href from ad_campaigns where strpos(lower(name||' '||number||' '||brand),${term})>0 order by updated_at desc,id limit 6`);
  await group('cards.view','cards','ID cards','/admin/id-cards?q='+encodeURIComponent(query),sql`select id,card_id label,designation detail,case when active then 'active' else 'inactive' end status,'/admin/id-cards?q='||card_id href from id_cards where strpos(lower(designation||' '||card_id),${term})>0 order by created_at desc,id limit 6`);
  await group('inbox.view','inbox','Inbox','/admin/inbox?q='+encodeURIComponent(query),sql`select id,subject label,'MSG-'||lpad(number::text,6,'0')||' · '||source detail,status,'/admin/inbox/'||id::text href from inbox_threads where strpos(lower(name||' '||email||' '||subject||' MSG-'||lpad(number::text,6,'0')),${term})>0 order by created_at desc,id limit 6`);
+ await group('gallery.view_all','gallery','Gallery','/admin/gallery?status=all&q='+encodeURIComponent(query),sql`select g.id,g.title label,g.reference detail,case when g.status='published' and not g.active then 'inactive' else g.status end status,'/admin/gallery/'||g.id::text href from gallery_photos g join users u on u.id=g.owner_id where g.deleted_at is null and (${isSuperAdmin(user)} or g.status<>'removed_ban') and strpos(lower(g.title||' '||g.reference||' '||u.name),${term})>0 order by g.updated_at desc,g.id limit 6`);
+ await group('newsroom.manage','newsroom','Newsroom','/admin/newsroom?status=all&q='+encodeURIComponent(query),sql`select id,headline label,type detail,case when status='published' and not active then 'inactive' else status end status,'/admin/newsroom/'||id::text href from newsroom_posts where deleted_at is null and purged_at is null and strpos(lower(headline||' '||slug),${term})>0 order by updated_at desc,id limit 6`);
+ if(user.permissions.has('cms.edit')||user.permissions.has('navigation.manage')){
+  const rows=await tx.select().from(schema.sitePages),byKey=new Map(rows.map(r=>[r.key,r]));
+  const candidates=[...PAGE_TEMPLATES,...rows.flatMap(r=>{const t=customTemplate(r.key);return t?[t]:[]})];
+  const items=candidates.flatMap(t=>{
+   const r=byKey.get(t.key);
+   if(!user.permissions.has(pageEditPermission(t.key))||r?.deletedAt||r?.purgedAt)return [];
+   const label=t.custom?String((r?.draft||r?.published)?.fields.title||t.name):t.name;
+   if(![label,t.path].join(' ').toLowerCase().includes(term))return [];
+   return {id:t.key,label,detail:t.path,status:r?.isActive===false?'inactive':r?.draft||t.custom&&!r?.publishedAt?'draft':'published',href:'/admin/cms/pages/'+encodeURIComponent(t.key)};
+  }).sort((a,b)=>a.label.localeCompare(b.label));
+  groups.push({key:'cms',label:'CMS pages',items:items.slice(0,5),hasMore:items.length>5,href:'/admin/cms/pages?q='+encodeURIComponent(query)});
+ }
  return {query,groups};
 });}
 

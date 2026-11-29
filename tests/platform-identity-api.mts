@@ -99,7 +99,7 @@ try {
   await request(`/submissions/${ownDraft.id}`, 403, userToken, 'PATCH', { type: 'Research paper', editRevision:ownDraft.editRevision });
   await db.query('delete from submissions where id=$1', [ownDraft.id]);
   const inviteEmail = marker + '-invited@example.invalid'; emails.push(inviteEmail);
-  const approverRole = catalogue.items.find((r: any) => r.key === 'approver');
+  const approverRole = catalogue.items.find((r: any) => r.key === 'academic_reviewer');
   const invitation = (await request('/admin/invitations', 201, admin.token, 'POST', { name: 'Invited Test Reviewer', email: inviteEmail, roleIds: [approverRole.id], institution: 'Local Test Institution', designation: 'Test Reviewer', description: 'A disposable local reviewer for identity acceptance checks.', expertise: ['defence/air'] })).data;
   users.push(invitation.userId);
   const inviteToken = async () => (await db.query("select body from email_outbox where \"to\"=$1 and kind='invitation' order by created_at desc limit 1", [inviteEmail])).rows[0].body.match(/token=([^\s]+)/)[1];

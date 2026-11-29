@@ -10,6 +10,7 @@ import {encrypt,decrypt,sha256} from './crypto';
 import {limit} from './rate-limit';
 import {userDirectory} from './user-listing';
 import {logFilters,pktSeconds,requireLogUser,safeLogEntry} from './activity-log';
+import {analyticsDay} from './analytics-privacy';
 import {TABLE_MODULES} from '../../../shared/workspace-tables';
 import {xlsxWorkbook} from './xlsx';
 
@@ -22,6 +23,9 @@ type Input=z.infer<typeof AdminExportRequest>;
 type Principal={id:string;sessionId:string;requestIp:string};
 type Snapshot={id:string;kind:Kind;owner:string;principal:Principal;capturedAt:string;headings?:string[];rows?:unknown[][]};
 const safeView=(row:Job)=>({id:row.id,kind:row.kind,state:row.state==='ready'&&row.expiresAt&&row.expiresAt<=new Date()?'expired':row.state,createdAt:row.createdAt,startedAt:row.startedAt,readyAt:row.readyAt,expiresAt:row.expiresAt,rowCount:row.rowCount,fileBytes:row.fileBytes,error:row.error});
+const names=new Intl.DisplayNames(['en'],{type:'region'});
+const plainLabel=(value:string|null)=>value==='invite_revoked'?'Invitation revoked':(value||'').replaceAll('_',' ').replace(/\b\w/g,c=>c.toUpperCase());
+const countryLabel=(value:string|null|undefined)=>!value||value==='ZZ'||!(/^[A-Z]{2}$/).test(value)?'Not recorded':names.of(value)||value;
 const stamp=(value:unknown)=>value?pktSeconds(new Date(value as string)):'';
 function normalized(input:Input){
  const module=input.kind==='USERS'?'users':'logs',def=TABLE_MODULES[module],allowed=new Set([...def.filters,...def.transientFilters||[]]),p=new URLSearchParams();
@@ -35,14 +39,14 @@ async function snapshotRows(req:Request,input:Input,query:URLSearchParams){
   const result=await userDirectory(new Request(new URL('/v1/admin/users?'+query,req.url),{headers:req.headers}),true);
   if(result.users.length>5000)throw bad('More than 5,000 users match. Narrow your filters before exporting.');
   let rows=result.users;if(input.scope==='selected'){const selected=new Set(input.selected);rows=rows.filter(row=>selected.has(row.id));if(rows.length!==selected.size)throw conflict('The selected users changed or no longer match these filters. Refresh and select them again.');}
-  const headings=['User ID','Name','Email','Username','Roles','Status','Deleted','Deleted at (PKT)','Joined (PKT)','Last active (PKT)','Published items','Pending items','Institution','Designation','Two-factor enabled','Public profile','Programme','Graduation status','Graduation year','Legacy ORCID','Decision time (PKT)','Decided by','Decision reason'];
+  const headings=['User ID','Name','Email','Username','Roles','Status','Deleted','Deleted at (PKT)','Joined (PKT)','Last active (PKT)','Published items','Pending items','Institution','Designation','Two-factor enabled','Public profile','Programme','Graduation status','Graduation year','Decision time (PKT)','Decided by','Decision reason'];
   const hasCountry=result.countries!==undefined,actor=await requireUser(req,'users.view'),hasWorkload=actor.permissions.has('research.assign')&&!actor.permissions.has('research.review');if(hasCountry)headings.push('Signup country');if(hasWorkload)headings.push('Open reviews','Completed reviews','Overdue reviews','Average review days');
-  return {headings,rows:rows.map(row=>[row.id,row.name,row.email,row.slug,[...row.platformRoles.map(role=>role.name),...row.roles.filter(role=>role!=='reader')].join('; '),row.displayStatus,row.deletedAt?'Yes':'No',stamp(row.deletedAt),stamp(row.createdAt),stamp(row.lastActiveAt),row.published,row.pending,row.institution,row.designation,row.mfaEnabled?'Yes':'No',row.isPublic?'Shown':'Hidden',row.programme,row.graduationStatus,row.graduationYear,row.orcid,stamp(row.statusChangedAt),row.statusChangedByName,row.statusReason,...hasCountry?[('signupCountry' in row?row.signupCountry:'')]:[],...hasWorkload?[row.reviewWorkload?.open??'',row.reviewWorkload?.completed??'',row.reviewWorkload?.overdue??'',row.reviewWorkload?.average_days??'']:[]])};
+  return {headings,rows:rows.map(row=>[row.id,row.name,row.email,row.slug,[...row.platformRoles.map(role=>role.name),...row.roles.filter(role=>role!=='reader').map(plainLabel)].join('; '),plainLabel(row.displayStatus),row.deletedAt?'Yes':'No',stamp(row.deletedAt),stamp(row.createdAt),stamp(row.lastActiveAt),row.published,row.pending,row.institution,row.designation,row.mfaEnabled?'Yes':'No',row.isPublic?'Shown':'Hidden',row.programme,plainLabel(row.graduationStatus),row.graduationYear,stamp(row.statusChangedAt),row.statusChangedByName,row.statusReason,...hasCountry?[countryLabel('signupCountry' in row?row.signupCountry:undefined)]:[],...hasWorkload?[row.reviewWorkload?.open??'',row.reviewWorkload?.completed??'',row.reviewWorkload?.overdue??'',row.reviewWorkload?.average_days??'']:[]])};
  }
  await requireLogUser(req,true);const {where}=logFilters(new Request(new URL('/v1/admin/activity-logs?'+query,req.url),{headers:req.headers}));
  const rows=await db.select().from(schema.auditLog).where(where).orderBy(desc(schema.auditLog.id)).limit(10001);
  await requireLogUser(req,true);if(rows.length>10000)throw bad('More than 10,000 activity records match. Narrow your date range or filters before exporting.');
- return {headings:['Log ID','Date and time (PKT)','Actor type','Actor ID','Actor name','Actor email','Roles at action','Action','Target type','Target ID','Target label','URL path','Method','IP','Country','City','Browser','OS','Device','Result','Before','After'],rows:rows.map(raw=>{const row=safeLogEntry(raw);return [row.logId,pktSeconds(row.createdAt),row.actorType,row.actorId,row.actorName,row.actorEmail,row.actorRoles?.map(role=>role.name).join('; '),row.action,row.targetType,row.targetId,row.targetLabel,row.url,row.method,row.ip,row.country,row.city,row.browser,row.os,row.device,row.result,JSON.stringify(row.before),JSON.stringify(row.after)];})};
+ return {headings:['Log ID','Date and time (PKT)','Actor type','Actor ID','Actor name','Actor email','Roles at action','Action','Target type','Target ID','Target label','URL path','Method','IP','Country','City','Browser','OS','Device','Result','Before','After'],rows:rows.map(raw=>{const row=safeLogEntry(raw);return [row.logId,pktSeconds(row.createdAt),row.actorType,row.actorId,row.actorName,row.actorEmail,row.actorRoles?.map(role=>role.name).join('; '),row.actionLabel,row.targetType,row.targetId,row.targetLabel,row.url,row.method,row.ip,row.country,row.city,row.browser,row.os,row.device,row.result,JSON.stringify(row.before),JSON.stringify(row.after)];})};
 }
 async function authority(tx:Tx,actor:AuthUser,kind:Kind){
  const current=await lockRoleManagement(tx,actor,kind==='USERS'?'users.view':'logs.view');
@@ -117,7 +121,7 @@ export async function downloadAdminExport(req:Request,id:string){
   try{await originalAuthority(tx,row,openSnapshot(row));}catch{await tx.update(j).set({state:'cancelled',payloadCipher:null,requestCipher:null,error:'Account access or the requesting session changed.',updatedAt:new Date()}).where(eq(j.id,row.id));return null;}
   const payload=JSON.parse(decrypt(row.payloadCipher));if(payload.id!==row.id||payload.owner!==actor.id||payload.kind!==row.kind||typeof payload.file!=='string')throw new HttpError(503,'export_unavailable','This export could not be opened. Request a new copy.');
   const bytes=Buffer.from(payload.file,'base64');if(bytes.length!==row.fileBytes||bytes.length>32*1024*1024)throw new HttpError(503,'export_unavailable','This export could not be opened. Request a new copy.');
-  await audit(req,actor,'export.'+(row.kind==='USERS'?'users':'logs')+'_downloaded',{type:'export_job',id:row.id},undefined,{kind:row.kind,rowCount:row.rowCount},tx);return {bytes,filename:'psf-'+(row.kind==='USERS'?'users':'activity-log')+'-'+row.readyAt!.toISOString().slice(0,10)+'.xlsx'};
+  await audit(req,actor,'export.'+(row.kind==='USERS'?'users':'logs')+'_downloaded',{type:'export_job',id:row.id},undefined,{kind:row.kind,rowCount:row.rowCount},tx);return {bytes,filename:'psf-'+(row.kind==='USERS'?'users':'activity-log')+'-'+analyticsDay(row.readyAt!)+'.xlsx'};
  });
  if(!result)throw new HttpError(410,'export_unavailable','Account access changed. Request a new export.');
  return new Response(new Uint8Array(result.bytes),{headers:{'Content-Type':'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet','Content-Disposition':'attachment; filename="'+result.filename+'"','Content-Length':String(result.bytes.length),'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','Content-Security-Policy':"sandbox; default-src 'none'",'Referrer-Policy':'no-referrer','X-Robots-Tag':'noindex, nofollow'}});

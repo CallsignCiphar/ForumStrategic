@@ -1,3 +1,4 @@
+import {safeWorkspaceDateFilters} from '@/lib/workspace-date-filters';
 import {ResearchModuleControl} from "@/components/workspace/ResearchModuleControl";
 import {LEGACY_ARTICLE_LABELS} from '../../../../../shared/editorial-labels';
 import {TaxonomyFilters} from '@/components/workspace/TaxonomyFilters';
@@ -22,7 +23,7 @@ import type { ManagedContentList } from "@/lib/editorial";
 import { WorkspaceTabs } from "@/components/workspace/WorkspaceTabs";
 import { StatusBadge } from "@/components/workspace/StatusBadge";
 
-type Filters = {role?:string;country?:string;region?:string;readsMin?:string;readsMax?:string;featured?:string;archive?:string;updates?:string;view?:string;columns?:string;pageSize?:string;review?:string;q?:string;status?:string;topic?:string;subtopic?:string;type?:string;editor?:string;author?:string;page?:string;sort?:string;direction?:string;submittedFrom?:string;submittedTo?:string;publishedFrom?:string;publishedTo?:string};
+type Filters = {category?:string;role?:string;country?:string;region?:string;readsMin?:string;readsMax?:string;featured?:string;archive?:string;updates?:string;view?:string;columns?:string;pageSize?:string;review?:string;q?:string;status?:string;topic?:string;subtopic?:string;type?:string;editor?:string;author?:string;page?:string;sort?:string;direction?:string;submittedFrom?:string;submittedTo?:string;publishedFrom?:string;publishedTo?:string};
 export default async function EditorialQueue({params,searchParams}:{params:Promise<{family:string}>;searchParams:Promise<Filters>}) {
   const {family}=await params;
   if(!families.includes(family as Family))notFound();
@@ -31,24 +32,25 @@ export default async function EditorialQueue({params,searchParams}:{params:Promi
   const p=await searchParams,status=p.status??(family==="research"?"submitted,desk_review":"submitted,desk_review,in_review");
   const query=new URLSearchParams({family,status,page:p.page||"1"});
   for(const [key,value] of Object.entries(p))if(value&&key!=="status")query.set(key,value);
-  const [data,taxonomy]=await Promise.all([privateApi<ManagedContentList>("/admin/content?"+query),api.taxonomy()]);const topics=taxonomy.topics;
+  const dateFilters=safeWorkspaceDateFilters(query,[["submittedFrom","submittedTo","Submission date"],["publishedFrom","publishedTo","Publication date"]]);
+  const [data,taxonomy]=await Promise.all([privateApi<ManagedContentList>("/admin/content?"+dateFilters.query),api.taxonomy()]);const topics=taxonomy.topics;
   const heading=family==="research"?"Research papers":family==="reports"?"Reports":"Articles";
   const tabs=family==="research" ? [["","All"],["retracted","Retracted"],["submitted,desk_review","Screening"],["in_review","Under review"],["revisions_requested,returned_formatting,minor_edits","With author"],["editor_decision","Editorial decision"],["awaiting_approval,approved","Final approval"],["published","Published"],["scheduled","Scheduled"],["rejected","Rejected"],["draft,unpublished","Drafts"],["withdrawn","Withdrawn"],["inactive","Inactive"],["pending_reactivation","Reactivation requests"],["deleted","Deleted"]] : [["","All"],["submitted,desk_review,in_review","Pending review"],["awaiting_approval,approved","Final approval"],["published","Live"],["scheduled","Scheduled"],["revisions_requested,returned_formatting,minor_edits","With author"],["editor_decision","Editorial decision"],["rejected","Rejected"],["draft,unpublished","Drafts"],["withdrawn","Withdrawn"],["inactive","Inactive"],["pending_reactivation","Reactivation requests"],["deleted","Deleted"]];
-  const types=family==="research"?["Research paper","Policy brief","Emerging Scholars"]:family==="reports"?["Report","OSINT report"]:[...new Set([...(taxonomy.contentLabels||[]).map(label=>label.name),...LEGACY_ARTICLE_LABELS,...data.items.map(item=>item.type),p.type||''].filter(Boolean))];
+  const types=family==="research"?["Research article","Review article","Policy brief","Case study","Commentary"]:family==="reports"?["Report","OSINT report"]:[...new Set([...(taxonomy.contentLabels||[]).map(label=>label.name),...LEGACY_ARTICLE_LABELS,...data.items.map(item=>item.type),p.type||''].filter(Boolean))];
   const href=(nextStatus=status,page=1)=>"/admin/"+family+"?"+new URLSearchParams({...p,status:nextStatus,page:String(page)});
   const count=(value:string)=>data.counts.filter(c=>!value||value.split(",").includes(c.status)).reduce((n,c)=>n+c.count,0);
   const pending=data.sort==="submitted"&&data.direction==="asc";
   const filtered=Object.entries(p).some(([key,value])=>value&&!["status","page","sort","direction"].includes(key));
   const moreFilters=!!(p.role||p.country||p.region||p.readsMin||p.readsMax||p.featured||p.archive||p.updates||p.review||p.editor||p.sort||p.direction||p.subtopic||p.author||p.submittedFrom||p.submittedTo||p.publishedFrom||p.publishedTo);
-  const date=(value:string|null)=>(value?<time className="editorial-date" dateTime={value} title={workspaceDate(value)}>{formatShortDate(value)}</time>:"—");
+  const date=(value:string|null)=>(value?<time className="editorial-date" dateTime={value} title={workspaceDate(value)}>{formatShortDate(value).replace(/\bSept\b/,'Sep')}</time>:"—");
   const displayQuery=new URLSearchParams(query);
   if(!displayQuery.has("columns")&&!displayQuery.has("view")){
-    displayQuery.set("columns",family==="research"?"title,id,status,reviews,updated,editor,action":"title,type,topic,status,submitted,published,reads,editor,action");
+    displayQuery.set("columns",family==="research"?"title,id,status,reviews,updated,editor,action":"title,id,type,topic,status,submitted,published,reads,editor,action");
   }
   const configurableQuery=displayQuery.toString();
   return <>
     <PageHead title={heading} desc={pending?"Oldest submissions first, so work waiting longest receives attention.":"Manage publications and follow new work through editorial review."}/>
-    {family==="research"&&<>
+{dateFilters.errors.length>0&&<p className="auth-error" role="alert">{dateFilters.errors.join(" ")} Correct the dates to apply this filter.</p>}    {family==="research"&&<>
       <ResearchModuleControl canManage={user.permissions.includes("settings.manage")&&(user.roles.includes("super_admin")||user.platformRoles.some(role=>role.key==="super_admin"))}/>
       <ResearchQueueSummary counts={data.counts}/>
     </>}
@@ -56,7 +58,8 @@ export default async function EditorialQueue({params,searchParams}:{params:Promi
     <TableFilters module={family} query={configurableQuery}><form className="content-filters"><input type="hidden" name="view" value={p.view||""}/><input type="hidden" name="columns" value={displayQuery.get("columns")||""}/><input type="hidden" name="pageSize" value={p.pageSize||"25"}/>
       <div className="workspace-filters">
         <label className="workspace-search">Search {heading.toLowerCase()}<input name="q" defaultValue={p.q} maxLength={100} placeholder={family==="research"&&!user.permissions.includes("research.see_identities")?"Title, web address or reference":"Title, author, web address or reference"}/></label>
-        <label>Type<select name="type" defaultValue={p.type||""}><option value="">All types</option>{types.map(type=><option key={type}>{type}</option>)}</select></label>
+        <label>Type<select name="type" defaultValue={p.type||""}><option value="">All types</option>{types.map(type=><option key={type} value={type}>{family==="research"&&type==="Research article"?"Original research":family==="research"&&type==="Policy brief"?"Policy paper":type}</option>)}</select></label>
+        {family==='reports'&&<label>Category<select name="category" defaultValue={p.category||""}><option value="">All report categories</option>{taxonomy.reportCategories.map(category=><option key={category.id} value={category.id}>{category.name}</option>)}</select></label>}
         <TaxonomyFilters topics={topics} initialTopic={p.topic} initialSubtopic={p.subtopic}/>
 
       </div>
@@ -76,8 +79,8 @@ export default async function EditorialQueue({params,searchParams}:{params:Promi
       <input type="hidden" name="status" value={status}/>
       <div className="content-filter-actions"><button className="btn btn-outline">Apply filters</button>{(filtered||p.sort||p.direction)&&<Link className="btn btn-ghost" href={"/admin/"+family+"?"+new URLSearchParams({status})}>Clear filters</Link>}</div>
     </form></TableFilters>
-    <TableViewControls module={family} query={configurableQuery}><TableSelection module={family} query={query.toString()} records={data.items.map(s=>({key:s.kind+':'+s.id,label:s.title}))} total={data.total} selectionHint="Select rows to export or review a bulk action." >{(family==='articles'||family==='reports')&&<ContentBulkActions family={family} permissions={user.permissions} records={data.items.map(({kind,id,version})=>({kind,id,version}))}/>}{data.items.length ? <>
-      <p className="content-table-hint">{data.total.toLocaleString()} items</p>
+    <TableViewControls module={family} query={configurableQuery}><TableSelection module={family} query={configurableQuery} records={data.items.map(s=>({key:s.kind+':'+s.id,label:s.title}))} total={data.total} selectionHint="Select rows to export or review a bulk action." >{(family==='articles'||family==='reports')&&<ContentBulkActions family={family} permissions={user.permissions} records={data.items.map(({kind,id,version,status})=>({kind,id,version,status}))}/>}{data.items.length ? <>
+      <p className="content-table-hint">{data.total.toLocaleString()} {data.total===1?'item':'items'}</p>
       <div className="workspace-table-wrap" tabIndex={0} role="region" aria-label={heading+" editorial queue"}><table className="workspace-table editorial-table content-table"><thead><tr><th scope="col" className="table-select-cell"><TableSelectAll/></th><th scope="col" data-column="title">Title</th><th scope="col" data-column="id">Reference</th><th scope="col" data-column="authors">Authors</th><th scope="col" data-column="type">Type</th><th scope="col" data-column="topic">Topic</th><th scope="col" data-column="locations">Locations</th><th scope="col" data-column="status">Status</th><th scope="col" data-column="submitted">Submitted</th><th scope="col" data-column="published">Published</th><th scope="col" data-column="reads">Reads</th><th scope="col" data-column="featured">Featured</th><th scope="col" data-column="updated">Last updated</th><th scope="col" data-column="editor">Editor</th>{family==="research"&&<th scope="col" data-column="reviews">Reviews</th>}<th scope="col" data-column="action">Action</th></tr></thead><tbody>{data.items.map(s=>{
         const topic=topics.find(t=>t.slug===s.areaTopic),target="/admin/"+family+(s.kind==="publication"?"/published":"")+"/"+s.id;
         return <tr key={s.kind+s.id}><td className="table-select-cell"><TableRowSelect recordKey={s.kind+':'+s.id} label={s.title}/></td>
@@ -89,7 +92,7 @@ export default async function EditorialQueue({params,searchParams}:{params:Promi
           <td data-column="action"><ContentRowActions item={s} family={family as Family} admin canFeature={user.permissions.includes("featured.manage")}/></td>
         </tr>;
       })}</tbody></table></div>
-      <div className="workspace-pagination"><p>{data.total.toLocaleString()} items · Page {data.page} of {data.pageCount}</p><div>{data.page>1&&<Link className="btn btn-outline" href={href(status,data.page-1)}>Previous</Link>}{data.page<data.pageCount&&<Link className="btn btn-outline" href={href(status,data.page+1)}>Next</Link>}</div></div>
+      <div className="workspace-pagination"><p>{data.total.toLocaleString()} {data.total===1?'item':'items'} · Page {data.page} of {data.pageCount}</p><div>{data.page>1&&<Link className="btn btn-outline" href={href(status,data.page-1)}>Previous</Link>}{data.page<data.pageCount&&<Link className="btn btn-outline" href={href(status,data.page+1)}>Next</Link>}</div></div>
     </> : <section className="workspace-panel workspace-empty"><FileText size={32}/><h2>No items in this view</h2><p>{filtered?"Try another search or clear the filters.":"Work will appear here as it reaches this stage."}</p></section>}
     </TableSelection></TableViewControls>
   </>;

@@ -1,8 +1,8 @@
 {
   "passed": true,
-  "checks": 265,
-  "checkedAt": "2026-11-03T06:58:36.067Z",
-  "archiveRowsUnchanged": 421,
+  "checks": 266,
+  "checkedAt": "2026-11-29T20:37:09.397Z",
+  "archiveRowsUnchanged": 412,
   "archiveChecksumUnchanged": true,
   "productionChanged": false,
   "coverage": [

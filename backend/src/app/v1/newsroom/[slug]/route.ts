@@ -11,6 +11,7 @@ export async function GET(req: Request, ctx: { params: Promise<{ slug: string }>
     const { slug } = await ctx.params;
     const rows = await db.select().from(schema.newsroomPosts).where(and(eq(schema.newsroomPosts.slug, slug), newsroomVisible(now))).limit(1);
     if (!rows.length) {if(await newsroomAvailability(slug,now)==="gone")throw new HttpError(410,"gone","This publication is no longer available.");throw notFound();}
-    return json(req, (await newsroomPublic(rows, now))[0], { maxAge: 0 });
+    const [post] = await newsroomPublic(rows, now);
+    return json(req, { ...post, body: rows[0].body }, { maxAge: 0 });
   } catch (e) { return errorResponse(e); }
 }

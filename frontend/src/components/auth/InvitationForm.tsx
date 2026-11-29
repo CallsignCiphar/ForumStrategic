@@ -36,7 +36,7 @@ export function InvitationForm({token}:{token:string}){
   <AuthTitle eyebrow={invite.mfaRequired ? "Step 1 of 2" : undefined} title="Set up your account" desc="You have been invited to join Pakistan Strategic Forum." />
   <dl className="rounded-2xl bg-canvas divide-y divide-line mb-7">
    {[["Name", invite.name], ["Email", invite.email], [invite.roles.length === 1 ? "Role" : "Roles", invite.roles.join(", ")]].map(([key, value]) =>
-    <div key={key} className="flex justify-between gap-4 px-4 py-3 text-[15px]"><dt className="text-ink-500">{key}</dt><dd className="font-semibold text-right wrap-anywhere">{value}</dd></div>)}
+    <div key={key} className="grid gap-1 px-4 py-3 text-[15px] sm:grid-cols-[auto_minmax(0,1fr)] sm:gap-4"><dt className="text-ink-500">{key}</dt><dd className="min-w-0 font-semibold wrap-anywhere sm:text-right">{key==="Email"?value.split(/([.@+_-])/).map((part,index)=><span key={index}>{part}{/[.@+_-]/.test(part)&&<wbr/>}</span>):value}</dd></div>)}
   </dl>
   {errorNotice}
   <form method="post" className="auth-form source-credential-form" onSubmit={async e=>{

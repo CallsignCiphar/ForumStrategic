@@ -22,12 +22,15 @@ export function requireContentAccess(user: AuthUser, family: ContentFamily) {
 export const contentRows = sql`
   with content as (
     select p.id, coalesce((select sum(reads)::bigint from item_read_counts where item_id=p.id),0) as reads, (select count(*)::int from publication_update_requests ur where ur.post_id=p.id and ur.state in ('open','in_progress')) as pending_updates, 'publication'::text as kind, p.slug, s.id as submission_id,
-      coalesce(s.code, p.slug) as code, p.title, p.summary,
-      coalesce(s.type, p.publication->>'type', p.format) as type,
-      case when p.source='archive' then 'articles' when coalesce(p.publication->>'kind', p.live->'publication'->>'kind') = 'research'
-                  or s.type in ('Research paper', 'Policy brief', 'Emerging Scholars') then 'research'
-           when coalesce(p.publication->>'kind', p.live->'publication'->>'kind') = 'report'
-                  or coalesce(s.type, p.format) in ('Report', 'OSINT report') then 'reports' else 'articles' end as family,
+      coalesce(s.code, 'PSF-' || upper(left(replace(p.id::text, '-', ''), 12))) as code, p.title, p.summary,
+      case when p.source='archive' and p.format in ('Report','OSINT report') then 'Archive article' else coalesce(s.type, p.publication->>'type', p.format) end as type,
+      s.details->>'paperType' as paper_type,
+      coalesce(p.live->'publication'->'category'->>'id', p.publication->'category'->>'id') as category_id, s.details->>'reportCategory' as category_path,
+      case when p.source='archive' or coalesce(p.publication->>'kind', p.live->'publication'->>'kind') = 'article' then 'articles'
+           when coalesce(p.publication->>'kind', p.live->'publication'->>'kind') = 'research' then 'research'
+           when coalesce(p.publication->>'kind', p.live->'publication'->>'kind') = 'report' then 'reports'
+           when coalesce(s.type,p.format) in ('Research paper', 'Policy brief', 'Emerging Scholars') then 'research'
+           when coalesce(s.type,p.format) in ('Report', 'OSINT report') then 'reports' else 'articles' end as family,
       case when p.status='published' and p.active=false then case when p.reactivation_requested_at is not null then 'pending_reactivation' else 'inactive' end when p.status='published' and p.retraction is not null then 'retracted' when p.status = 'archived' or (p.status = 'draft' and p.published_at is not null) then 'unpublished'
            else p.status::text end as status,
       p.topic, p.subtopic, p.tags, coalesce(pa.byline, p.byline, a.name, 'PSF Desk') as author,
@@ -53,7 +56,7 @@ export const contentRows = sql`
     ) pa on true
     where p.purged_at is null and not (s.id is not null and p.status = 'draft' and p.published_at is null)
     union all
-    select s.id, coalesce((select sum(reads)::bigint from item_read_counts where item_id=s.published_post_id),0), 0, 'submission', null, s.id, s.code, s.title, s.abstract, s.type,
+    select s.id, coalesce((select sum(reads)::bigint from item_read_counts where item_id=s.published_post_id),0), 0, 'submission', null, s.id, s.code, s.title, s.abstract, s.type, s.details->>'paperType', null::text, s.details->>'reportCategory',
       case when s.type in ('Research paper', 'Policy brief', 'Emerging Scholars') then 'research'
            when s.type in ('Report', 'OSINT report') then 'reports' else 'articles' end,
       s.status::text, s.area_topic, s.area_sub, s.keywords, a.name, array[s.author_id] || array(select ci.user_id from coauthor_invitations ci where ci.submission_id=s.id and ci.status='accepted' order by ci.position),
@@ -104,7 +107,21 @@ export async function managedContent(user: AuthUser, params: URLSearchParams, ex
     where.push(sql`(title ilike ${pattern} or code ilike ${pattern} or slug ilike ${pattern} or id::text ilike ${pattern}
       ${identities ? sql`or author ilike ${pattern}` : sql``})`);
   }
-  if (params.get("type")) where.push(sql`${contentLabelSql(taxonomy,sql`type`)} = ${taxonomy.labelName(z.string().max(60).parse(params.get("type")))}`);
+  const typeFilter=params.get("type");
+  if (typeFilter) {
+    const type=z.string().max(60).parse(typeFilter);
+    if (family==="research" && ["Research article","Review article","Policy brief","Case study","Commentary"].includes(type))
+      where.push(sql`coalesce(paper_type,case when type='Research paper' then 'Research article' else type end)=${type}`);
+    else where.push(sql`${contentLabelSql(taxonomy,sql`type`)} = ${taxonomy.labelName(type)}`);
+  }
+  if (family==="reports" && params.get("category")) {
+    const category=z.uuid().parse(params.get("category"));
+    const prefix='/reports/category/';
+    const choices=taxonomy.publicData().reportCategories.filter(item=>item.id===category||item.parentId===category);
+    const ids=new Set(choices.map(item=>item.id));
+    const codes=new Set([...choices.map(item=>item.path),...taxonomy.aliases.filter(alias=>ids.has(taxonomy.canonical(alias.categoryId)?.id||'')).map(alias=>alias.path)].filter(path=>path.startsWith(prefix)).map(path=>path.slice(prefix.length)));
+    where.push(ids.size?sql`(category_id in (${sql.join([...ids].map(id=>sql`${id}`),sql`,`)}) or category_path in (${sql.join([...codes].map(code=>sql`${code}`),sql`,`)}))`:sql`false`);
+  }
   if (params.get("topic")) where.push(sql`${classification.topic} = ${z.string().max(80).parse(filter.slug)}`);
   if (params.get("subtopic")) where.push(sql`${classification.subtopic} = ${z.string().max(80).parse(filter.subtopic?.slug||params.get("subtopic"))}`);
   if (params.get("editor")) where.push(params.get("editor") === "unassigned" ? sql`editor_id is null` : sql`editor_id = ${z.uuid().parse(params.get("editor"))}`);

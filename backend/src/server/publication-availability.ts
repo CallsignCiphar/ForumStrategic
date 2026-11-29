@@ -30,9 +30,9 @@ async function scope(actor:AuthUser,p:Post,c:Context,asOwner:boolean,reader:Pick
  else{requireContentAccess(actor,c.family);if(!administrator(actor,c))throw forbidden('Publication availability permission is required.');}
 }
 export async function readPublicationAvailability(actor:AuthUser,id:string,asOwner=false){const [p]=await db.select().from(schema.posts).where(eq(schema.posts.id,id));if(!p||p.purgedAt)throw notFound();const c=await publicationContext(db,p);await scope(actor,p,c,asOwner,db);return availabilityControls(actor,p,c,asOwner);}
-export async function managePublicationAvailability(req:Request,actor:AuthUser,id:string,input:z.infer<typeof AvailabilityAction>,asOwner=false){
- const result=await db.transaction(async tx=>{
-  const current=await lockRoleManagement(tx,actor,'account.self');const [p]=await tx.select().from(schema.posts).where(eq(schema.posts.id,id)).for('update');if(!p||p.purgedAt)throw notFound();
+type Tx=Parameters<Parameters<typeof db.transaction>[0]>[0];
+export async function managePublicationAvailabilityInTransaction(tx:Tx,req:Request,current:AuthUser,id:string,input:z.infer<typeof AvailabilityAction>,asOwner=false){
+  const [p]=await tx.select().from(schema.posts).where(eq(schema.posts.id,id)).for('update');if(!p||p.purgedAt)throw notFound();
   let c=await publicationContext(tx,p);await scope(current,p,c,asOwner,tx);if(p.version!==input.version)throw conflict('This publication changed. Reload its current availability before continuing.');if(input.action==='reactivate'){await assertPostPublishable(tx,p);c=await publicationContext(tx,p);}
   const controls=availabilityControls(current,p,c,asOwner),now=new Date();let patch:Partial<typeof schema.posts.$inferInsert>,kind:string;
   if(input.action==='deactivate'){
@@ -49,5 +49,10 @@ export async function managePublicationAvailability(req:Request,actor:AuthUser,i
   if(ownerId&&ownerId!==current.id)await notify(tx,{userId:ownerId,kind:'publication_update',category:'submissions',title:kind==='reactivated'?'Publication reactivated':kind==='reactivation_declined'?'Reactivation request declined':'Publication deactivated',body:input.note,href:c.submission?'/portal/'+c.family+'/'+c.submission.id:'/portal/notifications',dedupeKey:'publication-availability:'+p.id+':'+saved.version});
   await audit(req,current,'content.'+kind,{type:'post',id:p.id},{active:p.active,version:p.version},{active:saved.active,version:saved.version,reason:input.note,pending:!!saved.reactivationRequestedAt,approvedEditionRetained:true},tx);
   return {id:p.id,slug:p.slug,availability:availabilityControls(current,saved,c,asOwner)};
- });bustLive();await revalidateSite(['site','articles','reports','research','home','topics','coverage','search','authors','sitemap','article:'+result.slug]);return result.availability;
+}
+export async function managePublicationAvailability(req:Request,actor:AuthUser,id:string,input:z.infer<typeof AvailabilityAction>,asOwner=false){
+ const result=await db.transaction(async tx=>managePublicationAvailabilityInTransaction(tx,req,await lockRoleManagement(tx,actor,'account.self'),id,input,asOwner));
+ bustLive();
+ await revalidateSite(['site','articles','reports','research','home','topics','coverage','search','authors','sitemap','article:'+result.slug]);
+ return result.availability;
 }

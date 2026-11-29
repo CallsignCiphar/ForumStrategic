@@ -47,6 +47,18 @@ try{
  plan=await req('/admin/taxonomy/tags/'+source.id,200,actor.token);assert.equal(plan.source.contentCount,4);checks++;await req('/admin/taxonomy/tags/'+source.id,200,actor.token,'DELETE',{token:plan.token});
  assert.deepEqual((await req('/articles/'+a.slug,200)).tags,[]);assert.deepEqual((await req('/articles/'+b.slug,200)).tags,[gamma]);assert.deepEqual((await req('/articles/'+c.slug,200)).tags,[]);assert.deepEqual((await req('/submissions/'+draft.submission.id,200,actor.token)).submission.keywords,[]);checks+=4;
  await req('/admin/taxonomy/tags/'+source.id,404,actor.token);assert.equal((await inventory()).total,1);checks++;
+ const first=await req('/admin/taxonomy/tags',201,actor.token,'POST',{name:marker+' First alias'});
+ const second=await req('/admin/taxonomy/tags',201,actor.token,'POST',{name:marker+' Second alias'});
+ assert.equal((await req('/admin/taxonomy/tags?q='+marker+'&usage=unused',200,actor.token)).total,2);checks++;
+ const bulkRoute='/admin/taxonomy/tags/bulk-merge',bulk={action:'review',sourceIds:[first.id,second.id],targetId:other.id};
+ await req(bulkRoute,403,outsider.token,'POST',bulk);
+ await req(bulkRoute,400,actor.token,'POST',{...bulk,targetId:first.id});
+ const bulkPlan=await req(bulkRoute,200,actor.token,'POST',bulk);
+ assert.equal(bulkPlan.sources.length,2);checks++;
+ await req(bulkRoute,409,actor.token,'POST',{...bulk,action:'merge',token:'0'.repeat(64)});
+ assert.equal((await inventory()).total,3);checks++;
+ assert.equal((await req(bulkRoute,200,actor.token,'POST',{...bulk,action:'merge',token:bulkPlan.token})).merged,2);checks++;
+ assert.equal((await inventory()).total,1);checks++;
  assert.equal((await req('/admin/taxonomy/tags?q='+encodeURIComponent('%_'),200,actor.token)).total,0);checks++;
  const page=await req('/admin/taxonomy/tags?sort=name&page=99999',200,actor.token);assert.equal(page.page,page.pageCount);assert.ok(page.items.length<=50);checks+=2;
  const audit=(await db.query("select action from audit_log where actor_id=$1 and action like 'taxonomy.tag_%'",[actor.id])).rows.map((r:any)=>r.action);assert.ok(audit.includes('taxonomy.tag_renamed')&&audit.includes('taxonomy.tag_merged')&&audit.includes('taxonomy.tag_deleted'));checks++;

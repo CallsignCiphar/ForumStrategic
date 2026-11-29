@@ -1,4 +1,5 @@
-import {and,eq,sql} from 'drizzle-orm';
+import {and,eq,inArray,sql} from 'drizzle-orm';
+import {archiveLookupSlugs} from '../../../shared/archive-permalinks';
 import {db,schema} from '@/db/client';
 import {currentPublicArticles} from './public-visibility';
 import {newsroomVisible} from './newsroom';
@@ -20,7 +21,9 @@ export async function analyticsContent(path:string,actor:AuthUser|null=null,tx:R
    const n=schema.newsroomPosts,[row]=await tx.select({id:n.id,topic:n.topicSlug,author:n.createdBy}).from(n).where(and(eq(n.slug,slug),newsroomVisible(new Date()))).limit(1);
    return row&&actor?.id!==row.author?{...base,itemId:row.id,itemKind:'newsroom',topic:row.topic,contentLabel:'News'}:null;
   }
-  const p=schema.posts,[post]=await tx.select().from(p).where(and(eq(p.slug,slug),eq(p.status,'published'),sql`${p.publishedAt}<=now()`)).limit(1);if(!post)return null;
+  const p=schema.posts,keys=family==='articles'?archiveLookupSlugs(slug):[slug];
+  const [post]=await tx.select().from(p).where(inArray(p.slug,keys)).orderBy(sql`case when ${p.slug}=${keys[0]} then 0 else 1 end`).limit(1);
+  if(!post||post.status!=='published'||!post.active||post.deletedAt||post.purgedAt||!post.publishedAt||post.publishedAt>new Date())return null;
   const authors=await tx.select({userId:schema.postAuthors.userId,removed:schema.postAuthors.removedAt}).from(schema.postAuthors).where(eq(schema.postAuthors.postId,post.id));
   if(authors.length&&authors.every(a=>a.removed)||actor&&(post.authorId===actor.id||authors.some(a=>a.userId===actor.id)))return null;
   const view=post.live||post,kind=view.publication?.kind||(post.source!=='archive'&&view.format==='Report'?'report':'article');

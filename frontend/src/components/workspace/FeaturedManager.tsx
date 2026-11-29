@@ -47,6 +47,45 @@ function PlacementDialog({slots,choice,trigger,onClose,onSaved}:{slots:FeaturedS
  </form></dialog>,document.body);
 }
 
+function PlacementOrder({slot,placements,onSaved}:{slot:FeaturedSlot;placements:FeaturedPlacement[];onSaved:()=>void}){
+ const [order,setOrder]=useState(placements),[busy,setBusy]=useState(false),[error,setError]=useState('');
+ const alert=useRef<HTMLParagraphElement>(null);
+ const positions=placements.map(row=>row.position);
+ const dirty=order.some((row,index)=>row.id!==placements[index].id);
+ useEffect(()=>{if(error)alert.current?.focus();},[error]);
+ function move(from:number,to:number){
+  setOrder(current=>{
+   const draft=[...current];
+   [draft[from],draft[to]]=[draft[to],draft[from]];
+   return draft;
+  });
+  setError('');
+ }
+ return <form method="post" className="auth-form mt-5" aria-label={slot.name+' placement order'} onSubmit={async event=>{
+  event.preventDefault();
+  if(!dirty||busy)return;
+  setBusy(true);setError('');
+  try{
+   await accountApi('/admin/featured','POST',{action:'reorder',slotKey:slot.key,order:order.map(({id,version})=>({id,version}))});
+   onSaved();
+  }catch(cause){setError((cause as Error).message);}
+  finally{setBusy(false);}
+ }}>
+  <h3>Reorder current placements</h3>
+  {error&&<p className="auth-error" role="alert" ref={alert} tabIndex={-1}>{error}</p>}
+  <ol className="workspace-user-activity">
+   {order.map((row,index)=><li key={row.id} className="flex flex-wrap items-center gap-3">
+    <span className="min-w-0 break-words">Position {positions[index]} · {row.title}</span>
+    <div className="btn-row">
+     <button className="btn btn-outline" type="button" disabled={busy||index===0} aria-label={'Move '+row.title+' up'} onClick={()=>move(index,index-1)}>Move up</button>
+     <button className="btn btn-outline" type="button" disabled={busy||index===order.length-1} aria-label={'Move '+row.title+' down'} onClick={()=>move(index,index+1)}>Move down</button>
+    </div>
+   </li>)}
+  </ol>
+  <div className="btn-row"><button className="btn btn-primary" disabled={!dirty||busy}>{busy?'Saving…':'Save order'}</button></div>
+ </form>;
+}
+
 export function FeaturedManager({data,initialSlot,initialPost}:{data:FeaturedOverview;initialSlot?:string;initialPost?:string}){
  const [page,setPage]=useState(data.slots.find(s=>s.key===initialSlot)?.page||"Home"),[selectedSlot,setSelectedSlot]=useState(initialSlot||""),[choice,setChoice]=useState<Choice|null>(null),[message,setMessage]=useState(""),[pending,startTransition]=useTransition(),[offset,setOffset]=useState(0);
  const router=useRouter(),trigger=useRef<HTMLElement|null>(null),notice=useRef<HTMLParagraphElement>(null),pages=[...new Set([...data.slots.map(s=>s.page),...data.gallery?["Gallery"]:[]])];
@@ -56,13 +95,19 @@ export function FeaturedManager({data,initialSlot,initialPost}:{data:FeaturedOve
  const from=new Date(new Date(data.generatedAt).getTime()+(offset*30-30)*86400000),to=new Date(from.getTime()+60*86400000),range=to.getTime()-from.getTime();
  const holding=data.slots.reduce((n,s)=>n+s.positions.filter(p=>p.state==="holding").length,0);
  return <>
-  {message&&<p ref={notice} tabIndex={-1} className="editorial-success" role="status">{message}</p>}
+  {message&&<p ref={notice} tabIndex={-1} className="editorial-success mb-5" role="status">{message}</p>}
   {holding>0&&<p className="featured-notice"><strong>{holding} {holding===1?"position is":"positions are"} holding after expiry.</strong> The current item stays visible until replaced.</p>}
   <div className="featured-toolbar"><div className="workspace-filters"><label>Page<select value={page} onChange={e=>{setPage(e.target.value);setSelectedSlot("");}}><option>All pages</option>{pages.map(p=><option key={p}>{p}</option>)}</select></label><label>Section<select value={selectedSlot} onChange={e=>setSelectedSlot(e.target.value)}><option value="">All sections</option>{data.slots.filter(s=>page==="All pages"||s.page===page).map(s=><option key={s.key} value={s.key}>{s.page} / {s.name}</option>)}</select></label></div><button className="btn btn-primary" disabled={pending||page==="Gallery"} onClick={e=>open(e,{slot:slots.length===1?slots[0]:undefined,postId:initialPost})}>Add placement</button></div>
   {data.gallery&&(page==="Gallery"||page==="All pages")&&<GalleryFeaturedManager data={data.gallery}/> }
-  {slots.map(slot=><section key={slot.key} className="workspace-panel featured-slot"><div className="featured-slot-heading"><div><p className="eyebrow">{slot.page}</p><h2>{slot.name}</h2></div><small>{slot.kinds.join(" / ")}</small></div><div className="featured-positions">{slot.positions.map(position=><article key={position.position} className="featured-position"><div className="featured-position-heading"><h3>Position {position.position}</h3><span className="workspace-badge" data-status={position.state}>{labels[position.state]}</span></div><div className="featured-current">{(position.current?.image||position.fallback?.image)&&<Image src={(position.current?.image||position.fallback!.image)!.url} alt="" width={112} height={75}/>}<div><strong>{position.current?.title||position.fallback?.title||"No eligible publication yet"}</strong><p>{position.current?"Since "+workspaceDate(position.current.startsAt):slot.fallback}</p></div></div>{position.next&&<p className="featured-next"><strong>Next:</strong> {position.next.title}<small>{workspaceDate(position.next.startsAt)}</small></p>}<div className="featured-position-actions"><button className="btn btn-outline" disabled={pending} onClick={e=>open(e,{slot,position:position.position,postId:initialPost})}>Add placement</button>{position.current&&<><button className="btn btn-outline" disabled={pending} onClick={e=>open(e,{slot,position:position.position,placement:position.current!})}>Edit</button><button className="btn btn-outline" disabled={pending} onClick={e=>open(e,{slot,position:position.position,placement:position.current!,remove:true})}>Remove</button></>}</div>
+  {slots.map(slot=>{
+  const current=slot.positions.flatMap(position=>position.current?[position.current]:[]);
+  return <section key={slot.key} className="workspace-panel featured-slot"><div className="featured-slot-heading"><div><p className="eyebrow">{slot.page}</p><h2>{slot.name}</h2></div><small>{slot.kinds.join(" / ")}</small></div><div className="featured-positions">{slot.positions.map(position=><article key={position.position} className="featured-position"><div className="featured-position-heading"><h3>Position {position.position}</h3><span className="workspace-badge" data-status={position.state}>{labels[position.state]}</span></div><div className="featured-current">{(position.current?.image||position.fallback?.image)&&<Image src={(position.current?.image||position.fallback!.image)!.url} alt="" width={112} height={75}/>}<div><strong>{position.current?.title||position.fallback?.title||"No eligible publication yet"}</strong><p>{position.current?"Since "+workspaceDate(position.current.startsAt):slot.fallback}</p></div></div>{position.next&&<p className="featured-next"><strong>Next:</strong> {position.next.title}<small>{workspaceDate(position.next.startsAt)}</small></p>}<div className="featured-position-actions"><button className="btn btn-outline" disabled={pending} onClick={e=>open(e,{slot,position:position.position,postId:initialPost})}>Add placement</button>{position.current&&<><button className="btn btn-outline" disabled={pending} onClick={e=>open(e,{slot,position:position.position,placement:position.current!})}>Edit</button><button className="btn btn-outline" disabled={pending} onClick={e=>open(e,{slot,position:position.position,placement:position.current!,remove:true})}>Remove</button></>}</div>
   {position.history.length>0&&<details className="featured-history"><summary>Timeline and history ({position.history.length})</summary><div className="featured-range"><button type="button" className="btn btn-outline" onClick={()=>setOffset(n=>n-1)} aria-label="Previous timeline month">←</button><span>{from.toLocaleDateString("en-GB",{timeZone:"Asia/Karachi",day:"numeric",month:"short"})} – {to.toLocaleDateString("en-GB",{timeZone:"Asia/Karachi",day:"numeric",month:"short",year:"numeric"})}</span><button type="button" className="btn btn-outline" onClick={()=>setOffset(n=>n+1)} aria-label="Next timeline month">→</button></div><div className="featured-timeline-scroll" tabIndex={0} role="region" aria-label={slot.name+" position "+position.position+" timeline"}><div className="featured-timeline">{position.history.map(p=>{const start=new Date(p.startsAt).getTime(),end=new Date(p.endedAt||p.endsAt||to).getTime(),left=Math.max(0,(start-from.getTime())/range*100),right=Math.min(100,((p.state==="holding"?to.getTime():end)-from.getTime())/range*100);return right>left?<div className="featured-timeline-row" key={p.id}><button type="button" className="featured-timeline-bar" data-status={p.state} disabled={pending||!["active","holding","scheduled"].includes(p.state)||!p.editable} style={{left:Math.min(left,92)+"%",width:Math.max(8,right-Math.min(left,92))+"%"}} title={p.title+" — "+workspaceDate(p.startsAt)} aria-label={"Edit placement: "+p.title} onClick={e=>open(e,{slot,position:position.position,placement:p})}>{p.title}</button></div>:null;})}</div></div><ul className="workspace-activity" role="list">{position.history.map(p=><li key={p.id}><strong>{p.title}</strong><small>{labels[p.state]} · {workspaceDate(p.startsAt)} → {p.endsAt?workspaceDate(p.endsAt):"No end date"}</small>{["active","holding","scheduled"].includes(p.state)&&<div className="featured-position-actions">{p.editable&&<button className="btn btn-outline" disabled={pending} onClick={e=>open(e,{slot,position:position.position,placement:p})}>Edit placement</button>}<button className="btn btn-outline" disabled={pending} onClick={e=>open(e,{slot,position:position.position,placement:p,remove:true})}>Remove placement</button></div>}{p.href&&<Link className="text-link" href={p.href} target="_blank">View publication ↗</Link>}</li>)}</ul></details>}
-  </article>)}</div></section>)}
+  </article>)}</div>{current.length>1&&current.every(placement=>placement.editable)&&
+   <PlacementOrder key={current.map(row=>row.id+':'+row.version).join(',')} slot={slot} placements={current}
+    onSaved={()=>{setMessage('Placement order saved.');startTransition(()=>router.refresh());}}/>}
+  </section>;
+  })}
   {choice&&<PlacementDialog slots={data.slots} choice={choice} trigger={trigger.current} onClose={()=>setChoice(null)} onSaved={text=>{setChoice(null);setMessage(text);startTransition(()=>router.refresh());}}/>}
  </>;
 }

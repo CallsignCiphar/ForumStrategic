@@ -8,6 +8,8 @@ import {publicPlatformConfig,type PublicPlatformConfig} from "@/lib/platform-con
 import { NextResponse, type NextFetchEvent, type NextRequest } from "next/server";
 import {consentFromCookies} from "@/lib/consent";
 import {verificationResponse} from "@/lib/card-verification";
+import {articleHref} from "@/lib/site";
+import {archiveLookupSlugs} from '../../shared/archive-permalinks';
 
 const RESEARCH = (process.env.NEXT_PUBLIC_RESEARCH_URL || "").replace(/\/+$/, "");
 const SITE = (process.env.SITE_URL || "").replace(/\/+$/, "");
@@ -70,7 +72,7 @@ async function routeRequest(req: NextRequest,event:NextFetchEvent,requestHeaders
     return NextResponse.redirect(new URL(path + search, SITE), 301);
   }
   let platform:PublicPlatformConfig|null=null;
-  const operationalBypass=pathname==='/verify-email'||pathname==='/.well-known/security.txt'||/^\/(?:_next|api|brand|images|icon\.png|favicon\.ico|apple-icon|media|admin|portal|sign-in|join|set-password|reset-password|forgot-password|account-export|verify)(?:\/|$)/.test(pathname);
+  const operationalBypass=pathname==='/verify-email'||pathname==='/.well-known/security.txt'||/^\/(?:_next|api|brand|images|icon\.png|favicon\.ico|apple-icon|media|admin|portal|sign-in|join|set-password|reset-password|forgot-password|account-export|application-status|verify)(?:\/|$)/.test(pathname);
   if(!operationalBypass||pathname==='/join'||/^\/portal\/(?:research|reviews)(?:\/|$)/.test(pathname)){
     try{platform=await publicPlatformConfig(req.headers);}catch{/* Do not serve a cached publication when operational state is unknown. */}
     if(!operationalBypass&&(!platform||platform.maintenance.enabled))return publicStateResponse(req,requestHeaders,'maintenance',503,platform?.maintenance);
@@ -119,11 +121,18 @@ async function routeRequest(req: NextRequest,event:NextFetchEvent,requestHeaders
     let state="temporary";
     try {
       const api=(process.env.API_URL||"http://localhost:4000").replace(/\/$/,"");
-      const response=await fetch(api+"/v1/"+(pathname.startsWith("/newsroom/")?"newsroom":"articles")+"/"+encodeURIComponent(publication[1])+"/availability",{cache:"no-store",signal:AbortSignal.timeout(4000)});
-      if(response.ok)state=(await response.json()).state;
+      const candidates=pathname.startsWith("/articles/")?archiveLookupSlugs(publication[1]):[publication[1]];
+      for(const lookup of candidates){
+        const response=await fetch(api+"/v1/"+(pathname.startsWith("/newsroom/")?"newsroom":"articles")+"/"+encodeURIComponent(lookup)+"/availability",{cache:"no-store",signal:AbortSignal.timeout(4000)});
+        state=response.ok?(await response.json()).state:"temporary";
+        if(state!=="unknown")break;
+      }
     } catch { /* Do not serve a cached article when its publication state cannot be verified. */ }
     if(["gone","hidden","unknown","temporary"].includes(state)){
       return publicStateResponse(req,requestHeaders,state as 'gone'|'hidden'|'unknown'|'temporary',state==="gone"?410:state==="temporary"?503:404);
+    }
+    if(state==="available"&&pathname==="/articles/"+publication[1]&&articleHref(publication[1])!==pathname){
+      return NextResponse.redirect(new URL(articleHref(publication[1])+search,req.url),301);
     }
   }
   if(pathname === "/authors/https-pakstrategic-com-author-pkadmin-author") return NextResponse.redirect(new URL("/authors/psf-desk"+search,req.url),301);

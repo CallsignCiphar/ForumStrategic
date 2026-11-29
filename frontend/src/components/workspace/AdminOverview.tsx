@@ -23,7 +23,16 @@ const family=(f:string)=>f==='research'?'Research':f==='reports'?'Reports':'Arti
 export function AdminOverview({initial,canExport=false,canViewIp=false}:{initial:Overview;canExport?:boolean;canViewIp?:boolean}){
  const [data,setData]=useState<Overview|null>(initial),[from,setFrom]=useState(initial.from),[to,setTo]=useState(initial.to),[busy,setBusy]=useState(false),[error,setError]=useState(''),[customDates,setCustomDates]=useState(false);const request=useRef<AbortController|null>(null),errorRef=useRef<HTMLParagraphElement>(null);
  const [exporting,setExporting]=useState(''),[exportError,setExportError]=useState('');const exportRequest=useRef<AbortController|null>(null),exportFeedback=useRef<HTMLParagraphElement>(null);
+ const dateForm=useRef<HTMLFormElement>(null),customTrigger=useRef<HTMLButtonElement>(null);
  useEffect(()=>()=>{request.current?.abort();exportRequest.current?.abort();},[]);useEffect(()=>{if(error)errorRef.current?.focus();},[error]);useEffect(()=>{if(exportError)exportFeedback.current?.focus();},[exportError]);
+ useEffect(()=>{
+  if(!customDates)return;
+  const outside=(event:PointerEvent)=>{if(!dateForm.current?.contains(event.target as Node))setCustomDates(false);};
+  const escape=(event:KeyboardEvent)=>{if(event.key==='Escape'){setCustomDates(false);customTrigger.current?.focus();}};
+  document.addEventListener('pointerdown',outside);
+  document.addEventListener('keydown',escape);
+  return()=>{document.removeEventListener('pointerdown',outside);document.removeEventListener('keydown',escape);};
+ },[customDates]);
  async function download(id:OverviewExportSection,format:'csv'|'png'){
   if(!canExport||!data||busy||exportRequest.current)return;
   const controller=new AbortController();exportRequest.current=controller;setExporting(id+format);setExportError('');const timeout=window.setTimeout(()=>controller.abort(new DOMException('The export took too long. Try again.','TimeoutError')),60000);
@@ -37,11 +46,11 @@ export function AdminOverview({initial,canExport=false,canViewIp=false}:{initial
  const snapshotDay = day(snapshotDate);
  const presets = [[1, 'Today'], [7, '7d'], [30, 'Last 30 days']] as const;
  const actions = <div className="flex flex-wrap items-start gap-2">
-  {initial.traffic && <form className="relative max-w-full" onSubmit={event => { event.preventDefault(); void load(); }}>
+  {initial.traffic && <form ref={dateForm} className="relative max-w-full" onSubmit={event => { event.preventDefault(); setCustomDates(false); void load(); }}>
    <div className="overview-period" role="group" aria-label="Traffic period">
     {presets.map(([days, label]) => <button key={days} type="button" aria-pressed={data?.to === snapshotDay && data?.from === day(new Date(snapshotDate.getTime() - (days - 1) * 86400000))}
      disabled={busy} onClick={() => { setCustomDates(false); void load(day(new Date(Date.now() - (days - 1) * 86400000)), day()); }}>{label}</button>)}
-    <button type="button" aria-expanded={customDates} aria-controls="overview-custom-dates" onClick={() => setCustomDates(value => !value)}>Custom</button>
+    <button ref={customTrigger} type="button" aria-expanded={customDates} aria-controls="overview-custom-dates" onClick={() => setCustomDates(value => !value)}>Custom</button>
    </div>
    <div id="overview-custom-dates" className="overview-custom-fields auth-form" hidden={!customDates}>
     <label>From (PKT)<input type="date" disabled={busy} value={from} max={to || snapshotDay} min="2020-01-01" required onInput={event => setFrom(event.currentTarget.value)} onChange={event => setFrom(event.target.value)} /></label>
@@ -65,7 +74,7 @@ export function AdminOverview({initial,canExport=false,canViewIp=false}:{initial
  return <div className="admin-overview">
   <PageHead title="Overview" desc={workspaceFullDate(snapshotDate) + ' · all times PKT'} actions={actions} />
   {error && <Card><p role="alert" tabIndex={-1} ref={errorRef} className="auth-error">{error}</p><button className="btn btn-outline" onClick={() => void load()}>Try again</button></Card>}
-  {exportError && <p ref={exportFeedback} role="alert" tabIndex={-1} className="auth-error mb-5">{exportError}</p>}
+  {exportError && <div className="auth-error mb-5 flex flex-wrap items-center gap-2"><p ref={exportFeedback} role="alert" tabIndex={-1}>{exportError}</p><button type="button" className="btn btn-ghost" onClick={()=>setExportError('')}>Dismiss</button></div>}
   {data && <div aria-busy={busy}>
    <ActionCentre actions={data.actions} asOf={snapshotDate.getTime()} />
    {traffic && <>
@@ -110,7 +119,10 @@ export function AdminOverview({initial,canExport=false,canViewIp=false}:{initial
       </Link></li>
      ))}</ul> : <p className="p-6 text-[13px] text-ink-500">No measured reads in this period.</p>}
     </Card>}
-    {data.content.length > 0 && <Card title="Recent submissions" desc="Latest 10 · areas available to your role" action={exports('recent-submissions', 'Recent submissions')} pad={false}>
+    {data.content.length > 0 && <Card title="Recent submissions" desc="Latest 10 · areas available to your role" action={<div className="flex flex-wrap items-center gap-2">
+     <Link href={'/admin/'+data.content[0].family+'?status='} className="text-sm font-semibold text-brand-700" aria-label={'View all '+family(data.content[0].family).toLowerCase()+' submissions'}>View all <ArrowRight className="inline size-4" aria-hidden/></Link>
+     {exports('recent-submissions', 'Recent submissions')}
+    </div>} pad={false}>
      {data.recent.length ? <ul className="px-3 pt-1 pb-3">{data.recent.map(item => (
       <li key={item.id}><Link href={item.href} className="flex flex-wrap items-center gap-3 rounded-2xl px-3 py-3 hover:bg-canvas">
        <FileClock className="size-5 shrink-0 text-brand-600" aria-hidden />

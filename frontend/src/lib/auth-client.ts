@@ -7,7 +7,7 @@ export async function accountApi<T>(path:string,method="GET",data?:unknown,signa
   if(!res.ok)throw new AccountError(result?.error?.code||"request_failed",result?.error?.message||"This request couldn’t be completed. Please try again.",result?.error?.field);
   return result as T;
 }
-export type AccountUser={id:string;name:string;email:string;permissions:string[];roles:string[];mfaEnabled:boolean;mfaResetRequired?:boolean;mfaRecoveryPending?:boolean;mfaRequired:boolean;emailVerified:boolean;emailDeliveryIssue?:string|null;platformRoles:{id:string;key:string;name:string;rank:number;color?:string}[];mfaPending?:boolean};
+export type AccountUser={id:string;name:string;email:string;permissions:string[];roles:string[];mfaEnabled:boolean;mfaResetRequired?:boolean;mfaRecoveryPending?:boolean;mfaRequired:boolean;emailVerified:boolean;emailDeliveryIssue?:string|null;platformRoles:{id:string;key:string;name:string;rank:number;color?:string}[];mfaPending?:boolean;passwordChangedAt?:string|null;recoveryCodesRemaining?:number};
 export type AccountApplication={id:string;track:"article"|"research"|"photographer";status:string};
 /** Accept internal paths and explicitly configured PSF origins, never arbitrary redirect targets. */
 export function safeAccountDestination(value:string|null,fallback="/portal"){

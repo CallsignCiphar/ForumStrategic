@@ -1,0 +1,2 @@
+ALTER TABLE "newsroom_posts" DROP CONSTRAINT "newsroom_type_check";--> statement-breakpoint
+ALTER TABLE "newsroom_posts" ADD CONSTRAINT "newsroom_type_check" CHECK ("newsroom_posts"."type" in ('Update','Press release','Event','Announcement'));

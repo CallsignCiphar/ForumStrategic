@@ -22,13 +22,24 @@ export function ok(body: unknown, init: { status?: number; headers?: Record<stri
   return Response.json(body, { status: init.status ?? 200, headers: { ...SECURITY_HEADERS, ...init.headers } });
 }
 
+function validationMessage(issue: ZodError["issues"][number] | undefined) {
+  if (!issue) return "Check the value and try again.";
+  if (issue.code === "too_small" && issue.origin === "string" && issue.message.startsWith("Too small: expected"))
+    return `Enter at least ${issue.minimum} characters.`;
+  if (issue.code === "too_big" && issue.origin === "string" && issue.message.startsWith("Too big: expected"))
+    return `Use ${issue.maximum} characters or fewer.`;
+  if (issue.code === "invalid_format" && issue.format === "regex" && issue.message.includes("must match pattern"))
+    return "Check the format and try again.";
+  return issue.message;
+}
+
 export function errorResponse(e: unknown) {
   if (e instanceof HttpError) {
     return ok({ error: { code: e.code, message: e.message, ...(e.field ? { field: e.field } : {}) } }, { status: e.status, ...(e.code==="maintenance"?{headers:{"Retry-After":String(e.retryAfter||60),"X-Robots-Tag":"noindex, nofollow"}}:{}) });
   }
   if (e instanceof ZodError) {
     const i = e.issues[0];
-    return ok({ error: { code: "invalid", message: i?.message ?? "Invalid input.", field: i?.path.join(".") } }, { status: 400 });
+    return ok({ error: { code: "invalid", message: validationMessage(i), field: i?.path.join(".") } }, { status: 400 });
   }
   // Query errors can contain submitted contact details, tokens or document metadata.
   const failure=e instanceof Error?e:null,cause=failure?.cause as {code?:unknown}|undefined;

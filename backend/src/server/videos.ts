@@ -11,13 +11,14 @@ import {audit} from './audit';
 import {conflict,notFound} from './http';
 import {z} from 'zod';
 import {revalidateSite} from './revalidate';
+import officialChannels from '../db/official-channels.json';
 const age=29*86400000;
 async function videoConfiguration(reader:ConfigReader=db){const provider=await providerRuntime('YOUTUBE',reader);return {youtubeChannelId:provider.config.channelId||'',apiKey:provider.secrets.apiKey||'',source:provider.source,providerVersion:provider.version};}
 const channelLink=(id:string)=>id?'https://www.youtube.com/channel/'+id:null;
 const publicVideo=(r:typeof schema.videos.$inferSelect):PublicVideo=>({id:r.id,title:r.title,description:r.description,publishedAt:r.publishedAt.toISOString(),durationSeconds:r.durationSeconds,thumbnailUrl:'/api/v1/videos/'+r.id+'/thumbnail',viewCount:r.viewCount,playlistIds:r.playlistIds,pinned:r.pinRank!==null,url:'https://www.youtube.com/watch?v='+r.id,embeddable:r.embeddable});
 export async function publicVideos(sp:URLSearchParams):Promise<PublicVideoFeed>{
  const config=await videoConfiguration();const channelId=config.youtubeChannelId;
- if(!channelId)return{items:[],featured:null,playlists:[],page:1,pageCount:1,total:0,channelUrl:null,updatedAt:null};
+ if(!channelId)return{items:[],featured:null,playlists:[],page:1,pageCount:1,total:0,channelUrl:config.source==='managed'?null:officialChannels.youtube.url,updatedAt:null};
  // Public filters are retired; older playlist links show the complete channel.
  const page=Math.max(1,Math.min(10000,Number(sp.get('page'))||1));
  const rows=await db.select().from(schema.videos).where(and(eq(schema.videos.channelId,channelId),eq(schema.videos.available,true),eq(schema.videos.hidden,false),gte(schema.videos.fetchedAt,new Date(Date.now()-age)),lte(schema.videos.publishedAt,new Date()))).orderBy(asc(schema.videos.pinRank),desc(schema.videos.publishedAt),asc(schema.videos.id));

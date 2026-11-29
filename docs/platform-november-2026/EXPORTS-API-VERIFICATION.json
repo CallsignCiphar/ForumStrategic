@@ -1,18 +1,19 @@
 {
-  "observedAt": "2026-11-03T17:55:26.586Z",
+  "observedAt": "2026-11-29T21:03:40.740Z",
   "passed": true,
-  "checks": 89,
+  "checks": 94,
   "scope": "Actual isolated private XLSX job lifecycle and guarded HTTP downloads; no provider or mail",
   "verified": [
     "Existing unchanged userDirectory/freshAdmin projection captured before queue; all listed details with permission-filtered country",
     "Selected-user and all-filtered snapshots, single-request idempotency and mismatched-ID denial",
     "Encrypted snapshot and final file, no stored bearer credential or plaintext profile data in job metadata",
     "Super-only log exports, reader/no-MFA/current-grant/CSRF/cross-account denials",
-    "Actual ZIP/OOXML, inline-string formula safety, real complete user/log columns, private no-store/noindex download",
+    "Actual ZIP/OOXML, formula safety, permission-scoped columns, Pakistan-local download filename, readable activity and country labels, private no-store/noindex download",
     "Permission and original-session revocation before worker; permission revoked during blocked download",
     "Wrong-owner encrypted payload cannot be downloaded",
     "Fixed 24-hour ready lifetime, immediate expired download denial and cleanup; stalled preparation fails safely",
-    "Original archive and ID-card fingerprints unchanged"
+    "Original archive and ID-card fingerprints unchanged",
+    "Real workstation Chrome downloads at 1440 px and 375 px use the dated API filename."
   ],
   "limits": [
     "Native full workflow, registered background worker health, optimized builds, exact-source CI and staging acceptance pending",

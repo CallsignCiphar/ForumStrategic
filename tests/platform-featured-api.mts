@@ -53,6 +53,25 @@ try{
  const pos2=await req('/admin/featured',200,manager.token,'POST',data(a.id,'home_top_stories',2));await req('/admin/featured',200,manager.token,'POST',data(a.id,'home_top_stories',4));
  const top=await req('/featured?slots=home_top_stories',200);assert.equal(top.positions.home_top_stories[1].slug,a.slug);assert.notEqual(top.positions.home_top_stories[0].slug,a.slug);assert.notEqual(top.positions.home_top_stories[3].slug,a.slug);assert.equal(new Set(top.slots.home_top_stories.map((p:any)=>p.slug)).size,4);checks+=4;
  const duplicate=await req('/admin/featured',200,manager.token,'POST',{...data(a.id,'home_top_stories',3),action:'preview'});assert.equal(duplicate.duplicateInSection,true);checks++;
+ const left=await req('/admin/featured',200,manager.token,'POST',{...data(b.id,'home_latest_featured',2),endsAt:at(7200000)});
+ const right=await req('/admin/featured',200,manager.token,'POST',{...data(c.id,'home_latest_featured',3),endsAt:at(3600000)});
+ const reorder={action:'reorder',slotKey:'home_latest_featured',order:[right,left]};
+ await req('/admin/featured',401,'','POST',reorder);
+ await req('/admin/featured',403,outsider.token,'POST',reorder);
+ await req('/admin/featured',409,manager.token,'POST',{...reorder,order:[{...right,version:999},left]});
+ const scheduled=await req('/admin/featured',200,manager.token,'POST',{...data(report.id,'home_latest_featured',3),startsAt:at(4500000),endsAt:at(6000000)});
+ await req('/admin/featured',409,manager.token,'POST',reorder);
+ const beforeOrder=await req('/featured?slots=home_latest_featured',200);
+ assert.equal(beforeOrder.positions.home_latest_featured[1].slug,b.slug);
+ assert.equal(beforeOrder.positions.home_latest_featured[2].slug,c.slug);
+ await req('/admin/featured',200,manager.token,'POST',{action:'remove',...scheduled});
+ await req('/admin/featured',200,manager.token,'POST',reorder);
+ const reordered=await req('/featured?slots=home_latest_featured',200);
+ assert.equal(reordered.positions.home_latest_featured[1].slug,c.slug);
+ assert.equal(reordered.positions.home_latest_featured[2].slug,b.slug);
+ assert.equal((await db.query("select count(*)::int n from audit_log where action='featured.reordered' and target_id=any($1::text[])",[[left.id,right.id]])).rows[0].n,2);
+ checks+=5;
+
  for(const input of [{...data(a.id),position:2},{...data(a.id),slotKey:'invalid'},{...data(a.id),endsAt:at(-3600000)},{...data(a.id),startsAt:'invalid'},data(a.id,'reports_hub_featured'),data(geo.id,'topic_featured:defence'),data(draft.id)])await req('/admin/featured',400,manager.token,'POST',input);
  await req('/admin/featured',403,outsider.token,'POST',data(a.id));await req('/admin/featured',403,noMfa.token,'POST',data(a.id));
  const csrf=await fetch('http://localhost:4000/v1/admin/featured',{method:'POST',headers:{Cookie:'psf_session='+manager.token,Origin:'https://untrusted.invalid','Content-Type':'application/json'},body:JSON.stringify(data(a.id))});assert.equal(csrf.status,403);checks++;

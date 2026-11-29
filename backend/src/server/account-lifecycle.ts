@@ -3,7 +3,7 @@ import {z} from 'zod';
 import {db,schema} from '@/db/client';
 import {appendAudit} from './audit';
 import {lockRoleManagement} from './role-management';
-import {lockAccount,revokeAccountAccess,reviewerAvailability} from './account-security';
+import {type AccountTransaction,lockAccount,revokeAccountAccess,reviewerAvailability} from './account-security';
 import {targetUser} from './guard';
 import {bad,conflict,forbidden,notFound} from './http';
 import {verifyPassword} from './password';
@@ -37,8 +37,19 @@ export async function deactivateOwnAccount(req:Request,actor:AuthUser,input:z.in
 }
 /** Recoverable removal only. No user, publication, card or audit row is erased; access credentials are revoked. */
 export async function setUserRemoval(req:Request,actor:AuthUser,id:string,action:'delete'|'restore',input:z.infer<typeof ManagedRemoval>){
- const result=await db.transaction(async tx=>{
-  const current=await lockRoleManagement(tx,actor,'users.delete');await targetUser(current,id,false,tx);
+ const result=await db.transaction(async tx=>setUserRemovalInTransaction(req,tx,await lockRoleManagement(tx,actor,'users.soft_delete'),id,action,input));
+ await refreshRemovals();
+ await deliverQueuedEmail(result.mailId);
+ return {ok:true,version:result.version,status:result.status,deletedAt:result.deletedAt,accessRestored:false};
+}
+
+export async function refreshRemovals(){
+ bustLive();
+ await revalidateSite(['authors','gallery','home','sitemap','articles','reports','research','topics','coverage','search']);
+}
+
+export async function setUserRemovalInTransaction(req:Request,tx:AccountTransaction,current:AuthUser,id:string,action:'delete'|'restore',input:z.infer<typeof ManagedRemoval>){
+  await targetUser(current,id,false,tx);
   const [user]=await tx.select().from(schema.users).where(eq(schema.users.id,id)).for('update');if(!user)throw notFound();
   if(input.version!==user.statusVersion)throw conflict('This account changed. Reload before continuing.','version');
   if(input.confirmEmail!==user.email.toLowerCase())throw bad('Type this account’s email to confirm.','confirmEmail');
@@ -54,7 +65,4 @@ export async function setUserRemoval(req:Request,actor:AuthUser,id:string,action
   await appendAudit(req,{actorId:current.id,actorEmail:current.email,action:action==='delete'?'user.soft_deleted':'user.restored',targetType:'user',targetId:id,before:snapshot(user),after:{...snapshot(after),reason:input.reason,accessRestored:false,publicationsPreserved:true,cardsPreserved:true}},tx);
   const [mail]=await tx.insert(schema.emailOutbox).values({...templateFields({key:'account_status',variables:{firstName:user.name.split(' ')[0],status:action==='delete'?'removed':'restored',reasonLine:input.reason}}),to:user.email,kind:'account_status',subject:action==='delete'?'Your PSF account was removed from the directory':'Your PSF account record was restored',body:action==='delete'?'A PSF administrator removed your account from the directory. This is recoverable. Access has ended and your public profile is hidden. Your retained records, published work, copyright credits and issued cards have not been deleted.\n\nReason: '+input.reason:'A PSF administrator restored your account record. Access remains deactivated; restoring a record does not lift a ban, restore an old session or reactivate your public profile. Contact PSF about reactivation.\n\nReason: '+input.reason}).returning({id:schema.emailOutbox.id});
   return {mailId:mail.id,version:after.statusVersion,status:after.status,deletedAt:after.deletedAt};
- });
- bustLive();await revalidateSite(['authors','gallery','home','sitemap','articles','reports','research','topics','coverage','search']);await deliverQueuedEmail(result.mailId);
- return {ok:true,version:result.version,status:result.status,deletedAt:result.deletedAt,accessRestored:false};
 }

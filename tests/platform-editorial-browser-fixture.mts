@@ -61,7 +61,7 @@ try {
     const picture = await sharp({ create: { width: kind==='card'?1200:1920, height: kind==='card'?800:1080, channels: 3, background: '#e9e3d5' } }).png().toBuffer();
     const form = new FormData();
     form.set('file', new Blob([picture], { type: 'image/png' }), 'local-workflow-fixture.png');
-    form.set('alt', 'Plain local test image'); form.set('credit', 'Local QA fixture'); form.set('kind',kind);
+    form.set('alt', 'Plain local test image'); form.set('credit', 'Local QA fixture'); form.set('caption', 'A disposable local browser fixture.'); form.set('kind',kind);
     const upload = await fetch('http://localhost:4000/v1/me/media', { method: 'POST', headers: { Origin: 'http://www.localhost:3001', Authorization: 'Bearer ' + token }, body: form });
     const uploaded = await upload.json(); assert.equal(upload.status, 201, uploaded.error?.message);
     const media = uploaded.media; fixtureImages[kind]=media.id; state.mediaIds.push(media.id);

@@ -66,6 +66,12 @@
       "checks": 94,
       "test": "tests/platform-november-exports-api.mts",
       "scope": "Real local workbook preparation and protected delivery, human activity and country labels, authorized worksheet contents and two viewport downloads with Pakistan-local dates."
+    },
+    {
+      "id": "fresh_database_release_boundaries",
+      "checks": 316,
+      "test": "tests/platform-ci.mts",
+      "scope": "Optimized loopback API and website with disposable PostgreSQL. Verifies exact 82-capability inventory and all five named additions, 96 migrations with a no-op second run, public rendering and denied entry points."
     }
   ],
   "stagingAcceptance": "pending",

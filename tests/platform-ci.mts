@@ -57,7 +57,12 @@ try{
  await request('/admin/cms/pages',409,superUser.token,'POST',{template:'SECTIONS',title:'Reserved metadata URL',slug:'opengraph-image',reason:'CI verifies registered metadata routes cannot be shadowed by CMS pages.'});
  const overviewCsv=await request('/admin/overview/export?section=traffic',200,superUser.token);assert.ok((overviewCsv.headers.get('content-type')||'').includes('text/csv'));assert.ok((await overviewCsv.text()).includes('Daily unique visitors'));checks+=2;
  await request('/admin/overview/export?section=cities&format=png',400,superUser.token);
- const roles=await (await request('/admin/roles',200,superUser.token)).json();assert.equal(roles.permissions.length,77);assert.deepEqual([...roles.permissions].sort(),[...PLATFORM_PERMISSIONS].sort());checks++;
+ const roles=await (await request('/admin/roles',200,superUser.token)).json();
+ const addedPermissions=['users.change_email','users.soft_delete','settings.modules','settings.maintenance','gallery.deactivate'];
+ assert.equal(roles.permissions.length,77+addedPermissions.length);
+ assert.deepEqual([...roles.permissions].sort(),[...PLATFORM_PERMISSIONS].sort());
+ for(const permission of addedPermissions)assert.ok(roles.permissions.includes(permission),permission);
+ checks+=2+addedPermissions.length;
  await request('/admin/settings/operations',200,superUser.token);await request('/health/jobs',404);await request('/health/jobs',404,'invalid');await request('/health/jobs',503,env.OPS_HEALTH_TOKEN);
  await request('/auth/login',403,'','POST',{email:'ci@example.invalid',password:'irrelevant'},'https://outside.invalid');
  await request('/auth/reset/inspect',403,'','POST',{token:'a'.repeat(43)},'https://outside.invalid');

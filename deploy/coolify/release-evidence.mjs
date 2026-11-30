@@ -23,7 +23,8 @@ export function validateOperationAuthorization(plan,manifest,state,permit,record
  };
  const checkpoint=record('checkpoint','checkpoint',HOUR);
  check(checkpoint.schemaDigest===state.schemaDigest&&checkpoint.dataDigest===state.dataDigest&&digest(checkpoint.backupSha256)&&digest(state.filesDigest)&&checkpoint.filesDigest===state.filesDigest&&checkpoint.completeAuthentication===true&&checkpoint.restored===true,'verified_current_checkpoint_required');
- let transitionRequired=false;
+ let transitionRequired=false,profile=migrationContract;
+ const stageProfile=migrationContract.stagingForward;
  if(operation==='deploy'&&plan.environment==='production'){
   const targetCount=manifest.migrationDigest===migrationContract.migrationDigest?migrationContract.toMigrationCount:manifest.migrationDigest===migrationContract.baselineMigrationDigest?migrationContract.fromMigrationCount:undefined;
   check(Number.isSafeInteger(state.migrationCount)&&Number.isSafeInteger(targetCount)&&targetCount>=state.migrationCount,'production_migration_inventory_required');
@@ -32,14 +33,22 @@ export function validateOperationAuthorization(plan,manifest,state,permit,record
   const stage=record('staging','staging-acceptance',24*HOUR,'staging','yvfjwt6ulrbgp22zzae3z2jg');
   check(digest(manifest.applicationDigest)&&stage.applicationDigest===manifest.applicationDigest&&stage.passed===true&&stage.lighthousePassed===true&&Number.isSafeInteger(stage.ciRunId)&&stage.ciRunId>0,'same_application_staging_acceptance_required');
  }
+ if(operation==='deploy'&&plan.environment==='staging'&&manifest.migrationDigest===stageProfile.migrationDigest){
+  profile=stageProfile;
+  check(plan.serviceUuid==='yvfjwt6ulrbgp22zzae3z2jg'&&[profile.fromMigrationCount,profile.toMigrationCount].includes(state.migrationCount),'staging_migration_inventory_required');
+  transitionRequired=state.migrationCount===profile.fromMigrationCount;
+  check(transitionRequired===(permit.schemaAfterDigest!==state.schemaDigest),'staging_migration_schema_outcome_mismatch');
+ }
  if(transitionRequired){
-  const proof=record('migration','production-data-transition',HOUR),profile=migrationContract;
+  const staging=plan.environment==='staging';
+  const proof=record('migration',staging?'staging-data-transition':'production-data-transition',HOUR);
   check(proof.contractId===profile.id&&proof.normalizationVersion===profile.normalizationVersion&&manifest.migrationDigest===profile.migrationDigest&&proof.migrationDigest===profile.migrationDigest&&proof.applicationDigest===manifest.applicationDigest,'production_migration_source_contract_required');
   check(state.migrationCount===profile.fromMigrationCount&&proof.fromMigrationCount===profile.fromMigrationCount&&proof.toMigrationCount===profile.toMigrationCount&&proof.beforeSchemaDigest===state.schemaDigest&&proof.afterSchemaDigest===permit.schemaAfterDigest,'production_migration_schema_contract_required');
   check(proof.beforeDataDigest===state.dataDigest&&digest(state.migrationPreservationDigest)&&proof.preservationDigest===state.migrationPreservationDigest&&digest(state.migrationProjectionDigest)&&proof.projectionDigest===state.migrationProjectionDigest&&Number.isSafeInteger(state.migrationProtectedTableCount)&&state.migrationProtectedTableCount>=4&&proof.protectedTableCount===state.migrationProtectedTableCount,'production_migration_preservation_contract_required');
   check(digest(state.migrationCatalogDigest)&&proof.beforeCatalogDigest===state.migrationCatalogDigest&&digest(proof.afterCatalogDigest)&&digest(state.migrationIdentitiesDigest)&&proof.identitiesDigest===state.migrationIdentitiesDigest,'production_migration_catalogue_contract_required');
   check(JSON.stringify(proof.transformedTables)===JSON.stringify(profile.transformedTables)&&proof.passed===true&&digest(proof.verificationDigest),'production_migration_table_contract_required');
-  for(const key of profile.checks)check(proof.checks?.[key]===true,'production_migration_'+key);
+  if(staging)check(proof.afterCatalogDigest===state.migrationExpectedCatalogDigest&&proof.checkpointDigest===manifestDigest(checkpoint),'staging_migration_rehearsal_binding_required');
+  for(const key of profile.checks)check(proof.checks?.[key]===true,plan.environment+'_migration_'+key);
  }
  if(operation==='rollback'){
   check(permit.schemaAfterDigest===state.schemaDigest,'rollback_schema_changes_forbidden');

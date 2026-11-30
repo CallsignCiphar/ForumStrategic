@@ -1,5 +1,5 @@
 """Deterministic validation of the three explicitly transformed catalogues."""
-import copy,importlib.util
+import copy,importlib.util,json
 from pathlib import Path
 import unittest
 
@@ -29,5 +29,25 @@ class CatalogueTests(unittest.TestCase):
         for field in ['parent_id','merged_into_id']:
             rows=self.after('a');rows['taxonomy_categories'][0][field]='category-a';rows['taxonomy_categories'][1][field]='category-original'
             with self.assertRaises(ValueError):self.m.catalogue_digest(rows,self.ids)
+
+    def test_staging_only_normalizes_the_generated_editor_and_eligible_categories(self):
+        file=Path(__file__).resolve().parents[1]/'deploy/coolify/migration-contract.json'
+        profile=json.loads(file.read_text())['stagingForward']
+        before={k:copy.deepcopy(self.before[k]) for k in profile['transformedTables']}
+        for idx,identifier in enumerate(profile['categoryIds']):
+            before['taxonomy_categories'].append(dict(self.before['taxonomy_categories'][0],id=identifier,kind='research_category',slug=str(idx),active=False,version=1 if idx==0 else 2,deleted_at=None))
+        choices,expected=self.m.staging_catalogue_expectation(before,profile)
+        self.assertEqual(choices,{'newEditor':True,'activatedCategories':[profile['categoryIds'][0]]})
+        after=copy.deepcopy(before)
+        after['platform_roles'].append(dict(profile['editor'],id='new-uuid',created_at='now',updated_at='now'))
+        after['taxonomy_categories'][1].update(active=True,version=2,updated_at='now')
+        self.assertEqual(self.m.staging_catalogue_digest(after,choices),expected)
+        for table,index,key,value in [('platform_roles',0,'updated_at','changed'),('platform_roles',1,'rank',4),('taxonomy_categories',0,'updated_at','changed'),('taxonomy_categories',1,'name','Changed'),('taxonomy_categories',2,'active',True)]:
+            mutated=copy.deepcopy(after)
+            mutated[table][index][key]=value
+            self.assertNotEqual(self.m.staging_catalogue_digest(mutated,choices),expected)
+        after_choices,unchanged=self.m.staging_catalogue_expectation(after,profile)
+        self.assertEqual(after_choices,{'newEditor':False,'activatedCategories':[]})
+        self.assertEqual(self.m.staging_catalogue_digest(after,after_choices),unchanged)
 
 if __name__=='__main__':unittest.main()

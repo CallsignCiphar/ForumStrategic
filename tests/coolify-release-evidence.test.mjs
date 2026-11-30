@@ -46,3 +46,19 @@ test('a known pending migration cannot be hidden by declaring an unchanged schem
  const p=JSON.parse((await import('node:fs')).readFileSync(new URL('../deploy/coolify/migration-contract.json',import.meta.url),'utf8'));
  const c=context();c.manifest.migrationDigest=p.migrationDigest;c.state.migrationCount=66;c.permit.manifestDigest=manifestDigest(c.manifest);assert.throws(()=>validate(c));
 });
+
+test('staging forward proof requires the exact restored checkpoint and independently derived catalogue outcome',async()=>{
+ const {stagingForward:profile}=JSON.parse((await import('node:fs')).readFileSync(new URL('../deploy/coolify/migration-contract.json',import.meta.url),'utf8'));
+ const c=context('staging');
+ c.manifest.migrationDigest=profile.migrationDigest;
+ c.permit.manifestDigest=manifestDigest(c.manifest);
+ c.permit.schemaAfterDigest=digest(9);
+ Object.assign(c.state,{migrationCount:90,migrationPreservationDigest:digest(4),migrationProjectionDigest:digest(5),migrationProtectedTableCount:110,migrationCatalogDigest:digest(7),migrationIdentitiesDigest:digest(8),migrationExpectedCatalogDigest:digest(9)});
+ assert.throws(()=>validate(c),/operation_proof_context_migration/);
+ c.records.migration={schemaVersion:1,kind:'staging-data-transition',environment:'staging',serviceUuid:c.plan.serviceUuid,observedAt:new Date(now-1000).toISOString(),contractId:profile.id,normalizationVersion:profile.normalizationVersion,migrationDigest:profile.migrationDigest,applicationDigest:c.manifest.applicationDigest,fromMigrationCount:90,toMigrationCount:96,beforeSchemaDigest:c.state.schemaDigest,afterSchemaDigest:c.permit.schemaAfterDigest,beforeDataDigest:c.state.dataDigest,preservationDigest:c.state.migrationPreservationDigest,projectionDigest:c.state.migrationProjectionDigest,protectedTableCount:110,beforeCatalogDigest:c.state.migrationCatalogDigest,afterCatalogDigest:c.state.migrationExpectedCatalogDigest,identitiesDigest:c.state.migrationIdentitiesDigest,transformedTables:profile.transformedTables,verificationDigest:digest(6),checkpointDigest:manifestDigest(c.records.checkpoint),checks:Object.fromEntries(profile.checks.map(k=>[k,true])),passed:true};
+ c.permit.proofs.migration=manifestDigest(c.records.migration);
+ assert.doesNotThrow(()=>validate(c));
+ for(const mutate of [r=>r.afterCatalogDigest=digest(3),r=>r.checkpointDigest=digest(3),r=>r.environment='production',r=>r.toMigrationCount=97,r=>r.checks.idempotentRerun=false]){
+  const invalid=structuredClone(c);mutate(invalid.records.migration);invalid.permit.proofs.migration=manifestDigest(invalid.records.migration);assert.throws(()=>validate(invalid));
+ }
+});

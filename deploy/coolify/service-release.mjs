@@ -4,6 +4,7 @@ import {createHash} from 'node:crypto';
 const canonical=value=>Array.isArray(value)?'['+value.map(canonical).join(',')+']':value&&typeof value==='object'?'{'+Object.keys(value).sort().map(key=>JSON.stringify(key)+':'+canonical(value[key])).join(',')+'}':JSON.stringify(value);
 export const manifestDigest=value=>createHash('sha256').update(canonical(value)).digest('hex');
 
+const STAGING_MIGRATION=JSON.parse(readFileSync(new URL('./migration-contract.json',import.meta.url),'utf8')).stagingForward;
 export const SERVICE_RESOURCES=JSON.parse(readFileSync(new URL('./service-resources.json',import.meta.url),'utf8'));
 export const requireServiceValue=(condition,code)=>{if(!condition)throw Error(code);};
 export const exactCommit=value=>typeof value==='string'&&/^[a-f0-9]{40}$/.test(value);
@@ -81,11 +82,12 @@ export function validateServiceSnapshot(plan,state,{recovery=false}={}){
 export async function deployServicePlan(plan,manifest,approval,request,options={}){
  validateServiceManifest(plan,manifest,approval);
  let state=validateServiceSnapshot(plan,await request('snapshot'));
- if(plan.environment==='production'||options.authorization){
+ const stagingMigration=plan.environment==='staging'&&manifest.migrationDigest===STAGING_MIGRATION.migrationDigest;
+ if(plan.environment==='production'||stagingMigration||options.authorization){
   const {validateOperationAuthorization}=await import('./release-evidence.mjs');
   validateOperationAuthorization(plan,manifest,state,options.authorization,options.evidence,options.now===undefined?undefined:{now:options.now});
  }
- const transition=plan.environment==='production'&&options.authorization?.schemaAfterDigest!==state.schemaDigest,preservedKey=transition?'migrationPreservationDigest':'dataDigest';
+ const transition=(plan.environment==='production'||stagingMigration)&&options.authorization.schemaAfterDigest!==state.schemaDigest,preservedKey=transition?'migrationPreservationDigest':'dataDigest';
  const initial=structuredClone(state),expectedImages=Object.fromEntries(state.apps.map(a=>[a.kind,a.imageId]));
  requireServiceValue((await request('checkpoint',{configurationDigest:state.configurationDigest}))?.checkpointSaved===true,'service_recovery_checkpoint_required');
  const imported=await request('import',{commit:plan.sha});

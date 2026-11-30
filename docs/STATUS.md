@@ -248,6 +248,8 @@ See `docs/LEGAL-COMPLIANCE.md` for every promise and its evidence. Open items fr
 
 | H45 | Expose the canonical staging website with PSF workspace sign-in | 🟡 | 19 November 2026. Owner approved public staging. The controller checks the fixed HTTPS router, noindex, robots exclusion, sign-in redirects and protected API denial. Host, production-host and recovery regressions pass locally. Exact-source CI, trusted installation, guarded rollout and actual staged-browser acceptance are pending. See docs/production-controls-2026-11-08/OPERATIONS.md. |
 
+| H48 | Verify the 90-to-96 staging database transition | 🟡 | 30 November 2026. The owner approved the staging-only controller update. The contract binds the exact migration inventory and independently restored checkpoint. It computes the permitted Editor definition and research category changes from the staging baseline and fingerprints all other protected records and files. | Controller-only PR and exact CI, then install, fresh isolated restore, ordered staging rollout and browser acceptance.|
+
 ## I. Owner decisions and inputs
 
 | ID | Item | Status | Unblocks |
@@ -1486,3 +1488,5 @@ Fresh bounded navigation and topic previews remove repeated full-catalogue trans
 8 November2026 H42 CI correction:96e92e2 fails the unmodified source-evidence check because a verification note followed the binding step. Rebound only the mutable main current-source receipt after final documentation; no failing test or historical evidence is changed. New exact-head CI remains required.
 
 19 November 2026 H45: added controller support for an explicitly public staging website and tested denial for alternate hosts, unprotected workspaces and missing indexing safeguards. Browser gate and production remain as observed before rollout.
+
+- 30 November 2026 — H48. Added the owner-approved staging migration proof, restricted the accepted catalogue changes, and added local regression checks for missing, stale and mismatched evidence. An isolated PostgreSQL 17 rehearsal matched the independently calculated catalogue after all six migrations, preserved 111 stable original table projections including 421 synthetic articles and 17 synthetic cards, and applied zero changes on rerun. Acceptance requires a fresh private restored checkpoint and independent verification on the staged release.

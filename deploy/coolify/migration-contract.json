@@ -18,5 +18,72 @@
     "isolatedCopyOnly"
   ],
   "normalizationVersion": 1,
-  "baselineMigrationDigest": "6dc862d8f15e16b869e843e0397472ce6bd3b074fa263b7cfb0f62ceed6bdcf8"
+  "baselineMigrationDigest": "6dc862d8f15e16b869e843e0397472ce6bd3b074fa263b7cfb0f62ceed6bdcf8",
+  "stagingForward": {
+    "id": "psf-staging-90-96",
+    "fromMigrationCount": 90,
+    "toMigrationCount": 96,
+    "migrationDigest": "2f0d87749c3970e84420cad3642d71f5f94d10349d096b2580a4d12d7cb4c09b",
+    "transformedTables": [
+      "platform_roles",
+      "taxonomy_categories"
+    ],
+    "normalizationVersion": 1,
+    "checks": [
+      "accountAssignmentsUnchanged",
+      "cardsUnchanged",
+      "articlesUnchanged",
+      "allOtherOriginalTablesUnchanged",
+      "idempotentRerun",
+      "isolatedCopyOnly",
+      "exactCatalogueOutcome",
+      "sameRestoredCheckpoint"
+    ],
+    "categoryIds": [
+      "7f4c77c7-a6a6-5f91-891e-257d06d80a01",
+      "7f4c77c7-a6a6-5f91-891e-257d06d80a02",
+      "7f4c77c7-a6a6-5f91-891e-257d06d80a03"
+    ],
+    "editor": {
+      "key": "editor",
+      "name": "Editor",
+      "description": "Manage editorial work and prepare content for publication.",
+      "permissions": [
+        "dashboard.view",
+        "analytics.view",
+        "articles.submit",
+        "reports.submit",
+        "research.submit",
+        "articles.view_all",
+        "articles.edit_any",
+        "articles.decide",
+        "articles.publish",
+        "reports.view_all",
+        "reports.edit_any",
+        "reports.decide",
+        "reports.publish",
+        "research.view_all",
+        "research.screen",
+        "research.assign",
+        "research.see_identities",
+        "gallery.view_all",
+        "gallery.edit_any",
+        "gallery.decide",
+        "gallery.publish",
+        "gallery.delete",
+        "newsroom.manage",
+        "featured.manage",
+        "taxonomy.manage",
+        "globe.manage",
+        "cms.edit",
+        "cms.publish",
+        "media.manage",
+        "users.view"
+      ],
+      "rank": 2,
+      "system": true,
+      "version": 1,
+      "color": "green"
+    }
+  }
 }

@@ -3,7 +3,8 @@ import {Clock, LayoutGrid, List} from "lucide-react";
 import type {ArticleSummary, PublicBrowseItem} from "@psf/contracts";
 import {Cover, Label, Pill} from "@/components/ui";
 import {StaticImage} from "@/components/StaticImage";
-import {Pagination, ArticleCard} from "@/components/PageParts";
+import {Pagination} from "@/components/PageParts";
+import {ArticleCard} from "@/components/cards";
 import {ReportCard} from "@/components/ReportCard";
 import {ResearchCard} from "@/components/research/ResearchCard";
 import {contentHref} from "@/lib/site";
@@ -12,11 +13,12 @@ import {formatShortDate} from "@/lib/format";
 import {api} from "@/lib/api";
 
 const topicGridImageSizes = "(min-width: 1280px) 288px, (min-width: 1024px) calc((100vw - 110px) / 3), (min-width: 640px) calc((100vw - 68px) / 2), calc(100vw - 32px)";
+const topicImageQuality = 60;
 
 export function TopicFeature({article}: {article: ArticleSummary}) {
   return <section className="container-site mt-8 sm:mt-10" aria-label="Featured publication">
-    <Link href={contentHref(article)} className="group relative flex overflow-hidden rounded-3xl card-hover shadow-soft min-h-[380px] sm:min-h-[460px]">
-      {article.image ? <StaticImage src={article.image.url} alt="" fill
+    <Link href={contentHref(article)} prefetch={false} className="group relative flex overflow-hidden rounded-3xl card-hover shadow-soft min-h-[380px] sm:min-h-[460px]">
+      {article.image ? <StaticImage src={article.image.url} alt="" fill quality={topicImageQuality}
         sizes="(min-width: 1280px) 1216px, (min-width: 1024px) calc(100vw - 64px), (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)" preload
         className="object-cover transition-transform duration-500 group-hover:scale-[1.03]" /> :
         <Cover seed={72} dark className="absolute inset-0 transition-transform duration-500 group-hover:scale-[1.03]" />}
@@ -81,7 +83,7 @@ export function TopicResults({items, page, pageCount, total, view, hrefFor}: {
         }
         if (item.research) return <ResearchCard key={item.article.slug} paper={item.research} />;
         if (item.kind === "report") return <ReportCard key={item.article.slug} article={item.article} />;
-        return <ArticleCard key={item.article.slug} article={item.article} sizes={topicGridImageSizes} />;
+        return <ArticleCard key={item.article.slug} a={item.article} sizes={topicGridImageSizes} quality={topicImageQuality} />;
       })}
     </div> : <ul role="list" className="mt-6 card p-5 sm:p-6 space-y-6">
       {items.map(item => {
@@ -112,7 +114,7 @@ export function LayoutSwitch({view, gridHref, listHref}: {view: "grid" | "list";
 export function TopicChips({items, label}: {items: {name: string; href: string; selected: boolean}[]; label: string}) {
   return items.length > 0 && <ul role="list" aria-label={label} className="flex gap-2 overflow-x-auto no-scrollbar -mx-5 px-5 sm:mx-0 sm:px-0 py-1 discovery-chip-row">
     {items.map(({name, href, selected}) => <li key={href} className="shrink-0">
-      <Link href={href} aria-current={selected ? "page" : undefined} className={`shrink-0 min-h-10 px-4 inline-flex items-center rounded-full text-sm font-medium transition ${selected ? "bg-white text-brand-900" : "bg-white/10 text-white ring-1 ring-white/20 hover:bg-white/15"}`}>{name}</Link>
+      <Link href={href} prefetch={false} aria-current={selected ? "page" : undefined} className={`shrink-0 min-h-10 px-4 inline-flex items-center rounded-full text-sm font-medium transition ${selected ? "bg-white text-brand-900" : "bg-white/10 text-white ring-1 ring-white/20 hover:bg-white/15"}`}>{name}</Link>
     </li>)}
   </ul>;
 }

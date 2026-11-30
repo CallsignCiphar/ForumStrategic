@@ -19,7 +19,7 @@ const nextConfig: NextConfig = {
     maximumRedirects: 0,
     maximumDiskCacheSize: 256 * 1024 * 1024,
     formats: ["image/avif", "image/webp"],
-    qualities: [72, 75, 80],
+    qualities: [60, 72, 75, 80],
     // A compact set of widths keeps srcset markup small while covering phones to large desktops.
     deviceSizes: [320, 640, 768, 960, 1280, 1920, 2400],
     imageSizes: [96, 160, 256, 384],

@@ -5,10 +5,12 @@ import {listingMetadata} from '@/lib/listing-metadata';
 import type {BrowseParams as MetadataQuery} from '@/lib/browse-params';
 import {sitePage,pageMetadata} from '@/lib/page-content';
 import Link from "next/link";
+import {preload} from "react-dom";
 import type {Metadata} from "next";
 import type {CoverageData,CoverageItem,Paginated,Topic,CoverageLocation} from "@psf/contracts";
 import {CoverageExplorer} from "@/components/coverage/CoverageExplorer";
 import {api,ApiRequestError} from "@/lib/api";
+import {coveragePoster} from "@/lib/coverage";
 import {globeShapes} from "@/lib/world-map";
 import "@/styles/coverage.css";
 export const revalidate=300;
@@ -20,6 +22,9 @@ export default async function GlobalWatchPage({searchParams}:{searchParams:Promi
  let data:CoverageData,items:Paginated<CoverageItem>,topics:Topic[],countries:CoverageLocation[],recent:CoverageItem[];
  try{[page,heroImage,data,items,topics,countries]=await Promise.all([sitePage('global-watch'),sectionImage('global-watch.hero'),api.coverage(q),api.coverageItems(q),api.topics(),api.locationCountries()]);recent=items.page===1?items.items.slice(0,10):(await api.coverageItems({...q,page:"1",pageSize:"10"})).items;}catch(error){return <section className="container page-body"><h1>Global Watch</h1><div className="empty-state"><h2>{error instanceof ApiRequestError&&error.status===400?"Check the coverage filters":"Coverage is temporarily unavailable"}</h2><p>{error instanceof ApiRequestError&&error.status===400?"Choose valid publication dates, content types and locations.":"Please try again in a moment."}</p><Link className="btn btn-primary" href="/global-watch">Reset and try again</Link></div></section>;}
  const copy=page.content.fields as Record<string,string>;
+ if(params.view!=="list"&&!heroImage){
+  preload("/atlas/preview.avif?size=640",{as:"image",type:coveragePoster.type,imageSrcSet:coveragePoster.srcSet,imageSizes:coveragePoster.sizes,fetchPriority:"high"});
+ }
  return <>
   <PageHero compact tone={heroImage?'dark':'mint'} backgroundImage={heroImage||undefined} crumbs={[{name:'Home',href:'/'},{name:'Global Watch',href:'/global-watch'}]}
    eyebrow={<span className="inline-flex items-center gap-2"><span className="size-2 rounded-full bg-mint-500" aria-hidden/>{copy.eyebrow||'PSF Coverage'} · {data.totals.locations} {data.totals.locations===1?'location':'locations'}</span>}

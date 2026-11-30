@@ -1,4 +1,9 @@
 import type {CoverageData,CoverageFilters,CoverageKind,CoveragePoint,GlobeStatusEntry} from "@psf/contracts";
+export const coveragePoster={
+ type:"image/avif",
+ srcSet:"/atlas/preview.avif?size=480 480w, /atlas/preview.avif?size=640 640w, /atlas/preview.avif?size=800 800w",
+ sizes:"(max-width: 539px) calc(100vw - 80px), 460px",
+};
 export type GlobePlace={id:string;name:string;theatre:string;coord:[number,number];label:"right"|"left"|"above";stories:{slug:string;title:string;topic:string;format:string;date:string;image:string|null;href?:string}[];count?:number;countryCode?:string;countryName?:string;recency?:"breaking"|"week"|"month"|"older"};
 export const coverageKinds:Record<CoverageKind,string>={article:"Articles",report:"Reports",research:"Research",newsroom:"Newsroom"};
 export const coverageRegions=[

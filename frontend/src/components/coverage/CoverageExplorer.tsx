@@ -8,7 +8,7 @@ import {useCallback,useEffect,useMemo,useRef,useState,useTransition} from "react
 import {useRouter} from "next/navigation";
 import type {CoverageData,CoverageFilters,CoverageItem,CoverageLocation,CoveragePoint,Paginated,Topic} from "@psf/contracts";
 import type {GlobeShapes} from "@/lib/world-map";
-import {coverageKinds,coverageQuery,coverageRegions,coverageRevision,globeStatusLabels,type GlobeLayers} from "@/lib/coverage";
+import {coverageKinds,coveragePoster,coverageQuery,coverageRegions,coverageRevision,globeStatusLabels,type GlobeLayers} from "@/lib/coverage";
 import {workspaceDate} from "@/lib/workspace";
 import {CoverageCountrySearch} from "./CoverageCountrySearch";
 import {CoverageFilterDialog,CoverageFilterForm,CoverageQuickFilters} from "./CoverageFilters";
@@ -20,7 +20,7 @@ import {useCoverageRefresh} from "./useCoverageRefresh";
 function GlobeLoading(){
  return <div className="coverage-globe-fallback">
   <picture>
-   <source type="image/avif" srcSet="/atlas/preview.avif?size=480 480w, /atlas/preview.avif?size=640 640w, /atlas/preview.avif?size=800 800w" sizes="(max-width: 539px) calc(100vw - 80px), 460px"/>
+   <source {...coveragePoster}/>
    <img src="/atlas/preview.svg" fetchPriority="high" decoding="async" alt="Static globe. Coverage is also available in the location list."/>
   </picture>
   <p role="status">Loading the interactive globe…</p>

@@ -70,6 +70,15 @@ With private env vars `PSF_RELEASE_CONFIG`, `RELEASE_SHA`, `RELEASE_BRANCH`:
 - Add `--preflight` and a private `COOLIFY_TOKEN`: read-only resource/env/storage checks.
 - `--execute` additionally requires `PSF_DEPLOY_ENABLED=true`. The workflow supplies this only after CI/environment gates.
 
+## Staging database transition from 90 to 96
+
+The approved controller change accepts the migration digest in the staging section of `deploy/coolify/migration-contract.json` only on the fixed staging service. Production retains its existing migration contract. A controller-only PR must pass the exact-head CI and merge checks before the trusted host files can be installed. Automatic release stays off.
+
+1. Capture a fresh encrypted staging checkpoint of PostgreSQL and both asset volumes. Authenticate the entire backup and restore it separately. Verify the original schema, ledger, protected rows and files against the live staging snapshot.
+2. Apply the candidate migrations in the restored database. Confirm the exact 96-entry ledger, unchanged protected rows and the catalogue outcome derived independently from the baseline. Rerun the migrations and verify they make no further changes. The one new Editor definition is permitted only if the key was absent. Category activation is limited to the three untouched seeded rows. Existing role assignments, editorial records, articles and cards stay protected.
+3. Bind the checkpoint, rehearsal and candidate image manifest to one short-lived staging permit. Follow API, Portal, CMS and website order. Verify the catalogue outcome, schema, files, scoped settings and peer fingerprint at each step. Stop on any mismatch.
+4. Run browser, protected role and Lighthouse checks against the staged candidate. Keep indexing off and retain the encrypted checkpoint for recovery. Production promotion requires its own approval and release evidence.
+
 ## Failed release and rollback
 
 Retain the pre-release encrypted backup and a tested recovery path. The controller logs previous pinned commits and completed deployment IDs, never env bodies. If a build fails, confirm the old container is still healthy in Coolify. If API succeeds but a later app fails, keep indexing closed, stop promotion and inspect compatibility. Redeploy the exact previously accepted images/commits only after proving they can read the additive new schema; do not run down migrations. A data restore must use a fresh database and separate volumes as described in OPERATIONS.md. No automated destructive rollback is included.

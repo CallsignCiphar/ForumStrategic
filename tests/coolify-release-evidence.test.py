@@ -66,4 +66,28 @@ class EvidenceTests(unittest.TestCase):
         profile=json.loads((MODULE.parent/'migration-contract.json').read_text());args,_=self.context();args[1]['migrationDigest']=profile['migrationDigest'];args[2]['migrationCount']=66;args[3]['manifestDigest']=digest(args[1])
         with self.assertRaises(self.h.EvidenceError):self.h.validate_operation_authorization(*args,now=NOW)
 
+    def test_staging_catalogue_rehearsal_is_bound_to_the_exact_forward_inventory(self):
+        args,_=self.context()
+        plan,manifest,state,permit,records=args
+        for obj in (plan,permit,records['checkpoint']):
+            obj.update(environment='staging',serviceUuid='yvfjwt6ulrbgp22zzae3z2jg')
+        manifest['migrationDigest']='2f0d87749c3970e84420cad3642d71f5f94d10349d096b2580a4d12d7cb4c09b'
+        state.update(migrationCount=90,migrationPreservationDigest='4'*64,migrationProjectionDigest='5'*64,migrationProtectedTableCount=110,migrationCatalogDigest='7'*64,migrationIdentitiesDigest='8'*64,migrationExpectedCatalogDigest='9'*64)
+        permit.update(manifestDigest=digest(manifest),authorizer='staging-rehearsal',schemaAfterDigest='a'*64,proofs={'checkpoint':digest(records['checkpoint'])})
+        with self.assertRaises(self.h.EvidenceError):
+            self.h.validate_operation_authorization(*args,now=NOW)
+        records['migration']=dict(records['checkpoint'],kind='staging-data-transition',contractId='psf-staging-90-96',normalizationVersion=1,migrationDigest=manifest['migrationDigest'],applicationDigest=manifest['applicationDigest'],fromMigrationCount=90,toMigrationCount=96,beforeSchemaDigest=state['schemaDigest'],afterSchemaDigest=permit['schemaAfterDigest'],beforeDataDigest=state['dataDigest'],preservationDigest=state['migrationPreservationDigest'],projectionDigest=state['migrationProjectionDigest'],protectedTableCount=110,beforeCatalogDigest=state['migrationCatalogDigest'],afterCatalogDigest=state['migrationExpectedCatalogDigest'],identitiesDigest=state['migrationIdentitiesDigest'],transformedTables=['platform_roles','taxonomy_categories'],verificationDigest='6'*64,checks={k:True for k in ['accountAssignmentsUnchanged','cardsUnchanged','articlesUnchanged','allOtherOriginalTablesUnchanged','idempotentRerun','isolatedCopyOnly','exactCatalogueOutcome','sameRestoredCheckpoint']},passed=True)
+        records['migration']['checkpointDigest']=digest(records['checkpoint'])
+        permit['proofs']['migration']=digest(records['migration'])
+        self.h.validate_operation_authorization(*args,now=NOW)
+        for key,value in [('afterCatalogDigest','0'*64),('checkpointDigest','0'*64),('observedAt',iso(NOW-3600001)),('toMigrationCount',97)]:
+            changed=copy.deepcopy(args)
+            changed[4]['migration'][key]=value
+            changed[3]['proofs']['migration']=digest(changed[4]['migration'])
+            with self.assertRaises(self.h.EvidenceError):
+                self.h.validate_operation_authorization(*changed,now=NOW)
+        changed=copy.deepcopy(args);changed[3]['schemaAfterDigest']=state['schemaDigest']
+        with self.assertRaises(self.h.EvidenceError):
+            self.h.validate_operation_authorization(*changed,now=NOW)
+
 if __name__=='__main__':unittest.main()

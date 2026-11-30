@@ -673,15 +673,43 @@ def migration_preservation_state(service,database,projection,identities=None):
     return dict(migration_catalogue_state(service,database,identities),migrationPreservationDigest=value,migrationProjectionDigest=digest(protected),migrationProtectedTableCount=len(protected))
 
 
-def migration_catalogue_state(service,database,identities=None):
-    module=sibling('migration_catalogue');rows={}
-    for table in MIGRATION_CONTRACT['transformedTables']:
+def migration_catalogue_rows(service,database,tables):
+    rows={}
+    for table in tables:
         raw=database_rows(service,database,"select coalesce(jsonb_agg(to_jsonb(t)),'[]'::jsonb)::text from (select * from public."+table+" limit 10001) t")
         require(len(raw.encode())<=2*1024**2,'migration_catalogue_size');rows[table]=json.loads(raw)
+    return rows
+
+
+def migration_catalogue_state(service,database,identities=None):
+    module=sibling('migration_catalogue');rows=migration_catalogue_rows(service,database,MIGRATION_CONTRACT['transformedTables'])
     try:
         original=module.identities(rows) if identities is None else identities
         return {'migrationIdentities':original,'migrationIdentitiesDigest':digest(original),'migrationCatalogDigest':module.catalogue_digest(rows,original)}
     except ValueError:raise ReleaseError('migration_catalogue_invalid') from None
+
+
+
+def staging_migration_state(service,database,projection,count,choices=None):
+    profile=MIGRATION_CONTRACT['stagingForward']
+    tables=profile['transformedTables']
+    require(set(tables)<=set(projection),'staging_migration_catalogue_missing')
+    protected={table:columns for table,columns in projection.items() if table not in tables}
+    value,_=business_state(service,database,protected)
+    rows=migration_catalogue_rows(service,database,tables)
+    module=sibling('migration_catalogue')
+    try:
+        if count==profile['fromMigrationCount']:
+            choices,expected=module.staging_catalogue_expectation(rows,profile)
+            catalogue=module.staging_catalogue_digest(rows,{'newEditor':False,'activatedCategories':[]})
+        else:
+            require(count==profile['toMigrationCount'] and choices is not None,'staging_migration_ledger_mismatch')
+            catalogue=module.staging_catalogue_digest(rows,choices)
+            expected=None
+    except ValueError:raise ReleaseError('staging_migration_catalogue_invalid') from None
+    return dict(migrationIdentities=choices,migrationIdentitiesDigest=digest(choices),migrationCatalogDigest=catalogue,
+                migrationExpectedCatalogDigest=expected,migrationPreservationDigest=value,
+                migrationProjectionDigest=digest(protected),migrationProtectedTableCount=len(protected))
 
 
 def native_value(state,kind,key):
@@ -753,6 +781,9 @@ def snapshot(plan,recovery=False,projection=None,baseline=None,migration_identit
     result['productionDigest' if environment=='staging' else 'stagingDigest']=digest({'state':result['productionDigest' if environment=='staging' else 'stagingDigest'],'files':peer_files['digest']})
     result['migrationCount']=len(json.loads(ledger))
     if environment=='production' and migration_metadata and (result['migrationCount']==MIGRATION_CONTRACT['fromMigrationCount'] or migration_identities is not None):result.update(migration_preservation_state(fixed['serviceUuid'],fixed['database'],projection,migration_identities))
+    stage_profile=MIGRATION_CONTRACT['stagingForward']
+    if environment=='staging' and migration_metadata and (result['migrationCount']==stage_profile['fromMigrationCount'] or migration_identities is not None):
+        result.update(staging_migration_state(fixed['serviceUuid'],fixed['database'],projection,result['migrationCount'],migration_identities))
     result.update(filesDigest=files['digest'],filesCount=files['files'],filesBytes=files['bytes'])
     return result
 
@@ -833,17 +864,18 @@ def serve():
         if args.recovery:
             module=sibling('service_recovery');recover=module.RecoverySession(sys.modules[__name__],plan,base,manifest,approval,authorization,evidence)
     print(json.dumps({'ready':True,'plan':plan,'manifest':manifest,'approval':approval,'authorization':authorization,'evidence':evidence}),flush=True)
-    forward_metadata=not args.recovery and (args.inspect or (manifest or {}).get('migrationDigest')==MIGRATION_CONTRACT['migrationDigest'])
+    profile=MIGRATION_CONTRACT['stagingForward'] if args.environment=='staging' else MIGRATION_CONTRACT
+    forward_metadata=not args.recovery and (args.inspect or (manifest or {}).get('migrationDigest')==profile['migrationDigest'])
     imported=False;recovery=None;attempt=None;completed=set();activities={};projection=None;initial=None;migration_identities=None
     def preserving(state,after_api=False):
         peer='productionDigest' if plan['environment']=='staging' else 'stagingDigest'
-        transition=plan['environment']=='production' and authorization['schemaBeforeDigest']!=authorization['schemaAfterDigest']
+        transition=(plan['environment']=='production' or manifest.get('migrationDigest')==profile['migrationDigest']) and authorization['schemaBeforeDigest']!=authorization['schemaAfterDigest']
         key='migrationPreservationDigest' if transition else 'dataDigest'
         require(state[key]==initial[key] and state['filesDigest']==initial['filesDigest'] and state[peer]==initial[peer] and state['infrastructure']==initial['infrastructure'] and state['protectedConfigurationDigest']==initial['protectedConfigurationDigest'],'host_original_state_changed')
         require(state['schemaDigest']==authorization['schemaAfterDigest' if after_api else 'schemaBeforeDigest'],'host_schema_transition_mismatch')
         if transition:
             if after_api:
-                require(state['migrationCount']==MIGRATION_CONTRACT['toMigrationCount'],'host_migration_ledger_mismatch')
+                require(state['migrationCount']==profile['toMigrationCount'],'host_migration_ledger_mismatch')
                 require(state['migrationCatalogDigest']==evidence['migration']['afterCatalogDigest'] and state['migrationIdentitiesDigest']==initial['migrationIdentitiesDigest'],'host_migration_catalogue_mismatch')
             else:require(state['dataDigest']==initial['dataDigest'],'host_pre_migration_data_changed')
     for line in sys.stdin:

@@ -1308,11 +1308,11 @@
     },
     {
       "path": "deploy/coolify/migration-contract.json",
-      "sha256": "558da3c5e11a2069d13c12ab2182f4894c25c9fb9cdc8cb6569526a07bf319f5"
+      "sha256": "503d8baa56d488585ad229d892d3cc6ec9d55667d0e90fb7fe7f4eb47b6f5110"
     },
     {
       "path": "deploy/coolify/migration_catalogue.py",
-      "sha256": "b416f7fdaa957570046703dcd40a10034dc155114e2fe2aa086b8dc40c261022"
+      "sha256": "d1ff7fabe84238a333118ab9b796d310f3742444125ffae36175bfc00f99810a"
     },
     {
       "path": "deploy/coolify/package-service-images.mjs",
@@ -1324,7 +1324,7 @@
     },
     {
       "path": "deploy/coolify/release-evidence.mjs",
-      "sha256": "0aa5e910f24650644e0b089c2b5621892aed8201d9e0ad610aae254327508564"
+      "sha256": "973d09888ec0803cf00a03ed5c57c43f46ea01ecc3d1894c68a79fbad6d884b6"
     },
     {
       "path": "deploy/coolify/release.mjs",
@@ -1332,7 +1332,7 @@
     },
     {
       "path": "deploy/coolify/release_evidence.py",
-      "sha256": "4eb50c77ae2ca77157a9e45a8881d508b0c26c1d679a2da78ac47b441fb5ac3b"
+      "sha256": "1b6551d65b6d16032c05245bcc6a2d8ccd11e54a163f731a70d2381239ab8e0b"
     },
     {
       "path": "deploy/coolify/service-client.mjs",
@@ -1340,7 +1340,7 @@
     },
     {
       "path": "deploy/coolify/service-host.py",
-      "sha256": "a62bbb969dcc58ee1036b33a1ec296adef9e0b370a86476e80d1ea8eff3510c2"
+      "sha256": "9455fdb7e9b072472663cddb97095dad6aebe5ac52adbf030f97ac2bd04c24df"
     },
     {
       "path": "deploy/coolify/service-native.php",
@@ -1348,7 +1348,7 @@
     },
     {
       "path": "deploy/coolify/service-release.mjs",
-      "sha256": "2deb031f290669a44bd5245e85a87f4d08f57e634bb2c820591107080ef3b3a4"
+      "sha256": "087652cbac551bd22a3cd88d1787181711a7e329483492c80e4135ca4c7732e5"
     },
     {
       "path": "deploy/coolify/service-resources.json",
@@ -1392,7 +1392,7 @@
     },
     {
       "path": "docs/RELEASE.md",
-      "sha256": "7e5773dedcb99d0dc176583736ea5b7943b3059dce535de1fc439d23621dc973"
+      "sha256": "56c8d690708100f4c90ad4b21c99fb19e10c23abca509dc10a4ba61bb2e5e4c5"
     },
     {
       "path": "docs/SELF-HOSTED-CI-PLAN.md",
@@ -1400,7 +1400,7 @@
     },
     {
       "path": "docs/STATUS.md",
-      "sha256": "49fae919656a11767cbffbfb458b1c0c35dc957b87880f43ad6d5e31fea3a441"
+      "sha256": "8fe0b58a2f16696a540552e93976d46c822a3531898b8af9e13c4a83b31a3710"
     },
     {
       "path": "docs/manual-ci-policy-2026-10-28.json",
@@ -2384,7 +2384,7 @@
     },
     {
       "path": "tests/coolify-migration-catalogue.test.py",
-      "sha256": "80e295a596b585f5b0a463558bb2504828032b1b0bf7ac76a316de0760855349"
+      "sha256": "3560e435a2db503ee201ed61e881dc6d0a6006503f65fe053cd0c3b9fbd0afb0"
     },
     {
       "path": "tests/coolify-production-controls.test.mjs",
@@ -2396,11 +2396,11 @@
     },
     {
       "path": "tests/coolify-release-evidence.test.mjs",
-      "sha256": "f2cfe83a3862ebce7b68e0657e5046f5998fb70de03b42efac35e7bc8c66d2a0"
+      "sha256": "e80f04785a75f81f84a4f685d62612c301a29168157326c7e3ed2153534a98c7"
     },
     {
       "path": "tests/coolify-release-evidence.test.py",
-      "sha256": "517b855765df2d177ac03c6e01146321c9fa229dddc6ca2e65842bd09dd94227"
+      "sha256": "e4ebf718bb381d972ea4db26e7f65903fe8046403f32300b6fa0b824d0405ec8"
     },
     {
       "path": "tests/coolify-release.test.mjs",
@@ -2670,11 +2670,11 @@
     },
     {
       "path": "docs/RELEASE.md",
-      "sha256": "7e5773dedcb99d0dc176583736ea5b7943b3059dce535de1fc439d23621dc973"
+      "sha256": "56c8d690708100f4c90ad4b21c99fb19e10c23abca509dc10a4ba61bb2e5e4c5"
     },
     {
       "path": "docs/STATUS.md",
-      "sha256": "49fae919656a11767cbffbfb458b1c0c35dc957b87880f43ad6d5e31fea3a441"
+      "sha256": "8fe0b58a2f16696a540552e93976d46c822a3531898b8af9e13c4a83b31a3710"
     },
     {
       "path": "docs/coolify-oci-roundtrip-2026-11-08.json",
@@ -3643,5 +3643,5 @@
     "publicLaunchApproved": false,
     "runtimeIntegration": "Actual accepted0c80 staging fourteen native activities and independent preservation pass; offline78-table66→90 report preserves75 originals and core accounts/cards/articles,3 expected catalogues change. Fixed migration source/semantic contract under current-source CI; no production permit/deployment/launch."
   },
-  "reviewedDigest": "f884bd794c88fc79a65d7ce959124c157d374c4519e2936063fdfff6ae660028"
+  "reviewedDigest": "7d8644e66cee357f9f2ab28fdb5a94cb54d5af1e4ec5393fbe0f1782595f488b"
 }

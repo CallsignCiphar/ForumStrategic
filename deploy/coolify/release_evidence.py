@@ -42,20 +42,30 @@ def validate_operation_authorization(plan,manifest,state,permit,records,operatio
     cp=proof('checkpoint','checkpoint',hour)
     check(cp.get('schemaDigest')==state['schemaDigest'] and cp.get('dataDigest')==state['dataDigest'] and hashed(cp.get('backupSha256')) and hashed(state.get('filesDigest')) and cp.get('filesDigest')==state['filesDigest'] and cp.get('completeAuthentication') is True and cp.get('restored') is True,'verified_current_checkpoint_required')
     needs_transition=False
+    profile=MIGRATION_CONTRACT
+    stage_profile=profile['stagingForward']
     if operation=='deploy' and plan['environment']=='production':
         target=MIGRATION_CONTRACT['toMigrationCount'] if manifest.get('migrationDigest')==MIGRATION_CONTRACT['migrationDigest'] else MIGRATION_CONTRACT['fromMigrationCount'] if manifest.get('migrationDigest')==MIGRATION_CONTRACT['baselineMigrationDigest'] else None
         check(type(state.get('migrationCount')) is int and type(target) is int and target>=state['migrationCount'],'production_migration_inventory_required')
         needs_transition=target>state['migrationCount'];check(needs_transition==(permit['schemaAfterDigest']!=state['schemaDigest']),'production_migration_schema_outcome_mismatch')
         stage=proof('staging','staging-acceptance',24*hour,'staging','yvfjwt6ulrbgp22zzae3z2jg')
         check(hashed(manifest.get('applicationDigest')) and stage.get('applicationDigest')==manifest['applicationDigest'] and stage.get('passed') is True and stage.get('lighthousePassed') is True and type(stage.get('ciRunId')) is int and 0<stage['ciRunId']<=9007199254740991,'same_application_staging_acceptance_required')
+    if operation=='deploy' and plan['environment']=='staging' and manifest.get('migrationDigest')==stage_profile['migrationDigest']:
+        profile=stage_profile
+        check(plan['serviceUuid']=='yvfjwt6ulrbgp22zzae3z2jg' and type(state.get('migrationCount')) is int and state['migrationCount'] in (profile['fromMigrationCount'],profile['toMigrationCount']),'staging_migration_inventory_required')
+        needs_transition=state['migrationCount']==profile['fromMigrationCount']
+        check(needs_transition==(permit['schemaAfterDigest']!=state['schemaDigest']),'staging_migration_schema_outcome_mismatch')
     if needs_transition:
-        transition=proof('migration','production-data-transition',hour);profile=MIGRATION_CONTRACT
+        staging=plan['environment']=='staging'
+        transition=proof('migration','staging-data-transition' if staging else 'production-data-transition',hour)
         check(transition.get('contractId')==profile['id'] and type(transition.get('normalizationVersion')) is int and transition['normalizationVersion']==profile['normalizationVersion'] and manifest.get('migrationDigest')==profile['migrationDigest'] and transition.get('migrationDigest')==profile['migrationDigest'] and transition.get('applicationDigest')==manifest.get('applicationDigest'),'production_migration_source_contract_required')
         check(type(state.get('migrationCount')) is int and state['migrationCount']==profile['fromMigrationCount'] and type(transition.get('fromMigrationCount')) is int and transition['fromMigrationCount']==profile['fromMigrationCount'] and type(transition.get('toMigrationCount')) is int and transition['toMigrationCount']==profile['toMigrationCount'] and transition.get('beforeSchemaDigest')==state['schemaDigest'] and transition.get('afterSchemaDigest')==permit['schemaAfterDigest'],'production_migration_schema_contract_required')
         check(transition.get('beforeDataDigest')==state['dataDigest'] and hashed(state.get('migrationPreservationDigest')) and transition.get('preservationDigest')==state['migrationPreservationDigest'] and hashed(state.get('migrationProjectionDigest')) and transition.get('projectionDigest')==state['migrationProjectionDigest'] and type(state.get('migrationProtectedTableCount')) is int and state['migrationProtectedTableCount']>=4 and type(transition.get('protectedTableCount')) is int and transition['protectedTableCount']==state['migrationProtectedTableCount'],'production_migration_preservation_contract_required')
         check(hashed(state.get('migrationCatalogDigest')) and transition.get('beforeCatalogDigest')==state['migrationCatalogDigest'] and hashed(transition.get('afterCatalogDigest')) and hashed(state.get('migrationIdentitiesDigest')) and transition.get('identitiesDigest')==state['migrationIdentitiesDigest'],'production_migration_catalogue_contract_required')
         check(transition.get('transformedTables')==profile['transformedTables'] and transition.get('passed') is True and hashed(transition.get('verificationDigest')),'production_migration_table_contract_required')
-        for key in profile['checks']:check(transition.get('checks',{}).get(key) is True,'production_migration_'+key)
+        if staging:
+            check(transition['afterCatalogDigest']==state.get('migrationExpectedCatalogDigest') and transition.get('checkpointDigest')==digest(cp),'staging_migration_rehearsal_binding_required')
+        for key in profile['checks']:check(transition.get('checks',{}).get(key) is True,plan['environment']+'_migration_'+key)
     if operation=='rollback':
         check(permit['schemaAfterDigest']==state['schemaDigest'],'rollback_schema_changes_forbidden')
         compatible=proof('compatibility','rollback-compatibility',24*hour)

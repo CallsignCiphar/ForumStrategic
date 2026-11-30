@@ -21,7 +21,7 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
     qualities: [72, 75, 80],
     // A compact set of widths keeps srcset markup small while covering phones to large desktops.
-    deviceSizes: [320, 640, 960, 1280, 1920, 2400],
+    deviceSizes: [320, 640, 768, 960, 1280, 1920, 2400],
     imageSizes: [96, 160, 256, 384],
     remotePatterns: [...apiOrigins.map((o) => ({
       protocol: o.protocol.replace(":", "") as "http" | "https",

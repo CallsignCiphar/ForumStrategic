@@ -2,11 +2,10 @@ import {isCurrentAuthoring} from "../../../shared/authoring-rules";
 import {hasDuplicateLeadingCover} from '@/lib/reader-media';
 import {AuthorAvatar} from './AuthorAvatar';
 import {ArticleContents} from './ArticleContents';
-import {ReportCover} from './ReportCover';
 import {citedSourceIds} from "./PublicationSources";
 import {PublicationDate} from '@/components/PublicationSettings';
-import {PublicationDownload} from "./PublicationDownload";
-import {PublicAd} from "./PublicAd";
+import {PublicationDownload,ReportCover} from "./ArticleMedia";
+import {ArticleAd} from "./ArticleAd";
 import { ArticleBlocks, isArticleHeading as isHeading } from "@/components/ArticleBlocks";
 import { ReadingProgress } from "@/components/ReadingProgress";
 import type { ArticleDetail } from "@psf/contracts";
@@ -179,7 +178,7 @@ export async function ArticleReader({ article: a, canonicalPath, publicationKind
           {a.publication&&<PublicationIntro record={a.publication}/>}
           {a.status === "full" ? (
             <div className="prose">
-              <ArticleBlocks omitLeadingImage={publicationKind==='article'&&a.provenance.source==='pakstrategic-archive'&&hasDuplicateLeadingCover(a.blocks,cover)} numberedFigures={publicationKind!=="article"} legacyHeadings={legacyHeadings} afterFourthParagraph={!preview&&publicationKind!=="research"?<PublicAd key={a.slug} slotKey="article_inline" topic={a.topic.slug} subtopic={sub?.slug}/>:undefined} blocks={a.blocks} headingIds={headingIds} baseLevel={baseLevel} firstParagraph={firstParagraph}/>
+              <ArticleBlocks omitLeadingImage={publicationKind==='article'&&a.provenance.source==='pakstrategic-archive'&&hasDuplicateLeadingCover(a.blocks,cover)} numberedFigures={publicationKind!=="article"} legacyHeadings={legacyHeadings} afterFourthParagraph={!preview&&publicationKind!=="research"?<ArticleAd key={a.slug} slotKey="article_inline" topic={a.topic.slug} subtopic={sub?.slug}/>:undefined} blocks={a.blocks} headingIds={headingIds} baseLevel={baseLevel} firstParagraph={firstParagraph}/>
             </div>
           ) : (
             <div className="restoring">
@@ -263,7 +262,7 @@ export async function ArticleReader({ article: a, canonicalPath, publicationKind
           </dl>}
           {contents.length > 1 && <ArticleContents headings={contents} title={tocTitle}/>}
           {publicationKind!=="article"&&mostReadSection}
-          {!preview&&publicationKind!=="research"&&<PublicAd key={a.slug} slotKey="article_sidebar" display="wide" topic={a.topic.slug} subtopic={sub?.slug}/>}
+          {!preview&&publicationKind!=="research"&&<ArticleAd key={a.slug} slotKey="article_sidebar" display="wide" topic={a.topic.slug} subtopic={sub?.slug}/>}
         </aside>
   );
 

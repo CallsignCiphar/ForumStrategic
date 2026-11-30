@@ -2,6 +2,7 @@ import type {Topic} from "@psf/contracts";
 import {headers} from "next/headers";
 import Link from "next/link";
 import {Globe} from "lucide-react";
+import {Suspense} from "react";
 import {api} from "@/lib/api";
 import {loadBrowse, browseHref, hasBrowseFilters, type BrowseParams} from "@/lib/public-browse";
 import {browseValues} from "@/lib/browse-params";
@@ -26,25 +27,27 @@ export async function TopicView({topic, subSlug, query}: {topic: Topic; subSlug?
   const locked = {topic: topic.slug, ...sub && {subtopic: sub.slug}};
   const scope = {topic: topic.slug, subtopic: sub?.slug};
   const view = query.view === "list" ? "list" : "grid";
+  const values = browseValues(query, locked);
+  const active = hasBrowseFilters(values, locked);
+  const featuredKey = sub ? "subtopic_featured:" + topic.slug + "/" + sub.slug : "topic_featured:" + topic.slug;
+  const loadFeatured = () => api.featured([featuredKey]).catch(() => null);
   const latestQuery = query.sort === "most-read" ? {...query, sort: undefined} : query;
-  const [latest, rankings, config] = await Promise.all([
+  const [latest, config, firstPageFeature] = await Promise.all([
     loadBrowse(latestQuery, locked),
-    api.mostRead(scope).catch(() => ({items: []})),
-    publicPlatformConfig(await headers()),
+    headers().then(publicPlatformConfig),
+    !active && (!values.page || values.page === "1") ? loadFeatured() : undefined,
   ]);
-  const catalogue = {...latest, values: browseValues(query, locked)};
+  const catalogue = {...latest, values};
   if (query.sort === "most-read" && !latest.error) {
     const ranked = await api.searchFull({...catalogue.values, pageSize: 12}).catch(() => null);
     if (ranked) catalogue.data = ranked;
     else catalogue.error = "Readership ranking is temporarily unavailable.";
   }
   const research = config.modules?.research.enabled === true;
-  const {data, values, error, errorField} = catalogue;
-  const active = hasBrowseFilters(values, locked);
-  const featuredKey = sub ? "subtopic_featured:" + topic.slug + "/" + sub.slug : "topic_featured:" + topic.slug;
+  const {data, error, errorField} = catalogue;
   const canFeature = !error && !active && data.page === 1;
   const firstPublication = data.items.find(item => item.kind !== "newsroom");
-  const featured = canFeature ? (await api.featured([featuredKey]).catch(() => null))?.slots[featuredKey]?.[0] ||
+  const featured = canFeature ? (firstPageFeature === undefined ? await loadFeatured() : firstPageFeature)?.slots[featuredKey]?.[0] ||
     firstPublication?.article : null;
   const crumbs: Crumb[] = [
     {name: "Home", href: "/"}, {name: "Topics", href: "/topics"},
@@ -97,7 +100,7 @@ export async function TopicView({topic, subSlug, query}: {topic: Topic; subSlug?
             </div>)}
         </section>
         <aside className="min-w-0 lg:col-span-4 xl:col-span-3 space-y-6" aria-label={name + " sidebar"}>
-          <TopicRanked items={rankings.items} title={"Most read in " + name} />
+          <Suspense fallback={null}><TopicRanked scope={scope} title={"Most read in " + name} /></Suspense>
         </aside>
       </div>
     </div>

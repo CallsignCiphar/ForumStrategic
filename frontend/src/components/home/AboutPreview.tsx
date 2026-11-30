@@ -10,7 +10,8 @@ import {StatTiles} from "@/components/PageParts";
 
 /** Supplied home/About composition with real CMS copy, public media and publication statistics. */
 export async function AboutPreview({statistics,coverage,followers}:{statistics:HomeFeed["stats"];coverage:CoverageData|null;followers?:number|null}){
- const [page,brand]=await Promise.all([sitePage("about"),publicationBrand()]),v=pageValues(page),icons=[PenLine,Radar,UsersRound,BadgeCheck],image=(await sectionImage("home.about"))||pageImage(page,"homeImage");
+ const [page,brand]=await Promise.all([sitePage("about"),publicationBrand()]),v=pageValues(page),icons=[PenLine,Radar,UsersRound,BadgeCheck];
+ const image=pageImage(page,"homeImage")??await sectionImage("home.about");
  const number=new Intl.NumberFormat('en-GB'),facts:[string,string][]=[[v.text('founded'),'Founded'],[number.format(statistics.articles),'Articles published'],followers==null?[number.format(statistics.topics),'Topic desks']:[number.format(followers),'YouTube followers']];
  if(coverage)facts.push([number.format(coverage.totals.locations),'Locations in this period']);
  return <section className="container-site mt-14 sm:mt-20" aria-labelledby="home-about-heading">

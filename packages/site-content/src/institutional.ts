@@ -8,14 +8,15 @@ const toggle=(key:string,label:string):ContentField=>({key,label,kind:'toggle'})
 const number=(key:string,label:string,min=5):ContentField=>({key,label,kind:'number',min,max:1000000,hint:'Hide this count below the threshold. Minimum 5.'});
 const list=(key:string,label:string,fields:ContentField[],min=0,max=12):ContentField=>({key,label,kind:'list',fields,min,max});
 const image=(key:string,label:string,small=false):ContentField=>({key,label,kind:'image',ratio:4/3,minWidth:small?400:800,minHeight:small?300:600,hint:`Optional public image, 4:3 crop, at least ${small?'400 × 300':'800 × 600'}. Include an accurate description.`});
+const aboutImageFallback='Leave empty to use the matching image from Section Images.';
 const copy=[text('title','Heading'),rich('body','Content')];
 const cards=[...copy,link('action','Action')];
 const section=(key:string,label:string,fields:ContentField[],optional=false):ContentSection=>({key,label,fields,optional});
 export const ABOUT_TEMPLATE:PageTemplate={key:'about',name:'About',path:'/about',sections:[
  section('about-layout','Page blocks',[{key:'aboutBlocks',label:'Blocks',kind:'blocks',aboutSections:true,min:1,max:40}]),
- section('hero','Introduction',[text('eyebrow','Eyebrow',80,0),text('title','Title',160),text('accent','Title accent',160,0),text('lede','Mission',600),{...image('heroImage','Hero image'),ratio:2,minWidth:1600,minHeight:800,hint:'Recommended 2400 × 1200 px (2:1). JPEG, PNG or WebP, up to 8 MB. Existing saved images remain available.'}]),
- section('homePreview','Homepage About preview',[text('founded','Founded',4),text('homeHeadline','Homepage heading',180),rich('homeIntro','Homepage introduction'),text('motto','Motto',180),list('focus','Focus areas',[text('label','Area',100)],1,8),list('homePillars','Homepage pillars',copy,4,4),image('homeImage','Homepage About image')]),
- section('coverage','Who we are',[text('storyMission','Mission statement',600),list('pillars','Editorial sections',copy,1),image('identityImage','Who we are image')]),
+ section('hero','Introduction',[text('eyebrow','Eyebrow',80,0),text('title','Title',160),text('accent','Title accent',160,0),text('lede','Mission',600),{...image('heroImage','Background image'),ratio:2,minWidth:1600,minHeight:800,hint:'Recommended 2400 × 1200 px (2:1). JPEG, PNG or WebP, up to 8 MB. '+aboutImageFallback}]),
+ section('homePreview','Homepage About preview',[text('founded','Founded',4),text('homeHeadline','Homepage heading',180),rich('homeIntro','Homepage introduction'),text('motto','Motto',180),list('focus','Focus areas',[text('label','Area',100)],1,8),list('homePillars','Homepage pillars',copy,4,4),{...image('homeImage','Homepage About image'),hint:'Use a 4:3 crop of at least 800 × 600 px. '+aboutImageFallback}]),
+ section('coverage','Who we are',[text('storyMission','Mission statement',600),list('pillars','Editorial sections',copy,1),{...image('identityImage','Who we are image'),hint:'Use a 4:3 crop of at least 800 × 600 px. '+aboutImageFallback}]),
  section('work','What we do',[text('workTitle','Heading'),list('work','Reader services',cards,0,12)]),
  section('desks','Our desks',[text('desksTitle','Heading')]),
  section('numbers','By the numbers',[toggle('showNumbers','Show live counts above thresholds'),text('numbersTitle','Heading'),number('itemsMinimum','Published items threshold'),number('researchMinimum','Research papers threshold'),number('countriesMinimum','Countries threshold'),number('contributorsMinimum','Contributors threshold')],true),

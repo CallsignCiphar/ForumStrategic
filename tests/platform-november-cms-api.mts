@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';import {randomUUID,randomBytes,createHas
 import {assertIsolatedPlatformTarget} from './isolated-platform-target.mts';
 import {PAGE_TEMPLATES,copyDocument,emptyBlock,policySections} from '../packages/site-content/src/index.ts';import {validatePage} from '../backend/src/server/page-content.ts';import {pool as appPool} from '../backend/src/db/client.ts';
 assertIsolatedPlatformTarget(process.env.DATABASE_URL);const require=createRequire(new URL('../backend/package.json',import.meta.url)),{Client}=require('pg'),sharp=require('sharp'),db=new Client({connectionString:process.env.DATABASE_OWNER_URL});await db.connect();
-const base='http://127.0.0.1:4000/v1',web='http://www.localhost:3001',marker='nov-cms-'+Date.now(),reason='Verify the isolated November CMS workflow.',people:any[]=[],roles:string[]=[],keys=['navigation','footer','section-images','collaborators'],assets:string[]=[];let checks=0;
+const base='http://127.0.0.1:4000/v1',web='http://www.localhost:3001',marker='nov-cms-'+Date.now(),reason='Verify the isolated November CMS workflow.',people:any[]=[],roles:string[]=[],keys=['navigation','footer','section-images','collaborators','about'],assets:string[]=[];let checks=0;
 const eq=(a:unknown,b:unknown,label='')=>{assert.deepEqual(a,b,label);checks++;},yes=(value:unknown,label='')=>{assert.ok(value,label);checks++;};
 async function fingerprint(){return(await db.query("select (select md5(string_agg(row_to_json(p)::text,'' order by id)) from posts p where source='archive') archive,(select count(*)::int from posts where source='archive') count,(select md5(coalesce(string_agg(row_to_json(c)::text,'' order by id),'')) from id_cards c) cards")).rows[0];}const before=await fingerprint();const originalModules=(await db.query("select * from platform_settings where key='modules'")).rows[0];let changedModules=false;
 async function restoreModules(){if(!changedModules)return;if(originalModules)await db.query("update platform_settings set value=$1 where key='modules'",[originalModules.value]);else await db.query("delete from platform_settings where key='modules'");changedModules=false;}
@@ -54,11 +54,44 @@ try{
  for(const enabled of [false,true]){changedModules=true;await db.query("insert into platform_settings(key,value) values('modules',$1) on conflict(key) do update set value=excluded.value",[{research:{enabled}}]);const response=await fetch(web+'/contact',{headers:{Accept:'text/html'},signal:AbortSignal.timeout(120000)});eq(response.status,200);yes(response.headers.get('x-robots-tag')?.includes('noindex'));const markup=(await response.text()).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'');for(const label of [absoluteLabel,autoLabel,moduleLabel,utilityLabel,footerLabel,emptyColumn,marker+' research action',marker+' footer action'])eq(markup.includes(label),enabled,'Published module gate '+enabled+': '+label);yes(markup.includes(externalLabel),'Unrelated external research page is retained');yes(markup.includes('href="/gallery"'),'Other publication routes remain visible');}
  await restoreModules();
  const collaborators=copyDocument('collaborators');collaborators.fields.items=[{name:marker+' collaborator',href:'https://example.invalid',logo:{mediaId:logo.id,alt:'QA organisation logo'},visible:true}];let collabPage=await save('collaborators',collaborators,admin);await publish('collaborators',collabPage.version,admin);
- const registry=copyDocument('section-images');registry.fields['about.hero']={mediaId:flex.id,alt:'Portrait-format section image'};registry.fields['join.aside']={mediaId:flex.id,alt:'QA sign-in background'};let registryPage=await save('section-images',registry,admin);for(const path of ['/admin','/portal/account','https://outside.invalid/','//outside.invalid/','/about?x=1','/articles/secret'])await req('/admin/cms/pages/section-images/preview',400,admin,'POST',{version:registryPage.version,path});await req('/admin/cms/pages/'+key+'/preview',400,admin,'POST',{version:page.version,path:'/about'});
+ const registry=copyDocument('section-images');registry.fields['about.hero']={mediaId:flex.id,alt:'Portrait-format section image'};registry.fields['about.story']={mediaId:flex.id,alt:'Shared story image'};registry.fields['home.about']={mediaId:flex.id,alt:'Shared homepage About image'};registry.fields['join.aside']={mediaId:flex.id,alt:'QA sign-in background'};let registryPage=await save('section-images',registry,admin);for(const path of ['/admin','/portal/account','https://outside.invalid/','//outside.invalid/','/about?x=1','/articles/secret'])await req('/admin/cms/pages/section-images/preview',400,admin,'POST',{version:registryPage.version,path});await req('/admin/cms/pages/'+key+'/preview',400,admin,'POST',{version:page.version,path:'/about'});
  const imagePreview=await req('/admin/cms/pages/section-images/preview',200,admin,'POST',{version:registryPage.version,path:'/about'}),imageToken=new URL(imagePreview.url,web).searchParams.get('cmsPreview')!;eq((await req('/cms/preview?token='+imageToken,200,admin)).path,'/about');await req('/cms/preview?token='+imageToken,403,other);
  // The website accepts browser sessions, not a bearer token; use the exact issued path and session cookie.
  const imageWeb=await fetch(web+imagePreview.url,{headers:{Cookie:'psf_session='+admin.token,Accept:'text/html'},signal:AbortSignal.timeout(120000)});eq(imageWeb.status,200);yes(imageWeb.headers.get('cache-control')?.includes('no-store'));const imageMarkup=await imageWeb.text();const flexPath=new URL(flex.url,web).pathname;yes(imageMarkup.includes(flexPath)||imageMarkup.includes(encodeURIComponent(flexPath)),'The actual selected hero image is rendered');const wrongImagePath=await fetch(web+'/?cmsPreview='+imageToken,{headers:{Cookie:'psf_session='+admin.token},redirect:'manual'});eq(wrongImagePath.status,404);
  await publish('section-images',registryPage.version,admin);eq((await req('/pages/section-images')).content.fields['join.aside'].mediaId,flex.id);
+
+ const about=copyDocument('about');
+ const sectionArtwork=await upload(admin,'cms-section',await sharp({create:{width:1600,height:1200,channels:3,background:'#376caa'}}).jpeg().toBuffer(),'about-section.jpg');
+ const homeArtwork=await upload(admin,'cms-section',await sharp({create:{width:1600,height:1200,channels:3,background:'#734f91'}}).jpeg().toBuffer(),'homepage-about.jpg');
+ const assetPath=(asset:{url:string})=>new URL(asset.url,web).pathname;
+ async function aboutImages(path:string,expected:{url:string}[],excluded:{url:string}[]=[],session?:string){
+  const response=await fetch(web+path,{headers:{Accept:'text/html',...(session?{Cookie:'psf_session='+session}:{})},signal:AbortSignal.timeout(120000)});
+  const label=session?'About draft preview':path;
+  eq(response.status,200,label);
+  if(session)yes(response.headers.get('cache-control')?.includes('no-store'));
+  const markup=await response.text(),images=[...(markup.matchAll(/<img\b[^>]*\bsrc="([^"]+)"[^>]*>/g))].map(match=>decodeURIComponent(match[1]));
+  for(const asset of expected)yes(images.some(src=>src.includes(assetPath(asset))),label+' renders '+assetPath(asset));
+  for(const asset of excluded)yes(!images.some(src=>src.includes(assetPath(asset))),label+' hides the inactive alternative '+assetPath(asset));
+ }
+ await aboutImages('/about',[flex]);
+ await aboutImages('/',[flex]);
+ about.fields.heroImage={mediaId:image.id,alt:'About editor chosen hero'};
+ about.fields.identityImage={mediaId:sectionArtwork.id,alt:'About editor chosen story image'};
+ about.fields.homeImage={mediaId:homeArtwork.id,alt:'About editor chosen homepage image'};
+ let aboutPage=await save('about',about,admin);
+ await aboutImages('/about',[flex],[image,sectionArtwork]);
+ await aboutImages('/',[flex],[homeArtwork]);
+ const aboutPreview=await req('/admin/cms/pages/about/preview',200,admin,'POST',{version:aboutPage.version});
+ await aboutImages(aboutPreview.url,[image,sectionArtwork],[flex],admin.token);
+ await publish('about',aboutPage.version,admin);
+ await aboutImages('/about',[image,sectionArtwork],[flex]);
+ await aboutImages('/',[homeArtwork],[flex,sectionArtwork]);
+ for(const key of ['heroImage','identityImage','homeImage'])about.fields[key]=null;
+ aboutPage=await save('about',about,admin);
+ await publish('about',aboutPage.version,admin);
+ await aboutImages('/about',[flex],[image,sectionArtwork]);
+ await aboutImages('/',[flex],[homeArtwork]);
+
  const html=await fetch(web+'/'+marker,{headers:{Accept:'text/html'},signal:AbortSignal.timeout(120000)});eq(html.status,200);const text=await html.text();for(const expected of [marker+' hero','Background','Card one','Milestone','Does this work?',marker+' collaborator','Contact PSF','section-background'])yes(text.includes(expected),expected);yes(html.headers.get('x-robots-tag')?.includes('noindex'));yes(text.includes('og:image'));yes(!text.includes('Saved draft preview'));
  await req('/admin/cms/pages/'+key+'/lifecycle',403,editor,'POST',{version:page.version,action:'delete',reason});await req('/admin/cms/pages/about/lifecycle',403,admin,'POST',{version:1,action:'delete',reason});
  page=await req('/admin/cms/pages/'+key+'/lifecycle',200,admin,'POST',{version:page.version,action:'deactivate',reason});await req('/pages/custom/'+marker,404);eq((await raw(web+'/'+marker)).status,404,'Inactive direct public URL');yes(!(await req('/discovery')).pages.some((p:any)=>p.path==='/'+marker));yes(!(await req('/pages/links')).items.some((r:any)=>r.href==='/'+marker));await req('/admin/cms/pages/'+key+'/lifecycle',409,admin,'POST',{version:page.version-1,action:'reactivate',reason});page=await req('/admin/cms/pages/'+key+'/lifecycle',200,admin,'POST',{version:page.version,action:'reactivate',reason});await req('/pages/custom/'+marker);

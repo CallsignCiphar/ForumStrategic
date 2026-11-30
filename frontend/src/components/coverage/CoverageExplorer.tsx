@@ -8,7 +8,7 @@ import {useCallback,useEffect,useMemo,useRef,useState,useTransition} from "react
 import {useRouter} from "next/navigation";
 import type {CoverageData,CoverageFilters,CoverageItem,CoverageLocation,CoveragePoint,Paginated,Topic} from "@psf/contracts";
 import type {GlobeShapes} from "@/lib/world-map";
-import {coverageKinds,coverageQuery,coverageRegions,coverageRevision,globeStatusLabels,type GlobeLayers} from "@/lib/coverage";
+import {coverageKinds,coveragePoster,coverageQuery,coverageRegions,coverageRevision,globeStatusLabels,type GlobeLayers} from "@/lib/coverage";
 import {workspaceDate} from "@/lib/workspace";
 import {CoverageCountrySearch} from "./CoverageCountrySearch";
 import {CoverageFilterDialog,CoverageFilterForm,CoverageQuickFilters} from "./CoverageFilters";
@@ -17,7 +17,16 @@ import {CoverageTooltip} from "./CoverageTooltip";
 import {CoverageStatusDrawer} from "./CoverageStatusDrawer";
 import {CoverageCards} from "./CoverageCards";
 import {useCoverageRefresh} from "./useCoverageRefresh";
-const InteractiveGlobe=dynamic(()=>import("./CoverageGlobe").then(m=>m.CoverageGlobe),{ssr:false,loading:()=> <div className="coverage-globe-fallback"><img src="/atlas/preview.svg" alt="Static globe. Coverage is also available in the location list."/><p role="status">Loading the interactive globe…</p></div>});
+function GlobeLoading(){
+ return <div className="coverage-globe-fallback">
+  <picture>
+   <source {...coveragePoster}/>
+   <img src="/atlas/preview.svg" fetchPriority="high" decoding="async" alt="Static globe. Coverage is also available in the location list."/>
+  </picture>
+  <p role="status">Loading the interactive globe…</p>
+ </div>;
+}
+const InteractiveGlobe=dynamic(()=>import("./CoverageGlobe").then(m=>m.CoverageGlobe),{ssr:false,loading:GlobeLoading});
 export function CoverageExplorer({copy,data,items,recent,topics,countries,shapes,initialLocation,initialView,initialStatus,initialLayers}: {copy?:Record<string,string>;data:CoverageData;items:Paginated<CoverageItem>;recent:CoverageItem[];topics:Topic[];countries:CoverageLocation[];shapes:GlobeShapes;initialLocation?:string;initialView?:string;initialStatus?:string;initialLayers?:string}){
  const parseLayers=useCallback((raw?:string):GlobeLayers=>raw===undefined?{coverage:data.config.settings.coverageOn,status:!!initialStatus||data.config.settings.statusOn,borders:data.config.settings.bordersOn}:{coverage:raw.split(",").includes("coverage"),status:raw.split(",").includes("status"),borders:raw.split(",").includes("borders")},[data.config.settings.coverageOn,data.config.settings.statusOn,data.config.settings.bordersOn,initialStatus]);
  const [layers,setLayers]=useState(()=>parseLayers(initialLayers)),[selectedStatus,setSelectedStatus]=useState(initialStatus||"");

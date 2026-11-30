@@ -12,5 +12,6 @@ export const sans = localFont({
   weight: "100 900",
   variable: "--font-psf-sans",
   display: "swap",
+  preload: false,
 });
 export const fontVariables = `${serif.variable} ${sans.variable}`;

@@ -1,23 +1,51 @@
 "use client";
 
-import {useEffect,useState,useRef,useTransition} from 'react';
+import {useEffect,useRef,useState,useTransition} from 'react';
 import {ERROR_DEFAULT} from '@psf/site-content/error-default';
-import {RefreshCw} from 'lucide-react';
-import {FailureCard} from './FailureCard';
-import {btn} from './ui';
+import type {PublicationErrorDetails} from './PublicationErrorDetails';
 
-export function PublicationError({retry,digest}:{retry:()=>void;digest?:string}){
- const [pending,startTransition]=useTransition();
- const heading=useRef<HTMLHeadingElement>(null);
- useEffect(()=>{heading.current?.scrollIntoView({block:'center',behavior:'instant'});heading.current?.focus({preventScroll:true});},[]);
- const [copy,setCopy]=useState(ERROR_DEFAULT.fields);
- useEffect(()=>{
-  const abort=new AbortController();
-  void fetch('/api/v1/pages/server-error',{cache:'no-store',signal:abort.signal}).then(r=>r.ok?r.json():null).then(value=>{if(!abort.signal.aborted&&value?.key==='server-error'&&value.content?.fields)setCopy(value.content.fields);}).catch(()=>{});
-  return()=>abort.abort();
- },[]);
- return <FailureCard code="500" eyebrow={copy.eyebrow} title={copy.title} description={copy.description} primary={copy.primary} secondary={copy.secondary} headingRef={heading}
-  retry={<button className={btn('primary','lg')} disabled={pending} onClick={()=>startTransition(retry)}><RefreshCw className="size-4" aria-hidden/>{pending?'Trying again…':'Try again'}</button>}>
-  {digest&&<p className="public-error-reference">Error reference: {digest}</p>}
- </FailureCard>;
+/** Recover immediately even if the detailed error interface cannot be downloaded. */
+export function PublicationError({retry,digest}:{retry?:()=>void;digest?:string}) {
+  const [details,setDetails] = useState<{View:typeof PublicationErrorDetails;focusHeading:boolean}|null>(null);
+  const [actionFocused,setActionFocused] = useState(false);
+  const [usedFallbackActions,setUsedFallbackActions] = useState(false);
+  const [pending,startTransition] = useTransition();
+  const heading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    heading.current?.scrollIntoView({block:'center',behavior:'instant'});
+    heading.current?.focus({preventScroll:true});
+    let active = true;
+    void import('./PublicationErrorDetails').then(module => {
+      if (active) setDetails({View:module.PublicationErrorDetails,focusHeading:document.activeElement===heading.current});
+    }).catch(() => {
+      // The visible fallback remains usable during a failed asset request.
+    });
+    return () => {active = false;};
+  }, []);
+
+  function recover() {
+    if (retry) startTransition(retry);
+    else window.location.reload();
+  }
+
+  if (details && !actionFocused) {
+    const Details = details.View;
+    return <Details recover={recover} pending={pending} digest={digest} focusHeading={details.focusHeading&&!usedFallbackActions}/>;
+  }
+
+  const {eyebrow,title,description,primary} = ERROR_DEFAULT.fields;
+  return <section className="container-site py-14 sm:py-24">
+    <div className="mx-auto max-w-3xl rounded-[32px] bg-white p-8 text-center shadow-soft sm:p-14">
+      <p className="eyebrow">{eyebrow}</p>
+      <h1 ref={heading} tabIndex={-1} className="mt-3 font-serif text-3xl font-semibold">{title}</h1>
+      <p className="mx-auto mt-3 max-w-lg text-ink-600">{description}</p>
+      {digest&&<p className="public-error-reference">Error reference: {digest}</p>}
+      <div className="mt-8 flex flex-wrap justify-center gap-3"
+        onFocus={() => {setActionFocused(true);setUsedFallbackActions(true);}}
+        onBlur={event => {if (!event.currentTarget.contains(event.relatedTarget)) setActionFocused(false);}}>
+        <button type="button" className="btn btn-primary" disabled={pending} onClick={recover}>{pending?'Trying again…':'Try again'}</button>
+        <a className="btn btn-outline" href={primary.href}>{primary.label}</a>
+      </div>
+    </div>
+  </section>;
 }

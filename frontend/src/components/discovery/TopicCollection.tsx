@@ -3,17 +3,23 @@ import {Clock, LayoutGrid, List} from "lucide-react";
 import type {ArticleSummary, PublicBrowseItem} from "@psf/contracts";
 import {Cover, Label, Pill} from "@/components/ui";
 import {StaticImage} from "@/components/StaticImage";
-import {Pagination, ArticleCard} from "@/components/PageParts";
+import {Pagination} from "@/components/PageParts";
+import {ArticleCard} from "@/components/cards";
 import {ReportCard} from "@/components/ReportCard";
 import {ResearchCard} from "@/components/research/ResearchCard";
 import {contentHref} from "@/lib/site";
 import {searchResult} from "@/lib/search-result";
 import {formatShortDate} from "@/lib/format";
+import {api} from "@/lib/api";
+
+const topicGridImageSizes = "(min-width: 1280px) 288px, (min-width: 1024px) calc((100vw - 110px) / 3), (min-width: 640px) calc((100vw - 68px) / 2), calc(100vw - 32px)";
+const topicImageQuality = 60;
 
 export function TopicFeature({article}: {article: ArticleSummary}) {
   return <section className="container-site mt-8 sm:mt-10" aria-label="Featured publication">
-    <Link href={contentHref(article)} className="group relative flex overflow-hidden rounded-3xl card-hover shadow-soft min-h-[380px] sm:min-h-[460px]">
-      {article.image ? <StaticImage src={article.image.url} alt="" fill sizes="(min-width: 1280px) 1220px, 100vw" preload
+    <Link href={contentHref(article)} prefetch={false} className="group relative flex overflow-hidden rounded-3xl card-hover shadow-soft min-h-[380px] sm:min-h-[460px]">
+      {article.image ? <StaticImage src={article.image.url} alt="" fill quality={topicImageQuality}
+        sizes="(min-width: 1280px) 1216px, (min-width: 1024px) calc(100vw - 64px), (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)" preload
         className="object-cover transition-transform duration-500 group-hover:scale-[1.03]" /> :
         <Cover seed={72} dark className="absolute inset-0 transition-transform duration-500 group-hover:scale-[1.03]" />}
       <span className="absolute inset-0 bg-linear-to-t from-brand-950 via-brand-950/70 to-brand-950/5" />
@@ -36,7 +42,8 @@ export function TopicFeature({article}: {article: ArticleSummary}) {
   </section>;
 }
 
-export function TopicRanked({items, title}: {items: ArticleSummary[]; title: string}) {
+export async function TopicRanked({scope, title}: {scope: {topic: string; subtopic?: string}; title: string}) {
+  const {items} = await api.mostRead(scope).catch(() => ({items: []}));
   if (!items.length) return null;
   return <section className="card p-5 sm:p-6">
     <h2 className="font-semibold text-[17px]">{title}</h2>
@@ -66,7 +73,7 @@ export function TopicResults({items, page, pageCount, total, view, hrefFor}: {
           const entry = item.newsroom;
           return <article key={entry.id} className="card overflow-hidden">
             {entry.image && <StaticImage src={entry.image.url} alt={entry.image.alt} width={entry.image.width} height={entry.image.height}
-              sizes="(max-width: 639px) 100vw, 400px" className="w-full aspect-[16/10] object-cover" />}
+              sizes={topicGridImageSizes} className="w-full aspect-[16/10] object-cover" />}
             <div className="p-5"><Label label="Newsroom" /><h3 className="mt-2 font-serif text-xl font-semibold">
               <Link href={"/newsroom/" + entry.slug}>{entry.headline}</Link></h3>
               <p className="mt-2 text-[15px] text-ink-600 line-clamp-2">{item.summaryText}</p>
@@ -76,7 +83,7 @@ export function TopicResults({items, page, pageCount, total, view, hrefFor}: {
         }
         if (item.research) return <ResearchCard key={item.article.slug} paper={item.research} />;
         if (item.kind === "report") return <ReportCard key={item.article.slug} article={item.article} />;
-        return <ArticleCard key={item.article.slug} article={item.article} />;
+        return <ArticleCard key={item.article.slug} a={item.article} sizes={topicGridImageSizes} quality={topicImageQuality} />;
       })}
     </div> : <ul role="list" className="mt-6 card p-5 sm:p-6 space-y-6">
       {items.map(item => {
@@ -107,7 +114,7 @@ export function LayoutSwitch({view, gridHref, listHref}: {view: "grid" | "list";
 export function TopicChips({items, label}: {items: {name: string; href: string; selected: boolean}[]; label: string}) {
   return items.length > 0 && <ul role="list" aria-label={label} className="flex gap-2 overflow-x-auto no-scrollbar -mx-5 px-5 sm:mx-0 sm:px-0 py-1 discovery-chip-row">
     {items.map(({name, href, selected}) => <li key={href} className="shrink-0">
-      <Link href={href} aria-current={selected ? "page" : undefined} className={`shrink-0 min-h-10 px-4 inline-flex items-center rounded-full text-sm font-medium transition ${selected ? "bg-white text-brand-900" : "bg-white/10 text-white ring-1 ring-white/20 hover:bg-white/15"}`}>{name}</Link>
+      <Link href={href} prefetch={false} aria-current={selected ? "page" : undefined} className={`shrink-0 min-h-10 px-4 inline-flex items-center rounded-full text-sm font-medium transition ${selected ? "bg-white text-brand-900" : "bg-white/10 text-white ring-1 ring-white/20 hover:bg-white/15"}`}>{name}</Link>
     </li>)}
   </ul>;
 }

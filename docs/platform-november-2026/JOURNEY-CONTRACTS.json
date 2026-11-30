@@ -3156,6 +3156,7 @@
       "frontend/src/app/(publication)/articles/[slug]/markdown/route.ts",
       "frontend/src/app/(publication)/articles/[slug]/opengraph-image/route.ts",
       "frontend/src/app/(publication)/articles/[slug]/page.tsx",
+      "frontend/src/app/(publication)/atlas/preview.avif/route.ts",
       "frontend/src/app/(publication)/atlas/preview.svg/route.ts",
       "frontend/src/app/(publication)/authors/[slug]/page.tsx",
       "frontend/src/app/(publication)/error.tsx",
@@ -3305,9 +3306,11 @@
       "frontend/src/app/sitemap.xml/route.ts",
       "frontend/src/app/sitemaps/[file]/route.ts",
       "frontend/src/app/verify/[token]/page.tsx",
+      "frontend/src/components/ArticleAd.tsx",
       "frontend/src/components/ArticleBlocks.tsx",
       "frontend/src/components/ArticleContents.tsx",
       "frontend/src/components/ArticleEmbed.tsx",
+      "frontend/src/components/ArticleMedia.tsx",
       "frontend/src/components/ArticleReader.tsx",
       "frontend/src/components/AuthorAvatar.tsx",
       "frontend/src/components/AuthorProfile.tsx",
@@ -3345,6 +3348,7 @@
       "frontend/src/components/PublicationDetails.tsx",
       "frontend/src/components/PublicationDownload.tsx",
       "frontend/src/components/PublicationError.tsx",
+      "frontend/src/components/PublicationErrorDetails.tsx",
       "frontend/src/components/PublicationFailurePage.tsx",
       "frontend/src/components/PublicationLoading.tsx",
       "frontend/src/components/PublicationSettings.tsx",
@@ -3642,6 +3646,7 @@
       "frontend/src/lib/citations.ts",
       "frontend/src/lib/cms-public.ts",
       "frontend/src/lib/consent.ts",
+      "frontend/src/lib/coverage-preview.ts",
       "frontend/src/lib/coverage.ts",
       "frontend/src/lib/custom-page-availability.ts",
       "frontend/src/lib/custom-page-path.ts",
@@ -3988,7 +3993,7 @@
       "tools/generate-email-template.mjs",
       "tools/november-evidence.mjs"
     ],
-    "sourceDigest": "c72e5e491e42f95c27a720473bd7639aecd39a976b65938281c56797a75a6e6e",
-    "reviewedDigest": "3f8516eb3aaddf7a46d54111ce5e07d2003f74476744d63bd80c8d0d35886756"
+    "sourceDigest": "4468f1595dd041fa24b4a6f09945ece95d6422499435aefcf74b58280243483a",
+    "reviewedDigest": "8aa7bbaf07502dc21e75947e7562d075bdaf50ef0290565d979d74f2bdc328fc"
   }
 }

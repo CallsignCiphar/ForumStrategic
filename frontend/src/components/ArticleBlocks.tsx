@@ -1,4 +1,4 @@
-import {ArticleEmbed} from "./ArticleEmbed";
+import {ArticleEmbed} from "./ArticleMedia";
 import {PublicationSources} from "./PublicationSources";
 import {Fragment,type ReactNode} from "react";
 import {StaticImage as Image} from "./StaticImage";

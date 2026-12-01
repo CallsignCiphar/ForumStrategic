@@ -1,5 +1,6 @@
 /** Isolated regression and reusable browser fixture for contributor dashboard tasks. */
 import assert from 'node:assert/strict';
+import {assertIsolatedPlatformTarget} from './isolated-platform-target.mts';
 import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import { createRequire } from 'node:module';
 import fs from 'node:fs/promises';
@@ -7,8 +8,7 @@ import path from 'node:path';
 const require=createRequire(path.resolve('package.json'));
 const {Client}=require('pg'),{hash}=require('@node-rs/argon2'),{generateSecret}=require('otplib');
 const {encrypt}=await import(path.resolve('src/server/crypto.ts'));
-const url=new URL(process.env.DATABASE_URL!);
-assert.equal(url.hostname,'127.0.0.1');assert.equal(url.port,'5433');assert.equal(url.pathname,'/psf_platform_v1');
+assertIsolatedPlatformTarget(process.env.DATABASE_URL);
 const db=new Client({connectionString:process.env.DATABASE_URL});await db.connect();
 const credentials=path.resolve('dev-accounts.local.md'),begin='<!-- PSF-DASHBOARD-QA-START -->',end='<!-- PSF-DASHBOARD-QA-END -->';
 const previous=await fs.readFile(credentials,'utf8');
@@ -137,13 +137,24 @@ try{
   await db.query('begin');let waiting:Promise<any>|undefined;
   try{await db.query("select pg_advisory_xact_lock(hashtext('psf-role-management'))");waiting=request('/portal/overview',403,reviewer.token).catch(error=>error);let blocked=false;for(let attempt=0;attempt<120;attempt++){blocked=(await db.query("select exists(select 1 from pg_locks where locktype='advisory' and objid=hashtext('psf-role-management')::oid and not granted) waiting")).rows[0].waiting;if(blocked)break;await new Promise(resolve=>setTimeout(resolve,50));}assert.ok(blocked);checks++;await db.query('delete from platform_role_grants where user_id=$1',[reviewer.id]);await db.query('commit');const revoked=await waiting;if(revoked instanceof Error)throw revoked;assert.ok(!revoked.reviewerSummary&&!revoked.assignments);checks++;}catch(error){await db.query('rollback');if(waiting)await waiting;throw error;}
   await db.query('insert into platform_role_grants(user_id,role_id) values($1,$2)',[reviewer.id,reviewer.roleId]);
+  // In-progress includes accepted revision rounds, while the original first-round filter stays available.
+  const revised = await submission(other,'in_review','Returning reviewer round comparison','Research paper');
+  await db.query('update submissions set current_version=2 where id=$1',[revised]);
+  await db.query("insert into submission_versions(submission_id,version,body) values($1,2,'Revised local manuscript')",[revised]);
+  await db.query("insert into review_assignments(submission_id,reviewer_id,version,status) values($1,$2,1,'submitted'),($1,$2,2,'accepted')",[revised,reviewer.id]);
+  const ongoing = await request('/reviews?view=listing&q=Returning%20reviewer%20round%20comparison&status=in-progress',200,reviewer.token);
+  assert.equal(ongoing.total,1);
+  assert.equal(ongoing.reviews[0].round,2);
+  assert.equal(ongoing.counts.accepted,0);
+  assert.equal(ongoing.counts.resubmitted,1);
+  checks+=4;
   // Publication changes must be reflected without altering the workflow approval.
   await db.query("update submissions set updated_at=now()+interval '1 minute' where id=any($1::uuid[])",[Object.values(state.publications)]);
   const refreshed=await request('/portal/overview');
   for(const [key,expected] of [['published','published'],['archived','unpublished'],['scheduled','scheduled']]){assert.equal(refreshed.recent.find((s:any)=>s.id===state.publications[key]).status,expected);checks++;}
   assert.deepEqual(await digest(),state.archiveBefore);checks++;
-  const receipt={passed:true,checks,checkedAt:new Date().toISOString(),coverage:['old revision requests survive newer drafts','bounded oldest-first tasks with complete family counts','actual published/unpublished/scheduled statuses','all five review stages included in article/report In review','other authors and invisible events excluded','MFA and permission denial','current active review tasks only, earliest deadline first','reviewer author identity remains private','expired invitations are closed and cannot be opened or accepted','old rounds retain feedback and scores without offering write actions','closed-round mutation remains denied','five own-review summary metrics with recorded completion samples','distinct assigned-paper status board, no author identifiers','inclusive/exclusive PKT Monday-week due boundaries','current/frozen co-author conflicts excluded from summaries and activity','role revocation while waiting on authority lock denies all private projections','reviewer list search, topic and deadline filters before 25/50/100 paging','complete tab totals and stable non-overlapping pages beyond 25 rows','list conflict and current-authority denial without manuscript or private-note projection'],archiveRowsUnchanged:421,archiveChecksumUnchanged:true,productionChanged:false};
-  await fs.writeFile('../docs/platform-v1/portal-overview-verification.json',JSON.stringify(receipt,null,2)+'\n');console.log(JSON.stringify(receipt));
+  const receipt={passed:true,checks,checkedAt:new Date().toISOString(),coverage:['old revision requests survive newer drafts','bounded oldest-first tasks with complete family counts','actual published/unpublished/scheduled statuses','all five review stages included in article/report In review','other authors and invisible events excluded','MFA and permission denial','current active review tasks only, earliest deadline first','reviewer author identity remains private','expired invitations are closed and cannot be opened or accepted','old rounds retain feedback and scores without offering write actions','closed-round mutation remains denied','five own-review summary metrics with recorded completion samples','distinct assigned-paper status board, no author identifiers','inclusive/exclusive PKT Monday-week due boundaries','current/frozen co-author conflicts excluded from summaries and activity','role revocation while waiting on authority lock denies all private projections','reviewer list search, topic and deadline filters before 25/50/100 paging','complete tab totals and stable non-overlapping pages beyond 25 rows','combined in-progress list includes accepted later review rounds while first-round and resubmitted filters keep separate totals','list conflict and current-authority denial without manuscript or private-note projection'],archiveRowsUnchanged:state.archiveBefore.n,archiveChecksumUnchanged:true,productionChanged:false};
+  if(!process.argv.includes('--stdout-only'))await fs.writeFile('../docs/platform-v1/portal-overview-verification.json',JSON.stringify(receipt,null,2)+'\n');console.log(JSON.stringify(receipt));
   keep=process.argv[2]==='keep';
  }
 }finally{if(!keep)await cleanup();await db.end();}

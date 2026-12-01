@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-02",
+  "reference": {
+    "site": "https://psf-prototype.vercel.app/",
+    "repository": "https://github.com/CallsignCiphar/psf-prototype",
+    "frontendRevision": "16142e7c1fd1ea44b17cf99112544623d3ceaccc"
+  },
+  "local": {
+    "environment": "Optimized website, real API and isolated PostgreSQL with synthetic actors",
+    "widths": [
+      1440,
+      375
+    ],
+    "admin": {
+      "role": "Super Admin",
+      "referenceStates": 35,
+      "applicationStates": 65,
+      "additionalTabs": 17,
+      "flows": [
+        "Newsroom event create, save, reload and update",
+        "Card issue, public verification and deactivation",
+        "Unauthorized route guards"
+      ],
+      "listInteractionsAtBothWidths": 18
+    },
+    "cms": {
+      "builtInTemplateInstantiations": 32,
+      "flows": [
+        "First typed save with metadata and validation",
+        "Version conflict",
+        "Draft preview, publish, public reading and unpublish",
+        "Unpublished and removed public routes",
+        "Site settings and Media"
+      ],
+      "responsiveTemplateChecksIncludingMedia": 68
+    },
+    "portals": {
+      "referenceStates": 39,
+      "applicationStates": 46,
+      "roles": [
+        "writer",
+        "coauthor",
+        "photographer",
+        "reviewer"
+      ],
+      "flows": [
+        "Draft persistence and private lists",
+        "Withdrawal and publication receipts",
+        "Coauthor consent with version checks",
+        "Private review queue and in-progress filtering",
+        "Review scoring, role access and author identity restrictions"
+      ]
+    },
+    "apiAssertions": {
+      "authoring": 174,
+      "coauthors": 171,
+      "research": 259,
+      "roles": 161,
+      "cms": 411
+    }
+  },
+  "staging": {
+    "protectedRequestsSignedOut": 100,
+    "routedToSignIn": 90,
+    "researchUnavailable": 10,
+    "authenticatedScreenAcceptance": "Pending ordinary role-specific sessions. Administrator MFA was unavailable. Research is switched off on staging."
+  },
+  "visualInterpretation": "Screens were compared with prototype examples at equal widths. Published fixture content, permissions, private consent and additional operational controls change the rendered pixels. Equal layout measurements do not establish identical screens.",
+  "reviewFiles": [
+    "admin/ADMIN-REVIEW.md",
+    "cms/NOTES.md",
+    "portals/PORTAL-QA.md",
+    "shared/shell.json",
+    "shared/staging-access.json"
+  ],
+  "releaseScope": "Staging only. Public launch and indexing require separate owner authorization."
+}

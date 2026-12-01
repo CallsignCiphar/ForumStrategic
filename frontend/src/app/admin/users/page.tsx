@@ -46,7 +46,7 @@ export default async function Page({searchParams}:{searchParams:Promise<Record<s
    {data.viewCounts&&<span className="rounded-full bg-current/5 px-2 text-[12px] tabular-nums">{data.viewCounts[query]}</span>}
   </Link>)}</nav>
 
-  <TableViewControls module="users" query={filters.toString()} permissions={actor.permissions} filters={<TableFilters module="users" query={filters.toString()} live><UserDirectoryFilters>
+  <TableViewControls module="users" query={filters.toString()} permissions={actor.permissions} filters={<TableFilters module="users" query={filters.toString()} quick={{search:"Search users",selects:[{name:"status",label:"Status",options:["active","pending","returned","temporarily_rejected","invited","invite_revoked","deactivated","deleted","banned","permanently_rejected"].map(status=>[status,STATUS_LABEL[status]||status])}]}} live><UserDirectoryFilters>
    <TableViewFields query={filters.toString()}/>{value('access')==='staff'&&<input type="hidden" name="access" value="staff"/>}
    <label>Search users<input name="q" type="search" defaultValue={value('q')} placeholder="Name, email or username" maxLength={100}/></label>
    <label>Status<select name="status" defaultValue={value('status')}><option value="">All accounts</option>{['active','pending','returned','temporarily_rejected','invited','invite_revoked','deactivated','deleted','banned','permanently_rejected'].map(s=><option key={s} value={s}>{STATUS_LABEL[s]}</option>)}</select></label>

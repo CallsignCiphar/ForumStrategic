@@ -1,6 +1,6 @@
 import Link from 'next/link';
-import {BookOpenText,ClipboardCheck,Search} from 'lucide-react';
-import {Card,Empty,PageHead,Tag} from '@/components/workspace/WorkspaceKit';
+import {EyeOff,SlidersHorizontal} from 'lucide-react';
+import {Note,PageHead,Tag} from '@/components/workspace/WorkspaceKit';
 import {btn} from '@/components/ui';
 import {inputCls} from '@/components/form';
 import type {ReviewListing} from '@psf/contracts';
@@ -9,6 +9,8 @@ import {api} from '@/lib/api';
 import {workspaceDate} from '@/lib/workspace';
 import {WorkspaceTabs} from '@/components/workspace/WorkspaceTabs';
 import {StatusBadge} from '@/components/workspace/StatusBadge';
+import {ReviewerAssignmentActions} from '@/components/workspace/ReviewerAssignmentActions';
+import {PortalListSearch} from '@/components/workspace/PortalListSearch';
 import {SubmissionPagination} from '@/components/workspace/SubmissionPagination';
 import {ReviewUndoDecline} from '@/components/workspace/ReviewUndoDecline';
 import {REVIEW_DUE_FILTERS,REVIEW_LIST_TABS} from '../../../../../shared/review-list';
@@ -22,32 +24,39 @@ export default async function Reviews({searchParams}:{searchParams:Promise<Recor
  const pageQuery=new URLSearchParams(query);pageQuery.delete('view');
  const summary = [
   {key:'invited',label:'Invitations',value:data.counts.invited||0},
-  {key:'accepted',label:'To review',value:data.counts.accepted||0},
+  {key:'in-progress',label:'In progress',value:data.counts['in-progress']||0},
   {key:'submitted',label:'Completed',value:data.counts.submitted||0},
   {key:'declined',label:'Declined',value:data.counts.declined||0},
  ];
  return <>
-  <PageHead title="Reviews" desc="Manage your assigned papers and follow each round of peer review." />
-  <div className="mb-5 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4" aria-label="Review queue totals">
+  <PageHead title="Reviews" desc="Research papers assigned to you as a reviewer. Read the full paper, accept or decline, then write your review." />
+  <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4" aria-label="Review queue totals">
    {summary.map(item => {
     const selected = status === item.key;
     return <Link prefetch={false} key={item.key} href={href(item.key)} aria-current={selected ? 'page' : undefined} className={'block rounded-[22px] p-4 sm:p-5 transition '+(selected?'bg-brand-800 text-white shadow-lift':'bg-white shadow-soft hover:shadow-lift')}>
-     <p className={'text-[13px] font-semibold '+(selected?'text-mint-300':'text-ink-600')}>{item.label}</p>
+     <p className={'text-[13px] font-semibold '+(selected?'text-mint-300':'text-ink-500')}>{item.label}</p>
      <p className="mt-1 font-serif text-[30px] font-semibold tabular-nums">{item.value.toLocaleString('en-GB')}</p>
     </Link>;
    })}
   </div>
-  <WorkspaceTabs className="portal-source-tabs" label="Review status" active={status}>{REVIEW_LIST_TABS.map(([key,label])=><Link prefetch={false} key={key} href={href(key)} aria-current={status===key?'page':undefined}>{label}<span>{data.counts[key]||0}</span></Link>)}</WorkspaceTabs>
-  <Card>
-   <form className="grid items-end gap-3 sm:grid-cols-2 xl:grid-cols-4" action="/portal/reviews">
-    <label className="min-w-0 text-xs font-semibold text-ink-700">Search papers<span className="relative mt-2 block"><Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-ink-500" aria-hidden/><input className={inputCls+' pl-9'} name="q" type="search" defaultValue={q} maxLength={100} placeholder="Title or reference ID"/></span></label>
-    <label className="min-w-0 text-xs font-semibold text-ink-700">Topic<select className={inputCls+' mt-2'} name="topic" defaultValue={topic}><option value="">All topics</option>{data.topics.map(slug=><option value={slug} key={slug}>{topicName(slug)}</option>)}</select></label>
-    <label className="min-w-0 text-xs font-semibold text-ink-700">Due date<select className={inputCls+' mt-2'} name="due" defaultValue={due}>{REVIEW_DUE_FILTERS.map(([key,label])=><option value={key} key={key}>{label}</option>)}</select></label>
-    <label className="min-w-0 text-xs font-semibold text-ink-700">Status<select className={inputCls+' mt-2'} name="status" defaultValue={status}>{REVIEW_LIST_TABS.map(([key,label])=><option value={key} key={key}>{label}</option>)}</select></label>
-    <input type="hidden" name="pageSize" value={data.pageSize}/>
-    <div className="flex flex-wrap gap-2 sm:col-span-2"><button className={btn('primary','md','rounded-full')}>Apply filters</button>{filtered&&<Link prefetch={false} className={btn('secondary','md','rounded-full')} href="/portal/reviews">Clear filters</Link>}</div>
-   </form>
-  </Card>
+  <div className="mt-5 flex min-w-0 flex-col sm:flex-row sm:items-center gap-3">
+   <WorkspaceTabs className="flex min-w-0 gap-1.5 overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0" label="Review status" active={status}>
+    {([['','All'],['invited','Invitation'],['in-progress','In progress'],['submitted','Submitted'],['declined','Declined']] as const).map(([key,label])=><Link prefetch={false} key={key} href={href(key)} aria-current={status===key?'page':undefined} className={'shrink-0 h-10 px-4 text-[14px] rounded-full font-semibold inline-flex items-center gap-2 transition '+(status===key?'bg-brand-800 text-white shadow-lift':'bg-white text-ink-700 shadow-soft hover:text-brand-800')}>{label}<span className={'min-w-6 h-5 px-1.5 rounded-full text-[11px] grid place-items-center tabular-nums '+(status===key?'bg-white/20':'bg-canvas text-ink-500')}>{data.counts[key]||0}</span></Link>)}
+   </WorkspaceTabs>
+   <div className="flex items-center gap-2 min-w-0 sm:ml-auto sm:w-72 sm:shrink-0">
+    <PortalListSearch path="/portal/reviews" query={pageQuery.toString()} label="Search reviews" placeholder="Search title or ID"/>
+    <details className="review-advanced-filters">
+     <summary aria-label="More review filters" title="More review filters" className="size-11 cursor-pointer grid place-items-center rounded-full bg-white ring-1 ring-line"><SlidersHorizontal aria-hidden className="size-4"/></summary>
+     <form className="grid gap-4 rounded-[22px] bg-white p-5 shadow-pop" action="/portal/reviews">
+      <input type="hidden" name="q" value={q}/><input type="hidden" name="pageSize" value={data.pageSize}/>
+      <label className="text-sm font-semibold"><span id="review-filter-topic">Topic</span><select aria-labelledby="review-filter-topic" className={inputCls+' mt-2'} name="topic" defaultValue={topic}><option value="">All topics</option>{data.topics.map(slug=><option value={slug} key={slug}>{topicName(slug)}</option>)}</select></label>
+      <label className="text-sm font-semibold"><span id="review-filter-due">Due date</span><select aria-labelledby="review-filter-due" className={inputCls+' mt-2'} name="due" defaultValue={due}>{REVIEW_DUE_FILTERS.map(([key,label])=><option value={key} key={key}>{label}</option>)}</select></label>
+      <label className="text-sm font-semibold"><span id="review-filter-status">Status</span><select aria-labelledby="review-filter-status" className={inputCls+' mt-2'} name="status" defaultValue={status}>{REVIEW_LIST_TABS.map(([key,label])=><option value={key} key={key}>{label}</option>)}</select></label>
+      <div className="flex flex-wrap items-center gap-2"><button className={btn('primary','md','rounded-full')}>Apply filters</button><Link prefetch={false} href="/portal/reviews" className={btn('ghost','md','rounded-full')}>Clear filters</Link></div>
+     </form>
+    </details>
+   </div>
+  </div>
   {filtered && <p className="mt-4 text-sm text-ink-600">{data.total} matching {data.total===1?'assignment':'assignments'} · Due dates use Pakistan Standard Time.</p>}
   <div id="my-content-results" tabIndex={-1} className="mt-4">
    {data.reviews.length ? <>
@@ -67,17 +76,17 @@ export default async function Reviews({searchParams}:{searchParams:Promise<Recor
         <p className="mt-1 text-[13px] text-ink-600">{review.dueAt?'Due '+workspaceDate(review.dueAt):'No deadline'}{overdue&&<strong className="ml-2 text-danger-700">Overdue</strong>}{review.recommendation&&<> · Your recommendation: {review.recommendation==='accept'?'Approved':review.recommendation.replaceAll('_',' ')}</>}</p>
         {review.availability.reason&&<p className="mt-1 text-[13px] text-ink-600">{review.availability.reason}</p>}
        </div>
-       {open&&<div className="flex flex-wrap gap-2 shrink-0"><Link prefetch={false} href={to} className={btn(!closed&&review.status==='accepted'?'primary':'secondary','md','rounded-full')}><BookOpenText className="size-4" aria-hidden />{closed?'View saved review':review.status==='invited'?'View invitation':review.status==='accepted'?'Write review':'View review'}<span className="sr-only"> · {paper.code}</span></Link></div>}
+       {open&&<ReviewerAssignmentActions review={review}/>}
        {canRequestUndo&&<ReviewUndoDecline id={review.id} title={paper.title}/>}
       </div>
      </li>;
     })}</ul>
     <SubmissionPagination path="/portal/reviews" query={pageQuery.toString()} page={data.page} pages={data.pageCount} pageSize={data.pageSize} total={data.total}/>
-   </> : <Card pad={false}><Empty icon={ClipboardCheck} title={filtered?'No matching assignments':status==='invited'?'No invitations':status==='accepted'||status==='resubmitted'?'No reviews to complete':'No reviews here'} desc={filtered?'Try another search or clear your filters.':'When an editor assigns a paper to you, it will appear here with its due date.'} action={filtered?<Link prefetch={false} className={btn('secondary','md','rounded-full')} href="/portal/reviews">Clear filters</Link>:undefined}/></Card>}
+   </> : <div className="bg-white rounded-[22px] shadow-soft p-10 text-center text-ink-500">
+    <p>{filtered?'No matching assignments.':'Nothing here right now.'}</p>
+    {filtered&&<Link prefetch={false} className="mt-3 inline-block font-semibold text-brand-700 hover:underline" href="/portal/reviews">Clear filters</Link>}
+   </div>}
   </div>
-  <Card title="Reviewing with PSF" className="mt-5">
-   <div className="grid gap-4 sm:grid-cols-2 text-sm text-ink-600"><section><h3 className="font-semibold text-ink-900">Before you accept</h3><p className="mt-1">Open an invitation to read the abstract, keywords and word count. Confirm you have no conflict of interest before accepting. Invitations expire after five days.</p></section><section><h3 className="font-semibold text-ink-900">Keep the review anonymous</h3><p className="mt-1">Follow the confidentiality instructions for each paper. Do not include identifying details in comments or annotated files.</p></section></div>
-   <p className="mt-4 text-sm text-ink-600">Deadlines are shown in PKT. Reminder emails are scheduled seven days and two days before the deadline, and on the due date.</p>
-  </Card>
+  <div className="mt-6"><Note icon={EyeOff} title="Two reviewers per paper">New peer-reviewed papers have an academic reviewer and a PSF reviewer. Authors see your comments under reviewer labels. Declare any conflict of interest before you start.</Note></div>
  </>;
 }

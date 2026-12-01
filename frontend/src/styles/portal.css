@@ -65,11 +65,18 @@
 .source-editor .source-research-steps button[data-complete] > span:first-child {background:var(--brand-700);color:white}
 #editor-comment-history {scroll-margin-top:6rem}
 .source-review-layout.review-workspace {grid-template-columns:minmax(0,1fr)}
-.source-review-layout .source-review-tabs {gap:.5rem; border-bottom:0}
-.source-review-layout .source-review-tabs button {
-  min-height:2.75rem; padding:.5rem .875rem; border:0; border-radius:999px; background:var(--canvas); font-size:.875rem; font-weight:600;
+.source-profile-layout .source-profile-photo>h2 {margin:0 0 .5rem;font:600 .875rem/1.25rem var(--sans)}
+.source-review-layout .source-review-tabs {gap:.25rem;padding:.25rem;background:var(--canvas);border:0;border-radius:999px;width:fit-content;max-width:100%;overflow-x:auto}
+.source-review-layout .source-review-tabs button {min-height:2.25rem;padding:.5rem 1rem;border:0;border-radius:999px;background:transparent;color:var(--ink-500);font-size:.8125rem;font-weight:600;white-space:nowrap}
+.source-review-layout .source-review-tabs button[aria-selected=true] {background:white;color:var(--brand-800);box-shadow:var(--shadow-soft)}
+.source-review-layout .review-score-options {display:flex;gap:.375rem;max-width:100%}
+.source-review-layout .review-score-options>label {width:2.5rem;height:2.5rem;min-height:2.5rem;flex:0 1 2.5rem;padding:0;border-radius:.75rem;font-weight:700}
+.source-review-layout .review-scores {gap:.75rem}
+@media(min-width:640px){
+  .source-review-layout .review-score-dimension {display:flow-root}
+  .source-review-layout .review-score-dimension>legend {float:left;width:calc(100% - 14.5rem);min-height:2.5rem;display:flex;align-items:center;margin:0}
+  .source-review-layout .review-score-options {justify-content:flex-end}
 }
-.source-review-layout .source-review-tabs button[aria-selected=true] {background:var(--brand-800); color:white}
 .source-review-layout .review-form .review-form-panel {padding:0 0 1.25rem; border:0; border-bottom:1px solid var(--line); border-radius:0}
 .source-review-layout .review-form .review-actions {display:flex; flex-wrap:wrap; gap:.5rem}
 .source-review-layout .review-actions button {flex:1}
@@ -81,4 +88,45 @@
   .portal-source-table .portal-list-title {min-width:0}
   .portal-list-mobile {display:block}
   .source-editor.submission-editor .editor-topbar {backdrop-filter:none}
+}
+
+.review-advanced-filters {position:relative;flex:none}
+.review-advanced-filters summary::-webkit-details-marker {display:none}
+.review-advanced-filters form {position:absolute;right:0;top:calc(100% + .5rem);width:min(21rem,calc(100vw - 2.5rem));z-index:5}
+dialog.review-paper-drawer {inset:0 0 0 auto;margin:0;width:min(720px,100%);max-width:100%;height:100dvh;max-height:100dvh;border:0;border-radius:0}
+.review-paper-drawer .workspace-modal-inner {height:100%;max-height:100%;display:flex;flex-direction:column}
+.review-paper-drawer .workspace-modal-header {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0;border:0}
+dialog.review-decision-dialog {width:min(480px,calc(100% - 2rem));border:0;border-radius:28px}
+.review-decision-dialog .workspace-modal-header {border:0;padding:1.5rem 1.5rem .25rem}
+.review-decision-dialog .workspace-modal-header h2 {font-size:22px}
+@media (max-width:639px) {
+  dialog.review-decision-dialog {width:100%;inset:auto 0 0;margin:0;border-radius:28px 28px 0 0}
+}
+
+.source-authoring-bar .editor-versions-trigger {min-height:2.5rem;height:2.5rem;border:0;border-radius:999px;box-shadow:none;font-size:.875rem}
+@media (max-width:639px) {
+  .source-authoring-bar .editor-versions-trigger {padding:0;width:2.5rem}
+  .source-authoring-bar .editor-versions-trigger span {display:none}
+  .workspace-has-mobile-nav .submission-editor:has(.source-authoring-bar) {padding-bottom:1.5rem}
+}
+.portal-source-tabs[aria-label="Filter by status"] {gap:.375rem}
+.portal-source-tabs[aria-label="Filter by status"] a {min-height:2.5rem}
+.portal-source-tabs[aria-label="Filter by status"] span {display:grid;place-items:center;min-width:1.5rem;height:1.25rem;padding-inline:.375rem;border-radius:999px;background:var(--canvas);color:var(--ink-500);font-size:.6875rem;opacity:1}
+.portal-source-tabs[aria-label="Filter by status"] a[aria-current=page] span {background:rgb(255 255 255 / .2);color:inherit}
+@media (max-width:767px) {
+  .portal-source-table thead {position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}
+
+/* The contributor dashboard uses the lead’s 560px dialog and mobile action sheet. */
+dialog.coauthor-invitation-dialog {width:min(560px,calc(100% - 2rem));max-height:92dvh;border:0;border-radius:28px}
+.coauthor-invitation-dialog .workspace-modal-header {display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;border:0;background:white;padding:1.5rem 1.75rem 0}
+.coauthor-invitation-dialog .workspace-modal-header h2 {font:600 1.5rem/1.25 var(--serif);min-width:0}
+.coauthor-invitation-dialog .workspace-modal-body {padding:1.25rem 1.75rem}
+.coauthor-invitation-dialog .workspace-modal-actions {display:flex;justify-content:flex-end;gap:.5rem;padding:1rem 1.75rem}
+@media(max-width:639px){
+  dialog.coauthor-invitation-dialog {width:100%;max-width:100%;inset:auto 0 0;margin:0;border-radius:28px 28px 0 0}
+  .coauthor-invitation-dialog .workspace-modal-header {padding:1.25rem 1.25rem 0}
+  .coauthor-invitation-dialog .workspace-modal-header h2 {font-size:1.375rem}
+  .coauthor-invitation-dialog .workspace-modal-body {padding:1.25rem}
+  .coauthor-invitation-dialog .workspace-modal-actions {flex-direction:column-reverse;align-items:stretch;padding:1rem 1.25rem max(1rem,env(safe-area-inset-bottom))}
 }

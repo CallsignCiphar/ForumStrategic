@@ -56,11 +56,10 @@ export default async function Page({params,searchParams}:{params:Promise<{id:str
  return <>
   <PageHead title="" crumbs={[{label:'Users',href:'/admin/users'},{label:data.user.name}]}/>
   <section className="-mt-3 mb-6 rounded-[28px] bg-white p-5 shadow-soft sm:p-7" aria-labelledby="user-detail-title">
-   <div className="flex flex-col gap-5 lg:flex-row lg:items-start">
+   <div className="flex flex-col gap-5 lg:flex-row lg:items-center">
     <UserAvatar name={data.user.name} url={data.photoUrl} large/>
     <div className="min-w-0 flex-1">
-     <div className="flex flex-wrap items-center gap-2"><h1 id="user-detail-title" className="m-0 font-serif text-[28px] font-semibold sm:text-[32px]">{data.user.name}</h1><StatusBadge status={displayStatus}/></div>
-     <div className="role-badges">{data.user.platformRoles.map(r=><RoleBadge key={r.id} name={r.name} color={r.color}/>)}{data.user.roles.filter(r=>r!=='reader').map(r=><RoleBadge key={r} name={r.replaceAll('_',' ')} color="slate"/>)}</div>
+     <div className="flex flex-wrap items-center gap-2"><h1 id="user-detail-title" className="m-0 font-serif text-[28px] font-semibold sm:text-[32px]">{data.user.name}</h1><StatusBadge status={displayStatus}/>{data.user.platformRoles.map(r=><RoleBadge key={r.id} name={r.name} color={r.color}/>)}{data.user.roles.filter(r=>r!=='reader').map(r=><RoleBadge key={r} name={r.replaceAll('_',' ')} color="slate"/>)}</div>
      <p className="mt-2 text-[14px] wrap-break-word text-ink-500">{data.user.email} <span className="workspace-badge">{data.user.emailVerifiedAt?'Verified':'Not verified'}</span>{p?.title&&<> · {p.title}</>}{p?.affiliation&&<> · {p.affiliation}</>}</p>
      <p className="mt-1 text-[13px] text-ink-500">Joined {workspaceDate(data.user.createdAt)} · Last active {workspaceDate(data.user.lastActiveAt)}{p?.slug&&<> · @{p.slug}</>}</p>
      {data.user.emailDeliveryIssue&&<p className="workspace-feedback">Email delivery paused: {data.user.emailDeliveryIssue==='hard_bounce'?'mailbox permanently rejected mail':data.user.emailDeliveryIssue==='complaint'?'recipient reported spam':'provider suppression'}. Review the provider record before restoring delivery.</p>}

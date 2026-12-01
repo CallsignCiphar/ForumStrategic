@@ -1,9 +1,10 @@
 import {SubmissionPagination} from '@/components/workspace/SubmissionPagination';
+import {PortalListControls} from '@/components/workspace/PortalListControls';
 import {TaxonomyFilters} from '@/components/workspace/TaxonomyFilters';
 import Link from 'next/link';
 import {notFound} from 'next/navigation';
-import {FilePlus2,FileText,Pencil,Search} from 'lucide-react';
-import {Card,Empty,PageHead} from '@/components/workspace/WorkspaceKit';
+import {EyeOff,FilePlus2,FileText,PenLine,Pencil,Send} from 'lucide-react';
+import {Card,Empty,Note,PageHead} from '@/components/workspace/WorkspaceKit';
 import {btn} from '@/components/ui';
 import {privateApi,requireWorkspaceUser,WorkspaceQueryError} from '@/lib/account-server';
 import {api} from '@/lib/api';
@@ -23,26 +24,23 @@ export default async function MyContent({params,searchParams}:{params:Promise<{f
  const topics=taxonomy.topics;
  const allCount=data.counts.filter(c=>c.status!=='deleted').reduce((n,c)=>n+c.count,0),active=p.status||'',filtered=['q','topic','subtopic','category','from','to'].some(k=>!!p[k]);
  const href=(status:string,page=1)=>{const next=new URLSearchParams(query);next.delete('family');next.set('page',String(page));next.set('status',status);return '/portal/'+f+'?'+next;};
- const reviewFilter=IN_REVIEW_STATUSES.join(','),tabs=f==='research'?[['','All'],['draft','Drafts'],['submitted','Submitted'],['desk_review','Screening'],['in_review','Under review'],['revisions_requested,returned_formatting,minor_edits','Changes requested'],['editor_decision','Editorial decision'],['awaiting_approval','Awaiting approval'],['published','Published'],['scheduled','Scheduled'],['unpublished','Unpublished'],['inactive','Inactive'],['pending_reactivation','Reactivation requests'],['rejected','Rejected']]:[['','All'],['draft','Drafts'],[reviewFilter,'In review'],['revisions_requested','Changes requested'],['scheduled','Scheduled'],['published','Live'],['inactive','Inactive'],['rejected','Rejected'],['unpublished','Unpublished'],['pending_reactivation','Reactivation requests'],['deleted','Deleted']];
+ const reviewFilter=IN_REVIEW_STATUSES.join(','),tabs=f==='research'?[['','All'],['draft','Drafts'],['submitted','Submitted'],['desk_review','Screening'],['in_review','Under review'],['revisions_requested,returned_formatting,minor_edits','Changes requested'],['editor_decision','Editorial decision'],['awaiting_approval','Awaiting approval'],['published','Published'],['scheduled','Scheduled'],['unpublished','Unpublished'],['inactive','Inactive'],['pending_reactivation','Reactivation requests'],['rejected','Rejected']]:[['','All'],['draft','Drafts'],[reviewFilter,'Pending review'],['revisions_requested','Changes requested'],['scheduled','Scheduled'],['published','Live'],['inactive','Inactive'],['rejected','Rejected'],['unpublished','Unpublished'],['pending_reactivation','Reactivation requests'],['deleted','Deleted']];
  const sortHref=(sort:string)=>{const next=new URLSearchParams(query);next.delete('family');next.set('sort',sort);next.set('direction',p.sort===sort?(p.direction==='asc'?'desc':'asc'):sort==='title'?'asc':'desc');next.set('page','1');return '/portal/'+f+'?'+next;};
  const sortLabel=(sort:string)=>p.sort===sort?(p.direction==='asc'?' ↑':' ↓'):'';
  const base='/portal/'+f,newPath=base+'/new';
- const newLabel=f==='research'?'Submit research':f==='reports'?'New report':'Write article';
- const create=<Link prefetch={false} className={btn('primary','md','rounded-full')} href={newPath}><FilePlus2 className="size-4" aria-hidden />{newLabel}</Link>;
+ const newLabel=f==='research'?'New submission':f==='reports'?'New report':'Write article';
+ const CreateIcon={articles:PenLine,reports:FilePlus2,research:Send}[f];
+ const create=<Link prefetch={false} className={btn('primary','md','rounded-full')} href={newPath}><CreateIcon className="size-4" aria-hidden />{newLabel}</Link>;
  const title=f==='research'?'My Research':f==='reports'?'My Reports':'My Articles';
- const readNote=f==='research'?'Manage your papers and follow each review round.':'Reads are shown for published work.';
+ const countLabel=f==='research'?(allCount===1?'submission':'submissions'):(allCount===1?familyName[f]:f);
  const showFilters=allCount>0||data.counts.some(c=>c.status==='deleted')||filtered||!!active;
  return <>
-  <PageHead title={title} desc={<>{allCount.toLocaleString('en-GB')} {allCount===1?familyName[f]:f==='research'?'papers':f} · {readNote}</>} actions={create} />
+  <PageHead title={title} desc={<>{allCount.toLocaleString('en-GB')} {countLabel}{f==='articles'&&' · reads counted once per IP per article within 24 hours'}</>} actions={create} />
   {showFilters && <WorkspaceTabs className="portal-source-tabs" label="Filter by status" active={active}>{tabs.map(([status,label])=><Link prefetch={false} key={status} href={href(status)} aria-current={active===status?'page':undefined}>{label}<span>{status?data.counts.filter(c=>status.split(',').includes(c.status)).reduce((n,c)=>n+c.count,0):allCount}</span></Link>)}</WorkspaceTabs>}
-  {showFilters && <div className="rounded-[22px] bg-white shadow-soft">
-  <div className="flex flex-wrap items-center gap-3 p-4 sm:px-5">
-   <form className="flex flex-1 min-w-52 items-center gap-2" action={base}>
-    {Array.from(query).filter(([key])=>!['family','page','q'].includes(key)).map(([key,value])=><input key={key} type="hidden" name={key} value={value} />)}
-    <label className="relative flex-1 min-w-0"><span className="sr-only">Search your {f}</span><Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-ink-500" aria-hidden /><input className="w-full h-11 rounded-xl bg-canvas pl-9 pr-3 text-[15px] ring-1 ring-line" name="q" type="search" defaultValue={p.q} placeholder={f==='research'?'Search papers':'Search my '+f} maxLength={100}/></label>
-    <button className={btn('secondary','md','rounded-full')} type="submit">Search</button>
-   </form>
-  <TableFilters module={f} path={'/portal/'+f} label={'My '+f} query={query.toString()}><form className="content-filters"><input type="hidden" name="pageSize" value={data.pageSize}/><div className="workspace-filters">
+  {showFilters && <>
+  <div className="rounded-[22px] bg-white shadow-soft p-3 sm:p-4">
+   <PortalListControls path={base} query={query.toString()} kind={f} choices={f==='reports'?taxonomy.reportCategories.map(c=>({value:c.path.slice('/reports/category/'.length),label:c.name})):topics.map(t=>({value:t.slug,label:t.name}))} advanced={
+  <TableFilters module={f} triggerLabel="Filters" path={'/portal/'+f} label={'My '+f} query={query.toString()}><form className="content-filters"><input type="hidden" name="pageSize" value={data.pageSize}/><div className="workspace-filters">
    <label className="workspace-search">Search your {f}<input name="q" defaultValue={p.q} placeholder="Title or reference" maxLength={100}/></label>
    <label>Status<select name="status" defaultValue={active}>{tabs.map(([status,label])=><option value={status} key={status}>{label}</option>)}</select></label>
    {f==='reports'&&<label>Category<select name="category" defaultValue={p.category||''}><option value="">All categories</option>{taxonomy.reportCategories.map(c=><option key={c.id} value={c.path.slice('/reports/category/'.length)}>{c.name}</option>)}</select></label>}
@@ -50,10 +48,13 @@ export default async function MyContent({params,searchParams}:{params:Promise<{f
 
    <label>Updated from<input type="date" name="from" defaultValue={p.from}/></label><label>Updated through<input type="date" name="to" defaultValue={p.to}/></label>
    <label>Sort by<select name="sort" defaultValue={p.sort||'updated'}><option value="title">Title</option><option value="updated">Last updated</option><option value="published">Published date</option><option value="reads">Reads</option></select></label><label>Order<select name="direction" defaultValue={p.direction||'desc'}><option value="desc">Descending</option><option value="asc">Ascending</option></select></label>
-  </div><p className="small">Date ranges include the whole selected day in Pakistan Standard Time.</p></form></TableFilters>
+  </div><p className="small">Date ranges include the whole selected day in Pakistan Standard Time.</p></form></TableFilters>} />
+   <div className="mt-3 pt-3 border-t border-line flex items-center gap-2 flex-wrap text-sm text-ink-500" role="status">
+    <span><strong className="font-semibold text-ink-800 tabular-nums">{data.total.toLocaleString('en-GB')}</strong> {f==='research'?'submissions':f}</span>
+    {filtered&&<Link prefetch={false} className="font-semibold text-brand-700 hover:underline" href={base}>Clear filters</Link>}
+   </div>
   </div>
-  {filtered && <p className="px-4 sm:px-5 pb-4 text-sm text-ink-600">{data.total} matching items · <Link prefetch={false} className="font-semibold text-brand-700 hover:underline" href={base}>Clear filters</Link></p>}
-  {data.submissions.length > 0 && <div className="portal-source-table-wrap" id="my-content-results" tabIndex={0} role="region" aria-label={'Your '+f}>
+  {data.submissions.length > 0 && <div className="portal-source-table-wrap mt-4 rounded-[22px] bg-white shadow-soft" id="my-content-results" tabIndex={0} role="region" aria-label={'Your '+f}>
    <table className="portal-source-table"><thead><tr>
     {f==='research'&&<th className="portal-list-extra" scope="col">Reference</th>}<th scope="col" aria-sort={p.sort==='title'?p.direction==='asc'?'ascending':'descending':undefined}><Link prefetch={false} href={sortHref('title')}>Title{sortLabel('title')}</Link></th><th className="portal-list-extra" scope="col">{f==='research'?'Stage':'Status'}</th><th className="portal-list-extra" scope="col">Topic / Subtopic</th>{f==='reports'&&<th className="portal-list-extra" scope="col">Category</th>}
     <th className="portal-list-extra" scope="col" aria-sort={p.sort==='updated'||!p.sort?p.direction==='asc'?'ascending':'descending':undefined}><Link prefetch={false} href={sortHref('updated')}>Last updated{sortLabel('updated')}</Link></th>
@@ -77,12 +78,12 @@ export default async function MyContent({params,searchParams}:{params:Promise<{f
     </tr>;
    })}</tbody></table>
   </div>}
-  </div>}
+  </>}
   {data.submissions.length ? <SubmissionPagination path={base} query={query.toString()} page={data.page} pages={data.pageCount} pageSize={data.pageSize} total={data.total}/> :
    <div id="my-content-results" tabIndex={-1} className="mt-4"><Card pad={false}><Empty icon={FileText}
     title={filtered?'No matching work':active==='deleted'?'No deleted work':allCount?'Nothing here yet':f==='research'?'No papers yet':f==='reports'?'No reports yet':'No articles yet'}
-    desc={filtered?'Try another search or clear the filters.':active==='deleted'?'Deleted drafts stay here until an authorised editor restores them or an administrator permanently deletes them.':allCount?'Your work will appear here as it moves through review.':'Create a draft and send it to the editorial team when it is ready.'}
+    desc={filtered?'Try another search or clear the filters.':active==='deleted'?'Deleted drafts stay here until an authorised editor restores them or an administrator permanently deletes them.':allCount?'Your work will appear here as it moves through review.':f==='articles'?'Articles you write appear here with their review status. Drafts save automatically.':f==='reports'?'Reports cover Pakistan Strategic Forum events and briefs. Each needs a PDF and a short summary.':'Create a draft and send it to the editorial team when it is ready.'}
     action={filtered||allCount||active==='deleted'?undefined:<Link prefetch={false} className={btn('primary','lg','rounded-full')} href={newPath}><FilePlus2 className="size-4" aria-hidden />{f==='research'?'Start a paper':'Write your first '+familyName[f]}</Link>}/></Card></div>}
-  {f==='research'&&<p className="mt-4 rounded-2xl bg-mint-100 px-4 py-3 text-sm text-ink-700">Research review involves an academic reviewer and a PSF reviewer. Author visibility follows each paper’s review model.</p>}
+  {f==='research'&&<div className="mt-6"><Note icon={EyeOff} title="Two reviewers for every paper">For new peer-reviewed submissions, Reviewer 1 is an academic reviewer and Reviewer 2 is a PSF reviewer. You see their comments under those labels.</Note></div>}
  </>;
 }

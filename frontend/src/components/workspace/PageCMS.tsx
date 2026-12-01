@@ -12,8 +12,10 @@ import {workspaceDate} from '@/lib/workspace';
 import {SettingsLeaveGuard} from './SettingsLeaveGuard';
 import {useMediaDiscard} from './MediaDiscardPrompt';
 import {WorkspaceDialog} from './WorkspaceDialog';
-import { ArrowDown, ArrowUp, CircleHelp, Eye, ImagePlus, LayoutTemplate, Megaphone, Milestone, Plus, Rows3, Save, Trash2, Type, Upload, Users2 } from 'lucide-react';
-import { PageHead, Status, Tag } from './WorkspaceKit';
+import { ArrowDown, ArrowUp, CircleHelp, Eye, GripVertical, ImagePlus, LayoutTemplate, Megaphone, Milestone, Plus, Rows3, Save, Trash2, Type, Upload, Users2, X } from 'lucide-react';
+import {CMSPageNavigation} from './CMSPageNavigation';
+import { Card, PageHead, Status, Tag } from './WorkspaceKit';
+import { Field, TextArea, TextInput } from '@/components/form';
 import { btn } from '@/components/ui';
 import './page-cms.css';
 export type PageCMSData={key:string;publishable?:boolean;isActive?:boolean;deletedAt?:string|null;template:PageTemplate;version:number;content:PageDocument;published:PageDocument;hasDraft:boolean;publishedAt:string|null;revisionCursor:number|null;canUpload:boolean;media:PageSnapshot['media'];revisions:{id:string;version:number;createdAt:string;createdBy:string|null;reason:string;changedFields:string[]}[]};
@@ -40,6 +42,9 @@ export function PageCMS({initial,canPublish,permissions}:{initial:PageCMSData;ca
   if(data.key==='about')return ['about-layout','homePreview','page-navigation'].includes(section.key);
   return data.key!=='home'||section.key!=='process';
  });
+ const blockEditor=Boolean(data.template.custom||data.key==='about');
+ const pageTitle=data.key==='about'?'About Pakistan Strategic Forum':data.template.custom&&typeof content.fields.title==='string'?content.fields.title:data.template.name;
+ const changeField=(key:string,value:FieldValue)=>setContent(current=>({...current,fields:{...current.fields,[key]:value}}));
  const actions=<div className={settings?'cms-editor-actions cms-header-actions':'cms-page-editor-actions'} role="group" aria-label="Page actions">
    <button type="button" className={btn(settings?'secondary':'ghost','md',settings?'rounded-full':'rounded-full text-danger-700')} disabled={locked||!data.hasDraft} onClick={event=>ask('discard',event)}><Trash2 className="size-4" aria-hidden/>Discard draft</button>
    <button type="button" className={btn('secondary','md','rounded-full')} disabled={locked||changed||!data.hasDraft} onClick={openPreview}><Eye className="size-4" aria-hidden/>Preview draft</button>
@@ -47,19 +52,23 @@ export function PageCMS({initial,canPublish,permissions}:{initial:PageCMSData;ca
    {data.template.custom&&data.publishedAt&&data.isActive!==false&&permissions.includes('cms.deactivate')&&<button type="button" className={btn('secondary','md','rounded-full')} disabled={locked||dirty} onClick={event=>ask('unpublish',event)}>Unpublish</button>}
    {canPublish&&<button type="button" data-publish className={btn('primary','md','rounded-full')} disabled={locked||dirty||!data.hasDraft||data.publishable===false} onClick={event=>ask('publish',event)}><Upload className="size-4" aria-hidden/>Publish</button>}
   </div>;
+ const showSeo=!['navigation','footer','branding','section-images','collaborators','not-found','gone','server-error','verification','maintenance'].includes(data.key);
+ const seoFields=<><CMSField canUpload={data.canUpload} field={{key:'seo-title',label:blockEditor?'Meta title':'SEO title',kind:'text',min:1,max:160}} value={content.seo.title} onChange={v=>setContent(c=>({...c,seo:{...c.seo,title:v as string}}))}/><CMSField canUpload={data.canUpload} field={{key:'seo-description',label:'Meta description',kind:'text',min:10,max:500}} value={content.seo.description} onChange={v=>setContent(c=>({...c,seo:{...c.seo,description:v as string}}))}/><CMSField canUpload={data.canUpload} field={{key:'shareImage',label:'Share image',kind:'image',minWidth:1200,minHeight:630,ratio:1200/630,hint:'Recommended 1200 × 630 (1.91:1); minimum 1200 × 630. Choose a public JPEG or PNG image, up to 1 MB, from the library. Leave empty to use the site default.'}} value={content.seo.shareImage} media={data.media} onChange={v=>setContent(c=>({...c,seo:{...c.seo,shareImage:v as ImageValue|null}}))}/></>;
+ const history=<section className="workspace-panel cms-history"><h2>{blockEditor?'Versions':'Published revisions'}</h2><p>Restoring a revision creates a draft. It never replaces the published page automatically.</p>{data.revisions.length?data.revisions.map(revision=><article key={revision.id} data-revision-id={revision.id}><h3 tabIndex={-1}>Revision {revision.version} · {workspaceDate(revision.createdAt)}</h3><small>{revision.createdBy||'Former staff member'}</small><p>{revision.reason}</p><p>Changed: {revision.changedFields.map(key=>key==='SEO'?'Search and sharing':data.template.sections.flatMap(s=>s.fields).find(f=>f.key===key)?.label||key).join(', ')}</p><div><button type="button" className="btn btn-outline" disabled={busy||stale||!!data.deletedAt} onClick={e=>ask('restore',e,revision.id)}>Restore as draft</button></div></article>):<p>No CMS revisions have been published.</p>}{historyNotice&&<p role="status">{historyNotice}</p>}{data.revisionCursor&&<button type="button" className="btn btn-outline" disabled={historyBusy} onClick={moreHistory}>{historyBusy?'Loading revisions…':'Load older revisions'}</button>}</section>;
  return <><SettingsLeaveGuard dirty={dirty}/>
- <div className={settings?undefined:"cms-page-editor-head"}><PageHead crumbs={[{label:'Pages',href:'/admin/cms/pages'},{label:settings?'CMS settings':data.template.name}]}
-  title={settings?'CMS settings':data.template.name}
-  badge={<><Status s={status}/>{changed&&<Tag tone="violet">Unsaved changes</Tag>}</>}
-  desc={settings?data.template.name+' · Save a draft before publishing':data.template.custom?'Custom page · '+data.template.path:data.hasDraft?'Draft changes pending':status==='Published'&&data.publishedAt?'Published '+workspaceDate(data.publishedAt):'Approved page layout'}
+ <div className={settings?undefined:"cms-page-editor-head"}><PageHead crumbs={[{label:'Pages',href:'/admin/cms/pages'},{label:settings?'CMS settings':pageTitle}]}
+  title={settings?'CMS settings':pageTitle}
+  badge={<>{!settings&&<Status s={status}/>}{changed&&<Tag tone="violet">Unsaved changes</Tag>}</>}
+  desc={settings?'Published changes apply site-wide':data.template.custom?'Custom page · '+data.template.path:data.hasDraft?'Draft changes pending':status==='Published'&&data.publishedAt?'Published '+workspaceDate(data.publishedAt):'Approved page layout'}
   actions={settings?undefined:actions}/></div>
 
  {settings&&<CMSSettingsTabs current={data.key} permissions={permissions}/>}
  {(error||notice)&&<p ref={feedback} tabIndex={-1} role={error?'alert':'status'} className={'cms-feedback '+(error?'auth-error':'auth-notice')}>{error||notice}</p>}
  {data.deletedAt&&<p className="cms-feedback">This page is in Deleted. <Link href="/admin/cms/pages?status=deleted">Restore it from the page list</Link> before making changes.</p>}{data.hasDraft&&data.publishable===false&&!changed&&<p className="cms-feedback">Add valid content and save the draft before publishing.</p>}{data.key==='maintenance'&&<p className="cms-feedback">The maintenance message and mode are managed in <Link href="/admin/settings">Settings → Maintenance</Link>.</p>}{stale&&<p><button className="btn btn-outline" onClick={e=>ask('reload',e)} disabled={busy}>Reload current page</button></p>}
- <div className={"cms-editor-grid"+(data.template.custom||data.key==='about'?" cms-custom-editor-grid":"")+(settings?" cms-settings-editor-grid":"")}><form id={draftFormId} className="auth-form cms-fields" onSubmit={save}>
+ <div className={"cms-editor-grid"+(data.template.custom||data.key==='about'?" cms-custom-editor-grid":"")+(settings?" cms-settings-editor-grid":"")}><form id={draftFormId} className={blockEditor?'cms-block-document':'auth-form cms-fields'} onSubmit={save}>
+ <div className={blockEditor?'auth-form cms-fields':'contents'}>
  {settings?<fieldset className="cms-settings-fields-group" disabled={locked}><legend className="sr-only">{data.template.name}</legend><CMSSettingsFields template={data.template} fields={content.fields} media={data.media} onChange={(key,value)=>setContent(current=>({...current,fields:{...current.fields,[key]:value}}))} renderField={(field,value,onChange)=><CMSField field={field} value={value} onChange={onChange} canUpload={data.canUpload} media={data.media} onAsset={asset=>setData(current=>({...current,media:{...current.media,[asset.id]:{url:asset.url,width:asset.width,height:asset.height}}}))}/>} /></fieldset>
- :sections.map(section=>{
+ :sections.filter(section=>!blockEditor||!['details','page-navigation'].includes(section.key)).map(section=>{
   const blocks=section.fields.some(field=>field.aboutSections||field.kind==='blocks');
   return <fieldset disabled={locked} className={blocks?'cms-block-section':'cms-section'} key={section.key}>
    <legend className={blocks?'sr-only':undefined}>{section.label}{section.optional?' (optional)':''}</legend>
@@ -72,11 +81,39 @@ export function PageCMS({initial,canPublish,permissions}:{initial:PageCMSData;ca
    })}
   </fieldset>;
  })}
- {!['navigation','footer','branding','section-images','collaborators','not-found','gone','server-error','verification','maintenance'].includes(data.key)&&<fieldset className="cms-section" disabled={busy||stale||!!data.deletedAt}><legend>Search and sharing</legend><CMSField canUpload={data.canUpload} field={{key:'seo-title',label:'SEO title',kind:'text',min:1,max:160}} value={content.seo.title} onChange={v=>setContent(c=>({...c,seo:{...c.seo,title:v as string}}))}/><CMSField canUpload={data.canUpload} field={{key:'seo-description',label:'Meta description',kind:'text',min:10,max:500}} value={content.seo.description} onChange={v=>setContent(c=>({...c,seo:{...c.seo,description:v as string}}))}/><CMSField canUpload={data.canUpload} field={{key:'shareImage',label:'Share image',kind:'image',minWidth:1200,minHeight:630,ratio:1200/630,hint:'Recommended 1200 × 630 (1.91:1); minimum 1200 × 630. Choose a public JPEG or PNG image, up to 1 MB, from the library. Leave empty to use the site default.'}} value={content.seo.shareImage} media={data.media} onChange={v=>setContent(c=>({...c,seo:{...c.seo,shareImage:v as ImageValue|null}}))}/></fieldset>}
+ {!blockEditor&&showSeo&&<fieldset className="cms-section" disabled={locked}><legend>Search and sharing</legend>{seoFields}</fieldset>}
  <label className="cms-field">Reason for this draft<textarea value={reason} onChange={e=>setReason(e.target.value)} required minLength={20} maxLength={1000} disabled={busy||stale||!!data.deletedAt}/><small>20–1000 characters. The reason is retained in the staff activity log.</small></label>
+ </div>
+ {blockEditor&&<aside className="min-w-0 grid md:grid-cols-2 2xl:grid-cols-1 gap-5 items-start">
+   <Card title="Page"><fieldset disabled={locked} className="space-y-4">
+     <legend className="sr-only">Page details</legend>
+     <CMSPageNavigation header={content.fields.showInHeader===true} footer={content.fields.showInFooter===true} onChange={changeField}/>
+     <Field label="Title" required={data.template.custom} htmlFor={draftFormId+'-title'}>
+       <TextInput id={draftFormId+'-title'} value={pageTitle} readOnly={!data.template.custom} required={data.template.custom}
+         maxLength={160} onChange={e=>changeField('title',e.target.value)}/>
+     </Field>
+     <Field label="URL" htmlFor={draftFormId+'-url'}>
+       <TextInput id={draftFormId+'-url'} value={data.template.path} readOnly/>
+     </Field>
+     <div className="grid grid-cols-2 gap-3">
+       <Field label="Template" htmlFor={draftFormId+'-template'}>
+         <TextInput id={draftFormId+'-template'} value={data.key==='about'?'About':data.template.policy?'Policy page':'Section page'} readOnly/>
+       </Field>
+       <Field label="Status" htmlFor={draftFormId+'-status'}>
+         <TextInput id={draftFormId+'-status'} value={status} readOnly/>
+       </Field>
+     </div>
+     {data.template.custom&&<Field label="Introduction" htmlFor={draftFormId+'-intro'}>
+       <TextArea id={draftFormId+'-intro'} maxLength={1000} rows={3}
+         value={String(content.fields.summary||'')} onChange={e=>changeField('summary',e.target.value)}/>
+     </Field>}
+   </fieldset></Card>
+   <Card title="SEO"><fieldset disabled={locked} className="auth-form cms-fields"><legend className="sr-only">Search and sharing</legend>{seoFields}</fieldset></Card>
+   {history}
+ </aside>}
 </form>
  <aside className="cms-editor-side"><section className="workspace-panel cms-preview-panel"><h2 tabIndex={-1}>Page preview</h2><p>Save your changes, then open the preview. Preview links expire after ten minutes.</p>{data.key==='section-images'&&<div className="cms-field"><label htmlFor={previewPageId}>Preview page</label><select id={previewPageId} aria-describedby={previewPageId+'-help'} value={previewPath} onChange={event=>{setPreviewPath(event.target.value);setPreview('');}}>{CMS_SECTION_PREVIEW_PATHS.map(option=><option key={option.value} value={option.value}>{option.label}</option>)}</select><small id={previewPageId+'-help'}>Choose a page, then open the saved draft preview. Research follows the existing module setting.</small></div>}<div className="cms-preview-controls" role="group" aria-label="Preview size">{[[1280,'Desktop'],[768,'Tablet'],[375,'Mobile']].map(([size,label])=><button key={size} className="btn btn-outline" aria-pressed={previewWidth===size} onClick={()=>setPreviewWidth(Number(size))}>{label}</button>)}</div>{data.key==='verification'&&<label className="cms-field">Verification preview state<select value={verificationState} onChange={e=>setVerificationState(e.target.value)}>{['active','inactive','unknown','limited','unavailable'].map(state=><option key={state} value={state}>{state[0].toUpperCase()+state.slice(1)}</option>)}</select></label>}<div ref={frameHost} className="cms-preview-window">{preview?<div style={{height:Math.round(900*scale),position:'relative',overflow:'hidden'}}><iframe key={preview} title={data.template.name+' saved draft preview'} src={preview+(data.key==='verification'?'&previewState='+verificationState:'')} referrerPolicy="no-referrer" style={{width:previewWidth,maxWidth:'none',height:900,transform:'scale('+scale+')',transformOrigin:'top left'}}/></div>:<p className="cms-preview-empty">No active draft preview.</p>}</div>{preview&&<p><a className="btn btn-outline" href={preview+(data.key==='verification'?'&previewState='+verificationState:'')} target="_blank" rel="noopener noreferrer">Open full preview</a></p>}</section>
- <section className="workspace-panel cms-history"><h2>Published revisions</h2><p>Restoring a revision creates a draft. It never replaces the published page automatically.</p>{data.revisions.length?data.revisions.map(revision=><article key={revision.id} data-revision-id={revision.id}><h3 tabIndex={-1}>Revision {revision.version} · {workspaceDate(revision.createdAt)}</h3><small>{revision.createdBy||'Former staff member'}</small><p>{revision.reason}</p><p>Changed: {revision.changedFields.map(key=>key==='SEO'?'Search and sharing':data.template.sections.flatMap(s=>s.fields).find(f=>f.key===key)?.label||key).join(', ')}</p><div><button className="btn btn-outline" disabled={busy||stale||!!data.deletedAt} onClick={e=>ask('restore',e,revision.id)}>Restore as draft</button></div></article>):<p>No CMS revisions have been published.</p>}{historyNotice&&<p role="status">{historyNotice}</p>}{data.revisionCursor&&<button type="button" className="btn btn-outline" disabled={historyBusy} onClick={moreHistory}>{historyBusy?'Loading revisions…':'Load older revisions'}</button>}</section></aside></div>
+ {!blockEditor&&history}</aside></div>
  {settings&&actions}
  {command&&<CommandDialog command={command} policy={!!data.template.policy} dirty={dirty} hasDraft={data.hasDraft} busy={busy} onClose={()=>{if(!busy)setCommand(null);}} onRun={run}/>}</>;
 }
@@ -115,10 +152,32 @@ const blockIcons = {
  Hero:LayoutTemplate, 'Rich text':Type, 'Image and text':ImagePlus, Cards:Rows3, Timeline:Milestone,
  FAQs:CircleHelp, Collaborators:Users2, 'Call to action':Megaphone,
 };
-function CMSBlocks({value:blocks,onChange,media,canUpload,about}:{value:Record<string,FieldValue>[];onChange:(value:FieldValue)=>void;media:PageSnapshot['media'];canUpload:boolean;about?:AboutBlockContext}){
+const blockDescriptions:Record<typeof BLOCK_TYPES[number]['value'],string>={
+ HERO:'Title, standfirst and background image', RICH_TEXT:'Headings, paragraphs, lists and links',
+ IMAGE_TEXT:'Image beside a paragraph', CARDS:'Repeatable cards with icon, title and text',
+ TIMELINE:'Year, title and text, in order', FAQS:'Questions and answers',
+ COLLABORATORS:'Logos and names from CMS > Collaborators', CTA:'Heading, text and a button',
+};
+function NativeAboutFields({section,about,media,canUpload}:{section:PageTemplate['sections'][number];about:AboutBlockContext;media:PageSnapshot['media'];canUpload:boolean}) {
+ const render=(field:ContentField)=><CMSField key={field.key} field={field} value={about.fields[field.key]} canUpload={canUpload} media={media} onChange={value=>about.onChange(field.key,value)}/>;
+ if(section.key!=='hero')return section.fields.map(render);
+ const main=['title','lede','heroImage'];
+ const additional=section.fields.filter(field=>!main.includes(field.key));
+ return <>
+   {main.map(key=>{
+     const field=section.fields.find(item=>item.key===key);
+     return field&&render({...field,label:key==='title'?'Heading':key==='lede'?'Standfirst':field.label});
+   })}
+   {additional.length>0&&<details className="mt-4">
+     <summary className="cursor-pointer text-[14px] font-semibold text-brand-800">Additional hero text</summary>
+     <div className="mt-4">{additional.map(render)}</div>
+   </details>}
+ </>;
+}
+export function CMSBlocks({value:blocks,onChange,media,canUpload,about,blankStarter,onAsset}:{value:Record<string,FieldValue>[];onChange:(value:Record<string,FieldValue>[])=>void;blankStarter?:(block:Record<string,FieldValue>)=>boolean;onAsset?:(asset:PageImage)=>void;media:PageSnapshot['media'];canUpload:boolean;about?:AboutBlockContext}){
  const [selected,setSelected]=useState<string>(String(blocks[0]?.id||'')),[adding,setAdding]=useState(false),[removing,setRemoving]=useState<{id:string;trigger:HTMLButtonElement}|null>(null),host=useRef<HTMLDivElement>(null);
- const fieldsId=useId();
- function focusFields(){requestAnimationFrame(()=>{const panel=host.current?.querySelector<HTMLElement>('[data-block-fields]');panel?.querySelector<HTMLElement>('h2')?.focus({preventScroll:true});if(window.innerWidth<1200)panel?.scrollIntoView({block:'start'});});}
+ const fieldsId=useId(),addTrigger=useRef<HTMLButtonElement>(null);
+ function focusFields(){requestAnimationFrame(()=>{const panel=host.current?.querySelector<HTMLElement>('[data-block-fields]');panel?.querySelector<HTMLElement>('h2')?.focus({preventScroll:true});if(window.innerWidth<1024)panel?.scrollIntoView({block:'start'});});}
  function selectBlock(id:string){setSelected(id);focusFields();}
  const current=blocks.find(block=>block.id===selected)||blocks[0];
  const label=(block:Record<string,FieldValue>)=>block.kind==='ABOUT_SECTION'?ABOUT_SECTIONS.find(section=>section.value===block.section)?.type:BLOCK_TYPES.find(type=>type.value===block.kind)?.label;
@@ -126,14 +185,35 @@ function CMSBlocks({value:blocks,onChange,media,canUpload,about}:{value:Record<s
  function move(index:number,direction:number){const next=[...blocks],to=index+direction;if(to<0||to>=next.length)return;[next[index],next[to]]=[next[to],next[index]];onChange(next);}
  function add(kind:BlockKind,section?:string){const id=crypto.randomUUID();onChange([...blocks,section?{id,kind:'ABOUT_SECTION',section}:emptyBlock(kind,id)]);setSelected(id);setAdding(false);requestAnimationFrame(()=>host.current?.querySelector<HTMLElement>('[data-block-fields] input,[data-block-fields] textarea')?.focus());}
  return <div className="cms-block-builder" ref={host}>
-  <div className="cms-block-list"><div className="cms-block-toolbar"><h2>Blocks</h2><button type="button" className="cms-add-block" disabled={blocks.length>=40} aria-expanded={adding} onClick={()=>setAdding(!adding)}><Plus size={16} aria-hidden/>Add block</button></div>
-   {adding&&<div className="cms-block-choices" role="group" aria-label="Choose a block type">{BLOCK_TYPES.map(type=><button type="button" key={type.value} className="btn btn-outline" disabled={type.value==='HERO'&&blocks.some(block=>block.kind==='HERO'||block.kind==='ABOUT_SECTION'&&block.section==='hero')} onClick={()=>add(type.value)}>{type.label}</button>)}{about&&ABOUT_SECTIONS.filter(section=>!blocks.some(block=>block.kind==='ABOUT_SECTION'&&block.section===section.value)).map(section=><button type="button" key={section.value} className="btn btn-outline" disabled={section.value==='hero'&&blocks.some(block=>block.kind==='HERO')} onClick={()=>add('ABOUT_SECTION',section.value)}>{section.label}</button>)}</div>}
+  <div className="cms-block-list"><div className="cms-block-toolbar"><h2>Blocks</h2><button type="button" className="cms-add-block" ref={addTrigger} disabled={blocks.length>=40} aria-expanded={adding} onClick={()=>setAdding(!adding)}><Plus size={16} aria-hidden/>Add block</button></div>
+   {adding&&<div role="group" aria-label="Choose a block type" className="mb-3 rounded-2xl ring-1 ring-line p-2">
+     <div className="flex items-center justify-between px-2 py-1">
+       <p className="text-[13px] font-semibold text-ink-600">Choose a block</p>
+       <button type="button" aria-label="Close block choices" className="size-8 grid place-items-center rounded-lg hover:bg-canvas"
+         onClick={()=>{setAdding(false);addTrigger.current?.focus();}}><X className="size-4" aria-hidden/></button>
+     </div>
+     <ul className="grid sm:grid-cols-2 gap-1">{BLOCK_TYPES.map(type=>{
+       const Icon=blockIcons[type.label];
+       return <li key={type.value}><button type="button" aria-label={type.label}
+         disabled={type.value==='HERO'&&blocks.some(block=>block.kind==='HERO'||block.kind==='ABOUT_SECTION'&&block.section==='hero')}
+         onClick={()=>add(type.value)} className="w-full flex items-start gap-2.5 rounded-xl p-2.5 text-left hover:bg-brand-50 disabled:opacity-45">
+         <Icon className="size-4 mt-0.5 text-brand-700 shrink-0" aria-hidden/>
+         <span><span className="block text-[13.5px] font-semibold">{type.label}</span><span className="block text-[12px] text-ink-500">{blockDescriptions[type.value]}</span></span>
+       </button></li>;
+     })}{about&&ABOUT_SECTIONS.filter(section=>!blocks.some(block=>block.kind==='ABOUT_SECTION'&&block.section===section.value)).map(section=>{
+       const Icon=blockIcons[section.type as keyof typeof blockIcons]||Type;
+       return <li key={section.value}><button type="button" disabled={section.value==='hero'&&blocks.some(block=>block.kind==='HERO')}
+         onClick={()=>add('ABOUT_SECTION',section.value)} className="w-full flex items-start gap-2.5 rounded-xl p-2.5 text-left hover:bg-brand-50 disabled:opacity-45">
+         <Icon className="size-4 mt-0.5 text-brand-700 shrink-0" aria-hidden/><span className="text-[13.5px] font-semibold">{section.label}</span>
+       </button></li>;
+     })}</ul>
+   </div>}
    <ol role="list">{blocks.map((block,index)=>{
     const name=label(block)||'Block';
     const Icon=Object.hasOwn(blockIcons,name)?blockIcons[name as keyof typeof blockIcons]:Type;
     return <li key={String(block.id)} className={current?.id===block.id?'is-selected':undefined}>
      <button type="button" className="cms-block-select" aria-pressed={current?.id===block.id} aria-controls={fieldsId} onClick={()=>selectBlock(String(block.id))}>
-      <span className="cms-block-icon"><Icon size={18} aria-hidden/></span><span className="cms-block-title"><strong>{name}</strong><small>{aboutBlockLabel(block)}</small></span>
+      <GripVertical className="size-4 shrink-0 opacity-45" aria-hidden/><span className="cms-block-icon"><Icon size={18} aria-hidden/></span><span className="cms-block-title"><strong>{name}</strong><small>{aboutBlockLabel(block)}</small></span>
      </button>
      <div className="cms-block-row-actions">
       <button type="button" aria-label={'Move block '+(index+1)+' up'} disabled={index===0} onClick={()=>move(index,-1)}><ArrowUp size={16} aria-hidden/></button>
@@ -147,7 +227,7 @@ function CMSBlocks({value:blocks,onChange,media,canUpload,about}:{value:Record<s
   {removing&&<WorkspaceDialog title="Remove this block from the draft?" trigger={removing.trigger} onClose={()=>setRemoving(null)}><div className="workspace-modal-body"><p>The published page keeps this block until you publish the updated draft.</p></div><footer className="workspace-modal-actions"><div className="btn-row"><button className="btn btn-outline" type="button" data-dialog-cancel onClick={()=>setRemoving(null)}>Cancel</button><button className="btn btn-danger" type="button" onClick={()=>{const index=blocks.findIndex(block=>String(block.id)===removing.id);onChange(blocks.filter(block=>String(block.id)!==removing.id));setSelected(String(blocks[index+1]?.id||blocks[index-1]?.id||''));setRemoving(null);focusFields();}}>Remove block</button></div></footer></WorkspaceDialog>}
   {current&&<div className="cms-block-fields" data-block-fields id={fieldsId} role="region" aria-labelledby={fieldsId+'-title'} key={String(current.id)}><h2 tabIndex={-1} id={fieldsId+'-title'}>{label(current)} block</h2>
    {current.kind==='COLLABORATORS'&&<p>The published <Link href="/admin/cms/pages/collaborators">Collaborators list</Link> is used here.</p>}
-   {nativeSection&&about?nativeSection.fields.map(field=><CMSField key={field.key} field={field} value={about.fields[field.key]} canUpload={canUpload} media={media} onChange={value=>about.onChange(field.key,value)}/>):blockFields(current.kind as BlockKind).map(field=><CMSField key={field.key} field={field} value={current[field.key]} canUpload={canUpload} media={media} onChange={value=>onChange(blocks.map(block=>block.id===current.id?{...block,[field.key]:value}:block))}/>)}
+   {nativeSection&&about?<NativeAboutFields section={nativeSection} about={about} canUpload={canUpload} media={media}/>:blockFields(current.kind as BlockKind).map(field=><CMSField key={field.key} field={blankStarter?.(current)?{...field,min:0}:field} value={current[field.key]} canUpload={canUpload} media={media} onAsset={onAsset} onChange={value=>onChange(blocks.map(block=>block.id===current.id?{...block,[field.key]:value}:block))}/>)}
    {current.kind==='ABOUT_SECTION'&&current.section==='values'&&<p>The motto is shared with the Homepage About preview below.</p>}
   </div>}
  </div>;

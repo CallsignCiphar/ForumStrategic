@@ -1554,3 +1554,5 @@ Fresh bounded navigation and topic previews remove repeated full-catalogue trans
 - 1 December 2026, H44. Fixed the disconnected public reading preference and header glyph sizing, removed forced 3:1 ingestion of collaborator logos, and added reversible CMS framing to Home, About and collaborator blocks. Verified draft isolation, publication and reset with disposable test media. Staging and recovery of previously cropped artwork require separate verification.
 
 - 1 December 2026, H49. Verified PR69 on staging. During supplemental phone QA a fast tap on Global Watch before hydration did not switch views. A native GET form carries the active filters, layer selection and page through the first tap. After hydration the switch retains the globe camera and pause state. See `tests/platform-ci.mts`.
+
+- 1 December 2026, H44. The final 320 px check with large text found the brand pushed part of the menu button off screen. Allowed the brand to shrink and checked all three reading sizes at 13 viewports, including phone landscape.

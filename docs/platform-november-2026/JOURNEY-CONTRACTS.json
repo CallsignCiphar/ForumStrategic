@@ -3850,6 +3850,7 @@
       "tests/editorial-fixture.mts",
       "tests/evidence-generation-cases.mjs",
       "tests/helpers/release-control-fixtures.mjs",
+      "tests/home-cms-publishing.mts",
       "tests/isolated-platform-target.mts",
       "tests/mfa-recovery-review.test.ts",
       "tests/modal-scroll-lock.test.ts",
@@ -3993,7 +3994,7 @@
       "tools/generate-email-template.mjs",
       "tools/november-evidence.mjs"
     ],
-    "sourceDigest": "4d5116c7489075630e521c73368563f9c969409b343b8a0688f9cf6f0f98d9f7",
-    "reviewedDigest": "c2246538f174a2c3a6bd8db5ed73e533538d3c9d376b61efc2e23bd4455ae60f"
+    "sourceDigest": "629543f39022b8bef2d891b0719acf875921f2238ec13a8437144baf53b3e40a",
+    "reviewedDigest": "760d84826cc17e3ec0d3190baca3c22ef2cc977a5523784dcbd7ea3efe105992"
   }
 }

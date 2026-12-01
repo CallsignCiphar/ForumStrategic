@@ -1,4 +1,5 @@
 import type {ArticleSummary} from '@psf/contracts';
+import type {LinkValue} from '@psf/site-content';
 import Link from 'next/link';
 import {FileText} from 'lucide-react';
 import {CardCover} from '@/components/cards';
@@ -9,12 +10,14 @@ import {contentHref} from '@/lib/site';
 const category=(report:ArticleSummary)=>report.sectionCategory?.name||report.publicationLabel||'Report';
 
 /** The supplied Reports band, populated from the publication feed. */
-export function HomeReports({reports,title}:{reports:ArticleSummary[];title:string}){
+export function HomeReports({reports,title,lede,link}:{reports:ArticleSummary[];title:string;lede:string;link:LinkValue}){
  const [featured,...rest]=reports;
  if(!featured)return null;
  const pages=featured.publicationDownload?.pageCount;
  return <section className="container-site mt-14 sm:mt-20">
-  <SectionHeader eyebrow="In depth" title={title} href="/reports" linkLabel="All reports"/>
+  <SectionHeader eyebrow="In depth" className="[overflow-wrap:anywhere]" title={title} href={link.href} linkLabel={link.label} showLinkLabelOnMobile>
+   {lede&&<p className="mt-2 text-ink-600">{lede}</p>}
+  </SectionHeader>
   <div className="grid lg:grid-cols-12 gap-6">
    <Link href={contentHref(featured)} className="group lg:col-span-6 relative overflow-hidden rounded-3xl bg-brand-800 text-white min-h-[340px] flex card-hover shadow-soft">
     <CardCover a={featured} className="absolute inset-0" sizes="(min-width:1024px) 640px, 100vw"/>

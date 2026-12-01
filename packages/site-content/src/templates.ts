@@ -1542,7 +1542,7 @@ export const ADDITIONAL_PAGE_TEMPLATES:PageTemplate[]=[
         "fields": [
           {
             "key": "title",
-            "label": "Accessible page title",
+            "label": "Lead section accessible name",
             "kind": "text",
             "max": 200,
             "min": 1
@@ -1737,10 +1737,10 @@ export const ADDITIONAL_PAGE_TEMPLATES:PageTemplate[]=[
           },
           {
             "key": "reportsLede",
-            "label": "Reports lede",
+            "label": "Reports introduction (optional)",
             "kind": "text",
             "max": 600,
-            "min": 1
+            "min": 0
           },
           {
             "key": "reportsLink",
@@ -1851,10 +1851,10 @@ export const ADDITIONAL_PAGE_TEMPLATES:PageTemplate[]=[
           },
           {
             "key": "videosLede",
-            "label": "Videos lede",
+            "label": "Videos introduction (optional)",
             "kind": "text",
             "max": 600,
-            "min": 1
+            "min": 0
           },
           {
             "key": "videosLink",
@@ -1946,7 +1946,7 @@ export const ADDITIONAL_PAGE_TEMPLATES:PageTemplate[]=[
         "shareImage": null
       },
       "fields": {
-        "title": "Pakistan Strategic Forum — defence, geopolitics and national security",
+        "title": "Lead story and newsroom",
         "fallbackTitle": "Pakistan Strategic Forum",
         "fallbackLede": "Reporting, analysis and research on defence, security and the region.",
         "fallbackLink": {
@@ -1956,7 +1956,7 @@ export const ADDITIONAL_PAGE_TEMPLATES:PageTemplate[]=[
         "showNewsroom": true,
         "newsroomTitle": "Newsroom",
         "newsroomLink": {
-          "label": "View all",
+          "label": "All updates",
           "href": "/newsroom"
         },
         "showQuickTopics": true,
@@ -1964,7 +1964,7 @@ export const ADDITIONAL_PAGE_TEMPLATES:PageTemplate[]=[
         "topStoriesTitle": "Top stories",
         "latestTitle": "Latest coverage",
         "latestLink": {
-          "label": "View all latest",
+          "label": "View all",
           "href": "/latest"
         },
         "showMostRead": true,
@@ -1979,16 +1979,16 @@ export const ADDITIONAL_PAGE_TEMPLATES:PageTemplate[]=[
         "showDesks": true,
         "showReports": true,
         "reportsTitle": "Reports",
-        "reportsLede": "In-depth assessments from PSF analysts and contributors.",
+        "reportsLede": "",
         "reportsLink": {
           "label": "All reports",
           "href": "/reports"
         },
         "showResearch": true,
         "researchTitle": "Research",
-        "researchLede": "Research on defence, security and the region.",
+        "researchLede": "Original papers assessed by an academic and a PSF reviewer before independent final approval.",
         "researchLink": {
-          "label": "Explore PSF Research",
+          "label": "View all",
           "href": "/research"
         },
         "showProcess": true,
@@ -2018,9 +2018,9 @@ export const ADDITIONAL_PAGE_TEMPLATES:PageTemplate[]=[
         },
         "showVideos": true,
         "videosTitle": "Videos",
-        "videosLede": "Watch analysis and conversations from PSF.",
+        "videosLede": "",
         "videosLink": {
-          "label": "All videos",
+          "label": "View all",
           "href": "/videos"
         },
         "showSocial": true,
@@ -2030,17 +2030,17 @@ export const ADDITIONAL_PAGE_TEMPLATES:PageTemplate[]=[
           "href": "/contact"
         },
         "showContribute": true,
-        "writerTitle": "Write for PSF",
-        "writerLede": "Share your analysis with readers who shape defence thinking. Every piece is reviewed by our editors.",
+        "writerTitle": "Write for us",
+        "writerLede": "Analysis, explainers and opinion on defence, security and strategy, edited by our team.",
         "writerLink": {
           "label": "Apply as a writer",
-          "href": "/join"
+          "href": "/join/article"
         },
         "researcherTitle": "Publish research",
         "researcherLede": "Contribute original research on the questions shaping Pakistan and its region.",
         "researcherLink": {
           "label": "Apply as a researcher",
-          "href": "/research/submit"
+          "href": "/join/research"
         }
       }
     }

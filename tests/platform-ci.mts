@@ -8,6 +8,7 @@ import {spawn} from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import {verifyPublicPageRendering} from './platform-public-page-rendering.mts';
+import {verifyHomeCmsPublishing} from './home-cms-publishing.mts';
 const require=createRequire(import.meta.url),{Client}=require('../backend/node_modules/pg');
 const root=path.resolve(import.meta.dirname,'..'),owner=new URL(process.env.DATABASE_OWNER_URL!),app=new URL(process.env.DATABASE_URL!);
 for(const u of [owner,app]){assert.ok(['localhost','127.0.0.1'].includes(u.hostname));assert.equal(u.port,'5433');assert.ok(['/postgres','/psf_platform_v1'].includes(u.pathname));}
@@ -50,6 +51,7 @@ try{
  const enableResearch=await request('/admin/settings/modules',200,superUser.token,'PUT',{version:initialResearch.version,value:{research:{enabled:true}},reason:'CI enables research only in its disposable database to verify actual public/private rendering.'});assert.equal((await enableResearch.json()).value.research.enabled,true);checks++;
  const rendered=await verifyPublicPageRendering('http://127.0.0.1:4110','http://localhost:3011',{removedSlug});assert.ok(rendered.passed);checks+=rendered.pages;console.log(JSON.stringify({publicTemplates:rendered.pages,documentBodyChecks:rendered.documentBodyChecks,failureAndDeniedRoutes:rendered.failureStates.length,renderedPageErrors:0,noindex:true}));
 
+ await verifyHomeCmsPublishing(request,'http://localhost:3011',superUser.token);checks++;
  assert.equal((await (await request('/auth/me',200)).json()).user,null);checks++;
  for(const endpoint of ['/admin/users','/admin/roles','/admin/settings/operations','/admin/settings/email/delivery','/admin/inbox','/admin/activity-logs','/admin/ads/campaigns','/admin/overview/export?section=traffic']){
   await request(endpoint,401);await request(endpoint,403,reader.token);await request(endpoint,403,noMfa.token);

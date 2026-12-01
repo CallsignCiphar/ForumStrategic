@@ -2385,6 +2385,7 @@
       "backend/src/server/featured.ts",
       "backend/src/server/file-scanner.ts",
       "backend/src/server/fresh-totp.ts",
+      "backend/src/server/gallery-category-controls.ts",
       "backend/src/server/gallery-domain.ts",
       "backend/src/server/gallery-featured.ts",
       "backend/src/server/gallery-frame.ts",
@@ -2802,6 +2803,7 @@
       "docs/platform-november-2026/FEATURED-API-REGRESSION.json",
       "docs/platform-november-2026/FOUNDATIONS-MIGRATION-REHEARSAL.json",
       "docs/platform-november-2026/GALLERY-API-VERIFICATION.json",
+      "docs/platform-november-2026/GALLERY-CATEGORY-CONTROLS-QA.json",
       "docs/platform-november-2026/GALLERY-DOWNLOAD-VERIFICATION.json",
       "docs/platform-november-2026/GALLERY-NATIVE-VERIFICATION.json",
       "docs/platform-november-2026/GALLERY-WORKER-VERIFICATION.json",
@@ -2908,6 +2910,7 @@
       "docs/platform-november-2026/SECURITY-API-VERIFICATION.json",
       "docs/platform-november-2026/SHARE-API-REGRESSION.json",
       "docs/platform-november-2026/SHARE-LINKS-VERIFICATION.json",
+      "docs/platform-november-2026/SIGN-IN-CONTROL-GEOMETRY-QA.json",
       "docs/platform-november-2026/SIGNUP-DATA-VERIFICATION.json",
       "docs/platform-november-2026/SIGNUP-PRODUCTION-GUARD-VERIFICATION.json",
       "docs/platform-november-2026/SIGNUP-UI-CONTRACT.md",
@@ -4013,7 +4016,7 @@
       "tools/generate-email-template.mjs",
       "tools/november-evidence.mjs"
     ],
-    "sourceDigest": "087dd6b31aaa89949952760ecf46fdefbde7127c2613cf56c8eb1f33108f2411",
-    "reviewedDigest": "977c4b23ea66e585dd93c3c2d705830d59f7723930941716c8f2050d3f19bf86"
+    "sourceDigest": "02caed08ad22f8dd1f805443956126975ca8144e269ad7521bea285ab13be7c1",
+    "reviewedDigest": "3457fa0ad9fd58cb22c1b4828e0f3d0314af45908bbfe5493c4ada2240aa6bc2"
   }
 }

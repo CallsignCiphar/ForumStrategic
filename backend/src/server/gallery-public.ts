@@ -5,7 +5,7 @@ import { HttpError, forbidden, notFound, clientIp } from './http';
 import { analyticsConsented, analyticsDay, dailyVisitor, measurementExcluded } from './analytics-privacy';
 import { getUser, requireUser } from './session';
 import { limit } from './rate-limit';
-import { GalleryListQuery, galleryVisible, publicGalleryCategories, publicGalleryPhoto, publicGalleryPhotos, lockGalleryPhoto } from './gallery-domain';
+import { GalleryListQuery, galleryVisible, publicGalleryCategories, publicGalleryFacets, publicGalleryPhoto, publicGalleryPhotos, lockGalleryPhoto } from './gallery-domain';
 import { readGalleryBytes } from './gallery-storage';
 
 const g = schema.galleryPhotos;
@@ -23,7 +23,7 @@ export async function galleryFeed(params: URLSearchParams) {
   const rows = await db.select().from(g).where(where).orderBy(...input.sort==='newest'?[desc(g.featuredHome)]:[],order, desc(g.publishedAt), desc(g.id))
     .limit(input.pageSize).offset((page - 1) * input.pageSize);
   return { items: await publicGalleryPhotos(rows), total, page, pageCount,
-    categories: await publicGalleryCategories(db,input.photographer), filters: input };
+    ...await publicGalleryFacets(db,input.photographer), filters: input };
 }
 
 export async function findPublicPhoto(slug: string) {

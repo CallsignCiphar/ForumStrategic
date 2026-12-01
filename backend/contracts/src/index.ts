@@ -233,6 +233,7 @@ export type TaxonomyCategory = {
   id:string;kind:TaxonomyKind;parentId:string|null;name:string;slug:string;path:string;description:string;
   heroMediaId:string|null;iconMediaId:string|null;hero:Image|null;icon:Image|null;
   seoTitle:string;seoDescription:string;active:boolean;showInNav:boolean;showQuickAccess:boolean;showHomeDesk:boolean;
+  showGalleryFilter?:boolean;acceptGalleryUploads?:boolean;
   sortOrder:number;version:number;legacy:boolean;mergedIntoId:string|null;deletedAt:string|null;
 };
 export type TaxonomyPublic = { topics:Topic[]; reportCategories:TaxonomyCategory[]; researchCategories:TaxonomyCategory[]; galleryCategories?:TaxonomyCategory[]; contentLabels?:TaxonomyCategory[] };
@@ -364,7 +365,7 @@ export type GalleryPhotoCard = {
  images:{display:string;displayWebp:string|null;thumb400:string|null;thumb800:string|null;thumb1200:string|null};
  views:number;downloads:number;publishedAt:string;allowDownload:boolean;camera:Record<string,string|number>;
 };
-export type GalleryFeed = {items:GalleryPhotoCard[];total:number;page:number;pageCount:number;categories:GalleryCategory[];
+export type GalleryFeed = {items:GalleryPhotoCard[];total:number;allPhotoCount:number;page:number;pageCount:number;categories:GalleryCategory[];
  filters:{category:string;photographer:string;q:string;tag:string;sort:'newest'|'views'|'downloads';page:number;pageSize:number}};
 export type GalleryHome = {lead:GalleryPhotoCard|null;recent:GalleryPhotoCard[];categories:GalleryCategory[]};
 export type GalleryPhotographer = {slug:string;name:string;initials:string;bio:string|null;fullBio:string|null;

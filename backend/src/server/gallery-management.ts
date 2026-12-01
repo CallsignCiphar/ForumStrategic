@@ -10,6 +10,7 @@ import { securityContext } from './security-context';
 import { checkLegalAcceptance, LegalVersions } from './legal-versions';
 import { consumeReauthentication } from './reauthentication';
 import type { AuthUser } from './session';
+import { galleryCategoryChoices } from './gallery-category-controls';
 import {
   GalleryDeclarations, GalleryMetadata, GalleryQueueQuery, galleryCategory,
   galleryQuota, galleryVersion, galleryVisible, invalidateGallery, lockGalleryPhoto,
@@ -36,7 +37,7 @@ type Action = z.infer<typeof GalleryAction>;
 
 /** Private projection: original storage keys and request security context never reach a contributor. */
 export async function galleryDetail(photo: GalleryPhoto, admin: boolean, reader: Reader = db) {
-  const [history, files, categories] = await Promise.all([
+  const [history, files, choices] = await Promise.all([
     reader.select({ id: schema.galleryReviews.id, action: schema.galleryReviews.action,
       note: schema.galleryReviews.note, reasonCode: schema.galleryReviews.reasonCode,
       version: schema.galleryReviews.version, createdAt: schema.galleryReviews.createdAt })
@@ -45,11 +46,7 @@ export async function galleryDetail(photo: GalleryPhoto, admin: boolean, reader:
     reader.select({ variant: schema.galleryFiles.variant, format: schema.galleryFiles.format,
       width: schema.galleryFiles.width, height: schema.galleryFiles.height, bytes: schema.galleryFiles.bytes })
       .from(schema.galleryFiles).where(eq(schema.galleryFiles.photoId, photo.id)),
-    reader.select({ id: schema.taxonomyCategories.id, name: schema.taxonomyCategories.name,
-      slug: schema.taxonomyCategories.slug }).from(schema.taxonomyCategories)
-      .where(and(eq(schema.taxonomyCategories.kind, 'gallery_category'), eq(schema.taxonomyCategories.active, true),
-        isNull(schema.taxonomyCategories.deletedAt), isNull(schema.taxonomyCategories.mergedIntoId)))
-      .orderBy(schema.taxonomyCategories.sortOrder, schema.taxonomyCategories.name),
+    galleryCategoryChoices(reader),
   ]);
   const { submissionContext: _context, sha256: _hash, perceptualHash: _perceptualHash,
     publishAttempts: _attempts, nextPublishAt: _next, ...safe } = photo;
@@ -58,7 +55,7 @@ export async function galleryDetail(photo: GalleryPhoto, admin: boolean, reader:
   const nearDuplicates=admin?await reader.select({id:g.id,title:g.title,reference:g.reference,status:g.status,
     distance:sql<number>`bit_count((('x'||${g.perceptualHash})::bit(64)) # (('x'||${photo.perceptualHash})::bit(64)))::int`})
     .from(g).where(and(sql`${g.id}<>${photo.id}::uuid`,isNull(g.deletedAt),sql`${g.status}<>'removed_ban'`,sql`bit_count((('x'||${g.perceptualHash})::bit(64)) # (('x'||${photo.perceptualHash})::bit(64)))<=6`)).limit(10):[];
-  return { photo: safe, history, files, categories, owner:owner?{name:owner.displayName||owner.name,slug:owner.slug}:null,nearDuplicates,
+  return { photo: safe, history, files, ...choices, owner:owner?{name:owner.displayName||owner.name,slug:owner.slug}:null,nearDuplicates,
     originalUrl: `/api/v1${admin ? '/admin/gallery' : '/me/photos'}/${photo.id}/original`,
     quota: await galleryQuota(photo.ownerId, reader) };
 }
@@ -103,7 +100,7 @@ export async function listGallery(actor: AuthUser, params: URLSearchParams, admi
     const counts=await tx.select({status:queueStatus,count:sql<number>`count(*)::int`}).from(g).where(and(admin?undefined:eq(g.ownerId,current.id),isSuperAdmin(current)?undefined:sql`${g.status}<>'removed_ban'`,isNull(g.deletedAt))).groupBy(queueStatus);
     const [{views30d}]=await tx.select({views30d:sql<number>`coalesce(sum(${schema.galleryStatsDaily.views}),0)::int`}).from(schema.galleryStatsDaily).innerJoin(g,eq(g.id,schema.galleryStatsDaily.photoId)).where(and(admin?undefined:eq(g.ownerId,current.id),sql`${schema.galleryStatsDaily.day}>=(now() at time zone 'Asia/Karachi')::date-29`));
     const photographers=admin?await tx.selectDistinct({id:schema.users.id,name:schema.users.name}).from(g).innerJoin(schema.users,eq(schema.users.id,g.ownerId)).where(isSuperAdmin(current)?undefined:sql`${g.status}<>'removed_ban'`).orderBy(schema.users.name):[];
-    return { items, total, page, pageCount, counts, views30d, photographers, quota: admin ? null : await galleryQuota(current.id, tx), categories:await tx.select({id:schema.taxonomyCategories.id,name:schema.taxonomyCategories.name}).from(schema.taxonomyCategories).where(and(eq(schema.taxonomyCategories.kind,'gallery_category'),eq(schema.taxonomyCategories.active,true),isNull(schema.taxonomyCategories.deletedAt),isNull(schema.taxonomyCategories.mergedIntoId))).orderBy(schema.taxonomyCategories.sortOrder) };
+    return { items, total, page, pageCount, counts, views30d, photographers, quota: admin ? null : await galleryQuota(current.id, tx), ...await galleryCategoryChoices(tx) };
   });
 }
 
@@ -115,7 +112,7 @@ export async function editGallery(req: Request, actor: AuthUser, id: string,
     galleryVersion(photo, input.version);
     const allowed = admin ? ['draft', 'pending_review', 'changes_requested'] : ['draft', 'changes_requested'];
     if (!allowed.includes(photo.status)) throw conflict('This photograph is not open for editing.');
-    await galleryCategory(input.categoryId, tx);
+    await galleryCategory(input.categoryId, tx, input.categoryId!==photo.categoryId);
     if (new Set(input.tags.map(tag => tag.toLowerCase())).size !== input.tags.length)
       throw bad('Use each tag only once.', 'tags');
     const { version: _version, ...metadata } = input;

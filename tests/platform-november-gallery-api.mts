@@ -9,11 +9,14 @@ process.chdir(new URL('../backend/',import.meta.url).pathname); // Worker uses t
 const require = createRequire(new URL('../backend/package.json', import.meta.url));
 const { Client } = require('pg'), sharp = require('sharp');
 const url = new URL(process.env.DATABASE_OWNER_URL!);
-assert.equal(url.hostname, '127.0.0.1'); assert.equal(url.port, '15433'); assert.equal(url.pathname, '/psf_platform_v1');
+assert.equal(url.hostname, '127.0.0.1'); assert.equal(url.port, '15433'); assert.ok(['/psf_platform_v1','/psf_gallery_controls_qa'].includes(url.pathname));
+const appUrl = new URL(process.env.DATABASE_URL!);
+assert.equal(appUrl.host,url.host); assert.equal(appUrl.pathname,url.pathname);
 assert.match(process.env.MEDIA_DIR||'',/^(?:\/private)?\/tmp\/psf-(?:november-integration-[^/]+|portal-qa\.[A-Za-z0-9]+)\/media$/);
 const db = new Client({ connectionString: url.href }); await db.connect();
 const marker = 'nov-gallery-' + Date.now(), people: string[] = [], photos: string[] = [];
-const base = 'http://127.0.0.1:4000/v1'; let checks = 0, requestNumber = 0;
+const testCategories: string[] = [];
+const base = url.pathname==='/psf_gallery_controls_qa'?'http://127.0.0.1:4114/v1':'http://127.0.0.1:4000/v1'; let checks = 0, requestNumber = 0;
 const original = (await db.query("select count(*)::int n,md5(string_agg(row_to_json(p)::text,'' order by id)) digest from posts p where source='archive'")).rows[0];
 const cards = (await db.query("select md5(coalesce(string_agg(row_to_json(c)::text,'' order by id),'')) digest from id_cards c")).rows[0];
 const previous = (await db.query("select * from platform_settings where key='gallery'")).rows[0];
@@ -70,8 +73,11 @@ async function action(actor: any, id: string, action: string, admin = false, ext
 try {
   const photographer = await person('photographer'), other = await person('photographer'), admin = await person('admin'), reader = await person('reader');
   legalVersions=(await req('/platform/legal-versions',200)).value;
-  const categories = (await req('/gallery/categories', 200)).value.items;
+  const categories = (await req('/gallery/categories', 200)).value.items.filter((row:any)=>['air','land','sea','others'].includes(row.slug));
   check(categories.length === 4 && categories.every((row: any) => Number.isInteger(row.count)&&row.count>=0), 'Four real categories with numeric published counts'); category = categories[0].id;categoryBase=categories[0].count;
+  const gallerySettings = (await req('/admin/taxonomy', 200, { actor: admin })).value.items.find((row: any) => row.id === category);
+  check(gallerySettings.showGalleryFilter === true && gallerySettings.acceptGalleryUploads === true,
+    'Existing active Gallery categories default to visible filters and open uploads.');
   await req('/me/photos', 401); await req('/me/photos', 403, { actor: reader });
   await req('/admin/gallery', 403, { actor: photographer });
   const bytes = await image(), details = metadata(marker + '-first'), uploadId = randomUUID();
@@ -200,23 +206,98 @@ try {
   check(revoked.photo.status === 'pending_review' && revoked.photo.lastError === 'conflict', 'Stale approver authority fails closed');
   await req('/gallery/photos/' + metadata(marker + '-revoked').title, 404);
   await db.query("insert into user_roles(user_id,role) values($1,'super_admin')", [admin.id]);
+  const controls = {kind:'gallery_category', name:marker, slug:marker, active:true};
+  const created = (await req('/admin/taxonomy', 201, { actor:admin, method:'POST', data:controls })).value.item;
+  testCategories.push(created.id);
+  const firstPhoto = await person('photographer'), intakeActor = await person('photographer');
+  const kept = {...metadata(marker+'-kept'),categoryId:created.id};
+  const keptBytes = await image('#26725d'), keptRequest = randomUUID();
+  const pending = (await req('/me/photos',201,{actor:firstPhoto,method:'POST',data:form(keptBytes,{...kept,submit:true,declarations,legalVersions},keptRequest)})).value;
+  photos.push(pending.id);
+  const controlsURL = '/admin/taxonomy/'+created.id;
+  let version = created.version;
+  const flags = (visible:boolean, uploads:boolean) => ({...controls,showGalleryFilter:visible,acceptGalleryUploads:uploads,version});
+  const previousUploadActor=await person('photographer');
+  const assignedMetadata=metadata(marker+'-already-assigned');
+  const distant=(await req('/me/photos',201,{actor:previousUploadActor,method:'POST',
+    data:form(await image('#438291'),assignedMetadata)})).value;
+  photos.push(distant.id);
+  const closed = (await req(controlsURL,200,{actor:admin,method:'PATCH',data:flags(false,false)})).value.item;
+  await req(controlsURL,409,{actor:admin,method:'PATCH',data:flags(true,true)});
+  version = closed.version;
+  const deniedMove=await req('/me/photos/'+distant.id,400,{actor:previousUploadActor,method:'PATCH',
+    data:{...assignedMetadata,categoryId:created.id,version:distant.version}});
+  check(deniedMove.value.error.field==='categoryId','Contributor cannot assign an existing draft to a category closed to intake');
+  await req('/admin/gallery/queue-actions',400,{actor:admin,method:'POST',data:{action:'move_category',
+    selection:[{id:distant.id,version:distant.version}],categoryId:created.id}});
+  await req(controlsURL,403,{actor:reader,method:'PATCH',data:flags(true,true)});
+  await req('/admin/taxonomy',400,{actor:admin,method:'POST',data:{...flags(true,true),kind:'report_category'}});
+  await action(admin,pending.id,'approve',true);
+  await processGalleryPublications();
+  const keptSlug = (await req('/me/photos/'+pending.id,200,{actor:firstPhoto})).value.photo.slug;
+  const allBefore = (await req('/gallery/photos',200)).value.total;
+  const states = [[true,true],[true,false],[false,true],[false,false]] as const;
+  for (const [index,[show,accept]] of states.entries()) {
+    const saved = (await req(controlsURL,200,{actor:admin,method:'PATCH',data:flags(show,accept)})).value.item;
+    version = saved.version;
+    check(saved.showGalleryFilter === show && saved.acceptGalleryUploads === accept && saved.active, 'Two switches persist independently');
+    const publicCategories = (await req('/gallery/categories',200)).value.items;
+    check(publicCategories.some((row:any)=>row.id===created.id)===show,'Gallery filter reflects only the filter switch');
+    const queue = (await req('/me/photos',200,{actor:intakeActor})).value;
+    check(queue.uploadCategories.some((row:any)=>row.id===created.id)===accept && queue.categories.some((row:any)=>row.id===created.id),
+      'Upload eligibility and existing category labels are independent');
+    const details={...metadata(marker+'-choice-'+index),categoryId:created.id};
+    const attempt=await req('/me/photos',accept?201:400,{actor:intakeActor,method:'POST',data:form(await image(['#51352d','#653f32','#855333','#c75441'][index]),details)});
+    if(accept) photos.push(attempt.value.id); else check(attempt.value.error.field==='categoryId','Closed intake returns a category validation error');
+    const all=(await req('/gallery/photos',200)).value, detail=(await req('/gallery/photos/'+keptSlug,200)).value.photo;
+    check(all.items.some((row:any)=>row.slug===keptSlug) && all.allPhotoCount===allBefore && all.total===allBefore,
+      'All photos retains the published photograph and its count, including a hidden filter');
+    await req(new URL(detail.images.display).pathname.replace('/api/v1',''),200);
+    await req('/gallery/photos/'+keptSlug+'/download',200);
+  }
+  const replayKept=await req('/me/photos',201,{actor:firstPhoto,method:'POST',data:form(keptBytes,{...kept,submit:true,declarations,legalVersions},keptRequest)});
+  check(replayKept.value.replayed && replayKept.value.id===pending.id,'An upload completed before intake closed replays idempotently');
+  const mixed=(await req(controlsURL,200,{actor:admin,method:'PATCH',data:flags(false,true)})).value.item;
+  const inactive=(await req(controlsURL,200,{actor:admin,method:'PATCH',data:{...controls,active:false,version:mixed.version}})).value.item;
+  check(!inactive.active && !inactive.showGalleryFilter && inactive.acceptGalleryUploads,'Inactive category preserves saved preferences for later reactivation');
+  await req('/gallery/photos/'+keptSlug,410);
+  const metadataOnly=(await req(controlsURL,200,{actor:admin,method:'PATCH',data:{...controls,description:'Updated while inactive.',active:false,version:inactive.version}})).value.item;
+  check(!metadataOnly.active && !metadataOnly.showGalleryFilter && metadataOnly.acceptGalleryUploads,'Renaming metadata never enables a disabled category or rewrites its choices');
+  check(!(await req('/me/photos',200,{actor:firstPhoto})).value.uploadCategories.some((row:any)=>row.id===created.id),'Inactive lifecycle blocks even an enabled intake preference');
+  await req('/me/photos',400,{actor:firstPhoto,method:'POST',data:form(await image('#80683c'),{...kept,title:marker+'-inactive'})});
+  const reenabled=(await req(controlsURL,200,{actor:admin,method:'PATCH',data:{...controls,active:true,version:metadataOnly.version}})).value.item;
+  check(reenabled.active && !reenabled.showGalleryFilter && reenabled.acceptGalleryUploads,'Reactivation restores the prior mixed policy');
+  await req('/gallery/photos/'+keptSlug,200);
+  const disabledFlags={...controls,slug:marker+'-hidden',name:marker+' hidden',active:false};
+  const previousHidden=(await req('/admin/taxonomy',201,{actor:admin,method:'POST',data:disabledFlags})).value.item;
+  testCategories.push(previousHidden.id);
+  check(!previousHidden.active && previousHidden.showGalleryFilter && previousHidden.acceptGalleryUploads,
+    'An inactive legacy category with no override retains the original saved defaults');
+  check(!(await req('/gallery/categories',200)).value.items.some((row:any)=>row.id===previousHidden.id),'An inactive legacy category with no override stays off the public filter');
+  check(!(await req('/me/photos',200,{actor:firstPhoto})).value.uploadCategories.some((row:any)=>row.id===previousHidden.id),'An inactive legacy category with no override stays closed to uploads');
   await cleanGalleryFiles();
   assert.deepEqual((await db.query("select count(*)::int n,md5(string_agg(row_to_json(p)::text,'' order by id)) digest from posts p where source='archive'")).rows[0], original);
   assert.deepEqual((await db.query("select md5(coalesce(string_agg(row_to_json(c)::text,'' order by id),'')) digest from id_cards c")).rows[0], cards); checks += 2;
   const receipt = { environment: 'separate-loopback-QA', observedAt: new Date().toISOString(), passed: true, checks,
     authority: 'Actual HTTP endpoints, real ClamAV scans, real image variants and durable publication service',
-    verified: ['private original and cross-owner/anonymous denials', 'declarations, version checks and review separation',
+    verified: ['independent Gallery filter and intake in all four combinations, with existing public images/downloads and totals preserved',
+      'inactive lifecycle, retained preferences, reactivation, upload replay, stale taxonomy updates and staff permission boundaries',
+      'private original and cross-owner/anonymous denials', 'declarations, version checks and review separation',
       'monthly quota race and idempotent upload', 'framed JPEG/WebP plus six thumbnails, GPS removal',
       'published-only filtering, active Live/inactive queue filters and matching counts, homepage and media withdrawal', 'consent-aware deduplicated counters',
       'soft deletion/restoration without silent publication', 'fresh-auth requirement on permanent removal',
       'current approving permission recheck', 'archive and existing card fingerprints unchanged'],
     limits: ['Source/native gallery screens, full password/TOTP hard-delete success, optimized builds, worker startup/health, CI and staging remain pending'],
     productionChanged: false, stagingChanged: false };
-  await fs.writeFile(new URL('../docs/platform-november-2026/GALLERY-API-VERIFICATION.json', import.meta.url), JSON.stringify(receipt, null, 2) + '\n');
+  const report = url.pathname === '/psf_gallery_controls_qa' ? 'GALLERY-CATEGORY-CONTROLS-QA.json' : 'GALLERY-API-VERIFICATION.json';
+  await fs.writeFile(new URL('../docs/platform-november-2026/'+report, import.meta.url), JSON.stringify(receipt, null, 2) + '\n');
   console.log(JSON.stringify(receipt));
 } finally {
   const ownedFiles = (await db.query('select storage_key from gallery_files where photo_id=any($1::uuid[])', [photos])).rows;
   await db.query('delete from gallery_photos where owner_id=any($1::uuid[])', [people]);
+  await db.query("delete from platform_settings where key=any($1::text[])",[testCategories.map(id=>'gallery_category_editorial:'+id)]);
+  await db.query('delete from taxonomy_aliases where category_id=any($1::uuid[])',[testCategories]);
+  await db.query('delete from taxonomy_categories where id=any($1::uuid[])',[testCategories]);
   await db.query('delete from gallery_monthly_quota where user_id=any($1::uuid[])', [people]);
   for (const row of ownedFiles) { const file = path.resolve(process.env.MEDIA_DIR!, row.storage_key);
     assert.ok(file.startsWith(path.resolve(process.env.MEDIA_DIR!) + '/gallery/')); await fs.unlink(file).catch(() => {}); }

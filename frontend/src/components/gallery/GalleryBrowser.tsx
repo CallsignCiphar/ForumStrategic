@@ -16,7 +16,7 @@ export function GalleryBrowser({feed,headingLevel='h3'}:{feed:GalleryFeed;headin
  useEffect(()=>{const sync=()=>setQuery(new URLSearchParams(window.location.search).get('q')||'');window.addEventListener('popstate',sync);return()=>window.removeEventListener('popstate',sync);},[]);
  useEffect(()=>{if(query===feed.filters.q)return;const timeout=setTimeout(()=>change({q:query||null}),300);return()=>clearTimeout(timeout);},[query,feed.filters.q,change]);
  const download=async(slug:string)=>{if(downloading)return;setDownloading(true);setError('');try{await downloadPhotograph(slug);}catch(error){setError(error instanceof Error?error.message:'Download unavailable.');}finally{setDownloading(false);}};
- const categories=[{slug:'',name:'All',count:feed.categories.reduce((sum,c)=>sum+c.count,0)},...feed.categories];
+ const categories=[{slug:'',name:'All',count:feed.allPhotoCount??feed.categories.reduce((sum,category)=>sum+category.count,0)},...feed.categories];
  const pageHref=(page:number)=>{const next=new URLSearchParams(params.toString());next.set('page',String(page));return pathname+'?'+next;};
  return <div aria-busy={pending}>
   <div className="flex flex-col gap-3 rounded-[22px] bg-white p-3 shadow-soft sm:p-4 lg:flex-row lg:items-center">

@@ -1,0 +1,26 @@
+{
+  "environment": "separate-loopback-QA",
+  "observedAt": "2026-12-01T20:52:50.109Z",
+  "passed": true,
+  "checks": 249,
+  "authority": "Actual HTTP endpoints, real ClamAV scans, real image variants and durable publication service",
+  "verified": [
+    "independent Gallery filter and intake in all four combinations, with existing public images/downloads and totals preserved",
+    "inactive lifecycle, retained preferences, reactivation, upload replay, stale taxonomy updates and staff permission boundaries",
+    "private original and cross-owner/anonymous denials",
+    "declarations, version checks and review separation",
+    "monthly quota race and idempotent upload",
+    "framed JPEG/WebP plus six thumbnails, GPS removal",
+    "published-only filtering, active Live/inactive queue filters and matching counts, homepage and media withdrawal",
+    "consent-aware deduplicated counters",
+    "soft deletion/restoration without silent publication",
+    "fresh-auth requirement on permanent removal",
+    "current approving permission recheck",
+    "archive and existing card fingerprints unchanged"
+  ],
+  "limits": [
+    "Source/native gallery screens, full password/TOTP hard-delete success, optimized builds, worker startup/health, CI and staging remain pending"
+  ],
+  "productionChanged": false,
+  "stagingChanged": false
+}

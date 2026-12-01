@@ -36,5 +36,5 @@ export const viewport: Viewport = { themeColor: "#04411F", width: "device-width"
 
 export default async function RootLayout({children}:{children:React.ReactNode}) {
   const incoming=await headers(),nonce=incoming.get('x-nonce')||'',configuration=await publicPlatformConfig(incoming).catch(()=>null);
-  return <html lang="en-GB" data-scroll-behavior="smooth" className={fontVariables}><body><SecurityNonce nonce={nonce}><NavigationHistory/><FeaturesProvider initial={{research:configuration?.modules?.research.enabled===true}}>{children}</FeaturesProvider></SecurityNonce></body></html>;
+  return <html lang="en-GB" id="top" data-scroll-behavior="smooth" className={fontVariables}><body><SecurityNonce nonce={nonce}><NavigationHistory/><FeaturesProvider initial={{research:configuration?.modules?.research.enabled===true}}>{children}</FeaturesProvider></SecurityNonce></body></html>;
 }

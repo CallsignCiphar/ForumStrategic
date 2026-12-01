@@ -3446,6 +3446,7 @@
       "frontend/src/components/home/CoveragePreview.tsx",
       "frontend/src/components/home/HeroArt.tsx",
       "frontend/src/components/home/HomeReports.tsx",
+      "frontend/src/components/home/HomeSocial.tsx",
       "frontend/src/components/home/TopicDesks.tsx",
       "frontend/src/components/info/AboutPage.tsx",
       "frontend/src/components/info/CustomCMSPage.tsx",
@@ -3850,6 +3851,7 @@
       "tests/editorial-fixture.mts",
       "tests/evidence-generation-cases.mjs",
       "tests/helpers/release-control-fixtures.mjs",
+      "tests/home-cms-publishing.mts",
       "tests/isolated-platform-target.mts",
       "tests/mfa-recovery-review.test.ts",
       "tests/modal-scroll-lock.test.ts",
@@ -3993,7 +3995,7 @@
       "tools/generate-email-template.mjs",
       "tools/november-evidence.mjs"
     ],
-    "sourceDigest": "4468f1595dd041fa24b4a6f09945ece95d6422499435aefcf74b58280243483a",
-    "reviewedDigest": "8aa7bbaf07502dc21e75947e7562d075bdaf50ef0290565d979d74f2bdc328fc"
+    "sourceDigest": "6cef9ca08c04c218bec82b3d5f6eb11bd430a62305b5eec70fc9b5277ce9f0bd",
+    "reviewedDigest": "2f225c59af82641cdf5accdc4f690c7325c6f8fe6b3a8c5be2580a5fdef178ff"
   }
 }

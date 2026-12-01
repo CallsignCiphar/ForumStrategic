@@ -35,7 +35,11 @@ export function PageCMS({initial,canPublish,permissions}:{initial:PageCMSData;ca
  const scale=Math.min(1,windowWidth/previewWidth),settings=isCMSSettingsPage(data.key);
  const status=data.deletedAt?'Deleted':data.isActive===false?'Inactive':data.hasDraft||data.template.custom&&!data.publishedAt?'Draft':'Published';
  const locked=busy||stale||!!data.deletedAt;
- const sections=data.template.sections.filter(section=>data.key!=='about'||['about-layout','homePreview','page-navigation'].includes(section.key));
+ // Home revisions retain the retired sections so an editor can still restore older documents.
+ const sections=data.template.sections.filter(section=>{
+  if(data.key==='about')return ['about-layout','homePreview','page-navigation'].includes(section.key);
+  return data.key!=='home'||section.key!=='process';
+ });
  const actions=<div className={settings?'cms-editor-actions cms-header-actions':'cms-page-editor-actions'} role="group" aria-label="Page actions">
    <button type="button" className={btn(settings?'secondary':'ghost','md',settings?'rounded-full':'rounded-full text-danger-700')} disabled={locked||!data.hasDraft} onClick={event=>ask('discard',event)}><Trash2 className="size-4" aria-hidden/>Discard draft</button>
    <button type="button" className={btn('secondary','md','rounded-full')} disabled={locked||changed||!data.hasDraft} onClick={openPreview}><Eye className="size-4" aria-hidden/>Preview draft</button>
@@ -60,6 +64,7 @@ export function PageCMS({initial,canPublish,permissions}:{initial:PageCMSData;ca
   return <fieldset disabled={locked} className={blocks?'cms-block-section':'cms-section'} key={section.key}>
    <legend className={blocks?'sr-only':undefined}>{section.label}{section.optional?' (optional)':''}</legend>
    {section.fields.map(field=>{
+    if(data.key==='home'&&(field.key==='mostReadTitle'||field.key==='showMostRead'))return null;
     const update=(value:FieldValue)=>setContent(current=>({...current,fields:{...current.fields,[field.key]:value}}));
     return field.aboutSections?<CMSBlocks key={field.key} value={content.fields[field.key] as Record<string,FieldValue>[]} onChange={update} media={data.media} canUpload={data.canUpload}
      about={{template:data.template,fields:content.fields,onChange:(key,value)=>setContent(current=>({...current,fields:{...current.fields,[key]:value}}))}}/>

@@ -1,10 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 
 export function BackToTop() {
+  const pathname = usePathname();
   const [show, setShow] = useState(false);
   useEffect(() => {
+    if (pathname === "/") return;
     let frame = 0;
     const footer = document.querySelector("[data-public-footer]");
     const footerRect = footer?.getBoundingClientRect();
@@ -28,7 +31,8 @@ export function BackToTop() {
       observer.disconnect(); window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll); cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [pathname]);
+  if (pathname === "/") return null;
   return (
     <button
       type="button"

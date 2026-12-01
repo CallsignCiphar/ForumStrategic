@@ -51,7 +51,6 @@
 .footer-col h2{font:600 14px/1.5 var(--sans);margin-bottom:12px;color:var(--paper)}
 .footer-col ul{list-style:none;padding:0}.footer-col a{display:inline-flex;align-items:center;min-height:32px;padding-block:5px;color:var(--paper);font-size:13px;line-height:1.5;text-decoration:none;overflow-wrap:anywhere}
 .footer-col a:hover{color:var(--paper);text-decoration:underline}
-.footer-social{padding-bottom:40px}.site-footer .social-links-footer{gap:20px}.social-links-footer a{font:400 14px/1.5 var(--sans);text-decoration:none}.social-links-footer a:hover{text-decoration:underline}
 .footer-bottom-inner{border-top:1px solid var(--green-600);display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:84px;font-size:12px}
 .footer-bottom a{color:var(--paper);display:inline-flex;align-items:center;min-height:44px}
 @media(min-width:768px) and (max-width:1023px){.footer-columns{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 24px}.footer-top{grid-template-columns:240px minmax(0,1fr);gap:24px 32px}.footer-top>.btn{grid-column:2;justify-self:start}}

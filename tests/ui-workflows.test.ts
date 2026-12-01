@@ -1,4 +1,5 @@
 import type { ArticleSummary, SearchOverlay } from "../backend/contracts/src/index.ts";
+import {completePageDocument,copyDocument} from '../packages/site-content/src/index';
 import { searchRows, searchResultsHref } from "../frontend/src/lib/source-search.ts";
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -264,4 +265,22 @@ test('the home edition does not repeat an archived headline already in the featu
     topic: {slug: 'history'}, provenance: {source: 'pakstrategic-archive'}} as ArticleSummary;
   const featured = {...story, slug: 'newer', publishedAt: '2024-05-30'};
   assert.deepEqual(homeComposition([story, featured], [], {home_hero_lead: [featured]}).justPublished, []);
+});
+
+test('homepage social action stays optional and preserves an editor’s legacy destination or label', () => {
+ const original=copyDocument('home');
+ assert.equal(original.fields.showSocialLink,false);
+ assert.equal(original.fields.socialTitle,'Follow Pakistan Strategic Forum');
+ const saved=structuredClone(original);
+ delete saved.fields.showSocialLink;
+ assert.equal(completePageDocument('home',saved).fields.showSocialLink,false);
+ for(const action of [{label:'Our official channels',href:'/contact?tab=social'},{label:'Meet PSF',href:'/contact'}]){
+  saved.fields.socialLink=action;
+  const restored=completePageDocument('home',saved);
+  assert.equal(restored.fields.showSocialLink,true);
+  assert.deepEqual(restored.fields.socialLink,action);
+ }
+ saved.fields.showSocialLink=false;
+ assert.equal(completePageDocument('home',saved).fields.showSocialLink,false);
+ assert.deepEqual(saved.fields.socialLink,{label:'Meet PSF',href:'/contact'});
 });

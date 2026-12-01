@@ -1,4 +1,6 @@
 import {legacyAboutLayout} from './about-layout';
+import type {LogoFrame} from './logo-frame';
+export * from './logo-frame';
 export * from './about-layout';
 import {customTemplate,MANAGED_TEMPLATES,managedTemplate,withPageNavigation} from './managed';
 export * from './managed';
@@ -7,7 +9,7 @@ import {researchGuidanceTemplate} from './research-guidance';
 import {ABOUT_TEMPLATE,institutionalTemplate} from './institutional';
 import {ADDITIONAL_PAGE_TEMPLATES} from './templates';
 import {POLICIES,type PolicyBlock} from './policies';
-export type ImageValue={mediaId:string;alt:string;mediaVersion?:number};
+export type ImageValue={mediaId:string;alt:string;mediaVersion?:number;frame?:LogoFrame};
 export type LinkValue={label:string;href:string};
 export type FieldValue=string|number|boolean|ImageValue|null|{[key:string]:FieldValue}|FieldValue[];
 export type ContentField={key:string;label:string;kind:'text'|'richtext'|'image'|'link'|'list'|'toggle'|'number'|'select'|'blocks';aboutSections?:boolean;imageKind?:'cms-flex';options?:{value:string;label:string}[];hint?:string;min?:number;max?:number;fields?:ContentField[];ratio?:number;minWidth?:number;minHeight?:number;exactWidth?:number;exactHeight?:number;mimes?:string[]};

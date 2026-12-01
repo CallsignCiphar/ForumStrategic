@@ -1,5 +1,5 @@
 import type { ArticleSummary, SearchOverlay } from "../backend/contracts/src/index.ts";
-import {completePageDocument,copyDocument} from '../packages/site-content/src/index';
+import {completePageDocument,copyDocument,logoPlacement} from '../packages/site-content/src/index';
 import { searchRows, searchResultsHref } from "../frontend/src/lib/source-search.ts";
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -283,4 +283,16 @@ test('homepage social action stays optional and preserves an editor’s legacy d
  saved.fields.showSocialLink=false;
  assert.equal(completePageDocument('home',saved).fields.showSocialLink,false);
  assert.deepEqual(saved.fields.socialLink,{label:'Meet PSF',href:'/contact'});
+});
+
+test('collaborator framing fits square, tall and wide art and pans an enlarged logo to either edge', () => {
+  for (const [w,h] of [[1600,481],[1080,1080],[300,1200],[1200,100],[480,160]]) {
+    const placed = logoPlacement(w,h);
+    const width = parseFloat(placed.width), height = parseFloat(placed.height);
+    assert.ok(width <= 100 && height <= 100);
+    assert.ok(Math.abs(3*width/height - w/h) < 1e-8);
+    assert.ok(Math.abs(parseFloat(placed.left)*2 + width - 100) < 1e-8);
+    assert.ok(Math.abs(parseFloat(placed.top)*2 + height - 100) < 1e-8);
+  }
+  assert.deepEqual(logoPlacement(480,160,{zoom:200,x:100,y:0}),{width:'200%',height:'200%',left:'-100%',top:'0%'});
 });

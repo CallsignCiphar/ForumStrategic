@@ -57,10 +57,48 @@ async function verifySocialPlacements(request: Request, web: string, token: stri
   }
 }
 
+async function verifyLogoPublishing(request:Request, web:string, token:string, reader:string, mediaId:string) {
+  const endpoint = '/admin/cms/pages/collaborators';
+  const reason = 'Verify reversible framing on a disposable collaborator logo.';
+  const original = await (await request(endpoint,200,token)).json();
+  const content = structuredClone(original.content);
+  const href = 'https://example.invalid/ci-partner';
+  const logo = {mediaId,alt:'Square partner logo',frame:{zoom:200,x:100,y:0}};
+  content.fields.items = [{name:'CI partner',href,visible:true,logo}];
+  const edit = {version:original.version,reason,content};
+  await request(endpoint,401,undefined,'PUT',edit);
+  await request(endpoint,403,reader,'PUT',edit);
+  const invalid = structuredClone(edit);
+  invalid.content.fields.items[0].logo.frame.zoom = 301;
+  await request(endpoint,400,token,'PUT',invalid);
+  const saved = await (await request(endpoint,200,token,'PUT',edit)).json();
+  assert.deepEqual((await (await request(endpoint,200,token)).json()).content.fields.items[0].logo.frame,logo.frame);
+  assert.ok(!(await (await request('/pages/collaborators',200)).json()).content.fields.items.some((r:{href:string})=>r.href===href));
+  const preview = await (await request(endpoint+'/preview',200,token,'POST',{version:saved.version})).json();
+  async function rendered(path:string,staff=false) {
+    const response = await fetch(new URL(path,web),{headers:staff?{Cookie:'__Host-psf_session='+token}:{},signal:AbortSignal.timeout(30000)});
+    assert.equal(response.status,200);
+    return parse(await response.text()).querySelector('a[href="'+href+'"] img')?.parentNode.getAttribute('style');
+  }
+  const draftStyle = await rendered(preview.url,true);
+  assert.match(draftStyle ?? '',/height:200%/);
+  assert.equal(await rendered('/'),undefined);
+  const published = await (await request(endpoint+'/publish',200,token,'POST',{version:saved.version,reason})).json();
+  assert.equal(await rendered('/'),draftStyle);
+  assert.deepEqual((await (await request('/pages/collaborators',200)).json()).content.fields.items[0].logo.frame,logo.frame);
+  delete content.fields.items[0].logo.frame;
+  const reset = await (await request(endpoint,200,token,'PUT',{version:published.version,content,reason})).json();
+  await request(endpoint+'/publish',200,token,'POST',{version:reset.version,reason});
+  const fullStyle = await rendered('/');
+  assert.match(fullStyle ?? '',/height:100%/);
+  assert.notEqual(fullStyle,draftStyle);
+}
+
 /** Run only with the fresh CI database. Exercise the editor API and the public Next.js renderer. */
-export async function verifyHomeCmsPublishing(request: Request, web: string, token: string) {
+export async function verifyHomeCmsPublishing(request: Request, web: string, token: string, reader: string, logoId: string) {
   assert.ok(['localhost', '127.0.0.1', 'www.localhost'].includes(new URL(web).hostname));
   await verifySocialPlacements(request,web,token);
+  await verifyLogoPublishing(request,web,token,reader,logoId);
   const marker = randomUUID().slice(0, 8);
   const links = {
     newsroomLink: { label: 'Newsroom ' + marker, href: '/newsroom?edition=' + marker },

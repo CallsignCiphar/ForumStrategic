@@ -29,7 +29,7 @@ export const IMAGE_RULES = {
   'cms-hero': {label:'Page hero image',formats:raster,maxBytes:8*mb,minimum:{width:1600,height:800},recommended:{width:2400,height:1200},ratio:[2,1],outputMax:2560},
   'cms-section': {label:'Page section image',formats:raster,maxBytes:5*mb,minimum:{width:800,height:600},recommended:{width:1600,height:1200},ratio:[4,3],outputMax:2560},
   'cms-flex': {label:'CMS section image',formats:raster,maxBytes:16*mb,minimum:{width:400,height:400},recommended:{width:2400,height:1200},outputMax:2560},
-  'collaborator-logo': {label:'Collaborator logo',formats:['svg','png'],maxBytes:2*mb,minimum:{width:480,height:160},recommended:{width:480,height:160},ratio:[3,1],outputMax:1440,vector:true},
+  'collaborator-logo': {label:'Collaborator logo',formats:['svg','png'],maxBytes:2*mb,minimum:{width:1,height:1},recommended:{width:480,height:160},outputMax:1440,vector:true},
   timeline: {label:'Timeline image',formats:raster,maxBytes:3*mb,minimum:{width:400,height:300},recommended:{width:800,height:600},ratio:[4,3],outputMax:2560},
   logo: {label:'Logo',formats:['svg','png'],maxBytes:500*1024,minimum:{width:512,height:1},recommended:{width:512},outputMax:2560,vector:true},
   favicon: {label:'Favicon',formats:['png'],maxBytes:500*1024,minimum:{width:512,height:512},recommended:{width:512,height:512},ratio:[1,1],outputMax:512},

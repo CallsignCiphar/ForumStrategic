@@ -1,7 +1,7 @@
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--hdr-h) + 24px)}
 html.menu-locked,html.search-open{overflow:hidden}
-body{margin:0;background:var(--canvas);color:var(--ink);font:400 16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{margin:0;background:var(--canvas);color:var(--ink);font:400 1rem/1.55 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 h1,h2,h3,h4,p,figure,ul,ol,dl,dd,blockquote{margin:0}
 :where(h1,h2,h3,h4,p,dd,figcaption){overflow-wrap:anywhere}
 :where(ul[role=list],ol[role=list]){list-style:none;padding:0}

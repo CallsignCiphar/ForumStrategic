@@ -61,7 +61,8 @@ try{
   assert.ok(!html.includes('\\\"land\\\":'), 'World geometry belongs in the cacheable map resource');
   checks+=4;
  }
- await verifyHomeCmsPublishing(request,'http://localhost:3011',superUser.token);checks++;
+ const {rows:[logo]}=await client.query("insert into media (storage_key,file_key,original_name,mime,bytes,width,height,sha256,alt) values ('ci/partner.svg','ci/partner.svg','partner.svg','image/svg+xml',120,400,400,$1,'Square partner logo') returning id",['0'.repeat(64)]);
+ await verifyHomeCmsPublishing(request,'http://localhost:3011',superUser.token,reader.token,logo.id);checks++;
  assert.equal((await (await request('/auth/me',200)).json()).user,null);checks++;
  for(const endpoint of ['/admin/users','/admin/roles','/admin/settings/operations','/admin/settings/email/delivery','/admin/inbox','/admin/activity-logs','/admin/ads/campaigns','/admin/overview/export?section=traffic']){
   await request(endpoint,401);await request(endpoint,403,reader.token);await request(endpoint,403,noMfa.token);

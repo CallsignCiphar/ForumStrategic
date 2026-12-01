@@ -4013,7 +4013,7 @@
       "tools/generate-email-template.mjs",
       "tools/november-evidence.mjs"
     ],
-    "sourceDigest": "77671a0d3e95836a23550cfc6adf2c170b59c8f587ca3d3deb13fabe90085163",
-    "reviewedDigest": "b36213c071343124e6565b42042f7f6ec49424470196ff5a6044a0cbe20edad8"
+    "sourceDigest": "8833c1c97556762f188ba04cf3241db5bdcea7c96090c8c2e7ec54595b2b194f",
+    "reviewedDigest": "f29235cc708cac1de7fa09b1a8ea0d85fb21d167762aed5fe2fa8e7e9610f7b5"
   }
 }

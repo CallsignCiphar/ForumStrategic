@@ -5,7 +5,7 @@ import {CoverageExplorerGlobe} from "./CoverageExplorerGlobe";
 import {Maximize,Minimize} from "lucide-react";
 import Link from "next/link";
 import {useCallback,useEffect,useMemo,useRef,useState,useTransition} from "react";
-import {useRouter} from "next/navigation";
+import {useRouter,useSearchParams} from "next/navigation";
 import type {CoverageData,CoverageFilters,CoverageItem,CoverageLocation,CoveragePoint,Paginated,Topic} from "@psf/contracts";
 import {coverageKinds,coverageQuery,coverageRegions,coverageRevision,globeStatusLabels,type GlobeLayers} from "@/lib/coverage";
 import {workspaceDate} from "@/lib/workspace";
@@ -24,6 +24,7 @@ export function CoverageExplorer({copy,data,items,recent,topics,countries,initia
  // Retain the explored camera and pause state across view changes. List-first visits stay lazy.
  const [globeVisited,setGlobeVisited]=useState(initialView!=="list");
  useEffect(()=>{if(view==="globe")setGlobeVisited(true);},[view]);
+ const searchParams=useSearchParams();
  const router=useRouter(),stage=useRef<HTMLDivElement>(null),resultHeading=useRef<HTMLHeadingElement>(null),contentHeading=useRef<HTMLHeadingElement>(null),applied=useRef<"map"|"content"|null>(null),latestQuery=useRef<URLSearchParams|null>(null),key=JSON.stringify(data.filters),query=useMemo(()=>coverageQuery(data.filters),[key]);
  useEffect(()=>{const media=matchMedia("(max-width:1023px)"),update=()=>{const filterFocused=document.activeElement instanceof Element&&!!document.activeElement.closest(".coverage-desktop-filters");setMobile(media.matches);if(!media.matches)setFiltersOpen(false);else if(filterFocused)requestAnimationFrame(()=>document.querySelector<HTMLElement>(".coverage-mobile-filter")?.focus({preventScroll:true}));};update();media.addEventListener("change",update);setCanFullscreen(!!document.fullscreenEnabled);const full=()=>setFullscreen(!!document.fullscreenElement);document.addEventListener("fullscreenchange",full);const pop=()=>{const q=new URLSearchParams(location.search);setSelected(q.get("loc")||"");setView(q.get("view")==="list"?"list":"globe");setSelectedStatus(q.get("status")||"");setLayers(parseLayers(q.has("layers")?q.get("layers")!:undefined));};window.addEventListener("popstate",pop);return()=>{media.removeEventListener("change",update);document.removeEventListener("fullscreenchange",full);window.removeEventListener("popstate",pop);};},[parseLayers]);
  useEffect(()=>{setHover(null);setSelected(initialLocation||"");},[key,initialLocation,items.page]);
@@ -48,7 +49,20 @@ export function CoverageExplorer({copy,data,items,recent,topics,countries,initia
  return <>
 
  <section className="container coverage-explorer" aria-label="Explore PSF coverage" aria-busy={pending}>
- <div className="coverage-explorer-toolbar"><button className="btn btn-outline coverage-mobile-filter" onClick={()=>setFiltersOpen(true)}>Filter coverage</button><div className="coverage-view-switch" role="group" aria-label="Coverage view">{["globe","list"].map(v=><button key={v} type="button" disabled={pending} aria-pressed={view===v} onClick={()=>{setView(v);setHover(null);updateUrl("view",v==="list"?v:"");}}>{v==="globe"?"Globe":"View as list"}</button>)}</div><button className="text-button coverage-refresh" type="button" disabled={pending||freshness.refreshing} onClick={freshness.refresh}>{freshness.refreshing?"Checking coverage…":"Refresh coverage"}</button>{pending&&<p role="status">Updating coverage…</p>}</div>
+ <div className="coverage-explorer-toolbar"><button className="btn btn-outline coverage-mobile-filter" onClick={()=>setFiltersOpen(true)}>Filter coverage</button><form className="coverage-view-switch" action="/global-watch#coverage-views" method="get" id="coverage-views" aria-label="Coverage view" onSubmit={event=>{
+   const button=(event.nativeEvent as SubmitEvent).submitter;
+   if(!(button instanceof HTMLButtonElement))return;
+   event.preventDefault();
+   const next=button.value==="list"?"list":"globe";
+   setView(next);setHover(null);updateUrl("view",next==="list"?"list":"");
+ }}>
+   {["range","types","topic","subtopic","region","country","from","to","page","layers","loc","status","cmsPreview"].map(field=>{
+     const value=searchParams.get(field);
+     return value===null?null:<input key={field} type="hidden" name={field} value={value}/>;
+   })}
+   <button type="submit" disabled={pending} aria-pressed={view==="globe"}>Globe</button>
+   <button type="submit" name="view" value="list" disabled={pending} aria-pressed={view==="list"}>View as list</button>
+ </form><button className="text-button coverage-refresh" type="button" disabled={pending||freshness.refreshing} onClick={freshness.refresh}>{freshness.refreshing?"Checking coverage…":"Refresh coverage"}</button>{pending&&<p role="status">Updating coverage…</p>}</div>
  {freshness.error&&<p className="coverage-refresh-error" role="status">Coverage could not refresh. Showing the last loaded results. Use Refresh coverage to try again.</p>}
  <div className="coverage-explorer-grid"><div className="coverage-desktop-filters">{!mobile&&<CoverageQuickFilters {...filterProps} onOpen={()=>setFiltersOpen(true)}/>}</div><div className="coverage-results">
  <h2 className="sr-only" ref={resultHeading} tabIndex={-1}>Coverage results: {data.totals.items}{" "}{data.totals.items===1?"item":"items"}</h2>

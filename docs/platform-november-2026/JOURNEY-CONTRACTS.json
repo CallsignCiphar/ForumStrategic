@@ -2911,6 +2911,7 @@
       "docs/platform-november-2026/SHARE-API-REGRESSION.json",
       "docs/platform-november-2026/SHARE-LINKS-VERIFICATION.json",
       "docs/platform-november-2026/SIGN-IN-CONTROL-GEOMETRY-QA.json",
+      "docs/platform-november-2026/SIGN-IN-SUBMIT-STATES-QA.json",
       "docs/platform-november-2026/SIGNUP-DATA-VERIFICATION.json",
       "docs/platform-november-2026/SIGNUP-PRODUCTION-GUARD-VERIFICATION.json",
       "docs/platform-november-2026/SIGNUP-UI-CONTRACT.md",
@@ -4016,7 +4017,7 @@
       "tools/generate-email-template.mjs",
       "tools/november-evidence.mjs"
     ],
-    "sourceDigest": "02caed08ad22f8dd1f805443956126975ca8144e269ad7521bea285ab13be7c1",
-    "reviewedDigest": "3457fa0ad9fd58cb22c1b4828e0f3d0314af45908bbfe5493c4ada2240aa6bc2"
+    "sourceDigest": "7e38e827b5f449acdfa4cb3d0409e30058896e523bdcd16e8114490853736a8e",
+    "reviewedDigest": "5d030f0836cca0550e457f6faa7594fd05bb29e92e77f68f67db6223c98523db"
   }
 }

@@ -79,6 +79,12 @@
         "sourceComparisonPairs": 70,
         "headingOriginsWithinOnePixel": 69
       },
+      "touchBreakpoints": {
+        "widths": [320, 768, 1024],
+        "verifiedViews": 57,
+        "horizontalOverflow": 0,
+        "writerArticleTable": "At 1024 px the document initially measured 1096 px. On the corrected optimized build it measures 1024 px; the 808 px table scrolls inside its 688 px region. The row actions dialog opened by touch and returned focus to its trigger after closing."
+      },
       "finalWebKit": {
         "widths": [
           375,

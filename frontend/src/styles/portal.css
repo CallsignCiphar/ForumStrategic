@@ -23,7 +23,7 @@
 .portal-source-tabs a:hover {color: var(--brand-800)}
 .portal-source-tabs a[aria-current=page] {background: var(--brand-800); color: white}
 .portal-source-tabs a span {font-size: .75rem; opacity: .8; font-variant-numeric: tabular-nums}
-.portal-source-table-wrap {overflow-x:auto}
+.portal-source-table-wrap {position:relative;overflow-x:auto}
 .portal-source-table {width:100%; text-align:left; font-size:.875rem; color:var(--ink-700)}
 .portal-source-table thead {background: var(--canvas); font-size:.8125rem; color:var(--ink-600)}
 .portal-source-table th,.portal-source-table td {padding:.75rem 1rem; border-bottom:1px solid var(--line); vertical-align:middle}

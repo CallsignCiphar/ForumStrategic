@@ -2,6 +2,10 @@
 
 Current visual acceptance: see [H44 source UI parity](docs/platform-november-2026/SOURCE-UI-PARITY.md). **Staging acceptance is pending.** The checks below record earlier scoped work.
 
+## Defence featured image · 1 December 2026
+
+PR70 staging recorded 2,558, 2,569 and 2,692 ms for the Defence page’s largest contentful paint. All three traces identified the same featured photograph. Chrome started that request at high priority alongside the 51 KB serif font and 5 KB header emblem. The candidate gives the photograph priority and lets the browser request the emblem and font as the layout needs them. A local production render read platform configuration six times and resolved the same taxonomy path three times. Identical calls during a single server render now reuse their promise. The proxy still reads current launch settings independently on each new request. A separate experiment embedding the photograph in the page increased mobile traffic under staging’s normal gzip settings and was discarded.
+
 ## Reading size, header icons and collaborator images · 1 December 2026
 
 At 1363 px, staging showed 22 px filled header social icons. The supplied design uses 16 px outlines. The size selector changed its selected button while the public heading stayed at 24 px. The replacement writes the document sizing attribute used by the supplied typography and retains the saved local preference. At 375, 768, 1363 and 1600 px the measured heading is 22.5, 24 and 27 px at the three settings. Dropdown arrows retain space at the largest setting. Across 13 viewports from 320 to 1920 px, including phone landscape, the header fits at all three settings. At 320 px with large text, the entire 49.5 px menu button is reachable.

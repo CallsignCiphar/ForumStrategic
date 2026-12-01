@@ -59,6 +59,42 @@
       "cms": 411,
       "portalOverview": 196,
       "submissionReceipts": 85
+    },
+    "browserRegression": {
+      "engines": [
+        "Chromium",
+        "WebKit"
+      ],
+      "reproducedBeforeFix": [
+        "WebKit regenerated dashboard, cards and advertising content when server and browser ICU rendered different Pakistan timestamp separators.",
+        "The streaming Invite user redirect interrupted requests in the Admin shell."
+      ],
+      "targetedAfterFix": {
+        "widths": [
+          375,
+          1440
+        ],
+        "webkitProtectedViews": 10,
+        "chromiumAdminInventory": 130,
+        "sourceComparisonPairs": 70,
+        "headingOriginsWithinOnePixel": 69
+      },
+      "finalWebKit": {
+        "widths": [
+          375,
+          1440
+        ],
+        "verifiedViews": 310,
+        "areas": {
+          "Admin": 130,
+          "CMS": 88,
+          "Portal": 92
+        },
+        "uncaughtBrowserErrors": 0,
+        "horizontalOverflow": 0,
+        "duplicates": "Eight CMS cases appear in both the built-in and prototype inventories.",
+        "evidence": "Original run and two canonical Activity logs repeats against the refreshed Chromium heading."
+      }
     }
   },
   "staging": {

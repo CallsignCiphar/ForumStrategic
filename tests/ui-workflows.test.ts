@@ -135,7 +135,7 @@ test('globe frames fit phone, compact preview, wide explorer and short fullscree
  assert.deepEqual(globeFrame({w:1014,h:698}).center,[507,349]);
 });
 
-import {formatDateRange} from '../frontend/src/lib/format';
+import {formatDateRange,formatPakistanDateTime,formatShortDate} from '../frontend/src/lib/format';
 test('analytics date ranges have deterministic text across ICU engines and calendar boundaries',()=>{
  assert.equal(formatDateRange('2026-10-01','2026-10-30'),'1 – 30 Oct 2026');
  assert.equal(formatDateRange('2026-09-30','2026-10-01'),'30 Sept – 1 Oct 2026');
@@ -295,4 +295,26 @@ test('collaborator framing fits square, tall and wide art and pans an enlarged l
     assert.ok(Math.abs(parseFloat(placed.top)*2 + height - 100) < 1e-8);
   }
   assert.deepEqual(logoPlacement(480,160,{zoom:200,x:100,y:0}),{width:'200%',height:'200%',left:'-100%',top:'0%'});
+});
+
+test('protected timestamps use the same date, punctuation and midnight across rendering engines',()=>{
+ const time='2026-12-01T19:04:09Z';
+ assert.equal(formatPakistanDateTime(time),'2 Dec 2026, 00:04');
+ assert.equal(formatShortDate('2026-08-31T20:04:00Z',true),'1 Sept');
+ assert.equal(formatShortDate('2026-12-31T20:04:00Z'),'1 Jan 2027');
+ assert.equal(formatPakistanDateTime(time,{seconds:true}),'02 Dec 2026, 00:04:09');
+ assert.equal(formatPakistanDateTime(time,{omitYear:true}),'2 Dec, 00:04');
+ assert.equal(formatPakistanDateTime(new Date('2026-08-31T20:22:00Z')),'1 Sept 2026, 01:22');
+});
+
+test('the invitation alias redirects before rendering the authenticated workspace',async()=>{
+ const {GET,HEAD}=await import('../frontend/src/app/admin/users/invite/route');
+ for(const method of [GET,HEAD]){
+  const response=method();
+  assert.equal(response.status,308);
+  assert.equal(response.headers.get('Location'),'/admin/users/new');
+  assert.match(response.headers.get('X-Robots-Tag')||'',/noindex/);
+  assert.match(response.headers.get('Cache-Control')||'',/no-store/);
+  assert.equal(await response.text(),'');
+ }
 });

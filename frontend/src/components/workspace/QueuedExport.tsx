@@ -1,11 +1,12 @@
 "use client";
+import {formatPakistanDateTime} from '@/lib/format';
 import {useEffect,useRef,useState} from 'react';
 import {Download,RefreshCw} from 'lucide-react';
 import {accountApi,AccountError} from '@/lib/auth-client';
 import {WorkspaceDialog} from './WorkspaceDialog';
 import './queued-export.css';
 type Job={id:string;kind:string;state:string;createdAt:string;readyAt:string|null;expiresAt:string|null;rowCount:number|null;fileBytes:number|null;error:string|null};
-const time=(value:string)=>new Intl.DateTimeFormat('en-GB',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Karachi'}).format(new Date(value))+' PKT';
+const time=(value:string)=>formatPakistanDateTime(value)+' PKT';
 export function QueuedExport({kind,query,selected=[],total,disabled=false}:{kind:'USERS'|'ACTIVITY_LOGS';query:string;selected?:string[];total?:number;disabled?:boolean}){
  const [open,setOpen]=useState(false),[scope,setScope]=useState<'all'|'selected'>('all'),[job,setJob]=useState<Job|null>(null),[recent,setRecent]=useState<Job[]>([]),[busy,setBusy]=useState(false),[error,setError]=useState(''),[notice,setNotice]=useState(''),[refresh,setRefresh]=useState(0),trigger=useRef<HTMLButtonElement>(null),feedback=useRef<HTMLParagraphElement>(null),requestId=useRef(''),pending=useRef<unknown>(null);
  useEffect(()=>{if(error)feedback.current?.focus();},[error]);

@@ -1,6 +1,7 @@
+import {formatShortDate} from '../../lib/format';
 import type {PortalReviewSummary} from '@psf/contracts';
 export function ReviewerSummary({data}:{data:PortalReviewSummary}){
- const date=(value:string)=>new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Karachi'}).format(new Date(value+'T12:00:00+05:00'));
+ const date=(value:string)=>formatShortDate(value+'T12:00:00+05:00');
  return <section className="reviewer-dashboard-summary" aria-labelledby="reviewer-summary-heading"><h2 id="reviewer-summary-heading">Your reviews</h2><dl>
   <div><dt>Assigned</dt><dd>{data.assigned.toLocaleString('en-GB')}<small>Available assignment history</small></dd></div>
   <div><dt>Pending</dt><dd>{data.pending.toLocaleString('en-GB')}<small>{data.invitations} invitations · {data.accepted} accepted</small></dd></div>

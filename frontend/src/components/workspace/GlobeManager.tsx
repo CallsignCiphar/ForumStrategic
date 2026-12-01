@@ -1,4 +1,5 @@
 "use client";
+import {formatShortDate} from '@/lib/format';
 import { AlarmClock, Plus } from "lucide-react";
 import { Note, Status } from "./WorkspaceKit";
 import { btn } from "@/components/ui";
@@ -13,7 +14,6 @@ import {accountApi,AccountError} from "@/lib/auth-client";
 import {coverageRegions,globeStatusOrder,globeStatusLabels} from "@/lib/coverage";
 import {workspaceDate} from "@/lib/workspace";
 import type {GeoLocation} from "./LocationPicker";
-const assessmentDate=new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"Asia/Karachi"});
 const day=(value:string|Date)=>new Date(new Date(value).getTime()+5*3600000).toISOString().slice(0,10);
 type Choice={entry?:GlobeAdminEntry;ending?:boolean};
 function StatusDialog({choice,countries,trigger,onClose,onSaved}:{choice:Choice;countries:GeoLocation[];trigger:HTMLElement|null;onClose:()=>void;onSaved:(text:string)=>void}){
@@ -43,7 +43,7 @@ export function GlobeStatusManager({data,countries,overdueOnly=false}:{data:Glob
  const severity=globeStatusOrder,trackedCountries=new Set(data.entries.filter(entry=>entry.state!=="ended").map(entry=>entry.country.id)).size;
  const entries=data.entries.filter(entry=>(state==="all"||state==="open"?state==="all"||entry.state!=="ended":entry.state===state)&&(!due||entry.reviewOverdue)&&(!country||entry.country.id===country)&&(!level||entry.status===level)&&(!region||entry.country.region===region)&&(!query.trim()||[entry.country.name,entry.regionName,entry.headline,entry.note].filter(Boolean).join(" ").toLocaleLowerCase().includes(query.trim().toLocaleLowerCase()))).toSorted((a,b)=>sort==="country"?a.country.name.localeCompare(b.country.name)||a.regionName.localeCompare(b.regionName):sort==="level"?severity[a.status]-severity[b.status]||a.country.name.localeCompare(b.country.name):Number(b.reviewOverdue)-Number(a.reviewOverdue)||a.reviewBy.localeCompare(b.reviewBy)||a.country.name.localeCompare(b.country.name));
  const open=(element:HTMLButtonElement,choice:Choice)=>{trigger.current=element;setChoice(choice);};
- const date=(value:string|null)=>value?assessmentDate.format(new Date(value)):"Not recorded";
+ const date=(value:string|null)=>value?formatShortDate(value):"Not recorded";
  return <><div className="globe-admin-heading"><div><h2>Tracked countries</h2><p>{trackedCountries} {trackedCountries===1?"country":"countries"} with an active or scheduled assessment. Changes refresh the public status layer.</p></div><button className={btn("primary","md","rounded-full")} disabled={pending} onClick={event=>open(event.currentTarget,{})}><Plus className="size-4" aria-hidden/>Track country</button></div>
  {message&&<p ref={notice} tabIndex={-1} role="status" className="auth-success coverage-health-success">{message}</p>}{data.reviewDue>0&&<div className="mb-5" role="status"><Note icon={AlarmClock} tone="violet" title={data.reviewDue+(data.reviewDue===1?" assessment is":" assessments are")+" past the review date"}>
   <button type="button" className="font-semibold underline" onClick={()=>{setState("open");setDue(true);}}>Show overdue assessments</button>

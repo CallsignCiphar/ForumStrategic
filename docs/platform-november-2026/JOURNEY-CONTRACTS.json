@@ -3254,7 +3254,7 @@
       "frontend/src/app/admin/taxonomy/[section]/page.tsx",
       "frontend/src/app/admin/taxonomy/page.tsx",
       "frontend/src/app/admin/users/[id]/page.tsx",
-      "frontend/src/app/admin/users/invite/page.tsx",
+      "frontend/src/app/admin/users/invite/route.ts",
       "frontend/src/app/admin/users/new/page.tsx",
       "frontend/src/app/admin/users/page.tsx",
       "frontend/src/app/admin/users/requests/[id]/page.tsx",
@@ -4013,7 +4013,7 @@
       "tools/generate-email-template.mjs",
       "tools/november-evidence.mjs"
     ],
-    "sourceDigest": "8833c1c97556762f188ba04cf3241db5bdcea7c96090c8c2e7ec54595b2b194f",
-    "reviewedDigest": "f29235cc708cac1de7fa09b1a8ea0d85fb21d167762aed5fe2fa8e7e9610f7b5"
+    "sourceDigest": "0d737fe5fc1b49fc833e42957e8201de6001c0b2a174480fd43feb3eb09ea4c1",
+    "reviewedDigest": "cb3fbdb1fbd831ffc68654eac53b82b237f562f420315511664eae6ae2532ab8"
   }
 }

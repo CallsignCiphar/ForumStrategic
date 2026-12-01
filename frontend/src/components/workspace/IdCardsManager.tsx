@@ -1,4 +1,5 @@
 "use client";
+import {formatPakistanDateTime} from '@/lib/format';
 import {TableSelection,TableRowSelect,TableSelectAll} from "@/components/workspace/TableSelection";
 import {TableViewControls} from './TableViewControls';
 import {TableFilters,TableViewFields} from './TableFilters';
@@ -13,7 +14,7 @@ import { PageHead, Status } from "./WorkspaceKit";
 import { btn } from "@/components/ui";
 
 type Filters={q:string;status:string;from:string;to:string;sort:string;pageSize:string};
-const time=(v:string|null)=>v?new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",hour12:false,timeZone:"Asia/Karachi"}).format(new Date(v))+" PKT":"Never";
+const time=(v:string|null)=>v?formatPakistanDateTime(v)+" PKT":"Never";
 export function IdCardsManager({initial,filters,canManage}:{initial:IdCards;filters:Filters;canManage:boolean}){
  const sp=useSearchParams(),viewQuery=sp.toString(),router=useRouter(),[data,setData]=useState(initial),[modal,setModal]=useState<{kind:"create"|"edit"|"status"|"share";card?:IdCard}|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState(""),[message,setMessage]=useState("");
  const [selectedId,setSelectedId]=useState<string|null>(initial.items[0]?.id||null);const selectedCard=data.items.find(c=>c.id===selectedId)||data.items[0];

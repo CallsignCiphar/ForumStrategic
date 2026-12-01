@@ -2,7 +2,17 @@
 
 Current visual acceptance: see [H44 source UI parity](docs/platform-november-2026/SOURCE-UI-PARITY.md). **Staging acceptance is pending.** The checks below record earlier scoped work.
 
-Latest checkpoint: **18 October2026 — rebuild incomplete, not release-ready**. See [the current QA report](docs/platform-v1/QA-2026-10-18.md) for fixes,21 suites/2,111 assertions, build results and the exact remaining gates. The dated17October evidence below remains historical, including superseded extension and layout issues.
+## Homepage social cards and footer · 1 December 2026
+
+At a 1363 px viewport, the team lead’s prototype shows four 292 × 143.5 px social cards in one row. Staging showed two 596 × 333 px directory cards per row. Its footer displayed the platform names as text.
+
+Compared the corrected website with the supplied prototype at 1363, 768 and 375 px. Both render four columns at 1363 px and two at the smaller widths. The desktop and tablet gaps measure 16 px and the phone gap measures 12 px. The footer restores the circular links and Top button above the copyright. Chrome keyboard checks covered all four profile links, Top and Cookie settings in the Legal group. The linked accounts and handles come from the published CMS configuration.
+
+Local browser comparisons, with the prototype on the left and the corrected website on the right, are saved in `output/playwright/social-parity/comparison-{1363,768,375}.png`. These captures cover the two reported components. The independent staging and platform-wide acceptance are tracked under H44.
+
+## Historical checkpoint
+
+The [18 October 2026 QA report](docs/platform-v1/QA-2026-10-18.md) records the earlier rebuild, 21 suites with 2,111 assertions and the release gates at that time.
 
 ## References and method
 

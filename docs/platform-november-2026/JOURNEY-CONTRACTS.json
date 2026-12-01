@@ -3446,6 +3446,7 @@
       "frontend/src/components/home/CoveragePreview.tsx",
       "frontend/src/components/home/HeroArt.tsx",
       "frontend/src/components/home/HomeReports.tsx",
+      "frontend/src/components/home/HomeSocial.tsx",
       "frontend/src/components/home/TopicDesks.tsx",
       "frontend/src/components/info/AboutPage.tsx",
       "frontend/src/components/info/CustomCMSPage.tsx",
@@ -3994,7 +3995,7 @@
       "tools/generate-email-template.mjs",
       "tools/november-evidence.mjs"
     ],
-    "sourceDigest": "629543f39022b8bef2d891b0719acf875921f2238ec13a8437144baf53b3e40a",
-    "reviewedDigest": "760d84826cc17e3ec0d3190baca3c22ef2cc977a5523784dcbd7ea3efe105992"
+    "sourceDigest": "6cef9ca08c04c218bec82b3d5f6eb11bd430a62305b5eec70fc9b5277ce9f0bd",
+    "reviewedDigest": "2f225c59af82641cdf5accdc4f690c7325c6f8fe6b3a8c5be2580a5fdef178ff"
   }
 }

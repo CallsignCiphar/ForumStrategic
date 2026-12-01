@@ -1881,6 +1881,11 @@ export const ADDITIONAL_PAGE_TEMPLATES:PageTemplate[]=[
             "min": 1
           },
           {
+            "key": "showSocialLink",
+            "label": "Show a link beside the social heading",
+            "kind": "toggle"
+          },
+          {
             "key": "socialLink",
             "label": "Social link",
             "kind": "link"
@@ -2020,11 +2025,12 @@ export const ADDITIONAL_PAGE_TEMPLATES:PageTemplate[]=[
         "videosTitle": "Videos",
         "videosLede": "",
         "videosLink": {
-          "label": "View all",
+          "label": "All videos",
           "href": "/videos"
         },
         "showSocial": true,
-        "socialTitle": "PSF on social",
+        "socialTitle": "Follow Pakistan Strategic Forum",
+        "showSocialLink": false,
         "socialLink": {
           "label": "Our official channels",
           "href": "/contact"
@@ -2442,8 +2448,8 @@ export const ADDITIONAL_PAGE_TEMPLATES:PageTemplate[]=[
             ]
           }
         ],
-        "copyright": "© 2019–{year} {siteName}. All rights reserved.",
-        "backToTop": "Back to top"
+        "copyright": "© 2019 to {year} {siteName}. All rights reserved.",
+        "backToTop": "Top"
       }
     }
   },

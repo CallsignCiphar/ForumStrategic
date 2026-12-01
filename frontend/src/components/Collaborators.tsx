@@ -1,2 +1,29 @@
-import Link from 'next/link';import {publishedCollaborators} from '@/lib/cms-public';import {StaticImage} from './StaticImage';
-export async function Collaborators({title}:{title?:string}){const data=await publishedCollaborators();if(!data?.items.length)return null;return <section className="container-site mt-14 sm:mt-20" aria-label={title||data.title}><h2 className="font-serif text-[28px] sm:text-4xl font-semibold text-ink-900">{title||data.title}</h2><ul role="list" className="mt-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">{data.items.map((item,index)=><li key={item.href+':'+index}><Link href={item.href} className="card card-hover p-6 min-h-36 flex flex-col items-center justify-center gap-4 text-center font-semibold text-ink-900"><StaticImage src={item.asset.url} alt="" width={480} height={160} sizes="(max-width:639px) 80vw, 240px" className="w-full max-w-60 aspect-[3/1] object-contain" unoptimized={item.asset.url.endsWith('.svg')}/><span>{item.name}</span></Link></li>)}</ul></section>;}
+import {publishedCollaborators} from '@/lib/cms-public';
+import {StaticImage} from './StaticImage';
+
+export async function Collaborators({title, eyebrow}: {title?: string; eyebrow?: string}) {
+  const data = await publishedCollaborators();
+  if (!data?.items.length) return null;
+  const heading = title || data.title;
+
+  return (
+    <section className="container-site mt-14 sm:mt-20" aria-label={heading}>
+      <div className="mb-6">
+        {eyebrow && <p className="eyebrow text-brand-600">{eyebrow}</p>}
+        <h2 className="mt-2 font-serif text-[28px] sm:text-[34px] font-semibold">{heading}</h2>
+      </div>
+      <ul role="list" className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
+        {data.items.map((item, index) => (
+          <li key={item.href + ':' + index} className="min-w-0">
+            <a href={item.href} target="_blank" rel="noopener noreferrer" className="group card card-hover h-full p-4 flex flex-col items-center gap-3 text-center">
+              <span className="relative w-full aspect-[3/1]">
+                <StaticImage src={item.asset.url} fill alt="" sizes="(max-width:639px) 42vw, 200px" unoptimized={item.asset.url.split('?')[0].endsWith('.svg')} className="object-contain grayscale group-hover:grayscale-0 group-focus-visible:grayscale-0 transition"/>
+              </span>
+              <span className="text-[13px] font-semibold text-ink-700 group-hover:text-brand-800 leading-snug [overflow-wrap:anywhere]">{item.name}<span className="sr-only"> (opens in a new tab)</span></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}

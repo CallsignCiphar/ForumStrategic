@@ -49,6 +49,11 @@ export function pageMediaRefs(content:PageDocument):ImageValue[]{const refs=new 
 export function completePageDocument(key:string,stored:PageDocument|null|undefined):PageDocument{
  const defaults=copyDocument(key);if(!stored)return defaults;
  const fields={...defaults.fields,...stored.fields};
+ // Preserve an editor's existing custom action when reading a Home revision saved before the visibility switch.
+ if(key==='home'&&stored.fields.showSocialLink===undefined&&stored.fields.socialLink){
+  const savedLink=stored.fields.socialLink as LinkValue,defaultLink=defaults.fields.socialLink as LinkValue;
+  fields.showSocialLink=savedLink.href!==defaultLink.href||savedLink.label!==defaultLink.label;
+ }
  if(key==='about'&&stored.fields.aboutBlocks===undefined)fields.aboutBlocks=legacyAboutLayout();
  // Images added to an existing repeatable list are optional, including historical revisions.
  const complete=(f:ContentField,v:FieldValue):FieldValue=>f.kind==='list'&&Array.isArray(v)?v.map(row=>{const item={...(row as Record<string,FieldValue>)};for(const child of f.fields||[]){if(item[child.key]===undefined&&child.kind==='image')item[child.key]=null;else if(item[child.key]===undefined&&child.key==='visible')item[child.key]=true;else if(item[child.key]===undefined&&child.kind==='select')item[child.key]=child.options?.[0]?.value||'';else if(child.kind==='list')item[child.key]=complete(child,item[child.key]);}return item;}):v;

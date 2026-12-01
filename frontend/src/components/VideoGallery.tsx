@@ -42,11 +42,11 @@ function VideoDialog({video,trigger,onClose}:{video:PublicVideo;trigger:HTMLElem
   </div>
  </WorkspaceDialog>;
 }
-export function VideoCards({items}:{items:PublicVideo[]}){
+export function VideoCards({items,gridClassName="video-grid"}:{items:PublicVideo[];gridClassName?:string}){
  const [selected,setSelected]=useState<PublicVideo|null>(null),trigger=useRef<HTMLElement|null>(null);
  const open=(event:React.MouseEvent<HTMLButtonElement>,video:PublicVideo)=>{trigger.current=event.currentTarget;setSelected(video);};
  return <>
-  <div className="video-grid">{items.map(video=><article key={video.id} className="video-card" id={video.id}>
+  <div className={gridClassName}>{items.map(video=><article key={video.id} className="video-card" id={video.id}>
    <button type="button" className="video-card-trigger" aria-label={'Play '+video.title} onClick={event=>open(event,video)}>
     <VideoThumbnail video={video}/>
     <span className="video-card-title">{video.title}</span>

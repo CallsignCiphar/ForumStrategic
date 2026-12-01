@@ -1,8 +1,9 @@
+import {SocialGlyph} from '@/components/SocialLinks';
 import {sectionImage} from '@/lib/cms-public';
 import {Collaborators} from '@/components/Collaborators';
 import {headers} from "next/headers";
 import Link from "next/link";
-import {ArrowRight,CalendarDays,ChevronRight,ExternalLink,Globe,Shield,Landmark,BookOpen,PenLine,Camera,GraduationCap} from "lucide-react";
+import {ArrowRight,CalendarDays,ChevronRight,Globe,Shield,Landmark,BookOpen,PenLine,Camera,GraduationCap} from "lucide-react";
 import {publicPlatformConfig} from "@/lib/platform-config";
 import {sitePage,pageMetadata} from "@/lib/page-content";
 import {pageValues} from "@/lib/page-values";
@@ -12,10 +13,10 @@ import {formatShortDate} from "@/lib/format";
 import {ComingSoon} from "@/components/ComingSoon";
 import {PublicAd} from "@/components/PublicAd";
 import {VideoCards} from "@/components/VideoGallery";
-import {SocialFeed} from "@/components/SocialChannels";
+import {HomeSocial} from "@/components/home/HomeSocial";
 import {JsonLd} from "@/components/JsonLd";
 import {graph,homeSchema} from "@/lib/schema";
-import {ButtonLink,SectionHeader,Pill} from "@/components/ui";
+import {ButtonLink,SectionHeader,Pill,btn} from "@/components/ui";
 import {ArticleCard,ArticleRow,Byline,CardCover,FeatureCard,TopicCrumb} from "@/components/cards";
 import {HeroArt} from "@/components/home/HeroArt";
 import {AboutPreview} from "@/components/home/AboutPreview";
@@ -39,12 +40,11 @@ export default async function HomePage(){
  const latestLink=v.link("latestLink");
  const researchLink=v.link("researchLink");
  const videosLink=v.link("videosLink");
- const socialLink=v.link("socialLink");
  const writerLink=v.link("writerLink");
  const researchEnabled=configuration.modules?.research.enabled===true;
  const secondInvitation=researchEnabled
-  ? {Icon:GraduationCap,title:v.text("researcherTitle"),lede:v.text("researcherLede"),link:v.link("researcherLink")}
-  : {Icon:Camera,title:"Share your photographs",lede:"Contribute original photographs and share your perspective with PSF’s readers.",link:{href:"/join/photographer",label:"Apply as a photographer"}};
+  ? {Icon:GraduationCap,eyebrow:"Research",title:v.text("researcherTitle"),lede:v.text("researcherLede"),link:v.link("researcherLink")}
+  : {Icon:Camera,eyebrow:"Gallery",title:"Share your photographs",lede:"Publish your photographs of Pakistan's air, land and sea in the photographers' arena, credited to you.",link:{href:"/join/photographer",label:"Apply as a photographer"}};
  const used=[lead,...top,...latest].flatMap(item=>item?[homeStoryKey(item)]:[]),justPublished=feed.justPublished.filter(item=>!used.includes(homeStoryKey(item))),icons={defence:Shield,geopolitics:Globe,"national-affairs":Landmark,history:BookOpen};
  return <>
   <section className="sm:container-site sm:pt-5" aria-label={v.text("title")}><div className="relative overflow-hidden sm:rounded-[32px] bg-brand-900 text-white"><HeroArt/>
@@ -74,30 +74,33 @@ export default async function HomePage(){
   <section className="container-site mt-14 sm:mt-20"><SectionHeader eyebrow="Fresh from the desk" className="[overflow-wrap:anywhere]" title={v.text("latestTitle")} href={latestLink.href} linkLabel={latestLink.label} showLinkLabelOnMobile/><div className="grid lg:grid-cols-12 gap-6"><div className="lg:col-span-8 grid sm:grid-cols-2 gap-5 sm:gap-6">{latest.map(item=><ArticleCard key={item.slug} a={item}/>)}</div><aside className="lg:col-span-4 card p-5 sm:p-6"><h3 className="flex items-center gap-2 font-semibold text-ink-900"><CalendarDays className="size-4 text-brand-600" aria-hidden/>{v.text("recentTitle")}</h3><div className="mt-4 space-y-5">{justPublished.map(item=><ArticleRow key={item.slug} a={item}/>)}</div></aside></div></section>
   {v.flag("showCoverage")&&coverage?.config.settings.homeEnabled!==false&&<CoveragePreview backgroundImage={coverageBandImage} initialData={coverage} copy={Object.fromEntries(["coverageEyebrow","coverageTitle","coverageLede","coverageAction","coverageHint"].map(key=>[key,v.text(key)]))}/>}
   <HomeGallery data={gallery}/>
-  {v.flag("showDesks")&&<section className="container-site mt-14 sm:mt-20"><SectionHeader eyebrow="Explore" title="By topic" href="/topics"/><TopicDesks desks={feed.desks} exclude={used}/></section>}
+  {v.flag("showDesks")&&<section className="container-site mt-14 sm:mt-20"><SectionHeader eyebrow="Explore" title="By topic" href="/topics" linkLabel="All topics"/><TopicDesks desks={feed.desks} exclude={used}/></section>}
   {v.flag("showReports")&&<HomeReports reports={feed.reports} title={v.text("reportsTitle")} lede={v.text("reportsLede")} link={v.link("reportsLink")}/>}
   {researchEnabled&&v.flag("showResearch")&&<section className="container-site mt-14 sm:mt-20"><SectionHeader eyebrow="Peer-reviewed" className="[overflow-wrap:anywhere]" title={v.text("researchTitle")} href={researchLink.href} linkLabel={researchLink.label} showLinkLabelOnMobile/>{v.text("researchLede")&&<p className="text-ink-600 mb-6 [overflow-wrap:anywhere]">{v.text("researchLede")}</p>}{research.length>0?<div className="grid md:grid-cols-3 gap-6">{research.map(item=><ResearchCard key={item.slug} paper={item}/>)}</div>:<p className="text-ink-600">Research papers will appear here when published.</p>}</section>}
   <div className="container-site mt-14"><PublicAd slotKey="home_sponsor_carousel"/></div>
   {v.flag("showVideos")&&videos&&(videos.items.length>0||videos.channelUrl)&&<section className="container-site mt-14 sm:mt-20"><SectionHeader eyebrow="From our YouTube channel" className="[overflow-wrap:anywhere]" title={v.text("videosTitle")} href={videosLink.href} linkLabel={videosLink.label} showLinkLabelOnMobile>
     {v.text("videosLede")&&<p className="mt-2 text-ink-600">{v.text("videosLede")}</p>}
-   </SectionHeader>{videos.items.length>0?<VideoCards items={videos.items.slice(0,4)}/>:<div className="card flex flex-wrap items-center justify-between gap-4 p-5 sm:p-6"><p className="text-ink-700">Watch PSF’s explainers, interviews and discussions.</p><a className="btn btn-outline" href={videos.channelUrl!} target="_blank" rel="noopener noreferrer">Watch on YouTube<span className="sr-only"> (opens in a new tab)</span><ExternalLink size={16} aria-hidden /></a></div>}</section>}
-  <Collaborators/>
-  {v.flag("showSocial")&&social.channels.some(channel=>channel.directory||channel.postUrls.length>0)&&<section className="container-site mt-14 sm:mt-20"><SectionHeader eyebrow="Stay in touch" className="[overflow-wrap:anywhere]" title={v.text("socialTitle")} href={socialLink.href} linkLabel={socialLink.label} showLinkLabelOnMobile/><SocialFeed channels={social.channels}/></section>}
-  {v.flag("showContribute")&&<section className="container-site mt-14 sm:mt-20 mb-14 sm:mb-20" aria-label="Contribute to PSF">
-   <div className="grid md:grid-cols-2 gap-5">
-    <div className="min-w-0 [overflow-wrap:anywhere] rounded-3xl bg-brand-900 text-white p-7 sm:p-10 cms-write-band">
-     {writeBandImage&&<><img src={writeBandImage.url} width={writeBandImage.width} height={writeBandImage.height} alt="" className="cms-write-band-image" loading="lazy"/><div className="cms-write-band-shade"/></>}
-     <PenLine className="size-7 text-mint-300" aria-hidden/>
-     <h2 className="mt-5 font-serif text-3xl font-semibold">{v.text("writerTitle")}</h2>
-     <p className="mt-3 text-white/75">{v.text("writerLede")}</p>
-     <ButtonLink href={writerLink.href} variant="light" className="mt-6 max-w-full h-auto! min-h-11 py-2 rounded-full"><span className="min-w-0 whitespace-normal">{writerLink.label}</span><ArrowRight className="size-4 shrink-0" aria-hidden/></ButtonLink>
-    </div>
-    <div className="min-w-0 [overflow-wrap:anywhere] rounded-3xl bg-mint-100 text-brand-900 p-7 sm:p-10">
-     <secondInvitation.Icon className="size-7 text-brand-700" aria-hidden/>
-     <h2 className="mt-5 font-serif text-3xl font-semibold">{secondInvitation.title}</h2>
-     <p className="mt-3 text-ink-600">{secondInvitation.lede}</p>
-     <ButtonLink href={secondInvitation.link.href} className="mt-6 max-w-full h-auto! min-h-11 py-2 rounded-full"><span className="min-w-0 whitespace-normal">{secondInvitation.link.label}</span><ArrowRight className="size-4 shrink-0" aria-hidden/></ButtonLink>
-    </div>
+   </SectionHeader>
+   {videos.items.length>0&&<VideoCards items={videos.items.slice(0,4)} gridClassName="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"/>}
+   {videos.channelUrl&&<a className={btn("secondary","md","mt-6 rounded-full")} href={videos.channelUrl} target="_blank" rel="noopener noreferrer"><SocialGlyph platform="youtube" className="size-4"/>Subscribe on YouTube<span className="sr-only"> (opens in a new tab)</span></a>}
+  </section>}
+  <Collaborators eyebrow="Working together"/>
+  {v.flag("showSocial")&&<HomeSocial channels={social.channels} title={v.text("socialTitle")} link={v.flag("showSocialLink")?v.link("socialLink"):undefined}/>}
+  {v.flag("showContribute")&&<section className="container-site mt-14 sm:mt-20 grid md:grid-cols-2 gap-5" aria-label="Contribute to PSF">
+   <div className="cms-write-band min-w-0 [overflow-wrap:anywhere] rounded-3xl p-6 sm:p-8 bg-brand-800 text-white">
+    {writeBandImage&&<><img src={writeBandImage.url} width={writeBandImage.width} height={writeBandImage.height} alt="" className="cms-write-band-image" loading="lazy"/><div className="cms-write-band-shade"/></>}
+    <span className="size-12 rounded-2xl grid place-items-center bg-white/12 text-mint-300"><PenLine className="size-6" aria-hidden/></span>
+    <p className="mt-5 eyebrow text-mint-300">Contribute</p>
+    <h2 className="mt-2 font-serif text-[28px] font-semibold">{v.text("writerTitle")}</h2>
+    <p className="mt-2 max-w-md text-white/80">{v.text("writerLede")}</p>
+    <ButtonLink href={writerLink.href} variant="light" className="mt-6 max-w-full h-auto! min-h-11 py-2 rounded-full"><span className="min-w-0 whitespace-normal">{writerLink.label}</span><ArrowRight className="size-4 shrink-0" aria-hidden/></ButtonLink>
+   </div>
+   <div className="relative overflow-hidden min-w-0 [overflow-wrap:anywhere] rounded-3xl p-6 sm:p-8 bg-white shadow-soft">
+    <span className="size-12 rounded-2xl grid place-items-center bg-mint-100 text-brand-800"><secondInvitation.Icon className="size-6" aria-hidden/></span>
+    <p className="mt-5 eyebrow text-brand-600">{secondInvitation.eyebrow}</p>
+    <h2 className="mt-2 font-serif text-[28px] font-semibold">{secondInvitation.title}</h2>
+    <p className="mt-2 max-w-md text-ink-600">{secondInvitation.lede}</p>
+    <ButtonLink href={secondInvitation.link.href} className="mt-6 max-w-full h-auto! min-h-11 py-2 rounded-full"><span className="min-w-0 whitespace-normal">{secondInvitation.link.label}</span><ArrowRight className="size-4 shrink-0" aria-hidden/></ButtonLink>
    </div>
   </section>}
   <JsonLd data={graph(homeSchema(feed))}/>

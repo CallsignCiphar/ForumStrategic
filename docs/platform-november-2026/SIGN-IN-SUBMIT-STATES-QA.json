@@ -1,0 +1,123 @@
+{
+  "observedAt": "2026-12-01T22:13:54.775Z",
+  "route": "/sign-in",
+  "reference": {
+    "url": "https://psf-prototype.vercel.app/sign-in",
+    "pinnedUICommit": "16142e7c1fd1ea44b17cf99112544623d3ceaccc"
+  },
+  "before": {
+    "deployedStagingCommit": "35cce28b00d95ac1b918e4ec9a6ea28115099ac4",
+    "followupBase": "2f82c4cb88a12bb8f84ef79af33405175ec4b221"
+  },
+  "environment": "Optimized local production-mode frontend in Chromium with deviceScaleFactor 1. Each comparison was performed on an isolated, signed-out page. The inputs stayed empty. No credentials or form submissions were used.",
+  "comparison": "Raw, unmasked RGB pixels within the button bounds. The disabled appearance was checked against the actual locked prototype state; identical-coordinate normal forms were then disabled in both isolated browsers to compare pixels without compensating for the locked form’s alert and challenge. Whole-screen parity and actual account lockout are outside this control check.",
+  "comparedCssProperties": [
+    "borderRadius",
+    "color",
+    "backgroundColor",
+    "boxShadow",
+    "outlineColor",
+    "outlineOffset",
+    "outlineStyle",
+    "outlineWidth",
+    "opacity",
+    "paddingInline",
+    "gap",
+    "fontSize",
+    "fontWeight",
+    "lineHeight",
+    "pointerEvents",
+    "width",
+    "height"
+  ],
+  "results": [
+    {
+      "viewportWidth": 375,
+      "state": "initial",
+      "beforeRadius": "999px",
+      "sourceAndCompiledRadius": "20px",
+      "cssPropertiesMatched": 17,
+      "svgPlacementAndStyleMatched": true,
+      "labelBoundsAndTextMatched": true,
+      "comparedPixels": 15635,
+      "identicalPixels": 15635
+    },
+    {
+      "viewportWidth": 375,
+      "state": "hover",
+      "beforeRadius": "999px",
+      "sourceAndCompiledRadius": "20px",
+      "cssPropertiesMatched": 17,
+      "svgPlacementAndStyleMatched": true,
+      "labelBoundsAndTextMatched": true,
+      "comparedPixels": 15635,
+      "identicalPixels": 15635
+    },
+    {
+      "viewportWidth": 375,
+      "state": "focus",
+      "beforeRadius": "999px",
+      "sourceAndCompiledRadius": "8px",
+      "cssPropertiesMatched": 17,
+      "svgPlacementAndStyleMatched": true,
+      "labelBoundsAndTextMatched": true,
+      "comparedPixels": 15635,
+      "identicalPixels": 15635
+    },
+    {
+      "viewportWidth": 375,
+      "state": "disabled",
+      "beforeRadius": "999px",
+      "sourceAndCompiledRadius": "20px",
+      "cssPropertiesMatched": 17,
+      "svgPlacementAndStyleMatched": true,
+      "labelBoundsAndTextMatched": true,
+      "comparedPixels": 15635,
+      "identicalPixels": 15635
+    },
+    {
+      "viewportWidth": 1440,
+      "state": "initial",
+      "beforeRadius": "999px",
+      "sourceAndCompiledRadius": "20px",
+      "cssPropertiesMatched": 17,
+      "svgPlacementAndStyleMatched": true,
+      "labelBoundsAndTextMatched": true,
+      "comparedPixels": 17888,
+      "identicalPixels": 17888
+    },
+    {
+      "viewportWidth": 1440,
+      "state": "hover",
+      "beforeRadius": "999px",
+      "sourceAndCompiledRadius": "20px",
+      "cssPropertiesMatched": 17,
+      "svgPlacementAndStyleMatched": true,
+      "labelBoundsAndTextMatched": true,
+      "comparedPixels": 17888,
+      "identicalPixels": 17888
+    },
+    {
+      "viewportWidth": 1440,
+      "state": "focus",
+      "beforeRadius": "999px",
+      "sourceAndCompiledRadius": "8px",
+      "cssPropertiesMatched": 17,
+      "svgPlacementAndStyleMatched": true,
+      "labelBoundsAndTextMatched": true,
+      "comparedPixels": 17888,
+      "identicalPixels": 17888
+    },
+    {
+      "viewportWidth": 1440,
+      "state": "disabled",
+      "beforeRadius": "999px",
+      "sourceAndCompiledRadius": "20px",
+      "cssPropertiesMatched": 17,
+      "svgPlacementAndStyleMatched": true,
+      "labelBoundsAndTextMatched": true,
+      "comparedPixels": 17888,
+      "identicalPixels": 17888
+    }
+  ]
+}

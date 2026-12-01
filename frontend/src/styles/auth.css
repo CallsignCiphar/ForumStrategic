@@ -183,7 +183,10 @@ body:has(.auth-page){background:var(--ivory-50)}
 .source-credential-form .source-password-field .auth-password button:hover{color:var(--ink-900)}
 .source-credential-form .auth-options{gap:.75rem;font-size:15px}
 .source-credential-form .auth-options input{width:20px;height:20px}
-.source-credential-form>button[type=submit],.source-credential-form>button:not([type]){border-radius:999px}
+/* The ordinary sign-in button uses the supplied button and focus styles. */
+.source-credential-form:where(:not(.auth-sign-in), [data-mfa]) > button:is([type=submit], :not([type])) {
+  border-radius: 999px;
+}
 .source-credential-form .auth-forgot{font-weight:600;color:var(--brand-700);text-underline-offset:2px}
 .source-credential-form .auth-credentials>label,.source-credential-form .auth-credentials .auth-password-field>label{line-height:20px}
 .source-credential-form .auth-session .auth-options{flex-wrap:nowrap}

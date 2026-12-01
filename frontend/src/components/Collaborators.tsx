@@ -10,7 +10,7 @@ export async function Collaborators({title, eyebrow}: {title?: string; eyebrow?:
     <section className="container-site mt-14 sm:mt-20" aria-label={heading}>
       <div className="mb-6">
         {eyebrow && <p className="eyebrow text-brand-600">{eyebrow}</p>}
-        <h2 className="mt-2 font-serif text-[28px] sm:text-[34px] font-semibold">{heading}</h2>
+        <h2 className="mt-2 font-serif text-[28px] sm:text-[34px] font-semibold leading-normal">{heading}</h2>
       </div>
       <ul role="list" className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
         {data.items.map((item, index) => (

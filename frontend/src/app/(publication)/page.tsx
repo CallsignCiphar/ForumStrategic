@@ -78,7 +78,7 @@ export default async function HomePage(){
   {v.flag("showReports")&&<HomeReports reports={feed.reports} title={v.text("reportsTitle")} lede={v.text("reportsLede")} link={v.link("reportsLink")}/>}
   {researchEnabled&&v.flag("showResearch")&&<section className="container-site mt-14 sm:mt-20"><SectionHeader eyebrow="Peer-reviewed" className="[overflow-wrap:anywhere]" title={v.text("researchTitle")} href={researchLink.href} linkLabel={researchLink.label} showLinkLabelOnMobile/>{v.text("researchLede")&&<p className="text-ink-600 mb-6 [overflow-wrap:anywhere]">{v.text("researchLede")}</p>}{research.length>0?<div className="grid md:grid-cols-3 gap-6">{research.map(item=><ResearchCard key={item.slug} paper={item}/>)}</div>:<p className="text-ink-600">Research papers will appear here when published.</p>}</section>}
   <div className="container-site mt-14"><PublicAd slotKey="home_sponsor_carousel"/></div>
-  {v.flag("showVideos")&&videos&&(videos.items.length>0||videos.channelUrl)&&<section className="container-site mt-14 sm:mt-20"><SectionHeader eyebrow="From our YouTube channel" className="[overflow-wrap:anywhere]" title={v.text("videosTitle")} href={videosLink.href} linkLabel={videosLink.label} showLinkLabelOnMobile>
+  {v.flag("showVideos")&&videos&&(videos.items.length>0||videos.channelUrl)&&<section className="container-site mt-14 sm:mt-20"><SectionHeader eyebrow="From our YouTube channel" className="[overflow-wrap:anywhere]" title={v.text("videosTitle")} href={videosLink.href} linkLabel={videosLink.label} compactLink showLinkLabelOnMobile={videosLink.label !== "All videos"}>
     {v.text("videosLede")&&<p className="mt-2 text-ink-600">{v.text("videosLede")}</p>}
    </SectionHeader>
    {videos.items.length>0&&<VideoCards items={videos.items.slice(0,4)} gridClassName="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"/>}
@@ -86,7 +86,7 @@ export default async function HomePage(){
   </section>}
   <Collaborators eyebrow="Working together"/>
   {v.flag("showSocial")&&<HomeSocial channels={social.channels} title={v.text("socialTitle")} link={v.flag("showSocialLink")?v.link("socialLink"):undefined}/>}
-  {v.flag("showContribute")&&<section className="container-site mt-14 sm:mt-20 grid md:grid-cols-2 gap-5" aria-label="Contribute to PSF">
+  {v.flag("showContribute")&&<section className="container-site mt-14 sm:mt-20 grid md:grid-cols-2 gap-5 leading-normal" aria-label="Contribute to PSF">
    <div className="cms-write-band min-w-0 [overflow-wrap:anywhere] rounded-3xl p-6 sm:p-8 bg-brand-800 text-white">
     {writeBandImage&&<><img src={writeBandImage.url} width={writeBandImage.width} height={writeBandImage.height} alt="" className="cms-write-band-image" loading="lazy"/><div className="cms-write-band-shade"/></>}
     <span className="size-12 rounded-2xl grid place-items-center bg-white/12 text-mint-300"><PenLine className="size-6" aria-hidden/></span>

@@ -8,7 +8,9 @@ At a 1363 px viewport, the team lead’s prototype shows four 292 × 143.5 px so
 
 Compared the corrected website with the supplied prototype at 1363, 768 and 375 px. Both render four columns at 1363 px and two at the smaller widths. The desktop and tablet gaps measure 16 px and the phone gap measures 12 px. The footer restores the circular links and Top button above the copyright. Chrome keyboard checks covered all four profile links, Top and Cookie settings in the Legal group. The linked accounts and handles come from the published CMS configuration.
 
-Local browser comparisons, with the prototype on the left and the corrected website on the right, are saved in `output/playwright/social-parity/comparison-{1363,768,375}.png`. These captures cover the two reported components. The independent staging and platform-wide acceptance are tracked under H44.
+The same comparisons passed against deployed staging revision `6afb05a4` in 293 checks. Staging screenshots, with the supplied prototype on the left and the deployed website on the right, are saved in `output/playwright/social-parity/deployed/comparison-{1363,768,375}.png`. Contact still shows the configured descriptions and follow links. A separate WebKit check covered the local desktop and phone layouts. H44 tracks the wider platform audit.
+
+The adjacent writer and photographer invitations were compared with Research disabled on both pages. Both cards measured 322 px tall at 1363 px and 412 px at 768 px. At 375 px the writer and photographer cards measured 330 and 372 px respectively. The published collaborator list exercised the heading, with a separate fixture for the optional Research invitation and a custom Videos link. The Videos heading link uses the prototype’s 36 px pill and short phone label, with a 44 px clickable area. A custom 63-character CMS label remained visible at 320 px.
 
 ## Historical checkpoint
 

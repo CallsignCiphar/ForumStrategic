@@ -2354,6 +2354,7 @@
       "backend/src/server/application-information.ts",
       "backend/src/server/application-review.ts",
       "backend/src/server/archive-sync.ts",
+      "backend/src/server/archive-topic-cover.ts",
       "backend/src/server/audit.ts",
       "backend/src/server/background-jobs.ts",
       "backend/src/server/browser-notice.ts",
@@ -3417,6 +3418,7 @@
       "frontend/src/components/coverage/CoverageCountrySearch.tsx",
       "frontend/src/components/coverage/CoverageDrawer.tsx",
       "frontend/src/components/coverage/CoverageExplorer.tsx",
+      "frontend/src/components/coverage/CoverageExplorerGlobe.tsx",
       "frontend/src/components/coverage/CoverageFilters.tsx",
       "frontend/src/components/coverage/CoverageGlobe.tsx",
       "frontend/src/components/coverage/CoverageStatusDrawer.tsx",
@@ -3647,6 +3649,7 @@
       "frontend/src/lib/citations.ts",
       "frontend/src/lib/cms-public.ts",
       "frontend/src/lib/consent.ts",
+      "frontend/src/lib/coverage-poster.ts",
       "frontend/src/lib/coverage-preview.ts",
       "frontend/src/lib/coverage.ts",
       "frontend/src/lib/custom-page-availability.ts",
@@ -3832,6 +3835,7 @@
       "shared/security-headers.ts",
       "shared/share-links.ts",
       "shared/story.ts",
+      "shared/topic-cover.ts",
       "shared/user-directory-views.ts",
       "shared/workspace-access.ts",
       "shared/workspace-tables.ts",
@@ -3995,7 +3999,7 @@
       "tools/generate-email-template.mjs",
       "tools/november-evidence.mjs"
     ],
-    "sourceDigest": "6cef9ca08c04c218bec82b3d5f6eb11bd430a62305b5eec70fc9b5277ce9f0bd",
-    "reviewedDigest": "2f225c59af82641cdf5accdc4f690c7325c6f8fe6b3a8c5be2580a5fdef178ff"
+    "sourceDigest": "3513b46499a83231934b48164a356fe16ee57b76f24e22b191bae4d49201d304",
+    "reviewedDigest": "1b478849f50c45654c0353e20074ae52a2c764af5915c438d3e652ef5ae1ec83"
   }
 }

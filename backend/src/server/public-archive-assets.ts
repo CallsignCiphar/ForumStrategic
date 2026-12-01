@@ -26,7 +26,7 @@ export async function archiveAssetIsPublic(path:string){
  await ensureLive();
  const owners=allArticles().filter(article=>archiveAssetPaths(article).has(path));
  if(!owners.length)return false;
- const rows=await db.select({slug:schema.posts.slug,status:schema.posts.status,publishedAt:schema.posts.publishedAt,researchPublic:researchPublicSql()}).from(schema.posts).where(inArray(schema.posts.slug,owners.map(article=>article.slug)));
+ const rows=await db.select({slug:schema.posts.slug,status:schema.posts.status,active:schema.posts.active,publishedAt:schema.posts.publishedAt,researchPublic:researchPublicSql()}).from(schema.posts).where(inArray(schema.posts.slug,owners.map(article=>article.slug)));
  const bySlug=new Map(rows.map(row=>[row.slug,row]));
  return owners.some(article=>isCurrentPublicArticle(article,bySlug.get(article.slug)));
 }

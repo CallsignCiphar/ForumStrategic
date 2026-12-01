@@ -52,7 +52,7 @@ export function Pill({ children, tone = "brand", className }: { children: ReactN
   return <span className={clsx("inline-flex items-center gap-1 h-6 px-2.5 rounded-full text-xs font-semibold whitespace-nowrap", tones[tone], className)}>{children}</span>;
 }
 
-export function SectionHeader({ eyebrow, title, href, linkLabel = "View all", showLinkLabelOnMobile = false, onDark, className, children, headingId }: { eyebrow?: string; title: string; href?: string; linkLabel?: string; showLinkLabelOnMobile?: boolean; onDark?: boolean; className?: string; children?: ReactNode; headingId?: string }) {
+export function SectionHeader({ eyebrow, title, href, linkLabel = "View all", showLinkLabelOnMobile = false, compactLink = false, onDark, className, children, headingId }: { eyebrow?: string; title: string; href?: string; linkLabel?: string; showLinkLabelOnMobile?: boolean; compactLink?: boolean; onDark?: boolean; className?: string; children?: ReactNode; headingId?: string }) {
   return (
     <div className={clsx("flex items-end justify-between gap-4 mb-6 sm:mb-8", className)}>
       <div className="min-w-0">
@@ -61,7 +61,8 @@ export function SectionHeader({ eyebrow, title, href, linkLabel = "View all", sh
         {children}
       </div>
       {href && (
-        <Link href={href} className={clsx("group shrink-0 inline-flex items-center gap-1.5 text-sm font-semibold rounded-full min-h-11 px-3.5 transition-colors",
+        <Link href={href} className={clsx("group shrink-0 inline-flex items-center gap-1.5 text-sm font-semibold rounded-full px-3.5 transition-colors",
+          compactLink ? "relative min-h-9 before:absolute before:inset-x-0 before:-inset-y-1" : "min-h-11",
           showLinkLabelOnMobile && "max-w-[45%] [overflow-wrap:anywhere]",
           onDark ? "text-white hover:bg-white/10" : "text-brand-800 hover:bg-brand-50")}>
           <span className={showLinkLabelOnMobile ? "min-w-0" : "hidden sm:inline"}>{linkLabel}</span>

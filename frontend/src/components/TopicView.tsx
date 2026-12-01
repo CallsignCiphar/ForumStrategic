@@ -93,7 +93,7 @@ export async function TopicView({topic, subSlug, query}: {topic: Topic; subSlug?
             <LayoutSwitch view={view} listHref={browseHref(href, {...values, view: "list"}, data.page)} gridHref={browseHref(href, values, data.page)} />
           </div>
           {!error && (data.items.length > 0 ? <TopicResults items={data.items} page={data.page} pageCount={data.pageCount} total={data.total}
-            view={view} hrefFor={page => browseHref(href, viewValues, page)} /> : <div className="mt-6 card p-10 text-center">
+            view={view} featuredImage={featured?.image?.url} hrefFor={page => browseHref(href, viewValues, page)} /> : <div className="mt-6 card p-10 text-center">
               <h3 className="font-semibold text-lg">{active ? "Nothing matches these filters" : "Publications will appear here"}</h3>
               <p className="mt-1 text-ink-500">{active ? "Clear a filter to see more." : "Explore reporting and analysis across PSF’s topics."}</p>
               <Link className="btn btn-outline mt-4" href={active ? browseHref(href, {}, 1) : "/topics"}>{active ? "Clear filters" : "Browse topics"}</Link>

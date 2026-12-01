@@ -9,9 +9,9 @@ import {formatShortDate} from "@/lib/format";
 const authorName=(a:Article)=>a.publicationAuthors?.map(p=>p.name).join(", ")||a.author.name;
 const initials=(name:string)=>name.trim().split(/\s+/).map(part=>part[0]).slice(0,2).join("");
 const artSeed=(slug:string)=>[...slug].reduce((sum,char)=>(sum*31+char.charCodeAt(0))>>>0,1)%10000;
-export function CardCover({a,className,sizes="(max-width:639px) 100vw, (max-width:1023px) 50vw, 640px",priority=false,fill=false,quality}:{a:Article;className?:string;sizes?:string;priority?:boolean;fill?:boolean;quality?:number}){
+export function CardCover({a,className,sizes="(max-width:639px) 100vw, (max-width:1023px) 50vw, 640px",priority=false,fill=false,quality,ImageComponent=StaticImage}:{a:Article;className?:string;sizes?:string;priority?:boolean;fill?:boolean;quality?:number;ImageComponent?:typeof StaticImage}){
  const image=a.image||a.publicationCover;
- return <div className={clsx("overflow-hidden",fill?"absolute inset-0":"relative",className)}>{image?<StaticImage src={image.url} alt={image.alt||""} fill sizes={sizes} priority={priority} quality={quality} className="object-cover"/>:<Cover seed={artSeed(a.slug)} className="absolute inset-0"/>}</div>;
+ return <div className={clsx("overflow-hidden",fill?"absolute inset-0":"relative",className)}>{image?<ImageComponent src={image.url} alt={image.alt||""} fill sizes={sizes} priority={priority} quality={quality} className="object-cover"/>:<Cover seed={artSeed(a.slug)} className="absolute inset-0"/>}</div>;
 }
 import { Avatar, Cover, Label, Pill } from "./ui";
 
@@ -55,10 +55,10 @@ export function FeatureCard({ a, className, size = "lg" }: { a: Article; classNa
 }
 
 /* Standard vertical card */
-export function ArticleCard({ a, className, showStandfirst = true,headingLevel:Heading="h3",sizes,quality }: { a: Article; className?: string; showStandfirst?: boolean;headingLevel?:"h2"|"h3";sizes?:string;quality?:number }) {
+export function ArticleCard({ a, className, showStandfirst = true,headingLevel:Heading="h3",sizes,quality,ImageComponent }: { a: Article; className?: string; showStandfirst?: boolean;headingLevel?:"h2"|"h3";sizes?:string;quality?:number;ImageComponent?:typeof StaticImage }) {
   return (
     <Link href={contentHref(a)} className={clsx("group card card-hover overflow-hidden flex flex-col", className)}>
-      <CardCover a={a} sizes={sizes} quality={quality} className="aspect-[16/10] transition-transform duration-500 group-hover:scale-[1.02]" />
+      <CardCover a={a} sizes={sizes} quality={quality} ImageComponent={ImageComponent} className="aspect-[16/10] transition-transform duration-500 group-hover:scale-[1.02]" />
       <div className="p-5 flex flex-col gap-2.5 flex-1">
         <TopicCrumb a={a} />
         <Heading className="font-serif text-[19px] sm:text-xl leading-snug font-semibold text-ink-900 group-hover:text-brand-700">{a.title}</Heading>

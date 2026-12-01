@@ -1,8 +1,12 @@
 import Link from "next/link";
+import {getImageProps,type ImageProps} from "next/image";
+import {preload} from "react-dom";
 import {Clock, LayoutGrid, List} from "lucide-react";
 import type {ArticleSummary, PublicBrowseItem} from "@psf/contracts";
 import {Cover, Label, Pill} from "@/components/ui";
 import {StaticImage} from "@/components/StaticImage";
+import {publicImageSource} from "../../../../shared/image-sources";
+import {topicCoverWidth} from "../../../../shared/topic-cover";
 import {Pagination} from "@/components/PageParts";
 import {ArticleCard} from "@/components/cards";
 import {ReportCard} from "@/components/ReportCard";
@@ -15,10 +19,25 @@ import {api} from "@/lib/api";
 const topicGridImageSizes = "(min-width: 1280px) 288px, (min-width: 1024px) calc((100vw - 110px) / 3), (min-width: 640px) calc((100vw - 68px) / 2), calc(100vw - 32px)";
 const topicImageQuality = 60;
 
+function TopicCoverImage(input: ImageProps) {
+  const {props} = getImageProps(input);
+  const src = typeof input.src === "string" ? input.src : "";
+  const path = publicImageSource(src)?.path;
+  // The archive can resize these candidates at the source, without a second HTTP image
+  // fetch through the website optimizer. Other images and sizes keep Next's normal URLs.
+  const srcSet = path?.startsWith("/media/posts/") && /\.jpe?g$/i.test(path)
+    ? props.srcSet?.replace(/\S+ (\d+)w(?=,|$)/g, (candidate, width: string) =>
+        topicCoverWidth(width) ? src + "?topic-width=" + width + " " + width + "w" : candidate)
+    : props.srcSet;
+  const priority = input.preload || input.priority;
+  if (priority) preload(props.src, {as:"image", imageSrcSet:srcSet, imageSizes:props.sizes, fetchPriority:"high"});
+  return <img {...props} srcSet={srcSet} fetchPriority={priority ? "high" : props.fetchPriority} />;
+}
+
 export function TopicFeature({article}: {article: ArticleSummary}) {
   return <section className="container-site mt-8 sm:mt-10" aria-label="Featured publication">
     <Link href={contentHref(article)} prefetch={false} className="group relative flex overflow-hidden rounded-3xl card-hover shadow-soft min-h-[380px] sm:min-h-[460px]">
-      {article.image ? <StaticImage src={article.image.url} alt="" fill quality={topicImageQuality}
+      {article.image ? <TopicCoverImage src={article.image.url} alt="" fill quality={topicImageQuality}
         sizes="(min-width: 1280px) 1216px, (min-width: 1024px) calc(100vw - 64px), (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)" preload
         className="object-cover transition-transform duration-500 group-hover:scale-[1.03]" /> :
         <Cover seed={72} dark className="absolute inset-0 transition-transform duration-500 group-hover:scale-[1.03]" />}
@@ -62,8 +81,8 @@ export async function TopicRanked({scope, title}: {scope: {topic: string; subtop
   </section>;
 }
 
-export function TopicResults({items, page, pageCount, total, view, hrefFor}: {
-  items: PublicBrowseItem[]; page: number; pageCount: number; total: number; view: "list" | "grid"; hrefFor: (page: number) => string;
+export function TopicResults({items, page, pageCount, total, view, hrefFor, featuredImage}: {
+  items: PublicBrowseItem[]; page: number; pageCount: number; total: number; view: "list" | "grid"; hrefFor: (page: number) => string; featuredImage?: string;
 }) {
   if (!items.length) return null;
   return <>
@@ -83,7 +102,8 @@ export function TopicResults({items, page, pageCount, total, view, hrefFor}: {
         }
         if (item.research) return <ResearchCard key={item.article.slug} paper={item.research} />;
         if (item.kind === "report") return <ReportCard key={item.article.slug} article={item.article} />;
-        return <ArticleCard key={item.article.slug} a={item.article} sizes={topicGridImageSizes} quality={topicImageQuality} />;
+        return <ArticleCard key={item.article.slug} a={item.article} sizes={topicGridImageSizes} quality={topicImageQuality}
+          ImageComponent={featuredImage && item.article.image?.url === featuredImage ? TopicCoverImage : undefined} />;
       })}
     </div> : <ul role="list" className="mt-6 card p-5 sm:p-6 space-y-6">
       {items.map(item => {

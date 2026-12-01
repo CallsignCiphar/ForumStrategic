@@ -1,14 +1,13 @@
 "use client";
 import {readerEvent} from "@/lib/reader-events";
 import {PublicAd} from "@/components/PublicAd";
-import dynamic from "next/dynamic";
+import {CoverageExplorerGlobe} from "./CoverageExplorerGlobe";
 import {Maximize,Minimize} from "lucide-react";
 import Link from "next/link";
 import {useCallback,useEffect,useMemo,useRef,useState,useTransition} from "react";
 import {useRouter} from "next/navigation";
 import type {CoverageData,CoverageFilters,CoverageItem,CoverageLocation,CoveragePoint,Paginated,Topic} from "@psf/contracts";
-import type {GlobeShapes} from "@/lib/world-map";
-import {coverageKinds,coveragePoster,coverageQuery,coverageRegions,coverageRevision,globeStatusLabels,type GlobeLayers} from "@/lib/coverage";
+import {coverageKinds,coverageQuery,coverageRegions,coverageRevision,globeStatusLabels,type GlobeLayers} from "@/lib/coverage";
 import {workspaceDate} from "@/lib/workspace";
 import {CoverageCountrySearch} from "./CoverageCountrySearch";
 import {CoverageFilterDialog,CoverageFilterForm,CoverageQuickFilters} from "./CoverageFilters";
@@ -17,17 +16,7 @@ import {CoverageTooltip} from "./CoverageTooltip";
 import {CoverageStatusDrawer} from "./CoverageStatusDrawer";
 import {CoverageCards} from "./CoverageCards";
 import {useCoverageRefresh} from "./useCoverageRefresh";
-function GlobeLoading(){
- return <div className="coverage-globe-fallback">
-  <picture>
-   <source {...coveragePoster}/>
-   <img src="/atlas/preview.svg" fetchPriority="high" decoding="async" alt="Static globe. Coverage is also available in the location list."/>
-  </picture>
-  <p role="status">Loading the interactive globe…</p>
- </div>;
-}
-const InteractiveGlobe=dynamic(()=>import("./CoverageGlobe").then(m=>m.CoverageGlobe),{ssr:false,loading:GlobeLoading});
-export function CoverageExplorer({copy,data,items,recent,topics,countries,shapes,initialLocation,initialView,initialStatus,initialLayers}: {copy?:Record<string,string>;data:CoverageData;items:Paginated<CoverageItem>;recent:CoverageItem[];topics:Topic[];countries:CoverageLocation[];shapes:GlobeShapes;initialLocation?:string;initialView?:string;initialStatus?:string;initialLayers?:string}){
+export function CoverageExplorer({copy,data,items,recent,topics,countries,initialPoster,initialLocation,initialView,initialStatus,initialLayers}: {copy?:Record<string,string>;data:CoverageData;items:Paginated<CoverageItem>;recent:CoverageItem[];topics:Topic[];countries:CoverageLocation[];initialPoster?:string;initialLocation?:string;initialView?:string;initialStatus?:string;initialLayers?:string}){
  const parseLayers=useCallback((raw?:string):GlobeLayers=>raw===undefined?{coverage:data.config.settings.coverageOn,status:!!initialStatus||data.config.settings.statusOn,borders:data.config.settings.bordersOn}:{coverage:raw.split(",").includes("coverage"),status:raw.split(",").includes("status"),borders:raw.split(",").includes("borders")},[data.config.settings.coverageOn,data.config.settings.statusOn,data.config.settings.bordersOn,initialStatus]);
  const [layers,setLayers]=useState(()=>parseLayers(initialLayers)),[selectedStatus,setSelectedStatus]=useState(initialStatus||"");
  const layerQuery=Object.entries(layers).filter(([,on])=>on).map(([key])=>key).join(",");
@@ -67,7 +56,7 @@ export function CoverageExplorer({copy,data,items,recent,topics,countries,shapes
  {selectedStatus&&!statusEntry&&<p className="coverage-filter-empty">This status entry is no longer active.</p>}
  {selected&&!point&&<p className="coverage-filter-empty">This location has no published items within the selected filters.</p>}
  <div className="coverage-world" ref={stage}>
- {(globeVisited||view==="globe")&&<div className="atlas-stage" hidden={view!=="globe"} inert={view!=="globe"}><CoverageCountrySearch points={data.points} statuses={layers.status?data.config.entries:[]} onSelect={select} onStatus={selectStatus}/><InteractiveGlobe data={data} shapes={shapes} countries={countries} selected={point?.id} layers={layers} selectedStatus={statusEntry?.id} onStatus={selectStatus} onSelect={select} onHover={setHover}/>{hover&&!point&&<CoverageTooltip point={hover}/>}{canFullscreen&&<button type="button" className="coverage-fullscreen" aria-label={fullscreen?"Exit fullscreen":"Fullscreen"} onClick={async()=>{setFullError("");try{if(document.fullscreenElement)await document.exitFullscreen();else await stage.current?.requestFullscreen();}catch{setFullError("Fullscreen is unavailable in this browser.");}}}>{fullscreen?<Minimize size={18} aria-hidden/>:<Maximize size={18} aria-hidden/>}<span className="coverage-fullscreen-label">{fullscreen?"Exit fullscreen":"Fullscreen"}</span></button>}</div>}{view==="list"&&<section className="coverage-table-wrap" aria-labelledby="coverage-table-title"><h2 id="coverage-table-title">Locations with published PSF coverage</h2><p className="coverage-table-hint" id="coverage-table-hint">Scroll horizontally to see all columns.</p><div className="coverage-table-scroll" tabIndex={0} role="region" aria-label="Coverage location table" aria-describedby="coverage-table-hint"><table className="coverage-table" aria-labelledby="coverage-table-title"><thead><tr><th>Location</th><th>Country</th><th>Items</th><th>Latest publication</th></tr></thead><tbody>{data.points.map(p=><tr key={p.id}><th scope="row"><button type="button" disabled={pending} data-coverage-location={p.id} onClick={()=>select(p.id)}>{p.name}</button></th><td>{p.countryName}</td><td>{p.count}</td><td><Link href={p.latest.href}>{p.latest.title}</Link><time dateTime={p.latest.publishedAt}>{workspaceDate(p.latest.publishedAt)}</time></td></tr>)}</tbody></table></div>{!data.points.length&&<p className="coverage-table-empty">No locations in this view.</p>}</section>}
+ {(globeVisited||view==="globe")&&<div className="atlas-stage" hidden={view!=="globe"} inert={view!=="globe"}><CoverageCountrySearch points={data.points} statuses={layers.status?data.config.entries:[]} onSelect={select} onStatus={selectStatus}/><CoverageExplorerGlobe data={data} initialPoster={initialPoster} countries={countries} selected={point?.id} layers={layers} selectedStatus={statusEntry?.id} onStatus={selectStatus} onSelect={select} onHover={setHover}/>{hover&&!point&&<CoverageTooltip point={hover}/>}{canFullscreen&&<button type="button" className="coverage-fullscreen" aria-label={fullscreen?"Exit fullscreen":"Fullscreen"} onClick={async()=>{setFullError("");try{if(document.fullscreenElement)await document.exitFullscreen();else await stage.current?.requestFullscreen();}catch{setFullError("Fullscreen is unavailable in this browser.");}}}>{fullscreen?<Minimize size={18} aria-hidden/>:<Maximize size={18} aria-hidden/>}<span className="coverage-fullscreen-label">{fullscreen?"Exit fullscreen":"Fullscreen"}</span></button>}</div>}{view==="list"&&<section className="coverage-table-wrap" aria-labelledby="coverage-table-title"><h2 id="coverage-table-title">Locations with published PSF coverage</h2><p className="coverage-table-hint" id="coverage-table-hint">Scroll horizontally to see all columns.</p><div className="coverage-table-scroll" tabIndex={0} role="region" aria-label="Coverage location table" aria-describedby="coverage-table-hint"><table className="coverage-table" aria-labelledby="coverage-table-title"><thead><tr><th>Location</th><th>Country</th><th>Items</th><th>Latest publication</th></tr></thead><tbody>{data.points.map(p=><tr key={p.id}><th scope="row"><button type="button" disabled={pending} data-coverage-location={p.id} onClick={()=>select(p.id)}>{p.name}</button></th><td>{p.countryName}</td><td>{p.count}</td><td><Link href={p.latest.href}>{p.latest.title}</Link><time dateTime={p.latest.publishedAt}>{workspaceDate(p.latest.publishedAt)}</time></td></tr>)}</tbody></table></div>{!data.points.length&&<p className="coverage-table-empty">No locations in this view.</p>}</section>}
  {!mobile&&!point&&!statusEntry&&<aside className="coverage-location-empty" aria-label="Location details"><div><h2>Select a country</h2><p>Choose a coverage marker or search for a country to see its published work. Editorial status details are available from the status layer.</p></div></aside>}
  {point&&<CoverageDrawer key={point.id+key} revision={revision} point={point} filters={data.filters} mobile={mobile} statuses={data.config.entries.filter(e=>e.country.countryCode===point.countryCode)} onClose={close} onCountry={code=>{const q=new URLSearchParams(query);q.set("country",code);apply(q,"#coverage-content");}}/>}
  {statusEntry&&<CoverageStatusDrawer entry={statusEntry} related={data.config.entries.filter(e=>e.country.id===statusEntry.country.id&&e.id!==statusEntry.id)} mobile={mobile} onClose={closeStatus} onSelect={selectStatus} onCountry={code=>{const q=new URLSearchParams(query);q.set("country",code);apply(q,"#coverage-content");}}/>}

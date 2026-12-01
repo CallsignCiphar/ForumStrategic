@@ -6,6 +6,7 @@ export const serif = localFont({
   weight: "200 900",
   variable: "--font-psf-serif",
   display: "swap",
+  preload: false,
 });
 export const sans = localFont({
   src: "../../public/brand/fonts/inter-latin-variable-c940764593d0.woff2",

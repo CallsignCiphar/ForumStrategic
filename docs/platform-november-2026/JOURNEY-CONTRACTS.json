@@ -4001,7 +4001,7 @@
       "tools/generate-email-template.mjs",
       "tools/november-evidence.mjs"
     ],
-    "sourceDigest": "c73804835f8adf4c540b97d1b2f90ed640e79b67d05459c8c4c90a1b808cfea1",
-    "reviewedDigest": "08a55be311a445e0045a6859d3d7c6cd2fee9e3c757d28a04fb7ad1e21f2719f"
+    "sourceDigest": "543a1a558a699783643bf9547f3611ce058f795628ba7b378420f34bf448acce",
+    "reviewedDigest": "8435407ecdb4d3e5dbf5f659c60962c4411ecefa4b536794aa513631b65018c4"
   }
 }

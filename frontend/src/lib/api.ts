@@ -1,5 +1,6 @@
 import type { FormOptions,PublicSearchFeed, PublicBrowseFeed, TaxonomyPublic, TaxonomyResolution, CoverageData, CoverageItem, CoverageLocation, ArticleDetail, ArticleSummary, HomeFeed, NewsroomPost, NewsroomFeed, ResearchSummary, Paginated, Topic } from "@psf/contracts";
 import {archiveLookupSlugs} from '../../../shared/archive-permalinks';
+import {cache} from 'react';
 
 const API = (process.env.API_URL || "http://localhost:4000").replace(/\/+$/, "");
 
@@ -66,7 +67,7 @@ export const api = {
   featured: (slots:string[]) => get<{slots:Record<string,ArticleSummary[]>;generatedAt:string}>("/v1/featured?"+new URLSearchParams({slots:slots.join(",")}),0,["featured","articles"]),
   home: () => get<HomeFeed>("/v1/home", 0, ["home","featured","articles"]),
   taxonomy:()=>get<TaxonomyPublic>("/v1/taxonomy",600,["topics","taxonomy"]),
-  taxonomyResolve:(path:string)=>get<TaxonomyResolution>("/v1/taxonomy/resolve?"+new URLSearchParams({path}),0),
+  taxonomyResolve:cache((path:string)=>get<TaxonomyResolution>("/v1/taxonomy/resolve?"+new URLSearchParams({path}),0)),
   topics: () => get<{ items: Topic[] }>("/v1/topics", 600, ["topics"]).then((r) => r.items),
   articles: (q: Record<string, string | number> = {}) =>
     get<Paginated<ArticleSummary>>(`/v1/articles?${new URLSearchParams(Object.entries(q).map(([k, v]) => [k, String(v)]))}`, 0, ["articles"]),

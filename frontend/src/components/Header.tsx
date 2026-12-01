@@ -159,14 +159,14 @@ export function Header({ logo,logoSrcSet,copy,nav, home = "/", date,siteName="Pa
         scrolled ? "shadow-soft" : "shadow-[0_1px_0_var(--color-line)]", hidden && !mobile && !open && "-translate-y-full")}
       onFocusCapture={() => setHidden(false)}>
       <div className={clsx("container-site flex items-center gap-4 transition-[height] duration-300", scrolled ? "h-14 lg:h-16" : "h-16 lg:h-[76px]")}>
-        <Link href={home} aria-label={siteName+", home"} className="flex items-center gap-3 shrink-0 min-w-0">
+        <Link href={home} aria-label={siteName+", home"} className="flex min-w-0 items-center gap-3">
           <img src={logo||"/brand/psf-emblem-300.png"} srcSet={logoSrcSet} alt="" width={52} height={52} fetchPriority="high" sizes="52px"
             className={clsx("object-contain transition-all duration-300 shrink-0", scrolled ? "size-9 2xl:size-10" : "size-11 2xl:size-[52px]")} />
           <span className="font-serif font-semibold text-ink-900 leading-[1.05] text-[17px] 2xl:text-[19px] max-w-[min(54vw,224px)] [overflow-wrap:anywhere]">
             {brandNames ? <>Pakistan<br className="sm:hidden xl:inline 2xl:hidden" /> Strategic Forum</> : siteName}
           </span>
         </Link>
-        <nav className="hidden xl:flex items-center gap-0 2xl:gap-0.5 mx-auto" aria-label="Primary" onPointerLeave={event => {
+        <nav className="hidden xl:flex shrink-0 items-center gap-0 2xl:gap-0.5 mx-auto" aria-label="Primary" onPointerLeave={event => {
           if (mouse(event)) scheduleClose();
         }}>
           {nav.map(group => {
@@ -177,12 +177,12 @@ export function Header({ logo,logoSrcSet,copy,nav, home = "/", date,siteName="Pa
                   className={clsx("h-10 inline-flex items-center text-[14.5px] 2xl:text-[15px] font-medium whitespace-nowrap", group.children ? "pl-2.5 2xl:pl-3 pr-0.5" : "px-2.5 2xl:px-3")}>
                   {group.label}
                 </Link>
-                {group.children && <button type="button" className="h-10 pr-2 2xl:pr-2.5 pl-0.5 grid place-items-center" aria-label={group.label+" menu"}
+                {group.children && <button type="button" className="h-10 min-w-[24px] shrink-0 pr-2 2xl:pr-2.5 pl-0.5 grid place-items-center" aria-label={group.label+" menu"}
                   aria-expanded={expanded} aria-controls={expanded ? "psf-navigation" : undefined} onClick={event => {
                     triggerRef.current = event.currentTarget;
                     expanded ? close() : show(group.label);
                   }} onKeyDown={event => openKeyboardMenu(event, group)}>
-                  <ChevronDown className={clsx("size-4 transition-transform", expanded && "rotate-180")} aria-hidden />
+                  <ChevronDown className={clsx("size-3.5 2xl:size-4 transition-transform", expanded && "rotate-180")} aria-hidden />
                 </button>}
                 {active && !expanded && <span aria-hidden className="absolute left-3 right-3 -bottom-1 h-0.5 rounded-full bg-brand-700" />}
               </div>
@@ -190,12 +190,12 @@ export function Header({ logo,logoSrcSet,copy,nav, home = "/", date,siteName="Pa
           })}
         </nav>
         <div className="ml-auto xl:ml-0 flex items-center gap-1.5 sm:gap-2 shrink-0">
-          <button ref={searchRef} type="button" className="inline-flex size-11 items-center justify-center rounded-full text-ink-700 hover:bg-brand-50 md:h-10 md:w-auto md:gap-2 md:pl-3 md:pr-2 md:bg-canvas md:ring-1 md:ring-line md:text-ink-500 md:hover:ring-brand-300 hover:text-brand-800 transition" aria-label="Search" title="Search (press / or Ctrl K)" onClick={()=>{close();setMobile(false);searchRef.current?.focus();openSearch();}}>
+          <button ref={searchRef} type="button" className="inline-flex size-11 max-md:min-h-[44px] max-md:min-w-[44px] items-center justify-center rounded-full text-ink-700 hover:bg-brand-50 md:h-10 md:w-auto md:gap-2 md:pl-3 md:pr-2 md:bg-canvas md:ring-1 md:ring-line md:text-ink-500 md:hover:ring-brand-300 hover:text-brand-800 transition" aria-label="Search" title="Search (press / or Ctrl K)" onClick={()=>{close();setMobile(false);searchRef.current?.focus();openSearch();}}>
             <Search className="size-5 md:size-[18px]" aria-hidden/><span className="hidden 2xl:inline text-sm">Search</span><kbd className="hidden 2xl:grid h-6 min-w-6 px-1.5 place-items-center rounded-md bg-white ring-1 ring-line text-[11px] font-semibold text-ink-500" aria-hidden>/</kbd>
           </button>
           <Link href={me?destination('/portal'):login} className="hidden sm:inline-flex items-center h-10 px-3 rounded-full font-medium text-[15px] text-brand-800 hover:bg-brand-50">{me?copy?.dashboardLabel||'My portal':copy?.signInLabel||'Sign in'}</Link>
           {copy?.writeAvailable!==false&&<Link href={copy?.writeHref||destination('/join')} className={btn("primary", "sm", "hidden sm:inline-flex h-10 px-4 rounded-full")}>{copy?.writeLabel||'Write for us'}</Link>}
-          <button ref={toggleRef} type="button" className="xl:hidden size-11 grid place-items-center rounded-full text-ink-900 hover:bg-brand-50" aria-label="Open menu" aria-expanded={mobile} aria-controls="mobile-menu" onClick={()=>{close();setMobileGroup(nav.find(group=>pathOf(group.href)==="/topics")?.label??null);setMobile(true);}}><Menu className="size-6" aria-hidden/></button>
+          <button ref={toggleRef} type="button" className="xl:hidden size-11 min-h-[44px] min-w-[44px] grid place-items-center rounded-full text-ink-900 hover:bg-brand-50" aria-label="Open menu" aria-expanded={mobile} aria-controls="mobile-menu" onClick={()=>{close();setMobileGroup(nav.find(group=>pathOf(group.href)==="/topics")?.label??null);setMobile(true);}}><Menu className="size-6" aria-hidden/></button>
         </div>
       </div>
       {current&&<div id="psf-navigation" role="region" aria-label={current.label+" menu"}
@@ -238,7 +238,7 @@ export function Header({ logo,logoSrcSet,copy,nav, home = "/", date,siteName="Pa
       {mobile&&<div id="mobile-menu" ref={menuRef} className="fixed inset-0 z-50 xl:hidden" role="dialog" aria-modal="true" aria-label="Menu">
         <div className="absolute inset-0 bg-ink-900/50 animate-fade-in" aria-hidden onClick={closeMobile}/>
         <div className="absolute inset-y-0 right-0 w-full max-w-[420px] bg-white flex flex-col shadow-pop animate-fade-in">
-          <div className="h-16 px-4 flex items-center justify-between gap-3 border-b border-line shrink-0"><Link href={home} className="flex items-center gap-2.5 min-w-0 text-ink-900"><img src={logo||'/brand/psf-emblem-300.png'} alt="" width={40} height={40} className="size-10 shrink-0"/><span className="font-serif leading-tight font-semibold min-w-0 max-w-52 [overflow-wrap:anywhere]">{siteName}</span></Link><button type="button" onClick={closeMobile} aria-label="Close menu" className="size-11 shrink-0 grid place-items-center rounded-full hover:bg-brand-50"><X className="size-6" aria-hidden/></button></div>
+          <div className="h-16 px-4 flex items-center justify-between gap-3 border-b border-line shrink-0"><Link href={home} className="flex items-center gap-2.5 min-w-0 text-ink-900"><img src={logo||'/brand/psf-emblem-300.png'} alt="" width={40} height={40} className="size-10 shrink-0"/><span className="font-serif leading-tight font-semibold min-w-0 max-w-52 [overflow-wrap:anywhere]">{siteName}</span></Link><button type="button" onClick={closeMobile} aria-label="Close menu" className="size-11 min-h-[44px] min-w-[44px] shrink-0 grid place-items-center rounded-full hover:bg-brand-50"><X className="size-6" aria-hidden/></button></div>
           <nav className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-4 py-4" aria-label="Mobile main" onClick={e=>{if((e.target as HTMLElement).closest('a'))setMobile(false);}}>
             <button type="button" data-nav-search className="w-full flex items-center gap-3 min-h-12 px-4 rounded-xl bg-canvas ring-1 ring-line text-ink-500 mb-4 text-left" onClick={() => {
               setMobile(false);

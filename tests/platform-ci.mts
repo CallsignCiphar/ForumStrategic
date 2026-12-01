@@ -52,16 +52,22 @@ try{
  const rendered=await verifyPublicPageRendering('http://127.0.0.1:4110','http://localhost:3011',{removedSlug});assert.ok(rendered.passed);checks+=rendered.pages;console.log(JSON.stringify({publicTemplates:rendered.pages,documentBodyChecks:rendered.documentBodyChecks,failureAndDeniedRoutes:rendered.failureStates.length,renderedPageErrors:0,noindex:true}));
 
  // Check the production renderer. List-first visitors must not download globe art.
- for(const view of ['', '?view=list']){
+ for(const view of ['', '?view=list', '?view=list&range=all&types=&layers=']){
   const response=await fetch('http://localhost:3011/global-watch'+view);
   assert.equal(response.status,200);
   const html=await response.text();
-  assert.ok(html.includes('Coverage view'));
+  const {parse}=createRequire(new URL('../frontend/package.json',import.meta.url))('next/dist/compiled/node-html-parser');
+  const switcher=parse(html).querySelector('form[aria-label="Coverage view"]');
+  assert.equal(switcher?.getAttribute('method')?.toLowerCase(),'get');
+  assert.equal(switcher.getAttribute('action').split('#')[0],'/global-watch');
+  assert.equal(switcher.querySelector('button[name="view"][value="list"]')?.getAttribute('aria-pressed'),String(view.includes('view=list')));
+  assert.deepEqual(switcher.querySelectorAll('input[type="hidden"]').map((i:{getAttribute:(key:string)=>string})=>[i.getAttribute('name'),i.getAttribute('value')]),[...new URLSearchParams(view)].filter(([key])=>key!=='view'));
   assert.equal(html.includes('data:image/avif;base64,'),view==='');
   assert.ok(!html.includes('\\\"land\\\":'), 'World geometry belongs in the cacheable map resource');
-  checks+=4;
+  checks+=7;
  }
- await verifyHomeCmsPublishing(request,'http://localhost:3011',superUser.token);checks++;
+ const {rows:[logo]}=await client.query("insert into media (storage_key,file_key,original_name,mime,bytes,width,height,sha256,alt) values ('ci/partner.svg','ci/partner.svg','partner.svg','image/svg+xml',120,400,400,$1,'Square partner logo') returning id",['0'.repeat(64)]);
+ await verifyHomeCmsPublishing(request,'http://localhost:3011',superUser.token,reader.token,logo.id);checks++;
  assert.equal((await (await request('/auth/me',200)).json()).user,null);checks++;
  for(const endpoint of ['/admin/users','/admin/roles','/admin/settings/operations','/admin/settings/email/delivery','/admin/inbox','/admin/activity-logs','/admin/ads/campaigns','/admin/overview/export?section=traffic']){
   await request(endpoint,401);await request(endpoint,403,reader.token);await request(endpoint,403,noMfa.token);

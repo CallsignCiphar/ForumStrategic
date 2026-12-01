@@ -83,6 +83,31 @@ html[data-text="sm"] {
 html[data-text="lg"] {
   font-size: 112.5%;
 }
+.header-social-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: .25rem;
+  min-width: 0;
+}
+.header-social-links a {
+  width: max(2.75rem, 44px);
+  height: max(2.75rem, 44px);
+  color: var(--color-ink-700);
+  background: var(--color-canvas);
+}
+.header-social-glyph { width: 1.25rem; height: 1.25rem; }
+[data-public-utility] .header-social-links a { color: inherit; background: transparent; }
+[data-public-utility] .header-social-links a:is(:hover, :focus-visible) { color: white; background: rgb(255 255 255 / .1); }
+[data-public-utility] .header-social-glyph { width: 1rem; height: 1rem; }
+@media (pointer: fine) {
+  [data-public-utility] .header-social-links a { width: 2rem; height: 2rem; }
+}
+@media (any-pointer: coarse) {
+  [data-public-utility] > .container-site { min-height: 44px; }
+  [data-public-utility] .header-social-links a { min-width: 44px; min-height: 44px; }
+}
 body {
   background: var(--color-canvas);
   color: var(--color-ink-900);

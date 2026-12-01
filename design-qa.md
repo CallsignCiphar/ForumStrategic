@@ -2,6 +2,12 @@
 
 Current visual acceptance: see [H44 source UI parity](docs/platform-november-2026/SOURCE-UI-PARITY.md). **Staging acceptance is pending.** The checks below record earlier scoped work.
 
+## Reading size, header icons and collaborator images · 1 December 2026
+
+At 1363 px, staging showed 22 px filled header social icons. The supplied design uses 16 px outlines. The size selector changed its selected button while the public heading stayed at 24 px. The replacement writes the document sizing attribute used by the supplied typography and retains the saved local preference. At 375, 768, 1363 and 1600 px the measured heading is 22.5, 24 and 27 px at the three settings. Dropdown arrows retain space at the largest setting. Across 13 viewports from 320 to 1920 px, including phone landscape, the header fits at all three settings. At 320 px with large text, the entire 49.5 px menu button is reachable.
+
+The two staging collaborator cards used the correct 3:1 display slot. The stored images had already been cropped. Global Defence Agency lost 157 source pixels on the right. The square CALLSIGN CIPHAR upload retained an 806 × 269 strip. The CMS now accepts arbitrary logo proportions, fits the image, and stores an optional size and position on each page revision. The card renderer and the CMS preview use the same framing. In a local production-built frontend, a scanned 480 × 480 PNG kept its dimensions, a reader received 403, and Chrome verified the keyboard controls, draft reload, publication and full-image reset. The desktop and 375 px editor screenshots are in the local QA output. This test used a disposable image and database.
+
 ## Homepage social cards and footer · 1 December 2026
 
 At a 1363 px viewport, the team lead’s prototype shows four 292 × 143.5 px social cards in one row. Staging showed two 596 × 333 px directory cards per row. Its footer displayed the platform names as text.

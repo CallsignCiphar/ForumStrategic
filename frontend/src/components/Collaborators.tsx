@@ -1,5 +1,6 @@
 import {publishedCollaborators} from '@/lib/cms-public';
 import {StaticImage} from './StaticImage';
+import {CollaboratorLogo} from './CollaboratorLogo';
 
 export async function Collaborators({title, eyebrow}: {title?: string; eyebrow?: string}) {
   const data = await publishedCollaborators();
@@ -16,9 +17,9 @@ export async function Collaborators({title, eyebrow}: {title?: string; eyebrow?:
         {data.items.map((item, index) => (
           <li key={item.href + ':' + index} className="min-w-0">
             <a href={item.href} target="_blank" rel="noopener noreferrer" className="group card card-hover h-full p-4 flex flex-col items-center gap-3 text-center">
-              <span className="relative w-full aspect-[3/1]">
+              <CollaboratorLogo width={item.asset.width} height={item.asset.height} frame={item.logo?.frame}>
                 <StaticImage src={item.asset.url} fill alt="" sizes="(max-width:639px) 42vw, 200px" unoptimized={item.asset.url.split('?')[0].endsWith('.svg')} className="object-contain grayscale group-hover:grayscale-0 group-focus-visible:grayscale-0 transition"/>
-              </span>
+              </CollaboratorLogo>
               <span className="text-[13px] font-semibold text-ink-700 group-hover:text-brand-800 leading-snug [overflow-wrap:anywhere]">{item.name}<span className="sr-only"> (opens in a new tab)</span></span>
             </a>
           </li>

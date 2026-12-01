@@ -24,11 +24,11 @@ export function SocialLinks({channels,placement}:{channels:SocialChannel[];place
   const items=channels.filter(channel=>channel[placement]);
   if (!items.length) return null;
   const footer = placement === 'footer';
-  return <div className={footer ? 'contents' : 'social-links'}>
+  return <div className={footer ? 'contents' : 'header-social-links'}>
     {items.map(channel=><a key={channel.platform} href={channel.url}
       aria-label={'PSF on ' + socialNames[channel.platform] + ' (opens in a new tab)'} target="_blank" rel="noopener noreferrer"
-      className={footer ? 'size-10 grid shrink-0 place-items-center rounded-full bg-white/8 hover:bg-white/15 hover:text-white focus-visible:outline-white' : undefined}>
-      {footer ? <SocialGlyph platform={channel.platform} className="size-[18px]"/> : <SocialIcon platform={channel.platform}/>}
+      className={footer ? 'size-10 grid shrink-0 place-items-center rounded-full bg-white/8 hover:bg-white/15 hover:text-white focus-visible:outline-white' : 'grid shrink-0 place-items-center rounded-full'}>
+      <SocialGlyph platform={channel.platform} className={footer ? "size-[18px]" : "header-social-glyph"}/>
     </a>)}
   </div>;
 }

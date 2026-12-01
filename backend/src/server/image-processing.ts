@@ -51,7 +51,10 @@ export async function prepareImage(file:File,kind:ImageKind,rawEdits:ImageEdits=
   if(rotation)pipeline=pipeline.rotate(rotation);
   if(crop)pipeline=pipeline.extract({left:crop.x,top:crop.y,width:crop.width,height:crop.height});
   if(kind==='topic-icon')pipeline=pipeline.resize(96,96,{fit:'contain',background:'#ffffff00'});
-  else pipeline=pipeline.resize({width:rule.outputMax,...rule.ratio?{height:rule.outputMax}:{},fit:'inside',withoutEnlargement:true});
+  else {
+    const boundHeight = rule.ratio || kind==='collaborator-logo';
+    pipeline=pipeline.resize({width:rule.outputMax,height:boundHeight?rule.outputMax:undefined,fit:'inside',withoutEnlargement:true});
+  }
   const format=svg?'png':meta.format!;
   pipeline=format==='jpeg'?pipeline.jpeg({quality:90,mozjpeg:true}):format==='png'?pipeline.png({compressionLevel:9}):format==='gif'?pipeline.gif():pipeline.webp({quality:90});
   try{

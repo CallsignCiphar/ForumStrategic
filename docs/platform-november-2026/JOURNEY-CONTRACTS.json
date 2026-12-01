@@ -3320,6 +3320,7 @@
       "frontend/src/components/CMSPageHero.tsx",
       "frontend/src/components/CMSPreviewNotice.tsx",
       "frontend/src/components/CitationMenu.tsx",
+      "frontend/src/components/CollaboratorLogo.tsx",
       "frontend/src/components/Collaborators.tsx",
       "frontend/src/components/ComingSoon.tsx",
       "frontend/src/components/ComingSoonMotion.tsx",
@@ -3746,6 +3747,7 @@
       "packages/site-content/src/error-default.ts",
       "packages/site-content/src/index.ts",
       "packages/site-content/src/institutional.ts",
+      "packages/site-content/src/logo-frame.ts",
       "packages/site-content/src/managed.ts",
       "packages/site-content/src/policies.ts",
       "packages/site-content/src/research-guidance.ts",
@@ -3999,7 +4001,7 @@
       "tools/generate-email-template.mjs",
       "tools/november-evidence.mjs"
     ],
-    "sourceDigest": "3513b46499a83231934b48164a356fe16ee57b76f24e22b191bae4d49201d304",
-    "reviewedDigest": "1b478849f50c45654c0353e20074ae52a2c764af5915c438d3e652ef5ae1ec83"
+    "sourceDigest": "c73804835f8adf4c540b97d1b2f90ed640e79b67d05459c8c4c90a1b808cfea1",
+    "reviewedDigest": "08a55be311a445e0045a6859d3d7c6cd2fee9e3c757d28a04fb7ad1e21f2719f"
   }
 }

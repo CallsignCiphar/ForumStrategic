@@ -2,7 +2,7 @@ import {pageStatistics} from './public-page-statistics';
 import {TablePageSize,LIST_EXPORT_ROW_LIMIT} from './list-controls';
 import {and,desc,eq,inArray,lt,sql} from 'drizzle-orm';
 import {z} from 'zod';
-import {CMS_SECTION_PREVIEW_PATHS,BLOCK_TYPES,blockFields,customPageKey,customTemplate,PAGE_TEMPLATES,isCMSCataloguePage,completePageDocument,pageImageKey,pageMediaRefs,pageEditPermission,pageTemplate,copyDocument,pageMediaIds,changedPageFields,type ContentField,type PageDocument,type PageSnapshot} from '@psf/site-content';
+import {LOGO_ZOOM,CMS_SECTION_PREVIEW_PATHS,BLOCK_TYPES,blockFields,customPageKey,customTemplate,PAGE_TEMPLATES,isCMSCataloguePage,completePageDocument,pageImageKey,pageMediaRefs,pageEditPermission,pageTemplate,copyDocument,pageMediaIds,changedPageFields,type ContentField,type PageDocument,type PageSnapshot} from '@psf/site-content';
 import {db,schema} from '@/db/client';
 import {audit} from './audit';
 import {bad,conflict,forbidden,notFound} from './http';
@@ -29,14 +29,17 @@ export function safePageLink(value:string){
  if(/^mailto:[^?@\s]+@[^?@\s]+\.[^?@\s]+$/.test(value))return true;
  try{const u=new URL(value);return !u.searchParams.has('cmsPreview')&&u.protocol==='https:'&&!u.username&&!u.password&&!u.port&&u.hostname.includes('.')&&!/^(?:localhost|127\.|0\.|\[)/.test(u.hostname)&&!u.hostname.endsWith('.local');}catch{return false;}
 }
-const image=z.object({mediaId:z.uuid(),alt:plain(3,300),mediaVersion:z.number().int().positive().optional()}).strict().nullable();
+const imageReference=z.object({mediaId:z.uuid(),alt:plain(3,300),mediaVersion:z.number().int().positive().optional()}).strict();
+const image=imageReference.nullable();
+const logoFrame=z.object({zoom:z.number().int().min(LOGO_ZOOM.min).max(LOGO_ZOOM.max),x:z.number().int().min(0).max(100),y:z.number().int().min(0).max(100)}).strict();
+const collaboratorLogo=imageReference.extend({frame:logoFrame.optional()}).nullable();
 function richTextSafe(value:string){if(/<\/?[a-z][^>]*>|<!--|!\[[^\]]*\]\(/i.test(value.replace(/<(?:id|account|draft)>/g,'')))return false;for(const match of value.matchAll(/\[[^\]\n]*\]\(([^)\n]*)\)/g))if(!safePageLink(match[1]))return false;return true;}
 function fieldSchema(f:ContentField):z.ZodType{switch(f.kind){
  case 'toggle':return z.boolean();
  case 'select':return z.enum((f.options||[]).map(option=>option.value) as [string,...string[]]);
  case 'blocks':{const kinds=[...BLOCK_TYPES.map(kind=>kind.value),...(f.aboutSections?['ABOUT_SECTION' as const]:[])],variants=kinds.map(kind=>z.object({id:z.uuid(),kind:z.literal(kind),...Object.fromEntries(blockFields(kind).map(field=>[field.key,fieldSchema(field)]))}).strict());return z.array(z.union([variants[0],variants[1],...variants.slice(2)])).min(f.min||0).max(f.max||40);}
  case 'number':return z.number().int().min(f.min??0).max(f.max??1000000);
- case 'image':return image;
+ case 'image':return f.key==='logo'?collaboratorLogo:image;
  case 'link':return z.object({label:plain(1,100),href:plain(1,500).refine(safePageLink,'Use a local path or a valid HTTPS link.')}).strict();
  case 'list':return z.array(z.object(Object.fromEntries((f.fields||[]).map(v=>[v.key,fieldSchema(v)]))).strict()).min(f.min??0).max(f.max??30);
  case 'richtext':return plain(f.min??0,f.max??30000).refine(richTextSafe,'Use supported text formatting and safe links. HTML, scripts and embedded images are not allowed.');

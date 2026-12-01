@@ -19,10 +19,33 @@
   .cards-layout { grid-template-columns:minmax(0,1fr) 380px; gap:20px; }
 }
 
-.workspace-modal.id-card-editor-dialog { width:min(840px,calc(100vw - 32px)); }
+.workspace-modal.id-card-editor-dialog {
+  inset:0; margin:auto; width:min(880px,calc(100% - 32px)); max-height:92dvh;
+  border:0; border-radius:28px; background:white; box-shadow:var(--shadow-pop);
+}
+.id-card-editor-dialog .workspace-modal-inner { max-height:92dvh; }
+.id-card-editor-dialog .workspace-modal-header {
+  display:flex; align-items:flex-start; justify-content:space-between; gap:16px;
+  padding:24px 28px 0; border:0; background:white;
+}
+.id-card-editor-dialog .workspace-modal-header h2 { font:600 24px/1.25 var(--serif); }
+.id-card-editor-dialog .workspace-modal-body { padding:20px 28px; }
+.id-card-editor-dialog .workspace-modal-actions { padding:16px 28px max(16px,env(safe-area-inset-bottom)); }
+.id-card-editor-dialog .workspace-modal-actions .btn-row { flex-basis:auto; gap:8px; }
+.id-card-editor-dialog .workspace-modal-actions .btn { min-height:44px; border-radius:9999px; }
+@media (max-width:639px) {
+  .workspace-modal.id-card-editor-dialog { inset:auto 0 0; margin:0; width:100%; border-radius:28px 28px 0 0; }
+  .id-card-editor-dialog .workspace-modal-header { padding:20px 20px 0; }
+  .id-card-editor-dialog .workspace-modal-header h2 { font-size:22px; }
+  .id-card-editor-dialog .workspace-modal-body { padding:20px; }
+  .id-card-editor-dialog .workspace-modal-actions { padding-inline:20px; }
+  .id-card-editor-dialog .workspace-modal-actions .btn-row { display:flex; flex-direction:column-reverse; width:100%; }
+}
 
-.cards-layout { grid-template-columns:minmax(0,1fr); }
-.cards-preview { position:static; max-width:480px; }
+@media (max-width:1279px) {
+  .cards-layout { grid-template-columns:minmax(0,1fr); }
+  .cards-preview { position:static; max-width:480px; }
+}
 @media (max-width: 639px) {
  .cards-table-wrap { overflow:visible; }
  .cards-table-wrap .workspace-table { display:block; min-width:0; width:100%; }

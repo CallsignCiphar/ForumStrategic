@@ -47,7 +47,7 @@ const groups:Group[]=[
   {label:'Videos',href:'/admin/cms/videos',permission:'cms.edit'},
   {label:'Media library',href:'/admin/cms/media',permission:'media.manage'},
   {label:'Brand assets',href:'/admin/cms/pages/branding',permission:'cms.edit'}]},
- {label:'Activity logs',href:'/admin/activity-logs',permission:'logs.view',superOnly:true,icon:Activity},
+ {label:'Activity logs',href:'/admin/activity-logs',match:['/admin/activity-logs','/admin/logs'],permission:'logs.view',superOnly:true,icon:Activity},
  {label:'Settings',href:'/admin/settings',permission:'settings.manage',superOnly:true,icon:Settings},
  {label:'Notifications',href:'/admin/notifications',icon:Bell},
 ];
@@ -55,12 +55,49 @@ const pathMatches=(path:string,target:string)=>path===target||target!=='/admin'&
 export function adminNavigation(user:AccountUser){const permitted=(i:Item)=>(!i.permission||i.permission.split('|').some(p=>user.permissions.includes(p)))&&(!i.allPermissions||i.allPermissions.every(p=>user.permissions.includes(p)))&&(!i.superOnly||user.roles.includes('super_admin')||user.platformRoles.some(r=>r.key==='super_admin'));
  return groups.filter(permitted).filter(i=>!user.permissions.includes('research.review')||!['/admin/articles','/admin/reports','/admin/research'].includes(i.href)).map(g=>({...g,children:g.children?.filter(permitted)})).filter(g=>!g.children||g.children.length);
 }
+// The source gives each workspace screen its own short heading in the phone toolbar.
+const adminScreenTitles: Record<string, string> = {
+ '/admin/account': 'My account',
+ '/admin/ads': 'Campaigns',
+ '/admin/ads/campaigns': 'Campaigns',
+ '/admin/ads/new': 'New campaign',
+ '/admin/ads/campaigns/new': 'New campaign',
+ '/admin/ads/calendar': 'Slot calendar',
+ '/admin/applications': 'Applications',
+ '/admin/cms': 'CMS',
+ '/admin/cms/pages': 'CMS',
+ '/admin/cms/pages/new': 'CMS editor',
+ '/admin/cms/settings': 'CMS settings',
+ '/admin/cms/media': 'CMS settings',
+ '/admin/cms/social': 'CMS settings',
+ '/admin/featured': 'Featured',
+ '/admin/featured/timeline': 'Slot timeline',
+ '/admin/logs': 'Activity logs',
+ '/admin/activity-logs': 'Activity logs',
+ '/admin/taxonomy': 'Taxonomy',
+ '/admin/taxonomy/tags': 'Tags',
+ '/admin/users/invite': 'Invite user',
+ '/admin/users/new': 'Invite user',
+};
 export function adminPageTitle(path:string,user:AccountUser){
- if(path.startsWith('/admin/account'))return 'Account';
- if(path.startsWith('/admin/gallery/'))return 'Review photo';
- const cmsPage=path.match(/^\/admin\/cms\/pages\/([^/]+)$/)?.[1];
- if(cmsPage&&!['new','navigation','footer','section-images','collaborators'].includes(cmsPage))return 'CMS editor';
- const group=adminNavigation(user).find(g=>(g.match||[g.href]).some(h=>pathMatches(path,h)));return group?.children?.toSorted((a,b)=>b.href.length-a.href.length).find(c=>pathMatches(path,c.href.split('?')[0])&&c.href.split('?')[0]!==group.href)?.label||group?.label||'Overview';}
+ const title = adminScreenTitles[path];
+ if (title) return title;
+ if (/^\/admin\/cms\/pages\/(navigation|footer|section-images|collaborators)$/.test(path)) return 'CMS settings';
+ if (/^\/admin\/cms\/pages\/[^/]+$/.test(path)) return 'CMS editor';
+ if (/^\/admin\/users\/(?!requests$)[^/]+$/.test(path)) return 'User detail';
+ if (/^\/admin\/applications\/[^/]+$/.test(path)) return 'Application review';
+ if (/^\/admin\/roles\/(?!new$)[^/]+$/.test(path)) return 'Role editor';
+ if (/^\/admin\/articles\/[^/]+$/.test(path)) return 'Article review';
+ if (/^\/admin\/reports\/[^/]+$/.test(path)) return 'Report review';
+ if (/^\/admin\/research\/[^/]+$/.test(path)) return 'Research paper';
+ if (/^\/admin\/gallery\/[^/]+$/.test(path)) return 'Review photo';
+ if (/^\/admin\/ads\/(?:campaigns\/)?[^/]+(?:\/analytics)?$/.test(path)) return 'Campaign';
+ const group = adminNavigation(user).find(item => (item.match || [item.href]).some(href => pathMatches(path,href)));
+ return group?.children?.toSorted((a,b)=>b.href.length-a.href.length).find(child => {
+  const pathname = child.href.split('?')[0];
+  return pathname !== group.href && pathMatches(path,pathname);
+ })?.label || group?.label || 'Overview';
+}
 const sections = [
  { label: '', paths: ['/admin', '/admin/analytics'] },
  { label: 'People', paths: ['/admin/users', '/admin/roles'] },

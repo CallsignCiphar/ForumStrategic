@@ -8,7 +8,7 @@ import {CoauthorEditor} from "@/components/workspace/Coauthors";
 import Link from "next/link";
 import {ExternalLink,MessageSquareQuote,Pencil,TrendingUp,XCircle} from "lucide-react";
 import {Card,KV,Note,PageHead} from "@/components/workspace/WorkspaceKit";
-import {btn} from "@/components/ui";
+import {btn,Cover} from "@/components/ui";
 import { VersionHistory } from "@/components/workspace/VersionHistory";
 import { notFound, redirect, unstable_rethrow } from "next/navigation";
 import { privateApi,requireWorkspaceUser } from "@/lib/account-server";
@@ -40,23 +40,41 @@ export default async function Detail({params,searchParams}:{params:Promise<{id:s
  const isReport = family==="reports";
  const publicPath = ["published","retracted"].includes(s.status) && published?.status==="published" ? "/"+family+"/"+published.slug : null;
  const canEdit = canWrite && EDITABLE.includes(s.status);
+ const withdrawInHeader = ["submitted","desk_review","in_review","editor_decision"].includes(s.status);
+ const article = preview?.article,cover=article?.heroImage||article?.coverImage||article?.image;
+ const paragraphs = article?.blocks.flatMap(block=>block.type==='paragraph'&&block.text.trim()?[block.text]:[]).slice(0,3)||[];
+ const byline = article?.publication?.authors?.length ? article.publication.authors.map(author=>author.name).join(', ') : article?.author.name;
+ const affiliation = article?.publication?.authors?.length===1&&article.publication.authors[0].institution;
+ const previewLabel = isReport ? [article?.publication?.category?.name||s.type,s.details.eventDate,s.details.eventCity].filter(Boolean).join(' · ') : [article?.topic.name,s.type].filter(Boolean).join(' · ');
  const changes = REVISIONS.includes(s.status) ? s.events.filter(event=>event.note&&REVISIONS.includes(event.kind)).at(-1) : undefined;
  const rejection = s.status==="rejected" ? s.events.filter(event=>event.note&&event.kind==="rejected").at(-1) : undefined;
  const status = STATUS_LABEL[s.status]||s.status.replaceAll("_"," ");
  const description = !canWrite ? "Your current role allows reading your retained history." : ["submitted","desk_review","in_review","editor_decision","approved","scheduled"].includes(s.status) ? "This submission is with the editorial team. Editing is locked." : REVISIONS.includes(s.status) ? "The editorial team has requested changes. Continue editing to respond." : s.status==="draft" ? "Only you and authorised editorial staff can read this draft." : undefined;
  return <>
-  <PageHead crumbs={[{label:isReport?"My Reports":"My Articles",href:list},{label:s.code}]} title={s.title} badge={<StatusBadge status={s.status}/>}
-   desc={<>{s.code} · {s.type} · Version {s.currentVersion}{!canEdit&&" · Read only"}</>}
-   actions={<>{canEdit&&<Link prefetch={false} className={btn("primary","md","rounded-full")} href={list+"/"+id+"/edit"}><Pencil className="size-4" aria-hidden />Continue editing</Link>}
-    {publicPath&&<Link prefetch={false} className={btn("primary","md","rounded-full")} href={publicPath}><ExternalLink className="size-4" aria-hidden />{s.status==="retracted"?"View retained":"View published"} {isReport?"report":"article"}</Link>}
+  <PageHead crumbs={[{label:isReport?"My Reports":"My Articles",href:list},{label:s.title}]} title={s.title} badge={<StatusBadge status={s.status}/>}
+   desc={canEdit?undefined:"Read only"}
+   actions={<>{withdrawInHeader&&<SubmissionActions item={s} family={family as Family} initialAction={query.action} canDuplicate={canWrite} withdrawPlacement="header"/>}{canEdit&&<Link prefetch={false} className={btn("primary","md","rounded-full")} href={list+"/"+id+"/edit"}><Pencil className="size-4" aria-hidden />{REVISIONS.includes(s.status)?"Edit and resubmit":"Continue editing"}</Link>}
+    {publicPath&&<Link prefetch={false} className={btn("primary","md","rounded-full")} href={publicPath}><ExternalLink className="size-4" aria-hidden />{s.status==="retracted"?"View retained publication":"View live"}</Link>}
     {canWrite&&publicPath&&s.status!=="retracted"&&published&&<Link prefetch={false} className={btn("secondary","md","rounded-full")} href={"/portal/publications/"+published.id+"/updates"}>Request an update</Link>}</>}/>
   <div className="grid xl:grid-cols-[minmax(0,1fr)_360px] gap-6 items-start">
    <div className="space-y-5 min-w-0">
     {changes&&<Note icon={MessageSquareQuote} tone="violet" title="Editor feedback"><p className="preserve-lines">{changes.note}</p><time className="block mt-1 text-[13px] text-ink-600" dateTime={changes.at}>{workspaceDate(changes.at)}</time></Note>}
     {rejection&&<Note icon={XCircle} tone="red" title="Reason for rejection"><p className="preserve-lines">{rejection.note}</p><time className="block mt-1 text-[13px] text-ink-600" dateTime={rejection.at}>{workspaceDate(rejection.at)}</time></Note>}
     {published?.retraction&&<Note icon={XCircle} tone="red" title="This work has been retracted"><p className="preserve-lines">{published.retraction.text}</p></Note>}
-    {preview ? <article className="bg-white rounded-[28px] shadow-soft">
-     <div className="workspace-publication-detail"><ArticleReader article={preview.article} headingLevel={2} preview previewPublished={preview.published} publicationKind={preview.article.publication?.kind} label={preview.article.publication?.type} bodyIntro={isReport&&<section className="report-executive-summary"><h2>{isCurrentAuthoring(preview.article.publication)?"Summary":"Executive summary"}</h2><ExecutiveSummary doc={preview.article.publication?.summaryDoc} text={s.abstract}/></section>}/></div>
+    {preview&&article ? <article className="bg-white rounded-[28px] shadow-soft overflow-hidden">
+     <header className="p-5 sm:p-9">
+      <p className="eyebrow text-brand-600">{previewLabel}</p>
+      <h2 className="mt-2 font-serif text-[28px] sm:text-[38px] leading-tight font-semibold tracking-[-0.02em] wrap-anywhere">{article.title}</h2>
+      {article.summary&&<p className="mt-3 font-serif text-[18px] sm:text-[20px] text-ink-600 leading-relaxed">{article.summary}</p>}
+      {byline&&<p className="mt-5 text-[14px]"><span className="font-semibold">{byline}</span>{affiliation&&<span className="text-ink-500"> · {affiliation}</span>}</p>}
+     </header>
+     {cover?<figure><img src={cover.url} alt={cover.alt||''} width={cover.width} height={cover.height} className="w-full aspect-[16/8] object-cover"/>{(cover.caption||cover.credit)&&<figcaption className="px-5 sm:px-9 pt-2 text-[13px] text-ink-500">{[cover.caption,cover.credit].filter(Boolean).join(' · ')}</figcaption>}</figure>:<Cover seed={isReport?22:7} kind="contour" className="aspect-[16/8]"/>}
+     <div className="p-5 sm:p-9 font-serif text-[18px] leading-[1.75] text-ink-800 space-y-5">
+      {paragraphs.map((paragraph,index)=><p key={index}>{paragraph}</p>)}
+      <details className="font-sans rounded-xl bg-canvas text-[13px] text-ink-600"><summary className="cursor-pointer px-4 py-3 font-semibold">Read full publication preview</summary>
+       <div className="workspace-publication-detail"><ArticleReader article={preview.article} headingLevel={2} preview previewPublished={preview.published} publicationKind={preview.article.publication?.kind} label={preview.article.publication?.type} bodyIntro={isReport&&<section className="report-executive-summary"><h2>{isCurrentAuthoring(preview.article.publication)?"Summary":"Executive summary"}</h2><ExecutiveSummary doc={preview.article.publication?.summaryDoc} text={s.abstract}/></section>}/></div>
+      </details>
+     </div>
     </article> : <Card title="Saved manuscript"><h3 className="text-lg font-semibold">Summary</h3><p className="my-3 preserve-lines">{s.abstract||"No summary yet."}</p>{version&&<Manuscript doc={version.doc} body={version.body}/>}</Card>}
     {isReport&&s.details.reportFileId&&<Card title="Report PDF"><PrivateFileList ids={[s.details.reportFileId]}/></Card>}
    </div>
@@ -86,6 +104,6 @@ export default async function Detail({params,searchParams}:{params:Promise<{id:s
   </div>
   {!["deleted","removed_ban"].includes(s.status)&&<CoauthorEditor id={id} readOnly/>}
   {canWrite&&published&&<ContentAvailability id={published.id} owner/>}
-  <SubmissionActions item={s} family={family as Family} initialAction={query.action} canDuplicate={canWrite}/>
+  <SubmissionActions item={s} family={family as Family} initialAction={query.action} canDuplicate={canWrite} withdrawPlacement={withdrawInHeader?"separate":"default"}/>
  </>;
 }

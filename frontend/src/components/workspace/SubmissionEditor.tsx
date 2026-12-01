@@ -1,5 +1,5 @@
 "use client";
-import {Check,Eye,MessageSquareQuote,Save,Send} from "lucide-react";
+import {Check,Eye,History,MessageSquareQuote,Save,Send} from "lucide-react";
 import {Note,PageHead} from "./WorkspaceKit";
 import {StatusBadge} from "./StatusBadge";
 import {ResearchPaperType,ThesisField,ResearchStatements,ResearchSubmissionSummary,ResearchChecklist} from "./ResearchComposition";
@@ -143,16 +143,20 @@ export function SubmissionEditor({family,userId,initial,topics,categories=[],loc
  const latestEditorialNote = revisionsRequested ? [...initial!.events].reverse().find(event=>["revisions_requested","returned_formatting","minor_edits"].includes(event.kind)) : undefined;
  return <PrivateUploadContext.Provider value={trackUpload}><div className="submission-editor source-editor" data-research-step={research?step:undefined} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget)&&dirtyRef.current)void save("auto");}}>
  {research&&<PageHead title={editorTitle} desc={'Step '+step+' of 3'} crumbs={[{label:'My Research',href:'/portal/research'},{label:initial?.code||'New submission'}]}/>}
- <div className="editor-topbar"><div className="editor-page-heading">
-  {!research&&<><Link prefetch={false} href={"/portal/"+family}>My {familyLabel}</Link><h1>{editorTitle}</h1></>}
-  <StatusBadge status={initial?.status||"draft"}/>
-  <span className="source-editor-save" role="status" aria-live="polite">{!uploading&&status.startsWith("Saved")&&<Check className="size-4 text-brand-600" aria-hidden />}{uploading?"Uploading files · draft actions will resume when complete.":status}</span>
-  {!research&&id.current&&<EditorVersionHistory id={id.current} revision={savedRevision} version={savedVersion} dirty={dirty||uploading} busy={busy||uploading}/>}
- </div><div className="btn-row">
-  <button type="button" className="btn btn-outline" disabled={busy||uploading} onClick={()=>void openPreview(false)}><Eye className="size-4 shrink-0" aria-hidden />Preview</button>
-  {!research&&<><button type="button" className="btn btn-outline" disabled={busy||uploading} onClick={async e=>{const button=e.currentTarget;if(await save())requestAnimationFrame(()=>button.focus());}}><Save className="size-4 shrink-0" aria-hidden />Save draft</button>
-  <button type="button" className="btn btn-primary" disabled={busy||uploading} onClick={()=>void openPreview(true)}><Send className="size-4 shrink-0" aria-hidden />{revisionsRequested?"Resubmit changes":"Submit for review"}</button></>}
- </div></div>
+ {research ? <div className="editor-topbar"><div className="editor-page-heading">
+   <StatusBadge status={initial?.status||"draft"}/>
+   <span className="source-editor-save" role="status" aria-live="polite">{!uploading&&status.startsWith("Saved")&&<Check className="size-4 text-brand-600" aria-hidden/>}{uploading?"Uploading files · draft actions will resume when complete.":status}</span>
+  </div><div className="btn-row"><button type="button" className="btn btn-outline" disabled={busy||uploading} onClick={()=>void openPreview(false)}><Eye className="size-4" aria-hidden/>Preview</button></div></div> :
+  <div className="source-authoring-bar sticky top-16 z-20 -mx-4 sm:-mx-6 lg:-mx-8 -mt-5 sm:-mt-8 mb-6 px-4 sm:px-6 lg:px-8 py-3 bg-white/90 backdrop-blur-xl border-b border-line flex items-center gap-2 sm:gap-3 flex-wrap">
+   <Link prefetch={false} href={'/portal/'+family} className="hidden sm:block text-[13px] font-semibold text-ink-500 hover:text-brand-800">My {familyLabel}</Link><h1 className="sr-only">{editorTitle}</h1>
+   <StatusBadge status={initial?.status||'draft'}/>
+   <span className="text-[13px] text-ink-500 inline-flex items-center gap-1.5" role="status" aria-live="polite">{!uploading&&status.startsWith('Saved')&&<Check className="size-4 text-brand-600" aria-hidden/>}{uploading?'Uploading files · draft actions will resume when complete.':status}</span>
+   <span className="flex-1"/>
+   {id.current?<EditorVersionHistory id={id.current} revision={savedRevision} version={savedVersion} dirty={dirty||uploading} busy={busy||uploading}/>:<button type="button" disabled aria-label="Versions available after saving a draft" title="Versions available after saving a draft" className="size-10 sm:w-auto sm:px-3.5 rounded-full inline-flex items-center justify-center gap-2 text-sm font-semibold text-ink-400"><History className="size-4" aria-hidden/><span className="hidden sm:inline">Versions</span></button>}
+   <button type="button" aria-label="Preview" className="h-10 px-3.5 rounded-full inline-flex items-center gap-2 text-[14px] font-semibold text-ink-700 hover:bg-canvas" disabled={busy||uploading} onClick={()=>void openPreview(false)}><Eye className="size-4" aria-hidden/><span className="hidden sm:inline">Preview</span></button>
+   <button type="button" aria-label="Save draft" className="h-10 px-4 rounded-full ring-1 ring-line-strong text-[14px] font-semibold inline-flex items-center gap-2 hover:bg-canvas" disabled={busy||uploading} onClick={async e=>{const button=e.currentTarget;if(await save())requestAnimationFrame(()=>button.focus());}}><Save className="size-4" aria-hidden/><span className="hidden sm:inline">Save draft</span></button>
+   <button type="button" aria-label={revisionsRequested?'Resubmit changes':'Submit for review'} className="h-10 px-4 rounded-full bg-brand-800 text-white text-[14px] font-semibold inline-flex items-center gap-2 hover:bg-brand-700" disabled={busy||uploading} onClick={()=>void openPreview(true)}><Send className="size-4" aria-hidden/>{revisionsRequested?'Resubmit':'Submit'}<span className="hidden sm:inline">{revisionsRequested?'changes':'for review'}</span></button>
+  </div>}
 
  {research&&<nav className="research-steps source-research-steps" aria-label="Research submission steps">{steps.map((label,index)=><button key={label} type="button" aria-label={"Step "+(index+1)+": "+label} disabled={busy||uploading} aria-current={step===index+1?"step":undefined} data-complete={index+1<step||undefined} onClick={()=>{selectResearchStep(index+1);if(dirtyRef.current)void save("auto");}}>
   <span aria-hidden>{index+1<step?<Check className="size-4" strokeWidth={3}/>:index+1}</span><span className="research-step-label">{label}</span>

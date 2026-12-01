@@ -11,5 +11,5 @@ export default async function Page({searchParams}:{searchParams:Promise<Query>})
  if(filters.from&&filters.to&&filters.to<filters.from)filters.to="";
  const page=/^\d{1,6}$/.test(value("page"))?Math.min(100000,Math.max(1,Number(value("page")))):1;
  const initial=await privateApi<IdCards>("/admin/id-cards?"+new URLSearchParams({...filters,page:String(page)}));
- return <IdCardsManager createInitially={raw.create==='1'} initial={initial} filters={filters} canManage={user.permissions.includes("cards.manage")}/>;
+ return <IdCardsManager initial={initial} filters={filters} canManage={user.permissions.includes("cards.manage")}/>;
 }

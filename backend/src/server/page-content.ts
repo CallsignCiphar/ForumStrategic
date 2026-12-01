@@ -132,7 +132,16 @@ async function revisionPage(reader:Pick<typeof db,'select'>,key:string,before?:n
 export async function pageHistory(req:Request,key:string){const actor=await requireUser(req,pageEditPermission(key));if(!pageTemplate(key))throw notFound();const query=z.object({before:z.coerce.number().int().positive().optional()}).strict().parse(Object.fromEntries(new URL(req.url).searchParams));return db.transaction(async tx=>{await lockRoleManagement(tx,actor,pageEditPermission(key));return revisionPage(tx,key,query.before);});}
 
 const RESERVED_PAGE_ROOTS=new Set(['admin','portal','api','share','og','policies','verify','sign-in','join','forgot-password','reset-password','set-password','verify-email','application-status','sign-out','_next','articles','authors','photographers','gallery','topics','reports','research','newsroom','global-watch','search','latest','atlas','publication-preview','cms-state','content-unavailable','where-we-are','publish-with-us','health','opengraph-image','sitemap.xml','robots.txt',...PAGE_TEMPLATES.map(t=>t.path.split('/')[1]).filter(Boolean)]);
-export const NewPage=z.object({template:z.enum(['POLICY','SECTIONS']),title:plain(1,160),slug:z.string().regex(/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/).max(55),reason,copyFrom:z.object({key:z.string().max(82),version:z.number().int().positive()}).strict().optional()}).strict();
+const InitialPageSettings=z.object({
+ metaTitle:plain(1,160).optional(),metaDescription:plain(10,500).optional(),
+ showInHeader:z.boolean(),showInFooter:z.boolean(),
+}).strict();
+export const NewPage=z.object({
+ template:z.enum(['POLICY','SECTIONS']),title:plain(1,160),slug:z.string().regex(/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/).max(55),reason,
+ initialSettings:InitialPageSettings.optional(),
+ initialContent:z.union([z.object({blocks:z.array(z.unknown()).min(1).max(40)}).strict(),z.object({body:plain(1,30000)}).strict()]).optional(),
+ copyFrom:z.object({key:z.string().max(82),version:z.number().int().positive()}).strict().optional(),
+}).strict().refine(input=>!((input.initialSettings||input.initialContent)&&input.copyFrom),'Set initial page details or duplicate an existing page.');
 export async function createPage(req:Request,input:z.infer<typeof NewPage>){
  const actor=await requireUser(req,'cms.edit');
  if(RESERVED_PAGE_ROOTS.has(input.slug))throw conflict('This URL is reserved for an existing platform page. Choose another address.');
@@ -155,8 +164,18 @@ export async function createPage(req:Request,input:z.infer<typeof NewPage>){
    if('showInFooter' in content.fields)content.fields.showInFooter=false;
   }
   content.fields.title=input.title;
-  content.seo.title=input.title;
+  content.seo.title=input.initialSettings?.metaTitle||input.title;
+  if(input.initialSettings){
+   content.fields.showInHeader=input.initialSettings.showInHeader;
+   content.fields.showInFooter=input.initialSettings.showInFooter;
+   if(input.initialSettings.metaDescription)content.seo.description=input.initialSettings.metaDescription;
+  }
+  if(input.initialContent){
+   if(('blocks' in input.initialContent)!==(input.template==='SECTIONS'))throw bad('The initial content must match the selected template.');
+   content=validatePage(key,{...content,fields:{...content.fields,...input.initialContent}});
+  }
   await tx.insert(schema.sitePages).values({key,draft:content,updatedBy:current.id});
+  if(input.initialContent)await references(tx,key,'draft',content);
   if(input.copyFrom)await references(tx,key,'draft',content,content);
   await audit(req,current,input.copyFrom?'cms.page_duplicated':'cms.page_created',{type:'page',id:key},undefined,{template:input.template,path:'/'+input.slug,title:input.title,reason:input.reason,...(input.copyFrom?{sourceKey:input.copyFrom.key}:{})},tx);
   return {key,path:'/'+input.slug};

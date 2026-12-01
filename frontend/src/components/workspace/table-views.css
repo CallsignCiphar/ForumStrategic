@@ -27,3 +27,17 @@
  .table-view-preferences{gap:16px 12px}.table-view-preferences>label:first-child{max-width:none;min-width:0;flex-basis:100%}.table-view-preferences>label:last-child{margin-left:0}
  .table-view-options:not([open])>.table-view-preferences{display:none}
 }
+
+/* Source list toolbar. The existing drawer keeps the additional operational filters. */
+.admin-quick-filters { display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:12px; min-width:0; }
+.admin-quick-filters .listing-filter-trigger { margin:0; min-height:44px; border-radius:9999px; font-size:14px; }
+.admin-quick-filters .admin-quick-select { align-items:center; gap:8px; min-height:44px; min-width:0; max-width:100%; padding:0 10px 0 14px; border:1px solid var(--line); border-radius:9999px; background:var(--canvas); color:var(--ink-700); font-size:14px; font-weight:500; }
+.admin-quick-filters .admin-quick-select select { width:auto; max-width:14rem; min-width:0; min-height:0; border:0; border-radius:0; padding:0 4px; background:transparent; font:inherit; cursor:pointer; }
+.table-view-toolbar:has(>.admin-quick-filters) { align-items:center; padding:0; border:0; box-shadow:none; background:transparent; }
+.table-view-toolbar>.admin-quick-filters { flex:1 1 100%; }
+@media(min-width:640px) {
+ .admin-quick-filters { gap:12px; padding:16px; }
+ .admin-quick-filters .admin-quick-select,.admin-quick-filters .listing-filter-trigger { min-height:40px; }
+}
+
+.admin-quick-filters .admin-quick-select{display:inline-flex}@media(max-width:1023px){.admin-quick-filters .admin-quick-select.hidden{display:none}}

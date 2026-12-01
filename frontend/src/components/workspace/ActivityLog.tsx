@@ -1,4 +1,5 @@
 "use client";
+import {formatPakistanDateTime} from '@/lib/format';
 import { PageHead } from './WorkspaceKit';
 import {TableViewControls} from './TableViewControls';
 import {TableFilters,TableViewFields} from './TableFilters';
@@ -17,7 +18,7 @@ const GROUPS=['auth','users','applications','content','research','newsroom','fea
 const LABELS:Record<string,string>={auth:'Authentication',cms:'CMS',globe:'Global Watch',ads:'Advertising',id_card:'ID card'};
 const title=(s:string)=>LABELS[s]||s.replace(/_/g,' ').replace(/^./,c=>c.toUpperCase());
 const roleLabel=(name:string)=>['super admin','admin','editor','reviewer','reader','contributor','moderator'].includes(name)?name.replace(/\b\w/g,c=>c.toUpperCase()):name;
-const stamp=(d:string)=>new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Karachi',day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date(d))+' PKT';
+const stamp=(d:string)=>formatPakistanDateTime(d, {seconds: true})+' PKT';
 function targetLink(r:Entry){if(r.targetHref)return r.targetHref;if(!r.targetId)return null;const id=encodeURIComponent(r.targetId);switch(r.targetType){case'user':return '/admin/users/'+id;case'application':return '/admin/applications/'+id;case'newsroom':return '/admin/newsroom/'+id;case'ad_campaign':return '/admin/ads/campaigns/'+id;case'inbox':return '/admin/inbox/'+id;case'role':return '/admin/roles/'+id;case'id_card':return '/admin/id-cards?q='+encodeURIComponent(r.targetLabel||'');case'category':return '/admin/taxonomy/topics';case'tag':return '/admin/taxonomy/tags';case'featured_placement':return '/admin/featured';case'globe_status':case'globe_settings':return '/admin/global-watch';case'settings':return '/admin/settings';default:return null;}}
 function Metadata({value}:{value:unknown}){if(value==null)return <span className="muted">Not recorded</span>;return <pre>{JSON.stringify(value,null,2)}</pre>;}
 export function ActivityLog(){
@@ -28,7 +29,7 @@ export function ActivityLog(){
 
  const roleOptions=Array.from(new Set(result?.facets.roles.map(r=>r.key)||[])).map(key=>({key,name:[...new Set(result!.facets.roles.filter(r=>r.key===key).map(r=>roleLabel(r.name)))].join(' / ')}));
  const knownCountries=result?.facets.countries||[],selectedCountry=sp.get('country')||'',countries=[...new Set([...knownCountries,...selectedCountry&&selectedCountry!=='unknown'?[selectedCountry]:[]])];
- return <div className="activity-log"><PageHead title="Activity log" headingRef={heading} desc="Account, editorial and security actions. All times are PKT." actions={<div className="activity-actions"><button className="btn btn-outline" onClick={()=>setRetry(v=>v+1)} disabled={loading}><RefreshCw size={16} aria-hidden/>Refresh</button>{result?.canExport&&<QueuedExport kind="ACTIVITY_LOGS" query={query}/>}</div>}/>
+ return <div className="activity-log"><PageHead title="Activity logs" headingRef={heading} desc="Account, editorial and security actions. All times are PKT." actions={<div className="activity-actions"><button className="btn btn-outline" onClick={()=>setRetry(v=>v+1)} disabled={loading}><RefreshCw size={16} aria-hidden/>Refresh</button>{result?.canExport&&<QueuedExport kind="ACTIVITY_LOGS" query={query}/>}</div>}/>
  <p className="activity-integrity"><ShieldCheck size={18} aria-hidden/>Activity records are read-only. Roles and names reflect the recorded action; older entries may have fewer details.</p>
  <TableFilters module="logs" query={query}><form key={query} className="activity-filters" onSubmit={e=>{e.preventDefault();apply(new FormData(e.currentTarget));}}><TableViewFields query={query}/>
  <label>From date<input type="date" name="from" defaultValue={sp.get('from')||''}/></label><label>To date<input type="date" name="to" defaultValue={sp.get('to')||''}/></label>

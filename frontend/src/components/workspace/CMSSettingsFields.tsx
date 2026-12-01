@@ -1,13 +1,22 @@
 "use client";
 import {useId,useRef,useState,type ReactNode} from 'react';
 import Link from 'next/link';
+import {WorkspaceTabs} from './WorkspaceTabs';
 import {ArrowDown,ArrowUp,Search,Trash2} from 'lucide-react';
 import {CollaboratorLogo} from '../CollaboratorLogo';
 import {FULL_LOGO,LOGO_ZOOM,type LogoFrame,CMS_SECTION_IMAGES,emptyField,pageImageKey,type ContentField,type FieldValue,type ImageValue,type PageDocument,type PageSnapshot,type PageTemplate} from '@psf/site-content';
 import './cms-settings-fields.css';
-const TABS=[['navigation','Header navigation','/admin/cms/pages/navigation','navigation.manage'],['footer','Footer navigation','/admin/cms/pages/footer','navigation.manage'],['section-images','Section images','/admin/cms/pages/section-images','cms.edit'],['collaborators','Collaborators','/admin/cms/pages/collaborators','cms.edit'],['social','Social links','/admin/cms/social','navigation.manage'],['media','Media library','/admin/cms/media','media.manage'],['global','Global settings','/admin/settings','settings.manage']] as const;
+const TABS=[['navigation','Header navigation','/admin/cms/pages/navigation','navigation.manage'],['footer','Footer navigation','/admin/cms/pages/footer','navigation.manage'],['section-images','Section images','/admin/cms/pages/section-images','cms.edit'],['collaborators','Collaborators','/admin/cms/pages/collaborators','cms.edit'],['social','Social links','/admin/cms/social','navigation.manage'],['media','Media library','/admin/cms/settings?tab=media','media.manage'],['global','Global settings','/admin/cms/settings?tab=global','settings.manage']] as const;
 export const isCMSSettingsPage=(key:string)=>['navigation','footer','section-images','collaborators'].includes(key);
-export function CMSSettingsTabs({current,permissions}:{current:string;permissions:string[]}){return <nav aria-label="CMS settings" className="cms-settings-tabs">{TABS.filter(tab=>permissions.includes(tab[3])).map(([key,label,href])=><Link key={key} href={href} aria-current={current===key?'page':undefined}>{label}</Link>)}</nav>;}
+export function CMSSettingsTabs({current,permissions}:{current:string;permissions:string[]}) {
+ return <WorkspaceTabs label="CMS settings" active={current} className="flex gap-1.5 overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 mb-5">
+   {TABS.filter(tab=>permissions.includes(tab[3])).map(([key,label,href])=>
+     <Link key={key} href={href} aria-current={current===key?'page':undefined}
+       className={'shrink-0 rounded-full font-semibold inline-flex items-center gap-2 transition h-10 px-4 text-[14px] '+(current===key?'bg-brand-800 text-white shadow-lift':'bg-white text-ink-700 shadow-soft hover:text-brand-800')}>
+       {label}
+     </Link>)}
+ </WorkspaceTabs>;
+}
 type Props={template:PageTemplate;fields:PageDocument['fields'];media:PageSnapshot['media'];onChange:(key:string,value:FieldValue)=>void;renderField:(field:ContentField,value:FieldValue,onChange:(value:FieldValue)=>void)=>ReactNode};
 type Row=Record<string,FieldValue>;
 function useRowKeys(size:number){const prefix=useId(),next=useRef(0),keys=useRef<string[]>([]);while(keys.current.length<size)keys.current.push(prefix+'-'+next.current++);return keys;}

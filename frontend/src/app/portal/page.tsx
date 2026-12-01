@@ -1,6 +1,7 @@
+import {CoauthorInvitationDialog} from '@/components/workspace/CoauthorInvitationDialog';
 import {headers} from 'next/headers';
 import {publicPlatformConfig} from '@/lib/platform-config';
-import {ArrowRight,ClipboardCheck,FileText,ListChecks,PenLine,Send,UserPlus} from "lucide-react";
+import {ArrowRight,ClipboardCheck,FileText,ListChecks,PenLine,Send} from "lucide-react";
 import {Card,PageHead,Tag} from "@/components/workspace/WorkspaceKit";
 import {btn} from "@/components/ui";
 import type {PortalReviewSummary} from "@psf/contracts";
@@ -78,7 +79,7 @@ export default async function Portal() {
       </Link></li>)}
       {data.coauthors.map(invite => <li key={invite.id} className="rounded-2xl bg-mint-100 p-4">
         <Tag tone="green">Co-author invite</Tag><p className="mt-2 font-semibold wrap-anywhere">{invite.title}</p><p className="mt-0.5 text-[13px] text-ink-600">Invited by {invite.author}</p>
-        <Link prefetch={false} href={'/portal/coauthors/'+invite.id} className={btn("primary","sm","mt-3 min-h-11 rounded-full")}><UserPlus className="size-4" aria-hidden />Respond<span className="sr-only"> to co-author invitation for {invite.title}</span></Link>
+        <CoauthorInvitationDialog invitation={invite}/>
       </li>)}
     </ul>}
     {user.permissions.includes('submission.own') && <Link prefetch={false} className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-brand-700 hover:underline" href="/portal/coauthors">View co-authored work</Link>}

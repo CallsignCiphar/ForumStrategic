@@ -1,4 +1,5 @@
 'use client';
+import {formatPakistanDateTime,formatShortDate} from '@/lib/format';
 import Link from 'next/link';
 import {useEffect,useRef,useState,type ReactNode} from 'react';
 import {BookOpenCheck,CheckCircle2,FilePenLine,Globe2,MessageSquareText} from 'lucide-react';
@@ -10,7 +11,7 @@ import type {ContributorReadership} from '@psf/contracts';
 export type ContributorReadershipData=ContributorReadership;
 type StatusCounts={published:number;review:number;drafts:number;changes:number;rejected:number};
 const count=(value:number)=>value.toLocaleString('en-GB');
-const day=(value:string)=>new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Karachi'}).format(new Date(value.includes('T')?value:value+'T12:00:00+05:00'));
+const day=(value:string)=>formatShortDate(value.includes('T')?value:value+'T12:00:00+05:00');
 export function ContributorReadership({data:initial,counts,publishedLinks=[],pipeline,actions}:{data:ContributorReadershipData;counts:StatusCounts;publishedLinks?:{label:string;href:string}[];pipeline?:ReactNode;actions?:ReactNode}){
  const [data,setData]=useState(initial),[busy,setBusy]=useState(false),[error,setError]=useState('');
  const controller=useRef<AbortController|null>(null),requested=useRef<30|90>(initial.range),feedback=useRef<HTMLParagraphElement>(null),recoveryHeading=useRef<HTMLSpanElement>(null);
@@ -29,7 +30,6 @@ export function ContributorReadership({data:initial,counts,publishedLinks=[],pip
   {label:'Drafts',value:count(counts.drafts),note:'Saved, not submitted',icon:FilePenLine},
   {label:'Changes requested / Rejected',value:count(counts.changes)+' / '+count(counts.rejected),note:'Current submissions',icon:MessageSquareText},
  ];
- const graphDate = new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',timeZone:'Asia/Karachi'});
  return <div className="space-y-5">
   <div className="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">{stats.map(stat => <Stat key={stat.label} label={stat.label} value={stat.value} sub={stat.note} icon={stat.icon} />)}</div>
   <div className="grid xl:grid-cols-3 gap-5" aria-busy={busy}>
@@ -41,7 +41,7 @@ export function ContributorReadership({data:initial,counts,publishedLinks=[],pip
       <div><p className="text-[13px] text-ink-600">Total reads</p><p className="font-serif text-[34px] font-semibold tabular-nums leading-none mt-1">{count(data.totalReads)}</p></div>
       <p className="text-[14px] text-ink-600 pb-1"><span className="font-semibold text-ink-900">{count(data.readsLast30)}</span> last 30 days <span className="inline-block rounded-full bg-mint-100 px-2 py-1 text-[12.5px] font-semibold text-brand-800">{delta}</span></p>
      </div>
-     <AreaChart key={data.range} labels={data.series.map(row => graphDate.format(new Date(row.day + 'T12:00:00+05:00')))} series={[{name:'Daily reads',values:data.series.map(row => row.reads)}]} />
+     <AreaChart key={data.range} labels={data.series.map(row => formatShortDate(row.day + 'T12:00:00+05:00',true))} series={[{name:'Daily reads',values:data.series.map(row => row.reads)}]} />
      <p className="mt-2 text-[12px] text-ink-600">{data.measurement} Only your current published work and recorded bylines are included.</p>
      <details className="ad-report-data"><summary>View daily readership values</summary><div className="workspace-table-wrap" tabIndex={0} role="region" aria-label="Your daily readership"><table className="workspace-table"><thead><tr><th>Date (PKT)</th><th>Reads</th><th>Shares</th><th>Downloads</th></tr></thead><tbody>{data.series.map(d => <tr key={d.day}><th scope="row">{day(d.day)}</th><td>{count(d.reads)}</td><td>{count(d.shares)}</td><td>{count(d.downloads)}</td></tr>)}</tbody></table></div></details>
     </Card>
@@ -65,6 +65,6 @@ export function ContributorReadership({data:initial,counts,publishedLinks=[],pip
     <p className="mt-3 text-[12px] text-ink-600">{period}. Country counts are estimates from retained read events. Unknown locations remain explicit. Raw IP addresses are not shown in the Portal.</p>
    </Card>
   </div>
-  <p className="text-[12px] leading-relaxed text-ink-600">Source: your content and PSF first-party measurement · As of {new Intl.DateTimeFormat('en-GB',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Karachi'}).format(new Date(data.generatedAt))} PKT. The comparison uses {day(data.comparison.from)} – {day(data.comparison.to)}.</p>
+  <p className="text-[12px] leading-relaxed text-ink-600">Source: your content and PSF first-party measurement · As of {formatPakistanDateTime(data.generatedAt)} PKT. The comparison uses {day(data.comparison.from)} – {day(data.comparison.to)}.</p>
  </div>;
 }

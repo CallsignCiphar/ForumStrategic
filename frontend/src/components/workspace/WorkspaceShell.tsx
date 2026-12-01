@@ -7,7 +7,7 @@ import { createContext, useContext, useEffect, useRef, useState, type MouseEvent
 import clsx from "clsx";
 import {
   Bell, ChevronLeft, CircleUserRound, ClipboardCheck, ExternalLink, FileText, GraduationCap,
-  Images, LayoutDashboard, LogOut, Menu, MoreHorizontal, PenLine, ScrollText, Shield,
+  Images, LayoutDashboard, LogOut, Menu, MoreHorizontal, PenLine, ScrollText, Search, Shield,
   ShieldCheck, Users, X, type LucideIcon,
 } from "lucide-react";
 import type { AdminAction } from "@psf/contracts";
@@ -15,7 +15,7 @@ import { accountApi, type AccountUser } from "@/lib/auth-client";
 import { hasContributorWorkspace } from "@/lib/roles";
 import { ContributorTools } from "./ContributorTools";
 import { AdminNavigation, adminPageTitle, adminNavigation } from "./AdminNavigation";
-import { AdminTools } from "./AdminTools";
+import { AdminSearchDialog, AdminTools } from "./AdminTools";
 import { NotificationBell } from "./Notifications";
 import { WorkspaceAccountMenu } from "./WorkspaceAccountMenu";
 
@@ -50,15 +50,16 @@ function portalPageTitle(path: string, items: NavItem[]) {
   const editor = path.match(/^\/portal\/(articles|reports|research)\/(?:new|[^/]+\/edit)$/);
   const detail = path.match(/^\/portal\/(articles|reports|research)\/[^/]+$/);
   if (path === "/portal/contributions/upload") return "Upload a photo";
-  if (path.startsWith("/portal/contributions/")) return "Photo contribution";
-  if (/^\/portal\/(articles|reports|research)\/[^/]+\/submitted$/.test(path)) return "Submission received";
+  if (/^\/portal\/contributions\/[^/]+\/submitted$/.test(path)) return "Submitted";
+  if (path.startsWith("/portal/contributions/")) return "Contribution";
+  if (/^\/portal\/(articles|reports|research)\/[^/]+\/submitted$/.test(path)) return "Submitted";
   if (editor) return editor[1] === "articles" ? "Article editor" : editor[1] === "reports" ? "Report editor" : "Submit research";
   if (path.startsWith("/portal/reviews/")) return "Review workspace";
-  if (detail) return detail[1] === "articles" ? "Article view" : detail[1] === "reports" ? "Report view" : "Research status";
+  if (detail) return detail[1] === "articles" ? "Article view" : detail[1] === "reports" ? "Report view" : "Research detail";
   if (path === "/portal/profile/preview") return "Public profile preview";
   if (path === "/portal/notifications/preferences") return "Notification preferences";
   if (path.startsWith("/portal/publications/")) return "Published work";
-  if (path === "/portal/apply-role") return "Additional role";
+  if (path === "/portal/apply-role") return "Apply for a role";
   if (path === "/portal/application") return "Your application";
   return items.find(item => matches(path, item.href))?.label ?? "Overview";
 }
@@ -132,6 +133,7 @@ export function WorkspaceShell({
 }) {
   const [actionCounts, setActionCounts] = useState<AdminAction[]>([]);
   const [open, setOpen] = useState(false);
+  const [searchTrigger, setSearchTrigger] = useState<HTMLElement | null>(null);
   const [collapsed, setCollapsed] = useState(false);
   const [error, setError] = useState("");
   const [signingOut, setSigningOut] = useState(false);
@@ -260,6 +262,10 @@ export function WorkspaceShell({
           ? <AdminNavigation user={user} counts={actionCounts} collapsed={collapsed} onExpand={() => setCollapsed(false)} onNavigate={() => setOpen(false)} />
           : <PortalNavigation items={nav} path={path} collapsed={collapsed} onNavigate={() => setOpen(false)} />}
         <div className="shrink-0 space-y-0.5 border-t border-white/10 p-3 pb-[max(12px,env(safe-area-inset-bottom))]">
+          {admin && !restricted && <button type="button" className={clsx(footLink, "md:hidden")} onClick={() => {
+            setOpen(false);
+            setSearchTrigger(activeMenuTrigger.current);
+          }}><Search className="size-[18px] shrink-0" aria-hidden />Search admin</button>}
           <Link prefetch={false} href="/" className={footLink} aria-label="View site"><ExternalLink className="size-[18px] shrink-0" aria-hidden />{!collapsed && "View site"}</Link>
           {admin
             ? hasContributorWorkspace(user) && <Link prefetch={false} href="/portal" className={footLink} aria-label="Contributor portal"><PenLine className="size-[18px] shrink-0" aria-hidden />{!collapsed && "Contributor portal"}</Link>
@@ -269,13 +275,14 @@ export function WorkspaceShell({
           </button>
         </div>
       </aside>
+      {admin && !restricted && searchTrigger && <AdminSearchDialog trigger={searchTrigger} onClose={() => setSearchTrigger(null)} />}
 
       <div inert={open || undefined}>
         <header className="workspace-topbar sticky top-0 z-20 border-b border-line bg-white/85 backdrop-blur-xl">
           <div className="flex h-16 w-full items-center gap-2 px-3 sm:gap-3 sm:px-6 lg:px-8">
             <button type="button" onClick={openMenu} aria-label="Open workspace navigation" aria-expanded={open} className="grid size-10 shrink-0 place-items-center rounded-full hover:bg-canvas lg:hidden"><Menu className="size-5" aria-hidden /></button>
             <span className="flex-1 truncate text-[16px] font-semibold lg:hidden" title={title}>{title}</span>
-            {admin ? !restricted && <AdminTools user={user} /> : <>
+            {admin ? !restricted && <AdminTools user={user} onSearch={setSearchTrigger} /> : <>
               <span className="hidden flex-1 text-[17px] font-semibold lg:block">{title}</span>
               {!restricted && !setupRequired && <ContributorTools user={user} key={path} />}
             </>}

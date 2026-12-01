@@ -23,7 +23,7 @@ export function SubmissionReceived({item,family,topic,category,canWrite}:{item:S
   {title:'Publication',description:family==='reports'?'Your report number is assigned at publication.':'Approved articles go live when they are published.'},
  ];
  const base='/portal/'+family;
- return <SubmissionReceiptPanel headingRef={heading} title={revised?'Your revision has been submitted.':'Your '+noun+' has been submitted.'} description={<>Your {noun}, <strong>{item.title}</strong>, is with the editorial team. Your saved submission is locked while it is in review.</>} reference={item.code} steps={family==='research'?researchSteps:editorialSteps}
+ return <SubmissionReceiptPanel headingRef={heading} title={revised?'Your revision has been submitted.':family==='research'?'Paper submitted':family==='reports'?'Report submitted for review':'Article submitted for review'} description={<>Your {noun}, <strong>{item.title}</strong>, is with the editorial team. Your saved submission is locked while it is in review.</>} reference={item.code} steps={family==='research'?researchSteps:editorialSteps}
   actions={<>
    <Link prefetch={false} className={btn('primary','lg','rounded-full')} href={base+'/'+item.id}><Eye className="size-4" aria-hidden />View submission</Link>
    <Link prefetch={false} className={btn('secondary','lg','rounded-full')} href={base}><ArrowLeft className="size-4" aria-hidden />Back to My {label}</Link>
@@ -34,7 +34,7 @@ export function SubmissionReceived({item,family,topic,category,canWrite}:{item:S
    <div><dt className="sr-only">Submission type</dt><dd>{family==='research'?item.details.paperType||item.type:item.type}</dd></div>
    <div><dt className="sr-only">Topic</dt><dd>{topic||'Not specified'}</dd></div>
    {category&&<div><dt className="sr-only">{family==='reports'?'Report':'Research'} category</dt><dd>{category}</dd></div>}
-   <div><dt className="sr-only">Submitted</dt><dd><time dateTime={at}>{workspaceDate(at)}</time></dd></div>
+   <div><dt className="sr-only">{revised?'Revision submitted':'Submitted'}</dt><dd><time dateTime={at}>{workspaceDate(at)}</time></dd></div>
   </dl>
  </SubmissionReceiptPanel>;
 }

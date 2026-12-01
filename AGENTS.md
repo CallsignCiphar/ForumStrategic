@@ -39,6 +39,11 @@ The current replacement is tracked in section K of STATUS and `docs/platform-v1/
 
 ## Rules
 
+### Design fidelity
+Use the team lead’s supplied frontend components for the public site, Admin and portals. The reference revision is recorded in [reference-source.json](docs/platform-november-2026/reference-source.json). Preserve its layout, typography, icons, spacing, responsive breakpoints and interaction states. Connect the controls to the real PSF APIs and keep the owner’s explicit changes, including card-verification privacy.
+
+For each UI fix, compare the affected screen and states with the reference at matching desktop and phone widths, then exercise the real workflow and its permission boundaries. Get the owner’s approval before introducing a visual departure.
+
 ### Status tracking (mandatory)
 1. Before starting, find the item in `docs/STATUS.md`. Work on ❌ or 🟡 items. Don't decide 👤 items for the owner; ask, or leave them.
 2. When you finish, update the row in the **same commit**: status, evidence (file paths), and a line in its change log. Add new work as new rows with the next free ID. **Never renumber IDs**; other docs reference them.

@@ -1,0 +1,151 @@
+{
+  "observedAt": "2026-12-01T20:58:44.244054+00:00",
+  "environment": "optimized local fixture",
+  "reference": {
+    "url": "https://psf-prototype.vercel.app/sign-in",
+    "pinnedUICommit": "16142e7c1fd1ea44b17cf99112544623d3ceaccc"
+  },
+  "route": "/sign-in",
+  "controlsCompared": [
+    "heading",
+    "email",
+    "pass",
+    "check",
+    "checkLabel",
+    "checkRow",
+    "forgot",
+    "submit",
+    "form"
+  ],
+  "results": [
+    {
+      "viewport": 375,
+      "beforeBoundsDifferencesPx": {
+        "email": {
+          "y": 1.0
+        },
+        "pass": {
+          "y": 2.0
+        },
+        "check": {
+          "y": 12.0
+        },
+        "checkLabel": {
+          "y": 2.0,
+          "w": -1.031,
+          "h": 2.75
+        },
+        "checkRow": {
+          "y": 2.0,
+          "h": 2.75
+        },
+        "forgot": {
+          "x": 17.328,
+          "y": -7.375,
+          "w": -17.328,
+          "h": 21.5
+        },
+        "submit": {
+          "y": 4.75
+        },
+        "form": {
+          "h": 4.75
+        }
+      },
+      "afterBoundsDifferencesPx": {}
+    },
+    {
+      "viewport": 1440,
+      "beforeBoundsDifferencesPx": {
+        "email": {
+          "y": 1.0
+        },
+        "pass": {
+          "y": 2.0
+        },
+        "check": {
+          "y": 11.75
+        },
+        "checkLabel": {
+          "y": 1.75,
+          "w": -10.719,
+          "h": 22
+        },
+        "checkRow": {
+          "y": 2.0,
+          "h": 21.5
+        },
+        "forgot": {
+          "x": 8.656,
+          "y": 2.0,
+          "w": -8.656,
+          "h": 21.5
+        },
+        "submit": {
+          "y": 23.5
+        },
+        "form": {
+          "h": 23.5
+        }
+      },
+      "afterBoundsDifferencesPx": {}
+    }
+  ],
+  "pointerAndKeyboard": [
+    {
+      "width": 320,
+      "overflow": false,
+      "rememberDefaultOff": true,
+      "pointerCheckbox": true,
+      "keyboardCheckbox": true,
+      "keyboardForgotPassword": true,
+      "expandedTargets": true,
+      "passwordVisibility": true,
+      "blankSubmitRejectedByBrowser": true,
+      "forgotPasswordNavigated": true
+    },
+    {
+      "width": 375,
+      "overflow": false,
+      "rememberDefaultOff": true,
+      "pointerCheckbox": true,
+      "keyboardCheckbox": true,
+      "keyboardForgotPassword": true,
+      "expandedTargets": true,
+      "passwordVisibility": true,
+      "blankSubmitRejectedByBrowser": true,
+      "forgotPasswordNavigated": true
+    },
+    {
+      "width": 768,
+      "overflow": false,
+      "rememberDefaultOff": true,
+      "pointerCheckbox": true,
+      "keyboardCheckbox": true,
+      "keyboardForgotPassword": true,
+      "expandedTargets": true,
+      "passwordVisibility": true,
+      "blankSubmitRejectedByBrowser": true,
+      "forgotPasswordNavigated": true
+    },
+    {
+      "width": 1440,
+      "overflow": false,
+      "rememberDefaultOff": true,
+      "pointerCheckbox": true,
+      "keyboardCheckbox": true,
+      "keyboardForgotPassword": true,
+      "expandedTargets": true,
+      "passwordVisibility": true,
+      "blankSubmitRejectedByBrowser": true,
+      "forgotPasswordNavigated": true
+    }
+  ],
+  "screenshots": {
+    "sign-in-after-local-1440.png": "9f7f9a94e419431bbfafa5332a3a1484ff03ee5cdf73aaea28e23c07cc3bcaab",
+    "sign-in-after-local-375.png": "412cafad4b4631ab6289c018c15b04b7457cf29947d8d90a98de2f8105c72cf1",
+    "sign-in-after-reference-1440.png": "45a61721b669442806c65e4d12f81ba0c69947bd5d6a48a0d6f86f4e9c3b9a54",
+    "sign-in-after-reference-375.png": "afe96a8e96b30091bc34c7cece0fec7ec5901884a0a01a72bdee99a341648715"
+  },
+  "scope": "Rendered default signed-out controls in Chromium. Existing native validation, opt-in remembered session, visible keyboard focus, 44px pointer targets and phone input sizing are preserved. This receipt does not cover signed-in authentication challenges or deployed staging."
+}

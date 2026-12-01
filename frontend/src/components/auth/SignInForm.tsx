@@ -66,7 +66,13 @@ export function SignInForm({ next, accountReady=false, accountDeactivated=false 
       <div className="auth-credentials" hidden={mfa}>
         <label>Email<input ref={email} type="email" name="email" autoComplete="username" maxLength={254} aria-invalid={errorCode === "unauthorized" || errorField === "email" || undefined} aria-describedby={errorCode === "unauthorized" || errorField === "email" ? "sign-in-error" : undefined} required/></label>
         <PasswordField source />
-        <fieldset className="auth-session"><legend>Session</legend><div className="auth-options"><label className="auth-check"><input type="checkbox" name="remember"/>Keep me signed in</label><Link className="auth-forgot" href="/forgot-password">Forgot password?</Link></div></fieldset>
+        <fieldset className="auth-session">
+          <legend>Session</legend>
+          <div className="auth-options">
+            <label className="auth-check"><input type="checkbox" name="remember"/><span>Keep me signed in</span></label>
+            <Link className="auth-forgot" href="/forgot-password">Forgot password?</Link>
+          </div>
+        </fieldset>
       </div>
       {needsCode && <>
         {recovery ? <label>Recovery code<input ref={codeInput} name="recovery-code" disabled={busy} value={code} onChange={e => { setCode(e.target.value); setErrorField(undefined); }} autoComplete="one-time-code" pattern="[a-fA-F0-9]{5}(-[a-fA-F0-9]{5}){3}" maxLength={23} required={codeRequired} autoFocus aria-invalid={errorField === "code" || undefined} aria-describedby={codeDescription}/></label> : mfa ? <OtpCode label="Authentication code" value={code} onChange={value=>{setCode(value);setErrorField(undefined);}} disabled={busy} invalid={errorField==="code"} describedBy={codeDescription}/> : <label>Authentication code<input ref={codeInput} className="auth-totp" name="authentication-code" value={code} onChange={e => { setCode(e.target.value.replace(/\D/g, "").slice(0, 6)); setErrorField(undefined); }} inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} required={codeRequired} autoFocus disabled={busy} aria-invalid={errorField === "code" || undefined} aria-describedby={codeDescription}/></label>}

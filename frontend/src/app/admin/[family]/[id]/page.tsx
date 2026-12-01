@@ -1,6 +1,6 @@
 import {isCurrentAuthoring} from "../../../../../../shared/authoring-rules";
 import {ExecutiveSummary} from "@/components/ExecutiveSummary";
-import {EditorialInspection,type Inspection} from '@/components/workspace/EditorialInspection';
+import {EditorialInspection,SubmissionPreviewButton,type Inspection} from '@/components/workspace/EditorialInspection';
 import {CoauthorEditor} from "@/components/workspace/Coauthors";
 import Link from "next/link";
 import { ArrowUpRight, UserRoundCheck } from "lucide-react";
@@ -43,16 +43,17 @@ export default async function EditorialDetail({params,searchParams}:{params:Prom
   const familyTitle=family==="research"?"Research papers":family[0].toUpperCase()+family.slice(1);
   const article=family==="articles";
   const research=family==="research";
+  const canPreview=!["deleted","removed_ban"].includes(s.status);
   const tab=research&&["reviewers","files","history"].includes(query.tab||"")?query.tab:"overview";
   const showManuscript=!research||tab==="files";
-  const decisions=<EditorialDecisions heading={research?"Editor decision":undefined} reviewModel={s.reviewModel} id={id} revision={s.editRevision} actions={s.actions} initialAction={query.action}/>;
+  const decisions=<EditorialDecisions article={article} heading={article?"Decision":research?"Editor decision":undefined} reviewModel={s.reviewModel} id={id} revision={s.editRevision} actions={s.actions} initialAction={query.action}/>;
   const editLink=!research&&s.canEdit&&<Link className={btn("secondary","md","rounded-full")} href={`/admin/${family}/${id}/edit`}>Edit manuscript</Link>;
   const manuscript=v?.body.trim()?<Manuscript doc={v.doc} body={v.body}/>:<p>No manuscript saved.</p>;
   const coverId=s.details.coverImageId;
   return <>
     <PageHead title={article?"Review article":s.title} crumbs={[{label:familyTitle,href:"/admin/"+family},...(article?[{label:STATUS_LABEL[s.status]||s.status,href:"/admin/articles?status="+encodeURIComponent(s.status)}]:[]),{label:article?s.title:s.code}]}
-     badge={<StatusBadge status={s.status}/>} desc={<><Tag>{s.type}</Tag> <span>Version {s.currentVersion}{round!==undefined&&" · Round "+round} · Submitted {workspaceDate(s.submittedAt)}</span></>}
-     actions={<>{article&&editLink}{canClaim&&<Link href={(research&&tab!=="overview"?"/admin/research/"+id:"")+`#decision-${id}-claim`} className={btn("primary","md","rounded-full")}><UserRoundCheck className="size-4" aria-hidden/>Claim as editor</Link>}{s.published?.status==="published"&&<Link className={btn("secondary","md","rounded-full")} href={(family==="research"?"/research/":family==="reports"?"/reports/":"/articles/")+s.published.slug} target="_blank" prefetch={false}>View on site<ArrowUpRight className="size-4" aria-hidden/></Link>}</>}/>
+     badge={<StatusBadge status={s.status}/>} desc={!article&&<><Tag>{s.type}</Tag> <span>Version {s.currentVersion}{round!==undefined&&" · Round "+round} · Submitted {workspaceDate(s.submittedAt)}</span></>}
+     actions={<>{article&&editLink}{canClaim&&<Link href={(research&&tab!=="overview"?"/admin/research/"+id:"")+`#decision-${id}-claim`} className={btn("primary","md","rounded-full")}><UserRoundCheck className="size-4" aria-hidden/>Claim as editor</Link>}{s.published?.status==="published"&&<Link className={btn("secondary","md","rounded-full")} href={(family==="research"?"/research/":family==="reports"?"/reports/":"/articles/")+s.published.slug} target="_blank" prefetch={false}>View on site<ArrowUpRight className="size-4" aria-hidden/></Link>}{article&&canPreview&&<SubmissionPreviewButton header id={id} revision={inspection.revision}/>}</>}/>
     {research&&<nav aria-label="Research submission sections" className="mb-5 flex flex-wrap gap-2">
       {["overview","reviewers","files","history"].map(key=><Link key={key} href={key==="overview"?"/admin/research/"+id:"/admin/research/"+id+"?tab="+key} scroll={false} aria-current={tab===key?"page":undefined} className={btn(tab===key?"primary":"secondary","sm","rounded-full")}>{key[0].toUpperCase()+key.slice(1)}{key==="reviewers"&&s.reviews.length>0&&<span className="tabular-nums">{s.reviews.length}</span>}</Link>)}
     </nav>}
@@ -91,12 +92,12 @@ export default async function EditorialDetail({params,searchParams}:{params:Prom
       {(!research||tab==="history")&&<section className="workspace-panel" id="content-history"><h2>Saved versions</h2><div className="editorial-versions">{s.versions.map(version=><details key={version.version}><summary>Version {version.version} · {workspaceDate(version.createdAt)}{version.editedBy?" · Edited by "+(version.editedByName||"PSF editorial staff"):version.frozenAt?" · Locked snapshot":""}</summary><div className="editorial-version-body"><Manuscript doc={version.doc} body={version.body}/></div></details>)}</div></section>}
     </div><aside>
       {article&&decisions}
-      <section className="workspace-panel"><h2>{research?"Details":"Submission details"}</h2><dl className="editorial-record"><div><dt>Author</dt><dd>{s.author?<>{user.permissions.includes("users.view")?<Link href={"/admin/users/"+s.author.id}>{s.author.name}</Link>:<span>{s.author.name}</span>}<small>{s.author.email}</small></>:"Identity restricted"}</dd></div><div><dt>Handling editor</dt><dd>{s.editor?.name||"Unassigned"}</dd></div><div><dt>Submitted</dt><dd>{workspaceDate(s.submittedAt)}</dd></div><div><dt>Topic / subtopic</dt><dd>{[s.areaTopic,s.areaSub].filter(Boolean).join(" / ")||"Unclassified"}</dd></div><div><dt>Keywords</dt><dd>{s.keywords.join(", ")||"None"}</dd></div><div><dt>Word count</dt><dd>{v?.body.trim().split(/\s+/).filter(Boolean).length.toLocaleString()||0}</dd></div></dl></section>
+      <section className="workspace-panel"><h2>{article?"Submission":research?"Details":"Submission details"}</h2><dl className="editorial-record"><div><dt>Author</dt><dd>{s.author?<>{user.permissions.includes("users.view")?<Link href={"/admin/users/"+s.author.id}>{s.author.name}</Link>:<span>{s.author.name}</span>}<small>{s.author.email}</small></>:"Identity restricted"}</dd></div><div><dt>Handling editor</dt><dd>{s.editor?.name||"Unassigned"}</dd></div><div><dt>Submitted</dt><dd>{workspaceDate(s.submittedAt)}</dd></div><div><dt>Topic / subtopic</dt><dd>{[s.areaTopic,s.areaSub].filter(Boolean).join(" / ")||"Unclassified"}</dd></div>{article&&<div><dt>Manuscript version</dt><dd>{s.currentVersion}{round!==undefined&&" · Round "+round}</dd></div>}<div><dt>Keywords</dt><dd>{s.keywords.join(", ")||"None"}</dd></div><div><dt>Word count</dt><dd>{v?.body.trim().split(/\s+/).filter(Boolean).length.toLocaleString()||0}</dd></div></dl></section>
       {v?.coverNote&&<section className="workspace-panel"><h2>Note to editors</h2><p className="preserve-lines">{v.coverNote}</p></section>}
       {!!s.details.coauthors?.length&&<section className="workspace-panel"><h2>Co-authors</h2><ul className="workspace-activity" role="list">{s.details.coauthors.map((a,i)=><li key={i}><strong>{a.name}{a.corresponding?" · Corresponding author":""}</strong><small>{a.institution}</small><small>{a.email}</small>{a.orcid&&<small>ORCID {a.orcid}</small>}</li>)}</ul></section>}
       {metadata.length>0&&<section className="workspace-panel"><h2>Metadata and statements</h2><dl className="editorial-record">{metadata.map(([key,label])=><div key={key}><dt>{label}</dt><dd>{typeof s.details[key as keyof SubmissionDetails]==='boolean'?s.details[key as keyof SubmissionDetails]?'Yes':'No':String(s.details[key as keyof SubmissionDetails])}</dd></div>)}</dl></section>}
       {s.published&&<section className="workspace-panel"><h2>Publication</h2><p>{Number(s.published?.reads||0).toLocaleString("en-GB")} measured reads</p>{s.published.status==="scheduled"&&<p>Scheduled for {workspaceDate(s.published.scheduledAt)}. The manuscript remains private until publication.</p>}<Link className="btn btn-outline" href={`/admin/${family}/published/${s.published.id}`}>Manage publication</Link></section>}
-      <EditorialInspection initial={inspection} id={id} family={family} canPreview={!["deleted","removed_ban"].includes(s.status)}/>
+      <EditorialInspection initial={inspection} id={id} family={family} canPreview={!article&&canPreview}/>
       <ContentRecovery id={id} state={s.deletion} initialAction={query.action}/>
       {family==="research"&&<ResearchPublication id={id} kind="submission"/>}
       {(family!=="research"||isCurrentAuthoring(s.details)&&!!s.author)&&!["deleted","removed_ban"].includes(s.status)&&<CoauthorEditor id={id} readOnly/>}

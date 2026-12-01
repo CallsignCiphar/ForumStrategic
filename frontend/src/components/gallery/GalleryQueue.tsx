@@ -160,7 +160,7 @@ function AdminGalleryRows({data,permissions}:{data:Queue;permissions:string[]}){
    <form onSubmit={confirm}>
     <div className="workspace-modal-body space-y-4">
      <p>{dialog.photos.length===1?dialog.photos[0].title:dialog.photos.length+' selected photographs'}</p>
-     {dialog.action.key==='move_category'&&<label className="block">Destination category<select className={inputCls+' mt-2'} name="category" required defaultValue=""><option value="" disabled>Choose a category</option>{data.categories.map(item=><option key={item.id} value={item.id}>{item.name}</option>)}</select></label>}
+     {dialog.action.key==='move_category'&&<label className="block">Destination category<select className={inputCls+' mt-2'} name="category" required defaultValue=""><option value="" disabled>Choose a category</option>{(data.uploadCategories??data.categories).map(item=><option key={item.id} value={item.id}>{item.name}</option>)}</select></label>}
      {dialog.action.key==='delete'&&<label className="block">Reason <span className="text-sm text-ink-600">(at least 10 characters)</span><textarea className={inputCls+' mt-2'} name="note" required minLength={10} maxLength={2000} rows={3}/></label>}
      {error&&<p className="auth-error" role="alert">{error}</p>}
     </div>

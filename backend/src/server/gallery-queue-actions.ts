@@ -35,8 +35,8 @@ export async function applyGalleryQueueAction(req: Request, actor: AuthUser, inp
         if (assignment?.action === 'assign' && assignment.actorId === current.id) continue;
       } else if (input.action === 'move_category') {
         if (photo.status === 'approved') throw conflict('Wait for publication to finish before changing the category.');
-        await galleryCategory(input.categoryId, tx);
         if (photo.categoryId === input.categoryId) continue;
+        await galleryCategory(input.categoryId, tx, true);
         changes.categoryId = input.categoryId;
       } else if (input.action === 'deactivate') {
         if (photo.status !== 'published' || !photo.active) throw conflict('Only active published photographs can be deactivated.');

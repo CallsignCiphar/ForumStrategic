@@ -185,6 +185,14 @@ body:has(.auth-page){background:var(--ivory-50)}
 .source-credential-form .auth-options input{width:20px;height:20px}
 .source-credential-form>button[type=submit],.source-credential-form>button:not([type]){border-radius:999px}
 .source-credential-form .auth-forgot{font-weight:600;color:var(--brand-700);text-underline-offset:2px}
+.source-credential-form .auth-credentials>label,.source-credential-form .auth-credentials .auth-password-field>label{line-height:20px}
+.source-credential-form .auth-session .auth-options{flex-wrap:nowrap}
+.source-credential-form .auth-session .auth-check{position:relative;align-items:flex-start;min-height:0;gap:.75rem;font-size:15px;line-height:1.375;color:var(--ink-700);cursor:pointer}
+.source-credential-form .auth-session .auth-check input{margin:2px 0 0;flex:none}
+.source-credential-form .auth-session .auth-forgot{position:relative;min-height:0;flex-shrink:0;font-size:15px;line-height:1.5}
+.source-credential-form .auth-session .auth-forgot:hover{text-decoration:underline}
+/* The reference row follows its text height. Keep both hit areas at least 44px tall. */
+.source-credential-form .auth-session :is(.auth-check,.auth-forgot)::before{content:"";position:absolute;inset-inline:0;top:50%;height:100%;min-height:44px;transform:translateY(-50%)}
 .source-credential-form .otp-cells{gap:8px;max-width:none}
 .source-credential-form .otp-cells input{min-width:0;min-height:56px;border-radius:16px}
 .source-credential-form .otp-cells input:valid{background:var(--green-50)}

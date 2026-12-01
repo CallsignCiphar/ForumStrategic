@@ -1,4 +1,5 @@
 "use client";
+import {CalendarClock, Check, PenLine, UserRoundCheck, X} from 'lucide-react';
 import {trapModalTab} from '@/lib/modal-focus';
 import { useEffect,useRef,useState,useTransition } from "react";
 import { createPortal } from "react-dom";
@@ -37,15 +38,17 @@ function DecisionConfirmation({id,revision,choice,trigger,onClose,onSaved,review
   </dialog>,document.body);
 }
 
-export function EditorialDecisions({id,revision,actions,initialAction,reviewModel,heading="Editorial decision"}:{heading?:string;reviewModel?:string;id:string;revision:number;actions:EditorialAction[];initialAction?:string}) {
+export function EditorialDecisions({id,revision,actions,initialAction,reviewModel,article=false,heading="Editorial decision"}:{article?:boolean;heading?:string;reviewModel?:string;id:string;revision:number;actions:EditorialAction[];initialAction?:string}) {
   const router=useRouter(),[choice,setChoice]=useState<EditorialAction|null>(()=>actions.find(a=>a.action===initialAction&&!a.disabledReason)||null),[message,setMessage]=useState(""),[pending,startTransition]=useTransition();
   const result=useRef<HTMLParagraphElement>(null),trigger=useRef<HTMLButtonElement|null>(null);
   useEffect(()=>{if(message)result.current?.focus();},[message,revision]);
   if(!actions.length&&!message)return null;
   return <>
     {actions.length>0&&<a className="editorial-decision-jump btn btn-primary" href="#editorial-decisions">Editorial decisions</a>}
-    <section id="editorial-decisions" className="workspace-panel editorial-decisions" tabIndex={-1}><h2>{heading}</h2>{message&&<p ref={result} tabIndex={-1} role="status" className="editorial-success">{message}</p>}{actions.length>0&&<p>Decisions apply to the saved version. The author receives any changes or rejection note.</p>}
-      <div className="editorial-action-list">{actions.map(a=><div key={a.action}><button id={`decision-${id}-${a.action}`} type="button" className={"btn "+(["publish","approve","recommend","send_to_review"].includes(a.action)?"btn-primary":"btn-outline")} disabled={pending||!!a.disabledReason} aria-describedby={a.disabledReason?"reason-"+a.action:undefined} onClick={e=>{trigger.current=e.currentTarget;setChoice(a);}}>{a.label}</button>{a.disabledReason&&<small id={"reason-"+a.action}>{a.disabledReason}</small>}</div>)}</div>
+    <section id="editorial-decisions" className={article?"mb-4 rounded-[24px] bg-white p-5 shadow-soft ring-2 ring-mint-500 scroll-mt-6":"workspace-panel editorial-decisions"} tabIndex={-1}><h2 className={article?"mb-4 text-[16.5px] font-semibold":undefined}>{heading}</h2>{message&&<p ref={result} tabIndex={-1} role="status" className="editorial-success">{message}</p>}{actions.length>0&&<p className={article?"mb-4 text-sm text-ink-600":undefined}>Decisions apply to the saved version. The author receives any changes or rejection note.</p>}
+      <div className={article?"grid grid-cols-2 gap-2":"editorial-action-list"}>{actions.map(a=>{
+        const Icon=a.action.includes("reject")?X:a.action==="schedule"?CalendarClock:a.action==="claim"?UserRoundCheck:["changes","request_changes","return_to_editor"].includes(a.action)?PenLine:Check;
+        return <div key={a.action}><button id={`decision-${id}-${a.action}`} type="button" className={article?"flex w-full flex-col items-start gap-2 rounded-2xl p-3 text-left text-[13.5px] font-semibold text-ink-700 ring-1 ring-line-strong transition hover:ring-brand-300 focus-visible:ring-2 focus-visible:ring-brand-600 disabled:cursor-not-allowed disabled:opacity-60":"btn "+(["publish","approve","recommend","send_to_review"].includes(a.action)?"btn-primary":"btn-outline")} disabled={pending||!!a.disabledReason} aria-describedby={a.disabledReason?"reason-"+a.action:undefined} onClick={e=>{trigger.current=e.currentTarget;setChoice(a);}}>{article&&<Icon className="size-5" aria-hidden/>}{a.label}</button>{a.disabledReason&&<small className={article?"mt-1.5 block text-ink-600":undefined} id={"reason-"+a.action}>{a.disabledReason}</small>}</div>;})}</div>
     </section>
     {choice&&<DecisionConfirmation reviewModel={reviewModel} id={id} revision={revision} choice={choice} trigger={trigger.current} onClose={()=>setChoice(null)} onSaved={notice=>{setChoice(null);setMessage(notice);startTransition(()=>router.refresh());}}/>}
   </>;

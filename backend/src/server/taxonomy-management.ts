@@ -12,6 +12,7 @@ import { audit } from "./audit";
 import { revalidateSite } from "./revalidate";
 import type { AuthUser } from "./session";
 import { validateTaxonomyMedia } from "./taxonomy-media";
+import { saveGalleryCategoryControls } from './gallery-category-controls';
 
 type Tx=Parameters<Parameters<typeof db.transaction>[0]>[0];
 type Row=typeof schema.taxonomyCategories.$inferSelect;
@@ -21,6 +22,7 @@ export const CategoryInput=z.object({
  description:z.string().trim().max(280).default(""),heroMediaId:z.uuid().nullable().default(null),iconMediaId:z.uuid().nullable().default(null),
  seoTitle:z.string().trim().max(60).default(""),seoDescription:z.string().trim().max(160).default(""),
  active:z.boolean().default(false),showInNav:z.boolean().default(true),showQuickAccess:z.boolean().default(false),showHomeDesk:z.boolean().default(false),
+ showGalleryFilter:z.boolean().optional(),acceptGalleryUploads:z.boolean().optional(),
 });
 type Input=z.infer<typeof CategoryInput>;
 export const Version=z.object({version:z.number().int().positive()});
@@ -71,15 +73,19 @@ async function preservePaths(tx:Tx,before:TaxonomySnapshot) {
  for(const pair of renamed)await tx.update(schema.featuredPlacements).set({slotKey:pair.to,version:sql`${schema.featuredPlacements.version}+1`,updatedAt:new Date()}).where(eq(schema.featuredPlacements.slotKey,pair.from));
  return renamed;
 }
-export async function saveCategory(req:Request,u:AuthUser,input:Input,id?:string,version?:number) {
+export async function saveCategory(req:Request,u:AuthUser,request:Input,id?:string,version?:number) {
+ const {showGalleryFilter,acceptGalleryUploads,...input}=request;
+ const hasGalleryControls=showGalleryFilter!==undefined||acceptGalleryUploads!==undefined;
  const saved=await db.transaction(async tx=>{
   const actor=await lockRoleManagement(tx,u,'taxonomy.manage'),t=await taxonomySnapshot(tx),existing=id?current(t,id):undefined;
+  if(hasGalleryControls&&input.kind!=='gallery_category')throw bad('These controls apply only to Gallery categories.','kind');
   if(existing)changed(existing,version!);
   if(existing&&existing.parentId!==input.parentId){await tx.execute(sql`select pg_advisory_xact_lock(hashtext('psf-ad-booking'))`);await guardBookedTaxonomyChange(tx,t,[existing.id],input.parentId?[input.parentId]:[]);}
   const values=await validate(tx,t,input,existing);
   const [row]=existing?await tx.update(schema.taxonomyCategories).set({...values,version:existing.version+1,updatedBy:actor.id,updatedAt:new Date()}).where(eq(schema.taxonomyCategories.id,existing.id)).returning():await tx.insert(schema.taxonomyCategories).values({...values,sortOrder:t.rows.filter(r=>r.kind===input.kind&&r.parentId===input.parentId).length,createdBy:actor.id,updatedBy:actor.id}).returning();
+  const galleryControls=hasGalleryControls?await saveGalleryCategoryControls(tx,row.id,row.version,actor.id,{showGalleryFilter,acceptGalleryUploads}):undefined;
   const paths=await preservePaths(tx,t);
-  await audit(req,actor,existing?'taxonomy.updated':'taxonomy.created',{type:'category',id:row.id},existing||null,{...row,renamedSlots:paths},tx);return row.id;
+  await audit(req,actor,existing?'taxonomy.updated':'taxonomy.created',{type:'category',id:row.id},existing?{...existing,...(hasGalleryControls?{showGalleryFilter:t.present(existing).showGalleryFilter,acceptGalleryUploads:t.present(existing).acceptGalleryUploads}:{})}:null,{...row,...galleryControls,renamedSlots:paths},tx);return row.id;
  });await invalidate();const t=await taxonomySnapshot();return t.present(t.byId.get(saved)!);
 }
 export async function reorderCategories(req:Request,u:AuthUser,entries:{id:string;version:number}[]) {

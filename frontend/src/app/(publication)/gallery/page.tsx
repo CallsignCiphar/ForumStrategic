@@ -10,7 +10,7 @@ export const metadata=publicPageMetadata('/gallery',{title:'Gallery',description
 export default async function GalleryPage({searchParams}:{searchParams:Promise<Record<string,string|string[]|undefined>>}){
  const raw=await searchParams,q=Object.fromEntries(['category','q','tag','sort','page'].flatMap(key=>typeof raw[key]==='string'?[[key,raw[key] as string]]:[]));
  const [feed,photographers]=await Promise.all([api.gallery(q),api.galleryPhotographers()]);
- const total=feed.categories.reduce((sum,category)=>sum+category.count,0);
+ const total=feed.allPhotoCount??feed.categories.reduce((sum,category)=>sum+category.count,0);
  return <><PageHero crumbs={[{name:'Home',href:'/'},{name:'Gallery',href:'/gallery'}]} art={12} eyebrow="Photography" title="Gallery" lede="Air, land and sea, photographed by contributors and reviewed by our editors before publication. Open any photo in full view or download it with our frame."
   actions={<><Link href="/join/photographer" className={btn('light','lg','rounded-full')}><Camera className="size-5" aria-hidden/>Share your photographs</Link><a href="#browse" className={btn('outline-light','lg','rounded-full')}>Browse photos</a></>}
   illustration={<dl className="grid grid-cols-3 gap-3">{[[total,'Photos'],[photographers.items.length,'Photographers'],[feed.categories.length,'Categories']].map(([value,label])=><div key={label} className="min-w-0 rounded-2xl bg-white/10 p-3 ring-1 ring-white/15 backdrop-blur-sm sm:p-4"><dt className="text-[13px] text-white/75 [overflow-wrap:anywhere]">{label}</dt><dd className="mt-1 font-serif text-3xl font-semibold tabular-nums">{value}</dd></div>)}</dl>}/>

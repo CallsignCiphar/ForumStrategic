@@ -3,6 +3,7 @@ import { asc, inArray, sql, type SQLWrapper } from "drizzle-orm";
 import type { TaxonomyCategory, TaxonomyKind, TaxonomyPublic, Topic, TopicRef } from "@psf/contracts";
 import { db, schema } from "@/db/client";
 import { toImage } from "./media";
+import { galleryControlProjection, joinGalleryControls } from './gallery-category-controls';
 
 type Row = typeof schema.taxonomyCategories.$inferSelect;
 export type TaxonomyReader = Pick<typeof db, "select">;
@@ -17,10 +18,14 @@ export const categoryPath = (row: Pick<Row,"kind"|"slug"|"parentId">, rows: Row[
 
 /** Identity/aliases are independent of frozen manuscripts and archive files. */
 export async function taxonomySnapshot(executor: TaxonomyReader = db) {
-  const [rows, aliases] = await Promise.all([
-    executor.select().from(schema.taxonomyCategories).orderBy(asc(schema.taxonomyCategories.sortOrder), asc(schema.taxonomyCategories.name)),
+  const [categoryRows, aliases] = await Promise.all([
+    executor.select({ category: schema.taxonomyCategories, ...galleryControlProjection }).from(schema.taxonomyCategories)
+      .leftJoin(schema.platformSettings, joinGalleryControls).orderBy(asc(schema.taxonomyCategories.sortOrder), asc(schema.taxonomyCategories.name)),
     executor.select().from(schema.taxonomyAliases),
   ]);
+  const rows = categoryRows.map(row => row.category);
+  const galleryControls = new Map(categoryRows.filter(row => row.category.kind === 'gallery_category')
+    .map(({ category, ...controls }) => [category.id, controls]));
   const mediaIds=[...new Set(rows.flatMap(r=>[r.heroMediaId,r.iconMediaId].filter((id):id is string=>!!id)))];
   const media=mediaIds.length?await executor.select().from(schema.media).where(inArray(schema.media.id,mediaIds)):[];
   const byId = new Map(rows.map(r => [r.id, r]));
@@ -43,6 +48,7 @@ export async function taxonomySnapshot(executor: TaxonomyReader = db) {
     heroMediaId:r.heroMediaId,iconMediaId:r.iconMediaId,hero:r.heroMediaId?images.get(r.heroMediaId)||null:null,icon:r.iconMediaId?images.get(r.iconMediaId)||null:null,
     seoTitle:r.seoTitle,seoDescription:r.seoDescription,active:enabled(r),showInNav:r.showInNav,showQuickAccess:r.showQuickAccess,showHomeDesk:r.showHomeDesk,
     sortOrder:r.sortOrder,version:r.version,legacy:r.legacy,mergedIntoId:r.mergedIntoId,deletedAt:r.deletedAt?.toISOString()||null,
+    ...galleryControls.get(r.id),
   });
   function topicItem(r: Row, includeInactive=false): Topic {
     return {...present(r),subtopics:rows.filter(s=>s.kind==="subtopic"&&s.parentId===r.id&&!s.deletedAt&&!s.mergedIntoId&&(includeInactive||enabled(s))).map(s=>present(s))};
@@ -58,7 +64,7 @@ export async function taxonomySnapshot(executor: TaxonomyReader = db) {
   }
   const label=(value:string)=>{const row=resolve("/content-labels/"+labelKey(value));return row?.kind==="content_label"?row:undefined;};
   const labelName=(value:string)=>label(value)?.name||value;
-  const publicData = (): TaxonomyPublic => ({contentLabels:rows.filter(r=>r.kind==="content_label"&&enabled(r)).map(present),topics:topics(),reportCategories:rows.filter(r=>r.kind==="report_category"&&enabled(r)).map(present),researchCategories:rows.filter(r=>r.kind==="research_category"&&enabled(r)).map(present),galleryCategories:rows.filter(r=>r.kind==="gallery_category"&&enabled(r)).map(present)});
+  const publicData = (): TaxonomyPublic => ({contentLabels:rows.filter(r=>r.kind==="content_label"&&enabled(r)).map(present),topics:topics(),reportCategories:rows.filter(r=>r.kind==="report_category"&&enabled(r)).map(present),researchCategories:rows.filter(r=>r.kind==="research_category"&&enabled(r)).map(present),galleryCategories:rows.filter(r=>r.kind==="gallery_category"&&enabled(r)&&galleryControls.get(r.id)?.showGalleryFilter).map(present)});
   return {rows,aliases,byId,byPath,canonical,resolve,enabled,present,topicItem,topics,classification,section,label,labelName,publicData};
 }
 export type TaxonomySnapshot = Awaited<ReturnType<typeof taxonomySnapshot>>;

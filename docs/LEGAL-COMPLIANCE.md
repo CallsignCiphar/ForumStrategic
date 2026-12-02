@@ -89,7 +89,7 @@ Privacy disclosure now names Resend and Namecheap and describes separate mailbox
 | D1 | PSF is independent and not affiliated with any government, armed force or ISPR | 👤 | **The owner must confirm this is factually true.** If any affiliation exists, the text must say so |
 | D2 | Maps illustrative; Jammu & Kashmir status statement | ✅ | `/disclaimer#maps`, plus the note under the Atlas globe (`frontend/src/app/atlas/page.tsx`). Owner and counsel should confirm the wording (STATUS I3) |
 | D3 | OSINT and trackers state confidence levels | 🟡 | The OSINT and tracker pages are still preview content (STATUS B5, B6). When they're built, confidence must be a required field |
-| D4 | Original publication dates and attribution preserved; PDF offered where available; no links to old pakstrategic.com or web-archive addresses | ✅ | `backend/src/lib/content.ts` keeps the original text; `resolveLegacyLink` maps old links to new articles or drops them; article page shows its original date/byline and PDF link without migration or recovery banners. Editorial policy updated/versioned 2026-10-09; accepted Terms and Contributor Agreement are unchanged |
+| D4 | Original publication dates and attribution preserved; original recovery metadata retained privately | ✅ | `backend/src/lib/content.ts` keeps the recovered text and dates. `resolveLegacyLink` maps old links to new articles or drops them. Public archived articles retain the byline and body. The raw recovery PDF and imported metadata are withheld from public readers. |
 
 ## Copyright & Takedown (`/copyright`)
 

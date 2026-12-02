@@ -4017,7 +4017,7 @@
       "tools/generate-email-template.mjs",
       "tools/november-evidence.mjs"
     ],
-    "sourceDigest": "7e38e827b5f449acdfa4cb3d0409e30058896e523bdcd16e8114490853736a8e",
-    "reviewedDigest": "5d030f0836cca0550e457f6faa7594fd05bb29e92e77f68f67db6223c98523db"
+    "sourceDigest": "d13a92228d2a63ac15cb35481e77b12f3a3599733d511006a1c61d8da5c52789",
+    "reviewedDigest": "90854197b76c940b4a9314ee2fc62729e1cf63103b1bfb224f39785cceb60196"
   }
 }

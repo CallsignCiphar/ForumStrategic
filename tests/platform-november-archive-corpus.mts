@@ -9,11 +9,31 @@ async function fingerprint(){return(await db.query("select (select md5(string_ag
 async function each<T>(items:T[],workers:number,task:(item:T)=>Promise<void>){let next=0;await Promise.all(Array.from({length:workers},async()=>{while(next<items.length){const item=items[next++];try{await task(item);}catch(error){failures.push({context:String(item),error:(error as Error).message});}}}));}
 async function get(url:string){const start=performance.now(),response=await fetch(url,{signal:AbortSignal.timeout(60000),redirect:'manual'});latencies.push(performance.now()-start);return response;}
 function image(value:any){if(!value?.url)return;const url=new URL(value.url,api);if(url.origin===api&&url.pathname.startsWith('/media/'))assets.add(url.href);}
+async function checkArchiveMetadataBoundary() {
+ const slug = 'streamlining-smes-in-pakistan-a-path-to-success';
+ const folder = '2023-07-21__' + slug;
+ const article = await (await get(api + '/v1/articles/' + slug)).json();
+ assert.ok(article.blocks.length);
+ assert.equal(article.pdfUrl, null);
+ assert.equal(article.summary, '');
+ assert.deepEqual(article.tags, []);
+ assert.deepEqual(article.hashtags, []);
+ assert.equal(article.provenance.legacyUrl, '');
+ assert.equal(article.provenance.archiveUrl, '');
+ assert.equal(article.modifiedAt, article.publishedAt);
+ const markdown = await get(site + '/articles/' + slug + '.md');
+ assert.equal(markdown.status, 200);
+ assert.doesNotMatch(await markdown.text(), /^(?:published|updated):|#TeamPakistanStrategicForum/im);
+ const legacyPdf = await get(api + '/media/pdf/' + folder);
+ assert.equal(legacyPdf.status, 404);
+ await legacyPdf.body?.cancel();
+}
 function bodyImage(value:{url:string;alt?:string},slug:string){
  image(value);bodyImages++;
  check(Boolean(value?.alt?.trim()),'Body image has a description '+slug+' '+value?.url);
 }
 try{
+ await checkArchiveMetadataBoundary();
  const rows=(await db.query("select slug,published_at from posts where source='archive' and status='published' and active and deleted_at is null and purged_at is null order by slug")).rows;check(rows.length===421,'All421 preserved original archive rows are published.');
  const first=await get(api+'/v1/articles?pageSize=50'),feed=await first.json(),slugs=new Set(feed.items.map((item:any)=>item.slug));check(first.status===200,'Public catalogue status');for(let page=2;page<=feed.pageCount;page++){const response=await get(api+'/v1/articles?pageSize=50&page='+page),data=await response.json();check(response.status===200,'Catalogue page '+page);for(const item of data.items)slugs.add(item.slug);}for(const row of rows)check(slugs.has(row.slug),'Public catalogue includes '+row.slug);
  await each(rows,3,async(row:any)=>{const route='/v1/articles/'+encodeURIComponent(row.slug),response=await get(api+route);check(response.status===200,'Article API status '+row.slug);if(response.status!==200){await response.body?.cancel();return;}const article=await response.json();apiArticles++;check(article.slug===row.slug,'Stable slug '+row.slug);check(article.status==='full','Full article body '+row.slug);check(Array.isArray(article.blocks)&&article.blocks.length>0,'Nonempty original body '+row.slug);if(row.published_at)check(Number.isFinite(Date.parse(article.publishedAt))&&Date.parse(article.publishedAt)===row.published_at.getTime(),'Original publication instant '+row.slug);image(article.image);image(article.heroImage);image(article.coverImage);for(const block of article.blocks||[]){if(block.type==='image')bodyImage(block.image||block,row.slug);if(block.type==='gallery')for(const item of block.images||[])bodyImage(item,row.slug);}if(article.pdfUrl){const url=new URL(article.pdfUrl,api);check(url.origin===api&&url.pathname.startsWith('/media/pdf/'),'Owned public PDF URL '+row.slug);if(url.origin===api&&url.pathname.startsWith('/media/pdf/'))pdfs.add(url.href);}

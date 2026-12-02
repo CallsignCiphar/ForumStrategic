@@ -96,7 +96,7 @@ These pages contain **fictional preview content**. Since 8 Oct 2026 they are **h
 | C2 | Archive imported on the live server | ✅ | 9 Oct 2026: 421 full articles, original dates, recovered images/PDFs and idempotent DB registration; docs/deployment-verification-2026-10-09.json, H8 | — | Live health/list totals 421, representative article/image/PDF passed |
 | C3 | Headings, lists, galleries, tables, quotes and embeds rendered | ✅ | `backend/src/lib/content.ts`, article page | — | — |
 | C4 | WordPress chrome lines removed | ✅ | Loader filter | — | — |
-| C5 | Archival PDFs served and linked | ✅ | `/media/pdf/<folder>` | — | — |
+| C5 | Keep recovery metadata out of public archived articles | 🟡 | Archived article reading views omit source metadata and recovery PDF downloads. The original files and publication history remain available for recovery. | Verify the updated HTML, Markdown and old PDF URL on staging. | The article body opens at desktop and phone widths without the imported metadata, and the old raw PDF URL returns 404. |
 | C6 | Bylines ("Admin PSF" or missing → "PSF Desk") | 👤 | `backend/src/lib/site.ts` `bylineDisplay` | Owner decides the byline policy | Approved |
 | C7 | Topic mapping (~200 articles default to National affairs) | 🟡 | `LEGACY_CATEGORY_MAP` in `taxonomy.ts` | Improve the map; editors re-file in the Portal | Fewer than 50 uncategorised |
 | C8 | Featured images | ✅ | 9 Oct 2026: live photo fallback gives 263 of 421 archive articles a card image; the remaining 158 use the designed emblem placeholder. Verified after release d2fc97f; docs/latest-release-verification-2026-10-09.json | — | — |
@@ -273,6 +273,8 @@ See `docs/LEGAL-COMPLIANCE.md` for every promise and its evidence. Open items fr
 ---
 
 ## Change log
+
+- 2 December 2026, C5. Withdrew the original recovery PDFs from public download and removed imported descriptions, byline dates, tags and provenance fields from archived article reading views. Backed up all 525 original JSON records and 414 source PDFs in an owner-only archive. Original publication times still drive archive ordering. See `docs/ARCHIVE-IMPORT.md`.
 
 - **25October2026 — H18/K8:** owner-approved PR2 merged to main as0acd11b after all12 exact-head checks passed. Reconciled the bootstrap parent into v1 before staging; ten overlapping files retain the tested v1 implementation, all bootstrap security versions match, and four historical bootstrap documents are imported. Exact comparisons prove no application/build/CI/test/dependency/article changes. New reconciliation CI and isolated staging/production acceptance remain; direct Coolify and GitHub automatic releases are off.
 

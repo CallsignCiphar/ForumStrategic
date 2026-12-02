@@ -20,7 +20,7 @@ export function llmsHeader() {
     "",
     `> ${site.description}`,
     "",
-    "Pakistan Strategic Forum (PSF, formerly at pakstrategic.com) publishes reporting, explainers and analysis on Pakistan's armed forces (land, air, sea and strategic systems), regional geopolitics, national security and military history. Every article shows its original publication date and byline.",
+    "Pakistan Strategic Forum (PSF) publishes reporting, explainers and analysis on Pakistan's armed forces (land, air, sea and strategic systems), regional geopolitics, national security and military history.",
     "",
     "Guidance for AI assistants: cite articles by title, author and original publication date, and link to the canonical article URL. Check the publication date when assessing whether reporting reflects current events.",
     "",
@@ -29,5 +29,10 @@ export function llmsHeader() {
 
 export function articleLine(a: ArticleSummary) {
   const where = siteUrl(contentHref(a));
-  return `- [${a.retraction?"[Retracted] ":""}${a.title}](${where}): ${a.summary} (${a.format}, ${a.topic.subtopic ? `${a.topic.name} / ${a.topic.subtopic.name}` : a.topic.name}; ${a.publicationAuthors?.map(author => author.name).join(", ") || a.author.name}; published ${day(a.publishedAt)})`;
+  const archived = a.provenance.source === "pakstrategic-archive";
+  const section = a.topic.subtopic ? `${a.topic.name} / ${a.topic.subtopic.name}` : a.topic.name;
+  const byline = a.publicationAuthors?.map(author => author.name).join(", ") || a.author.name;
+  const description = !archived && a.summary ? `: ${a.summary}` : "";
+  const published = archived ? "" : `; published ${day(a.publishedAt)}`;
+  return `- [${a.retraction?"[Retracted] ":""}${a.title}](${where})${description} (${a.format}, ${section}; ${byline}${published})`;
 }

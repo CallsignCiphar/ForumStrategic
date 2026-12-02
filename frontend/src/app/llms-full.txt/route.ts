@@ -22,7 +22,7 @@ export async function GET() {
       "",
       `URL: ${siteUrl(contentHref(a))}`,
       `Authors: ${a.publication?.authors.map(author => author.name).join(", ") || a.author.name}`,
-      `Published: ${a.publishedAt}`,
+      ...a.provenance.source === "pakstrategic-archive" ? [] : [`Published: ${a.publishedAt}`],
       `Section: ${a.topic.subtopic ? `${a.topic.name} / ${a.topic.subtopic.name}` : a.topic.name} (${a.format})`,
       "",
       body,

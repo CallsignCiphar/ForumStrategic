@@ -138,7 +138,7 @@ export async function ArticleReader({ article: a, canonicalPath, publicationKind
     {correctionNotice}
     <p className="kicker intro"><span className="format">{label||a.format}</span><Link href={topicHref(a.topic.slug,sub?.slug)}>{sub?`${a.topic.name} · ${sub.name}`:a.topic.name}</Link></p>
     <TitleHeading className="article-title intro-solid">{a.title}</TitleHeading>
-    <p className="article-dek intro">{shortSummary}</p>
+    {!legacyHeadings&&shortSummary&&<p className="article-dek intro">{shortSummary}</p>}
     <div className="article-meta intro">
      <div className="author-chip">
       <AuthorAvatar name={authors[0].name} src={profiles[0]?.photo?.url}/>
@@ -151,12 +151,12 @@ export async function ArticleReader({ article: a, canonicalPath, publicationKind
       })}</span>
      </div>
      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-ink-600">
-      {publicationTime}<span className="inline-flex items-center gap-1"><Clock className="size-4" aria-hidden/>{readingTime}</span>
+      {!legacyHeadings&&publicationTime}<span className="inline-flex items-center gap-1"><Clock className="size-4" aria-hidden/>{readingTime}</span>
       {!preview&&typeof a.readCount==='number'&&<span className="inline-flex items-center gap-1"><Eye className="size-4" aria-hidden/>{a.readCount.toLocaleString('en-GB')} {a.readCount===1?'read':'reads'}</span>}
       {a.locations?.length===1&&<span className="inline-flex items-center gap-1"><MapPin className="size-4" aria-hidden/>{a.locations[0].name}</span>}
-      {modificationTime&&<span>Updated {modificationTime}</span>}
+      {!legacyHeadings&&modificationTime&&<span>Updated {modificationTime}</span>}
      </div>
-     <div className="article-tools">{pdfUrl&&<PublicationDownload url={pdfUrl} path={new URL(url).pathname}>Download PDF</PublicationDownload>}{extraTools}<span className="article-share-menu"><ShareMenu url={url} title={a.title} disabled={preview}/></span></div>
+     <div className="article-tools">{!legacyHeadings&&pdfUrl&&<PublicationDownload url={pdfUrl} path={new URL(url).pathname}>Download PDF</PublicationDownload>}{extraTools}<span className="article-share-menu"><ShareMenu url={url} title={a.title} disabled={preview}/></span></div>
     </div>
     <div className="article-inline-sharing"><ShareRail url={url} title={a.title} disabled={preview} inline/></div>
   </header>;
@@ -209,7 +209,7 @@ export async function ArticleReader({ article: a, canonicalPath, publicationKind
             </section>
           )}
 
-          {publicationKind!=="research"&&a.tags.length>0&&<nav className="article-tags" aria-label="Article tags"><ul role="list" className="chips">{a.tags.map(tag=><li key={tag}><Link className="chip" href={"/search?tag="+encodeURIComponent(tag)}>{tag}</Link></li>)}</ul></nav>}
+          {!legacyHeadings&&publicationKind!=="research"&&a.tags.length>0&&<nav className="article-tags" aria-label="Article tags"><ul role="list" className="chips">{a.tags.map(tag=><li key={tag}><Link className="chip" href={"/search?tag="+encodeURIComponent(tag)}>{tag}</Link></li>)}</ul></nav>}
 
           <section className="provenance" aria-label={publicationKind==="report"?"About this report":publicationKind==="research"?"About this paper":"About this article"}>
             <ReportButton slug={a.slug} withPrompt={publicationKind==="article"} family={a.publication?.kind==="research"?"research":a.publication?.kind==="report"||a.publicationKind!=="article"&&a.format==="Report"?"reports":"articles"} />

@@ -219,6 +219,11 @@ function firstPhoto(blocks: Block[]): Image | null {
 }
 
 function fromMigrated(folder: string, p: MigratedPost, listing: Internal | undefined, known: Set<string>): Internal {
+  const hashtags = new Set((p.body_hashtags ?? []).map(tag => tag.toLowerCase()));
+  const stripHashtags = (value: string) => value.replace(
+    /<[^>]*>|#[\p{L}\p{N}_]+/gu,
+    token => hashtags.has(token.toLowerCase()) ? "" : token,
+  ).trim();
   const assets = new Map(p.assets.filter((a) => a.status !== "missing").map((a) => [a.id, a]));
   const img = (id: string, caption = "", alt = ""): Image | null => {
     const a = assets.get(id);
@@ -226,13 +231,13 @@ function fromMigrated(folder: string, p: MigratedPost, listing: Internal | undef
   };
   const blocks: Block[] = [];
   for (const b of p.blocks) {
-    const text = (b.text ?? "").trim();
+    const text = stripHashtags(b.text ?? "");
     switch (b.type) {
       case "paragraph": {
         if (!text || (text.length < 120 && CHROME.test(text)) || isBoilerplate(text)) break;
         const clean = stripLegacyText(text);
         if (!clean) break;
-        blocks.push({ type: "paragraph", html: stripLegacy(b.html ?? "", known), text: clean });
+        blocks.push({ type: "paragraph", html: stripLegacy(stripHashtags(b.html ?? ""), known), text: clean });
         break;
       }
       case "heading":
@@ -241,12 +246,12 @@ function fromMigrated(folder: string, p: MigratedPost, listing: Internal | undef
         blocks.push({ type: "heading", level: Math.min(4, Math.max(2, (b.level ?? 2) + (b.level === 1 ? 1 : 0))) as 2 | 3 | 4, text: stripLegacyText(text) });
         break;
       case "list": {
-        const items = (b.items ?? []).map((h, i) => ({ html: stripLegacy(h.replace(/^\s*<li[^>]*>|<\/li>\s*$/gi, ""), known), text: stripLegacyText(b.text_items?.[i] ?? strip(h)) })).filter((it) => it.text);
+        const items = (b.items ?? []).map((h, i) => ({ html: stripLegacy(stripHashtags(h.replace(/^\s*<li[^>]*>|<\/li>\s*$/gi, "")), known), text: stripLegacyText(stripHashtags(b.text_items?.[i] ?? strip(h))) })).filter((it) => it.text);
         if (items.length) blocks.push({ type: "list", ordered: !!b.ordered, items });
         break;
       }
       case "blockquote":
-        if (text) blocks.push({ type: "quote", html: stripLegacy(b.html ?? text, known), text: stripLegacyText(text) });
+        if (text) blocks.push({ type: "quote", html: stripLegacy(stripHashtags(b.html ?? text), known), text: stripLegacyText(text) });
         break;
       case "image": {
         const i = b.asset_id ? img(b.asset_id, b.caption, b.alt) : null;
@@ -294,8 +299,7 @@ function fromMigrated(folder: string, p: MigratedPost, listing: Internal | undef
     provenance: { legacyUrl: p.source_url, archiveUrl: p.archive_url || archiveUrlFor(p.slug), source: "pakstrategic-archive" },
     blocks,
     hashtags: p.body_hashtags ?? [],
-    pdfUrl: fs.existsSync(path.join(POSTS_DIR, folder, "article.pdf")) ? apiUrl(`/media/pdf/${encodeURIComponent(folder)}`) : null,
-    bodyText: p.body_text ?? blocks.map(blockText).join("\n\n"),
+    bodyText: blocks.map(blockText).join("\n\n"),
   };
 }
 
@@ -371,12 +375,19 @@ export function findArticle(slug: string): Internal | undefined {
 export function toSummary(a: Internal): ArticleSummary {
   const { blocks: _b, hashtags: _h, bodyText: _t, publication:_p, coverImage:_c, ...summary } = a;
   const file=_p?.files.find(f=>["report","research_manuscript","research_publisher_pdf"].includes(f.purpose)&&f.url);
-  return {...summary,..._p?{publicationLabel:_p.type,reportNumber:_p.reportNumber,publicationAuthors:_p.authors,publicationAbstract:_p.abstract,publicationCover:_c,..._p.kind==="research"?{publicationReview:{receivedAt:_p.receivedAt,acceptedAt:_p.acceptedAt,reviewerCount:_p.reviewerCount}}:{}}:{},..._p?.category?{sectionCategory:_p.category}:{},...file?.url?{publicationDownload:{url:file.url,mime:file.mime,bytes:file.bytes,pageCount:file.pageCount}}:{}};
+  return {...summary,provenance:publicProvenance(a),..._p?{publicationLabel:_p.type,reportNumber:_p.reportNumber,publicationAuthors:_p.authors,publicationAbstract:_p.abstract,publicationCover:_c,..._p.kind==="research"?{publicationReview:{receivedAt:_p.receivedAt,acceptedAt:_p.acceptedAt,reviewerCount:_p.reviewerCount}}:{}}:{},..._p?.category?{sectionCategory:_p.category}:{},...file?.url?{publicationDownload:{url:file.url,mime:file.mime,bytes:file.bytes,pageCount:file.pageCount}}:{}};
+}
+
+function publicProvenance(a: Internal): ArticleSummary["provenance"] {
+  return a.provenance.source === "pakstrategic-archive"
+    ? { source: a.provenance.source, legacyUrl: "", archiveUrl: "" }
+    : a.provenance;
 }
 
 export function toDetail(a: Internal): ArticleDetail {
   const { bodyText: _t, ...detail } = a;
-  return detail;
+  if (a.provenance.source !== "pakstrategic-archive") return detail;
+  return { ...detail, provenance: publicProvenance(a), summary: "", modifiedAt: a.publishedAt, tags: [], hashtags: [], pdfUrl: null };
 }
 
 export function pick(slugs: string[]): Internal[] {

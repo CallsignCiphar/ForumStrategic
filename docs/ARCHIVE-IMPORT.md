@@ -25,7 +25,7 @@ Layout of the volume (the same layout the bundle unpacks into):
 /app/articles/
   posts/<YYYY-MM-DD>__<slug>/article.json   ← full article (blocks, metadata, provenance)
   posts/<YYYY-MM-DD>__<slug>/assets/…        ← recovered images (served at api.…/media/posts/…)
-  posts/<YYYY-MM-DD>__<slug>/article.pdf     ← archival PDF (served at api.…/media/pdf/<folder>)
+  posts/<YYYY-MM-DD>__<slug>/article.pdf     ← private recovery PDF kept alongside the source record
   catalog/catalog.json, catalog/images/      ← listing data for articles without recovered full text
 ```
 
@@ -49,7 +49,7 @@ Layout of the volume (the same layout the bundle unpacks into):
 | Page-chrome text captured as a paragraph ("Admin PSF … 2 months ago") | 118 articles | ✅ **Fixed:** removed by the loader | — | Done |
 | Old-site addresses (pakstrategic.com, web.archive.org) in links and text: ~1,100 links, plus URLs printed in about 30 paragraphs | 128 articles | ✅ **Fixed 8 Oct 2026:** links to old articles now point to their new `/articles/…` pages; tag, category, upload and missing-page links are removed (their words kept); printed URLs are removed. The article page no longer links to any archived copy. Scan result: 0 old URLs in 425 articles | — | Done |
 | WordPress boilerplate paragraphs (hashtag lines, "Follow us on…" social plugs, "Categories/Tags" footers, placeholders) | ~700 lines | ✅ **Fixed:** removed by the loader (hashtags are kept separately in the data) | — | Done |
-| PDFs | ~520 | ✅ **Fixed:** served at `api.…/media/pdf/<folder>`, with a "download the archival PDF" link on each article | — | Done |
+| Original recovery PDFs | 414 in the local source backup | Original files retain the recovery metadata. Archived article readers omit these links and the former public raw PDF route returns 404. | Keep copies with the recovered article JSON. | Done |
 
 **Minimum before a public launch:** the owner's byline decision. The rendering fixes are done; topics and images can improve after launch.
 

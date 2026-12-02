@@ -14,6 +14,7 @@ export async function GET(_req: Request, ctx: { params: Promise<{ slug: string }
     return new Response("Not found", { status: 404 });
   }
   const url = siteUrl(articleHref(a.slug));
+  const archived = a.provenance.source === "pakstrategic-archive";
   const body =
     a.status === "full"
       ? a.blocks
@@ -31,8 +32,7 @@ export async function GET(_req: Request, ctx: { params: Promise<{ slug: string }
     "---",
     `title: ${JSON.stringify(a.title)}`,
     `author: ${JSON.stringify(a.author.name)}`,
-    `published: ${a.publishedAt}`,
-    `updated: ${a.modifiedAt}`,
+    ...archived ? [] : [`published: ${a.publishedAt}`, `updated: ${a.modifiedAt}`],
     `section: ${JSON.stringify(a.topic.subtopic ? `${a.topic.name} / ${a.topic.subtopic.name}` : a.topic.name)}`,
     `format: ${a.format}`,
     `canonical: ${url}`,
@@ -41,8 +41,7 @@ export async function GET(_req: Request, ctx: { params: Promise<{ slug: string }
     "",
     `# ${a.title}`,
     "",
-    `> ${a.summary}`,
-    "",
+    ...!archived && a.summary ? [`> ${a.summary}`, ""] : [],
     body,
     "",
   ].join("\n");

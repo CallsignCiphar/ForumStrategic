@@ -9,6 +9,8 @@ import {PROFILE_PLATFORM_KEYS,profileLinkProblem,type ProfileLink} from '../../.
 import { bad, conflict } from './http';
 import type { AccountTransaction } from './account-security';
 
+const USERNAME_CHANGE_LIMIT = 3;
+
 type Profile = typeof schema.profiles.$inferSelect;
 type User = typeof schema.users.$inferSelect;
 export type ProfileAccess = {platformRoles:{key:string}[];permissions:Set<string>};
@@ -33,12 +35,16 @@ export async function profileView(user:User,access:ProfileAccess,executor:Pick<t
  const [profile]=await executor.select().from(schema.profiles).where(eq(schema.profiles.userId,user.id)),bioMax=bioLimit(access);
  const [photo]=profile?.photoId?await executor.select({id:schema.profilePhotos.id,alt:schema.profilePhotos.alt,credit:schema.profilePhotos.credit}).from(schema.profilePhotos).where(eq(schema.profilePhotos.id,profile.photoId)):[];
  const [cover]=profile?.coverPhotoId?await executor.select({id:schema.profilePhotos.id,alt:schema.profilePhotos.alt,credit:schema.profilePhotos.credit}).from(schema.profilePhotos).where(eq(schema.profilePhotos.id,profile.coverPhotoId)):[];
- return {name:user.name,email:user.email,cover:cover?{...cover,url:'/api/v1/profile-photos/'+cover.id}:null,profile:profile??null,photo:photo?{...photo,url:'/api/v1/profile-photos/'+photo.id}:null,bioMax,research:access.permissions.has('research.submit'),canApprovePublicListing:access.platformRoles.some(r=>r.key==='expert')||access.permissions.has('research.review'),revision:profileRevision(user,profile??null,bioMax)};
+ // Each successful rename reserves its previous slug in the same transaction.
+ const [{used}] = profile ? await executor.select({used:sql<number>`count(*)::int`})
+  .from(schema.profileAliases).where(eq(schema.profileAliases.userId,user.id)) : [{used:0}];
+ const usernameChangesRemaining = Math.max(0, USERNAME_CHANGE_LIMIT - used);
+ return {name:user.name,email:user.email,usernameChangesRemaining,cover:cover?{...cover,url:'/api/v1/profile-photos/'+cover.id}:null,profile:profile??null,photo:photo?{...photo,url:'/api/v1/profile-photos/'+photo.id}:null,bioMax,research:access.permissions.has('research.submit'),canApprovePublicListing:access.platformRoles.some(r=>r.key==='expert')||access.permissions.has('research.review'),revision:profileRevision(user,profile??null,bioMax)};
 }
 /** Self and staff writes share validation; callers hold the role-management and target account locks. */
 export async function saveProfile(tx:AccountTransaction,user:User,access:ProfileAccess,input:z.infer<typeof ProfileInput>,revision?:string,publicListingApproved?:boolean){
  const current=await profileView(user,access,tx);
- if(revision&&revision!==current.revision)throw conflict('This profile changed while you were editing. Reload its saved details before trying again.');
+ if(revision&&revision!==current.revision)throw conflict('This profile changed while you were editing. Reload its saved details before trying again.','revision');
  if(input.bio&&input.bio!==current.profile?.bio&&input.bio.length>current.bioMax)throw bad(`The biography must be ${current.bioMax} characters or fewer.`,'bio');
  if((input.firstName===undefined)!==(input.lastName===undefined))throw bad('Provide both first and last names.','firstName');
  if(input.name!==undefined&&input.firstName!==undefined&&input.name!==input.firstName+' '+input.lastName)throw bad('The full name must match the first and last names.','name');
@@ -55,14 +61,18 @@ export async function saveProfile(tx:AccountTransaction,user:User,access:Profile
  let slug=current.profile?.slug||(slugify(name||user.name).slice(0,36)||'contributor')+'-'+user.id.slice(0,8),changed=current.profile?.usernameChangedAt;
  if(username&&username!==slug){
   if(username.length>60)throw bad('Use at most 60 characters for a new username.','username');
-  if(changed)throw conflict('Your profile username has already been changed once. Contact PSF if it needs correction.','username');
+  if(current.usernameChangesRemaining===0)throw conflict('You have used all three profile username changes. Contact PSF if it needs correction.','username');
   if(['admin','api','psf','psf-desk','editor','editorial-desk','pakistan-strategic-forum','support','deleted-user','former-contributor'].includes(username))throw bad('Choose another profile username.','username');
   await tx.execute(sql`select pg_advisory_xact_lock(hashtext('psf-profile-usernames'))`);
   const [used]=await tx.select().from(schema.profiles).where(eq(schema.profiles.slug,username)),[alias]=await tx.select().from(schema.profileAliases).where(eq(schema.profileAliases.slug,username));
   // Reserve existing published byline URLs, including archive authors, without rewriting their data.
   const {currentPublicArticles}=await import('./public-visibility');const published=await currentPublicArticles();
   if(used||alias||published.some(a=>a.author.slug===username||slugify(a.author.name)===username||a.publication?.authors.some(a=>a.profileSlug===username||slugify(a.name)===username)))throw conflict('This profile username is unavailable.','username');
-  await tx.insert(schema.profileAliases).values({slug,userId:user.id}).onConflictDoNothing();slug=username;changed=now;
+  const [previous] = await tx.insert(schema.profileAliases).values({slug,userId:user.id})
+   .onConflictDoNothing().returning({slug:schema.profileAliases.slug});
+  if(!previous)throw conflict('We could not preserve the previous profile address. Contact PSF for help.','username');
+  slug=username;
+  changed=now;
  }
  for(const field of ['photoId','coverPhotoId'] as const){
   const selected=input[field],prior=current.profile?.[field];

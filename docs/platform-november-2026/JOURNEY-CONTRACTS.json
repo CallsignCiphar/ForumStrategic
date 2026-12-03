@@ -3643,6 +3643,7 @@
       "frontend/src/components/workspace/platform-settings.css",
       "frontend/src/components/workspace/provider-integrations.css",
       "frontend/src/components/workspace/queued-export.css",
+      "frontend/src/components/workspace/profile-form-errors.ts",
       "frontend/src/components/workspace/research-module-control.css",
       "frontend/src/components/workspace/row-actions-menu.css",
       "frontend/src/components/workspace/table-views.css",
@@ -4017,7 +4018,7 @@
       "tools/generate-email-template.mjs",
       "tools/november-evidence.mjs"
     ],
-    "sourceDigest": "d13a92228d2a63ac15cb35481e77b12f3a3599733d511006a1c61d8da5c52789",
-    "reviewedDigest": "90854197b76c940b4a9314ee2fc62729e1cf63103b1bfb224f39785cceb60196"
+    "sourceDigest": "4cbe9e3de86d315bf330c8afe621b14554d2341054e4948d3ff9206484fc7b67",
+    "reviewedDigest": "502a2c4ecf0c1bdf3a69ba4b4b3cb57b210776bfd6447bd9a8f5fbbbaa2f47df"
   }
 }

@@ -12,7 +12,7 @@
   "dependencies": {
     "@tiptap/extension-image": "3.31.4",
     "@tiptap/extension-subscript": "3.31.4",
-    "@tiptap/extension-superscript": "3.31.4",
+    "@tiptap/extension-superscript": "3.35.1",
     "@tiptap/extension-table": "3.31.4",
     "@tiptap/extensions": "3.31.4",
     "@tiptap/pm": "3.31.4",

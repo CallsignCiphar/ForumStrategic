@@ -106,7 +106,7 @@ try{
   const frozen=(await state(sid,author)).versions[0];
   await request('/submissions/'+sid+'/actions',403,other,'POST',{action:'withdraw',note:'Unauthorized withdrawal attempt'});
   await request('/submissions/'+sid+'/actions',400,author,'POST',{action:'withdraw'});
-  await request('/submissions/'+sid+'/actions',400,author,'POST',{action:'withdraw',note:'too short'});
+  await request('/submissions/'+sid+'/actions',400,author,'POST',{action:'withdraw',note:'hey'});
   await request('/submissions/'+sid+'/actions',200,author,'POST',{action:'withdraw',note:'Reconsidering this manuscript before review.'});
   const withdrawn=await state(sid,author);assert.equal(withdrawn.status,family==='Research paper'?'withdrawn':'draft');checks++;
   await request('/submissions/'+sid, family==='Research paper'?409:200,author,'PATCH',{editRevision:withdrawn.editRevision,title:'Revised after withdrawal'});

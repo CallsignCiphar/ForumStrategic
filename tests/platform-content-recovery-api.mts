@@ -30,7 +30,7 @@ try{
  const legacy=await person('legacy',[]);await db.query("insert into user_roles(user_id,role) values($1,'super_admin')",[legacy.id]);
  const item=await post(owner),path=lifecycle('publication',item.id),original=(await db.query('select live,doc,published_at from posts where id=$1',[item.id])).rows[0];
  await api(path,401,undefined,'POST',change());for(const denied of [owner,reader,reviewer,nomfa,noview,otherfamily])await api(path,403,denied,'POST',change());
- await api(path,403,admin,'POST',change(),'https://attacker.invalid');await api(path,400,admin,'POST',{...change(),reason:'short'});await api(path,400,admin,'POST',{...change(),purge:true});await api(path,409,admin,'POST',change('delete',99));
+ await api(path,403,admin,'POST',change(),'https://attacker.invalid');await api(path,400,admin,'POST',{...change(),reason:'hey'});await api(path,400,admin,'POST',{...change(),purge:true});await api(path,409,admin,'POST',change('delete',99));
  await api(path,200,deleter,'POST',change());let saved=(await db.query('select * from posts where id=$1',[item.id])).rows[0];same(saved.status,'deleted');same(saved.deleted_from_status,'published');yes(saved.deleted_at);same(saved.scheduled_at,null);same(saved.published_at,original.published_at);same(saved.live,original.live);same(saved.doc,original.doc);
  await api('/articles/'+item.slug,410);await website('/articles/'+item.slug,410);
  const limited=(await api('/admin/publications/'+item.id,200,deleter)).publication;same(limited.deletion.canRestore,false);await api(path,403,deleter,'POST',change('restore',2));await api(path,409,admin,'POST',change());

@@ -4,7 +4,7 @@ import {LegalAcknowledgement,formLegalVersions} from '@/components/LegalAcknowle
 import {useCallback,useEffect,useId,useRef,useState} from 'react';
 import Link from 'next/link';
 import {accountApi,AccountError} from '@/lib/auth-client';
-import {PasswordField} from './PasswordField';
+import {NewPasswordFields} from './PasswordField';
 import {Clock} from 'lucide-react';
 import {AuthTitle, IconBadge} from './AuthPresentation';
 import {btn} from '@/components/ui';
@@ -36,7 +36,7 @@ export function InvitationForm({token}:{token:string}){
   <AuthTitle eyebrow={invite.mfaRequired ? "Step 1 of 2" : undefined} title="Set up your account" desc="You have been invited to join Pakistan Strategic Forum." />
   <dl className="rounded-2xl bg-canvas divide-y divide-line mb-7">
    {[["Name", invite.name], ["Email", invite.email], [invite.roles.length === 1 ? "Role" : "Roles", invite.roles.join(", ")]].map(([key, value]) =>
-    <div key={key} className="grid gap-1 px-4 py-3 text-[15px] sm:grid-cols-[auto_minmax(0,1fr)] sm:gap-4"><dt className="text-ink-500">{key}</dt><dd className="min-w-0 font-semibold wrap-anywhere sm:text-right">{key==="Email"?value.split(/([.@+_-])/).map((part,index)=><span key={index}>{part}{/[.@+_-]/.test(part)&&<wbr/>}</span>):value}</dd></div>)}
+    <div key={key} className="flex justify-between gap-4 px-4 py-3 text-[15px]"><dt className="shrink-0 text-ink-500">{key}</dt><dd className="min-w-0 font-semibold wrap-anywhere text-right">{key==="Email"?value.split(/([.@+_-])/).map((part,index)=><span key={index}>{part}{/[.@+_-]/.test(part)&&<wbr/>}</span>):value}</dd></div>)}
   </dl>
   {errorNotice}
   <form method="post" className="auth-form source-credential-form" onSubmit={async e=>{
@@ -55,15 +55,13 @@ export function InvitationForm({token}:{token:string}){
    }
   }}>
    <fieldset disabled={busy} className="grid min-w-0 gap-5">
-    <PasswordField autoComplete="new-password" hint="At least 10 characters, including a letter and a number." error={field==='password'?error:undefined} source />
-    <PasswordField name="confirmPassword" label="Confirm password" autoComplete="new-password" error={field==='confirmPassword'?error:undefined} source />
+    <NewPasswordFields error={field==='password'?error:undefined} confirmError={field==='confirmPassword'?error:undefined} />
     {invite.isPublic && <>
      <label className="auth-check"><input type="checkbox" checked={isPublic} onChange={e=>setPublic(e.target.checked)}/>Show my profile photo, biography and professional details on my eligible public author page.</label>
      <p className="small">Your email and education details remain private. You can change this choice later.</p>
     </>}
-    <fieldset className="auth-agreements"><legend>Agreements</legend><LegalAcknowledgement disabled={busy}/></fieldset>
+    <fieldset className="auth-agreements"><legend className="sr-only">Agreements</legend><LegalAcknowledgement disabled={busy}/></fieldset>
    </fieldset>
-   {invite.mfaRequired && <p className="auth-feedback auth-invitation-mfa">Your role requires two-factor authentication. You will set up an authenticator and save your recovery codes next.</p>}
    <button className={btn("primary", "lg", "w-full rounded-full")} disabled={busy}>{busy ? "Setting up account…" : "Set password and continue"}</button>
   </form>
  </>;

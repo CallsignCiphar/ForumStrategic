@@ -1,4 +1,4 @@
-import { and, desc, eq, ilike, isNull, or, sql } from 'drizzle-orm';
+import { and, desc, eq, ilike, isNull, or, sql, inArray } from 'drizzle-orm';
 import { z } from 'zod';
 import { db, schema } from '@/db/client';
 import {isSuperAdmin} from './publication-authors';
@@ -11,6 +11,7 @@ import { checkLegalAcceptance, LegalVersions } from './legal-versions';
 import { consumeReauthentication } from './reauthentication';
 import type { AuthUser } from './session';
 import { galleryCategoryChoices } from './gallery-category-controls';
+import { readConfig } from './platform-config';
 import {
   GalleryDeclarations, GalleryMetadata, GalleryQueueQuery, galleryCategory,
   galleryQuota, galleryVersion, galleryVisible, invalidateGallery, lockGalleryPhoto,
@@ -91,16 +92,22 @@ export async function listGallery(actor: AuthUser, params: URLSearchParams, admi
       createdAt: g.createdAt, publishedAt: g.publishedAt, deletedAt: g.deletedAt,
       lastError: g.lastError, featuredHome: g.featuredHome, categoryId: g.categoryId,
       ownerName: schema.users.name,
-      ...(admin ? {assignedTo: sql<string | null>`(select case when r.action='assign' then u.name end
+      ...(admin ? {ownerId: g.ownerId, width: g.width, height: g.height, originalBytes: g.originalBytes, submittedAt: g.submittedAt, assignedTo: sql<string | null>`(select case when r.action='assign' then u.name end
         from gallery_reviews r left join users u on u.id=r.actor_id
         where r.photo_id=${g.id} and r.action in ('assign','submit','reopen','restore','reactivate')
-        order by r.version desc limit 1)`} : {}) }).from(g).innerJoin(schema.users, eq(schema.users.id, g.ownerId))
+        order by r.version desc limit 1)`} : {lastNote: g.lastNote}) }).from(g).innerJoin(schema.users, eq(schema.users.id, g.ownerId))
       .where(where).orderBy(input.sort==='oldest'?g.createdAt:desc(g.createdAt),desc(g.id)).limit(24).offset((page - 1) * 24);
     const queueStatus=sql<string>`case when ${g.status}='published' and not ${g.active} then 'inactive' else ${g.status} end`;
     const counts=await tx.select({status:queueStatus,count:sql<number>`count(*)::int`}).from(g).where(and(admin?undefined:eq(g.ownerId,current.id),isSuperAdmin(current)?undefined:sql`${g.status}<>'removed_ban'`,isNull(g.deletedAt))).groupBy(queueStatus);
     const [{views30d}]=await tx.select({views30d:sql<number>`coalesce(sum(${schema.galleryStatsDaily.views}),0)::int`}).from(schema.galleryStatsDaily).innerJoin(g,eq(g.id,schema.galleryStatsDaily.photoId)).where(and(admin?undefined:eq(g.ownerId,current.id),sql`${schema.galleryStatsDaily.day}>=(now() at time zone 'Asia/Karachi')::date-29`));
+    // The contributor's own readership totals across photographs still on record.
+    const [totals]=admin?[undefined]:await tx.select({views:sql<number>`coalesce(sum(${g.views}),0)::int`,downloads:sql<number>`coalesce(sum(${g.downloads}),0)::int`}).from(g).where(and(eq(g.ownerId,current.id),isNull(g.deletedAt),sql`${g.status}<>'removed_ban'`));
     const photographers=admin?await tx.selectDistinct({id:schema.users.id,name:schema.users.name}).from(g).innerJoin(schema.users,eq(schema.users.id,g.ownerId)).where(isSuperAdmin(current)?undefined:sql`${g.status}<>'removed_ban'`).orderBy(schema.users.name):[];
-    return { items, total, page, pageCount, counts, views30d, photographers, quota: admin ? null : await galleryQuota(current.id, tx), ...await galleryCategoryChoices(tx) };
+    // Queue summary for the staff page: how long the oldest photograph has waited, and the monthly allowance in force.
+    const [oldest]=admin?await tx.select({at:sql<string|null>`min(coalesce(${g.submittedAt},${g.createdAt}))`}).from(g).where(and(inArray(g.status,['pending_review','pending_reactivation']),isNull(g.deletedAt))):[{at:null}];
+    const [prior]=admin?await tx.select({views:sql<number>`coalesce(sum(${schema.galleryStatsDaily.views}),0)::int`}).from(schema.galleryStatsDaily).where(and(sql`${schema.galleryStatsDaily.day}>=(now() at time zone 'Asia/Karachi')::date-59`,sql`${schema.galleryStatsDaily.day}<(now() at time zone 'Asia/Karachi')::date-29`)):[{views:0}];
+    const monthlyUploadLimit=admin?(await readConfig('gallery',tx)).value.monthlyUploadLimit:undefined;
+    return { ...(admin?{viewsPrevious30d:prior.views,oldestPendingAt:oldest.at?new Date(oldest.at).toISOString():null,monthlyUploadLimit}:{}), items, total, page, pageCount, counts, views30d, ...(totals?{totals}:{}), photographers, quota: admin ? null : await galleryQuota(current.id, tx), ...await galleryCategoryChoices(tx) };
   });
 }
 
@@ -149,7 +156,7 @@ export async function actOnGallery(req: Request, actor: AuthUser, id: string, in
       if (!states.includes(photo.status)) throw conflict('This action is not available in the current state.');
     };
     const noteRequired = () => {
-      if (input.note.length < 10) throw bad('Explain this decision in at least 10 characters.', 'note');
+      if (input.note.length < 5) throw bad('Explain this decision in at least 5 characters.', 'note');
     };
     switch (input.action) {
       case 'submit': {

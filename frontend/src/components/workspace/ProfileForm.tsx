@@ -30,7 +30,7 @@ export function ProfileForm({data,topics,researchEnabled=true,photographer=false
   <button type="button" className={btn('ghost','md','rounded-full')} disabled={busy||!dirty} onClick={()=>setDiscard('reset')}>Cancel</button>
   <button type="submit" form={formId} className={btn('primary','md','rounded-full')} disabled={busy||stale}><Save className="size-4" aria-hidden />{busy?'Saving…':'Save changes'}</button>
  </>}/>
- <div className="profile-editor-layout source-profile-layout"><div className="profile-editor-main"><form id={formId} method="post" ref={formRef} className="auth-form" noValidate onChange={e=>{
+ <div className="profile-editor-layout source-profile-layout"><div className="profile-editor-main"><form id={formId} method="post" ref={formRef} className="space-y-5" noValidate onChange={e=>{
   if(!e.currentTarget.contains(e.target as Node))return;
   markEdited();
   setPreviewDraft(publicProfileDraft(Object.fromEntries(new FormData(e.currentTarget)),record.name));
@@ -53,9 +53,9 @@ export function ProfileForm({data,topics,researchEnabled=true,photographer=false
   <ProfilePhotoField sourceProfile title="Profile picture" name={previewDraft.name==='Your name'?undefined:previewDraft.name} photo={photo} disabled={busy||stale} onChange={next=>{setPhoto(next);markEdited();}}/>
   <ProfilePhotoField sourceProfile title="Cover photo" kind="profile-cover" endpoint="/api/v1/me/profile/cover" photo={cover} disabled={busy||stale} onChange={next=>{setCover(next);markEdited();}}/>
  </div></Card>
- <fieldset disabled={busy||stale} className="profile-fields profile-fields-sectioned auth-form"><ProfileFields sectioned issue={issue} onLinksEdited={markEdited} key={key} data={record} topics={topics} expertise={expertise} onExpertise={setExpertise}/></fieldset>
+ <fieldset disabled={busy||stale} className="profile-fields profile-fields-sectioned min-w-0 border-0 p-0 m-0 space-y-5"><ProfileFields sectioned issue={issue} onLinksEdited={markEdited} key={key} data={record} topics={topics} expertise={expertise} onExpertise={value=>{setExpertise(value);markEdited();}}/></fieldset>
  {saved&&<p ref={success} tabIndex={-1} role="status" className="auth-success">Your profile has been saved.</p>}
 
- <p className="text-sm text-ink-600" aria-live="polite">{dirty?'Unsaved changes':'Changes are recorded in your account history.'}</p></form></div><ProfileLivePreview draft={previewDraft} photo={photo} cover={cover} expertise={expertise} topics={topics} hasSaved={!!record.profile} revision={record.revision} dirty={dirty} researchEnabled={researchEnabled} photographer={photographer}/></div>
+ <p className="text-sm text-ink-600 empty:hidden" aria-live="polite">{dirty?'Unsaved changes':''}</p></form></div><ProfileLivePreview draft={previewDraft} photo={photo} cover={cover} expertise={expertise} topics={topics} hasSaved={!!record.profile} revision={record.revision} dirty={dirty} researchEnabled={researchEnabled} photographer={photographer}/></div>
  {discard&&<WorkspaceDialog title="Discard unsaved profile changes?" onClose={()=>setDiscard(null)}><div className="workspace-modal-body"><p>Your unsaved text and photo selection will be discarded. {discard==='reload'?'The latest saved profile will be loaded.':'Your last saved profile will be restored.'}</p></div><footer className="workspace-modal-actions"><button type="button" className="btn btn-outline" data-dialog-cancel onClick={()=>setDiscard(null)}>Keep editing</button><button type="button" className="btn btn-primary" onClick={()=>void discardChanges()}>Discard changes</button></footer></WorkspaceDialog>}</>;
 }

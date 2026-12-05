@@ -37,7 +37,7 @@ try{
  await req('/admin/users/'+author.id+'/availability',403,noMfa.token,'POST',{action:'deactivate',version:1,reason:'inactive'});
  await req('/admin/users/'+manager.id+'/availability',403,manager.token,'POST',{action:'deactivate',version:1,reason:'inactive'});
  await req('/admin/users/'+peer.id+'/availability',403,admin.token,'POST',{action:'deactivate',version:1,reason:'inactive'});
- await req('/admin/users/'+author.id+'/availability',400,manager.token,'POST',{action:'deactivate',version:1,reason:'other',note:'short'});
+ await req('/admin/users/'+author.id+'/availability',400,manager.token,'POST',{action:'deactivate',version:1,reason:'other',note:'hey'});
  const csrf=await fetch('http://localhost:4000/v1/admin/users/'+author.id+'/availability',{method:'POST',headers:{Cookie:'psf_session='+manager.token,Origin:'https://untrusted.invalid','Content-Type':'application/json'},body:JSON.stringify({action:'deactivate',version:1,reason:'inactive'})});assert.equal(csrf.status,403);checks++;
  const token=randomBytes(32).toString('hex');await db.query("insert into auth_tokens(user_id,kind,token_hash,expires_at) values($1,'reset_password',$2,now()+interval '1 hour')",[author.id,sha(token)]);
  const race=await Promise.all([1,2].map(()=>fetch('http://localhost:4000/v1/admin/users/'+author.id+'/availability',{method:'POST',headers:{Origin:'http://www.localhost:3001',Authorization:'Bearer '+manager.token,'Content-Type':'application/json'},body:JSON.stringify({action:'deactivate',version:1,reason:'requested'})})));

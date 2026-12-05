@@ -1,22 +1,25 @@
-export type DiscoveryChoice = {
-  name: string;
-  label: string;
-  options: {value: string; label: string}[];
-};
+import type {FilterSelect} from "@/components/proto/ListFilters";
+import {chosen} from "@/lib/browse-params";
 
-export const dateChoices: DiscoveryChoice = {
-  name: "range", label: "Any time",
-  options: [
-    {value: "1", label: "Today"}, {value: "7", label: "Last 7 days"},
-    {value: "30", label: "Last 30 days"}, {value: "90", label: "Last 90 days"},
-    {value: "365", label: "Last 12 months"},
-  ],
-};
+type Option = {value: string; label: string};
 
-export const publicationChoices: DiscoveryChoice = {
-  name: "kind", label: "Content type",
-  options: [
-    {value: "article", label: "Articles"}, {value: "report", label: "Reports"},
-    {value: "research", label: "Research"}, {value: "newsroom", label: "Newsroom"},
-  ],
-};
+/** A dropdown whose choices come from the server. Chosen values stay listed even when they no longer match anything. */
+export function multiSelect(key: string, label: string, options: Option[], values: Record<string, string>, extra: {searchable?: boolean} = {}): FilterSelect {
+  const missing = chosen(values[key]).filter(value => !options.some(option => option.value === value)).map(value => ({value, label: value}));
+  return {key, label, multi: true, ...extra, options: [...options, ...missing].map(option => ({label: option.label, params: {[key]: option.value}}))};
+}
+
+export function dateSelect(label: string, options: [string, string][]): FilterSelect {
+  return {key: "range", label, options: options.map(([value, name]) => ({label: name, params: {range: value}}))};
+}
+
+/** Articles link to an exact tag; show it as a removable choice while it is applied. */
+export function tagSelect(values: Record<string, string>): FilterSelect[] {
+  return values.tag ? [{key: "tag", label: "Tag", options: [{label: values.tag, params: {tag: values.tag}}]}] : [];
+}
+
+export const kindOptions = (research: boolean, newsroom = true): Option[] => [
+  {value: "article", label: "Articles"}, {value: "report", label: "Reports"},
+  ...research ? [{value: "research", label: "Research"}] : [],
+  ...newsroom ? [{value: "newsroom", label: "Newsroom"}] : [],
+];

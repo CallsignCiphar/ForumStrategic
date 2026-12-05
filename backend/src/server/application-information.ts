@@ -32,7 +32,7 @@ export async function requestApplicationInformation(req:Request,id:string,versio
   if(!before)throw notFound();if(before.track==='research')await requireResearchEnabled(tx);if(before.version!==version||before.status!=='pending')throw conflict('This application changed or is no longer awaiting review. Reload it.');
   const {user}=await targetUser(staff,before.userId,false,tx);
   if(!accountIsAvailable(user)||user.deletedAt||!user.emailVerifiedAt)throw conflict('The applicant must have an active, verified account before requesting more information.');
-  const parsed=z.string().trim().min(20).max(2000).parse(message),now=new Date();
+  const parsed=z.string().trim().min(5).max(2000).parse(message),now=new Date();
   const [question]=await tx.insert(schema.applicationInfoRequests).values({applicationId:id,message:parsed,allowAttachments:z.boolean().parse(allowAttachments),askedBy:staff.id}).returning();
   const [item]=await tx.update(schema.contributorApplications).set({status:'info_requested',version:before.version+1,updatedAt:now}).where(eq(schema.contributorApplications.id,id)).returning();
   await appendAudit(req,{actorId:staff.id,actorEmail:staff.email,action:'application.info_requested',targetType:'application',targetId:id,after:{requestId:question.id,version:item.version,allowAttachments:question.allowAttachments}},tx);

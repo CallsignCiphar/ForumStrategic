@@ -17,7 +17,7 @@ import type { AuthUser } from "./session";
 type Tx = Parameters<Parameters<typeof db.transaction>[0]>[0];
 type User = typeof schema.users.$inferSelect;
 export const BAN_REASONS = {fake_identity:"Fake identity",plagiarism:"Plagiarism",abuse:"Abuse or harassment",spam:"Spam",security:"Security threat",policy:"Policy violation",other:"Other"} as const;
-export const BanInput = z.object({version:z.number().int().positive(),impactToken:z.string().min(10).max(100),confirmEmail:z.string().trim().max(254),reason:z.enum(["fake_identity","plagiarism","abuse","spam","security","policy","other"]),note:z.string().trim().max(1000).default(""),notify:z.boolean().default(false)}).superRefine((d,c)=>{if(d.reason==="other"&&d.note.length<10)c.addIssue({code:"custom",path:["note"],message:"Explain the reason in at least 10 characters."});});
+export const BanInput = z.object({version:z.number().int().positive(),impactToken:z.string().min(10).max(100),confirmEmail:z.string().trim().max(254),reason:z.enum(["fake_identity","plagiarism","abuse","spam","security","policy","other"]),note:z.string().trim().max(1000).default(""),notify:z.boolean().default(false)}).superRefine((d,c)=>{if(d.reason==="other"&&d.note.length<5)c.addIssue({code:"custom",path:["note"],message:"Explain the reason in at least 5 characters."});});
 
 async function banPlan(tx: Tx, user: User, persist: boolean) {
   const posts = await tx.select().from(schema.posts).where(or(isNotNull(schema.posts.authorId),isNotNull(schema.posts.publication))).orderBy(schema.posts.id);

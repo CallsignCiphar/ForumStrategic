@@ -12,6 +12,14 @@ import type { AuthUser } from "./session";
 
 export const ContentFamily = z.enum(["articles", "reports", "research"]);
 export type ContentFamily = z.infer<typeof ContentFamily>;
+// "editorial" is the combined Articles and reports queue: only the families this account may view.
+const ContentView = z.enum([...ContentFamily.options, "editorial"]);
+function viewFamilies(user: AuthUser, view: z.infer<typeof ContentView>): ContentFamily[] {
+  if (view !== "editorial") { requireContentAccess(user, view); return [view]; }
+  const permitted = (["articles", "reports"] as const).filter(family => user.permissions.has(`${family}.view_all` as Permission));
+  requireContentAccess(user, permitted[0] || "articles");
+  return [...permitted];
+}
 export function requireContentAccess(user: AuthUser, family: ContentFamily) {
   if (user.mfaRequired && !user.mfaEnabled) throw new HttpError(403,"mfa_setup_required","Set up two-factor authentication before using editorial tools.");
   if (user.permissions.has("research.review") || !user.permissions.has(`${family}.view_all` as Permission)) throw forbidden();
@@ -44,7 +52,9 @@ export const contentRows = sql`
       (select count(*)::int from review_assignments r where r.submission_id = s.id and r.version = s.current_version
           and r.status in ('invited', 'accepted', 'cancelled') and r.reassignment_reason is not null) as review_reassign,
       p.source, p.featured_media_id::text as card_media_id, null::int as card_media_version,
-      coalesce((select array_agg(cl.location_id order by cl.is_primary desc,cl.location_id) from content_locations cl where cl.content_slug=p.slug and cl.content_kind in ('article','report','research') and cl.confirmed),array[]::text[]) as location_ids
+      coalesce((select array_agg(cl.location_id order by cl.is_primary desc,cl.location_id) from content_locations cl where cl.content_slug=p.slug and cl.content_kind in ('article','report','research') and cl.confirmed),array[]::text[]) as location_ids,
+      case when p.published_at is not null and p.status in ('published','scheduled') then p.published_at else p.updated_at end as stage_entered_at,
+      greatest((select count(distinct r.version)::int from review_assignments r where r.submission_id = s.id),1) as review_round
     from posts p
     left join lateral (select * from submissions where published_post_id = p.id order by updated_at desc, id limit 1) s on true
     left join users a on a.id = p.author_id
@@ -67,7 +77,9 @@ export const contentRows = sql`
       (select count(*)::int from review_assignments r where r.submission_id = s.id and r.version = s.current_version
           and r.status in ('invited', 'accepted', 'cancelled') and r.reassignment_reason is not null),
       'manuscript', s.details->>'cardImageId', case when s.details->>'cardImageVersion' ~ '^[1-9][0-9]{0,7}$' then (s.details->>'cardImageVersion')::int else null end,
-      array(select value from jsonb_array_elements_text(case when jsonb_typeof(s.details->'locationIds')='array' then s.details->'locationIds' else '[]'::jsonb end))
+      array(select value from jsonb_array_elements_text(case when jsonb_typeof(s.details->'locationIds')='array' then s.details->'locationIds' else '[]'::jsonb end)),
+      s.stage_entered_at,
+      greatest((select count(distinct r.version)::int from review_assignments r where r.submission_id = s.id),1)
     from submissions s
     join users a on a.id = s.author_id
     left join users e on e.id = s.editor_id
@@ -91,15 +103,16 @@ type Row = {
   id:string; reads:number; pendingUpdates:number; kind:"publication"|"submission"; slug:string|null; submissionId:string|null; code:string;
   title:string; summary:string; type:string; family:ContentFamily; status:string; areaTopic:string; areaSub:string|null;
   author:string|null; editorName:string|null; submittedAt:string|null; publishedAt:string|null; scheduledAt:string|null;
-  updatedAt:string; version:number; currentVersion:number|null; reviewTotal:number; reviewDone:number; reviewReassign:number;
+  updatedAt:string; version:number; currentVersion:number|null; reviewTotal:number; reviewDone:number; reviewReassign:number; stageEnteredAt:string; reviewRound:number; reviewOverdue:boolean;
 };
 
 export async function managedContent(user: AuthUser, params: URLSearchParams, exportAll=false) {
-  const family = ContentFamily.parse(params.get("family"));
-  requireContentAccess(user, family);
+  const family = ContentView.parse(params.get("family"));
+  const families = viewFamilies(user, family), inView = sql.join(families.map(value => sql`${value}`), sql`, `);
   const identities = family !== "research" || user.permissions.has("research.see_identities");
   const taxonomy=await taxonomySnapshot(),classification=classificationSql(taxonomy,sql`topic`,sql`subtopic`),filter=taxonomy.classification(params.get("topic")||"",params.get("subtopic"));
-  const where: SQL[] = [sql`family = ${family}`];
+  const where: SQL[] = [sql`family in (${inView})`];
+  if (params.get("kind")) where.push(sql`family = ${z.enum(["articles", "reports"]).parse(params.get("kind"))}`);
   if (!isSuperAdmin(user)) where.push(sql`status <> 'removed_ban'`);
   const q = params.get("q")?.trim().slice(0,100);
   if (q) {
@@ -134,7 +147,8 @@ export async function managedContent(user: AuthUser, params: URLSearchParams, ex
     if (value) where.push(end ? sql`${column} < ${value}::timestamptz` : sql`${column} >= ${value}::timestamptz`);
   }
   for (const prefix of ["submitted", "published"]) if (params.get(prefix+"From") && params.get(prefix+"To") && params.get(prefix+"From")! > params.get(prefix+"To")!) throw bad("The end date must be on or after the start date.",prefix+"To");
-  if(params.get('review')){z.literal('overdue').parse(params.get('review'));where.push(sql`exists(select 1 from review_assignments r where r.submission_id=content.submission_id and r.version=content.current_version and r.status in('invited','accepted') and r.due_at<now() and content.status in('submitted','desk_review','in_review'))`);}
+  const overdue=sql`exists(select 1 from review_assignments r where r.submission_id=content.submission_id and r.version=content.current_version and r.status in('invited','accepted') and r.due_at<now() and content.status in('submitted','desk_review','in_review'))`;
+  if(params.get('review')){z.literal('overdue').parse(params.get('review'));where.push(overdue);}
   if(params.get('updates')){if(!identities)throw forbidden('Update request filters require research identity access.');const value=z.enum(['yes','no']).parse(params.get('updates'));where.push(value==='yes'?sql`pending_updates>0`:sql`pending_updates=0`);}
   if(params.get('role')){
     if(!identities)throw forbidden('Author role filters are not available in an anonymous research view.');
@@ -155,28 +169,32 @@ export async function managedContent(user: AuthUser, params: URLSearchParams, ex
   const total = (await db.execute<{total:number}>(sql`${contentRows} select count(*)::int as total from content where ${filtered}`)).rows[0].total;
   const pageSize = exportAll?(LIST_EXPORT_ROW_LIMIT+1):TablePageSize.parse(params.get("pageSize")||undefined), pageCount = Math.max(1, Math.ceil(total / pageSize)), page = Math.min(pageCount, intParam(params.get("page"), 1, 1, 100000));
   const pending = selected.length > 0 && selected.every(s => ["submitted", "desk_review", "in_review"].includes(s));
-  const sort = z.enum(["submitted", "published", "updated", "title", "reads"]).parse(params.get("sort") || (pending ? "submitted" : selected.length === 1 && selected[0] === "published" ? "published" : "updated"));
+  const sort = z.enum(["date", "submitted", "published", "updated", "stage", "title", "reads"]).parse(params.get("sort") || (pending ? "submitted" : selected.length === 1 && selected[0] === "published" ? "published" : "updated"));
   const direction = z.enum(["asc", "desc"]).parse(params.get("direction") || (pending || sort === "title" ? "asc" : "desc"));
-  const column = {submitted: sql`submitted_at`, published: sql`published_at`, updated: sql`updated_at`, title: sql`lower(title)`, reads:sql`reads`}[sort];
+  const column = {date: sql`coalesce(submitted_at, published_at, updated_at)`, submitted: sql`submitted_at`, published: sql`published_at`, updated: sql`updated_at`, stage: sql`stage_entered_at`, title: sql`lower(title)`, reads:sql`reads`}[sort];
   const order = direction === "asc" ? sql`asc` : sql`desc`;
   const rows = (await db.execute<Row>(sql`${contentRows}
     select id, source, card_media_id as "cardMediaId", card_media_version as "cardMediaVersion", location_ids as "locationIds", ${identities?sql`author_ids`:sql`array[]::uuid[]`} as "authorIds", (${featured}) as featured, reads::float8 as reads, ${identities?sql`pending_updates`:sql`0`} as "pendingUpdates", kind, slug, submission_id as "submissionId", code, title, summary, ${contentLabelSql(taxonomy,sql`type`)} as type, family, status,
       ${classification.topic} as "areaTopic", ${classification.subtopic} as "areaSub", ${identities ? sql`author` : sql`null::text`} as author,
       editor_name as "editorName", submitted_at as "submittedAt", published_at as "publishedAt", scheduled_at as "scheduledAt",
       updated_at as "updatedAt", version, current_version as "currentVersion",
-      review_total as "reviewTotal", review_done as "reviewDone", review_reassign as "reviewReassign"
+      review_total as "reviewTotal", review_done as "reviewDone", review_reassign as "reviewReassign",
+      stage_entered_at as "stageEnteredAt", review_round as "reviewRound", (${overdue}) as "reviewOverdue"
     from content where ${filtered} order by ${column} ${order} nulls last, id ${order}
     limit ${pageSize} offset ${(page-1)*pageSize}`)).rows;
   const ids=[...new Set(rows.flatMap(r=>r.authorIds))],locationIds=[...new Set(rows.flatMap(r=>r.locationIds))];
-  const [people,grants,legacy,places,roleOptions,countries,authorOptions]=await Promise.all([
+  const [people,grants,legacy,places,roleOptions,countries,authorOptions,editorOptions]=await Promise.all([
     ids.length?db.select({id:schema.users.id,name:schema.users.name,photoId:schema.profiles.photoId}).from(schema.users).leftJoin(schema.profiles,eq(schema.profiles.userId,schema.users.id)).where(inArray(schema.users.id,ids)):[],
     ids.length?db.select({userId:schema.platformRoleGrants.userId,key:schema.platformRoles.key,name:schema.platformRoles.name,color:schema.platformRoles.color}).from(schema.platformRoleGrants).innerJoin(schema.platformRoles,eq(schema.platformRoles.id,schema.platformRoleGrants.roleId)).where(inArray(schema.platformRoleGrants.userId,ids)):[],
     ids.length?db.select().from(schema.userRoles).where(inArray(schema.userRoles.userId,ids)):[],
     locationIds.length?db.select({id:schema.locations.id,name:schema.locations.name,countryCode:schema.locations.countryCode,countryName:schema.locations.countryName,region:schema.locations.region}).from(schema.locations).where(inArray(schema.locations.id,locationIds)):[],
     identities?db.select({key:schema.platformRoles.key,name:schema.platformRoles.name}).from(schema.platformRoles).orderBy(schema.platformRoles.name):[],
     db.execute<{code:string;name:string;region:string}>(sql`select distinct country_code as code,country_name as name,region from locations where country_code is not null and active order by country_name`),
-    identities?db.execute<{id:string;name:string}>(sql`${contentRows} select distinct u.id,u.name from content c join users u on u.id=any(c.author_ids) where c.family=${family} ${isSuperAdmin(user)?sql``:sql`and c.status<>'removed_ban'`} order by u.name,u.id limit 1000`):{rows:[]}
+    identities?db.execute<{id:string;name:string}>(sql`${contentRows} select distinct u.id,u.name from content c join users u on u.id=any(c.author_ids) where c.family in (${inView}) ${isSuperAdmin(user)?sql``:sql`and c.status<>'removed_ban'`} order by u.name,u.id limit 1000`):{rows:[]},
+    db.execute<{id:string;name:string}>(sql`${contentRows} select distinct u.id,u.name from content c join users u on u.id=c.editor_id where c.family in (${inView}) ${isSuperAdmin(user)?sql``:sql`and c.status<>'removed_ban'`} order by u.name,u.id limit 200`)
   ]);
+  const reviewDueDays=family==='research'?(await (await import('./research-settings')).researchSettings(db)).settings.reviewDueDays:undefined;
+  const overdueReviews=family==='research'?(await db.execute<{count:number}>(sql`${contentRows} select count(*)::int as count from content where family='research' and ${overdue}`)).rows[0].count:undefined;
   const {mediaLookup}=await import('./media'),images=exportAll?()=>null:await mediaLookup(rows.flatMap(r=>r.cardMediaId&&z.uuid().safeParse(r.cardMediaId).success?[{id:r.cardMediaId,version:r.cardMediaVersion||undefined}]:[]),{privateUrls:true});
   const archiveImages=new Map(!exportAll&&identities&&rows.some(r=>r.source==='archive')?archiveArticles().map(a=>[a.slug,a.image]):[]);
   return {items:rows.map(({reviewTotal,reviewDone,reviewReassign,cardMediaId,cardMediaVersion,locationIds,authorIds,...row})=>({...row,
@@ -184,8 +202,8 @@ export async function managedContent(user: AuthUser, params: URLSearchParams, ex
     authors:identities?authorIds.flatMap(id=>{const person=people.find(a=>a.id===id);return person?[{id,name:person.name,photoUrl:person.photoId?`/api/v1/admin/content/${row.kind}/${row.id}/authors/${id}/photo`:null,roles:[...grants.filter(g=>g.userId===id).map(({userId:_id,...r})=>r),...legacy.filter(g=>g.userId===id&&!grants.some(r=>r.userId===id&&r.key===g.role)).map(g=>({key:g.role,name:g.role.replaceAll('_',' '),color:'neutral'}))]}]:[];}):[],
     locations:locationIds.flatMap(id=>{const place=places.find(l=>l.id===id);return place?[place]:[];}),
     reviews:{total:reviewTotal,done:reviewDone,reassignmentNeeded:reviewReassign}})),
-    filterOptions:{authors:authorOptions.rows,roles:identities?[...roleOptions,...['contributor','reviewer','editor','moderator','admin','super_admin'].filter(key=>!roleOptions.some(r=>r.key===key)).map(key=>({key,name:key.replaceAll('_',' ')}))]:[],countries:countries.rows},
-    counts, total, page, pageSize, pageCount, sort, direction};
+    filterOptions:{authors:authorOptions.rows,roles:identities?[...roleOptions,...['contributor','reviewer','editor','moderator','admin','super_admin'].filter(key=>!roleOptions.some(r=>r.key===key)).map(key=>({key,name:key.replaceAll('_',' ')}))]:[],countries:countries.rows,editors:editorOptions.rows},
+    counts, total, page, pageSize, pageCount, sort, direction, reviewDueDays, overdueReviews};
 }
 
 export function readsRange(params:URLSearchParams){

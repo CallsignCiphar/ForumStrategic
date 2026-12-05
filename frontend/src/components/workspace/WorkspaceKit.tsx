@@ -41,7 +41,7 @@ export function Stat({ label, value, delta, sub, icon: I, tone = "white", href }
   const inner = (
     <>
       <div className="flex items-start justify-between gap-3">
-        <p className={clsx("text-[13px] font-medium", tone === "brand" ? "text-white/70" : "text-ink-500")}>{label}</p>
+        <p className={clsx("text-[13px] font-medium [overflow-wrap:normal]", tone === "brand" ? "text-white/70" : "text-ink-500")}>{label}</p>
         {I && <span className={clsx("size-9 rounded-xl grid place-items-center shrink-0", tone === "brand" ? "bg-white/12 text-mint-300" : "bg-mint-100 text-brand-800")}><I className="size-[18px]" /></span>}
       </div>
       <p className="mt-2 font-serif text-[30px] sm:text-[32px] leading-none font-semibold tabular-nums">{value}</p>
@@ -59,10 +59,10 @@ const TONES: Record<string, string> = {
   green: "bg-mint-100 text-brand-800", blue: "bg-info-50 text-info-700", violet: "bg-attn-50 text-attn-700", red: "bg-danger-50 text-danger-700", grey: "bg-canvas text-ink-600 ring-1 ring-line", dark: "bg-brand-800 text-white",
 };
 const STATUS_TONE: Record<string, string> = {
-  Live: "green", Published: "green", Active: "green", Approved: "green", Issued: "green", Completed: "green", Connected: "green", Accept: "green", Verified: "green", On: "green", Shown: "green", Stable: "green",
-  "Pending review": "blue", "In review": "blue", "Under review": "blue", Submitted: "blue", Scheduled: "blue", Pending: "blue", Screening: "blue", Invited: "blue", "In progress": "blue", Open: "blue", Watch: "blue",
+  "In use": "green", "Unavailable on YouTube": "red", Live: "green", Published: "green", Active: "green", Approved: "green", Issued: "green", Completed: "green", Connected: "green", Accept: "green", Verified: "green", On: "green", Shown: "green", Stable: "green",
+  "Pending review": "blue", "In review": "blue", "Under review": "blue", Submitted: "blue", Scheduled: "blue", Pending: "blue", Screening: "blue", Invited: "blue", "Awaiting review": "blue", "Awaiting policy review": "violet", "Reactivation requested": "blue", "Queued for publication": "blue", "Re-submitted": "blue", "In progress": "blue", Open: "blue", Watch: "blue",
   "Changes requested": "violet", "Revisions requested": "violet", "More info requested": "violet", "Editor decision needed": "violet", "Awaiting final approval": "violet", "Due soon": "violet", "Minor revisions": "violet", "Major revisions": "violet", Elevated: "violet", "Invite pending": "violet",
-  Rejected: "red", Banned: "red", Revoked: "red", Overdue: "red", Crisis: "red", Reject: "red", "Permanently rejected": "red",
+  Rejected: "red", Retracted: "red", "Temporarily rejected": "red", Deleted: "red", "Invitation revoked": "red", Banned: "red", Revoked: "red", Overdue: "red", Crisis: "red", Reject: "red", "Permanently rejected": "red",
   Draft: "grey", Drafts: "grey", Deactivated: "grey", Expired: "grey", Ended: "grey", Archived: "grey", Withdrawn: "grey", Unassigned: "grey", Hidden: "grey", "Not connected": "grey", Off: "grey", System: "grey", Custom: "blue",
 };
 export function Status({ s, className }: { s: string; className?: string }) {

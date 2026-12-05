@@ -23,7 +23,7 @@ export function UserPasswordReset({id,email}:{id:string;email:string}){
  </section>;
 }
 
-function PasswordResetDialog({id,email,trigger,onClose,onSent}:{id:string;email:string;trigger:HTMLElement|null;onClose:()=>void;onSent:()=>void}){
+export function PasswordResetDialog({id,email,trigger,onClose,onSent}:{id:string;email:string;trigger:HTMLElement|null;onClose:()=>void;onSent:()=>void}){
  const [review,setReview]=useState<ResetReview|null>(null),[error,setError]=useState(""),[busy,setBusy]=useState(false),[code,setCode]=useState("");
  const alert=useRef<HTMLParagraphElement>(null),submitting=useRef(false);
  useEffect(()=>{
@@ -55,7 +55,7 @@ function PasswordResetDialog({id,email,trigger,onClose,onSent}:{id:string;email:
     {available&&<fieldset className="user-reset-fields" disabled={busy}>
      <p>A one-hour link will go to {email}. The password changes when the account holder uses the link.</p>
      <label>Confirm account email<input name="email" type="email" autoComplete="off" required/></label>
-     <label>Reason<textarea name="reason" rows={3} minLength={10} maxLength={1000} required/><small>Use at least 10 characters. Keep account secrets out of the reason.</small></label>
+     <label>Reason<textarea name="reason" rows={3} minLength={5} maxLength={1000} required/><small>Use at least 5 characters. Keep account secrets out of the reason.</small></label>
      <PasswordField label="Your password"/>
      <OtpCode value={code} onChange={setCode} label="Your authenticator code" disabled={busy} autoFocus={false}/>
     </fieldset>}

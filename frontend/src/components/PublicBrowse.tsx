@@ -6,17 +6,17 @@ import {ArticleCard,EmptyState,Pagination} from './PageParts';
 import {ReportCard} from './ReportCard';
 import {ResearchCard} from './research/ResearchCard';
 import {DiscoveryFilters} from './discovery/DiscoveryFilters';
-import {dateChoices,publicationChoices} from './discovery/choices';
+import {dateSelect,kindOptions,multiSelect,tagSelect} from './discovery/choices';
 import {browseHref,hasBrowseFilters} from '@/lib/browse-params';
 
-export function PublicBrowse({path,data,values,topics,researchVisible,error='',errorField=''}:{path:string;data:PublicBrowseFeed;values:Record<string,string>;topics:Topic[];researchVisible:boolean;error?:string;errorField?:string}){
+export function PublicBrowse({path,data,values,topics,researchVisible,error=''}:{path:string;data:PublicBrowseFeed;values:Record<string,string>;topics:Topic[];researchVisible:boolean;error?:string;errorField?:string}){
  const active=hasBrowseFilters(values),count=`${data.total} ${data.total===1?'publication':'publications'}`;
  return <section id="browse-results" tabIndex={-1} className="public-browse" aria-labelledby="browse-heading">
   <h2 id="browse-heading" className="sr-only">{active?'Matching coverage':'Latest coverage'}</h2>
   {error&&<p className="browse-error" role="alert">{error} Change the filters below, or <Link href={path+'#browse-results'}>clear them</Link>.</p>}
-  <DiscoveryFilters path={path} values={values} locked={{}} facets={data.facets} topics={topics} researchVisible={researchVisible}
-   choices={[{...publicationChoices,options:publicationChoices.options.filter(option=>researchVisible||option.value!=='research')},dateChoices]}
-   searchLabel="Search publications" error={error} errorField={errorField} count={count}/>
+  <DiscoveryFilters search={{placeholder:'Search publications',maxLength:120}} count={error?undefined:data.total} noun="publications"
+   selects={[multiSelect('kind','Content type',kindOptions(researchVisible),values),dateSelect('Date range',[['1','Today'],['7','Last 7 days'],['30','Last 30 days'],['365','Last 12 months']]),multiSelect('topic','Topic',topics.map(topic=>({value:topic.slug,label:topic.name})),values),...tagSelect(values)]}
+   sorts={[{label:'Latest',params:{}},{label:'Oldest',params:{sort:'oldest'}},{label:'Most read',params:{sort:'most-read'}}]}/>
   {!error&&(data.total? <>
    <div className="card-grid mt-6">{data.items.map(item=>{
     if(item.kind==='newsroom')return <article className="browse-newsroom-card" key={'newsroom:'+item.newsroom.id}>

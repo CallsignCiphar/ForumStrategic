@@ -18,7 +18,7 @@ import type {Permission} from './permissions';
 type Tx=Parameters<Parameters<typeof db.transaction>[0]>[0];
 type Post=typeof schema.posts.$inferSelect;
 type Submission=typeof schema.submissions.$inferSelect;
-export const DeletionInput=z.object({action:z.enum(['delete','restore']),version:z.number().int().positive(),reason:z.string().trim().min(10).max(2000),at:z.iso.datetime({offset:true}).optional(),expiresAt:z.iso.datetime({offset:true}).nullable().optional()}).strict();
+export const DeletionInput=z.object({action:z.enum(['delete','restore']),version:z.number().int().positive(),reason:z.string().trim().min(5).max(2000),at:z.iso.datetime({offset:true}).optional(),expiresAt:z.iso.datetime({offset:true}).nullable().optional()}).strict();
 type Input=z.infer<typeof DeletionInput>;
 const familyOf=(post:Post|null,submission:Submission|null)=>post?postFamily(post,submission?.type):contentFamily(submission?.type||'Analysis');
 const postStates=new Set(['draft','in_review','published','under_review','archived','scheduled']);

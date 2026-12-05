@@ -1,4 +1,5 @@
 "use client";
+import {FilterBar} from '@/components/proto/FilterBar';
 import {formatShortDate} from '@/lib/format';
 import {trapModalTab} from '@/lib/modal-focus';
 import Image from "next/image";
@@ -96,11 +97,12 @@ export function FeaturedManager({data,initialSlot,initialPost}:{data:FeaturedOve
  const open=(event:React.MouseEvent<HTMLButtonElement>,next:Choice)=>{trigger.current=event.currentTarget;setChoice(next);};
  const slots=data.slots.filter(s=>(page==="Overview"?Object.hasOwn(homeSlotNames,s.key):page==="All pages"||page===s.page)&&(!selectedSlot||s.key===selectedSlot));
  const from=new Date(new Date(data.generatedAt).getTime()+(offset*30-30)*86400000),to=new Date(from.getTime()+60*86400000),range=to.getTime()-from.getTime();
+ const sections=data.slots.filter(s=>page==="Overview"?Object.hasOwn(homeSlotNames,s.key):page==="All pages"||s.page===page),sectionLabel=(key:string)=>{const s=data.slots.find(slot=>slot.key===key);return s?s.page+' / '+s.name:null;};
  const holding=data.slots.reduce((n,s)=>n+s.positions.filter(p=>p.state==="holding").length,0);
  return <>
   {message&&<p ref={notice} tabIndex={-1} className="editorial-success mb-5" role="status">{message}</p>}
   {holding>0&&<div className="mb-5 flex items-start gap-3 rounded-[20px] bg-danger-50 p-4"><TriangleAlert className="mt-0.5 size-5 shrink-0 text-danger-700" aria-hidden/><div><p className="font-semibold text-danger-700">{holding} {holding===1?"slot is holding an expired item":"slots are holding expired items"}</p><p className="text-[14px] text-ink-700">The current item stays visible until replaced or removed.</p></div></div>}
-  <details className="mb-5"><summary className="w-fit cursor-pointer text-sm font-semibold text-brand-700">Page and section filters</summary><div className="featured-toolbar mt-3"><div className="workspace-filters"><label>Page<select value={page} onChange={e=>{setPage(e.target.value);setSelectedSlot("");}}><option>Overview</option><option>All pages</option>{pages.map(p=><option key={p}>{p}</option>)}</select></label><label>Section<select value={selectedSlot} onChange={e=>setSelectedSlot(e.target.value)}><option value="">All sections</option>{data.slots.filter(s=>page==="Overview"?Object.hasOwn(homeSlotNames,s.key):page==="All pages"||s.page===page).map(s=><option key={s.key} value={s.key}>{s.page} / {s.name}</option>)}</select></label></div><button className="btn btn-primary" disabled={pending||page==="Gallery"} onClick={e=>open(e,{slot:slots.length===1?slots[0]:undefined,postId:initialPost})}>Add placement</button></div></details>
+  <div className="mb-5"><FilterBar state={{q:'',sel:{page:page==="Overview"?[]:[page],section:selectedSlot&&sectionLabel(selectedSlot)?[sectionLabel(selectedSlot)!]:[]},seg:'',tog:{},sort:''}} setState={next=>{const nextPage=next.sel.page?.[0]||"Overview",section=next.sel.section?.[0];if(nextPage!==page){setPage(nextPage);setSelectedSlot("");}else setSelectedSlot(sections.find(s=>sectionLabel(s.key)===section)?.key||"");}} selects={[{key:'page',label:'Page',options:["All pages",...pages.filter(p=>p!=="Overview"&&p!=="All pages")]},{key:'section',label:'Section',options:sections.map(s=>sectionLabel(s.key)!)}]}/></div>
   {slots.map(slot=>{
   const current=slot.positions.flatMap(position=>position.current?[position.current]:[]);
   return <section key={slot.key} className="mb-5 rounded-[22px] bg-white p-5 shadow-soft sm:p-6">

@@ -93,7 +93,7 @@ try{
  // Formatting returns remain distinct from peer-review revisions.
  const formatting=await draft(author,'Research paper');await request('/submissions/'+formatting+'/actions',200,author,'POST',{action:'submit',declaration:true});
  await request('/submissions/'+formatting+'/actions',403,other,'POST',{action:'return_formatting',note:'Please correct the manuscript formatting.'});
- await request('/submissions/'+formatting+'/actions',400,editor,'POST',{action:'return_formatting',note:'short'});
+ await request('/submissions/'+formatting+'/actions',400,editor,'POST',{action:'return_formatting',note:'hey'});
  await request('/submissions/'+formatting+'/actions',200,editor,'POST',{action:'return_formatting',note:'Please remove identifying headers and correct heading styles.'});
  s=await state(formatting,author);assert.equal(s.status,'returned_formatting');checks++;
  const tasks=await request('/portal/overview',200,author);assert.ok(tasks.revisions.some((v:any)=>v.id===formatting),JSON.stringify({expected:formatting,tasks:tasks.revisions,counts:tasks.counts}));checks++;

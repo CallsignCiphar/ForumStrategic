@@ -291,6 +291,8 @@ export const submissions = pgTable("submissions", {
   deletedFromStatus: text("deleted_from_status"),
   submissionContext: jsonb("submission_context").$type<SecurityContext>(),
   submittedAt: ts("submitted_at"),
+  /** When the manuscript entered its current status; kept by a database trigger on every status change. */
+  stageEnteredAt: now("stage_entered_at"),
   /** Author's originality/rights/conflicts/AI-use declaration and Contributor Agreement acceptance, recorded at submission. */
   declarationAcceptedAt: ts("declaration_accepted_at"),
   declarationVersion: text("declaration_version"),
@@ -611,7 +613,7 @@ export const newsroomPosts = pgTable("newsroom_posts", {
   type:text("type").notNull().default("Update"),active:boolean("active").notNull().default(true),
   deactivatedAt:ts("deactivated_at"),deactivatedBy:uuid("deactivated_by").references(()=>users.id,{onDelete:"set null"}),
   summaryDoc: jsonb("summary_doc").$type<Record<string, unknown>>(),
-  body: text("body"), archivedAt: ts("archived_at"),
+  body: text("body"), bodyDoc: jsonb("body_doc").$type<Record<string, unknown>>(), archivedAt: ts("archived_at"),
   locationId: text("location_id").references(() => locations.id, { onDelete: "restrict" }),
   topicSlug: text("topic_slug"), sourceUrl: text("source_url"), sourceLabel: text("source_label"),
   imageId: uuid("image_id").references(() => media.id, { onDelete: "restrict" }),
@@ -715,7 +717,7 @@ export const applicationInfoRequests = pgTable("application_info_requests", {
   closedAt: ts("closed_at"),
 }, t => [index("application_info_application_idx").on(t.applicationId,t.askedAt),
   uniqueIndex("application_info_one_open").on(t.applicationId).where(sql`${t.repliedAt} is null and ${t.closedAt} is null`),
-  check("application_info_message_bounds",sql`char_length(btrim(${t.message})) between 20 and 2000`),
+  check("application_info_message_bounds",sql`char_length(btrim(${t.message})) between 5 and 2000`),
   check("application_info_reply_bounds",sql`${t.reply} is null or char_length(btrim(${t.reply})) between 1 and 2000`),
   check("application_info_reply_time",sql`(${t.reply} is null)=(${t.repliedAt} is null)`),
   check("application_info_attachment_marker",sql`${t.replyFileId} is null or ${t.hadAttachment}`),

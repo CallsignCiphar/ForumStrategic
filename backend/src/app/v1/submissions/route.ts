@@ -39,6 +39,9 @@ const Draft = z.object({
   doc: z.unknown().optional(), details: SubmissionDetails.default({}),
 });
 
+// Postgres array literal: the order a paper moves through, used by the "Stage" sort.
+const STAGE_ORDER="{draft,submitted,desk_review,in_review,under_review,returned_formatting,revisions_requested,minor_edits,editor_decision,awaiting_approval,approved,scheduled,published,retracted,inactive,pending_reactivation,unpublished,rejected,withdrawn,deleted,removed_ban}";
+
 /**
  * GET /v1/submissions — authors see their own; staff (pipeline.view) see all with ?scope=all.
  * POST /v1/submissions — create a draft.
@@ -91,8 +94,8 @@ export const GET=api(async req=>{
  const pageSize=p.has("pageSize")?Number(p.get("pageSize")):p.has("page")?25:200,pageCount=Math.max(1,Math.ceil(total/pageSize)),page=Math.min(pageCount,intParam(p.get("page"),1,1,100000));
  const editor=alias(schema.users,"handling_editor");
  const oldest=p.get("scope")==="all"&&!!p.get("status")&&p.get("status")!.split(",").every(status=>["submitted","desk_review","in_review"].includes(status));
- const sort=z.enum(['updated','published','reads','submitted','title']).parse(p.get('sort')||(oldest?'submitted':'updated')),direction=z.enum(['asc','desc']).parse(p.get('direction')||(oldest?'asc':'desc'));
- const sortColumn={updated:s.updatedAt,published:schema.posts.publishedAt,reads,submitted:s.submittedAt,title:sql`lower(${s.title})`}[sort],order=direction==='asc'?sql`asc`:sql`desc`;
+ const sort=z.enum(['updated','published','reads','submitted','title','stage']).parse(p.get('sort')||(oldest?'submitted':'updated')),direction=z.enum(['asc','desc']).parse(p.get('direction')||(oldest?'asc':'desc'));
+ const sortColumn={updated:s.updatedAt,published:schema.posts.publishedAt,reads,submitted:s.submittedAt,title:sql`lower(${s.title})`,stage:sql`array_position(${STAGE_ORDER}::text[],${displayedSubmissionStatusSql})`}[sort],order=direction==='asc'?sql`asc`:sql`desc`;
  const rows=await db.select({reads:readCountSql(sql`${s.publishedPostId}`),s,displayStatus:displayedSubmissionStatusSql,author:schema.users.name,editorName:editor.name,publishedAt:schema.posts.publishedAt,publishedSlug:schema.posts.slug}).from(s).innerJoin(schema.users,eq(schema.users.id,s.authorId)).leftJoin(editor,eq(editor.id,s.editorId)).leftJoin(schema.posts,eq(schema.posts.id,s.publishedPostId)).where(and(...conditions)).orderBy(sql`${sortColumn} ${order} nulls last`,sql`${s.id} ${order}`).limit(pageSize).offset((page-1)*pageSize);
  const ids=rows.map(r=>r.s.id),reviews=ids.length?await db.select({sid:schema.reviewAssignments.submissionId,version:schema.reviewAssignments.version,status:schema.reviewAssignments.status,reassignmentReason:schema.reviewAssignments.reassignmentReason}).from(schema.reviewAssignments).where(inArray(schema.reviewAssignments.submissionId,ids)):[];
  const fresh=await requireUser(req,scopePermission);

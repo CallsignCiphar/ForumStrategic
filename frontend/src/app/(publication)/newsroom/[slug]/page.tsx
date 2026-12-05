@@ -8,6 +8,7 @@ import {shareMetadata} from "@/lib/share-metadata";
 import {graph, breadcrumbSchema} from "@/lib/schema";
 import {siteUrl, topicHref} from "@/lib/site";
 import {Breadcrumbs} from "@/components/PageParts";
+import {ArticleBlocks} from "@/components/ArticleBlocks";
 import {JsonLd} from "@/components/JsonLd";
 import {ShareMenu} from "@/components/ShareMenu";
 import {CopyLink} from "@/components/CopyLink";
@@ -74,7 +75,7 @@ export default async function NewsroomPostPage({params}: Props) {
         </figure>}
         <div className="prose newsroom-post-body mt-8">
           <div dangerouslySetInnerHTML={{__html: post.summary}} />
-          {post.body && <p className="whitespace-pre-wrap break-words">{post.body}</p>}
+          {post.bodyBlocks?.length ? <ArticleBlocks blocks={post.bodyBlocks} /> : post.body && <p className="whitespace-pre-wrap break-words">{post.body}</p>}
         </div>
         {post.sourceUrl && <p className="mt-6 text-sm text-ink-600">Source: <a className="text-brand-700 underline underline-offset-4" href={post.sourceUrl} target="_blank" rel="noopener noreferrer">{post.sourceLabel || "Original statement"}</a></p>}
         <div className="mt-8 card p-5 flex flex-wrap items-center gap-4">

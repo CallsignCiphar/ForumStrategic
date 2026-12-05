@@ -12,7 +12,7 @@ import {limit} from './rate-limit';
 import {bad,conflict,HttpError} from './http';
 import {PUBLIC_PAGE_PATHS,PRIVATE_ROUTE,LEGACY_PATHS,redirectPath} from '../../../shared/public-paths';
 export {redirectPath};
-export const RedirectChange=z.object({id:z.uuid(),version:z.number().int().nonnegative(),fromPath:z.string().max(512),toPath:z.string().max(512),enabled:z.boolean(),reason:z.string().trim().min(20).max(1000)}).strict();
+export const RedirectChange=z.object({id:z.uuid(),version:z.number().int().nonnegative(),fromPath:z.string().max(512),toPath:z.string().max(512),enabled:z.boolean(),reason:z.string().trim().min(5).max(1000)}).strict();
 type Reader=Pick<typeof db,'select'>;
 export async function reservedSource(path:string,reader:Reader){
  if(PUBLIC_PAGE_PATHS.includes(path)||legacyTarget(path))return true;

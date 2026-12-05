@@ -18,6 +18,7 @@ import { AdminNavigation, adminPageTitle, adminNavigation } from "./AdminNavigat
 import { AdminSearchDialog, AdminTools } from "./AdminTools";
 import { NotificationBell } from "./Notifications";
 import { WorkspaceAccountMenu } from "./WorkspaceAccountMenu";
+import { Toaster } from "@/components/proto/toast";
 
 type NavItem = { label: string; href: string; icon: LucideIcon; permission?: string; active?: boolean; badge?: number };
 const portalNav: NavItem[] = [
@@ -292,7 +293,7 @@ export function WorkspaceShell({
         </header>
         <main id="main" className={clsx("workspace-main max-w-[1440px] px-4 pt-5 pb-12 sm:px-6 sm:pt-8 lg:px-8", showMobileNavigation && "max-lg:pb-28")} tabIndex={-1}>
           {error && <p ref={errorRef} className="auth-error" role="alert" tabIndex={-1}>{error}</p>}
-          <ActionCountsContext.Provider value={actionCounts}>{children}</ActionCountsContext.Provider>
+          <ActionCountsContext.Provider value={actionCounts}>{children}</ActionCountsContext.Provider><Toaster/>
         </main>
         {showMobileNavigation && <nav aria-label={admin ? "Admin shortcuts" : "Contributor shortcuts"} className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl lg:hidden">
           <ul className="grid h-16" style={{ gridTemplateColumns: `repeat(${mobileItems.length + 1}, minmax(0, 1fr))` }}>

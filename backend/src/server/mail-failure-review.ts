@@ -8,7 +8,7 @@ import {lockedSettingsUser} from './platform-settings';
 import {canResolveExpiredMail,mailFailureRevision,RESOLVED_MAIL_PREDICATE} from './mail-failure-state';
 import type {AuthUser} from './session';
 
-export const ResolveExpiredMail=z.object({revision:z.string().regex(/^[a-f0-9]{64}$/),reason:z.string().trim().min(20).max(1000),confirm:z.literal('RESOLVE_EXPIRED')}).strict();
+export const ResolveExpiredMail=z.object({revision:z.string().regex(/^[a-f0-9]{64}$/),reason:z.string().trim().min(5).max(1000),confirm:z.literal('RESOLVE_EXPIRED')}).strict();
 export const MailFailureQuery=z.object({view:z.enum(['pending','resolved']).default('pending'),page:z.coerce.number().int().min(1).max(100000).default(1)});
 const resolvedMailSql=()=>sql<boolean>`(${sql.raw(RESOLVED_MAIL_PREDICATE)})`;
 export async function mailFailureReview({view,page}:z.infer<typeof MailFailureQuery>){

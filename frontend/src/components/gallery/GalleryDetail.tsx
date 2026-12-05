@@ -1,7 +1,7 @@
 "use client";
 import Image from 'next/image';
 import Link from 'next/link';
-import {Camera,Check,CircleAlert,CircleCheck,ExternalLink,PenLine,Send,X} from 'lucide-react';
+import {Camera,Check,CircleAlert,CircleCheck,ExternalLink,MessageSquareQuote,PenLine,RotateCcw,Send,Undo2,X,XCircle} from 'lucide-react';
 import clsx from 'clsx';
 import {useEffect,useRef,useState} from 'react';
 import {useRouter} from 'next/navigation';
@@ -17,7 +17,7 @@ import {SettingsLeaveGuard} from '@/components/workspace/SettingsLeaveGuard';
 import {useSensitiveAction} from '@/components/auth/SensitiveAction';
 import {GalleryForm} from './GalleryForm';
 import {GalleryStatus} from './GalleryQueue';
-import {Card,KV,PageHead,Person,Status} from '@/components/workspace/WorkspaceKit';
+import {Card,KV,Note,PageHead,Person,Status,Timeline,type Step} from '@/components/workspace/WorkspaceKit';
 const reasons=[['not_own_work','Not the photographer’s own work'],['sensitive_content','Restricted or operational detail'],['quality','Quality too low'],['duplicate','Duplicate photograph'],['out_of_scope','Outside the gallery’s scope'],['other','Other']] as const;
 export function GalleryDetail({initial,user,admin=false}:{initial:Detail;user:AccountUser;admin?:boolean}){
  const [detail,setDetail]=useState(initial),[busy,setBusy]=useState(false),[error,setError]=useState(''),[message,setMessage]=useState(''),[decision,setDecision]=useState('approve'),[note,setNote]=useState(''),[reasonCode,setReason]=useState(''),[dirty,setDirty]=useState(false),[dialog,setDialog]=useState<string|null>(null),[confirmation,setConfirmation]=useState(''),[original,setOriginal]=useState(false);
@@ -52,6 +52,48 @@ export function GalleryDetail({initial,user,admin=false}:{initial:Detail;user:Ac
  const canViewLive=p.status==='published'&&p.active&&!p.deletedAt;
  const editHref='/portal/contributions/upload?edit='+p.id;
  const viewLive=canViewLive&&<Link prefetch={false} href={'/gallery/'+p.slug} className={btn('secondary','md','rounded-full')}><ExternalLink className="size-4" aria-hidden/>View in gallery</Link>;
+
+ const dialogs=<>
+  {dialog&&<WorkspaceDialog title={dialog==='hard_delete'?'Permanently remove this photograph?':dialog==='delete'?'Move this photograph to deleted items?':dialog==='unpublish'?'Unpublish this photograph?':dialog==='withdraw'?'Withdraw this photograph?':'Deactivate this photograph?'} trigger={trigger.current} onClose={()=>{if(!busy)setDialog(null);}}><form onSubmit={event=>{event.preventDefault();void act(dialog,{...dialog==='hard_delete'?{confirmation}:(dialog==='unpublish'||dialog==='delete'&&admin)?{note}:{}});}}><div className="workspace-modal-body space-y-4">{error&&<p ref={feedback} role="alert" tabIndex={-1} className="rounded-xl bg-danger-50 p-3 text-sm text-danger-700">{error}</p>}<p className="text-sm leading-relaxed">{dialog==='hard_delete'?'The photograph, review history and image files will be permanently removed. The administrative audit record remains. This requires your password and a fresh authenticator code.':dialog==='withdraw'?'Review will stop. You can reopen this photograph as a draft and submit it again.':p.publishedAt?'Public access will end. The private record remains available for review or restoration.':'The private record remains available for review or restoration.'}</p>{(dialog==='unpublish'||dialog==='delete'&&admin)&&<Field label="Reason (at least 5 characters)" required htmlFor="gallery-unpublish-note"><TextArea id="gallery-unpublish-note" required minLength={5} maxLength={2000} value={note} onChange={event=>setNote(event.target.value)}/></Field>}{dialog==='hard_delete'&&<Field label="Type DELETE to confirm" required htmlFor="gallery-delete-confirmation"><TextInput id="gallery-delete-confirmation" required pattern="DELETE" autoComplete="off" value={confirmation} onChange={event=>setConfirmation(event.target.value)}/></Field>}</div><footer className="workspace-modal-actions"><div className="btn-row"><button type="button" data-dialog-cancel disabled={busy} onClick={()=>setDialog(null)} className={btn('secondary')}>Cancel</button><button disabled={busy} className={btn('danger')}>{busy?'Saving…':'Confirm change'}</button></div></footer></form></WorkspaceDialog>}
+  {sensitive.dialog}
+ </>;
+ if(!admin){
+  const strip=!original&&!hasPublished,day=(value?:string|null)=>value?formatShortDate(value).replace(/\bSept\b/,'Sep'):undefined;
+  const submitted:Step={t:'Submitted',d:day(p.submittedAt),s:'done'},live:Step={t:'Live in the gallery',s:'todo'},approved:Step={t:'Approved',d:day(p.decidedAt),s:'done'};
+  const steps:Step[]=p.deletedAt?[{t:'Moved to deleted items',d:day(p.deletedAt),s:'bad'}]
+   :p.status==='draft'?[{t:'Draft',d:'Not submitted yet',s:'now'},{t:'Editor review',s:'todo'},live]
+   :p.status==='pending_review'||p.status==='pending_reactivation'?[submitted,{t:'Editor review',d:'Waiting for an editor',s:'now'},live]
+   :p.status==='changes_requested'?[submitted,{t:'Changes requested',d:day(p.decidedAt),s:'done'},{t:'Resubmit',d:'Edit and send it again',s:'now'},live]
+   :p.status==='approved'?[submitted,approved,{t:'Publishing',d:'Security check and credit strip',s:'now'},live]
+   :canViewLive?[submitted,approved,{t:'Live in the gallery',d:day(p.publishedAt),s:'done'}]
+   :[submitted,{t:GalleryStateName(p.status,p.active),d:day(p.decidedAt),s:'bad'}];
+  const format=originalFile?.format.toUpperCase();
+  return <><PageHead title={p.title} crumbs={[{label:'My Contributions',href:'/portal/contributions'},{label:p.reference}]} desc={p.reference+' · '+category} badge={<GalleryStatus status={p.status} active={p.active} deleted={!!p.deletedAt}/>}
+    actions={canViewLive?<Link prefetch={false} href={'/gallery/'+p.slug} className={btn('primary','md','rounded-full')}><ExternalLink className="size-4" aria-hidden/>View in gallery</Link>
+     :p.deletedAt?<button type="button" disabled={busy} onClick={()=>void act('restore')} className={btn('secondary','md','rounded-full')}><RotateCcw className="size-4" aria-hidden/>{restoreLabel}</button>
+     :p.status==='changes_requested'||p.status==='draft'?<Link prefetch={false} href={editHref} className={btn('primary','md','rounded-full')}><PenLine className="size-4" aria-hidden/>{p.status==='changes_requested'?'Edit and resubmit':'Continue editing'}</Link>
+     :p.status==='pending_review'?<button type="button" disabled={busy} onClick={()=>open('withdraw')} className={btn('secondary','md','rounded-full')}><Undo2 className="size-4" aria-hidden/>Withdraw</button>
+     :['rejected','withdrawn','unpublished'].includes(p.status)?<button type="button" disabled={busy} onClick={()=>void act('reopen')} className={btn('secondary','md','rounded-full')}><RotateCcw className="size-4" aria-hidden/>Reopen as a draft</button>
+     :undefined}/>
+   {error&&!dialog&&<p ref={feedback} tabIndex={-1} role="alert" className="mb-5 rounded-2xl bg-danger-50 p-4 text-sm text-danger-700">{error}</p>}{message&&<p role="status" className="mb-5 rounded-2xl bg-mint-100 p-4 text-sm leading-relaxed text-brand-900">{message}</p>}{p.lastError&&<p role="alert" className="mb-5 rounded-2xl bg-attn-50 p-4 text-sm leading-relaxed text-attn-700">{p.lastError}</p>}
+   <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_360px]">
+    <div className="min-w-0 space-y-5">
+     {p.lastNote&&p.status==='changes_requested'&&<Note icon={MessageSquareQuote} tone="violet" title="Editor feedback">&ldquo;{p.lastNote}&rdquo;</Note>}
+     {p.lastNote&&['rejected','unpublished'].includes(p.status)&&<Note icon={XCircle} tone="red" title="Reason">{p.lastNote} <Link href="/editorial-policy" className="font-semibold underline">Editorial policy</Link></Note>}
+     <figure className="m-0 overflow-hidden rounded-2xl bg-brand-950 shadow-soft">
+      <img key={preview} src={preview} alt={p.alt||'Private photograph'} width={previewFile?.width||p.width} height={previewFile?.height||p.height} className="block h-auto max-h-[70dvh] w-full object-contain"/>
+      {strip&&<CreditStrip credit={credit}/>}
+     </figure>
+    </div>
+    <aside className="min-w-0 space-y-4">
+     <Card title="Status"><Timeline steps={steps}/></Card>
+     <Card title="Details"><KV items={[['Category',category],['Location',p.location||'—'],['Taken',day(p.takenOn)||'—'],['Tags',p.tags.join(', ')||'—'],['Original',[p.width+' × '+p.height,(p.originalBytes/1048576).toFixed(1)+' MB',format].filter(Boolean).join(' · ')],...canViewLive?[['Views',p.views.toLocaleString('en-GB')],['Downloads',p.downloads.toLocaleString('en-GB')]] as [string,string][]:[]]}/></Card>
+     <Card title="Search and sharing"><KV items={[['Meta title',p.metaTitle||p.title+' | Pakistan Strategic Forum'],['Meta description',p.metaDescription||p.caption||'—'],['Alt text',p.alt||'—']]}/></Card>
+    </aside>
+   </div>
+   {dialogs}
+  </>;
+ }
  return <><SettingsLeaveGuard dirty={dirty||busy||canDecide&&(!!note.trim()||!!reasonCode||decision!=='approve')}/>
   <div className={admin?'max-sm:[&_h1]:basis-full':undefined}><PageHead title={p.title} crumbs={[{label:admin?'Gallery':'My Contributions',href:admin?'/admin/gallery':'/portal/contributions'},{label:p.reference}]}
    desc={admin?[p.reference,p.submittedAt&&'Submitted '+workspaceDate(p.submittedAt)].filter(Boolean).join(' · '):category}
@@ -67,12 +109,9 @@ export function GalleryDetail({initial,user,admin=false}:{initial:Detail;user:Ac
      </div>
      <figure className={clsx('overflow-hidden rounded-2xl bg-brand-950',admin&&'shadow-soft')}>
       <img key={preview} src={preview} alt={p.alt||'Private photograph'} width={previewFile?.width||p.width} height={previewFile?.height||p.height} className="block max-h-[70dvh] w-full object-contain"/>
-      {admin&&!original&&!hasPublished&&<figcaption className="flex items-center justify-between gap-1.5 bg-brand-900 px-2 py-1 text-[10px] font-medium text-white sm:gap-3 sm:px-4 sm:py-2 sm:text-xs">
-       <span className="flex min-w-0 items-center gap-1.5"><Image src="/brand/psf-emblem-300.png" width={18} height={18} alt="" className="shrink-0 rounded-full bg-white"/><span className="hidden shrink-0 font-serif font-semibold sm:inline">Pakistan Strategic Forum</span><span className="truncate">© {credit}</span></span>
-       <span className="shrink-0 text-mint-300">forumstrategic.com</span>
-      </figcaption>}
+      {admin&&!original&&!hasPublished&&<CreditStrip credit={credit}/>}
      </figure>
-     {!hasPublished&&!original&&<p className="mt-2 text-xs leading-relaxed text-ink-600">{admin?'Private preview. The server adds the final credit strip after approval.':'Private review preview. The credit strip and final publication copies are created only after approval.'}</p>}
+     {!hasPublished&&!original&&<p className="mt-2 text-xs leading-relaxed text-ink-600">Private preview. The server adds the final credit strip after approval.</p>}
     </div>
    {admin&&<div className="grid gap-5 md:grid-cols-2">
     <Card title="Automatic checks">
@@ -103,7 +142,7 @@ export function GalleryDetail({initial,user,admin=false}:{initial:Detail;user:Ac
    {admin&&p.ownerId===user.id&&!p.deletedAt&&['pending_review','pending_reactivation'].includes(p.status)&&<p className="rounded-2xl bg-white p-4 text-sm text-ink-600">Another editor must review your photograph.</p>}
    {canDecide&&<section className="rounded-3xl bg-white p-5 shadow-soft ring-2 ring-mint-500"><h2 className="mb-4 text-base font-semibold">Decision</h2><form onSubmit={event=>{event.preventDefault();void act(decision,{note,...decision==='reject'?{reasonCode}:{}});}} className="space-y-4"><fieldset disabled={busy||dirty} className="grid grid-cols-3 gap-2 border-0 p-0"><legend className="sr-only">Editorial decision</legend>{[['approve','Approve',Check],['request_changes','Request changes',PenLine],['reject','Reject',X]].map(([value,label,I])=>{const Icon=I as typeof Check;return <label key={value as string} className={'cursor-pointer rounded-2xl p-3 text-xs font-semibold ring-1 '+(decision===value?'bg-mint-100 text-brand-900 ring-brand-600':'text-ink-700 ring-line-strong')}><input type="radio" className="mb-2 mr-2 accent-brand-800" name="decision" value={value as string} checked={decision===value} onChange={()=>setDecision(value as string)}/><Icon className="mb-2 size-5" aria-hidden/>{label as string}</label>;})}</fieldset>
     {decision==='reject'&&<Field label="Reason" required htmlFor="gallery-reason"><select id="gallery-reason" required className={inputCls} value={reasonCode} disabled={busy||dirty} onChange={event=>setReason(event.target.value)}><option value="">Choose reason</option>{reasons.map(([value,label])=><option value={value} key={value}>{label}</option>)}</select></Field>}
-    <Field label={'Note to photographer'+(decision==='approve'?' (optional)':'')} required={decision!=='approve'} htmlFor="gallery-note"><TextArea id="gallery-note" value={note} disabled={busy||dirty} required={decision!=='approve'} minLength={decision==='approve'?undefined:10} maxLength={2000} rows={3} onChange={event=>setNote(event.target.value)}/></Field>
+    <Field label={'Note to photographer'+(decision==='approve'?' (optional)':'')} required={decision!=='approve'} htmlFor="gallery-note"><TextArea id="gallery-note" value={note} disabled={busy||dirty} required={decision!=='approve'} minLength={decision==='approve'?undefined:5} maxLength={2000} rows={3} onChange={event=>setNote(event.target.value)}/></Field>
     <p className="text-xs leading-relaxed text-ink-500">{dirty?'Save your corrections before recording a decision.':decision==='approve'?'Approval queues the photograph for a fresh security check, credit framing and publication.':'The photographer receives this decision and your note.'}</p><button disabled={busy||dirty} className={btn(decision==='reject'?'danger':'primary','lg','w-full rounded-full')}><Send className="size-4" aria-hidden/>{busy?'Saving…':decision==='approve'?'Approve and publish':'Send decision'}</button>
    </form></section>}
    {!admin&&<Card title="Status"><KV items={[
@@ -131,7 +170,12 @@ export function GalleryDetail({initial,user,admin=false}:{initial:Detail;user:Ac
    </div></section>
    <section className="rounded-3xl bg-white p-5 shadow-soft"><h2 className="font-semibold">History</h2><ol className="mt-4 space-y-4 border-l border-line pl-4" role="list">{detail.history.map(event=><li key={event.id}><p className="text-sm font-semibold">{{uploaded:'Uploaded',file_replaced:'Photograph replaced',edited:'Details updated',submit:'Submitted for review',submitted:'Submitted for review',approve:'Approved',request_changes:'Changes requested',reject:'Not accepted',published:'Published',unpublish:'Unpublished',withdraw:'Withdrawn',deactivate:'Deactivated',reactivate:'Reactivation updated',delete:'Moved to deleted items',restore:'Restored',reopen:'Reopened as a draft',assign:'Assigned for review',move_category:'Category changed',downloads:'Download setting updated',feature:'Homepage placement updated',removed_ban:'Removed following account restriction'}[event.action]||GALLERY_STATUS[event.action]||event.action.replaceAll('_',' ')}</p><p className="mt-1 text-xs text-ink-500">{workspaceDate(event.createdAt)} · version {event.version}</p>{event.note&&<p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-ink-600">{event.note}</p>}</li>)}</ol></section>
   </aside></div>
-  {dialog&&<WorkspaceDialog title={dialog==='hard_delete'?'Permanently remove this photograph?':dialog==='delete'?'Move this photograph to deleted items?':dialog==='unpublish'?'Unpublish this photograph?':dialog==='withdraw'?'Withdraw this photograph?':'Deactivate this photograph?'} trigger={trigger.current} onClose={()=>{if(!busy)setDialog(null);}}><form onSubmit={event=>{event.preventDefault();void act(dialog,{...dialog==='hard_delete'?{confirmation}:(dialog==='unpublish'||dialog==='delete'&&admin)?{note}:{}});}}><div className="workspace-modal-body space-y-4">{error&&<p ref={feedback} role="alert" tabIndex={-1} className="rounded-xl bg-danger-50 p-3 text-sm text-danger-700">{error}</p>}<p className="text-sm leading-relaxed">{dialog==='hard_delete'?'The photograph, review history and image files will be permanently removed. The administrative audit record remains. This requires your password and a fresh authenticator code.':dialog==='withdraw'?'Review will stop. You can reopen this photograph as a draft and submit it again.':p.publishedAt?'Public access will end. The private record remains available for review or restoration.':'The private record remains available for review or restoration.'}</p>{(dialog==='unpublish'||dialog==='delete'&&admin)&&<Field label="Reason (at least 10 characters)" required htmlFor="gallery-unpublish-note"><TextArea id="gallery-unpublish-note" required minLength={10} maxLength={2000} value={note} onChange={event=>setNote(event.target.value)}/></Field>}{dialog==='hard_delete'&&<Field label="Type DELETE to confirm" required htmlFor="gallery-delete-confirmation"><TextInput id="gallery-delete-confirmation" required pattern="DELETE" autoComplete="off" value={confirmation} onChange={event=>setConfirmation(event.target.value)}/></Field>}</div><footer className="workspace-modal-actions"><div className="btn-row"><button type="button" data-dialog-cancel disabled={busy} onClick={()=>setDialog(null)} className={btn('secondary')}>Cancel</button><button disabled={busy} className={btn('danger')}>{busy?'Saving…':'Confirm change'}</button></div></footer></form></WorkspaceDialog>}
-  {sensitive.dialog}
+  {dialogs}
  </>;
 }
+
+function GalleryStateName(status:string,active:boolean){return status==='rejected'?'Not approved':status==='published'&&!active?'Inactive':GALLERY_STATUS[status]||status;}
+function CreditStrip({credit}:{credit:string}){return <figcaption className="flex items-center justify-between gap-1.5 bg-brand-900 px-2 py-1 text-[10px] font-medium text-white sm:gap-3 sm:px-4 sm:py-2 sm:text-xs">
+ <span className="flex min-w-0 items-center gap-1.5"><Image src="/brand/psf-emblem-300.png" width={18} height={18} alt="" className="shrink-0 rounded-full bg-white"/><span className="hidden shrink-0 font-serif font-semibold sm:inline">Pakistan Strategic Forum</span><span className="truncate">© {credit}</span></span>
+ <span className="shrink-0 text-mint-300">forumstrategic.com</span>
+</figcaption>;}

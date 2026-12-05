@@ -9,8 +9,12 @@ import {ensureLive} from "@/lib/live";
 import {allArticles} from "@/lib/content";
 export const GET=api(async req=>{
  const path=new URL(req.url).searchParams.get("path")||"";
- if(!/^\/(?:topics|reports\/category|research\/category)\/[a-z0-9-]{2,80}(?:\/[a-z0-9-]{2,80})?$/.test(path))throw bad("Choose a valid category path.");
- const t=await taxonomySnapshot(),id=t.byPath.get(path),row=t.resolve(path);
+ if(!/^\/(?:topics|reports\/category|research\/category|gallery\/category)\/[a-z0-9-]{2,80}(?:\/[a-z0-9-]{2,80})?$/.test(path))throw bad("Choose a valid category path.");
+ const t=await taxonomySnapshot();
+ let id=t.byPath.get(path),row=t.resolve(path);
+ // The four original gallery categories were created without a stored address.
+ const seeded=!id&&path.startsWith("/gallery/category/")?t.rows.find(r=>r.kind==="gallery_category"&&"/gallery/category/"+r.slug===path):undefined;
+ if(seeded){id=seeded.id;row=t.canonical(seeded.id);}
  if(!id)return ok({state:"unknown"});if(!row)return ok({state:"gone"});
  const category=t.present(row);
  if(category.path!==path)return ok({state:"redirect",path:category.path});

@@ -14,13 +14,16 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
     if (Array.isArray(value)) value.forEach(entry => params.append(key, entry));
     else if (value !== undefined) params.set(key, value);
   }
-  const data = await privateApi<PageListData>("/admin/cms/pages?" + params);
+  // The prototype lists the most recently edited pages first.
+  const request = new URLSearchParams(params);
+  if (!request.has("sort")) request.set("sort", "updated");
+  const data = await privateApi<PageListData>("/admin/cms/pages?" + request);
   const canEdit = user.permissions.includes("cms.edit");
   const canManageNavigation = user.permissions.includes("navigation.manage");
   const secondary = btn("secondary", "md", "rounded-full");
 
   return <>
-    <div className="cms-pages-heading"><PageHead title="Pages" desc="Static pages. Create policy pages or section pages, edit text and images, and choose what shows in the header and footer."
+    <PageHead title="Pages" desc="Static pages. Create policy pages or section pages, edit every text and image, and choose what shows in the header and footer."
       actions={<>
         {canManageNavigation && <Link href="/admin/cms/settings?tab=navigation" className={secondary}><Settings2 className="size-4" aria-hidden />Header and footer</Link>}
         {canEdit && <>
@@ -28,10 +31,10 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
           <Link href="/admin/cms/pages/collaborators" className={secondary}>Collaborators</Link>
           <Link href="/admin/cms/pages/new" className={btn("primary", "md", "rounded-full")}><Plus className="size-4" aria-hidden />New page</Link>
         </>}
-      </>} /></div>
-    <PageCMSIndex data={data} query={params.toString()} permissions={user.permissions} />
-    {canEdit && <details className="workspace-panel mt-5"><summary className="cursor-pointer font-semibold">Brand artwork and system templates</summary>
-      <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-3" role="list">{['branding', ...CMS_SYSTEM_TEMPLATE_KEYS].map(key=><li key={key}>
+      </>} />
+    <PageCMSIndex data={data} permissions={user.permissions} />
+    {canEdit && <details className="workspace-panel mt-5"><summary className="cursor-pointer font-semibold">Videos, brand artwork and system templates</summary>
+      <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-3" role="list"><li><Link className="text-link" href="/admin/cms/videos">Videos</Link></li>{['branding', ...CMS_SYSTEM_TEMPLATE_KEYS].map(key=><li key={key}>
         <Link className="text-link" href={'/admin/cms/pages/'+key}>{pageTemplate(key)?.name}</Link>
       </li>)}</ul>
     </details>}

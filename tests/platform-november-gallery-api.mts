@@ -107,7 +107,7 @@ try {
   check(submissionNotices.some((notice:any)=>notice.title==='Photograph submitted for review'&&notice.href==='/portal/contributions/'+uploaded.id),'Submission in-app receipt links to the photograph');
   await req('/me/photos/' + uploaded.id + '/file', 409, { actor: photographer, method: 'POST', data: form(bytes, { ...details, version: 2 }) });
   await req('/me/photos/' + uploaded.id, 409, { actor: photographer, method: 'PATCH', data: { ...details, version: 1 } });
-  await action(admin, uploaded.id, 'request_changes', true, { note: 'Short' }, 400);
+  await action(admin, uploaded.id, 'request_changes', true, { note: 'Hey' }, 400);
   await action(admin, uploaded.id, 'request_changes', true, { note: 'Please expand the context in your caption.' });
   const changed = (await req('/me/photos/' + uploaded.id, 200, { actor: photographer })).value;
   await req('/me/photos/' + uploaded.id, 200, { actor: photographer, method: 'PATCH', data: { ...details, caption: details.caption + ' Additional context supplied.', version: changed.photo.version } });

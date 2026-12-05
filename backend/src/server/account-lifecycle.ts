@@ -16,7 +16,7 @@ import {bustLive} from '@/lib/live';
 import {revalidateSite} from './revalidate';
 import type {AuthUser} from './session';
 export const SelfDeactivation=z.object({email:z.string().trim().toLowerCase().email().max(254),password:z.string().max(128),code:z.string().regex(/^\d{6}$/).optional(),acknowledged:z.literal(true),reason:z.string().trim().max(1000).default('')}).strict();
-export const ManagedRemoval=z.object({version:z.number().int().positive(),confirmEmail:z.string().trim().toLowerCase().email().max(254),reason:z.string().trim().min(20).max(1000)}).strict();
+export const ManagedRemoval=z.object({version:z.number().int().positive(),confirmEmail:z.string().trim().toLowerCase().email().max(254),reason:z.string().trim().min(5).max(1000)}).strict();
 const snapshot=(user:typeof schema.users.$inferSelect)=>({id:user.id,name:user.name,email:user.email,status:user.status,statusVersion:user.statusVersion,statusReason:user.statusReason,suspendedUntil:user.suspendedUntil,deletedAt:user.deletedAt,deletionReason:user.deletionReason});
 export async function deactivateOwnAccount(req:Request,actor:AuthUser,input:z.infer<typeof SelfDeactivation>){
  const result=await db.transaction(async tx=>{

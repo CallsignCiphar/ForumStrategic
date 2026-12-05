@@ -23,7 +23,7 @@ try{
  for(const user of [ordinary,noMfa,custom])await request(path+'/'+eligible+'/resolve',403,user.token,input);
  await request(path+'/'+eligible+'/resolve',401,undefined,input,{Origin:'http://www.localhost:3001'});
  await request(path+'/'+eligible+'/resolve',403,undefined,input,{Origin:'https://untrusted.invalid',Cookie:'__Host-psf_session='+admin.token});
- await request(path+'/'+eligible+'/resolve',400,admin.token,{...input,reason:'short'});await request(path+'/'+eligible+'/resolve',400,admin.token,{...input,confirm:'SEND'});await request(path+'/'+eligible+'/resolve',400,admin.token,{...input,recipient:'untrusted@example.invalid'});
+ await request(path+'/'+eligible+'/resolve',400,admin.token,{...input,reason:'hey'});await request(path+'/'+eligible+'/resolve',400,admin.token,{...input,confirm:'SEND'});await request(path+'/'+eligible+'/resolve',400,admin.token,{...input,recipient:'untrusted@example.invalid'});
  for(const id of [other,accepted,recent])await request(path+'/'+id+'/resolve',409,admin.token,{...input,revision:revision(id)});
  // Non-listable records still fail the write policy; derive a revision from their local immutable state.
  const {mailFailureRevision}=await import('../backend/src/server/mail-failure-state');

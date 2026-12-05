@@ -15,14 +15,14 @@ type Pending={secret:string;qr:string;expiresAt:string;remainingMs:number};
 export function AuthenticatorReplacementDialog({trigger,onClose,onReload,onReplaced}:{trigger:HTMLElement|null;onClose:()=>void;onReload:()=>void;onReplaced:(result:ReplacementRecovery)=>void}){
  const [setup,setSetup]=useState<Pending|null>(null),[expired,setExpired]=useState(false),[unconfirmed,setUnconfirmed]=useState(false),[code,setCode]=useState(''),[dirty,setDirty]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState('');
  const token=useRef<string|null>(null),submitting=useRef(false),completed=useRef(false),feedback=useRef<HTMLParagraphElement>(null),setupHeading=useRef<HTMLHeadingElement>(null),id=useId();
- const leave=useMediaDiscard(dirty||!!setup,busy,{title:'Discard authenticator setup?',description:unconfirmed?'The confirmation response was not received. Reload your account to check which authenticator is active.':'The pending setup will be closed. Your current authenticator and recovery codes will keep working.'});
+ const leave=useMediaDiscard(dirty||!!setup,busy,{title:'Discard authenticator setup?',description:unconfirmed?'The confirmation response was not received. Reload your account to check which authenticator is active.':'The pending setup will be closed. Your current authenticator and backup codes will keep working.'});
  useEffect(()=>{if(error)feedback.current?.focus();},[error]);
  useEffect(()=>{if(setup)setupHeading.current?.focus();},[setup]);
  useEffect(()=>()=>{const pending=token.current;token.current=null;if(pending)void accountApi('/auth/mfa/replacement','DELETE',{token:pending}).catch(()=>{});},[]);
  useEffect(()=>{if(!setup||unconfirmed)return;const timer=setTimeout(()=>{setSetup(null);setCode('');setDirty(false);setExpired(true);setError('This setup expired. Your current authenticator still works. Start again with a fresh code.');},Math.max(0,setup.remainingMs));return()=>clearTimeout(timer);},[setup,unconfirmed]);
  function cancel(){if(submitting.current)return;const pending=token.current;token.current=null;setSetup(null);setCode('');if(pending)void accountApi('/auth/mfa/replacement','DELETE',{token:pending}).catch(()=>{});onClose();}
  const close=()=>{if(!submitting.current)leave.attempt(cancel);};
- const hint=setup?'Enter the code from the new app you just added.':'Use a fresh code from your current app. If you just signed in, wait for the next code. Recovery codes cannot authorise this change.';
+ const hint=setup?'Enter the code from the new app you just added.':'Use a fresh code from your current app. If you just signed in, wait for the next code. Backup codes cannot authorise this change.';
  return <><SettingsLeaveGuard dirty={dirty||!!setup||busy}/><WorkspaceDialog title="Replace authenticator" trigger={trigger} restoreFocus={()=>!completed.current} onClose={close} className="confirmation-dialog auth-otp-dialog account-authenticator-dialog">
   <form method="post" className="workspace-modal-form" aria-busy={busy||undefined} onChange={()=>setDirty(true)} onSubmit={async event=>{
    event.preventDefault();if(submitting.current||expired||unconfirmed||!/^\d{6}$/.test(code))return;const form=event.currentTarget,values=new FormData(form);submitting.current=true;setBusy(true);setError('');
@@ -39,7 +39,7 @@ export function AuthenticatorReplacementDialog({trigger,onClose,onReload,onRepla
    finally{submitting.current=false;setBusy(false);}
   }}>
    <div className="workspace-modal-body auth-form">
-    <p>Your current authenticator stays active until you confirm a code from the replacement. Confirmation signs out your other sessions, revokes trusted devices and replaces recovery codes.</p>
+    <p>Your current authenticator stays active until you confirm a code from the replacement. Confirmation signs out your other sessions, revokes trusted devices and replaces backup codes.</p>
     {error&&<p id={id+'-error'} ref={feedback} tabIndex={-1} className="auth-error" role="alert">{error}</p>}
     {expired?<button type="button" className="btn btn-outline" onClick={()=>{const pending=token.current;token.current=null;if(pending)void accountApi('/auth/mfa/replacement','DELETE',{token:pending}).catch(()=>{});setExpired(false);setError('');setCode('');}}>Start again</button>:<fieldset className="account-authenticator-fields" disabled={busy||unconfirmed}>
      {setup?<>

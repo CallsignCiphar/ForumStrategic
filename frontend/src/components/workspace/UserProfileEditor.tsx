@@ -4,15 +4,18 @@ import {useRouter} from "next/navigation";
 import type {Topic} from "@psf/contracts";
 import {accountApi} from "@/lib/auth-client";
 import {WorkspaceDialog} from "./WorkspaceDialog";
+import {toast} from '@/components/proto/toast';
 import {ProfileFields,profileFields,type ProfileData,type ProfilePhoto} from "./ProfileFields";
 import {firstInvalidProfileField,focusProfileIssue,profileSaveIssue,type ProfileIssue} from './profile-form-errors';
 import {useMediaDiscard} from './MediaDiscardPrompt';
 import {SettingsLeaveGuard} from './SettingsLeaveGuard';
 import {ProfilePhotoField} from './ProfilePhotoField';
-export function UserProfileEditor({id,topics}:{id:string;topics:Topic[]}){
+export function UserProfileEditor({id,topics,buttonClassName}:{id:string;topics:Topic[];buttonClassName?:string}){
  const router=useRouter(),[open,setOpen]=useState(false),[message,setMessage]=useState(''),trigger=useRef<HTMLButtonElement>(null),notice=useRef<HTMLParagraphElement>(null);
  useEffect(()=>{if(message)requestAnimationFrame(()=>notice.current?.focus());},[message]);
- return <section className="workspace-panel user-record-section" id="user-profile-edit"><h2>Edit professional details</h2><p>Update this account’s profile. Published bylines and saved manuscripts retain their approved details.</p>{message&&<p ref={notice} role="status" tabIndex={-1} className="auth-success">{message}</p>}<button ref={trigger} className="btn btn-outline" onClick={()=>{setMessage('');setOpen(true);}}>Edit profile</button>{open&&<Editor id={id} topics={topics} trigger={trigger.current} onClose={()=>setOpen(false)} onSaved={()=>{setOpen(false);setMessage('Profile updated.');router.refresh();}}/>}</section>;
+ const editor=open&&<Editor id={id} topics={topics} trigger={trigger.current} onClose={()=>setOpen(false)} onSaved={()=>{setOpen(false);(buttonClassName?toast:setMessage)('Profile updated.');router.refresh();}}/>;
+ if(buttonClassName)return <><button type="button" ref={trigger} className={buttonClassName} onClick={()=>{setMessage('');setOpen(true);}}>Edit profile</button>{editor}</>;
+ return <section className="workspace-panel user-record-section" id="user-profile-edit"><h2>Edit professional details</h2><p>Update this account’s profile. Published bylines and saved manuscripts retain their approved details.</p>{message&&<p ref={notice} role="status" tabIndex={-1} className="auth-success">{message}</p>}<button ref={trigger} className="btn btn-outline" onClick={()=>{setMessage('');setOpen(true);}}>Edit profile</button>{editor}</section>;
 }
 function Editor({id,topics,trigger,onClose,onSaved}:{id:string;topics:Topic[];trigger:HTMLElement|null;onClose:()=>void;onSaved:()=>void}){
  const [issue,setIssue]=useState<ProfileIssue>();

@@ -63,7 +63,7 @@ export async function securityPreview(actor:AuthUser,id:string){
  const [count]=await db.select({n:sql<number>`count(*)::int`}).from(schema.sessions).where(and(eq(schema.sessions.userId,id),isNull(schema.sessions.revokedAt),gt(schema.sessions.expiresAt,new Date()),gt(schema.sessions.idleExpiresAt,new Date())));
  return {token:securityRevision(user),enabled:user.mfaEnabled,resetRequired:user.mfaResetRequired,canReset:accountIsAvailable(user)&&user.mfaEnabled,canSendPasswordReset:accountIsAvailable(user)&&!!user.emailVerifiedAt&&user.passwordHash.startsWith('$argon2'),sessions:count.n,mailConfigured:mailConfigured()};
 }
-export const ResetMfaInput=z.object({token:z.string().regex(/^[a-f0-9]{64}$/),email:z.string().trim().toLowerCase().max(254),reason:z.string().trim().min(10).max(1000),password:z.string().min(1).max(128),code:z.string().trim().regex(/^\d{6}$/)}).strict();
+export const ResetMfaInput=z.object({token:z.string().regex(/^[a-f0-9]{64}$/),email:z.string().trim().toLowerCase().max(254),reason:z.string().trim().min(5).max(1000),password:z.string().min(1).max(128),code:z.string().trim().regex(/^\d{6}$/)}).strict();
 async function requireFreshSecurityProof(tx:AccountTransaction,current:AuthUser,input:{password:string;code:string}){
  const authorizer=await lockAccount(tx,current);
  if(!authorizer.mfaEnabled||!authorizer.mfaSecret||!await verifyPassword(authorizer.passwordHash,input.password)||!await verifyFreshTotp(authorizer.id,authorizer.mfaSecret,input.code,tx)){

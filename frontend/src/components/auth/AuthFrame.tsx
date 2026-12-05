@@ -19,14 +19,16 @@ export async function AuthFrame({ children, wide, panel = true, kind = "sign-in"
     publicationBrand(),
     aside === "photo" ? sectionImage("join.aside") : Promise.resolve(null),
   ]);
+  const signIn = { t: "Welcome back to Pakistan Strategic Forum", d: "Sign in to write, share your work, follow your submissions or manage the site." };
   const copy = {
-    "sign-in": { t: "Welcome back to Pakistan Strategic Forum", d: "Sign in to write, share your work, follow your submissions or manage the site." },
+    "sign-in": signIn,
     join: { t: "Write for Pakistan Strategic Forum", d: "Join a network of scholars, practitioners and journalists writing on Pakistan's security and the region." },
     research: { t: "Publish peer-reviewed research", d: "Review by an academic reviewer and a PSF reviewer, a reference number and a permanent record for every accepted paper." },
     photo: { t: "Share your photographs", d: "Publish your photographs of Pakistan's air, land and sea forces, framed and credited to you, in the Pakistan Strategic Forum gallery." },
-    recovery: { t: "Back to your account", d: "Secure access to your work and contributor workspace." },
-    invitation: { t: "Welcome to Pakistan Strategic Forum", d: "Set up your invited account and secure your workspace." },
-    status: { t: "Your work starts here", d: "Follow your application and manage your Pakistan Strategic Forum account." },
+    // Recovery, invitation and account pages share the sign-in panel, as in the supplied design.
+    recovery: signIn,
+    invitation: signIn,
+    status: signIn,
   }[aside];
   const copyright = `© 2019 to ${new Date().getFullYear()} ${brand.name}`;
   const useWideLayout = wide ?? !panel;

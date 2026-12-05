@@ -162,8 +162,8 @@ export function NewCMSPage({ canUpload, canPublish }: { canUpload: boolean; canP
                 <TextInput id={formId + "-status"} readOnly value="Draft"/>
               </Field>
             </div>
-            <Field label="Reason for this draft" required htmlFor={formId + "-reason"} hint="Enter at least 20 characters.">
-              <TextArea id={formId + "-reason"} required minLength={20} maxLength={1000} value={reason} onChange={e => setReason(e.target.value)}/>
+            <Field label="Reason for this draft" required htmlFor={formId + "-reason"} hint="Enter at least 5 characters.">
+              <TextArea id={formId + "-reason"} required minLength={5} maxLength={1000} value={reason} onChange={e => setReason(e.target.value)}/>
             </Field>
           </fieldset>
         </Card>
@@ -173,7 +173,7 @@ export function NewCMSPage({ canUpload, canPublish }: { canUpload: boolean; canP
             <Field label="Meta title" htmlFor={formId + "-meta-title"} hint="Optional. Defaults to the page title.">
               <TextInput id={formId + "-meta-title"} maxLength={160} value={metaTitle} onChange={e => setMetaTitle(e.target.value)}/>
             </Field>
-            <Field label="Meta description" htmlFor={formId + "-meta-description"} counter={metaDescription.length + " / 500"} hint="Enter at least 10 characters when adding a description.">
+            <Field label="Meta description" htmlFor={formId + "-meta-description"} counter={metaDescription.length + " / 500"} hint="Enter at least 5 characters when adding a description.">
               <TextArea id={formId + "-meta-description"} rows={3} minLength={10} maxLength={500} value={metaDescription} onChange={e => setMetaDescription(e.target.value)}/>
             </Field>
           </fieldset>

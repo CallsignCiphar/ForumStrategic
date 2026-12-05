@@ -29,6 +29,12 @@ export default async function NewsroomPage({searchParams}: {searchParams: Promis
   const query = Object.fromEntries(Object.entries(await searchParams).flatMap(([name, value]) =>
     fields.includes(name) && value !== undefined ? [[name, Array.isArray(value) ? value.join(",") : value]] : [],
   )) as NewsroomQuery;
+  // The calendar may hold only one end of a range; the other end is left open.
+  if (query.from || query.to) {
+    query.range = "custom";
+    query.from ||= "2000-01-01";
+    query.to ||= new Date(Date.now() + 5 * 3600000).toISOString().slice(0, 10);
+  } else if (query.range === "custom") delete query.range;
   const params = new URLSearchParams(query as Record<string, string>);
   const filtered = hasNewsroomFilters(query);
   let invalid = false;
@@ -47,7 +53,7 @@ export default async function NewsroomPage({searchParams}: {searchParams: Promis
     <div className="container-site mt-8 grid lg:grid-cols-12 gap-8">
       <div className="min-w-0 lg:col-span-8">
         {!!breaking?.items.length && <LiveUpdates items={breaking.items} />}
-        <NewsroomFilters query={query} countries={countries} topics={topics} count={data?.total} lastUpdated={data?.lastUpdated} />
+        <NewsroomFilters query={query} countries={countries} topics={topics} count={data?.total} />
         {data?.items.length ? (
           <NewsroomStream key={params.toString()} initial={data} query={params.toString()} newsroomUrl={siteUrl("/newsroom/")} />
         ) : (

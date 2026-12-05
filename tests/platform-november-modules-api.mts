@@ -20,7 +20,7 @@ try{
  await request(401);for(const person of [custom,reader,noMfa]){await request(403,person);await request(403,person,'PUT',change(original?.version||1,true));}
  const csrf=await fetch('http://127.0.0.1:4000/v1/admin/settings/modules',{method:'PUT',headers:{Origin:'https://invalid.example',Cookie:'psf_session='+owner.token,'Content-Type':'application/json'},body:JSON.stringify(change(original?.version||1,true))});eq(csrf.status,403);
  const initial=await request(200,owner);eq(initial.value,original?.value||{research:{enabled:false}});eq(Object.keys(initial).sort(),['locked','updatedAt','value','version']);eq(initial.locked,false);
- for(const patch of [{reason:'short'},{version:0},{value:{research:{enabled:'yes'}}},{value:{research:{enabled:true,credential:'rejected'}}},{value:{research:{enabled:true},security:{}}},{unexpected:true}])await request(400,owner,'PUT',{...change(initial.version,true),...patch});
+ for(const patch of [{reason:'hey'},{version:0},{value:{research:{enabled:'yes'}}},{value:{research:{enabled:true,credential:'rejected'}}},{value:{research:{enabled:true},security:{}}},{unexpected:true}])await request(400,owner,'PUT',{...change(initial.version,true),...patch});
  const on=await request(200,owner,'PUT',change(initial.version,true));eq(on.version,initial.version+1);eq(on.value.research.enabled,true);
  const publicOn=await(await fetch('http://127.0.0.1:4000/v1/platform/config')).json();eq(publicOn.modules.research.enabled,true);
  // Own readership must follow the same publication workflow and legacy module rules as public discovery.

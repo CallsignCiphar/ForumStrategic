@@ -67,7 +67,7 @@ export function ApplicationDecision({ id, version, name, email, canReject, canSe
       restoreFocus={() => !saved.current} className="confirmation-dialog application-decision-dialog">
       <form className="workspace-modal-form" onSubmit={async e => {
         e.preventDefault();
-        if (submitting.current || stale || (requiresNote && note.trim().length < 20)) return;
+        if (submitting.current || stale || (requiresNote && note.trim().length < 5)) return;
         const form = new FormData(e.currentTarget);
         const openCardSetup = action === "approve" && canSetUpCard && setUpCard;
         submitting.current = true; setBusy(true); setError(""); setErrorField(undefined);
@@ -106,11 +106,11 @@ export function ApplicationDecision({ id, version, name, email, canReject, canSe
             <label htmlFor={fieldId + "-note"}>{action === "approve" ? "Welcome note (optional)" : "Feedback to the applicant"}</label>
             <textarea id={fieldId + "-note"} name="note" value={note}
               onChange={e => setNote(e.target.value)} disabled={busy || stale}
-              required={requiresNote} minLength={requiresNote ? 20 : undefined} maxLength={2000}
+              required={requiresNote} minLength={requiresNote ? 5 : undefined} maxLength={2000}
               aria-invalid={errorField === "note" || undefined}
               aria-describedby={fieldId + "-hint" + (errorField === "note" ? " " + fieldId + "-error" : "")} />
             <p id={fieldId + "-hint"} className="application-note-hint">
-              {requiresNote ? "20–2,000 characters. " : "Up to 2,000 characters. "}{note.trim().length.toLocaleString()} entered.
+              {requiresNote ? "5–2,000 characters. " : "Up to 2,000 characters. "}{note.trim().length.toLocaleString()} entered.
             </p>
             {action === "request_info" && <label className="auth-check application-decision-choice">
               <input type="checkbox" name="allowAttachments" checked={allowAttachments} disabled={busy || stale}
@@ -127,7 +127,7 @@ export function ApplicationDecision({ id, version, name, email, canReject, canSe
         <div className="workspace-modal-actions">
           <button type="button" className="btn btn-outline" data-dialog-cancel disabled={busy} onClick={close}>Cancel</button>
           <button className={"btn " + (action === "reject_permanent" ? "btn-danger" : "btn-primary")}
-            disabled={busy || stale || (requiresNote && note.trim().length < 20)}>
+            disabled={busy || stale || (requiresNote && note.trim().length < 5)}>
             {busy ? "Saving decision…" : action === "approve" && canSetUpCard && setUpCard ? "Approve and open card setup" : title}
           </button>
         </div>

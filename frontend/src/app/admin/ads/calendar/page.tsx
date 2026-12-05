@@ -1,9 +1,12 @@
-import { Plus } from "lucide-react";
+import { ChevronLeft, ChevronRight, Plus } from "lucide-react";
+import { Gantt, type GanttKind } from "@/components/proto/Gantt";
+import { ListFilters } from "@/components/proto/ListFilters";
+import { PillTabs } from "@/components/proto/PillTabs";
 import { PageHead } from "@/components/workspace/WorkspaceKit";
 import { btn } from "@/components/ui";
 import { formatDateRange } from "@/lib/format";
 import {isContextualAdSlot} from '../../../../../../shared/ad-targeting';
-import Link from "next/link";import type {AdCalendar} from "@psf/contracts";import {privateApi,requireWorkspaceUser} from "@/lib/account-server";import {adDate,pktInput} from "@/lib/advertising";import {WorkspaceTabs} from "@/components/workspace/WorkspaceTabs";
+import Link from "next/link";import type {AdCalendar} from "@psf/contracts";import {privateApi,requireWorkspaceUser} from "@/lib/account-server";import {adDate,pktInput} from "@/lib/advertising";
 const day=86400000;
 export default async function Page({searchParams}:{searchParams:Promise<{date?:string;view?:string;page?:string}>}){
  const user=await requireWorkspaceUser("ads.view");const q=await searchParams,today=pktInput(new Date().toISOString()).slice(0,10),raw=q.date&&/^\d{4}-\d{2}-\d{2}$/.test(q.date)&&Number.isFinite(Date.parse(q.date))&&new Date(q.date).toISOString().slice(0,10)===q.date?q.date:today,view=q.view==="week"?"week":"month",groups=["all","Home","Topics","Publications","Newsroom","Reports","Global Watch"],page=groups.includes(q.page||"")?q.page!:"all",anchor=new Date(raw+"T00:00:00Z");
@@ -16,15 +19,29 @@ export default async function Page({searchParams}:{searchParams:Promise<{date?:s
   for(let index=begins;index<ends;index++)booked.add(booking.slotKey+":"+index);
  }
  const utilisation=data.slots.length?Math.round(booked.size/(data.slots.length*count)*100):null;
- const legend=[["booked","Booked"],["scheduled","Scheduled"],["hold","Reserved hold"]] as const;
- const snapshot=Date.now();
+ const now=Date.now(),dayAt=(i:number)=>new Date(start.getTime()+i*day);
+ const rows=data.slots.map(slot=>({key:slot.key,name:slot.name,bars:data.bookings.filter(b=>b.slotKey===slot.key).sort((a,b)=>a.startsAt.localeCompare(b.startsAt)).map(b=>{
+  const x=Math.max(0,(Date.parse(b.startsAt)-first)/day),right=Math.min(count,(Date.parse(b.endsAt)-first)/day);
+  const kind:GanttKind=b.state!=="active"?"hold":Date.parse(b.startsAt)>now?"scheduled":Date.parse(b.endsAt)<=now?"ended":"live";
+  const target=isContextualAdSlot(b.slotKey)?" · "+b.targetSummary:"";
+  return {id:b.id,label:b.name,href:"/admin/ads/campaigns/"+b.campaignId,from:x,to:Math.max(x+0.2,right),kind,title:`${b.number} ${b.name}: ${adDate(b.startsAt)} to ${adDate(b.endsAt)} PKT (${b.state})${target}`};
+ })}));
+ const legend:[GanttKind,string][]=[["live","Booked, live"],["scheduled","Booked, scheduled"],["hold","On hold"],...rows.some(r=>r.bars.some(b=>b.kind==="ended"))?[["ended","Ended"] as [GanttKind,string]]:[]];
+ const period=view==="month"?new Intl.DateTimeFormat("en-GB",{month:"long",year:"numeric",timeZone:"UTC"}).format(start):formatDateRange(from,to);
+ const step="size-10 grid place-items-center rounded-full bg-white shadow-soft text-ink-700 hover:text-brand-800";
 
  return <><PageHead title="Slot calendar" crumbs={[{label:"Campaigns",href:"/admin/ads/campaigns"},{label:"Slot calendar"}]}
-  desc={formatDateRange(from,to)+" · PKT"+(utilisation===null?"":" · "+utilisation+"% of shown slot-days reserved")}
-  actions={user.permissions.includes("ads.manage")&&<Link href="/admin/ads/campaigns/new" prefetch={false} className={btn("primary","md","rounded-full")}><Plus className="size-4" aria-hidden/>New campaign</Link>}/><WorkspaceTabs label="Advertising" active="calendar"><Link href="/admin/ads/campaigns">Campaigns</Link><Link href="/admin/ads/calendar" aria-current="page">Slot calendar</Link></WorkspaceTabs>
- <div className="ad-calendar-controls"><div className="btn-row"><Link className="btn btn-outline" aria-label="Previous period" href={href({date:shift(-1)})}>← Previous</Link><Link className="btn btn-outline" href={href({date:today})}>Today</Link><Link className="btn btn-outline" aria-label="Next period" href={href({date:shift(1)})}>Next →</Link></div><div className="btn-row"><Link className="btn btn-outline" aria-current={view==="month"?"page":undefined} href={href({view:"month"})}>Month</Link><Link className="btn btn-outline" aria-current={view==="week"?"page":undefined} href={href({view:"week"})}>Week</Link></div></div><form method="get" action="/admin/ads/calendar" className="auth-form ad-calendar-filters"><input type="hidden" name="view" value={view}/><label>Go to date<input type="date" name="date" defaultValue={raw} required/></label><label>Page<select name="page" defaultValue={page}>{groups.map(g=><option key={g} value={g}>{g==="all"?"All pages":g}</option>)}</select></label><button className="btn btn-outline">Apply</button></form>
- <section className="workspace-panel"><h2>Bookings</h2><div className="ad-calendar-scroll" role="region" aria-label={view+" booking calendar, scroll horizontally for more dates"} tabIndex={0}><div className="ad-calendar-grid"><div className="ad-calendar-dayrow"><strong>Slot</strong><div className="ad-calendar-days" style={{gridTemplateColumns:`repeat(${count},1fr)`}}>{Array.from({length:count},(_,i)=>{const d=new Date(start.getTime()+i*day);return <span key={i} data-today={d.toISOString().slice(0,10)===today}>{d.getUTCDate()}</span>;})}</div></div>{data.slots.map(slot=>{const bookings=data.bookings.filter(b=>b.slotKey===slot.key),lanes:number[]=[];const bars=bookings.map(b=>{const x=Math.max(0,(Date.parse(b.startsAt)-first)/(last-first)*100),right=Math.min(100,(Date.parse(b.endsAt)-first)/(last-first)*100),width=right-x;let lane=lanes.findIndex(end=>end<=x);if(lane<0)lane=lanes.length;lanes[lane]=x+width;return {...b,x,width,lane};});return <div className="ad-calendar-row" key={slot.key}><strong>{slot.name}<small>{slot.desktop}</small></strong><div className="ad-calendar-track" style={{height:Math.max(72,lanes.length*56+20)}}>{bars.length?bars.map(b=><Link key={b.id} className="ad-calendar-bar" data-state={b.state!=="active"?"hold":Date.parse(b.startsAt)>snapshot?"scheduled":"booked"} href={"/admin/ads/campaigns/"+b.campaignId} title={`${b.number}: ${adDate(b.startsAt)} – ${adDate(b.endsAt)} PKT (${b.state})${isContextualAdSlot(b.slotKey)?' · '+b.targetSummary:''}`} style={{left:b.x+"%",width:b.width+"%",top:10+b.lane*56}}><strong>{b.number}</strong><span>{b.state=== "active"?b.name:b.state+" · "+b.name}</span><span className="sr-only">{isContextualAdSlot(b.slotKey)?b.targetSummary+' · ':''}{adDate(b.startsAt)} to {adDate(b.endsAt)} PKT</span></Link>):<span className="ad-no-bookings">No bookings</span>}</div></div>;})}</div></div>
- <ul aria-label="Booking states" className="mt-4 flex flex-wrap gap-4 text-[12.5px] text-ink-600">{legend.map(([key,label])=><li key={key} className="inline-flex items-center gap-2"><span aria-hidden className="ad-calendar-swatch" data-state={key}/>{label}</li>)}</ul>
- <p className="ad-help">Reserved slot-days count a slot once per PKT date when any placement overlaps it. Drafts, inactive and recoverably deleted campaigns keep their windows reserved.</p>
- <details className="ad-calendar-list"><summary>All bookings in this period ({data.bookings.length})</summary><ul role="list">{data.bookings.map(b=><li key={b.id}><Link href={"/admin/ads/campaigns/"+b.campaignId}>{b.number} · {b.name}</Link><span>{data.slots.find(s=>s.key===b.slotKey)?.name} · {b.state}</span>{isContextualAdSlot(b.slotKey)&&<span>{b.targetSummary}</span>}<span>{adDate(b.startsAt)} – {adDate(b.endsAt)} PKT</span></li>)}</ul></details></section></>;
+  desc={period+(utilisation===null?"":" · "+utilisation+"% of slot-days booked")}
+  actions={user.permissions.includes("ads.manage")&&<Link href="/admin/ads/campaigns/new" prefetch={false} className={btn("primary","md","rounded-full")}><Plus className="size-4" aria-hidden/>New campaign</Link>}/>
+ <div className="mb-4 flex flex-wrap items-center gap-3">
+  <div className="flex items-center gap-1.5">
+   <Link className={step} aria-label="Previous period" href={href({date:shift(-1)})} prefetch={false}><ChevronLeft className="size-4" aria-hidden/></Link>
+   <Link className="h-10 px-4 inline-flex items-center rounded-full bg-white shadow-soft text-sm font-semibold text-ink-700 hover:text-brand-800" href={href({date:today})} prefetch={false}>Today</Link>
+   <Link className={step} aria-label="Next period" href={href({date:shift(1)})} prefetch={false}><ChevronRight className="size-4" aria-hidden/></Link>
+  </div>
+  <PillTabs label="Calendar view" size="sm" items={[{label:"Month",href:href({view:"month"}),active:view==="month"},{label:"Week",href:href({view:"week"}),active:view==="week"}]}/>
+ </div>
+ <div className="mb-4"><ListFilters selects={[{key:"page",label:"Page",options:groups.slice(1).map(g=>({label:g,params:{page:g}}))}]} count={data.bookings.length} noun="bookings"/></div>
+ <Gantt label={view+" booking calendar"} days={Array.from({length:count},(_,i)=>{const d=dayAt(i);return {key:d.toISOString(),label:String(d.getUTCDate()),today:d.toISOString().slice(0,10)===today};})} rows={rows} legend={legend}/>
+ <p className="mt-3 text-[13px] text-ink-500">Empty rows are free to book. A slot-day counts once when any booking overlaps it, including drafts and held campaigns.</p></>;
 }

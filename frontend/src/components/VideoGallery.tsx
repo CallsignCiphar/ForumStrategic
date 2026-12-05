@@ -28,7 +28,7 @@ export function YouTubePlayer({video,measure=false}:{video:Pick<PublicVideo,"id"
  return <div ref={host} className="video-player">{!loaded&&<p role="status">Loading video…</p>}</div>;
 }
 function VideoDialog({video,trigger,onClose}:{video:PublicVideo;trigger:HTMLElement|null;onClose:()=>void}){
- return <WorkspaceDialog title={video.title} onClose={onClose} trigger={trigger} className="video-player-dialog">
+ return <WorkspaceDialog showClose={false} title={video.title} onClose={onClose} trigger={trigger} className="video-player-dialog">
   <button className="video-player-dismiss" type="button" aria-label="Close video" data-dialog-initial-focus onClick={onClose}><X size={20} aria-hidden/></button>
   <div className="workspace-modal-body video-dialog">
    {video.embeddable?<ConsentGate category="video" provider="YouTube"><YouTubePlayer video={video} measure/></ConsentGate>:<div className="video-unavailable"><p>This video is available to watch on YouTube.</p></div>}

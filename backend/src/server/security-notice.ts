@@ -12,10 +12,10 @@ export function browserDescription(raw:string|null){
  return browser+(os?` on ${os}`:"");
 }
 const events={
- mfa_replaced:{subject:"Your PSF authenticator was replaced",message:"A replacement authenticator was confirmed for your PSF account. Your previous authenticator and recovery codes no longer work. Other signed-in sessions and trusted-device credentials have been revoked. Save your new recovery codes; they are not included in this email."},
+ mfa_replaced:{subject:"Your PSF authenticator was replaced",message:"A replacement authenticator was confirmed for your PSF account. Your previous authenticator and backup codes no longer work. Other signed-in sessions and trusted-device credentials have been revoked. Save your new backup codes; they are not included in this email."},
  new_device:{subject:"New browser sign-in to your PSF account",message:"Your PSF account was signed in from a browser we have not recognised for this account in the past 30 days. Clearing cookies or changing your account security can also cause this notice."},
- mfa_enabled:{subject:"Two-factor authentication was turned on",message:"Two-factor authentication was enabled for your PSF account. Other signed-in sessions have been ended. Keep the recovery codes from setup in a safe place; they are not included in this email."},
- recovery_codes_changed:{subject:"Your PSF recovery codes were replaced",message:"New two-factor recovery codes were generated for your PSF account. All previous recovery codes are now invalid. The new codes are not included in this email."},
+ mfa_enabled:{subject:"Two-factor authentication was turned on",message:"Two-factor authentication was enabled for your PSF account. Other signed-in sessions have been ended. Keep the backup codes from setup in a safe place; they are not included in this email."},
+ recovery_codes_changed:{subject:"Your PSF backup codes were replaced",message:"New two-factor backup codes were generated for your PSF account. All previous backup codes are now invalid. The new codes are not included in this email."},
 } satisfies Record<SecurityEvent,{subject:string;message:string}>;
 /** Email only and mandatory; queue in the same transaction as the protected action. */
 export async function queueSecurityNotice(tx:Tx,req:Request,user:{email:string},event:SecurityEvent){

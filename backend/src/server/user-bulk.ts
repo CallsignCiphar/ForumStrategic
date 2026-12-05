@@ -26,8 +26,8 @@ export const BulkUserAction=z.discriminatedUnion('action',[
  z.object({...base,action:z.literal('deactivate'),reason:z.enum(['inactive','requested','investigation','other']),note:z.string().trim().max(1000).default('')}).strict(),
  z.object({...base,action:z.literal('email'),template:z.enum(['workspace_notice','profile_reminder']),subject:StaffMessageCopy.shape.subject,body:StaffMessageCopy.shape.body}).strict(),
  z.object({...base,action:z.literal('change_role'),roleId:z.uuid(),grant:z.boolean(),reason:z.string().trim().max(500).default('')}).strict(),
- z.object({...base,action:z.literal('delete'),confirmation:z.literal('DELETE'),reason:z.string().trim().min(20).max(1000)}).strict()
-]).superRefine((v,c)=>{if(v.action==='deactivate'&&v.reason==='other'&&v.note.length<10)c.addIssue({code:'custom',path:['note'],message:'Explain the reason in at least 10 characters.'});});
+ z.object({...base,action:z.literal('delete'),confirmation:z.literal('DELETE'),reason:z.string().trim().min(5).max(1000)}).strict()
+]).superRefine((v,c)=>{if(v.action==='deactivate'&&v.reason==='other'&&v.note.length<5)c.addIssue({code:'custom',path:['note'],message:'Explain the reason in at least 5 characters.'});});
 export const USER_MESSAGE_TEMPLATES=[
  {key:'workspace_notice',name:'Workspace notice',subject:'A message about your PSF account',body:'Please review the following information about your PSF account.\n\n[Write your message here.]'},
  {key:'profile_reminder',name:'Profile reminder',subject:'Please review your PSF contributor profile',body:'Please sign in to your PSF workspace and review your professional profile. Keeping your designation, institution and expertise current helps the editorial team direct relevant work to you.'}

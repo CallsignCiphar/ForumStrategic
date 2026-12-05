@@ -10,14 +10,17 @@
     "./image-upload.css": "./src/image-upload.css"
   },
   "dependencies": {
+    "@tiptap/extension-blockquote": "3.31.4",
     "@tiptap/extension-image": "3.31.4",
+    "@tiptap/extension-list": "3.31.4",
     "@tiptap/extension-subscript": "3.31.4",
     "@tiptap/extension-superscript": "3.31.4",
     "@tiptap/extension-table": "3.31.4",
     "@tiptap/extensions": "3.31.4",
     "@tiptap/pm": "3.31.4",
     "@tiptap/react": "3.31.4",
-    "@tiptap/starter-kit": "3.31.4"
+    "@tiptap/starter-kit": "3.31.4",
+    "lucide-react": "^1.59.0"
   },
   "peerDependencies": {
     "react": "^19.0.0",

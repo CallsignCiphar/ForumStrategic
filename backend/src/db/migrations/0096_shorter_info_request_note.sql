@@ -1,0 +1,2 @@
+ALTER TABLE "application_info_requests" DROP CONSTRAINT "application_info_message_bounds";--> statement-breakpoint
+ALTER TABLE "application_info_requests" ADD CONSTRAINT "application_info_message_bounds" CHECK (char_length(btrim("application_info_requests"."message")) between 5 and 2000);

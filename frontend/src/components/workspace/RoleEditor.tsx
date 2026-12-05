@@ -1,52 +1,77 @@
 'use client';
-import {useEffect,useId,useRef,useState} from 'react';
+import {useEffect,useId,useRef,useState,type ReactNode} from 'react';
+import clsx from 'clsx';
+import {Copy,Save,Trash2} from 'lucide-react';
+import {btn} from '@/components/ui';
+import {toast} from '@/components/proto/toast';
+import {Field,TextInput,inputCls} from '@/components/form';
+import {PermMatrix} from './roles/PermMatrix';
 import {useRouter} from 'next/navigation';
 import Link from 'next/link';
 import {accountApi,AccountError} from '@/lib/auth-client';
-import {permissionLabel,PERMISSION_GROUPS,ROLE_COLORS,REVIEWER_CONFLICTS,type PlatformRole} from '@/lib/roles';
+import {ROLE_COLORS,REVIEWER_CONFLICTS,type PlatformRole} from '@/lib/roles';
 import {RoleBadge,PermissionSummary} from './RoleDetails';
 import {Card,PageHead,Status} from './WorkspaceKit';
 import {WorkspaceDialog} from './WorkspaceDialog';
 import {SettingsLeaveGuard} from './SettingsLeaveGuard';
 import {useMediaDiscard} from './MediaDiscardPrompt';
-export function RoleEditor({role,permissions,grantable,editable,duplicate=false,actorRank,canCreate=false}:{role?:PlatformRole;permissions:string[];grantable:string[];editable:boolean;duplicate?:boolean;actorRank:number;canCreate?:boolean}){
+const changedOn=(value:string)=>new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Karachi',day:'numeric',month:'short',year:'numeric'}).format(new Date(value));
+export function RoleEditor({role,permissions,grantable,editable,duplicate=false,actorRank,canCreate=false,members}:{role?:PlatformRole;permissions:string[];grantable:string[];editable:boolean;duplicate?:boolean;actorRank:number;canCreate?:boolean;members?:ReactNode}){
  const roleGrants=grantable.filter(p=>!['roles.view','roles.manage','settings.maintenance','users.impersonate_view'].includes(p));
  const router=useRouter(),creating=!role||duplicate,ranks=editable?[1,2,3,4].filter(n=>n<actorRank):[role?.rank??1];
  const [name,setName]=useState(role?role.name+(duplicate?' copy':''):''),[description,setDescription]=useState(role?.description||''),[color,setColor]=useState(role?.color||'green'),[rank,setRank]=useState(role&&ranks.includes(role.rank)?role.rank:ranks[0]||1),[selected,setSelected]=useState(new Set(role?.permissions||[])),[version,setVersion]=useState(role?.version||1);
- const [query,setQuery]=useState(''),[error,setError]=useState(''),[field,setField]=useState<string>(),[message,setMessage]=useState(''),[busy,setBusy]=useState(false),[dirty,setDirty]=useState(false),[stale,setStale]=useState(false),[uncertain,setUncertain]=useState(false),[ack,setAck]=useState(false),[deleting,setDeleting]=useState(false),[removed,setRemoved]=useState(false);
- const errorId=useId(),feedback=useRef<HTMLParagraphElement>(null),removeTrigger=useRef<HTMLButtonElement>(null),pending=useRef<Record<string,unknown>|null>(null),submitted=useRef(false);
+ const [error,setError]=useState(''),[field,setField]=useState<string>(),[message,setMessage]=useState(''),[busy,setBusy]=useState(false),[dirty,setDirty]=useState(false),[stale,setStale]=useState(false),[uncertain,setUncertain]=useState(false),[ack,setAck]=useState(false),[deleting,setDeleting]=useState(false);
+ const errorId=useId(),formId=useId(),feedback=useRef<HTMLParagraphElement>(null),removeTrigger=useRef<HTMLButtonElement>(null),pending=useRef<Record<string,unknown>|null>(null),submitted=useRef(false);
  const leave=useMediaDiscard(dirty,busy,{title:'Discard unsaved role changes?',description:'Your role name, colour and permission changes have not been saved.'});
  useEffect(()=>{if(error||message)feedback.current?.focus();},[error,message]);
- const groups=[...new Set(permissions.map(p=>p.split('.')[0]))],conflict=selected.has('research.review')&&REVIEWER_CONFLICTS.some(p=>selected.has(p)),locked=!editable||busy||uncertain||stale;
+ const conflict=selected.has('research.review')&&REVIEWER_CONFLICTS.some(p=>selected.has(p)),locked=!editable||busy||uncertain||stale;
  const change=()=>{setDirty(true);setMessage('');pending.current=null;};
  const invalid=(key:string)=>({'aria-invalid':field===key||undefined,'aria-describedby':field===key?errorId:undefined});
  const toggle=(list:string[],checked:boolean)=>{setSelected(previous=>{const next=new Set(previous);for(const p of list)if(roleGrants.includes(p)&&p!=='users.impersonate_view'){if(checked)next.add(p);else next.delete(p);}return next;});change();};
  async function reload(){setBusy(true);setError('');try{const data=await accountApi<{items:PlatformRole[]}>('/admin/roles'),saved=data.items.find(r=>r.id===role?.id);if(!saved)throw new Error('This role is no longer available. Return to the role list.');setName(saved.name);setDescription(saved.description);setRank(saved.rank);setSelected(new Set(saved.permissions));setColor(saved.color||'green');setVersion(saved.version);setAck(false);setStale(false);setUncertain(false);setDirty(false);pending.current=null;setMessage('Current role loaded. Review its permissions before editing.');}catch(e){setError((e as Error).message);}finally{setBusy(false);}}
  async function save(){setError('');setField(undefined);setMessage('');setBusy(true);pending.current??={requestId:crypto.randomUUID(),name,description,color,rank,permissions:[...selected],...creating?{}:{version,acknowledgeSystemChange:ack}};
-  try{const result=await accountApi<{item:PlatformRole}>('/admin/roles'+(creating?'':'/'+role!.id),creating?'POST':'PATCH',pending.current);setVersion(result.item.version);pending.current=null;setDirty(false);setUncertain(false);setAck(false);setMessage('Role saved. Updated access applies when affected accounts sign in again.');if(creating){submitted.current=true;router.replace('/admin/roles/'+result.item.id);}router.refresh();}
+  try{const result=await accountApi<{item:PlatformRole}>('/admin/roles'+(creating?'':'/'+role!.id),creating?'POST':'PATCH',pending.current);setVersion(result.item.version);pending.current=null;setDirty(false);setUncertain(false);setAck(false);toast((creating?'Role created. ':'Role saved. ')+'Updated access applies when affected accounts sign in again.');submitted.current=true;router.push('/admin/roles');router.refresh();}
   catch(e){setError((e as Error).message);if(e instanceof AccountError){setField(e.field);const unknown=['network','server_error','request_failed'].includes(e.code);setUncertain(unknown);setStale(e.code==='conflict'&&!e.field);if(!unknown)pending.current=null;}}finally{setBusy(false);}
  }
- if(removed)return <section className="workspace-panel"><h1>Role removed</h1><p role="status">The custom role was removed. Any replacement you reviewed has been applied.</p><Link className="btn btn-outline" href="/admin/roles">Back to roles and permissions</Link></section>;
- return <><SettingsLeaveGuard dirty={(dirty||busy)&&!submitted.current}/><PageHead title={creating?'Create role':role!.name}
-  crumbs={[{label:'Roles and permissions',href:'/admin/roles'},{label:creating?'Create role':role!.name}]}
-  badge={<Status s={role&&!duplicate&&role.system?'System':'Custom'}/>}
-  desc={editable?'Choose the capabilities this role needs. Changes apply to every assigned account.':'This role’s permissions are read-only.'}
-  actions={role&&!duplicate&&canCreate&&<Link className="btn btn-outline" href={'/admin/roles/new?copy='+role.id}>Duplicate role</Link>}/>
+ const system=!!role?.system&&!duplicate,title=creating?'New role':role!.name;
+ return <><SettingsLeaveGuard dirty={(dirty||busy)&&!submitted.current}/><PageHead title={title}
+  crumbs={[{label:'Roles and permissions',href:'/admin/roles'},{label:title}]}
+  badge={<span className="inline-flex flex-wrap gap-1.5"><Status s={system?'System':'Custom'}/><Status s="Super Admin only"/></span>}
+  desc={creating?'Choose what this role can do':(system?'System':'Custom')+' role · '+role!.userCount+(role!.userCount===1?' user':' users')+' · last changed '+changedOn(role!.updatedAt)}/>
  <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_360px]">
-
- <form method="post" className="role-editor-form" onSubmit={e=>{e.preventDefault();void save();}}>{error&&<p id={errorId} ref={feedback} tabIndex={-1} className="auth-error" role="alert">{error}</p>}{message&&<p ref={feedback} tabIndex={-1} className="auth-success" role="status">{message}</p>}{stale&&<p className="role-reload">Your unsaved choices are preserved. <button type="button" className="text-link" onClick={()=>leave.attempt(()=>void reload())}>Reload saved role</button></p>}
- <section className="workspace-panel"><h2>Role details</h2><div className="auth-form"><div className="auth-pair"><label>Role name<input value={name} onChange={e=>{setName(e.target.value);change();}} minLength={2} maxLength={80} readOnly={locked} required {...invalid('name')}/></label><label>Management rank<select value={rank} disabled={locked} onChange={e=>{setRank(+e.target.value);change();}}>{ranks.map(n=><option key={n} value={n}>{n} — {n===1?'Contributor':n===5?'Super Admin':n===4?'Administrator':'Staff'}</option>)}</select><small>A role cannot manage accounts at the same or a higher rank.</small></label></div>
- <label>Description<textarea value={description} onChange={e=>{setDescription(e.target.value);change();}} maxLength={500} readOnly={locked}/></label><fieldset className="role-colors" disabled={locked}><legend>Role chip colour</legend><div>{ROLE_COLORS.map(c=><label key={c}><input type="radio" name="roleColor" value={c} checked={color===c} onChange={()=>{setColor(c);change();}}/><span className="role-swatch" data-color={c}/>{c[0].toUpperCase()+c.slice(1)}</label>)}</div><p>Preview: <RoleBadge name={name||'Role name'} color={color}/></p></fieldset>
- {!creating&&role?.system&&editable&&<div className="auth-feedback"><strong>System role</strong><p>Changing this shared template affects every account assigned to it. The Super Admin role remains read-only.</p></div>}
- </div></section><section className="workspace-panel"><h2>Permissions</h2><div className="auth-form"><label>Find a permission<input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search capabilities" maxLength={100}/></label><p role="status">{selected.size} of {permissions.length} capabilities selected.</p><div className="workspace-permissions role-editor-groups">{groups.map(group=>{const list=permissions.filter(p=>p.startsWith(group+'.')&&(p+' '+permissionLabel(p)+' '+PERMISSION_GROUPS[group]).toLowerCase().includes(query.toLowerCase().trim()));if(!list.length)return null;const allowed=list.filter(p=>roleGrants.includes(p)&&p!=='users.impersonate_view'),all=allowed.length>0&&allowed.every(p=>selected.has(p));return <fieldset key={group}><legend>{PERMISSION_GROUPS[group]||group}</legend>{editable&&allowed.length>0&&<button type="button" className="text-link role-group-action" disabled={locked} onClick={()=>toggle(allowed,!all)}>{`${all?'Clear':'Select all'} ${query?'matching ':''}${PERMISSION_GROUPS[group]||group} permissions`}</button>}{list.map(p=><label key={p} className="auth-check"><input type="checkbox" checked={selected.has(p)} disabled={locked||!roleGrants.includes(p)||p==='users.impersonate_view'} onChange={e=>toggle([p],e.target.checked)}/><span>{permissionLabel(p)}{p==='users.impersonate_view'?<small>Unavailable</small>:!roleGrants.includes(p)&&editable?<small>Outside your grant permissions</small>:null}</span></label>)}</fieldset>;})}</div>{!permissions.some(p=>(p+' '+permissionLabel(p)+' '+PERMISSION_GROUPS[p.split('.')[0]]).toLowerCase().includes(query.toLowerCase().trim()))&&<p role="status">No capabilities match this search. Your selections are unchanged.</p>}
- {conflict&&<p className="auth-error" role="alert">Reviewing research cannot be combined with editorial identity or decision access.</p>}{!creating&&role?.system&&editable&&<label className="auth-check"><input type="checkbox" checked={ack} disabled={locked} onChange={e=>setAck(e.target.checked)} {...invalid('acknowledgeSystemChange')}/>I understand that this system-role change affects every assigned account.</label>}{uncertain&&<p role="status">The response was interrupted. Check this same save before making more changes.</p>}</div></section>
- {editable&&<div className="workspace-decisionbar role-decisionbar"><span>Saving signs out affected accounts.</span><div className="btn-row"><Link className="btn btn-outline" href="/admin/roles">Cancel</Link><button className="btn btn-primary" disabled={busy||stale||selected.size===0||conflict||!creating&&!dirty||!creating&&!!role?.system&&!ack}>{busy?'Saving…':uncertain?'Check save':creating?'Create role':'Save role'}</button></div></div>}</form>
- <aside className="grid gap-5">
-  {role&&!duplicate&&<Card title="Assigned users"><p className="font-serif text-[28px] font-semibold tabular-nums">{role.userCount}</p><p className="text-[13px] text-ink-500">{role.userCount===1?'Account assigned to this role':'Accounts assigned to this role'}</p></Card>}
-  <Card title="Capability summary"><PermissionSummary subject="role" permissions={[...selected]}/></Card>
- {role&&!role.system&&!duplicate&&editable&&<section className="workspace-panel role-remove"><h2>Remove role</h2><p>{role.userCount?`${role.userCount} account(s) use this role. Review a replacement before removing it.`:'Review the current assignments before removing this custom role.'}</p><button type="button" ref={removeTrigger} className="btn btn-danger" disabled={busy||uncertain} onClick={()=>leave.attempt(()=>setDeleting(true))}>Review removal</button></section>}
- </aside></div>
- {deleting&&role&&<DeleteRole id={role.id} trigger={removeTrigger.current} onClose={()=>setDeleting(false)} onDeleted={()=>{setDirty(false);submitted.current=true;setDeleting(false);setRemoved(true);}}/>}{leave.prompt}</>;
+  <form id={formId} method="post" className="role-editor-form min-w-0 space-y-5" onSubmit={e=>{e.preventDefault();void save();}}>
+   {error&&<p id={errorId} ref={feedback} tabIndex={-1} className="m-0 rounded-xl bg-danger-50 px-4 py-3 text-[14px] text-danger-700" role="alert">{error}</p>}
+   {message&&<p ref={feedback} tabIndex={-1} className="auth-success m-0" role="status">{message}</p>}
+   {stale&&<p className="role-reload m-0">Your unsaved choices are preserved. <button type="button" className="text-link" onClick={()=>leave.attempt(()=>void reload())}>Reload saved role</button></p>}
+   <Card title="Role details">
+    <div className="grid gap-5 sm:grid-cols-2">
+     <Field label="Role name" required htmlFor="ro-name"><TextInput id="ro-name" value={name} onChange={e=>{setName(e.target.value);change();}} minLength={2} maxLength={80} readOnly={locked} required {...invalid('name')}/></Field>
+     <Field label="Description" htmlFor="ro-description"><TextInput id="ro-description" value={description} onChange={e=>{setDescription(e.target.value);change();}} maxLength={500} readOnly={locked}/></Field>
+     <Field label="Management rank" htmlFor="ro-rank" hint="A role cannot manage accounts at the same or a higher rank."><select id="ro-rank" className={inputCls} value={rank} disabled={locked} onChange={e=>{setRank(+e.target.value);change();}}>{ranks.map(n=><option key={n} value={n}>{n} · {n===1?'Contributor':n===5?'Super Admin':n===4?'Administrator':'Staff'}</option>)}</select></Field>
+     <fieldset className="m-0 min-w-0 border-0 p-0" disabled={locked}><legend className="mb-2 p-0 text-sm font-semibold text-ink-800">Role chip colour</legend>
+      <div className="flex min-h-12 flex-wrap items-center gap-2">{ROLE_COLORS.map(c=><label key={c} title={c[0].toUpperCase()+c.slice(1)} className={clsx('grid size-9 cursor-pointer place-items-center rounded-full transition has-focus-visible:outline-2 has-focus-visible:outline-brand-600',color===c?'ring-2 ring-brand-600':'ring-1 ring-line hover:ring-brand-300')}><input type="radio" name="roleColor" className="sr-only" value={c} checked={color===c} onChange={()=>{setColor(c);change();}}/><span className="role-swatch block size-5 rounded-full bg-(--role-ink)" data-color={c} aria-hidden/><span className="sr-only">{c[0].toUpperCase()+c.slice(1)}</span></label>)}<span className="ml-1"><span className="sr-only">Preview: </span><RoleBadge name={name||'Role name'} color={color}/></span></div>
+     </fieldset>
+    </div>
+   </Card>
+   <Card title="Permissions">
+    <PermMatrix permissions={permissions} selected={selected} grantable={roleGrants} locked={locked} onToggle={toggle}/>
+    {!editable&&<p className="mt-4 mb-0 text-[13px] text-ink-500">This role is read-only for your account.</p>}
+    {conflict&&<p className="mt-4 mb-0 rounded-xl bg-danger-50 px-4 py-3 text-[14px] text-danger-700" role="alert">Reviewing research cannot be combined with editorial identity or decision access.</p>}
+    {!creating&&system&&editable&&<div className="mt-4 rounded-2xl bg-attn-50 p-4"><p className="m-0 text-[14px]"><strong>System role.</strong> Changing this shared template affects every account assigned to it.</p><label className="auth-check mt-2"><input type="checkbox" checked={ack} disabled={locked} onChange={e=>setAck(e.target.checked)} {...invalid('acknowledgeSystemChange')}/>I understand that this system-role change affects every assigned account.</label></div>}
+    {uncertain&&<p className="mt-4 mb-0" role="status">The response was interrupted. Check this same save before making more changes.</p>}
+   </Card>
+  </form>
+  <aside className="min-w-0 space-y-5">
+   {role&&!duplicate?members:<Card title="Assigned users"><p className="m-0 text-[14px] text-ink-500">Create the role first, then assign people to it.</p></Card>}
+   <div className="flex flex-col gap-2">
+    {editable&&<><button form={formId} className={btn('primary','lg','rounded-full')} disabled={busy||stale||selected.size===0||conflict||!creating&&!dirty||!creating&&system&&!ack}><Save className="size-4" aria-hidden/>{busy?'Saving…':uncertain?'Check save':creating?'Create role':'Save role'}</button><p className="m-0 text-center text-[12.5px] text-ink-500">Saving signs out affected accounts.</p></>}
+    <Link className={btn('ghost','lg','rounded-full')} href="/admin/roles">Cancel</Link>
+    {role&&!duplicate&&canCreate&&<Link className={btn('ghost','md','rounded-full')} href={'/admin/roles/new?copy='+role.id}><Copy className="size-4" aria-hidden/>Duplicate role</Link>}
+    {role&&!system&&!duplicate&&editable&&<button type="button" ref={removeTrigger} className={btn('ghost','lg','rounded-full text-danger-700')} disabled={busy||uncertain} onClick={()=>leave.attempt(()=>setDeleting(true))}><Trash2 className="size-4" aria-hidden/>Delete role</button>}
+   </div>
+  </aside>
+ </div>
+ {deleting&&role&&<DeleteRole id={role.id} trigger={removeTrigger.current} onClose={()=>setDeleting(false)} onDeleted={()=>{setDirty(false);submitted.current=true;setDeleting(false);toast('Role removed. Any replacement you reviewed has been applied.');router.replace('/admin/roles');router.refresh();}}/>}{leave.prompt}</>;
 }
 function DeleteRole({id,trigger,onClose,onDeleted}:{id:string;trigger:HTMLElement|null;onClose:()=>void;onDeleted:()=>void}){
  type Preview={name:string;userCount:number;revision:string;roles:PlatformRole[];canReassign:boolean};

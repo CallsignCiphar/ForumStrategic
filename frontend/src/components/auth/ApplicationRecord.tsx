@@ -9,7 +9,7 @@ import {StatusBadge} from '@/components/workspace/StatusBadge';
 import {workspaceDate} from '@/lib/workspace';
 import type {ReactNode} from 'react';
 export function applicationExpertise(topics:Topic[],values:string[]){const names=new Map(topics.flatMap(topic=>[[topic.slug,topic.name],...topic.subtopics.map(sub=>[topic.slug+'/'+sub.slug,topic.name+' / '+sub.name])] as [string,string][]));return values.map(value=>names.get(value)||value.split('/').map(part=>part.replaceAll('-',' ').replace(/^./,letter=>letter.toUpperCase())).join(' / '));}
-export function ApplicationRecordHeader({item,user,topics,photo,showStatus=true,mayEdit=true,currentTrack=null,profileMode=false}:{item:Record;user:ApplicationView['user']|null;topics:Topic[];photo?:ProfilePhoto|null;showStatus?:boolean;mayEdit?:boolean;currentTrack?:ContributorTrack|null;profileMode?:boolean}){
+export function ApplicationRecordHeader({item,user,topics,photo,showStatus=true,mayEdit=true,currentTrack=null,profileMode=false,compact=false}:{compact?:boolean;item:Record;user:ApplicationView['user']|null;topics:Topic[];photo?:ProfilePhoto|null;showStatus?:boolean;mayEdit?:boolean;currentTrack?:ContributorTrack|null;profileMode?:boolean}){
  const name=[item.profile.firstName,item.profile.lastName].filter(Boolean).join(' ')||user?.name,label=CONTRIBUTOR_NAMES[item.track],reference=applicationReference(item);
  const email=user&&<span className="application-record-email">{user.email}</span>,verification=user?.emailVerified!==undefined&&<span className={'application-verification'+(profileMode?' application-verification-badge':'')} data-verified={user.emailVerified}>{user.emailVerified?'Email verified':'Email not verified'}</span>;
  const facts:[string,ReactNode][]=[
@@ -20,8 +20,14 @@ export function ApplicationRecordHeader({item,user,topics,photo,showStatus=true,
   ['Name',<span className="flex flex-wrap items-center gap-2">{photo&&<img className="size-8 rounded-full object-cover" src={photo.url} alt={photo.alt} width={32} height={32}/>}<span>{name}</span></span>],
   ...(currentTrack?[['Current role',CONTRIBUTOR_NAMES[currentTrack]]] as [string,string][]:[]),
  ];
+ const shown:[string,ReactNode][]=compact?[
+  ['Reference',<span className="wrap-anywhere">{reference}{item.attempt>1&&<> · Attempt {item.attempt}</>}</span>],
+  ['Role',label],
+  facts[2],
+  ['Email',<>{email}{user?.emailVerified===false&&<span className="block">{verification}</span>}</>],
+ ]:facts;
  return <>
-  {showStatus&&<p className="application-status-banner" role="status" data-status={item.status}>{item.status==='pending'?'Your application is under review.':item.status==='info_requested'?'The application team needs more information. Read and reply below.':item.status==='returned'?'Your application needs changes.':item.status==='withdrawn'?mayEdit?'Your application has been withdrawn. You can edit it before resubmitting.':'Your application has been withdrawn.':item.status==='approved'?'Your application has been approved.':item.status==='temporarily_rejected'?'This application has not been accepted. Read the feedback and reapplication date below.':item.status==='permanently_rejected'?'This application has not been accepted and cannot be resubmitted.':'Your application is a saved draft.'}</p>}
+  {showStatus&&!(compact&&item.status==='pending')&&<p className="application-status-banner" role="status" data-status={item.status}>{item.status==='pending'?'Your application is under review.':item.status==='info_requested'?'The application team needs more information. Read and reply below.':item.status==='returned'?'Your application needs changes.':item.status==='withdrawn'?mayEdit?'Your application has been withdrawn. You can edit it before resubmitting.':'Your application has been withdrawn.':item.status==='approved'?'Your application has been approved.':item.status==='temporarily_rejected'?'This application has not been accepted. Read the feedback and reapplication date below.':item.status==='permanently_rejected'?'This application has not been accepted and cannot be resubmitted.':'Your application is a saved draft.'}</p>}
   {profileMode&&<h2 className="application-track-heading">{label} application</h2>}
   <section className="workspace-panel application-panel application-record-card">
    {profileMode&&<div className="application-record-title"><h2>Your profile</h2><StatusBadge status={item.status}/></div>}
@@ -30,9 +36,9 @@ export function ApplicationRecordHeader({item,user,topics,photo,showStatus=true,
    {profileMode?<div className="application-record-person">
     {photo?<img src={photo.url} alt={photo.alt} width={64} height={64}/>:<span className="application-person-initials" aria-hidden>{name?.trim().split(/\s+/).map(part=>[...part][0]).slice(0,2).join('').toUpperCase()||'PSF'}</span>}
     <div><strong>{name}</strong><div className="application-record-contact">{email}{verification}</div>{currentTrack&&<span className="application-current-track">Current role: {CONTRIBUTOR_NAMES[currentTrack]}</span>}</div>
-   </div>:<dl className="grid grid-cols-2 gap-3" aria-label="Application details">{facts.map(([key,value])=><div key={key} className="min-w-0 rounded-2xl bg-canvas p-3 sm:p-4"><dt className="text-[13px] text-ink-600">{key}</dt><dd className="mt-0.5 text-[15px] font-semibold wrap-anywhere">{value}</dd></div>)}</dl>}
-   {(item.profile.designation||item.profile.institution)&&<p>{[item.profile.designation,item.profile.institution].filter(Boolean).join(' · ')}</p>}
-   {item.track!=='photographer'&&<p className="application-record-expertise">Expertise: {applicationExpertise(topics,Array.isArray(item.profile.expertise)?item.profile.expertise:[]).join(' · ')||'Not supplied'}</p>}
+   </div>:<dl className="grid grid-cols-2 gap-3" aria-label="Application details">{shown.map(([key,value])=><div key={key} className="min-w-0 rounded-2xl bg-canvas p-3 sm:p-4"><dt className="text-[13px] text-ink-600">{key}</dt><dd className="mt-0.5 text-[15px] font-semibold wrap-anywhere">{value}</dd></div>)}</dl>}
+   {!compact&&(item.profile.designation||item.profile.institution)&&<p>{[item.profile.designation,item.profile.institution].filter(Boolean).join(' · ')}</p>}
+   {!compact&&item.track!=='photographer'&&<p className="application-record-expertise">Expertise: {applicationExpertise(topics,Array.isArray(item.profile.expertise)?item.profile.expertise:[]).join(' · ')||'Not supplied'}</p>}
   </section>
  </>;
 }

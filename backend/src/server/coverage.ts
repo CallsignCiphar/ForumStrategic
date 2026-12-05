@@ -24,12 +24,14 @@ export async function coverageFilters(p:URLSearchParams,now=new Date()){
  let types=[...new Set(p.has("types")?(p.get("types")||"").split(",").filter(Boolean).map(t=>t==="news"?"newsroom":t):COVERAGE_KINDS)] as CoverageKind[];
  if(types.some(t=>!COVERAGE_KINDS.includes(t)))throw bad("Choose valid content types.","types");
  if(!researchOn)types=types.filter(type=>type!=="research");
- const taxonomy=await taxonomySnapshot(),rawTopic=p.get("topic")||"",rawSub=p.get("subtopic")||"",region=p.get("region")||"",country=(p.get("country")||"").toUpperCase();
- const parent=taxonomy.resolve("/topics/"+rawTopic),child=rawSub?taxonomy.resolve("/topics/"+rawTopic+"/"+rawSub):null;
- if(rawTopic&&!parent)throw bad("Choose a valid topic.","topic");
+ const list=(value:string)=>[...new Set(value.split(",").map(v=>v.trim()).filter(Boolean))];
+ const taxonomy=await taxonomySnapshot(),rawTopics=list(p.get("topic")||""),rawSub=p.get("subtopic")||"",regions=list(p.get("region")||""),country=(p.get("country")||"").toUpperCase();
+ if(rawTopics.some(topic=>!taxonomy.resolve("/topics/"+topic)))throw bad("Choose a valid topic.","topic");
+ const child=rawSub&&rawTopics.length===1?taxonomy.resolve("/topics/"+rawTopics[0]+"/"+rawSub):null;
  if(rawSub&&(!child||child.kind!=="subtopic"))throw bad("Choose a subtopic within the selected topic.","subtopic");
- const resolved=taxonomy.classification(rawTopic,rawSub),topic=rawTopic?resolved.slug:"",subtopic=rawSub?resolved.subtopic?.slug||"":"";
- if(region&&!COVERAGE_REGIONS.includes(region))throw bad("Choose a valid region.","region");
+ const topic=[...new Set(rawTopics.map(raw=>taxonomy.classification(raw,"").slug))].join(","),subtopic=rawSub?taxonomy.classification(rawTopics[0],rawSub).subtopic?.slug||"":"";
+ if(regions.some(region=>!COVERAGE_REGIONS.includes(region)))throw bad("Choose a valid region.","region");
+ const region=regions.join(",");
  if(country&&!/^[A-Z]{2}$/.test(country))throw bad("Choose a valid country.","country");
  const from=range==="custom"?date(p.get("from")||"","from"):range==="all"?null:new Date(now.getTime()-Number(range)*day);
  const to=range==="custom"?new Date(date(p.get("to")||"","to").getTime()+day):null;
@@ -73,14 +75,14 @@ async function collect(p:URLSearchParams){
  }
  const items=[...articles.values()].filter(item=>{
   const timestamp=Date.parse(item.publishedAt);
-  return filters.types.includes(item.kind)&&timestamp<=now.getTime()&&(!from||timestamp>=from.getTime())&&(!to||timestamp<to.getTime())&&(!filters.topic||item.topic.slug===filters.topic)&&(!filters.subtopic||item.kind!=="newsroom"&&bySlug.get(item.slug)?.topic.subtopic?.slug===filters.subtopic)&&(!filters.region||item.locations.some(l=>l.region===filters.region))&&(!filters.country||item.locations.some(l=>l.countryCode===filters.country));
+  return filters.types.includes(item.kind)&&timestamp<=now.getTime()&&(!from||timestamp>=from.getTime())&&(!to||timestamp<to.getTime())&&(!filters.topic||filters.topic.split(",").includes(item.topic.slug))&&(!filters.subtopic||item.kind!=="newsroom"&&bySlug.get(item.slug)?.topic.subtopic?.slug===filters.subtopic)&&(!filters.region||item.locations.some(l=>filters.region.split(",").includes(l.region)))&&(!filters.country||item.locations.some(l=>l.countryCode===filters.country));
  }).sort((a,b)=>b.publishedAt.localeCompare(a.publishedAt)||a.id.localeCompare(b.id));
  return {items,now,filters};
 }
 export async function coverageData(p:URLSearchParams):Promise<CoverageData>{
  const {items,now,filters}=await collect(p),groups=new Map<string,{location:CoverageLocation;items:CoverageItem[]}>(),countries=new Map<string,{location:CoverageLocation;keys:Set<string>}>();
  for(const item of items)for(const location of item.locations){
-  if(filters.region&&location.region!==filters.region||filters.country&&location.countryCode!==filters.country)continue;
+  if(filters.region&&!filters.region.split(",").includes(location.region)||filters.country&&location.countryCode!==filters.country)continue;
   const group=groups.get(location.id)||{location,items:[]};group.items.push(item);groups.set(location.id,group);
   const country=countries.get(location.countryCode)||{location,keys:new Set<string>()};country.keys.add(item.kind+":"+item.slug);countries.set(location.countryCode,country);
  }

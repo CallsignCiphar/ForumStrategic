@@ -248,7 +248,7 @@ async function transition(tx:Tx,req:Request,u:AuthUser,s:Sub,action:Action,note?
     case "withdraw":
       if (!isAuthor) throw forbidden();
       from(s, "submitted", "desk_review", "in_review", "revisions_requested", "returned_formatting", "minor_edits", "editor_decision");
-      if(!note||note.trim().length<10||note.length>1000)throw bad("Give a withdrawal reason of 10–1,000 characters.","note");
+      if(!note||note.trim().length<5||note.length>1000)throw bad("Give a withdrawal reason of 5–1,000 characters.","note");
       await tx.update(schema.reviewAssignments).set({ status: "cancelled" }).where(and(eq(schema.reviewAssignments.submissionId, s.id), inArray(schema.reviewAssignments.status, ["invited", "accepted"])));
       return setStatus(tx,req, s, u, PEER_REVIEWED.has(s.type)?"withdrawn":"draft", "withdrawn", note, true, PEER_REVIEWED.has(s.type)?{}:{editorId:null,submittedAt:null});
     case "resubmit": {
@@ -280,7 +280,7 @@ async function transition(tx:Tx,req:Request,u:AuthUser,s:Sub,action:Action,note?
     case "desk_reject": {
       need(u, s, "pipeline.desk");
       from(s, "submitted", "desk_review");
-      if (!note || note.length < 20) throw bad("Give the author a reason (at least 20 characters).", "note");
+      if (!note || note.length < 5) throw bad("Give the author a reason (at least 5 characters).", "note");
       const r = await setStatus(tx,req, s, u, "rejected", "desk_rejected", note);
       await notifyAuthor(tx,s, "decision", `The editors have decided not to send this submission to review.\n\nEditor’s note:\n${note}`);
       return r;
@@ -292,7 +292,7 @@ async function transition(tx:Tx,req:Request,u:AuthUser,s:Sub,action:Action,note?
       need(u,s,minor?"pipeline.approve":"pipeline.desk");
       if(minor){from(s,"awaiting_approval");if(s.editorId===u.id)throw forbidden("A separate editor must request final minor edits.");}
       else from(s,"submitted","desk_review");
-      if(!note||note.trim().length<20)throw bad("Explain the required changes in at least 20 characters.","note");
+      if(!note||note.trim().length<5)throw bad("Explain the required changes in at least 5 characters.","note");
       await tx.update(schema.reviewAssignments).set({status:"cancelled"}).where(and(eq(schema.reviewAssignments.submissionId,s.id),inArray(schema.reviewAssignments.status,["invited","accepted"])));
       const status=minor?"minor_edits":"returned_formatting";
       const result=await setStatus(tx,req,s,u,status,status,note,true,minor?{reviewedVersion:s.reviewedVersion||s.currentVersion}:{});
@@ -312,7 +312,7 @@ async function transition(tx:Tx,req:Request,u:AuthUser,s:Sub,action:Action,note?
     case "request_revisions": {
       need(u, s, "pipeline.desk");
       from(s, "submitted", "desk_review", "in_review", "editor_decision");
-      if (!note || note.length < 20) throw bad("Tell the author what to revise (at least 20 characters).", "note");
+      if (!note || note.length < 5) throw bad("Tell the author what to revise (at least 5 characters).", "note");
       await tx.update(schema.reviewAssignments).set({status:"cancelled",reassignmentReason:"round_closed_for_revision"}).where(and(eq(schema.reviewAssignments.submissionId,s.id),inArray(schema.reviewAssignments.status,["invited","accepted"])));
       const r = await setStatus(tx,req, s, u, "revisions_requested", "revisions_requested", note);
       await notifyAuthor(tx,s, "revisions requested", `The editors have asked for revisions.\n\nEditor’s note:\n${note}`);
@@ -325,7 +325,7 @@ async function transition(tx:Tx,req:Request,u:AuthUser,s:Sub,action:Action,note?
         const done = await tx.select().from(schema.reviewAssignments).where(and(eq(schema.reviewAssignments.submissionId,s.id),eq(schema.reviewAssignments.version,s.currentVersion),inArray(schema.reviewAssignments.status,["invited","accepted","submitted"])));
         if(!hasRequiredReviewSlots(s,done)||done.some(r=>r.status!=="submitted"))throw bad("All assigned reviews must be complete, with at least two independent reviews.");
         if(done.some(r=>r.recommendation!=="accept")){
-          if(s.reviewModel==="academic_psf"||s.status!=="editor_decision"||done.length<3||done.filter(r=>r.recommendation==="accept").length<MIN_RESEARCH_REVIEWS||!note||note.trim().length<20)throw bad("Resolve conflicting reviews with a third review, at least two approvals and an editorial reason, or request revisions.");
+          if(s.reviewModel==="academic_psf"||s.status!=="editor_decision"||done.length<3||done.filter(r=>r.recommendation==="accept").length<MIN_RESEARCH_REVIEWS||!note||note.trim().length<5)throw bad("Resolve conflicting reviews with a third review, at least two approvals and an editorial reason, or request revisions.");
         }
       }
       return setStatus(tx,req, s, u, "awaiting_approval", "recommended", note, true, PEER_REVIEWED.has(s.type)?{reviewedVersion:s.currentVersion}:{});
@@ -343,7 +343,7 @@ async function transition(tx:Tx,req:Request,u:AuthUser,s:Sub,action:Action,note?
     case "reject": {
       need(u, s, "pipeline.approve");
       from(s, "awaiting_approval", "in_review", "desk_review", "editor_decision");
-      if (!note || note.length < 20) throw bad("Give the author a reason (at least 20 characters).", "note");
+      if (!note || note.length < 5) throw bad("Give the author a reason (at least 5 characters).", "note");
       const r = await setStatus(tx,req, s, u, "rejected", "rejected", note);
       await notifyAuthor(tx,s, "decision", `After review, the editors have decided not to publish this submission.\n\nNote:\n${note}`);
       return r;

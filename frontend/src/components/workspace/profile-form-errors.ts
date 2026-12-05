@@ -26,6 +26,8 @@ export function focusProfileIssue(issue:ProfileIssue,form:HTMLFormElement|null,s
  const control=issue.field?form?.querySelector<HTMLElement>(
   `[name="${CSS.escape(issue.field)}"][aria-invalid="true"]:not([type="hidden"]), [data-profile-field="${CSS.escape(issue.field)}"][aria-invalid="true"]`
  ):null;
+ const closed=control?.closest('details:not([open])');
+ if(closed)closed.setAttribute('open','');
  const destination=control||summary;
  destination?.focus({preventScroll:true});
  const region=control?.closest('label')||destination;

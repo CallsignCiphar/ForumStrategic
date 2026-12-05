@@ -10,7 +10,7 @@ import {snapshotOf} from './publication-snapshots';import {endFeaturedForPost} f
 import {notify,notifyStaff} from './notifications';import {revalidateSite} from './revalidate';
 import type {AuthUser} from './session';import type {Permission} from './permissions';
 type Post=typeof schema.posts.$inferSelect;type Context=Awaited<ReturnType<typeof publicationContext>>;
-export const AvailabilityAction=z.object({action:z.enum(['deactivate','reactivate','decline_reactivation']),version:z.number().int().positive(),note:z.string().trim().min(10).max(2000)}).strict();
+export const AvailabilityAction=z.object({action:z.enum(['deactivate','reactivate','decline_reactivation']),version:z.number().int().positive(),note:z.string().trim().min(5).max(2000)}).strict();
 const owner=(actor:AuthUser,p:Post,c:Context)=>p.authorId===actor.id||c.submission?.authorId===actor.id;
 const involved=(actor:AuthUser,p:Post,c:Context)=>owner(actor,p,c)||p.createdBy===actor.id||isCoauthor(c.submission?.details,actor.email,actor.id)||c.authors.some(a=>a.userId===actor.id);
 const administrator=(actor:AuthUser,c:Context)=>!actor.permissions.has('research.review')&&actor.permissions.has((c.family+'.view_all') as Permission)&&actor.permissions.has((c.family+'.deactivate') as Permission)&&(c.family!=='research'||actor.permissions.has('research.see_identities'));

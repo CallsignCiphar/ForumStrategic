@@ -13,7 +13,7 @@ import {db,schema} from "@/db/client";
 import {AD_SLOTS,adSlot,topicAdvertisingApproved} from "./ads-registry";
 import {audit} from "./audit";
 import {bad,conflict,forbidden,notFound} from "./http";
-import {adReportingPage,adTrackingToken,campaignMetricTotals} from "./ad-measurement";
+import {adReportingPage,adTrackingToken,adWindowTotals,campaignMetricTotals} from "./ad-measurement";
 import {signValue} from "./crypto";
 import {lockRoleManagement} from "./role-management";
 import type {AuthUser} from "./session";
@@ -27,9 +27,9 @@ const Placement=z.object({...TargetFields,id:z.uuid(),slotKey:z.string().max(80)
 const Fields=z.object({number:text(0,40).regex(/^[A-Za-z0-9_-]*$/,"Use letters, numbers, underscores or hyphens.").default(""),brand:text(2,160),name:text(2,160),notes:z.string().trim().max(5000).default(""),contactName:text(0,101).default(""),contactEmail:z.union([z.literal(""),z.email().max(254)]).default(""),enquiryId:z.uuid().nullable().default(null),impressionGoal:z.number().int().positive().max(AD_MAX_IMPRESSION_GOAL).nullable().optional(),placements:z.array(Placement).max(24).default([])}).strict();
 export const CampaignCreate=Fields.extend({requestId:z.uuid()});
 export const CampaignUpdate=Fields.extend({version:z.number().int().positive()});
-export const CampaignAction=z.union([z.object({version:z.number().int().positive(),action:z.enum(["activate","pause","resume","archive","delete","restore"]),reason:text(3,500)}).strict(),HardDeletionInput]);
+export const CampaignAction=z.union([z.object({version:z.number().int().positive(),action:z.enum(["activate","pause","resume","archive","delete","restore"]),reason:text(5,500)}).strict(),HardDeletionInput]);
 const date=z.union([z.literal(""),z.iso.date()]).default("");
-export const CampaignQuery=z.object({ending:z.enum(['','7']).default(''),q:z.string().trim().max(120).default(""),brand:z.string().trim().max(160).default(""),status:z.enum(["all","draft","scheduled","live","paused","ended","archived","deleted"]).default("all"),slotKey:z.string().max(80).default(""),from:date,to:date,pageSize:TablePageSize,page:z.coerce.number().int().min(1).max(100000).default(1)}).refine(v=>!v.from||!v.to||v.from<=v.to,{message:"End date must not precede start date.",path:["to"]});
+export const CampaignQuery=z.object({ending:z.enum(['','7']).default(''),q:z.string().trim().max(120).default(""),brand:z.string().trim().max(160).default(""),status:z.enum(["all","draft","scheduled","live","paused","ended","archived","deleted"]).default("all"),slotKey:z.string().max(80).default(""),from:date,to:date,sort:z.enum(['newest','impressions','ctr']).default('newest'),pageSize:TablePageSize,page:z.coerce.number().int().min(1).max(100000).default(1)}).refine(v=>!v.from||!v.to||v.from<=v.to,{message:"End date must not precede start date.",path:["to"]});
 export const CalendarQuery=z.object({from:z.iso.date(),to:z.iso.date(),page:z.enum(["all","Home","Topics","Publications","Newsroom","Reports","Global Watch"]).default("all")}).refine(v=>v.from<=v.to&&(new Date(v.to).getTime()-new Date(v.from).getTime())<=93*86400000,{message:"Choose a date range of up to 94 days.",path:["to"]});
 const phaseSql=sql<string>`case when ad_campaigns.state in ('draft','paused','archived','deleted') then ad_campaigns.state when exists(select 1 from ad_placements p where p.campaign_id=ad_campaigns.id and p.removed_at is null and p.starts_at<=now() and p.ends_at>now()) then 'live' when exists(select 1 from ad_placements p where p.campaign_id=ad_campaigns.id and p.removed_at is null and p.ends_at>now()) then 'scheduled' else 'ended' end`;
 export function campaignPhase(row:Pick<Campaign,"state">,placements:{startsAt:Date;endsAt:Date}[],now=new Date()){
@@ -48,9 +48,37 @@ export async function campaignDetail(id:string,tx:Pick<Tx,"select">=db){
 export async function listCampaigns(input:z.infer<typeof CampaignQuery>){
  if(input.slotKey&&!adSlot(input.slotKey))throw bad("Choose a valid slot.","slotKey");
  const c=schema.adCampaigns,where=and(isNull(c.purgedAt),input.status!=='deleted'?isNull(c.deletedAt):undefined,input.ending==='7'?sql`ad_campaigns.state='active' and (select max(p.ends_at) from ad_placements p where p.campaign_id=ad_campaigns.id and p.removed_at is null)>now() and (select max(p.ends_at) from ad_placements p where p.campaign_id=ad_campaigns.id and p.removed_at is null)<=now()+interval '7 days'`:undefined,input.q?sql`strpos(lower(${c.number}||' '||${c.brand}||' '||${c.name}),lower(${input.q}))>0`:undefined,input.brand?eq(c.brand,input.brand):undefined,input.status!=="all"?sql`${phaseSql}=${input.status}`:undefined,input.slotKey?sql`exists(select 1 from ad_placements p where p.campaign_id=ad_campaigns.id and p.removed_at is null and p.slot_key=${input.slotKey})`:undefined,input.from||input.to?sql`exists(select 1 from ad_placements p where p.campaign_id=ad_campaigns.id and p.removed_at is null and p.ends_at>${input.from?new Date(input.from+'T00:00:00+05:00'):new Date('1900-01-01')} and p.starts_at<${input.to?new Date(new Date(input.to+'T00:00:00+05:00').getTime()+86400000):new Date('9999-01-01')})`:undefined);
- const [{total}]=await db.select({total:sql<number>`count(*)::int`}).from(c).where(where),pageCount=Math.max(1,Math.ceil(total/input.pageSize)),page=Math.min(pageCount,input.page);
- const rows=await db.select({id:c.id,number:c.number,brand:c.brand,name:c.name,version:c.version,status:phaseSql,createdAt:c.createdAt,placements:sql<number>`(select count(*)::int from ad_placements p where p.campaign_id=ad_campaigns.id and p.removed_at is null)`,startsAt:sql<string|null>`(select min(starts_at) from ad_placements p where p.campaign_id=ad_campaigns.id and p.removed_at is null)`,endsAt:sql<string|null>`(select max(ends_at) from ad_placements p where p.campaign_id=ad_campaigns.id and p.removed_at is null)`}).from(c).where(where).orderBy(desc(c.createdAt),desc(c.id)).limit(input.pageSize).offset((page-1)*input.pageSize);
- const metrics=await campaignMetricTotals(rows.map(r=>r.id));return {items:rows.map(r=>({...r,...metrics.get(r.id)||{impressions:0,clicks:0,ctr:0}})),total,page,pageCount,pageSize:input.pageSize};
+ const [{total}]=await db.select({total:sql<number>`count(*)::int`}).from(c).where(where),pageCount=Math.max(1,Math.ceil(total/input.pageSize)),page=Math.min(pageCount,input.page),offset=(page-1)*input.pageSize;
+ // Results are measured rather than stored on the campaign, so ordering by them ranks every match before paging.
+ let ranked:string[]|null=null;
+ if(input.sort!=='newest'){
+  const matches=await db.select({id:c.id}).from(c).where(where).orderBy(desc(c.createdAt),desc(c.id)),all=await campaignMetricTotals(matches.map(r=>r.id)),key=input.sort;
+  ranked=matches.map(r=>r.id).sort((a,b)=>(all.get(b)?.[key]||0)-(all.get(a)?.[key]||0)).slice(offset,offset+input.pageSize);
+ }
+ const query=db.select({id:c.id,number:c.number,brand:c.brand,name:c.name,version:c.version,status:phaseSql,createdAt:c.createdAt,placements:sql<number>`(select count(*)::int from ad_placements p where p.campaign_id=ad_campaigns.id and p.removed_at is null)`,slotKeys:sql<string[]>`array(select distinct p.slot_key from ad_placements p where p.campaign_id=ad_campaigns.id and p.removed_at is null order by 1)`,startsAt:sql<string|null>`(select min(starts_at) from ad_placements p where p.campaign_id=ad_campaigns.id and p.removed_at is null)`,endsAt:sql<string|null>`(select max(ends_at) from ad_placements p where p.campaign_id=ad_campaigns.id and p.removed_at is null)`}).from(c);
+ const found=ranked?(ranked.length?await query.where(inArray(c.id,ranked)):[]):await query.where(where).orderBy(desc(c.createdAt),desc(c.id)).limit(input.pageSize).offset(offset);
+ const rows=ranked?ranked.flatMap(id=>found.filter(r=>r.id===id)):found;
+ const [metrics,summary]=await Promise.all([campaignMetricTotals(rows.map(r=>r.id)),campaignSummary()]);
+ return {items:rows.map(({slotKeys,...r})=>({...r,slots:AD_SLOTS.filter(s=>slotKeys.includes(s.key)).map(s=>s.name),...metrics.get(r.id)||{impressions:0,clicks:0,ctr:0}})),total,page,pageCount,pageSize:input.pageSize,summary};
+}
+/** Headline figures for the campaign list. They describe all advertising, not the current filters. */
+export async function campaignSummary(now=new Date()){
+ const pkt=(at:number)=>new Date(at+5*3600000).toISOString().slice(0,10),day=86400000,t=now.getTime();
+ const month=pkt(t).slice(0,7),monthStart=new Date(month+'-01T00:00:00+05:00'),[year,m]=month.split('-').map(Number),monthEnd=new Date(`${m===12?year+1:year}-${String(m===12?1:m+1).padStart(2,'0')}-01T00:00:00+05:00`);
+ const c=schema.adCampaigns,p=schema.adPlacements;
+ const [current,previous,[{active}],slots,booked]=await Promise.all([
+  adWindowTotals(pkt(t-29*day),pkt(t)),adWindowTotals(pkt(t-59*day),pkt(t-30*day)),
+  db.select({active:sql<number>`count(*)::int`}).from(c).where(and(isNull(c.purgedAt),isNull(c.deletedAt),sql`${phaseSql}='live'`)),
+  db.select().from(schema.adSlots).where(eq(schema.adSlots.active,true)),
+  db.select({slotKey:p.slotKey,startsAt:p.startsAt,endsAt:p.endsAt}).from(p).innerJoin(c,eq(p.campaignId,c.id)).where(and(isNull(p.removedAt),isNull(c.deletedAt),campaignReservesWindows(),sql`${p.startsAt}<${monthEnd.toISOString()}::timestamptz and ${p.endsAt}>${monthStart.toISOString()}::timestamptz`)),
+ ]);
+ const inventory=AD_SLOTS.filter(s=>!slots.length||slots.some(a=>a.key===s.key));
+ const used=inventory.reduce((sum,slot)=>{
+  let end=monthStart.getTime(),total=0;
+  for(const w of booked.filter(b=>b.slotKey===slot.key).sort((a,b)=>a.startsAt.getTime()-b.startsAt.getTime())){const from=Math.max(end,w.startsAt.getTime()),to=Math.min(monthEnd.getTime(),w.endsAt.getTime());if(to>from){total+=to-from;end=to;}}
+  return sum+total;
+ },0);
+ return {active,impressions30d:current.impressions,clicks30d:current.clicks,impressionsPrevious30d:previous.impressions,clicksPrevious30d:previous.clicks,slotsBookedPercent:inventory.length?Math.round(100*used/(inventory.length*(monthEnd.getTime()-monthStart.getTime()))):0};
 }
 export async function advertisingOptions(){const [slots,taxonomy]=await Promise.all([db.select().from(schema.adSlots),taxonomySnapshot()]);return {slots:AD_SLOTS.map(s=>({...s,active:slots.find(r=>r.key===s.key)?.active||false,activationAllowed:s.key!=="topic_banner"||topicAdvertisingApproved()})),topics:taxonomy.topics().map(t=>({slug:t.slug,name:t.name,subtopics:t.subtopics.map(s=>({slug:s.slug,name:s.name}))})),targetingModes:{all:topicAdvertisingApproved('all'),selected:topicAdvertisingApproved('selected')},timeZone:"Asia/Karachi"};}
 export async function campaignCalendar(input:z.infer<typeof CalendarQuery>){
@@ -135,11 +163,11 @@ export async function actOnCampaign(req:Request,actor:AuthUser,id:string,input:z
    const marked=await markSelectedAdCreatives(tx,creativeIds);return {permanent:true as const,id,creativeIds:marked};
   }
   if(input.action==='delete'){
-   if(row.deletedAt||row.state==='deleted')throw conflict('This campaign is already in Deleted.');if(input.reason.length<10)throw bad('Give a reason of at least 10 characters.','reason');
+   if(row.deletedAt||row.state==='deleted')throw conflict('This campaign is already in Deleted.');if(input.reason.length<5)throw bad('Give a reason of at least 5 characters.','reason');
    await tx.update(schema.adCampaigns).set({state:'deleted',deletedAt:now,deletedBy:user.id,deletedFromState:row.state,version:row.version+1,updatedAt:now,updatedBy:user.id}).where(eq(schema.adCampaigns.id,id));
   }else if(input.action==='restore'){
    if(!row.deletedAt||row.state!=='deleted'||!['draft','active','paused','archived'].includes(row.deletedFromState||''))throw conflict('This campaign has no recoverable previous state.');
-   if(input.reason.length<10)throw bad('Give a reason of at least 10 characters.','reason');
+   if(input.reason.length<5)throw bad('Give a reason of at least 5 characters.','reason');
    // Soft deletion retained its reservation. Recheck current slots, creatives and audience
    // before restoring a campaign that can appear publicly; never revive an invalid booking.
    if(row.deletedFromState==='active'){const detail=await campaignDetail(id,tx),fields={...detail,placements:detail.placements.map(p=>({...p,startsAt:p.startsAt.toISOString(),endsAt:p.endsAt.toISOString()}))};await validate(tx,fields,row);activeAllowed(fields);}

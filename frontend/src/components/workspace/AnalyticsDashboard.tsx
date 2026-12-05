@@ -11,6 +11,7 @@ import type {AnalyticsSection,AnalyticsTab,AnalyticsKpi,ReaderAnalytics,VisitorL
 import {adDate} from '@/lib/advertising';
 import {formatDateRange as rangeLabel} from '@/lib/format';
 import {accountApi} from '@/lib/auth-client';
+import {FilterBar,type FilterState} from '@/components/proto/FilterBar';
 import '@/styles/analytics.css';
 import './admin-overview.css';
 const tabs:AnalyticsTab[]=['Audience','Content','Acquisition','Geography','Contributors','Engagement'];
@@ -20,11 +21,11 @@ const shifted=(date:string,days:number)=>new Date(Date.parse(date+'T12:00:00Z')+
 const filterKeys=['from','to','compare','type','topic','subtopic','country','device'];
 const initialFilters=(params:URLSearchParams,anchor:string)=>Object.fromEntries(filterKeys.map(k=>[k,params.get(k)||(k==='from'?shifted(anchor,-29):k==='to'?anchor:k==='compare'?'true':'')]));
 export function AnalyticsDashboard({canExport,canViewIp,initialDay,topics=[]}:{canExport:boolean;canViewIp:boolean;initialDay:string;topics?:import('@psf/contracts').Topic[]}){
- const params=useSearchParams(),router=useRouter(),query=params.toString(),[filters,setFilters]=useState(()=>initialFilters(new URLSearchParams(query),initialDay)),[data,setData]=useState<ReaderAnalytics|null>(null),[loading,setLoading]=useState(true),[error,setError]=useState(''),[retry,setRetry]=useState(0),[busy,setBusy]=useState(''),[exportError,setExportError]=useState(''),[filtersOpen,setFiltersOpen]=useState(false);
+ const params=useSearchParams(),router=useRouter(),query=params.toString(),[data,setData]=useState<ReaderAnalytics|null>(null),[loading,setLoading]=useState(true),[error,setError]=useState(''),[retry,setRetry]=useState(0),[busy,setBusy]=useState(''),[exportError,setExportError]=useState(''),[filtersOpen,setFiltersOpen]=useState(false);
  const panelRef=useRef<HTMLDivElement>(null),recoverFocus=useRef(false);
  const [visitorFilters,setVisitorFilters]=useState({ip:'',applied:'',size:25});
  const [exportOpen,setExportOpen]=useState(false),[exportSelection,setExportSelection]=useState('summary'),[exportFormat,setExportFormat]=useState<'csv'|'png'>('csv'),exportTrigger=useRef<HTMLButtonElement>(null),exportRequest=useRef<AbortController|null>(null);
- const tabStrip=useRef<HTMLDivElement>(null),reportsButton=useRef<HTMLButtonElement>(null),reportFocus=useRef(false),filterTrigger=useRef<HTMLButtonElement>(null),errorRef=useRef<HTMLParagraphElement>(null),exportRef=useRef<HTMLParagraphElement>(null),currentTab=params.get('tab'),tab=tabs.includes(currentTab as AnalyticsTab)?currentTab as AnalyticsTab:currentTab==='visitors'&&canViewIp?'Visitors log':'Overview';
+ const tabStrip=useRef<HTMLDivElement>(null),reportsButton=useRef<HTMLButtonElement>(null),reportFocus=useRef(false),errorRef=useRef<HTMLParagraphElement>(null),exportRef=useRef<HTMLParagraphElement>(null),currentTab=params.get('tab'),tab=tabs.includes(currentTab as AnalyticsTab)?currentTab as AnalyticsTab:currentTab==='visitors'&&canViewIp?'Visitors log':'Overview';
  const reportParams=new URLSearchParams();for(const k of filterKeys){const v=params.get(k);if(v)reportParams.set(k,v);}if(!reportParams.has('compare'))reportParams.set('compare','true');const reportQuery=reportParams.toString();
 
  useActiveTabVisibility(tabStrip,tab,'[role="tab"][aria-selected="true"]');
@@ -34,20 +35,18 @@ export function AnalyticsDashboard({canExport,canViewIp,initialDay,topics=[]}:{c
   if (tab === 'Overview') reportsButton.current?.focus();
   else tabStrip.current?.querySelector<HTMLButtonElement>('[aria-selected="true"]')?.focus();
  }, [tab]);
- useEffect(()=>{setFilters(initialFilters(new URLSearchParams(query),initialDay));},[query,initialDay]);
  useEffect(()=>{exportRequest.current?.abort();setExportOpen(false);},[reportQuery,tab]);
  useEffect(()=>{const abort=new AbortController();setLoading(true);setError('');setData(null);accountApi<ReaderAnalytics>('/admin/analytics?'+reportQuery,'GET',undefined,abort.signal).then(d=>{setData(d);setLoading(false);}).catch(e=>{if(!abort.signal.aborted){setError(e.message);setLoading(false);}});return()=>abort.abort();},[reportQuery,retry]);
  useEffect(()=>{if(data&&!loading&&recoverFocus.current){recoverFocus.current=false;panelRef.current?.focus({preventScroll:true});panelRef.current?.scrollIntoView({block:'start',behavior:'instant'});}},[data,loading]);
  useEffect(()=>{if(error)errorRef.current?.focus();},[error]);useEffect(()=>{if(exportError)exportRef.current?.focus();},[exportError]);
- function apply(e:React.FormEvent){e.preventDefault();const q=new URLSearchParams();for(const k of filterKeys)if(filters[k])q.set(k,filters[k]);if(tab!=='Overview')q.set('tab',tab==='Visitors log'?'visitors':tab);router.replace('/admin/analytics?'+q.toString(),{scroll:false});setFiltersOpen(false);filterTrigger.current?.focus();}
  function changeTab(value:string){const q=new URLSearchParams(query);if(value==='Overview')q.delete('tab');else q.set('tab',value);router.replace('/admin/analytics?'+q.toString(),{scroll:false});}
- function preset(days:number){const end=today();setFilters(f=>({...f,from:shifted(end,1-days),to:end}));}
  useEffect(()=>()=>exportRequest.current?.abort(),[]);
  async function download(id:string,format:'csv'|'png',override?:URLSearchParams){if(!canExport||busy||exportRequest.current)return false;const controller=new AbortController();exportRequest.current=controller;setBusy(id+format);setExportError('');try{const q=new URLSearchParams(override||reportQuery);q.set('section',id);q.set('format',format);const r=await fetch('/api/v1/admin/analytics/export?'+q.toString(),{credentials:'same-origin',cache:'no-store',signal:AbortSignal.any([controller.signal,AbortSignal.timeout(60000)])});if(!r.ok){const body=await r.json().catch(()=>null);throw Error(body?.error?.message||'The export could not be prepared.');}const blob=await r.blob();if(controller.signal.aborted)return false;const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='PSF-'+id+'.'+format;a.click();window.setTimeout(()=>URL.revokeObjectURL(url),60000);return true;}catch(e){if(!controller.signal.aborted)setExportError((e as Error).name==='TimeoutError'?'The export took too long. Narrow the date range or try again.':(e as Error).message);return false;}finally{if(exportRequest.current===controller){exportRequest.current=null;setBusy('');}}}
 
  const exportButtons=(s:AnalyticsSection)=><div className="btn-row analytics-exports">{canExport?<><button type="button" className="btn btn-outline" disabled={!!busy||loading} onClick={()=>download(s.id,'csv')}>{busy===s.id+'csv'?'Preparing…':'Export CSV'}</button>{s.chart&&showsChart(s)&&<button type="button" className="btn btn-outline" disabled={!!busy||loading} onClick={()=>download(s.id,'png')}>{busy===s.id+'png'?'Preparing…':'Export PNG'}</button>}</>:null}</div>;
- const primary=data?.sections.find(s=>s.tab===tab&&s.chart?.kind==='line'),partner=data?.sections.find(s=>s.id===({Audience:'visitor-type',Content:'type',Acquisition:'acquisition',Geography:'region',Contributors:'review-summary',Engagement:'shares'} as Record<string,string>)[tab]),applied=initialFilters(new URLSearchParams(query),initialDay);
- const subtopics=filters.topic?topics.find(topic=>topic.slug===filters.topic)?.subtopics||[]:topics.flatMap(topic=>topic.subtopics);
+ const applied=initialFilters(new URLSearchParams(query),initialDay);
+ const primary=data?.sections.find(s=>s.tab===tab&&s.chart?.kind==='line'),partner=data?.sections.find(s=>s.id===({Audience:'visitor-type',Content:'type',Acquisition:'acquisition',Geography:'region',Contributors:'review-summary',Engagement:'shares'} as Record<string,string>)[tab]);
+ const subtopics=applied.topic?topics.find(topic=>topic.slug===applied.topic)?.subtopics||[]:topics.flatMap(topic=>topic.subtopics);
  const filterLabel=(key:string,value:string)=>{
   if(value==='ZZ')return 'Unknown';
   if(key==='topic')return topics.find(topic=>topic.slug===value)?.name||value.replaceAll('-',' ');
@@ -55,6 +54,38 @@ export function AnalyticsDashboard({canExport,canViewIp,initialDay,topics=[]}:{c
   if(key==='country')return new Intl.DisplayNames(['en'],{type:'region'}).of(value)||value;
   return value.replaceAll('-',' ').replace(/^./,char=>char.toUpperCase());
  };
+ const choices: [string, string, string[]][] = [
+  ['type', 'Content type', data?.options.types || ['article', 'report', 'research', 'newsroom']],
+  ['topic', 'Topic', [...topics.map(topic => topic.slug), ...(data?.options.topics || [])]],
+  ['subtopic', 'Subtopic', [...subtopics.map(topic => topic.slug), ...(!applied.topic ? data?.options.subtopics || [] : [])]],
+  ['country', 'Country', data?.options.countries || []],
+  ['device', 'Device', ['desktop', 'mobile', 'tablet']],
+ ];
+ const bar = choices.map(([key, label, values]) => {
+  const options = new Map<string, string>();
+  for (const value of [...values, ...(applied[key] ? [applied[key]] : [])]) {
+   const name = filterLabel(key, value);
+   if (![...options.values()].includes(value)) options.set(options.has(name) ? name + ' (' + value + ')' : name, value);
+  }
+  return {key, label, options};
+ });
+ // The quick periods sit beside the title, so only a custom range counts as an applied date filter.
+ const quick = applied.to === initialDay && [0, 6, 29, 89].some(days => applied.from === shifted(initialDay, -days));
+ const barState: FilterState = {q: '', seg: '', sort: '', from: quick ? undefined : applied.from, to: quick ? undefined : applied.to, tog: {hideCompare: applied.compare !== 'true'},
+  sel: Object.fromEntries(bar.map(item => [item.key, [...item.options].filter(([, value]) => value === applied[item.key]).map(([name]) => name)]))};
+ function filterTo(next: FilterState) {
+  const q = new URLSearchParams(query), keep = quick && !next.from && !next.to;
+  const end = keep ? applied.to : next.to || today(), start = keep ? applied.from : next.from || shifted(end, -29);
+  q.set('from', start < '2020-01-01' ? '2020-01-01' : start);
+  q.set('to', end);
+  q.set('compare', String(!next.tog.hideCompare));
+  for (const item of bar) {
+   const value = item.options.get(next.sel[item.key]?.[0] || '');
+   if (value) q.set(item.key, value); else q.delete(item.key);
+  }
+  if ((q.get('topic') || '') !== applied.topic) q.delete('subtopic');
+  router.replace('/admin/analytics?' + q.toString(), {scroll: false});
+ }
  const dateRange = data ? rangeLabel(data.from, data.to) : rangeLabel(applied.from, applied.to);
  const setRange = (days: number) => {
   const end = today(), next = new URLSearchParams(query);
@@ -68,10 +99,7 @@ export function AnalyticsDashboard({canExport,canViewIp,initialDay,topics=[]}:{c
    <div className="overview-period" role="group" aria-label="Date range">
     {[[1, 'Today'], [7, '7 days'], [30, '30 days'], [90, '90 days']].map(([days, label]) => <button type="button" key={days}
      aria-pressed={applied.to === initialDay && applied.from === shifted(initialDay, 1 - Number(days))} disabled={loading} onClick={() => setRange(Number(days))}>{label}</button>)}
-    <button type="button" aria-expanded={filtersOpen} aria-controls="analytics-filter-form" onClick={event => {
-     filterTrigger.current = event.currentTarget;
-     setFiltersOpen(value => !value);
-    }}>Custom</button>
+    <button type="button" aria-expanded={filtersOpen} aria-controls="analytics-filter-bar" onClick={() => setFiltersOpen(value => !value)}>Custom</button>
    </div>
    {canExport && tab === 'Overview' && <button type="button" className="btn btn-outline" disabled={loading || !!busy} onClick={() => void download('summary', 'csv')}>
     <Download size={16} aria-hidden />{busy === 'summarycsv' ? 'Preparing…' : 'Export CSV'}
@@ -82,18 +110,17 @@ export function AnalyticsDashboard({canExport,canViewIp,initialDay,topics=[]}:{c
    {tab === 'Overview' && <button ref={reportsButton} type="button" className="btn btn-outline overview-refresh" aria-label="Detailed reports" title="Detailed reports" onClick={() => { reportFocus.current = true; changeTab('Audience'); }}><BarChart3 size={16} aria-hidden /></button>}
   </div>} />
  {tab !== 'Overview' && <div className="analytics-tabs" ref={tabStrip} role="tablist" aria-label="Analytics sections">{['Overview',...tabs,...canViewIp?['Visitors log']:[]].map(t=><button type="button" role="tab" key={t} id={'analytics-tab-'+t.replaceAll(' ','-')} aria-selected={tab===t} aria-controls="analytics-panel" tabIndex={tab===t?0:-1} onClick={()=>{if(t==='Overview')reportFocus.current=true;changeTab(t==='Visitors log'?'visitors':t);}} onKeyDown={e=>{if(!['ArrowRight','ArrowLeft','Home','End'].includes(e.key))return;e.preventDefault();const buttons=Array.from(e.currentTarget.parentElement!.querySelectorAll<HTMLButtonElement>('button')),index=buttons.indexOf(e.currentTarget),next=e.key==='Home'?0:e.key==='End'?buttons.length-1:(index+(e.key==='ArrowRight'?1:-1)+buttons.length)%buttons.length;buttons[next].click();buttons[next].focus();}}>{t}</button>)}</div>}
- <button type="button" className={'btn btn-outline analytics-filter-toggle'+(tab==='Overview'?' !hidden':'')} aria-expanded={filtersOpen} aria-controls="analytics-filter-form" onClick={e=>{filterTrigger.current=e.currentTarget;setFiltersOpen(v=>!v);}}>Filters and date range {filtersOpen?"−":"+"}</button>
- {tab !== 'Overview' && <div className="analytics-summary-controls" role="group" aria-label="Applied analytics filters">{[['range','Date range',data?rangeLabel(data.from,data.to):rangeLabel(applied.from,applied.to)],['compare','Compare',applied.compare==='true'?'Previous period':'Off'],['type','Content type',applied.type||'All'],['topic','Topic',applied.topic||'All'],['subtopic','Subtopic',applied.subtopic||'All'],['country','Country',applied.country==='ZZ'?'Unknown':applied.country||'All'],['device','Device',applied.device||'All']].map(([key,label,value])=><button key={key} type="button" className="btn btn-outline" aria-expanded={filtersOpen} aria-controls="analytics-filter-form" onClick={e=>{filterTrigger.current=e.currentTarget;setFiltersOpen(true);requestAnimationFrame(()=>{const target=document.getElementById('analytics-filter-form')?.querySelector<HTMLInputElement|HTMLSelectElement>(key==='range'?'input[type="date"]':key==='compare'?'input[type="checkbox"]':'select[name="'+key+'"]');target?.focus();});}}>{label}: {['topic','subtopic','type'].includes(key)?value.replaceAll('-',' '):value}</button>)}</div>}
- <form id="analytics-filter-form" hidden={!filtersOpen} className="workspace-panel analytics-filters" onSubmit={apply} aria-label="Analytics filters"><div className="analytics-presets" role="group" aria-label="Date presets">{[[1,'Today'],[7,'Last 7 days'],[30,'Last 30 days'],[90,'Last 90 days']].map(([n,label])=><button className="btn btn-outline" type="button" key={n} onClick={()=>preset(Number(n))}>{label}</button>)}</div><div className="analytics-filter-grid">
- <label>From<input type="date" required value={filters.from} min="2020-01-01" max={filters.to||today()} onInput={e=>{const value=e.currentTarget.value;setFilters(f=>({...f,from:value}));}} onChange={e=>setFilters(f=>({...f,from:e.target.value}))}/></label><label>To<input type="date" required value={filters.to} min={filters.from} max={today()} onInput={e=>{const value=e.currentTarget.value;setFilters(f=>({...f,to:value}));}} onChange={e=>setFilters(f=>({...f,to:e.target.value}))}/></label>
- {[['type','Content type',data?.options.types||['article','report','research','newsroom']],['topic','Topic',[...topics.map(topic=>topic.slug),...(data?.options.topics||[])]],['subtopic','Subtopic',[...subtopics.map(topic=>topic.slug),...(!filters.topic?data?.options.subtopics||[]:[])]],['country','Country',data?.options.countries||[]],['device','Device',['desktop','mobile','tablet']]].map(([key,label,options])=><label key={String(key)}>{label as string}<select name={String(key)} value={filters[String(key)]} onChange={e=>setFilters(f=>({...f,[String(key)]:e.target.value,...key==='topic'?{subtopic:''}:{}}))}><option value="">All</option>{[...new Set([...(options as string[]),...(filters[String(key)]?[filters[String(key)]]:[])])].map(v=><option key={v} value={v}>{filterLabel(String(key),v)}</option>)}</select></label>)}</div>
- <div className="analytics-filter-actions"><label className="analytics-check"><input type="checkbox" checked={filters.compare==='true'} onChange={e=>setFilters(f=>({...f,compare:String(e.target.checked)}))}/>Compare with previous period</label><div className="btn-row"><button className="btn btn-outline" type="button" onClick={()=>{setVisitorFilters(s=>({...s,ip:'',applied:''}));setFiltersOpen(false);filterTrigger.current?.focus();router.replace('/admin/analytics'+(tab==='Overview'?'':'?tab='+encodeURIComponent(tab==='Visitors log'?'visitors':tab)),{scroll:false});}}>Reset filters</button><button className="btn btn-primary" type="submit">Apply filters</button></div></div></form>
+ {(tab !== 'Overview' || filtersOpen) && <div id="analytics-filter-bar" role="group" aria-label="Analytics filters" className="mb-5">
+  <FilterBar state={barState} setState={filterTo} dates={{today: today()}}
+   selects={bar.map(item => ({key: item.key, label: item.label, options: [...item.options.keys()]}))}
+   toggles={[{key: 'hideCompare', label: 'Hide comparison'}]} />
+ </div>}
 
  {!exportOpen&&exportError&&<p role="alert" tabIndex={-1} ref={exportRef} className="auth-error">{exportError}</p>}
  <div ref={panelRef} tabIndex={-1} role={tab==='Overview'?undefined:'tabpanel'} id="analytics-panel" aria-labelledby={tab==='Overview'?undefined:'analytics-tab-'+tab.replaceAll(' ','-')} aria-busy={loading}>
  {loading?<div className="workspace-panel analytics-loading" role="status"><h2>Loading analytics…</h2><p>Preparing the selected period and filters.</p></div>:error?<section className="workspace-panel"><p role="alert" tabIndex={-1} ref={errorRef} className="auth-error">{error}</p><button className="btn btn-primary" onClick={()=>{recoverFocus.current=true;setRetry(n=>n+1);}}>Try again</button></section>:data&&<>
  {tab !== 'Overview' && <p className="analytics-period">{rangeLabel(data.from,data.to)} · PKT · Updated {adDate(data.asOf)} PKT</p>}
- {tab==='Overview'?<AnalyticsOverview report={data}/>:tab==='Visitors log'?<Visitors state={visitorFilters} updateState={setVisitorFilters} canExport={canExport} busy={!!busy} from={data.from} to={data.to} country={filters.country} download={download}/>:<>
+ {tab==='Overview'?<AnalyticsOverview report={data}/>:tab==='Visitors log'?<Visitors state={visitorFilters} updateState={setVisitorFilters} canExport={canExport} busy={!!busy} from={data.from} to={data.to} country={applied.country} download={download}/>:<>
  <dl className="analytics-kpis">{(data.kpis||[]).filter(k=>k.tab===tab).map(k=><div key={k.id} className={k.format==='text'?'analytics-kpi-ratio':undefined}><dt>{k.label}</dt><dd>{kpiValue(k)}{k.note&&<small className={k.note==='Selected period · PKT'?'analytics-kpi-period':undefined}>{k.note==='Selected period · PKT'?rangeLabel(data.from,data.to)+' · PKT':k.note}</small>}{data.compare&&k.previous!==undefined&&<small>{typeof k.value==='number'&&typeof k.previous==='number'&&k.previous>0?<>{number((k.value-k.previous)/k.previous*100)}% vs previous · </>:null}Previous: {kpiValue({...k,value:k.previous})}</small>}</dd></div>)}</dl>
  <div className="analytics-top-panels">{primary&&<ReportSection period={rangeLabel(data.from,data.to)+" · PKT"} key={primary.id} section={primary} exports={exportButtons(primary)}/>}{partner&&<ReportSection period={rangeLabel(data.from,data.to)+" · PKT"} key={partner.id} section={partner} exports={exportButtons(partner)}/>}</div>
  <div className="analytics-sections">{data.sections.filter(s=>s.tab===tab&&s!==primary&&s!==partner).map(s=><ReportSection period={rangeLabel(data.from,data.to)+" · PKT"} key={s.id} section={s} exports={exportButtons(s)}/>)}</div>

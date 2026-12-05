@@ -13,6 +13,8 @@ export const coverageRegions=[
  {id:"latin-america",name:"Latin America and the Caribbean",center:[-67,-14],zoom:1.6},
  {id:"oceania",name:"Oceania",center:[145,-25],zoom:1.8},
 ];
+/** Topic and region may each hold several comma-separated choices. */
+export const coverageSelections=(value:string)=>value.split(",").filter(Boolean);
 export function coverageQuery(filters:CoverageFilters){const q=new URLSearchParams({range:filters.range,types:filters.types.join(",")});for(const field of ["topic","subtopic","region","country","from","to"] as const)if(filters[field])q.set(field,filters[field]);return q;}
 export function globePlace(point:CoveragePoint):GlobePlace{return {id:point.id,name:point.name,countryName:point.countryName,countryCode:point.countryCode,theatre:coverageRegions.find(r=>r.id===point.region)?.name||point.region,coord:[point.lon,point.lat],label:"right",count:point.count,recency:point.recency,stories:[{slug:point.latest.slug,title:point.latest.title,topic:point.latest.topic.name,format:point.latest.format,date:point.latest.publishedAt,image:point.latest.image?.url||null,href:point.latest.href}]};}
 

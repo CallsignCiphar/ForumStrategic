@@ -1,7 +1,7 @@
 import type { Block } from '@psf/contracts';
 import { resolveLegacyLink } from './content';
 import { safeEditorialLink } from '../../../shared/editor-content';
-const ALLOWED = new Set(['a', 'strong', 'b', 'em', 'i', 'u', 's', 'br', 'sup', 'sub', 'code']);
+const ALLOWED = new Set(['a', 'strong', 'b', 'em', 'i', 'u', 's', 'br', 'sup', 'sub', 'code', 'mark']);
 const escape = (value:string) => value.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 /** Rebuild inline markup from an allow-list. No event handlers, styles or provider HTML survive. */
 export function sanitizeInline(html:string):string {

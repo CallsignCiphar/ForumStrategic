@@ -28,15 +28,15 @@ const text=(max:number)=>z.string().trim().max(max).refine(v=>!/[\x00-\x08\x0b\x
 const Details=z.object({eventDate:z.union([z.iso.date(),z.literal("")]).optional(),eventCity:text(150).optional(),venue:text(200).optional(),partners:text(1000).optional(),cardImageVersion:z.number().int().positive().optional(),coverImageVersion:z.number().int().positive().optional(),heroImageVersion:z.number().int().positive().optional(),heroMediaId:z.uuid().nullable().optional(),heroAlt:text(160).optional(),heroCaption:text(200).optional(),heroCredit:text(100).optional(),summaryDoc:ReportSummaryDoc.optional(),reportNumber:text(24).min(1).optional(),reportFileId:z.uuid().optional(),locationIds:z.array(z.string().regex(/^[a-z0-9-]{2,100}$/)).max(5).refine(ids=>new Set(ids).size===ids.length,'Choose each location once.').optional(),reportCategory:text(180).optional(),takeaways:z.array(text(300).min(1)).max(7).optional(),references:z.array(z.object({id:z.uuid().optional(),text:text(2000).min(1),url:z.string().url().max(1000).refine(v=>/^https?:\/\//i.test(v)).optional()}).strict()).max(200).optional(),coverMediaId:z.uuid().nullable().optional(),coverAlt:text(300).optional(),coverCaption:text(500).optional(),coverCredit:text(200).optional(),cardAlt:text(300).optional()}).strict();
 export const PublicationPatch=z.object({
  details:Details.optional(),
- version:z.number().int().positive(),reason:text(1000).min(10).optional(),title:text(220).min(1).optional(),summary:text(5000).optional(),doc:z.unknown().optional(),
+ version:z.number().int().positive(),reason:text(1000).min(5).optional(),title:text(220).min(1).optional(),summary:text(5000).optional(),doc:z.unknown().optional(),
  format:text(40).min(2).optional(),topic:text(80).optional(),subtopic:text(80).nullable().optional(),tags:z.array(text(40).min(1)).max(12).optional(),
  byline:text(120).nullable().optional(),slug:z.string().min(3).max(90).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/).optional(),seoTitle:text(70).nullable().optional(),seoDescription:text(170).nullable().optional(),featuredMediaId:z.uuid().nullable().optional(),
 }).strict();
-export const PublicationRestore=z.object({version:z.number().int().positive(),revisionId:z.uuid(),reason:text(1000).min(10)}).strict();
+export const PublicationRestore=z.object({version:z.number().int().positive(),revisionId:z.uuid(),reason:text(1000).min(5)}).strict();
 export const PublicationEditAction=z.discriminatedUnion('action',[
- PublicationPatch.extend({action:z.literal('save'),reason:text(1000).min(10)}),
+ PublicationPatch.extend({action:z.literal('save'),reason:text(1000).min(5)}),
  PublicationRestore.extend({action:z.literal('restore')}),
- z.object({action:z.literal('publish'),version:z.number().int().positive(),reason:text(1000).min(10)}).strict(),
+ z.object({action:z.literal('publish'),version:z.number().int().positive(),reason:text(1000).min(5)}).strict(),
 ]);
 /** Lossless conversion of the former Portal's escaped paragraph format; unfamiliar HTML remains read-only. */
 export function legacyParagraphDocument(html:string|null):RichNode|null{

@@ -4,7 +4,7 @@ import { requireUser } from "@/server/session";
 import { body,ok } from "@/server/http";
 import { DEACTIVATION_REASONS,setAccountAvailability } from "@/server/account-status";
 const Input=z.discriminatedUnion("action",[
- z.object({action:z.literal("deactivate"),version:z.number().int().positive(),reason:z.enum(["inactive","requested","investigation","other"]),note:z.string().trim().max(1000).default("")}).superRefine((d,ctx)=>{if(d.reason==="other"&&d.note.length<10)ctx.addIssue({code:"custom",path:["note"],message:"Explain the reason in at least 10 characters."});}),
+ z.object({action:z.literal("deactivate"),version:z.number().int().positive(),reason:z.enum(["inactive","requested","investigation","other"]),note:z.string().trim().max(1000).default("")}).superRefine((d,ctx)=>{if(d.reason==="other"&&d.note.length<5)ctx.addIssue({code:"custom",path:["note"],message:"Explain the reason in at least 5 characters."});}),
  z.object({action:z.literal("reactivate"),version:z.number().int().positive(),note:z.string().trim().max(1000).default("")})
 ]);
 export const POST=api<{id:string}>(async(req,{params})=>{

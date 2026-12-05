@@ -18,7 +18,7 @@ import { findTrustedDevice, issueTrustedDevice } from "@/server/trusted-devices"
 
 const Input = z.object({ email: z.string().trim().toLowerCase().max(254), password: z.string().max(128), code: z.string().trim().max(30).optional(), remember: z.boolean().default(false), trustDevice: z.boolean().default(true), challengeToken: z.string().max(2048).optional() });
 const FAIL = "Email or password is incorrect.", WINDOW = 15 * 60_000;
-const lockedError = () => new HttpError(423, "locked", "Sign-in is temporarily locked. If you use two-factor authentication, enter your password and a current authenticator or unused recovery code. Otherwise wait for the lock to expire or reset your password.");
+const lockedError = () => new HttpError(423, "locked", "Sign-in is temporarily locked. If you use two-factor authentication, enter your password and a current authenticator or unused backup code. Otherwise wait for the lock to expire or reset your password.");
 
 export const POST = api(async req => {
   const ip = clientIp(req), policy=await securityPolicy();
@@ -44,7 +44,7 @@ export const POST = api(async req => {
       await appendAudit(req,{ actorId: null, actorType:"visitor", actorRoles:[], action: justLocked ? "auth.account_locked" : "auth.login_failed", targetType: "user", targetId: user.id, ip, after: { attempts, locked: justLocked } },tx);
       let mailId: string | undefined;
       if (justLocked) {
-        const [mail] = await tx.insert(schema.emailOutbox).values({ to: user.email, kind: "account_locked", subject: "PSF sign-in temporarily locked", body: `${policy.lockoutAttempts} incorrect password attempts temporarily locked sign-in to your Pakistan Strategic Forum account for 15 minutes. Further incorrect attempts will not extend this lock. If you use two-factor authentication, your correct password and authenticator or unused recovery code can verify you during the lock. You can also reset your password. If these attempts were not yours, review your account security using the PSF website.` }).returning({ id: schema.emailOutbox.id }); mailId = mail.id;
+        const [mail] = await tx.insert(schema.emailOutbox).values({ to: user.email, kind: "account_locked", subject: "PSF sign-in temporarily locked", body: `${policy.lockoutAttempts} incorrect password attempts temporarily locked sign-in to your Pakistan Strategic Forum account for 15 minutes. Further incorrect attempts will not extend this lock. If you use two-factor authentication, your correct password and authenticator or unused backup code can verify you during the lock. You can also reset your password. If these attempts were not yours, review your account security using the PSF website.` }).returning({ id: schema.emailOutbox.id }); mailId = mail.id;
       }
       return { failed: true, mailId } as const;
     }
@@ -56,7 +56,7 @@ export const POST = api(async req => {
     const trusted = !locked && !code ? await findTrustedDevice(tx, req, user, currentPolicy) : null;
     let trustedDeviceId = trusted?.id, trustedCookie: string | undefined;
     if (user.mfaEnabled && !trusted) {
-      if (!code) throw new HttpError(401, "mfa_required", "Enter your authenticator or unused recovery code to verify this sign-in.");
+      if (!code) throw new HttpError(401, "mfa_required", "Enter your authenticator or unused backup code to verify this sign-in.");
       await limit(`mfa:user:${user.id}`, 8, 900);
       if (!user.mfaSecret || !await verifyMfa(user.id, user.mfaSecret, code, tx)) { if (locked) throw lockedError(); throw new HttpError(401, "mfa_invalid", "That code didn’t work. Check your authenticator app and try again.", "code"); }
       if (trustDevice && /^\d{6}$/.test(code) && currentPolicy.trustedDeviceDays && !user.mfaResetRequired && !user.mfaRecoveryReceiptHash) {

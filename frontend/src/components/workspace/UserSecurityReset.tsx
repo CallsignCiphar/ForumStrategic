@@ -12,9 +12,9 @@ import {useMediaDiscard} from './MediaDiscardPrompt';
 export function UserSecurityReset({id,email}:{id:string;email:string}){
  const router=useRouter(),[open,setOpen]=useState(false),[message,setMessage]=useState(''),trigger=useRef<HTMLButtonElement>(null),notice=useRef<HTMLParagraphElement>(null);
  useEffect(()=>{if(message)requestAnimationFrame(()=>notice.current?.focus());},[message]);
- return <section className="workspace-panel user-record-section" id="user-security-reset"><h2>Authenticator recovery</h2><p>Use this when the account holder has lost access to their authenticator and recovery codes. Verify their identity through your established recovery process first.</p>{message&&<p ref={notice} role="status" tabIndex={-1} className="auth-success">{message}</p>}<button ref={trigger} className="btn btn-outline" onClick={()=>{setMessage('');setOpen(true);}}>Review two-factor reset</button>{open&&<Reset id={id} email={email} trigger={trigger.current} onClose={()=>setOpen(false)} onSaved={()=>{setOpen(false);setMessage('Authenticator reset. All devices were signed out and a security notice was queued. A new authenticator is required before workspace access resumes.');router.refresh();}}/>}</section>;
+ return <section className="workspace-panel user-record-section" id="user-security-reset"><h2>Authenticator recovery</h2><p>Use this when the account holder has lost access to their authenticator and backup codes. Verify their identity through your established recovery process first.</p>{message&&<p ref={notice} role="status" tabIndex={-1} className="auth-success">{message}</p>}<button ref={trigger} className="btn btn-outline" onClick={()=>{setMessage('');setOpen(true);}}>Review two-factor reset</button>{open&&<UserSecurityResetDialog id={id} email={email} trigger={trigger.current} onClose={()=>setOpen(false)} onSaved={()=>{setOpen(false);setMessage('Authenticator reset. All devices were signed out and a security notice was queued. A new authenticator is required before workspace access resumes.');router.refresh();}}/>}</section>;
 }
-function Reset({id,email,trigger,onClose,onSaved}:{id:string;email:string;trigger:HTMLElement|null;onClose:()=>void;onSaved:()=>void}){
+export function UserSecurityResetDialog({id,email,trigger,onClose,onSaved}:{id:string;email:string;trigger:HTMLElement|null;onClose:()=>void;onSaved:()=>void}){
  const [data,setData]=useState<RecoveryReview|null>(null),[loading,setLoading]=useState(true),[busy,setBusy]=useState(false),[error,setError]=useState(''),[errorField,setErrorField]=useState(''),[reason,setReason]=useState(''),[confirm,setConfirm]=useState(''),[code,setCode]=useState(''),[dirty,setDirty]=useState(false);
  const form=useRef<HTMLFormElement>(null),retry=useRef(false),done=useRef(false),submitting=useRef(false),loadController=useRef<AbortController|null>(null),alert=useRef<HTMLParagraphElement>(null),fieldId=useId();
  const leave=useMediaDiscard(dirty,busy,{title:'Discard recovery review?',description:'Your unsaved reason and verification fields will be cleared.'});
@@ -33,10 +33,10 @@ function Reset({id,email,trigger,onClose,onSaved}:{id:string;email:string;trigge
     {error&&<p id={fieldId+'-error'} ref={alert} role="alert" tabIndex={-1} className="auth-error">{error}</p>}
     {!data&&!loading&&<button type="button" className="btn btn-outline" onClick={()=>{retry.current=true;void load();}}>Reload security review</button>}
     {data&&(data.canReset?<>
-     <p>This will sign out {data.sessions} active {data.sessions===1?'device':'devices'}, invalidate the current authenticator, recovery codes and outstanding security links, and require a new authenticator at the next sign-in. The account’s password stays the same.</p>
+     <p>This will sign out {data.sessions} active {data.sessions===1?'device':'devices'}, invalidate the current authenticator, backup codes and outstanding security links, and require a new authenticator at the next sign-in. The account’s password stays the same.</p>
      <p>A security notice will be {data.mailConfigured?'queued for delivery':'held in the outbox until email delivery is configured'}.</p>
      <fieldset className="user-reset-fields" disabled={busy}>
-      <label>Reason for recovery<textarea required minLength={10} maxLength={1000} value={reason} onChange={e=>setReason(e.target.value)} aria-invalid={errorField==='reason'||undefined}/><small>Describe the request and identity check. Keep passwords, codes and identity-document numbers out of this reason.</small></label>
+      <label>Reason for recovery<textarea required minLength={5} maxLength={1000} value={reason} onChange={e=>setReason(e.target.value)} aria-invalid={errorField==='reason'||undefined}/><small>Describe the request and identity check. Keep passwords, codes and identity-document numbers out of this reason.</small></label>
       <label>Type {email} to confirm<input type="email" required value={confirm} autoComplete="off" onChange={e=>setConfirm(e.target.value)} aria-invalid={errorField==='email'||undefined}/></label>
       <div className="user-reset-proof"><h3>Verify your account</h3><p id={fieldId+'-help'}>Use your own password and a fresh code from your authenticator. If you just signed in, wait for the next code. A fresh code is required even on a trusted device.</p>
        <PasswordField label="Your password" error={errorField==='password'?error:undefined} onChange={()=>{setError('');setErrorField('');}}/>
@@ -47,7 +47,7 @@ function Reset({id,email,trigger,onClose,onSaved}:{id:string;email:string;trigge
    </div>
    <footer className="workspace-modal-actions">
     <button data-dialog-cancel type="button" className="btn btn-outline" disabled={busy} onClick={close}>Cancel</button>
-    <button className="btn btn-primary" disabled={busy||loading||!data?.canReset||confirm.trim().toLowerCase()!==email.toLowerCase()||reason.trim().length<10||!/^\d{6}$/.test(code)}>{busy?'Resetting…':'Reset authenticator'}</button>
+    <button className="btn btn-primary" disabled={busy||loading||!data?.canReset||confirm.trim().toLowerCase()!==email.toLowerCase()||reason.trim().length<5||!/^\d{6}$/.test(code)}>{busy?'Resetting…':'Reset authenticator'}</button>
    </footer>
   </form>
  </WorkspaceDialog>{leave.prompt}</>;

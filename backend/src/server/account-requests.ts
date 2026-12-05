@@ -15,7 +15,7 @@ const s=schema,OPEN=['pending','in_review','waiting_owner'];
 const text=z.string().trim().max(2000).refine(v=>!/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(v),'Use plain text.');
 export const NewDeletionRequest=z.object({requestId:z.uuid(),reason:text.default(''),email:z.email(),acknowledged:z.literal(true)}).strict();
 export const WithdrawDeletion=z.object({requestId:z.uuid(),version:z.number().int().positive(),action:z.literal('withdraw')}).strict();
-export const ReviewDeletion=z.object({requestId:z.uuid(),version:z.number().int().positive(),action:z.enum(['in_review','waiting_owner','closed']),message:text.refine(v=>v.length>=10,'Write a response of at least 10 characters.')}).strict();
+export const ReviewDeletion=z.object({requestId:z.uuid(),version:z.number().int().positive(),action:z.enum(['in_review','waiting_owner','closed']),message:text.refine(v=>v.length>=5,'Write a response of at least 5 characters.')}).strict();
 export const RequestQuery=z.object({state:z.enum(['open','all','pending','in_review','waiting_owner','closed','withdrawn']).default('open'),page:z.coerce.number().int().positive().max(100000).default(1)}).strict();
 /** Same legacy/modern rank union as targetUser, used for task counts and queue pagination. */
 export function manageableRequestUsers(actor:AuthUser,column:SQL){return sql`${column}<>${actor.id}::uuid and greatest(coalesce((select max(r.rank) from platform_role_grants g join platform_roles r on r.id=g.role_id where g.user_id=${column}),0),coalesce((select max(case ur.role::text ${sql.join(Object.entries(RANK).map(([r,n])=>sql`when ${r} then ${n}::int`),sql` `)} else 0 end) from user_roles ur where ur.user_id=${column}),0))<${actor.rank}`;}

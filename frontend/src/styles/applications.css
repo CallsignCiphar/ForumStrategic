@@ -126,3 +126,5 @@
 .application-decision-dialog .application-decision-choice{align-items:center;min-height:48px;gap:12px;padding-block:8px}.application-decision-choice>span{min-width:0;overflow-wrap:anywhere}.application-decision-choice>input{width:20px;height:20px;margin:0}
 
 .application-info-response>.auth-form>.application-update-note{margin:0}
+
+.role-application-inline h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}

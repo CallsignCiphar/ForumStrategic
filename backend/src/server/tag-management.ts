@@ -12,7 +12,7 @@ import type {AuthUser} from './session';
 type Tx=Parameters<Parameters<typeof db.transaction>[0]>[0];
 const view=({id,name,version,contentCount,publishedCount}:TagUsage)=>({id,name,version,contentCount,publishedCount});
 const find=(items:TagUsage[],id:string)=>{const row=items.find(i=>i.id===z.uuid().parse(id));if(!row)throw notFound('Tag not found.');return row;};
-export async function tagsAdmin(p:URLSearchParams,exportAll=false){const t=await tagSnapshot(),all=await tagUsage(t),q=(p.get('q')||'').slice(0,80).toLowerCase(),sort=p.get('sort')==='name'?'name':'usage';const items=all.filter(i=>i.name.toLowerCase().includes(q)&&(p.get('usage')!=='unused'||i.contentCount===0)).sort((a,b)=>(sort==='usage'?b.contentCount-a.contentCount:0)||a.name.localeCompare(b.name)||a.id.localeCompare(b.id)),pageSize=exportAll?(LIST_EXPORT_ROW_LIMIT+1):TablePageSize.parse(p.get('pageSize')??undefined),pageCount=Math.max(1,Math.ceil(items.length/pageSize)),page=Math.min(pageCount,Math.max(1,Math.floor(Number(p.get('page')))||1));return{items:items.slice((page-1)*pageSize,page*pageSize).map(view),total:items.length,page,pageSize,pageCount};}
+export async function tagsAdmin(p:URLSearchParams,exportAll=false){const t=await tagSnapshot(),all=await tagUsage(t),q=(p.get('q')||'').slice(0,80).toLowerCase(),sort=['name','newest'].includes(p.get('sort')||'')?p.get('sort'):'usage',usage=p.get('usage'),made=(i:TagUsage)=>i.createdAt?.getTime()||0;const items=all.filter(i=>i.name.toLowerCase().includes(q)&&(usage!=='unused'||i.contentCount===0)&&(usage!=='used'||i.contentCount>0)).sort((a,b)=>(sort==='usage'?b.contentCount-a.contentCount:sort==='newest'?made(b)-made(a):0)||a.name.localeCompare(b.name)||a.id.localeCompare(b.id)),pageSize=exportAll?(LIST_EXPORT_ROW_LIMIT+1):TablePageSize.parse(p.get('pageSize')??undefined),pageCount=Math.max(1,Math.ceil(items.length/pageSize)),page=Math.min(pageCount,Math.max(1,Math.floor(Number(p.get('page')))||1));return{items:items.slice((page-1)*pageSize,page*pageSize).map(i=>({...view(i),slug:i.key.replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,''),createdAt:i.createdAt?.toISOString()||null})),total:items.length,page,pageSize,pageCount};}
 async function materialize(tx:Tx,tag:TagUsage,actor:string){if(tag.stored)return;await tx.insert(schema.taxonomyTags).values({id:tag.id,key:tag.key,name:tag.name,createdBy:actor,updatedBy:actor});await tx.insert(schema.taxonomyTagAliases).values({key:tag.key,tagId:tag.id});}
 async function invalidate(){const {bustLive}=await import('@/lib/live');bustLive();await revalidateSite(['taxonomy','topics','articles','home','research','featured','coverage']);}
 export const CreateTag=z.object({name:z.string().trim().min(1).max(40).refine(value=>!/[\u0000-\u001f\u007f]/.test(value),'Use a single line of plain text.')}).strict();
@@ -21,7 +21,7 @@ export async function createTag(req:Request,user:AuthUser,input:z.infer<typeof C
  await db.transaction(async tx=>{
   const actor=await lockRoleManagement(tx,user,'taxonomy.manage'),snapshot=await tagSnapshot(tx),usage=await tagUsage(snapshot,tx);
   if(snapshot.byKey.has(key)||usage.some(tag=>tag.key===key))throw conflict('That tag already exists or its name is reserved.','name');
-  await materialize(tx,{id,key,name,stored:false,version:1,contentCount:0,publishedCount:0},actor.id);
+  await materialize(tx,{id,key,name,stored:false,version:1,contentCount:0,publishedCount:0,createdAt:null},actor.id);
   await audit(req,actor,'taxonomy.tag_created',{type:'tag',id},null,{name},tx);
  });
  await invalidate();

@@ -1,3 +1,4 @@
+import {newsroomBody,newsroomBodyImages} from './newsroom-body';
 import {NEWSROOM_TYPES} from '../../../shared/newsroom-types';
 import {newsroomSelections,newsroomBounds} from '../../../shared/newsroom-filters';
 import { and, asc, desc, eq, gt, gte, lt, isNotNull, ilike, inArray, isNull, lte, or, sql } from "drizzle-orm";
@@ -9,7 +10,7 @@ import { mediaLookup } from "@/server/media";
 import { bad } from "./http";
 import { audit } from "./audit";
 import {newsroomSummary,publicNewsroomSummary} from "./newsroom-summary";
-import {publishNewsroomImage} from "./newsroom-media";
+import {publishNewsroomImage,publishNewsroomBodyImages} from './newsroom-media';
 import { revalidateSite } from "./revalidate";
 
 export const NewsroomInput = z.object({
@@ -19,6 +20,7 @@ export const NewsroomInput = z.object({
   summary: z.string().trim().max(10000).default(""),
   summaryDoc:z.unknown().nullable().default(null),
   body: z.string().trim().max(12000, "Use 12,000 characters or fewer for the body.").nullable().optional(),
+  bodyDoc:z.unknown().nullable().optional(),
   pinned:z.boolean().optional(),
   breaking:z.boolean().optional(),
   replacePin:z.object({id:z.uuid(),version:z.number().int().positive()}).nullable().optional(),
@@ -35,7 +37,7 @@ export const NewsroomInput = z.object({
 });
 
 export async function validateNewsroom(input: z.infer<typeof NewsroomInput>, publishedAt?:Date|null, executor:Pick<typeof db,"select">=db) {
-  const summary=newsroomSummary(input.summary,input.summaryDoc);
+  const summary=newsroomSummary(input.summary,input.summaryDoc),formatted=input.bodyDoc?newsroomBody(input.bodyDoc):null;
   const taxonomy=await taxonomySnapshot(executor),chosen=input.topicSlug?taxonomy.resolve("/topics/"+input.topicSlug):null;
   if(input.topicSlug&&(!chosen||!taxonomy.enabled(chosen)))throw bad("Choose an active topic.","topicSlug");
   const publish = input.status === "published" || input.status === "scheduled";
@@ -55,7 +57,8 @@ export async function validateNewsroom(input: z.infer<typeof NewsroomInput>, pub
   if (input.breakingUntil && (input.breaking === undefined && new Date(input.breakingUntil).getTime() <= breakingStart || new Date(input.breakingUntil).getTime() > breakingStart + 6 * 3600000 + 1000)) throw bad("Breaking labels may last up to six hours after publication.", "breakingUntil");
   if (input.pinnedUntil && new Date(input.pinnedUntil).getTime() <= start) throw bad("Pin expiry must be after publication.", "pinnedUntil");
   return {
-    ...input, ...summary,
+    ...input, ...summary, ...formatted,
+    bodyDoc:formatted?formatted.bodyDoc:undefined,
     scheduledAt: input.scheduledAt ? new Date(input.scheduledAt) : null,
     expiresAt: input.expiresAt ? new Date(input.expiresAt) : null,
     pinnedUntil: input.pinnedUntil ? new Date(input.pinnedUntil) : null,
@@ -148,7 +151,7 @@ export async function publishNewsroomDue(){
   let total=0;
   for(const post of due){
    if(post.createdBy){const [author]=await tx.select({status:schema.users.status}).from(schema.users).where(eq(schema.users.id,post.createdBy));if(author?.status==="banned")continue;}
-   await publishNewsroomImage(tx,post.imageId);
+   await publishNewsroomImage(tx,post.imageId);await publishNewsroomBodyImages(tx,newsroomBodyImages(post.bodyDoc));
    await tx.update(schema.newsroomPosts).set({status:"published",publishedAt:post.publishedAt||post.scheduledAt,version:post.version+1,updatedAt:now}).where(eq(schema.newsroomPosts.id,post.id));
    await audit(new Request("http://scheduler.internal/newsroom"),null,"newsroom.published",{type:"newsroom",id:post.id},{status:"scheduled"},{status:"published",publishedAt:post.publishedAt||post.scheduledAt},tx);total++;
   }

@@ -102,8 +102,8 @@ export type ArticleSummary = {
  * Clients that don't know a block type should skip it.
  */
 export type Block =
-  | { type: "paragraph"; html: string; text: string }
-  | { type: "heading"; level: 2 | 3 | 4; text: string; html?:string }
+  | { type: "paragraph"; html: string; text: string; align?: "center" | "right" | "justify" }
+  | { type: "heading"; level: 2 | 3 | 4; text: string; html?:string; align?: "center" | "right" | "justify" }
   | { type: "list"; ordered: boolean; items: { html: string; text: string }[] }
   | { type: "quote"; html: string; text: string }
   | { type: "pullquote"; html:string; text:string; attribution:string }
@@ -201,7 +201,7 @@ export type NewsletterResponse =
 export type ApiError = { error: { code: string; message: string; field?: string } };
 
 /** Short updates are a separate publication stream, never retimed archive articles. */
-export type NewsroomPost = { type?:"Update"|"Press release"|"Event"|"Announcement";id: string; slug: string; headline: string; summary: string; body?: string | null; publishedAt: string; updatedAt: string; breaking: boolean; pinned: boolean; location: string | null; locationDetails: {id:string;name:string;countryName:string;countryCode:string;region:string}|null; topic: { slug: string; name: string } | null; sourceUrl: string | null; sourceLabel: string | null; image: Image | null };
+export type NewsroomPost = { type?:"Update"|"Press release"|"Event"|"Announcement";id: string; slug: string; headline: string; summary: string; body?: string | null; bodyBlocks?: Block[] | null; publishedAt: string; updatedAt: string; breaking: boolean; pinned: boolean; location: string | null; locationDetails: {id:string;name:string;countryName:string;countryCode:string;region:string}|null; topic: { slug: string; name: string } | null; sourceUrl: string | null; sourceLabel: string | null; image: Image | null };
 
 export type NewsroomFeed = Paginated<NewsroomPost> & {lastUpdated:string|null;regions:{region:string;count:number}[];asOf:string};
 
@@ -241,7 +241,7 @@ export type TaxonomyAdmin = { items:(TaxonomyCategory & {contentCount:number;pub
 export type TaxonomyResolution = { state:"available"|"redirect"|"gone"|"unknown";path?:string;category?:TaxonomyCategory;topic?:Topic;publishedCount?:number };
 
 export type TaxonomyTag={id:string;name:string;version:number;contentCount:number;publishedCount:number};
-export type TaxonomyTags={items:TaxonomyTag[];total:number;page:number;pageSize:number;pageCount:number};
+export type TaxonomyTags={items:(TaxonomyTag&{slug:string;createdAt:string|null})[];total:number;page:number;pageSize:number;pageCount:number};
 export type TaxonomyTagPlan={source:TaxonomyTag;target:TaxonomyTag|null;token:string};
 export type TaxonomyBulkTagPlan={sources:TaxonomyTag[];target:TaxonomyTag;token:string};
 
@@ -256,13 +256,13 @@ export type SearchOverlay={query:string;total:number;publicationTotal:number;gro
 /** Card verification intentionally contains no holder identity, private reason or scan data. */
 export type CardVerification={state:"active";cardId:string;designation:string;verifiedAt:string}|{state:"inactive";cardId:string;verifiedAt:string}|{state:"unknown"};
 export type IdCard={id:string;cardId:string;designation:string;active:boolean;version:number;verificationUrl:string;scanCount:number;firstScannedAt:string|null;lastScannedAt:string|null;createdBy:string|null;createdAt:string;updatedAt:string;editable:boolean};
-export type IdCards={items:IdCard[];total:number;page:number;pageCount:number;pageSize:number;geoIp:{configured:boolean;available:boolean}};
+export type IdCards={items:IdCard[];counts:{all:number;active:number;inactive:number};total:number;page:number;pageCount:number;pageSize:number;geoIp:{configured:boolean;available:boolean}};
 
 export type InboxSource="contact"|"corrections"|"advertise"|"copyright";
 export type InboxStatus="new"|"open"|"replied"|"closed"|"spam";
 export type FormOptions={placements:{key:string;name:string;location:string;desktop:string;mobile:string}[];reasons:string[]};
 export type InboxListItem={preview?:string;ip:string|null;country:string|null;region:string|null;city:string|null;id:string;code:string;source:InboxSource;pageUrl:string;name:string;email:string;subject:string;status:InboxStatus;assignedTo:string|null;assignedName:string|null;createdAt:string;updatedAt:string;version:number};
-export type InboxList={items:InboxListItem[];total:number;page:number;pageCount:number;counts:{source:InboxSource;total:number;unread:number}[]};
+export type InboxList={items:InboxListItem[];total:number;page:number;pageCount:number;replyFrom:string|null;counts:{source:InboxSource;total:number;unread:number}[]};
 export type InboxEntry={id:string;kind:"note"|"reply"|"status"|"assignment"|"unblock";body:string;actorName:string;createdAt:string;fromAddress:string|null;delivery:string|null};
 export type InboxDetail=InboxListItem&{fields:Record<string,unknown>;placementLabels:Record<string,string>;canViewIp:boolean;privacyVersion:string;termsVersion:string|null;acknowledgement:string;blocked:string[];linkedItem:{title:string;url:string;manageUrl:string|null}|null;replyFrom:string|null;replyAvailable:boolean;attachment:{name:string;mime:string;bytes:number;status:string;error:string|null;url:string|null}|null;entries:InboxEntry[];nextBefore:string|null};
 export type CorrectionsLog={items:{id:string;title:string;url:string;at:string;kind:string;text:string}[];total:number;page:number;pageCount:number};
@@ -275,7 +275,7 @@ export type AdSlide={id:string;desktopId:string;mobileId:string|null;alt:string;
 export type AdPlacement={topicScope?:'all'|'selected';topicSlugs?:string[];subtopicPaths?:string[];id:string;slotKey:string;startsAt:string;endsAt:string;rotationSeconds?:number;slides:AdSlide[]};
 export type AdCampaignFields={number:string;brand:string;name:string;notes:string;contactName:string;contactEmail:string;enquiryId:string|null;impressionGoal?:number|null;placements:AdPlacement[]};
 export type AdCampaign=AdCampaignFields&{id:string;deletedAt?:string|null;deletedFromState?:string|null;state:'draft'|'active'|'paused'|'archived'|'deleted';status:'draft'|'scheduled'|'live'|'paused'|'ended'|'archived'|'deleted';version:number;createdAt:string;updatedAt:string};
-export type AdCampaignList={items:(Pick<AdCampaign,'id'|'number'|'brand'|'name'|'status'|'version'|'createdAt'>&{placements:number;startsAt:string|null;endsAt:string|null;impressions:number;clicks:number;ctr:number})[];total:number;page:number;pageCount:number};
+export type AdCampaignList={items:(Pick<AdCampaign,'id'|'number'|'brand'|'name'|'status'|'version'|'createdAt'>&{placements:number;slots:string[];startsAt:string|null;endsAt:string|null;impressions:number;clicks:number;ctr:number})[];total:number;page:number;pageCount:number;pageSize:number;summary:{active:number;impressions30d:number;clicks30d:number;impressionsPrevious30d:number;clicksPrevious30d:number;slotsBookedPercent:number}};
 export type AdBooking={topicScope?:'all'|'selected';topicSlugs?:string[];subtopicPaths?:string[];targetSummary?:string;id:string;campaignId:string;slotKey:string;startsAt:string;endsAt:string;number:string;name:string;state:string};
 export type AdCalendar={slots:AdvertisingSlot[];bookings:AdBooking[];timeZone:string;from:string;to:string};
 export type AdAvailability={bookings:AdBooking[];truncated:boolean};
@@ -349,7 +349,7 @@ export type PortalReviewSummary={
 };
 
 /** Reviewer-owned list projection. Author identities, manuscript bodies and private notes are excluded. */
-export type ReviewListingRow={id:string;status:string;round:number;version:number;createdAt:string;acceptedAt:string|null;dueAt:string|null;submittedAt:string|null;recommendation:string|null;availability:{state:string;canOpen:boolean;canRespond:boolean;reason:string|null};submission:{id:string;code:string;title:string;type:string;abstract:string;areaTopic:string}};
+export type ReviewListingRow={id:string;roleLabel:string|null;status:string;round:number;version:number;createdAt:string;acceptedAt:string|null;dueAt:string|null;submittedAt:string|null;recommendation:string|null;availability:{state:string;canOpen:boolean;canRespond:boolean;reason:string|null};submission:{id:string;code:string;title:string;type:string;abstract:string;areaTopic:string}};
 export type ReviewListing={reviews:ReviewListingRow[];total:number;page:number;pageSize:number;pageCount:number;counts:Record<string,number>;filters:{q:string;topic:string;due:string;status:string};topics:string[];timezone:'Asia/Karachi'};
 
 /** Compact, fresh navigation projection; avoids downloading the entire catalogue per page. */

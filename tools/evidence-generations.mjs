@@ -14,7 +14,8 @@ export const RETIRED_SOURCES={
  'frontend/src/components/auth/EmailChangeForm.tsx':['frontend/src/components/workspace/UserEmailChange.tsx'],
  'frontend/src/app/maintenance/maintenance.css':['frontend/src/components/FailureCard.tsx','frontend/src/app/maintenance/page.tsx'],
  'frontend/src/components/info/InstitutionalPages.tsx':['frontend/src/components/info/InfoPage.tsx','frontend/src/components/info/AboutPage.tsx','frontend/src/components/info/GuidancePage.tsx','frontend/src/components/info/PeerReviewPage.tsx'],
- 'frontend/src/components/info/institutional.css':['frontend/src/components/info/about-page.css']
+ 'frontend/src/components/info/institutional.css':['frontend/src/components/info/about-page.css'],
+ 'frontend/src/styles/inbox.css':['frontend/src/components/workspace/InboxWorkspace.tsx','frontend/src/components/workspace/Inbox.tsx']
 };
 export const RUNTIME_ROOTS=['backend/src','backend/contracts/src','frontend/src','portal/src','cms/src','shared','packages'];
 export async function runtimeSourceFiles(root){

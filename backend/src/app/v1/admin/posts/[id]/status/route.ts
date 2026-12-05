@@ -19,7 +19,7 @@ export const POST = api<{ id: string }>(async (req, { params }) => {
  if(post.status==="removed_ban")throw conflict("Permanently removed items are read-only.");
  if(status==='deleted'||post.status==='deleted'){
   if(!version)throw bad('Reload this record before deleting or restoring.','version');
-  if(!note||note.length<10)throw bad('Give a reason of at least 10 characters.','note');
+  if(!note||note.length<5)throw bad('Give a reason of at least 5 characters.','note');
   if(post.status==='deleted'&&status!=='deleted'&&status!==post.deletedFromStatus)throw conflict('Restore the previous state from the content recovery screen.');
   return ok({post:await manageContentDeletion(req,actor,'publication',id,{action:status==='deleted'?'delete':'restore',version,reason:note})});
  }

@@ -1,25 +1,26 @@
 "use client";
-import {formatPakistanDateTime} from '@/lib/format';
-import {TableSelection,TableRowSelect,TableSelectAll} from "@/components/workspace/TableSelection";
-import {TableViewControls} from './TableViewControls';
-import {TableFilters,TableViewFields} from './TableFilters';
+import {formatPakistanDateTime,formatShortDate} from '@/lib/format';
 import {useEffect,useRef,useState} from "react";
 import {useRouter,useSearchParams} from "next/navigation";
-import Link from "next/link";
-import {BadgeCheck,Copy,Download,LockKeyhole,Pencil,Plus,Power,RefreshCw,RotateCcw} from "lucide-react";
+import clsx from "clsx";
+import {BadgeCheck,Copy,Download,ExternalLink,Pencil,Plus,Power,RotateCcw} from "lucide-react";
 import type {IdCard,IdCards} from "@psf/contracts";
 import {AccountError,accountApi} from "@/lib/auth-client";
 import {WorkspaceDialog} from "./WorkspaceDialog";
-import { PageHead, Status } from "./WorkspaceKit";
-import { btn } from "@/components/ui";
+import {Card,PageHead,Status} from "./WorkspaceKit";
+import {btn} from "@/components/ui";
+import {DataTable} from "@/components/proto/DataTable";
+import {ListFilters,type FilterChoice,type FilterSelect} from "@/components/proto/ListFilters";
+import {PillTabs} from "@/components/proto/PillTabs";
+import {Pagination} from "@/components/proto/Pagination";
+import {toast} from "@/components/proto/toast";
 
 type Filters={q:string;status:string;from:string;to:string;sort:string;pageSize:string};
 const time=(v:string|null)=>v?formatPakistanDateTime(v)+" PKT":"Never";
 export function IdCardsManager({initial,filters,canManage}:{initial:IdCards;filters:Filters;canManage:boolean}){
- const sp=useSearchParams(),viewQuery=sp.toString(),router=useRouter(),[data,setData]=useState(initial),[modal,setModal]=useState<{kind:"create"|"edit"|"status"|"share";card?:IdCard}|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState(""),[message,setMessage]=useState("");
+ const sp=useSearchParams(),viewQuery=sp.toString(),router=useRouter(),[data,setData]=useState(initial),[modal,setModal]=useState<{kind:"create"|"edit"|"status"|"share";card?:IdCard}|null>(null);
  const [selectedId,setSelectedId]=useState<string|null>(initial.items[0]?.id||null);const selectedCard=data.items.find(c=>c.id===selectedId)||data.items[0];
- const createButton=useRef<HTMLButtonElement>(null);
- const trigger=useRef<HTMLElement|null>(null),notice=useRef<HTMLParagraphElement>(null);
+ const createButton=useRef<HTMLButtonElement>(null),trigger=useRef<HTMLElement|null>(null);
  const createRequested=sp.get("issue")==="1"||sp.get("create")==="1";
  useEffect(()=>setData(initial),[initial]);
  useEffect(()=>{
@@ -31,46 +32,55 @@ export function IdCardsManager({initial,filters,canManage}:{initial:IdCards;filt
   url.searchParams.delete('issue');
   window.history.replaceState(null,'',url);
  },[canManage,createRequested]);
- useEffect(()=>{if(error||message)notice.current?.focus();},[error,message]);
  const query=new URLSearchParams({...filters,page:String(data.page)}).toString();
- async function refresh(){if(busy)return;setBusy(true);setError("");setMessage("");try{setData(await accountApi<IdCards>("/admin/id-cards?"+query));router.refresh();setMessage("Card list refreshed.");}catch(e){setError((e as Error).message);}finally{setBusy(false);}}
- function open(e:React.MouseEvent<HTMLButtonElement>,kind:NonNullable<typeof modal>["kind"],card?:IdCard){trigger.current=e.currentTarget;setError("");setMessage("");setModal({kind,card});}
+ function open(e:React.MouseEvent<HTMLElement>,kind:NonNullable<typeof modal>["kind"],card?:IdCard){trigger.current=e.currentTarget as HTMLElement;setModal({kind,card});}
  async function saved(card:IdCard,created=false){
-  setModal(created?{kind:"share",card}:null);setMessage(created?"Card created. Copy its verification link or download the QR code.":"Card updated.");
-  try{setData(await accountApi<IdCards>("/admin/id-cards?"+query));router.refresh();}catch{setError("The card was saved, but this list could not refresh. Refresh it before making another change.");}
+  setModal(created?{kind:"share",card}:null);setSelectedId(card.id);toast(created?"Card "+card.cardId+" created":card.active?"Card "+card.cardId+" saved":card.cardId+" deactivated");
+  try{setData(await accountApi<IdCards>("/admin/id-cards?"+query));router.refresh();}catch{toast("Saved, but the list could not refresh. Reload before making another change.");}
  }
- const pageLink=(page:number)=>{const q=new URLSearchParams(viewQuery);q.delete("create");q.delete("issue");q.set("page",String(page));q.set("pageSize",filters.pageSize);return "/admin/id-cards?"+q;};
+ const shown=new URLSearchParams(viewQuery);shown.delete("create");shown.delete("issue");
+ const tabs=(['all','active','inactive'] as const).map(status=>{const next=new URLSearchParams(shown);next.delete('page');if(status==='all')next.delete('status');else next.set('status',status);return {label:status[0].toUpperCase()+status.slice(1),href:'/admin/id-cards'+(next.size?'?'+next:''),active:status===filters.status,count:data.counts[status]};});
+ const selects:FilterSelect[]=[{key:'status',label:'Status',options:[{label:'Active',params:{status:'active'}},{label:'Inactive',params:{status:'inactive'}}]}];
+ const sorts:FilterChoice[]=[{label:'Newest',params:{}},{label:'Most scanned',params:{sort:'scans'}},{label:'Card ID',params:{sort:'card_id'}}];
+ const copy=async(card:IdCard)=>{try{const {card:latest}=await accountApi<{card:IdCard}>("/admin/id-cards/"+card.id);await navigator.clipboard.writeText(latest.verificationUrl);toast("Verification link for "+card.cardId+" copied");}catch{trigger.current=null;setModal({kind:"share",card});}};
+ const icon='size-9 grid place-items-center rounded-full border-0 bg-transparent cursor-pointer';
+ const rows=data.items.map(card=>({id:card.id,label:card.cardId,cells:{
+  no:<button type="button" aria-pressed={selectedCard?.id===card.id} title="Show card preview" onClick={()=>setSelectedId(card.id)} className={clsx('border-0 bg-transparent p-0 cursor-pointer font-mono text-[13px] font-semibold wrap-anywhere text-left',selectedCard?.id===card.id?'text-brand-700':'text-ink-900')}>{card.cardId}</button>,
+  d:<span className="font-medium wrap-anywhere">{card.designation}</span>,
+  c:<span className="text-ink-600 whitespace-nowrap">{formatShortDate(card.createdAt).replace(/\bSept\b/,'Sep')}</span>,
+  sc:<span className="tabular-nums">{card.scanCount.toLocaleString('en-GB')}<span className="md:hidden"> scans</span></span>,
+  s:<Status s={card.active?'Active':'Inactive'}/>,
+  a:<span className="inline-flex items-center gap-1">
+   <button type="button" className={clsx(icon,'text-ink-600 hover:bg-canvas')} aria-label={'Copy link for '+card.cardId} title="Copy verification link" onClick={()=>void copy(card)}><Copy className="size-4" aria-hidden/></button>
+   <button type="button" className={clsx(icon,'text-ink-600 hover:bg-canvas')} aria-label={'Download QR for '+card.cardId} title="Download QR code" onClick={e=>open(e,'share',card)}><Download className="size-4" aria-hidden/></button>
+   <a className={clsx(icon,'text-ink-600 hover:bg-canvas')} aria-label={'Open verification page for '+card.cardId} title="Open verification page (counts as a scan)" href={card.verificationUrl} target="_blank" rel="noopener noreferrer"><ExternalLink className="size-4" aria-hidden/></a>
+   {canManage&&<button type="button" className={clsx(icon,card.active?'text-danger-700 hover:bg-danger-50':'text-brand-700 hover:bg-mint-100')} aria-label={(card.active?'Deactivate ':'Reactivate ')+card.cardId} title={card.active?'Deactivate':'Reactivate'} onClick={e=>open(e,'status',card)}>{card.active?<Power className="size-4" aria-hidden/>:<RotateCcw className="size-4" aria-hidden/>}</button>}
+  </span>,
+ }}));
  return <>
  <PageHead title="ID cards" desc="Each card shows only its card ID and designation. Cards can be activated or deactivated, never deleted."
-  actions={<>
-   <button type="button" className={btn('secondary','md','rounded-full')} disabled={busy} onClick={()=>void refresh()}><RefreshCw className="size-4" aria-hidden/>{busy?'Refreshing…':'Refresh'}</button>
-   {canManage&&<button ref={createButton} type="button" className={btn('primary','md','rounded-full')} onClick={event=>open(event,'create')}><Plus className="size-4" aria-hidden/>Create card</button>}
-  </>}/>
- <nav className="mb-5 flex flex-wrap gap-2" aria-label="Card status">
-  {(['all','active','inactive'] as const).map(status=>{
-   const query=new URLSearchParams(viewQuery);query.delete('page');query.delete('create');query.delete('issue');
-   if (status==='all')query.delete('status');else query.set('status',status);
-   const active=status===filters.status;
-   return <Link key={status} href={'/admin/id-cards'+(query.size?'?'+query:'')} aria-current={active?'page':undefined}
-    className={btn(active?'primary':'secondary','md','rounded-full')}>{status[0].toUpperCase()+status.slice(1)}
-    {active&&<span className="rounded-full bg-white/15 px-2 text-[12px] tabular-nums">{data.total}</span>}
-   </Link>;
-  })}
- </nav>
- {(error||message)&&<p ref={notice} tabIndex={-1} role={error?"alert":"status"} className={error?"auth-error":"auth-success"}>{error||message}</p>}
- {!data.geoIp.available&&<p className="cards-operational-note">Country lookup is {data.geoIp.configured?"unavailable":"not configured"}. Scans are counted with country recorded as unknown.</p>}
- <TableFilters module="cards" query={viewQuery} quick={{search:"Search card ID or designation",limit:80,selects:[{name:"status",label:"Status",options:[["active","Active"],["inactive","Inactive"]]}],sorts:[["newest","Newest"],["oldest","Oldest"],["card_id","Card ID"],["designation","Designation"]]}}><form className="cards-filters auth-form" action="/admin/id-cards" method="get"><TableViewFields query={viewQuery}/><label>Search<input name="q" type="search" defaultValue={filters.q} maxLength={80} placeholder="Card ID or designation"/></label><label>Status<select name="status" defaultValue={filters.status}><option value="all">All statuses</option><option value="active">Active</option><option value="inactive">Inactive</option></select></label><label>Sort by<select name="sort" defaultValue={filters.sort}><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="card_id">Card ID</option><option value="designation">Designation</option></select></label><label>Created from<input name="from" type="date" defaultValue={filters.from}/></label><label>Created to<input name="to" type="date" defaultValue={filters.to} min={filters.from||undefined}/></label><button className="btn btn-outline">Apply filters</button><Link className="text-link" href="/admin/id-cards">Clear</Link></form></TableFilters>
- <div className="cards-layout"><div className="cards-catalogue"><TableViewControls module="cards" query={viewQuery}><TableSelection module="cards" query={viewQuery} records={data.items.map(c=>({key:c.id,label:c.cardId}))} total={data.total} >{data.items.length?<div className="workspace-table-wrap cards-table-wrap" role="region" aria-label="ID cards" tabIndex={0}><table className="workspace-table"><thead><tr><th scope="col" className="table-select-cell"><TableSelectAll/></th>{[['card','Card ID'],['designation','Designation'],['status','Status'],['scans','Scans'],['scanned','Last scanned'],['creator','Created by'],['created','Created'],['action','Actions']].map(([key,label])=><th key={key} scope="col" data-column={key}>{label}</th>)}</tr></thead><tbody>{data.items.map(card=><tr key={card.id} data-preview={selectedCard?.id===card.id||undefined}><td className="table-select-cell"><TableRowSelect recordKey={card.id} label={card.cardId}/></td><td data-column="card"><button type="button" className="card-preview-select" aria-pressed={selectedCard?.id===card.id} onClick={()=>setSelectedId(card.id)}>{card.cardId}</button></td><td data-column="designation" data-label="Designation">{card.designation}</td><td data-column="status" data-label="Status"><Status s={card.active?'Active':'Inactive'}/></td><td data-column="scans" data-label="Scans">{card.scanCount.toLocaleString()}</td><td data-column="scanned" data-label="Last scanned">{time(card.lastScannedAt)}</td><td data-column="creator" data-label="Created by">{card.createdBy||'Account no longer available'}</td><td data-column="created" data-label="Created">{time(card.createdAt)}</td><td data-column="action"><div className="id-card-controls">
-  <button type="button" className="id-card-control" aria-label={'URL and QR for '+card.cardId} title="Verification URL and QR" onClick={event=>open(event,'share',card)}><Copy size={16} aria-hidden/></button>
-  {canManage&&<>
-   <button type="button" className="id-card-control" disabled={!card.editable} aria-label={'Edit '+card.cardId} title={card.editable?'Edit card':'Locked after first scan'} onClick={event=>open(event,'edit',card)}>{card.editable?<Pencil size={16} aria-hidden/>:<LockKeyhole size={16} aria-hidden/>}</button>
-   <button type="button" className={'id-card-control '+(card.active?'text-danger-700 hover:bg-danger-50':'text-brand-700 hover:bg-mint-100')}
-    aria-label={(card.active?'Deactivate ':'Reactivate ')+card.cardId} title={card.active?'Deactivate card':'Reactivate card'} onClick={event=>open(event,'status',card)}>{card.active?<Power size={16} aria-hidden/>:<RotateCcw size={16} aria-hidden/>}</button>
-  </>}
-  {!card.editable&&<small>ID and designation locked after the first scan.</small>}
- </div></td></tr>)}</tbody></table></div>:<div className="workspace-panel workspace-empty"><h2>{data.total?"No cards on this page":filters.q||filters.status!=="all"||filters.from||filters.to?"No cards match these filters":"No ID cards yet"}</h2><p>{filters.q||filters.status!=="all"||filters.from||filters.to?"Adjust or clear the filters to find a card.":canManage?"Create a card to generate its verification link and QR code.":"Cards issued by authorised staff will appear here."}</p></div>}
- {data.pageCount>1&&<nav className="cards-pagination" aria-label="ID card pages">{data.page>1?<Link className="btn btn-outline" href={pageLink(data.page-1)}>Previous</Link>:<span/>}<span>Page {data.page} of {data.pageCount}</span>{data.page<data.pageCount?<Link className="btn btn-outline" href={pageLink(data.page+1)}>Next</Link>:<span/>}</nav>}
- </TableSelection></TableViewControls></div><aside className="workspace-panel cards-preview" aria-labelledby="cards-preview-title"><h2 id="cards-preview-title">Card preview</h2>{selectedCard?<><CardPreview card={selectedCard}/><p className="flex items-start gap-2"><BadgeCheck className="mt-0.5 size-4 shrink-0 text-brand-600" aria-hidden/>The QR links to card verification. This preview does not perform a scan.</p><button type="button" className="btn btn-outline" onClick={e=>open(e,"share",selectedCard)}><Download size={16} aria-hidden/>Verification link and QR</button></>:<div className="workspace-empty"><p>Issued cards will appear here. Choose a card to preview its printed details.</p></div>}</aside></div>{modal&&(modal.kind==="share"&&modal.card?<CardShare card={modal.card} trigger={trigger.current} onClose={()=>setModal(null)}/>:modal.kind==="status"&&modal.card?<CardStatus card={modal.card} trigger={trigger.current} onClose={()=>setModal(null)} onSaved={saved}/>:<CardEditor card={modal.card} trigger={trigger.current} onClose={()=>setModal(null)} onSaved={saved}/>)}
+  actions={canManage?<button ref={createButton} type="button" className={btn('primary','md','rounded-full')} onClick={event=>open(event,'create')}><Plus className="size-4" aria-hidden/>Create card</button>:undefined}/>
+ <div className="grid xl:grid-cols-[minmax(0,1fr)_380px] gap-5 items-start">
+  <div className="min-w-0">
+   <PillTabs items={tabs} label="Card status"/>
+   <div className="mt-4"><ListFilters search={{placeholder:'Search card ID or designation',maxLength:80}} selects={selects} sorts={sorts} count={data.total} noun="cards"/></div>
+   <DataTable noun="cards" rows={rows} mobile={{title:'no',meta:['d','s','sc'],end:'a'}}
+    empty={!data.counts.all&&!filters.q?<p className="m-0 p-10 text-center text-ink-500">{canManage?'No ID cards yet. Create a card to generate its verification link and QR code.':'Cards issued by authorised staff will appear here.'}</p>:undefined}
+    cols={[{key:'no',label:'Card ID'},{key:'d',label:'Designation'},{key:'c',label:'Created',className:'hidden lg:table-cell'},{key:'sc',label:'Scans',align:'right',className:'hidden lg:table-cell'},{key:'s',label:'Status'},{key:'a',label:'',className:'text-right whitespace-nowrap'}]}/>
+   <Pagination path="/admin/id-cards" query={shown.toString()} page={data.page} pageCount={data.pageCount} total={data.total} shown={data.items.length} pageSize={data.pageSize}/>
+  </div>
+  <Card title="Card preview" className="xl:sticky xl:top-24">
+   {selectedCard?<>
+    <CardPreview card={selectedCard}/>
+    <p className="mt-4 mb-0 text-[13.5px] text-ink-600 flex gap-2"><BadgeCheck className="size-4 text-brand-600 shrink-0 mt-0.5" aria-hidden/>The QR code opens a unique verification link that shows Verified with the card ID and designation, or Not valid if the card is inactive.</p>
+    <p className="mt-2 mb-0 text-[13px] text-ink-500">Last scanned: {time(selectedCard.lastScannedAt)} · Created by {selectedCard.createdBy||'an account no longer available'}</p>
+    <a className={btn('secondary','md','mt-4 w-full rounded-full')} href={selectedCard.verificationUrl} target="_blank" rel="noopener noreferrer" title="Opening the page counts as a scan"><ExternalLink className="size-4" aria-hidden/>Open verification page</a>
+    {canManage&&selectedCard.editable&&<button type="button" className={btn('secondary','md','mt-2 w-full rounded-full')} onClick={e=>open(e,'edit',selectedCard)}><Pencil className="size-4" aria-hidden/>Edit card</button>}
+    {canManage&&!selectedCard.editable&&<p className="mt-2 mb-0 text-[13px] text-ink-500">Card ID and designation are locked after the first scan.</p>}
+   </>:<p className="m-0 text-ink-500">Issued cards appear here. Choose a card to preview its printed details.</p>}
+  </Card>
+ </div>
+ {modal&&(modal.kind==="share"&&modal.card?<CardShare card={modal.card} trigger={trigger.current} onClose={()=>setModal(null)}/>:modal.kind==="status"&&modal.card?<CardStatus card={modal.card} trigger={trigger.current} onClose={()=>setModal(null)} onSaved={saved}/>:<CardEditor card={modal.card} trigger={trigger.current} onClose={()=>setModal(null)} onSaved={saved}/>)}
  </>;
 }
 function CardEditor({card,trigger,onClose,onSaved}:{card?:IdCard;trigger:HTMLElement|null;onClose:()=>void;onSaved:(c:IdCard,created?:boolean)=>Promise<void>}){
@@ -88,7 +98,7 @@ function CardStatus({card,trigger,onClose,onSaved}:{card:IdCard;trigger:HTMLElem
  const [reason,setReason]=useState(""),[busy,setBusy]=useState(false),[error,setError]=useState(""),[stale,setStale]=useState(false);const notice=useRef<HTMLParagraphElement>(null),completed=useRef(false);
  useEffect(()=>{if(error)notice.current?.focus();},[error]);
  async function submit(e:React.FormEvent){e.preventDefault();if(busy||stale)return;setBusy(true);setError("");try{const result=await accountApi<{card:IdCard}>("/admin/id-cards/"+card.id+"/status","POST",{active:!card.active,version:card.version,reason});completed.current=true;await onSaved(result.card);}catch(e){setError((e as Error).message);if(e instanceof AccountError&&e.code==="conflict")setStale(true);}finally{setBusy(false);}}
- return <WorkspaceDialog title={(card.active?"Deactivate ":"Reactivate ")+card.cardId} trigger={trigger} restoreFocus={()=>!completed.current} onClose={()=>{if(!busy)onClose();}}><form className="workspace-modal-form" method="post" onSubmit={submit}><div className="workspace-modal-body auth-form"><p>{card.active?"Its verification page will immediately show Not valid and hide the designation. The card, link and scan history are retained.":"Its existing verification link will show Verified and display the card’s designation again."}</p>{error&&<p ref={notice} role="alert" tabIndex={-1} className="auth-error">{error}</p>}{stale&&<p>Close this dialog, refresh the card list and review its current status.</p>}<div className="auth-field"><label htmlFor="card-status-reason">Reason (optional)</label><textarea id="card-status-reason" aria-describedby="card-status-help" rows={3} maxLength={500} value={reason} disabled={busy||stale} onChange={e=>setReason(e.target.value)}/><small id="card-status-help">Saved to the staff audit log. Never shown on the verification page.</small></div></div><footer className="workspace-modal-actions"><div className="btn-row"><button data-dialog-cancel type="button" className="btn btn-outline" disabled={busy} onClick={onClose}>Cancel</button><button className="btn btn-primary" disabled={busy||stale}>{busy?"Saving…":card.active?"Deactivate card":"Reactivate card"}</button></div></footer></form></WorkspaceDialog>;
+ return <WorkspaceDialog className="confirmation-dialog" title={(card.active?"Deactivate card ":"Reactivate card ")+card.cardId+"?"} trigger={trigger} restoreFocus={()=>!completed.current} onClose={()=>{if(!busy)onClose();}}><form className="workspace-modal-form" method="post" onSubmit={submit}><div className="workspace-modal-body auth-form"><p>{card.active?"The verification page will show Not valid for this card. You can reactivate it later.":"The verification page will show Verified again."}</p>{error&&<p ref={notice} role="alert" tabIndex={-1} className="auth-error">{error}</p>}{stale&&<p>Close this dialog, refresh the card list and review its current status.</p>}<div className="auth-field"><label htmlFor="card-status-reason">Reason</label><textarea id="card-status-reason" aria-describedby="card-status-help" rows={3} maxLength={500} value={reason} disabled={busy||stale} onChange={e=>setReason(e.target.value)}/><small id="card-status-help">Optional. Kept in the activity log.</small></div></div><footer className="workspace-modal-actions"><div className="btn-row"><button data-dialog-cancel type="button" className="btn btn-outline" disabled={busy} onClick={onClose}>Cancel</button><button className={card.active?"btn btn-danger":"btn btn-primary"} disabled={busy||stale}>{busy?"Saving…":card.active?"Deactivate":"Reactivate"}</button></div></footer></form></WorkspaceDialog>;
 }
 function CardShare({card,trigger,onClose}:{card:IdCard;trigger:HTMLElement|null;onClose:()=>void}){
  const [error,setError]=useState(""),[message,setMessage]=useState(""),[copying,setCopying]=useState(false),[attempt,setAttempt]=useState(0),[files,setFiles]=useState<{png:string;svg:string;name:string}|null>(null),[failed,setFailed]=useState(false);

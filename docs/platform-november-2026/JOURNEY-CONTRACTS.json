@@ -4052,7 +4052,7 @@
       "frontend/src/lib/list-format.ts",
       "packages/editor/src/Toolbar.tsx"
     ],
-    "sourceDigest": "a951a4736a4d93a3a612183e310f6ab03ee849fcdd29f418f9718ed3fb2189ff",
-    "reviewedDigest": "06fa8ee3b6a553394d045b25d28adde93a22f7eed016312f5244c99b706570b2"
+    "sourceDigest": "6934ecceda30523f9bf3e7e9c7ec7b6a8222d74d6f21f80e518324656469e393",
+    "reviewedDigest": "c980e288d713f4ab9c0c3b2411b3cf638c52e5ac30bc5610590d6adfb8e7f3ee"
   }
 }

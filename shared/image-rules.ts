@@ -23,6 +23,7 @@ export const IMAGE_RULES = {
   gallery: {label:'Gallery image',formats:raster,maxBytes:8*mb,minimum:{width:800,height:1},recommended:{width:1600},outputMax:2560},
   share: {label:'Share image',formats:['jpeg','png'],maxBytes:mb,minimum:{width:1200,height:630},recommended:{width:1200,height:630},ratio:[1200,630],outputMax:1200},
   'report-cover': {label:'Report portrait cover',formats:['jpeg','png'],maxBytes:5*mb,minimum:{width:620,height:877},recommended:{width:1240,height:1754},ratio:[620,877],outputMax:2560},
+  'fact-check': {label:'Fact check image',formats:raster,maxBytes:20*mb,minimum:{width:1,height:1},recommended:{width:1600,height:1200},outputMax:2560},
   newsroom: {label:'Newsroom thumbnail',formats:raster,maxBytes:5*mb,minimum:{width:640,height:360},recommended:{width:800,height:450},ratio:[16,9],outputMax:2560},
   'topic-hero': {label:'Topic or category hero',formats:raster,maxBytes:8*mb,minimum:{width:2400,height:1000},recommended:{width:2400,height:1000},ratio:[12,5],outputMax:2560},
   'topic-icon': {label:'Topic or subtopic icon',formats:['svg','png'],maxBytes:200*1024,minimum:{width:48,height:48},recommended:{width:96,height:96},ratio:[1,1],outputMax:96,vector:true},

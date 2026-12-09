@@ -57,6 +57,8 @@ export const PLATFORM_PERMISSIONS = [
   "newsroom.manage",
   "newsroom.deactivate",
   "newsroom.hard_delete",
+  "factchecks.manage",
+  "factchecks.delete",
   "featured.manage",
   "taxonomy.manage",
   "globe.manage",

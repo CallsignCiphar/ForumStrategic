@@ -1107,7 +1107,7 @@ export const galleryPhotos=pgTable('gallery_photos',{
  status:text('status').notNull().default('draft'),active:boolean('active').notNull().default(true),version:integer('version').notNull().default(1),
  declarations:jsonb('declarations').$type<Record<string,string>>().notNull().default({}),submissionContext:jsonb('submission_context').$type<SecurityContext>(),
  submittedAt:ts('submitted_at'),decidedAt:ts('decided_at'),decidedBy:uuid('decided_by').references(()=>users.id,{onDelete:'set null'}),
- approvedVersion:integer('approved_version'),publishedAt:ts('published_at'),creditName:text('credit_name'),lastNote:text('last_note').notNull().default(''),
+ approvedVersion:integer('approved_version'),publishedAt:ts('published_at'),creditName:text('credit_name'),deskCredit:text('desk_credit'),lastNote:text('last_note').notNull().default(''),
  publishAttempts:integer('publish_attempts').notNull().default(0),nextPublishAt:now('next_publish_at'),lastError:text('last_error'),
  deactivatedAt:ts('deactivated_at'),deactivatedBy:uuid('deactivated_by').references(()=>users.id,{onDelete:'set null'}),
  deletedAt:ts('deleted_at'),deletedBy:uuid('deleted_by').references(()=>users.id,{onDelete:'set null'}),

@@ -715,6 +715,20 @@
       "when": 1796858038919,
       "tag": "0101_gallery_photo_20mb",
       "breakpoints": true
+    },
+    {
+      "idx": 102,
+      "version": "7",
+      "when": 1796859067837,
+      "tag": "0102_gallery_desk_credit",
+      "breakpoints": true
+    },
+    {
+      "idx": 103,
+      "version": "7",
+      "when": 1796859069264,
+      "tag": "0103_gallery_desk_permission",
+      "breakpoints": true
     }
   ]
 }

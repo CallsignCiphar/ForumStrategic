@@ -49,6 +49,7 @@ export const PLATFORM_PERMISSIONS = [
   "research.hard_delete",
   "research.see_identities",
   "gallery.submit",
+  "gallery.write_direct",
   "gallery.view_all",
   "gallery.edit_any",
   "gallery.deactivate",

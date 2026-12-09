@@ -14,6 +14,7 @@ export function AdminTools({user,onSearch}:{user:AccountUser;onSearch:(trigger:H
   { permission: 'newsroom.manage', label: 'Newsroom post', href: '/admin/newsroom?new=1', icon: Newspaper },
   { permission: 'articles.write_direct', label: 'Write article', href: '/admin/articles/write', icon: FilePlus2 },
   { permission: 'reports.write_direct', label: 'Write report', href: '/admin/reports/write', icon: FilePlus2 },
+  { permission: 'gallery.write_direct', label: 'Add photo', href: '/admin/gallery/write', icon: FilePlus2 },
   { permission: 'factchecks.manage', label: 'Fact check', href: '/admin/fact-checks/new', icon: ShieldCheck },
   { permission: 'ads.manage', view: 'ads.view', label: 'Campaign', href: '/admin/ads/campaigns/new', icon: Megaphone },
   { permission: 'cards.manage', view: 'cards.view', label: 'ID card', href: '/admin/id-cards?issue=1', icon: BadgeCheck },

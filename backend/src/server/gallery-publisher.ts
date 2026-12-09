@@ -27,14 +27,15 @@ export async function processGalleryPublications() {
         )).orderBy(schema.galleryPhotos.nextPublishAt).limit(1).for('update', { skipLocked: true });
         if (!photo) return false;
         failedPhoto = {id: photo.id, version: photo.version};
-        if (photo.approvedVersion !== photo.version || !photo.decidedBy || photo.decidedBy === photo.ownerId)
+        const desk = !!photo.deskCredit;
+        if (photo.approvedVersion !== photo.version || !photo.decidedBy || (!desk && photo.decidedBy === photo.ownerId) || (desk && photo.decidedBy !== photo.ownerId))
           throw conflict('The approval is no longer current.');
         const [approver] = await tx.select().from(schema.users).where(eq(schema.users.id, photo.decidedBy));
         const roles = await tx.select().from(schema.userRoles).where(eq(schema.userRoles.userId, photo.decidedBy));
         const access = approver ? await accessFor(approver.id, ['reader', ...roles.map(row => row.role)] as Role[], tx) : null;
         if (!approver || !accountIsAvailable(approver) || !approver.mfaEnabled || approver.mfaResetRequired ||
-          approver.mfaRecoveryReceiptHash || !access?.permissions.has('gallery.decide') ||
-          !access.permissions.has('gallery.publish')) throw conflict('The approving editor must review this photograph again.');
+          approver.mfaRecoveryReceiptHash || !access?.permissions.has(desk ? 'gallery.write_direct' : 'gallery.decide') ||
+          (!desk && !access.permissions.has('gallery.publish'))) throw conflict('The approving editor must review this photograph again.');
         const [owner] = await tx.select().from(schema.users).where(eq(schema.users.id, photo.ownerId));
         if (!owner || !accountIsAvailable(owner)) throw conflict('The photographer is not currently active.');
         validateGalleryReady(photo); await galleryCategory(photo.categoryId, tx);
@@ -42,7 +43,7 @@ export async function processGalleryPublications() {
           eq(schema.galleryFiles.photoId, photo.id), eq(schema.galleryFiles.variant, 'original')));
         if (!original || original.sha256 !== photo.sha256) throw conflict('The approved original has changed.');
         const [profile] = await tx.select().from(schema.profiles).where(eq(schema.profiles.userId, photo.ownerId));
-        const credit = profile?.displayName || owner.name;
+        const credit = photo.deskCredit || profile?.displayName || owner.name;
         const outputs = await galleryVariants(await readGalleryBytes(original), credit);
         const previous = await tx.select().from(schema.galleryFiles).where(and(
           eq(schema.galleryFiles.photoId, photo.id), sql`${schema.galleryFiles.variant}<>'original'`));

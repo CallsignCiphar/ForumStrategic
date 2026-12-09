@@ -54,7 +54,7 @@ export async function publicGalleryPhotos(photos:GalleryPhoto[],reader:GalleryRe
   const display=file('display_2048','jpeg');if(!category||!owner||!display)throw notFound();
   const name=photo.creditName||owner.displayName||owner.name;
   return {slug:photo.slug,title:photo.title,caption:photo.caption,location:photo.location,takenOn:photo.takenOn,tags:photo.tags,alt:photo.alt,metaTitle:photo.metaTitle,metaDescription:photo.metaDescription,
-   category:{name:category.name,slug:category.slug},photographer:{slug:owner.slug,name,initials:name.split(/\s+/).map(value=>[...value][0]).slice(0,2).join('')},width:display.width,height:display.height,originalWidth:photo.width,originalHeight:photo.height,
+   category:{name:category.name,slug:category.slug},photographer:{slug:photo.deskCredit?null:owner.slug,name,initials:name.split(/\s+/).map(value=>[...value][0]).slice(0,2).join('')},width:display.width,height:display.height,originalWidth:photo.width,originalHeight:photo.height,
    images:{display:url('display_2048','jpeg')!,displayWebp:url('display_2048','webp'),thumb400:url('thumb_400','webp'),thumb800:url('thumb_800','webp'),thumb1200:url('thumb_1200','webp')},views:photo.views,downloads:photo.downloads,publishedAt:photo.publishedAt!.toISOString(),allowDownload:photo.allowDownload&&setting.value.allowDownloads,camera:photo.camera};
  });
 }

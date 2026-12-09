@@ -1,13 +1,13 @@
 import sharp from 'sharp';
 import {z} from 'zod';
-import {IMAGE_RULES,type ImageKind,type ImageRule,type ImageEdits} from '../../../shared/image-rules';
+import {IMAGE_RULES,effectiveMinimum,ratioIsEnforced,type ImageKind,type ImageRule,type ImageEdits} from '../../../shared/image-rules';
 import {bad,HttpError} from './http';
 import {scanDocument,ScanUnavailable} from './file-scanner';
 import {inertSvg} from './inert-svg';
 
 const maxPixels=40_000_000;
 const Crop=z.object({x:z.number().int().nonnegative(),y:z.number().int().nonnegative(),width:z.number().int().positive(),height:z.number().int().positive()}).strict();
-export const ImageEditInput=z.object({crop:Crop.nullable().optional(),rotation:z.union([z.literal(0),z.literal(90),z.literal(180),z.literal(270)]).optional(),focalPoint:z.object({x:z.number().min(0).max(1),y:z.number().min(0).max(1)}).strict().optional()}).strict();
+export const ImageEditInput=z.object({crop:Crop.nullable().optional(),rotation:z.union([z.literal(0),z.literal(90),z.literal(180),z.literal(270)]).optional(),focalPoint:z.object({x:z.number().min(0).max(1),y:z.number().min(0).max(1)}).strict().optional(),shape:z.enum(['rect','circle','rounded']).optional()}).strict();
 export type PreparedImage={bytes:Buffer;mime:string;extension:string;width:number;height:number;sourceWidth:number;sourceHeight:number;edits:ImageEdits;kind:ImageKind;animated:boolean};
 export function parseImageEdits(value:FormDataEntryValue|null):ImageEdits{
   if(value===null||value==='')return {};
@@ -38,26 +38,36 @@ export async function prepareImage(file:File,kind:ImageKind,rawEdits:ImageEdits=
   if((meta.orientation||1)>=5)[width,height]=[height,width];
   if(rotation===90||rotation===270)[width,height]=[height,width];
   const sourceWidth=width,sourceHeight=height,crop=edits.crop;
+  // The browser measures an SVG itself, so a one-pixel rounding difference at the edge is trimmed rather than refused.
+  if(crop&&svg&&crop.x<width&&crop.y<height){crop.width=Math.min(crop.width,width-crop.x);crop.height=Math.min(crop.height,height-crop.y);}
   if(crop){if(crop.x+crop.width>width||crop.y+crop.height>height)throw bad('The crop extends outside the image.','crop');width=crop.width;height=crop.height;}
-  if(!svg&&(width<rule.minimum.width||height<rule.minimum.height))throw bad(`Image is ${width} × ${height}. Minimum is ${rule.minimum.width}${rule.minimum.height>1?' × '+rule.minimum.height:' pixels wide'}.`,'file');
-  if(rule.ratio&&Math.abs(width*rule.ratio[1]-height*rule.ratio[0])>Math.max(...rule.ratio))throw bad(`Crop this image to ${rule.ratio[0]}:${rule.ratio[1]}.`,'crop');
+  const minimum=effectiveMinimum(rule);
+  if(!svg&&(width<minimum.width||height<minimum.height))throw bad(`Image is ${width} × ${height}. Minimum is ${minimum.width}${minimum.height>1?' × '+minimum.height:' pixels wide'}.`,'file');
+  if(ratioIsEnforced(rule)&&Math.abs(width*rule.ratio![1]-height*rule.ratio![0])>Math.max(...rule.ratio!))throw bad(`Crop this image to ${rule.ratio![0]}:${rule.ratio![1]}.`,'crop');
+  const shape=edits.shape&&edits.shape!=='rect'?edits.shape:null;
+  if(shape&&kind!=='collaborator-logo')throw bad('This field does not support shaped crops.','crop');
+  // A collaborator SVG that is cropped, rotated or shaped is drawn to a sharp PNG first; an untouched SVG keeps its vector geometry.
+  let scale=1;
   if(svg&&(kind==='logo'||kind==='collaborator-logo')){
-    if(crop||rotation)throw bad('SVG logos retain their original geometry. Use a PNG to crop or rotate.','crop');
-    return {bytes:source,mime:'image/svg+xml',extension:'svg',width,height,sourceWidth,sourceHeight,edits,kind,animated:false};
+    if(kind==='logo'&&(crop||rotation))throw bad('SVG logos retain their original geometry. Use a PNG to crop or rotate.','crop');
+    if(!crop&&!rotation&&!shape)return {bytes:source,mime:'image/svg+xml',extension:'svg',width,height,sourceWidth,sourceHeight,edits,kind,animated:false};
+    scale=Math.max(1,Math.min(8,Math.ceil(960/Math.max(width,height))));
   }
   // Auto-orientation precedes user rotation and extraction: https://sharp.pixelplumbing.com/api-operation/
-  let pipeline=sharp(source,{animated,limitInputPixels:pixelLimit}).autoOrient();
+  let pipeline=scale>1?sharp(await sharp(source,{density:72*scale,limitInputPixels:pixelLimit}).png().toBuffer(),{limitInputPixels:pixelLimit}):sharp(source,{animated,limitInputPixels:pixelLimit}).autoOrient();
   if(rotation)pipeline=pipeline.rotate(rotation);
-  if(crop)pipeline=pipeline.extract({left:crop.x,top:crop.y,width:crop.width,height:crop.height});
+  if(crop)pipeline=pipeline.extract({left:crop.x*scale,top:crop.y*scale,width:Math.min(crop.width*scale,Math.max(1,Math.round(sourceWidth*scale)-crop.x*scale)),height:Math.min(crop.height*scale,Math.max(1,Math.round(sourceHeight*scale)-crop.y*scale))});
   if(kind==='topic-icon')pipeline=pipeline.resize(96,96,{fit:'contain',background:'#ffffff00'});
   else {
     const boundHeight = rule.ratio || kind==='collaborator-logo';
     pipeline=pipeline.resize({width:rule.outputMax,height:boundHeight?rule.outputMax:undefined,fit:'inside',withoutEnlargement:true});
   }
-  const format=svg?'png':meta.format!;
+  const format=svg||shape?'png':meta.format!;
   pipeline=format==='jpeg'?pipeline.jpeg({quality:90,mozjpeg:true}):format==='png'?pipeline.png({compressionLevel:9}):format==='gif'?pipeline.gif():pipeline.webp({quality:90});
   try{
-    const {data,info}=await pipeline.toBuffer({resolveWithObject:true});
+    let {data,info}=await pipeline.toBuffer({resolveWithObject:true});
+    if(shape){const w=info.width,h=info.height,form=shape==='circle'?`<ellipse cx="${w/2}" cy="${h/2}" rx="${w/2}" ry="${h/2}"/>`:`<rect width="${w}" height="${h}" rx="${Math.round(Math.min(w,h)*.18)}"/>`;
+      const masked=await sharp(data).ensureAlpha().composite([{input:Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><g fill="#fff">${form}</g></svg>`),blend:'dest-in'}]).png({compressionLevel:9}).toBuffer({resolveWithObject:true});data=masked.data;info=masked.info;}
     if(data.length>rule.maxBytes)throw bad('The processed image exceeds the size limit. Choose a simpler or more compressed image.','file');
     return {bytes:data,mime:'image/'+format,extension:format==='jpeg'?'jpg':format,width:info.width,height:info.pageHeight||info.height,sourceWidth,sourceHeight,edits,kind,animated};
   }catch(e){if(e instanceof HttpError)throw e;throw bad('This image could not be processed. Choose another image.','file');}

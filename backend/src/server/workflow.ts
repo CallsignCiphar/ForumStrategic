@@ -140,6 +140,18 @@ export function editorialActions(u:AuthUser,s:Sub,reviews:{version:number;status
     try { need(u,s,permission); } catch { return; }
     actions.push({action,label,description,requiresNote,disabledReason});
   };
+  if (!PEER_REVIEWED.has(s.type)) {
+    if (!DIRECT_STATES.includes(s.status)) return actions;
+    let canDecide=true;
+    try { need(u,s,"pipeline.approve"); need(u,s,"pipeline.publish"); } catch { canDecide=false; }
+    if (canDecide) {
+      actions.push({action:"publish",label:"Publish now",description:"Approve this version and make it public on PSF now.",requiresNote:false});
+      actions.push({action:"schedule",label:"Schedule publication",description:"Approve this version and publish it at a chosen time. It stays private until then.",requiresNote:false,requiresDate:true});
+    }
+    add("request_revisions","Request changes","The author can edit a new version and resubmit. Your note is shared with them.","pipeline.desk",DIRECT_STATES,true);
+    add("reject","Reject","Decline this submission and send the reason to its author.","pipeline.approve",DIRECT_STATES,true);
+    return actions;
+  }
   if (s.editorId!==u.id) add("claim",s.editorId?"Take over handling":"Handle submission","You will become the handling editor. Final approval must come from another editor.","pipeline.desk",["submitted","desk_review","in_review","editor_decision"]);
   add("desk_reject","Desk reject","Send the author a reason for declining the submission before peer review.","pipeline.desk",["submitted","desk_review"],true);
   add("request_revisions","Request changes","The author can edit a new version and resubmit. Your note is shared with them.","pipeline.desk",["submitted","desk_review","in_review","editor_decision"],true);
@@ -194,6 +206,8 @@ const need=(u:AuthUser,s:Sub,p:Permission)=>{
 };
 const from = (s: Sub, ...allowed: Sub["status"][]) => { if (!allowed.includes(s.status)) throw conflict(`This action isn’t available while the submission is “${s.status.replace(/_/g, " ")}”.`); };
 const HANDLING_STATES:Sub['status'][]=["submitted","desk_review","in_review","editor_decision"];
+/** Articles and reports have one admin decision. Older items already past screening can be finished the same way. */
+const DIRECT_STATES:Sub['status'][]=[...HANDLING_STATES,"awaiting_approval","approved"];
 export function assertCanHandleSubmission(editor:Pick<AuthUser,'id'|'email'>,submission:Sub){
   from(submission,...HANDLING_STATES);
   if(editor.id===submission.authorId||isCoauthor(submission.details,editor.email,editor.id))throw forbidden('A separate editor must handle this submission.');
@@ -319,7 +333,8 @@ async function transition(tx:Tx,req:Request,u:AuthUser,s:Sub,action:Action,note?
     }
     case "request_revisions": {
       need(u, s, "pipeline.desk");
-      from(s, "submitted", "desk_review", "in_review", "editor_decision");
+      if (PEER_REVIEWED.has(s.type)) from(s, "submitted", "desk_review", "in_review", "editor_decision");
+      else from(s, ...DIRECT_STATES);
       if (!note || note.length < 5) throw bad("Tell the author what to revise (at least 5 characters).", "note");
       await tx.update(schema.reviewAssignments).set({status:"cancelled",reassignmentReason:"round_closed_for_revision"}).where(and(eq(schema.reviewAssignments.submissionId,s.id),inArray(schema.reviewAssignments.status,["invited","accepted"])));
       const r = await setStatus(tx,req, s, u, "revisions_requested", "revisions_requested", note);
@@ -350,7 +365,8 @@ async function transition(tx:Tx,req:Request,u:AuthUser,s:Sub,action:Action,note?
       return setStatus(tx,req, s, u, "desk_review", "returned_to_editor", note, false);
     case "reject": {
       need(u, s, "pipeline.approve");
-      from(s, "awaiting_approval", "in_review", "desk_review", "editor_decision");
+      if (PEER_REVIEWED.has(s.type)) from(s, "awaiting_approval", "in_review", "desk_review", "editor_decision");
+      else from(s, ...DIRECT_STATES);
       if (!note || note.length < 5) throw bad("Give the author a reason (at least 5 characters).", "note");
       const r = await setStatus(tx,req, s, u, "rejected", "rejected", note);
       await notifyAuthor(tx,s, "decision", `After review, the editors have decided not to publish this submission.\n\nNote:\n${note}`);
@@ -359,11 +375,18 @@ async function transition(tx:Tx,req:Request,u:AuthUser,s:Sub,action:Action,note?
     case "publish":
     case "schedule": {
       need(u, s, "pipeline.publish");
-      from(s, "approved");
+      let target=s;
+      if (PEER_REVIEWED.has(s.type)) from(s, "approved");
+      else {
+        // One authorised admin approves and publishes in a single decision. The author and co-authors were already refused above.
+        need(u, s, "pipeline.approve");
+        from(s, ...DIRECT_STATES);
+      }
       if(PEER_REVIEWED.has(s.type)&&s.editorId===u.id)throw forbidden("A separate editor must publish the research you handled.");
       const at=action==="schedule"&&opts.scheduledAt?new Date(opts.scheduledAt):undefined;
       if(action==="schedule"&&(!at||!Number.isFinite(at.getTime())||at.getTime()<Date.now()+60_000))throw bad("Choose a time at least one minute from now.","scheduledAt");
-      return publish(tx, req, u, s, at, note);
+      if (!PEER_REVIEWED.has(s.type) && s.status !== "approved") target=await setStatus(tx,req,s,u,"approved","approved",null,true,{editorId:s.editorId??u.id});
+      return publish(tx, req, u, target, at, note);
     }
   }
 }

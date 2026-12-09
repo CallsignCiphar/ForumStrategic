@@ -46,7 +46,16 @@ export const SUBMISSION_TYPES = ["Research paper", "Policy brief", "Emerging Sch
 
 
 export function submissionPermission(type: string) { return PEER_REVIEWED.has(type) ? "research.submit" as const : type === "OSINT report" || type === "Report" ? "reports.submit" as const : "articles.submit" as const; }
-export function canSubmitType(u: AuthUser, type: string) { return u.permissions.has(submissionPermission(type)); }
+/** Staff holding `<family>.write_direct` can publish articles and reports from the PSF desk without a second reviewer. Research always keeps its full process. */
+export function canWriteDirect(u: AuthUser, type: string) { return !PEER_REVIEWED.has(type) && u.permissions.has(`${contentFamily(type)}.write_direct` as Permission); }
+export function canSubmitType(u: AuthUser, type: string) { return u.permissions.has(submissionPermission(type)) || canWriteDirect(u, type); }
+/** The public name on a desk item. PSF unless the writer chooses another name. */
+export function deskByline(value?: string | null) {
+  const name = (value ?? "").replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim();
+  if (!name) return "PSF";
+  if (name.length < 2 || name.length > 120) throw bad("Use a byline of 2–120 characters.", "byline");
+  return name;
+}
 
 export async function loadSubmission(id: string) {
   const [s] = await db.select().from(schema.submissions).where(eq(schema.submissions.id, id)).limit(1);
@@ -221,10 +230,10 @@ export type Action =
   | "submit" | "withdraw" | "resubmit"
   | "claim" | "desk_reject" | "send_to_review" | "request_revisions" | "recommend"
   | "return_formatting" | "request_minor_edits"
-  | "approve" | "return_to_editor" | "reject" | "publish" | "schedule";
+  | "approve" | "return_to_editor" | "reject" | "publish" | "schedule" | "desk_publish";
 
 /** The editorial state machine. Each transition checks permission, current state and preconditions. */
-export async function act(req:Request,actor:AuthUser,original:Sub,action:Action,note?:string|null,opts:{legalVersions?:LegalVersionSet;coauthorState?:string;removeUnaccepted?:boolean;declaration?:boolean;editRevision?:number;scheduledAt?:string;screening?:Record<string,boolean>}={}){
+export async function act(req:Request,actor:AuthUser,original:Sub,action:Action,note?:string|null,opts:{legalVersions?:LegalVersionSet;coauthorState?:string;removeUnaccepted?:boolean;declaration?:boolean;editRevision?:number;scheduledAt?:string;screening?:Record<string,boolean>;byline?:string}={}){
  const result=await db.transaction(async tx=>{
   const u=await lockRoleManagement(tx,actor,"account.self");
   const [s]=await tx.select().from(schema.submissions).where(eq(schema.submissions.id,original.id)).for("update");
@@ -235,10 +244,10 @@ export async function act(req:Request,actor:AuthUser,original:Sub,action:Action,
  if(result?.status==="published"){bustLive();await revalidateSite();}
  return result;
 }
-async function transition(tx:Tx,req:Request,u:AuthUser,s:Sub,action:Action,note?:string|null,opts:{legalVersions?:LegalVersionSet;coauthorState?:string;removeUnaccepted?:boolean;declaration?:boolean;scheduledAt?:string;screening?:Record<string,boolean>}={}){
+async function transition(tx:Tx,req:Request,u:AuthUser,s:Sub,action:Action,note?:string|null,opts:{legalVersions?:LegalVersionSet;coauthorState?:string;removeUnaccepted?:boolean;declaration?:boolean;scheduledAt?:string;screening?:Record<string,boolean>;byline?:string}={}){
   const isAuthor = s.authorId === u.id;
   if (isCoauthor(s.details,u.email,u.id) && !isAuthor) throw forbidden("Another editor must handle a submission you co-authored.");
-  if (isAuthor && !["submit", "resubmit", "withdraw"].includes(action)) throw forbidden("Another editor must handle your own submission.");
+  if (isAuthor && !["submit", "resubmit", "withdraw", "desk_publish"].includes(action)) throw forbidden("Another editor must handle your own submission.");
   if (["submit", "resubmit"].includes(action) && !canSubmitType(u, s.type)) throw forbidden("Your contributor role does not allow this submission type.");
   if(s.publishedPostId){
     const [post]=await tx.select({status:schema.posts.status}).from(schema.posts).where(eq(schema.posts.id,s.publishedPostId));
@@ -266,6 +275,24 @@ async function transition(tx:Tx,req:Request,u:AuthUser,s:Sub,action:Action,note?
       const r = await setStatus(tx,req, s, u, "submitted", "submitted", note, true, { submissionContext:await securityContext(req), submittedAt: new Date(), declarationAcceptedAt: new Date(), declarationVersion: acceptedLegal!.agreement });
       await notifyAuthor(tx,s, "received", "We’ve received your submission. An editor will check it within 7 days.");
       return r;
+    }
+    case "desk_publish": {
+      // Owner-approved exception to the one-decision rule: a holder of `<family>.write_direct` publishes their own PSF desk item. The permission is checked here, never read from the submission's details.
+      if (!isAuthor || !canWriteDirect(u, s.type)) throw forbidden("You do not have permission to publish from the PSF desk.");
+      if (u.mfaRequired && !u.mfaEnabled) throw new HttpError(403, "mfa_setup_required", "Set up two-factor authentication before using staff or reviewer tools.");
+      from(s, "draft");
+      if (Array.isArray(s.details.coauthors) && s.details.coauthors.length) throw bad("A PSF desk item is published under one byline. Remove the co-authors first.", "coauthors");
+      const byline = deskByline(opts.byline);
+      const at = opts.scheduledAt ? new Date(opts.scheduledAt) : undefined;
+      if (at && (!Number.isFinite(at.getTime()) || at.getTime() < Date.now() + 60_000)) throw bad("Choose a time at least one minute from now.", "scheduledAt");
+      const [v] = await tx.select().from(schema.submissionVersions).where(and(eq(schema.submissionVersions.submissionId, s.id), eq(schema.submissionVersions.version, s.currentVersion))).limit(1);
+      if (!v || !(contentFamily(s.type) === "reports" && isCurrentAuthoring(s.details)) && v.body.trim().split(/\s+/).length < 50) throw bad("Add your manuscript (at least 50 words) before publishing.");
+      if (!(contentFamily(s.type) === "reports" && isCurrentAuthoring(s.details)) && !v.doc && s.abstract.trim().length < 50) throw bad("Add an abstract of at least 50 characters before publishing.");
+      await validateReady(s, v, tx, { desk: true });
+      await freezeVersion(tx, s);
+      const approved = await setStatus(tx, req, s, u, "approved", "desk_published", `Published from the PSF desk as “${byline}”.`, true, { submittedAt: new Date(), editorId: u.id });
+      await audit(req, u, "submission.desk_publish", { type: "submission", id: s.id }, { status: s.status }, { byline, scheduledAt: at?.toISOString() ?? null }, tx);
+      return publish(tx, req, u, approved, at, null, { byline });
     }
     case "withdraw":
       if (!isAuthor) throw forbidden();
@@ -394,21 +421,21 @@ async function transition(tx:Tx,req:Request,u:AuthUser,s:Sub,action:Action,note?
 const FORMAT: Record<string, string> = { "Research paper": "Report", "Policy brief": "Analysis", "Emerging Scholars": "Analysis", Analysis: "Analysis", News: "News", Opinion: "Opinion", "OSINT report": "Report", Report:"Report", Explainer:"Explainer", Interview:"Interview", Investigation:"Investigation", Profile:"Profile", "Book Review":"Book Review", "News Analysis":"News Analysis" };
 
 /** Freeze an approved version now; first-time schedules keep their files private until publication. */
-async function publish(tx:Tx,req:Request,u:AuthUser,s:Sub,at?:Date,note?:string|null) {
+async function publish(tx:Tx,req:Request,u:AuthUser,s:Sub,at?:Date,note?:string|null,desk?:{byline:string}) {
   const [v]=await tx.select().from(schema.submissionVersions).where(and(eq(schema.submissionVersions.submissionId,s.id),eq(schema.submissionVersions.version,s.currentVersion))).limit(1);
   if(!v?.frozenAt)throw conflict("The manuscript is missing its approved snapshot. Return it for review.");
   // Metadata saved with the submitted version is the authoritative approved copy.
   const frozen={...s,...v.metadata,details:await pinDetailsImages((v.metadata?.details||s.details) as Record<string,unknown>,v.frozenAt,tx)} as Sub;
   const frozenDoc=await pinImageDocument(v.doc,v.frozenAt,tx);
   await assertCoauthorConsent(tx,frozen);
-  await validateReady(frozen,v,tx);
+  await validateReady(frozen,v,tx,{desk:!!desk});
   await validateSubmissionMedia(s.authorId,v.doc as RichNode|null,frozen.details,tx,{doc:v.doc as RichNode|null,details:frozen.details,type:frozen.type},frozen.type);
   const [existing]=s.publishedPostId?await tx.select().from(schema.posts).where(eq(schema.posts.id,s.publishedPostId)).for("update"):[];
   if(existing&&(existing.publishedAt||existing.status!=="draft"))throw conflict("This manuscript already has a publication record. Manage it from that record.");
   const [author]=await tx.select({name:schema.users.name}).from(schema.users).where(eq(schema.users.id,s.authorId));
   let slug=existing?.slug||(typeof frozen.details.slug==="string"&&frozen.details.slug?frozen.details.slug:slugify(frozen.title)).slice(0,90)||s.code.toLowerCase();
   if(!existing){const [taken]=await tx.select({id:schema.posts.id}).from(schema.posts).where(eq(schema.posts.slug,slug));if(taken)slug=`${slug}-${s.code.toLowerCase()}`;}
-  let publication=await publicationRecord(tx,frozen);
+  let publication=await publicationRecord(tx,frozen,desk?{deskByline:desk.byline}:{});
   const publicationDate=at||new Date();
   if(publication.kind==="research")publication=(await publicationPdfRecord(tx,publication,frozen.title,publicationDate,(process.env.SITE_URL||"https://www.forumstrategic.com").replace(/\/$/,"")+"/research/"+slug)).record;
   const doc=frozenDoc||{type:"doc",content:v.body.split(/\n\s*\n/).filter(Boolean).map(text=>({type:"paragraph",content:[{type:"text",text}]}))};
@@ -416,7 +443,7 @@ async function publish(tx:Tx,req:Request,u:AuthUser,s:Sub,at?:Date,note?:string|
     topic:frozen.areaTopic,subtopic:frozen.areaSub,tags:frozen.keywords,bodyHtml:paragraphsToHtml(v.body),doc,
     featuredMediaId:typeof frozen.details.cardImageId==="string"?frozen.details.cardImageId:null,
     seoTitle:typeof frozen.details.seoTitle==="string"?frozen.details.seoTitle:null,seoDescription:typeof frozen.details.seoDescription==="string"?frozen.details.seoDescription:null,
-    publication,authorId:s.authorId,byline:author?.name??"PSF",publishedAt:at?null:publicationDate,scheduledAt:at??null,
+    publication,authorId:desk?null:s.authorId,byline:desk?desk.byline:(author?.name??"PSF"),publishedAt:at?null:publicationDate,scheduledAt:at??null,
     version:existing?existing.version+1:1,statusChangedBy:u.id,statusChangedAt:new Date(),updatedAt:new Date()};
   const [post]=existing?await tx.update(schema.posts).set(values).where(eq(schema.posts.id,existing.id)).returning():await tx.insert(schema.posts).values(values).returning();
   if(!at){post.publication=await numberedReport(tx,post.id,post.publication,publicationDate)??null;await tx.update(schema.posts).set({publication:post.publication}).where(eq(schema.posts.id,post.id));}

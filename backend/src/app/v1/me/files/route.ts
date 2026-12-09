@@ -22,7 +22,7 @@ export const POST = api(async req => {
     const [application] = await db.select({ id: schema.contributorApplications.id,model:schema.contributorApplications.applicationModel }).from(schema.contributorApplications).where(and(eq(schema.contributorApplications.userId,u.id),eq(schema.contributorApplications.track,purpose === "application_writing_sample"?"article":"research"),inArray(schema.contributorApplications.status,["draft","returned","withdrawn"])));
     if (!application) throw forbidden(purpose === "application_writing_sample"?"An editable article application is required.":"An editable research application is required.");
     if(purpose==="application_writing_sample"&&application.model==="november_2026")throw forbidden("New writer applications use your statement and publication links, without a writing-sample upload.");
-  } else if (!u.permissions.has(permission)) throw forbidden();
+  } else if (!u.permissions.has(permission) && !(purpose === "report" && u.permissions.has("reports.write_direct"))) throw forbidden();
   if(purpose.startsWith("research_")||purpose==="review_annotation")await requireResearchWorkspace(u);
   await limit("private-files:" + u.id, 40, 3600);
   let name: string;

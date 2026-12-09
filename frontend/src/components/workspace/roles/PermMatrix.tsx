@@ -12,8 +12,8 @@ const content = (family: string): Row["cells"] => [`${family}.view_all`, `${fami
 const lifecycle = (family: string): [string, string][] => [[`${family}.deactivate`, "Deactivate"], [`${family}.hard_delete`, "Delete permanently"]];
 
 export const MATRIX: Row[] = [
-  { module: "Articles", cells: content("articles"), extra: [["articles.decide", "Decide on submissions"], ...lifecycle("articles")] },
-  { module: "Reports", cells: content("reports"), extra: [["reports.decide", "Decide on submissions"], ...lifecycle("reports")] },
+  { module: "Articles", cells: content("articles"), extra: [["articles.decide", "Decide on submissions"], ["articles.write_direct", "Publish directly from the PSF desk"], ...lifecycle("articles")] },
+  { module: "Reports", cells: content("reports"), extra: [["reports.decide", "Decide on submissions"], ["reports.write_direct", "Publish directly from the PSF desk"], ...lifecycle("reports")] },
   { module: "Research papers", cells: ["research.view_all", "research.submit", "research.screen", "research.publish", "research.delete"], extra: [["research.review", "Peer review"], ["research.assign", "Assign reviewers"], ["research.final_decide", "Final decision"], ["research.see_identities", "See identities"], ...lifecycle("research")] },
   { module: "Gallery", cells: content("gallery"), extra: [["gallery.decide", "Decide on submissions"], ...lifecycle("gallery")] },
   { module: "Newsroom", cells: manage("newsroom.manage"), extra: lifecycle("newsroom") },

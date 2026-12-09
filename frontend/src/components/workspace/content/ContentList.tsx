@@ -4,7 +4,7 @@ import {useEffect,useRef,useState} from 'react';
 import Link from 'next/link';
 import {useRouter} from 'next/navigation';
 import clsx from 'clsx';
-import {Download,Eye} from 'lucide-react';
+import {Download,Eye,PenLine} from 'lucide-react';
 import {btn} from '@/components/ui';
 import {formatShortDate} from '@/lib/format';
 import {STATUS_LABEL} from '@/lib/workspace';
@@ -52,7 +52,7 @@ export function ContentList({view,rows,total,page,pageCount,query,exportQuery,ta
  const actions=(r:ManagedContentRow&{family:'articles'|'reports'})=><span className="inline-flex items-center gap-1.5 justify-end">{editorialStatus(r.status)==='Pending review'&&<Link prefetch={false} href={href(r)} aria-label={'Review '+r.title} className="hidden lg:inline-flex h-9 px-4 rounded-full bg-brand-800 text-white text-[13px] font-semibold items-center gap-1.5 no-underline"><Eye className="size-4" aria-hidden/>Review</Link>}<ContentRowActions item={r} family={r.family} admin canFeature={canFeature}/></span>;
  const bulkButton=(label:string,action:BulkAction,danger:boolean,disabled=false)=><button type="button" disabled={disabled} title={disabled?'Select only submitted manuscripts to assign an editor.':undefined} onClick={e=>setBulk({action,trigger:e.currentTarget})} className={clsx('h-9 px-3.5 rounded-full border-0 text-[13px] font-semibold text-white cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed',danger?'bg-danger-700 hover:bg-[#9a1d14]':'bg-white/12 hover:bg-white/20')}>{label}</button>;
  return <>
-  <PageHead title={view==='reports'?'Reports':'Articles and reports'} desc="Oldest first in Pending review" actions={<button type="button" className={btn('secondary','md','rounded-full')} disabled={exporting||!total} aria-busy={exporting} onClick={()=>void download()}><Download className="size-4" aria-hidden/>{exporting?'Exporting…':'Export'}</button>}/>
+  <PageHead title={view==='reports'?'Reports':'Articles and reports'} desc="Oldest first in Pending review" actions={<>{(view==='editorial'?['articles','reports'] as const:['reports'] as const).filter(f=>permissions.includes(f+'.write_direct')).map(f=><Link key={f} prefetch={false} href={'/admin/'+f+'/write'} className={btn('primary','md','rounded-full')}><PenLine className="size-4" aria-hidden/>{f==='articles'?'Write article':'Write report'}</Link>)}<button type="button" className={btn('secondary','md','rounded-full')} disabled={exporting||!total} aria-busy={exporting} onClick={()=>void download()}><Download className="size-4" aria-hidden/>{exporting?'Exporting…':'Export'}</button></>}/>
   <div className="min-w-0">
    <PillTabs items={tabs} label="Editorial status"/>
    <div className="mt-4"><ListFilters search={{placeholder:'Search title or author',maxLength:100}} selects={selects} sorts={sorts} count={total} noun="items"/></div>

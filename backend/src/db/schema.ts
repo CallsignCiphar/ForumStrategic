@@ -1118,7 +1118,7 @@ export const galleryPhotos=pgTable('gallery_photos',{
  index('gallery_public_list_idx').on(t.status,t.active,t.publishedAt,t.id),index('gallery_owner_list_idx').on(t.ownerId,t.createdAt,t.id),index('gallery_category_list_idx').on(t.categoryId,t.status,t.publishedAt),
  uniqueIndex('gallery_live_owner_hash_idx').on(t.ownerId,t.sha256).where(sql`${t.status} not in ('withdrawn','rejected') and ${t.deletedAt} is null`),
  check('gallery_photo_status_check',sql`${t.status} in ('draft','pending_review','changes_requested','approved','published','pending_reactivation','rejected','withdrawn','unpublished','removed_ban')`),
- check('gallery_photo_size_check',sql`${t.originalBytes}>0 and ${t.originalBytes}<=10485760 and ${t.width}>0 and ${t.height}>0`),
+ check('gallery_photo_size_check',sql`${t.originalBytes}>0 and ${t.originalBytes}<=20971520 and ${t.width}>0 and ${t.height}>0`),
 ]);
 export const galleryFiles=pgTable('gallery_files',{
  id:uuid('id').primaryKey().defaultRandom(),photoId:uuid('photo_id').notNull().references(()=>galleryPhotos.id,{onDelete:'cascade'}),

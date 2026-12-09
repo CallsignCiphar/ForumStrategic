@@ -10,13 +10,15 @@ type Tx=Parameters<Parameters<typeof db.transaction>[0]>[0];
 type Sub=typeof schema.submissions.$inferSelect;
 
 /** Only explicitly public fields cross from private submission data into this snapshot. */
-export async function publicationRecord(tx:Tx,s:Sub,options:{preview?:boolean}={}):Promise<PublicationRecord> {
+export async function publicationRecord(tx:Tx,s:Sub,options:{preview?:boolean;deskByline?:string}={}):Promise<PublicationRecord> {
   const d=SubmissionDetails.parse(s.details),family=contentFamily(s.type),kind=family==="articles"?"article":family==="reports"?"report":"research";
   const [author]=await tx.select({name:schema.users.name,slug:schema.profiles.slug,institution:schema.profiles.affiliation,orcid:schema.profiles.orcid,isPublic:schema.profiles.isPublic}).from(schema.users).leftJoin(schema.profiles,eq(schema.profiles.userId,schema.users.id)).where(eq(schema.users.id,s.authorId));
   const ids=(d.coauthors||[]).flatMap(a=>a.userId?[a.userId]:[]);
   const coProfiles=ids.length?await tx.select().from(schema.profiles).where(inArray(schema.profiles.userId,ids)):[];
   const coBylines=(d.coauthors||[]).map(a=>{const p=coProfiles.find(p=>p.userId===a.userId);return {name:a.name,institution:kind==="research"?a.institution:p?.isPublic?a.institution:"",...(kind==="research"&&a.orcid||p?.isPublic&&a.orcid?{orcid:a.orcid}:{}),...(p?.isPublic?{profileSlug:p.slug}:{}),corresponding:!!a.corresponding};});
-  const authors:PublicationRecord["authors"]=[{name:author?.name||"PSF",...(author?.isPublic&&author.slug?{profileSlug:author.slug}:{}),...(author?.isPublic&&author.institution?{institution:author.institution}:{}),...(author?.isPublic&&author.orcid?{orcid:author.orcid}:{}),corresponding:!d.coauthors?.some(a=>a.corresponding)},...coBylines];
+  const bylines:PublicationRecord["authors"]=[{name:author?.name||"PSF",...(author?.isPublic&&author.slug?{profileSlug:author.slug}:{}),...(author?.isPublic&&author.institution?{institution:author.institution}:{}),...(author?.isPublic&&author.orcid?{orcid:author.orcid}:{}),corresponding:!d.coauthors?.some(a=>a.corresponding)},...coBylines];
+  // A PSF desk item carries one chosen byline and never links a personal profile.
+  const authors:PublicationRecord["authors"]=options.deskByline?[{name:options.deskByline,corresponding:true}]:bylines;
   const chosen:{id:string;purpose:string;label:string}[]=[];
   if(kind==="report"&&d.reportFileId)chosen.push({id:d.reportFileId,purpose:"report",label:"Full report PDF"});
   if(kind==="research"){

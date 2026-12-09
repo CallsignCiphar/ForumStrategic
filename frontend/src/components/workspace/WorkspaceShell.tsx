@@ -98,7 +98,7 @@ function PortalNavigation({ items, path, collapsed, onNavigate }: { items: NavIt
 
 function adminShortcuts(user: AccountUser, path: string, counts: AdminAction[]): NavItem[] {
   const permitted = adminNavigation(user);
-  const contentPaths = ["/admin/articles", "/admin/reports", "/admin/research", "/admin/gallery", "/admin/newsroom"];
+  const contentPaths = ["/admin/articles", "/admin/reports", "/admin/research", "/admin/gallery", "/admin/newsroom", "/admin/fact-checks"];
   const first = (paths: string[]) => permitted.find(item => paths.includes(item.href));
   const content = first(contentPaths);
   const people = first(["/admin/users", "/admin/roles"]);

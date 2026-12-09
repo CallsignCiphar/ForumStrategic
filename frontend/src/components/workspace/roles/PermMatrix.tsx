@@ -17,6 +17,7 @@ export const MATRIX: Row[] = [
   { module: "Research papers", cells: ["research.view_all", "research.submit", "research.screen", "research.publish", "research.delete"], extra: [["research.review", "Peer review"], ["research.assign", "Assign reviewers"], ["research.final_decide", "Final decision"], ["research.see_identities", "See identities"], ...lifecycle("research")] },
   { module: "Gallery", cells: content("gallery"), extra: [["gallery.decide", "Decide on submissions"], ...lifecycle("gallery")] },
   { module: "Newsroom", cells: manage("newsroom.manage"), extra: lifecycle("newsroom") },
+  { module: "Fact checks", cells: manage("factchecks.manage"), extra: [["factchecks.delete", "Delete and restore"]] },
   { module: "Featured and Top Stories", cells: manage("featured.manage") },
   { module: "Taxonomy", cells: manage("taxonomy.manage") },
   { module: "Global Watch", cells: manage("globe.manage") },

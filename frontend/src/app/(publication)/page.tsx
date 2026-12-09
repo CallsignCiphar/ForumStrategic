@@ -13,6 +13,7 @@ import {formatShortDate} from "@/lib/format";
 import {ComingSoon} from "@/components/ComingSoon";
 import {PublicAd} from "@/components/PublicAd";
 import {VideoCards} from "@/components/VideoGallery";
+import {FactCheckCardView} from "@/components/factcheck/FactCheckViews";
 import {HomeSocial} from "@/components/home/HomeSocial";
 import {JsonLd} from "@/components/JsonLd";
 import {graph,homeSchema} from "@/lib/schema";
@@ -46,6 +47,7 @@ export default async function HomePage(){
   ? {Icon:GraduationCap,eyebrow:"Research",title:v.text("researcherTitle"),lede:v.text("researcherLede"),link:v.link("researcherLink")}
   : {Icon:Camera,eyebrow:"Gallery",title:"Share your photographs",lede:"Publish your photographs of Pakistan's air, land and sea in the photographers' arena, credited to you.",link:{href:"/join/photographer",label:"Apply as a photographer"}};
  const used=[lead,...top,...latest].flatMap(item=>item?[homeStoryKey(item)]:[]),justPublished=feed.justPublished.filter(item=>!used.includes(homeStoryKey(item))),icons={defence:Shield,geopolitics:Globe,"national-affairs":Landmark,history:BookOpen};
+ const [factFeed,factPage]=await Promise.all([api.factChecks({pageSize:3}).catch(()=>null),sitePage("fact-check").catch(()=>null)]);
  return <>
   <section className="sm:container-site sm:pt-5" aria-label={v.text("title")}><div className="relative overflow-hidden sm:rounded-[32px] bg-brand-900 text-white"><HeroArt/>
    <div className="relative grid lg:grid-cols-12 gap-8 px-5 sm:px-10 pt-10 sm:pt-14 pb-8 sm:pb-10">
@@ -74,6 +76,10 @@ export default async function HomePage(){
   <section className="container-site mt-14 sm:mt-20"><SectionHeader eyebrow="Fresh from the desk" className="[overflow-wrap:anywhere]" title={v.text("latestTitle")} href={latestLink.href} linkLabel={latestLink.label} showLinkLabelOnMobile/><div className="grid lg:grid-cols-12 gap-6"><div className="lg:col-span-8 grid sm:grid-cols-2 gap-5 sm:gap-6">{latest.map(item=><ArticleCard key={item.slug} a={item}/>)}</div><aside className="lg:col-span-4 card p-5 sm:p-6"><h3 className="flex items-center gap-2 font-semibold text-ink-900"><CalendarDays className="size-4 text-brand-600" aria-hidden/>{v.text("recentTitle")}</h3><div className="mt-4 space-y-5">{justPublished.map(item=><ArticleRow key={item.slug} a={item}/>)}</div></aside></div></section>
   {v.flag("showCoverage")&&coverage?.config.settings.homeEnabled!==false&&<CoveragePreview backgroundImage={coverageBandImage} initialData={coverage} copy={Object.fromEntries(["coverageEyebrow","coverageTitle","coverageLede","coverageAction","coverageHint"].map(key=>[key,v.text(key)]))}/>}
   <HomeGallery data={gallery}/>
+  {factFeed&&factFeed.items.length>0&&factPage&&(()=>{const f=pageValues(factPage);return <section className="container-site mt-14 sm:mt-20" aria-labelledby="home-fact-check"><div className="fc-home">
+   <div className="fc-home-head"><div><span className="fc-home-eyebrow">{f.text("homeEyebrow")}</span><h2 id="home-fact-check">{f.text("homeTitle")}</h2><p>{f.text("homeLede")}</p></div><Link href="/fact-check" className={btn("light","md","rounded-full")}>{f.text("homeLink")}<ArrowRight className="size-4" aria-hidden/></Link></div>
+   <div className="fc-home-grid">{factFeed.items.map(item=><FactCheckCardView key={item.slug} item={item}/>)}</div>
+  </div></section>;})()}
   {v.flag("showDesks")&&<section className="container-site mt-14 sm:mt-20"><SectionHeader eyebrow="Explore" title="By topic" href="/topics" linkLabel="All topics"/><TopicDesks desks={feed.desks} exclude={used}/></section>}
   {v.flag("showReports")&&<HomeReports reports={feed.reports} title={v.text("reportsTitle")} lede={v.text("reportsLede")} link={v.link("reportsLink")}/>}
   {researchEnabled&&v.flag("showResearch")&&<section className="container-site mt-14 sm:mt-20"><SectionHeader eyebrow="Peer-reviewed" className="[overflow-wrap:anywhere]" title={v.text("researchTitle")} href={researchLink.href} linkLabel={researchLink.label} showLinkLabelOnMobile/>{v.text("researchLede")&&<p className="text-ink-600 mb-6 [overflow-wrap:anywhere]">{v.text("researchLede")}</p>}{research.length>0?<div className="grid md:grid-cols-3 gap-6">{research.map(item=><ResearchCard key={item.slug} paper={item}/>)}</div>:<p className="text-ink-600">Research papers will appear here when published.</p>}</section>}

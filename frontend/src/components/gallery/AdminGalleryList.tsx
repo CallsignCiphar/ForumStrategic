@@ -171,7 +171,7 @@ function Allowance({setting,limit}:{setting:GallerySetting|null;limit:number}){
     {changed&&<button type="button" className={btn('primary','sm','rounded-full')} onClick={e=>{setError('');setTrigger(e.currentTarget);}}>Save</button>}
    </div>:locked(saved+' photos')}
   </div>
-  <div className="flex items-center justify-between gap-4 py-3.5"><p className="m-0 font-semibold text-[14.5px]">Maximum size per photo (fixed)</p>{locked('10 MB')}</div>
+  <div className="flex items-center justify-between gap-4 py-3.5"><p className="m-0 font-semibold text-[14.5px]">Maximum size per photo (fixed)</p>{locked('20 MB')}</div>
   {trigger&&<WorkspaceDialog className="confirmation-dialog" title="Change the upload allowance?" trigger={trigger} onClose={()=>{if(!busy)setTrigger(null);}}>
    <form className="workspace-modal-form" onSubmit={save}>
     <div className="workspace-modal-body space-y-4">

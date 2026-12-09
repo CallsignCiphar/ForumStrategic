@@ -38,7 +38,6 @@ export async function prepareImage(file:File,kind:ImageKind,rawEdits:ImageEdits=
   if((meta.orientation||1)>=5)[width,height]=[height,width];
   if(rotation===90||rotation===270)[width,height]=[height,width];
   const sourceWidth=width,sourceHeight=height,crop=edits.crop;
-  if(kind==='gallery-photo'&&(Math.max(width,height)<1200||Math.max(width,height)>8000||Math.min(width,height)<800||Math.max(width,height)/Math.min(width,height)>3))throw bad('Use a photograph with a 1200–8000 px long side, at least 800 px on the short side, and a ratio no wider than 3:1.','file');
   if(crop){if(crop.x+crop.width>width||crop.y+crop.height>height)throw bad('The crop extends outside the image.','crop');width=crop.width;height=crop.height;}
   if(!svg&&(width<rule.minimum.width||height<rule.minimum.height))throw bad(`Image is ${width} × ${height}. Minimum is ${rule.minimum.width}${rule.minimum.height>1?' × '+rule.minimum.height:' pixels wide'}.`,'file');
   if(rule.ratio&&Math.abs(width*rule.ratio[1]-height*rule.ratio[0])>Math.max(...rule.ratio))throw bad(`Crop this image to ${rule.ratio[0]}:${rule.ratio[1]}.`,'crop');

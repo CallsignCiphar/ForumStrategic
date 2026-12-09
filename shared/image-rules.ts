@@ -15,7 +15,7 @@ const mb = 1024 * 1024, raster = ['jpeg','png','webp'] as const;
 export const IMAGE_RULES = {
   profile: {label:'Profile picture',formats:raster,maxBytes:2*mb,minimum:{width:200,height:200},recommended:{width:400,height:400},ratio:[1,1],outputMax:400},
   'profile-cover': {label:'Profile cover',formats:raster,maxBytes:5*mb,minimum:{width:1600,height:400},recommended:{width:1600,height:400},ratio:[4,1],outputMax:1600},
-  'gallery-photo': {label:'Photograph',formats:raster,maxBytes:10*mb,minimum:{width:800,height:800},recommended:{width:2048},outputMax:8000},
+  'gallery-photo': {label:'Photograph',formats:raster,maxBytes:20*mb,minimum:{width:1,height:1},recommended:{width:2048},outputMax:8000},
   card: {label:'Card image',formats:raster,maxBytes:5*mb,minimum:{width:1200,height:800},recommended:{width:1200,height:800},ratio:[3,2],outputMax:2560},
   cover: {label:'Cover image',formats:raster,maxBytes:5*mb,minimum:{width:1920,height:1080},recommended:{width:1920,height:1080},ratio:[16,9],outputMax:2560},
   body: {label:'Inline image',formats:[...raster,'gif'],maxBytes:8*mb,minimum:{width:800,height:1},recommended:{width:1600},outputMax:2560,animated:true},

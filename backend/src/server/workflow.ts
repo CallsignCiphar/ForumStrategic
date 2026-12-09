@@ -55,11 +55,19 @@ export async function loadSubmission(id: string) {
 }
 
 /** Who may see a submission, and how much. */
-export async function accessFor(u: AuthUser, s: Sub): Promise<"author" | "staff" | "reviewer" | null> {
+export async function accessFor(u: AuthUser, s: Sub, asStaff = false): Promise<"author" | "staff" | "reviewer" | null> {
   if(PEER_REVIEWED.has(s.type))await requireResearchWorkspace(u);
   if (s.status === "removed_ban") return isSuperAdmin(u) ? "staff" : null;
   if (s.status === "deleted") return canReadAll(u,s.type) && u.mfaEnabled && s.authorId!==u.id ? "staff" : null;
-  if (s.authorId === u.id) return "author";
+  if (s.authorId === u.id) {
+    // Staff who wrote an item may open it in the admin panel. This is the read-only staff view:
+    // editorialActions() still offers no decision on their own work.
+    if (asStaff && canReadAll(u,s.type)) {
+      if (u.mfaRequired && !u.mfaEnabled) throw new HttpError(403, "mfa_setup_required", "Set up two-factor authentication before using staff or reviewer tools.");
+      return "staff";
+    }
+    return "author";
+  }
   if (u.mfaRequired && !u.mfaEnabled) throw new HttpError(403, "mfa_setup_required", "Set up two-factor authentication before using staff or reviewer tools.");
   if (canReadAll(u,s.type)) return "staff";
   if (u.permissions.has("review.perform") && !isCoauthor(s.details, u.email, u.id)) {
@@ -71,8 +79,8 @@ export async function accessFor(u: AuthUser, s: Sub): Promise<"author" | "staff"
 }
 
 /** Per-manuscript confidentiality: legacy stays blind; new reviewers see professional author identity. Authors never see reviewer identities. */
-export async function viewSubmission(u: AuthUser, s: Sub) {
-  const access = await accessFor(u, s);
+export async function viewSubmission(u: AuthUser, s: Sub, asStaff = false) {
+  const access = await accessFor(u, s, asStaff);
   if (!access) throw notFound("Submission not found.");
   const versions = await db.select().from(schema.submissionVersions).where(eq(schema.submissionVersions.submissionId, s.id)).orderBy(desc(schema.submissionVersions.version));
   for(const v of versions)v.doc=await presentImageDocument(v.doc,v.frozenAt||undefined);

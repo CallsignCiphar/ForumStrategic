@@ -16,9 +16,9 @@ import { SubmissionDetails,parseDocument,snapshotMetadata,validateClassification
 import { accessFor,canSubmitType,loadSubmission,SUBMISSION_TYPES,viewSubmission } from "@/server/workflow";
 type P={id:string};
 export const GET=api<P>(async(req,{params})=>{
- const u=await requireUser(req),id=z.uuid().parse(params.id),submission=await viewSubmission(u,await loadSubmission(id));
+ const u=await requireUser(req),id=z.uuid().parse(params.id),asStaff=new URL(req.url).searchParams.get("view")==="staff",submission=await viewSubmission(u,await loadSubmission(id),asStaff);
  const fresh=await requireUser(req),current=await loadSubmission(id);
- if([...u.permissions].some(permission=>!fresh.permissions.has(permission))||await accessFor(fresh,current)!==submission.access)throw forbidden('Your access changed. Reload this workspace before continuing.');
+ if([...u.permissions].some(permission=>!fresh.permissions.has(permission))||await accessFor(fresh,current,asStaff)!==submission.access)throw forbidden('Your access changed. Reload this workspace before continuing.');
  return ok({submission});
 });
 const Patch=z.object({

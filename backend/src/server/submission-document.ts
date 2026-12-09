@@ -120,7 +120,6 @@ export async function validateReady(s:{authorId:string;type:string;title:string;
  }
  if(report&&(!d.heroImageId||!d.heroAlt?.trim()||!d.heroCaption?.trim()))throw bad("Add the report’s wide cover image, alt text and caption.","heroImageId");
  if(report){const problems=await (await import('./report-files')).reportFigureProblems(v.doc as RichNode|null,executor);if(problems.length)throw bad(problems.join(' '),'doc');}
- if(report&&!d.reportFileId)throw bad("Attach the full report PDF.","reportFileId");
  if(report&&(currentAuthoring?(d.takeaways?.length||0)>5:(d.takeaways?.filter(Boolean).length||0)<3))throw bad(currentAuthoring?"Include up to five optional key takeaways.":"Add at least three key findings.","takeaways");
  if(report&&currentAuthoring&&isEventReportCategory(d.reportCategory)){
   if(!d.eventDate||!d.eventCity?.trim())throw bad("Add the event date and city.","eventDate");

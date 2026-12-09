@@ -5,6 +5,7 @@ import {CoauthorEditor} from "@/components/workspace/Coauthors";
 import Link from "next/link";
 import { ArrowUpRight, UserRoundCheck } from "lucide-react";
 import { Card, Initials, PageHead, Tag } from "@/components/workspace/WorkspaceKit";
+import { SocialPostButton } from "@/components/workspace/SocialPostButton";
 import { btn } from "@/components/ui";
 import {ResearchPublication} from "@/components/workspace/ResearchPublication";
 import { ContentRecovery } from "@/components/workspace/ContentRecovery";
@@ -52,7 +53,7 @@ export default async function EditorialDetail({params,searchParams}:{params:Prom
   return <>
     <PageHead title={article?"Review article":s.title} crumbs={[{label:familyTitle,href:"/admin/"+family},...(article?[{label:STATUS_LABEL[s.status]||s.status,href:"/admin/articles?status="+encodeURIComponent(s.status)}]:[]),{label:article?s.title:s.code}]}
      badge={<StatusBadge status={s.status}/>} desc={!article&&<><Tag>{s.type}</Tag> <span>Version {s.currentVersion}{round!==undefined&&" · Round "+round} · Submitted {workspaceDate(s.submittedAt)}</span></>}
-     actions={<>{article&&editLink}{canClaim&&<Link href={(research&&tab!=="overview"?"/admin/research/"+id:"")+`#decision-${id}-claim`} className={btn("primary","md","rounded-full")}><UserRoundCheck className="size-4" aria-hidden/>Claim as editor</Link>}{s.published?.status==="published"&&<Link className={btn("secondary","md","rounded-full")} href={(family==="research"?"/research/":family==="reports"?"/reports/":"/articles/")+s.published.slug} target="_blank" prefetch={false}>View on site<ArrowUpRight className="size-4" aria-hidden/></Link>}{article&&canPreview&&<SubmissionPreviewButton header id={id} revision={inspection.revision}/>}</>}/>
+     actions={<>{article&&editLink}{canClaim&&<Link href={(research&&tab!=="overview"?"/admin/research/"+id:"")+`#decision-${id}-claim`} className={btn("primary","md","rounded-full")}><UserRoundCheck className="size-4" aria-hidden/>Claim as editor</Link>}{s.published?.status==="published"&&family!=="research"&&<SocialPostButton kind={family==="reports"?"report":"article"} slug={s.published.slug} title={s.title}/>}{s.published?.status==="published"&&<Link className={btn("secondary","md","rounded-full")} href={(family==="research"?"/research/":family==="reports"?"/reports/":"/articles/")+s.published.slug} target="_blank" prefetch={false}>View on site<ArrowUpRight className="size-4" aria-hidden/></Link>}{article&&canPreview&&<SubmissionPreviewButton header id={id} revision={inspection.revision}/>}</>}/>
     {research&&<nav aria-label="Research submission sections" className="mb-5 flex flex-wrap gap-2">
       {["overview","reviewers","files","history"].map(key=><Link key={key} href={key==="overview"?"/admin/research/"+id:"/admin/research/"+id+"?tab="+key} scroll={false} aria-current={tab===key?"page":undefined} className={btn(tab===key?"primary":"secondary","sm","rounded-full")}>{key[0].toUpperCase()+key.slice(1)}{key==="reviewers"&&s.reviews.length>0&&<span className="tabular-nums">{s.reviews.length}</span>}</Link>)}
     </nav>}

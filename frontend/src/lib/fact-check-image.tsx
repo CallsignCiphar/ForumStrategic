@@ -11,19 +11,19 @@ import {siteUrl} from './site';
 export const FACT_SHARE_SIZE={width:1080,height:1350};
 const GREEN='#022C15',MID='#0b4a26',PALE='#E8EFEA',MYTH='#b42318',TRUTH='#0b6b3a';
 const FRAME_H=372,IMG_W=500,IMG_H=324;
-const assets=Promise.all([
+export const assets=Promise.all([
  readFile(join(process.cwd(),'src/assets/fonts/SourceSerif4-Semibold.ttf')),
  readFile(join(process.cwd(),'src/assets/fonts/Inter-SemiBold.otf')),
  readFile(join(process.cwd(),'public/brand/psf-emblem-300.png')),
 ]);
 const PLATFORMS=['x','facebook','instagram','youtube','linkedin'] as const;
-const icons=Promise.all(PLATFORMS.map(async p=>{
+export const icons=Promise.all(PLATFORMS.map(async p=>{
  const raw=await readFile(join(process.cwd(),'public/brand/social',p+'.svg'),'utf8');
  // Most icons are filled shapes; LinkedIn is drawn with strokes, so it keeps fill none and takes a white stroke.
  const svg=/fill="none"/.test(raw)?raw.replace(/currentColor/g,'#ffffff'):raw.replace('<svg ','<svg fill="#ffffff" width="48" height="48" ').replace(/<path /g,'<path fill="#ffffff" ');
  return 'data:image/svg+xml;base64,'+Buffer.from(svg).toString('base64');
 }));
-async function inline(image:FactImage|null){
+export async function inline(image:FactImage|null){
  const url=image&&shareAssetUrl(image.url);if(!url)return null;
  try{
   const bytes=await boundedImage(await fetch(url,{cache:'no-store',redirect:'error',signal:AbortSignal.timeout(8000)}));if(!bytes)return null;
@@ -31,7 +31,7 @@ async function inline(image:FactImage|null){
   return {src:'data:image/png;base64,'+out.toString('base64'),width:meta.width||image.width,height:meta.height||image.height};
  }catch{return null;}
 }
-const excerpt=(text:string,max:number)=>{const clean=text.replace(/\s+/g,' ').trim();if(clean.length<=max)return clean;const cut=clean.slice(0,max).replace(/\s+\S*$/,'');return cut.replace(/[,;:.\-–]+$/,'')+'…';};
+export const excerpt=(text:string,max:number)=>{const clean=text.replace(/\s+/g,' ').trim();if(clean.length<=max)return clean;const cut=clean.slice(0,max).replace(/\s+\S*$/,'');return cut.replace(/[,;:.\-–]+$/,'')+'…';};
 const titleSize=(title:string)=>title.length>95?44:title.length>70?50:56;
 
 function Side({kind,text,picture,stamp}:{kind:'myth'|'truth';text:string;picture:Awaited<ReturnType<typeof inline>>;stamp:{x:number;y:number;scale:number}}){

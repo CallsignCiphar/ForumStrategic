@@ -6,8 +6,9 @@ import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
 import { accountApi,AccountError } from "@/lib/auth-client";
 import type { EditorialAction } from "@/lib/editorial";
+import { SocialPostDialog,type SocialTarget } from "./SocialPostDialog";
 
-function DecisionConfirmation({id,revision,choice,trigger,onClose,onSaved,reviewModel}:{reviewModel?:string;id:string;revision:number;choice:EditorialAction;trigger:HTMLButtonElement|null;onClose:()=>void;onSaved:(message:string)=>void}) {
+function DecisionConfirmation({id,revision,choice,trigger,onClose,onSaved,reviewModel}:{reviewModel?:string;id:string;revision:number;choice:EditorialAction;trigger:HTMLButtonElement|null;onClose:()=>void;onSaved:(message:string,publication?:SocialTarget)=>void}) {
   const dialog=useRef<HTMLDialogElement>(null),cancel=useRef<HTMLButtonElement>(null),errorRef=useRef<HTMLParagraphElement>(null),router=useRouter();
   const [busy,setBusy]=useState(false),[error,setError]=useState(""),[stale,setStale]=useState(false);
   useEffect(()=>{
@@ -21,8 +22,8 @@ function DecisionConfirmation({id,revision,choice,trigger,onClose,onSaved,review
       e.preventDefault();const form=new FormData(e.currentTarget);setBusy(true);setError("");setStale(false);
       try {
         const at=String(form.get("scheduledAt")||"");
-        await accountApi("/submissions/"+id+"/actions","POST",{action:choice.action,note:String(form.get("note")||""),editRevision:revision,...(choice.action==="send_to_review"?{screening:Object.fromEntries(["inScope","anonymised","formatting","references","wordCount"].filter(key=>key!=="anonymised"||reviewModel!=="academic_psf").map(key=>[key,form.get(key)==="on"]))}:{}),...(at?{scheduledAt:new Date(at+"+05:00").toISOString()}:{})});
-        onSaved(choice.action==="schedule"?"Publication scheduled. The approved manuscript remains private until the chosen time.":choice.label+" — saved successfully.");
+        const done=await accountApi<{publication?:SocialTarget}>("/submissions/"+id+"/actions","POST",{action:choice.action,note:String(form.get("note")||""),editRevision:revision,...(choice.action==="send_to_review"?{screening:Object.fromEntries(["inScope","anonymised","formatting","references","wordCount"].filter(key=>key!=="anonymised"||reviewModel!=="academic_psf").map(key=>[key,form.get(key)==="on"]))}:{}),...(at?{scheduledAt:new Date(at+"+05:00").toISOString()}:{})});
+        onSaved(choice.action==="schedule"?"Publication scheduled. The approved manuscript remains private until the chosen time.":choice.label+" — saved successfully.",done?.publication);
       } catch(e){setError((e as Error).message);setStale(e instanceof AccountError&&e.code==="conflict");}finally{setBusy(false);}
     }}>
       <div className="workspace-dialog-inner"><h2 id="editorial-decision-title">{choice.label}</h2><div className="auth-form">
@@ -39,7 +40,7 @@ function DecisionConfirmation({id,revision,choice,trigger,onClose,onSaved,review
 }
 
 export function EditorialDecisions({id,revision,actions,initialAction,reviewModel,article=false,heading="Editorial decision"}:{article?:boolean;heading?:string;reviewModel?:string;id:string;revision:number;actions:EditorialAction[];initialAction?:string}) {
-  const router=useRouter(),[choice,setChoice]=useState<EditorialAction|null>(()=>actions.find(a=>a.action===initialAction&&!a.disabledReason)||null),[message,setMessage]=useState(""),[pending,startTransition]=useTransition();
+  const router=useRouter(),[choice,setChoice]=useState<EditorialAction|null>(()=>actions.find(a=>a.action===initialAction&&!a.disabledReason)||null),[message,setMessage]=useState(""),[share,setShare]=useState<SocialTarget|null>(null),[pending,startTransition]=useTransition();
   const result=useRef<HTMLParagraphElement>(null),trigger=useRef<HTMLButtonElement|null>(null);
   useEffect(()=>{if(message)result.current?.focus();},[message,revision]);
   if(!actions.length&&!message)return null;
@@ -50,6 +51,7 @@ export function EditorialDecisions({id,revision,actions,initialAction,reviewMode
         const Icon=a.action.includes("reject")?X:a.action==="schedule"?CalendarClock:a.action==="claim"?UserRoundCheck:["changes","request_changes","return_to_editor"].includes(a.action)?PenLine:Check;
         return <div key={a.action}><button id={`decision-${id}-${a.action}`} type="button" className={article?"flex w-full flex-col items-start gap-2 rounded-2xl p-3 text-left text-[13.5px] font-semibold text-ink-700 ring-1 ring-line-strong transition hover:ring-brand-300 focus-visible:ring-2 focus-visible:ring-brand-600 disabled:cursor-not-allowed disabled:opacity-60":"btn "+(["publish","approve","recommend","send_to_review"].includes(a.action)?"btn-primary":"btn-outline")} disabled={pending||!!a.disabledReason} aria-describedby={a.disabledReason?"reason-"+a.action:undefined} onClick={e=>{trigger.current=e.currentTarget;setChoice(a);}}>{article&&<Icon className="size-5" aria-hidden/>}{a.label}</button>{a.disabledReason&&<small className={article?"mt-1.5 block text-ink-600":undefined} id={"reason-"+a.action}>{a.disabledReason}</small>}</div>;})}</div>
     </section>
-    {choice&&<DecisionConfirmation reviewModel={reviewModel} id={id} revision={revision} choice={choice} trigger={trigger.current} onClose={()=>setChoice(null)} onSaved={notice=>{setChoice(null);setMessage(notice);startTransition(()=>router.refresh());}}/>}
+    {choice&&<DecisionConfirmation reviewModel={reviewModel} id={id} revision={revision} choice={choice} trigger={trigger.current} onClose={()=>setChoice(null)} onSaved={(notice,publication)=>{setChoice(null);setMessage(notice);if(publication)setShare(publication);startTransition(()=>router.refresh());}}/>}
+    {share&&<SocialPostDialog target={share} heading="Share this on social media" onClose={()=>setShare(null)}/>}
   </>;
 }

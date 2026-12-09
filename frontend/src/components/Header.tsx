@@ -162,8 +162,8 @@ export function Header({ logo,logoSrcSet,copy,nav, home = "/", date,siteName="Pa
         <Link href={home} aria-label={siteName+", home"} className="flex min-w-0 items-center gap-3">
           <img src={logo||"/brand/psf-emblem-300.png"} srcSet={logoSrcSet} alt="" width={52} height={52} sizes="52px"
             className={clsx("object-contain transition-all duration-300 shrink-0", scrolled ? "size-9 2xl:size-10" : "size-11 2xl:size-[52px]")} />
-          <span className="font-serif font-semibold text-ink-900 leading-[1.05] text-[17px] 2xl:text-[19px] max-w-[min(54vw,224px)] [overflow-wrap:anywhere]">
-            {brandNames ? <>Pakistan<br className="sm:hidden xl:inline 2xl:hidden" /> Strategic Forum</> : siteName}
+          <span className={clsx("font-serif font-semibold text-ink-900 leading-[1.1] text-[15px] min-[400px]:text-[17px] 2xl:text-[19px]", brandNames ? "whitespace-nowrap" : "max-w-[min(54vw,224px)] [overflow-wrap:anywhere]")}>
+            {siteName}
           </span>
         </Link>
         <nav className="hidden xl:flex shrink-0 items-center gap-0 2xl:gap-0.5 mx-auto" aria-label="Primary" onPointerLeave={event => {

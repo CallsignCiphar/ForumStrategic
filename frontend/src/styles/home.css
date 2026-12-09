@@ -8,3 +8,23 @@
 .coverage-preview-stage{height:clamp(300px,42vw,460px);position:relative;overflow:hidden}.coverage-preview-still{width:100%;height:100%;object-fit:contain}.coverage-preview .coverage-empty .text-button{appearance:none;border:0;background:transparent;color:var(--green-700);font:500 14px/1.5 var(--sans);min-height:44px;padding:10px 8px;cursor:pointer;text-decoration:underline;text-underline-offset:4px}.coverage-preview .coverage-empty .text-button:hover{background:white}
 @media(max-width:1023px){.coverage-grid{grid-template-columns:1fr}.coverage-grid{gap:32px}.coverage-globe{max-width:620px;width:100%;margin-inline:auto}}
 @media(max-width:767px){.home-section-head{align-items:start;gap:12px;flex-wrap:wrap}.home-section-head h2{font-size:28px}.coverage-globe{padding:8px}.coverage-stats{gap:24px}.coverage-period{flex-wrap:wrap;border-radius:24px}.coverage-preview-stage{height:clamp(250px,78vw,360px)}}
+
+/* Collaborators: logos only, one standard height, still when they fit and a single gliding line when they do not. */
+.collab-section{border-block:1px solid var(--border,#d9e0db);padding-block:28px 32px}
+.collab-head{display:grid;justify-items:center;gap:4px;text-align:center;margin-bottom:22px}
+.collab-head p{margin:0}
+.collab-viewport{overflow:hidden}
+.collab-track{display:flex;width:max-content;margin-inline:auto}
+.collab-set{display:flex;align-items:center;flex:none;margin:0;padding:0 56px 0 0;list-style:none;gap:56px}
+.collab-set li{flex:none;display:flex}
+.collab-logo{display:flex;align-items:center;justify-content:center;height:64px;border-radius:6px;transition:transform .2s ease,opacity .2s ease}
+.collab-logo img{display:block;height:56px;width:auto;max-width:200px;object-fit:contain}
+.collab-logo:hover,.collab-logo:focus-visible{transform:translateY(-3px)}
+.collab-logo:focus-visible{outline:2px solid var(--brand-600,#0b6b35);outline-offset:4px}
+.collab-viewport.is-moving{-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.collab-viewport.is-moving .collab-track{margin-inline:0;animation:collab-glide var(--collab-seconds,30s) linear infinite}
+.collab-viewport.is-moving:hover .collab-track,.collab-viewport.is-moving:focus-within .collab-track{animation-play-state:paused}
+@keyframes collab-glide{to{transform:translateX(-50%)}}
+@media(max-width:639px){.collab-set{gap:40px;padding-right:40px}.collab-logo{height:52px}.collab-logo img{height:44px;max-width:150px}}
+@media(prefers-reduced-motion:reduce){.collab-viewport.is-moving{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.collab-viewport.is-moving .collab-track{animation:none;margin-inline:0}.collab-viewport.is-moving .collab-set[aria-hidden]{display:none}}
+.collab-viewport:not(.is-moving) .collab-set{padding-right:0}

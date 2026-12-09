@@ -273,3 +273,9 @@ mark{background:var(--green-100);color:inherit}
 .share-rail-links.share-icons .share-copied{left:54px;top:auto;bottom:10px}
 .share-icons .copy-fallback{position:absolute;top:calc(100% + 8px);left:0;z-index:3;width:min(320px,80vw);padding:10px;border:1px solid var(--line);border-radius:12px;background:white;box-shadow:var(--shadow-modal)}
 @media(prefers-reduced-motion:reduce){.share-icon{transition:none}}
+
+/* Topic cards lift on hover like every other card on the site. */
+.ti-card{transition:box-shadow .2s ease,transform .2s ease}
+@media(hover:hover){.ti-card:hover{box-shadow:var(--shadow-lift,0 12px 32px rgba(10,42,28,.14));transform:translateY(-2px)}}
+.chip{transition:border-color .15s ease,color .15s ease,background-color .15s ease}.chip:hover{background:var(--ivory-50)}
+@media(prefers-reduced-motion:reduce){.ti-card{transition:none}.ti-card:hover{transform:none}}

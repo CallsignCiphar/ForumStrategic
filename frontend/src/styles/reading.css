@@ -59,7 +59,7 @@
 .article-layout{display:grid;grid-template-columns:80px minmax(0,850px) minmax(0,1fr);gap:32px;padding-block:48px}
 .article-editorial{min-width:0}.article-main{width:100%;margin-top:32px}
 .article-share-rail{align-self:start;position:sticky;top:calc(var(--hdr-h) + 24px);margin-top:180px;min-width:0}
-.share-rail-links{display:grid;justify-items:start;gap:4px;font:400 12px/1.4 var(--sans)}.share-rail-links>p{color:var(--muted);margin-bottom:8px}.share-rail-links>a,.share-rail-links>span[aria-disabled]{display:flex;align-items:center;min-height:44px;text-decoration:none}.share-rail-links>a:hover{text-decoration:underline}.share-rail-links .share-btn{flex-direction:column;padding:8px 2px;font-size:11px;gap:4px;width:80px;max-width:100%}
+.share-rail-links:not(.share-icons){display:grid;justify-items:start;gap:4px;font:400 12px/1.4 var(--sans)}.share-rail-links>p{color:var(--muted);margin-bottom:8px}.share-rail-links>a,.share-rail-links>span[aria-disabled]{display:flex;align-items:center;min-height:44px;text-decoration:none}.share-rail-links>a:hover{text-decoration:underline}.share-rail-links .share-btn{flex-direction:column;padding:8px 2px;font-size:11px;gap:4px;width:80px;max-width:100%}
 .article-related{margin-top:48px}.article-related-head{display:flex;justify-content:space-between;align-items:end;gap:16px;border-bottom:1px solid var(--ink);padding-bottom:16px;margin-bottom:32px}.article-related-head .sec-title{font-size:28px}.article-related .headline-md{font-size:20px}.article-related .card-grid{gap:24px}
 .article-related .card-grid>div{display:flex;min-width:0}.article-related .card-grid>div>.card{width:100%}
 .article-rail{position:sticky;top:calc(var(--hdr-h) + 24px);align-self:start;display:grid;gap:24px;margin-top:140px;min-width:0;max-height:calc(100dvh - var(--hdr-h) - 48px);overflow-y:auto;scrollbar-width:thin}
@@ -255,3 +255,21 @@ mark{background:var(--green-100);color:inherit}
 @media(min-width:1024px){.report-reader-aside{position:sticky;top:calc(var(--hdr-h) + 24px);align-self:start}}
 @media(max-width:1023px){.report-reader-aside{grid-row:2}.report-reader-aside .article-rail{position:static;max-height:none}}
 .paper-author-card :is(.reader-author-avatar,.author-initials){width:36px;height:36px}
+
+/* Share icons: round, 44px touch targets, one style for the side rail, the mobile row and the dialog. */
+.share-glyph{display:inline-block;width:18px;height:18px;background:currentColor;-webkit-mask:var(--glyph) center/contain no-repeat;mask:var(--glyph) center/contain no-repeat;flex:none}
+.share-glyph[data-icon=whatsapp]{--glyph:url(/brand/social/whatsapp.svg)}.share-glyph[data-icon=x]{--glyph:url(/brand/social/x.svg)}.share-glyph[data-icon=facebook]{--glyph:url(/brand/social/facebook.svg)}
+.share-icons{display:grid;gap:10px;font:400 12px/1.4 var(--sans)}
+.share-icons>p{margin:0;color:var(--muted);font:600 11px/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase}
+.share-icon-row{display:flex;flex-wrap:wrap;gap:10px;position:relative}
+.share-rail-links.share-icons .share-icon-row{flex-direction:column;flex-wrap:nowrap}
+.share-icon{display:inline-grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:999px;background:white;color:var(--green-700);padding:0;cursor:pointer;text-decoration:none;transition:background-color .15s,border-color .15s,color .15s,transform .15s}
+.share-icon:hover{background:var(--green-700);border-color:var(--green-700);color:white}
+.share-icon:focus-visible{outline:2px solid var(--green-700);outline-offset:2px}
+.share-icon[data-state=copied]{background:var(--green-700);border-color:var(--green-700);color:white}
+.share-icon:disabled,.share-icon[aria-disabled=true]{opacity:.45;cursor:not-allowed;pointer-events:none}
+.share-icons .copy-link{display:contents}
+.share-copied{position:absolute;left:0;top:calc(100% + 6px);padding:4px 10px;border-radius:999px;background:var(--green-700);color:white;font:600 12px/1.2 var(--sans);white-space:nowrap}
+.share-rail-links.share-icons .share-copied{left:54px;top:auto;bottom:10px}
+.share-icons .copy-fallback{position:absolute;top:calc(100% + 8px);left:0;z-index:3;width:min(320px,80vw);padding:10px;border:1px solid var(--line);border-radius:12px;background:white;box-shadow:var(--shadow-modal)}
+@media(prefers-reduced-motion:reduce){.share-icon{transition:none}}

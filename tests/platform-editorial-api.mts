@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {assertIsolatedPlatformTarget} from './isolated-platform-target.mts';
 import {EditorialFixture,cleanupTestNotifications} from './editorial-fixture.mts';
 import { randomBytes,randomUUID,createHash } from 'node:crypto';
 import fs from 'node:fs/promises';
@@ -6,7 +7,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 const require=createRequire(path.resolve('package.json'));
 const {Pool}=require('pg');const sharp=require('sharp');
-const url=new URL(process.env.DATABASE_URL!);assert.equal(url.hostname,'127.0.0.1');assert.equal(url.port,'5433');assert.equal(url.pathname,'/psf_platform_v1');
+assertIsolatedPlatformTarget(process.env.DATABASE_URL);
 const db=new Pool({connectionString:process.env.DATABASE_URL}),users:string[]=[],roles:string[]=[],media:string[]=[],subs:string[]=[],posts:string[]=[],files:string[]=[];
 const marker='editor-test-'+Date.now(),testIp='127.66.'+Math.floor(Math.random()*250)+'.'+Math.floor(Math.random()*250);let checks=0;
 const resources=new EditorialFixture(db,marker);

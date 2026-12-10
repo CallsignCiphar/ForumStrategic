@@ -55,6 +55,7 @@ For each UI fix, compare the affected screen and states with the reference at ma
 
 ### Security (non-negotiable)
 6. Check **permissions**, not role names (`backend/src/server/permissions.ts`). Use `requireUser(req, "<permission>")`, and `targetUser()` for rank guards. Never weaken auth, CSRF (`assertSameOrigin` / `APP_ORIGINS`), rate limits or the workflow's separation-of-duties rules.
+   - **Owner-approved exception, 10 December 2026:** PSF desk publishing. Holders of the `articles.write_direct`, `reports.write_direct`, `gallery.write_direct` and `factchecks.manage` may publish their own work without a second approver. Each use is audit-logged and credited to the PSF desk. This covers only those permissions; the contributor workflow, research papers and every other separation-of-duties rule are unchanged.
 7. Sanitise any HTML that reaches the browser (`backend/src/lib/sanitize.ts`). Never use `dangerouslySetInnerHTML` on unsanitised input. CMS rich text is validated against the allow-list in `backend/src/lib/richtext.ts`. If you add an editor feature, add it there **and** in `cms/src/components/editor/RichEditor.tsx`. No third-party embeds without a consent pattern and a policy update.
 8. **No secrets in git.** `.env`, `*.env.local` and `*.local.md` are ignored. Test credentials live only in `backend/dev-accounts.local.md`: never print, log or commit them.
 9. The API connects as `psf_app` (rows only); migrations run as `psf_owner`. The audit log is append-only. Keep it that way.

@@ -63,6 +63,8 @@ try{
  const pub=await call('/fact-checks/'+created.slug,200);
  assert.equal(pub.title,base.title);assert.equal(pub.verdict,'Misleading');assert.ok(pub.mythImage.url&&pub.truthImage.url);assert.equal(pub.mythSource.url,'https://example.org/post');assert.equal(pub.byline,'PSF Desk');
  assert.ok((await call('/fact-checks?pageSize=24',200)).items.some((i:{slug:string})=>i.slug===created.slug));
+ // the sitemap source lists only the published one, never the scheduled or unpublished ones
+ assert.ok((await call('/discovery',200)).pages.some((p:{path:string})=>p.path==='/fact-check/'+created.slug),'Published fact check is in the sitemap source');
  assert.ok((await call('/fact-checks?verdict=False',200)).items.every((i:{verdict:string})=>i.verdict==='False'));
  // schedule: not public yet, listed as scheduled
  const second=(await call('/admin/fact-checks',201,desk.token,'POST',{...filled,title:'A second claim about a map',mythImageId:await upload(desk.token,'#aa8844'),truthImageId:await upload(desk.token,'#4488aa')})).item;checksCreated.push(second.id);
@@ -70,11 +72,13 @@ try{
  const at=new Date(Date.now()+3600_000).toISOString();
  const sched=(await call('/admin/fact-checks/'+second.id+'/actions',200,desk.token,'POST',{action:'schedule',version:second.version,publishAt:at})).item;
  assert.equal(sched.status,'scheduled');await call('/fact-checks/'+second.slug,404);
+ assert.ok(!(await call('/discovery',200)).pages.some((p:{path:string})=>p.path==='/fact-check/'+second.slug),'Scheduled fact check stays out of the sitemap source');
  assert.equal((await call('/admin/fact-checks?status=scheduled',200,desk.token)).items.filter((i:{id:string})=>i.id===second.id).length,1);
  assert.ok((await call('/admin/fact-checks',200,desk.token)).counts.scheduled>=1);
  // unpublish hides it; only a person with delete may delete or restore
  const hidden=(await call('/admin/fact-checks/'+created.id+'/actions',200,desk.token,'POST',{action:'unpublish',version:live.version})).item;
  assert.equal(hidden.status,'unpublished');await call('/fact-checks/'+created.slug,404);
+ assert.ok(!(await call('/discovery',200)).pages.some((p:{path:string})=>p.path==='/fact-check/'+created.slug),'Unpublished fact check leaves the sitemap source');
  await call('/admin/fact-checks/'+created.id+'/actions',403,editor.token,'POST',{action:'delete',version:hidden.version});
  const gone=(await call('/admin/fact-checks/'+created.id+'/actions',200,desk.token,'POST',{action:'delete',version:hidden.version})).item;
  assert.equal(gone.status,'deleted');await call('/admin/fact-checks/'+created.id,200,desk.token);

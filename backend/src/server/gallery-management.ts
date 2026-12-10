@@ -12,6 +12,7 @@ import { consumeReauthentication } from './reauthentication';
 import type { AuthUser } from './session';
 import { galleryCategoryChoices } from './gallery-category-controls';
 import { readConfig } from './platform-config';
+import { deskCredit } from './gallery-upload';
 import {
   GalleryDeclarations, GalleryMetadata, GalleryQueueQuery, galleryCategory,
   galleryQuota, galleryVersion, galleryVisible, invalidateGallery, lockGalleryPhoto,
@@ -24,7 +25,7 @@ const Version = z.number().int().positive();
 export const GalleryEdit = GalleryMetadata.extend({ version: Version }).strict();
 export const GalleryAction = z.object({
   action: z.enum(['submit', 'withdraw', 'reopen', 'approve', 'request_changes', 'reject',
-    'unpublish', 'deactivate', 'reactivate', 'delete', 'restore', 'hard_delete', 'feature', 'downloads']),
+    'unpublish', 'deactivate', 'reactivate', 'delete', 'restore', 'hard_delete', 'feature', 'downloads', 'edit_credit']),
   version: Version,
   note: z.string().trim().max(2000).default(''),
   declarations: GalleryDeclarations.optional(),
@@ -32,6 +33,7 @@ export const GalleryAction = z.object({
   confirmation: z.literal('DELETE').optional(),
   featured: z.boolean().optional(),
   allowDownload: z.boolean().optional(),
+  credit: z.string().max(200).optional(),
   reasonCode:z.enum(['not_own_work','sensitive_content','quality','duplicate','out_of_scope','other']).optional(),
 }).strict().superRefine((data,context)=>{if(data.action==='submit'&&!data.legalVersions)context.addIssue({code:'custom',path:['legalVersions'],message:'Review and accept the current Contributor Agreement before submitting.'});});
 type Action = z.infer<typeof GalleryAction>;
@@ -141,13 +143,13 @@ export async function actOnGallery(req: Request, actor: AuthUser, id: string, in
     const permission = !admin ? 'gallery.submit' : input.action === 'hard_delete' ? 'gallery.hard_delete' :
       ['delete', 'restore'].includes(input.action) ? 'gallery.delete' :
       ['approve', 'request_changes', 'reject'].includes(input.action) ? 'gallery.decide' :
-      input.action === 'feature' ? 'featured.manage' : input.action === 'unpublish' ? 'gallery.publish' :
+      input.action === 'feature' ? 'featured.manage' : input.action === 'unpublish' ? 'gallery.publish' : input.action === 'edit_credit' ? 'gallery.write_direct' :
       ['deactivate', 'reactivate'].includes(input.action) ? 'gallery.deactivate' : 'gallery.edit_any';
     const { current, photo } = await lockGalleryPhoto(tx, actor, id, { admin, permission, includeDeleted: true });
     galleryVersion(photo, input.version);
     if (photo.deletedAt && !['restore', 'hard_delete'].includes(input.action))
       throw conflict('Restore this photograph before making other changes.');
-    if (!admin && ['approve', 'request_changes', 'reject', 'unpublish', 'hard_delete', 'feature', 'downloads'].includes(input.action))
+    if (!admin && ['approve', 'request_changes', 'reject', 'unpublish', 'hard_delete', 'feature', 'downloads', 'edit_credit'].includes(input.action))
       throw forbidden();
     const now = new Date(), changes: Partial<typeof g.$inferInsert> = {
       version: photo.version + 1, updatedAt: now,
@@ -238,6 +240,19 @@ export async function actOnGallery(req: Request, actor: AuthUser, id: string, in
             ownerId: photo.ownerId, files: files.length }, { deleted: true }, tx);
         await tx.delete(g).where(eq(g.id, id));
         return { deleted: true };
+      }
+      case 'edit_credit': {
+        // Owner decision of 10 December 2026: staff holding gallery.write_direct may correct a PSF desk photo's credit after publishing.
+        // The credit is part of the framed image, so the photograph is re-framed and published again by the worker.
+        expect(['published']);
+        if (!current.permissions.has('gallery.write_direct')) throw forbidden('Desk publishing permission is required to change a PSF desk credit.');
+        if (!photo.deskCredit) throw bad('Only a PSF desk photograph has a desk credit. A photographer credit comes from their profile.');
+        const next = deskCredit(input.credit);
+        if (next === photo.deskCredit) throw bad('Enter a different credit.', 'credit');
+        changes.deskCredit = next; changes.status = 'approved'; changes.decidedAt = now; changes.decidedBy = current.id;
+        changes.approvedVersion = photo.version + 1; changes.publishAttempts = 0; changes.nextPublishAt = now; changes.lastError = null;
+        changes.lastNote = 'Credit changed from ' + photo.deskCredit + ' to ' + next + '.';
+        break;
       }
       case 'downloads':
         expect(['draft','pending_review','changes_requested','published','unpublished']);

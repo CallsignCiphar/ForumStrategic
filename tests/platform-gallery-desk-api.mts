@@ -64,6 +64,39 @@ try{
  await processGalleryPublications();
  assert.equal((await db.query('select credit_name from gallery_photos where id=$1',[twoId])).rows[0].credit_name,'Pakistan Strategic Forum Desk');checks++;
 
+ // Owner decision of 10 December 2026: a desk publisher can correct the credit after publishing. The photograph is re-framed and published again.
+ const credited=(await db.query('select version from gallery_photos where id=$1',[row.id])).rows[0].version;
+ await request('/admin/gallery/'+row.id+'/actions',403,peer.token,'POST',{action:'edit_credit',version:credited,credit:'Someone Else'});
+ await request('/admin/gallery/'+row.id+'/actions',403,photographer.token,'POST',{action:'edit_credit',version:credited,credit:'Someone Else'});
+ await request('/admin/gallery/'+row.id+'/actions',400,desk.token,'POST',{action:'edit_credit',version:credited,credit:'PSF'});
+ await request('/admin/gallery/'+row.id+'/actions',400,desk.token,'POST',{action:'edit_credit',version:credited,credit:'A'});
+ await request('/admin/gallery/'+row.id+'/actions',200,desk.token,'POST',{action:'edit_credit',version:credited,credit:'PSF Photo Desk'});
+ const recredit=(await db.query('select status,desk_credit,decided_by from gallery_photos where id=$1',[row.id])).rows[0];
+ assert.equal(recredit.status,'approved');assert.equal(recredit.desk_credit,'PSF Photo Desk');assert.equal(recredit.decided_by,desk.id);checks++;
+ await processGalleryPublications();
+ const recredited=(await db.query('select status,credit_name,last_error from gallery_photos where id=$1',[row.id])).rows[0];
+ assert.equal(recredited.status,'published',String(recredited.last_error));assert.equal(recredited.credit_name,'PSF Photo Desk');checks++;
+ assert.equal((await request('/gallery/photos/'+live.slug,200)).photo.photographer.name,'PSF Photo Desk');checks++;
+
+ // Owner decision of 10 December 2026: an admin who holds the decision permissions decides their own photograph.
+ const legalVersions=await request('/platform/legal-versions',200),declarations={ownWork:true,noSensitiveContent:true,licenceToPublish:true,contributorAgreement:true};
+ const own=await fixture(['gallery.submit','gallery.view_all','gallery.decide','gallery.publish','gallery.deactivate'],true);
+ async function ownPhoto(colour:string,title:string){
+  const made=await request('/me/photos',201,own.token,'POST',await form(colour,details(title)));
+  const draft=(await request('/me/photos/'+made.id,200,own.token)).photo;
+  await request('/me/photos/'+made.id+'/actions',200,own.token,'POST',{action:'submit',version:draft.version,declarations,legalVersions});
+  return {id:made.id,version:(await request('/admin/gallery/'+made.id,200,own.token)).photo.version};
+ }
+ const mine=await ownPhoto('#7a3e9d','Own photograph approved '+marker);
+ await request('/admin/gallery/'+mine.id+'/actions',403,photographer.token,'POST',{action:'approve',version:mine.version});
+ await request('/admin/gallery/'+mine.id+'/actions',200,own.token,'POST',{action:'approve',version:mine.version});
+ await processGalleryPublications();
+ const mineLive=(await db.query('select status,last_error,decided_by,owner_id from gallery_photos where id=$1',[mine.id])).rows[0];
+ assert.equal(mineLive.status,'published',String(mineLive.last_error));assert.equal(mineLive.decided_by,own.id);assert.equal(mineLive.owner_id,own.id);checks++;
+ const rejected=await ownPhoto('#3e9d7a','Own photograph rejected '+marker);
+ await request('/admin/gallery/'+rejected.id+'/actions',200,own.token,'POST',{action:'reject',version:rejected.version,note:'Not suitable for publication.',reasonCode:'quality'});
+ assert.equal((await db.query('select status from gallery_photos where id=$1',[rejected.id])).rows[0].status,'rejected');checks++;
+
  // Details are still validated, and the contributor route never accepts a desk credit.
  await request('/admin/gallery/desk',400,desk.token,'POST',await form('#185e3c',details('Desk no caption '+marker,{caption:''})));
  await request('/admin/gallery/desk',400,desk.token,'POST',await form('#195e3c',details('Desk submit flag '+marker,{submit:true})));

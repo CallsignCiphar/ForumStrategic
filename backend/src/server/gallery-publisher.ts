@@ -28,7 +28,8 @@ export async function processGalleryPublications() {
         if (!photo) return false;
         failedPhoto = {id: photo.id, version: photo.version};
         const desk = !!photo.deskCredit;
-        if (photo.approvedVersion !== photo.version || !photo.decidedBy || (!desk && photo.decidedBy === photo.ownerId) || (desk && photo.decidedBy !== photo.ownerId))
+        // Owner decision of 10 December 2026: staff holding gallery.publish may approve their own photograph, and any desk publisher may correct a desk credit. The approver's permission is checked below.
+        if (photo.approvedVersion !== photo.version || !photo.decidedBy)
           throw conflict('The approval is no longer current.');
         const [approver] = await tx.select().from(schema.users).where(eq(schema.users.id, photo.decidedBy));
         const roles = await tx.select().from(schema.userRoles).where(eq(schema.userRoles.userId, photo.decidedBy));

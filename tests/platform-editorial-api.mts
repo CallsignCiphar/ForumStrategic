@@ -78,7 +78,7 @@ try{
  await request('/submissions/'+ownResearch.id+'/actions',200,selfAdmin.token,'POST',{action:'submit',declaration:true});
  await request('/submissions/'+ownResearch.id+'/actions',403,selfAdmin.token,'POST',{action:'claim'});
  await request('/submissions/'+ownResearch.id+'/actions',403,selfAdmin.token,'POST',{action:'desk_reject',note:'Not allowed on your own paper.'});
- const paper=(await request('/submissions',201,author.token,'POST',await resources.input(author,'Research paper',{title:'Blind review workflow acceptance check',body:'Anonymous evidence and methods. '.repeat(60),coverNote:'Private author identity is never sent to reviewers.'}))).submission;subs.push(paper.id);
+ const paper=(await request('/submissions',201,author.token,'POST',await resources.input(author,'Research paper',{title:'Blind review workflow acceptance check',body:'Anonymous evidence and methods. '.repeat(60),coverNote:'Private author identity is never sent to reviewers.',details:{humanParticipants:false}}))).submission;subs.push(paper.id);
  await request('/submissions/'+paper.id+'/actions',200,author.token,'POST',{action:'submit',declaration:true});
  const blindEditor=await fixture(['research.view_all','research.screen']);
  const hiddenAuthorSearch=await request('/submissions?scope=all&family=research&q='+encodeURIComponent('Private author 1'),200,blindEditor.token);assert.ok(!hiddenAuthorSearch.submissions.some((s:any)=>s.id===paper.id));checks++;

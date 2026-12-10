@@ -93,7 +93,7 @@ export function GalleryForm({initial,categories,quota,credit,admin=false,desk=fa
      </div>}
     </fieldset>
     {remaining<=0&&<p className="mt-3 text-sm text-attn-700">Your allowance resets at the start of next month in PKT. Metadata edits to existing photographs remain available.</p>}
-    <p className="mt-3 text-[13px] leading-relaxed text-ink-500">The short side needs at least 800 px and the shape no wider than 3 to 1. Please do not add borders or watermarks.</p>
+    <p className="mt-3 text-[13px] leading-relaxed text-ink-500">Recommended: 1,600 px or more on the long side, in landscape. Any size is accepted. Please do not add borders or watermarks.</p>
     <div className="mt-5 border-t border-line pt-5 xl:hidden"><h3 className="font-semibold">Upload checks</h3><UploadChecks checks={checks} selected={!!source}/></div>
    </section>}
    <section className="rounded-3xl bg-white p-5 shadow-soft sm:p-7"><h2 className="mb-2 text-[17px] font-semibold">{admin?'Photograph details':'2. About the photo'}</h2>

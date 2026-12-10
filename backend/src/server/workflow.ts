@@ -142,7 +142,7 @@ export async function viewSubmission(u: AuthUser, s: Sub, asStaff = false) {
 /** Server-computed controls keep the workspace consistent with workflow guards. */
 export function editorialActions(u:AuthUser,s:Sub,reviews:{version:number;status:string;recommendation?:string|null;slot?:string|null}[]) {
   const actions:{action:Action;label:string;description:string;requiresNote:boolean;requiresDate?:boolean;disabledReason?:string}[]=[];
-  if ((s.authorId===u.id || isCoauthor(s.details,u.email,u.id)) && !mayDecideOwn(u,s.type) || u.permissions.has("research.review")) return actions;
+  if ((s.authorId===u.id && !mayDecideOwn(u,s.type)) || (s.authorId!==u.id && isCoauthor(s.details,u.email,u.id)) || u.permissions.has("research.review")) return actions;
   const add=(action:Action,label:string,description:string,permission:Permission,states:string[],requiresNote=false,disabledReason?:string)=>{
     if (!states.includes(s.status)) return;
     try { need(u,s,permission); } catch { return; }
@@ -218,7 +218,7 @@ const HANDLING_STATES:Sub['status'][]=["submitted","desk_review","in_review","ed
 const DIRECT_STATES:Sub['status'][]=[...HANDLING_STATES,"awaiting_approval","approved"];
 export function assertCanHandleSubmission(editor:Pick<AuthUser,'id'|'email'>,submission:Sub,selfAllowed=false){
   from(submission,...HANDLING_STATES);
-  if((editor.id===submission.authorId||isCoauthor(submission.details,editor.email,editor.id))&&!selfAllowed)throw forbidden('A separate editor must handle this submission.');
+  if((editor.id===submission.authorId&&!selfAllowed||editor.id!==submission.authorId&&isCoauthor(submission.details,editor.email,editor.id)))throw forbidden('A separate editor must handle this submission.');
 }
 export function assignHandlingEditor(tx:Tx,req:Request,actor:AuthUser,submission:Sub,editor:Pick<AuthUser,'id'|'email'|'name'>){
   assertCanHandleSubmission(editor,submission,editor.id===actor.id&&mayDecideOwn(actor,submission.type));
@@ -246,7 +246,7 @@ export async function act(req:Request,actor:AuthUser,original:Sub,action:Action,
 async function transition(tx:Tx,req:Request,u:AuthUser,s:Sub,action:Action,note?:string|null,opts:{legalVersions?:LegalVersionSet;coauthorState?:string;removeUnaccepted?:boolean;declaration?:boolean;scheduledAt?:string;screening?:Record<string,boolean>;byline?:string}={}){
   const isAuthor = s.authorId === u.id;
   const ownDecision = mayDecideOwn(u, s.type);
-  if (isCoauthor(s.details,u.email,u.id) && !isAuthor && !ownDecision) throw forbidden("Another editor must handle a submission you co-authored.");
+  if (isCoauthor(s.details,u.email,u.id) && !isAuthor) throw forbidden("Another editor must handle a submission you co-authored.");
   if (isAuthor && !ownDecision && !["submit", "resubmit", "withdraw", "desk_publish"].includes(action)) throw forbidden("Another editor must handle your own submission.");
   if (["submit", "resubmit"].includes(action) && !canSubmitType(u, s.type)) throw forbidden("Your contributor role does not allow this submission type.");
   if(s.publishedPostId){

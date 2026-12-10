@@ -98,7 +98,7 @@ export function GalleryQueue({initial}:{initial:Queue}){
    <Pagination path="/portal/contributions" query={shown.toString()} page={initial.page} pageCount={initial.pageCount} total={initial.total} shown={initial.items.length} pageSize={24}/>
   </>}
   {initial.quota&&<div className="mt-6"><Note icon={Info} title={'Upload rules: JPEG, PNG or WebP, up to '+(initial.quota.maxBytes/1048576)+' MB'}>
-   One photo at a time. The long side must be 1,200 to 8,000 px and the short side at least 800 px. Your allowance is {initial.quota.limit} uploads a month. PSF adds the credit strip after approval.
+   One photo at a time, up to 20 MB, in any size. We recommend 1,600 px or more on the long side. Your allowance is {initial.quota.limit} uploads a month. PSF adds the credit strip after approval.
   </Note></div>}
   {ask&&confirm&&<WorkspaceDialog title={confirm.title} trigger={ask.trigger} onClose={()=>{if(!busy)setAsk(null);}}>
    <form onSubmit={(event:FormEvent)=>{event.preventDefault();void run(ask.action,ask.photo);}}>

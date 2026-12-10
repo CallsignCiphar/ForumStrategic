@@ -17,7 +17,7 @@ const administrator=(actor:AuthUser,c:Context)=>!actor.permissions.has('research
 const editionRevision=(p:Post,c:Context)=>createHash('sha256').update(JSON.stringify({approved:p.live||snapshotOf(p),body:p.live?.doc?null:p.bodyHtml,corrections:p.corrections,authors:c.authors.map(a=>[a.position,a.userId,a.removedAt])})).digest('hex');
 export function availabilityControls(actor:AuthUser,p:Post,c:Context,asOwner=false):PublicationAvailability{
  const canOwn=owner(actor,p,c)&&actor.permissions.has((c.family+'.submit') as Permission)&&actor.emailVerified;
- const staff=!asOwner&&administrator(actor,c),independent=!involved(actor,p,c)&&!(c.family==='research'&&c.submission?.editorId===actor.id);
+ const staff=!asOwner&&administrator(actor,c),independent=(!involved(actor,p,c)||owner(actor,p,c)&&c.family!=='research')&&!(c.family==='research'&&c.submission?.editorId===actor.id);
  const eligible=p.status==='published'&&!p.deletedAt&&!p.purgedAt&&!p.retraction&&!!p.publishedAt&&p.publishedAt<=new Date();
  const publish=staff&&independent&&actor.permissions.has((c.family+'.publish') as Permission);
  return {version:p.version,status:p.status,active:p.active,deactivatedAt:p.deactivatedAt?.toISOString()||null,requestedAt:p.reactivationRequestedAt?.toISOString()||null,

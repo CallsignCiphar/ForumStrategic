@@ -82,7 +82,7 @@ export const profilePhotos = pgTable("profile_photos", {
   sha256: text("sha256").notNull(),
   alt: text("alt").notNull(), credit: text("credit").notNull(),
   expiresAt: ts("expires_at"), createdAt: now("created_at"),
-}, t => [index("profile_photos_expiry_idx").on(t.expiresAt),check('profile_photos_safe_file_check',sql`${t.fileKey} ~ '^profiles/[a-f0-9-]+\\.(jpg|png|webp)$' and ${t.bytes}>0 and ((${t.kind}='profile' and ${t.bytes}<=2097152 and ${t.width}>=200 and ${t.height}>=200 and ${t.width}=${t.height}) or (${t.kind}='profile-cover' and ${t.bytes}<=5242880 and ${t.width}=1600 and ${t.height}=400))`)]);
+}, t => [index("profile_photos_expiry_idx").on(t.expiresAt),check('profile_photos_safe_file_check',sql`${t.fileKey} ~ '^profiles/[a-f0-9-]+\\.(jpg|png|webp)$' and ${t.bytes}>0 and ${t.width}>0 and ${t.height}>0 and ((${t.kind}='profile' and ${t.bytes}<=2097152) or (${t.kind}='profile-cover' and ${t.bytes}<=5242880))`)]);
 export const profileAliases = pgTable("profile_aliases", {
   slug: text("slug").primaryKey(),
   userId: uuid("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),

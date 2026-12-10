@@ -1,0 +1,3 @@
+-- Profile pictures and covers accept any picture size; the upload window shows the recommended size and frame.
+ALTER TABLE "profile_photos" DROP CONSTRAINT "profile_photos_safe_file_check";--> statement-breakpoint
+ALTER TABLE "profile_photos" ADD CONSTRAINT "profile_photos_safe_file_check" CHECK ("profile_photos"."file_key" ~ '^profiles/[a-f0-9-]+\.(jpg|png|webp)$' and "profile_photos"."bytes">0 and "profile_photos"."width">0 and "profile_photos"."height">0 and (("profile_photos"."kind"='profile' and "profile_photos"."bytes"<=2097152) or ("profile_photos"."kind"='profile-cover' and "profile_photos"."bytes"<=5242880)));

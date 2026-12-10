@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {assertIsolatedPlatformTarget} from './isolated-platform-target.mts';
 import {createHash,randomBytes,randomUUID} from 'node:crypto';
 import {createRequire} from 'node:module';
 import fs from 'node:fs/promises';
@@ -6,7 +7,7 @@ import path from 'node:path';
 import {encrypt} from '../backend/src/server/crypto.ts';
 import {hashPassword} from '../backend/src/server/password.ts';
 const require=createRequire(import.meta.url),{Client}=require('../backend/node_modules/pg'),{generateSecret}=require('../backend/node_modules/otplib'),sharp=require('../backend/node_modules/sharp');
-const url=new URL(process.env.DATABASE_URL!);assert.equal(url.hostname,'127.0.0.1');assert.equal(url.port,'5433');assert.equal(url.pathname,'/psf_platform_v1');assert.ok(!process.env.RESEND_API_KEY);
+assertIsolatedPlatformTarget(process.env.DATABASE_URL);assert.ok(!process.env.RESEND_API_KEY);
 const db=new Client({connectionString:process.env.DATABASE_OWNER_URL});await db.connect();
 const marker='profile-'+Date.now(),ids:string[]=[],roles:string[]=[],posts:string[]=[],assetIds:string[]=[];let checks=0;
 const sha=(s:string)=>createHash('sha256').update(s).digest('hex'),hash=await hashPassword('Local'+randomBytes(20).toString('hex')+'9');
@@ -51,7 +52,8 @@ try{
  for(const token of ['',other.token,viewer.token,noMfa.token,reviewer.token])await req('/profile-photos/'+photo.id,404,token);
  for(const token of [writer.token,manager.token]){const r=await raw('/profile-photos/'+photo.id,token);assert.equal(r.status,200);assert.equal(r.headers.get('cache-control'),'private, no-store');assert.equal(r.headers.get('x-robots-tag'),'noindex');checks+=3;}
  const retry=await image(writer.token,{id:photo.id});assert.equal(retry.response.status,201);checks++;assert.equal((await db.query('select count(*)::int n from profile_photos where id=$1',[photo.id])).rows[0].n,1);checks++;
- const tooSmall=await image(writer.token,{width:199,height:199});assert.equal(tooSmall.response.status,400);const wrongRatio=await image(writer.token,{width:800,height:600});assert.equal(wrongRatio.response.status,400);const wrongKind=await image(writer.token,{kind:'body'});assert.equal(wrongKind.response.status,400);checks+=3;
+ // Any picture size is accepted; the upload window only recommends 400 × 400.
+ const tooSmall=await image(writer.token,{width:199,height:199});assert.equal(tooSmall.response.status,201);const wrongRatio=await image(writer.token,{width:800,height:600});assert.equal(wrongRatio.response.status,201);const wrongKind=await image(writer.token,{kind:'body'});assert.equal(wrongKind.response.status,400);checks+=3;
  await req('/me/profile',400,other.token,'PATCH',{photoId:photo.id});await db.query("update profile_photos set expires_at=now()-interval '1 minute' where id=$1",[photo.id]);await req('/me/profile',400,writer.token,'PATCH',{photoId:photo.id});await req('/profile-photos/'+photo.id,404,writer.token);await db.query("update profile_photos set expires_at=now()+interval '1 day' where id=$1",[photo.id]);
  p=await req('/me/profile',200,writer.token,'PATCH',{revision:p.revision,photoId:photo.id});assert.equal(p.photo.id,photo.id);assert.equal((await db.query('select expires_at from profile_photos where id=$1',[photo.id])).rows[0].expires_at,null);checks+=2;
  const media=await req('/me/media',200,writer.token);assert.ok(!JSON.stringify(media).includes(photo.id));checks++;

@@ -180,7 +180,6 @@ export async function actOnGallery(req: Request, actor: AuthUser, id: string, in
       case 'approve': {
         expect(['pending_review', 'pending_reactivation']); validateGalleryReady(photo);
         if (!current.permissions.has('gallery.publish')) throw forbidden('Publishing permission is also required.');
-        if (photo.ownerId === current.id) throw forbidden('Another editor must approve your own photograph.');
         await galleryCategory(photo.categoryId, tx);
         if (!GalleryDeclarations.safeParse(Object.fromEntries(Object.keys(GalleryDeclarations.shape)
           .map(key => [key, !!photo.declarations[key]]))).success || !photo.declarations.agreementVersion)
@@ -193,7 +192,6 @@ export async function actOnGallery(req: Request, actor: AuthUser, id: string, in
       case 'request_changes':
       case 'reject':
         expect(['pending_review', 'pending_reactivation']); noteRequired();
-        if (photo.ownerId === current.id) throw forbidden('Another editor must decide your own photograph.');
         if(input.action==='reject'&&!input.reasonCode)throw bad('Choose a reason for rejection.','reasonCode');
         changes.status = input.action === 'reject' ? 'rejected' : 'changes_requested';
         changes.decidedAt = now; changes.decidedBy = current.id;
@@ -210,7 +208,6 @@ export async function actOnGallery(req: Request, actor: AuthUser, id: string, in
         if (photo.active) throw conflict('This photograph is already active.');
         expect(['published']);
         if (admin && current.permissions.has('gallery.publish')) {
-          if (photo.ownerId === current.id) throw forbidden('Another editor must reactivate your own photograph. Use your contributor workspace to request review.');
           changes.active = true; changes.deactivatedAt = null; changes.deactivatedBy = null;
         } else {
           changes.status = 'pending_reactivation'; changes.active = false;

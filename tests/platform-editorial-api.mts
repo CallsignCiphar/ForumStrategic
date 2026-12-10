@@ -67,6 +67,17 @@ try{
  assert.deepEqual(restores.map(r=>r.status).sort(),[200,409]);checks++;
  const restored=(await db.query('select publication,live from posts where id=$1',[post.id])).rows[0];assert.deepEqual(restored.publication,{...post.publication,cardImageVersion:1,coverImageVersion:1});assert.deepEqual(restored.live,post.live);checks+=2;
  // Complete plain-text research meets the same submission rules as the rich editor.
+ // Owner decision of 10 December 2026: an admin with the decision permissions keeps full authority over their own article; peer review stays separate.
+ const selfAdmin=await fixture(['articles.submit','articles.view_all','articles.decide','articles.publish','research.submit','research.view_all','research.screen','research.assign','research.final_decide','research.publish']);
+ const own=(await request('/submissions',201,selfAdmin.token,'POST',await resources.input(selfAdmin,'Analysis',{title:'An admin decides their own article'}))).submission;subs.push(own.id);
+ await request('/submissions/'+own.id+'/actions',200,selfAdmin.token,'POST',{action:'submit',declaration:true});
+ const ownView=(await request('/submissions/'+own.id+'?view=staff',200,selfAdmin.token)).submission;for(const wanted of ['publish','schedule','request_revisions','reject'])assert.ok(ownView.actions.some((a:any)=>a.action===wanted),'own item offers '+wanted);checks++;
+ await request('/submissions/'+own.id+'/actions',200,selfAdmin.token,'POST',{action:'publish'});
+ assert.equal((await db.query('select status from submissions where id=$1',[own.id])).rows[0].status,'published');checks++;
+ const ownResearch=(await request('/submissions',201,selfAdmin.token,'POST',await resources.input(selfAdmin,'Research paper',{title:'An admin cannot screen their own paper',body:'Anonymous evidence and methods. '.repeat(60),coverNote:'Own research stays separate.',details:{humanParticipants:false}}))).submission;subs.push(ownResearch.id);
+ await request('/submissions/'+ownResearch.id+'/actions',200,selfAdmin.token,'POST',{action:'submit',declaration:true});
+ await request('/submissions/'+ownResearch.id+'/actions',403,selfAdmin.token,'POST',{action:'claim'});
+ await request('/submissions/'+ownResearch.id+'/actions',403,selfAdmin.token,'POST',{action:'desk_reject',note:'Not allowed on your own paper.'});
  const paper=(await request('/submissions',201,author.token,'POST',await resources.input(author,'Research paper',{title:'Blind review workflow acceptance check',body:'Anonymous evidence and methods. '.repeat(60),coverNote:'Private author identity is never sent to reviewers.'}))).submission;subs.push(paper.id);
  await request('/submissions/'+paper.id+'/actions',200,author.token,'POST',{action:'submit',declaration:true});
  const blindEditor=await fixture(['research.view_all','research.screen']);

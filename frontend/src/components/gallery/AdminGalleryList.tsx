@@ -43,8 +43,7 @@ export function AdminGalleryList({data,permissions,setting,userId,applicationsWa
  const queryKey=sp.toString();
  useEffect(()=>{setSelected([]);},[queryKey]);
  useEffect(()=>{const refresh=()=>{if(document.visibilityState==='visible'&&!ask)router.refresh();};const timer=setInterval(refresh,30000);window.addEventListener('focus',refresh);return()=>{clearInterval(timer);window.removeEventListener('focus',refresh);};},[ask,router]);
- // Staff never decide on their own photograph: assigning and reactivating it stay with another editor.
- const can=(kind:Kind,p:Photo)=>permissions.includes(eligible[kind].permission)&&eligible[kind].test(p)&&!(p.ownerId===userId&&(kind==='assign'||kind==='reactivate'));
+ const can=(kind:Kind,p:Photo)=>permissions.includes(eligible[kind].permission)&&eligible[kind].test(p);
  const count=(status:string)=>data.counts.find(value=>value.status===status)?.count||0,all=data.counts.reduce((sum,value)=>sum+value.count,0);
  const category=(id:string)=>data.categories.find(entry=>entry.id===id)?.name||'Category unavailable';
  const shown=new URLSearchParams(queryKey),current=shown.get('status')||'all';

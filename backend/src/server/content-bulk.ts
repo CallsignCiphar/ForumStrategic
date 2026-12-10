@@ -13,7 +13,7 @@ import {deletionControls,manageContentDeletionInTransaction} from './content-del
 import {savePublicationDraftInTransaction,PublicationPatch} from './publication-editing';
 import {canEditManuscript} from './manuscript-access';
 import {editManuscriptInTransaction,ManuscriptEdit} from './manuscript-editing';
-import {contentFamily} from './submission-access';
+import {contentFamily,mayDecideOwn} from './submission-access';
 import {assignHandlingEditor,assertCanHandleSubmission,type Sub} from './workflow';
 import {accessFor} from './access';
 import {accountIsAvailable} from './account-state';
@@ -94,7 +94,7 @@ async function inspect(tx:Tx,actor:AuthUser,input:Preview){
    if(s.publishedPostId)throw conflict('Use the linked publication for scheduled or published work.');
    if(input.action==='unpublish'||input.action==='deactivate')throw bad('This action applies only to live publications.');
    if(input.action==='assign_editor'){
-    assertCanHandleSubmission(actor,s);
+    assertCanHandleSubmission(actor,s,mayDecideOwn(actor,s.type));
     assignments.push(s);
    }else if(input.action==='delete'){if(!deletionControls(actor,null,s).canDelete)throw forbidden('The selection includes a manuscript you cannot delete.');}
    else if(!canEditManuscript(actor,s))throw forbidden('The selection includes a manuscript you cannot edit.');

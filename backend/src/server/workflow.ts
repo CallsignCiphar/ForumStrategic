@@ -38,7 +38,7 @@ import { addRevision, snapshotOf } from "./publication-snapshots";
 import { revalidateSite } from "./revalidate";
 
 type Tx = Parameters<Parameters<typeof db.transaction>[0]>[0];
-import { PEER_REVIEWED, contentFamily, canReadAll, isCoauthor, blindMetadata } from "./submission-access";
+import { PEER_REVIEWED, contentFamily, canReadAll, isCoauthor, blindMetadata, mayDecideOwn } from "./submission-access";
 export { PEER_REVIEWED, contentFamily, canReadAll } from "./submission-access";
 
 export type Sub = typeof schema.submissions.$inferSelect;
@@ -69,8 +69,7 @@ export async function accessFor(u: AuthUser, s: Sub, asStaff = false): Promise<"
   if (s.status === "removed_ban") return isSuperAdmin(u) ? "staff" : null;
   if (s.status === "deleted") return canReadAll(u,s.type) && u.mfaEnabled && s.authorId!==u.id ? "staff" : null;
   if (s.authorId === u.id) {
-    // Staff who wrote an item may open it in the admin panel. This is the read-only staff view:
-    // editorialActions() still offers no decision on their own work.
+    // Staff who wrote an item open it in the admin panel, not the contributor portal, with their full staff controls.
     if (asStaff && canReadAll(u,s.type)) {
       if (u.mfaRequired && !u.mfaEnabled) throw new HttpError(403, "mfa_setup_required", "Set up two-factor authentication before using staff or reviewer tools.");
       return "staff";
@@ -143,7 +142,7 @@ export async function viewSubmission(u: AuthUser, s: Sub, asStaff = false) {
 /** Server-computed controls keep the workspace consistent with workflow guards. */
 export function editorialActions(u:AuthUser,s:Sub,reviews:{version:number;status:string;recommendation?:string|null;slot?:string|null}[]) {
   const actions:{action:Action;label:string;description:string;requiresNote:boolean;requiresDate?:boolean;disabledReason?:string}[]=[];
-  if (s.authorId===u.id || isCoauthor(s.details,u.email,u.id) || u.permissions.has("research.review")) return actions;
+  if ((s.authorId===u.id || isCoauthor(s.details,u.email,u.id)) && !mayDecideOwn(u,s.type) || u.permissions.has("research.review")) return actions;
   const add=(action:Action,label:string,description:string,permission:Permission,states:string[],requiresNote=false,disabledReason?:string)=>{
     if (!states.includes(s.status)) return;
     try { need(u,s,permission); } catch { return; }
@@ -217,12 +216,12 @@ const from = (s: Sub, ...allowed: Sub["status"][]) => { if (!allowed.includes(s.
 const HANDLING_STATES:Sub['status'][]=["submitted","desk_review","in_review","editor_decision"];
 /** Articles and reports have one admin decision. Older items already past screening can be finished the same way. */
 const DIRECT_STATES:Sub['status'][]=[...HANDLING_STATES,"awaiting_approval","approved"];
-export function assertCanHandleSubmission(editor:Pick<AuthUser,'id'|'email'>,submission:Sub){
+export function assertCanHandleSubmission(editor:Pick<AuthUser,'id'|'email'>,submission:Sub,selfAllowed=false){
   from(submission,...HANDLING_STATES);
-  if(editor.id===submission.authorId||isCoauthor(submission.details,editor.email,editor.id))throw forbidden('A separate editor must handle this submission.');
+  if((editor.id===submission.authorId||isCoauthor(submission.details,editor.email,editor.id))&&!selfAllowed)throw forbidden('A separate editor must handle this submission.');
 }
 export function assignHandlingEditor(tx:Tx,req:Request,actor:AuthUser,submission:Sub,editor:Pick<AuthUser,'id'|'email'|'name'>){
-  assertCanHandleSubmission(editor,submission);
+  assertCanHandleSubmission(editor,submission,editor.id===actor.id&&mayDecideOwn(actor,submission.type));
   return setStatus(tx,req,submission,actor,submission.status==='submitted'?'desk_review':submission.status,'editor_assigned',`Handled by ${editor.name}`,true,{editorId:editor.id});
 }
 
@@ -246,8 +245,9 @@ export async function act(req:Request,actor:AuthUser,original:Sub,action:Action,
 }
 async function transition(tx:Tx,req:Request,u:AuthUser,s:Sub,action:Action,note?:string|null,opts:{legalVersions?:LegalVersionSet;coauthorState?:string;removeUnaccepted?:boolean;declaration?:boolean;scheduledAt?:string;screening?:Record<string,boolean>;byline?:string}={}){
   const isAuthor = s.authorId === u.id;
-  if (isCoauthor(s.details,u.email,u.id) && !isAuthor) throw forbidden("Another editor must handle a submission you co-authored.");
-  if (isAuthor && !["submit", "resubmit", "withdraw", "desk_publish"].includes(action)) throw forbidden("Another editor must handle your own submission.");
+  const ownDecision = mayDecideOwn(u, s.type);
+  if (isCoauthor(s.details,u.email,u.id) && !isAuthor && !ownDecision) throw forbidden("Another editor must handle a submission you co-authored.");
+  if (isAuthor && !ownDecision && !["submit", "resubmit", "withdraw", "desk_publish"].includes(action)) throw forbidden("Another editor must handle your own submission.");
   if (["submit", "resubmit"].includes(action) && !canSubmitType(u, s.type)) throw forbidden("Your contributor role does not allow this submission type.");
   if(s.publishedPostId){
     const [post]=await tx.select({status:schema.posts.status}).from(schema.posts).where(eq(schema.posts.id,s.publishedPostId));
@@ -405,7 +405,7 @@ async function transition(tx:Tx,req:Request,u:AuthUser,s:Sub,action:Action,note?
       let target=s;
       if (PEER_REVIEWED.has(s.type)) from(s, "approved");
       else {
-        // One authorised admin approves and publishes in a single decision. The author and co-authors were already refused above.
+        // One authorised admin approves and publishes in a single decision, including on their own item.
         need(u, s, "pipeline.approve");
         from(s, ...DIRECT_STATES);
       }

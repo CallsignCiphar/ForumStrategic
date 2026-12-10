@@ -64,7 +64,8 @@ export async function notifyStaff(tx:Tx,permission:Permission,input:Omit<Notice,
 export async function notificationList(u:AuthUser,params:URLSearchParams,executor:Pick<typeof db,"select">=db){
  assertWorkspaceAccess(u);
  const category=params.get("category")||"all",unread=params.get("state")==="unread";if(category!=="all"&&!NOTIFICATION_CATEGORIES.includes(category as Category))throw bad("Choose a valid notification category.");
- const n=schema.notifications,visible=visibleNotifications(u),where=and(visible,...(category!=="all"?[eq(n.category,category)]:[]),...(unread?[isNull(n.readAt)]:[]));
+ // Someone in the contributor portal sees contributor notices only; staff notices stay in the admin panel.
+ const n=schema.notifications,surface=params.get("surface"),visible=and(visibleNotifications(u),surface==="portal"?sql`${n.href} like '/portal%'`:undefined),where=and(visible,...(category!=="all"?[eq(n.category,category)]:[]),...(unread?[isNull(n.readAt)]:[]));
  const [{total}]=await executor.select({total:sql<number>`count(*)::int`}).from(n).where(where);
  const [{unreadCount}]=await executor.select({unreadCount:sql<number>`count(*)::int`}).from(n).where(and(visible,isNull(n.readAt)));
  const pageSize=params.get("compact")==="true"?5:25,pageCount=Math.max(1,Math.ceil(total/pageSize)),page=Math.min(pageCount,Math.max(1,Number(params.get("page"))||1));

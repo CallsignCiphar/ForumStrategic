@@ -4,7 +4,7 @@ import clsx from 'clsx';
 import {useFeatures} from '@/components/FeaturesProvider';
 import {usePathname,useSearchParams} from 'next/navigation';
 import {useEffect,useState} from 'react';
-import {LayoutDashboard,FileText,ScrollText,GraduationCap,Settings,Users,UserCog,Newspaper,Star,Globe2,FolderTree,Bell,BadgeCheck,Inbox,Megaphone,BarChart3,Activity,ChevronDown,Images,PanelsTopLeft,type LucideIcon} from 'lucide-react';
+import {LayoutDashboard,FileText,ScrollText,GraduationCap,Settings,Users,UserCog,Newspaper,Star,Globe2,FolderTree,Bell,BadgeCheck,Inbox,Megaphone,BarChart3,Activity,ChevronDown,Images,PanelsTopLeft,ShieldCheck,type LucideIcon} from 'lucide-react';
 import type {AccountUser} from '@/lib/auth-client';
 import type {AdminAction} from '@psf/contracts';
 type Item={label:string;href:string;permission?:string;allPermissions?:string[];badge?:string[];superOnly?:boolean};
@@ -24,6 +24,7 @@ const groups:Group[]=[
  {label:'Research papers',href:'/admin/research',permission:'research.view_all',icon:GraduationCap,badge:['research-new','research-decisions','research-approval','overdue']},
  {label:'Gallery',href:'/admin/gallery',permission:'gallery.view_all',icon:Images,badge:['gallery']},
  {label:'Newsroom',href:'/admin/newsroom',permission:'newsroom.manage',icon:Newspaper},
+ {label:'Fact checks',href:'/admin/fact-checks',permission:'factchecks.manage',icon:ShieldCheck},
  {label:'Featured and Top Stories',href:'/admin/featured',permission:'featured.manage',icon:Star,badge:['featured']},
  {label:'Taxonomy',href:'/admin/taxonomy',permission:'taxonomy.manage',icon:FolderTree},
  {label:'Global Watch',href:'/admin/global-watch',permission:'globe.manage',icon:Globe2,badge:['globe']},
@@ -85,7 +86,7 @@ export function adminPageTitle(path:string,user:AccountUser){
 const sections = [
  { label: '', paths: ['/admin', '/admin/analytics'] },
  { label: 'People', paths: ['/admin/users', '/admin/roles'] },
- { label: 'Content', paths: ['/admin/articles', '/admin/reports', '/admin/research', '/admin/gallery', '/admin/newsroom', '/admin/featured', '/admin/taxonomy', '/admin/global-watch'] },
+ { label: 'Content', paths: ['/admin/articles', '/admin/reports', '/admin/research', '/admin/gallery', '/admin/newsroom', '/admin/fact-checks', '/admin/featured', '/admin/taxonomy', '/admin/global-watch'] },
  { label: 'Operations', paths: ['/admin/ads', '/admin/inbox', '/admin/id-cards'] },
  { label: 'Site', paths: ['/admin/cms', '/admin/activity-logs', '/admin/settings', '/admin/notifications'] },
 ];

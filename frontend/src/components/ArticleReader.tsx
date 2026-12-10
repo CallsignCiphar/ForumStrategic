@@ -44,7 +44,7 @@ export async function ArticleReader({ article: a, canonicalPath, publicationKind
     <h2 className="flex items-center gap-2 font-semibold text-[17px]"><Bookmark className="size-4 text-brand-600" aria-hidden/>Most read this week</h2>
     {ranked.length>0?<ol className="mt-5 space-y-6" role="list">{ranked.map((item,index)=><li key={item.slug}><ArticleRow a={item} index={index+1} headingLevel="h3"/></li>)}</ol>:<p className="mt-3 text-sm text-ink-600">{mostRead?'Rankings appear once we have readership data for the week.':'Rankings are temporarily unavailable.'} <Link href="/latest" className="text-link">Browse the latest articles</Link>.</p>}
   </section>;
-  const portraitFallback=a.publication?.kind==='report'&&!a.heroImage,cover=(a.publication?.kind==='report'?a.heroImage:null)||a.coverImage||a.image,pdf=a.publication?.files.find(f=>['report','research_manuscript','research_publisher_pdf'].includes(f.purpose)),pdfUrl=pdf?.url||a.pdfUrl;
+  const portraitFallback=a.publication?.kind==='report'&&!a.heroImage,cover=(a.publication?.kind==='report'?a.heroImage:null)||a.coverImage||a.image,pdf=a.publication?.files.find(f=>['report','research_manuscript','research_publisher_pdf'].includes(f.purpose)),pdfUrl=pdf?.url||a.pdfUrl,generatedPdfUrl=!preview&&publicationKind!=='research'&&!a.retraction?'/api/v1/articles/'+a.slug+'/pdf':null;
   const url = siteUrl(canonicalPath || articleHref(a.slug));
   const sub = a.topic.subtopic;
   const crumbs: Crumb[] = [
@@ -156,7 +156,7 @@ export async function ArticleReader({ article: a, canonicalPath, publicationKind
       {a.locations?.length===1&&<span className="inline-flex items-center gap-1"><MapPin className="size-4" aria-hidden/>{a.locations[0].name}</span>}
       {!legacyHeadings&&modificationTime&&<span>Updated {modificationTime}</span>}
      </div>
-     <div className="article-tools">{!legacyHeadings&&pdfUrl&&<PublicationDownload url={pdfUrl} path={new URL(url).pathname}>Download PDF</PublicationDownload>}{extraTools}<span className="article-share-menu"><ShareMenu url={url} title={a.title} disabled={preview}/></span></div>
+     <div className="article-tools">{generatedPdfUrl&&(publicationKind==='article'||!pdfUrl)?<PublicationDownload url={generatedPdfUrl} path={new URL(url).pathname}>Download PDF</PublicationDownload>:!legacyHeadings&&pdfUrl&&<PublicationDownload url={pdfUrl} path={new URL(url).pathname}>Download PDF</PublicationDownload>}{extraTools}<span className="article-share-menu"><ShareMenu url={url} title={a.title} disabled={preview}/></span></div>
     </div>
     <div className="article-inline-sharing"><ShareRail url={url} title={a.title} disabled={preview} inline/></div>
   </header>;

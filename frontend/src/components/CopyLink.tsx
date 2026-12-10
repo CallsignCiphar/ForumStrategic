@@ -4,7 +4,7 @@ import {readerEvent} from "@/lib/reader-events";
 import { useEffect, useRef, useState } from "react";
 import { CheckIcon, LinkIcon } from "./Icons";
 
-export function CopyLink({ url }: { url: string }) {
+export function CopyLink({ url, compact = false }: { url: string; compact?: boolean }) {
   const [state, setState] = useState<"idle" | "copied" | "failed">("idle");
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const fallback = useRef<HTMLInputElement>(null);
@@ -22,10 +22,16 @@ export function CopyLink({ url }: { url: string }) {
   }
   return (
     <div className="copy-link">
-      <button type="button" className="share-btn" onClick={copy} data-state={state}>
-        {state === "copied" ? <CheckIcon size={16} /> : <LinkIcon size={16} />}
-        <span aria-live="polite">{state === "copied" ? "Link copied" : "Copy link"}</span>
-      </button>
+      {compact
+        ? <button type="button" className="share-icon" onClick={copy} data-state={state} title="Copy link" aria-label="Copy link">
+            {state === "copied" ? <CheckIcon size={18} /> : <LinkIcon size={18} />}
+            <span className="sr-only" aria-live="polite">{state === "copied" ? "Link copied" : ""}</span>
+          </button>
+        : <button type="button" className="share-btn" onClick={copy} data-state={state}>
+            {state === "copied" ? <CheckIcon size={16} /> : <LinkIcon size={16} />}
+            <span aria-live="polite">{state === "copied" ? "Link copied" : "Copy link"}</span>
+          </button>}
+      {compact && state === "copied" && <span className="share-copied" aria-hidden="true">Link copied</span>}
       {state === "failed" && <label className="copy-fallback">Copy this link manually
         <input ref={fallback} readOnly value={url} onFocus={(e) => e.currentTarget.select()} aria-label="Article link to copy" />
       </label>}

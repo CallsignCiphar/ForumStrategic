@@ -15,7 +15,7 @@ const InteractiveGlobe=dynamic(()=>import("@/components/coverage/CoverageGlobe")
 export function CoveragePreview({backgroundImage,initialData,copy}:{backgroundImage?:{url:string;width:number;height:number}|null;copy?:Record<string,string>;initialData:CoverageData|null}){
  const [shapes,setShapes]=useState<GlobeShapes|null>(null),[shapeError,setShapeError]=useState(false);
  const stage=useRef<HTMLElement>(null),[nearViewport,setNearViewport]=useState(false);
- const [ready,setReady]=useState(false),[hover,setHover]=useState<CoveragePoint|null>(null),[data,setData]=useState(initialData),[range,setRange]=useState(initialData?.filters.range||"90"),[busy,setBusy]=useState(false),[error,setError]=useState(!initialData),abort=useRef<AbortController|null>(null);
+ const [ready,setReady]=useState(true),[hover,setHover]=useState<CoveragePoint|null>(null),[data,setData]=useState(initialData),[range,setRange]=useState(initialData?.filters.range||"90"),[busy,setBusy]=useState(false),[error,setError]=useState(!initialData),abort=useRef<AbortController|null>(null);
  const router=useRouter();
  const freshness=useCoverageRefresh({data,element:stage,enabled:nearViewport&&!busy,onChange:next=>{setData(next);setHover(null);setError(false);router.refresh();}});
  // A refreshed server payload must not undo a reader's selected time period.
@@ -46,7 +46,7 @@ export function CoveragePreview({backgroundImage,initialData,copy}:{backgroundIm
     </ul>}
    </div>
   </div>
-  <details className="coverage-preview mt-3 rounded-3xl" onToggle={event=>{if(event.currentTarget.open)setReady(true);}}>
+  <details open className="coverage-preview mt-3 rounded-3xl" onToggle={event=>{if(event.currentTarget.open)setReady(true);}}>
    <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 px-5 py-3 font-semibold text-brand-800 [&::-webkit-details-marker]:hidden">Explore the interactive globe<ChevronDown className="size-4" aria-hidden/></summary>
    <div className="coverage-grid px-3 pb-3 sm:px-5 sm:pb-5"><div className="coverage-globe"><div className="coverage-preview-stage">{data&&shapes?<InteractiveGlobe data={data} shapes={shapes} onHover={setHover} onSelect={id=>{const country=data.points.find(p=>p.id===id)?.countryCode;if(country)readerEvent("globe_point_click",country);window.location.assign("/global-watch?range="+range+"&loc="+encodeURIComponent(id));}}/>:<img className="coverage-preview-still" loading="lazy" decoding="async" src="/atlas/preview.svg" alt="PSF coverage globe"/>}{hover&&<CoverageTooltip point={hover}/>}</div><p>{shapeError?'The interactive globe is unavailable. Open Global Watch to browse coverage.':copy?.coverageHint||'Select a location to explore its published coverage.'}</p></div>
  <div className="coverage-copy"><h3 className="font-serif text-2xl font-semibold">Coverage by location</h3><div className="coverage-period" role="group" aria-label="Coverage period"><button type="button" aria-pressed={range===preset} disabled={busy||!ready} onClick={()=>void update(preset)}>{presetLabel}</button><button type="button" aria-pressed={range==="all"} disabled={busy||!ready} onClick={()=>void update("all")}>All time</button></div>

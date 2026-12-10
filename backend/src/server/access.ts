@@ -12,7 +12,7 @@ export async function accessFor(userId: string, legacyRoles: Role[], executor: P
   const permissions = permissionsFor(legacyRoles);
   for (const p of legacyPlatformPermissions(legacyRoles)) permissions.add(p);
   for (const role of roles) for (const p of effectiveRolePermissions(role.key,role.permissions)) permissions.add(p);
-  if (["articles.submit", "reports.submit", "research.submit"].some(p => permissions.has(p as Permission))) { permissions.add("submission.create"); permissions.add("submission.own"); }
+  if (["articles.submit", "reports.submit", "research.submit", "articles.write_direct", "reports.write_direct"].some(p => permissions.has(p as Permission))) { permissions.add("submission.create"); permissions.add("submission.own"); }
   if (permissions.has("research.review")) {
     permissions.add("review.perform");
     for (const p of APPROVER_DENIED) permissions.delete(p);

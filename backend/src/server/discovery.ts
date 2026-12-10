@@ -1,5 +1,5 @@
 import {researchEnabled} from './research-module';
-import {and,eq,sql} from 'drizzle-orm';
+import {and,eq,lte,sql} from 'drizzle-orm';
 import {db,schema} from '@/db/client';
 import {slugify} from '@/lib/content';
 import {currentPublicArticles} from './public-visibility';
@@ -25,5 +25,7 @@ export async function publicDiscovery(){
  // Retained inactive collections remain discoverable when they still have published work.
  for(const a of articles){const paths=['/topics/'+a.topic.slug,...a.topic.subtopic?['/topics/'+a.topic.slug+'/'+a.topic.subtopic.slug]:[]];for(const path of paths){const t=taxonomy.resolve(path);if(t)topicPaths.add(taxonomy.present(t).path);}if(a.publication?.category){const c=taxonomy.canonical(a.publication.category.id);if(c)topicPaths.add(taxonomy.present(c).path);}}
  const modified=new Map(pages.map(p=>[pageTemplate(p.key)?.path,p.publishedAt?.toISOString()||null]));
- return {name:general.value.siteName,description:general.value.tagline,items:items.sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt)||a.path.localeCompare(b.path)),authors:[...authors].sort(),topics:[...topicPaths].sort(),pages:[...new Set([...PUBLIC_PAGE_PATHS,...pages.filter(page=>page.published&&pageTemplate(page.key)?.custom).map(page=>pageTemplate(page.key)!.path)])].filter(path=>researchOn||!/^\/research(?:\/|$)/.test(path)).map(path=>({path,modifiedAt:modified.get(path)||null})),topicFeeds:taxonomy.topics().map(t=>({slug:t.slug,name:t.name,description:t.description}))};
+ // Published fact checks are public documents of their own; drafts, scheduled and unpublished ones never leave the database.
+ const factChecks=await db.select({slug:schema.factChecks.slug,updatedAt:schema.factChecks.updatedAt}).from(schema.factChecks).where(and(eq(schema.factChecks.status,'published'),lte(schema.factChecks.publishedAt,new Date()))).orderBy(schema.factChecks.slug);
+ return {name:general.value.siteName,description:general.value.tagline,items:items.sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt)||a.path.localeCompare(b.path)),authors:[...authors].sort(),topics:[...topicPaths].sort(),pages:[...new Set([...PUBLIC_PAGE_PATHS,...pages.filter(page=>page.published&&pageTemplate(page.key)?.custom).map(page=>pageTemplate(page.key)!.path)])].filter(path=>researchOn||!/^\/research(?:\/|$)/.test(path)).map(path=>({path,modifiedAt:modified.get(path)||null})).concat(factChecks.map(f=>({path:'/fact-check/'+f.slug,modifiedAt:f.updatedAt.toISOString()}))),topicFeeds:taxonomy.topics().map(t=>({slug:t.slug,name:t.name,description:t.description}))};
 }

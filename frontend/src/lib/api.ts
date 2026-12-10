@@ -1,4 +1,5 @@
 import type { FormOptions,PublicSearchFeed, PublicBrowseFeed, TaxonomyPublic, TaxonomyResolution, CoverageData, CoverageItem, CoverageLocation, ArticleDetail, ArticleSummary, HomeFeed, NewsroomPost, NewsroomFeed, ResearchSummary, Paginated, Topic } from "@psf/contracts";
+import type {FactCheckDetail,FactCheckFeed} from '../../../shared/fact-check';
 import {archiveLookupSlugs} from '../../../shared/archive-permalinks';
 import {cache} from 'react';
 
@@ -62,6 +63,8 @@ export const api = {
   coverage: (q:Record<string,string>={}) => get<CoverageData>("/v1/globe?version=2&"+new URLSearchParams(q),0,["coverage","articles","newsroom"]),
   coverageItems: (q:Record<string,string>={}) => get<Paginated<CoverageItem>>("/v1/globe/items?"+new URLSearchParams(q),0,["coverage","articles","newsroom"]),
   newsroomPost: (slug: string) => get<NewsroomPost>("/v1/newsroom/" + encodeURIComponent(slug), 0, ["newsroom"]),
+  factChecks: (q: Record<string, string | number> = {}) => get<FactCheckFeed>("/v1/fact-checks?" + new URLSearchParams(Object.entries(q).map(([k, v]) => [k, String(v)])), 0, ["fact-checks"]),
+  factCheck: (slug: string) => get<FactCheckDetail>("/v1/fact-checks/" + encodeURIComponent(slug), 0, ["fact-checks"]),
   newsroom: (q: Record<string, string | number> = {}) => get<NewsroomFeed>("/v1/newsroom?" + new URLSearchParams(Object.entries(q).map(([k, v]) => [k, String(v)])), 0, ["newsroom"]),
   research: (q: Record<string, string | number> = {}) => get<Paginated<ResearchSummary>>("/v1/research?" + new URLSearchParams(Object.entries(q).map(([k, v]) => [k, String(v)])), 0, ["research", "articles"]),
   featured: (slots:string[]) => get<{slots:Record<string,ArticleSummary[]>;generatedAt:string}>("/v1/featured?"+new URLSearchParams({slots:slots.join(",")}),0,["featured","articles"]),

@@ -8,6 +8,7 @@ import {CoauthorEditor} from "@/components/workspace/Coauthors";
 import Link from "next/link";
 import {ExternalLink,MessageSquareQuote,Pencil,TrendingUp,XCircle} from "lucide-react";
 import {Card,KV,Note,PageHead} from "@/components/workspace/WorkspaceKit";
+import {SocialPostButton} from "@/components/workspace/SocialPostButton";
 import {btn,Cover} from "@/components/ui";
 import { VersionHistory } from "@/components/workspace/VersionHistory";
 import { notFound, redirect, unstable_rethrow } from "next/navigation";
@@ -54,6 +55,7 @@ export default async function Detail({params,searchParams}:{params:Promise<{id:s
   <PageHead crumbs={[{label:isReport?"My Reports":"My Articles",href:list},{label:s.title}]} title={s.title} badge={<StatusBadge status={s.status}/>}
    desc={canEdit?undefined:"Read only"}
    actions={<>{withdrawInHeader&&<SubmissionActions item={s} family={family as Family} initialAction={query.action} canDuplicate={canWrite} withdrawPlacement="header"/>}{canEdit&&<Link prefetch={false} className={btn("primary","md","rounded-full")} href={list+"/"+id+"/edit"}><Pencil className="size-4" aria-hidden />{REVISIONS.includes(s.status)?"Edit and resubmit":"Continue editing"}</Link>}
+    {publicPath&&published&&s.status==="published"&&<SocialPostButton kind={isReport?"report":"article"} slug={published.slug} title={s.title}/>}
     {publicPath&&<Link prefetch={false} className={btn("primary","md","rounded-full")} href={publicPath}><ExternalLink className="size-4" aria-hidden />{s.status==="retracted"?"View retained publication":"View live"}</Link>}
     {canWrite&&publicPath&&s.status!=="retracted"&&published&&<Link prefetch={false} className={btn("secondary","md","rounded-full")} href={"/portal/publications/"+published.id+"/updates"}>Request an update</Link>}</>}/>
   <div className="grid xl:grid-cols-[minmax(0,1fr)_360px] gap-6 items-start">

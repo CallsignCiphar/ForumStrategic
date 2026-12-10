@@ -295,3 +295,9 @@
 .proto-switch:checked{background:var(--brand-700)}
 .proto-switch:checked::after{transform:translateX(20px)}
 .proto-switch:focus-visible{outline:2px solid var(--brand-500);outline-offset:2px}
+
+/* Photographer declarations: every checkbox, including the agreement, shares one size, gap and text style. */
+.photo-declarations{display:grid;gap:14px;min-width:0}
+.photo-declarations label,.photo-declarations .auth-check{display:flex;align-items:flex-start;gap:12px;min-height:0;margin:0;font-size:14px;line-height:1.6;color:var(--ink-700,#2f3b34);cursor:pointer}
+.photo-declarations input[type=checkbox]{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:var(--green-700,#04411f)}
+.photo-declarations .legal-acknowledgement{display:grid;gap:8px;margin:0}

@@ -3,7 +3,7 @@ export type GalleryRecord={id:string;reference:string;ownerId:string;categoryId:
  caption:string;location:string;takenOn:string|null;tags:string[];alt:string;metaTitle:string;metaDescription:string;
  width:number;height:number;originalBytes:number;camera:Record<string,string|number>;status:string;active:boolean;
  version:number;declarations:Record<string,string>;submittedAt:string|null;decidedAt:string|null;publishedAt:string|null;
- creditName:string|null;lastNote:string;lastError:string|null;deletedAt:string|null;featuredHome:boolean;
+ creditName:string|null;deskCredit:string|null;lastNote:string;lastError:string|null;deletedAt:string|null;featuredHome:boolean;
  allowDownload:boolean;views:number;downloads:number;createdAt:string;updatedAt:string};
 export type GalleryCategoryOption={id:string;name:string};
 export type GalleryDetail={owner:{name:string;slug:string|null}|null;nearDuplicates:{id:string;title:string;reference:string;status:string;distance:number}[];photo:GalleryRecord;history:{id:string;action:string;note:string;reasonCode:string|null;version:number;createdAt:string}[];

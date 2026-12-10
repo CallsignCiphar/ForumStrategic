@@ -7,8 +7,8 @@ import {WorkspaceDialog} from './WorkspaceDialog';
 import {useMediaDiscard} from './MediaDiscardPrompt';
 import {IMAGE_RULES,imageRuleHint} from '../../../../shared/image-rules';
 import type {ProfilePhoto} from './ProfileFields';
-function avatarHint(withMinimum=true){const rule=IMAGE_RULES.profile;return `Optional. ${rule.recommended.width}×${rule.recommended.height}, square, circular crop${withMinimum?` (at least ${rule.minimum.width}×${rule.minimum.height})`:''}. JPG, PNG or WebP, max ${rule.maxBytes/1048576}MB.`;}
-function coverHint(){const rule=IMAGE_RULES['profile-cover'];return `Optional. Shown across the top of your public profile. ${rule.recommended.width} × ${rule.recommended.height} px (4:1), JPG, PNG or WebP, max ${rule.maxBytes/1048576} MB.`;}
+function avatarHint(_withMinimum=true){const rule=IMAGE_RULES.profile;return `Optional. Recommended ${rule.recommended.width}×${rule.recommended.height}, square, shown as a circle. Any size is accepted. JPG, PNG or WebP, max ${rule.maxBytes/1048576}MB.`;}
+function coverHint(){const rule=IMAGE_RULES['profile-cover'];return `Optional. Shown across the top of your public profile. Recommended ${rule.recommended.width} × ${rule.recommended.height} px (4:1). Any size is accepted. JPG, PNG or WebP, max ${rule.maxBytes/1048576} MB.`;}
 export function ProfilePhotoField({photo,onChange,endpoint='/api/v1/me/profile/photo',disabled=false,onPrepared,visibilityHint,title='Photo',name,kind='profile',sourceSignup=false,sourceProfile=false}:{photo:ProfilePhoto|null;onChange:(value:ProfilePhoto|null)=>void;endpoint?:string;disabled?:boolean;onPrepared?:(selection:PreparedImageSelection)=>void;visibilityHint?:string;title?:string;name?:string;kind?:'profile'|'profile-cover';sourceSignup?:boolean;sourceProfile?:boolean}){
  const [open,setOpen]=useState(false),[busy,setBusy]=useState(false),[pending,setPending]=useState(false),actions=useId(),leave=useMediaDiscard(pending,busy);
  const close=()=>{setPending(false);setOpen(false);};

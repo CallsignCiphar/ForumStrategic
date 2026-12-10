@@ -24,7 +24,7 @@ import { type ContentFamily, requireContentAccess } from "./content-management";
 import { bad, conflict, forbidden, HttpError, notFound } from "./http";
 import { mediaLookup } from "./media";
 import type { Permission } from "./permissions";
-import { assertPostPublishable, indexPostAuthors, isSuperAdmin, publicAuthorView } from "./publication-authors";
+import { assertPostPublishable, indexPostAuthors, isDeskOwner, isSuperAdmin, publicAuthorView } from "./publication-authors";
 import { revalidateSite } from "./revalidate";
 import { lockRoleManagement } from "./role-management";
 import type { AuthUser } from "./session";
@@ -51,6 +51,7 @@ async function linkedSubmission(executor: Pick<typeof db, "select">, id: string)
   return s;
 }
 function eligibleActor(u:AuthUser,p:Post,s:Submission|undefined,authors:{userId:string|null;removedAt:Date|null}[]) {
+  if (isDeskOwner(u,p,s,publicationFamily(p,s))) return true;
   return p.authorId !== u.id && p.createdBy !== u.id && s?.authorId !== u.id && !isCoauthor(s?.details,u.email,u.id) && !authors.some(a=>a.userId===u.id)
     && !(publicationFamily(p,s)==="research" && s?.editorId===u.id);
 }

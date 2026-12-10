@@ -5,10 +5,11 @@ import {CoauthorEditor} from "@/components/workspace/Coauthors";
 import Link from "next/link";
 import { ArrowUpRight, UserRoundCheck } from "lucide-react";
 import { Card, Initials, PageHead, Tag } from "@/components/workspace/WorkspaceKit";
+import { SocialPostButton } from "@/components/workspace/SocialPostButton";
 import { btn } from "@/components/ui";
 import {ResearchPublication} from "@/components/workspace/ResearchPublication";
 import { ContentRecovery } from "@/components/workspace/ContentRecovery";
-import { notFound,redirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import { privateApi,requireWorkspaceUser } from "@/lib/account-server";
 import { contentFamily,workspaceDate,STATUS_LABEL } from "@/lib/workspace";
 import { families,type Family,submissionFileIds,type SubmissionDetails } from "@/lib/submissions";
@@ -23,9 +24,8 @@ export default async function EditorialDetail({params,searchParams}:{params:Prom
   const {family,id}=await params,query=await searchParams;
   if(!families.includes(family as Family)||! /^[a-f0-9-]{36}$/.test(id))notFound();
   const user=await requireWorkspaceUser(family+".view_all");
-  const {submission:s}=await privateApi<{submission:EditorialSubmission}>("/submissions/"+id);
+  const {submission:s}=await privateApi<{submission:EditorialSubmission}>("/submissions/"+id+"?view=staff");
   if(contentFamily(s.type)!==family)notFound();
-  if(s.access==="author")redirect("/portal/"+family+"/"+id);
   if(s.access!=="staff")notFound();
   const inspection=await privateApi<Inspection>('/admin/submissions/'+id+'/inspection');
   const v=s.versions.find(v=>v.version===s.currentVersion)||s.versions[0],files=submissionFileIds(s.details);
@@ -53,11 +53,12 @@ export default async function EditorialDetail({params,searchParams}:{params:Prom
   return <>
     <PageHead title={article?"Review article":s.title} crumbs={[{label:familyTitle,href:"/admin/"+family},...(article?[{label:STATUS_LABEL[s.status]||s.status,href:"/admin/articles?status="+encodeURIComponent(s.status)}]:[]),{label:article?s.title:s.code}]}
      badge={<StatusBadge status={s.status}/>} desc={!article&&<><Tag>{s.type}</Tag> <span>Version {s.currentVersion}{round!==undefined&&" · Round "+round} · Submitted {workspaceDate(s.submittedAt)}</span></>}
-     actions={<>{article&&editLink}{canClaim&&<Link href={(research&&tab!=="overview"?"/admin/research/"+id:"")+`#decision-${id}-claim`} className={btn("primary","md","rounded-full")}><UserRoundCheck className="size-4" aria-hidden/>Claim as editor</Link>}{s.published?.status==="published"&&<Link className={btn("secondary","md","rounded-full")} href={(family==="research"?"/research/":family==="reports"?"/reports/":"/articles/")+s.published.slug} target="_blank" prefetch={false}>View on site<ArrowUpRight className="size-4" aria-hidden/></Link>}{article&&canPreview&&<SubmissionPreviewButton header id={id} revision={inspection.revision}/>}</>}/>
+     actions={<>{article&&editLink}{canClaim&&<Link href={(research&&tab!=="overview"?"/admin/research/"+id:"")+`#decision-${id}-claim`} className={btn("primary","md","rounded-full")}><UserRoundCheck className="size-4" aria-hidden/>Claim as editor</Link>}{s.published?.status==="published"&&family!=="research"&&<SocialPostButton kind={family==="reports"?"report":"article"} slug={s.published.slug} title={s.title}/>}{s.published?.status==="published"&&<Link className={btn("secondary","md","rounded-full")} href={(family==="research"?"/research/":family==="reports"?"/reports/":"/articles/")+s.published.slug} target="_blank" prefetch={false}>View on site<ArrowUpRight className="size-4" aria-hidden/></Link>}{article&&canPreview&&<SubmissionPreviewButton header id={id} revision={inspection.revision}/>}</>}/>
     {research&&<nav aria-label="Research submission sections" className="mb-5 flex flex-wrap gap-2">
       {["overview","reviewers","files","history"].map(key=><Link key={key} href={key==="overview"?"/admin/research/"+id:"/admin/research/"+id+"?tab="+key} scroll={false} aria-current={tab===key?"page":undefined} className={btn(tab===key?"primary":"secondary","sm","rounded-full")}>{key[0].toUpperCase()+key.slice(1)}{key==="reviewers"&&s.reviews.length>0&&<span className="tabular-nums">{s.reviews.length}</span>}</Link>)}
     </nav>}
 
+    {s.isAuthor&&<p role="note" className="mb-5 rounded-2xl bg-canvas p-4 text-sm text-ink-600">{research?"You wrote this item, so another editor has to handle it. You can preview it here, and edit it from your contributor workspace.":"You wrote this item. As an administrator you can review and decide it here. To change its text, open it in your contributor workspace."}</p>}
     <div id="submission-overview" className={"editorial-detail-grid scroll-mt-24"+(article||research?" admin-article-review":"")} data-actions={s.actions.length>0}><div>
       {research&&(tab==="overview"||tab==="reviewers")&&<div id="submission-reviewers" className="scroll-mt-24"><ReviewerAssignments reviewModel={s.reviewModel} id={id} version={s.currentVersion} reviews={s.reviews} canAssign={s.canAssign} openForAssignment={["submitted","desk_review","in_review","editor_decision"].includes(s.status)}/></div>}
       {research&&tab==="overview"&&<div className="mb-5">

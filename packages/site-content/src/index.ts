@@ -31,6 +31,10 @@ export const PAGE_TEMPLATES:PageTemplate[]=[
  ...policyTemplates,
  ...ADDITIONAL_PAGE_TEMPLATES.map(template=>managedTemplate(researchGuidanceTemplate(researchHubTemplate(institutionalTemplate(template))))),
  ABOUT_TEMPLATE,
+ simple('fact-check','Fact check','/fact-check','PSF Fact Check','Busting propaganda.','We take the claims aimed at Pakistan, show the myth as it spread, and set out what the evidence says.',[
+  {key:'how',label:'How we check',fields:[text('howTitle','Heading',120),list('steps','Steps',[text('title','Step title',80),text('body','Step text',300)],6,1)]},
+  {key:'home',label:'Homepage section',fields:[text('homeEyebrow','Eyebrow',80,0),text('homeTitle','Heading',120),text('homeLede','Introduction',300),text('homeLink','Link label',60)]},
+ ],{accent:'Showing the truth behind it.',howTitle:'How we check',steps:[{title:'Find the claim',body:'We track claims about Pakistan that spread online and in the media.'},{title:'Test the evidence',body:'We trace each claim to its source and check it against records, data and reporting.'},{title:'Publish the truth',body:'We show the myth next to the truth, with sources, so readers can judge for themselves.'}],homeEyebrow:'PSF Fact Check',homeTitle:'Busting propaganda. Showing the truth behind it.',homeLede:'See the claim, then the evidence.',homeLink:'See all fact checks'}),
  simple('videos','Videos','/videos','','Videos','Explainers, interviews and discussions.',[{key:'actions',label:'Channel action',fields:[text('subscribeLabel','Subscribe label',60)]}],{subscribeLabel:'Subscribe on YouTube'}),
 ].map(withPageNavigation);
 export const CMS_SYSTEM_TEMPLATE_KEYS=['not-found','gone','server-error','verification','maintenance'] as const;

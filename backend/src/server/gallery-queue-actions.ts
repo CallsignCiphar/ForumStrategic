@@ -28,7 +28,6 @@ export async function applyGalleryQueueAction(req: Request, actor: AuthUser, inp
       const changes: Partial<typeof schema.galleryPhotos.$inferInsert> = {version: photo.version + 1, updatedAt: now};
       if (input.action === 'assign') {
         if (!['pending_review', 'pending_reactivation'].includes(photo.status)) throw conflict('Only photographs awaiting a decision can be assigned.');
-        if (photo.ownerId === current.id) throw forbidden('Another editor must review your photograph.');
         const [assignment] = await tx.select({actorId: schema.galleryReviews.actorId, action: schema.galleryReviews.action}).from(schema.galleryReviews)
           .where(and(eq(schema.galleryReviews.photoId, row.id), inArray(schema.galleryReviews.action, ['assign', 'submit', 'reopen', 'restore', 'reactivate'])))
           .orderBy(desc(schema.galleryReviews.version)).limit(1);

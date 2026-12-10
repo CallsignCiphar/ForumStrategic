@@ -13,12 +13,13 @@ import {formatShortDate} from "@/lib/format";
 import {ComingSoon} from "@/components/ComingSoon";
 import {PublicAd} from "@/components/PublicAd";
 import {VideoCards} from "@/components/VideoGallery";
+import {FactCheckCardView} from "@/components/factcheck/FactCheckViews";
 import {HomeSocial} from "@/components/home/HomeSocial";
 import {JsonLd} from "@/components/JsonLd";
 import {graph,homeSchema} from "@/lib/schema";
 import {ButtonLink,SectionHeader,Pill,btn} from "@/components/ui";
 import {ArticleCard,ArticleRow,Byline,CardCover,FeatureCard,TopicCrumb} from "@/components/cards";
-import {HeroArt} from "@/components/home/HeroArt";
+import {HeroArt,HeroPicture} from "@/components/home/HeroArt";
 import {AboutPreview} from "@/components/home/AboutPreview";
 import {TopicDesks} from "@/components/home/TopicDesks";
 import {HomeGallery} from '@/components/gallery/HomeGallery';
@@ -31,7 +32,7 @@ export const generateMetadata=async()=>{const config=await publicPlatformConfig(
 
 /** Supplied presentation; publication state, dates, image URLs and all numbers come from real APIs. */
 export default async function HomePage(){
- const [coverageBandImage,writeBandImage]=await Promise.all([sectionImage('home.global-watch'),sectionImage('home.write-cta')]);
+ const [coverageBandImage,writeBandImage,heroDesktop,heroMobile]=await Promise.all([sectionImage('home.global-watch'),sectionImage('home.write-cta'),sectionImage('home.hero'),sectionImage('home.hero-mobile')]);
  const configuration=await publicPlatformConfig(await headers());
  if(configuration.launch.mode==="coming_soon")return <ComingSoon launch={configuration.launch}/>;
  const [page,feed,coverage,newsroom,videos,social,gallery]=await Promise.all([sitePage("home"),api.home(),api.coverage().catch(()=>null),api.newsroom({pageSize:4,active:"true"}).then(r=>({...r,unavailable:false})).catch(()=>({items:[],unavailable:true})),api.videos().catch(()=>null),api.social().catch(()=>({channels:[]})),api.galleryHome()]);
@@ -46,8 +47,9 @@ export default async function HomePage(){
   ? {Icon:GraduationCap,eyebrow:"Research",title:v.text("researcherTitle"),lede:v.text("researcherLede"),link:v.link("researcherLink")}
   : {Icon:Camera,eyebrow:"Gallery",title:"Share your photographs",lede:"Publish your photographs of Pakistan's air, land and sea in the photographers' arena, credited to you.",link:{href:"/join/photographer",label:"Apply as a photographer"}};
  const used=[lead,...top,...latest].flatMap(item=>item?[homeStoryKey(item)]:[]),justPublished=feed.justPublished.filter(item=>!used.includes(homeStoryKey(item))),icons={defence:Shield,geopolitics:Globe,"national-affairs":Landmark,history:BookOpen};
+ const [factFeed,factPage]=await Promise.all([api.factChecks({pageSize:3}).catch(()=>null),sitePage("fact-check").catch(()=>null)]);
  return <>
-  <section className="sm:container-site sm:pt-5" aria-label={v.text("title")}><div className="relative overflow-hidden sm:rounded-[32px] bg-brand-900 text-white"><HeroArt/>
+  <section className="sm:container-site sm:pt-5" aria-label={v.text("title")}><div className="relative overflow-hidden sm:rounded-[32px] bg-brand-900 text-white">{heroDesktop||heroMobile?<HeroPicture desktop={heroDesktop} mobile={heroMobile}/>:<HeroArt/>}
    <div className="relative grid lg:grid-cols-12 gap-8 px-5 sm:px-10 pt-10 sm:pt-14 pb-8 sm:pb-10">
     <div className={v.flag("showNewsroom")?"lg:col-span-7 xl:col-span-8 flex flex-col justify-end min-h-[380px] sm:min-h-[460px]":"lg:col-span-12 flex flex-col justify-end min-h-[380px] sm:min-h-[460px]"}>
      {lead?<><TopicCrumb a={lead} onDark/><h1 className="mt-4 text-white font-serif font-semibold text-[34px] sm:text-[48px] xl:text-[56px] leading-[1.06] tracking-[-0.02em] max-w-3xl text-balance break-words"><Link href={contentHref(lead)} className="text-white hover:text-white hover:underline decoration-mint-300 decoration-2 underline-offset-[6px]">{lead.title}</Link></h1><p className="mt-5 text-lg sm:text-xl text-white/80 leading-relaxed max-w-2xl font-serif line-clamp-4 sm:line-clamp-3">{lead.summary}</p><div className="mt-6 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6"><Byline a={lead} onDark avatar/><ButtonLink href={contentHref(lead)} variant="light" className="rounded-full self-start">Read the {lead.format.toLowerCase()}<ArrowRight className="size-4" aria-hidden/></ButtonLink></div></>:<><h1 className="font-serif font-semibold text-4xl sm:text-5xl text-balance">{v.text("fallbackTitle")}</h1><p className="mt-5 text-lg text-white/80">{v.text("fallbackLede")}</p><div className="mt-6"><ButtonLink href={v.link("fallbackLink").href} variant="light">{v.link("fallbackLink").label}<ArrowRight className="size-4" aria-hidden/></ButtonLink></div></>}
@@ -72,8 +74,12 @@ export default async function HomePage(){
   <div className="container-site mt-14"><PublicAd slotKey="home_leaderboard_1"/></div>
   <AboutPreview statistics={feed.stats} coverage={coverage} followers={social.channels.find(channel=>channel.platform==='youtube')?.followers}/>
   <section className="container-site mt-14 sm:mt-20"><SectionHeader eyebrow="Fresh from the desk" className="[overflow-wrap:anywhere]" title={v.text("latestTitle")} href={latestLink.href} linkLabel={latestLink.label} showLinkLabelOnMobile/><div className="grid lg:grid-cols-12 gap-6"><div className="lg:col-span-8 grid sm:grid-cols-2 gap-5 sm:gap-6">{latest.map(item=><ArticleCard key={item.slug} a={item}/>)}</div><aside className="lg:col-span-4 card p-5 sm:p-6"><h3 className="flex items-center gap-2 font-semibold text-ink-900"><CalendarDays className="size-4 text-brand-600" aria-hidden/>{v.text("recentTitle")}</h3><div className="mt-4 space-y-5">{justPublished.map(item=><ArticleRow key={item.slug} a={item}/>)}</div></aside></div></section>
-  {v.flag("showCoverage")&&coverage?.config.settings.homeEnabled!==false&&<CoveragePreview backgroundImage={coverageBandImage} initialData={coverage} copy={Object.fromEntries(["coverageEyebrow","coverageTitle","coverageLede","coverageAction","coverageHint"].map(key=>[key,v.text(key)]))}/>}
   <HomeGallery data={gallery}/>
+  {v.flag("showCoverage")&&coverage?.config.settings.homeEnabled!==false&&<CoveragePreview backgroundImage={coverageBandImage} initialData={coverage} copy={Object.fromEntries(["coverageEyebrow","coverageTitle","coverageLede","coverageAction","coverageHint"].map(key=>[key,v.text(key)]))}/>}
+  {factFeed&&factFeed.items.length>0&&factPage&&(()=>{const f=pageValues(factPage);return <section className="container-site mt-14 sm:mt-20" aria-labelledby="home-fact-check"><div className="fc-home">
+   <div className="fc-home-head"><div><span className="fc-home-eyebrow">{f.text("homeEyebrow")}</span><h2 id="home-fact-check">{f.text("homeTitle")}</h2><p>{f.text("homeLede")}</p></div><Link href="/fact-check" className={btn("light","md","rounded-full")}>{f.text("homeLink")}<ArrowRight className="size-4" aria-hidden/></Link></div>
+   <div className="fc-home-grid">{factFeed.items.map(item=><FactCheckCardView key={item.slug} item={item}/>)}</div>
+  </div></section>;})()}
   {v.flag("showDesks")&&<section className="container-site mt-14 sm:mt-20"><SectionHeader eyebrow="Explore" title="By topic" href="/topics" linkLabel="All topics"/><TopicDesks desks={feed.desks} exclude={used}/></section>}
   {v.flag("showReports")&&<HomeReports reports={feed.reports} title={v.text("reportsTitle")} lede={v.text("reportsLede")} link={v.link("reportsLink")}/>}
   {researchEnabled&&v.flag("showResearch")&&<section className="container-site mt-14 sm:mt-20"><SectionHeader eyebrow="Peer-reviewed" className="[overflow-wrap:anywhere]" title={v.text("researchTitle")} href={researchLink.href} linkLabel={researchLink.label} showLinkLabelOnMobile/>{v.text("researchLede")&&<p className="text-ink-600 mb-6 [overflow-wrap:anywhere]">{v.text("researchLede")}</p>}{research.length>0?<div className="grid md:grid-cols-3 gap-6">{research.map(item=><ResearchCard key={item.slug} paper={item}/>)}</div>:<p className="text-ink-600">Research papers will appear here when published.</p>}</section>}

@@ -22,5 +22,5 @@ export function prelaunchApiBlocked(path:string){
   if(path.startsWith('/v1/pages/')&&essentialDocumentKeys.has(path.slice('/v1/pages/'.length)))return false;
   if(path.startsWith('/v1/share/page/')&&essentialDocumentKeys.has(path.slice('/v1/share/page/'.length)))return false;
   if(/^\/v1\/pages\/(?:branding|navigation|footer|maintenance|not-found|gone|server-error|verification)$/.test(path))return false;
-  return path==='/v1/newsletter'||/^\/v1\/(?:articles|reports|research|gallery|photographers|navigation|authors|search|newsroom|coverage|atlas|globe|videos|social|feeds|sitemap|pages|redirects|home|browse|discovery|featured|most-read|share)(?:\/|$)/.test(path)||/^\/v1\/auth\/signup(?:\/|$)/.test(path);
+  return path==='/v1/newsletter'||/^\/v1\/(?:articles|reports|research|gallery|photographers|navigation|authors|search|newsroom|fact-checks|coverage|atlas|globe|videos|social|feeds|sitemap|pages|redirects|home|browse|discovery|featured|most-read|share)(?:\/|$)/.test(path)||/^\/v1\/auth\/signup(?:\/|$)/.test(path);
 }

@@ -43,8 +43,7 @@ export function AdminGalleryList({data,permissions,setting,userId,applicationsWa
  const queryKey=sp.toString();
  useEffect(()=>{setSelected([]);},[queryKey]);
  useEffect(()=>{const refresh=()=>{if(document.visibilityState==='visible'&&!ask)router.refresh();};const timer=setInterval(refresh,30000);window.addEventListener('focus',refresh);return()=>{clearInterval(timer);window.removeEventListener('focus',refresh);};},[ask,router]);
- // Staff never decide on their own photograph: assigning and reactivating it stay with another editor.
- const can=(kind:Kind,p:Photo)=>permissions.includes(eligible[kind].permission)&&eligible[kind].test(p)&&!(p.ownerId===userId&&(kind==='assign'||kind==='reactivate'));
+ const can=(kind:Kind,p:Photo)=>permissions.includes(eligible[kind].permission)&&eligible[kind].test(p);
  const count=(status:string)=>data.counts.find(value=>value.status===status)?.count||0,all=data.counts.reduce((sum,value)=>sum+value.count,0);
  const category=(id:string)=>data.categories.find(entry=>entry.id===id)?.name||'Category unavailable';
  const shown=new URLSearchParams(queryKey),current=shown.get('status')||'all';
@@ -171,7 +170,7 @@ function Allowance({setting,limit}:{setting:GallerySetting|null;limit:number}){
     {changed&&<button type="button" className={btn('primary','sm','rounded-full')} onClick={e=>{setError('');setTrigger(e.currentTarget);}}>Save</button>}
    </div>:locked(saved+' photos')}
   </div>
-  <div className="flex items-center justify-between gap-4 py-3.5"><p className="m-0 font-semibold text-[14.5px]">Maximum size per photo (fixed)</p>{locked('10 MB')}</div>
+  <div className="flex items-center justify-between gap-4 py-3.5"><p className="m-0 font-semibold text-[14.5px]">Maximum size per photo (fixed)</p>{locked('20 MB')}</div>
   {trigger&&<WorkspaceDialog className="confirmation-dialog" title="Change the upload allowance?" trigger={trigger} onClose={()=>{if(!busy)setTrigger(null);}}>
    <form className="workspace-modal-form" onSubmit={save}>
     <div className="workspace-modal-body space-y-4">

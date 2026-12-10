@@ -9,7 +9,7 @@ process.chdir(new URL('../backend/',import.meta.url).pathname); // Worker uses t
 const require = createRequire(new URL('../backend/package.json', import.meta.url));
 const { Client } = require('pg'), sharp = require('sharp');
 const url = new URL(process.env.DATABASE_OWNER_URL!);
-assert.equal(url.hostname, '127.0.0.1'); assert.equal(url.port, '15433'); assert.ok(['/psf_platform_v1','/psf_gallery_controls_qa'].includes(url.pathname));
+assert.equal(url.hostname, '127.0.0.1'); assert.equal(url.port, '5433'); assert.ok(['/psf_platform_v1','/psf_gallery_controls_qa'].includes(url.pathname));
 const appUrl = new URL(process.env.DATABASE_URL!);
 assert.equal(appUrl.host,url.host); assert.equal(appUrl.pathname,url.pathname);
 assert.match(process.env.MEDIA_DIR||'',/^(?:\/private)?\/tmp\/psf-(?:november-integration-[^/]+|portal-qa\.[A-Za-z0-9]+)\/media$/);
@@ -84,7 +84,8 @@ try {
   const incomplete=await req('/me/photos',400,{actor:photographer,method:'POST',data:form(bytes,{...details,categoryId:''})});
   check(incomplete.value.error.message==='Choose a gallery category.', 'Incomplete draft gives a clear category message');
   await req('/me/photos', 403, { actor: photographer, cookie: true, origin: 'https://untrusted.invalid', method: 'POST', data: form(bytes, details) });
-  await req('/me/photos', 400, { actor: photographer, method: 'POST', data: form(await image('#333333', 600, 400), details) });
+  // Any dimensions are accepted now (owner, 10 Dec 2026); only a file that is not an image is refused.
+  await req('/me/photos', 400, { actor: photographer, method: 'POST', data: form(Buffer.from('not an image'), details) });
   const uploaded = (await req('/me/photos', 201, { actor: photographer, method: 'POST', data: form(bytes, details, uploadId) })).value;
   photos.push(uploaded.id); check(uploaded.quota.used === 1 && uploaded.status === 'draft', 'Draft uses one monthly upload');
   await action(photographer,uploaded.id,'withdraw',false,{},409);
@@ -101,7 +102,8 @@ try {
   check(!JSON.stringify(privateDetail).includes('submissionContext') && !JSON.stringify(privateDetail).includes('storageKey'), 'Private response excludes raw storage/security keys');
   await req('/me/photos/'+uploaded.id+'/actions',400,{actor:photographer,method:'POST',data:{action:'submit',version:privateDetail.photo.version,declarations}});
   await req('/me/photos/'+uploaded.id+'/actions',409,{actor:photographer,method:'POST',data:{action:'submit',version:privateDetail.photo.version,declarations,legalVersions:{...legalVersions,agreement:'obsolete'}}});
-  await action(photographer, uploaded.id, 'submit', false, { declarations: { ...declarations, ownWork: false } }, 400);
+  // The "I took this photograph myself" declaration is optional (owner, 10 Dec 2026); the other three stay mandatory.
+  for (const key of ['noSensitiveContent', 'licenceToPublish', 'contributorAgreement']) await action(photographer, uploaded.id, 'submit', false, { declarations: { ...declarations, [key]: false } }, 400);
   await action(photographer, uploaded.id, 'submit', false, { declarations });
   const submissionNotices=(await req('/me/notifications?category=submissions',200,{actor:photographer})).value.items;
   check(submissionNotices.some((notice:any)=>notice.title==='Photograph submitted for review'&&notice.href==='/portal/contributions/'+uploaded.id),'Submission in-app receipt links to the photograph');
@@ -194,9 +196,9 @@ try {
   check(concurrent.sort().join(',') === '201,429', 'Concurrent uploads cannot exceed the monthly cap');
   const own = (await req('/me/photos', 200, { actor: photographer })).value;
   check(own.quota.used === 2, 'The winning upload consumes exactly one allowance');
-  // A second administrator who also photographs cannot approve their own work.
+  // An administrator who also photographs keeps full authority over their own photograph (owner, 10 Dec 2026).
   const selfUpload = (await req('/me/photos', 201, { actor: admin, method: 'POST', data: form(await image('#995566'), { ...metadata(marker + '-self'), submit: true, declarations,legalVersions }) })).value;
-  photos.push(selfUpload.id); await action(admin, selfUpload.id, 'approve', true, {}, 403);
+  photos.push(selfUpload.id); await action(admin, selfUpload.id, 'approve', true, {}, 200);
   // A permission revoked after approval is checked again by the publisher.
   const otherUpload = (await req('/me/photos', 201, { actor: other, method: 'POST', data: form(await image('#1144aa'), { ...metadata(marker + '-revoked'), submit: true, declarations,legalVersions }) })).value;
   photos.push(otherUpload.id); await action(admin, otherUpload.id, 'approve', true);

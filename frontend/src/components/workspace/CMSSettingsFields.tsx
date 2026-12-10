@@ -3,8 +3,7 @@ import {useId,useRef,useState,type ReactNode} from 'react';
 import Link from 'next/link';
 import {WorkspaceTabs} from './WorkspaceTabs';
 import {ArrowDown,ArrowUp,Search,Trash2} from 'lucide-react';
-import {CollaboratorLogo} from '../CollaboratorLogo';
-import {FULL_LOGO,LOGO_ZOOM,type LogoFrame,CMS_SECTION_IMAGES,emptyField,pageImageKey,type ContentField,type FieldValue,type ImageValue,type PageDocument,type PageSnapshot,type PageTemplate} from '@psf/site-content';
+import {CMS_SECTION_IMAGES,emptyField,pageImageKey,type ContentField,type FieldValue,type ImageValue,type PageDocument,type PageSnapshot,type PageTemplate} from '@psf/site-content';
 import './cms-settings-fields.css';
 const TABS=[['navigation','Header navigation','/admin/cms/pages/navigation','navigation.manage'],['footer','Footer navigation','/admin/cms/pages/footer','navigation.manage'],['section-images','Section images','/admin/cms/pages/section-images','cms.edit'],['collaborators','Collaborators','/admin/cms/pages/collaborators','cms.edit'],['social','Social links','/admin/cms/social','navigation.manage'],['media','Media library','/admin/cms/settings?tab=media','media.manage'],['global','Global settings','/admin/cms/settings?tab=global','settings.manage']] as const;
 export const isCMSSettingsPage=(key:string)=>['navigation','footer','section-images','collaborators'].includes(key);
@@ -61,41 +60,12 @@ function SectionImages({template,fields,media,onChange,renderField}:Props){
  {!rows.length&&<div className="cms-settings-empty"><p>No sections match this search.</p><button type="button" className="btn btn-outline" onClick={()=>{setQuery('');input.current?.focus();}}>Clear search</button></div>}
  <p className="cms-settings-help">Topic and category heroes are managed in Taxonomy. Article, report and research images belong to each publication.</p></section>;
 }
-function LogoFraming({name, logo, asset, onChange}: {
-  name:string; logo:ImageValue; asset:PageSnapshot['media'][string]; onChange:(logo:ImageValue)=>void;
-}) {
-  const frame = logo.frame ?? FULL_LOGO;
-  function setFrame(next:LogoFrame) {
-    const updated = {...logo};
-    if (next.zoom === FULL_LOGO.zoom && next.x === FULL_LOGO.x && next.y === FULL_LOGO.y) delete updated.frame;
-    else updated.frame = next;
-    onChange(updated);
-  }
-  return <details className="cms-logo-framing">
-    <summary>Adjust logo size and crop</summary>
-    <div className="cms-logo-editor">
-      <div className="cms-logo-editor-preview" aria-label={'Card preview for '+name}>
-        <CollaboratorLogo width={asset.width} height={asset.height} frame={frame}>
-          <img src={asset.url} alt={logo.alt} className="block size-full object-contain"/>
-        </CollaboratorLogo>
-      </div>
-      <label>Size · {frame.zoom}%<input type="range" min={LOGO_ZOOM.min} max={LOGO_ZOOM.max} value={frame.zoom}
-        onChange={e=>setFrame({...frame,zoom:e.currentTarget.valueAsNumber})}/></label>
-      <label>Horizontal position · {frame.x}%<input type="range" min={0} max={100} value={frame.x}
-        onChange={e=>setFrame({...frame,x:e.currentTarget.valueAsNumber})}/></label>
-      <label>Vertical position · {frame.y}%<input type="range" min={0} max={100} value={frame.y}
-        onChange={e=>setFrame({...frame,y:e.currentTarget.valueAsNumber})}/></label>
-      <button type="button" className="btn btn-outline" onClick={()=>setFrame(FULL_LOGO)}>Fit whole logo</button>
-      <small>Save the draft and publish to update the card.</small>
-    </div>
-  </details>;
-}
 function CollaboratorFields({template,fields,media,onChange,renderField}:Props){
  const definition=template.sections[0].fields,title=definition.find(field=>field.key==='title')!,list=definition.find(field=>field.key==='items')!,logo=list.fields!.find(field=>field.key==='logo')!,rows=fields.items as Row[],keys=useRowKeys(rows.length),host=useRef<HTMLDivElement>(null);
  function change(index:number,key:string,value:FieldValue){onChange('items',rows.map((row,i)=>i===index?{...row,[key]:value}:row));}
  function move(index:number,direction:number){const next=[...rows],to=index+direction;if(to<0||to>=next.length)return;[next[index],next[to]]=[next[to],next[index]];[keys.current[index],keys.current[to]]=[keys.current[to],keys.current[index]];onChange('items',next);}
- return <section className="cms-settings-card" ref={host}><h2>Our collaborators</h2><p className="cms-settings-help">Approved names and logos link to each collaborator’s website. Visible entries appear on Home, About and collaborator blocks. Use a PNG or sanitised SVG up to 2 MB. The card fits the whole logo by default. Hidden entries do not appear in the public collaborator section.</p>{renderField(title,fields.title,value=>onChange('title',value))}
+ return <section className="cms-settings-card" ref={host}><h2>Our collaborators</h2><p className="cms-settings-help">Approved names and logos link to each collaborator’s website. Visible entries appear on Home, About and collaborator blocks. Use a PNG or sanitised SVG up to 2 MB. Logos appear directly on the page, without a card, at one standard height; crop and shape (rectangle, rounded or round) in the upload window. Hidden entries do not appear in the public collaborator section.</p>{renderField(title,fields.title,value=>onChange('title',value))}
  {!rows.length&&<p className="cms-settings-empty">No collaborators have been added. An empty list does not show a public section.</p>}
- <ol role="list" className="cms-collaborator-list">{rows.map((row,index)=>{const ref=row.logo as ImageValue|null,asset=ref&&media[pageImageKey(ref)],name=String(row.name||'collaborator '+(index+1));return <li key={keys.current[index]} aria-label={'Collaborator '+(index+1)}><div className="cms-collaborator-preview">{asset?<CollaboratorLogo width={asset.width} height={asset.height} frame={ref!.frame}><img src={asset.url} alt={ref!.alt} className="block size-full object-contain"/></CollaboratorLogo>:<span>No logo selected</span>}</div><div className="cms-collaborator-inputs"><label>Name<input required maxLength={160} value={String(row.name)} onChange={event=>change(index,'name',event.target.value)}/></label><label>Website link<input required maxLength={500} spellCheck={false} value={String(row.href)} onChange={event=>change(index,'href',event.target.value)}/></label><div className="cms-compact-image-field" role="group" aria-label={'Logo for '+name}>{renderField(logo,row.logo,value=>change(index,'logo',value))}{ref&&asset&&<LogoFraming name={name} logo={ref} asset={asset} onChange={next=>change(index,'logo',next)}/>}</div></div><div className="cms-link-row-actions"><span className="cms-link-visibility">{row.visible?'Shown':'Hidden'}</span>{switchControl(row.visible===true,'Show '+name,value=>change(index,'visible',value))}<button type="button" className="cms-icon-action" aria-label={'Move '+name+' up'} disabled={index===0} onClick={()=>move(index,-1)}><ArrowUp size={18} aria-hidden/></button><button type="button" className="cms-icon-action" aria-label={'Move '+name+' down'} disabled={index===rows.length-1} onClick={()=>move(index,1)}><ArrowDown size={18} aria-hidden/></button><button type="button" className="cms-icon-action cms-remove" aria-label={'Remove '+name} onClick={()=>{keys.current.splice(index,1);onChange('items',rows.filter((_,i)=>i!==index));requestAnimationFrame(()=>host.current?.querySelector<HTMLElement>('[data-add-collaborator]')?.focus());}}><Trash2 size={18} aria-hidden/></button></div></li>;})}</ol>
+ <ol role="list" className="cms-collaborator-list">{rows.map((row,index)=>{const ref=row.logo as ImageValue|null,asset=ref&&media[pageImageKey(ref)],name=String(row.name||'collaborator '+(index+1));return <li key={keys.current[index]} aria-label={'Collaborator '+(index+1)}><div className="cms-collaborator-preview">{asset?<img src={asset.url} alt={ref!.alt} className="block h-14 w-auto max-w-full object-contain"/>:<span>No logo selected</span>}</div><div className="cms-collaborator-inputs"><label>Name<input required maxLength={160} value={String(row.name)} onChange={event=>change(index,'name',event.target.value)}/></label><label>Website link<input required maxLength={500} spellCheck={false} value={String(row.href)} onChange={event=>change(index,'href',event.target.value)}/></label><div className="cms-compact-image-field" role="group" aria-label={'Logo for '+name}>{renderField(logo,row.logo,value=>change(index,'logo',value))}</div></div><div className="cms-link-row-actions"><span className="cms-link-visibility">{row.visible?'Shown':'Hidden'}</span>{switchControl(row.visible===true,'Show '+name,value=>change(index,'visible',value))}<button type="button" className="cms-icon-action" aria-label={'Move '+name+' up'} disabled={index===0} onClick={()=>move(index,-1)}><ArrowUp size={18} aria-hidden/></button><button type="button" className="cms-icon-action" aria-label={'Move '+name+' down'} disabled={index===rows.length-1} onClick={()=>move(index,1)}><ArrowDown size={18} aria-hidden/></button><button type="button" className="cms-icon-action cms-remove" aria-label={'Remove '+name} onClick={()=>{keys.current.splice(index,1);onChange('items',rows.filter((_,i)=>i!==index));requestAnimationFrame(()=>host.current?.querySelector<HTMLElement>('[data-add-collaborator]')?.focus());}}><Trash2 size={18} aria-hidden/></button></div></li>;})}</ol>
  <button type="button" data-add-collaborator className="btn btn-outline" disabled={rows.length>=50} onClick={()=>{onChange('items',[...rows,{name:'New collaborator',href:'',logo:null,visible:false}]);requestAnimationFrame(()=>host.current?.querySelector<HTMLElement>('li:last-child input')?.focus());}}>Add collaborator</button><p className="cms-settings-count">{rows.length} of 50 collaborators</p></section>;
 }

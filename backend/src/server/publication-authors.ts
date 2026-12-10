@@ -7,6 +7,11 @@ type Tx = Parameters<Parameters<typeof db.transaction>[0]>[0];
 type Post = typeof schema.posts.$inferSelect;
 export const isSuperAdmin = (u: { roles: string[]; platformRoles: {key:string}[] }) => u.roles.includes("super_admin") || u.platformRoles.some(r => r.key === "super_admin");
 
+/** A PSF desk item has no personal author, so its writer keeps managing it while they still hold the family's write_direct permission. */
+export function isDeskOwner(u:{id:string;permissions:{has(p:string):boolean}},p:{authorId:string|null},s:{authorId:string}|undefined,family:string){
+  return p.authorId===null&&!!s&&s.authorId===u.id&&family!=="research"&&u.permissions.has(`${family}.write_direct`);
+}
+
 /** Resolve identities against the publication's frozen version, never a newer working draft. */
 export async function indexPostAuthors(tx: Tx, post: Post, details?: Record<string, unknown>, persist = true) {
   const existing = await tx.select().from(schema.postAuthors).where(eq(schema.postAuthors.postId, post.id)).orderBy(schema.postAuthors.position);

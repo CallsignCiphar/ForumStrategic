@@ -12,7 +12,7 @@ const g = schema.galleryPhotos;
 export async function galleryFeed(params: URLSearchParams) {
   const input = GalleryListQuery.parse(Object.fromEntries(params));
   const category = input.category ? sql`exists(select 1 from taxonomy_categories c where c.id=${g.categoryId} and c.slug=${input.category})` : undefined;
-  const photographer = input.photographer ? sql`exists(select 1 from profiles p where p.user_id=${g.ownerId} and p.slug=${input.photographer})` : undefined;
+  const photographer = input.photographer ? and(isNull(g.deskCredit), sql`exists(select 1 from profiles p where p.user_id=${g.ownerId} and p.slug=${input.photographer})`) : undefined;
   const escaped = input.q.replace(/[\\%_]/g, '\\$&');
   const where = and(galleryVisible(), category, photographer,
     input.tag ? sql`${input.tag}=any(${g.tags})` : undefined,
@@ -126,7 +126,7 @@ export async function galleryDownload(req: Request, slug: string) {
 export async function galleryPhotographers() {
  const rows=await db.select({slug:schema.profiles.slug,ownerId:g.ownerId,name:g.creditName,
   photos:sql<number>`count(*)::int`}).from(g).innerJoin(schema.profiles,eq(schema.profiles.userId,g.ownerId))
-  .where(galleryVisible()).groupBy(schema.profiles.slug,g.ownerId,g.creditName).orderBy(desc(sql`count(*)`));
+  .where(and(galleryVisible(),isNull(g.deskCredit))).groupBy(schema.profiles.slug,g.ownerId,g.creditName).orderBy(desc(sql`count(*)`));
  const grouped=new Map<string,{slug:string;name:string;photos:number}>();
  for(const row of rows){const previous=grouped.get(row.ownerId);if(previous)previous.photos+=row.photos;
   else grouped.set(row.ownerId,{slug:row.slug,name:row.name||'Photographer',photos:row.photos});}
@@ -140,7 +140,7 @@ export async function galleryPhotographer(slug:string):Promise<import('@psf/cont
   .innerJoin(schema.users,eq(schema.users.id,schema.profiles.userId))
   .where(alias?eq(schema.users.id,alias.userId):eq(schema.profiles.slug,slug));
  if(!row||row.user.status==='banned')throw notFound('Photographer not found.');
- const photos=await db.select().from(g).where(and(eq(g.ownerId,row.user.id),galleryVisible())).orderBy(desc(g.publishedAt));
+ const photos=await db.select().from(g).where(and(eq(g.ownerId,row.user.id),isNull(g.deskCredit),galleryVisible())).orderBy(desc(g.publishedAt));
  if(!photos.length)throw notFound('Photographer not found.');
  const p=row.profile,full=p.isPublic&&await(await import('./public-profiles')).profileReady(row.user),name=full?p.displayName||row.user.name:photos[0].creditName||'Photographer';
  const publicProfileImage=async(id:string|null)=>id&&(await (await import('./public-profiles')).publicPhoto(id))?'/api/v1/profile-photos/'+id:null;

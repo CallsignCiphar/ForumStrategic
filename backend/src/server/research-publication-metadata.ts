@@ -21,7 +21,7 @@ export const ResearchPublicationMetadata=z.object({
  pages:field(30).refine(v=>!v||/^\d{1,6}(?:-\d{1,6})?$/.test(v)&&(!v.includes('-')||Number(v.split('-')[1])>=Number(v.split('-')[0])),"Use a page or ascending page range, such as 12-28.").optional(),
  licence:z.object({label:field(120).min(2),url:z.string().url().max(500).refine(v=>v.startsWith('https://'),"Use an HTTPS licence URL.")}).strict().nullable().optional(),
 }).strict();
-export const MetadataChange=z.object({revision:z.number().int().positive(),metadata:ResearchPublicationMetadata,reason:z.string().trim().min(20).max(1000)}).strict();
+export const MetadataChange=z.object({revision:z.number().int().positive(),metadata:ResearchPublicationMetadata,reason:z.string().trim().min(5).max(1000)}).strict();
 export async function researchPublicationFields(tx:Pick<typeof db,'select'>,raw:Record<string,unknown>={}){
  const metadata=ResearchPublicationMetadata.parse(raw),{settings}=await researchSettings(tx);
  const licence=metadata.licence===undefined?(settings.licenceLabel&&settings.licenceUrl?{label:settings.licenceLabel,url:settings.licenceUrl}:null):metadata.licence;

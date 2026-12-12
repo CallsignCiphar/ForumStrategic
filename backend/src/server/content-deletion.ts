@@ -18,7 +18,7 @@ import type {Permission} from './permissions';
 type Tx=Parameters<Parameters<typeof db.transaction>[0]>[0];
 type Post=typeof schema.posts.$inferSelect;
 type Submission=typeof schema.submissions.$inferSelect;
-export const DeletionInput=z.object({action:z.enum(['delete','restore']),version:z.number().int().positive(),reason:z.string().trim().min(10).max(2000),at:z.iso.datetime({offset:true}).optional(),expiresAt:z.iso.datetime({offset:true}).nullable().optional()}).strict();
+export const DeletionInput=z.object({action:z.enum(['delete','restore']),version:z.number().int().positive(),reason:z.string().trim().min(5).max(2000),at:z.iso.datetime({offset:true}).optional(),expiresAt:z.iso.datetime({offset:true}).nullable().optional()}).strict();
 type Input=z.infer<typeof DeletionInput>;
 const familyOf=(post:Post|null,submission:Submission|null)=>post?postFamily(post,submission?.type):contentFamily(submission?.type||'Analysis');
 const postStates=new Set(['draft','in_review','published','under_review','archived','scheduled']);
@@ -27,8 +27,10 @@ const submissionStates=new Set(['draft','submitted','desk_review','in_review','r
 /** Controls describe the current policy, but every mutation repeats it under the access/row locks. */
 export function deletionControls(actor:AuthUser,post:Post|null,submission:Submission|null,authorIds:(string|null)[]=[]){
  const item=post||submission! ,family=familyOf(post,submission),permission=(family+'.delete') as Permission;
- const independent=post?.authorId!==actor.id&&post?.createdBy!==actor.id&&submission?.authorId!==actor.id&&!isCoauthor(submission?.details,actor.email,actor.id)&&!authorIds.includes(actor.id);
- const access=independent&&!actor.permissions.has('research.review')&&actor.permissions.has(permission)&&actor.permissions.has((family+'.view_all') as Permission)&&(!actor.mfaRequired||actor.mfaEnabled);
+ const own=post?.authorId===actor.id||post?.createdBy===actor.id||submission?.authorId===actor.id;
+ const independent=!own&&!isCoauthor(submission?.details,actor.email,actor.id)&&!authorIds.includes(actor.id);
+ // An admin keeps authority over their own non-research item (owner, 10 Dec 2026); permanent deletion still needs someone independent.
+ const access=(independent||own&&family!=='research')&&!actor.permissions.has('research.review')&&actor.permissions.has(permission)&&actor.permissions.has((family+'.view_all') as Permission)&&(!actor.mfaRequired||actor.mfaEnabled);
  const previous=item.deletedFromStatus;
  const publishAccess=!post||!['published','scheduled'].includes(previous||'')||actor.permissions.has((family+'.publish') as Permission)&&!(family==='research'&&submission?.editorId===actor.id);
  const allowed=access&&item.status!=='removed_ban'&&!post?.retraction&&!post?.purgedAt;

@@ -12,7 +12,7 @@ export const TOPICS: Topic[] = [
     slug: "defence",
     name: "Defence",
     description:
-      "Pakistan’s armed forces and capabilities across every domain — land, air, sea, cyber and information — and the strategic systems that underpin deterrence.",
+      "Pakistan’s armed forces and capabilities across every domain, land, air, sea, cyber and information, and the strategic systems that underpin deterrence.",
     subtopics: [
       { slug: "land", name: "Land", description: "Infantry, armour, artillery, army aviation, air defence, special forces, signals and engineering." },
       { slug: "air", name: "Air", description: "Combat aircraft, air defence, armament, high-value airborne assets, research and procurement." },

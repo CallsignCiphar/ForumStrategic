@@ -18,5 +18,5 @@ export const POST = api(async (req) => {
   const u = await getUser(req);
   const input = await body(req, Input);
   await db.insert(schema.reports).values({ ...input, reporterId: u?.id ?? null });
-  return ok({ ok: true, message: "Thank you — the moderators will look at this." }, { status: 201 });
+  return ok({ ok: true, message: "Thank you, the moderators will look at this." }, { status: 201 });
 });

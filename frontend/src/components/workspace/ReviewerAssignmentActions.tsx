@@ -68,7 +68,7 @@ export function ReviewerAssignmentActions({review}: {review: ReviewListingRow}) 
     </>}
     {editing && <Link prefetch={false} href={href} className={btn('primary','sm','rounded-full')}>Write review</Link>}
     {!invited && !editing && <Link prefetch={false} href={href} className={btn('ghost','sm','rounded-full')}>{review.status === 'submitted' ? 'View my review' : 'View saved review'}</Link>}
-    {panel === 'read' && <WorkspaceDialog title={review.submission.title} className="review-paper-drawer" trigger={trigger.current} onClose={() => setPanel(null)}>
+    {panel === 'read' && <WorkspaceDialog showClose={false} title={review.submission.title} className="review-paper-drawer" trigger={trigger.current} onClose={() => setPanel(null)}>
       <div className="flex items-start justify-between gap-4 px-5 sm:px-8 py-5 border-b border-line">
         <div className="min-w-0"><p className="font-mono text-[12.5px] text-ink-500">{review.submission.code} · Round {review.round} · {review.submission.type}</p><h2 className="mt-1 font-serif text-[24px] leading-tight font-semibold wrap-anywhere">{review.submission.title}</h2>
         {paper?.author && <p className="mt-1 text-[13.5px] text-ink-600">{[paper.author.name,paper.author.institution].filter(Boolean).join(', ')}</p>}</div>

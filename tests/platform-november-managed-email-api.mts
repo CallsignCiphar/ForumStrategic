@@ -19,7 +19,7 @@ try{
  await req('/admin/users/'+target.id+'/email',400,negative,'POST',await input(negative,target,{code:'abc'}));
  await req('/admin/users/'+target.id+'/email',409,negative,'POST',await input(negative,target,{revision:'0'.repeat(64)}));
  await req('/admin/users/'+target.id+'/email',409,negative,'POST',await input(negative,target,{email:reader.email}));
- await req('/admin/users/'+target.id+'/email',400,negative,'POST',await input(negative,target,{reason:'short'}));
+ await req('/admin/users/'+target.id+'/email',400,negative,'POST',await input(negative,target,{reason:'hey'}));
  await req('/admin/users/'+target.id+'/email',429,negative,'POST',await input(negative,target));
  const oldVerify=randomBytes(32).toString('base64url'),oldReset=randomBytes(32).toString('base64url');for(const [kind,token] of [['verify_email',oldVerify],['reset_password',oldReset]])await db.query("insert into auth_tokens(user_id,kind,token_hash,expires_at) values($1,$2,$3,now()+interval '1 hour')",[target.id,kind,createHash('sha256').update(token).digest('hex')]);
  await db.query("insert into trusted_devices(user_id,token_hash,browser_family_hash,security_revision,expires_at,label) values($1,$2,$3,$4,now()+interval '2 days','Disposable browser')",[target.id,createHash('sha256').update(randomBytes(32)).digest('hex'),'test-browser','test-revision']);

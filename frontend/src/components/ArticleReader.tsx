@@ -37,14 +37,14 @@ export async function ArticleReader({ article: a, canonicalPath, publicationKind
     Promise.all(authors.map(author=>author.profileSlug?api.author(author.profileSlug).catch(()=>null):null)),
   ]);
   const authorMore = authorFeed?.items.filter(item=>!item.retraction&&item.slug!==a.slug&&!more.some(related=>related.slug===item.slug)).slice(0,3)||[];
-  const correction=a.corrections?.filter(note=>note.kind==="correction").at(-1);
+  const correction=undefined as undefined|{at:string;text:string}; // Correction notes are not shown to the public.
   const correctionNotice=correction&&<section className="reader-correction-notice" aria-label="Correction notice"><p><strong>Correction, <time dateTime={correction.at}><PublicationDate value={correction.at}/></time>:</strong> {correction.text}</p><a href="#corrections">Read the correction record</a></section>;
   const ranked=mostRead?.items.filter(item=>item.slug!==a.slug).slice(0,4)||[];
   const mostReadSection=!preview&&(ranked.length>0||publicationKind==='article')&&<section className="reader-ranking card p-5 sm:p-6">
     <h2 className="flex items-center gap-2 font-semibold text-[17px]"><Bookmark className="size-4 text-brand-600" aria-hidden/>Most read this week</h2>
     {ranked.length>0?<ol className="mt-5 space-y-6" role="list">{ranked.map((item,index)=><li key={item.slug}><ArticleRow a={item} index={index+1} headingLevel="h3"/></li>)}</ol>:<p className="mt-3 text-sm text-ink-600">{mostRead?'Rankings appear once we have readership data for the week.':'Rankings are temporarily unavailable.'} <Link href="/latest" className="text-link">Browse the latest articles</Link>.</p>}
   </section>;
-  const portraitFallback=a.publication?.kind==='report'&&!a.heroImage,cover=(a.publication?.kind==='report'?a.heroImage:null)||a.coverImage||a.image,pdf=a.publication?.files.find(f=>['report','research_manuscript','research_publisher_pdf'].includes(f.purpose)),pdfUrl=pdf?.url||a.pdfUrl;
+  const portraitFallback=a.publication?.kind==='report'&&!a.heroImage,cover=(a.publication?.kind==='report'?a.heroImage:null)||a.coverImage||a.image,pdf=a.publication?.files.find(f=>['report','research_manuscript','research_publisher_pdf'].includes(f.purpose)),pdfUrl=pdf?.url||a.pdfUrl,generatedPdfUrl=!preview&&publicationKind!=='research'&&!a.retraction?'/api/v1/articles/'+a.slug+'/pdf':null;
   const url = siteUrl(canonicalPath || articleHref(a.slug));
   const sub = a.topic.subtopic;
   const crumbs: Crumb[] = [
@@ -156,7 +156,7 @@ export async function ArticleReader({ article: a, canonicalPath, publicationKind
       {a.locations?.length===1&&<span className="inline-flex items-center gap-1"><MapPin className="size-4" aria-hidden/>{a.locations[0].name}</span>}
       {!legacyHeadings&&modificationTime&&<span>Updated {modificationTime}</span>}
      </div>
-     <div className="article-tools">{!legacyHeadings&&pdfUrl&&<PublicationDownload url={pdfUrl} path={new URL(url).pathname}>Download PDF</PublicationDownload>}{extraTools}<span className="article-share-menu"><ShareMenu url={url} title={a.title} disabled={preview}/></span></div>
+     <div className="article-tools">{generatedPdfUrl&&(publicationKind==='article'||!pdfUrl)?<PublicationDownload url={generatedPdfUrl} path={new URL(url).pathname}>Download PDF</PublicationDownload>:!legacyHeadings&&pdfUrl&&<PublicationDownload url={pdfUrl} path={new URL(url).pathname}>Download PDF</PublicationDownload>}{extraTools}<span className="article-share-menu"><ShareMenu url={url} title={a.title} disabled={preview}/></span></div>
     </div>
     <div className="article-inline-sharing"><ShareRail url={url} title={a.title} disabled={preview} inline/></div>
   </header>;
@@ -193,21 +193,6 @@ export async function ArticleReader({ article: a, canonicalPath, publicationKind
           )}
 
           {a.publication&&<PublicationEnd record={a.publication} cited={citedSourceIds(a.blocks)}/>}
-          {!!a.corrections?.length && (
-            <section className="corrections" aria-labelledby="corr-h" id="corrections">
-              <h2 id="corr-h">Corrections and updates</h2>
-              <ol role="list">
-                {a.corrections.map((c, i) => (
-                  <li key={i}>
-                    <span className={`corr-kind k-${c.kind}`}>{c.kind[0].toUpperCase() + c.kind.slice(1)}</span>
-                    <time dateTime={c.at}><PublicationDate value={c.at}/></time>
-                    <p>{c.text}</p>
-                  </li>
-                ))}
-              </ol>
-              <p className="corr-policy">How we handle errors: <Link href="/corrections">Corrections policy</Link>.</p>
-            </section>
-          )}
 
           {!legacyHeadings&&publicationKind!=="research"&&a.tags.length>0&&<nav className="article-tags" aria-label="Article tags"><ul role="list" className="chips">{a.tags.map(tag=><li key={tag}><Link className="chip" href={"/search?tag="+encodeURIComponent(tag)}>{tag}</Link></li>)}</ul></nav>}
 

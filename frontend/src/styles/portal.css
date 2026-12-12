@@ -69,17 +69,37 @@
 .source-review-layout .source-review-tabs {gap:.25rem;padding:.25rem;background:var(--canvas);border:0;border-radius:999px;width:fit-content;max-width:100%;overflow-x:auto}
 .source-review-layout .source-review-tabs button {min-height:2.25rem;padding:.5rem 1rem;border:0;border-radius:999px;background:transparent;color:var(--ink-500);font-size:.8125rem;font-weight:600;white-space:nowrap}
 .source-review-layout .source-review-tabs button[aria-selected=true] {background:white;color:var(--brand-800);box-shadow:var(--shadow-soft)}
-.source-review-layout .review-score-options {display:flex;gap:.375rem;max-width:100%}
-.source-review-layout .review-score-options>label {width:2.5rem;height:2.5rem;min-height:2.5rem;flex:0 1 2.5rem;padding:0;border-radius:.75rem;font-weight:700}
-.source-review-layout .review-scores {gap:.75rem}
-@media(min-width:640px){
-  .source-review-layout .review-score-dimension {display:flow-root}
-  .source-review-layout .review-score-dimension>legend {float:left;width:calc(100% - 14.5rem);min-height:2.5rem;display:flex;align-items:center;margin:0}
-  .source-review-layout .review-score-options {justify-content:flex-end}
-}
-.source-review-layout .review-form .review-form-panel {padding:0 0 1.25rem; border:0; border-bottom:1px solid var(--line); border-radius:0}
-.source-review-layout .review-form .review-actions {display:flex; flex-wrap:wrap; gap:.5rem}
-.source-review-layout .review-actions button {flex:1}
+.review-page .rv-form {display:grid;gap:1.5rem}
+.rv-set {min-width:0;margin:0;padding:0;border:0}
+.review-page .rv-label {display:block;margin:0 0 .75rem;padding:0;font:600 .875rem/1.4 var(--sans);color:var(--ink-900)}
+.rv-star {margin-left:.125rem;color:var(--danger-700)}
+.rv-field {display:grid;gap:.5rem;min-width:0}
+.review-page .rv-field .rv-label {margin:0}
+.review-page .rv-hint {margin:0;font:400 .8125rem/1.4 var(--sans);color:var(--ink-500)}
+.rv-choice {position:relative;display:grid;place-items:center;min-height:3rem;padding:.5rem;border-radius:.75rem;text-align:center;font:600 .875rem/1.3 var(--sans);cursor:pointer}
+.rv-score {position:relative;display:grid;place-items:center;flex:0 0 2.5rem;width:2.5rem;height:2.5rem;border-radius:999px;font:700 .875rem/1 var(--sans);font-variant-numeric:tabular-nums;cursor:pointer}
+@media(pointer:coarse) {.rv-score {flex-basis:2.75rem;width:2.75rem;height:2.75rem}}
+.rv-choice:has(input:focus-visible),.rv-score:has(input:focus-visible) {outline:2px solid var(--brand-500);outline-offset:2px}
+.rv-file .private-file-field {padding:0;border:0}
+.review-page .review-feedback-editor .rt-head {position:static}
+.review-page .rv-file .source-file-drop {display:flex;align-items:center;min-height:0;padding:1.5rem 1.25rem;border:2px dashed var(--line-strong);border-radius:1rem;background:var(--canvas);text-align:left}
+.review-page .rv-file .source-file-drop:hover {border-color:var(--brand-300)}
+.review-page .rv-file .source-file-drop>span {display:flex;align-items:center;gap:1rem;margin:0;padding:0;color:var(--ink-900);font:600 1rem/1.5 var(--sans)}
+.rv-actions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;padding-top:.5rem}
+.rv-summary {margin:0;border-radius:1rem;background:var(--canvas)}
+.rv-summary>div {display:flex;justify-content:space-between;gap:1rem;padding:.75rem 1rem;font-size:.906rem}
+.rv-summary>div+div {border-top:1px solid var(--line)}
+.rv-summary dt {color:var(--ink-500)}
+.rv-summary dd {margin:0;font-weight:600;text-align:right}
+.review-page .rv-manuscript .rt-shell {margin-top:1rem;border:0;border-radius:0;background:transparent;box-shadow:none}
+.review-page .rv-manuscript .rt-doc {min-height:0;max-width:none;padding:0;font:400 1.125rem/1.75 var(--serif);color:var(--ink-900)}
+.review-page .rv-manuscript .rt-foot {display:none}
+.rv-comment-bar {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem;margin-top:1rem}
+.rv-comment-bar[data-selection] {position:sticky;bottom:calc(1rem + var(--workspace-mobile-bar,0px));z-index:6}
+.rv-comment-choose {min-height:2.75rem;margin-left:auto;padding:0;border:0;background:none;font:600 .8125rem/1.4 var(--sans);color:var(--brand-700);cursor:pointer}
+.rv-comment-choose:hover {text-decoration:underline}
+@media(max-width:1000px) {.rv-comment-bar[data-selection] {bottom:calc(5.5rem + var(--workspace-mobile-bar,0px))}}
+.review-page aside .review-feedback {font:400 .9375rem/1.65 var(--sans)}
 @media(min-width:1280px) {
   .source-review-layout.review-workspace {grid-template-columns:minmax(0,1fr) 420px}
 }
@@ -90,9 +110,6 @@
   .source-editor.submission-editor .editor-topbar {backdrop-filter:none}
 }
 
-.review-advanced-filters {position:relative;flex:none}
-.review-advanced-filters summary::-webkit-details-marker {display:none}
-.review-advanced-filters form {position:absolute;right:0;top:calc(100% + .5rem);width:min(21rem,calc(100vw - 2.5rem));z-index:5}
 dialog.review-paper-drawer {inset:0 0 0 auto;margin:0;width:min(720px,100%);max-width:100%;height:100dvh;max-height:100dvh;border:0;border-radius:0}
 .review-paper-drawer .workspace-modal-inner {height:100%;max-height:100%;display:flex;flex-direction:column}
 .review-paper-drawer .workspace-modal-header {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0;border:0}
@@ -130,3 +147,11 @@ dialog.coauthor-invitation-dialog {width:min(560px,calc(100% - 2rem));max-height
   .coauthor-invitation-dialog .workspace-modal-body {padding:1.25rem}
   .coauthor-invitation-dialog .workspace-modal-actions {flex-direction:column-reverse;align-items:stretch;padding:1rem 1.25rem max(1rem,env(safe-area-inset-bottom))}
 }
+.profile-fields .profile-select{appearance:auto}
+.profile-more{border-top:1px solid var(--line);padding-top:4px}
+.profile-more>summary{display:flex;align-items:center;min-height:44px;cursor:pointer;font-size:14px;font-weight:600;color:var(--brand-700)}
+.profile-expertise .auth-field{display:flex;flex-direction:column;gap:8px}
+.profile-expertise .auth-field>label{font-size:14px;font-weight:600;color:var(--ink-800)}
+.profile-expertise .auth-field>small{font-size:13px;color:var(--ink-500)}
+.profile-expertise .source-expertise-input{flex:1;min-width:0;min-height:24px;border:0;padding:0;background:transparent;outline:none;font-size:15px}
+

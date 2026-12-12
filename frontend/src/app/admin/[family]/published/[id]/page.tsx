@@ -1,3 +1,4 @@
+import {SocialPostButton} from "@/components/workspace/SocialPostButton";
 import {isCurrentAuthoring} from "../../../../../../../shared/authoring-rules";
 import {ContentAvailability} from '@/components/workspace/ContentAvailability';
 import {ExecutiveSummary} from "@/components/ExecutiveSummary";
@@ -27,7 +28,7 @@ export default async function PublicationDetail({params,searchParams}:{params:Pr
   const topic=topics.find(t=>t.slug===p.topic),section=family==="research"?"Research papers":family==="reports"?"Reports":"Articles";
   return <>
     <Link className="workspace-backlink" href={"/admin/"+family+"?status="+(["published","scheduled","deleted"].includes(p.status)?p.status:"")}>← {section}</Link>
-    <div className="workspace-heading"><div><p className="eyebrow">{p.type}</p><h1>{p.title}</h1><div className="workspace-badges"><StatusBadge status={p.status}/><span>Version {p.version}</span></div></div>{["published","retracted"].includes(p.status)&&<Link className="btn btn-outline" href={"/"+family+"/"+p.slug} target="_blank">View on site ↗</Link>}</div>
+    <div className="workspace-heading"><div><p className="eyebrow">{p.type}</p><h1>{p.title}</h1><div className="workspace-badges"><StatusBadge status={p.status}/><span>Version {p.version}</span></div></div>{["published","retracted"].includes(p.status)&&<div className="flex flex-wrap gap-2">{p.status==="published"&&family!=="research"&&<SocialPostButton kind={family==="reports"?"report":"article"} slug={p.slug} title={p.title}/>}<Link className="btn btn-outline" href={"/"+family+"/"+p.slug} target="_blank">View on site ↗</Link></div>}</div>
     <div className="editorial-detail-grid publication-detail-grid" data-actions={p.actions.length>0}><div>
       {p.retraction&&<section className="workspace-panel retraction-notice"><h2>Retracted</h2><p><time dateTime={p.retraction.at}>{workspaceDate(p.retraction.at)}</time></p><p className="preserve-lines">{p.retraction.text}</p><p>The notice and PDF watermark are permanent.</p></section>}
       {p.unpublishedChanges&&<section className="workspace-panel"><h2>Unpublished working changes</h2><p>This preview shows the approved publication. Working edits remain private until they complete editorial review.</p></section>}

@@ -38,15 +38,17 @@ export async function publicSearch(p:URLSearchParams,options:{includeNewsroom?:b
    return {query,total:groups.reduce((n,g)=>n+g.total,0),publicationTotal:groups.filter(g=>!['author','topic'].includes(g.kind)).reduce((n,g)=>n+g.total,0),groups,...expandedTerms.length?{expandedTerms}:{}};
   }
   const conditions:SQL[]=[sql`true`];
-  if(q.kind)conditions.push(sql`m.kind=${q.kind}`);
-  if(q.type)conditions.push(sql`m.label=${q.type}`);
-  if(q.topic)conditions.push(sql`m.topic=${q.topic}`);
-  if(q.subtopic)conditions.push(sql`m.subtopic=${q.subtopic}`);
-  if(q.target)conditions.push(sql`(m.category_id=${q.target.id}::uuid or m.category_parent_id=${q.target.id}::uuid)`);
+  const any=(clauses:SQL[])=>sql`(${sql.join(clauses,sql` or `)})`;
+  if(q.kinds.length)conditions.push(any(q.kinds.map(v=>sql`m.kind=${v}`)));
+  if(q.types.length)conditions.push(any(q.types.map(v=>sql`m.label=${v}`)));
+  if(q.topics.length)conditions.push(any(q.topics.map(v=>sql`m.topic=${v}`)));
+  if(q.subtopics.length)conditions.push(any(q.subtopics.map(v=>sql`m.subtopic=${v}`)));
+  if(q.targets.length)conditions.push(any(q.targets.map(t=>sql`m.category_id=${t.id}::uuid or m.category_parent_id=${t.id}::uuid`)));
   if(q.rawTag)conditions.push(q.tag?sql`${q.tag.key}=any(m.tags)`:sql`false`);
-  if(q.author)conditions.push(sql`exists(select 1 from unnest(m.authors) a where lower(a)=lower(${q.author}))`);
-  if(q.institution)conditions.push(sql`exists(select 1 from unnest(m.institutions) a where lower(a)=lower(${q.institution}))`);
-  if(q.country)conditions.push(sql`m.countries @> ${JSON.stringify([{code:q.country}])}::jsonb`);
+  if(q.authors.length)conditions.push(any(q.authors.map(v=>sql`exists(select 1 from unnest(m.authors) a where lower(a)=lower(${v}))`)));
+  if(q.institutions.length)conditions.push(any(q.institutions.map(v=>sql`exists(select 1 from unnest(m.institutions) a where lower(a)=lower(${v}))`)));
+  if(q.countries.length)conditions.push(any(q.countries.map(v=>sql`m.countries @> ${JSON.stringify([{code:v}])}::jsonb`)));
+  if(q.years.length)conditions.push(any(q.years.map(v=>sql`extract(year from m.published_at at time zone 'Asia/Karachi')::int=${v}`)));
   if(q.from!==null)conditions.push(sql`m.published_at>=${new Date(q.from)}`);
   if(q.to!==null)conditions.push(sql`m.published_at<${new Date(q.to)}`);
   const reads=q.sort==='most-read'?sql`coalesce((select sum(reads) from item_read_counts where item_id=d.content_id),0)`:sql`0`;

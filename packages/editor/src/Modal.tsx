@@ -30,6 +30,8 @@ export function Modal({ title, onClose, children, wide }: { title: string; onClo
     return () => { dialog?.removeEventListener('keydown',trap);dialog?.close(); document.body.style.overflow = overflow; if(previous?.isConnected)previous.focus(); };
   }, []);
   return createPortal(<dialog ref={ref} className={`editor-modal ${wide ? "editor-modal-wide" : ""} ${contained ? "editor-modal-contained" : ""}`} aria-label={title}
+    // React events cross portals: a dialog's own form must never submit the editor's form behind it.
+    onSubmit={e => e.stopPropagation()}
     onCancel={e => { e.preventDefault(); close.current(); }} onClick={e => { const rect=e.currentTarget.getBoundingClientRect();if(e.target===e.currentTarget&&(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom))close.current(); }}>
     <div className="editor-modal-content"><div className="editor-modal-heading"><h2>{title}</h2><button type="button" aria-label="Close dialog" onClick={onClose}>×</button></div>{content}</div>
   </dialog>, document.body);

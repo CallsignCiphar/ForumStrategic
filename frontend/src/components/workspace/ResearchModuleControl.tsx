@@ -5,6 +5,7 @@ import {GraduationCap,Power} from 'lucide-react';
 import {useFeatures} from '@/components/FeaturesProvider';
 import {accountApi,AccountError} from '@/lib/auth-client';
 import {WorkspaceDialog} from './WorkspaceDialog';
+import {Status} from './WorkspaceKit';
 import './research-module-control.css';
 
 type ModulesValue={research:{enabled:boolean}}&Record<string,unknown>;
@@ -48,7 +49,7 @@ export function ResearchModuleControl({canManage}:{canManage:boolean}){
  return <>
   <section className="research-module-control" data-enabled={research} aria-label="Research module">
    <span className="research-module-icon" aria-hidden="true"><GraduationCap size={24}/></span>
-   <div><h2>Research module <span className="workspace-badge" data-status={research?'published':'draft'}>{research?'On':'Off'}</span></h2><p>{research?'Research pages, signup, submissions and reviewer workspaces are available.':'Research is hidden on the public website and in the portal. Existing papers, files and reviews are retained.'}</p></div>
+   <div><h2>Research module <Status s={research?'On':'Off'}/></h2><p>{research?'Research pages, signup, submissions and reviewer workspaces are available.':'Research is hidden on the public website and in the portal. Existing papers, files and reviews are retained.'}</p></div>
    {canManage&&<button type="button" className={'btn '+(research?'btn-outline':'btn-primary')} aria-haspopup="dialog" onClick={event=>open(event.currentTarget)}><Power size={16} aria-hidden="true"/>Switch {research?'off':'on'}</button>}
   </section>
   {notice&&<p role="status" tabIndex={-1} ref={feedback} className="auth-success research-module-feedback">{notice}</p>}
@@ -57,11 +58,11 @@ export function ResearchModuleControl({canManage}:{canManage:boolean}){
     <p>{choice.enabled?'Restore research pages, menus, researcher signup, submissions, reviews and research discovery.':'Hide public research pages, menus, researcher signup, portal research and review workspaces, and research discovery results.'}</p>
     <p>Papers, reviews, files and accounts are retained. Protected administrative screens remain available. This change applies only to this environment and is recorded in the activity log.</p>
     {loading&&<p role="status">Checking current module settings…</p>}
-    {record&&<div className="research-module-reason"><label>Reason for this change<textarea aria-describedby={formId+"-reason-help"} value={reason} onChange={event=>setReason(event.target.value)} required minLength={20} maxLength={1000} rows={3} disabled={busy||stale}/></label><small id={formId+"-reason-help"}>20–1000 characters. Explain why the module is changing.</small></div>}
+    {record&&<div className="research-module-reason"><label>Reason for this change<textarea aria-describedby={formId+"-reason-help"} value={reason} onChange={event=>setReason(event.target.value)} required minLength={5} maxLength={1000} rows={3} disabled={busy||stale}/></label><small id={formId+"-reason-help"}>5–1000 characters. Explain why the module is changing.</small></div>}
     {error&&<p ref={dialogError} tabIndex={-1} role="alert" className="auth-error">{error}</p>}
     {!loading&&(stale||!record)&&<button type="button" className="btn btn-outline" disabled={busy} onClick={()=>setRetry(value=>value+1)}>{stale?'Reload current settings':'Try again'}</button>}
    </form>
-   <footer className="workspace-modal-actions"><button type="button" data-dialog-cancel className="btn btn-outline" disabled={busy} onClick={close}>Cancel</button><button type="submit" form={formId} className={'btn '+(choice.enabled?'btn-primary':'btn-danger')} disabled={busy||loading||stale||!record||reason.trim().length<20}>{busy?'Saving…':'Switch '+(choice.enabled?'on':'off')}</button></footer>
+   <footer className="workspace-modal-actions"><button type="button" data-dialog-cancel className="btn btn-outline" disabled={busy} onClick={close}>Cancel</button><button type="submit" form={formId} className={'btn '+(choice.enabled?'btn-primary':'btn-danger')} disabled={busy||loading||stale||!record||reason.trim().length<5}>{busy?'Saving…':'Switch '+(choice.enabled?'on':'off')}</button></footer>
   </WorkspaceDialog>}
  </>;
 }

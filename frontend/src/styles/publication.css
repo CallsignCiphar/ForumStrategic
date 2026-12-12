@@ -109,3 +109,5 @@
 .research-publication-dates{display:flex;flex-wrap:wrap;gap:20px 32px;margin-top:20px;color:var(--ink-500)}.research-publication-dates>div{display:flex;gap:8px;font:13px/1.7 var(--sans)}.research-publication-dates dt{font-weight:600}.research-publication-dates dd{margin:0}.research-reviewed-label{color:var(--green-700)}.research-keywords{margin-block:28px 32px}.research-keywords h2{font:600 26px/1.3 var(--serif);margin-bottom:20px}.article-main [id^="publication-"]:focus,.article-main #references:focus{outline:none}.article-main [id^="publication-"],.article-main #references{scroll-margin-top:0}
 
 .report-meta-strip{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:20px}
+
+.share-popover li>a .share-glyph{color:var(--green-700)}

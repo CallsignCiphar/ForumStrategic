@@ -18,7 +18,7 @@ type Tx=Parameters<Parameters<typeof db.transaction>[0]>[0];
 const DetailPatch=SubmissionDetails.pick({summaryDoc:true,standfirst:true,takeaways:true,references:true,locationIds:true,heroImageId:true,heroImageVersion:true,heroAlt:true,heroCaption:true,heroCredit:true,shareImageId:true,shareImageVersion:true,cardImageId:true,coverImageId:true,cardImageVersion:true,coverImageVersion:true,cardAlt:true,coverAlt:true,coverCaption:true,coverCredit:true,seoTitle:true,seoDescription:true,slug:true,reportCategory:true,eventDate:true,eventCity:true,venue:true,partners:true}).strict();
 const fields={type:z.string().trim().min(2).max(40).optional(),title:z.string().trim().min(1).max(220).optional(),abstract:z.string().trim().max(5000).optional(),areaTopic:z.string().max(80).optional(),areaSub:z.string().max(80).nullable().optional(),keywords:z.array(z.string().trim().min(1).max(40)).max(10).optional(),doc:z.unknown().optional(),details:DetailPatch.optional()};
 const FieldPatch=z.object(fields).strict();
-const basis={editRevision:z.number().int().positive(),reason:z.string().trim().min(10).max(1000)};
+const basis={editRevision:z.number().int().positive(),reason:z.string().trim().min(5).max(1000)};
 export const ManuscriptEdit=z.discriminatedUnion('action',[z.object({action:z.literal('save'),...basis,...fields}).strict(),z.object({action:z.literal('restore'),...basis,version:z.number().int().positive()}).strict()]);
 async function current(tx:Tx,u:AuthUser,id:string,version?:number){
  const [s]=await tx.select().from(schema.submissions).where(eq(schema.submissions.id,id)).for(version===undefined?'share':'update');if(!s)throw notFound();

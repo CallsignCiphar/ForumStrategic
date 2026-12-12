@@ -1,7 +1,7 @@
 import {isCurrentAuthoring} from '../../../shared/authoring-rules';
 import {requireResearchEnabled,researchEnabled} from './research-module';
 import {createHash} from "node:crypto";
-import {and,asc,desc,eq,ilike,inArray,ne,or,sql} from "drizzle-orm";
+import {and,asc,desc,eq,ilike,inArray,ne,notInArray,or,sql} from "drizzle-orm";
 import {z} from "zod";
 import {db,schema} from "@/db/client";
 import {accessFor} from "./access";
@@ -94,7 +94,13 @@ export async function incomingCoauthors(u:AuthUser,tx:Reader=db){
  if(!contributor(u))return [];
  const enabled=await researchEnabled(tx);
  const rows=await tx.select({r:schema.coauthorInvitations,s:schema.submissions,author:schema.users.name,authorStatus:schema.users.status}).from(schema.coauthorInvitations).innerJoin(schema.submissions,eq(schema.submissions.id,schema.coauthorInvitations.submissionId)).innerJoin(schema.users,eq(schema.users.id,schema.submissions.authorId)).where(and(eq(schema.coauthorInvitations.userId,u.id),ne(schema.coauthorInvitations.status,"removed"),inArray(schema.submissions.status,["draft","revisions_requested","returned_formatting","minor_edits","submitted","desk_review","in_review","editor_decision","awaiting_approval","approved","published","rejected","withdrawn"]),eq(schema.users.status,"active"))).orderBy(desc(schema.coauthorInvitations.updatedAt));
- return rows.filter(({s})=>supported(s)&&(!PEER_REVIEWED.has(s.type)||enabled)).map(({r,s,author})=>({model:managed(s)?"add_and_notify":"invitation",id:r.id,title:s.title,code:s.code,type:s.type,author,status:r.status,version:r.version,editable:!managed(s)&&editable(s),invitedAt:r.invitedAt}));
+ const received=rows.filter(({s})=>supported(s)&&(!PEER_REVIEWED.has(s.type)||enabled)).map(({r,s,author})=>({direction:"received" as const,href:"/portal/coauthors/"+r.id,model:managed(s)?"add_and_notify":"invitation",id:r.id,title:s.title,code:s.code,type:s.type,author,withNames:[] as string[],status:r.status,version:r.version,editable:!managed(s)&&editable(s),invitedAt:r.invitedAt}));
+ // Work you submitted and listed co-authors on also belongs here, so the list shows both directions.
+ const sent=await tx.select({r:schema.coauthorInvitations,s:schema.submissions,name:schema.users.name}).from(schema.coauthorInvitations).innerJoin(schema.submissions,eq(schema.submissions.id,schema.coauthorInvitations.submissionId)).innerJoin(schema.users,eq(schema.users.id,schema.coauthorInvitations.userId)).where(and(eq(schema.submissions.authorId,u.id),ne(schema.coauthorInvitations.status,"removed"),notInArray(schema.submissions.status,["deleted","removed_ban"]))).orderBy(desc(schema.coauthorInvitations.updatedAt));
+ const grouped=new Map<string,{s:Sub;names:string[];at:Date;status:string;id:string}>();
+ for(const {r,s,name} of sent){if(!supported(s)||PEER_REVIEWED.has(s.type)&&!enabled)continue;const g=grouped.get(s.id);if(g){g.names.push(name);if(r.invitedAt>g.at)g.at=r.invitedAt;}else grouped.set(s.id,{s,names:[name],at:r.invitedAt,status:r.status,id:r.id});}
+ const outgoing=[...grouped.values()].map(({s,names,at,status,id})=>({direction:"sent" as const,href:"/portal/"+contentFamily(s.type)+"/"+s.id,model:managed(s)?"add_and_notify":"invitation",id:"sent-"+s.id+"-"+id,title:s.title,code:s.code,type:s.type,author:u.name,withNames:names,status,version:1,editable:false,invitedAt:at}));
+ return [...received,...outgoing].sort((a,b)=>+new Date(b.invitedAt)-+new Date(a.invitedAt));
 }
 export async function coauthorRequest(u:AuthUser,id:string,tx:Reader=db){
  if(!contributor(u))throw notFound();

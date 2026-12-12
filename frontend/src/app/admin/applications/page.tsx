@@ -1,41 +1,57 @@
-import {CONTRIBUTOR_NAMES,type ContributorTrack} from '../../../../../shared/contributor-tracks';
-import {TableSelection,TableRowSelect,TableSelectAll} from "@/components/workspace/TableSelection";
 import Link from 'next/link';
-import { BadgeCheck, IdCard } from 'lucide-react';
-import { PageHead, Person, Tag } from '@/components/workspace/WorkspaceKit';
-import { btn } from '@/components/ui';
+import {BadgeCheck,IdCard,MailCheck} from 'lucide-react';
+import {CONTRIBUTOR_NAMES,type ContributorTrack} from '../../../../../shared/contributor-tracks';
+import {PageHead,Person,Tag} from '@/components/workspace/WorkspaceKit';
+import {DataTable} from '@/components/proto/DataTable';
+import {ListFilters,type FilterChoice,type FilterSelect} from '@/components/proto/ListFilters';
+import {PillTabs} from '@/components/proto/PillTabs';
+import {Pagination} from '@/components/proto/Pagination';
 import {requireWorkspaceUser,privateApi} from '@/lib/account-server';
-import {workspaceDate,STATUS_LABEL} from '@/lib/workspace';
-import {StatusBadge} from '@/components/workspace/StatusBadge';
-import {TableFilters,TableViewFields} from '@/components/workspace/TableFilters';
-import {TableViewControls} from '@/components/workspace/TableViewControls';
-type Result={countries?:string[];items:{id:string;name:string;email:string;track:string;kind:string;status:string;submittedAt:string|null;attempt:number;institution:string;designation:string;expertise:string[];signupCountry?:string;hasId:boolean}[];total:number;page:number;pageSize:number;pageCount:number};
+import {formatShortDate} from '@/lib/format';
+import {daysSince,workingDaysSince,initials} from '@/lib/list-format';
+
+type Item={id:string;name:string;email:string;track:string;status:string;submittedAt:string|null;institution:string;emailVerified:boolean;hasId:boolean};
+type Result={items:Item[];counts:{status:string;n:number}[];total:number;page:number;pageSize:number;pageCount:number};
+const TABS:[string,string,string[]][]=[['Pending','pending',['pending']],['More info requested','info',['info_requested','returned']],['Approved','approved',['approved']],['Rejected','temporarily_rejected',['temporarily_rejected']],['Permanently rejected','permanently_rejected',['permanently_rejected']]];
+const OPEN=['pending'];
 export default async function Page({searchParams}:{searchParams:Promise<Record<string,string|string[]|undefined>>}){
- const actor=await requireWorkspaceUser('applications.view'),raw=await searchParams,value=(key:string)=>typeof raw[key]==='string'?raw[key] as string:'',filters=new URLSearchParams();
- for(const key of ['q','status','track','kind','institution','country','from','to','page'])if(value(key))filters.set(key,value(key));
- filters.set('status',value('status')||'pending');filters.set('pageSize',['50','100'].includes(value('pageSize'))?value('pageSize'):'25');
- const validDate=(v:string)=>!v||/^\d{4}-\d{2}-\d{2}$/.test(v)&&Number.isFinite(Date.parse(v))&&new Date(v).toISOString().slice(0,10)===v;
- const filterError=!validDate(value('from'))||!validDate(value('to'))?'Choose valid submission dates.':value('from')&&value('to')&&value('from')>value('to')?'The end date must follow the start date.':value('country')&&!/^[A-Z]{2}$/.test(value('country'))?'Use a two-letter country code, or ZZ for unknown.':value('status')&&!['draft','pending','info_requested','returned','approved','temporarily_rejected','permanently_rejected','withdrawn','all'].includes(value('status'))?'Choose an available status.':value('track')&&!['article','research','photographer'].includes(value('track'))?'Choose an available track.':value('kind')&&!['signup','role_upgrade'].includes(value('kind'))?'Choose an available application type.':value('institution').length>160?'Use an institution name of 160 characters or fewer.':value('q').length>100?'Use a search of 100 characters or fewer.':value('country')&&!actor.permissions.includes('users.view_ip')?'Your role cannot filter by signup location.':'';
- const data:Result=filterError?{items:[],total:0,page:1,pageCount:0,pageSize:Number(filters.get('pageSize'))}:await privateApi<Result>('/admin/contributor-applications?'+filters);
- for(const key of ['view','columns'])if(value(key))filters.set(key,value(key));
- const query=filters.toString(),href=(page:number)=>{const q=new URLSearchParams(query);q.set('page',String(page));return '/admin/applications?'+q;};
- const columns=[['applicant','Applicant'],['track','Track'],['institution','Institution / designation'],['expertise','Expertise'],['submitted','Submitted'],['attempt','Attempt'],...actor.permissions.includes('users.view_ip')?[['country','Signup country']]:[],['identity','ID supplied'],['status','Status'],['action','Actions']];
- const status = filters.get('status');
- const pending = status === 'pending';
- const statusViews = [['pending','Pending'],['info_requested','More info requested'],['approved','Approved'],['temporarily_rejected','Rejected'],['permanently_rejected','Permanently rejected']] as const;
+ const actor=await requireWorkspaceUser('applications.view'),raw=await searchParams,value=(key:string)=>typeof raw[key]==='string'?raw[key] as string:'';
+ const status=['pending','info','info_requested','returned','approved','temporarily_rejected','permanently_rejected','withdrawn','draft','all'].includes(value('status'))?value('status'):'pending';
+ const shown=new URLSearchParams();
+ if(value('q'))shown.set('q',value('q').slice(0,100));
+ shown.set('status',status);
+ if(['article','research','photographer'].includes(value('track')))shown.set('track',value('track'));
+ if(value('direction')==='desc')shown.set('direction','desc');
+ const page=/^[1-9]\d{0,4}$/.test(value('page'))?value('page'):'1';
+ const query=new URLSearchParams(shown);query.set('page',page);query.set('pageSize','25');if(!query.has('direction'))query.set('direction','asc');
+ const data=await privateApi<Result>('/admin/contributor-applications?'+query);
+ const count=(states:string[])=>data.counts.filter(c=>states.includes(c.status)).reduce((n,c)=>n+c.n,0);
+ const tabs=TABS.map(([label,key,states])=>{const next=new URLSearchParams(shown);next.set('status',key);return {label,href:'/admin/applications?'+next,active:key===status||status!=='pending'&&states.includes(status)&&key==='info',count:count(states)};});
+ const selects:FilterSelect[]=[{key:'role',label:'Role',options:(['article','research','photographer']as const).map(track=>({label:CONTRIBUTOR_NAMES[track],params:{track}}))}];
+ const sorts:FilterChoice[]=[{label:'Oldest first',params:{}},{label:'Newest first',params:{direction:'desc'}}];
+ const day=(v:string|null)=>v?formatShortDate(v).replace(/\bSept\b/,'Sep'):'None';
+ const rows=data.items.map(a=>{
+  const href='/admin/applications/'+a.id,waiting=OPEN.includes(a.status)&&a.submittedAt;
+  const age=waiting?daysSince(a.submittedAt!):0,late=!!waiting&&workingDaysSince(a.submittedAt!)>5;
+  const badge=(on:boolean,title:string,Icon:typeof IdCard)=><span title={title} className={on?'size-7 rounded-lg bg-mint-100 text-brand-800 grid place-items-center':'size-7 rounded-lg bg-canvas text-ink-300 grid place-items-center'}><Icon className="size-4" aria-hidden/><span className="sr-only">{title}</span></span>;
+  return {id:a.id,href,label:a.name,cells:{
+   a:<Person i={initials(a.name)} name={a.name} sub={a.email}/>,
+   role:<Tag>{CONTRIBUTOR_NAMES[a.track as ContributorTrack]}</Tag>,
+   inst:<span className="text-ink-600">{a.institution||'Not supplied'}</span>,
+   sub:<span className="text-ink-600 whitespace-nowrap">{day(a.submittedAt)}</span>,
+   wait:<span className={late?'font-semibold text-attn-700 whitespace-nowrap':'text-ink-600 whitespace-nowrap'}>{!waiting?'None':age===0?'Today':age+(age===1?' day':' days')}</span>,
+   ver:<span className="flex gap-1">{badge(a.emailVerified,a.emailVerified?'Email verified':'Email not verified',MailCheck)}{badge(a.hasId,a.hasId?'ID card uploaded':'No ID card',IdCard)}</span>,
+   act:<Link prefetch={false} href={href} aria-label={'Review '+a.name} className="h-9 px-4 rounded-full bg-brand-800 text-white text-[13px] font-semibold inline-flex items-center gap-1.5 no-underline hover:bg-brand-700"><BadgeCheck className="size-4" aria-hidden/>Review</Link>,
+  }};
+ });
  return <>
- <PageHead crumbs={actor.permissions.includes('users.view')?[{label:'Users',href:'/admin/users'},{label:'Applications'}]:undefined}
-  title={pending?'Pending applications':'Contributor applications'} desc="Review applicants’ backgrounds and requests to contribute to PSF." />
- <nav aria-label="Application status" className="mb-5 flex flex-wrap gap-2">
-  {statusViews.map(([key,label])=>{
-   const next=new URLSearchParams(filters);next.set('status',key);next.delete('page');
-   return <Link key={key} href={'/admin/applications?'+next} aria-current={key===status?'page':undefined}
-    className={btn(key===status?'primary':'secondary','md','rounded-full')}>{label}
-    {key===status&&<span className="rounded-full bg-white/15 px-2 text-[12px] tabular-nums">{data.total}</span>}
-   </Link>;
-  })}
- </nav>
- <TableFilters module="applications" query={query} quick={{search:"Search applicants",selects:[{name:"track",label:"Role",options:[["article","Article Writer"],["research","Research Writer"],["photographer","Photographer"]]}]}}><form className="workspace-filters"><TableViewFields query={query}/><label>Search applicants<input name="q" type="search" maxLength={100} defaultValue={value('q')} placeholder="Name, email or reference"/></label><label>Status<select name="status" defaultValue={filters.get('status')!}>{['pending','info_requested','returned','approved','temporarily_rejected','permanently_rejected','withdrawn','all'].map(s=><option key={s} value={s}>{STATUS_LABEL[s]||'All statuses'}</option>)}</select></label><label>Track<select name="track" defaultValue={value('track')}><option value="">All tracks</option><option value="article">Article Writer</option><option value="photographer">Photographer</option><option value="research">Research Writer</option></select></label><label>Application type<select name="kind" defaultValue={value('kind')}><option value="">All applications</option><option value="signup">New contributor</option><option value="role_upgrade">Additional role</option></select></label><label>Institution<input name="institution" maxLength={160} defaultValue={value('institution')}/></label>{actor.permissions.includes('users.view_ip')&&<label>Signup country<select name="country" defaultValue={value('country')}><option value="">All countries</option>{[...new Set([...(data.countries||[]),.../^[A-Z]{2}$/.test(value('country'))?[value('country')]:[]])].map(code=><option key={code} value={code}>{code==='ZZ'?'Unknown':new Intl.DisplayNames(['en'],{type:'region'}).of(code)||code}</option>)}</select></label>}<label>Submitted from (PKT)<input type="date" name="from" defaultValue={value('from')}/></label><label>Submitted to (PKT)<input type="date" name="to" defaultValue={value('to')}/></label></form></TableFilters>
- <TableViewControls module="applications" query={query} permissions={actor.permissions}><TableSelection module="applications" query={query} records={data.items.map(a=>({key:a.id,label:a.name}))} total={data.total} >{filterError?<p className="auth-error" role="alert">{filterError}</p>:!data.items.length?<section className="workspace-panel workspace-empty"><h2>No applications in this view</h2><p>Try a different status or track. New applications appear here after submission.</p></section>:<div className="workspace-table-wrap" role="region" aria-label="Contributor applications" tabIndex={0}><table className="workspace-table"><thead><tr><th scope="col" className="table-select-cell"><TableSelectAll/></th>{columns.map(([key,title])=><th key={key} scope="col" data-column={key}>{title}</th>)}</tr></thead><tbody>{data.items.map(a=><tr key={a.id}><td className="table-select-cell"><TableRowSelect recordKey={a.id} label={a.name}/></td><td data-column="applicant"><Person i={a.name.trim().split(/\s+/).slice(0,2).map(part=>part.charAt(0)).join('')} name={a.name} sub={a.email}/></td><td data-column="track"><Tag>{CONTRIBUTOR_NAMES[a.track as ContributorTrack]}</Tag><small>{a.kind==='role_upgrade'?'Additional role':'New contributor'}</small></td><td data-column="institution">{a.institution||'Not supplied'}<small>{a.designation}</small></td><td data-column="expertise">{a.expertise.join(' · ')}</td><td data-column="submitted">{workspaceDate(a.submittedAt)}</td><td data-column="attempt">{a.attempt}</td>{actor.permissions.includes('users.view_ip')&&<td data-column="country">{a.signupCountry==='ZZ'?'Unknown':a.signupCountry||'Unknown'}</td>}<td data-column="identity"><span className={a.hasId?'inline-grid size-7 place-items-center rounded-lg bg-mint-100 text-brand-800':'inline-grid size-7 place-items-center rounded-lg bg-canvas text-ink-500'} title={a.hasId?'ID supplied':'No ID supplied'}><IdCard className="size-4" aria-hidden/><span className="sr-only">{a.hasId?'ID supplied':'No ID supplied'}</span></span></td><td data-column="status"><StatusBadge status={a.status}/></td><td data-column="action"><Link className={btn('primary','sm','rounded-full')} href={'/admin/applications/'+a.id}><BadgeCheck className="size-4" aria-hidden/>Review<span className="sr-only"> {a.name}</span></Link></td></tr>)}</tbody></table></div>}
- <div className="workspace-pagination"><span>{data.total} application{data.total===1?'':'s'}{data.pageCount>1?` · Page ${data.page} of ${data.pageCount}`:''}</span><div>{data.page>1&&<Link className="btn btn-outline" href={href(data.page-1)}>Previous</Link>}{data.page<data.pageCount&&<Link className="btn btn-outline" href={href(data.page+1)}>Next</Link>}</div></div></TableSelection></TableViewControls></>;
+  <PageHead crumbs={actor.permissions.includes('users.view')?[{label:'Users',href:'/admin/users'},{label:'Pending applications'}]:undefined} title="Pending applications" desc="Target: decide within 5 working days"/>
+  <div className="min-w-0">
+   <PillTabs items={tabs} label="Application status"/>
+   <div className="mt-4"><ListFilters search={{placeholder:'Search applicants',maxLength:100}} selects={selects} sorts={sorts} count={data.total} noun="applications"/></div>
+   <DataTable noun="applications" rows={rows} mobile={{title:'a',meta:['role','wait','ver'],end:'act'}}
+    cols={[{key:'a',label:'Applicant'},{key:'role',label:'Role'},{key:'inst',label:'Institution',className:'hidden lg:table-cell'},{key:'sub',label:'Submitted',className:'hidden xl:table-cell'},{key:'wait',label:'Waiting'},{key:'ver',label:'Verification',className:'hidden lg:table-cell'},{key:'act',label:'',className:'text-right'}]}/>
+   <Pagination path="/admin/applications" query={shown.toString()} page={data.page} pageCount={data.pageCount} total={data.total} shown={data.items.length} pageSize={data.pageSize}/>
+  </div>
+ </>;
 }

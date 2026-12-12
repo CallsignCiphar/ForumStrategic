@@ -1,0 +1,2 @@
+ALTER TABLE "gallery_photos" DROP CONSTRAINT "gallery_photo_size_check";--> statement-breakpoint
+ALTER TABLE "gallery_photos" ADD CONSTRAINT "gallery_photo_size_check" CHECK ("gallery_photos"."original_bytes">0 and "gallery_photos"."original_bytes"<=20971520 and "gallery_photos"."width">0 and "gallery_photos"."height">0);

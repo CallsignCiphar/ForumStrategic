@@ -1,4 +1,5 @@
-import {and,desc,eq,gt,isNull,ne,or,sql} from 'drizzle-orm';
+import {and,desc,eq,gt,isNull,ne,not,or,sql} from 'drizzle-orm';
+import {researchEnabled} from './research-module';
 import {z} from 'zod';
 import {db,schema} from '@/db/client';
 import {accountIsAvailable} from './account-state';
@@ -22,7 +23,8 @@ export async function userDetail(req:Request,id:string){
   const [profile] = await db.select().from(schema.profiles).where(eq(schema.profiles.userId, id));
   const sessions = await db.select({ id: schema.sessions.id, createdAt: schema.sessions.createdAt, lastSeenAt: schema.sessions.lastSeenAt, ip: schema.sessions.ip, userAgent: schema.sessions.userAgent })
     .from(schema.sessions).where(and(eq(schema.sessions.userId, id), isNull(schema.sessions.revokedAt), gt(schema.sessions.expiresAt, new Date()),gt(schema.sessions.idleExpiresAt,new Date())));
-  const q=new URL(req.url).searchParams,where=and(eq(schema.submissions.authorId,id),visibleUserSubmissions(actor));
+  // Counts must match the list: while the research module is closed its submissions are left out of both.
+  const q=new URL(req.url).searchParams,hidden=await researchEnabled()?undefined:not(userSubmissionFamily('research')!),where=and(eq(schema.submissions.authorId,id),visibleUserSubmissions(actor),hidden);
   const counts=await db.select({status:schema.submissions.status,count:sql<number>`count(*)::int`}).from(schema.submissions).where(where).groupBy(schema.submissions.status);
   const requested=z.object({family:z.enum(["","articles","reports","research"]).default(""),status:z.union([z.literal(""),z.enum(schema.submissionStatusEnum.enumValues)]).default(""),page:z.coerce.number().int().min(1).max(100000).default(1)}).strict().parse(Object.fromEntries(q));
   const family=userSubmissionFamily(requested.family),status=requested.status;

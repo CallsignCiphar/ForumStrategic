@@ -7,6 +7,10 @@ export const contentFamily = (type: string) => PEER_REVIEWED.has(type) ? "resear
 export function canReadAll(u: AuthUser, type: string) {
   return !u.permissions.has("research.review") && (u.permissions.has("pipeline.view") || u.permissions.has(`${contentFamily(type)}.view_all` as Permission));
 }
+/** Owner decision of 10 December 2026: an admin who holds the decision permissions keeps full authority over their own article or report. Research peer review is unaffected. The action's own permission is still checked. */
+export function mayDecideOwn(u: AuthUser, type: string) {
+  return !PEER_REVIEWED.has(type) && canReadAll(u, type);
+}
 export function isCoauthor(details: Record<string, unknown> | null | undefined, email: string, userId?: string) {
   const authors = Array.isArray(details?.coauthors) ? details.coauthors : [];
   return authors.some(a => a && typeof a === "object" && (!!userId && a.userId === userId || typeof a.email === "string" && normalizedEmail(a.email) === normalizedEmail(email)));

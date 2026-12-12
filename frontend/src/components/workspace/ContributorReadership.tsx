@@ -25,13 +25,13 @@ export function ContributorReadership({data:initial,counts,publishedLinks=[],pip
   {([30,90] as const).map(range => <button type="button" key={range} aria-pressed={data.range === range} disabled={busy} onClick={() => void load(range)} className={'min-h-10 rounded-full px-2 sm:px-3 text-[13px] font-semibold whitespace-nowrap '+(data.range === range ? 'bg-white shadow-soft text-brand-800' : 'text-ink-600')}>{range} days</button>)}
  </div>;
  const stats = [
-  {label:'Published',value:count(counts.published),note:'Current published items',icon:CheckCircle2},
-  {label:'In review',value:count(counts.review),note:'Current submissions',icon:BookOpenCheck},
-  {label:'Drafts',value:count(counts.drafts),note:'Saved, not submitted',icon:FilePenLine},
-  {label:'Changes requested / Rejected',value:count(counts.changes)+' / '+count(counts.rejected),note:'Current submissions',icon:MessageSquareText},
+  {label:'Published',value:count(counts.published),icon:CheckCircle2},
+  {label:'In review',value:count(counts.review),icon:BookOpenCheck},
+  {label:'Drafts',value:count(counts.drafts),icon:FilePenLine},
+  {label:'Changes requested / Rejected',value:count(counts.changes)+' / '+count(counts.rejected),icon:MessageSquareText},
  ];
  return <div className="space-y-5">
-  <div className="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">{stats.map(stat => <Stat key={stat.label} label={stat.label} value={stat.value} sub={stat.note} icon={stat.icon} />)}</div>
+  <div className="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">{stats.map(stat => <Stat key={stat.label} label={stat.label} value={stat.value} icon={stat.icon} />)}</div>
   <div className="grid xl:grid-cols-3 gap-5" aria-busy={busy}>
    <div className="xl:col-span-2 space-y-5 min-w-0">
     <Card title={<span ref={recoveryHeading} tabIndex={-1}>Reads</span>} desc={period} action={rangeControl}>

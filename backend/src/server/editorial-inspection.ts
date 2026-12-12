@@ -1,7 +1,7 @@
 import {and,eq,sql} from 'drizzle-orm';
 import {db,schema} from '@/db/client';
 import {lockRoleManagement} from './role-management';
-import {contentFamily,PEER_REVIEWED,isCoauthor} from './submission-access';
+import {contentFamily,PEER_REVIEWED,isCoauthor,mayDecideOwn} from './submission-access';
 import {requireContentAccess} from './content-management';
 import {bad,conflict,forbidden,notFound} from './http';
 import {checkEditorialLink,reviewLinkURL} from './editorial-links';
@@ -17,7 +17,7 @@ export function manuscriptChecks(doc:RichNode|null,body:string,details:Record<st
 }
 export async function editorialInspection(initial:AuthUser,id:string){return db.transaction(async tx=>{
  const actor=await lockRoleManagement(tx,initial,'account.self'),[s]=await tx.select().from(schema.submissions).where(eq(schema.submissions.id,id)).for('share');if(!s)throw notFound();
- const family=contentFamily(s.type);requireContentAccess(actor,family);if(s.authorId===actor.id||isCoauthor(s.details,actor.email,actor.id))throw forbidden('Use the contributor view for your own manuscript.');
+ const family=contentFamily(s.type);requireContentAccess(actor,family);if((s.authorId===actor.id&&!mayDecideOwn(actor,s.type))||(s.authorId!==actor.id&&isCoauthor(s.details,actor.email,actor.id)))throw forbidden('Use the contributor view for your own manuscript.');
  const identities=!PEER_REVIEWED.has(s.type)||actor.permissions.has('research.see_identities'),[v]=await tx.select().from(schema.submissionVersions).where(and(eq(schema.submissionVersions.submissionId,id),eq(schema.submissionVersions.version,s.currentVersion)));if(!v)throw notFound('The saved manuscript is unavailable.');
  const duplicates=(await tx.execute<{id:string;code:string;title:string;status:string;kind:'submission'|'publication'}>(sql`select id,code,title,status,kind from (
   select id,code,title,status::text status,'submission' kind,created_at from submissions where id<>${id} and status not in('deleted','removed_ban') and lower(regexp_replace(trim(title),'\\s+',' ','g'))=lower(regexp_replace(trim(${s.title}),'\\s+',' ','g')) and (case when type in('Research paper','Policy brief','Emerging Scholars') then 'research' when type in('Report','OSINT report') then 'reports' else 'articles' end)=${family}

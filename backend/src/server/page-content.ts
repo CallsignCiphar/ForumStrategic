@@ -16,7 +16,7 @@ import {limit} from './rate-limit';
 import {revalidateSite} from './revalidate';
 import {consumeReauthentication} from './reauthentication';
 type Tx=Parameters<Parameters<typeof db.transaction>[0]>[0];
-const reason=z.string().trim().min(20).max(1000);
+const reason=z.string().trim().min(5).max(1000);
 export const PageChange=z.object({version:z.number().int().positive(),content:z.unknown(),reason}).strict();
 export const PageAction=z.object({version:z.number().int().positive(),reason,policyReviewed:z.boolean().optional(),revisionId:z.uuid().optional()}).strict();
 export const PagePreview=z.object({version:z.number().int().positive(),path:z.string().max(100).optional()}).strict();
@@ -75,19 +75,23 @@ async function references(tx:Tx,key:string,stage:string,content:PageDocument|nul
 
 export async function publicPage(key:string):Promise<PageSnapshot>{if(!pageTemplate(key))throw notFound();return db.transaction(async tx=>{const row=await pageRow(tx,key);if(row&&(row.deletedAt||!row.isActive||row.purgedAt)||pageTemplate(key)?.custom&&!row?.published)throw notFound();const content=completePageDocument(key,row?.published);return{key,version:row?.publishedAt?await publishedVersion(key,tx):0,content,publishedAt:row?.publishedAt?.toISOString()||null,preview:false,statistics:await pageStatistics(key,content),media:await mediaProjection(content,tx)};},{isolationLevel:'repeatable read',accessMode:'read only'});}
 export async function publishedVersion(key:string,reader:Pick<typeof db,'select'>=db){const [r]=await reader.select({version:schema.sitePageRevisions.version}).from(schema.sitePageRevisions).where(eq(schema.sitePageRevisions.pageKey,key)).orderBy(desc(schema.sitePageRevisions.version)).limit(1);return r?.version||0;}
+const PAGE_LAYOUTS=['About','Policy','Landing','Simple','Form','Section page'] as const;
+/** The template names shown in the page catalogue. */
+const pageLayout=(key:string,policy:boolean,custom:boolean):typeof PAGE_LAYOUTS[number]=>custom?policy?'Policy':'Section page':key==='about'?'About':['contact','corrections'].includes(key)?'Form':policy?'Policy':['publish-with-us','peer-review','submit-paper'].includes(key)?'Section page':key==='collaborations'?'Simple':'Landing';
 export async function pageList(req:Request,exportAll=false){
  const u=await requireUser(req),sp=new URL(req.url).searchParams;
- const q=z.object({q:z.string().trim().max(100).default(''),kind:z.enum(['all','policy','content']).default('all'),status:z.enum(['all','draft','published','inactive','deleted']).default('all'),sort:z.enum(['name','updated']).default('name'),page:z.coerce.number().int().min(1).max(100000).default(1),pageSize:TablePageSize}).parse(Object.fromEntries(sp));
+ const q=z.object({q:z.string().trim().max(100).default(''),kind:z.enum(['all','policy','content']).default('all'),template:z.enum(['all',...PAGE_LAYOUTS]).default('all'),status:z.enum(['all','draft','published','inactive','deleted']).default('all'),sort:z.enum(['name','updated']).default('name'),page:z.coerce.number().int().min(1).max(100000).default(1),pageSize:TablePageSize}).parse(Object.fromEntries(sp));
  if(exportAll)q.pageSize=LIST_EXPORT_ROW_LIMIT+1;
  return db.transaction(async tx=>{
   const actor=await lockRoleManagement(tx,u,u.permissions.has('cms.edit')?'cms.edit':'navigation.manage');
   const rows=await tx.select({page:schema.sitePages,name:schema.users.name}).from(schema.sitePages).leftJoin(schema.users,eq(schema.users.id,schema.sitePages.updatedBy));
   const templates=[...PAGE_TEMPLATES,...rows.filter(r=>!r.page.purgedAt).map(r=>customTemplate(r.page.key)).filter((t):t is NonNullable<typeof t>=>!!t)];
   const items=templates.filter(t=>isCMSCataloguePage(t.key)&&actor.permissions.has(pageEditPermission(t.key))).map(t=>{
-   const row=rows.find(r=>r.page.key===t.key);return{key:t.key,name:t.custom?String((row?.page.draft||row?.page.published)?.fields.title||t.name):t.name,path:t.path,policy:!!t.policy,custom:!!t.custom,isActive:row?.page.isActive!==false,deletedAt:row?.page.deletedAt?.toISOString()||null,version:row?.page.version||1,hasDraft:!!row?.page.draft,updatedAt:row?.page.updatedAt.toISOString()||null,updatedBy:row?.name||null,publishedAt:row?.page.publishedAt?.toISOString()||null};
+   const row=rows.find(r=>r.page.key===t.key);return{key:t.key,template:pageLayout(t.key,!!t.policy,!!t.custom),name:t.custom?String((row?.page.draft||row?.page.published)?.fields.title||t.name):t.name,path:t.path,policy:!!t.policy,custom:!!t.custom,isActive:row?.page.isActive!==false,deletedAt:row?.page.deletedAt?.toISOString()||null,version:row?.page.version||1,hasDraft:!!row?.page.draft,updatedAt:row?.page.updatedAt.toISOString()||null,updatedBy:row?.name||null,publishedAt:row?.page.publishedAt?.toISOString()||null};
   }).filter(p=>{
    if(q.q&&![p.name,p.path].join(' ').toLowerCase().includes(q.q.toLowerCase()))return false;
    if(q.kind!=='all'&&p.policy!==(q.kind==='policy'))return false;
+   if(q.template!=='all'&&p.template!==q.template)return false;
    if(q.status==='deleted')return !!p.deletedAt;if(p.deletedAt)return false;
    return q.status==='all'||q.status==='inactive'&&!p.isActive||q.status==='published'&&p.isActive&&!p.hasDraft&&(!p.custom||!!p.publishedAt)||q.status==='draft'&&(p.hasDraft||p.custom&&!p.publishedAt);
   }).sort((a,b)=>(q.sort==='updated'?+(new Date(b.updatedAt||0))-+(new Date(a.updatedAt||0)):0)||a.name.localeCompare(b.name)||a.key.localeCompare(b.key));

@@ -80,7 +80,7 @@ export const FLASHPOINTS: Flashpoint[] = [
       { date: "Feb 2021", text: "Both militaries recommit to the 2003 ceasefire." },
       { date: "May 2025", text: "Four days of strikes and air combat after the Pahalgam attack; ceasefire on 10 May." },
     ],
-    whyItMatters: "Any crisis here can escalate quickly under the nuclear threshold — the core of Pakistan's deterrence thinking.",
+    whyItMatters: "Any crisis here can escalate quickly under the nuclear threshold, the core of Pakistan's deterrence thinking.",
     storySlugs: ["nasr-tactical-ballistic-missile-a-death-to-indian-cold-start-doctrine", "indian-military-modernization-implications-for-pakistan", "role-of-propaganda-and-information-in-hybrid-warfare", "battle-of-chawinda-heroics-of-25th-cavalry"],
     trackerSlug: "missiles-and-deterrence",
   },
@@ -184,7 +184,7 @@ export const FLASHPOINTS: Flashpoint[] = [
       { date: "Apr & Oct 2024", text: "First direct Iranian missile and drone attacks on Israel, and Israeli retaliation." },
       { date: "Jun 2025", text: "Twelve-day war; US strikes on Iranian nuclear sites, followed by a ceasefire." },
     ],
-    whyItMatters: "Iran is Pakistan’s neighbour — escalation threatens energy supplies, the shared border and stability at home.",
+    whyItMatters: "Iran is Pakistan’s neighbour, escalation threatens energy supplies, the shared border and stability at home.",
     storySlugs: [],
   },
   {
@@ -219,7 +219,7 @@ export const FLASHPOINTS: Flashpoint[] = [
       { date: "Apr 2023", text: "Fighting erupts in Khartoum between the army and the RSF." },
       { date: "Oct 2025", text: "RSF captures El Fasher, the army’s last stronghold in Darfur." },
     ],
-    whyItMatters: "A test of how the world — including Muslim-majority states like Pakistan — responds to mass-atrocity crises.",
+    whyItMatters: "A test of how the world, including Muslim-majority states like Pakistan, responds to mass-atrocity crises.",
     storySlugs: [],
   },
   {
@@ -253,7 +253,7 @@ export const FLASHPOINTS: Flashpoint[] = [
       { date: "2020–23", text: "Military coups in Mali, Burkina Faso and Niger." },
       { date: "2024", text: "The three juntas form the Alliance of Sahel States and expel Western forces." },
     ],
-    whyItMatters: "A live test of counter-terrorism without Western forces — lessons Pakistan knows well.",
+    whyItMatters: "A live test of counter-terrorism without Western forces, lessons Pakistan knows well.",
     storySlugs: [],
   },
   {
@@ -304,7 +304,7 @@ export const FLASHPOINTS: Flashpoint[] = [
       { date: "Jul 2016", text: "International tribunal rules against China’s sweeping claims." },
       { date: "2023–25", text: "Repeated clashes at Second Thomas Shoal and Scarborough Shoal." },
     ],
-    whyItMatters: "Shows how China uses maritime pressure short of war — relevant to Indian Ocean competition.",
+    whyItMatters: "Shows how China uses maritime pressure short of war, relevant to Indian Ocean competition.",
     storySlugs: [],
   },
   {

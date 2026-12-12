@@ -1,0 +1,1 @@
+ALTER TABLE "gallery_photos" ADD COLUMN "desk_credit" text;

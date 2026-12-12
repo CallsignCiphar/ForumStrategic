@@ -5,13 +5,13 @@ import {FileText, GraduationCap, Newspaper, ScrollText} from "lucide-react";
 import type {PublicSearchFeed} from "@psf/contracts";
 import {SearchMeasurement} from "@/components/SearchMeasurement";
 import {DiscoveryFilters} from "@/components/discovery/DiscoveryFilters";
-import {dateChoices} from "@/components/discovery/choices";
+import {dateSelect, multiSelect, tagSelect} from "@/components/discovery/choices";
 import {SearchField} from "@/components/discovery/SearchField";
 import {Pagination} from "@/components/PageParts";
 import {publicPageMetadata} from "@/lib/public-metadata";
 import {publicPlatformConfig} from "@/lib/platform-config";
 import {api, ApiRequestError} from "@/lib/api";
-import {browseValues, browseHref, hasBrowseFilters, type BrowseParams} from "@/lib/browse-params";
+import {browseValues, browseHref, chosen, hasBrowseFilters, type BrowseParams} from "@/lib/browse-params";
 import {searchResult} from "@/lib/search-result";
 import {formatShortDate} from "@/lib/format";
 
@@ -63,8 +63,8 @@ export default async function SearchPage({searchParams}: {searchParams: Promise<
   ]);
   const research = configuration.modules?.research.enabled === true;
   const filteredTopics = data.facets.topics || topics;
-  const selected = topics.find(topic => topic.slug === values.topic);
-  const facetTopics = selected ? [...filteredTopics.filter(topic => topic.slug !== selected.slug), selected] : filteredTopics;
+  const selected = topics.filter(topic => chosen(values.topic).includes(topic.slug));
+  const facetTopics = [...filteredTopics.filter(topic => !selected.some(item => item.slug === topic.slug)), ...selected];
   const active = hasBrowseFilters(values, {q, sort: ""});
   const clear = browseHref("/search", q ? {q} : {}, 1);
   const tabs = [
@@ -99,15 +99,15 @@ export default async function SearchPage({searchParams}: {searchParams: Promise<
       <section id="browse-results" className="mt-4 public-browse" tabIndex={-1} aria-labelledby="search-results-heading">
         <h2 className="sr-only" id="search-results-heading">Search results</h2>
         {error && <p className="browse-error mb-4" id="search-error" role="alert">{error} Update your search or filters below.</p>}
-        <DiscoveryFilters key={JSON.stringify(values)} path="/search" search values={values} locked={{q}}
-          resetHref={clear} facets={data.facets} topics={facetTopics} researchVisible={research} error={error} errorField={field}
-          choices={[
-            {name: "topic", label: "Topic", options: facetTopics.map(topic => ({value: topic.slug, label: topic.name}))},
-            dateChoices,
-            {name: "author", label: "Author", options: (data.facets.authors || []).map(author => ({value: author, label: author}))},
+        <DiscoveryFilters count={error ? undefined : data.total} noun={q ? `results for "${q}"` : "results"}
+          selects={[
+            multiSelect("topic", "Topic", facetTopics.map(topic => ({value: topic.slug, label: topic.name})), values),
+            dateSelect("Any time", [["7", "Past week"], ["30", "Past month"], ["365", "Past year"]]),
+            multiSelect("author", "Author", (data.facets.authors || []).map(author => ({value: author, label: author})), values),
+            ...tagSelect(values),
           ]}
-          sort={{name: "sort", label: "Sort", options: [{value: "relevance", label: "Relevance"}, {value: "newest", label: "Newest"}, {value: "oldest", label: "Oldest"}, {value: "most-read", label: "Most read"}]}}
-          count={<><strong>{data.total}</strong> {data.total === 1 ? "result" : "results"}{q && <> for “{q}”</>}{values.tag && <> tagged “{values.tag}”</>}</>} />
+          sorts={[{label: "Relevance", params: {sort: "relevance"}}, {label: "Newest", params: {sort: "newest"}}, {label: "Oldest", params: {sort: "oldest"}}, {label: "Most read", params: {sort: "most-read"}}]}
+          defaultSort={q ? "Relevance" : "Newest"} />
         {!error && <>
           {!!data.expandedTerms?.length && <p className="mt-4 text-sm text-ink-600">Includes close spellings: {data.expandedTerms.join(", ")}.</p>}
           {data.items.length > 0 ? (

@@ -1,4 +1,4 @@
-import {isSuperAdmin} from './publication-authors';
+import {isSuperAdmin,isDeskOwner} from './publication-authors';
 import {postFamily} from './publication-family';
 import {eq,sql} from 'drizzle-orm';
 import {db,schema} from '@/db/client';
@@ -25,7 +25,8 @@ export async function assertPublicationAccess(reader:Reader,u:AuthUser,p:Post,ac
  if(p.reactivationRequestedAt||['deleted','removed_ban','under_review'].includes(p.status)||p.retraction&&action!=='correct')throw conflict('This publication is read-only in its current state.');
  const permission=action==='publish'?`${family}.publish` as const:family==='research'?'research.final_decide':`${family}.edit_any` as const;
  if(!u.permissions.has(permission))throw forbidden();
- const author=p.authorId===u.id||p.createdBy===u.id||submission?.authorId===u.id||isCoauthor(submission?.details,u.email,u.id)||authors.some(a=>a.userId===u.id);
+ const own=p.authorId===u.id||p.createdBy===u.id||submission?.authorId===u.id,keepsAuthority=own&&family!=='research'&&u.permissions.has(`${family}.view_all` as never);
+ const author=!isDeskOwner(u,p,submission,family)&&(own&&!keepsAuthority||!own&&(isCoauthor(submission?.details,u.email,u.id)||authors.some(a=>a.userId===u.id)));
  if((action!=='edit'||p.publishedAt||submission)&&author||family==='research'&&submission?.editorId===u.id)throw forbidden('A separate editor must manage this publication.');
  if(family==='research'&&action==='edit')throw conflict('Research text is preserved with its reviewed manuscript. Use the research workflow for revisions and publication details for identifiers.');
  return context;

@@ -1,11 +1,10 @@
 "use client";
-import {MultiFilter} from "@/components/MultiFilter";
 import {useFeatures} from '@/components/FeaturesProvider';
-import {trapModalTab} from '@/lib/modal-focus';
 import {useEffect,useId,useRef,useState} from "react";
-import {createPortal} from "react-dom";
+import {Layers} from "lucide-react";
+import {FilterBar,type FilterState,type SelectDef} from "@/components/proto/FilterBar";
 import type {CoverageFilters,CoverageKind,CoverageLocation,Topic} from "@psf/contracts";
-import {changeCoverageFilters,coverageDateError,coverageKinds,coverageQuery,coverageRegions,type GlobeLayers} from "@/lib/coverage";
+import {changeCoverageFilters,coverageDateError,coverageKinds,coverageQuery,coverageRegions,coverageSelections,type GlobeLayers} from "@/lib/coverage";
 type CoverageDraftProps={value:CoverageFilters;busy:boolean;onChange:(query:URLSearchParams)=>void;onReset:()=>CoverageFilters};
 function useCoverageDraft({value,busy,onChange,onReset}:CoverageDraftProps){
  const [draft,setDraft]=useState(value),latest=useRef(value),incoming=useRef(value),desired=useRef<string|null>(null),dateTimer=useRef<ReturnType<typeof setTimeout>|null>(null),dateId=useId();
@@ -31,37 +30,50 @@ function useCoverageDraft({value,busy,onChange,onReset}:CoverageDraftProps){
  const toggleType=(kind:CoverageKind,checked:boolean)=>change({types:checked?[...latest.current.types,kind]:latest.current.types.filter(type=>type!==kind)});
  return {draft,change,dateError,dateId,flushDates,reset,toggleType};
 }
-export function CoverageQuickFilters({value,busy,onChange,onReset,onOpen,topics,total}:CoverageDraftProps&{onOpen:()=>void;topics:Topic[];total:number}){
- const {research}=useFeatures(),{draft,change,reset}=useCoverageDraft({value,busy,onChange,onReset});
- const types=Object.entries(coverageKinds).filter(([kind])=>kind!=="research"||research).map(([value,label])=>({value,label}));
- return <div className="coverage-quick-filters" role="group" aria-label="Quick coverage filters">
-  <div className="coverage-quick-selects">
-   <MultiFilter label="Content type" name="types" options={types} selected={draft.types.filter(kind=>kind!=="research"||research)} emptyLabel="None selected" allSelectedLabel="All types" onChange={types=>change({types:types as CoverageKind[]})}/>
-   <label>Topic<select name="topic" value={draft.topic} onChange={e=>change({topic:e.target.value})}><option value="">All topics</option>{topics.map(topic=><option key={topic.slug} value={topic.slug}>{topic.name}</option>)}</select></label>
-   <label>Region<select name="region" value={draft.region} onChange={e=>change({region:e.target.value})}><option value="">All regions</option>{coverageRegions.map(region=><option key={region.id} value={region.id}>{region.name}</option>)}</select></label>
-   <button className="btn btn-outline coverage-all-filters" type="button" onClick={onOpen}>All filters</button>
-  </div>
-  <div className="coverage-quick-footer"><fieldset className="coverage-periods"><legend>Publication period</legend>{[["7","7 days"],["30","30 days"],["90","90 days"],["365","12 months"],["all","All time"]].map(([value,label])=><button type="button" key={value} aria-pressed={draft.range===value} onClick={()=>change({range:value})}>{label}</button>)}<button type="button" aria-pressed={draft.range==="custom"} onClick={()=>{change({range:"custom"});onOpen();}}>Custom dates</button></fieldset><p role="status">{busy?"Updating coverage…":`${total} published ${total===1?"item":"items"}`}</p><button type="button" className="text-button" onClick={reset}>Reset filters</button></div>
+const periods:[string,string][]=[["7","7 days"],["30","30 days"],["90","90 days"],["365","12 months"],["all","All"]];
+
+/** The prototype Global Watch bar: content type, topic and region dropdowns with a period switch. */
+export function CoverageFilterBar({value,busy,onChange,onReset,topics,countries,total}:CoverageDraftProps&{topics:Topic[];countries:CoverageLocation[];total:number}){
+ const {research}=useFeatures(),{draft,change}=useCoverageDraft({value,busy,onChange,onReset});
+ const kinds=(Object.entries(coverageKinds) as [CoverageKind,string][]).filter(([kind])=>kind!=="research"||research);
+ const topicList=coverageSelections(draft.topic),regionList=coverageSelections(draft.region);
+ const shown=draft.types.filter(kind=>kind!=="research"||research),everyType=shown.length===kinds.length||!shown.length;
+ const subtopic=topics.find(t=>t.slug===draft.topic)?.subtopics.find(s=>s.slug===draft.subtopic)?.name||draft.subtopic;
+ const country=countries.find(c=>c.countryCode===draft.country)?.countryName||draft.country;
+ const selects:SelectDef[]=[
+  {key:"type",label:"Content type",multi:true,options:kinds.map(([,label])=>label)},
+  {key:"topic",label:"Topic",multi:true,options:topics.map(t=>t.name)},
+  {key:"region",label:"Region",multi:true,options:coverageRegions.map(r=>r.name)},
+  // A subtopic or country arrives from a link or the map; it stays visible while applied.
+  ...draft.subtopic?[{key:"subtopic",label:"Subtopic",options:[subtopic]}]:[],
+  ...draft.country?[{key:"country",label:"Country",options:[country]}]:[],
+ ];
+ const state:FilterState={q:"",tog:{},sort:"",seg:periods.find(([key])=>key===draft.range)?.[1]||"",sel:{
+  type:everyType?[]:kinds.filter(([kind])=>shown.includes(kind)).map(([,label])=>label),
+  topic:topics.filter(t=>topicList.includes(t.slug)).map(t=>t.name),
+  region:coverageRegions.filter(r=>regionList.includes(r.id)).map(r=>r.name),
+  subtopic:draft.subtopic?[subtopic]:[],country:draft.country?[country]:[],
+ }};
+ const update=(next:FilterState)=>{
+  const labels=next.sel.type||[],types=labels.length?kinds.filter(([,label])=>labels.includes(label)).map(([kind])=>kind):kinds.map(([kind])=>kind);
+  const topic=topics.filter(t=>next.sel.topic?.includes(t.name)).map(t=>t.slug).join(",");
+  const region=coverageRegions.filter(r=>next.sel.region?.includes(r.name)).map(r=>r.id).join(",");
+  const patch:Partial<CoverageFilters>={types:everyType&&!labels.length?draft.types:types,range:periods.find(([,label])=>label===next.seg)?.[0]||draft.range};
+  if(topic!==topicList.join(","))patch.topic=topic;
+  if(region!==regionList.join(","))patch.region=region;
+  if(draft.subtopic&&!next.sel.subtopic?.length)patch.subtopic="";
+  if(draft.country&&!next.sel.country?.length)patch.country="";
+  change(patch);
+ };
+ return <div aria-busy={busy||undefined}><FilterBar state={state} setState={update} selects={selects} segments={{label:"Period",options:periods.map(([,label])=>label)}} count={total} noun="pieces on the globe"/></div>;
+}
+
+/** Layer switches sit on the map itself. */
+export function CoverageLayers({layers,onChange}:{layers:GlobeLayers;onChange:(layers:GlobeLayers)=>void}){
+ const [open,setOpen]=useState(false),box=useRef<HTMLDivElement>(null),id=useId();
+ useEffect(()=>{if(!open)return;const outside=(e:MouseEvent)=>{if(!box.current?.contains(e.target as Node))setOpen(false);};const key=(e:KeyboardEvent)=>{if(e.key==="Escape")setOpen(false);};document.addEventListener("mousedown",outside);document.addEventListener("keydown",key);return()=>{document.removeEventListener("mousedown",outside);document.removeEventListener("keydown",key);};},[open]);
+ return <div className="coverage-layers" ref={box}>
+  <button type="button" aria-expanded={open} aria-controls={open?id:undefined} onClick={()=>setOpen(!open)}><Layers size={18} aria-hidden/><span>Layers</span></button>
+  {open&&<div id={id} className="coverage-layers-menu" role="group" aria-label="Map layers">{([["coverage","Our coverage"],["status","Status layer"],["borders","Country borders"]] as const).map(([key,label])=><label key={key}>{label}<input type="checkbox" checked={layers[key]} onChange={e=>onChange({...layers,[key]:e.target.checked})}/></label>)}</div>}
  </div>;
-}
-export function CoverageFilterForm({value,topics,countries,busy,onChange,onLayers,onReset,onClose,layers,total}:{value:CoverageFilters;topics:Topic[];countries:CoverageLocation[];busy:boolean;onChange:(q:URLSearchParams)=>void;onLayers:(layers:GlobeLayers)=>void;onReset:()=>CoverageFilters;onClose?:()=>void;layers:GlobeLayers;total:number}){
- const {research}=useFeatures();
- const {draft,change,dateError,dateId,flushDates,reset,toggleType}=useCoverageDraft({value,busy,onChange,onReset});
- return <form className="coverage-filter-form" onSubmit={e=>e.preventDefault()} onKeyDown={e=>{if(e.key==="Escape")flushDates();}}>
- <div className="coverage-filter-body"><p className="coverage-filter-help">Filters update automatically.</p>
- <fieldset><legend>Content type</legend>{Object.entries(coverageKinds).filter(([key])=>key!=="research"||research).map(([key,label])=><label className="coverage-check" key={key}><input type="checkbox" name="types" value={key} checked={draft.types.includes(key as CoverageKind)} onChange={e=>toggleType(key as CoverageKind,e.target.checked)}/><span>{label}</span></label>)}</fieldset>
- <label>Topic<select name="topic" value={draft.topic} onChange={e=>change({topic:e.target.value})}><option value="">All topics</option>{topics.map(t=><option key={t.slug} value={t.slug}>{t.name}</option>)}</select></label>
- {draft.topic&&<label>Subtopic<select name="subtopic" value={draft.subtopic} onChange={e=>change({subtopic:e.target.value})}><option value="">All subtopics</option>{topics.find(t=>t.slug===draft.topic)?.subtopics.map(s=><option key={s.slug} value={s.slug}>{s.name}</option>)}</select></label>}
- <label>Publication period<select name="range" value={draft.range} onChange={e=>change({range:e.target.value})}>{[["7","Last 7 days"],["30","Last 30 days"],["90","Last 90 days"],["365","Last 12 months"],["all","All time"],["custom","Custom dates"]].map(([key,label])=><option key={key} value={key}>{label}</option>)}</select></label>
- {draft.range==="custom"&&<><label>From (PKT)<input name="from" type="date" required value={draft.from} aria-describedby={dateError?dateId:undefined} aria-invalid={!!draft.from&&!!dateError} onInput={e=>change({from:e.currentTarget.value},true)} onChange={e=>change({from:e.target.value},true)} onBlur={flushDates} max={draft.to||undefined}/></label><label>Through (PKT)<input name="to" type="date" required value={draft.to} aria-describedby={dateError?dateId:undefined} aria-invalid={!!draft.to&&!!dateError} onInput={e=>change({to:e.currentTarget.value},true)} onChange={e=>change({to:e.target.value},true)} onBlur={flushDates} min={draft.from||undefined}/></label>{dateError&&<p id={dateId} className="coverage-filter-help" role="status">{dateError}</p>}</>}
- <label>Region<select name="region" value={draft.region} onChange={e=>change({region:e.target.value})}><option value="">All regions</option>{coverageRegions.map(r=><option key={r.id} value={r.id}>{r.name}</option>)}</select></label>
- <label>Country<select name="country" value={draft.country} onChange={e=>change({country:e.target.value})}><option value="">All countries</option>{countries.filter(c=>!draft.region||c.region===draft.region).map(c=><option key={c.id} value={c.countryCode}>{c.countryName}</option>)}</select></label>
- <fieldset><legend>Map layers</legend>{([["coverage","PSF Coverage"],["status","Status layer"],["borders","Country borders"]] as const).map(([key,label])=><label className="coverage-check" key={key}><input type="checkbox" name="layers" value={key} checked={layers[key]} onChange={e=>onLayers({...layers,[key]:e.target.checked})}/><span>{label}</span></label>)}</fieldset></div>
- <div className="coverage-filter-actions"><p className="coverage-filter-feedback" role="status">{busy?"Updating coverage…":`${total} published ${total===1?"item":"items"}`}</p>{onClose&&<button type="button" className="btn btn-primary" onClick={()=>{flushDates();onClose();}}>Done</button>}<button type="button" className="text-button" onClick={reset}>Reset filters</button></div>
- </form>;
-}
-export function CoverageFilterDialog({children,onClose}:{children:React.ReactNode;onClose:()=>void}){
- const dialog=useRef<HTMLDialogElement>(null);
- useEffect(()=>{const previous=document.activeElement as HTMLElement|null,d=dialog.current,overflow=document.body.style.overflow;document.body.style.overflow="hidden";d?.showModal();d?.querySelector<HTMLButtonElement>('button[type=button]')?.focus();return()=>{d?.close();document.body.style.overflow=overflow;const target=previous?.isConnected&&previous.getClientRects().length?previous:Array.from(document.querySelectorAll<HTMLElement>(".coverage-desktop-filters button,.coverage-desktop-filters select")).find(element=>element.getClientRects().length)||document.querySelector<HTMLElement>(".coverage-view-switch button[aria-pressed=true]");target?.focus({preventScroll:true});};},[]);
- return createPortal(<dialog onKeyDown={e=>trapModalTab(e.currentTarget,e.nativeEvent)} className="coverage-filter-dialog" ref={dialog} aria-labelledby="coverage-filter-title" onCancel={e=>{e.preventDefault();onClose();}}><h2 id="coverage-filter-title">Filter coverage</h2>{children}</dialog>,document.body);
 }

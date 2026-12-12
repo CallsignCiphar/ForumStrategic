@@ -54,3 +54,7 @@
   .newsroom-editor-dialog .newsroom-edit-actions { padding-inline:20px; }
   .newsroom-editor-dialog .newsroom-edit-actions .btn-row { display:flex; flex-direction:column-reverse; }
 }
+
+.newsroom-body-field{display:grid;gap:8px;min-width:0;margin-bottom:16px}.newsroom-body-label{font-size:14px;font-weight:600}.newsroom-body-field>small{color:var(--ink-500);font-size:13px}.newsroom-body-field>small.newsroom-body-over{color:var(--danger-700)}
+.newsroom-body-field .rt-shell{--rt-sticky-top:64px;min-width:0}.newsroom-edit-modal .newsroom-body-field .rt-shell{--rt-sticky-top:0px}
+.newsroom-body-field .rt-doc{min-height:240px}

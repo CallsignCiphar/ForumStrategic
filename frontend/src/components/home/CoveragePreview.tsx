@@ -28,12 +28,12 @@ export function CoveragePreview({backgroundImage,initialData,copy}:{backgroundIm
  return <section ref={stage} className="container-site mt-14 sm:mt-20" aria-labelledby="coverage-heading" aria-busy={busy||freshness.refreshing}>
   <div className="relative overflow-hidden rounded-[28px] sm:rounded-[32px] bg-brand-900 text-white">
    {backgroundImage?<><img src={backgroundImage.url} width={backgroundImage.width} height={backgroundImage.height} alt="" className="absolute inset-0 size-full object-cover" loading="lazy"/><span className="absolute inset-0 bg-brand-950/75" aria-hidden/></>:<Cover seed={8} kind="contour" dark className="absolute inset-0"/>}
-   <div className="relative grid lg:grid-cols-12 gap-8 p-6 sm:p-10">
+   <div className="relative grid lg:grid-cols-12 gap-6 lg:gap-8 p-5 sm:p-8">
     <div className="lg:col-span-5">
      <p className="eyebrow text-mint-300 flex items-center gap-2"><Radar className="size-4" aria-hidden/>{copy?.coverageEyebrow||'PSF Coverage'}</p>
-     <h2 id="coverage-heading" className="mt-3 font-serif text-[28px] sm:text-[36px] leading-tight font-semibold">{copy?.coverageTitle||'Where we are reporting'}</h2>
-     <p className="mt-3 text-white/75 text-[17px] leading-relaxed">{copy?.coverageLede||'Discover the places, regional relationships and security issues covered by PSF.'}</p>
-     <ButtonLink href={'/global-watch?range='+range} variant="light" className="mt-6 rounded-full">{copy?.coverageAction||'Open Global Watch'}<ArrowUpRight className="size-4" aria-hidden/></ButtonLink>
+     <h2 id="coverage-heading" className="mt-2 font-serif text-[26px] sm:text-[32px] leading-tight font-semibold">{copy?.coverageTitle||'Where we are reporting'}</h2>
+     <p className="mt-2 text-white/75 text-base leading-relaxed">{copy?.coverageLede||'Discover the places, regional relationships and security issues covered by PSF.'}</p>
+     <ButtonLink href={'/global-watch?range='+range} variant="light" className="mt-5 rounded-full">{copy?.coverageAction||'Open Global Watch'}<ArrowUpRight className="size-4" aria-hidden/></ButtonLink>
     </div>
     {!!data?.points.length&&<ul className="lg:col-span-7 grid sm:grid-cols-2 gap-3 self-end" role="list">
      {data.points.slice(0,4).map(point=><li key={point.id}>

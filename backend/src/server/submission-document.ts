@@ -77,7 +77,7 @@ export async function validateSubmissionMedia(userId:string,doc:RichNode|null|un
 
 /** Submission and publication use the same requirements for rich and plain-text manuscripts.
  * Historical records remain readable; a new transition must meet current editorial requirements. */
-export async function validateReady(s:{authorId:string;type:string;title:string;abstract:string;areaTopic:string;areaSub:string|null;keywords:string[];details:Record<string,unknown>;reviewModel?:string},v:{doc:unknown;body:string;coverNote?:string|null},executor:Pick<typeof db,"select">){
+export async function validateReady(s:{authorId:string;type:string;title:string;abstract:string;areaTopic:string;areaSub:string|null;keywords:string[];details:Record<string,unknown>;reviewModel?:string},v:{doc:unknown;body:string;coverNote?:string|null},executor:Pick<typeof db,"select">,options:{desk?:boolean}={}){
  await validateSubmissionFiles(s.authorId,s.details,executor,true);
  await validateSubmissionMedia(s.authorId,v.doc as RichNode|null,s.details,executor,{doc:v.doc as RichNode|null,details:s.details,type:s.type},s.type);
  validateAuthoringFields(s.type,s.details);
@@ -98,7 +98,7 @@ export async function validateReady(s:{authorId:string;type:string;title:string;
  if(!d.cardImageId||!d.cardAlt?.trim())throw bad("Choose a card image and describe it with alt text.","cardImageId");
  if(d.coverImageId&&!d.coverAlt?.trim())throw bad("Describe the cover image with alt text.","coverAlt");
  if(!research&&!report&&(!d.coverImageId||!d.coverAlt?.trim()||!d.coverCaption?.trim()))throw bad("Add the cover image, alt text and caption.","coverImageId");
- if(d.original!==true||d.agreement!==true||research&&!d.conflicts?.trim())throw bad("Complete the required author declarations."+(research?" Include the conflict of interest statement.":""),"declarations");
+ if(!options.desk&&(d.original!==true||d.agreement!==true)||research&&!d.conflicts?.trim())throw bad("Complete the required author declarations."+(research?" Include the conflict of interest statement.":""),"declarations");
  if(!research&&!report&&(d.takeaways?.length||0)>5)throw bad("Articles can include up to five key takeaways.","takeaways");
  if(!research&&!report&&d.takeaways?.some(t=>t.length>200))throw bad("Keep each article takeaway within 200 characters.","takeaways");
  if(research){
@@ -120,7 +120,6 @@ export async function validateReady(s:{authorId:string;type:string;title:string;
  }
  if(report&&(!d.heroImageId||!d.heroAlt?.trim()||!d.heroCaption?.trim()))throw bad("Add the report’s wide cover image, alt text and caption.","heroImageId");
  if(report){const problems=await (await import('./report-files')).reportFigureProblems(v.doc as RichNode|null,executor);if(problems.length)throw bad(problems.join(' '),'doc');}
- if(report&&!d.reportFileId)throw bad("Attach the full report PDF.","reportFileId");
  if(report&&(currentAuthoring?(d.takeaways?.length||0)>5:(d.takeaways?.filter(Boolean).length||0)<3))throw bad(currentAuthoring?"Include up to five optional key takeaways.":"Add at least three key findings.","takeaways");
  if(report&&currentAuthoring&&isEventReportCategory(d.reportCategory)){
   if(!d.eventDate||!d.eventCity?.trim())throw bad("Add the event date and city.","eventDate");

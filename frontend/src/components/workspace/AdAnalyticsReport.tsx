@@ -35,7 +35,7 @@ export function AdAnalyticsReport({report,canExport,canManage,canPause}:{report:
    {canManage&&!['archived','deleted'].includes(report.campaign.status)&&<Link className={btn('primary','md','rounded-full')} href={'/admin/ads/campaigns/'+report.campaign.id}><Pencil className="size-4" aria-hidden/>Edit</Link>}
   </>}/>
  <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-5">
-   <Stat label="Impressions" value={number(report.totals.impressions)} tone="brand"/><Stat label="Clicks" value={number(report.totals.clicks)}/><Stat label="CTR" value={adCtr(report.totals.impressions,report.totals.ctr)}/><Stat label="Daily unique viewers" value={number(report.totals.uniqueViewers)}/><Stat label="Pacing" value={bookedProgress===null?'—':number(bookedProgress)+'%'} tone="mint" sub="Booked time elapsed"/>
+   <Stat label="Impressions" value={number(report.totals.impressions)} tone="brand"/><Stat label="Clicks" value={number(report.totals.clicks)}/><Stat label="CTR" value={adCtr(report.totals.impressions,report.totals.ctr)}/><Stat label="Daily unique viewers" value={number(report.totals.uniqueViewers)}/><Stat label="Pacing" value={bookedProgress===null?'None':number(bookedProgress)+'%'} tone="mint" sub="Booked time elapsed"/>
  </div>
  <Card title="Impressions per day" className="mt-5 mb-5" desc={adDay(report.daily[0]?.day||report.period.from)+' – '+adDay(report.daily.at(-1)?.day||report.period.to)+' · PKT'}>
   <AreaChart labels={report.daily.map(day=>adDay(day.day))} series={[{name:'Impressions',values:report.daily.map(day=>day.impressions)},{name:'Clicks',values:report.daily.map(day=>day.clicks)}]}/>

@@ -13,3 +13,6 @@ export const USER_DIRECTORY_VIEWS=[
  ['Banned','status=banned'],
  ['Permanently rejected','status=permanently_rejected'],
 ] as const;
+
+/** Address key for a directory tab; "All" has none. A tab narrows the list independently of the filter dropdowns. */
+export const userTabKey=(name:string)=>name==='All'?'':name.toLowerCase().replaceAll(' ','-');

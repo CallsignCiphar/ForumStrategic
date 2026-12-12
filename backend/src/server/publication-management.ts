@@ -24,7 +24,7 @@ import { type ContentFamily, requireContentAccess } from "./content-management";
 import { bad, conflict, forbidden, HttpError, notFound } from "./http";
 import { mediaLookup } from "./media";
 import type { Permission } from "./permissions";
-import { assertPostPublishable, indexPostAuthors, isSuperAdmin, publicAuthorView } from "./publication-authors";
+import { assertPostPublishable, indexPostAuthors, isDeskOwner, isSuperAdmin, publicAuthorView } from "./publication-authors";
 import { revalidateSite } from "./revalidate";
 import { lockRoleManagement } from "./role-management";
 import type { AuthUser } from "./session";
@@ -51,6 +51,7 @@ async function linkedSubmission(executor: Pick<typeof db, "select">, id: string)
   return s;
 }
 function eligibleActor(u:AuthUser,p:Post,s:Submission|undefined,authors:{userId:string|null;removedAt:Date|null}[]) {
+  if (isDeskOwner(u,p,s,publicationFamily(p,s))) return true;
   return p.authorId !== u.id && p.createdBy !== u.id && s?.authorId !== u.id && !isCoauthor(s?.details,u.email,u.id) && !authors.some(a=>a.userId===u.id)
     && !(publicationFamily(p,s)==="research" && s?.editorId===u.id);
 }
@@ -142,13 +143,13 @@ export async function managePublicationInTransaction(tx:Parameters<Parameters<ty
       const edition=await publicationPdfRecord(tx,snapshot.publication,snapshot.title,p.publishedAt,(process.env.SITE_URL||"https://www.forumstrategic.com").replace(/\/$/,"")+"/research/"+p.slug,false,retraction);
       changes={...changes,publicUpdatedAt:now,retraction,live:{...snapshot,publication:edition.record},publication:p.publication?{...p.publication,files:edition.record.files}:edition.record,scheduledAt:null,statusChangedAt:now,statusChangedBy:actor.id};
     }else if(input.action==="correct") {
-      if(input.note.length<10 || input.note.length>1500)throw bad("Describe the correction in 10 to 1,500 characters.","note");
+      if(input.note.length<5 || input.note.length>1500)throw bad("Describe the correction in 5 to 1,500 characters.","note");
       correction={at:now.toISOString(),kind:input.kind||"correction",text:input.note};
       changes.corrections=[...p.corrections,correction];changes.publicUpdatedAt=now;
     } else {
       changes={...changes,statusChangedAt:now,statusChangedBy:actor.id};
       if(input.action==="unpublish" || input.action==="cancel_schedule") {
-        if(input.note.length<10)throw bad("Give a reason of at least 10 characters.","note");
+        if(input.note.length<5)throw bad("Give a reason of at least 5 characters.","note");
         changes={...changes,status:p.publishedAt?"archived":"draft",scheduledAt:null,moderationNote:input.note};
         if(input.action==="cancel_schedule"&&!p.publishedAt&&s){
           if(s.status!=="approved")throw conflict("The scheduled manuscript changed. Reload its record.");

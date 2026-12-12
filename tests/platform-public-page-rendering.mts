@@ -12,7 +12,7 @@ export async function verifyPublicPageRendering(apiBase:string,webBase:string,op
  for(const template of templates){
   const response=await fetch(api+'/v1/pages/'+template.key,{signal:AbortSignal.timeout(10000)});assert.equal(response.status,200,'API '+template.key);const page=await response.json();
   // Corrections intake and its preserved policy now have distinct public routes.
-  const renderPath=template.key==='corrections'?'/corrections-policy':template.path;
+  const renderPath=template.path;
   const r=await fetch(web+renderPath,{redirect:'manual',headers:{Accept:'text/html'},signal:AbortSignal.timeout(20000)}),html=await r.text();assert.equal(r.status,200,template.path);
   const headings=[...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)].map(m=>plain(m[1]));assert.equal(headings.length,1,template.path+' heading count');
   // November About uses the editable title plus accent; lede remains body copy.

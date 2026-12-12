@@ -1,0 +1,1 @@
+UPDATE platform_roles SET permissions=ARRAY(SELECT DISTINCT p FROM unnest(permissions || ARRAY['gallery.write_direct']) p ORDER BY p),version=version+1,updated_at=now() WHERE system=true AND key IN ('admin','super_admin') AND NOT permissions @> ARRAY['gallery.write_direct'];

@@ -15,7 +15,7 @@ export function listingCanonicalPath(path:string,params:BrowseParams,locked:Reco
 export function listingMetadata(path:string,params:BrowseParams,base:Metadata={},locked:Record<string,string>={}):Metadata {
  const {filters,page,invalid}=listingState(params,locked),baseTitle=metadataTitle(base.title);
  let title=base.title;
- if(baseTitle&&page>1&&!/ — page \d+$/.test(baseTitle)){const label=baseTitle+' — page '+page;title=typeof title==='string'?label:title&&'absolute' in title?{...title,absolute:label}:title&&'default' in title?{...title,default:label}:title;}
+ if(baseTitle&&page>1&&!/ \| page \d+$/.test(baseTitle)){const label=baseTitle+' | page '+page;title=typeof title==='string'?label:title&&'absolute' in title?{...title,absolute:label}:title&&'default' in title?{...title,default:label}:title;}
  const label=metadataTitle(title),metadata=publicPageMetadata(listingCanonicalPath(path,params,locked),{...base,...title?{title}:{},
   ...base.openGraph?{openGraph:{...base.openGraph,...label?{title:label}:{},...base.description?{description:base.description}:{}}}:{},
   ...base.twitter?{twitter:{...base.twitter,...label?{title:label}:{},...base.description?{description:base.description}:{}}}:{},

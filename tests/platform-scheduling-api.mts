@@ -57,7 +57,7 @@ try{
  await req('/submissions/'+sid,409,author.token,'PATCH',{editRevision:ownerView.editRevision,title:'No scheduled author changes'});
  await act(sid,final,'return_to_editor',{note:'Cannot silently change the approval behind a schedule.'},409);await act(sid,final,'publish',{},409);
  await req('/cms/posts/'+p.id+'/publish',409,legacy.token,'POST',{version:p.version});await req('/cms/posts/'+p.id+'/unpublish',409,legacy.token,'POST',{});await req('/admin/posts/'+p.id+'/status',409,admin.token,'POST',{status:'published'});
- await req('/admin/publications/'+p.id,400,final.token,'POST',{action:'cancel_schedule',version:p.version,note:'short'});
+ await req('/admin/publications/'+p.id,400,final.token,'POST',{action:'cancel_schedule',version:p.version,note:'hey'});
  await req('/admin/publications/'+p.id,200,final.token,'POST',{action:'cancel_schedule',version:p.version,note:'Return this manuscript for another editorial check.'});
  const cancelled=await post(sid);assert.equal(cancelled.status,'draft');assert.equal(cancelled.scheduled_at,null);assert.equal((await state(sid)).status,'desk_review');checks+=3;
  const cancelledQueue=await req('/admin/content?family=articles&q='+marker,200,final.token);assert.equal(cancelledQueue.total,1);assert.equal(cancelledQueue.items[0].id,sid);assert.equal(cancelledQueue.items[0].kind,'submission');checks+=3;

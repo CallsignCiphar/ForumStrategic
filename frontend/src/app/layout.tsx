@@ -15,7 +15,7 @@ export async function generateMetadata():Promise<Metadata>{
  const configured=await publicPlatformConfig(incoming).catch(()=>null),name=configured?.general.siteName||site.name,description=configured?.general.tagline??site.description;
  return {
   metadataBase: new URL(siteUrl("/")),
-  title: { default: `${name} — ${configured?.general.tagline||site.descriptor}`, template: `%s | ${name}` },
+  title: { default: `${name} | ${configured?.general.tagline||site.descriptor}`, template: `%s | ${name}` },
   description,
   applicationName: name,
   icons:{icon:[{url:favicon?.url||'/brand/favicon-original.png',type:'image/png'}],apple:[{url:favicon?.url||site.logo,type:'image/png'}]},

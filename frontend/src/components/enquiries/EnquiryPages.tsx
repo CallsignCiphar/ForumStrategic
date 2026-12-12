@@ -73,15 +73,15 @@ export async function ContactPage({options, reason = ""}: {options: FormOptions;
 const correctionSteps = [
  {Icon: Send, title: 'You report it', body: 'Send the link, what is wrong and a supporting source.'},
  {Icon: FileSearch, title: 'We check it', body: 'An editor reviews the claim and its evidence.'},
- {Icon: ClipboardCheck, title: 'We fix it', body: 'Accepted corrections appear on the affected publication with a dated note.'},
+ {Icon: ClipboardCheck, title: 'We fix it', body: 'If the report is right, we update the publication.'},
 ];
 
 export function CorrectionsPage({options, itemUrl = ""}: {options: FormOptions; itemUrl?: string}) {
  return <>
-  <PageHero compact art={31} cmsKey="corrections.hero" tone="mint" crumbs={[{name: 'Home', href: '/'}, {name: 'Corrections', href: '/corrections'}]}
-   eyebrow="Accuracy" title="Corrections" lede="We correct mistakes openly. Tell us what is wrong and an editor will review the evidence." />
+  <PageHero compact art={31} cmsKey="corrections.hero" tone="mint" crumbs={[{name: 'Home', href: '/'}, {name: 'Report an error', href: '/corrections'}]}
+   eyebrow="Accuracy" title="Report an error" lede="Tell us what is wrong and an editor will review the evidence." />
   <div className="container-site corrections-content">
-   <section className="corrections-process" aria-label="How corrections work">
+   <section className="corrections-process" aria-label="How error reports work">
     {correctionSteps.map(({Icon, title, body}) => <article className="card p-5 flex gap-4" key={title}>
      <span className="size-11 shrink-0 rounded-2xl bg-mint-100 text-brand-800 grid place-items-center"><Icon className="size-5" aria-hidden /></span>
      <div><h2 className="font-semibold">{title}</h2><p className="text-sm text-ink-600 mt-0.5">{body}</p></div>
@@ -90,15 +90,13 @@ export function CorrectionsPage({options, itemUrl = ""}: {options: FormOptions; 
    <div className="corrections-layout">
     <EnquiryForm source="corrections" options={options} itemUrl={itemUrl} />
     <aside className="corrections-guidance">
-     <h2>How we handle corrections</h2>
+     <h2>What happens next</h2>
      <ul>
       <li>Every request is reviewed by an editor.</li>
-      <li>Published correction notes remain part of the editorial record.</li>
       <li>We may reply by email if we need more information.</li>
       <li>Your request and contact details stay private.</li>
      </ul>
      <Link href="/editorial-policy">Read our editorial policy</Link>
-     <Link href="/corrections-policy">Read the corrections policy</Link>
     </aside>
    </div>
   </div>

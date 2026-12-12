@@ -1,76 +1,111 @@
 "use client";
-import {RowActionsMenu} from './RowActionsMenu';
-import {WorkspaceDialog} from './WorkspaceDialog';
-import {WorkspaceTabs} from './WorkspaceTabs';
-import {TableSelection,TableRowSelect,TableSelectAll} from "@/components/workspace/TableSelection";
-import {TableViewControls} from './TableViewControls';
-import {TableFilters,TableViewFields} from './TableFilters';
-import Link from 'next/link';
+/* The prototype's Newsroom list on the real posts. Editing and every state change use the reviewed dialogs. */
 import {useEffect,useRef,useState,useTransition} from 'react';
+import Link from 'next/link';
 import {useRouter,useSearchParams} from 'next/navigation';
-import {NEWSROOM_TYPES} from '../../../../shared/newsroom-types';
+import {Eye,EyeOff,Pencil,Pin,Plus,RotateCcw,Trash2} from 'lucide-react';
 import type {Topic} from '@psf/contracts';
-import {NewsroomEditor,type NewsroomAdminData,type NewsroomRecord,type LocationOption} from './NewsroomEditor';
-import { Plus } from 'lucide-react';
-import { PageHead, Tag } from './WorkspaceKit';
-import { btn } from '@/components/ui';
-import {StatusBadge} from './StatusBadge';
-import {workspaceDate} from '@/lib/workspace';
-import {coverageRegions} from '@/lib/coverage';
+import {NEWSROOM_TYPES} from '../../../../shared/newsroom-types';
 import {accountApi} from '@/lib/auth-client';
+import {formatPakistanDateTime,formatShortDate} from '@/lib/format';
+import {btn} from '@/components/ui';
+import {DataTable} from '@/components/proto/DataTable';
+import {ListFilters,type FilterChoice,type FilterSelect} from '@/components/proto/ListFilters';
+import {PillTabs} from '@/components/proto/PillTabs';
+import {Pagination} from '@/components/proto/Pagination';
+import {RowMenu,type RowMenuItem} from '@/components/proto/RowMenu';
+import {toast} from '@/components/proto/toast';
+import {PageHead,Status,Tag} from './WorkspaceKit';
+import {NewsroomEditor,type NewsroomAdminData,type NewsroomRecord,type LocationOption} from './NewsroomEditor';
+import {AvailabilityConfirmation} from './ContentAvailability';
+import {WorkspaceDialog} from './WorkspaceDialog';
+import {RecoveryConfirmation} from './ContentRecovery';
+import {PermanentConfirmation} from './ContentPermanentDeletion';
+
+const TABS=[['All','','all'],['Live','published','published'],['Scheduled','scheduled','scheduled'],['Drafts','draft','draft'],['Inactive','inactive','inactive'],['Archived','past','past'],['Deleted','deleted','deleted']] as const;
+const STATE:Record<string,string>={published:'Live',scheduled:'Scheduled',draft:'Draft',inactive:'Inactive',archived:'Archived',expired:'Expired',deleted:'Deleted'};
+type Change={type:'availability'|'delete'|'restore'|'purge';item:NewsroomRecord;trigger:HTMLElement};
+type Pinning={item:NewsroomRecord;trigger:HTMLElement;replacement:{id:string;version:number;headline:string}};
+const day=(value:string)=>formatShortDate(value).replace(/\bSept\b/,'Sep');
+
 export function NewsroomManager({data,topics,locations,dateErrors=[]}:{data:NewsroomAdminData;topics:Topic[];locations:LocationOption[];dateErrors?:string[]}){
- const sp=useSearchParams(),viewQuery=sp.toString(),router=useRouter(),[choice,setChoice]=useState<{item?:NewsroomRecord;focusPin?:boolean}|null>(null),[archiveChoice,setArchiveChoice]=useState<NewsroomRecord|null>(null),[loading,setLoading]=useState(''),[error,setError]=useState(''),[message,setMessage]=useState(''),[pending,startTransition]=useTransition(),[ready,setReady]=useState(false);const trigger=useRef<HTMLElement|null>(null),notice=useRef<HTMLParagraphElement>(null),errorRef=useRef<HTMLParagraphElement>(null),abort=useRef<AbortController|null>(null);
- useEffect(()=>{setReady(true);return()=>abort.current?.abort();},[]);useEffect(()=>{if(error)errorRef.current?.focus();},[error]);useEffect(()=>{if(message&&!pending)notice.current?.focus();},[message,pending]);
- const createButton=useRef<HTMLButtonElement>(null);
+ const sp=useSearchParams(),router=useRouter(),[choice,setChoice]=useState<{item?:NewsroomRecord}|null>(null),[change,setChange]=useState<Change|null>(null),[pinning,setPinning]=useState<Pinning|null>(null),[loading,setLoading]=useState(''),[pending,startTransition]=useTransition(),[ready,setReady]=useState(false);
+ const trigger=useRef<HTMLElement|null>(null),abort=useRef<AbortController|null>(null),createButton=useRef<HTMLButtonElement>(null);
+ useEffect(()=>{setReady(true);return()=>abort.current?.abort();},[]);
  const createRequested=sp.get('new')==='1';
  useEffect(()=>{
   if(!createRequested)return;
-  trigger.current=createButton.current;
-  setChoice({});
-  const url=new URL(window.location.href);
-  url.searchParams.delete('new');
-  window.history.replaceState(null,'',url);
+  trigger.current=createButton.current;setChoice({});
+  const url=new URL(window.location.href);url.searchParams.delete('new');window.history.replaceState(null,'',url);
  },[createRequested]);
- async function open(element:HTMLElement,item?:NewsroomRecord,action:'edit'|'duplicate'|'pin'='edit'){trigger.current=element;setError('');if(!item){setChoice({});return;}const duplicate=action==='duplicate';if(item.status==='deleted'){router.push('/admin/newsroom/'+item.id);return;}setLoading(item.id);abort.current?.abort();const c=new AbortController();abort.current=c;try{const result=await accountApi<{item:NewsroomRecord}>('/admin/newsroom/'+item.id+(duplicate?'/duplicate':''),duplicate?'POST':'GET',duplicate?{version:item.version}:undefined,c.signal);if(!c.signal.aborted){setChoice({item:result.item,focusPin:action==='pin'});if(duplicate)startTransition(()=>router.refresh());}}catch(e){if(!c.signal.aborted)setError((e as Error).message);}finally{if(!c.signal.aborted)setLoading('');}}
- const query=(page:number)=>{const q=new URLSearchParams(viewQuery);q.delete('new');for(const [k,v] of Object.entries(data.filters))if(v)q.set(k,String(v));q.set('pageSize',String(data.pageSize));q.set('page',String(page));return '/admin/newsroom?'+q;};
- return <><PageHead title="Newsroom" desc="Press releases, events and announcements"
-  actions={<button ref={createButton} type="button" className={btn('primary','md','rounded-full')} disabled={!ready||!!loading||pending} onClick={event=>void open(event.currentTarget)}><Plus className="size-4" aria-hidden/>New post</button>} />{error&&<p className="auth-error" ref={errorRef} role="alert" tabIndex={-1}>{error}</p>}{message&&<p className="auth-success" ref={notice} role="status" tabIndex={-1}>{message}</p>}
- {dateErrors.length>0&&<p className="auth-error" role="alert">{dateErrors.join(" ")} Correct the dates to apply this filter.</p>}
- <WorkspaceTabs label="Newsroom states" active={data.filters.status}>{[['','All'],['published','Live'],['scheduled','Scheduled'],['draft','Drafts'],['inactive','Inactive'],['expired','Expired'],['archived','Archived'],['deleted','Deleted']].map(([status,label])=><Link key={status} href={'/admin/newsroom'+(status?'?status='+status:'')} aria-current={data.filters.status===status?'page':undefined}>{label}</Link>)}</WorkspaceTabs>
- <TableFilters module="newsroom" query={viewQuery} quick={{search:"Search posts",limit:120,selects:[{name:"type",label:"Type",options:NEWSROOM_TYPES.map(type=>[type,type])}],sorts:[["newest","Newest"],["most_viewed","Most viewed"]]}}><form className="workspace-filters newsroom-admin-filters" key={JSON.stringify(data.filters)}><TableViewFields query={viewQuery}/><label className="newsroom-search">Search posts<input type="search" name="q" defaultValue={data.filters.q} maxLength={120} placeholder="Headline or web address"/></label><label>Status<select name="status" defaultValue={data.filters.status}><option value="">All active records</option>{['draft','published','scheduled','expired','archived','inactive','deleted'].map(s=><option key={s} value={s}>{s[0].toUpperCase()+s.slice(1)}</option>)}</select></label><label>Type<select name="type" defaultValue={data.filters.type}><option value="">All post types</option>{NEWSROOM_TYPES.map(type=><option key={type}>{type}</option>)}</select></label><label>Sort by<select name="sort" defaultValue={data.filters.sort}><option value="newest">Newest first</option><option value="most_viewed">Most viewed</option></select></label><label>Region<select name="region" defaultValue={data.filters.region}><option value="">All regions</option>{coverageRegions.map(r=><option key={r.id} value={r.id}>{r.name}</option>)}</select></label><label>Country<select name="country" defaultValue={data.filters.country}><option value="">All countries</option>{locations.map(l=><option key={l.id} value={l.countryCode||''}>{l.name}</option>)}</select></label><label>Topic<select name="topic" defaultValue={data.filters.topic}><option value="">All topics</option>{topics.map(t=><option key={t.slug} value={t.slug}>{t.name}</option>)}</select></label><label>Published from (PKT)<input type="date" name="from" defaultValue={data.filters.from}/></label><label>Published through (PKT)<input type="date" name="to" defaultValue={data.filters.to}/></label><label className="auth-check"><input name="breaking" type="checkbox" value="true" defaultChecked={data.filters.breaking}/>Breaking now</label><label className="auth-check"><input name="pinned" type="checkbox" value="true" defaultChecked={data.filters.pinned}/>Pinned posts</label><div className="newsroom-filter-actions"><button className="btn btn-outline">Apply filters</button><Link className="btn btn-outline" href="/admin/newsroom">Reset filters</Link></div></form></TableFilters>
- <TableViewControls module="newsroom" query={viewQuery}><TableSelection module="newsroom" query={viewQuery} records={data.items.map(i=>({key:i.id,label:i.headline}))} total={data.total} ><p className="coverage-health-count">{data.total} {data.total===1?'post':'posts'}{loading?' · Loading post…':''}</p>{data.items.length?<><div className="workspace-table-wrap newsroom-admin-table" role="region" aria-label="Newsroom posts" tabIndex={0}><table className="workspace-table"><thead><tr><th scope="col" className="table-select-cell"><TableSelectAll/></th><th data-column="headline" scope="col">Title</th><th data-column="labels" scope="col">Type</th><th data-column="status" scope="col">Status</th><th data-column="published" scope="col">Publish date</th><th data-column="location" scope="col">Location / Topic</th><th data-column="author" scope="col">Author</th><th data-column="reads" scope="col">Views</th><th data-column="action" scope="col">Actions</th></tr></thead><tbody>{data.items.map(i=><tr key={i.id}><td className="table-select-cell"><TableRowSelect recordKey={i.id} label={i.headline}/></td><th data-column="headline" scope="row"><Link className="font-semibold" href={'/admin/newsroom/'+i.id}>{i.headline}</Link></th><td data-column="labels" data-label="Type"><Tag>{i.type}</Tag>{i.breakingUntil&&new Date(i.breakingUntil)>new Date()&&i.status==='published'&&<span>Breaking until {workspaceDate(i.breakingUntil)}</span>}{i.pinned&&<span>Pinned{i.pinnedUntil?' until '+workspaceDate(i.pinnedUntil):''}</span>}</td><td data-column="status" data-label="Status"><StatusBadge status={i.effectiveStatus} label={i.effectiveStatus==='archived'?'Archived':undefined}/>{i.restricted&&<span className="newsroom-restricted">Read-only</span>}</td><td data-column="published" data-label="Publication">{workspaceDate(i.publishedAt||i.scheduledAt)}</td><td data-column="location" data-label="Location and topic">{i.location?[...new Set([coverageRegions.find(r=>r.id===i.location!.region)?.name,i.location.countryName,i.location.name].filter(Boolean))].join(' › '):'No location'}<small>{topics.find(t=>t.slug===i.topicSlug)?.name||'No topic'}</small></td><td data-column="author" data-label="Author">{i.creatorName}</td><td data-column="reads" data-label="Reads">{i.reads.toLocaleString("en-GB")}</td><td data-column="action"><RowActionsMenu disabled={!ready||!!loading||pending} name={i.headline} actions={[{label:'View post',href:'/admin/newsroom/'+i.id},...i.status!=='deleted'?[{label:i.restricted?'Read post':'Edit post',run:(trigger:HTMLButtonElement)=>void open(trigger,i)}]:[],...!i.restricted&&i.status!=='deleted'?[{label:'Duplicate as draft',run:(trigger:HTMLButtonElement)=>void open(trigger,i,'duplicate')}]:[],...i.active&&!i.restricted&&i.effectiveStatus==='published'?[{label:i.pinned?'Unpin post':'Pin post',run:(trigger:HTMLButtonElement)=>void open(trigger,i,'pin')}]:[],...i.status==='published'&&i.active&&!i.restricted?[{label:i.archivedAt?'Return to feed':'Archive post',run:(element:HTMLButtonElement)=>{trigger.current=element;setArchiveChoice(i);}}]:[],...i.availability.canDeactivate||i.availability.canReactivate?[{label:i.active===false?'Reactivate post':'Deactivate post',href:'/admin/newsroom/'+i.id+'#publication-availability'}]:[],...i.deletion.canDelete?[{label:'Delete post',href:'/admin/newsroom/'+i.id+'?action=delete',danger:true}]:[],...i.deletion.canRestore?[{label:'Restore post',href:'/admin/newsroom/'+i.id+'?action=restore'}]:[],...i.deletion.canHardDelete?[{label:'Delete permanently',href:'/admin/newsroom/'+i.id+'?action=hard_delete',danger:true}]:[]]} publicPath={i.status==='published'&&i.active!==false?'/newsroom/'+i.slug:null}/></td></tr>)}</tbody></table></div>{data.pageCount>1&&<nav className="workspace-pagination" aria-label="Newsroom pages">{data.page>1&&<Link className="btn btn-outline" href={query(data.page-1)}>Previous</Link>}<span>Page {data.page} of {data.pageCount}</span>{data.page<data.pageCount&&<Link className="btn btn-outline" href={query(data.page+1)}>Next</Link>}</nav>}</>:<section className="workspace-panel workspace-empty"><h2>No newsroom posts in this view</h2><p>Create a draft or adjust the filters.</p></section>}
- </TableSelection></TableViewControls>
- {archiveChoice&&<NewsroomArchiveDialog item={archiveChoice} trigger={trigger.current} onClose={()=>setArchiveChoice(null)} onSaved={()=>{
-  setMessage(archiveChoice.archivedAt?'Archive status cleared. The scheduled expiry still applies.':'Post archived. Its published link remains available.');
-  setArchiveChoice(null);startTransition(()=>router.refresh());
- }}/>}
- {choice&&<NewsroomEditor item={choice.item} focusPin={choice.focusPin} locations={locations} topics={topics} trigger={trigger.current} onClose={()=>setChoice(null)} onSaved={item=>{setChoice(null);setMessage(item.status==='deleted'?'Newsroom post moved to Deleted and retained for authorised recovery.':item.status==='scheduled'?'Newsroom post scheduled.':item.status==='published'?'Newsroom update published.':'Newsroom draft saved.');startTransition(()=>router.refresh());}}/>}</>;
-}
-
-function NewsroomArchiveDialog({item,trigger,onClose,onSaved}:{item:NewsroomRecord;trigger:HTMLElement|null;onClose:()=>void;onSaved:()=>void}){
- const [reason,setReason]=useState(''),[busy,setBusy]=useState(false),[error,setError]=useState('');
- const archived=!item.archivedAt,title=archived?'Archive post':'Return to feed';
- return <WorkspaceDialog title={title} trigger={trigger} onClose={()=>{if(!busy)onClose();}}>
-  <form method="post" className="workspace-modal-form" onSubmit={async event=>{
-   event.preventDefault();
-   if(busy||reason.trim().length<10)return;
-   setBusy(true);setError('');
-   try{
-    await accountApi('/admin/newsroom/'+item.id+'/archive','POST',{archived,reason,version:item.version});
-    onSaved();
-   }catch(cause){setError((cause as Error).message);}
-   finally{setBusy(false);}
-  }}>
-   <div className="workspace-modal-body auth-form">
-    <p><strong>{item.headline}</strong></p>
-    <p>{archived?'This removes the post from active feeds and Global Watch. Its published link and story stay available.':'This clears its archive status. Any scheduled expiry still applies.'}</p>
-    {error&&<p className="auth-error" role="alert">{error}</p>}
-    <label>Reason<textarea rows={3} minLength={10} maxLength={1000} required disabled={busy} value={reason} onChange={event=>setReason(event.target.value)}/><small>Enter at least 10 characters.</small></label>
+ async function edit(element:HTMLElement,item:NewsroomRecord){
+  trigger.current=element;setLoading(item.id);abort.current?.abort();const c=new AbortController();abort.current=c;
+  try{const result=await accountApi<{item:NewsroomRecord}>('/admin/newsroom/'+item.id,'GET',undefined,c.signal);if(!c.signal.aborted)setChoice({item:result.item});}
+  catch(e){if(!c.signal.aborted)toast((e as Error).message);}
+  finally{if(!c.signal.aborted)setLoading('');}
+ }
+ async function pin(element:HTMLElement,item:NewsroomRecord,replacement?:Pinning['replacement']){
+  setLoading(item.id);
+  try{
+   const want=!item.pinned;
+   if(want&&!replacement){const plan=await accountApi<{replacement:Pinning['replacement']|null}>('/admin/newsroom/pin-plan?id='+item.id);if(plan.replacement){setPinning({item,trigger:element,replacement:plan.replacement});return;}}
+   await accountApi('/admin/newsroom/'+item.id+'/pin','POST',{version:item.version,pinned:want,replacePin:replacement?{id:replacement.id,version:replacement.version}:null});
+   setPinning(null);toast(want?'Post pinned':'Post unpinned');startTransition(()=>router.refresh());
+  }catch(e){setPinning(null);toast((e as Error).message);startTransition(()=>router.refresh());}
+  finally{setLoading('');}
+ }
+ const shown=new URLSearchParams(sp.toString());shown.delete('new');
+ const active=data.filters.status;
+ const tabs=TABS.map(([label,status,key])=>{const next=new URLSearchParams(shown);next.delete('page');if(status)next.set('status',status);else next.delete('status');return {label,href:'/admin/newsroom'+(next.size?'?'+next:''),active:status===active||status==='past'&&(active==='archived'||active==='expired'),count:data.counts[key]??0};});
+ const selects:FilterSelect[]=[{key:'type',label:'Type',options:NEWSROOM_TYPES.map(type=>({label:type,params:{type}}))}];
+ const sorts:FilterChoice[]=[{label:'Newest',params:{}},{label:'Most viewed',params:{sort:'most_viewed'}}];
+ function menu(i:NewsroomRecord):RowMenuItem[]{
+  const open=(type:Change['type'])=>(element:HTMLButtonElement)=>setChange({type,item:i,trigger:element});
+  const gone=i.status==='deleted';
+  return [
+   {label:'View',icon:Eye,href:'/admin/newsroom/'+i.id},
+   ...!i.restricted&&!gone?[{label:'Edit',icon:Pencil,run:(element:HTMLButtonElement)=>void edit(element,i)}]:[],
+   ...i.active&&!i.restricted&&i.effectiveStatus==='published'?[{label:i.pinned?'Unpin from top':'Pin to top',icon:Pin,run:(element:HTMLButtonElement)=>void pin(element,i)}]:[],
+   ...i.availability.canDeactivate?[{label:'Deactivate',icon:EyeOff,run:open('availability')}]:[],
+   ...i.availability.canReactivate?[{label:'Reactivate',icon:RotateCcw,run:open('availability')}]:[],
+   ...i.deletion.canRestore?[{label:'Restore',icon:RotateCcw,run:open('restore')}]:[],
+   ...i.deletion.canDelete?[{label:'Delete',icon:Trash2,danger:true,run:open('delete')}]:[],
+   ...i.deletion.canHardDelete?[{label:'Delete permanently',icon:Trash2,danger:true,run:open('purge')}]:[],
+  ];
+ }
+ const done=(message:string)=>{setChange(null);toast(message);startTransition(()=>router.refresh());};
+ const rows=data.items.map(i=>{
+  const when=i.status==='scheduled'&&i.scheduledAt?formatPakistanDateTime(i.scheduledAt).replace(/\bSept\b/,'Sep'):day(i.publishedAt||i.scheduledAt||i.updatedAt);
+  const notes=[i.creatorName,i.pinned?'Pinned':'',i.breakingUntil&&i.status==='published'&&new Date(i.breakingUntil)>new Date()?'Breaking':'',i.restricted?'Read-only':''].filter(Boolean).join(' · ');
+  return {id:i.id,href:'/admin/newsroom/'+i.id,label:i.headline,cells:{
+   t:<span className="block min-w-0"><Link prefetch={false} href={'/admin/newsroom/'+i.id} className="block font-semibold text-[14.5px] leading-snug text-ink-900 no-underline wrap-anywhere">{i.headline}</Link><span className="block text-[12.5px] text-ink-500">{notes}</span></span>,
+   type:<Tag>{i.type}</Tag>,
+   s:<Status s={STATE[i.effectiveStatus]||i.effectiveStatus}/>,
+   d:<span className="text-ink-600 whitespace-nowrap">{when}</span>,
+   v:<span className="font-semibold tabular-nums">{i.reads.toLocaleString('en-GB')}<span className="md:hidden font-normal"> views</span></span>,
+   act:<RowMenu title={i.headline} disabled={!ready||!!loading||pending} items={menu(i)}/>,
+  }};
+ });
+ const thing='post';
+ return <>
+  <PageHead title="Newsroom" desc="Press releases, events and announcements" actions={<button ref={createButton} type="button" className={btn('primary','md','rounded-full')} disabled={!ready||!!loading||pending} onClick={event=>{trigger.current=event.currentTarget;setChoice({});}}><Plus className="size-4" aria-hidden/>New post</button>}/>
+  {dateErrors.length>0&&<p className="auth-error" role="alert">{dateErrors.join(' ')} Correct the dates to apply this filter.</p>}
+  <div className="min-w-0" aria-busy={!!loading||pending||undefined}>
+   <PillTabs items={tabs} label="Newsroom states"/>
+   <div className="mt-4"><ListFilters search={{placeholder:'Search posts',maxLength:120}} selects={selects} sorts={sorts} count={data.total} noun="posts"/></div>
+   <DataTable noun="posts" rows={rows} mobile={{title:'t',meta:['s','type','d','v'],end:'act'}}
+    cols={[{key:'t',label:'Title'},{key:'type',label:'Type',className:'hidden lg:table-cell'},{key:'s',label:'Status'},{key:'d',label:'Publish date'},{key:'v',label:'Views',align:'right',className:'hidden lg:table-cell'},{key:'act',label:'',className:'w-16 text-right'}]}/>
+   <Pagination path="/admin/newsroom" query={shown.toString()} page={data.page} pageCount={data.pageCount} total={data.total} shown={data.items.length} pageSize={data.pageSize}/>
+  </div>
+  {change?.type==='availability'&&<AvailabilityConfirmation cta={change.item.active?'Deactivate':'Reactivate'} action={change.item.active?'deactivate':'reactivate'} title={(change.item.active?'Deactivate':'Reactivate')+' this '+thing} path={'/admin/newsroom/'+change.item.id+'/availability'} recordLabel="newsroom post" state={change.item.availability} owner={false} trigger={change.trigger} onClose={()=>setChange(null)} onSaved={()=>done(change.item.active?'Post deactivated':'Post reactivated')}/>}
+  {(change?.type==='delete'||change?.type==='restore')&&<RecoveryConfirmation noun={thing} id={change.item.id} state={change.item.deletion} action={change.type} trigger={change.trigger} onClose={()=>setChange(null)} onReload={()=>done('Record reloaded. Review it before trying again.')} onSaved={()=>done(change.type==='delete'?'Post deleted. You can find it under Deleted.':'Post restored')}/>}
+  {change?.type==='purge'&&<PermanentConfirmation id={change.item.id} kind="newsroom" family="newsroom" title={change.item.headline} version={change.item.deletion.version} trigger={change.trigger} onClose={()=>setChange(null)} onSaved={()=>done('Post permanently deleted')}/>}
+  {pinning&&<WorkspaceDialog className="confirmation-dialog" title="Replace a pinned post?" trigger={pinning.trigger} onClose={()=>setPinning(null)}>
+   <div className="workspace-modal-form">
+    <div className="workspace-modal-body"><p className="m-0">All three pin positions are in use. Pinning this post will unpin “{pinning.replacement.headline}”, the oldest pin.</p></div>
+    <footer className="workspace-modal-actions"><button type="button" data-dialog-cancel className="btn btn-outline" onClick={()=>setPinning(null)}>Cancel</button><button type="button" className="btn btn-primary" disabled={!!loading} onClick={()=>void pin(pinning.trigger,pinning.item,pinning.replacement)}>{loading?'Saving…':'Replace pin'}</button></footer>
    </div>
-   <footer className="workspace-modal-actions"><div className="btn-row">
-    <button type="button" className="btn btn-outline" disabled={busy} onClick={onClose}>Cancel</button>
-    <button className="btn btn-primary" disabled={busy||reason.trim().length<10}>{busy?'Saving…':title}</button>
-   </div></footer>
-  </form>
- </WorkspaceDialog>;
+  </WorkspaceDialog>}
+  {choice&&<NewsroomEditor item={choice.item} locations={locations} topics={topics} trigger={trigger.current} onClose={()=>setChoice(null)} onSaved={item=>{setChoice(null);toast(item.status==='deleted'?'Post moved to Deleted':item.status==='scheduled'?'Post scheduled':item.status==='published'?'Post published':'Draft saved');startTransition(()=>router.refresh());}}/>}
+ </>;
 }

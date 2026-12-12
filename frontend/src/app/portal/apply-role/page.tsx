@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import {Camera,Check,GraduationCap,Lock,PenLine,ShieldCheck} from 'lucide-react';
-import {Card,KV,PageHead} from '@/components/workspace/WorkspaceKit';
+import {Card,PageHead} from '@/components/workspace/WorkspaceKit';
+import {Field,TextInput} from '@/components/form';
 import {btn} from '@/components/ui';
 import {headers} from 'next/headers';
 import {notFound,redirect} from 'next/navigation';
@@ -37,14 +38,15 @@ export default async function Page({searchParams}:{searchParams:Promise<{track?:
  const [{applications},data]=await Promise.all([getAccount(),privateApi<ProfileData>('/me/profile')]);
  const existing=applications.find(a=>a.track===track),inProgress=existing&&['pending','info_requested','approved','temporarily_rejected','permanently_rejected'].includes(existing.status);
  if(q.track&&inProgress)redirect('/portal/application?track='+track);
- if(existing&&!inProgress)return <div className="workspace-account application-workspace role-application-workspace max-w-3xl"><div className="mb-5">{picker}</div><SignupForm key={track} statusOnly roleApplication track={track} topics={await api.topics()}/></div>;
+ const head=<PageHead title="Apply for another role" desc="Editors review role applications. Your current roles are not affected."
+   crumbs={[{label:'Account',href:'/portal/account'},{label:'Apply for a role'}]}/>;
+ if(existing&&!inProgress)return <>{head}<div className="workspace-account application-workspace role-application-workspace role-application-inline max-w-3xl"><div className="mb-5">{picker}</div><SignupForm key={track} statusOnly roleApplication track={track} topics={await api.topics()}/></div></>;
  return <>
-  <PageHead title="Apply for another role" desc="Your current contributor roles continue while the editorial team reviews your application."
-   crumbs={[{label:'Account',href:'/portal/account'},{label:'Apply for a role'}]}/>
+  {head}
   <div className="max-w-3xl space-y-5">{picker}
    {inProgress?<Card title={CONTRIBUTOR_NAMES[track]+' application'}><Link prefetch={false} className={btn('primary','md','rounded-full')} href={'/portal/application?track='+track}>View application</Link></Card>:
     <section className="bg-white rounded-[24px] shadow-soft p-5 sm:p-7 space-y-5"><h2 className="font-semibold text-[17px]">{CONTRIBUTOR_NAMES[track]} details</h2>
-     <KV cols={2} items={track==='photographer'?[['Name',data.name],['Email',data.email]]:[['Institution / University',data.profile?.affiliation||'Independent'],['Designation',data.profile?.title||'Not provided']]}/>
+     <div className="grid sm:grid-cols-2 gap-5">{(track==='photographer'?[['Name',data.name],['Email',data.email]]:[['Institution / University',data.profile?.affiliation||'Independent'],['Designation',data.profile?.title||'Not provided']]).map(([label,value],index)=><Field key={label} label={label} htmlFor={'apply-profile-'+index} hint="From your profile"><TextInput id={'apply-profile-'+index} readOnly value={value}/></Field>)}</div>
      <Link prefetch={false} href="/portal/profile" className="inline-flex items-center min-h-10 text-sm font-semibold text-brand-700 hover:underline">Update your professional details</Link>
      <ApplyRoleForm key={track} track={track}/>
     </section>}

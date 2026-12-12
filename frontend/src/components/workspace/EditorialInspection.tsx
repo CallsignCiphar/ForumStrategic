@@ -8,7 +8,7 @@ import {workspaceDate} from '@/lib/workspace';
 import {EditorialPreview} from './EditorialPreview';
 export type Inspection={revision:number;version:number;checks:{wordCount:number;images:number;missingAlt:number;links:{url:string;checkable:boolean}[]};duplicates:{kind:'submission'|'publication';id:string;code:string;title:string;status:string}[];authorStats:{published:number;pending:number;rejected:number}|null;context:{ip:string|null;country:string|null;region:string|null;city:string|null;browser:string;os:string;device:string;capturedAt:string}|null;contextRestricted:boolean;similarity:string};
 type Result={url:string;state:'reachable'|'broken'|'restricted'|'unverified'|'blocked';status?:number;checkedAt:string};
-const states={reachable:'Reachable',broken:'Unavailable',restricted:'Access restricted',unverified:'Could not verify',blocked:'Unsafe address — not requested'};
+const states={reachable:'Reachable',broken:'Unavailable',restricted:'Access restricted',unverified:'Could not verify',blocked:'Unsafe address, not requested'};
 export function SubmissionPreviewButton({id,revision,header=false,disabled=false}:{id:string;revision:number;header?:boolean;disabled?:boolean}){
  const [open,setOpen]=useState(false),trigger=useRef<HTMLButtonElement>(null);
  return <><button type="button" ref={trigger} disabled={disabled} className={header?btn('ghost','md','rounded-full'):'btn btn-outline'} onClick={()=>setOpen(true)}>

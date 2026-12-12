@@ -10,14 +10,14 @@ import {snapshotOf} from './publication-snapshots';import {endFeaturedForPost} f
 import {notify,notifyStaff} from './notifications';import {revalidateSite} from './revalidate';
 import type {AuthUser} from './session';import type {Permission} from './permissions';
 type Post=typeof schema.posts.$inferSelect;type Context=Awaited<ReturnType<typeof publicationContext>>;
-export const AvailabilityAction=z.object({action:z.enum(['deactivate','reactivate','decline_reactivation']),version:z.number().int().positive(),note:z.string().trim().min(10).max(2000)}).strict();
+export const AvailabilityAction=z.object({action:z.enum(['deactivate','reactivate','decline_reactivation']),version:z.number().int().positive(),note:z.string().trim().min(5).max(2000)}).strict();
 const owner=(actor:AuthUser,p:Post,c:Context)=>p.authorId===actor.id||c.submission?.authorId===actor.id;
 const involved=(actor:AuthUser,p:Post,c:Context)=>owner(actor,p,c)||p.createdBy===actor.id||isCoauthor(c.submission?.details,actor.email,actor.id)||c.authors.some(a=>a.userId===actor.id);
 const administrator=(actor:AuthUser,c:Context)=>!actor.permissions.has('research.review')&&actor.permissions.has((c.family+'.view_all') as Permission)&&actor.permissions.has((c.family+'.deactivate') as Permission)&&(c.family!=='research'||actor.permissions.has('research.see_identities'));
 const editionRevision=(p:Post,c:Context)=>createHash('sha256').update(JSON.stringify({approved:p.live||snapshotOf(p),body:p.live?.doc?null:p.bodyHtml,corrections:p.corrections,authors:c.authors.map(a=>[a.position,a.userId,a.removedAt])})).digest('hex');
 export function availabilityControls(actor:AuthUser,p:Post,c:Context,asOwner=false):PublicationAvailability{
  const canOwn=owner(actor,p,c)&&actor.permissions.has((c.family+'.submit') as Permission)&&actor.emailVerified;
- const staff=!asOwner&&administrator(actor,c),independent=!involved(actor,p,c)&&!(c.family==='research'&&c.submission?.editorId===actor.id);
+ const staff=!asOwner&&administrator(actor,c),independent=(!involved(actor,p,c)||owner(actor,p,c)&&c.family!=='research')&&!(c.family==='research'&&c.submission?.editorId===actor.id);
  const eligible=p.status==='published'&&!p.deletedAt&&!p.purgedAt&&!p.retraction&&!!p.publishedAt&&p.publishedAt<=new Date();
  const publish=staff&&independent&&actor.permissions.has((c.family+'.publish') as Permission);
  return {version:p.version,status:p.status,active:p.active,deactivatedAt:p.deactivatedAt?.toISOString()||null,requestedAt:p.reactivationRequestedAt?.toISOString()||null,

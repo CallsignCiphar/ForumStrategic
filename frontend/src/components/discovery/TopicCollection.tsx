@@ -1,23 +1,20 @@
 import Link from "next/link";
 import {getImageProps,type ImageProps} from "next/image";
 import {preload} from "react-dom";
-import {Clock, LayoutGrid, List} from "lucide-react";
+import {ArrowRight, Clock, LayoutGrid, List, TrendingUp} from "lucide-react";
 import type {ArticleSummary, PublicBrowseItem} from "@psf/contracts";
 import {Cover, Label, Pill} from "@/components/ui";
 import {StaticImage} from "@/components/StaticImage";
 import {publicImageSource} from "../../../../shared/image-sources";
 import {topicCoverWidth} from "../../../../shared/topic-cover";
 import {Pagination} from "@/components/PageParts";
-import {ArticleCard} from "@/components/cards";
-import {ReportCard} from "@/components/ReportCard";
-import {ResearchCard} from "@/components/research/ResearchCard";
 import {contentHref} from "@/lib/site";
 import {searchResult} from "@/lib/search-result";
 import {formatShortDate} from "@/lib/format";
-import {api} from "@/lib/api";
 
 const topicGridImageSizes = "(min-width: 1280px) 288px, (min-width: 1024px) calc((100vw - 110px) / 3), (min-width: 640px) calc((100vw - 68px) / 2), calc(100vw - 32px)";
 const topicImageQuality = 60;
+const artSeed = (key: string) => [...key].reduce((sum, char) => (sum * 31 + char.charCodeAt(0)) >>> 0, 1) % 10000;
 
 function TopicCoverImage(input: ImageProps) {
   const {props} = getImageProps(input);
@@ -61,24 +58,56 @@ export function TopicFeature({article}: {article: ArticleSummary}) {
   </section>;
 }
 
-export async function TopicRanked({scope, title}: {scope: {topic: string; subtopic?: string}; title: string}) {
-  const {items} = await api.mostRead(scope).catch(() => ({items: []}));
+export function TopicRanked({items, title}: {items: ArticleSummary[]; title: string}) {
   if (!items.length) return null;
-  return <section className="card p-5 sm:p-6">
-    <h2 className="font-semibold text-[17px]">{title}</h2>
-    <ol role="list" className="mt-5 space-y-6">
-      {items.slice(0, 5).map((article, index) => <li key={article.slug}>
-        <Link href={contentHref(article)} className="group flex gap-4 rounded-2xl p-2 -m-2 hover:bg-brand-50">
-          <span className="font-serif text-3xl font-semibold text-brand-500 w-8 shrink-0 tabular-nums leading-none pt-1" aria-hidden>{index + 1}</span>
+  const [first, ...rest] = items.slice(0, 5);
+  return <section className="card overflow-hidden" aria-labelledby="most-read-heading">
+    <div className="flex items-center gap-2.5 px-5 pt-5 sm:px-6 sm:pt-6">
+      <span className="size-9 grid place-items-center rounded-xl bg-brand-800 text-white"><TrendingUp className="size-[18px]" aria-hidden /></span>
+      <div><h2 id="most-read-heading" className="font-semibold text-[17px] leading-tight">{title}</h2><p className="text-[12.5px] text-ink-500">Ranked by readers</p></div>
+    </div>
+    <Link href={contentHref(first)} className="group relative mx-5 mt-4 sm:mx-6 flex min-h-[180px] overflow-hidden rounded-2xl bg-brand-900 text-white">
+      {first.image ? <StaticImage src={first.image.url} alt="" fill sizes="(min-width:1024px) 320px, 100vw" className="object-cover opacity-70 transition-transform duration-500 group-hover:scale-[1.03]" /> : <Cover seed={41} dark className="absolute inset-0" />}
+      <span className="absolute inset-0 bg-linear-to-t from-brand-950/95 via-brand-950/55 to-brand-950/10" />
+      <span className="relative mt-auto w-full p-4 [text-shadow:0_1px_8px_rgb(0_0_0/0.5)]">
+        <span className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.08em] text-mint-300"><span className="font-serif text-2xl leading-none text-white">1</span>{first.publicationLabel || first.format}</span>
+        <span className="mt-1.5 block font-serif text-lg font-semibold leading-snug line-clamp-3 group-hover:underline decoration-mint-300 underline-offset-4">{first.title}</span>
+      </span>
+    </Link>
+    <ol role="list" className="px-5 pb-5 pt-2 sm:px-6 sm:pb-6 divide-y divide-line">
+      {rest.map((article, index) => <li key={article.slug}>
+        <Link href={contentHref(article)} className="group flex items-start gap-3.5 py-3.5">
+          <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-brand-50 font-serif text-lg font-semibold text-brand-800 tabular-nums" aria-hidden>{index + 2}</span>
           <div className="min-w-0">
-            <Label label={article.publicationLabel || article.format} />
-            <h3 className="mt-1 font-semibold text-[15px] sm:text-base leading-snug text-ink-900 group-hover:text-brand-700 line-clamp-3">{article.title}</h3>
-            <p className="mt-1 text-[13px] text-ink-500">{article.author.name} · {article.readingMinutes} min</p>
+            <span className="text-[11px] font-bold uppercase tracking-[0.06em] text-brand-700">{article.publicationLabel || article.format}</span>
+            <h3 className="mt-0.5 font-semibold text-[15px] leading-snug text-ink-900 group-hover:text-brand-700 line-clamp-3">{article.title}</h3>
+            <p className="mt-1 text-[12.5px] text-ink-500">{formatShortDate(article.publishedAt)} · {article.readingMinutes} min read</p>
           </div>
         </Link>
       </li>)}
     </ol>
   </section>;
+}
+
+function UniformCard({item, imageComponent}: {item: PublicBrowseItem; imageComponent?: typeof StaticImage}) {
+  const result = searchResult(item);
+  const Image = imageComponent || StaticImage;
+  const cover = result.image || (item.kind !== "newsroom" ? item.article.publicationCover : null);
+  const read = result.label.toLowerCase().replace(/^newsroom$/, "update");
+  return <Link href={result.href} prefetch={false} className="group card card-hover overflow-hidden flex flex-col">
+    <div className="relative aspect-[16/10] overflow-hidden">
+      {cover ? <Image src={cover.url} alt="" fill sizes={topicGridImageSizes} quality={topicImageQuality} className="object-cover transition-transform duration-500 group-hover:scale-[1.02]" /> : <Cover seed={artSeed(result.key)} className="absolute inset-0" />}
+    </div>
+    <div className="p-5 flex flex-col gap-2.5 flex-1">
+      <div className="flex flex-wrap items-center gap-x-2 gap-y-1"><Label label={result.label} />{result.topic && <><span className="text-xs text-ink-300" aria-hidden>/</span><span className="eyebrow text-ink-500">{result.topic}</span></>}</div>
+      <h3 className="font-serif text-[19px] sm:text-xl leading-snug font-semibold text-ink-900 group-hover:text-brand-700">{result.title}</h3>
+      {result.summary && <p className="text-[15px] text-ink-600 leading-relaxed line-clamp-2">{result.summary}</p>}
+      <div className="mt-auto pt-2 flex items-center justify-between gap-3 text-[13px] text-ink-500">
+        <span className="min-w-0 truncate"><span className="font-medium text-ink-700">{result.authors}</span> · <time dateTime={result.publishedAt}>{formatShortDate(result.publishedAt)}</time></span>
+        <span className="inline-flex shrink-0 items-center gap-1 font-semibold text-brand-700">Read {read}<ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden /></span>
+      </div>
+    </div>
+  </Link>;
 }
 
 export function TopicResults({items, page, pageCount, total, view, hrefFor, featuredImage}: {
@@ -87,24 +116,8 @@ export function TopicResults({items, page, pageCount, total, view, hrefFor, feat
   if (!items.length) return null;
   return <>
     {view === "grid" ? <div className="mt-6 grid sm:grid-cols-2 xl:grid-cols-3 gap-5">
-      {items.map(item => {
-        if (item.kind === "newsroom") {
-          const entry = item.newsroom;
-          return <article key={entry.id} className="card overflow-hidden">
-            {entry.image && <StaticImage src={entry.image.url} alt={entry.image.alt} width={entry.image.width} height={entry.image.height}
-              sizes={topicGridImageSizes} className="w-full aspect-[16/10] object-cover" />}
-            <div className="p-5"><Label label="Newsroom" /><h3 className="mt-2 font-serif text-xl font-semibold">
-              <Link href={"/newsroom/" + entry.slug}>{entry.headline}</Link></h3>
-              <p className="mt-2 text-[15px] text-ink-600 line-clamp-2">{item.summaryText}</p>
-              <time className="mt-3 block text-sm text-ink-500" dateTime={entry.publishedAt}>{formatShortDate(entry.publishedAt)}</time>
-            </div>
-          </article>;
-        }
-        if (item.research) return <ResearchCard key={item.article.slug} paper={item.research} />;
-        if (item.kind === "report") return <ReportCard key={item.article.slug} article={item.article} />;
-        return <ArticleCard key={item.article.slug} a={item.article} sizes={topicGridImageSizes} quality={topicImageQuality}
-          ImageComponent={featuredImage && item.article.image?.url === featuredImage ? TopicCoverImage : undefined} />;
-      })}
+      {items.map(item => <UniformCard key={searchResult(item).key} item={item}
+        imageComponent={item.kind !== "newsroom" && featuredImage && item.article.image?.url === featuredImage ? TopicCoverImage : undefined} />)}
     </div> : <ul role="list" className="mt-6 card p-5 sm:p-6 space-y-6">
       {items.map(item => {
         const result = searchResult(item);

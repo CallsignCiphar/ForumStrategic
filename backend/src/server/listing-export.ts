@@ -41,7 +41,7 @@ function prepare(module:string,r:Row):Prepared{
  return {key,values:{from:r.name+'\n'+r.email,source:r.source,subject:r.subject+'\n'+r.code,received:stamp(r.createdAt),status:r.status,assigned:r.assignedName||'Unassigned',ip:r.ip||'Not available or expired',location:inboxLocationLabel(r)}};
 }
 async function rows(req:Request,user:AuthUser,module:string,p:URLSearchParams,all:boolean):Promise<Row[]>{
- if(['articles','reports','research'].includes(module)){p.set('family',module);return (await managedContent(user,p,all)).items as unknown as Row[];}
+ if(['articles','reports','research'].includes(module)){if(!(module==='articles'&&p.get('family')==='editorial'))p.set('family',module);return (await managedContent(user,p,all)).items as unknown as Row[];}
  const request=new Request(new URL('/v1/admin/listing?'+p,req.url),{headers:req.headers});
  if(module==='media')return (await mediaLibrary(request,all)).items;
  if(module==='pages')return (await pageList(request,all)).items;
@@ -64,6 +64,7 @@ export async function exportListing(req:Request,input:z.infer<typeof ListingExpo
  await limit('listing:export:'+user.id,30,3600);
  const query=new URLSearchParams(input.query),params=new URLSearchParams(),allowed=new Set([...def.filters,...def.transientFilters||[],'page','pageSize','columns','view',...['articles','reports','research'].includes(input.module)?['family']:[]]);
  for(const [key,value] of query){if(!allowed.has(key))throw bad('This filter is not supported.');if(!['columns','view','family'].includes(key))params.append(key,value);}
+ if(input.module==='articles'&&query.get('family')==='editorial')params.set('family','editorial');
  // Every export uses listing pagination, including role directories that also serve unpaginated pickers.
  params.set('pageSize',String(TablePageSize.parse(params.get('pageSize')??undefined)));
  if(input.scope==='all')params.set('page','1');

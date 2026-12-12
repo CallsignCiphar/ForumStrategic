@@ -52,9 +52,9 @@ const privacy: Policy = {
         "**When you create an account** (needed to contribute, review or edit):",
         {
           list: [
-            "your name, email address and password — stored only as a one-way Argon2id hash, never in readable form;",
+            "your name, email address and password, stored only as a one-way Argon2id hash, never in readable form;",
             "a record that you confirmed you are 16 or over and accepted our Terms and this policy, with the date and version;",
-            "an optional profile (first and last names, public display name, portrait and cover photos and credits, designation, institution, department, short and full biographies, areas of expertise and up to six social/professional links), plus private programme and graduation details — professional details are **private unless you choose to make them public**;",
+            "an optional profile (first and last names, public display name, portrait and cover photos and credits, designation, institution, department, short and full biographies, areas of expertise and up to six social/professional links), plus private programme and graduation details, professional details are **private unless you choose to make them public**;",
             "if you turn on two-factor authentication, its secret key, stored encrypted, and keyed hashes of single-use recovery codes (the codes themselves are shown only when generated);",
             "sign-in sessions: when each started and was last used, its IP address and browser, so you can review and end them; an account-bound hash of a random browser marker helps us recognise repeat sign-ins for security notices;",
             "trusted devices: a hash of a separate random credential, a general browser label, verification and expiry times, and an account-security revision. After an authenticator check, trusted sign-in lasts up to two days by default (the administrator can shorten or disable it). Your password remains required; sensitive actions always require a fresh password and single-use authenticator code. You can decline trust at sign-in or revoke devices in Account. Password, email and authenticator security changes invalidate previous trust;",
@@ -123,8 +123,8 @@ const privacy: Policy = {
               ["Editorial and peer-review work", "Submissions, reviews, declarations, decisions", "Performing our agreement; our legitimate interest in a reliable editorial record"],
               ["Keeping the Services secure and preventing abuse", "IP addresses, sessions, security records, audit trail", "Legitimate interests"],
               ["Service emails (verification, password reset, decisions, review invitations)", "Name, email address", "Performing our agreement"],
-              ["Optional campaign measurement", "Impressions, clicks, IP, daily visitor hash, country and device category", "Your consent — withdraw it in Cookie settings"],
-              ["The PSF briefing", "Email address, consent record", "Your consent — withdraw it any time with the unsubscribe link"],
+              ["Optional campaign measurement", "Impressions, clicks, IP, daily visitor hash, country and device category", "Your consent, withdraw it in Cookie settings"],
+              ["The PSF briefing", "Email address, consent record", "Your consent, withdraw it any time with the unsubscribe link"],
               ["Handling reports, corrections and legal complaints", "Report and complaint details", "Legitimate interest in accurate, lawful publishing"],
               ["Complying with the law and defending legal claims", "As required", "Legal obligation; legitimate interests"],
             ],
@@ -140,9 +140,9 @@ const privacy: Policy = {
         "We do not sell or rent personal data. We share it only with service providers that process it on our instructions to run the Services:",
         {
           list: [
-            "**Hosting** — the servers and database we rent from our hosting provider;",
-            "**Email and correspondence** — Resend sends our service emails and briefing and hosts our PSF Editorial inbox. It processes sender and recipient addresses, message content and delivery information. Namecheap forwards mail addressed to our configured PSF mailbox into that inbox; it also handles the address and message during forwarding;",
-            "**Backups** — an object-storage provider that holds copies of our database for recovery.",
+            "**Hosting**: the servers and database we rent from our hosting provider;",
+            "**Email and correspondence**: Resend sends our service emails and briefing and hosts our PSF Editorial inbox. It processes sender and recipient addresses, message content and delivery information. Namecheap forwards mail addressed to our configured PSF mailbox into that inbox; it also handles the address and message during forwarding;",
+            "**Backups**: an object-storage provider that holds copies of our database for recovery.",
           ],
         },
         "Editors may check source-link availability from the PSF server. This requests the source address you supplied and any public redirects, without sending account cookies or manuscript text. The linked website can receive the requested address and the server’s network address; editors see a status result, not a downloaded copy of the source.",
@@ -269,7 +269,7 @@ const cookies: Policy = {
               ["psf_ga / psf_ga_PROPERTY_ID (optional)", "A supported public page after current Analytics consent, only if Google Analytics is configured", "Google Analytics first-party measurement cookies, with advertising features disabled. No PSF account ID, form entry, query string or fragment is supplied by PSF.", "At most 12 months and no later than current consent; removed by PSF when Analytics is withdrawn."],
               ["psf_vid (optional)", "A public visit after Analytics is allowed", "A signed random first-party visitor marker used only to distinguish returning visits. Host-scoped, SameSite=Lax and Secure on HTTPS. It does not authenticate an account.", "Up to 12 months, never beyond the current consent expiry. Removed when Analytics is withdrawn."],
               ["psf_consent", "You save a cookie choice", "Remembers the categories you allowed, the policy version and the choice and expiry times. It has no account or visitor identifier, uses SameSite=Lax and Secure on HTTPS, and applies to this website host.", "12 months from your last saved choice. An expired or outdated version asks again; optional features stay off until a new choice."],
-              ["__Secure-psf_session (or __Host-psf_session)", "You sign in", "Keeps you signed in on the PSF website host where you sign in. Production and staging use separate host-only sessions. It holds a random token only — no personal details — and is marked HttpOnly (page scripts can't read it), Secure (HTTPS only) and SameSite=Lax.", "Readers and contributors: up to 30 days, ending after 7 days without use. Staff: at most 8 hours, ending within 1 hour without use. Administrators may set shorter session limits. Removed when you sign out."],
+              ["__Secure-psf_session (or __Host-psf_session)", "You sign in", "Keeps you signed in on the PSF website host where you sign in. Production and staging use separate host-only sessions. It holds a random token only, no personal details, and is marked HttpOnly (page scripts can't read it), Secure (HTTPS only) and SameSite=Lax.", "Readers and contributors: up to 30 days, ending after 7 days without use. Staff: at most 8 hours, ending within 1 hour without use. Administrators may set shorter session limits. Removed when you sign out."],
               ["__Secure-psf_browser (or __Host-psf_browser)", "After successful sign-in", "An essential security marker that avoids repeated new-browser notices for the same account. It holds a random value; the server stores only an account-bound keyed hash with session records. HttpOnly, Secure and SameSite=Lax. It grants no access and does not replace password or two-factor checks.", "30 days from successful sign-in; remains after sign-out. Clearing site cookies removes it. Recognition hashes follow session retention and are never used for analytics."],
               ["psf_trusted_device / __Host-psf_trusted_device", "After a fresh authenticator check, unless you decline device trust", "Host-only, HttpOnly, Secure on HTTPS. Remembers an authenticator-verified device; never measures browsing activity. Revoke trust in Account.", "At most two days from verification, never extended by password-only sign-in. Administrators can shorten or disable it; security changes invalidate it."],
             ],
@@ -320,7 +320,7 @@ const terms: Policy = {
   effective: EFFECTIVE,
   updated: "2026-10-18",
   inShort: [
-    "PSF publishes analysis for information only — not professional advice — and is independent of any government or armed force.",
+    "PSF publishes analysis for information only, not professional advice, and is independent of any government or armed force.",
     "Quote and share with credit and a link; ask before republishing whole pieces.",
     "You are responsible for what you post; don't break the law, harm others, or share classified or unlawfully obtained material.",
     "The Services are provided “as is”, and our liability is limited as far as the law allows.",
@@ -392,12 +392,12 @@ const terms: Policy = {
       title: "Moderation, suspension and termination",
       body: [
         "We may hide or remove content, and suspend or close accounts, that we reasonably believe breach these Terms or the law, put others at risk, or expose PSF to legal liability. Every such action is logged. Where appropriate and lawful, we will tell you why, and you may ask us to review the decision by replying to that message.",
-        "Sections that by their nature should survive termination — including 4, 5, 8, 9, 10 and 12 — continue to apply.",
+        "Sections that by their nature should survive termination, including 4, 5, 8, 9, 10 and 12, continue to apply.",
       ],
     },
     {
       id: "disclaimers",
-      title: "Information only — no advice, no affiliation",
+      title: "Information only: no advice, no affiliation",
       body: [
         "PSF publishes news, analysis and research for information and public understanding. Nothing on the Services is legal, financial, investment, security, military or other professional advice, and you should not rely on it as such. Opinion pieces and research reflect their authors' views, not necessarily PSF's.",
         "**PSF is independent.** It is not part of, affiliated with, endorsed by, or speaking for the Government of Pakistan, the Pakistan Armed Forces, ISPR or any other government, military or intelligence body, unless a piece clearly says otherwise.",
@@ -415,7 +415,7 @@ const terms: Policy = {
       id: "liability",
       title: "Limitation of liability",
       body: [
-        "To the fullest extent the law allows, PSF, its editors, contributors, volunteers and service providers will not be liable for any indirect, incidental, special, consequential or punitive loss, or for loss of profits, revenue, data, goodwill or opportunity, arising from or related to the Services or any content — including decisions you make in reliance on it — even if we were told such loss was possible.",
+        "To the fullest extent the law allows, PSF, its editors, contributors, volunteers and service providers will not be liable for any indirect, incidental, special, consequential or punitive loss, or for loss of profits, revenue, data, goodwill or opportunity, arising from or related to the Services or any content, including decisions you make in reliance on it, even if we were told such loss was possible.",
         "Our total liability for any claim relating to the Services is limited to the greater of the amount you paid us for the Services in the 12 months before the claim (if any) or PKR 10,000.",
         "Nothing in these Terms excludes or limits liability that cannot be excluded or limited by law, such as liability for fraud, or for death or personal injury caused by negligence, or rights you have as a consumer that cannot be waived.",
       ],
@@ -467,7 +467,7 @@ const disclaimer: Policy = {
   slug: "disclaimer",
   title: "Disclaimer",
   kicker: "Legal",
-  summary: "Important limits on what PSF's journalism, research, assessments and maps are — and are not.",
+  summary: "Important limits on what PSF's journalism, research, assessments and maps are, and are not.",
   effective: EFFECTIVE,
   updated: "2026-11-03",
   inShort: [
@@ -541,7 +541,7 @@ const copyright: Policy = {
   updated: "2026-10-18",
   inShort: [
     "Use the takedown request form below for copyright notices, or the [contact form](/contact#message) for other concerns.",
-    "Include the page, the work, and a good-faith statement — we act quickly on complete notices.",
+    "Include the page, the work, and a good-faith statement, we act quickly on complete notices.",
     "The contributor gets a chance to respond, and repeat infringers lose access.",
   ],
   sections: [
@@ -615,7 +615,7 @@ const contributor: Policy = {
       id: "scope",
       title: "Scope and acceptance",
       body: [
-        "This agreement applies to any work you submit through the PSF Portal — articles, research papers, policy briefs, OSINT reports, reviews and related material (your “Work”). It is in addition to our [Terms of Use](/terms).",
+        "This agreement applies to any work you submit through the PSF Portal, articles, research papers, policy briefs, OSINT reports, reviews and related material (your “Work”). It is in addition to our [Terms of Use](/terms).",
         "You accept it by ticking the declaration when you submit; we record the date and the version accepted. If you submit on behalf of co-authors, you confirm they have agreed too.",
       ],
     },
@@ -649,7 +649,7 @@ const contributor: Policy = {
             "it contains **no classified information**, nothing obtained unlawfully, and nothing whose publication could endanger lives, operations or private individuals;",
             "research involving people followed appropriate ethical standards and consent;",
             "you have declared any conflicts of interest, funding and relevant affiliations;",
-            "you have declared any substantial use of AI tools, and you take full responsibility for the accuracy of AI-assisted text — undisclosed AI-generated text is grounds for rejection or retraction.",
+            "you have declared any substantial use of AI tools, and you take full responsibility for the accuracy of AI-assisted text, undisclosed AI-generated text is grounds for rejection or retraction.",
           ],
         },
         "If any of these promises turns out to be untrue, we may decline, correct or retract the Work, and section 10 of our [Terms of Use](/terms#indemnity) applies.",
@@ -687,7 +687,7 @@ const editorial: Policy = {
   slug: "editorial-policy",
   title: "Editorial Policy",
   kicker: "Standards",
-  summary: "How Pakistan Strategic Forum sources, checks, reviews and labels what it publishes — and how it stays independent.",
+  summary: "How Pakistan Strategic Forum sources, checks, reviews and labels what it publishes, and how it stays independent.",
   effective: EFFECTIVE,
   updated: "2026-11-04",
   inShort: [
@@ -700,7 +700,7 @@ const editorial: Policy = {
     {
       id: "mission",
       title: "What we publish and why",
-      body: ["PSF exists to help readers understand defence, security, geopolitics and national affairs as they affect Pakistan — with evidence, context and clear reasoning. We aim to be accurate before we are fast, and fair to every side of an argument."],
+      body: ["PSF exists to help readers understand defence, security, geopolitics and national affairs as they affect Pakistan, with evidence, context and clear reasoning. We aim to be accurate before we are fast, and fair to every side of an argument."],
     },
     {
       id: "formats",
@@ -727,7 +727,7 @@ const editorial: Policy = {
       body: [
         {
           list: [
-            "We prefer primary sources — official documents, data, direct interviews — and link to them where we can.",
+            "We prefer primary sources, official documents, data, direct interviews, and link to them where we can.",
             "Important facts are confirmed by at least two independent sources, or one authoritative documented source.",
             "Anonymous sources are used only when there is no other way to report something important, when the source has direct knowledge, and when an editor knows who they are. We explain why anonymity was granted.",
             "Images, video and maps are checked for origin and date before use, and edited only for clarity, never to change meaning.",
@@ -778,9 +778,9 @@ const editorial: Policy = {
       body: ["Articles retain their original publication dates and attribution. PDF editions are available where provided. We preserve the published record and identify substantive corrections with dated notes. Image credits are displayed where supplied. To request a credit correction or removal of material you hold rights to, see our [Copyright & Takedown policy](/copyright)."],
     },
     {
-      id: "corrections-reply",
-      title: "Corrections and right of reply",
-      body: ["When we get something wrong we fix it and add a dated note to the article — see our [Corrections policy](/corrections). People and organisations criticised in our reporting are given a fair opportunity to respond before publication wherever possible."],
+      id: "fair-response",
+      title: "Fair response",
+      body: ["People and organisations criticised in our reporting are given a fair opportunity to respond before publication wherever possible."],
     },
   ],
 };
@@ -789,22 +789,22 @@ const editorial: Policy = {
 
 const corrections: Policy = {
   slug: "corrections",
-  title: "Corrections",
+  title: "Report an error",
   kicker: "Standards",
-  summary: "How to tell us about an error, and how we correct it in the open.",
+  summary: "How to tell us about a mistake so an editor can review it.",
   effective: EFFECTIVE,
-  updated: "2026-11-03",
+  updated: "2026-12-12",
   inShort: [
-    "Use “Report an error” on the publication or the correction request form below.",
+    "Use “Report an error” on a publication or the form on this page.",
     "We acknowledge reports within two working days.",
-    "Corrections are shown on the article with a dated note — notes can't be edited or deleted afterwards.",
+    "An editor checks the evidence and tells you the outcome.",
   ],
   sections: [
     {
       id: "report",
       title: "How to report an error",
       body: [
-        "Use **Report an error** on the publication or the form below. Include the item URL, the passage you believe is incorrect and supporting evidence. Requests go to our protected editorial inbox; no account is required. Accepted correction notes appear on the affected publication, without publishing your request or contact details.",
+        "Use **Report an error** on the publication or the form on this page. Include the item URL, the passage you believe is incorrect and supporting evidence. Requests go to our protected editorial inbox; no account is required. We do not publish your request or contact details.",
       ],
     },
     {
@@ -819,29 +819,6 @@ const corrections: Policy = {
           ],
         },
       ],
-    },
-    {
-      id: "types",
-      title: "How changes are shown",
-      body: [
-        {
-          table: {
-            head: ["Type", "When", "How it's shown"],
-            rows: [
-              ["Correction", "A factual error (a wrong name, figure, date or claim)", "Fixed, with a dated “Correction” note in the article's Corrections and updates box"],
-              ["Clarification", "Accurate but potentially misleading wording", "Reworded, with a dated “Clarification” note"],
-              ["Update", "New information after publication", "Added, with a dated “Update” note"],
-              ["Minor fix", "Spelling, grammar, broken links", "Fixed without a note"],
-            ],
-          },
-        },
-        "Notes are permanent: once published they cannot be edited or removed, so the record of what changed stays visible. Published articles may carry a correction note while their original text remains visible.",
-      ],
-    },
-    {
-      id: "removal",
-      title: "Removing content",
-      body: ["We remove published work only in exceptional cases — for example a legal requirement, a serious risk to someone's safety, or fabrication. Every removal is recorded with its reason, and where it is safe and lawful to do so we publish a correction note or statement explaining it."],
     },
   ],
 };

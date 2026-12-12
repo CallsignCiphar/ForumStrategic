@@ -1,30 +1,85 @@
 "use client";
-import {useEffect,useId,useRef,useState} from 'react';
-import Link from 'next/link';
-import {MoreHorizontal} from 'lucide-react';
+/* The prototype's three-dot menu for articles, reports and research. What it offers still comes
+   from the record's own server-side controls, and every change goes through the reviewed dialog. */
+import {useEffect,useRef,useState} from 'react';
+import {useRouter} from 'next/navigation';
+import {Eye,EyeOff,Pencil,RotateCcw,Trash2,UserPlus} from 'lucide-react';
 import {accountApi} from '@/lib/auth-client';
 import type {ManagedPublication,EditorialSubmission} from '@/lib/editorial';
-import type {Family} from '@/lib/submissions';
-import {WorkspaceDialog} from './WorkspaceDialog';
-type ActionLink={label:string;href:string};
-export function ContentRowActions({item,family,admin=false,canFeature=false}:{item:{id:string;title:string;status:string;publishedSlug?:string|null;publishedPostId?:string|null;kind?:'publication'|'submission';slug?:string|null};family:Family;admin?:boolean;canFeature?:boolean}){
- const [open,setOpen]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState(''),[links,setLinks]=useState<ActionLink[]>([]),[copy,setCopy]=useState(''),[publicPath,setPublicPath]=useState<string|null>(null);
- const trigger=useRef<HTMLButtonElement>(null),alert=useRef<HTMLParagraphElement>(null),request=useRef<AbortController|null>(null),generation=useRef(0),menuId=useId();
- const target=(admin?'/admin/':'/portal/')+family+(admin&&item.kind==='publication'?'/published':'')+'/'+item.id;
- useEffect(()=>()=>request.current?.abort(),[]);useEffect(()=>{if(error)alert.current?.focus();},[error]);
- const close=()=>{generation.current++;request.current?.abort();setBusy(false);setOpen(false);};
- async function load(){setOpen(true);setCopy('');setError('');setPublicPath(null);const current=++generation.current;request.current?.abort();request.current=new AbortController();
-  if(!admin){setPublicPath(['published','retracted'].includes(item.status)&&item.publishedSlug?'/'+family+'/'+item.publishedSlug:null);const editable=['draft','revisions_requested','returned_formatting','minor_edits'].includes(item.status),withdrawable=['submitted','desk_review','in_review','revisions_requested','returned_formatting','minor_edits','editor_decision'].includes(item.status);setLinks([{label:'View submission',href:target},...editable?[{label:'Edit draft',href:target+'/edit'}]:[],...!['deleted','removed_ban'].includes(item.status)?[{label:'Duplicate as a draft',href:target+'?action=duplicate'}]:[],...withdrawable?[{label:'Withdraw submission',href:target+'?action=withdraw'}]:[],...item.status==='draft'?[{label:'Delete draft',href:target+'?action=delete'}]:[],...item.publishedPostId&&['published','inactive','pending_reactivation'].includes(item.status)?[{label:'Website availability',href:target+'#publication-availability'}]:[],...item.status==='published'&&item.publishedPostId?[{label:'Request an update',href:'/portal/publications/'+item.publishedPostId+'/updates'}]:[]]);return;}
-  setBusy(true);setLinks([]);
-  try{const data=await accountApi<{publication?:ManagedPublication;submission?:EditorialSubmission}>(item.kind==='publication'?'/admin/publications/'+item.id:'/submissions/'+item.id,'GET',undefined,request.current.signal);if(current!==generation.current)return;
-   const record=data.publication||data.submission!;const slug=data.publication?.slug||data.submission?.published?.slug;setPublicPath(['published','retracted'].includes(data.publication?.status||data.submission?.status||'')&&slug?'/'+family+'/'+slug:null);const actions:ActionLink[]=[{label:item.kind==='publication'?'Manage publication':'View / review',href:target}];
-   if(record.canEdit)actions.push({label:item.kind==='publication'?'Edit publication':'Edit manuscript',href:target+'/edit'});
-   for(const action of record.actions||[])if(!('disabledReason' in action&&action.disabledReason))actions.push({label:action.label,href:target+'?action='+encodeURIComponent(action.action)});
-   if(data.publication?.availability&&(data.publication.availability.canDeactivate||data.publication.availability.canReactivate||data.publication.availability.requestedAt))actions.push({label:'Website availability',href:target+'#publication-availability'});
-   if(record.deletion?.canDelete)actions.push({label:'Delete content',href:target+'?action=delete'});if(record.deletion?.canHardDelete)actions.push({label:'Delete permanently',href:target+'?action=hard_delete'});if(record.deletion?.canRestore)actions.push({label:'Restore content',href:target+'?action=restore'});
-   if(item.kind==='publication'&&canFeature&&['published','scheduled'].includes(record.status))actions.push({label:'Feature this publication',href:'/admin/featured?post='+item.id});
-   actions.push({label:'Version history',href:target+'#content-history'});setLinks(actions);
-  }catch(e){if(current===generation.current&&!request.current?.signal.aborted)setError((e as Error).message);}finally{if(current===generation.current)setBusy(false);}
+import type {Family,Submission} from '@/lib/submissions';
+import type {PublicationAvailability} from '../../../../shared/publication-availability';
+import {RowMenu,type RowMenuItem} from '@/components/proto/RowMenu';
+import {toast} from '@/components/proto/toast';
+import {AvailabilityConfirmation} from './ContentAvailability';
+import {RecoveryConfirmation,type ContentRecoveryState} from './ContentRecovery';
+import {PermanentConfirmation} from './ContentPermanentDeletion';
+import {SubmissionActions} from './SubmissionActions';
+
+type Item={id:string;title:string;status:string;publishedSlug?:string|null;publishedPostId?:string|null;kind?:'publication'|'submission';slug?:string|null};
+type Dialog=
+ |{type:'availability';action:'deactivate'|'reactivate'|'decline_reactivation';path:string;state:PublicationAvailability;title:string}
+ |{type:'recovery';action:'delete'|'restore';state:ContentRecoveryState}
+ |{type:'purge';state:ContentRecoveryState}
+ |{type:'draft';submission:Submission};
+const noun:Record<Family,string>={articles:'article',reports:'report',research:'paper'};
+const EDITABLE=['draft','revisions_requested','returned_formatting','minor_edits'];
+
+export function ContentRowActions({item,family,admin=false,canFeature=false,canAssign=false}:{item:Item;family:Family;admin?:boolean;canFeature?:boolean;canAssign?:boolean}){
+ const router=useRouter(),[items,setItems]=useState<RowMenuItem[]|null>(null),[dialog,setDialog]=useState<{value:Dialog;trigger:HTMLElement}|null>(null);
+ const request=useRef<AbortController|null>(null);
+ const target=(admin?'/admin/':'/portal/')+family+(admin&&item.kind==='publication'?'/published':'')+'/'+item.id,thing=noun[family];
+ useEffect(()=>()=>request.current?.abort(),[]);
+ useEffect(()=>{setItems(null);},[item.status,item.title]);
+ const close=()=>setDialog(null);
+ const done=(message:string)=>{setDialog(null);setItems(null);toast(message);router.refresh();};
+ const ask=(value:Dialog)=>(trigger:HTMLButtonElement)=>setDialog({value,trigger});
+ const publicLink=(path:string):RowMenuItem=>({label:'Copy public link',run:()=>{navigator.clipboard.writeText(window.location.origin+path).then(()=>toast('Link copied'),()=>toast('Copy is blocked. Open View to copy the address.'));}});
+ const availability=(path:string,state:PublicationAvailability,owner:boolean):RowMenuItem[]=>[
+  ...state.canDeactivate?[{label:'Deactivate',icon:EyeOff,run:ask({type:'availability',action:'deactivate',path,state,title:'Deactivate this '+thing})}]:[],
+  ...state.canReactivate&&!owner?[{label:state.requestedAt?'Approve reactivation':'Reactivate',icon:RotateCcw,run:ask({type:'availability',action:'reactivate',path,state,title:'Reactivate this '+thing})}]:[],
+  ...state.canRequestReactivation&&owner?[{label:'Reactivate (sends for approval)',icon:RotateCcw,run:ask({type:'availability',action:'reactivate',path,state,title:'Reactivate this '+thing})}]:[],
+  ...state.canDecline&&!owner?[{label:'Decline reactivation',icon:EyeOff,run:ask({type:'availability',action:'decline_reactivation',path,state,title:'Decline this request'})}]:[],
+ ];
+ async function load(){
+  request.current?.abort();const controller=new AbortController();request.current=controller;setItems(null);
+  try{
+   if(admin){
+    const data=await accountApi<{publication?:ManagedPublication;submission?:EditorialSubmission}>(item.kind==='publication'?'/admin/publications/'+item.id:'/submissions/'+item.id,'GET',undefined,controller.signal);
+    const record=data.publication||data.submission!,slug=data.publication?.slug||data.submission?.published?.slug,status=data.publication?.status||data.submission?.status||'',deletion=record.deletion;
+    const live=['published','retracted'].includes(status)&&slug?'/'+family+'/'+slug:null,gone=!!deletion?.deletedAt;
+    setItems([
+     {label:'View',icon:Eye,href:target},
+     ...record.canEdit&&!gone?[{label:'Edit',icon:Pencil,href:target+'/edit'}]:[],
+     ...canAssign&&item.kind==='submission'&&!gone?[{label:'Assign reviewers',icon:UserPlus,href:target+'?tab=reviewers'}]:[],
+     ...item.kind==='publication'&&canFeature&&['published','scheduled'].includes(status)?[{label:'Feature on a page',href:'/admin/featured?post='+item.id}]:[],
+     ...live?[publicLink(live)]:[],
+     ...data.publication?.availability&&!gone?availability('/admin/publications/'+item.id+'/availability',data.publication.availability,false):[],
+     ...deletion?.canRestore?[{label:'Restore',icon:RotateCcw,run:ask({type:'recovery',action:'restore',state:deletion})}]:[],
+     ...deletion?.canDelete?[{label:'Delete',icon:Trash2,danger:true,run:ask({type:'recovery',action:'delete',state:deletion})}]:[],
+     ...deletion?.canHardDelete?[{label:'Delete permanently',icon:Trash2,danger:true,run:ask({type:'purge',state:deletion})}]:[],
+    ]);
+   }else{
+    const live=['published','retracted'].includes(item.status)&&item.publishedSlug?'/'+family+'/'+item.publishedSlug:null;
+    const view:RowMenuItem[]=item.status==='deleted'?[{label:'Deleted work is kept in our records. An authorised editor can restore it.',note:true}]:[{label:'View',icon:Eye,href:live||target},...EDITABLE.includes(item.status)?[{label:'Edit',icon:Pencil,href:target+'/edit'}]:[]];
+    const extra:RowMenuItem[]=[];
+    if(item.publishedPostId&&['published','inactive','pending_reactivation'].includes(item.status)){
+     const path='/me/publications/'+item.publishedPostId+'/availability';
+     extra.push(...availability(path,await accountApi<PublicationAvailability>(path,'GET',undefined,controller.signal),true));
+    }
+    if(item.status==='draft'){
+     const {submission}=await accountApi<{submission:Submission}>('/submissions/'+item.id,'GET',undefined,controller.signal);
+     extra.push({label:'Delete',icon:Trash2,danger:true,run:ask({type:'draft',submission})});
+    }
+    setItems([...view,...extra]);
+   }
+  }catch(e){if(!controller.signal.aborted)setItems([{label:'View',icon:Eye,href:target},{label:(e as Error).message,note:true}]);}
  }
- return <><button ref={trigger} className="workspace-user-trigger" aria-label={'Actions for '+item.title} aria-haspopup="dialog" aria-controls={menuId} onClick={()=>void load()}><MoreHorizontal size={20}/></button>{open&&<WorkspaceDialog title="Content actions" trigger={trigger.current} onClose={close}><div className="workspace-modal-body" id={menuId}><p className="content-action-title">{item.title}</p>{busy?<p role="status">Checking available actions…</p>:error?<><p ref={alert} tabIndex={-1} role="alert" className="auth-error">{error}</p><button className="btn btn-outline" onClick={()=>void load()}>Try again</button></>:<ul className="content-action-links" role="list">{links.map(a=><li key={a.label}><Link href={a.href} onClick={close}>{a.label}</Link></li>)}{publicPath&&<><li><Link href={publicPath} target="_blank" onClick={close}>View on site ↗</Link></li><li><button onClick={async()=>{try{await navigator.clipboard.writeText(new URL(publicPath,location.origin).href);setCopy('Public link copied.');}catch{setCopy('Copy is unavailable. Use View on site to select the public address.');}}}>Copy public link</button></li></>}</ul>}{copy&&<p role="status">{copy}</p>}</div><footer className="workspace-modal-actions"><button data-dialog-cancel className="btn btn-outline" onClick={close}>Close actions</button></footer></WorkspaceDialog>}</>;
+ const open=dialog?.value;
+ return <>
+  <RowMenu title={item.title} onOpen={()=>void load()} items={items??[{label:'View',icon:Eye,href:target},{label:'Checking actions…',note:true}]}/>
+  {open?.type==='availability'&&<AvailabilityConfirmation cta={open.action==='deactivate'?'Deactivate':open.action==='decline_reactivation'?'Decline request':admin?'Reactivate':'Send for approval'} action={open.action} title={open.title} path={open.path} recordLabel={thing} state={open.state} owner={!admin} trigger={dialog!.trigger} onClose={close} onSaved={()=>done(open.action==='deactivate'?thing[0].toUpperCase()+thing.slice(1)+' deactivated':open.action==='decline_reactivation'?'Reactivation declined':admin?thing[0].toUpperCase()+thing.slice(1)+' reactivated':thing[0].toUpperCase()+thing.slice(1)+' sent for approval')}/>}
+  {open?.type==='recovery'&&<RecoveryConfirmation noun={thing} id={item.id} state={open.state} action={open.action} trigger={dialog!.trigger} onClose={close} onReload={()=>done('Record reloaded. Review it before trying again.')} onSaved={()=>done(open.action==='delete'?thing[0].toUpperCase()+thing.slice(1)+' deleted. You can find it under Deleted.':thing[0].toUpperCase()+thing.slice(1)+' restored')}/>}
+  {open?.type==='purge'&&<PermanentConfirmation id={item.id} kind={open.state.kind} family={family} title={item.title} version={open.state.version} trigger={dialog!.trigger} onClose={close} onSaved={()=>done(thing[0].toUpperCase()+thing.slice(1)+' permanently deleted')}/>}
+  {open?.type==='draft'&&<SubmissionActions item={open.submission} family={family} initialAction="delete" canDuplicate={false} dialogOnly={{onClose:close,onDone:done}}/>}
+ </>;
 }

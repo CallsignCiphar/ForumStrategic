@@ -1,4 +1,4 @@
-import { and, desc, eq, ilike, isNull, or, sql } from 'drizzle-orm';
+import { and, desc, eq, ilike, isNull, or, sql, inArray } from 'drizzle-orm';
 import { z } from 'zod';
 import { db, schema } from '@/db/client';
 import {isSuperAdmin} from './publication-authors';
@@ -11,6 +11,8 @@ import { checkLegalAcceptance, LegalVersions } from './legal-versions';
 import { consumeReauthentication } from './reauthentication';
 import type { AuthUser } from './session';
 import { galleryCategoryChoices } from './gallery-category-controls';
+import { readConfig } from './platform-config';
+import { deskCredit } from './gallery-upload';
 import {
   GalleryDeclarations, GalleryMetadata, GalleryQueueQuery, galleryCategory,
   galleryQuota, galleryVersion, galleryVisible, invalidateGallery, lockGalleryPhoto,
@@ -23,7 +25,7 @@ const Version = z.number().int().positive();
 export const GalleryEdit = GalleryMetadata.extend({ version: Version }).strict();
 export const GalleryAction = z.object({
   action: z.enum(['submit', 'withdraw', 'reopen', 'approve', 'request_changes', 'reject',
-    'unpublish', 'deactivate', 'reactivate', 'delete', 'restore', 'hard_delete', 'feature', 'downloads']),
+    'unpublish', 'deactivate', 'reactivate', 'delete', 'restore', 'hard_delete', 'feature', 'downloads', 'edit_credit']),
   version: Version,
   note: z.string().trim().max(2000).default(''),
   declarations: GalleryDeclarations.optional(),
@@ -31,6 +33,7 @@ export const GalleryAction = z.object({
   confirmation: z.literal('DELETE').optional(),
   featured: z.boolean().optional(),
   allowDownload: z.boolean().optional(),
+  credit: z.string().max(200).optional(),
   reasonCode:z.enum(['not_own_work','sensitive_content','quality','duplicate','out_of_scope','other']).optional(),
 }).strict().superRefine((data,context)=>{if(data.action==='submit'&&!data.legalVersions)context.addIssue({code:'custom',path:['legalVersions'],message:'Review and accept the current Contributor Agreement before submitting.'});});
 type Action = z.infer<typeof GalleryAction>;
@@ -91,16 +94,22 @@ export async function listGallery(actor: AuthUser, params: URLSearchParams, admi
       createdAt: g.createdAt, publishedAt: g.publishedAt, deletedAt: g.deletedAt,
       lastError: g.lastError, featuredHome: g.featuredHome, categoryId: g.categoryId,
       ownerName: schema.users.name,
-      ...(admin ? {assignedTo: sql<string | null>`(select case when r.action='assign' then u.name end
+      ...(admin ? {ownerId: g.ownerId, width: g.width, height: g.height, originalBytes: g.originalBytes, submittedAt: g.submittedAt, assignedTo: sql<string | null>`(select case when r.action='assign' then u.name end
         from gallery_reviews r left join users u on u.id=r.actor_id
         where r.photo_id=${g.id} and r.action in ('assign','submit','reopen','restore','reactivate')
-        order by r.version desc limit 1)`} : {}) }).from(g).innerJoin(schema.users, eq(schema.users.id, g.ownerId))
+        order by r.version desc limit 1)`} : {lastNote: g.lastNote}) }).from(g).innerJoin(schema.users, eq(schema.users.id, g.ownerId))
       .where(where).orderBy(input.sort==='oldest'?g.createdAt:desc(g.createdAt),desc(g.id)).limit(24).offset((page - 1) * 24);
     const queueStatus=sql<string>`case when ${g.status}='published' and not ${g.active} then 'inactive' else ${g.status} end`;
     const counts=await tx.select({status:queueStatus,count:sql<number>`count(*)::int`}).from(g).where(and(admin?undefined:eq(g.ownerId,current.id),isSuperAdmin(current)?undefined:sql`${g.status}<>'removed_ban'`,isNull(g.deletedAt))).groupBy(queueStatus);
     const [{views30d}]=await tx.select({views30d:sql<number>`coalesce(sum(${schema.galleryStatsDaily.views}),0)::int`}).from(schema.galleryStatsDaily).innerJoin(g,eq(g.id,schema.galleryStatsDaily.photoId)).where(and(admin?undefined:eq(g.ownerId,current.id),sql`${schema.galleryStatsDaily.day}>=(now() at time zone 'Asia/Karachi')::date-29`));
+    // The contributor's own readership totals across photographs still on record.
+    const [totals]=admin?[undefined]:await tx.select({views:sql<number>`coalesce(sum(${g.views}),0)::int`,downloads:sql<number>`coalesce(sum(${g.downloads}),0)::int`}).from(g).where(and(eq(g.ownerId,current.id),isNull(g.deletedAt),sql`${g.status}<>'removed_ban'`));
     const photographers=admin?await tx.selectDistinct({id:schema.users.id,name:schema.users.name}).from(g).innerJoin(schema.users,eq(schema.users.id,g.ownerId)).where(isSuperAdmin(current)?undefined:sql`${g.status}<>'removed_ban'`).orderBy(schema.users.name):[];
-    return { items, total, page, pageCount, counts, views30d, photographers, quota: admin ? null : await galleryQuota(current.id, tx), ...await galleryCategoryChoices(tx) };
+    // Queue summary for the staff page: how long the oldest photograph has waited, and the monthly allowance in force.
+    const [oldest]=admin?await tx.select({at:sql<string|null>`min(coalesce(${g.submittedAt},${g.createdAt}))`}).from(g).where(and(inArray(g.status,['pending_review','pending_reactivation']),isNull(g.deletedAt))):[{at:null}];
+    const [prior]=admin?await tx.select({views:sql<number>`coalesce(sum(${schema.galleryStatsDaily.views}),0)::int`}).from(schema.galleryStatsDaily).where(and(sql`${schema.galleryStatsDaily.day}>=(now() at time zone 'Asia/Karachi')::date-59`,sql`${schema.galleryStatsDaily.day}<(now() at time zone 'Asia/Karachi')::date-29`)):[{views:0}];
+    const monthlyUploadLimit=admin?(await readConfig('gallery',tx)).value.monthlyUploadLimit:undefined;
+    return { ...(admin?{viewsPrevious30d:prior.views,oldestPendingAt:oldest.at?new Date(oldest.at).toISOString():null,monthlyUploadLimit}:{}), items, total, page, pageCount, counts, views30d, ...(totals?{totals}:{}), photographers, quota: admin ? null : await galleryQuota(current.id, tx), ...await galleryCategoryChoices(tx) };
   });
 }
 
@@ -134,13 +143,13 @@ export async function actOnGallery(req: Request, actor: AuthUser, id: string, in
     const permission = !admin ? 'gallery.submit' : input.action === 'hard_delete' ? 'gallery.hard_delete' :
       ['delete', 'restore'].includes(input.action) ? 'gallery.delete' :
       ['approve', 'request_changes', 'reject'].includes(input.action) ? 'gallery.decide' :
-      input.action === 'feature' ? 'featured.manage' : input.action === 'unpublish' ? 'gallery.publish' :
+      input.action === 'feature' ? 'featured.manage' : input.action === 'unpublish' ? 'gallery.publish' : input.action === 'edit_credit' ? 'gallery.write_direct' :
       ['deactivate', 'reactivate'].includes(input.action) ? 'gallery.deactivate' : 'gallery.edit_any';
     const { current, photo } = await lockGalleryPhoto(tx, actor, id, { admin, permission, includeDeleted: true });
     galleryVersion(photo, input.version);
     if (photo.deletedAt && !['restore', 'hard_delete'].includes(input.action))
       throw conflict('Restore this photograph before making other changes.');
-    if (!admin && ['approve', 'request_changes', 'reject', 'unpublish', 'hard_delete', 'feature', 'downloads'].includes(input.action))
+    if (!admin && ['approve', 'request_changes', 'reject', 'unpublish', 'hard_delete', 'feature', 'downloads', 'edit_credit'].includes(input.action))
       throw forbidden();
     const now = new Date(), changes: Partial<typeof g.$inferInsert> = {
       version: photo.version + 1, updatedAt: now,
@@ -149,7 +158,7 @@ export async function actOnGallery(req: Request, actor: AuthUser, id: string, in
       if (!states.includes(photo.status)) throw conflict('This action is not available in the current state.');
     };
     const noteRequired = () => {
-      if (input.note.length < 10) throw bad('Explain this decision in at least 10 characters.', 'note');
+      if (input.note.length < 5) throw bad('Explain this decision in at least 5 characters.', 'note');
     };
     switch (input.action) {
       case 'submit': {
@@ -173,7 +182,6 @@ export async function actOnGallery(req: Request, actor: AuthUser, id: string, in
       case 'approve': {
         expect(['pending_review', 'pending_reactivation']); validateGalleryReady(photo);
         if (!current.permissions.has('gallery.publish')) throw forbidden('Publishing permission is also required.');
-        if (photo.ownerId === current.id) throw forbidden('Another editor must approve your own photograph.');
         await galleryCategory(photo.categoryId, tx);
         if (!GalleryDeclarations.safeParse(Object.fromEntries(Object.keys(GalleryDeclarations.shape)
           .map(key => [key, !!photo.declarations[key]]))).success || !photo.declarations.agreementVersion)
@@ -186,7 +194,6 @@ export async function actOnGallery(req: Request, actor: AuthUser, id: string, in
       case 'request_changes':
       case 'reject':
         expect(['pending_review', 'pending_reactivation']); noteRequired();
-        if (photo.ownerId === current.id) throw forbidden('Another editor must decide your own photograph.');
         if(input.action==='reject'&&!input.reasonCode)throw bad('Choose a reason for rejection.','reasonCode');
         changes.status = input.action === 'reject' ? 'rejected' : 'changes_requested';
         changes.decidedAt = now; changes.decidedBy = current.id;
@@ -203,7 +210,6 @@ export async function actOnGallery(req: Request, actor: AuthUser, id: string, in
         if (photo.active) throw conflict('This photograph is already active.');
         expect(['published']);
         if (admin && current.permissions.has('gallery.publish')) {
-          if (photo.ownerId === current.id) throw forbidden('Another editor must reactivate your own photograph. Use your contributor workspace to request review.');
           changes.active = true; changes.deactivatedAt = null; changes.deactivatedBy = null;
         } else {
           changes.status = 'pending_reactivation'; changes.active = false;
@@ -234,6 +240,19 @@ export async function actOnGallery(req: Request, actor: AuthUser, id: string, in
             ownerId: photo.ownerId, files: files.length }, { deleted: true }, tx);
         await tx.delete(g).where(eq(g.id, id));
         return { deleted: true };
+      }
+      case 'edit_credit': {
+        // Owner decision of 10 December 2026: staff holding gallery.write_direct may correct a PSF desk photo's credit after publishing.
+        // The credit is part of the framed image, so the photograph is re-framed and published again by the worker.
+        expect(['published']);
+        if (!current.permissions.has('gallery.write_direct')) throw forbidden('Desk publishing permission is required to change a PSF desk credit.');
+        if (!photo.deskCredit) throw bad('Only a PSF desk photograph has a desk credit. A photographer credit comes from their profile.');
+        const next = deskCredit(input.credit);
+        if (next === photo.deskCredit) throw bad('Enter a different credit.', 'credit');
+        changes.deskCredit = next; changes.status = 'approved'; changes.decidedAt = now; changes.decidedBy = current.id;
+        changes.approvedVersion = photo.version + 1; changes.publishAttempts = 0; changes.nextPublishAt = now; changes.lastError = null;
+        changes.lastNote = 'Credit changed from ' + photo.deskCredit + ' to ' + next + '.';
+        break;
       }
       case 'downloads':
         expect(['draft','pending_review','changes_requested','published','unpublished']);

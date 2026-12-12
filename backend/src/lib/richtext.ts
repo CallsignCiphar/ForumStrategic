@@ -7,7 +7,9 @@ const INLINE = ['text', 'hardBreak', 'footnote'];
 const BLOCK = ['paragraph', 'heading', 'bulletList', 'orderedList', 'blockquote', 'pullQuote', 'callout', 'horizontalRule', 'image', 'gallery', 'embed', 'table'];
 const CHILDREN: Record<string, string[]> = { doc: BLOCK, paragraph: INLINE, heading: INLINE, bulletList: ['listItem'], orderedList: ['listItem'], listItem: ['paragraph', 'bulletList', 'orderedList'], blockquote: ['paragraph'], pullQuote: INLINE, callout: ['paragraph'], gallery: ['image'], table: ['tableRow'], tableRow: ['tableHeader', 'tableCell'], tableHeader: ['paragraph'], tableCell: ['paragraph'] };
 const LEAVES = new Set(['text', 'hardBreak', 'footnote', 'horizontalRule', 'image', 'embed']);
-const MARKS = new Set(['bold', 'italic', 'underline', 'strike', 'code', 'link', 'superscript', 'subscript']);
+const MARKS = new Set(['bold', 'italic', 'underline', 'strike', 'code', 'link', 'superscript', 'subscript', 'highlight']);
+const ALIGNMENTS = ['center', 'right', 'justify'] as const;
+type Alignment = (typeof ALIGNMENTS)[number];
 const fail = (message: string): never => { throw new RichTextError(message); };
 const record = (value: unknown): Record<string, unknown> => value && typeof value === 'object' && !Array.isArray(value) ? value as Record<string, unknown> : fail('Invalid document attributes.');
 const textAttr = (a: Record<string, unknown>, key: string, max: number, fallback = ''): string => a[key] == null ? fallback : typeof a[key] === 'string' && a[key].length <= max ? a[key] : fail('Invalid ' + key + '.');
@@ -30,6 +32,8 @@ export function validateDoc(doc: unknown): RichNode {
     if (type in CHILDREN) out.content = content.map(c => walk(c, depth + 1, type));
     if (type === 'text') { if (typeof n.text !== 'string' || !n.text) fail('Invalid text.'); out.text = n.text as string; }
     if (type === 'heading') { if (![2, 3, 4].includes(Number(a.level))) fail('Headings must be level 2, 3 or 4.'); attrs.level = Number(a.level); }
+    // Alignment is a reading-column choice, so it applies to top-level paragraphs and headings only.
+    if ((type === 'paragraph' || type === 'heading') && a.textAlign != null && a.textAlign !== 'left') { if (!ALIGNMENTS.includes(a.textAlign as Alignment)) fail('Choose left, centre, right or justified text.'); if (parent === 'doc') attrs.textAlign = a.textAlign; }
     if (type === 'orderedList') attrs.start = integer(a.start, 1, 999999, 1);
     if (type === 'doc' && a.references != null) {
       if (!Array.isArray(a.references) || a.references.length > 200) fail('Use no more than 200 references.');
@@ -71,7 +75,8 @@ export function validateDoc(doc: unknown): RichNode {
   return walk(doc, 0);
 }
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const WRAP: Record<string, [string, string]> = { bold: ['<strong>', '</strong>'], italic: ['<em>', '</em>'], underline: ['<u>', '</u>'], strike: ['<s>', '</s>'], code: ['<code>', '</code>'], superscript: ['<sup>', '</sup>'], subscript: ['<sub>', '</sub>'] };
+const WRAP: Record<string, [string, string]> = { bold: ['<strong>', '</strong>'], italic: ['<em>', '</em>'], underline: ['<u>', '</u>'], strike: ['<s>', '</s>'], code: ['<code>', '</code>'], superscript: ['<sup>', '</sup>'], subscript: ['<sub>', '</sub>'], highlight: ['<mark>', '</mark>'] };
+const alignment = (n: RichNode) => ALIGNMENTS.includes(n.attrs?.textAlign as Alignment) ? { align: n.attrs!.textAlign as Alignment } : {};
 export const docText = (n: RichNode): string => n.type === 'text' ? n.text ?? '' : n.type === 'hardBreak' ? '\n' : (n.content ?? []).map(docText).join(['paragraph', 'heading', 'pullQuote'].includes(n.type) ? '' : '\n');
 export const docWordCount = (doc: RichNode | null | undefined) => (doc ? docText(doc).split(/\s+/).filter(Boolean).length : 0);
 export function docToBlocks(doc: RichNode, media: (id: string, version?: number) => Image | null, sources?: EditorReference[]): Block[] {
@@ -92,8 +97,8 @@ export function docToBlocks(doc: RichNode, media: (id: string, version?: number)
   const listItems = (list: RichNode, prefix = ''): { html: string; text: string }[] => (list.content ?? []).flatMap(li => { const paras = (li.content ?? []).filter(c => c.type === 'paragraph').map(p => inline(p.content)); return [...(paras.length ? [{ html: prefix + paras.map(p => p.html).join('<br>'), text: prefix + paras.map(p => p.text).join('\n') }] : []), ...(li.content ?? []).filter(c => ['bulletList', 'orderedList'].includes(c.type)).flatMap(l => listItems(l, prefix + '– '))]; });
   for (const n of doc.content ?? []) {
     switch (n.type) {
-      case 'paragraph': { const p = inline(n.content); if (p.text.trim() || p.html.includes('citation-')) out.push({ type: 'paragraph', ...p }); break; }
-      case 'heading': { const text = docText(n).trim(); if (text) out.push({ type: 'heading', level: Number(n.attrs?.level) as 2 | 3 | 4, text,html:inline(n.content).html }); break; }
+      case 'paragraph': { const p = inline(n.content); if (p.text.trim() || p.html.includes('citation-')) out.push({ type: 'paragraph', ...p, ...alignment(n) }); break; }
+      case 'heading': { const text = docText(n).trim(); if (text) out.push({ type: 'heading', level: Number(n.attrs?.level) as 2 | 3 | 4, text,html:inline(n.content).html, ...alignment(n) }); break; }
       case 'bulletList': case 'orderedList': { const items = listItems(n).filter(i => i.text.trim()); if (items.length) out.push({ type: 'list', ordered: n.type === 'orderedList', items }); break; }
       case 'blockquote': case 'callout': { const paras = (n.content ?? []).map(p => inline(p.content)).filter(p => p.text.trim()), html = paras.map(p => p.html).join('<br><br>'), text = paras.map(p => p.text).join('\n\n'); if (paras.length) out.push(n.type === 'callout' ? { type: 'callout', html, text, title: String(n.attrs?.title || ''), variant: n.attrs?.variant === 'note' ? 'note' : 'info' } : { type: 'quote', html, text }); break; }
       case 'pullQuote': { const p = inline(n.content); if (p.text.trim()) out.push({ type: 'pullquote', ...p, attribution: String(n.attrs?.attribution || '') }); break; }

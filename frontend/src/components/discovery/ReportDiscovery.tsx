@@ -9,6 +9,7 @@ import {contentHref} from "@/lib/site";
 import {formatShortDate} from "@/lib/format";
 import {browseHref, hasBrowseFilters, type loadBrowse} from "@/lib/public-browse";
 import {DiscoveryFilters} from "./DiscoveryFilters";
+import {multiSelect, tagSelect} from "./choices";
 
 export function SourceReportCard({article, variant = "list", category}: {
   article: ArticleSummary; variant?: "hero" | "feature" | "list"; category?: string;
@@ -72,22 +73,23 @@ export function ReportDiscovery({path, catalogue, topics, categories, locked}: {
   path: string; catalogue: Awaited<ReturnType<typeof loadBrowse>>;
   locked: Record<string, string>; topics: Topic[]; categories: TaxonomyCategory[];
 }) {
-  const {data, values, error, errorField} = catalogue;
+  const {data, values, error} = catalogue;
   const active = hasBrowseFilters(values, locked);
   const reports = data.items.flatMap(item => item.kind === "report" ? [item.article] : []);
-  const choices = [
-    ...locked.category ? [] : [{name: "category", label: "Category", options: categories.map(category => ({
+  const selects = [
+    ...locked.category ? [] : [multiSelect("category", "Category", categories.map(category => ({
       value: category.path.split("/category/")[1], label: category.name,
-    }))}],
-    {name: "topic", label: "Topic", options: topics.map(topic => ({value: topic.slug, label: topic.name}))},
-    {name: "year", label: "Year", options: data.facets.years.map(year => ({value: String(year), label: String(year)}))},
-    {name: "country", label: "Country", options: data.facets.countries.map(country => ({value: country.code, label: country.name}))},
+    })), values)],
+    multiSelect("topic", "Topic", topics.map(topic => ({value: topic.slug, label: topic.name})), values),
+    multiSelect("year", "Year", data.facets.years.map(year => ({value: String(year), label: String(year)})), values),
+    multiSelect("country", "Country", data.facets.countries.map(country => ({value: country.code, label: country.name})), values, {searchable: true}),
+    ...tagSelect(values),
   ];
   return <div id="browse-results" className="public-browse" tabIndex={-1}>
     {error && <p className="browse-error mb-4" role="alert">{error} Change the filters below, or <Link href={path}>clear them</Link>.</p>}
-    <DiscoveryFilters path={path} values={values} locked={locked} facets={data.facets} topics={topics} categories={categories}
-      choices={choices} searchLabel="Search reports" researchVisible={false} error={error} errorField={errorField}
-      count={<><strong>{data.total}</strong> {data.total === 1 ? "report" : "reports"}</>} />
+    <DiscoveryFilters search={{placeholder: "Search reports", maxLength: 120}} selects={selects}
+      sorts={[{label: "Latest", params: {}}, {label: "Oldest", params: {sort: "oldest"}}, {label: "Most downloaded", params: {sort: "most-downloaded"}}]}
+      count={error ? undefined : data.total} noun="reports" />
     {!error && (reports.length > 0 ? <>
       <ul role="list" className="mt-6 card-grid report-discovery-results">{reports.map(article =>
         <li key={article.slug}><SourceReportCard article={article} /></li>)}</ul>

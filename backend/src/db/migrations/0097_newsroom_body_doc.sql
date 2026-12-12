@@ -1,0 +1,1 @@
+ALTER TABLE "newsroom_posts" ADD COLUMN "body_doc" jsonb;

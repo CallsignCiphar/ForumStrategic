@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {assertIsolatedPlatformTarget} from './isolated-platform-target.mts';
 import {EditorialFixture,cleanupTestNotifications} from './editorial-fixture.mts';
 import { randomBytes,randomUUID,createHash } from 'node:crypto';
 import fs from 'node:fs/promises';
@@ -6,7 +7,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 const require=createRequire(path.resolve('package.json'));
 const {Pool}=require('pg');const sharp=require('sharp');
-const url=new URL(process.env.DATABASE_URL!);assert.equal(url.hostname,'127.0.0.1');assert.equal(url.port,'5433');assert.equal(url.pathname,'/psf_platform_v1');
+assertIsolatedPlatformTarget(process.env.DATABASE_URL);
 const db=new Pool({connectionString:process.env.DATABASE_URL}),users:string[]=[],roles:string[]=[],media:string[]=[],subs:string[]=[],posts:string[]=[],files:string[]=[];
 const marker='editor-test-'+Date.now(),testIp='127.66.'+Math.floor(Math.random()*250)+'.'+Math.floor(Math.random()*250);let checks=0;
 const resources=new EditorialFixture(db,marker);
@@ -43,16 +44,13 @@ try{
  const submitted=await Promise.all([submit(),submit()]);assert.deepEqual(submitted.map(r=>r.status).sort(),[200,409]);checks++;
  await request('/submissions/'+created.id,409,author.token,'PATCH',{editRevision:current.editRevision,body:'Cannot edit a submitted manuscript.'});
  await request('/submissions/'+created.id+'/actions',403,author.token,'POST',{action:'claim'});
- const staffView=(await request('/submissions/'+created.id,200,staff.token)).submission;assert.ok(staffView.actions.some((a:any)=>a.action==='claim'));assert.ok(!staffView.actions.some((a:any)=>a.action==='publish'));checks+=2;
+ const staffView=(await request('/submissions/'+created.id,200,staff.token)).submission;for(const wanted of ['publish','schedule','request_revisions','reject'])assert.ok(staffView.actions.some((a:any)=>a.action===wanted),wanted);assert.ok(!staffView.actions.some((a:any)=>['claim','recommend','approve','return_to_editor'].includes(a.action)));checks+=5;
+ await request('/submissions/'+created.id+'/actions',403,author.token,'POST',{action:'publish'});checks++;
  await request('/submissions/'+created.id+'/actions',200,staff.token,'POST',{action:'claim'});
  const assignedQueue=await request('/submissions?scope=all&family=articles&editor='+staff.id+'&type=Analysis&q='+encodeURIComponent('Local editorial accepted edit'),200,staff.token);assert.equal(assignedQueue.total,1);assert.equal(assignedQueue.submissions[0].id,created.id);assert.equal(typeof assignedQueue.submissions[0].editorName,'string');checks+=3;
  const unassignedQueue=await request('/submissions?scope=all&family=articles&editor=unassigned&q='+encodeURIComponent('Local editorial accepted edit'),200,staff.token);assert.equal(unassignedQueue.total,0);checks++;
 
- await request('/submissions/'+created.id+'/actions',200,staff.token,'POST',{action:'recommend'});
- const guardedView=(await request('/submissions/'+created.id,200,staff.token)).submission;assert.ok(guardedView.actions.find((a:any)=>a.action==='approve').disabledReason);checks++;
- await request('/submissions/'+created.id+'/actions',403,staff.token,'POST',{action:'approve'});
- await request('/submissions/'+created.id+'/actions',200,final.token,'POST',{action:'approve'});
- const pub=()=>fetch('http://localhost:4000/v1/submissions/'+created.id+'/actions',{method:'POST',headers:{Origin:'http://www.localhost:3001',Authorization:'Bearer '+final.token,'Content-Type':'application/json'},body:JSON.stringify({action:'publish'})});
+ const pub=()=>fetch('http://localhost:4000/v1/submissions/'+created.id+'/actions',{method:'POST',headers:{Origin:'http://www.localhost:3001',Authorization:'Bearer '+staff.token,'Content-Type':'application/json'},body:JSON.stringify({action:'publish'})});
  const published=await Promise.all([pub(),pub()]);assert.deepEqual(published.map(r=>r.status).sort(),[200,409]);checks++;
  const post=(await db.query('select p.* from posts p join submissions s on s.published_post_id=p.id where s.id=$1',[created.id])).rows[0];posts.push(post.id);assert.equal(post.doc.content[0].type,'heading');checks++;
  assert.equal(post.publication.kind,'article');assert.deepEqual(post.publication.takeaways,['A local test finding']);assert.equal(post.publication.references[0].text,'Local test reference');assert.ok(!JSON.stringify(post.publication).includes(author.email));assert.ok(!JSON.stringify(post.publication).includes('Unpublished private affiliation'));assert.ok(!JSON.stringify(post.publication).includes('0000-0002-1825-0097'));checks+=6;
@@ -69,7 +67,18 @@ try{
  assert.deepEqual(restores.map(r=>r.status).sort(),[200,409]);checks++;
  const restored=(await db.query('select publication,live from posts where id=$1',[post.id])).rows[0];assert.deepEqual(restored.publication,{...post.publication,cardImageVersion:1,coverImageVersion:1});assert.deepEqual(restored.live,post.live);checks+=2;
  // Complete plain-text research meets the same submission rules as the rich editor.
- const paper=(await request('/submissions',201,author.token,'POST',await resources.input(author,'Research paper',{title:'Blind review workflow acceptance check',body:'Anonymous evidence and methods. '.repeat(60),coverNote:'Private author identity is never sent to reviewers.'}))).submission;subs.push(paper.id);
+ // Owner decision of 10 December 2026: an admin with the decision permissions keeps full authority over their own article; peer review stays separate.
+ const selfAdmin=await fixture(['articles.submit','articles.view_all','articles.decide','articles.publish','research.submit','research.view_all','research.screen','research.assign','research.final_decide','research.publish']);
+ const own=(await request('/submissions',201,selfAdmin.token,'POST',await resources.input(selfAdmin,'Analysis',{title:'An admin decides their own article'}))).submission;subs.push(own.id);
+ await request('/submissions/'+own.id+'/actions',200,selfAdmin.token,'POST',{action:'submit',declaration:true});
+ const ownView=(await request('/submissions/'+own.id+'?view=staff',200,selfAdmin.token)).submission;for(const wanted of ['publish','schedule','request_revisions','reject'])assert.ok(ownView.actions.some((a:any)=>a.action===wanted),'own item offers '+wanted);checks++;
+ await request('/submissions/'+own.id+'/actions',200,selfAdmin.token,'POST',{action:'publish'});
+ assert.equal((await db.query('select status from submissions where id=$1',[own.id])).rows[0].status,'published');checks++;
+ const ownResearch=(await request('/submissions',201,selfAdmin.token,'POST',await resources.input(selfAdmin,'Research paper',{title:'An admin cannot screen their own paper',body:'Anonymous evidence and methods. '.repeat(60),coverNote:'Own research stays separate.',details:{humanParticipants:false}}))).submission;subs.push(ownResearch.id);
+ await request('/submissions/'+ownResearch.id+'/actions',200,selfAdmin.token,'POST',{action:'submit',declaration:true});
+ await request('/submissions/'+ownResearch.id+'/actions',403,selfAdmin.token,'POST',{action:'claim'});
+ await request('/submissions/'+ownResearch.id+'/actions',403,selfAdmin.token,'POST',{action:'desk_reject',note:'Not allowed on your own paper.'});
+ const paper=(await request('/submissions',201,author.token,'POST',await resources.input(author,'Research paper',{title:'Blind review workflow acceptance check',body:'Anonymous evidence and methods. '.repeat(60),coverNote:'Private author identity is never sent to reviewers.',details:{humanParticipants:false}}))).submission;subs.push(paper.id);
  await request('/submissions/'+paper.id+'/actions',200,author.token,'POST',{action:'submit',declaration:true});
  const blindEditor=await fixture(['research.view_all','research.screen']);
  const hiddenAuthorSearch=await request('/submissions?scope=all&family=research&q='+encodeURIComponent('Private author 1'),200,blindEditor.token);assert.ok(!hiddenAuthorSearch.submissions.some((s:any)=>s.id===paper.id));checks++;

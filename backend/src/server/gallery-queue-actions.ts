@@ -11,7 +11,7 @@ export const GalleryQueueAction = z.discriminatedUnion('action', [
   z.object({action: z.literal('assign'), selection}).strict(),
   z.object({action: z.literal('move_category'), selection, categoryId: z.uuid()}).strict(),
   z.object({action: z.literal('deactivate'), selection}).strict(),
-  z.object({action: z.literal('delete'), selection, note: z.string().trim().min(10, 'Enter a reason of at least 10 characters.').max(2000)}).strict(),
+  z.object({action: z.literal('delete'), selection, note: z.string().trim().min(5, 'Enter a reason of at least 5 characters.').max(2000)}).strict(),
 ]);
 type QueueAction = z.infer<typeof GalleryQueueAction>;
 
@@ -28,7 +28,6 @@ export async function applyGalleryQueueAction(req: Request, actor: AuthUser, inp
       const changes: Partial<typeof schema.galleryPhotos.$inferInsert> = {version: photo.version + 1, updatedAt: now};
       if (input.action === 'assign') {
         if (!['pending_review', 'pending_reactivation'].includes(photo.status)) throw conflict('Only photographs awaiting a decision can be assigned.');
-        if (photo.ownerId === current.id) throw forbidden('Another editor must review your photograph.');
         const [assignment] = await tx.select({actorId: schema.galleryReviews.actorId, action: schema.galleryReviews.action}).from(schema.galleryReviews)
           .where(and(eq(schema.galleryReviews.photoId, row.id), inArray(schema.galleryReviews.action, ['assign', 'submit', 'reopen', 'restore', 'reactivate'])))
           .orderBy(desc(schema.galleryReviews.version)).limit(1);

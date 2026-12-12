@@ -5,7 +5,9 @@ import { Plus, Search, X } from "lucide-react";
 import { useId, useRef, useState } from "react";
 
 /** The supplied expertise picker uses the same canonical topic keys as the signup API. */
-export function SignupExpertise({ topics, selected, onChange, disabled, error }: {
+export function SignupExpertise({ topics, selected, onChange, disabled, error, required = true, hint }: {
+  required?: boolean;
+  hint?: string;
   topics: Topic[];
   selected: string[];
   onChange: (value: string[]) => void;
@@ -36,7 +38,7 @@ export function SignupExpertise({ topics, selected, onChange, disabled, error }:
         setOpen(false);
       }
     }}>
-      <label htmlFor={id}>Areas of expertise<span aria-hidden className="text-danger-700"> *</span></label>
+      <label htmlFor={id}>Areas of expertise{required && <span aria-hidden className="text-danger-700 ml-0.5">*</span>}</label>
       <div className="relative">
         <div className="min-h-12 px-4 py-2 rounded-xl bg-white ring-1 ring-line-strong flex flex-wrap items-center gap-2 focus-within:ring-2 focus-within:ring-brand-400" onClick={() => { input.current?.focus(); setOpen(true); }}>
           {selected.map(key => {
@@ -76,7 +78,7 @@ export function SignupExpertise({ topics, selected, onChange, disabled, error }:
           </ul>
         )}
       </div>
-      <small id={id + "-hint"} aria-live="polite">{error || `Choose 1 to 5 topics or subtopics. ${selected.length} of 5 chosen.`}</small>
+      <small id={id + "-hint"} aria-live="polite">{error || hint || `Choose 1 to 5 topics or subtopics. ${selected.length} of 5 chosen.`}</small>
     </div>
   );
 }

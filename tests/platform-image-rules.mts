@@ -9,7 +9,7 @@ const file=(data:Buffer,name='image.png',type='application/octet-stream')=>new F
 async function png(width:number,height:number){return sharp({create:{width,height,channels:4,background:'#387056'}}).png().toBuffer();}
 assert.ok(process.env.CLAMD_HOST,'Use the local scanner for image acceptance');
 for(const [key,spec] of Object.entries(IMAGE_RULES)){
- const rule:ImageRule=spec,kind=key as ImageKind;yes(isImageKind(key));yes(imageAccept(rule).startsWith('image/'));yes(imageRuleHint(rule).includes('Minimum'));yes(imageRuleHint(rule).includes('up to'));
+ const rule:ImageRule=spec,kind=key as ImageKind;yes(isImageKind(key));yes(imageAccept(rule).startsWith('image/'));yes(imageRuleHint(rule).includes(rule.strict?'Minimum':'Any size is accepted'));yes(imageRuleHint(rule).includes('up to'));
  const width=rule.recommended.width,height=rule.recommended.height||Math.max(200,rule.minimum.height),image=await png(width,height),r=await prepareImage(file(image),kind);
  yes(r.width>=rule.minimum.width);yes(r.height>=rule.minimum.height);eq(r.mime,'image/png');const meta=await sharp(r.bytes).metadata();eq(meta.exif,undefined);eq(meta.icc,undefined);
  await fail(()=>prepareImage(file(Buffer.alloc(rule.maxBytes+1)),kind),400,'or smaller');
@@ -18,8 +18,10 @@ for(const [key,spec] of Object.entries(IMAGE_RULES)){
 function awaitableSvg(){return Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512"><rect width="512" height="512" fill="#04411f"/></svg>');}
 eq(isImageKind('__proto__'),false);eq(isImageKind('constructor'),false);eq(isImageKind('wrong'),false);
 const square=await png(1200,1200);
-await fail(()=>prepareImage(file(square),'card'),400,'3:2');const cropped=await prepareImage(file(square),'card',{crop:{x:0,y:200,width:1200,height:800},focalPoint:{x:0,y:1}});eq([cropped.width,cropped.height],[1200,800]);eq(cropped.edits.focalPoint,{x:0,y:1});
-await fail(()=>prepareImage(file(square),'card',{crop:{x:1000,y:0,width:1200,height:800}}),400,'outside');await fail(()=>prepareImage(file(square),'card',{crop:{x:0,y:0,width:600,height:400}}),400,'Minimum is 900');await fail(async()=>prepareImage(file(await png(800,600)),'card'),400,'Minimum is 900');
+const free=await prepareImage(file(square),'card');eq([free.width,free.height],[1200,1200]);const cropped=await prepareImage(file(square),'card',{crop:{x:0,y:200,width:1200,height:800},focalPoint:{x:0,y:1}});eq([cropped.width,cropped.height],[1200,800]);eq(cropped.edits.focalPoint,{x:0,y:1});
+await fail(()=>prepareImage(file(square),'card',{crop:{x:1000,y:0,width:1200,height:800}}),400,'outside');const small=await prepareImage(file(square),'card',{crop:{x:0,y:0,width:600,height:400}});eq([small.width,small.height],[600,400]);const tiny=await prepareImage(file(await png(800,600)),'card');eq([tiny.width,tiny.height],[800,600]);
+await fail(async()=>prepareImage(file(await png(1000,500)),'share'),400,'Minimum is 1200');await fail(()=>prepareImage(file(square),'share'),400,'1200:630');await fail(async()=>prepareImage(file(await png(300,300)),'favicon'),400,'Minimum is 512');
+await fail(async()=>prepareImage(file(await png(20,20)),'card'),400,'Minimum is 48');
 for(const bad of [{crop:{x:-1,y:0,width:1,height:1}},{rotation:45},{focalPoint:{x:1.1,y:.5}},{crop:{x:0,y:0,width:1.5,height:1}},{crop:{x:0,y:0,width:0,height:1}},{unknown:true}])eq(ImageEditInput.safeParse(bad).success,false);
 for(const raw of ['{','x'.repeat(1001),JSON.stringify({rotation:45}),JSON.stringify({crop:{x:0,y:0,width:1,height:1,extra:true}})]){try{parseImageEdits(raw);assert.fail('Invalid edits accepted');}catch(e){yes(e instanceof HttpError);}}
 eq(parseImageEdits(null),{});eq(parseImageEdits('{"rotation":90}'),{rotation:90});
@@ -28,6 +30,12 @@ const webp=await sharp(square).webp().toBuffer();await fail(()=>prepareImage(fil
 const svg=await prepareImage(file(awaitableSvg(),'logo.svg'),'logo');eq(svg.mime,'image/svg+xml');yes(svg.bytes.toString().includes('<svg'));const icon=await prepareImage(file(awaitableSvg(),'icon.svg'),'topic-icon');eq([icon.width,icon.height,icon.mime],[96,96,'image/png']);
 for(const value of ['<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>','<svg xmlns="http://www.w3.org/2000/svg"><image href="file:///etc/passwd"/></svg>','<!-- prefix --><svg xmlns="http://www.w3.org/2000/svg"><script>bad</script></svg>'])await fail(()=>prepareImage(file(Buffer.from(value)),'logo'));
 await fail(()=>prepareImage(file(awaitableSvg()),'logo',{rotation:90}),400,'geometry');
+// Collaborator logos: any size, optional round or rounded shape, SVG drawn to PNG only when cropped or shaped.
+const wide=await png(600,200);const round=await prepareImage(file(wide,'logo.png'),'collaborator-logo',{crop:{x:200,y:0,width:200,height:200},shape:'circle'});eq(round.mime,'image/png');eq([round.width,round.height],[200,200]);
+const rawRound=await sharp(round.bytes).ensureAlpha().raw().toBuffer();eq(rawRound[3],0);eq(rawRound[(100*200+100)*4+3],255);
+const keepSvg=await prepareImage(file(awaitableSvg(),'logo.svg'),'collaborator-logo');eq(keepSvg.mime,'image/svg+xml');
+const shapedSvg=await prepareImage(file(awaitableSvg(),'logo.svg'),'collaborator-logo',{crop:{x:0,y:0,width:256,height:256},shape:'rounded'});eq(shapedSvg.mime,'image/png');yes(shapedSvg.width>=256);
+await fail(()=>prepareImage(file(wide),'card',{shape:'circle'}),400,'shaped');
 // EXIF orientation and user rotation are both applied before source-pixel cropping.
 const raw=Buffer.alloc(400*200*3);for(let y=0;y<200;y++)for(let x=0;x<400;x++){const n=(y*400+x)*3;raw[n]=x<200?240:0;raw[n+2]=x<200?0:240;}
 const source=sharp(raw,{raw:{width:400,height:200,channels:3}}),oriented=await source.clone().jpeg().withMetadata({orientation:6}).toBuffer();

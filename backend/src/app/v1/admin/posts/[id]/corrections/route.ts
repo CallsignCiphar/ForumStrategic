@@ -16,7 +16,7 @@ export const POST = api<{id:string}>(async(req,{params})=>{
  const saved=await db.transaction(async tx=>{
   const current=await lockRoleManagement(tx,actor,'account.self'),post=await mutablePost(tx,id,current);
   await assertPublicationAccess(tx,current,post,'correct');
-  const input=await body(req,z.object({version:z.number().int().positive(),kind:z.enum(['correction','clarification','update']),text:z.string().trim().min(10).max(1500)}).strict());
+  const input=await body(req,z.object({version:z.number().int().positive(),kind:z.enum(['correction','clarification','update']),text:z.string().trim().min(5).max(1500)}).strict());
   return managePublicationInTransaction(tx,req,current,id,{action:'correct',version:input.version,kind:input.kind,note:input.text});
  });
  bustLive();await revalidateSite(['articles','home','topics','research',`article:${saved.slug}`]);

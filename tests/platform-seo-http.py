@@ -95,7 +95,7 @@ def check(path):
     require(bool(doc.value('og:title')) and doc.value('og:title')!='Pakistan Strategic Forum','page-specific social title')
     require(bool(doc.value('twitter:title')),'page-specific Twitter title')
    if path in ('/latest?page=2','/topics/defence?page=2','/research/papers?page=2','/reports?page=2'):
-    require('— page 2' in doc.title,'distinct pagination title');require('— page 2' in doc.value('og:title'),'distinct social pagination title')
+    require('| page 2' in doc.title,'distinct pagination title');require('| page 2' in doc.value('og:title'),'distinct social pagination title')
    if path in ('/latest?page=2','/topics/defence?page=2','/research/papers?page=2','/reports?page=2'):
     collection=next((node for node in doc.nodes() if node.get('@type')=='CollectionPage'),None)
     require(bool(collection),'collection structured data')

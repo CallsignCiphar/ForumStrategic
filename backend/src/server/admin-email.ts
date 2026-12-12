@@ -16,7 +16,7 @@ import {randomToken,sha256} from './crypto';
 import {deliverQueuedEmail,mailConfigured} from './mail';
 import {templateFields} from './email-templates';
 import type {AuthUser} from './session';
-export const ManagedEmailInput=z.object({revision:z.string().regex(/^[a-f0-9]{64}$/),email:z.string().trim().toLowerCase().email().max(254),reason:z.string().trim().min(20).max(1000),password:z.string().max(128),code:z.string().regex(/^\d{6}$/)}).strict();
+export const ManagedEmailInput=z.object({revision:z.string().regex(/^[a-f0-9]{64}$/),email:z.string().trim().toLowerCase().email().max(254),reason:z.string().trim().min(5).max(1000),password:z.string().max(128),code:z.string().regex(/^\d{6}$/)}).strict();
 /** Email correction is a fresh-authenticated staff operation, never an account self-service grant. */
 export async function changeManagedEmail(req:Request,actor:AuthUser,id:string,input:z.infer<typeof ManagedEmailInput>){
  if(!mailConfigured())throw new HttpError(503,'email_unavailable','Configure transactional email before changing an account address.');

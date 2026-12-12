@@ -1,29 +1,17 @@
 'use client';
 import {useEffect,useRef,useState} from 'react';
-import {useRouter} from 'next/navigation';
 import type {Topic} from '@psf/contracts';
 import {STATUS_LABEL} from '@/lib/workspace';
 import {accountApi,AccountError} from '@/lib/auth-client';
-import {useTableSelection} from './TableSelection';
 import {WorkspaceDialog} from './WorkspaceDialog';
 import {SettingsLeaveGuard} from './SettingsLeaveGuard';
 import {useMediaDiscard} from './MediaDiscardPrompt';
 import './content-bulk.css';
-type Action='unpublish'|'deactivate'|'delete'|'move'|'tag'|'assign_editor';
-type Item={kind:'publication'|'submission';id:string;version:number};
+export type BulkAction='unpublish'|'deactivate'|'delete'|'move'|'tag'|'assign_editor';
+export type BulkItem={kind:'publication'|'submission';id:string;version:number};
 type Preview={revision:string;records:{kind:string;id:string;title:string;status:string}[];topics:Topic[];editors:{id:string;name:string;self:boolean}[]};
-const labels:Record<Action,string>={unpublish:'Unpublish selected',deactivate:'Deactivate selected',delete:'Delete selected',move:'Move to topic',tag:'Add tag',assign_editor:'Assign editor'};
-export function ContentBulkActions({family,records,permissions}:{family:'articles'|'reports';records:(Item&{status:string})[];permissions:string[]}){
- const selection=useTableSelection(),router=useRouter(),[opened,setOpened]=useState<{action:Action;items:Item[]}|null>(null),[notice,setNotice]=useState(''),trigger=useRef<HTMLElement|null>(null),feedback=useRef<HTMLParagraphElement>(null);
- useEffect(()=>{if(notice){const id=requestAnimationFrame(()=>feedback.current?.focus());return()=>cancelAnimationFrame(id);}},[notice]);
- const actions=(['assign_editor','unpublish','deactivate','delete','move','tag'] as const).filter(action=>permissions.includes(family+'.'+(action==='delete'?'delete':action==='unpublish'?'publish':action==='deactivate'?'deactivate':action==='assign_editor'?'decide':'edit_any')));
- if(!selection||!actions.length)return null;
- const items=records.filter(r=>selection.selected.has(r.kind+':'+r.id));
- if(!items.length&&!notice)return null;
- const assignable=items.every(item=>item.kind==='submission'&&['submitted','desk_review','in_review','editor_decision'].includes(item.status));
- return <><div className="content-bulk-actions"><div className="btn-row">{actions.map(action=><button key={action} className="btn btn-outline" disabled={!items.length||action==='assign_editor'&&!assignable} onClick={e=>{trigger.current=e.currentTarget;setNotice('');setOpened({action,items:items.map(({kind,id,version})=>({kind,id,version}))});}}>{labels[action]}</button>)}</div>{notice&&<p ref={feedback} tabIndex={-1} role="status">{notice}</p>}</div>{opened&&<BulkDialog family={family} {...opened} trigger={trigger.current} onClose={()=>setOpened(null)} onSaved={count=>{const action=opened.action;setOpened(null);selection.clear();setNotice(`${count} ${count===1?'record':'records'} ${action==='delete'?'moved to Deleted with 30-day recovery':action==='unpublish'?'unpublished':action==='deactivate'?'deactivated':action==='assign_editor'?'assigned to the selected editor':action==='move'?'saved with the selected topic':'saved with the added tag'}.${action==='move'||action==='tag'?' Public copies stay unchanged until each change is reviewed and published.':''}`);router.refresh();}}/>}</>;
-}
-function BulkDialog({family,action,items,trigger,onClose,onSaved}:{family:'articles'|'reports';action:Action;items:Item[];trigger:HTMLElement|null;onClose:()=>void;onSaved:(count:number)=>void}){
+const labels:Record<BulkAction,string>={unpublish:'Unpublish selected',deactivate:'Deactivate selected',delete:'Delete selected',move:'Move to topic',tag:'Add tag',assign_editor:'Assign editor'};
+export function ContentBulkDialog({family,action,items,trigger,onClose,onSaved}:{family:'articles'|'reports'|'editorial';action:BulkAction;items:BulkItem[];trigger:HTMLElement|null;onClose:()=>void;onSaved:(count:number)=>void}){
  const [data,setData]=useState<Preview|null>(null),[loading,setLoading]=useState(true),[busy,setBusy]=useState(false),[error,setError]=useState(''),[stale,setStale]=useState(false),[uncertain,setUncertain]=useState(false),[dirty,setDirty]=useState(false),[confirmed,setConfirmed]=useState(false),[reason,setReason]=useState(''),[topic,setTopic]=useState(''),[subtopic,setSubtopic]=useState(''),[tag,setTag]=useState(''),[editorId,setEditorId]=useState('');
  const pending=useRef<Record<string,unknown>|null>(null),alert=useRef<HTMLParagraphElement>(null),summary=useRef<HTMLParagraphElement>(null),loaded=useRef(false),leave=useMediaDiscard(dirty||confirmed||uncertain,busy,{title:'Discard this bulk-action draft?',description:'Your table selection is retained. The unsaved reason and changes will be discarded. If a response was interrupted, check the same action before starting another.'});
  async function load(signal?:AbortSignal){setLoading(true);setError('');try{const next=await accountApi<Preview>('/admin/content/bulk/preview','POST',{family,action,items},signal);setData(next);setStale(false);setConfirmed(false);pending.current=null;if(loaded.current)requestAnimationFrame(()=>summary.current?.focus());loaded.current=true;}catch(e){if(!signal?.aborted)setError((e as Error).message);}finally{if(!signal?.aborted)setLoading(false);}}
@@ -36,7 +24,7 @@ function BulkDialog({family,action,items,trigger,onClose,onSaved}:{family:'artic
  {action==='move'&&<><label>Topic<select required disabled={locked} value={topic} onChange={e=>{setTopic(e.target.value);setSubtopic('');change();}}><option value="">Choose a topic</option>{data.topics.map(t=><option key={t.slug} value={t.slug}>{t.name}</option>)}</select></label><label>Subtopic<select disabled={locked||!topic} value={subtopic} onChange={e=>{setSubtopic(e.target.value);change();}}><option value="">No subtopic</option>{data.topics.find(t=>t.slug===topic)?.subtopics.map(s=><option key={s.slug} value={s.slug}>{s.name}</option>)}</select></label></>}
  {action==='tag'&&<label>Tag<input required maxLength={40} disabled={locked} value={tag} onChange={e=>{setTag(e.target.value);change();}}/><small>Existing tags are retained. The tag is not added again if already present.</small></label>}
  {action==='assign_editor'&&<label>Handling editor<select required disabled={locked||!data.editors.length} value={editorId} onChange={e=>{setEditorId(e.target.value);change();}}><option value="">Choose an editor</option>{data.editors.map(editor=><option key={editor.id} value={editor.id}>{editor.name}{editor.self?' (you)':''}</option>)}</select>{!data.editors.length&&<small>No eligible editor can handle every selected manuscript.</small>}</label>}
- <label>Reason<textarea required minLength={10} maxLength={1000} disabled={locked} value={reason} onChange={e=>{setReason(e.target.value);change();}}/><small>{action==='assign_editor'?'Recorded in the staff audit log.':'Recorded in editorial history and included in author notifications where applicable.'}</small></label>
+ <label>Reason<textarea required minLength={5} maxLength={1000} disabled={locked} value={reason} onChange={e=>{setReason(e.target.value);change();}}/><small>{action==='assign_editor'?'Recorded in the staff audit log.':'Recorded in editorial history and included in author notifications where applicable.'}</small></label>
  <label className="auth-check"><input type="checkbox" checked={confirmed} disabled={locked} onChange={e=>setConfirmed(e.target.checked)}/>I have reviewed every selected record and the changes above.</label>
  {stale&&<p role="status">No changes were applied. Close this review, refresh the list and select the current records. Your entered reason remains here to copy.</p>}{uncertain&&<p role="status">The response was interrupted. Check the same action; it cannot be applied twice.</p>}</>}
  </div><footer className="workspace-modal-actions"><div className="btn-row"><button type="button" className="btn btn-outline" data-dialog-cancel disabled={busy} onClick={()=>leave.attempt(onClose)}>Cancel</button><button className={action==='delete'||action==='unpublish'?'btn btn-danger':'btn btn-primary'} disabled={loading||busy||!data||stale||!confirmed||action==='assign_editor'&&!editorId}>{busy?'Applying…':uncertain?'Check action':labels[action]}</button></div></footer></form></WorkspaceDialog>{leave.prompt}</>;

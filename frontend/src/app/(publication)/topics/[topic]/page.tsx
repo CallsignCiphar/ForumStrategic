@@ -15,7 +15,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   if (!t) return {};
   const query=await searchParams,page = pageParam(query.page);
   return listingMetadata(topicHref(t.slug),query,{
-    title: page > 1 ? `${t.name} — page ${page}` : t.seoTitle||t.name,
+    title: page > 1 ? `${t.name} | page ${page}` : t.seoTitle||t.name,
     description: t.seoDescription||t.description,
     alternates: { canonical: page > 1 ? `${topicHref(t.slug)}?page=${page}` : topicHref(t.slug) },
     openGraph: { title: `${t.name} | Pakistan Strategic Forum`, description: t.description },

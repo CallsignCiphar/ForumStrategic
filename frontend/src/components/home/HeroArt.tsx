@@ -33,3 +33,18 @@ export function HeroArt() {
     </div>
   );
 }
+
+type HeroImage={url:string;width:number;height:number};
+/** The CMS hero: one picture for phones and one for larger screens, either of which stands in for the other when missing. A scrim keeps the headline readable on any picture. */
+export function HeroPicture({desktop, mobile}: {desktop: HeroImage | null; mobile: HeroImage | null}) {
+  const large = desktop || mobile!, small = mobile || desktop!;
+  return (
+    <div aria-hidden className="absolute inset-0 overflow-hidden">
+      <picture>
+        <source media="(max-width: 639px)" srcSet={small.url} width={small.width} height={small.height} />
+        <img src={large.url} width={large.width} height={large.height} alt="" fetchPriority="high" decoding="async" className="absolute inset-0 size-full object-cover" />
+      </picture>
+      <div className="absolute inset-0 bg-gradient-to-t from-brand-900/90 via-brand-900/55 to-brand-900/25" />
+    </div>
+  );
+}

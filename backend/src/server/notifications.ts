@@ -64,7 +64,8 @@ export async function notifyStaff(tx:Tx,permission:Permission,input:Omit<Notice,
 export async function notificationList(u:AuthUser,params:URLSearchParams,executor:Pick<typeof db,"select">=db){
  assertWorkspaceAccess(u);
  const category=params.get("category")||"all",unread=params.get("state")==="unread";if(category!=="all"&&!NOTIFICATION_CATEGORIES.includes(category as Category))throw bad("Choose a valid notification category.");
- const n=schema.notifications,visible=visibleNotifications(u),where=and(visible,...(category!=="all"?[eq(n.category,category)]:[]),...(unread?[isNull(n.readAt)]:[]));
+ // Someone in the contributor portal sees contributor notices only; staff notices stay in the admin panel.
+ const n=schema.notifications,surface=params.get("surface"),visible=and(visibleNotifications(u),surface==="portal"?sql`${n.href} like '/portal%'`:undefined),where=and(visible,...(category!=="all"?[eq(n.category,category)]:[]),...(unread?[isNull(n.readAt)]:[]));
  const [{total}]=await executor.select({total:sql<number>`count(*)::int`}).from(n).where(where);
  const [{unreadCount}]=await executor.select({unreadCount:sql<number>`count(*)::int`}).from(n).where(and(visible,isNull(n.readAt)));
  const pageSize=params.get("compact")==="true"?5:25,pageCount=Math.max(1,Math.ceil(total/pageSize)),page=Math.min(pageCount,Math.max(1,Number(params.get("page"))||1));
@@ -106,7 +107,7 @@ export async function resolveNotificationEmail(userId:string,ids:string[],tx:Rea
   const summary=await readSummaryMessage(tx,u.id,month);if(!summary)return null;
   return {to:u.email,...await renderEmailTemplate('monthly_reads_summary',summary.title,summary.body+'\n\n'+site()+'/portal\n\nManage optional emails: '+site()+'/portal/notifications/preferences',{},tx)};
  }
- const current={to:u.email,subject:rows.length===1?rows[0].title:`PSF daily digest · ${rows.length} updates`,body:rows.length===1?noticeText(rows[0]):rows.slice(0,100).map(n=>`${n.title}\n${n.body.slice(0,600)}${n.body.length>600?"…":""}\n${site()}${n.href}`).join("\n\n— — —\n\n")+`\n\n${rows.length>100?`${rows.length-100} further updates are in Notifications.\n`:""}View all updates: ${site()}/admin/notifications\nManage optional emails: ${site()}/admin/notifications/preferences`};
+ const current={to:u.email,subject:rows.length===1?rows[0].title:`PSF daily digest · ${rows.length} updates`,body:rows.length===1?noticeText(rows[0]):rows.slice(0,100).map(n=>`${n.title}\n${n.body.slice(0,600)}${n.body.length>600?"…":""}\n${site()}${n.href}`).join("\n\n* * *\n\n")+`\n\n${rows.length>100?`${rows.length-100} further updates are in Notifications.\n`:""}View all updates: ${site()}/admin/notifications\nManage optional emails: ${site()}/admin/notifications/preferences`};
  const key=rows.length===1?rows[0].templateKey:'admin_digest',variables=rows.length===1?rows[0].templateVariables:{date:new Date().toLocaleDateString('en-GB',{timeZone:'Asia/Karachi'}),n:String(rows.length),actionUrl:site()+'/admin/notifications'};
  return {...current,...await renderEmailTemplate(key,current.subject,current.body,variables,tx)};
 }
@@ -134,7 +135,7 @@ export async function queueEditorialReminders(now=new Date()){
   const featured=await tx.select().from(schema.featuredPlacements).where(and(eq(schema.featuredPlacements.state,"holding"),isNull(schema.featuredPlacements.endedAt)));
   for(const f of featured){await notifyStaff(tx,"featured.manage",{kind:"featured_attention",category:"featured",title:"Featured placement needs attention",body:`The ${f.slotKey} placement is holding an expired item. Replace it or set a new end date.`,href:"/admin/featured",dedupeKey:`featured:${f.id}:${day}`,email:false});queued++;}
   const statuses=await tx.select().from(schema.globeStatusEntries).where(and(isNull(schema.globeStatusEntries.endedAt),lte(schema.globeStatusEntries.reviewBy,now)));
-  for(const s of statuses){await notifyStaff(tx,"globe.manage",{kind:"globe_attention",category:"globe",title:"Review the Global Watch status layer",body:`The status entry for ${s.countryId}${s.regionName?" — "+s.regionName:""} has passed its review date. Check its sources and update or end it.`,href:"/admin/global-watch",dedupeKey:`globe:${s.id}:${day}`,email:false});queued++;}
+  for(const s of statuses){await notifyStaff(tx,"globe.manage",{kind:"globe_attention",category:"globe",title:"Review the Global Watch status layer",body:`The status entry for ${s.countryId}${s.regionName?" | "+s.regionName:""} has passed its review date. Check its sources and update or end it.`,href:"/admin/global-watch",dedupeKey:`globe:${s.id}:${day}`,email:false});queued++;}
  });return {checked:queued};
 }
 

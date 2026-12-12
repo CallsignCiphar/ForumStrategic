@@ -22,7 +22,7 @@ export function Byline({ a, onDark, avatar = false }: { a: Article; onDark?: boo
       {avatar && <Avatar initials={au.initials} size={26} className={onDark ? "bg-white/15 text-white" : undefined} />}
       <span className={clsx("font-medium", onDark ? "text-white" : "text-ink-700")}>{au.name}</span>
       <span aria-hidden>·</span><span>{formatShortDate(a.publishedAt)}</span>
-      <span aria-hidden>·</span><span className="inline-flex items-center gap-1"><Clock className="size-3.5" aria-hidden />{a.readingMinutes} min</span>
+      {a.readingMinutes>0&&<><span aria-hidden>·</span><span className="inline-flex items-center gap-1"><Clock className="size-3.5" aria-hidden />{a.readingMinutes} min</span></>}
     </div>
   );
 }
@@ -81,7 +81,7 @@ export function ArticleRow({ a, index, className, headingLevel:Heading="h4", wit
       <div className="min-w-0">
         <Label label={(a.publicationLabel||a.format)} />
         <Heading className="mt-1 font-semibold text-[15px] sm:text-base leading-snug text-ink-900 group-hover:text-brand-700 line-clamp-3">{a.title}</Heading>
-        <p className="mt-1 text-[13px] text-ink-500">{authorName(a)}{withDate&&<> · <time dateTime={a.publishedAt}>{formatShortDate(a.publishedAt)}</time></>} · {a.readingMinutes} min</p>
+        <p className="mt-1 text-[13px] text-ink-500">{authorName(a)}{withDate&&<> · <time dateTime={a.publishedAt}>{formatShortDate(a.publishedAt)}</time></>}{a.readingMinutes>0?` · ${a.readingMinutes} min`:""}</p>
       </div>
     </Link>
   );

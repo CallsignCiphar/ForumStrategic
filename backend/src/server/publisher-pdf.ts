@@ -39,7 +39,7 @@ export async function publisherPdf(input:Input){
  const text=(value:string,font=sans,size=10,color=ink,gap=8)=>{for(const text of lines(value,font,size)){if(y<88)newCover();page.drawText(text,{x:48,y,font,size,color});y-=size*1.5;}y-=gap;};
  const heading=(label:string)=>{if(y<125)newCover();y-=8;text(label,sans,9,green,5);};
  newCover();if(proof)text('PUBLICATION PROOF - NOT PUBLISHED',sans,9,muted,12);
- if(retraction){text('RETRACTED — '+dateLabel(retraction.at),sans,12,rgb(.6,.08,.08),10);text(retraction.text,regular,10,ink,16);}
+ if(retraction){text('RETRACTED: '+dateLabel(retraction.at),sans,12,rgb(.6,.08,.08),10);text(retraction.text,regular,10,ink,16);}
  text(record.type.toUpperCase(),sans,9,green,10);text(title,serif,24,ink,18);
  for(const author of record.authors){const height=lines(author.name+(author.corresponding?' · Corresponding author':''),sans,11).length*16.5+10+(author.institution?lines(author.institution,sans,9).length*13.5+2:0)+(author.orcid?15.5:0);if(y-height<88&&height<620)newCover();text(author.name+(author.corresponding?' · Corresponding author':''),sans,11,ink,2);if(author.institution)text(author.institution,sans,9,muted,2);if(author.orcid)text('ORCID '+author.orcid,sans,9,muted,2);y-=8;}
  heading('PUBLICATION RECORD');

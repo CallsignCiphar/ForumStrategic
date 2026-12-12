@@ -23,7 +23,7 @@ export const POST = api<{ id: string }>(async (req, { params }) => {
   const [applicant] = await db.select().from(schema.users).where(eq(schema.users.id, a.userId));
   await queueEmail(applicant.email, "application_decision", `Your ${a.kind} application`,
     decision === "approved"
-      ? `Hello ${applicant.name},\n\nWelcome — your application to join PSF as a ${a.kind} has been approved. Sign in to the Portal to get started.`
+      ? `Hello ${applicant.name},\n\nWelcome, your application to join PSF as a ${a.kind} has been approved. Sign in to the Portal to get started.`
       : `Hello ${applicant.name},\n\nThank you for applying. We aren’t able to approve your ${a.kind} application at this time.${note ? `\n\nNote from the editors:\n${note}` : ""}`);
   await audit(req, u, `application.${decision}`, { type: "user", id: a.userId }, undefined, { kind: a.kind, note });
   return ok({ ok: true });

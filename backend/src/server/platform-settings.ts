@@ -14,8 +14,8 @@ import {CONFIG_SCHEMAS,CONFIG_DEFAULTS,readConfig,inRanges,type ConfigKey,type C
 import {geoIpStatus} from './geoip';
 import {stat} from 'node:fs/promises';
 import {consumeReauthentication} from './reauthentication';
-export const SettingChange=z.object({version:z.number().int().positive(),value:z.unknown(),reason:z.string().trim().min(20,'Enter a reason of at least 20 characters.').max(1000,'Use at most 1,000 characters for the reason.')}).strict();
-export const BumpConsent=z.object({version:z.number().int().positive(),reason:z.string().trim().min(20,'Enter a reason of at least 20 characters.').max(1000,'Use at most 1,000 characters for the reason.'),confirm:z.literal('REPROMPT')}).strict();
+export const SettingChange=z.object({version:z.number().int().positive(),value:z.unknown(),reason:z.string().trim().min(5,'Enter a reason of at least 5 characters.').max(1000,'Use at most 1,000 characters for the reason.')}).strict();
+export const BumpConsent=z.object({version:z.number().int().positive(),reason:z.string().trim().min(5,'Enter a reason of at least 5 characters.').max(1000,'Use at most 1,000 characters for the reason.'),confirm:z.literal('REPROMPT')}).strict();
 export async function requireSettingsUser(req:Request){const u=await requireUser(req,'settings.manage');if(!isSuperAdmin(u))throw forbidden();return u;}
 export async function requireSettingUser(req:Request,key:ConfigKey){
  if(key==='modules')return requireUser(req,'settings.modules');

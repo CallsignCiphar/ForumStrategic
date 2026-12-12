@@ -22,7 +22,7 @@ export function defaultAboutLayout():Record<string,FieldValue>[]{return [
   {question:'Who writes for Pakistan Strategic Forum?',answer:'Scholars, practitioners, students and journalists. Contributors apply and are approved by PSF before submitting through their workspace.'},
   {question:'How do you decide what to publish?',answer:'Editors look for evidence, originality and relevance to Pakistan’s security. Opinion is labelled as opinion.'},
   {question:'Is Pakistan Strategic Forum political?',answer:'PSF is apolitical. Domestic party politics has no place in our work.'},
-  {question:'How do I report a mistake?',answer:'Use the [corrections form](/corrections). Corrections to a published item appear with that item.'},
+  {question:'How do I report a mistake?',answer:'Use the [error report form](/corrections) and tell us which page has the mistake and what is wrong.'},
   {question:'Can I republish your work?',answer:'Read the [Copyright Policy](/copyright) and contact the editorial team before full republication.'},
  ]},native('funding',10),native('participate',11),
 ];}

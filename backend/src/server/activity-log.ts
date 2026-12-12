@@ -1,6 +1,6 @@
 import {AUDIT_SEARCH_EXPRESSION} from '../../../shared/audit-search';
 import {TablePageSize} from './list-controls';
-import { and, desc, eq, gte, ilike, inArray, lt, or, sql, type SQL } from 'drizzle-orm';
+import { and, asc, desc, eq, gte, ilike, inArray, lt, or, sql, type SQL } from 'drizzle-orm';
 import { z } from 'zod';
 import { isIP } from 'node:net';
 import { db, schema } from '@/db/client';
@@ -11,7 +11,7 @@ import { isSuperAdmin } from './publication-authors';
 import { limit } from './rate-limit';
 export const LOG_GROUPS={auth:['auth.'],users:['users.','user.','account.','role.','invitation.'],applications:['application.','signup.'],content:['post.','submission.','publication.','document.'],research:['research.','review.'],newsroom:['newsroom.'],featured:['featured.'],taxonomy:['taxonomy.'],globe:['globe.','coverage.'],ads:['ad.'],inbox:['inbox.'],cards:['card.'],cms:['cms.','media.','navigation.'],settings:['settings.','notifications.'],analytics:['analytics.'],security:['security.']} as const;
 const escapeLike=(v:string)=>v.replace(/[\\%_]/g,'\\$&');
-const filterSchema=z.object({q:z.string().trim().max(150).default(''),pageSize:TablePageSize,user:z.union([z.literal(''),z.uuid()]).default(''),actor:z.string().trim().max(150).default(''),role:z.string().trim().max(100).default(''),action:z.string().trim().max(100).default(''),group:z.enum(['',...Object.keys(LOG_GROUPS)]).default(''),targetType:z.string().trim().max(80).default(''),targetId:z.string().trim().max(200).default(''),result:z.enum(['','success','failed','unknown']).default(''),ip:z.string().trim().max(45).default(''),country:z.string().regex(/^(?:[A-Z]{2}|unknown)?$/).default(''),from:z.string().default(''),to:z.string().default(''),before:z.string().default('')});
+const filterSchema=z.object({q:z.string().trim().max(150).default(''),pageSize:TablePageSize,user:z.union([z.literal(''),z.uuid()]).default(''),actor:z.string().trim().max(150).default(''),role:z.string().trim().max(100).default(''),action:z.string().trim().max(100).default(''),group:z.enum(['',...Object.keys(LOG_GROUPS)]).default(''),targetType:z.string().trim().max(80).default(''),targetId:z.string().trim().max(200).default(''),result:z.enum(['','success','failed','unknown']).default(''),ip:z.string().trim().max(45).default(''),country:z.string().regex(/^(?:[A-Z]{2}|unknown)?$/).default(''),from:z.string().default(''),to:z.string().default(''),before:z.string().default(''),page:z.coerce.number().int().min(1).max(100000).default(1),direction:z.enum(['asc','desc']).default('desc')});
 export async function requireLogUser(req:Request,exporting=false){const u=await requireUser(req,'logs.view');if(!isSuperAdmin(u)||exporting&&!u.permissions.has('logs.export'))throw forbidden();return u;}
 export function logFilters(req:Request){
  const entries=Object.fromEntries(new URL(req.url).searchParams);const f=filterSchema.parse(entries);const a=schema.auditLog,where:SQL[]=[];
@@ -57,11 +57,13 @@ async function contentLinks(rows:(typeof schema.auditLog.$inferSelect)[]){
 }
 export async function listActivity(req:Request){
  await requireLogUser(req);const {filters,where}=logFilters(req),a=schema.auditLog;
- const rows=await db.select().from(a).where(where).orderBy(desc(a.id)).limit(filters.pageSize+1);
+ const [count]=await db.select({n:sql<number>`count(*)::int`}).from(a).where(where),pageCount=Math.max(1,Math.ceil(count.n/filters.pageSize)),page=Math.min(filters.page,pageCount);
+ const rows=await db.select().from(a).where(where).orderBy(filters.direction==='asc'?asc(a.id):desc(a.id)).limit(filters.pageSize+1).offset((page-1)*filters.pageSize);
+ const actors=await db.execute<{id:string;name:string}>(sql`select actor_id as id,coalesce(max(actor_name),max(actor_email::text),'Unnamed account') as name from audit_log where actor_id is not null group by actor_id order by max(id) desc limit 500`);
  const facets=await db.select({targetType:a.targetType,country:a.country}).from(a).groupBy(a.targetType,a.country).limit(3000);
  const roles=await db.execute<{key:string;name:string}>(sql`select distinct r->>'key' as key,r->>'name' as name from audit_log cross join lateral jsonb_array_elements(coalesce(actor_roles,'[]'::jsonb)) r order by name limit 200`);
  const links=await contentLinks(rows.slice(0,filters.pageSize));const [selectedUser]=filters.user?await db.select({id:schema.users.id,name:schema.users.name,email:schema.users.email}).from(schema.users).where(eq(schema.users.id,filters.user)):[];const fresh=await requireLogUser(req);
- return {entries:rows.slice(0,filters.pageSize).map(r=>({...safeLogEntry(r),targetHref:links.get(r.targetType+":"+r.targetId)||null})),pageSize:filters.pageSize,next:rows.length>filters.pageSize?String(rows[filters.pageSize-1].id):null,filters,canExport:fresh.permissions.has('logs.export'),selectedUser:selectedUser||null,facets:{roles:roles.rows,countries:[...new Set(facets.map(x=>x.country).filter(Boolean))].sort(),targetTypes:[...new Set(facets.map(x=>x.targetType).filter(Boolean))].sort()}};
+ return {entries:rows.slice(0,filters.pageSize).map(r=>({...safeLogEntry(r),targetHref:links.get(r.targetType+":"+r.targetId)||null})),pageSize:filters.pageSize,next:filters.direction==='desc'&&rows.length>filters.pageSize?String(rows[filters.pageSize-1].id):null,total:count.n,page,pageCount,filters,canExport:fresh.permissions.has('logs.export'),selectedUser:selectedUser||null,facets:{actors:actors.rows,roles:roles.rows,countries:[...new Set(facets.map(x=>x.country).filter(Boolean))].sort(),targetTypes:[...new Set(facets.map(x=>x.targetType).filter(Boolean))].sort()}};
 }
 export const pktSeconds=(d:Date)=>new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Karachi',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(d)+' PKT';
 const csvCell=(value:unknown)=>{let s=value==null?'':String(value);if(/^[\s]*[=+@\-]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';};

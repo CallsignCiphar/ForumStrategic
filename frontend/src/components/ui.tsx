@@ -49,7 +49,7 @@ export function Pill({ children, tone = "brand", className }: { children: ReactN
     brand: "bg-brand-100 text-brand-800", mint: "bg-mint-100 text-brand-800", danger: "bg-danger-50 text-danger-700",
     info: "bg-info-50 text-info-700", attn: "bg-attn-50 text-attn-700", neutral: "bg-canvas text-ink-600 ring-1 ring-line", dark: "bg-white/10 text-white ring-1 ring-white/20",
   };
-  return <span className={clsx("inline-flex items-center gap-1 h-6 px-2.5 rounded-full text-xs font-semibold whitespace-nowrap", tones[tone], className)}>{children}</span>;
+  return <span className={clsx("inline-flex items-center gap-1 h-6 px-2.5 rounded-[3px] border-l-[3px] border-current text-[11px] font-bold uppercase tracking-[0.06em] whitespace-nowrap", tones[tone], className)}>{children}</span>;
 }
 
 export function SectionHeader({ eyebrow, title, href, linkLabel = "View all", showLinkLabelOnMobile = false, compactLink = false, onDark, className, children, headingId }: { eyebrow?: string; title: string; href?: string; linkLabel?: string; showLinkLabelOnMobile?: boolean; compactLink?: boolean; onDark?: boolean; className?: string; children?: ReactNode; headingId?: string }) {
@@ -66,8 +66,8 @@ export function SectionHeader({ eyebrow, title, href, linkLabel = "View all", sh
           showLinkLabelOnMobile && "max-w-[45%] [overflow-wrap:anywhere]",
           onDark ? "text-white hover:bg-white/10" : "text-brand-800 hover:bg-brand-50")}>
           <span className={showLinkLabelOnMobile ? "min-w-0" : "hidden sm:inline"}>{linkLabel}</span>
-          {!showLinkLabelOnMobile && <span className="sm:hidden">All<span className="sr-only"> — {linkLabel}</span></span>}
-          <span className="sr-only"> — {title}</span>
+          {!showLinkLabelOnMobile && <span className="sm:hidden">All<span className="sr-only">, {linkLabel}</span></span>}
+          <span className="sr-only">, {title}</span>
           <ArrowRight className="size-4 shrink-0 transition-transform group-hover:translate-x-0.5" />
         </Link>
       )}

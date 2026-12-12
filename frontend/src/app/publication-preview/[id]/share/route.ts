@@ -17,7 +17,7 @@ export async function GET(req:Request,{params}:{params:Promise<{id:string}>}){
   const type=r.headers.get('content-type'),bytes=await boundedImage(r);if(bytes&&type)imageData='data:'+type+';base64,'+bytes.toString('base64');
  }
  if(p.shareImage&&image?.startsWith('/api/')&&!imageData)throw Error('The selected share image is temporarily unavailable.');
- const rendered=await renderOg({title:a.title,kicker:`${a.topic.subtopic?`${a.topic.name} · ${a.topic.subtopic.name}`:a.topic.name} — ${a.format}`,meta:`By ${a.publication?.authors.map(x=>x.name).join(', ')||a.author.name} · ${p.published?formatDate(a.publishedAt):'Publication date to be assigned'}`,imageData:p.shareImage?null:imageData,overrideData:p.shareImage?imageData:null,overrideUrl:p.shareImage&&!image?.startsWith('/api/')?image:null,imageUrl:p.shareImage||image?.startsWith('/api/')?null:image});
+ const rendered=await renderOg({title:a.title,kicker:`${a.topic.subtopic?`${a.topic.name} · ${a.topic.subtopic.name}`:a.topic.name} | ${a.format}`,meta:`By ${a.publication?.authors.map(x=>x.name).join(', ')||a.author.name} · ${p.published?formatDate(a.publishedAt):'Publication date to be assigned'}`,imageData:p.shareImage?null:imageData,overrideData:p.shareImage?imageData:null,overrideUrl:p.shareImage&&!image?.startsWith('/api/')?image:null,imageUrl:p.shareImage||image?.startsWith('/api/')?null:image});
  const bytes=await rendered.arrayBuffer();await privateApi<EditorialPreview>(path);
  return new Response(bytes,{headers:{...secure,'Content-Type':'image/jpeg'}});
 }

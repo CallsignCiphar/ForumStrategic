@@ -20,7 +20,7 @@ const before=await fingerprints();
 try{
  eq(before.archive,421);const configResponse=await fetch('http://127.0.0.1:4000/v1/platform/config');eq(configResponse.status,200);const config=await configResponse.json();
  for(const baseline of POLICIES){
-  const path=baseline.slug==='corrections'?'/corrections-policy':'/'+baseline.slug,api=await fetch('http://127.0.0.1:4000/v1/pages/'+baseline.slug);eq(api.status,200);const snapshot=await api.json(),fields=snapshot.content.fields;eq(snapshot.preview,false);
+  const path='/'+baseline.slug,api=await fetch('http://127.0.0.1:4000/v1/pages/'+baseline.slug);eq(api.status,200);const snapshot=await api.json(),fields=snapshot.content.fields;eq(snapshot.preview,false);
   const {response,body}=await read(path);eq(response.status,200);yes(response.headers.get('x-robots-tag')?.includes('noindex'),'Indexing stays disabled: '+path);eq(response.headers.get('set-cookie'),null);
   eq((body.match(/<main\b/g)||[]).length,1);eq((body.match(/<h1\b/g)||[]).length,1);documents.set(path,body);const main=body.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];yes(main,'One real reader landmark');const text=normalized(main!);
   eq(normalized(main!.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1]||''),fields.title);yes(text.includes(inline(fields.summary)),'Actual public summary is rendered');

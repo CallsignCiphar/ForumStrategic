@@ -130,7 +130,7 @@ export async function listInbox(u:AuthUser,query:z.infer<typeof InboxQuery>){
  const [{total}]=await db.select({total:sql<number>`count(*)::int`}).from(t).where(where),pageCount=Math.max(1,Math.ceil(total/query.pageSize)),page=Math.min(pageCount,query.page);
  const items=await db.select({id:t.id,number:t.number,source:t.source,pageUrl:t.pageUrl,name:t.name,email:t.email,subject:t.subject,preview:sql<string>`left(coalesce(${t.fields}->>'message',''),160)`,status:t.status,assignedTo:t.assignedTo,assignedName:schema.users.name,createdAt:t.createdAt,updatedAt:t.updatedAt,version:t.version,...inboxContextProjection(u,cutoff)}).from(t).leftJoin(schema.users,eq(t.assignedTo,schema.users.id)).where(where).orderBy(desc(t.createdAt),desc(t.id)).limit(query.pageSize).offset((page-1)*query.pageSize);
  const counts=await db.select({source:t.source,total:sql<number>`count(*)::int`,unread:sql<number>`count(*) filter(where ${t.status}='new')::int`}).from(t).groupBy(t.source);
- return {items:items.map(i=>({...i,code:code(i)})),total,page,pageCount,pageSize:query.pageSize,counts};
+ return {items:items.map(i=>({...i,code:code(i)})),total,page,pageCount,pageSize:query.pageSize,counts,replyFrom:inboxReplyAddress()};
 }
 async function eligibleStaff(tx:Pick<typeof db,"select">,id:string){
  const [user]=await tx.select().from(schema.users).where(eq(schema.users.id,id));if(!user||!accountIsAvailable(user)||!user.mfaEnabled)return null;
@@ -159,11 +159,11 @@ export async function inboxDetail(u:AuthUser,id:string,before?:string){
   entries:entries.slice(0,50).map(e=>({id:e.id,kind:e.kind,body:e.body,actorName:e.actorName,createdAt:e.createdAt,fromAddress:e.fromAddress,delivery:e.delivery})),nextBefore:entries.length>50?entries[49].id:null};
 }
 export const InboxAction=z.discriminatedUnion("action",[
- z.object({action:z.literal("status"),version:z.number().int().positive(),status:z.enum(["open","closed","spam"]),reason:single(3,500)}).strict(),
+ z.object({action:z.literal("status"),version:z.number().int().positive(),status:z.enum(["open","closed","spam"]),reason:single(5,500)}).strict(),
  z.object({action:z.literal("assign"),version:z.number().int().positive(),userId:z.uuid().nullable()}).strict(),
- z.object({action:z.literal("note"),version:z.number().int().positive(),text:multi(2,5000),requestId:z.uuid()}).strict(),
+ z.object({action:z.literal("note"),version:z.number().int().positive(),text:multi(5,5000),requestId:z.uuid()}).strict(),
  z.object({action:z.literal("reply"),version:z.number().int().positive(),text:multi(10,5000),requestId:z.uuid()}).strict(),
- z.object({action:z.literal("unblock"),version:z.number().int().positive(),reason:single(3,500)}).strict(),
+ z.object({action:z.literal("unblock"),version:z.number().int().positive(),reason:single(5,500)}).strict(),
 ]);
 export async function changeInbox(req:Request,user:AuthUser,id:string,input:z.infer<typeof InboxAction>){
  let mailId:string|undefined;

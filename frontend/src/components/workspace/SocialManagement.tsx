@@ -22,7 +22,7 @@ export function SocialManagement({initial,permissions}:{initial:SocialConfigurat
      </Field>;
    })}</div>
  </Card>
-{dirty&&<div className="auth-form"><label>Reason for this change<textarea required minLength={20} maxLength={1000} value={reason} disabled={busy||stale} onChange={e=>setReason(e.target.value)}/></label></div>}{(error||notice)&&<p className={error?'auth-error':'auth-success'} role={error?'alert':'status'} ref={message} tabIndex={-1}>{error||notice}</p>}{stale&&<button type="button" className="btn btn-outline" disabled={busy} onClick={reload}>Discard local changes and reload saved channels</button>}<div className="mt-4 flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-3">
+{dirty&&<div className="auth-form"><label>Reason for this change<textarea required minLength={5} maxLength={1000} value={reason} disabled={busy||stale} onChange={e=>setReason(e.target.value)}/></label></div>}{(error||notice)&&<p className={error?'auth-error':'auth-success'} role={error?'alert':'status'} ref={message} tabIndex={-1}>{error||notice}</p>}{stale&&<button type="button" className="btn btn-outline" disabled={busy} onClick={reload}>Discard local changes and reload saved channels</button>}<div className="mt-4 flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-3">
  <p className="text-[13px] text-ink-500">{record.updatedAt?'Last saved '+workspaceDate(record.updatedAt):'No saved changes'}</p>
  <div className="flex gap-2">
   <button type="button" className={btn('secondary','md','rounded-full')} disabled={!dirty||busy||stale}

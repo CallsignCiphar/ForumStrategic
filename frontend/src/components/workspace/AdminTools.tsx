@@ -1,7 +1,7 @@
 "use client";
 import {useEffect,useRef,useState} from 'react';
 import Link from 'next/link';
-import {BadgeCheck,ChevronDown,FilePlus2,Megaphone,Newspaper,Plus,Search,Users} from 'lucide-react';
+import {BadgeCheck,ChevronDown,FilePlus2,Megaphone,Newspaper,Plus,Search,ShieldCheck,Users} from 'lucide-react';
 import type {AdminSearchResult} from '@psf/contracts';
 import {accountApi,type AccountUser} from '@/lib/auth-client';
 import {WorkspaceDialog} from './WorkspaceDialog';
@@ -12,6 +12,10 @@ export function AdminTools({user,onSearch}:{user:AccountUser;onSearch:(trigger:H
  const quick = [
   { permission: 'users.create', label: 'Invite user', href: '/admin/users/new', icon: Users },
   { permission: 'newsroom.manage', label: 'Newsroom post', href: '/admin/newsroom?new=1', icon: Newspaper },
+  { permission: 'articles.write_direct', label: 'Write article', href: '/admin/articles/write', icon: FilePlus2 },
+  { permission: 'reports.write_direct', label: 'Write report', href: '/admin/reports/write', icon: FilePlus2 },
+  { permission: 'gallery.write_direct', label: 'Add photo', href: '/admin/gallery/write', icon: FilePlus2 },
+  { permission: 'factchecks.manage', label: 'Fact check', href: '/admin/fact-checks/new', icon: ShieldCheck },
   { permission: 'ads.manage', view: 'ads.view', label: 'Campaign', href: '/admin/ads/campaigns/new', icon: Megaphone },
   { permission: 'cards.manage', view: 'cards.view', label: 'ID card', href: '/admin/id-cards?issue=1', icon: BadgeCheck },
   { permission: 'cms.edit', label: 'CMS page', href: '/admin/cms/pages/new', icon: FilePlus2 },

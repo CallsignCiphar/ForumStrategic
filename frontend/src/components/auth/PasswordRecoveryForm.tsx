@@ -5,7 +5,7 @@ import { ArrowLeft, CircleCheck, Info, KeyRound, LockKeyhole, MailCheck } from "
 import { accountApi, AccountError } from "@/lib/auth-client";
 import { isPasswordResetLinkToken, resetLinkUnavailable } from "../../../../shared/auth-links";
 import { Challenge,useChallengeAvailability } from "./Challenge";
-import { PasswordField } from "./PasswordField";
+import { NewPasswordFields } from "./PasswordField";
 import { AuthTitle, IconBadge } from "./AuthPresentation";
 import { btn } from "@/components/ui";
 
@@ -62,7 +62,7 @@ export function PasswordRecoveryForm({ token }: { token?: string }) {
   return <>
     <AuthTitle title={done ? reset ? "Your password was changed." : "Check your email" : reset ? "Choose a new password" : "Reset your password"}
       icon={<IconBadge icon={done ? reset ? CircleCheck : MailCheck : reset ? LockKeyhole : KeyRound} tone={done ? "mint" : "brand"} />}
-      desc={done ? <span ref={success} tabIndex={-1} role="status">{reset ? "Your password was changed. All other sessions have been signed out." : "If an account exists for that email, we’ve sent a reset link. It’s valid for 60 minutes. Check your inbox and spam folder."}</span> : reset ? undefined : "Enter the email you use for Pakistan Strategic Forum and we’ll send you a link to reset your password."} />
+      desc={done ? <span ref={success} tabIndex={-1} role="status">{reset ? "Your password was changed. All other sessions have been signed out." : "If an account exists for that email, we’ve sent a reset link. It’s valid for 60 minutes."}</span> : reset ? undefined : "Enter the email you use for Pakistan Strategic Forum and we’ll send you a link to reset your password."} />
     {done ? <>
       {reset ? <Link className={btn("primary", "lg", "w-full rounded-full")} href="/sign-in">Sign in</Link> : <BackToSignIn />}
     </> : <>
@@ -81,14 +81,13 @@ export function PasswordRecoveryForm({ token }: { token?: string }) {
       }}>
         {error && <p ref={feedback} tabIndex={-1} className="auth-error" role="alert">{error}</p>}
         {reset ? <>
-          <PasswordField label="New password" hint="Use at least 10 characters, including a letter and a number." autoComplete="new-password" error={field === "password" ? error : undefined} source />
-          <PasswordField name="confirmPassword" label="Confirm password" autoComplete="new-password" error={field === "confirmPassword" ? error : undefined} source />
+          <NewPasswordFields label="New password" confirmLabel="Confirm new password" error={field === "password" ? error : undefined} confirmError={field === "confirmPassword" ? error : undefined} />
         </> : <label>Email<input name="email" type="email" autoComplete="email" required maxLength={254}/></label>}
         {!reset && <Challenge attempt={attempt} action="forgot-password"/>}
         <button className={btn("primary", "lg", "w-full rounded-full")} disabled={busy||!reset&&challengeUnavailable}>{busy ? "Please wait…" : reset ? "Reset password" : "Send reset link"}</button>
         {reset && <p className="flex items-center gap-2 text-sm text-ink-500"><Info className="size-4 shrink-0" aria-hidden />Resetting signs you out of all other devices.</p>}
       </form>
-      <div className="flex flex-wrap items-center justify-between gap-x-4"><BackToSignIn />{reset && <Link href="/forgot-password" className="mt-6 inline-flex min-h-11 items-center text-sm font-semibold text-brand-700 hover:underline">Request a new link</Link>}</div>
+      {!reset && <BackToSignIn />}
     </>}
   </>;
 }

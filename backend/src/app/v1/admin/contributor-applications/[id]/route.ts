@@ -28,7 +28,7 @@ export const GET=api<{id:string}>(async(req,{params})=>ok(await reviewApplicatio
 export const PATCH=api<{id:string}>(async(req,{params})=>{
   let actor=await requireUser(req,"applications.decide");const id=z.string().uuid().parse(params.id);
   const d=await body(req,z.object({version:z.number().int().positive(),action:z.enum(["approve","return","reject_temporary","reject_permanent","request_info"]),note:z.string().trim().max(2000).default(""),confirmEmail:z.string().optional(),allowAttachments:z.boolean().optional()}).strict());
-  if(d.action!=="approve"&&d.note.length<20)throw conflict("Explain the decision in at least 20 characters.","note");
+  if(d.action!=="approve"&&d.note.length<5)throw conflict("Explain the decision in at least 5 characters.","note");
   if(d.action!=='request_info'&&d.allowAttachments!==undefined)throw bad('Attachment permission is only available for an information request.','allowAttachments');
   if(d.action==='request_info')return ok(await requestApplicationInformation(req,id,d.version,d.note,d.allowAttachments??true));
   if(d.action==="reject_permanent"&&!actor.permissions.has("applications.reject_permanent"))throw forbidden();

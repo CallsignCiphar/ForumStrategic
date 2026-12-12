@@ -4,49 +4,38 @@ import clsx from 'clsx';
 import {useFeatures} from '@/components/FeaturesProvider';
 import {usePathname,useSearchParams} from 'next/navigation';
 import {useEffect,useState} from 'react';
-import {LayoutDashboard,FileText,ScrollText,GraduationCap,Settings,Users,UserCog,Newspaper,Star,Globe2,FolderTree,Bell,BadgeCheck,Inbox,Megaphone,BarChart3,Activity,ChevronDown,Images,PanelsTopLeft,type LucideIcon} from 'lucide-react';
+import {LayoutDashboard,FileText,ScrollText,GraduationCap,Settings,Users,UserCog,Newspaper,Star,Globe2,FolderTree,Bell,BadgeCheck,Inbox,Megaphone,BarChart3,Activity,ChevronDown,Images,PanelsTopLeft,ShieldCheck,type LucideIcon} from 'lucide-react';
 import type {AccountUser} from '@/lib/auth-client';
 import type {AdminAction} from '@psf/contracts';
 type Item={label:string;href:string;permission?:string;allPermissions?:string[];badge?:string[];superOnly?:boolean};
 type Group=Item&{icon:LucideIcon;children?:Item[];match?:string[]};
-const editorial=(family:string,research=false):Item[]=>[
- {label:'All',href:`/admin/${family}?status=`},
- ...(research?[{label:'New submissions',status:'submitted,desk_review',badge:['research-new']},{label:'Under review',status:'in_review'},{label:'Revisions requested',status:'revisions_requested,returned_formatting,minor_edits'},{label:'Editor decision needed',status:'editor_decision',badge:['research-decisions']},{label:'Awaiting final approval',status:'awaiting_approval,approved',badge:['research-approval']}]:[{label:'Pending review',status:'submitted,desk_review,in_review',badge:[family]}]).map(({status,...rest})=>({...rest,href:`/admin/${family}?status=${status}`})),
- ...[['Published', 'published'],['Scheduled','scheduled'],...research?[]:[['With author','revisions_requested,returned_formatting,minor_edits']],['Rejected','rejected'],['Drafts','draft,unpublished'],...research?[['Withdrawn','withdrawn']]:[],['Deleted','deleted']].map(([label,status])=>({label:!research&&label==='Published'?'Live':label,href:`/admin/${family}?status=${status}`})),
- ...research?[{label:'Overdue reviews',href:'/admin/research?status=&review=overdue',badge:['overdue']}]:[]
-];
 const groups:Group[]=[
  {label:'Overview',href:'/admin',icon:LayoutDashboard},
  {label:'Analytics',href:'/admin/analytics',permission:'analytics.view',icon:BarChart3},
  {label:'Users',href:'/admin/users',permission:'users.view|applications.view',match:['/admin/users','/admin/applications'],icon:Users,badge:['applications'],children:[
   {label:'All users',href:'/admin/users',permission:'users.view'},
-  {label:'Account deletion requests',href:'/admin/users/requests',allPermissions:['users.view','users.edit'],badge:['deletion-requests']},
   {label:'Pending applications',href:'/admin/applications?status=pending',permission:'applications.view',badge:['applications']},
-  ...[['Article Writers','article_writer'],['Research Writers','research_writer'],['Reviewers','academic_reviewer&role=psf_reviewer&role=approver&role=reviewer'],['Experts','expert'],['Photographers','photographer']].map(([label,role])=>({label,href:'/admin/users?role='+role,permission:'users.view'})),
-  {label:'Staff and admins',href:'/admin/users?access=staff',permission:'users.view'},
-  ...[['Invited','invited'],['Invitation revoked','invite_revoked'],['Deactivated','deactivated'],['Banned','banned'],['Permanently rejected','permanently_rejected']].map(([label,status])=>({label,href:'/admin/users?status='+status,permission:'users.view'}))]},
+  ...[['Article Writers','tab=article-writers'],['Research Writers','tab=research-writers'],['Reviewers','tab=reviewers'],['Photographers','tab=photographers'],['Experts','role=expert'],['Staff and admins','tab=staff-and-admins'],['Invited','tab=invited'],['Deactivated','tab=deactivated'],['Banned','tab=banned'],['Permanently rejected','status=permanently_rejected']].map(([label,query])=>({label,href:'/admin/users?'+query,permission:'users.view'})),
+  // Account deletion requests are a legal duty of this platform that the prototype does not show.
+  {label:'Account deletion requests',href:'/admin/users/requests',allPermissions:['users.view','users.edit'],badge:['deletion-requests']}]},
  {label:'Roles and permissions',href:'/admin/roles',permission:'roles.view',icon:UserCog},
- {label:'Articles',href:'/admin/articles',permission:'articles.view_all',icon:FileText,badge:['articles'],children:editorial('articles')},
- {label:'Reports',href:'/admin/reports',permission:'reports.view_all',icon:ScrollText,badge:['reports'],children:editorial('reports')},
- {label:'Research papers',href:'/admin/research',permission:'research.view_all',icon:GraduationCap,badge:['research-new','research-decisions','research-approval','overdue'],children:editorial('research',true)},
- {label:'Gallery',href:'/admin/gallery',permission:'gallery.view_all',icon:Images,badge:['gallery'],children:[{label:'All photographs',href:'/admin/gallery'},{label:'Pending review',href:'/admin/gallery?status=pending_review'},{label:'Published',href:'/admin/gallery?status=published'},{label:'Deleted',href:'/admin/gallery?status=deleted'}]},
+ {label:'Articles',href:'/admin/articles',permission:'articles.view_all',icon:FileText,badge:['articles']},
+ {label:'Reports',href:'/admin/reports',permission:'reports.view_all',icon:ScrollText,badge:['reports']},
+ {label:'Research papers',href:'/admin/research',permission:'research.view_all',icon:GraduationCap,badge:['research-new','research-decisions','research-approval','overdue']},
+ {label:'Gallery',href:'/admin/gallery',permission:'gallery.view_all',icon:Images,badge:['gallery']},
  {label:'Newsroom',href:'/admin/newsroom',permission:'newsroom.manage',icon:Newspaper},
+ {label:'Fact checks',href:'/admin/fact-checks',permission:'factchecks.manage',icon:ShieldCheck},
  {label:'Featured and Top Stories',href:'/admin/featured',permission:'featured.manage',icon:Star,badge:['featured']},
- {label:'Taxonomy',href:'/admin/taxonomy',permission:'taxonomy.manage',icon:FolderTree,children:[['Topics','topics'],['Content labels','content-labels'],['Report categories','report-categories'],['Research categories','research-categories'],['Gallery categories','gallery-categories'],['Tags','tags']].map(([label,key])=>({label,href:'/admin/taxonomy/'+key}))},
+ {label:'Taxonomy',href:'/admin/taxonomy',permission:'taxonomy.manage',match:['/admin/taxonomy'],icon:FolderTree,children:[
+  {label:'Topics',href:'/admin/taxonomy/topics'},{label:'Content labels',href:'/admin/taxonomy/content-labels'},{label:'Report categories',href:'/admin/taxonomy/report-categories'},
+  {label:'Research categories',href:'/admin/taxonomy/research-categories'},{label:'Gallery categories',href:'/admin/taxonomy/gallery-categories'},{label:'Tags',href:'/admin/taxonomy/tags'}]},
  {label:'Global Watch',href:'/admin/global-watch',permission:'globe.manage',icon:Globe2,badge:['globe']},
- {label:'Ad management',href:'/admin/ads',permission:'ads.view',icon:Megaphone,badge:['campaigns'],children:[{label:'Campaigns',href:'/admin/ads/campaigns'},{label:'Slot calendar',href:'/admin/ads/calendar'}]},
- {label:'Inbox',href:'/admin/inbox',permission:'inbox.view',icon:Inbox,badge:['inbox'],children:[{label:'All messages',href:'/admin/inbox'},...['contact','corrections','advertise','copyright'].map(source=>({label:source[0].toUpperCase()+source.slice(1),href:'/admin/inbox?source='+source}))]},
+ {label:'Ad management',href:'/admin/ads',permission:'ads.view',icon:Megaphone,badge:['campaigns']},
+ {label:'Inbox',href:'/admin/inbox',permission:'inbox.view',icon:Inbox,badge:['inbox']},
  {label:'ID cards',href:'/admin/id-cards',permission:'cards.view',icon:BadgeCheck},
- {label:'CMS',href:'/admin/cms',permission:'cms.edit|navigation.manage|media.manage',icon:PanelsTopLeft,children:[
-  {label:'Pages',href:'/admin/cms/pages',permission:'cms.edit'},
-  {label:'Navigation',href:'/admin/cms/pages/navigation',permission:'navigation.manage'},
-  {label:'Footer',href:'/admin/cms/pages/footer',permission:'navigation.manage'},
-  {label:'Section images',href:'/admin/cms/pages/section-images',permission:'cms.edit'},
-  {label:'Collaborators',href:'/admin/cms/pages/collaborators',permission:'cms.edit'},
-  {label:'Social links',href:'/admin/cms/social',permission:'navigation.manage'},
-  {label:'Videos',href:'/admin/cms/videos',permission:'cms.edit'},
-  {label:'Media library',href:'/admin/cms/media',permission:'media.manage'},
-  {label:'Brand assets',href:'/admin/cms/pages/branding',permission:'cms.edit'}]},
+ {label:'CMS',href:'/admin/cms',permission:'cms.edit|navigation.manage|media.manage',match:['/admin/cms'],icon:PanelsTopLeft,children:[
+  {label:'Pages',href:'/admin/cms/pages',permission:'cms.edit|navigation.manage'},{label:'Media library',href:'/admin/cms/media',permission:'media.manage'},
+  {label:'Videos',href:'/admin/cms/videos',permission:'cms.edit'},{label:'Social channels',href:'/admin/cms/social',permission:'navigation.manage'},{label:'Site settings',href:'/admin/cms/settings',permission:'cms.edit|navigation.manage'}]},
  {label:'Activity logs',href:'/admin/activity-logs',match:['/admin/activity-logs','/admin/logs'],permission:'logs.view',superOnly:true,icon:Activity},
  {label:'Settings',href:'/admin/settings',permission:'settings.manage',superOnly:true,icon:Settings},
  {label:'Notifications',href:'/admin/notifications',icon:Bell},
@@ -101,7 +90,7 @@ export function adminPageTitle(path:string,user:AccountUser){
 const sections = [
  { label: '', paths: ['/admin', '/admin/analytics'] },
  { label: 'People', paths: ['/admin/users', '/admin/roles'] },
- { label: 'Content', paths: ['/admin/articles', '/admin/reports', '/admin/research', '/admin/gallery', '/admin/newsroom', '/admin/featured', '/admin/taxonomy', '/admin/global-watch'] },
+ { label: 'Content', paths: ['/admin/articles', '/admin/reports', '/admin/research', '/admin/gallery', '/admin/newsroom', '/admin/fact-checks', '/admin/featured', '/admin/taxonomy', '/admin/global-watch'] },
  { label: 'Operations', paths: ['/admin/ads', '/admin/inbox', '/admin/id-cards'] },
  { label: 'Site', paths: ['/admin/cms', '/admin/activity-logs', '/admin/settings', '/admin/notifications'] },
 ];
@@ -114,8 +103,7 @@ export function AdminNavigation({ user, counts, collapsed, onExpand, onNavigate 
  const search = useSearchParams();
  const items = adminNavigation(user).map(item => {
   if (research) return item;
-  if (item.href === '/admin/research') return { ...item, children: undefined };
-  return { ...item, children: item.children?.filter(child => !child.href.includes('role=research_writer')&&!child.href.includes('role=academic_reviewer')&&child.href!=='/admin/taxonomy/research-categories') };
+  return { ...item, children: item.children?.filter(child => !child.href.endsWith('tab=research-writers')&&!child.href.endsWith('tab=reviewers')&&child.href!=='/admin/taxonomy/research-categories') };
  });
  const current = items.find(group => (group.match || [group.href]).some(href => pathMatches(path, href)));
  const [expanded, setExpanded] = useState<Record<string, boolean>>({});
@@ -138,9 +126,7 @@ export function AdminNavigation({ user, counts, collapsed, onExpand, onNavigate 
    const [pathname, query] = child.href.split('?');
    if (!pathMatches(path, pathname)) return false;
    return [...new URLSearchParams(query)].every(([key, value]) => {
-    const editorialDefault = path === '/admin/research' ? 'submitted,desk_review'
-     : ['/admin/articles', '/admin/reports'].includes(path) ? 'submitted,desk_review,in_review' : '';
-    return (search.get(key) ?? (key === 'status' ? editorialDefault : '')) === value;
+    return (search.get(key) ?? '') === value;
    });
   }).sort((a, b) => b.href.length - a.href.length)[0]?.href;
  }

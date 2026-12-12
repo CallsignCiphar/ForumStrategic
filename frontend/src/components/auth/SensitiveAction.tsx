@@ -35,7 +35,7 @@ export function useSensitiveAction() {
       <div className="workspace-modal-body"><p>This sensitive change requires your current password and a fresh authenticator code, even on a trusted device.</p>
         <PasswordField label="Current password"/>
         <label>Authenticator code<input name="code" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} required disabled={busy}/></label>
-        <p className="editor-help">Codes can be used once. If you just used a code to sign in, wait for the next one. Recovery codes cannot authorise this action.</p>
+        <p className="editor-help">Codes can be used once. If you just used a code to sign in, wait for the next one. Backup codes cannot authorise this action.</p>
         {error && <p ref={feedback} tabIndex={-1} role="alert" className="auth-error">{error}</p>}
       </div><footer className="workspace-modal-actions"><div className="btn-row">
         <button type="button" data-dialog-cancel className="btn btn-outline" disabled={busy} onClick={cancel}>Cancel</button>

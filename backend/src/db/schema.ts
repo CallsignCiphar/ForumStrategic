@@ -82,7 +82,7 @@ export const profilePhotos = pgTable("profile_photos", {
   sha256: text("sha256").notNull(),
   alt: text("alt").notNull(), credit: text("credit").notNull(),
   expiresAt: ts("expires_at"), createdAt: now("created_at"),
-}, t => [index("profile_photos_expiry_idx").on(t.expiresAt),check('profile_photos_safe_file_check',sql`${t.fileKey} ~ '^profiles/[a-f0-9-]+\\.(jpg|png|webp)$' and ${t.bytes}>0 and ((${t.kind}='profile' and ${t.bytes}<=2097152 and ${t.width}>=200 and ${t.height}>=200 and ${t.width}=${t.height}) or (${t.kind}='profile-cover' and ${t.bytes}<=5242880 and ${t.width}=1600 and ${t.height}=400))`)]);
+}, t => [index("profile_photos_expiry_idx").on(t.expiresAt),check('profile_photos_safe_file_check',sql`${t.fileKey} ~ '^profiles/[a-f0-9-]+\\.(jpg|png|webp)$' and ${t.bytes}>0 and ${t.width}>0 and ${t.height}>0 and ((${t.kind}='profile' and ${t.bytes}<=2097152) or (${t.kind}='profile-cover' and ${t.bytes}<=5242880))`)]);
 export const profileAliases = pgTable("profile_aliases", {
   slug: text("slug").primaryKey(),
   userId: uuid("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
@@ -291,6 +291,8 @@ export const submissions = pgTable("submissions", {
   deletedFromStatus: text("deleted_from_status"),
   submissionContext: jsonb("submission_context").$type<SecurityContext>(),
   submittedAt: ts("submitted_at"),
+  /** When the manuscript entered its current status; kept by a database trigger on every status change. */
+  stageEnteredAt: now("stage_entered_at"),
   /** Author's originality/rights/conflicts/AI-use declaration and Contributor Agreement acceptance, recorded at submission. */
   declarationAcceptedAt: ts("declaration_accepted_at"),
   declarationVersion: text("declaration_version"),
@@ -611,7 +613,7 @@ export const newsroomPosts = pgTable("newsroom_posts", {
   type:text("type").notNull().default("Update"),active:boolean("active").notNull().default(true),
   deactivatedAt:ts("deactivated_at"),deactivatedBy:uuid("deactivated_by").references(()=>users.id,{onDelete:"set null"}),
   summaryDoc: jsonb("summary_doc").$type<Record<string, unknown>>(),
-  body: text("body"), archivedAt: ts("archived_at"),
+  body: text("body"), bodyDoc: jsonb("body_doc").$type<Record<string, unknown>>(), archivedAt: ts("archived_at"),
   locationId: text("location_id").references(() => locations.id, { onDelete: "restrict" }),
   topicSlug: text("topic_slug"), sourceUrl: text("source_url"), sourceLabel: text("source_label"),
   imageId: uuid("image_id").references(() => media.id, { onDelete: "restrict" }),
@@ -623,6 +625,30 @@ export const newsroomPosts = pgTable("newsroom_posts", {
   updatedBy: uuid("updated_by").references(() => users.id, { onDelete: "set null" }),
   createdAt: now("created_at"), updatedAt: now("updated_at"),
 }, (t) => [index("newsroom_public_idx").on(t.status, t.publishedAt), index("newsroom_location_idx").on(t.locationId), index("newsroom_deleted_retention_idx").on(t.deletedAt).where(sql`${t.status}='deleted' and ${t.purgedAt} is null`),check("newsroom_type_check",sql`${t.type} in ('Update','Press release','Event','Announcement')`),index("newsroom_inactive_idx").on(t.updatedAt).where(sql`${t.active}=false and ${t.purgedAt} is null`)]);
+
+/** PSF Fact Check: a myth and its truth, each with its own image. Staff-authored; scheduled items are published rows with a future publishedAt. */
+export const factChecks = pgTable("fact_checks", {
+  id: uuid("id").primaryKey().defaultRandom(), slug: text("slug").notNull().unique(),
+  title: text("title").notNull(), summary: text("summary").notNull().default(""),
+  verdict: text("verdict").notNull().default("False"), topicSlug: text("topic_slug"),
+  mythText: text("myth_text").notNull().default(""), truthText: text("truth_text").notNull().default(""),
+  mythImageId: uuid("myth_image_id").references(() => media.id, { onDelete: "restrict" }),
+  truthImageId: uuid("truth_image_id").references(() => media.id, { onDelete: "restrict" }),
+  mythStamp: jsonb("myth_stamp").$type<{ x: number; y: number; scale: number } | null>(),
+  truthStamp: jsonb("truth_stamp").$type<{ x: number; y: number; scale: number } | null>(),
+  mythSourceLabel: text("myth_source_label"), mythSourceUrl: text("myth_source_url"),
+  truthSourceLabel: text("truth_source_label"), truthSourceUrl: text("truth_source_url"),
+  spreadOn: text("spread_on"), firstSeen: text("first_seen"), relatedPath: text("related_path"),
+  byline: text("byline").notNull().default("PSF Desk"),
+  seoTitle: text("seo_title"), seoDescription: text("seo_description"),
+  status: text("status").notNull().default("draft"), publishedAt: ts("published_at"),
+  version: integer("version").notNull().default(1), deletedAt: ts("deleted_at"),
+  createdBy: uuid("created_by").references(() => users.id, { onDelete: "set null" }),
+  updatedBy: uuid("updated_by").references(() => users.id, { onDelete: "set null" }),
+  createdAt: now("created_at"), updatedAt: now("updated_at"),
+}, (t) => [index("fact_checks_public_idx").on(t.status, t.publishedAt),
+  check("fact_checks_status_check", sql`${t.status} in ('draft','published','unpublished','deleted')`),
+  check("fact_checks_verdict_check", sql`${t.verdict} in ('False','Misleading','Partly true','Missing context')`)]);
 
 /** Approved share artwork is version-pinned separately from working manuscript content. */
 export const publicationShareImages = pgTable("publication_share_images", {
@@ -715,7 +741,7 @@ export const applicationInfoRequests = pgTable("application_info_requests", {
   closedAt: ts("closed_at"),
 }, t => [index("application_info_application_idx").on(t.applicationId,t.askedAt),
   uniqueIndex("application_info_one_open").on(t.applicationId).where(sql`${t.repliedAt} is null and ${t.closedAt} is null`),
-  check("application_info_message_bounds",sql`char_length(btrim(${t.message})) between 20 and 2000`),
+  check("application_info_message_bounds",sql`char_length(btrim(${t.message})) between 5 and 2000`),
   check("application_info_reply_bounds",sql`${t.reply} is null or char_length(btrim(${t.reply})) between 1 and 2000`),
   check("application_info_reply_time",sql`(${t.reply} is null)=(${t.repliedAt} is null)`),
   check("application_info_attachment_marker",sql`${t.replyFileId} is null or ${t.hadAttachment}`),
@@ -775,7 +801,9 @@ export const publicationUpdateEvents = pgTable("publication_update_events", {
 export const featuredPlacements = pgTable("featured_placements", {
   id: uuid("id").primaryKey().defaultRandom(),
   slotKey: text("slot_key").notNull(), position: integer("position").notNull(),
-  postId: uuid("post_id").notNull().references(() => posts.id, {onDelete:"restrict"}),
+  postId: uuid("post_id").references(() => posts.id, {onDelete:"restrict"}),
+  /** A placement holds either a publication (postId) or a gallery photograph or fact check (itemKind and itemId). */
+  itemKind: text("item_kind"), itemId: uuid("item_id"),
   startsAt: ts("starts_at").notNull(), endsAt: ts("ends_at"),
   state: text("state").notNull().default("scheduled"),
   endedAt: ts("ended_at"), endReason: text("end_reason"),
@@ -783,7 +811,8 @@ export const featuredPlacements = pgTable("featured_placements", {
   createdBy: uuid("created_by").references(() => users.id,{onDelete:"set null"}),
   updatedBy: uuid("updated_by").references(() => users.id,{onDelete:"set null"}),
   createdAt: now("created_at"), updatedAt: now("updated_at"),
-}, t => [index("featured_slot_position_idx").on(t.slotKey,t.position,t.startsAt),index("featured_post_idx").on(t.postId),index("featured_state_idx").on(t.state)]);
+}, t => [index("featured_slot_position_idx").on(t.slotKey,t.position,t.startsAt),index("featured_post_idx").on(t.postId),index("featured_state_idx").on(t.state),index("featured_item_idx").on(t.itemKind,t.itemId),
+  check("featured_one_item_check",sql`(${t.postId} is not null and ${t.itemKind} is null and ${t.itemId} is null) or (${t.postId} is null and ${t.itemKind} in ('gallery','fact_check') and ${t.itemId} is not null)`)]);
 
 /* ------------------------------ Global Watch editorial status and settings */
 export const globeStatusEntries = pgTable("globe_status_entries", {
@@ -1081,7 +1110,7 @@ export const galleryPhotos=pgTable('gallery_photos',{
  status:text('status').notNull().default('draft'),active:boolean('active').notNull().default(true),version:integer('version').notNull().default(1),
  declarations:jsonb('declarations').$type<Record<string,string>>().notNull().default({}),submissionContext:jsonb('submission_context').$type<SecurityContext>(),
  submittedAt:ts('submitted_at'),decidedAt:ts('decided_at'),decidedBy:uuid('decided_by').references(()=>users.id,{onDelete:'set null'}),
- approvedVersion:integer('approved_version'),publishedAt:ts('published_at'),creditName:text('credit_name'),lastNote:text('last_note').notNull().default(''),
+ approvedVersion:integer('approved_version'),publishedAt:ts('published_at'),creditName:text('credit_name'),deskCredit:text('desk_credit'),lastNote:text('last_note').notNull().default(''),
  publishAttempts:integer('publish_attempts').notNull().default(0),nextPublishAt:now('next_publish_at'),lastError:text('last_error'),
  deactivatedAt:ts('deactivated_at'),deactivatedBy:uuid('deactivated_by').references(()=>users.id,{onDelete:'set null'}),
  deletedAt:ts('deleted_at'),deletedBy:uuid('deleted_by').references(()=>users.id,{onDelete:'set null'}),
@@ -1092,7 +1121,7 @@ export const galleryPhotos=pgTable('gallery_photos',{
  index('gallery_public_list_idx').on(t.status,t.active,t.publishedAt,t.id),index('gallery_owner_list_idx').on(t.ownerId,t.createdAt,t.id),index('gallery_category_list_idx').on(t.categoryId,t.status,t.publishedAt),
  uniqueIndex('gallery_live_owner_hash_idx').on(t.ownerId,t.sha256).where(sql`${t.status} not in ('withdrawn','rejected') and ${t.deletedAt} is null`),
  check('gallery_photo_status_check',sql`${t.status} in ('draft','pending_review','changes_requested','approved','published','pending_reactivation','rejected','withdrawn','unpublished','removed_ban')`),
- check('gallery_photo_size_check',sql`${t.originalBytes}>0 and ${t.originalBytes}<=10485760 and ${t.width}>0 and ${t.height}>0`),
+ check('gallery_photo_size_check',sql`${t.originalBytes}>0 and ${t.originalBytes}<=20971520 and ${t.width}>0 and ${t.height}>0`),
 ]);
 export const galleryFiles=pgTable('gallery_files',{
  id:uuid('id').primaryKey().defaultRandom(),photoId:uuid('photo_id').notNull().references(()=>galleryPhotos.id,{onDelete:'cascade'}),

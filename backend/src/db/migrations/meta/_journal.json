@@ -673,6 +673,83 @@
       "when": 1795985459262,
       "tag": "0095_newsroom_archive",
       "breakpoints": true
+    },
+    {
+      "idx": 96,
+      "version": "7",
+      "when": 1796429652010,
+      "tag": "0096_shorter_info_request_note",
+      "breakpoints": true
+    },
+    {
+      "idx": 97,
+      "version": "7",
+      "when": 1796456692913,
+      "tag": "0097_newsroom_body_doc",
+      "breakpoints": true
+    },
+    {
+      "idx": 98,
+      "version": "7",
+      "when": 1796459077586,
+      "tag": "0098_submission_stage_entered",
+      "breakpoints": true
+    },
+    {
+      "idx": 99,
+      "version": "7",
+      "when": 1796856290067,
+      "tag": "0099_fact_checks",
+      "breakpoints": true
+    },
+    {
+      "idx": 100,
+      "version": "7",
+      "when": 1796857810182,
+      "tag": "0100_desk_publishing",
+      "breakpoints": true
+    },
+    {
+      "idx": 101,
+      "version": "7",
+      "when": 1796858038919,
+      "tag": "0101_gallery_photo_20mb",
+      "breakpoints": true
+    },
+    {
+      "idx": 102,
+      "version": "7",
+      "when": 1796859067837,
+      "tag": "0102_gallery_desk_credit",
+      "breakpoints": true
+    },
+    {
+      "idx": 103,
+      "version": "7",
+      "when": 1796859069264,
+      "tag": "0103_gallery_desk_permission",
+      "breakpoints": true
+    },
+    {
+      "idx": 104,
+      "version": "7",
+      "when": 1796861433530,
+      "tag": "0104_profile_photo_any_size",
+      "breakpoints": true
+    },
+    {
+      "idx": 105,
+      "version": "7",
+      "when": 1797067600963,
+      "tag": "0105_category_descriptions",
+      "breakpoints": true
+    },
+    {
+      "idx": 106,
+      "version": "7",
+      "when": 1797067675091,
+      "tag": "0106_featured_any_content",
+      "breakpoints": true
     }
   ]
 }

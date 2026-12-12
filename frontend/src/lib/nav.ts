@@ -29,6 +29,7 @@ export function primaryNav(topics: Topic[], catalogue: PublicNavigationSummary,t
     ] },
     link("Global Watch", "/global-watch"),
     link("Newsroom", "/newsroom"),
+    link("Fact check", "/fact-check"),
     {label:'Gallery',href:siteHref('/gallery'),match:['/gallery','/photographers'],children:[link('All photographs','/gallery'),...(gallery?.categories||[]).map(category=>({...link(category.name,'/gallery?category='+category.slug),count:category.count}))],featured:gallery?.lead?{kicker:'PHOTOGRAPHY · '+gallery.lead.category.name,title:gallery.lead.title,href:'/gallery/'+gallery.lead.slug,image:gallery.lead.images.thumb800||gallery.lead.images.display,unoptimized:true,meta:gallery.lead.photographer.name}:undefined},
     { label: about?.title||"About", href: siteHref("/about"), children: about?[...new Map(about.links.map(x=>{const item=link(x.label,x.href);return [item.href,item];})).values()]:[
       link("About PSF", "/about"), link("Editorial policy", "/editorial-policy"),

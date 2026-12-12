@@ -84,6 +84,17 @@ export async function adClick(req:Request,placement:string,slide:string,token:st
  return new Response(null,{status:302,headers:{Location:target.href,'Cache-Control':'no-store','Referrer-Policy':'no-referrer','X-Robots-Tag':'noindex, nofollow','X-Content-Type-Options':'nosniff'}});
 }
 
+/** Impressions and clicks across all campaigns for an inclusive range of PKT days. */
+export async function adWindowTotals(from:string,to:string){
+ const today=dayKey(),boundary=new Date(today+'T00:00:00+05:00'),start=new Date(from+'T00:00:00+05:00');
+ const raw=adRollupSql(sql`e.at>=${start} and (at>=${boundary} or not exists(select 1 from ad_daily_stats d where d.campaign_id=e.campaign_id and d.day=(e.at at time zone 'Asia/Karachi')::date and d.dimension='total'))`);
+ const [row]=(await db.execute<{impressions:string;clicks:string}>(sql`select coalesce(sum(impressions),0)::text as impressions,coalesce(sum(clicks),0)::text as clicks from (
+  select day::text as day,impressions,clicks from ad_daily_stats where dimension='total' and day>=${from}::date and day<${today}::date
+  union all select day,impressions,clicks from (${raw}) r where dimension='total'
+ ) counts where day::date between ${from}::date and ${to}::date`)).rows;
+ return {impressions:Number(row?.impressions||0),clicks:Number(row?.clicks||0)};
+}
+
 /** SQL aggregate used by both nightly rollups and today's live reporting. Uniques are per PKT day. */
 export const adRollupSql=(where:ReturnType<typeof sql>)=>sql`
  select (at at time zone 'Asia/Karachi')::date::text as day,campaign_id,

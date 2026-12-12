@@ -78,7 +78,7 @@ export function ConsentProvider({children,version:initialVersion=CONSENT_VERSION
         </div>
       </div>
     </section>}
-    {settings&&<WorkspaceDialog title="Cookie settings" onClose={()=>setSettings(false)} trigger={trigger.current} restoreFocus={()=>!!trigger.current?.isConnected}>
+    {settings&&<WorkspaceDialog showClose={false} title="Cookie settings" onClose={()=>setSettings(false)} trigger={trigger.current} restoreFocus={()=>!!trigger.current?.isConnected}>
       <CookieSettings record={record} error={error} errorRef={errorRef} onClose={()=>setSettings(false)} onSave={finish}/>
     </WorkspaceDialog>}
   </ConsentContext.Provider>;

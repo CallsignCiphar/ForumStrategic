@@ -37,7 +37,7 @@ export function AreaChart({ labels, series, height = 240, unit = "" }: { labels:
       {hover !== null && hover < labels.length && (
         <div className="absolute top-8 pointer-events-none bg-white rounded-xl shadow-pop ring-1 ring-line px-3 py-2 text-[12.5px] min-w-32" style={{ left: `clamp(0px, calc(${(x(hover) / W) * 100}% - 64px), calc(100% - 140px))` }}>
           <p className="font-semibold text-ink-900">{labels[hover]}</p>
-          {series.map((s, si) => <p key={s.name} className="flex items-center justify-between gap-3 text-ink-600"><span className="inline-flex items-center gap-1.5"><span className="size-2 rounded-full" style={{ background: s.color ?? colors[si] }} />{s.name}</span><span className="font-semibold text-ink-900 tabular-nums">{s.values[hover] === null ? "—" : nf(s.values[hover])}{unit}</span></p>)}
+          {series.map((s, si) => <p key={s.name} className="flex items-center justify-between gap-3 text-ink-600"><span className="inline-flex items-center gap-1.5"><span className="size-2 rounded-full" style={{ background: s.color ?? colors[si] }} />{s.name}</span><span className="font-semibold text-ink-900 tabular-nums">{s.values[hover] === null ? "None" : nf(s.values[hover])}{unit}</span></p>)}
         </div>
       )}
     </div>

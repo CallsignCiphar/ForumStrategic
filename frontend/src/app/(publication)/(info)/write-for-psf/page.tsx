@@ -115,7 +115,7 @@ export default async function WriteForPsf() {
               <caption className="px-6 py-3 text-left text-sm text-ink-600">Article lengths below are editorial recommendations. The submission editor shows the required limits for your selected format.</caption>
               <thead><tr className="bg-canvas text-left text-[13px] text-ink-500"><th className="px-6 py-3 font-semibold">Format</th><th className="px-6 py-3 font-semibold">Length</th></tr></thead>
               <tbody className="divide-y divide-line">
-                {[["Analysis", "1,200 to 2,500 words"], ["Explainer", "800 to 1,500 words"], ["Opinion", "800 to 1,200 words"], ["Event report", "PDF up to 20 MB; 40–300 character summary"], ...(research ? [["Research paper", "3,000 to 12,000 words"], ["Policy brief", "1,500 to 4,000 words"]] : [])].map(([a, b]) => <tr key={a}><td className="px-6 py-3.5 font-medium">{a}</td><td className="px-6 py-3.5 text-ink-600">{b}</td></tr>)}
+                {[["Analysis", "1,200 to 2,500 words"], ["Explainer", "800 to 1,500 words"], ["Opinion", "800 to 1,200 words"], ["Event report", "Written in the editor, with a 40 to 300 character summary. PSF generates the PDF"], ...(research ? [["Research paper", "3,000 to 12,000 words"], ["Policy brief", "1,500 to 4,000 words"]] : [])].map(([a, b]) => <tr key={a}><td className="px-6 py-3.5 font-medium">{a}</td><td className="px-6 py-3.5 text-ink-600">{b}</td></tr>)}
               </tbody>
             </table>
           </div>

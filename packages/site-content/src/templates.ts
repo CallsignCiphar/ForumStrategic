@@ -44,14 +44,14 @@ export const ADDITIONAL_PAGE_TEMPLATES:PageTemplate[]=[
     "defaults": {
       "seo": {
         "title": "Topics",
-        "description": "Pakistan’s strategic picture, organised so you can go straight to what you follow.",
+        "description": "Browse Pakistan Strategic Forum by topic: defence, geopolitics, national affairs, history and more, with the latest analysis and most read pieces for each.",
         "shareImage": null
       },
       "fields": {
         "eyebrow": "",
         "title": "Topics",
         "accent": "",
-        "lede": "Pakistan’s strategic picture, organised so you can go straight to what you follow."
+        "lede": "Browse Pakistan Strategic Forum by topic: defence, geopolitics, national affairs, history and more, with the latest analysis and most read pieces for each."
       }
     }
   },
@@ -98,14 +98,14 @@ export const ADDITIONAL_PAGE_TEMPLATES:PageTemplate[]=[
     "defaults": {
       "seo": {
         "title": "Reports",
-        "description": "In-depth reports on defence, regional security and the issues shaping Pakistan.",
+        "description": "Read in-depth PSF reports and policy briefs on defence, regional security and the issues shaping Pakistan, each with a downloadable PDF.",
         "shareImage": null
       },
       "fields": {
         "eyebrow": "",
         "title": "Reports",
         "accent": "",
-        "lede": "In-depth reports on defence, regional security and the issues shaping Pakistan."
+        "lede": "Read in-depth PSF reports and policy briefs on defence, regional security and the issues shaping Pakistan, each with a downloadable PDF."
       }
     }
   },
@@ -177,14 +177,14 @@ export const ADDITIONAL_PAGE_TEMPLATES:PageTemplate[]=[
     "defaults": {
       "seo": {
         "title": "Newsroom",
-        "description": "Fast, verified updates on events that matter to Pakistan’s security environment.",
+        "description": "Short, verified updates on events that matter to Pakistan's security environment, published by the PSF desk as developments unfold.",
         "shareImage": null
       },
       "fields": {
         "eyebrow": "PSF Newsroom",
         "title": "Newsroom",
         "accent": "",
-        "lede": "Fast, verified updates on events that matter to Pakistan’s security environment.",
+        "lede": "Short, verified updates on events that matter to Pakistan's security environment, published by the PSF desk as developments unfold.",
         "regionsTitle": "Most active regions this week",
         "regionsEmpty": "No regional updates in the past seven days.",
         "coverageLink": {
@@ -264,14 +264,14 @@ export const ADDITIONAL_PAGE_TEMPLATES:PageTemplate[]=[
     "defaults": {
       "seo": {
         "title": "Global Watch",
-        "description": "Mapping PSF coverage around the world.",
+        "description": "Explore an interactive globe of PSF coverage. Tap a country to see its status brief with our latest articles, reports and newsroom updates.",
         "shareImage": null
       },
       "fields": {
         "eyebrow": "PSF Coverage",
         "title": "Global Watch",
         "accent": "",
-        "lede": "Mapping PSF coverage around the world.",
+        "lede": "Explore an interactive globe of PSF coverage. Tap a country to see its status brief with our latest articles, reports and newsroom updates.",
         "regionsTitle": "Coverage by region",
         "countriesTitle": "Most covered countries",
         "recentTitle": "Recent coverage"
@@ -623,14 +623,14 @@ export const ADDITIONAL_PAGE_TEMPLATES:PageTemplate[]=[
     "defaults": {
       "seo": {
         "title": "Publish with us",
-        "description": "Guidance for contributors who want to write for PSF.",
+        "description": "How to write for Pakistan Strategic Forum: what we publish, recommended formats and lengths, how pieces are reviewed, and how to submit your work.",
         "shareImage": null
       },
       "fields": {
         "eyebrow": "Pakistan Strategic Forum",
         "title": "Publish with us",
         "accent": "",
-        "lede": "Guidance for contributors who want to write for PSF.",
+        "lede": "How to write for Pakistan Strategic Forum: what we publish, recommended formats and lengths, how pieces are reviewed, and how to submit your work.",
         "sections": [
           {
             "title": "Bring evidence. Add perspective.",
@@ -745,14 +745,14 @@ export const ADDITIONAL_PAGE_TEMPLATES:PageTemplate[]=[
     "defaults": {
       "seo": {
         "title": "Collaborations",
-        "description": "Events and institutional collaborations, current and past.",
+        "description": "Events, conferences and institutional collaborations Pakistan Strategic Forum has hosted or joined with partner organisations, current and past.",
         "shareImage": null
       },
       "fields": {
         "eyebrow": "Pakistan Strategic Forum",
         "title": "Collaborations",
         "accent": "",
-        "lede": "Events and institutional collaborations, current and past.",
+        "lede": "Events, conferences and institutional collaborations Pakistan Strategic Forum has hosted or joined with partner organisations, current and past.",
         "sections": [
           {
             "title": "Research, dialogue and public understanding",
@@ -854,14 +854,14 @@ export const ADDITIONAL_PAGE_TEMPLATES:PageTemplate[]=[
     "defaults": {
       "seo": {
         "title": "Contact",
-        "description": "Editorial enquiries, error reports and commercial enquiries.",
+        "description": "Contact Pakistan Strategic Forum for editorial enquiries, to report an error in our coverage, or to ask about advertising and partnerships.",
         "shareImage": null
       },
       "fields": {
         "eyebrow": "",
         "title": "Contact PSF",
         "accent": "",
-        "lede": "Editorial enquiries, error reports and commercial enquiries.",
+        "lede": "Contact Pakistan Strategic Forum for editorial enquiries, to report an error in our coverage, or to ask about advertising and partnerships.",
         "routingTitle": "How we can help",
         "routes": [
           {
@@ -1947,7 +1947,7 @@ export const ADDITIONAL_PAGE_TEMPLATES:PageTemplate[]=[
     "defaults": {
       "seo": {
         "title": "Home",
-        "description": "Reporting, analysis and research from Pakistan Strategic Forum.",
+        "description": "Independent reporting and analysis on Pakistan's defence, geopolitics and national security, with in-depth reports, fact checks and photographs from PSF.",
         "shareImage": null
       },
       "fields": {

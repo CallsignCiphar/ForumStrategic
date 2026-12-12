@@ -29,7 +29,7 @@ export function VideoManagement({initial,query,canPublish}:{initial:VideoAdminDa
    title:<a href={v.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-[14.5px] leading-snug text-ink-900 no-underline wrap-anywhere">{v.title}</a>,
    published:<span className="text-ink-600 whitespace-nowrap">{day(v.publishedAt)}</span>,
    status:<Status s={visibility}/>,
-   featured:<span className="text-ink-600 whitespace-nowrap">{v.pinRank?'Position '+v.pinRank:'—'}</span>,
+   featured:<span className="text-ink-600 whitespace-nowrap">{v.pinRank?'Position '+v.pinRank:'None'}</span>,
    synced:<span className="text-ink-600">{workspaceDate(v.fetchedAt)}</span>,
    actions:<RowMenu title={v.title} items={[{label:'Watch on YouTube',icon:ExternalLink,run:()=>{window.open(v.url,'_blank','noopener,noreferrer');}},...canPublish?[{label:'Edit visibility',icon:Pencil,run:(button:HTMLButtonElement)=>{trigger.current=button;setEditing(v);}}]:[]]}/>,
   }};

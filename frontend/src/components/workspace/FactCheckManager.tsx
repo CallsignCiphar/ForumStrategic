@@ -46,7 +46,7 @@ export function FactCheckManager({data,topics}:{data:FactCheckAdminList&{filters
   const gone=i.status==='deleted',live=i.status==='published';
   return [
    ...!gone?[{label:'Edit',icon:Pencil,href:'/admin/fact-checks/'+i.id}]:[],
-   ...i.publicPath?[{label:'View on site',icon:Eye,href:i.publicPath}]:[],
+   ...i.publicPath?[{label:'View on site',icon:Eye,href:i.publicPath},{label:'Share image',icon:Eye,href:'/fact-check/'+i.slug+'/share.png'}]:[],
    ...(i.status==='draft'||i.status==='unpublished')&&!i.ready.length?[{label:'Publish now',icon:Eye,run:open('publish')}]:[],
    ...live?[{label:'Unpublish',icon:EyeOff,run:open('unpublish')}]:[],
    ...gone&&data.canDelete?[{label:'Restore',icon:RotateCcw,run:open('restore')}]:[],

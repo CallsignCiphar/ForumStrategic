@@ -15,7 +15,7 @@ const InteractiveGlobe=dynamic(()=>import("@/components/coverage/CoverageGlobe")
 export function CoveragePreview({backgroundImage,initialData,copy}:{backgroundImage?:{url:string;width:number;height:number}|null;copy?:Record<string,string>;initialData:CoverageData|null}){
  const [shapes,setShapes]=useState<GlobeShapes|null>(null),[shapeError,setShapeError]=useState(false);
  const stage=useRef<HTMLElement>(null),[nearViewport,setNearViewport]=useState(false);
- const [ready,setReady]=useState(true),[hover,setHover]=useState<CoveragePoint|null>(null),[data,setData]=useState(initialData),[range,setRange]=useState(initialData?.filters.range||"90"),[busy,setBusy]=useState(false),[error,setError]=useState(!initialData),abort=useRef<AbortController|null>(null);
+ const [ready,setReady]=useState(false),[hover,setHover]=useState<CoveragePoint|null>(null),[data,setData]=useState(initialData),[range,setRange]=useState(initialData?.filters.range||"90"),[busy,setBusy]=useState(false),[error,setError]=useState(!initialData),abort=useRef<AbortController|null>(null);
  const router=useRouter();
  const freshness=useCoverageRefresh({data,element:stage,enabled:nearViewport&&!busy,onChange:next=>{setData(next);setHover(null);setError(false);router.refresh();}});
  // A refreshed server payload must not undo a reader's selected time period.
@@ -28,12 +28,12 @@ export function CoveragePreview({backgroundImage,initialData,copy}:{backgroundIm
  return <section ref={stage} className="container-site mt-14 sm:mt-20" aria-labelledby="coverage-heading" aria-busy={busy||freshness.refreshing}>
   <div className="relative overflow-hidden rounded-[28px] sm:rounded-[32px] bg-brand-900 text-white">
    {backgroundImage?<><img src={backgroundImage.url} width={backgroundImage.width} height={backgroundImage.height} alt="" className="absolute inset-0 size-full object-cover" loading="lazy"/><span className="absolute inset-0 bg-brand-950/75" aria-hidden/></>:<Cover seed={8} kind="contour" dark className="absolute inset-0"/>}
-   <div className="relative grid lg:grid-cols-12 gap-8 p-6 sm:p-10">
+   <div className="relative grid lg:grid-cols-12 gap-6 lg:gap-8 p-5 sm:p-8">
     <div className="lg:col-span-5">
      <p className="eyebrow text-mint-300 flex items-center gap-2"><Radar className="size-4" aria-hidden/>{copy?.coverageEyebrow||'PSF Coverage'}</p>
-     <h2 id="coverage-heading" className="mt-3 font-serif text-[28px] sm:text-[36px] leading-tight font-semibold">{copy?.coverageTitle||'Where we are reporting'}</h2>
-     <p className="mt-3 text-white/75 text-[17px] leading-relaxed">{copy?.coverageLede||'Discover the places, regional relationships and security issues covered by PSF.'}</p>
-     <ButtonLink href={'/global-watch?range='+range} variant="light" className="mt-6 rounded-full">{copy?.coverageAction||'Open Global Watch'}<ArrowUpRight className="size-4" aria-hidden/></ButtonLink>
+     <h2 id="coverage-heading" className="mt-2 font-serif text-[26px] sm:text-[32px] leading-tight font-semibold">{copy?.coverageTitle||'Where we are reporting'}</h2>
+     <p className="mt-2 text-white/75 text-base leading-relaxed">{copy?.coverageLede||'Discover the places, regional relationships and security issues covered by PSF.'}</p>
+     <ButtonLink href={'/global-watch?range='+range} variant="light" className="mt-5 rounded-full">{copy?.coverageAction||'Open Global Watch'}<ArrowUpRight className="size-4" aria-hidden/></ButtonLink>
     </div>
     {!!data?.points.length&&<ul className="lg:col-span-7 grid sm:grid-cols-2 gap-3 self-end" role="list">
      {data.points.slice(0,4).map(point=><li key={point.id}>
@@ -46,7 +46,7 @@ export function CoveragePreview({backgroundImage,initialData,copy}:{backgroundIm
     </ul>}
    </div>
   </div>
-  <details open className="coverage-preview mt-3 rounded-3xl" onToggle={event=>{if(event.currentTarget.open)setReady(true);}}>
+  <details className="coverage-preview mt-3 rounded-3xl" onToggle={event=>{if(event.currentTarget.open)setReady(true);}}>
    <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 px-5 py-3 font-semibold text-brand-800 [&::-webkit-details-marker]:hidden">Explore the interactive globe<ChevronDown className="size-4" aria-hidden/></summary>
    <div className="coverage-grid px-3 pb-3 sm:px-5 sm:pb-5"><div className="coverage-globe"><div className="coverage-preview-stage">{data&&shapes?<InteractiveGlobe data={data} shapes={shapes} onHover={setHover} onSelect={id=>{const country=data.points.find(p=>p.id===id)?.countryCode;if(country)readerEvent("globe_point_click",country);window.location.assign("/global-watch?range="+range+"&loc="+encodeURIComponent(id));}}/>:<img className="coverage-preview-still" loading="lazy" decoding="async" src="/atlas/preview.svg" alt="PSF coverage globe"/>}{hover&&<CoverageTooltip point={hover}/>}</div><p>{shapeError?'The interactive globe is unavailable. Open Global Watch to browse coverage.':copy?.coverageHint||'Select a location to explore its published coverage.'}</p></div>
  <div className="coverage-copy"><h3 className="font-serif text-2xl font-semibold">Coverage by location</h3><div className="coverage-period" role="group" aria-label="Coverage period"><button type="button" aria-pressed={range===preset} disabled={busy||!ready} onClick={()=>void update(preset)}>{presetLabel}</button><button type="button" aria-pressed={range==="all"} disabled={busy||!ready} onClick={()=>void update("all")}>All time</button></div>

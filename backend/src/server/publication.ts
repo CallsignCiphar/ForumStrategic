@@ -20,7 +20,7 @@ export async function publicationRecord(tx:Tx,s:Sub,options:{preview?:boolean;de
   // A PSF desk item carries one chosen byline and never links a personal profile.
   const authors:PublicationRecord["authors"]=options.deskByline?[{name:options.deskByline,corresponding:true}]:bylines;
   const chosen:{id:string;purpose:string;label:string}[]=[];
-  if(kind==="report"&&d.reportFileId)chosen.push({id:d.reportFileId,purpose:"report",label:"Full report PDF"});
+  // Reports always use the PDF PSF generates from the text and images. An uploaded report PDF is no longer published.
   if(kind==="research"){
     if(d.manuscriptFileId)chosen.push({id:d.manuscriptFileId,purpose:"research_manuscript",label:"Research paper PDF"});
     (d.supplementaryFileIds||[]).forEach((id,i)=>chosen.push({id,purpose:"research_supplement",label:"Supplementary file "+(i+1)}));

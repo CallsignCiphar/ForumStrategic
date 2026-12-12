@@ -65,6 +65,9 @@ export type PublicationRecord = {
 export type RetractionNotice = {at:string;text:string};
 
 export type ArticleSummary = {
+  /** Set for a photograph or fact check shown among Top stories. Links straight to that page. */
+  href?: string;
+  itemKind?: "gallery" | "fact_check";
   retraction?: RetractionNotice;
   publicationKind?: "article" | "report" | "research";
   sectionCategory?: PublicationRecord["category"];

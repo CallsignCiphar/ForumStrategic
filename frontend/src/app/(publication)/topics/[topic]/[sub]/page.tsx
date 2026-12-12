@@ -22,7 +22,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   const query=await searchParams,page = pageParam(query.page);
   const href = topicHref(f.t.slug, f.s.slug);
   return listingMetadata(href,query,{
-    title: `${f.s.name} — ${f.t.name}${page > 1 ? ` — page ${page}` : ""}`,
+    title: `${f.s.name} | ${f.t.name}${page > 1 ? ` | page ${page}` : ""}`,
     description: f.s.description,
     alternates: { canonical: page > 1 ? `${href}?page=${page}` : href },
   },{topic:f.t.slug,subtopic:f.s.slug});

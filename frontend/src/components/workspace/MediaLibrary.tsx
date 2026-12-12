@@ -71,7 +71,7 @@ export function MediaLibrary({data,query,permissions,settingsView=false}:{data:M
    name:open?<button type="button" className="flex w-full items-center gap-3 border-0 bg-transparent p-0 text-left cursor-pointer" onClick={e=>open(e.currentTarget)}>{thumb}{name}</button>:<span className="flex items-center gap-3">{thumb}{name}</span>,
    type:<Tag>{m.mime.replace('image/','').replace('application/','').replace('+xml','').toUpperCase()}</Tag>,
    size:<span className="block text-ink-600 whitespace-nowrap">{size(m.bytes)}{m.width&&m.height?<span className="block text-[12.5px] text-ink-500">{m.width} × {m.height}</span>:null}</span>,
-   credit:<span className="text-ink-600 wrap-anywhere">{m.credit||'—'}</span>,
+   credit:<span className="text-ink-600 wrap-anywhere">{m.credit||'None'}</span>,
    uploader:<span className="text-ink-600">{m.uploader||'Restricted'}</span>,
    created:<span className="text-ink-600 whitespace-nowrap">{formatShortDate(m.createdAt).replace(/\bSept\b/,'Sep')}</span>,
    usage:<Status s={m.used?'In use':'Unused'}/>,

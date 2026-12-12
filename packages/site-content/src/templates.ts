@@ -390,7 +390,7 @@ export const ADDITIONAL_PAGE_TEMPLATES:PageTemplate[]=[
           },
           {
             "title": "Final approval",
-            "body": "A different editor provides final approval. Approval by a reviewer alone does not publish a paper. The publication record shows the original publication date and any later corrections."
+            "body": "A different editor provides final approval. Approval by a reviewer alone does not publish a paper. The publication record shows the original publication date and any later updates."
           },
           {
             "title": "Research integrity",
@@ -854,14 +854,14 @@ export const ADDITIONAL_PAGE_TEMPLATES:PageTemplate[]=[
     "defaults": {
       "seo": {
         "title": "Contact",
-        "description": "Editorial enquiries, corrections and commercial enquiries.",
+        "description": "Editorial enquiries, error reports and commercial enquiries.",
         "shareImage": null
       },
       "fields": {
         "eyebrow": "",
         "title": "Contact PSF",
         "accent": "",
-        "lede": "Editorial enquiries, corrections and commercial enquiries.",
+        "lede": "Editorial enquiries, error reports and commercial enquiries.",
         "routingTitle": "How we can help",
         "routes": [
           {
@@ -873,10 +873,10 @@ export const ADDITIONAL_PAGE_TEMPLATES:PageTemplate[]=[
             }
           },
           {
-            "title": "Corrections",
-            "body": "Use the correction form to report a factual error.",
+            "title": "Report an error",
+            "body": "Use the error report form to flag a factual mistake.",
             "action": {
-              "label": "Request a correction",
+              "label": "Report an error",
               "href": "/corrections#message"
             }
           },
@@ -2384,10 +2384,6 @@ export const ADDITIONAL_PAGE_TEMPLATES:PageTemplate[]=[
                 "href": "/editorial-policy"
               },
               {
-                "label": "Corrections",
-                "href": "/corrections"
-              },
-              {
                 "label": "Contributor agreement",
                 "href": "/contributor-agreement"
               },
@@ -2455,7 +2451,7 @@ export const ADDITIONAL_PAGE_TEMPLATES:PageTemplate[]=[
   },
   {
     "key": "not-found",
-    "name": "404 — Page not found",
+    "name": "404: Page not found",
     "path": "/cms-state/not-found",
     "sections": [
       {
@@ -2498,7 +2494,7 @@ export const ADDITIONAL_PAGE_TEMPLATES:PageTemplate[]=[
     ],
     "defaults": {
       "seo": {
-        "title": "404 — Page not found",
+        "title": "404: Page not found",
         "description": "The address may have changed. Search our coverage or explore the latest publications.",
         "shareImage": null
       },
@@ -2519,7 +2515,7 @@ export const ADDITIONAL_PAGE_TEMPLATES:PageTemplate[]=[
   },
   {
     "key": "gone",
-    "name": "410 — Publication removed",
+    "name": "410: Publication removed",
     "path": "/cms-state/gone",
     "sections": [
       {
@@ -2562,7 +2558,7 @@ export const ADDITIONAL_PAGE_TEMPLATES:PageTemplate[]=[
     ],
     "defaults": {
       "seo": {
-        "title": "410 — Publication removed",
+        "title": "410: Publication removed",
         "description": "You can explore our latest coverage or contact the editorial team if you need help.",
         "shareImage": null
       },
@@ -2583,7 +2579,7 @@ export const ADDITIONAL_PAGE_TEMPLATES:PageTemplate[]=[
   },
   {
     "key": "server-error",
-    "name": "500 — Service error",
+    "name": "500: Service error",
     "path": "/cms-state/server-error",
     "sections": [
       {
@@ -2626,7 +2622,7 @@ export const ADDITIONAL_PAGE_TEMPLATES:PageTemplate[]=[
     ],
     "defaults": {
       "seo": {
-        "title": "500 — Service error",
+        "title": "500: Service error",
         "description": "PSF is temporarily unavailable. Please try this page again in a moment.",
         "shareImage": null
       },

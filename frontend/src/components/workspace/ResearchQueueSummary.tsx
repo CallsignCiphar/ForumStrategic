@@ -19,7 +19,7 @@ export function ResearchQueueSummary({ counts, overdue }: { counts: { status: st
         const count = counts.filter(entry => included.includes(entry.status)).reduce((total, entry) => total + entry.count, 0);
         return <Stat key={label} label={label} value={count} tone={value === "editor_decision" ? "brand" : "white"} href={"/admin/research?status=" + value} />;
       })}
-      <Stat label="Overdue reviews" value={overdue ?? "—"} icon={AlarmClock} href="/admin/research?status=&review=overdue" />
+      <Stat label="Overdue reviews" value={overdue ?? "None"} icon={AlarmClock} href="/admin/research?status=&review=overdue" />
     </section>
   );
 }

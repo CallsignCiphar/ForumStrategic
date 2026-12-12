@@ -15,12 +15,11 @@ export async function renderSocialPost(card:PublicShareCard){
  const [[serif,sans,emblem],social,picture,qr]=await Promise.all([assets,icons,inline(card.image?{...card.image,width:card.image.width||1200,height:card.image.height||800} as never:null),QRCode.toDataURL(url,{margin:0,width:320,errorCorrectionLevel:'M',color:{dark:GREEN,light:'#ffffff'}})]);
  const emblemSrc='data:image/png;base64,'+emblem.toString('base64'),by=card.authors.filter(Boolean).slice(0,2).join(', '),meta=[by,dateText(card.publishedAt)].filter(Boolean).join('  ·  ');
  return new ImageResponse(<div style={{display:'flex',flexDirection:'column',width:1080,height:1350,position:'relative',background:GREEN,fontFamily:'Inter',color:'#fff'}}>
-  {picture?<img src={picture.src} width={1080} height={1130} style={{position:'absolute',left:0,top:0,width:1080,height:1130,objectFit:'cover'}}/>:<div style={{display:'flex',position:'absolute',left:0,top:0,width:1080,height:1130,background:`linear-gradient(160deg,${MID},${GREEN})`}}/>}
-  <div style={{display:'flex',position:'absolute',left:0,top:0,width:1080,height:300,backgroundImage:'linear-gradient(rgba(2,31,16,0.78),rgba(2,31,16,0))'}}/>
+  {picture?<img src={picture.src} width={1080} height={1034} style={{position:'absolute',left:0,top:96,width:1080,height:1034,objectFit:'cover'}}/>:<div style={{display:'flex',position:'absolute',left:0,top:96,width:1080,height:1034,background:`linear-gradient(160deg,${MID},${GREEN})`}}/>}
   <div style={{display:'flex',position:'absolute',left:0,top:380,width:1080,height:750,backgroundImage:'linear-gradient(rgba(2,31,16,0),rgba(2,31,16,0.94))'}}/>
-  <div style={{display:'flex',position:'absolute',left:0,top:0,width:1080,height:130,alignItems:'center',justifyContent:'space-between',padding:'0 48px'}}>
-   <div style={{display:'flex',alignItems:'center',gap:18}}><img src={emblemSrc} width={68} height={68} style={{width:68,height:68}}/><div style={{display:'flex',fontFamily:'Source Serif',fontSize:34,textShadow:'0 2px 10px rgba(0,0,0,0.6)'}}>Pakistan Strategic Forum</div></div>
-   <div style={{display:'flex',padding:'8px 20px',borderRadius:999,background:'#198348',fontSize:22,letterSpacing:4}}>{kindLabel}</div>
+  <div style={{display:'flex',position:'absolute',left:0,top:0,width:1080,height:96,alignItems:'center',justifyContent:'space-between',padding:'0 40px',background:MID}}>
+   <div style={{display:'flex',alignItems:'center',gap:16}}><img src={emblemSrc} width={52} height={52} style={{width:52,height:52}}/><div style={{display:'flex',fontFamily:'Source Serif',fontSize:30}}>Pakistan Strategic Forum</div></div>
+   <div style={{display:'flex',fontSize:22,letterSpacing:4}}>{kindLabel}</div>
   </div>
   <div style={{display:'flex',position:'absolute',left:0,top:560,width:1080,height:570,flexDirection:'column',justifyContent:'flex-end',padding:'0 56px 48px'}}>
    {card.kicker&&<div style={{display:'flex',fontSize:26,letterSpacing:3,color:PALE,textShadow:'0 2px 8px rgba(0,0,0,0.7)'}}>{excerpt(card.kicker.toUpperCase(),60)}</div>}

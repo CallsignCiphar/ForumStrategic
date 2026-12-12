@@ -17,7 +17,6 @@ export function organizationSchema(general?:{siteName:string;tagline:string},off
     knowsAbout: ["Defence", "National security", "Geopolitics", "Pakistan", "Pakistan Navy", "Pakistan Air Force", "Pakistan Army", "Military history", "Strategic deterrence", "South Asia"],
     areaServed: "PK",
     publishingPrinciples: siteUrl("/editorial-policy"),
-    correctionsPolicy: siteUrl("/corrections"),
     ...(officialUrls.length?{sameAs:[...new Set(officialUrls)]}:{}),
   };
 }
@@ -61,7 +60,7 @@ export function homeSchema(feed: HomeFeed) {
     "@type": "CollectionPage",
     "@id": siteUrl("/#home"),
     url: siteUrl("/"),
-    name: `${site.name} — ${site.descriptor}`,
+    name: `${site.name} | ${site.descriptor}`,
     description: site.description,
     isPartOf: { "@id": SITE_ID },
     about: { "@id": ORG_ID },

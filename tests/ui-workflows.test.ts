@@ -187,7 +187,7 @@ test('workspace timestamps stay identical across server and browser ICU punctuat
  assert.equal(workspaceDate('2026-12-31T20:05:00Z'),'1 Jan 2027, 01:05 PKT');
  assert.equal(workspaceDate(new Date('2024-02-29T18:59:00Z')),'29 Feb 2024, 23:59 PKT');
  assert.equal(workspaceDate('2024-09-01T00:00:00Z'),'1 Sept 2024, 05:00 PKT');
- assert.equal(workspaceDate(null),'—');
+ assert.equal(workspaceDate(null),'None');
 });
 
 import type {CoverageHealthData} from '../backend/contracts/src/index';
@@ -218,7 +218,7 @@ test('workspace calendar headings ignore ICU punctuation and use the supplied sn
  assert.equal(workspaceFullDate('2026-12-31T20:05:00Z'),'Friday, 1 January 2027');
  assert.equal(workspaceFullDate(new Date('2024-02-29T18:59:00Z')),'Thursday, 29 February 2024');
  assert.equal(workspaceFullDate('2024-09-01T00:00:00Z'),'Sunday, 1 September 2024');
- assert.equal(workspaceFullDate(null),'—');
+ assert.equal(workspaceFullDate(null),'None');
 });
 
 const publications: SearchOverlay["groups"] = (["article", "report", "research", "newsroom", "author", "topic"] as const).map((kind) => ({

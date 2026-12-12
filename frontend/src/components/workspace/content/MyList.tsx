@@ -18,7 +18,7 @@ import {ContentRowActions} from '../ContentRowActions';
 export type MyRow={id:string;code:string;type:string;title:string;status:string;topicName:string;reportCategory:string|null;currentVersion:number;submittedAt:string|null;updatedAt:string;publishedAt:string|null;publishedSlug:string|null;publishedPostId:string|null;reads:number};
 type Props={family:Family;rows:MyRow[];total:number;page:number;pageCount:number;pageSize:number;query:string;tabs:PillTab[];selects:FilterSelect[];sorts:FilterChoice[];empty?:ReactNode};
 
-const day=(value:string|null)=>value?formatShortDate(value).replace(/\bSept\b/,'Sep'):'—';
+const day=(value:string|null)=>value?formatShortDate(value).replace(/\bSept\b/,'Sep'):'None';
 const researchStage=(status:string)=>({draft:'Draft',submitted:'Submitted',desk_review:'Screening',in_review:'Under review',under_review:'Under review',revisions_requested:'Revisions requested',returned_formatting:'Changes requested',minor_edits:'Minor revisions',editor_decision:'Editor decision needed',awaiting_approval:'Awaiting final approval',approved:'Approved',scheduled:'Scheduled',published:'Published',inactive:'Inactive',pending_reactivation:'Inactive',unpublished:'Inactive',rejected:'Rejected',withdrawn:'Withdrawn',deleted:'Deleted',removed_ban:'Deleted'}as Record<string,string>)[status]||STATUS_LABEL[status]||status.replaceAll('_',' ');
 const live=(status:string)=>status==='published'||status==='retracted';
 const published=(row:MyRow)=>row.publishedAt&&live(row.status)?'Published '+day(row.publishedAt):null;

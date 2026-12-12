@@ -61,7 +61,7 @@ export function AdCampaignList({data,slots,permissions}:{data:Data;slots:{key:st
  }
  const rows=data.items.map(c=>{const href='/admin/ads/campaigns/'+c.id+(c.status==='deleted'?'':'/analytics');return {id:c.id,href,label:c.name,cells:{
   c:<span className="block min-w-0"><Link prefetch={false} href={href} className="block font-semibold text-[14.5px] leading-snug text-ink-900 no-underline wrap-anywhere">{c.name}</Link><span className="block text-[12.5px] text-ink-500">{c.brand} · <span className="font-mono">{c.number}</span></span></span>,
-  s:<span className="text-ink-600">{c.slots.length?c.slots.join(', '):'—'}</span>,
+  s:<span className="text-ink-600">{c.slots.length?c.slots.join(', '):'None'}</span>,
   d:<span className="text-ink-600 whitespace-nowrap">{window_(c)}</span>,
   st:<Status s={label(c.status)}/>,
   i:<span className="font-semibold tabular-nums">{c.impressions.toLocaleString('en-GB')}</span>,

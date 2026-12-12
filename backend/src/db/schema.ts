@@ -801,7 +801,9 @@ export const publicationUpdateEvents = pgTable("publication_update_events", {
 export const featuredPlacements = pgTable("featured_placements", {
   id: uuid("id").primaryKey().defaultRandom(),
   slotKey: text("slot_key").notNull(), position: integer("position").notNull(),
-  postId: uuid("post_id").notNull().references(() => posts.id, {onDelete:"restrict"}),
+  postId: uuid("post_id").references(() => posts.id, {onDelete:"restrict"}),
+  /** A placement holds either a publication (postId) or a gallery photograph or fact check (itemKind and itemId). */
+  itemKind: text("item_kind"), itemId: uuid("item_id"),
   startsAt: ts("starts_at").notNull(), endsAt: ts("ends_at"),
   state: text("state").notNull().default("scheduled"),
   endedAt: ts("ended_at"), endReason: text("end_reason"),
@@ -809,7 +811,8 @@ export const featuredPlacements = pgTable("featured_placements", {
   createdBy: uuid("created_by").references(() => users.id,{onDelete:"set null"}),
   updatedBy: uuid("updated_by").references(() => users.id,{onDelete:"set null"}),
   createdAt: now("created_at"), updatedAt: now("updated_at"),
-}, t => [index("featured_slot_position_idx").on(t.slotKey,t.position,t.startsAt),index("featured_post_idx").on(t.postId),index("featured_state_idx").on(t.state)]);
+}, t => [index("featured_slot_position_idx").on(t.slotKey,t.position,t.startsAt),index("featured_post_idx").on(t.postId),index("featured_state_idx").on(t.state),index("featured_item_idx").on(t.itemKind,t.itemId),
+  check("featured_one_item_check",sql`(${t.postId} is not null and ${t.itemKind} is null and ${t.itemId} is null) or (${t.postId} is null and ${t.itemKind} in ('gallery','fact_check') and ${t.itemId} is not null)`)]);
 
 /* ------------------------------ Global Watch editorial status and settings */
 export const globeStatusEntries = pgTable("globe_status_entries", {

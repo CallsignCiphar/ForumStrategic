@@ -1,5 +1,5 @@
 import type {ArticleSummary,Image} from "@psf/contracts";
-export type FeaturedPlacement={id:string;slotKey:string;position:number;postId:string;startsAt:string;endsAt:string|null;endedAt:string|null;state:string;version:number;title:string;href:string|null;contentStatus:string;editable:boolean;image:Image|null};
+export type FeaturedPlacement={id:string;slotKey:string;position:number;postId:string|null;itemKind?:string|null;itemId?:string|null;startsAt:string;endsAt:string|null;endedAt:string|null;state:string;version:number;title:string;href:string|null;contentStatus:string;editable:boolean;image:Image|null};
 export type FeaturedPosition={position:number;state:string;current:FeaturedPlacement|null;next:FeaturedPlacement|null;fallback:ArticleSummary|null;history:FeaturedPlacement[]};
 export type FeaturedSlot={key:string;name:string;page:string;positions:FeaturedPosition[];kinds:string[];topic?:string;subtopic?:string;fallback:string};
 export type GalleryFeaturedChoice={id:string;version:number;card:import('@psf/contracts').GalleryPhotoCard};

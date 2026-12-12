@@ -37,7 +37,7 @@ export async function ArticleReader({ article: a, canonicalPath, publicationKind
     Promise.all(authors.map(author=>author.profileSlug?api.author(author.profileSlug).catch(()=>null):null)),
   ]);
   const authorMore = authorFeed?.items.filter(item=>!item.retraction&&item.slug!==a.slug&&!more.some(related=>related.slug===item.slug)).slice(0,3)||[];
-  const correction=a.corrections?.filter(note=>note.kind==="correction").at(-1);
+  const correction=undefined as undefined|{at:string;text:string}; // Correction notes are not shown to the public.
   const correctionNotice=correction&&<section className="reader-correction-notice" aria-label="Correction notice"><p><strong>Correction, <time dateTime={correction.at}><PublicationDate value={correction.at}/></time>:</strong> {correction.text}</p><a href="#corrections">Read the correction record</a></section>;
   const ranked=mostRead?.items.filter(item=>item.slug!==a.slug).slice(0,4)||[];
   const mostReadSection=!preview&&(ranked.length>0||publicationKind==='article')&&<section className="reader-ranking card p-5 sm:p-6">
@@ -193,21 +193,6 @@ export async function ArticleReader({ article: a, canonicalPath, publicationKind
           )}
 
           {a.publication&&<PublicationEnd record={a.publication} cited={citedSourceIds(a.blocks)}/>}
-          {!!a.corrections?.length && (
-            <section className="corrections" aria-labelledby="corr-h" id="corrections">
-              <h2 id="corr-h">Corrections and updates</h2>
-              <ol role="list">
-                {a.corrections.map((c, i) => (
-                  <li key={i}>
-                    <span className={`corr-kind k-${c.kind}`}>{c.kind[0].toUpperCase() + c.kind.slice(1)}</span>
-                    <time dateTime={c.at}><PublicationDate value={c.at}/></time>
-                    <p>{c.text}</p>
-                  </li>
-                ))}
-              </ol>
-              <p className="corr-policy">How we handle errors: <Link href="/corrections">Corrections policy</Link>.</p>
-            </section>
-          )}
 
           {!legacyHeadings&&publicationKind!=="research"&&a.tags.length>0&&<nav className="article-tags" aria-label="Article tags"><ul role="list" className="chips">{a.tags.map(tag=><li key={tag}><Link className="chip" href={"/search?tag="+encodeURIComponent(tag)}>{tag}</Link></li>)}</ul></nav>}
 

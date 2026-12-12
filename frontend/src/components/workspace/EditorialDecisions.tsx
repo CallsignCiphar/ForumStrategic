@@ -23,7 +23,7 @@ function DecisionConfirmation({id,revision,choice,trigger,onClose,onSaved,review
       try {
         const at=String(form.get("scheduledAt")||"");
         const done=await accountApi<{publication?:SocialTarget}>("/submissions/"+id+"/actions","POST",{action:choice.action,note:String(form.get("note")||""),editRevision:revision,...(choice.action==="send_to_review"?{screening:Object.fromEntries(["inScope","anonymised","formatting","references","wordCount"].filter(key=>key!=="anonymised"||reviewModel!=="academic_psf").map(key=>[key,form.get(key)==="on"]))}:{}),...(at?{scheduledAt:new Date(at+"+05:00").toISOString()}:{})});
-        onSaved(choice.action==="schedule"?"Publication scheduled. The approved manuscript remains private until the chosen time.":choice.label+" — saved successfully.",done?.publication);
+        onSaved(choice.action==="schedule"?"Publication scheduled. The approved manuscript remains private until the chosen time.":choice.label+", saved successfully.",done?.publication);
       } catch(e){setError((e as Error).message);setStale(e instanceof AccountError&&e.code==="conflict");}finally{setBusy(false);}
     }}>
       <div className="workspace-dialog-inner"><h2 id="editorial-decision-title">{choice.label}</h2><div className="auth-form">

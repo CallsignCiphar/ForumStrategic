@@ -2,7 +2,6 @@ import type {Topic} from "@psf/contracts";
 import {headers} from "next/headers";
 import Link from "next/link";
 import {Globe} from "lucide-react";
-import {Suspense} from "react";
 import {api} from "@/lib/api";
 import {loadBrowse, browseHref, hasBrowseFilters, type BrowseParams} from "@/lib/public-browse";
 import {browseValues} from "@/lib/browse-params";
@@ -33,10 +32,11 @@ export async function TopicView({topic, subSlug, query}: {topic: Topic; subSlug?
   const loadFeatured = () => api.featured([featuredKey]).catch(() => null);
   // Subtopic libraries open on recent readership; topic libraries open on the latest work.
   const latestQuery = sub && !query.sort ? {...query, sort: "most-read-30"} : query;
-  const [latest, config, firstPageFeature] = await Promise.all([
+  const [latest, config, firstPageFeature, ranked] = await Promise.all([
     loadBrowse(latestQuery, locked),
     headers().then(publicPlatformConfig),
     !active && (!values.page || values.page === "1") ? loadFeatured() : undefined,
+    api.mostRead(scope).then(result => result.items).catch(() => []),
   ]);
   const catalogue = {...latest, values};
   const research = config.modules?.research.enabled === true;
@@ -84,7 +84,7 @@ export async function TopicView({topic, subSlug, query}: {topic: Topic; subSlug?
     <div className="container-site mt-12 sm:mt-16">
       <PublicAd key={href} slotKey="topic_banner" topic={topic.slug} subtopic={sub?.slug} />
       <div className="grid lg:grid-cols-12 gap-8">
-        <section id="browse-results" tabIndex={-1} aria-labelledby="browse-heading" className="public-browse min-w-0 lg:col-span-8 xl:col-span-9">
+        <section id="browse-results" tabIndex={-1} aria-labelledby="browse-heading" className={"public-browse min-w-0 " + (ranked.length ? "lg:col-span-8 xl:col-span-9" : "lg:col-span-12")}>
           <h2 id="browse-heading" className="discovery-heading mb-5">Latest in {name}</h2>
           {error && <p role="alert" className="browse-error mb-4">{error} Change the filters below, or <Link href={href + "#browse-results"}>clear them</Link>.</p>}
           <div className="flex flex-wrap md:flex-nowrap items-start gap-3">
@@ -101,12 +101,12 @@ export async function TopicView({topic, subSlug, query}: {topic: Topic; subSlug?
               <Link className="btn btn-outline mt-4" href={active ? browseHref(href, {}, 1) : "/topics"}>{active ? "Clear filters" : "Browse topics"}</Link>
             </div>)}
         </section>
-        <aside className="min-w-0 lg:col-span-4 xl:col-span-3 space-y-6" aria-label={name + " sidebar"}>
-          <Suspense fallback={null}><TopicRanked scope={scope} title={"Most read in " + name} /></Suspense>
-        </aside>
+        {ranked.length > 0 && <aside className="min-w-0 lg:col-span-4 xl:col-span-3 space-y-6" aria-label={name + " sidebar"}>
+          <TopicRanked items={ranked} title={"Most read in " + name} />
+        </aside>}
       </div>
     </div>
-    <JsonLd data={graph(browseCollectionSchema(sub ? sub.name + " — " + topic.name : topic.name,
+    <JsonLd data={graph(browseCollectionSchema(sub ? sub.name + " | " + topic.name : topic.name,
       sub?.description ?? topic.description, listingCanonicalPath(href, query, locked), data.items), breadcrumbSchema(crumbs))} />
   </>;
 }

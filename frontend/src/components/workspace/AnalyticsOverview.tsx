@@ -72,8 +72,8 @@ export function AnalyticsOverview({ report }: { report: ReaderAnalytics }) {
       <Stat label="Visitors" value={totals.visitors.toLocaleString("en-GB")} delta={delta(totals.visitors, previous?.visitors ?? null)} icon={Users} tone="brand" />
       <Stat label="Page views" value={totals.views.toLocaleString("en-GB")} delta={delta(totals.views, previous?.views ?? null)} icon={Eye} />
       <Stat label="Reads" value={totals.reads.toLocaleString("en-GB")} delta={delta(totals.reads, previous?.reads ?? null)} icon={MousePointerClick} />
-      <Stat label="Avg. time on page" value={average === null ? "—" : duration(average)} delta={average === null ? undefined : delta(average, previousAverage)} icon={Timer} />
-      <Stat label="Contributing accounts" value={contributors?.value?.toLocaleString("en-GB") ?? "—"} delta={typeof contributors?.value === "number" ? delta(contributors.value, typeof contributors.previous === "number" ? contributors.previous : null) : undefined} icon={UserPlus} />
+      <Stat label="Avg. time on page" value={average === null ? "None" : duration(average)} delta={average === null ? undefined : delta(average, previousAverage)} icon={Timer} />
+      <Stat label="Contributing accounts" value={contributors?.value?.toLocaleString("en-GB") ?? "None"} delta={typeof contributors?.value === "number" ? delta(contributors.value, typeof contributors.previous === "number" ? contributors.previous : null) : undefined} icon={UserPlus} />
     </div>
     <Card className="mt-5" title="Traffic" action={
       <div role="group" aria-label="Traffic interval" className="inline-flex rounded-full bg-canvas p-1">

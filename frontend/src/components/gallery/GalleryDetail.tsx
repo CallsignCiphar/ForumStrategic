@@ -87,8 +87,8 @@ export function GalleryDetail({initial,user,admin=false}:{initial:Detail;user:Ac
     </div>
     <aside className="min-w-0 space-y-4">
      <Card title="Status"><Timeline steps={steps}/></Card>
-     <Card title="Details"><KV items={[['Category',category],['Location',p.location||'—'],['Taken',day(p.takenOn)||'—'],['Tags',p.tags.join(', ')||'—'],['Original',[p.width+' × '+p.height,(p.originalBytes/1048576).toFixed(1)+' MB',format].filter(Boolean).join(' · ')],...canViewLive?[['Views',p.views.toLocaleString('en-GB')],['Downloads',p.downloads.toLocaleString('en-GB')]] as [string,string][]:[]]}/></Card>
-     <Card title="Search and sharing"><KV items={[['Meta title',p.metaTitle||p.title+' | Pakistan Strategic Forum'],['Meta description',p.metaDescription||p.caption||'—'],['Alt text',p.alt||'—']]}/></Card>
+     <Card title="Details"><KV items={[['Category',category],['Location',p.location||'None'],['Taken',day(p.takenOn)||'None'],['Tags',p.tags.join(', ')||'None'],['Original',[p.width+' × '+p.height,(p.originalBytes/1048576).toFixed(1)+' MB',format].filter(Boolean).join(' · ')],...canViewLive?[['Views',p.views.toLocaleString('en-GB')],['Downloads',p.downloads.toLocaleString('en-GB')]] as [string,string][]:[]]}/></Card>
+     <Card title="Search and sharing"><KV items={[['Meta title',p.metaTitle||p.title+' | Pakistan Strategic Forum'],['Meta description',p.metaDescription||p.caption||'None'],['Alt text',p.alt||'None']]}/></Card>
     </aside>
    </div>
    {dialogs}
@@ -125,7 +125,7 @@ export function GalleryDetail({initial,user,admin=false}:{initial:Detail;user:Ac
         <span><strong className="block font-semibold">{label}</strong><span className={warning?'text-attn-700':'text-ink-600'}>{value}</span></span>
        </li>)}
      </ul>
-     {detail.nearDuplicates.length>0&&<ul className="mt-3 space-y-2 border-t border-line pt-3">{detail.nearDuplicates.map(match=><li key={match.id}><Link prefetch={false} href={'/admin/gallery/'+match.id} className="inline-flex items-center text-sm font-semibold text-brand-800 underline">{match.reference} — {match.title}</Link></li>)}</ul>}
+     {detail.nearDuplicates.length>0&&<ul className="mt-3 space-y-2 border-t border-line pt-3">{detail.nearDuplicates.map(match=><li key={match.id}><Link prefetch={false} href={'/admin/gallery/'+match.id} className="inline-flex items-center text-sm font-semibold text-brand-800 underline">{match.reference}, {match.title}</Link></li>)}</ul>}
     </Card>
     <Card title="EXIF"><KV items={[
      ...cameraFields.map(([label,value]):[string,string]=>[label.replace(/([a-z])([A-Z])/g,'$1 $2').replace(/^./,character=>character.toUpperCase()),String(value)]),
@@ -155,7 +155,7 @@ export function GalleryDetail({initial,user,admin=false}:{initial:Detail;user:Ac
     }/>
     <p className="mt-3 text-[13px] text-ink-500">{detail.quota.used} of {detail.quota.limit} uploads this month.{p.submittedAt&&' Submitted '+workspaceDate(p.submittedAt)+'.'}</p>
    </Card>}
-   <Card title="Details"><KV items={[['Photographer',detail.owner?.name||p.creditName||'Contributor'],['Category',category],['Location',p.location||'—'],['Date taken',p.takenOn?formatShortDate(p.takenOn):'—'],['Created',workspaceDate(p.createdAt)],...admin?[['Submitted',workspaceDate(p.submittedAt)],['Published',workspaceDate(p.publishedAt)]] as [string,string][]:[],['Tags',p.tags.join(', ')||'—']]}/></Card>
+   <Card title="Details"><KV items={[['Photographer',detail.owner?.name||p.creditName||'Contributor'],['Category',category],['Location',p.location||'None'],['Date taken',p.takenOn?formatShortDate(p.takenOn):'None'],['Created',workspaceDate(p.createdAt)],...admin?[['Submitted',workspaceDate(p.submittedAt)],['Published',workspaceDate(p.publishedAt)]] as [string,string][]:[],['Tags',p.tags.join(', ')||'None']]}/></Card>
    {!admin&&(p.metaTitle||p.metaDescription)&&<Card title="Search and sharing"><KV items={[['Meta title',p.metaTitle||p.title],['Meta description',p.metaDescription||p.caption]]}/></Card>}
 
    {admin&&permission('gallery.write_direct')&&p.deskCredit&&p.status==='published'&&!p.deletedAt&&<section className="rounded-3xl bg-white p-5 shadow-soft"><h2 className="font-semibold">PSF desk credit</h2><form className="mt-3 space-y-3" onSubmit={event=>{event.preventDefault();const value=String(new FormData(event.currentTarget).get('credit')||'').trim();if(value&&value!==p.deskCredit)void act('edit_credit',{credit:value});}}><label htmlFor="desk-credit" className="text-sm text-ink-600">Shown on the framed photograph and its copyright field. Saving re-frames and publishes the photograph again.</label><input id="desk-credit" name="credit" defaultValue={p.deskCredit} minLength={2} maxLength={120} required disabled={busy||dirty} className={inputCls}/><button type="submit" disabled={busy||dirty} className={btn('secondary','md','rounded-full')}>Save credit</button></form></section>}

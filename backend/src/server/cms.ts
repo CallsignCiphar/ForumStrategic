@@ -50,7 +50,7 @@ export async function uniqueSlug(base: string, exceptId?: string, executor: Pick
 export async function publishProblems(p: Post, executor: Pick<typeof db,"select"> = db): Promise<string[]> {
   const out: string[] = [];
   if (p.title.trim().length < 5) out.push("Add a headline (at least 5 characters).");
-  if (p.summary.trim().length < 40) out.push("Add a summary of at least 40 characters — it appears on cards, in search and when shared.");
+  if (p.summary.trim().length < 40) out.push("Add a summary of at least 40 characters, it appears on cards, in search and when shared.");
   if (!(await activeTopics(executor)).some(t=>t.slug===p.topic)) out.push("Choose a section.");
   if (p.source !== "archive"&&!(p.publication?.kind==="report"&&isCurrentAuthoring(p.publication))) {
     if (!p.doc) out.push("Write the article body.");

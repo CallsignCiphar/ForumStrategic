@@ -41,3 +41,10 @@
 .ad-progress::-webkit-progress-bar{background:var(--line)}
 .ad-progress::-webkit-progress-value{border-radius:999px;background:var(--brand-700)}
 .ad-progress::-moz-progress-bar{border-radius:999px;background:var(--brand-700)}
+
+/* Ad slot page sketches */
+.ad-page-preview-toggle{margin-top:8px;flex-basis:100%}
+.ad-page-preview-toggle summary{cursor:pointer;font-weight:600;color:#0b4a26;min-height:36px;display:flex;align-items:center}
+.ad-page-preview-grid{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;margin-top:8px}
+.ad-page-preview-grid .ad-page-preview{flex:1 1 300px;min-width:0}
+.ad-page-preview-grid .ad-page-preview:last-child:not(:first-child){flex:0 1 240px}

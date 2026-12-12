@@ -64,3 +64,9 @@
   .newsroom-source-filter-controls { display: flex; }
   .newsroom-filter-mobile-toggle { display: none; }
 }
+
+/* The whole update card opens the update; source, topic and share stay separately clickable. */
+.newsroom-update{position:relative;transition:box-shadow .18s ease,transform .18s ease}
+.newsroom-update:hover{box-shadow:0 10px 28px rgb(4 65 31/.12)}
+.newsroom-update h3 a::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit}
+.newsroom-update .newsroom-meta a,.newsroom-update .newsroom-update-actions a:not(.newsroom-read-update),.newsroom-update .newsroom-update-actions button,.newsroom-update .newsroom-update-actions details,.newsroom-update .newsroom-summary a{position:relative;z-index:2}

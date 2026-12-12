@@ -41,4 +41,4 @@ export const researchUrl = (p = "/") => siteUrl(researchHref(p));
  */
 export const siteHref = (path: string) => (RESEARCH_ORIGIN && path.startsWith("/") ? siteUrl(path) : path);
 
-export const contentHref=(a:{slug:string;publicationKind?:string})=>a.publicationKind==="research"?'/research/'+a.slug:a.publicationKind==="report"?'/reports/'+a.slug:articleHref(a.slug);
+export const contentHref=(a:{slug:string;publicationKind?:string;href?:string})=>a.href||(a.publicationKind==="research"?'/research/'+a.slug:a.publicationKind==="report"?'/reports/'+a.slug:articleHref(a.slug));

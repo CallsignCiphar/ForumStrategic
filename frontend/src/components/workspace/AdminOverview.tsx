@@ -239,7 +239,7 @@ function Publishing({ data }: { data: Overview }) {
  const metrics = [
   ...(data.content.length ? [['Total live items', number(total('live'))]] : []),
   ...(data.contributors !== null ? [['Active contributors', number(data.contributors)]] : []),
-  ...(data.content.length ? [['Approval rate', total('decided') ? number(total('approved') / total('decided') * 100) + '%' : '—'], ['Submissions this month', number(total('submitted'))]] : []),
+  ...(data.content.length ? [['Approval rate', total('decided') ? number(total('approved') / total('decided') * 100) + '%' : 'None'], ['Submissions this month', number(total('submitted'))]] : []),
  ];
  return <Card className="xl:col-span-2" title="Publishing">
   <dl className="grid grid-cols-2 gap-3">

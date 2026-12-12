@@ -12,5 +12,5 @@ export default async function EditorialQueue({params,searchParams}:{params:Promi
   if(user.permissions.includes("research.review"))notFound();
   const p=await searchParams;
   if(family==="research")return <ResearchList user={user} p={p}/>;
-  return <EditorialList view={family==="reports"?"reports":"editorial"} user={user} p={p}/>;
+  return <EditorialList view={family==="reports"?"reports":"articles"} user={user} p={p}/>;
 }

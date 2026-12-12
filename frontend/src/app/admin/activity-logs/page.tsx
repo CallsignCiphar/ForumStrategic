@@ -50,7 +50,7 @@ export default async function Page({searchParams}:{searchParams:Promise<Record<s
  const rows=data.entries.map(r=>{
   const name=r.actorName||title(r.actorType||'Unknown'),role=r.actorRoles?.length?r.actorRoles.map(v=>roleName(v.name)).join(', '):r.actorType==='system'?'System':r.actorType==='user'?'Roles not recorded':'Not signed in';
   const time=formatPakistanDateTime(r.createdAt,{seconds:true}).replace(/\bSept\b/,'Sep');
-  const target=r.targetLabel||r.targetId||'—',ip=r.ip||'Not recorded';
+  const target=r.targetLabel||r.targetId||'None',ip=r.ip||'Not recorded';
   return {id:String(r.id),cells:{
    t:<span className="text-ink-600 whitespace-nowrap tabular-nums text-[13px]">{time}</span>,
    u:<Person i={initials(name)} name={name} sub={role}/>,

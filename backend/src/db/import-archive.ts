@@ -19,7 +19,7 @@ console.log(`  dates ${items.at(-1)?.publishedAt.slice(0, 10)} → ${items[0]?.p
 console.log("  by topic:", count((a) => a.topic.slug + (a.topic.subtopic ? "/" + a.topic.subtopic.slug : "")).map(([k, v]) => `${k} ${v}`).join(", "));
 if (!items.length) { console.error("✗ No articles found. Check ARTICLES_DIR and that posts/<folder>/article.json exists."); process.exit(1); }
 
-if (dry) { console.log("Dry run — database not touched."); process.exit(0); }
+if (dry) { console.log("Dry run, database not touched."); process.exit(0); }
 
 const { syncArchive } = await import("@/server/archive-sync");
 const { revalidateSite } = await import("@/server/revalidate");

@@ -20,12 +20,12 @@ export function HomeReports({reports,title,lede,link}:{reports:ArticleSummary[];
   </SectionHeader>
   <div className="grid lg:grid-cols-12 gap-6">
    <Link href={contentHref(featured)} className="group lg:col-span-6 relative overflow-hidden rounded-3xl bg-brand-800 text-white min-h-[340px] flex card-hover shadow-soft">
-    <CardCover a={featured} className="absolute inset-0" sizes="(min-width:1024px) 640px, 100vw"/>
-    <span className="absolute inset-0 bg-linear-to-t from-brand-950/95 via-brand-950/40 to-transparent" aria-hidden/>
-    <div className="relative mt-auto p-6 sm:p-8">
+    <CardCover a={{...featured,image:featured.publicationCover||featured.image}} className="absolute inset-0 opacity-55 transition-opacity duration-300 group-hover:opacity-70" sizes="(min-width:1024px) 640px, 100vw"/>
+    <span className="absolute inset-0 bg-linear-to-t from-brand-950/90 via-brand-950/45 to-brand-950/10" aria-hidden/>
+    <div className="relative mt-auto p-6 sm:p-8 [text-shadow:0_1px_2px_rgb(0_0_0/0.55),0_2px_14px_rgb(0_0_0/0.45)]">
      <Pill tone="dark">{category(featured)}{pages?` · ${pages} pages`:''}</Pill>
      <h3 className="mt-3 font-serif text-[26px] sm:text-3xl font-semibold leading-tight group-hover:underline decoration-mint-300 underline-offset-4">{featured.title}</h3>
-     <p className="mt-2 text-white/80 max-w-lg">{featured.summary}</p>
+     <p className="mt-2 text-white/90 max-w-lg">{featured.summary}</p>
     </div>
    </Link>
    {rest.length>0&&<ul className="lg:col-span-6 flex flex-col gap-4" role="list">

@@ -26,12 +26,16 @@ const groups:Group[]=[
  {label:'Newsroom',href:'/admin/newsroom',permission:'newsroom.manage',icon:Newspaper},
  {label:'Fact checks',href:'/admin/fact-checks',permission:'factchecks.manage',icon:ShieldCheck},
  {label:'Featured and Top Stories',href:'/admin/featured',permission:'featured.manage',icon:Star,badge:['featured']},
- {label:'Taxonomy',href:'/admin/taxonomy',permission:'taxonomy.manage',icon:FolderTree},
+ {label:'Taxonomy',href:'/admin/taxonomy',permission:'taxonomy.manage',match:['/admin/taxonomy'],icon:FolderTree,children:[
+  {label:'Topics',href:'/admin/taxonomy/topics'},{label:'Content labels',href:'/admin/taxonomy/content-labels'},{label:'Report categories',href:'/admin/taxonomy/report-categories'},
+  {label:'Research categories',href:'/admin/taxonomy/research-categories'},{label:'Gallery categories',href:'/admin/taxonomy/gallery-categories'},{label:'Tags',href:'/admin/taxonomy/tags'}]},
  {label:'Global Watch',href:'/admin/global-watch',permission:'globe.manage',icon:Globe2,badge:['globe']},
  {label:'Ad management',href:'/admin/ads',permission:'ads.view',icon:Megaphone,badge:['campaigns']},
  {label:'Inbox',href:'/admin/inbox',permission:'inbox.view',icon:Inbox,badge:['inbox']},
  {label:'ID cards',href:'/admin/id-cards',permission:'cards.view',icon:BadgeCheck},
- {label:'CMS',href:'/admin/cms',permission:'cms.edit|navigation.manage|media.manage',icon:PanelsTopLeft},
+ {label:'CMS',href:'/admin/cms',permission:'cms.edit|navigation.manage|media.manage',match:['/admin/cms'],icon:PanelsTopLeft,children:[
+  {label:'Pages',href:'/admin/cms/pages',permission:'cms.edit|navigation.manage'},{label:'Media library',href:'/admin/cms/media',permission:'media.manage'},
+  {label:'Videos',href:'/admin/cms/videos',permission:'cms.edit'},{label:'Social channels',href:'/admin/cms/social',permission:'navigation.manage'},{label:'Site settings',href:'/admin/cms/settings',permission:'cms.edit|navigation.manage'}]},
  {label:'Activity logs',href:'/admin/activity-logs',match:['/admin/activity-logs','/admin/logs'],permission:'logs.view',superOnly:true,icon:Activity},
  {label:'Settings',href:'/admin/settings',permission:'settings.manage',superOnly:true,icon:Settings},
  {label:'Notifications',href:'/admin/notifications',icon:Bell},

@@ -119,7 +119,7 @@ export function Header({ logo,logoSrcSet,copy,nav, home = "/", date,siteName="Pa
     };
   }, [mobile,closeMobile]);
   useEffect(() => {
-    const media = matchMedia("(min-width: 1280px)");
+    const media = matchMedia("(min-width: 1360px)");
     const resize = () => { setOpen(null); if (media.matches) { setMobile(false); setMobileGroup(null); } };
     media.addEventListener("change", resize); return () => media.removeEventListener("change", resize);
   }, []);
@@ -166,7 +166,7 @@ export function Header({ logo,logoSrcSet,copy,nav, home = "/", date,siteName="Pa
             {siteName}
           </span>
         </Link>
-        <nav className="hidden xl:flex shrink-0 items-center gap-0 2xl:gap-0.5 mx-auto" aria-label="Primary" onPointerLeave={event => {
+        <nav className="hidden min-[1360px]:flex shrink-0 items-center gap-0 2xl:gap-0.5 mx-auto" aria-label="Primary" onPointerLeave={event => {
           if (mouse(event)) scheduleClose();
         }}>
           {nav.map(group => {
@@ -189,17 +189,17 @@ export function Header({ logo,logoSrcSet,copy,nav, home = "/", date,siteName="Pa
             </div>;
           })}
         </nav>
-        <div className="ml-auto xl:ml-0 flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <div className="ml-auto min-[1360px]:ml-0 flex items-center gap-1.5 sm:gap-2 shrink-0">
           <button ref={searchRef} type="button" className="inline-flex size-11 max-md:min-h-[44px] max-md:min-w-[44px] items-center justify-center rounded-full text-ink-700 hover:bg-brand-50 md:h-10 md:w-auto md:gap-2 md:pl-3 md:pr-2 md:bg-canvas md:ring-1 md:ring-line md:text-ink-500 md:hover:ring-brand-300 hover:text-brand-800 transition" aria-label="Search" title="Search (press / or Ctrl K)" onClick={()=>{close();setMobile(false);searchRef.current?.focus();openSearch();}}>
             <Search className="size-5 md:size-[18px]" aria-hidden/><span className="hidden 2xl:inline text-sm">Search</span><kbd className="hidden 2xl:grid h-6 min-w-6 px-1.5 place-items-center rounded-md bg-white ring-1 ring-line text-[11px] font-semibold text-ink-500" aria-hidden>/</kbd>
           </button>
           <Link href={me?destination('/portal'):login} className="hidden sm:inline-flex items-center h-10 px-3 rounded-full font-medium text-[15px] text-brand-800 hover:bg-brand-50">{me?copy?.dashboardLabel||'My portal':copy?.signInLabel||'Sign in'}</Link>
           {copy?.writeAvailable!==false&&<Link href={copy?.writeHref||destination('/join')} className={btn("primary", "sm", "hidden sm:inline-flex h-10 px-4 rounded-full")}>{copy?.writeLabel||'Write for us'}</Link>}
-          <button ref={toggleRef} type="button" className="xl:hidden size-11 min-h-[44px] min-w-[44px] grid place-items-center rounded-full text-ink-900 hover:bg-brand-50" aria-label="Open menu" aria-expanded={mobile} aria-controls="mobile-menu" onClick={()=>{close();setMobileGroup(nav.find(group=>pathOf(group.href)==="/topics")?.label??null);setMobile(true);}}><Menu className="size-6" aria-hidden/></button>
+          <button ref={toggleRef} type="button" className="min-[1360px]:hidden size-11 min-h-[44px] min-w-[44px] grid place-items-center rounded-full text-ink-900 hover:bg-brand-50" aria-label="Open menu" aria-expanded={mobile} aria-controls="mobile-menu" onClick={()=>{close();setMobileGroup(nav.find(group=>pathOf(group.href)==="/topics")?.label??null);setMobile(true);}}><Menu className="size-6" aria-hidden/></button>
         </div>
       </div>
       {current&&<div id="psf-navigation" role="region" aria-label={current.label+" menu"}
-        className="hidden xl:block absolute inset-x-0 top-full pt-3 animate-fade-in"
+        className="hidden min-[1360px]:block absolute inset-x-0 top-full pt-3 animate-fade-in"
         onPointerEnter={event => { if (mouse(event)) cancelTimer(); }}
         onPointerLeave={event => { if (mouse(event)) scheduleClose(); }}>
         <div className="container-site">
@@ -235,7 +235,7 @@ export function Header({ logo,logoSrcSet,copy,nav, home = "/", date,siteName="Pa
         </div>
       </div>}
     </header>
-      {mobile&&<div id="mobile-menu" ref={menuRef} className="fixed inset-0 z-50 xl:hidden" role="dialog" aria-modal="true" aria-label="Menu">
+      {mobile&&<div id="mobile-menu" ref={menuRef} className="fixed inset-0 z-50 min-[1360px]:hidden" role="dialog" aria-modal="true" aria-label="Menu">
         <div className="absolute inset-0 bg-ink-900/50 animate-fade-in" aria-hidden onClick={closeMobile}/>
         <div className="absolute inset-y-0 right-0 w-full max-w-[420px] bg-white flex flex-col shadow-pop animate-fade-in">
           <div className="h-16 px-4 flex items-center justify-between gap-3 border-b border-line shrink-0"><Link href={home} className="flex items-center gap-2.5 min-w-0 text-ink-900"><img src={logo||'/brand/psf-emblem-300.png'} alt="" width={40} height={40} className="size-10 shrink-0"/><span className="font-serif leading-tight font-semibold min-w-0 max-w-52 [overflow-wrap:anywhere]">{siteName}</span></Link><button type="button" onClick={closeMobile} aria-label="Close menu" className="size-11 min-h-[44px] min-w-[44px] shrink-0 grid place-items-center rounded-full hover:bg-brand-50"><X className="size-6" aria-hidden/></button></div>

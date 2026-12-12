@@ -22,7 +22,7 @@ const TABS:[string,string[]][]=[
 const CURRENT=TABS.slice(1,-1).flatMap(([,states])=>states);
 const PASS=['q','kind','topic','subtopic','type','editor','author','category','sort','direction','submittedFrom','submittedTo','publishedFrom','publishedTo','updates','role','country','region','readsMin','readsMax','featured','archive'];
 
-export async function EditorialList({view,user,p}:{view:'editorial'|'reports';user:AccountUser;p:Record<string,string|undefined>}){
+export async function EditorialList({view,user,p}:{view:'editorial'|'articles'|'reports';user:AccountUser;p:Record<string,string|undefined>}){
  const path=view==='reports'?'/admin/reports':'/admin/articles';
  const page=new URLSearchParams();
  for(const name of [...PASS,'status','page'])if(p[name])page.set(name,p[name]!);

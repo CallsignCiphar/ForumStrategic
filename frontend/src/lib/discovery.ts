@@ -17,6 +17,6 @@ export async function sitemapPart(file:string){if(!/^(articles|reports|research|
 export async function rssFeed(topic?:string,self='/rss.xml'){
  const data=await api.discovery(),selected=topic?data.topicFeeds.find(t=>t.slug===topic):null;
  if(topic&&!selected)return new Response('Topic feed not found',{status:404});
- const items=data.items.filter(a=>!a.retracted&&(!topic||a.topic===topic)).slice(0,30),title=data.name+(selected?' — '+selected.name:''),path=selected?'/topics/'+selected.slug:'/';
+ const items=data.items.filter(a=>!a.retracted&&(!topic||a.topic===topic)).slice(0,30),title=data.name+(selected?' | '+selected.name:''),path=selected?'/topics/'+selected.slug:'/';
  return discoveryResponse('<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/"><channel><title>'+esc(title)+'</title><link>'+esc(siteUrl(path))+'</link><description>'+esc(selected?.description||data.description)+'</description><language>en-gb</language><atom:link href="'+esc(siteUrl(self))+'" rel="self" type="application/rss+xml"/>'+items.map(a=>'<item><title>'+esc(a.title)+'</title><link>'+esc(siteUrl(a.path))+'</link><guid isPermaLink="true">'+esc(siteUrl(a.path))+'</guid><pubDate>'+new Date(a.publishedAt).toUTCString()+'</pubDate><dc:creator>'+esc(a.author)+'</dc:creator>'+(a.topicName?'<category>'+esc(a.topicName)+'</category>':'')+'<description>'+esc(a.summary)+'</description></item>').join('')+'</channel></rss>','application/rss+xml');
 }

@@ -6,7 +6,7 @@ import Link from 'next/link';
 import {useRouter} from 'next/navigation';
 import {Check,Circle,ExternalLink,ImagePlus,Trash2} from 'lucide-react';
 import {ImageUpload} from '@psf/editor/image-upload';
-import {DEFAULT_STAMP,FACT_MIN_WORDS,FACT_VERDICTS,VERDICT_TONE,wordCount,type FactCheckAdminItem,type FactImage,type FactStamp,type FactVerdict} from '../../../../shared/fact-check';
+import {DEFAULT_STAMP,FACT_MIN_WORDS,FACT_SUMMARY_MIN,FACT_TITLE_MIN,FACT_VERDICTS,VERDICT_TONE,wordCount,type FactCheckAdminItem,type FactImage,type FactStamp,type FactVerdict} from '../../../../shared/fact-check';
 import {IMAGE_RULES,imageRuleHint} from '../../../../shared/image-rules';
 import {accountApi} from '@/lib/auth-client';
 import {btn} from '@/components/ui';
@@ -83,7 +83,8 @@ export function FactCheckEditor({item,topics,canDelete}:{item?:FactCheckAdminIte
  useEffect(()=>{if(error)errorRef.current?.focus();},[error]);
  useEffect(()=>{if(!dirty)return;const warn=(e:BeforeUnloadEvent)=>e.preventDefault();window.addEventListener('beforeunload',warn);return()=>window.removeEventListener('beforeunload',warn);},[dirty]);
  const gaps=useMemo(()=>[
-  ...form.title.trim().length<10?['Title (10+ characters)']:[],
+  ...form.title.trim().length<FACT_TITLE_MIN?['Title ('+FACT_TITLE_MIN+'+ characters)']:[],
+  ...form.summary.trim().length<FACT_SUMMARY_MIN?['Summary ('+FACT_SUMMARY_MIN+'+ characters)']:[],
   ...wordCount(form.mythText)<FACT_MIN_WORDS?['Myth text ('+FACT_MIN_WORDS+'+ words)']:[],
   ...wordCount(form.truthText)<FACT_MIN_WORDS?['Truth text ('+FACT_MIN_WORDS+'+ words)']:[],
   ...!form.mythImage?['Myth image']:[],...!form.truthImage?['Truth image']:[],
@@ -120,8 +121,8 @@ export function FactCheckEditor({item,topics,canDelete}:{item?:FactCheckAdminIte
    <div className="fc-main">
     <Card title="Story">
      <div className="fc-side auth-form">
-      <label className="fc-field">Title<input value={form.title} minLength={10} maxLength={120} required disabled={locked} onChange={e=>set({title:e.target.value})}/><small className="fc-count">{form.title.length} / 120 characters. State the claim being checked.</small></label>
-      <label className="fc-field">Summary<textarea rows={2} value={form.summary} maxLength={200} disabled={locked} onChange={e=>set({summary:e.target.value})}/><small className="fc-count">{form.summary.length} / 200. Shown on cards and the share image.</small></label>
+      <label className="fc-field">Title<input value={form.title} minLength={FACT_TITLE_MIN} maxLength={120} required disabled={locked} onChange={e=>set({title:e.target.value})}/><small className="fc-count">{form.title.length} / 120 characters, {FACT_TITLE_MIN} minimum. State the claim being checked.</small></label>
+      <label className="fc-field">Summary<textarea rows={2} value={form.summary} minLength={FACT_SUMMARY_MIN} maxLength={200} disabled={locked} onChange={e=>set({summary:e.target.value})}/><small className="fc-count">{form.summary.length} / 200 characters, {FACT_SUMMARY_MIN} minimum. Shown on cards and the share image.</small></label>
       <div className="fc-grid-2">
        <fieldset className="fc-field fc-verdicts" disabled={locked}><legend>Verdict</legend>
         <div className="flex flex-wrap gap-2">{FACT_VERDICTS.map(v=><label key={v} className={'fc-verdict'+(form.verdict===v?' is-on':'')} style={form.verdict===v?{background:VERDICT_TONE[v].bg,color:VERDICT_TONE[v].fg,borderColor:VERDICT_TONE[v].fg}:undefined}><input type="radio" name="verdict" className="sr-only" checked={form.verdict===v} onChange={()=>set({verdict:v})}/>{v}</label>)}</div>
@@ -153,7 +154,7 @@ export function FactCheckEditor({item,topics,canDelete}:{item?:FactCheckAdminIte
     <Card title="Publish">
      <p className="fc-preview" style={{background:verdictTone.bg,color:verdictTone.fg}}>{form.verdict}</p>
      <ul className="fc-checklist" aria-label="Before publishing">
-      {['Title','Myth text','Truth text','Myth image','Truth image'].map(label=>{const missing=gaps.some(g=>g.startsWith(label));return <li key={label} className={missing?'':'is-done'}>{missing?<Circle className="size-4" aria-hidden/>:<Check className="size-4" aria-hidden/>}{label}</li>;})}
+      {['Title','Summary','Myth text','Truth text','Myth image','Truth image'].map(label=>{const missing=gaps.some(g=>g.startsWith(label));return <li key={label} className={missing?'':'is-done'}>{missing?<Circle className="size-4" aria-hidden/>:<Check className="size-4" aria-hidden/>}{label}</li>;})}
      </ul>
      {schedule&&<label className="fc-field">Publish at (PKT)<input type="datetime-local" value={when} onChange={e=>setWhen(e.target.value)} disabled={locked}/></label>}
      <div className="fc-actions">
@@ -167,7 +168,7 @@ export function FactCheckEditor({item,topics,canDelete}:{item?:FactCheckAdminIte
      </div>
      {gaps.length>0&&<p className="fc-note">To publish: {gaps.join(', ')}.</p>}
      <p className="fc-note">{live?'Saving changes updates the public page and the share image.':'Publishing creates the shareable Myth and Truth image and the public page.'}</p>
-     {record?.publicPath&&<p className="fc-note"><a href={"/fact-check/"+record.slug+"/share.png"} target="_blank" rel="noreferrer">Open the share image</a></p>}
+     {record?.publicPath&&<div className="fc-note"><p><strong>Share image</strong></p><a href={"/fact-check/"+record.slug+"/share.png"} target="_blank" rel="noreferrer"><img src={"/fact-check/"+record.slug+"/share.png"} alt="Share image preview" loading="lazy" style={{width:'100%',maxWidth:240,borderRadius:8,border:'1px solid #d4ddd7',display:'block',margin:'6px 0'}}/></a><a href={"/fact-check/"+record.slug+"/share.png"} download={record.slug+"-share.png"}>Download the share image</a></div>}
      {record&&canDelete&&state!=='deleted'&&<button type="button" className="btn btn-ghost fc-delete" disabled={locked} onClick={async()=>{setBusy('delete');setError('');try{await accountApi('/admin/fact-checks/'+record.id+'/actions','POST',{action:'delete',version:record.version,publishAt:null});toast('Fact check moved to Deleted');router.replace('/admin/fact-checks');router.refresh();}catch(e){setError((e as Error).message);}finally{setBusy('');}}}><Trash2 className="size-4" aria-hidden/>Delete</button>}
     </Card>
    </aside>

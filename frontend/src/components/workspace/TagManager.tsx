@@ -33,7 +33,7 @@ export function TagManager({data}:{data:TaxonomyTags}){
   t:<button type="button" aria-label={'Rename '+tag.name} title="Rename" className="border-0 bg-transparent p-0 text-left font-semibold text-ink-900 cursor-pointer hover:text-brand-800 wrap-anywhere" onClick={e=>setAsk({kind:'rename',tag,trigger:e.currentTarget})}>{tag.name}</button>,
   slug:<span className="font-mono text-[12.5px] text-ink-500 wrap-anywhere">{tag.slug}</span>,
   u:<span className="font-semibold tabular-nums">{tag.contentCount.toLocaleString('en-GB')}</span>,
-  c:<span className="text-ink-600 whitespace-nowrap">{tag.createdAt?formatShortDate(tag.createdAt).replace(/\bSept\b/,'Sep'):'—'}</span>,
+  c:<span className="text-ink-600 whitespace-nowrap">{tag.createdAt?formatShortDate(tag.createdAt).replace(/\bSept\b/,'Sep'):'None'}</span>,
  }}));
  return <>
   <PageHead title="Tags" crumbs={[{label:'Taxonomy',href:'/admin/taxonomy/topics'},{label:'Tags'}]} desc="Writers can add up to 10 tags per item. Merge near-duplicates to keep search clean." actions={<>

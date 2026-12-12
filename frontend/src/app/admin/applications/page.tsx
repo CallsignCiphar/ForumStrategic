@@ -29,7 +29,7 @@ export default async function Page({searchParams}:{searchParams:Promise<Record<s
  const tabs=TABS.map(([label,key,states])=>{const next=new URLSearchParams(shown);next.set('status',key);return {label,href:'/admin/applications?'+next,active:key===status||status!=='pending'&&states.includes(status)&&key==='info',count:count(states)};});
  const selects:FilterSelect[]=[{key:'role',label:'Role',options:(['article','research','photographer']as const).map(track=>({label:CONTRIBUTOR_NAMES[track],params:{track}}))}];
  const sorts:FilterChoice[]=[{label:'Oldest first',params:{}},{label:'Newest first',params:{direction:'desc'}}];
- const day=(v:string|null)=>v?formatShortDate(v).replace(/\bSept\b/,'Sep'):'—';
+ const day=(v:string|null)=>v?formatShortDate(v).replace(/\bSept\b/,'Sep'):'None';
  const rows=data.items.map(a=>{
   const href='/admin/applications/'+a.id,waiting=OPEN.includes(a.status)&&a.submittedAt;
   const age=waiting?daysSince(a.submittedAt!):0,late=!!waiting&&workingDaysSince(a.submittedAt!)>5;
@@ -39,7 +39,7 @@ export default async function Page({searchParams}:{searchParams:Promise<Record<s
    role:<Tag>{CONTRIBUTOR_NAMES[a.track as ContributorTrack]}</Tag>,
    inst:<span className="text-ink-600">{a.institution||'Not supplied'}</span>,
    sub:<span className="text-ink-600 whitespace-nowrap">{day(a.submittedAt)}</span>,
-   wait:<span className={late?'font-semibold text-attn-700 whitespace-nowrap':'text-ink-600 whitespace-nowrap'}>{!waiting?'—':age===0?'Today':age+(age===1?' day':' days')}</span>,
+   wait:<span className={late?'font-semibold text-attn-700 whitespace-nowrap':'text-ink-600 whitespace-nowrap'}>{!waiting?'None':age===0?'Today':age+(age===1?' day':' days')}</span>,
    ver:<span className="flex gap-1">{badge(a.emailVerified,a.emailVerified?'Email verified':'Email not verified',MailCheck)}{badge(a.hasId,a.hasId?'ID card uploaded':'No ID card',IdCard)}</span>,
    act:<Link prefetch={false} href={href} aria-label={'Review '+a.name} className="h-9 px-4 rounded-full bg-brand-800 text-white text-[13px] font-semibold inline-flex items-center gap-1.5 no-underline hover:bg-brand-700"><BadgeCheck className="size-4" aria-hidden/>Review</Link>,
   }};

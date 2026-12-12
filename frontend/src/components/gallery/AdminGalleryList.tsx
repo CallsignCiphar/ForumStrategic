@@ -73,9 +73,9 @@ export function AdminGalleryList({data,permissions,setting,userId,applicationsWa
  const rows=data.items.map(p=>({id:p.id,href:'/admin/gallery/'+p.id,label:p.title,cells:{
   thumb:thumb(p,'w-20'),
   t:<span className="flex items-center gap-3 min-w-0">{thumb(p,'hidden md:block w-20 xl:w-24')}<span className="min-w-0"><Link prefetch={false} href={'/admin/gallery/'+p.id} className="block font-semibold text-[14.5px] leading-snug text-ink-900 no-underline wrap-anywhere">{p.title}</Link><span className="block font-mono text-[12px] text-ink-500">{p.reference}</span>{p.assignedTo&&<span className="block text-[12px] text-ink-500">Assigned to {p.assignedTo}</span>}{p.lastError&&<span className="block text-[12px] text-danger-700">Publication needs attention</span>}</span></span>,
-  by:p.ownerName?<Person i={initials(p.ownerName)} name={p.ownerName}/>:<span className="text-ink-500">—</span>,
+  by:p.ownerName?<Person i={initials(p.ownerName)} name={p.ownerName}/>:<span className="text-ink-500">, </span>,
   cat:<Tag>{category(p.categoryId)}</Tag>,
-  file:<span className="text-[13px] text-ink-600 whitespace-nowrap">{p.width&&p.height?<>{p.width.toLocaleString('en-GB')} × {p.height.toLocaleString('en-GB')}<br/>{size(p.originalBytes)}</>:'—'}</span>,
+  file:<span className="text-[13px] text-ink-600 whitespace-nowrap">{p.width&&p.height?<>{p.width.toLocaleString('en-GB')} × {p.height.toLocaleString('en-GB')}<br/>{size(p.originalBytes)}</>:'None'}</span>,
   sub:<span className="text-ink-600 text-[13px] whitespace-nowrap">{p.submittedAt?day(p.submittedAt):'Not submitted'}</span>,
   s:<Status s={label(p)}/>,
   act:<span className="inline-flex items-center gap-1.5 justify-end">{!p.deletedAt&&waiting.includes(p.status)&&<Link prefetch={false} href={'/admin/gallery/'+p.id} aria-label={'Review '+p.title} className="hidden xl:inline-flex h-9 px-4 rounded-full bg-brand-800 text-white text-[13px] font-semibold items-center no-underline">Review</Link>}<RowMenu title={p.title} disabled={pending} items={menu(p)}/></span>,

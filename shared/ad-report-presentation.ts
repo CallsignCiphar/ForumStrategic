@@ -6,7 +6,7 @@ export function adDay(day: string) {
 }
 
 export function adCtr(impressions: number, rate: number) {
-  return impressions > 0 ? `${rateFormat.format(rate)}%` : '—';
+  return impressions > 0 ? `${rateFormat.format(rate)}%` : 'None';
 }
 
 export function adCampaignStateLabel(state: string) {

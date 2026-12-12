@@ -5,7 +5,7 @@ export {adCampaignStateLabel,adCtr,adDay} from '../../../shared/ad-report-presen
 export const campaignFields=(c:AdCampaignFields):AdCampaignFields=>({number:c.number,brand:c.brand,name:c.name,notes:c.notes,contactName:c.contactName,contactEmail:c.contactEmail,enquiryId:c.enquiryId,impressionGoal:c.impressionGoal,placements:c.placements.map(p=>({...adTargetFields(p),id:p.id,slotKey:p.slotKey,startsAt:p.startsAt,endsAt:p.endsAt,rotationSeconds:p.rotationSeconds,slides:p.slides.map(s=>({id:s.id,desktopId:s.desktopId,mobileId:s.mobileId,alt:s.alt,url:s.url,newTab:s.newTab}))}))});
 export const pktInput=(value:string)=>new Date(new Date(value).getTime()+5*3600000).toISOString().slice(0,16);
 export const pktDate=(value:string)=>new Date(value+"+05:00").toISOString();
-export const adDate=(value:string|null)=>value?formatPakistanDateTime(value):"—";
+export const adDate=(value:string|null)=>value?formatPakistanDateTime(value):"None";
 
 export function adBookedProgress(placements: { startsAt: string; endsAt: string; removed: boolean }[], now: number) {
   const windows = placements.filter(p => !p.removed).map(p => ({ start: Date.parse(p.startsAt), end: Date.parse(p.endsAt) }))

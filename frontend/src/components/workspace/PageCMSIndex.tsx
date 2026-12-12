@@ -55,8 +55,8 @@ export function PageCMSIndex({data,permissions=[]}:{data:PageListData;permission
   u:<span className="font-mono text-[12.5px] text-ink-500 wrap-anywhere">{page.path}</span>,
   t:<Tag>{page.template}</Tag>,
   s:<Status s={status(page)}/>,
-  b:<span className="text-ink-600">{page.updatedBy||'—'}</span>,
-  d:<span className="text-ink-600 whitespace-nowrap">{page.updatedAt?formatShortDate(page.updatedAt).replace(/\bSept\b/,'Sep'):'—'}</span>,
+  b:<span className="text-ink-600">{page.updatedBy||'None'}</span>,
+  d:<span className="text-ink-600 whitespace-nowrap">{page.updatedAt?formatShortDate(page.updatedAt).replace(/\bSept\b/,'Sep'):'None'}</span>,
   e:<RowMenu title={page.name} disabled={pending} items={menu(page)}/>,
  }};});
  const selects:FilterSelect[]=[{key:'tpl',label:'Template',options:templates.map(t=>({label:t,params:{template:t}}))},{key:'st',label:'Status',options:[['Published','published'],['Draft','draft'],['Deactivated','inactive'],['Deleted','deleted']].map(([label,value])=>({label,params:{status:value}}))}];

@@ -2,6 +2,8 @@
 export const FACT_VERDICTS = ['False', 'Misleading', 'Partly true', 'Missing context'] as const;
 export type FactVerdict = (typeof FACT_VERDICTS)[number];
 export const FACT_MIN_WORDS = 50;
+export const FACT_TITLE_MIN = 15;
+export const FACT_SUMMARY_MIN = 40;
 export const FACT_STATUSES = ['draft', 'scheduled', 'published', 'unpublished', 'deleted'] as const;
 export type FactStatus = (typeof FACT_STATUSES)[number];
 export type FactStamp = { x: number; y: number; scale: number };

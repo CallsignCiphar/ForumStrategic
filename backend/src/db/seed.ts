@@ -64,7 +64,7 @@ const TEXT: Record<string, string[]> = {
     "Naval power in the Arabian Sea is shaped less by headline platforms than by the less visible systems that keep them at sea: dockyards, spares, training pipelines and the ability to integrate sensors and weapons locally.",
     "For Pakistan, the central question is how much of that system can be built at home. Local construction under technology transfer has moved hull work to Karachi; the harder step is integration, where the most valuable knowledge sits.",
     "This paper traces that shift programme by programme and asks what policy choices would make the next step more likely: contract terms that reward integration work, steady funding that lets suppliers invest, and a workforce strategy that keeps skilled engineers in the yard.",
-    "It concludes that self-reliance is best understood as a ladder rather than a switch. Each rung — fabrication, outfitting, integration, design — depends on the one below it, and skipping rungs has rarely worked for any navy.",
+    "It concludes that self-reliance is best understood as a ladder rather than a switch. Each rung, fabrication, outfitting, integration, design, depends on the one below it, and skipping rungs has rarely worked for any navy.",
     "The policy implication is patience with direction: fewer, larger programmes, each deliberately moving one more rung of work onshore.",
   ],
   cyber: [
@@ -72,12 +72,12 @@ const TEXT: Record<string, string[]> = {
     "This piece argues that resilience is mainly an organisational problem. Institutions that know what they own, who can access it and how to restore it recover quickly; those that do not are surprised repeatedly.",
     "It proposes a short baseline for ministries, universities and media organisations: an asset inventory, multi-factor sign-in for every account with privileges, tested offline backups, a named incident lead, and a rehearsed plan for the first 24 hours.",
     "Information operations follow the same logic. Credibility is built before a crisis by institutions that correct themselves openly; it cannot be manufactured once false narratives are already moving.",
-    "None of this is glamorous, which is precisely why it is neglected — and why it is the highest-return investment available.",
+    "None of this is glamorous, which is precisely why it is neglected, and why it is the highest-return investment available.",
   ],
   afghanistan: [
     "Security on Pakistan’s western border has always depended on politics as much as on patrols. The fencing project changed the geography of crossings; it did not change the incentives of the groups that use them.",
     "Since 2021, the relationship with the authorities in Kabul has become the decisive variable. Cooperation on militant sanctuaries has been uneven, and periods of tension have coincided with sharper violence in the border districts.",
-    "This paper examines three policy levers — diplomacy with Kabul, intelligence cooperation and governance in the merged districts — and argues that progress on the third is the most neglected and the most durable.",
+    "This paper examines three policy levers, diplomacy with Kabul, intelligence cooperation and governance in the merged districts, and argues that progress on the third is the most neglected and the most durable.",
     "Communities that see schools, courts and jobs arrive with the state are less available to militant recruiters, whatever happens across the border.",
   ],
   "strategic-systems": [
@@ -102,7 +102,7 @@ const TEXT: Record<string, string[]> = {
     "Air forces with finite budgets must balance a small number of highly capable aircraft against larger fleets of affordable multirole fighters.",
     "Domestic co-production changes the calculation. An aircraft built and supported locally offers better value per flying hour than its purchase price suggests, and it keeps skills and supply chains at home.",
     "This brief recommends a force structure anchored on upgraded, locally produced aircraft, with a smaller high-end fleet for the most demanding missions.",
-    "It treats sustainment — engines, spares and maintenance capacity — as a first-order criterion, because availability, not inventory, decides what an air force can do on a given day.",
+    "It treats sustainment, engines, spares and maintenance capacity, as a first-order criterion, because availability, not inventory, decides what an air force can do on a given day.",
   ],
   "middle-east": [
     "Pakistan’s relationships in the Gulf combine economic dependence, a large diaspora and long-standing security ties. Regional tensions therefore reach Pakistan quickly, through remittances, energy prices and domestic opinion.",
@@ -110,7 +110,7 @@ const TEXT: Record<string, string[]> = {
     "Balance is not passivity. It requires investment in diplomacy, in consular capacity for workers abroad, and in energy diversification that reduces exposure to any single route.",
   ],
   battles: [
-    "Military history is most useful when it is read for decisions rather than for glory. The questions that mattered to commanders — what did they know, when, and what could they reasonably infer — are the same questions that matter today.",
+    "Military history is most useful when it is read for decisions rather than for glory. The questions that mattered to commanders, what did they know, when, and what could they reasonably infer, are the same questions that matter today.",
     "This paper revisits a period of crisis to examine how intentions were signalled and misread, and how direct communication between leaders eventually lowered the temperature.",
     "Its lessons are practical: notify large exercises, keep channels open at more than one level, and treat ambiguity as a hazard to be managed rather than an advantage to be exploited.",
   ],
@@ -129,7 +129,7 @@ async function main() {
   console.log(`✓ flashpoints: ${FLASHPOINTS.length}`);
 
   const [exists] = await db.select({ id: schema.users.id }).from(schema.users).where(eq(schema.users.email, "superadmin@psf.test")).limit(1);
-  if (exists) { console.log("• accounts already exist — run `pnpm db:reset` first for a fresh seed"); return; }
+  if (exists) { console.log("• accounts already exist, run `pnpm db:reset` first for a fresh seed"); return; }
 
   // Accounts
   const id: Record<string, string> = {};
@@ -215,7 +215,7 @@ async function main() {
   const published: { s: S; slug: string; format: string; summary: string }[] = [
     { slug: "cyber-resilience-starts-with-the-basics", format: "Analysis", summary: "Most damaging cyber incidents against public institutions begin with basic weaknesses. A five-point baseline would prevent most of them.",
       s: { author: "contributor5", status: "published", title: "Cyber resilience starts with the basics", type: "Analysis", topic: "defence", sub: "cyber", text: "cyber", abstract: "", keywords: ["Cyber security", "Public sector"], days: 12, editor: "editor3" } },
-    { slug: "why-the-arabian-sea-matters-more-than-ever", format: "Analysis", summary: "Ports, fisheries and sea lanes are central to Pakistan’s economic future — and each depends on security at sea.",
+    { slug: "why-the-arabian-sea-matters-more-than-ever", format: "Analysis", summary: "Ports, fisheries and sea lanes are central to Pakistan’s economic future, and each depends on security at sea.",
       s: { author: "contributor3", status: "published", title: "Why the Arabian Sea matters more than ever", type: "Analysis", topic: "national-affairs", sub: "economy", text: "economy", abstract: "", keywords: ["Arabian Sea", "Blue economy"], days: 19, editor: "editor" } },
     { slug: "reading-history-for-decisions-not-glory", format: "Explainer", summary: "Military history is most useful when it asks what commanders knew, when, and what they could reasonably infer.",
       s: { author: "reviewer6", status: "published", title: "Reading history for decisions, not glory", type: "Analysis", topic: "history", sub: "battles", text: "battles", abstract: "", keywords: ["Military history", "Crisis signalling"], days: 26, editor: "editor3" } },
@@ -243,7 +243,7 @@ async function main() {
     ["contributor5", "reviewer", "Research associate in cyber policy; happy to review submissions on data protection and incident response.", "MS Information Security", "approved"],
   ];
   for (const [k, kind, statement, credentials, decided] of apps) {
-    await db.insert(schema.applications).values({ userId: id[k], kind, statement, credentials, status: decided ?? "pending", decidedBy: decided ? id.moderator : null, decidedAt: decided ? ago(3) : null, note: decided === "rejected" ? "Please tell us what you would like to write about and why — we’d be glad to hear from you again." : null, createdAt: ago(decided ? 8 : 2) });
+    await db.insert(schema.applications).values({ userId: id[k], kind, statement, credentials, status: decided ?? "pending", decidedBy: decided ? id.moderator : null, decidedAt: decided ? ago(3) : null, note: decided === "rejected" ? "Please tell us what you would like to write about and why, we’d be glad to hear from you again." : null, createdAt: ago(decided ? 8 : 2) });
   }
 
   // Reports

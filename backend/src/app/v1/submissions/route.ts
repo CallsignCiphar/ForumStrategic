@@ -109,7 +109,7 @@ export const GET=api(async req=>{
 
 export const POST = api(async (req) => {
   const u = await requireUser(req, "submission.create");
-  if (!u.emailVerified) throw forbidden("Confirm your email address before submitting — check your inbox or resend the link from Account.");
+  if (!u.emailVerified) throw forbidden("Confirm your email address before submitting, check your inbox or resend the link from Account.");
   await limit(`submission:create:${u.id}`, 20, 86400);
   const d = await body(req, Draft);
   if(isResearchType(d.type))await requireResearchEnabled();

@@ -12,15 +12,15 @@ import {lockRoleManagement} from './role-management';
 import {MEDIA_DIR,mediaLookup,storePreparedImage,removeUncommittedImage,toImage,type MediaRow} from './media';
 import {imageUpload} from './image-upload';
 import {taxonomySnapshot} from './taxonomy';
-import {DEFAULT_STAMP,FACT_MIN_WORDS,FACT_VERDICTS,factCheckSlug,wordCount,type FactCheckAdminItem,type FactCheckAdminList,type FactCheckCard,type FactCheckDetail,type FactCheckFeed,type FactImage,type FactStatus} from '../../../shared/fact-check';
+import {DEFAULT_STAMP,FACT_MIN_WORDS,FACT_SUMMARY_MIN,FACT_TITLE_MIN,FACT_VERDICTS,factCheckSlug,wordCount,type FactCheckAdminItem,type FactCheckAdminList,type FactCheckCard,type FactCheckDetail,type FactCheckFeed,type FactImage,type FactStatus} from '../../../shared/fact-check';
 type Tx=Parameters<Parameters<typeof db.transaction>[0]>[0];
 type Row=typeof schema.factChecks.$inferSelect;
 const stamp=z.object({x:z.number().min(0).max(100),y:z.number().min(0).max(100),scale:z.number().min(10).max(90)}).nullable().default(null);
 const httpsUrl=z.string().trim().url().max(1000).refine(s=>s.startsWith('https://'),'Use an HTTPS source link.').nullable().default(null);
 const optionalText=(max:number)=>z.string().trim().max(max).nullable().default(null).transform(v=>v||null);
 export const FactCheckInput=z.object({
- title:z.string().trim().min(10,'Use at least 10 characters for the title.').max(120),
- summary:z.string().trim().max(200).default(''),
+ title:z.string().trim().min(FACT_TITLE_MIN,`Use at least ${FACT_TITLE_MIN} characters for the title.`).max(120),
+ summary:z.string().trim().max(200).default('').refine(v=>!v||v.length>=FACT_SUMMARY_MIN,`Use at least ${FACT_SUMMARY_MIN} characters for the summary.`),
  verdict:z.enum(FACT_VERDICTS).default('False'),
  topicSlug:z.string().regex(/^[a-z0-9-]+$/).nullable().default(null),
  mythText:z.string().trim().max(12000).default(''),truthText:z.string().trim().max(12000).default(''),
@@ -40,8 +40,10 @@ export const FactCheckAction=z.object({
 const state=(r:Row,now=new Date()):FactStatus=>r.status==='published'?(r.publishedAt&&r.publishedAt>now?'scheduled':'published'):r.status as FactStatus;
 const publicPath=(r:Row)=>r.status==='published'&&r.publishedAt&&r.publishedAt<=new Date()?'/fact-check/'+r.slug:null;
 /** What is still missing before this item may go public. */
-export function factCheckGaps(r:Pick<Row,'title'|'mythText'|'truthText'|'mythImageId'|'truthImageId'>){
+export function factCheckGaps(r:Pick<Row,'title'|'summary'|'mythText'|'truthText'|'mythImageId'|'truthImageId'>){
  const gaps:string[]=[];
+ if(r.title.trim().length<FACT_TITLE_MIN)gaps.push(`The title needs at least ${FACT_TITLE_MIN} characters.`);
+ if(r.summary.trim().length<FACT_SUMMARY_MIN)gaps.push(`The summary needs at least ${FACT_SUMMARY_MIN} characters.`);
  if(wordCount(r.mythText)<FACT_MIN_WORDS)gaps.push(`The myth needs at least ${FACT_MIN_WORDS} words.`);
  if(wordCount(r.truthText)<FACT_MIN_WORDS)gaps.push(`The truth needs at least ${FACT_MIN_WORDS} words.`);
  if(!r.mythImageId)gaps.push('Add the myth image.');
@@ -207,6 +209,13 @@ async function publicCards(rows:Row[]):Promise<FactCheckCard[]>{
   slug:r.slug,title:r.title,summary:r.summary,verdict:r.verdict as FactCheckCard['verdict'],topic:topic?{slug:r.topicSlug!,name:topic.name}:null,
   byline:r.byline,publishedAt:r.publishedAt!.toISOString(),mythImage:image(r.mythImageId),truthImage:image(r.truthImageId),
  };});
+}
+/** Public cards for specific fact checks, keyed by id. Items that are not live are left out. */
+export async function factCheckCardsById(ids:string[]):Promise<Map<string,FactCheckCard>>{
+ if(!ids.length)return new Map();
+ const rows=await db.select().from(schema.factChecks).where(and(inArray(schema.factChecks.id,ids),visible()));
+ const cards=await publicCards(rows);
+ return new Map(rows.map((r,i)=>[r.id,cards[i]]));
 }
 export async function publicFactChecks(params:URLSearchParams):Promise<FactCheckFeed>{
  const pageSize=Math.min(24,Math.max(1,Number(params.get('pageSize'))||12)),page=Math.max(1,Number(params.get('page'))||1);

@@ -1,7 +1,7 @@
 /** Emergency copy remains usable when the content API itself is down. */
 export const ERROR_DEFAULT={
   "seo": {
-    "title": "500 — Service error",
+    "title": "500: Service error",
     "description": "PSF is temporarily unavailable. Please try this page again in a moment.",
     "shareImage": null
   },

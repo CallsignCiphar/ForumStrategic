@@ -2,6 +2,7 @@ import {legacyAboutLayout} from './about-layout';
 import type {LogoFrame} from './logo-frame';
 export * from './logo-frame';
 export * from './about-layout';
+export * from './public-policy';
 import {customTemplate,MANAGED_TEMPLATES,managedTemplate,withPageNavigation} from './managed';
 export * from './managed';
 import {researchHubTemplate} from './research-hub';

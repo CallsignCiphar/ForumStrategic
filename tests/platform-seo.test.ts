@@ -19,16 +19,16 @@ test('list metadata describes the current collection rather than the parent home
 });
 test('pagination has its own title, social metadata and canonical URL',()=>{
  const value=listingMetadata('/latest',{page:'2',utm_source:'newsletter'},base);
- assert.equal(value.title,'Latest coverage — page 2');assert.equal(value.openGraph?.title,value.title);assert.equal(value.twitter?.title,value.title);
+ assert.equal(value.title,'Latest coverage | page 2');assert.equal(value.openGraph?.title,value.title);assert.equal(value.twitter?.title,value.title);
  assert.equal(value.alternates?.canonical,origin+'/latest?page=2');assert.equal(value.openGraph?.url,value.alternates?.canonical);
  assert.equal(listingCanonicalPath('/latest',{page:'2',utm_source:'newsletter'}),'/latest?page=2');
- assert.equal(listingMetadata('/latest',{page:'2'},{...base,title:'Latest coverage — page 2'}).title,'Latest coverage — page 2');
+ assert.equal(listingMetadata('/latest',{page:'2'},{...base,title:'Latest coverage | page 2'}).title,'Latest coverage | page 2');
 });
 test('pagination preserves absolute title semantics and editorial SEO overrides',()=>{
  const base={title:{absolute:'Research library'},description:'An editorial search description.',openGraph:{title:'Inherited title',description:'Inherited description'}};
  assert.deepEqual(listingMetadata('/research/papers',{},base).title,{absolute:'Research library'});
  const next=listingMetadata('/research/papers',{page:'2'},base);
- assert.deepEqual(next.title,{absolute:'Research library — page 2'});assert.equal(next.openGraph?.title,'Research library — page 2');assert.equal(next.openGraph?.description,base.description);
+ assert.deepEqual(next.title,{absolute:'Research library | page 2'});assert.equal(next.openGraph?.title,'Research library | page 2');assert.equal(next.openGraph?.description,base.description);
 });
 test('filter, locked-category and invalid-parameter canonical policies stay intact',()=>{
  assert.equal(listingCanonicalPath('/latest',{page:'2',topic:'defence'}),'/latest');

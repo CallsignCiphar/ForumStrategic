@@ -16,7 +16,7 @@ export const assets=Promise.all([
  readFile(join(process.cwd(),'src/assets/fonts/Inter-SemiBold.otf')),
  readFile(join(process.cwd(),'public/brand/psf-emblem-300.png')),
 ]);
-const PLATFORMS=['x','facebook','instagram','youtube','linkedin'] as const;
+const PLATFORMS=['x','facebook','instagram','youtube'] as const;
 export const icons=Promise.all(PLATFORMS.map(async p=>{
  const raw=await readFile(join(process.cwd(),'public/brand/social',p+'.svg'),'utf8');
  // Most icons are filled shapes; LinkedIn is drawn with strokes, so it keeps fill none and takes a white stroke.
@@ -45,7 +45,7 @@ function Side({kind,text,picture,stamp}:{kind:'myth'|'truth';text:string;picture
    </div>
   </div>
   <div style={{display:'flex',flexDirection:'column',flex:1,minWidth:0}}>
-   <div style={{display:'flex',alignSelf:'flex-start',padding:'6px 16px',borderRadius:999,background:colour,color:'#fff',fontFamily:'Inter',fontSize:22,letterSpacing:3}}>{label}</div>
+   <div style={{display:'flex',alignSelf:'flex-start',padding:'6px 16px',borderRadius:4,background:colour,color:'#fff',fontFamily:'Inter',fontSize:22,letterSpacing:3}}>{label}</div>
    <div style={{display:'flex',marginTop:18,fontFamily:'Source Serif',fontSize:30,lineHeight:1.35,color:'#14211a'}}>{excerpt(text,myth?170:190)}</div>
   </div>
  </div>;
@@ -63,7 +63,7 @@ export async function renderFactCheckShare(item:FactCheckDetail){
    <div style={{display:'flex',fontSize:22,letterSpacing:4}}>FACT CHECK</div>
   </div>
   <div style={{display:'flex',flexDirection:'column',height:262,padding:'28px 40px 0',background:GREEN,color:'#fff'}}>
-   <div style={{display:'flex',alignSelf:'flex-start',padding:'6px 18px',borderRadius:999,background:tone.bg,color:tone.fg,fontSize:22}}>{item.verdict}</div>
+   <div style={{display:'flex',alignSelf:'flex-start',padding:'6px 18px',borderRadius:4,borderLeft:'8px solid '+tone.fg,background:tone.bg,color:tone.fg,fontSize:22,letterSpacing:3}}>{item.verdict}</div>
    <div style={{display:'flex',marginTop:16,fontFamily:'Source Serif',fontSize:titleSize(item.title),lineHeight:1.18,textShadow:'0 2px 10px rgba(0,0,0,0.55)'}}>{excerpt(item.title,120)}</div>
   </div>
   <Side kind="myth" text={item.mythText} picture={myth} stamp={item.mythStamp}/>

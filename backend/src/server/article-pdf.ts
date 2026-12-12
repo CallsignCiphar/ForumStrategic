@@ -113,7 +113,7 @@ class Layout{
  quote(runs:Run[],attribution=''){
   const start=this.y;this.ensure(34);const top=this.y;
   this.paragraph(runs,{size:11.5,lead:17,x:MARGIN+14,max:WIDTH-14,after:attribution?2:6,color:INK});
-  if(attribution)this.text('— '+attribution,{size:9,x:MARGIN+14,max:WIDTH-14,font:this.fonts.semibold,color:MUTED,after:6});
+  if(attribution)this.text(''+attribution,{size:9,x:MARGIN+14,max:WIDTH-14,font:this.fonts.semibold,color:MUTED,after:6});
   // The bar follows the text on the page where it started.
   if(this.page===this.pages[this.pages.length-1]&&top<=start)this.page.drawRectangle({x:MARGIN,y:this.y+6,width:3,height:Math.max(0,top-this.y-4),color:GREEN});
  }
@@ -201,7 +201,7 @@ async function build(detail:ArticleDetail,canonical:string,kind:'article'|'repor
  const layout=new Layout(pdf,{regular,semibold,serif},emblem,kind==='report'?'REPORT':(detail.format||'ARTICLE').toUpperCase());layout.begin();
  const images=new Map<string,PDFImage|null>(),published=detail.publishedAt,archived=detail.provenance?.source==='pakstrategic-archive';
  const retraction=(detail as ArticleDetail&{retraction?:{at:string;text:string}}).retraction;
- if(retraction){layout.text('RETRACTED — '+dateLabel(retraction.at),{size:11,font:semibold,color:RED,after:2});layout.text(retraction.text,{size:10,after:12});}
+ if(retraction){layout.text('RETRACTED: '+dateLabel(retraction.at),{size:11,font:semibold,color:RED,after:2});layout.text(retraction.text,{size:10,after:12});}
  const eyebrow=[kind==='report'?'REPORT':(detail.format||'ARTICLE'),section].filter(Boolean).join('  ·  ').toUpperCase();
  layout.text(eyebrow,{size:8.5,font:semibold,color:GREEN,after:8});
  layout.paragraph([{text:detail.title,bold:false,link:false}],{size:24,lead:30,font:serif,after:10});

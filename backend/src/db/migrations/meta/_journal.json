@@ -736,6 +736,20 @@
       "when": 1796861433530,
       "tag": "0104_profile_photo_any_size",
       "breakpoints": true
+    },
+    {
+      "idx": 105,
+      "version": "7",
+      "when": 1797067600963,
+      "tag": "0105_category_descriptions",
+      "breakpoints": true
+    },
+    {
+      "idx": 106,
+      "version": "7",
+      "when": 1797067675091,
+      "tag": "0106_featured_any_content",
+      "breakpoints": true
     }
   ]
 }

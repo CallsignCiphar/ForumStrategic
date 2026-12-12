@@ -20,7 +20,7 @@
 @media(max-width:1000px){.fc-layout{grid-template-columns:minmax(0,1fr)}.fc-side-panel{position:static;order:-1}.fc-grid-2{grid-template-columns:minmax(0,1fr)}}
 
 /* Public pages */
-.fc-pill{display:inline-flex;align-items:center;min-height:28px;padding:3px 12px;border-radius:999px;font:700 12.5px/1 var(--sans);white-space:nowrap}
+.fc-pill{display:inline-flex;align-items:center;min-height:26px;padding:3px 10px 3px 9px;border-radius:3px;border-left:3px solid currentColor;font:700 11.5px/1 var(--sans);letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}
 .fc-card{overflow:hidden;display:flex;min-width:0}.fc-card-link{display:flex;flex-direction:column;width:100%;color:inherit;text-decoration:none}.fc-card-link:focus-visible{outline:2px solid var(--green-700);outline-offset:3px;border-radius:24px}
 .fc-pair{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--line)}
 .fc-thumb{position:relative;display:block;aspect-ratio:4/3;background:var(--surface-alt,#eef2ef);overflow:hidden}.fc-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s var(--ease-out,ease)}

@@ -53,3 +53,6 @@ html.menu-locked .back-to-top,html.search-open .back-to-top{visibility:hidden}
 
 
 button.text-link{appearance:none;display:inline-flex;align-items:center;min-height:44px;border:0;background:transparent;padding:8px 0;color:var(--green-700);font:inherit;text-align:left;text-decoration:underline;text-underline-offset:3px}button.text-link:hover{color:var(--green-600)}button.text-link:disabled{opacity:.55;cursor:default}
+
+/* Phones: 16px minimum in form fields so iOS Safari does not zoom the page on focus. */
+@media(max-width:767px){input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),select,textarea{font-size:16px!important}}
